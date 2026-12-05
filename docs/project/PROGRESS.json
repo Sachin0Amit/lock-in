@@ -3569,6 +3569,21 @@
     "gates": "tsc --strict 0 on the three parts; keys 31024/24130/04321 pairwise distinct + disjoint from all 48 shipped keys (engine-asserted); the full battery (scoped tsc, lint, lib:pack, routes, e2e, VLM sweep, overlap detector) rides the RUN 147 close",
     "push": "bank commits pushed mid-run (33adfd4..20236ec after a FIRST-SHIPPED-STANDS rebase over figures-lane run 21); run-end push + ls-remote verify at close"
   },
+  "mathsRun147": {
+    "date": "2026-12-06",
+    "fire": "scheduled Mon 00:05 IST window (the RUN 147 close fire; executed under the MANUAL-RUN LAW payload)",
+    "chapter": "geometry ch.12 'The Synthesis and the Doorstep' CLOSED COMPLETE — THE BOOK CLOSES 12/12 (51 lessons, 550,667 words)",
+    "assembly": "assemble_run143.py (run-142 pattern): ch-12.ts 4,951 lines from the three RUN 146 banked parts; verify-book5-ch12.ts (the three v-harnesses wrapped as async sections re-reading the SHIPPED chapter + Z: the CLOSED BOOK census) — 269/0 ALL GREEN; book.ts chapter12 swap + STATUS complete + comment refresh; the nine older verifiers' Z16/Z19 census lines updated to the book-complete census (all nine re-run green)",
+    "seats": {
+      "12.1": "geo-competition-geometry-the-craft — 17,075 words, 10 body + 4 solution figures, quiz 31024, v-geo121 80/0",
+      "12.2": "geo-the-book-in-one-page-the-theorem-map — 10,885 words, 6 body + 3 solution figures, quiz 24130, v-geo122 80/0 (the census recomputed LIVE from the shipped ch.1-11 exports)",
+      "12.3": "geo-the-doorstep-figures-acquire-addresses — 18,580 words, 9 body + 4 solution figures, quiz 04321, v-geo123 74/0"
+    },
+    "figureAudit": "the overlap-detector fix cycle at source: 212 raw flags on the banked parts -> 0 issues on ALL 36 figures (body + solutions, expanded audit) — house paint-order halos on the label helpers (the ch.1-11 convention the seats lacked), 5 viewBox widenings for the right-column CLIPs, the DAG self-chips moved E-side clear of the node labels, the edge chips re-plumbed to out-paint every arrow path, 15 label re-seats, one SMUDGE escape (the ghost label), the acyclicity-ladder backward-edge label moved off its bezier; amendment-16 SMUDGE/TINY/BADGE classes clean",
+    "gates": "verify-book5-ch12 269/0 + the nine older verifiers green; tsc 370 = 367 pre-existing + 3 v-harness TS5097s (the standing sibling-harness class), ZERO in the shipped graph; lint 0 errors (5 standing warnings); lib:pack 269 books / 399 lessons (+3) verify PASS; routes 200 on the three new slugs; e2e-geo-ch12 grid 3 lessons x desktop 1280 / mobile 390 / dark ALL GREEN (quiz 5/5 live on the pinned keys, KaTeX 0 errors, figures render, no overflow, console 0); VLM light+dark across all three lessons — one real defect (the backward-edge label) fixed at source and re-audited PASS; one false positive traced to the app's own 'Box highlighter' reader pill (the figure itself clean on re-inspection)",
+    "bookCensus": "GEOMETRY COMPLETE: 12/12 chapters, 51 lessons, 550,667 words, 606 quiz items, 765 exercises, keys 31024|24130|04321 pairwise distinct AND disjoint from all 48 shipped keys",
+    "push": "run-end PAT push of all unpushed commits + anonymous ls-remote verify (see WORKLOG push record)"
+  },
   "hssRun9": {
     "date": "2026-12-06",
     "lane": "hss (the 22:35 IST fire of 2026-12-05, job 551675)",

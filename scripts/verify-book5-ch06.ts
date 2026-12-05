@@ -1579,10 +1579,10 @@ async function sectionZ(): Promise<SectionResult> {
   z('Z15 the shipped source exports all three lessons', ['lessonGeo01', 'lessonGeo02', 'lessonGeo03'].every((n) => shippedText.includes(`export const ${n}`)))
 
   // ---- the book census (the honest closed-chapter shape) ----
-  z('Z16 book status in-progress (6 chapters remain)', geometry.status === 'in-progress', geometry.status)
+  z('Z16 book status complete (the run-147 close: the book 12/12)', geometry.status === 'complete', geometry.status)
   z('Z17 twelve chapters planned', geometry.chapters.length === 12, String(geometry.chapters.length))
   z('Z18 chapters 1-6 complete', geometry.chapters.slice(0, 6).every((c) => c.status === 'complete'), geometry.chapters.slice(0, 6).map((c) => c.status).join('/'))
-  z('Z19 chapter 12 still planned (the census as of the run-145 close)', geometry.chapters.slice(11).every((c) => c.status === 'planned'))
+  z('Z19 chapter 12 complete too (the census as of the run-147 close)', geometry.chapters.slice(11).every((c) => c.status === 'complete'))
   z('Z20 the geo- prefix in use', ids.every((id) => id.startsWith('geo-')))
   z('Z21 every lesson carries a real body', chapter6.lessons.every((l) => l.blocks.length >= 10))
   const chapterWords = chapter6.lessons.reduce((m, l) => m + countLessonWords(l), 0)

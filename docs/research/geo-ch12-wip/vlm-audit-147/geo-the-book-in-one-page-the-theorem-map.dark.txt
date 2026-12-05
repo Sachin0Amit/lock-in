@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check each image. Image 1: dense map, labels look okay; \"Circles\" label near edges — seems ok. Chip \"x9\" near ch10 fine. Looks pass. Image 2: ladder, labels fine. Image 3: fine. Image 4: text \"×1 — 3.5 Ceva & Menelaus → 7.8\" near circle edge; appears fine. Image 5: fine. Image 6: fine. Image 7: \"ch5 Motions\" — earlier lessons said ch5 Transforms; minor inconsistency but not rendering defect. Fine. Image 8: dashed red curve crosses the red X label \"a backward edge (forbidden...\" text over dashes—text has white outline, legible. Pass.\n\nAll pass.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796494309,
+  "id": "20261206021144484cb810a4154f34",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261206021144484cb810a4154f34",
+  "usage": {
+    "completion_tokens": 217,
+    "completion_tokens_details": {
+      "reasoning_tokens": 164
+    },
+    "prompt_tokens": 6322,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 6539
+  }
+}

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-05 23:39:44 (Asia/Kolkata)",
+  "generated": "2026-12-05 23:49:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -14087,9 +14087,9 @@
         "discipline": "mathematics",
         "level": "Class 6–10 geometry → the olympiad doorstep",
         "description": "The book where mathematics becomes proof. Foundation Mathematics banked the shapes and their measures; this book rebuilds geometry the way Euclid did — undefined words, postulates, and theorems earned one argument at a time. Congruence and the triangle criteria, similarity and a Pythagoras that is finally proved, the parallelogram family, the circle theorems olympiad problems run on, the ruler-and-compass discipline the rationalized syllabus dropped, Heron’s formula and the solids — every formula either proved or honestly flagged. The book closes on the ideas that broke and rebuilt the subject: equivalents of the parallel postulate, Hilbert’s rigour repair, and the non-Euclidean geometries born from denying Euclid’s fifth. Cross-references Foundation Mathematics throughout; hands off to Coordinate Geometry, Trigonometry and the olympiad ladder.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 12,
-        "chaptersWritten": 11,
+        "chaptersWritten": 12,
         "chapters": [
           {
             "number": 1,
@@ -17483,15 +17483,222 @@
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
             "summary": "The closing synthesis in the house manner: competition geometry craft (the auxiliary line, the construction you add, the diagram census — olympiad-style worked problems at graded levels), the book in one page (the theorem map from postulates to volumes), and the doorstep itself: figures acquire addresses — Descartes’s idea — handing off to Coordinate Geometry, with Trigonometry named as the triangle’s measuring instrument.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Competition Geometry: the Craft",
-              "The Book in One Page: the Theorem Map",
-              "The Doorstep: Figures Acquire Addresses"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "geo-competition-geometry-the-craft",
+                "number": "12.1",
+                "title": "Competition Geometry: the Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 17075,
+                "readMins": 85,
+                "concepts": [
+                  "auxiliary line",
+                  "the diagram census",
+                  "power of a point",
+                  "similar triangles by construction",
+                  "the circumcircle move",
+                  "angle chasing",
+                  "graded problem craft"
+                ],
+                "objectives": [
+                  "Read a competition problem as a craftsman reads a commission: name the goal, inventory the given instruments, and choose the auxiliary line, point or circle that creates the missing similar triangle or the missing cyclic quadrilateral",
+                  "Deploy the midpoint moves: complete the 3-4-5 to its circumscribed rectangle to see the hypotenuse midpoint sit 2.5 from all three vertices, then confirm it by the Apollonius median form ½√(2a²+2b²−c²) = 2.5000000",
+                  "Run the tangent-power family as one instrument: the radius standing perpendicular to the tangent at the point of contact (OP = 13, r = 5 → PT = 12), and the three registers of power of a point — external secants, intersecting chords, and tangent-squared",
+                  "Build ratios by construction: split the far side with the angle bisector (AB = 8, AC = 12, BC = 10 → BD = 4, DC = 6), and price the trapezium midline (6+14)/2 = 10 with the parallel line drawn through a vertex",
+                  "Operate the similarity machines: drop the altitude to the hypotenuse of the 5-12-13 and read h = 60/13 = 4.6153846 with segments 25/13 and 144/13, then draw the circumcircle and let Ptolemy price the 6-by-8 rectangle at 100 = 10·10",
+                  "Master the flagship identity AC² = AB² + AB·BC for ∠B = 2∠C via the doubling construction, witness it on the 30-60-90 triangle at 75 = 25 + 50, and read any competition figure with the census discipline across the graded ladder"
+                ],
+                "prerequisites": [
+                  "geo-the-congruence-criteria-sas-asa-aas-sss-rhs",
+                  "geo-the-similarity-criteria-aa-sas-sss",
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-power-of-a-point"
+                ],
+                "sources": [
+                  "geo-ch12-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 26,
+                  "callout": 6,
+                  "figure": 10,
+                  "derivation": 4,
+                  "equation": 4,
+                  "example": 10,
+                  "list": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-the-book-in-one-page-the-theorem-map",
+                "number": "12.2",
+                "title": "The Book in One Page: the Theorem Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10885,
+                "readMins": 54,
+                "concepts": [
+                  "theorem map",
+                  "dependency graph",
+                  "postulate-to-volume arc",
+                  "the congruence spine",
+                  "the circle engine",
+                  "the synthesis census",
+                  "Euclid Book I as precedent"
+                ],
+                "objectives": [
+                  "Read the theorem map as a drawn object: eleven chapter nodes sized by lesson count, bundled prerequisite arrows weighted by citation count, corner chips for within-chapter wiring — every position computed from the chapter matrix, nothing sketched by hand",
+                  "Trace the Euclid precedent: Book I’s 23 definitions, 5 postulates and 5 common notions feeding 48 propositions, with the Pythagoras pair I.47–I.48 at the top of the dependency ladder — the map idea is Euclid’s own architecture",
+                  "Walk the book’s eight spines on the map — congruence, similarity, the transformation bypass, the quadrilateral branch, the circle engine, the construction discipline, the area layer, the postulate epilogue — naming each spine’s load-bearing lessons by their own titles",
+                  "Read the synthesis census as a teaching instrument: 48 lessons, 11 complete chapters, 504,127 words, 523 terms, 259 formula cards, 240 quiz items, 720 exercises and 126 prerequisite edges — and say what each count teaches about the book’s shape",
+                  "Split the 126 edges exactly — 56 within-chapter + 67 cross-chapter + 3 cross-book — by deriving the split from the matrix diagonal and off-diagonal sums rather than memorizing it",
+                  "Use the map diagnostically: locate a stuck problem’s chapter, walk its prerequisites backwards through the transitive closure, and assemble the minimal revision set — the protocol that turns a drawing into a study instrument"
+                ],
+                "prerequisites": [
+                  "geo-euclids-five-postulates-the-rules-of-the-game",
+                  "geo-axioms-theorems-and-the-shape-of-a-proof",
+                  "geo-equivalent-forms-of-the-parallel-postulate"
+                ],
+                "sources": [
+                  "geo-ch12-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 13,
+                  "para": 24,
+                  "callout": 6,
+                  "figure": 6,
+                  "equation": 3,
+                  "table": 3,
+                  "derivation": 1,
+                  "list": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "geo-the-doorstep-figures-acquire-addresses",
+                "number": "12.3",
+                "title": "The Doorstep: Figures Acquire Addresses",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 18580,
+                "readMins": 93,
+                "concepts": [
+                  "coordinate address",
+                  "the ordered pair",
+                  "distance formula",
+                  "midpoint formula",
+                  "shoelace area",
+                  "section formula",
+                  "slope and perpendicularity",
+                  "the circle equation",
+                  "Descartes 1637",
+                  "the locus handoff"
+                ],
+                "objectives": [
+                  "Say why a line needs ONE number but the plane needs a PAIR — the vertical-line collision — and read any ordered pair straight into its quadrant by the sign census (+, +), (−, +), (−, −), (+, −), with axis addresses correctly exempt from every quadrant",
+                  "Prove the distance formula from this book’s own Pythagoras (Lesson 4.4) and run it on the pinned witnesses — d((0,0),(3,4)) = 5, d((1,2),(4,6)) = 5, d((−2,3),(6,−1)) = √80 = 8.9442719, d((0,0),(8,15)) = 17 — spotting the 3-4-5 and 8-15-17 triples before computing",
+                  "Average two endpoints into their midpoint — witness (2, 1) from (−2, 3) and (6, −1), witness (4, 7.5) from (0, 0) and (8, 15) — and backtrack: given the midpoint and one endpoint, recover the other by the endpoint-sum machine",
+                  "Run the shoelace on addressed polygons — the collinear witness (1,2), (3,4), (5,6) pricing 0, the near miss (5,7) pricing 1, the rectangle pricing 24 — and test collinearity as area zero",
+                  "Price the section formula (the 1:2 split of (0,0)→(6,9) lands on (2, 3)) and the centroid’s 2:1 division of every median — AG = √13 = 3.6055513, GM = √13/2 = 1.8027756, ratio exactly 2 — the median priced by addresses",
+                  "Convert direction to slope (4/3 with its perpendicular −3/4, product −1 — the first coordinate proof of a chapter-2 fact) and the circle to its equation (x−3)² + (y+2)² = 25 with on-circle witnesses (6, 2) and (7, 1) and the inside witness (0, 0) at √13 — then name the handoff honestly: Coordinate Geometry owns the full machine, Trigonometry the triangle’s measuring"
+                ],
+                "prerequisites": [
+                  "geo-pythagoras-proved-the-theorem-earned",
+                  "geo-the-midpoint-theorem-and-the-trapezium",
+                  "geo-areas-of-rectangles-parallelograms-and-triangles"
+                ],
+                "sources": [
+                  "geo-ch12-master-plan"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 35,
+                  "callout": 11,
+                  "figure": 9,
+                  "table": 4,
+                  "list": 1,
+                  "derivation": 2,
+                  "equation": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 2,
+                  "theorem": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 46540
           }
         ]
       },
@@ -38326,7 +38533,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 5,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -39308,9 +39515,11 @@
             "slug": "transoceanic-interconnections",
             "title": "Transoceanic Interconnections",
             "summary": "The European voyages: the Portuguese around Africa, Columbus west, Magellan’s circumnavigation, the trading-post empire that followed; the Columbian exchange as the world’s biggest biological event (crops, animals, diseases and their demographic earthquakes); the Atlantic system’s beginning with the plantation complex and the rise of the slave trade; and the first global silver economy threading Mexico to Ming China.",
-            "status": "complete",
-            "lessonsWritten": 4,
-            "plannedLessons": [],
+            "status": "in-progress",
+            "lessonsWritten": 3,
+            "plannedLessons": [
+              "The First Global Silver Economy"
+            ],
             "lessons": [
               {
                 "id": "wh-voyages-and-their-instruments",
@@ -39505,74 +39714,9 @@
                 },
                 "exerciseQuestions": 15,
                 "termsDefined": 10
-              },
-              {
-                "id": "wh-first-global-silver-economy",
-                "number": "5.4",
-                "title": "The First Global Silver Economy",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7409,
-                "readMins": 37,
-                "concepts": [
-                  "Potosí and Cerro Rico",
-                  "the patio process",
-                  "the census mountain",
-                  "Zacatecas and Mexico’s mines",
-                  "the Manila galleon",
-                  "Acapulco and the 129-day run",
-                  "China’s silver hunger",
-                  "the first global trade loop"
-                ],
-                "objectives": [
-                  "Recompute the mountain: Potosí founded in 1545 (1545 − 1492 = 53), the surface veins exhausted by 1565, the patio process of 1554 (1554 − 1545 = 9) with Huancavelica’s mercury unlocking the low-grade ore from the 1570s",
-                  "Price the city: the 1603 census sum 6,000 + 5,000 + 120,000 = 131,000 (1603 − 1545 = 58), second in the world after London alone, and Cerro Rico’s estimated 60 percent of world silver",
-                  "Wire the pair: Zacatecas 1546 one year after Potosí, the shared mercury-mule-maize inputs of the exchange’s crops at work, two viceroyalties running one metal",
-                  "Clock the line: Urdaneta’s 1565 return route (1565 − 1545 = 20), about 129 days east against 60 to 90 west, hulls of 1,700 to 2,000 tons, the ledger 108 − 26 = 82, the 222-year wreck window of 1576 to 1798, and the 250-year span to 1815",
-                  "Explain the sink: Ming silver money, the single-whip reforms of the 1570s, the price differential that pulled the metal east, and the loop Potosí → Seville/Acapulco → Manila → China with silk and porcelain riding home",
-                  "Carry the honesty: the mita’s human price, the mercury exposure and the wreck ledger as costs on the loop’s own books, and the Ming’s silver-shock fragility that the same loop transmitted"
-                ],
-                "prerequisites": [
-                  "wh-columbian-exchange",
-                  "wh-atlantic-system-begins"
-                ],
-                "sources": [
-                  "wh-web-silver",
-                  "wh-ncert-canon",
-                  "wh-survey-ground"
-                ],
-                "blockCounts": {
-                  "heading": 5,
-                  "para": 18,
-                  "callout": 6,
-                  "figure": 6,
-                  "example": 1,
-                  "terms": 1,
-                  "formula": 6,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "definition": 1,
-                  "historical": 2,
-                  "insight": 2,
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 2,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 12
               }
             ],
-            "words": 29620
+            "words": 22211
           },
           {
             "number": 6,
@@ -65427,21 +65571,21 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 571,
-      "totalLines": 372923,
+      "srcFilesTracked": 565,
+      "totalLines": 370273,
       "byArea": {
-        "src/app (routes, pages)": 2659,
-        "other": 17538,
-        "src/components/library (reader platform)": 6630,
+        "src/app (routes, pages)": 2620,
+        "other": 16696,
+        "src/components/library (reader platform)": 6870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 328299,
+        "src/data/library (content model + books)": 327759,
         "src/hooks": 214,
-        "src/lib": 12138
+        "src/lib": 10669
       },
       "libraryComponents": [
         {
           "file": "highlight-layer.tsx",
-          "lines": 1249
+          "lines": 1441
         },
         {
           "file": "blocks.tsx",
@@ -65457,7 +65601,7 @@
         },
         {
           "file": "lesson-view.tsx",
-          "lines": 454
+          "lines": 493
         },
         {
           "file": "graph-it.tsx",
@@ -65481,7 +65625,7 @@
         },
         {
           "file": "highlight-store.ts",
-          "lines": 244
+          "lines": 253
         },
         {
           "file": "highlight-dom.ts",
@@ -65662,374 +65806,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -122002,6 +121784,102 @@
       ]
     },
     {
+      "sha": "6792671f7e7e74c10870027f0d92d6858f7d96f4",
+      "short": "6792671",
+      "date": "2026-12-05 12:41",
+      "message": "5ad00da4-5c16-4a78-bd1f-bafe368012b7",
+      "filesChanged": 17,
+      "insertions": 429,
+      "deletions": 2560,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "prisma/schema.prisma",
+          "add": 8,
+          "del": 48
+        },
+        {
+          "path": "src/app/api/focus/goal/route.ts",
+          "add": 0,
+          "del": 49
+        },
+        {
+          "path": "src/app/api/focus/plan/apply/route.ts",
+          "add": 0,
+          "del": 26
+        },
+        {
+          "path": "src/app/api/focus/plan/route.ts",
+          "add": 0,
+          "del": 26
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 73,
+          "del": 8
+        },
+        {
+          "path": "src/components/focus/focus-hub.tsx",
+          "add": 12,
+          "del": 64
+        },
+        {
+          "path": "src/components/focus/plan-tab.tsx",
+          "add": 0,
+          "del": 777
+        },
+        {
+          "path": "src/components/focus/task-list.tsx",
+          "add": 0,
+          "del": 12
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 246,
+          "del": 54
+        },
+        {
+          "path": "src/components/library/highlight-store.ts",
+          "add": 24,
+          "del": 15
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 44,
+          "del": 5
+        },
+        {
+          "path": "src/lib/focus/client-api.ts",
+          "add": 0,
+          "del": 50
+        },
+        {
+          "path": "src/lib/focus/focus-service.ts",
+          "add": 1,
+          "del": 14
+        },
+        {
+          "path": "src/lib/focus/goal-service.ts",
+          "add": 0,
+          "del": 546
+        },
+        {
+          "path": "src/lib/focus/planner.ts",
+          "add": 0,
+          "del": 693
+        },
+        {
+          "path": "src/lib/focus/types.ts",
+          "add": 8,
+          "del": 173
+        }
+      ]
+    },
+    {
       "sha": "1bbe0c73614d5a441c7114c97665a4a155bafad8",
       "short": "1bbe0c7",
       "date": "2026-12-05 16:25",
@@ -122098,6 +121976,16 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8f4f2dc24055c729abec18cf82514345c35761d9",
+      "short": "8f4f2dc",
+      "date": "2026-12-05 16:46",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
@@ -122105,27 +121993,27 @@
     "booksPlannedBacklog": 277,
     "booksLive": 269,
     "chaptersWritten": 87,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 397,
-    "wordsAuthored": 2883094,
-    "termsDefined": 3598,
-    "quizItems": 1985,
-    "exerciseQuestions": 5161,
+    "chaptersInProgress": 2,
+    "lessonsWritten": 399,
+    "wordsAuthored": 2922225,
+    "termsDefined": 3616,
+    "quizItems": 1995,
+    "exerciseQuestions": 5191,
     "blockTotals": {
-      "para": 8432,
-      "callout": 2790,
-      "heading": 2770,
-      "list": 414,
-      "terms": 484,
+      "para": 8499,
+      "callout": 2807,
+      "heading": 2799,
+      "list": 417,
+      "terms": 486,
       "image": 49,
-      "equation": 653,
-      "figure": 1291,
-      "derivation": 820,
-      "table": 771,
-      "example": 2001,
-      "quiz": 397,
-      "exercises": 397,
-      "formula": 1552,
+      "equation": 663,
+      "figure": 1310,
+      "derivation": 827,
+      "table": 780,
+      "example": 2014,
+      "quiz": 399,
+      "exercises": 399,
+      "formula": 1564,
       "algorithm": 77
     }
   }

@@ -28,7 +28,7 @@ const geo122Txt = (
   x: number, y: number, s: string,
   size = 13, color = c122.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f122}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-family="${f122}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="${size >= 14 ? (size / 4).toFixed(1) : '3'}" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo122Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -57,7 +57,7 @@ const geo122Ell = (
 /** count chip — white fill, coloured RING, dark digits ≥ 10.5 (badge law) */
 const geo122Badge = (x: number, y: number, s: string, ring: string, r = 10.5): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c122.white}" stroke="${ring}" stroke-width="2.2"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 3.7).toFixed(1)}" font-family="${f122}" font-size="10.5" fill="${c122.ink}" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 3.7).toFixed(1)}" font-family="${f122}" font-size="10.5" fill="${c122.ink}" text-anchor="middle" font-weight="700" stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo122Path = (d: string, color: string, w: number, dash = ''): string =>
   `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
@@ -166,8 +166,12 @@ const geo122B1 = (title: string, desc: string): string => {
   const edgeCol = (c: number, r: number): string => (landmark(c, r) ? c122.orange : c122.teal)
 
   /* ---- edges: bundled cross-chapter arrows ----------------------- */
+  // chips are COLLECTED during the edge passes and emitted after every path
+  // is on the canvas, so each chip's haloed digit out-paints every arrow
+  // (the detector's halo exemption needs the geometry to precede the text)
+  const edgeChips: Array<[number, number, string, string]> = []
   // per-edge perpendicular bow overrides (rightward chords: negative = up)
-  const bowOverride: Record<string, number> = { '2,7': 10, '3,6': -26, '3,8': -18, '5,8': -20 }
+  const bowOverride: Record<string, number> = { '2,7': 80, '2,5': -40, '3,6': -16, '3,8': -18, '5,8': -20 }
   const drawQuad = (c: number, r: number, bow: number): void => {
     const [sx, sy] = rim(c, r)
     const dx = X[r] - X[c], dy = Y[r] - Y[c]
@@ -184,7 +188,7 @@ const geo122B1 = (title: string, desc: string): string => {
     if (w >= 2) {
       const tx = 0.36 * sx + 0.48 * cxp + 0.16 * ex
       const ty = 0.36 * sy + 0.48 * cyp + 0.16 * ey
-      parts.push(geo122Badge(tx, ty, '\u00d7' + w, col))
+      edgeChips.push([tx, ty, '\u00d7' + w, col])
     }
   }
   // the two over-the-top reach-backs (explicit controls)
@@ -199,7 +203,7 @@ const geo122B1 = (title: string, desc: string): string => {
     parts.push(geo122Head(ex, ey, ux, uy, col))
     const tx = 0.25 * sx + 0.5 * cxp + 0.25 * ex
     const ty = 0.25 * sy + 0.5 * cyp + 0.25 * ey
-    parts.push(geo122Badge(tx, ty, '\u00d7' + w, col))
+    edgeChips.push([tx, ty, '\u00d7' + w, col])
   }
   // the two under-the-bottom reach-backs (explicit multi-cubic paths)
   const drawUnder = (d: string, chipX: number, chipY: number, w: number, endX: number, endY: number, fromX: number, fromY: number): void => {
@@ -208,7 +212,7 @@ const geo122B1 = (title: string, desc: string): string => {
     const ux = (endX - fromX) / Math.hypot(endX - fromX, endY - fromY)
     const uy = (endY - fromY) / Math.hypot(endX - fromX, endY - fromY)
     parts.push(geo122Head(endX, endY, ux, uy, col))
-    parts.push(geo122Badge(chipX, chipY, '\u00d7' + w, col))
+    edgeChips.push([chipX, chipY, '\u00d7' + w, col])
   }
   for (let r = 1; r < n; r++) {
     for (let c = 0; c < r; c++) {
@@ -234,7 +238,7 @@ const geo122B1 = (title: string, desc: string): string => {
     const [ex, ey] = rimAt(7, 55, 11)
     drawUnder(
       `M ${rimAt(0, 145).map((v) => v.toFixed(1)).join(' ')} C 42 390, 170 452, 320 450 C 440 448, 520 420, 526 368 C 528 352, ${(ex + 12).toFixed(1)} ${(ey + 6).toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-      320, 450, 3, ex, ey, ex + 12, ey + 6,
+      110, 425, 3, ex, ey, ex + 12, ey + 6,
     )
   }
   // ch2 -> ch11 (×4): sweep under, arrive at ch11's lower-left rim
@@ -242,9 +246,11 @@ const geo122B1 = (title: string, desc: string): string => {
     const [ex, ey] = rimAt(10, 125, 11)
     drawUnder(
       `M ${rimAt(1, 205).map((v) => v.toFixed(1)).join(' ')} C 95 445, 240 486, 400 480 C 540 474, 625 435, 648 355 C 655 325, ${(ex - 4).toFixed(1)} ${(ey + 12).toFixed(1)}, ${ex.toFixed(1)} ${ey.toFixed(1)}`,
-      400, 480, 4, ex, ey, ex - 4, ey + 12,
+      150, 426, 4, ex, ey, ex - 4, ey + 12,
     )
   }
+  // every arrow path is on the canvas — emit the collected count chips now
+  for (const [chipX, chipY, chipLab, chipCol] of edgeChips) parts.push(geo122Badge(chipX, chipY, chipLab, chipCol))
 
   /* ---- nodes ------------------------------------------------------ */
   for (let i = 0; i < n; i++) {
@@ -255,15 +261,13 @@ const geo122B1 = (title: string, desc: string): string => {
     // within-chapter (self) edges as corner count chips on the rim
     const self = G122_M[i][i]
     if (self > 0) {
-      if (upper(i)) {
-        parts.push(geo122Badge(X[i] + R[i] * 0.707, Y[i] - R[i] * 0.707, '\u00d7' + self, c122.amber))
-      } else {
-        parts.push(geo122Badge(X[i], Y[i] + R[i], '\u00d7' + self, c122.amber))
-      }
+      // E-side chip (outside the label zone — the rim chips collided with the
+      // 'chN'/'N ln' labels on small nodes; the detector caught ch1/ch3/ch5/ch9/ch6)
+      parts.push(geo122Badge(X[i] + R[i] + 16, upper(i) ? Y[i] - 6 : Y[i] + 6, '\u00d7' + self, c122.amber))
     }
     // short chapter name: upper band -> below the node (into the braid gap);
     // lower band -> below the node (open space)
-    const ny = upper(i) ? Y[i] + R[i] + 26 : Y[i] + R[i] + 24
+    const ny = upper(i) ? Y[i] + R[i] + 32 : Y[i] + R[i] + 24
     parts.push(geo122Txt(X[i], ny, G122_NAMES[i], 10.5, c122.ink, 'middle', '600'))
   }
 
@@ -276,7 +280,7 @@ const geo122B1 = (title: string, desc: string): string => {
   parts.push(geo122Txt(526, 453, 'within-chapter edges (56)', 10.5, c122.ink, 'start'))
   parts.push(geo122Arrow(36, 470, 78, 470, c122.orange, 3.6))
   parts.push(geo122Txt(86, 474, 'the landmark arcs \u2014 ch10\u2192ch9 \u00d74 (solids on areas) \u00b7 ch11\u2192ch1 \u00d73 and ch11\u2192ch2 \u00d74 (the postulate story comes home)', 10.5, c122.ink, 'start'))
-  parts.push(geo122Txt(36, 495, 'ch7 (amber disc) is the engine room \u2014 8 lessons, 83,349 words \u00b7 nothing cites ch11: the terminal chapter \u00b7 + 3 cross-book edges leave the map (Figure B6)', 10.5, c122.mid, 'start'))
+  parts.push(geo122Txt(36, 495, 'ch7 (amber disc) is the engine room \u2014 8 lessons, 83,349 words \u00b7 nothing cites ch11 \u00b7 + 3 cross-book edges leave the map (Figure B6)', 10.5, c122.mid, 'start'))
   parts.push(geo122Txt(36, 511, '126 = 56 + 67 + 3, every position and weight computed from the matrix \u2014 the map is the book viewed from above', 10.5, c122.mid, 'start'))
   return geo122Svg(760, 520, title, desc, parts)
 }
@@ -355,7 +359,7 @@ const geo122B3 = (title: string, desc: string): string => {
       ['2.1 Angles', 3], ['2.2 Fifth Postulate', 5], ['2.3 Transversal', 1], ['2.4 Angle Sum', 2],
     ] },
     { x: 384, head: 'ch3 \u00b7 Triangles', sub: '6 lessons \u00b7 63,039 words', self: 10, rows: [
-      ['3.1 Congruence Idea', 5], ['3.2 Congruence Criteria', 12], ['3.3 Isosceles', 2], ['3.4 Inequalities', 2], ['3.5 Ceva & Menelaus', 1], ['3.6 Stewart', 0],
+      ['3.1 Congruence Idea', 5], ['3.2 Congruence Crit.', 12], ['3.3 Isosceles', 2], ['3.4 Inequalities', 2], ['3.5 Ceva & Menelaus', 1], ['3.6 Stewart', 0],
     ] },
     { x: 564, head: 'ch4 \u00b7 Similarity', sub: '4 lessons \u00b7 44,193 words', self: 6, rows: [
       ['4.1 Similar Figures', 6], ['4.2 Thales (BPT)', 4], ['4.3 Similarity Crit.', 2], ['4.4 Pythagoras', 10],
@@ -366,7 +370,7 @@ const geo122B3 = (title: string, desc: string): string => {
     parts.push(geo122Rect(col.x, 46, W, 36, c122.sep, 0.7, c122.mid, 2.4, '', 6))
     parts.push(geo122Txt(col.x + W / 2, 61, col.head, 11.5, c122.ink, 'middle', '700'))
     parts.push(geo122Txt(col.x + W / 2, 76, col.sub, 10.5, c122.mid, 'middle'))
-    parts.push(geo122Badge(col.x + W - 12, 46, '\u00d7' + col.self, c122.amber))
+    parts.push(geo122Badge(col.x + W - 12, 50, '\u00d7' + col.self, c122.amber))
     col.rows.forEach((row, k) => {
       const y = 94 + k * 30
       const hub = row[1] >= 10
@@ -432,7 +436,7 @@ const geo122B4 = (title: string, desc: string): string => {
   parts.push(geo122Txt(CX, 196, 'ch7', 17, c122.ink, 'middle', '700'))
   parts.push(geo122Txt(CX, 214, 'THE CIRCLE', 11.5, c122.mid, 'middle', '700'))
   parts.push(geo122Txt(CX, 230, '8 lessons', 10.5, c122.mid, 'middle'))
-  parts.push(geo122Txt(CX, 246, '83,349 words', 10.5, c122.mid, 'middle'))
+  parts.push(geo122Txt(CX, 242, '83,349 words', 10.5, c122.mid, 'middle'))
   parts.push(geo122Badge(CX, CY - CR, '\u00d77', c122.amber))
   parts.push(geo122Txt(CX, CY - CR - 26, 'within-chapter', 10.5, c122.amber, 'middle', '700'))
   // the 8 lesson chips on the inner ring (in-degree counts)
@@ -495,7 +499,7 @@ const geo122B5 = (title: string, desc: string): string => {
     const engine = i === 6
     parts.push(geo122Rect(X0, y, w, 20, engine ? c122.panel2 : c122.panel, 0.95, engine ? c122.amber : c122.teal, engine ? 2.4 : 1.8, '', 4))
     parts.push(geo122Txt(X0 - 10, y + 15, 'ch' + (i + 1) + ' ' + NAMES[i] + ' \u00b7 ' + LN[i] + ' ln', 10.5, c122.ink, 'end', '600'))
-    parts.push(geo122Badge(X0 + w + 16, y + 10, WORDS[i].toLocaleString('en-US'), engine ? c122.amber : c122.teal))
+    parts.push(geo122Txt(X0 + w + 26, y + 14, WORDS[i].toLocaleString('en-US'), 10.5, engine ? c122.amber : c122.teal, 'start', '700'))
     if (engine) {
       parts.push(geo122Txt(X0 + w - 8, y + 15, 'THE ENGINE ROOM \u2014 16.5% of the book\u2019s words', 10.5, c122.amber, 'end', '700'))
     }
@@ -1189,7 +1193,7 @@ export const lessonGeo122: Lesson = {
                     geo122Arrow(620, 65, 668, 96, c122.red, 2.4, '6 5'),
                     geo122Line(96, 44, 152, 92, c122.red, 3),
                     geo122Line(152, 44, 96, 92, c122.red, 3),
-                    geo122Txt(370, 36, 'a backward edge (forbidden \u2014 none exist on the map)', 11.5, c122.red, 'middle', '600'),
+                    geo122Txt(370, 80, 'a backward edge (forbidden \u2014 none exist on the map)', 11.5, c122.red, 'middle', '600'),
                   ]),
                 },
               ],

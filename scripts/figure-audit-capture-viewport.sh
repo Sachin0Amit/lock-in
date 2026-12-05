@@ -12,6 +12,7 @@ case "$L" in
   ans-*) BB="http://localhost:3000/book/arithmetic-and-number-systems/lesson" ;;
   al-*)  BB="http://localhost:3000/book/elementary-algebra/lesson" ;;
   aa-*)  BB="http://localhost:3000/book/advanced-algebra/lesson" ;;
+  geo-*) BB="http://localhost:3000/book/geometry/lesson" ;;
   *)     BB="http://localhost:3000/book/foundation-mathematics/lesson" ;;
 esac
 OUT=/tmp/fig
@@ -29,7 +30,10 @@ LOC=$(agent-browser eval "location.pathname" 2>/dev/null | tr -d '"' || true)
 case "$LOC" in *"$L") ;; *) echo "NAV FAIL (on $LOC)"; exit 1 ;; esac
 
 # expand every exercise solution so solution figures mount (Pass B/C audits)
-agent-browser eval "Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')}).forEach(function(b){b.click()}); 'expanded'" >/dev/null 2>&1
+# batched expansion — the single-shot mass click wedges the CDP daemon on tall pages
+agent-browser eval "var bs=Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')});for(var i=0;i<Math.ceil(bs.length/2);i++){bs[i].click()};'half'" >/dev/null 2>&1 || true
+agent-browser wait 700 >/dev/null 2>&1 || true
+agent-browser eval "var bs=Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')});for(var i=0;i<bs.length;i++){bs[i].click()};'expanded'" >/dev/null 2>&1 || true
 agent-browser wait 900 >/dev/null 2>&1 || true
 
 if [ "$MODE" = "dark" ]; then
@@ -37,7 +41,38 @@ if [ "$MODE" = "dark" ]; then
   agent-browser wait 700 >/dev/null 2>&1 || true
 fi
 
-agent-browser eval "$PAGE_JS" > "$OUT/$L.$MODE.bboxes.json" 2>/dev/null
+# bboxes eval with verification + retries (the wedged-tab / renderer-restart
+# pattern: a silent daemon hiccup leaves a blank page — retry until figs > 0)
+BB_OK=0
+for TRY in 1 2 3 4; do
+  agent-browser eval "$PAGE_JS" > "$OUT/$L.$MODE.bboxes.json" 2>/dev/null
+  NFIG=$(python3 -c "
+import json
+raw = open('$OUT/$L.$MODE.bboxes.json').read().strip()
+s = raw
+for _ in range(3):
+    if isinstance(s, str):
+        try: s = json.loads(s)
+        except Exception: break
+print(len(s.get('figs', [])) if isinstance(s, dict) else 0)" 2>/dev/null || echo 0)
+  if [ "${NFIG:-0}" -gt 2 ]; then BB_OK=1; break; fi
+  echo "  (bboxes eval returned ${NFIG:-0} figs on try $TRY — reopening)"
+  agent-browser close >/dev/null 2>&1 || true
+  sleep 2
+  agent-browser set viewport $VW $VH >/dev/null 2>&1 || true
+  agent-browser open "$BB/$L" >/dev/null 2>&1 || true
+  agent-browser wait --load networkidle >/dev/null 2>&1 || true
+  agent-browser wait 1500 >/dev/null 2>&1 || true
+  agent-browser eval "var bs=Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')});for(var i=0;i<Math.ceil(bs.length/2);i++){bs[i].click()};'half'" >/dev/null 2>&1 || true
+  agent-browser wait 700 >/dev/null 2>&1 || true
+  agent-browser eval "var bs=Array.from(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')});for(var i=0;i<bs.length;i++){bs[i].click()};'expanded'" >/dev/null 2>&1 || true
+  agent-browser wait 900 >/dev/null 2>&1 || true
+  if [ "$MODE" = "dark" ]; then
+    agent-browser eval "document.documentElement.classList.add('dark'); 'dark-on'" >/dev/null 2>&1
+    agent-browser wait 700 >/dev/null 2>&1 || true
+  fi
+done
+[ "$BB_OK" = "1" ] || { echo "BBOXES FAILED for $L $MODE after retries"; exit 1; }
 
 # parse per-figure page coords into rows: i fx fy fw fh
 python3 - "$OUT/$L.$MODE.bboxes.json" <<'PYEOF' > /tmp/fig/$L.$MODE.figs.txt

@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: PASS\nimage 9: PASS\nimage 10: PASS\nimage 11: PASS\nimage 12: PASS\nOVERALL: PASS",
+        "reasoning_content": "Check each image quickly. All look coherent. Image 4: label \"CY : YA = 3 : 4\" slightly clipped? It reads \"CY : YA = 3 : 4\" fully visible. The Menelaus line labels — \"AZ : ZB = 2×3\" appears maybe cut \"2×3 : 1\"? It shows \"AZ : ZB = 2×3:...\" Text reads \"AZ : ZB = 2×3\" then likely \" : 1\" clipped near Z? It shows \"AZ : ZB = 2×3\" — hard to say clipped. Probably fine.\n\nImage 7: \"(inside 5)\" grey label — legible faint but intentional. OK.\n\nImage 3: \"AG : GA' = 2 : 1\" red text overlaps lines slightly? It appears next to G with white outline. Fine.\n\nPass all.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796494293,
+  "id": "202612060211212113b7b9a2af4228",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "202612060211212113b7b9a2af4228",
+  "usage": {
+    "completion_tokens": 267,
+    "completion_tokens_details": {
+      "reasoning_tokens": 190
+    },
+    "prompt_tokens": 10388,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 10655
+  }
+}

@@ -29,7 +29,7 @@ const geo121Txt = (
   x: number, y: number, s: string,
   size = 13, color = c121.ink, anchor = 'middle', weight = '600',
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f121}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f121}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}" stroke="#ffffff" stroke-width="${size >= 14 ? (size / 4).toFixed(1) : '3'}" paint-order="stroke" stroke-linejoin="round">${s}</text>`
 
 const geo121Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -156,7 +156,7 @@ const geo121B2 = (title: string, desc: string): string => {
   // side labels
   parts.push(geo121Txt((A[0] + B[0]) / 2, A[1] + 18, 'AB = 3', 11.5, c121.teal, 'middle', '700'))
   parts.push(geo121Txt(A[0] - 34, (A[1] + C[1]) / 2, 'AC = 4', 11.5, c121.teal, 'middle', '700'))
-  parts.push(geo121Txt((B[0] + C[0]) / 2 + 44, (B[1] + C[1]) / 2 - 20, 'BC = 5', 11.5, c121.teal, 'middle', '700'))
+  parts.push(geo121Txt((B[0] + C[0]) / 2 + 44, (B[1] + C[1]) / 2 - 36, 'BC = 5', 11.5, c121.teal, 'middle', '700'))
   // the three 2.5 radii labels
   parts.push(geo121Txt((M[0] + A[0]) / 2 - 8, (M[1] + A[1]) / 2 + 16, 'MA = 2.5', 11, c121.amber, 'end', '700'))
   parts.push(geo121Txt((M[0] + B[0]) / 2 + 8, (M[1] + B[1]) / 2 + 16, 'MB = 2.5', 11, c121.amber, 'start', '700'))
@@ -178,7 +178,7 @@ const geo121B2 = (title: string, desc: string): string => {
   parts.push(geo121Txt(600, 348, 'so MA = MB = MC = BC/2.', 10.8, c121.mid, 'start', '500'))
   parts.push(geo121Txt(330, 386, 'every radius drawn is exactly 150 px = 2.5 × 60 — computed, then drawn; the circle was never staged', 10.5, c121.teal, 'middle'))
   return geo121Svg(
-    760, 398,
+    795, 398,
     title,
     desc,
     parts,
@@ -233,7 +233,7 @@ const geo121B3 = (title: string, desc: string): string => {
   // the projection foot labels (the 25/13 and 60/13 echo)
   parts.push(geo121Dot(F[0], F[1], c121.faint, 3.5))
   parts.push(geo121Txt(F[0], O[1] + 34, 'OF = 25/13 = 1.9230769', 10.5, c121.teal, 'middle', '600'))
-  parts.push(geo121Txt(F[0] - 10, (F[1] + T[1]) / 2, 'TF = 60/13 = 4.6153846', 10.5, c121.teal, 'end', '600'))
+  parts.push(geo121Txt(F[0] - 10, (F[1] + T[1]) / 2 + 22, 'TF = 60/13 = 4.6153846', 10.5, c121.teal, 'end', '600'))
   // right panel: the engine notes
   parts.push(geo121Txt(636, 84, 'THE MOVE, AS A RULE', 12, c121.ink, 'middle', '700'))
   parts.push(geo121Txt(636, 108, 'radius OT ⊥ tangent PT at T —', 10.8, c121.ink, 'start', '500'))
@@ -252,7 +252,7 @@ const geo121B3 = (title: string, desc: string): string => {
   parts.push(geo121Txt(636, 366, 'PT = PT′ = 12 (Lesson 7.3).', 10.8, c121.green, 'start', '500'))
   parts.push(geo121Txt(380, 392, 'OP = 364 px = 13 units exactly; the right angle at T is drawn from the computed unit vectors, not eyeballed', 10.5, c121.teal, 'middle'))
   return geo121Svg(
-    760, 404,
+    850, 404,
     title,
     desc,
     parts,
@@ -334,8 +334,8 @@ const geo121B4 = (title: string, desc: string): string => {
   parts.push(geo121Dot(L2[0], L2[1], c121.ink, 4), geo121Dot(R2[0], R2[1], c121.ink, 4))
   parts.push(geo121Txt(L2[0] - 6, L2[1] + 18, 'A', 11, c121.ink, 'end', '700'))
   parts.push(geo121Txt(R2[0] + 8, R2[1] + 18, 'B', 11, c121.ink, 'start', '700'))
-  parts.push(geo121Txt((L2[0] + P2[0]) / 2, L2[1] - 12, 'PA = 4', 10.8, c121.teal, 'middle', '700'))
-  parts.push(geo121Txt((P2[0] + R2[0]) / 2, R2[1] + 20, 'PB = 12', 10.8, c121.teal, 'middle', '700'))
+  parts.push(geo121Txt((L2[0] + P2[0]) / 2, L2[1] - 26, 'PA = 4', 10.8, c121.teal, 'middle', '700'))
+  parts.push(geo121Txt(R2[0] + 10, R2[1] + 36, 'PB = 12', 10.8, c121.teal, 'start', '700'))
   parts.push(geo121Dot(C1[0], C1[1], c121.ink, 4), geo121Dot(C2[0], C2[1], c121.ink, 4))
   parts.push(geo121Txt(C1[0] - 8, C1[1] + 14, 'C', 11, c121.ink, 'end', '700'))
   parts.push(geo121Txt(C2[0] + 4, C2[1] - 10, 'D', 11, c121.ink, 'start', '700'))
@@ -526,7 +526,7 @@ const geo121B7 = (title: string, desc: string): string => {
   parts.push(geo121Txt(258, 172, 'BC = 13', 11.5, c121.teal, 'start', '700'))
   parts.push(geo121Txt(320, 330, 'BH = 25/13', 11, c121.amber, 'start', '700'))
   parts.push(geo121Txt(238, 148, 'HC = 144/13', 11, c121.amber, 'start', '700'))
-  parts.push(geo121Txt(246, 310, 'AH = 60/13', 11, c121.orange, 'start', '700'))
+  parts.push(geo121Txt(150, 332, 'AH = 60/13', 11, c121.orange, 'end', '700'))
   // right panel: the machine\u2019s readings
   parts.push(geo121Txt(600, 76, 'THE MACHINE, FOUR READINGS', 12, c121.ink, 'middle', '700'))
   parts.push(geo121Txt(600, 100, 'each leg squared = its near', 10.8, c121.ink, 'start', '500'))
@@ -545,7 +545,7 @@ const geo121B7 = (title: string, desc: string): string => {
   parts.push(geo121Txt(600, 370, 'the SHORT segment, always.', 10.8, c121.teal, 'start', '500'))
   parts.push(geo121Txt(240, 388, 'one dropped segment, three similar right triangles (ABH ~ ACH ~ ABC), four equations', 10.5, c121.ink, 'middle', '600'))
   return geo121Svg(
-    760, 398,
+    815, 398,
     title,
     desc,
     parts,
@@ -588,7 +588,7 @@ const geo121B8 = (title: string, desc: string): string => {
   parts.push(geo121Txt(C[0] + 14, 210, '8', 11.5, c121.teal, 'start', '700'))
   parts.push(geo121Txt(250, 256, 'AC = BD = 10', 11.5, c121.amber, 'middle', '700'))
   parts.push(geo121Txt(250, 388, 'Ptolemy: AC·BD = AB·CD + BC·DA = 6·6 + 8·8 = 100 = 10·10', 11.5, c121.amber, 'middle', '700'))
-  parts.push(geo121Txt(250, 368, 'every rectangle is cyclic: ∠A + ∠C = 90° + 90° = 180°', 10.5, c121.ink, 'middle', '500'))
+  parts.push(geo121Txt(250, 406, 'every rectangle is cyclic: ∠A + ∠C = 90° + 90° = 180°', 10.5, c121.ink, 'middle', '500'))
   // ---- panel 2: the square of side 5 ----
   const u2 = 30
   const s = 5 * u2
@@ -608,7 +608,7 @@ const geo121B8 = (title: string, desc: string): string => {
   parts.push(geo121Txt(590, 368, 'the diagonal IS the hypotenuse of the half-square', 10.5, c121.ink, 'middle', '500'))
   parts.push(geo121Txt(590, 388, 'Ptolemy: d² = 5·5 + 5·5 = 50 → d = 5√2 = 7.0710678', 11.5, c121.amber, 'middle', '700'))
   return geo121Svg(
-    760, 400,
+    760, 422,
     title,
     desc,
     parts,
@@ -683,7 +683,7 @@ const geo121B9 = (title: string, desc: string): string => {
   parts.push(geo121Txt(598, 356, '= 25 + 50 ✓', 12, c121.amber, 'start', '700'))
   parts.push(geo121Txt(300, 386, 'one bisector: an isosceles half, a similar pair, and a quadratic identity — the flagship in three acts', 10.5, c121.ink, 'middle', '600'))
   return geo121Svg(
-    760, 398,
+    810, 398,
     title,
     desc,
     parts,

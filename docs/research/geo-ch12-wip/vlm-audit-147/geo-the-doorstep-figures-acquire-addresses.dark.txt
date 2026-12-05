@@ -1,0 +1,31 @@
+🚀 Initializing Z-AI SDK...
+🚀 Sending vision chat request...
+{
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "image 1: PASS\nimage 2: PASS\nimage 3: PASS\nimage 4: PASS\nimage 5: PASS\nimage 6: PASS\nimage 7: PASS\nimage 8: FAIL - a \"Box highlighter\" UI widget artifact overlaps the top-right corner of the figure area\nimage 9: PASS\nimage 10: PASS\nOVERALL: FAIL",
+        "reasoning_content": "Check each image. Image 8: \"Box highlighter\" button top-right — that's UI artifact, not SVG defect? It's part of the screenshot. Could flag but arguably not a figure defect. Images all look coherent. Image 8 has a UI overlay button overlapping the figure region — I'd note it. But per criteria, \"Box highlighter\" is a UI widget, could be considered defect. I'll flag image 8 as FAIL? Hmm, cautious: it's clipped UI artifact. I'll mark it.",
+        "role": "assistant"
+      }
+    }
+  ],
+  "created": 1796494329,
+  "id": "20261206021203454e739569634dec",
+  "model": "glm-5.3-flash",
+  "object": "chat.completion",
+  "request_id": "20261206021203454e739569634dec",
+  "usage": {
+    "completion_tokens": 193,
+    "completion_tokens_details": {
+      "reasoning_tokens": 109
+    },
+    "prompt_tokens": 9191,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 9384
+  }
+}

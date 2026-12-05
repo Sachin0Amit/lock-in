@@ -26,9 +26,9 @@ const f123 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 /* ------------------------------------------------------------------ */
 const geo123Txt = (
   x: number, y: number, s: string,
-  size = 13, color = c123.ink, anchor = 'middle', weight = '600',
+  size = 13, color = c123.ink, anchor = 'middle', weight = '600', noHalo = false,
 ): string =>
-  `<text x="${x}" y="${y}" font-family="${f123}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+  `<text x="${x}" y="${y}" font-family="${f123}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}"${noHalo ? '' : ` stroke="#ffffff" stroke-width="${size >= 14 ? (size / 4).toFixed(1) : '3'}" paint-order="stroke" stroke-linejoin="round"`}>${s}</text>`
 
 const geo123Line = (
   x1: number, y1: number, x2: number, y2: number,
@@ -205,8 +205,8 @@ const geo123B2 = (title: string, desc: string): string => {
   parts.push(geo123Txt(724, 291, 'x', 12, c123.ink, 'start', '700'))
   parts.push(geo123Txt(442, 90, 'y', 12, c123.ink, 'start', '700'))
   parts.push(geo123Txt(420, 300, 'O', 11, c123.ink, 'end', '700'))
-  parts.push(geo123Txt(550, 306, '3', 10.5, c123.amber, 'middle', '700'))
   parts.push(geo123Line(550, 300, 550, 100, c123.teal, 2.4))
+  parts.push(geo123Txt(550, 306, '3', 10.5, c123.amber, 'middle', '700'))
   parts.push(geo123Txt(558, 112, 'the line x = 3', 10.5, c123.teal, 'start', '700'))
   const pairs: Array<[number, string]> = [[246, '(3, 1)'], [206, '(3, 2)'], [166, '(3, 3)'], [126, '(3, 4)']]
   for (const [y, s] of pairs) {
@@ -309,7 +309,7 @@ const geo123B4 = (title: string, desc: string): string => {
     parts.push(tickAt(mbx, mby, k))
   }
   parts.push(geo123Txt(258, 196, 'AM = MB = √80/2 = √20 = 4.4721360', 10.5, c123.amber, 'end', '700'))
-  parts.push(geo123Txt(500, 320, 'equal halves — M is the midpoint', 10.5, c123.amber, 'start', '700'))
+  parts.push(geo123Txt(460, 334, 'equal halves — M is the midpoint', 10.5, c123.amber, 'start', '700'))
   // the labelled vertices
   parts.push(geo123Dot(gx(-2), gy(3), c123.ink, 4.5))
   parts.push(geo123Dot(gx(6), gy(-1), c123.ink, 4.5))
@@ -372,7 +372,7 @@ const geo123B5 = (title: string, desc: string): string => {
   parts.push(geo123Txt(rx(1), ry(2) + 20, '(1, 2)', 10.5, c123.ink, 'middle', '700'))
   parts.push(geo123Txt(rx(3) - 12, ry(4) + 4, '(3, 4)', 10.5, c123.ink, 'end', '700'))
   parts.push(geo123Txt(rx(5), ry(7) - 12, '(5, 7)', 10.5, c123.amber, 'middle', '700'))
-  parts.push(geo123Txt(rx(5), ry(6) + 22, 'ghost (5, 6)', 10.5, c123.faint, 'middle', '600'))
+  parts.push(geo123Txt(rx(5), ry(6) + 22, 'ghost (5, 6)', 10.5, c123.faint, 'middle', '600', true))
   parts.push(geo123Txt(550, 396, 'shoelace: ½|1(4−7) + 3(7−2) + 5(2−4)|', 10.5, c123.ink, 'middle', '600'))
   parts.push(geo123Txt(550, 412, '= ½|−3 + 15 − 10| = ½·2 = 1 — ONE unit of area', 10.5, c123.amber, 'middle', '700'))
   // the verdict
@@ -437,7 +437,7 @@ const geo123B6 = (title: string, desc: string): string => {
   parts.push(geo123Dot(gx(6), gy(9), c123.orange, 4))
   parts.push(geo123Txt(gx(0), gy(0) + 22, 'A (0, 0)', 11, c123.ink, 'middle', '700'))
   parts.push(geo123Txt(gx(6), gy(0) + 22, 'B (6, 0)', 11, c123.ink, 'middle', '700'))
-  parts.push(geo123Txt(gx(0) - 12, gy(9) + 4, 'C (0, 9)', 10.5, c123.ink, 'end', '700'))
+  parts.push(geo123Txt(gx(0) - 14, gy(9) - 16, 'C (0, 9)', 10.5, c123.ink, 'end', '700'))
   parts.push(geo123Txt(gx(3) + 14, gy(4.5) - 3, 'M (3, 4.5)', 10.5, c123.mid, 'start', '700'))
   parts.push(geo123Txt(gx(6) + 12, gy(9) + 4, 'D (6, 9)', 10.5, c123.orange, 'start', '700'))
   // census
@@ -524,7 +524,7 @@ const geo123B8 = (title: string, desc: string): string => {
   parts.push(geo123Arrow(136, gy(0), 628, gy(0), c123.ink, 2.4))
   parts.push(geo123Arrow(gx(0), 460, gx(0), 20, c123.ink, 2.4))
   parts.push(geo123Txt(638, gy(0) + 5, 'x', 12, c123.ink, 'middle', '700'))
-  parts.push(geo123Txt(gx(0) + 12, 28, 'y', 12, c123.ink, 'start', '700'))
+  parts.push(geo123Txt(gx(0) + 16, 40, 'y', 12, c123.ink, 'start', '700'))
   // the circle and its centre
   parts.push(geo123Circ(gx(3), gy(-2), 5 * u, c123.amber, 3))
   parts.push(geo123Dot(gx(3), gy(-2), c123.ink, 4.5))
@@ -590,7 +590,7 @@ const geo123B9 = (title: string, desc: string): string => {
   parts.push(geo123Txt(170, 308, 'ch.1–3 · the rulebook: postulates, parallels, congruence', 10.5, c123.mid, 'middle', '600'))
   parts.push(geo123Txt(300, 150, 'ch.4–8 · the engine: similarity & Pythagoras, transformations,', 10.5, c123.mid, 'middle', '600'))
   parts.push(geo123Txt(300, 166, 'the midline, the circle, constructions', 10.5, c123.mid, 'middle', '600'))
-  parts.push(geo123Txt(390, 308, 'ch.9–11 · the harvest: areas, solids, the non-Euclidean door', 10.5, c123.mid, 'middle', '600'))
+  parts.push(geo123Txt(390, 326, 'ch.9–11 · the harvest: areas, solids, the non-Euclidean door', 10.5, c123.mid, 'middle', '600'))
   // DOOR ONE — Coordinate Geometry
   parts.push(geo123Arrow(551, 233, 578, 108, c123.teal, 2.4))
   parts.push(geo123Rect(580, 46, 170, 118, c123.panel2, 0.95, c123.teal, 2.2))
