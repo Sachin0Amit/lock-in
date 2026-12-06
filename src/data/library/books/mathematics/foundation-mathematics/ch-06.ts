@@ -3024,7 +3024,14 @@ export const chapter06: Chapter = {
         { kind: 'heading', text: 'One journey, two bindings' },
         {
           kind: 'para',
-          text: 'The same road can carry both locks, and telling them apart is the whole skill. Figure 1 puts the two side by side: a delivery van whose **distance** varies directly with its time, and a fixed $240$ km journey whose **speed and time** vary inversely.',
+          text: 'The same road can carry both locks, and telling them apart is the whole skill. Figure 1 puts the two side by side: a delivery van whose **distance** varies directly with its time, and a fixed $240$ km journey whose **speed and time** vary inversely. The diorama stages the same van on the same road — a fixed parcel run through the evening hills, the roadside clock ticking off the hours that will buy kilometres at one speed and trade them away at another.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-6-4-van-journey.webp',
+          alt: 'An isometric miniature diorama: a small cream-and-orange delivery van driving along a gently curving grey country road on a tilted model base, a round clock on a slim post standing beside the road, miniature trees and two tiny village houses with warm lit windows, soft tilt-shift miniature look in warm amber, orange and teal tones on a cream background.',
+          caption:
+            'One van, one road, two possible locks. The diorama holds the whole lesson in one stage: the fixed route is the journey itself, the clock measures the time the van spends, and the odometer adds the distance. Read the clock against the odometer and distance grows in step with time — the direct lock, one ratio for the whole run. Read the clock against a promised arrival on the fixed $240$ km route and speed must trade against time — the inverse lock, one product for the whole story. Which lock binds depends on what the scene holds fixed; the graphs below draw both.',
         },
         {
           kind: 'figure',
@@ -3377,6 +3384,25 @@ export const chapter06: Chapter = {
                     'Hence Rs 520 — and $520 \\div 8 = 65$ rebuilds the constant.',
                   ],
                   answer: 'Rs 520',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s rate line drawn to scale: the 5 kg pair (Rs 325) and the 8 kg pair (Rs 520) as bars whose heights carry the same ratio as the prices (176 : 110 = 520 : 325) — divide either bar by its kilograms and the same 65 appears, the constant this solution extended.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars: five kilograms costing three hundred twenty five rupees and eight kilograms costing five hundred twenty rupees, the taller bar one point six times the shorter, both dividing to the same sixty five rupees per kilogram">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">the rate line of this solution: 5 kg : Rs 325 :: 8 kg : Rs 520</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="128">5 kg — Rs 325</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="62">8 kg — Rs 520</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="276" fill="#0f766e">325 ÷ 5 = 65</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="276" fill="#0f766e">one rate</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="276" fill="#0f766e">520 ÷ 8 = 65</text>
+  </g>
+  <rect x="150" y="140" width="160" height="110" fill="#f59e0b" />
+  <rect x="450" y="74" width="160" height="176" fill="#f59e0b" />
+  <line x1="60" y1="250" x2="700" y2="250" stroke="currentColor" stroke-width="1" />
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Six pens cost Rs $90$. What do $10$ pens cost at the same rate?',
@@ -3400,6 +3426,30 @@ export const chapter06: Chapter = {
                     'Hence 3 hours — faster by a factor of $\\tfrac{120}{90} = \\tfrac{4}{3}$, so the time is divided by $\\tfrac{4}{3}$: $4 \\times \\tfrac{3}{4} = 3$.',
                   ],
                   answer: '3 hours',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s fixed 360 km journey as two rectangles — width the speed, height the time: 90 × 4 and 120 × 3 enclose exactly the same area, the fixed total itself; speed scaled by 4/3 forces time to scale by 3/4 (4 × 3/4 = 3).',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two rectangles of equal area: ninety kilometres per hour across four hours and one hundred twenty kilometres per hour across three hours, each area the same fixed three hundred sixty kilometre journey">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">one fixed journey: 90 × 4 and 120 × 3 enclose the same area</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62">speed × 4/3 forces time × 3/4</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="140">90 km/h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="160">120 km/h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="288" y="196" text-anchor="end">4 h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="726" y="204" text-anchor="end">3 h</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="252" fill="#166534">= 360 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="252" fill="#166534">= 360 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#0f766e">90 × 4 = 120 × 3 = 360 — the fixed thing is the area</text>
+  </g>
+  <rect x="60" y="150" width="234" height="80" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+  <rect x="420" y="170" width="312" height="60" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
+  <line x1="50" y1="230" x2="740" y2="230" stroke="currentColor" stroke-width="1" />
+  <line x1="302" y1="190" x2="404" y2="190" stroke="currentColor" stroke-width="1.5" />
+  <polygon points="414,190 402,185 402,195" fill="currentColor" />
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Eight workers finish a job in $15$ days. How long would twelve workers take?',
@@ -3409,6 +3459,31 @@ export const chapter06: Chapter = {
                     'Hence 10 days — the product $12 \\times 10 = 120$ rebuilds the total.',
                   ],
                   answer: '10 days',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s job as unit cells: eight workers over fifteen days and twelve workers over ten days tile exactly the same 120 cells — the crew reshaped, the 120 worker-days unmoved, which is why 120 ÷ 12 lands on 10.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two grids of unit cells: eight columns by fifteen rows and twelve columns by ten rows, both tiling exactly one hundred twenty cells, the same job drawn in two shapes">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">one job, two shapes: the worker-days never move</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144" y="56">8 workers × 15 days</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="476" y="136">12 workers × 10 days</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="90" text-anchor="end">both grids tile exactly 120 cells</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="338" fill="#0f766e">8 × 15 = 12 × 10 = 120 worker-days</text>
+  </g>
+  <rect x="80" y="70" width="128" height="240" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+  <g stroke="#f59e0b" stroke-width="1">
+    <line x1="80" y1="86" x2="208" y2="86" /><line x1="80" y1="102" x2="208" y2="102" /><line x1="80" y1="118" x2="208" y2="118" /><line x1="80" y1="134" x2="208" y2="134" /><line x1="80" y1="150" x2="208" y2="150" /><line x1="80" y1="166" x2="208" y2="166" /><line x1="80" y1="182" x2="208" y2="182" /><line x1="80" y1="198" x2="208" y2="198" /><line x1="80" y1="214" x2="208" y2="214" /><line x1="80" y1="230" x2="208" y2="230" /><line x1="80" y1="246" x2="208" y2="246" /><line x1="80" y1="262" x2="208" y2="262" /><line x1="80" y1="278" x2="208" y2="278" /><line x1="80" y1="294" x2="208" y2="294" />
+    <line x1="96" y1="70" x2="96" y2="310" /><line x1="112" y1="70" x2="112" y2="310" /><line x1="128" y1="70" x2="128" y2="310" /><line x1="144" y1="70" x2="144" y2="310" /><line x1="160" y1="70" x2="160" y2="310" /><line x1="176" y1="70" x2="176" y2="310" /><line x1="192" y1="70" x2="192" y2="310" />
+  </g>
+  <rect x="380" y="150" width="192" height="160" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
+  <g stroke="#f59e0b" stroke-width="1">
+    <line x1="380" y1="166" x2="572" y2="166" /><line x1="380" y1="182" x2="572" y2="182" /><line x1="380" y1="198" x2="572" y2="198" /><line x1="380" y1="214" x2="572" y2="214" /><line x1="380" y1="230" x2="572" y2="230" /><line x1="380" y1="246" x2="572" y2="246" /><line x1="380" y1="262" x2="572" y2="262" /><line x1="380" y1="278" x2="572" y2="278" /><line x1="380" y1="294" x2="572" y2="294" />
+    <line x1="396" y1="150" x2="396" y2="310" /><line x1="412" y1="150" x2="412" y2="310" /><line x1="428" y1="150" x2="428" y2="310" /><line x1="444" y1="150" x2="444" y2="310" /><line x1="460" y1="150" x2="460" y2="310" /><line x1="476" y1="150" x2="476" y2="310" /><line x1="492" y1="150" x2="492" y2="310" /><line x1="508" y1="150" x2="508" y2="310" /><line x1="524" y1="150" x2="524" y2="310" /><line x1="540" y1="150" x2="540" y2="310" /><line x1="556" y1="150" x2="556" y2="310" />
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3432,6 +3507,34 @@ export const chapter06: Chapter = {
                     'Hence 15 boxes — bigger boxes, fewer of them, and $20 \\times 15 = 300$.',
                   ],
                   answer: '15 boxes',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s 300-bottle shelf packed twice: 25 narrow boxes of 12 and 15 wide boxes of 20 end at exactly the same shelf length (25 × 24 = 15 × 40 px) — bigger boxes, fewer of them, the batch unchanged, so 300 ÷ 20 = 15.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bottle shelves of equal length: twenty-five boxes holding twelve bottles each and fifteen boxes holding twenty bottles each, both rows ending at the same three hundred bottles">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">one batch — 300 bottles, two packings, one shelf length</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="68">25 boxes × 12 bottles</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252">15 boxes × 20 bottles</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#0f766e">25 × 12 = 15 × 20 = 300 — the batch never moved</text>
+  </g>
+  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1">
+    <rect x="80" y="80" width="22" height="36" /><rect x="104" y="80" width="22" height="36" /><rect x="128" y="80" width="22" height="36" /><rect x="152" y="80" width="22" height="36" /><rect x="176" y="80" width="22" height="36" /><rect x="200" y="80" width="22" height="36" /><rect x="224" y="80" width="22" height="36" /><rect x="248" y="80" width="22" height="36" /><rect x="272" y="80" width="22" height="36" /><rect x="296" y="80" width="22" height="36" /><rect x="320" y="80" width="22" height="36" /><rect x="344" y="80" width="22" height="36" /><rect x="368" y="80" width="22" height="36" /><rect x="392" y="80" width="22" height="36" /><rect x="416" y="80" width="22" height="36" /><rect x="440" y="80" width="22" height="36" /><rect x="464" y="80" width="22" height="36" /><rect x="488" y="80" width="22" height="36" /><rect x="512" y="80" width="22" height="36" /><rect x="536" y="80" width="22" height="36" /><rect x="560" y="80" width="22" height="36" /><rect x="584" y="80" width="22" height="36" /><rect x="608" y="80" width="22" height="36" /><rect x="632" y="80" width="22" height="36" /><rect x="656" y="80" width="22" height="36" />
+  </g>
+  <g font-size="10.5" fill="currentColor" text-anchor="middle">
+    <text x="91" y="102">12</text><text x="115" y="102">12</text><text x="139" y="102">12</text><text x="163" y="102">12</text><text x="187" y="102">12</text><text x="211" y="102">12</text><text x="235" y="102">12</text><text x="259" y="102">12</text><text x="283" y="102">12</text><text x="307" y="102">12</text><text x="331" y="102">12</text><text x="355" y="102">12</text><text x="379" y="102">12</text><text x="403" y="102">12</text><text x="427" y="102">12</text><text x="451" y="102">12</text><text x="475" y="102">12</text><text x="499" y="102">12</text><text x="523" y="102">12</text><text x="547" y="102">12</text><text x="571" y="102">12</text><text x="595" y="102">12</text><text x="619" y="102">12</text><text x="643" y="102">12</text><text x="667" y="102">12</text>
+  </g>
+  <line x1="70" y1="116" x2="690" y2="116" stroke="currentColor" stroke-width="1" />
+  <g fill="#ffedd5" stroke="#f59e0b" stroke-width="1">
+    <rect x="80" y="190" width="38" height="36" /><rect x="120" y="190" width="38" height="36" /><rect x="160" y="190" width="38" height="36" /><rect x="200" y="190" width="38" height="36" /><rect x="240" y="190" width="38" height="36" /><rect x="280" y="190" width="38" height="36" /><rect x="320" y="190" width="38" height="36" /><rect x="360" y="190" width="38" height="36" /><rect x="400" y="190" width="38" height="36" /><rect x="440" y="190" width="38" height="36" /><rect x="480" y="190" width="38" height="36" /><rect x="520" y="190" width="38" height="36" /><rect x="560" y="190" width="38" height="36" /><rect x="600" y="190" width="38" height="36" /><rect x="640" y="190" width="38" height="36" />
+  </g>
+  <g font-size="10.5" fill="currentColor" text-anchor="middle">
+    <text x="99" y="212">20</text><text x="139" y="212">20</text><text x="179" y="212">20</text><text x="219" y="212">20</text><text x="259" y="212">20</text><text x="299" y="212">20</text><text x="339" y="212">20</text><text x="379" y="212">20</text><text x="419" y="212">20</text><text x="459" y="212">20</text><text x="499" y="212">20</text><text x="539" y="212">20</text><text x="579" y="212">20</text><text x="619" y="212">20</text><text x="659" y="212">20</text>
+  </g>
+  <line x1="70" y1="226" x2="690" y2="226" stroke="currentColor" stroke-width="1" />
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3455,6 +3558,37 @@ export const chapter06: Chapter = {
                     'Hence 40 minutes — more periods, shorter each; $9 \\times 40 = 360$.',
                   ],
                   answer: '40 minutes',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s fixed school day as two striped bars of equal length: eight 45-minute periods and nine 40-minute periods both fill exactly 360 minutes — more periods, each smaller, so 360 ÷ 9 = 40.',
+                      svg: `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two school-day bars of equal length: one split into eight periods of forty-five minutes, one into nine periods of forty minutes, both filling the same three hundred sixty minutes">
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">the school day is fixed: 360 minutes, two timetables</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62">8 periods × 45 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" fill="#0f766e">8 × 45 = 360 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="158">9 periods × 40 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" fill="#0f766e">9 × 40 = 360 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="266" fill="#0f766e">same day, shorter bell — more periods, each smaller</text>
+  </g>
+  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1">
+    <rect x="56" y="76" width="79" height="44" /><rect x="137" y="76" width="79" height="44" /><rect x="218" y="76" width="79" height="44" /><rect x="299" y="76" width="79" height="44" /><rect x="380" y="76" width="79" height="44" /><rect x="461" y="76" width="79" height="44" /><rect x="542" y="76" width="79" height="44" /><rect x="623" y="76" width="79" height="44" />
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text x="95.5" y="103">45</text><text x="176.5" y="103">45</text><text x="257.5" y="103">45</text><text x="338.5" y="103">45</text><text x="419.5" y="103">45</text><text x="500.5" y="103">45</text><text x="581.5" y="103">45</text><text x="662.5" y="103">45</text>
+  </g>
+  <g fill="#ffedd5" stroke="#f59e0b" stroke-width="1">
+    <rect x="56" y="170" width="70" height="44" /><rect x="128" y="170" width="70" height="44" /><rect x="200" y="170" width="70" height="44" /><rect x="272" y="170" width="70" height="44" /><rect x="344" y="170" width="70" height="44" /><rect x="416" y="170" width="70" height="44" /><rect x="488" y="170" width="70" height="44" /><rect x="560" y="170" width="70" height="44" /><rect x="632" y="170" width="70" height="44" />
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text x="91" y="197">40</text><text x="163" y="197">40</text><text x="235" y="197">40</text><text x="307" y="197">40</text><text x="379" y="197">40</text><text x="451" y="197">40</text><text x="523" y="197">40</text><text x="595" y="197">40</text><text x="667" y="197">40</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4">
+    <line x1="50" y1="70" x2="50" y2="244" /><line x1="710" y1="70" x2="710" y2="244" />
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -3469,6 +3603,32 @@ export const chapter06: Chapter = {
                     'Hence 0.0001 cm actual; 2 cm enlarged — the factor method agrees: $5 \\times \\tfrac{20{,}000}{50{,}000} = 5 \\times \\tfrac{2}{5} = 2$.',
                   ],
                   answer: '0.0001 cm actual; 2 cm at 20,000 times',
+                  figures: [
+                    {
+                      caption:
+                        'This solution\'s magnification ladder: one 0.0001 cm body (the dot, schematic) magnified 20,000 times photographs 2 cm and 50,000 times photographs 5 cm — the two bars keep the exact 2 : 5 ratio of the two photographs, the direct lock of the enlargement.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A magnification ladder: one small dot for the zero point zero zero zero one centimetre bacterium, a two centimetre bar for twenty thousand times and a five centimetre bar for fifty thousand times, the bars in the ratio two to five">
+  <g font-size="13" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="30" text-anchor="middle" font-weight="bold">one bacterium, two photographs: length grows with magnification</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="84">actual length: 0.0001 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="114" y="116" text-anchor="end">×20,000</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="132" text-anchor="end">2 cm at 20,000 times</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="730" y="212" text-anchor="end">5 cm at 50,000 times</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="394" y="196">×2/5</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="282" text-anchor="middle" fill="#0f766e">20,000 × 0.0001 = 2;  50,000 × 0.0001 = 5 — the same body under both lenses</text>
+  </g>
+  <circle cx="130" cy="80" r="5" fill="#166534" />
+  <rect x="130" y="140" width="240" height="26" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
+  <rect x="130" y="220" width="600" height="26" fill="#f59e0b" />
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="122" y1="92" x2="122" y2="132" />
+    <line x1="384" y1="214" x2="384" y2="178" />
+  </g>
+  <polygon points="122,140 117,130 127,130" fill="currentColor" />
+  <polygon points="384,170 379,180 389,180" fill="currentColor" />
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A factory requires $42$ machines to produce a given number of articles in $63$ days. How many machines would produce the same number of articles in $54$ days?',
