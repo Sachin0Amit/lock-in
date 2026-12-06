@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 (figures lane run 23: fm-ratio-as-a-comparison refreshed to 8 figures, all audited PASS)",
+  "updated": "2026-12-06",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
@@ -53,7 +53,7 @@
       "figures": 4,
       "status": "done",
       "lastAudited": "2026-12-01",
-      "note": "figures lane run 5 (job 554993, 2026-12-01 fire): the three \u00a711 passes whole \u2014 Pass A DOM 0 issues x10 (journey bar end-label graze fixed at source, recomputed baselines 56->50/34->28) + VLM light/dark (1 light FAIL adjudicated FALSE POSITIVE at native res: below-bar ticks are segment-center label anchors, the auditor's own scale check passed all 5 milestones); Pass B retro screen-print raster fm-2-2-lending-flock.webp (style slot 5; attempt 1 REJECTED on illegible flock counts, attempt 2 PASS 5-point, caption asserts no counts); Pass C six solution SVGs (L1Q1 baseline, L1Q2 load-bearing zero, L2Q2 ripple walk, L4Q2 three-borrow cascade, L5Q1 borrow ceiling, L6Q1 end-around carry machine x2) \u2014 font-glyph fix cycle: arithmetic hyphens -> U+2212, note arrows -> ASCII ->, clause dashes -> colons (font-13 serif renders ASCII hyphen dot-short and U+2192 dash-subtle; caught by strict VLM, verified by direct inspection); every drawn value code-verified; E2E ALL PASS 1280+390."
+      "note": "figures lane run 5 (job 554993, 2026-12-01 fire): the three §11 passes whole — Pass A DOM 0 issues x10 (journey bar end-label graze fixed at source, recomputed baselines 56->50/34->28) + VLM light/dark (1 light FAIL adjudicated FALSE POSITIVE at native res: below-bar ticks are segment-center label anchors, the auditor's own scale check passed all 5 milestones); Pass B retro screen-print raster fm-2-2-lending-flock.webp (style slot 5; attempt 1 REJECTED on illegible flock counts, attempt 2 PASS 5-point, caption asserts no counts); Pass C six solution SVGs (L1Q1 baseline, L1Q2 load-bearing zero, L2Q2 ripple walk, L4Q2 three-borrow cascade, L5Q1 borrow ceiling, L6Q1 end-around carry machine x2) — font-glyph fix cycle: arithmetic hyphens -> U+2212, note arrows -> ASCII ->, clause dashes -> colons (font-13 serif renders ASCII hyphen dot-short and U+2192 dash-subtle; caught by strict VLM, verified by direct inspection); every drawn value code-verified; E2E ALL PASS 1280+390."
     },
     {
       "lessonId": "fm-multiplication-repeated-addition",
@@ -71,7 +71,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-01",
-      "note": "figures lane run 7 (job 554993): 2 body figs re-audited (DOM 0 issues collapsed + expanded; VLM light+dark PASS; caption \"(tinted)\" wording fixed at source on BOTH figs \u2014 \"orange-marked 0/1\" landings and \"orange digits in the working rows\" products; pre-existing raw-TeX leak in the divide-by-zero derivation step labels fixed at source: \"$7 \\div 0$\" -> \"7 \u00f7 0\", \"$0 \\div 0$\" -> \"0 \u00f7 0\") + stray-sheep ink-wash raster added (style slot 1; 5-point VLM PASS on attempt 2, attempt 1 rejected: pens missing + cluttered) + 6 solution SVGs (L1Q2 grouping pens 47\u00f75; L2Q1 tableau 4589\u00f76 with CORRECT right-shifting seat alignment fixed after VLM FAIL caught left-aligned working rows; L2Q2 tableau 1248\u00f724 + fingerprint chips; L4Q2 place-value peeler board; L5Q1 illegal-vs-legal landings for 29\u00f76; L6Q1 undefined-vs-indeterminate two-column flow) \u2014 every drawn value code-verified; L1Q1 skipped deliberately (body figure 1 already IS its content) and L4Q1 skipped deliberately (its digit-bound argument is textual, nothing honest to draw); final expanded DOM 0 issues x8; E2E e2e-fm-24 ALL PASS 1280+390, dark 8/8 VLM PASS"
+      "note": "figures lane run 7 (job 554993): 2 body figs re-audited (DOM 0 issues collapsed + expanded; VLM light+dark PASS; caption \"(tinted)\" wording fixed at source on BOTH figs — \"orange-marked 0/1\" landings and \"orange digits in the working rows\" products; pre-existing raw-TeX leak in the divide-by-zero derivation step labels fixed at source: \"$7 \\div 0$\" -> \"7 ÷ 0\", \"$0 \\div 0$\" -> \"0 ÷ 0\") + stray-sheep ink-wash raster added (style slot 1; 5-point VLM PASS on attempt 2, attempt 1 rejected: pens missing + cluttered) + 6 solution SVGs (L1Q2 grouping pens 47÷5; L2Q1 tableau 4589÷6 with CORRECT right-shifting seat alignment fixed after VLM FAIL caught left-aligned working rows; L2Q2 tableau 1248÷24 + fingerprint chips; L4Q2 place-value peeler board; L5Q1 illegal-vs-legal landings for 29÷6; L6Q1 undefined-vs-indeterminate two-column flow) — every drawn value code-verified; L1Q1 skipped deliberately (body figure 1 already IS its content) and L4Q1 skipped deliberately (its digit-bound argument is textual, nothing honest to draw); final expanded DOM 0 issues x8; E2E e2e-fm-24 ALL PASS 1280+390, dark 8/8 VLM PASS"
     },
     {
       "lessonId": "fm-order-of-operations",
@@ -80,7 +80,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-12-02",
-      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified); figures lane run 8 (job 557902): body trees + 4 NEW solution SVGs + raster audited \u2014 DOM 0 expanded x5, VLM light+dark PASS (1 TEXT/RECT fix on the L4Q2 bar figure, 1 raster rejection), quiz/exercises untouched"
+      "note": "fire 1 (job 524541): all figs PASS strict visual audit (layers: DOM overlap 0 issues + DOM values/palette/aria + auditor-vision montage; math cross-read verified); figures lane run 8 (job 557902): body trees + 4 NEW solution SVGs + raster audited — DOM 0 expanded x5, VLM light+dark PASS (1 TEXT/RECT fix on the L4Q2 bar figure, 1 raster rejection), quiz/exercises untouched"
     },
     {
       "lessonId": "fm-divisibility-and-its-tests",
@@ -89,7 +89,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-12-02",
-      "note": "figures lane run 9 (job 557902): body screening-desk re-audited (DOM 0 x2 states, VLM light+dark PASS; one-word fix unit->units digit at source) + Pass B isometric diorama raster (5/5 first attempt) + 6 solution SVGs added (L1Q2 arches, L2Q1 verdict board, L2Q2 coprime panels, L4Q1 missing digit, L5Q1 twin remainder screens, L6Q1 13-chain) \u2014 all DOM 0 + VLM light PASS + dark PASS, values code-verified."
+      "note": "figures lane run 9 (job 557902): body screening-desk re-audited (DOM 0 x2 states, VLM light+dark PASS; one-word fix unit->units digit at source) + Pass B isometric diorama raster (5/5 first attempt) + 6 solution SVGs added (L1Q2 arches, L2Q1 verdict board, L2Q2 coprime panels, L4Q1 missing digit, L5Q1 twin remainder screens, L6Q1 13-chain) — all DOM 0 + VLM light PASS + dark PASS, values code-verified."
     },
     {
       "lessonId": "fm-prime-numbers-factorisation",
@@ -134,7 +134,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-03",
-      "note": "figures lane run 14: three-pass enrichment \u2014 Pass A body 2/2 re-audited (DOM 0 + VLM light+dark PASS); Pass B scribe watercolor raster added (VLM 5/5 after 6 attempts); Pass C six solution SVGs added (values code-verified 47 checks, DOM 0 all 8 expanded, VLM light+dark PASS after 2 fixes); E2E ALL PASS 1280+390"
+      "note": "figures lane run 14: three-pass enrichment — Pass A body 2/2 re-audited (DOM 0 + VLM light+dark PASS); Pass B scribe watercolor raster added (VLM 5/5 after 6 attempts); Pass C six solution SVGs added (values code-verified 47 checks, DOM 0 all 8 expanded, VLM light+dark PASS after 2 fixes); E2E ALL PASS 1280+390"
     },
     {
       "lessonId": "fm-equivalent-fractions-simplification",
@@ -143,7 +143,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
-      "note": "figures lane run 15 (job 557902 fire): Pass A 2/2 body figures re-audited (DOM 0, VLM light+dark PASS, no fixes \u2014 fifth clean Pass A); Pass B raster SKIPPED (6 rejects across 4 scene families, see SOURCE_LOG); Pass C 6 solution SVGs added (L1Q1, L2Q2, L3Q1, L4Q2, L5Q1, L5Q2), all DOM 0 + VLM light+dark PASS (4 VLM-driven rewording fixes re-audited); values code-verified (verify-fm-42-figures.py, 64 checks ALL OK); E2E 8/8 figures mounted, 0 console errors"
+      "note": "figures lane run 15 (job 557902 fire): Pass A 2/2 body figures re-audited (DOM 0, VLM light+dark PASS, no fixes — fifth clean Pass A); Pass B raster SKIPPED (6 rejects across 4 scene families, see SOURCE_LOG); Pass C 6 solution SVGs added (L1Q1, L2Q2, L3Q1, L4Q2, L5Q1, L5Q2), all DOM 0 + VLM light+dark PASS (4 VLM-driven rewording fixes re-audited); values code-verified (verify-fm-42-figures.py, 64 checks ALL OK); E2E 8/8 figures mounted, 0 console errors"
     },
     {
       "lessonId": "fm-comparing-fractions",
@@ -152,7 +152,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
-      "note": "figures lane run 16: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (sixth consecutive clean Pass A, no fixes); +1 paper-cut layered collage raster fm-4-3-jugs-brim.webp (style slot 4, PASS on attempt 5 after 4 rejects across 2 scene families \u2014 extreme fill contrast broke the generator symmetric-averaging bias; VLM 5-point PASS, no watermark/text); +6 solution SVGs (L1Q1 three-panel sign strip; L1Q2 tenth-ruler 6/10 vs 7/10 with dark 7th cell; L2Q1 unit-fraction number line with true positions incl 1/100 hugging zero; L2Q2 benchmark zoom 2/5-3/5 around 1/2 with below/above zones; L4Q2 completing-the-whole holes 1/10 vs 1/12; L5Q1 120-cell ruler four ascending bars 72/75/80/84) - 32/32 value checks OK (scripts/verify-fm-43-figures.py), DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 (cream figure cards are the dark-mode design); L3Q1/L3Q2/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,1,2,3,2], KaTeX 0, console 0, overflow 0 at 1280+390"
+      "note": "figures lane run 16: 2 body figs re-audited DOM 0 issues + strict VLM light+dark PASS (sixth consecutive clean Pass A, no fixes); +1 paper-cut layered collage raster fm-4-3-jugs-brim.webp (style slot 4, PASS on attempt 5 after 4 rejects across 2 scene families — extreme fill contrast broke the generator symmetric-averaging bias; VLM 5-point PASS, no watermark/text); +6 solution SVGs (L1Q1 three-panel sign strip; L1Q2 tenth-ruler 6/10 vs 7/10 with dark 7th cell; L2Q1 unit-fraction number line with true positions incl 1/100 hugging zero; L2Q2 benchmark zoom 2/5-3/5 around 1/2 with below/above zones; L4Q2 completing-the-whole holes 1/10 vs 1/12; L5Q1 120-cell ruler four ascending bars 72/75/80/84) - 32/32 value checks OK (scripts/verify-fm-43-figures.py), DOM 0 all 8 expanded, VLM light 6/6 + dark 6/6 (cream figure cards are the dark-mode design); L3Q1/L3Q2/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,1,2,3,2], KaTeX 0, console 0, overflow 0 at 1280+390"
     },
     {
       "lessonId": "fm-adding-subtracting-fractions",
@@ -161,7 +161,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
-      "note": "figures lane run 16b (second lesson of run 16, first audited clean + budget held): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (seventh consecutive clean Pass A; dark captured via viewport stitching after the full-page CDP screenshot began failing on the 15.7k px page); +1 retro screen-print raster fm-4-4-two-pours.webp (style slot 5, PASS 5/5 FIRST ATTEMPT \u2014 one cosmetic note: pouring-cup handle slightly clipped, adjudicated non-content-critical); +6 solution SVGs (L1Q2 pool-then-recut 8/10=4/5; L2Q1 crossing-the-whole 13/10=1 3/10; L3Q2 tank complement 7/12+5/12=1; L4Q1 salary two-tone complement 7/20; L4Q2 two-routes panel to 4 1/4; L5Q1 18-ruler three-addend pool 9+6+2=17) - 31/31 value checks OK (scripts/verify-fm-44-figures.py), 1 real DOM catch (route labels touching first boxes, moved to margin) re-audited 0, F1 montage FAIL adjudicated crop-resolution misread on native-res re-audit (5 cells/4 shaded exact); L1Q1/L2Q2/L3Q1/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,2,1,0], KaTeX 0, console 0, overflow 0 at 1280+390"
+      "note": "figures lane run 16b (second lesson of run 16, first audited clean + budget held): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (seventh consecutive clean Pass A; dark captured via viewport stitching after the full-page CDP screenshot began failing on the 15.7k px page); +1 retro screen-print raster fm-4-4-two-pours.webp (style slot 5, PASS 5/5 FIRST ATTEMPT — one cosmetic note: pouring-cup handle slightly clipped, adjudicated non-content-critical); +6 solution SVGs (L1Q2 pool-then-recut 8/10=4/5; L2Q1 crossing-the-whole 13/10=1 3/10; L3Q2 tank complement 7/12+5/12=1; L4Q1 salary two-tone complement 7/20; L4Q2 two-routes panel to 4 1/4; L5Q1 18-ruler three-addend pool 9+6+2=17) - 31/31 value checks OK (scripts/verify-fm-44-figures.py), 1 real DOM catch (route labels touching first boxes, moved to margin) re-audited 0, F1 montage FAIL adjudicated crop-resolution misread on native-res re-audit (5 cells/4 shaded exact); L1Q1/L2Q2/L3Q1/L5Q2/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,2,1,0], KaTeX 0, console 0, overflow 0 at 1280+390"
     },
     {
       "lessonId": "fm-multiplying-dividing-fractions",
@@ -170,7 +170,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-04",
-      "note": "figures lane run 17 (job 557902 fire, 09:35 IST slot): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (eighth consecutive clean Pass A; light sheet flag on fig1's dashed overlap outline adjudicated crop-resolution misread on native-res re-audit \u2014 dashed rect shares the exact top edge, CLEAN); Pass B raster SKIPPED per protocol after 7 rejects across 4 scene families (flatbread-of, drum-and-bottles x2, jug-of-cup x2, pitcher-to-mug \u2014 generator keeps swapping vessel materials/adding objects; SOURCE_LOG run-17 section); +6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler measuring 12/8=3/2; L3Q1 cross-cancellation arrows 5&25, 6&12 -> 2/5; L4Q2 tank two-sieve 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten 3/4-L bottle-fills bar) - 36/36 value checks OK (scripts/verify-fm-45-figures.py), 1 real DOM catch (svg4 arrow endpoints grazing the 1px-padded bboxes of 6 and 25 \u2014 endpoints/head tips recomputed, repack, re-audit 0), L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,1,0,3], KaTeX 0, console 0, overflow 0 at 1280+390, dark legible"
+      "note": "figures lane run 17 (job 557902 fire, 09:35 IST slot): 2 body figs re-audited DOM 0 + strict VLM light+dark PASS (eighth consecutive clean Pass A; light sheet flag on fig1's dashed overlap outline adjudicated crop-resolution misread on native-res re-audit — dashed rect shares the exact top edge, CLEAN); Pass B raster SKIPPED per protocol after 7 rejects across 4 scene families (flatbread-of, drum-and-bottles x2, jug-of-cup x2, pitcher-to-mug — generator keeps swapping vessel materials/adding objects; SOURCE_LOG run-17 section); +6 solution SVGs (L1Q2 halving sieve 4/10=2/5; L2Q2 18-ruler measuring 12/8=3/2; L3Q1 cross-cancellation arrows 5&25, 6&12 -> 2/5; L4Q2 tank two-sieve 240->160->120 used/40 left=1/6; L5Q1 quarter-ruler 9/6=1 1/2; L5Q2 ten 3/4-L bottle-fills bar) - 36/36 value checks OK (scripts/verify-fm-45-figures.py), 1 real DOM catch (svg4 arrow endpoints grazing the 1px-padded bboxes of 6 and 25 — endpoints/head tips recomputed, repack, re-audit 0), L1Q1/L2Q1/L3Q2/L4Q1/L6Q1/L6Q2 skipped deliberately; e2e quiz 5/5 intended [1,2,1,0,3], KaTeX 0, console 0, overflow 0 at 1280+390, dark legible"
     },
     {
       "lessonId": "fm-decimal-places-and-the-point",
@@ -197,7 +197,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-05",
-      "note": "figures lane run 20 (job 557902): 2 body figures re-audited PASS (no fixes, eleventh clean Pass A) + Pass B raster fm-5-3-unitary-pump (isometric diorama, first-attempt 5/5) + 6 Pass C solution SVGs (L3Q1 arrowhead clipped the 6 \u2014 FIXED at source, re-audited PASS); DOM 0 on all 8 expanded, VLM light+dark PASS on all 8"
+      "note": "figures lane run 20 (job 557902): 2 body figures re-audited PASS (no fixes, eleventh clean Pass A) + Pass B raster fm-5-3-unitary-pump (isometric diorama, first-attempt 5/5) + 6 Pass C solution SVGs (L3Q1 arrowhead clipped the 6 — FIXED at source, re-audited PASS); DOM 0 on all 8 expanded, VLM light+dark PASS on all 8"
     },
     {
       "lessonId": "fm-percent-and-its-meaning",
@@ -206,7 +206,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-05",
-      "note": "figures lane run 21 (job 557902): Pass A body 2/2 DOM 0 + VLM light/dark (1 material fix: conversion-map '\u00b7' separators \u2192 semicolons); Pass C +6 solution SVGs DOM 0 + VLM light/dark (L3Q1 hop-arc re-route; svg5 dark miscount refuted by 2x close-crop); Pass B raster fm-5-4-ledger-chest 5-point PASS (renders outside <figure>, verified by naturalWidth + in-context dark check); 34/34 values code-verified; quiz 5/5 live re-verified"
+      "note": "figures lane run 21 (job 557902): Pass A body 2/2 DOM 0 + VLM light/dark (1 material fix: conversion-map '·' separators → semicolons); Pass C +6 solution SVGs DOM 0 + VLM light/dark (L3Q1 hop-arc re-route; svg5 dark miscount refuted by 2x close-crop); Pass B raster fm-5-4-ledger-chest 5-point PASS (renders outside <figure>, verified by naturalWidth + in-context dark check); 34/34 values code-verified; quiz 5/5 live re-verified"
     },
     {
       "lessonId": "fm-percentage-change-discounts-simple-interest",
@@ -215,16 +215,16 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-06",
-      "note": "figures lane RUN 22 (job 557902): 2 body re-audited (1 material fix \u2014 the wrong-ticket arrow now lands on a new wrong-landing 12,000 plate box) + cloth-stall raster + 6 solution SVGs; DOM 0 all 8 expanded; VLM light+dark 8/8; quiz 5/5 live"
+      "note": "figures lane RUN 22 (job 557902): 2 body re-audited (1 material fix — the wrong-ticket arrow now lands on a new wrong-landing 12,000 plate box) + cloth-stall raster + 6 solution SVGs; DOM 0 all 8 expanded; VLM light+dark 8/8; quiz 5/5 live"
     },
     {
       "lessonId": "fm-ratio-as-a-comparison",
       "bookId": "foundation-mathematics",
       "chapter": 6,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-06",
-      "note": "figures lane RUN 23 (2026-12-06): 2 body re-audited (0 fixes \u2014 twelfth clean Pass A; one dark VLM premise error refuted by pixel sampling) + Pass B raster fm-6-1-punch-recipe ADDED (flat vector slot 0, 5/5 first attempt) + 6 solution SVGs added (L1Q1/L2Q1/L3Q1/L4Q2/L5Q1/L6Q2; L6Q2 arrow-landing fix re-audited to PASS; all values code-verified scripts/verify-fm-61-figures.py); DOM 0 on all 8; quiz keys re-verified live 5/5 [2,1,3,2,0]"
+      "note": "figures lane RUN 23 (2026-12-06): 2 body re-audited (0 fixes — twelfth clean Pass A; one dark VLM premise error refuted by pixel sampling) + Pass B raster fm-6-1-punch-recipe ADDED (flat vector slot 0, 5/5 first attempt) + 6 solution SVGs added (L1Q1/L2Q1/L3Q1/L4Q2/L5Q1/L6Q2; L6Q2 arrow-landing fix re-audited to PASS; all values code-verified scripts/verify-fm-61-figures.py); DOM 0 on all 8; quiz keys re-verified live 5/5 [2,1,3,2,0]"
     },
     {
       "lessonId": "fm-rates-and-unit-rates",
@@ -232,8 +232,8 @@
       "chapter": 6,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-06",
+      "note": "figures lane run 24: 2 body figs re-audited DOM 0 + VLM light+dark PASS (0 fixes - 13th clean Pass A; cream-card dark premise re-refuted by pixels); +1 ink-sketch watercolor road-journey raster (style slot 1; balance-scene family 3/3 physics rejects then pivot; road attempt 2 PASS 5/5, webp q88, in-context light+dark); +6 solution SVGs (L1Q1 eight-metre-cell roll; L2Q2 two-pedal engine; L3Q1 7-hour bar; L4Q1 5/18 conversion bridge - 1 DOM label-graze caught and fixed AT SOURCE, re-audit 0; L5Q2 two-leg honest-vs-fraud plates; L6Q2 time-weighted bar) - all DOM 0 on the expanded page, VLM light 6/6 + dark 8/8, 3 dark-sheet misreads refuted by close-crop; 35/35 value checks scripts/verify-fm-62-figures.py; quiz keys re-verified live 5/5 picks 1/0/1/2/1; tsc 0 repo-wide, lint 0, pack PASS, KaTeX 0, overflow 390/1280 none"
     },
     {
       "lessonId": "fm-proportion-and-cross-multiplication",
@@ -350,7 +350,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 1: both figs PASS (DOM 0 + domvalues CLEAN + VLM strict); one montage scale-claim DISMISSED on pixel+source evidence (rows all x=167..531 flush); pass B: no solution figures \u2014 the two body figs already carry the exercise patterns, decoration refused"
+      "note": "job 527779 fire 1: both figs PASS (DOM 0 + domvalues CLEAN + VLM strict); one montage scale-claim DISMISSED on pixel+source evidence (rows all x=167..531 flush); pass B: no solution figures — the two body figs already carry the exercise patterns, decoration refused"
     },
     {
       "lessonId": "fm-the-metric-system",
@@ -359,7 +359,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 1: staircase FIXED (3 layer-1 TEXT/PATH overlaps \u2014 hops re-anchored to platform right-ends + takeoff dots) then VLM PASS; rails PASS; pass B added the courier-box solution figure (VLM PASS)"
+      "note": "job 527779 fire 1: staircase FIXED (3 layer-1 TEXT/PATH overlaps — hops re-anchored to platform right-ends + takeoff dots) then VLM PASS; rails PASS; pass B added the courier-box solution figure (VLM PASS)"
     },
     {
       "lessonId": "fm-converting-units-without-memorising-tables",
@@ -368,7 +368,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 1: both figs PASS; pass B added the return-pipeline solution figure (caption escape-repair: quadruple backslashes halved) \u2014 VLM PASS"
+      "note": "job 527779 fire 1: both figs PASS; pass B added the return-pipeline solution figure (caption escape-repair: quadruple backslashes halved) — VLM PASS"
     },
     {
       "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
@@ -377,7 +377,7 @@
       "figures": 3,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 2 (v2): 2 body figs PASS + NEW sig-fig-rounding body fig (digit-strip, layer-1 clean); pass B added 3 solution figs (nested interval strips, walls number-line, double-round routes \u2014 2 label collisions FIXED in audit); verify-unit-9 extended 534\u2192542 (AP1-AP8 pins green BEFORE prose); 9.4 sig-fig-rounding subsection authored (2 paras + fig + Illustration)."
+      "note": "job 527779 fire 2 (v2): 2 body figs PASS + NEW sig-fig-rounding body fig (digit-strip, layer-1 clean); pass B added 3 solution figs (nested interval strips, walls number-line, double-round routes — 2 label collisions FIXED in audit); verify-unit-9 extended 534→542 (AP1-AP8 pins green BEFORE prose); 9.4 sig-fig-rounding subsection authored (2 paras + fig + Illustration)."
     },
     {
       "lessonId": "fm-collecting-and-tallying-data",
@@ -386,7 +386,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + domvalues CLEAN + VLM light+dark); pass B added the live-regroup solution fig (footer collision FIXED + teal stroke-count corrected in audit: strokes 9/10/11 only); scope guards held (no grouped intervals \u2014 deliberate)."
+      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + domvalues CLEAN + VLM light+dark); pass B added the live-regroup solution fig (footer collision FIXED + teal stroke-count corrected in audit: strokes 9/10/11 only); scope guards held (no grouped intervals — deliberate)."
     },
     {
       "lessonId": "fm-bar-charts-line-graphs-and-pie-charts",
@@ -395,7 +395,7 @@
       "figures": 5,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301\u2192311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground).; job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301\u2192311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
+      "note": "job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301→311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground).; job 527779 fire 2 (v2): 4 body figs PASS + NEW pictograph body fig (absolute coords after layer-1 CLIP fix on translate-groups); pass B added 3 solution figs (sapling stair-steps, two-pies same-angle, cross-chart scale trap); verify-unit-10 extended 301→311 (AQ pictograph pins green BEFORE prose); 10.2 pictograph subsection authored (key law, half-symbol, unequal-symbol Caution, NCERT-6 fegp104 ground).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
     },
     {
       "lessonId": "fm-reading-graphs-critically",
@@ -413,7 +413,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after \u2014 flag overlap FIXED; combined-mean seesaw \u2014 summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources).; job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after \u2014 flag overlap FIXED; combined-mean seesaw \u2014 summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
+      "note": "job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after — flag overlap FIXED; combined-mean seesaw — summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources).; job 527779 fire 2 (v2): both figs PASS (DOM 0 + VLM light+dark); pass B added 2 solution figs (outlier drag before/after — flag overlap FIXED; combined-mean seesaw — summary lines enlarged font 13 after a legibility-rooted misread); no enrichment warranted (rich vs sources).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
     },
     {
       "lessonId": "fm-patterns-and-rules",
@@ -470,7 +470,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-17",
-      "note": "VLM strict PASS (08:30 fire 2026-11-17: body fig PASS untouched with one pixel-dismissed nit; B: 4 sol figs added, 1 real fix on the clock join + 1 pixel-evidence dismissal; accuracy catch: the clock walk\u2019s four wrapped transitions corrected to the true 12-cycle; C: 3 enrichments)"
+      "note": "VLM strict PASS (08:30 fire 2026-11-17: body fig PASS untouched with one pixel-dismissed nit; B: 4 sol figs added, 1 real fix on the clock join + 1 pixel-evidence dismissal; accuracy catch: the clock walk’s four wrapped transitions corrected to the true 12-cycle; C: 3 enrichments)"
     },
     {
       "lessonId": "ans-the-algebra-of-divisibility",
@@ -495,7 +495,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-18",
-      "note": "fire 2026-11-18 08:30 IST: body lattice figure PASS untouched (DOM 0 + VLM strict + dark-mode crop PASS; 40 px/unit vertical and 30 px/unit horizontal schematic scales re-derived by the auditor); B: 3 sol figs added (t-axis empty-window grips on L2-Q1 first-pass PASS; the \u20b9100 pay lattice on example 3 FAIL\u21922 fixes\u2192PASS \u2014 gridline endpoints vs the \"(20, 0)\" label box on the DOM gate, then the step arrow\u2019s skewed offset on the strict VLM; C: 3 enrichments (full-pipeline example 14x+21y=77 as Illustration 4; gatekeeper-gcd insight callout; count-at-a-glance insight callout)"
+      "note": "fire 2026-11-18 08:30 IST: body lattice figure PASS untouched (DOM 0 + VLM strict + dark-mode crop PASS; 40 px/unit vertical and 30 px/unit horizontal schematic scales re-derived by the auditor); B: 3 sol figs added (t-axis empty-window grips on L2-Q1 first-pass PASS; the ₹100 pay lattice on example 3 FAIL→2 fixes→PASS — gridline endpoints vs the \"(20, 0)\" label box on the DOM gate, then the step arrow’s skewed offset on the strict VLM; C: 3 enrichments (full-pipeline example 14x+21y=77 as Illustration 4; gatekeeper-gcd insight callout; count-at-a-glance insight callout)"
     },
     {
       "lessonId": "ans-representation-theorem-unique-name",
@@ -536,7 +536,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-20",
-      "note": "VLM strict PASS (run 2026-11-20: body figure 1 fixed then PASS over two rounds \u2014 legend wording + unit-1 boxed-in-grey; DOM gate 0 expanded)"
+      "note": "VLM strict PASS (run 2026-11-20: body figure 1 fixed then PASS over two rounds — legend wording + unit-1 boxed-in-grey; DOM gate 0 expanded)"
     },
     {
       "lessonId": "ans-fundamental-theorem-of-arithmetic",
@@ -545,7 +545,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-21",
-      "note": "run 2026-11-21: body figure VLM strict PASS first time (light+dark, DOM 0); 4 solution figures added (cascade 2025 \u2014 3 fix rounds; lattice 100 first-pass; trial band 2047 \u2014 1 fix round; pairing mirror 36 first-pass), expanded DOM gate 0; verifier section AS 392/0"
+      "note": "run 2026-11-21: body figure VLM strict PASS first time (light+dark, DOM 0); 4 solution figures added (cascade 2025 — 3 fix rounds; lattice 100 first-pass; trial band 2047 — 1 fix round; pairing mirror 36 first-pass), expanded DOM gate 0; verifier section AS 392/0"
     },
     {
       "lessonId": "ans-divisors-from-dna-divisor-counts",
@@ -554,7 +554,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-21",
-      "note": "run 2026-11-21 16:30 IST: body figure VLM strict PASS after 1 fix round (footer clip; light+dark; DOM 0); 5 solution figures added (amicable loop on example-2, shape tree k=12 on example-4, divisor-pair rectangles on L1-Q1, min\u2013max exponent duel on L2-Q2, census bars on L2-Q3 \u2014 2 first-pass, 3 after fix rounds incl. 2 browser-font catches), expanded DOM gate 0 on all 6 svgs; verifier section AT 423/0; pack v28; next: ANS 4.4"
+      "note": "run 2026-11-21 16:30 IST: body figure VLM strict PASS after 1 fix round (footer clip; light+dark; DOM 0); 5 solution figures added (amicable loop on example-2, shape tree k=12 on example-4, divisor-pair rectangles on L1-Q1, min–max exponent duel on L2-Q2, census bars on L2-Q3 — 2 first-pass, 3 after fix rounds incl. 2 browser-font catches), expanded DOM gate 0 on all 6 svgs; verifier section AT 423/0; pack v28; next: ANS 4.4"
     },
     {
       "lessonId": "ans-how-the-primes-are-distributed",
@@ -563,7 +563,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-21",
-      "note": "run 2026-11-21 17:00 IST: body figure VLM strict PASS after 1 fix round (triplet label clip; bracket + dot flags outvoted by pixel evidence; light+dark; DOM 0); 4 solution figures added (Bertrand windows on L2-Q3, first-gaps bands on L3-Q1, \u03c0-difference bars on example-2, seven-twins line on L1-Q3 \u2014 2 first-pass, 2 after 1 round), expanded DOM gate 0 on all 5 svgs; verifier section AU 435/0 incl. fresh \u03c0(10\u2077) sieve; pack v30; ANS ch-4 complete 4/4"
+      "note": "run 2026-11-21 17:00 IST: body figure VLM strict PASS after 1 fix round (triplet label clip; bracket + dot flags outvoted by pixel evidence; light+dark; DOM 0); 4 solution figures added (Bertrand windows on L2-Q3, first-gaps bands on L3-Q1, π-difference bars on example-2, seven-twins line on L1-Q3 — 2 first-pass, 2 after 1 round), expanded DOM gate 0 on all 5 svgs; verifier section AU 435/0 incl. fresh π(10⁷) sieve; pack v30; ANS ch-4 complete 4/4"
     },
     {
       "lessonId": "ans-remainders-become-numbers-congruence-defined",
@@ -572,7 +572,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-21",
-      "note": "job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED\u2192PASS one round each via viewBox widening to give clipped SVG-internal captions \u226520px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000\u21927, L1-Q2 dual-arc clock both\u21924, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS \u00d75; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution).; job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED\u2192PASS one round each via viewBox widening to give clipped SVG-internal captions \u226520px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000\u21927, L1-Q2 dual-arc clock both\u21924, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS \u00d75; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
+      "note": "job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED→PASS one round each via viewBox widening to give clipped SVG-internal captions ≥20px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000→7, L1-Q2 dual-arc clock both→4, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS ×5; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution).; job 538572 fire 3 (cron 0,30 * * * ? IST): 2 body figs audited (FIXED→PASS one round each via viewBox widening to give clipped SVG-internal captions ≥20px margin) + 3 Pass B solution figs added (Ex1 clock 3+1000→7, L1-Q2 dual-arc clock both→4, L2-Q1 residue-class column [4] mod 9) + 3 Pass C enrichments (calendar mod-7 example, negative-residue example, L4-Q3 calendar 365 days). VLM strict PASS ×5; static XML DOM gate 0 issues modulo 2 false-positive heuristic flags (pixel measurement overruled); audit-svg-overlaps.sh dev-server-blocked (offline substitution).; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
     },
     {
       "lessonId": "ans-why-the-divisibility-tests-work",
@@ -581,7 +581,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-21",
-      "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig audited (VLM PASS first time, untouched) + 3 Pass B solution figs added (Ex4 alternating-sum 918082, Ex5 truncation chain 3584, L6-Q1 mod-7 weights 3584 \u2014 2 first-pass PASS + 1 FIXED box-padding one round) + 2 Pass C enrichments (insight callout \"Why coprime? disjoint prime factors\", L4-Q3 block engine on 1234567). VLM strict PASS x4; static DOM gate 0; audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
+      "note": "job 538572 fire (cron 0,30 * * * ? IST): 1 body fig audited (VLM PASS first time, untouched) + 3 Pass B solution figs added (Ex4 alternating-sum 918082, Ex5 truncation chain 3584, L6-Q1 mod-7 weights 3584 — 2 first-pass PASS + 1 FIXED box-padding one round) + 2 Pass C enrichments (insight callout \"Why coprime? disjoint prime factors\", L4-Q3 block engine on 1234567). VLM strict PASS x4; static DOM gate 0; audit-svg-overlaps.sh dev-server-blocked (offline substitution)."
     },
     {
       "lessonId": "ans-unit-digit-cycles-of-powers",
@@ -643,7 +643,7 @@
       "figures": 1,
       "status": "done",
       "lastAudited": "2026-11-26",
-      "note": "fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) \u2014 rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive); fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) \u2014 rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive); DOM sweep 2026-11-30: 2 issues remain - FAIL-OPEN to figures lane (fixer could not clear in-SVG safely)"
+      "note": "fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) — rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive); fire 2026-11-26 (job 538572): body mirror-map FIXED (7 of 11 labels anchored to the mirror pair instead of the dot's own pair; diagonal drawn at screen slope -1.326 instead of the true mirror line through (1,1) — rebuilt at equal 48px/48px axis scales so the seat-swap is a Euclidean reflection, arrows re-rimmed rim-to-rim, axis-caption/dot collision caught by the offline DOM gate; VLM strict round-2 PASS light) + 5 solution figures added (4 first-pass VLM PASS, 1 after one clarity fix round); offline static XML + pixel-margin substitution (audit-svg-overlaps.sh NAV FAIL, 11th consecutive); DOM sweep 2026-11-30: 2 issues remain - FAIL-OPEN to figures lane (fixer could not clear in-SVG safely)"
     },
     {
       "lessonId": "ans-density-and-the-decimal-mirror-proven",
@@ -652,7 +652,7 @@
       "figures": 2,
       "status": "done",
       "lastAudited": "2026-11-26",
-      "note": "job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED\u2192PASS: fig1 caption collision + 4\u21920 arrow re-attached to r=4; fig2 scale-note hundredth\u2192thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip \u2014 1 real label-collision fix; L3-Q2 two-names-one-point line \u2014 first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281\u2192295/295; tsc 0.; job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED\u2192PASS: fig1 caption collision + 4\u21920 arrow re-attached to r=4; fig2 scale-note hundredth\u2192thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip \u2014 1 real label-collision fix; L3-Q2 two-names-one-point line \u2014 first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281\u2192295/295; tsc 0.; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
+      "note": "job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED→PASS: fig1 caption collision + 4→0 arrow re-attached to r=4; fig2 scale-note hundredth→thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip — 1 real label-collision fix; L3-Q2 two-names-one-point line — first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281→295/295; tsc 0.; job 548524 fire (cron 0,30 * * * ? IST, v2 + authoring directive): 2 body figs audited (both FIXED→PASS: fig1 caption collision + 4→0 arrow re-attached to r=4; fig2 scale-note hundredth→thousandth mislabel removed as scale-ambiguous + callout re-anchored) + 2 Pass B solution figs added (L2-Q1 5/12 tail-then-self-loop machine with digit strip — 1 real label-collision fix; L3-Q2 two-names-one-point line — first-pass) + 2 Pass C enrichments (new L5 set: full-box sweep 7/17/19 + 0.(6)+0.(1) two routes; cyclic-142857 insight callout) + 1 accuracy catch (4 scrambled quiz option-references reworded to ordinals, keys untouched). VLM strict PASS x4; offline gates; verifier 281→295/295; tsc 0.; DOM sweep 2026-11-30: 0 issues (overlap fixer round), VLM verified"
     },
     {
       "lessonId": "ans-the-diagonal-that-broke-the-rationals",

@@ -1325,6 +1325,13 @@ export const chapter06: Chapter = {
           text: 'The definition never changes; only the units dress to fit the journey. A race lives in metres and seconds, so its speed wears m/s; a road trip lives in kilometres and hours, so its speed wears km/h. Same division, different clothes.',
         },
         {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-6-2-road-journey.webp',
+          alt: 'A hand-drawn ink sketch with warm watercolor wash: a small vintage car driving away down a straight country road toward the horizon, a row of identical blank marker posts standing along the roadside receding in an even rhythm, fence posts keeping pace on the far side, a low warm sun over distant hills.',
+          caption:
+            'The road trip is the speed. The scene shows the journey already under way: marker posts tick past at their steady roadside rhythm, each one a fixed slice of road standing for the same slice of time spent passing it — the picture of uniform speed, where equal distances arrive in equal times. The picture carries no numerals on purpose: the distances and the hours live in the journey map above, computed cell by cell — a speed is the rate that locks the two rulers of road and time together, exactly what the scene dramatizes.',
+        },
+        {
           kind: 'example',
           title: 'A sprinter runs 100 m in 12.5 s. Find the speed.',
           steps: [
@@ -1559,6 +1566,52 @@ export const chapter06: Chapter = {
                     'Hence Rs 30 per metre.',
                   ],
                   answer: 'Rs 30 per metre',
+                  figures: [
+                    {
+                      caption:
+                        'The Rs 240 roll split into eight equal metres — each cell is the unit price Rs 30, and the bracket rebuilds the total: 8 × 30 = 240. Dividing 240 ÷ 8 lands on one cell, which is exactly what the words per metre mean.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Rs 240 ribbon roll drawn as eight equal metre cells of thirty rupees each, with a total bracket and the division and read-back below">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">one roll, eight equal metres — Rs 240 in all</text>
+  <text x="92" y="126" font-size="13" fill="currentColor" text-anchor="end">8 m</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="100" y="96" width="70" height="50"/>
+    <rect x="170" y="96" width="70" height="50"/>
+    <rect x="240" y="96" width="70" height="50"/>
+    <rect x="310" y="96" width="70" height="50"/>
+    <rect x="380" y="96" width="70" height="50"/>
+    <rect x="450" y="96" width="70" height="50"/>
+    <rect x="520" y="96" width="70" height="50"/>
+    <rect x="590" y="96" width="70" height="50"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="96" width="560" height="50"/>
+    <line x1="170" y1="96" x2="170" y2="146"/>
+    <line x1="240" y1="96" x2="240" y2="146"/>
+    <line x1="310" y1="96" x2="310" y2="146"/>
+    <line x1="380" y1="96" x2="380" y2="146"/>
+    <line x1="450" y1="96" x2="450" y2="146"/>
+    <line x1="520" y1="96" x2="520" y2="146"/>
+    <line x1="590" y1="96" x2="590" y2="146"/>
+  </g>
+  <text x="135" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="205" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="275" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="345" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="415" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="485" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="555" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <text x="625" y="126" font-size="12" fill="currentColor" text-anchor="middle">Rs 30</text>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="100" y1="170" x2="660" y2="170"/>
+    <line x1="100" y1="164" x2="100" y2="176"/>
+    <line x1="660" y1="164" x2="660" y2="176"/>
+  </g>
+  <text x="380" y="196" font-size="13" fill="currentColor" text-anchor="middle">Rs 240 for the whole 8-metre roll</text>
+  <text x="380" y="240" font-size="13" fill="currentColor" text-anchor="middle">divide: Rs 240 ÷ 8 = Rs 30 for one metre — the unit price</text>
+  <text x="380" y="268" font-size="12" fill="currentColor" text-anchor="middle">the read-back: 8 × Rs 30 = Rs 240 — the cells rebuild the roll</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A typist types 250 words in 10 minutes. Find the typing rate.',
@@ -1591,6 +1644,95 @@ export const chapter06: Chapter = {
                     'Hence Rs 15 per pen, and 14 pens for Rs 210; the check: $14 \\times 15 = 210$.',
                   ],
                   answer: 'Rs 15 per pen; 14 pens',
+                  figures: [
+                    {
+                      caption:
+                        'The two-pedal engine drawn whole: the top bar divides Rs 90 ÷ 6 into six cells of Rs 15 — the unit price — and the bottom bar spends Rs 210 at that same rate, fourteen cells of Rs 15. One unit rate serves both pedals: 6 × 15 = 90 and 14 × 15 = 210.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-pedal unit-rate engine: a bar of six pens at fifteen rupees each totals ninety rupees; dividing to one pen gives Rs 15 per pen, and Rs 210 divided by 15 buys a bar of fourteen pens">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">two pedals: divide to the unit, divide again to count</text>
+  <text x="92" y="107" font-size="13" fill="currentColor" text-anchor="end">6 pens</text>
+  <g fill="#ffedd5">
+    <rect x="100" y="80" width="60" height="44"/>
+    <rect x="160" y="80" width="60" height="44"/>
+    <rect x="220" y="80" width="60" height="44"/>
+    <rect x="280" y="80" width="60" height="44"/>
+    <rect x="340" y="80" width="60" height="44"/>
+    <rect x="400" y="80" width="60" height="44"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="80" width="360" height="44"/>
+    <line x1="160" y1="80" x2="160" y2="124"/>
+    <line x1="220" y1="80" x2="220" y2="124"/>
+    <line x1="280" y1="80" x2="280" y2="124"/>
+    <line x1="340" y1="80" x2="340" y2="124"/>
+    <line x1="400" y1="80" x2="400" y2="124"/>
+  </g>
+  <text x="130" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="190" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="250" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="310" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="370" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="430" y="107" font-size="12" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="468" y="107" font-size="13" fill="currentColor">Rs 90</text>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <line x1="380" y1="132" x2="380" y2="226"/>
+    <polygon points="380,232 375,222 385,222" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="398" y="172" font-size="12" fill="currentColor">÷ 6 → one pen costs Rs 15</text>
+  <text x="398" y="196" font-size="12" fill="currentColor">then Rs 210 ÷ 15 = 14 pens</text>
+  <text x="92" y="267" font-size="13" fill="currentColor" text-anchor="end">14 pens</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="100" y="240" width="40" height="44"/>
+    <rect x="140" y="240" width="40" height="44"/>
+    <rect x="180" y="240" width="40" height="44"/>
+    <rect x="220" y="240" width="40" height="44"/>
+    <rect x="260" y="240" width="40" height="44"/>
+    <rect x="300" y="240" width="40" height="44"/>
+    <rect x="340" y="240" width="40" height="44"/>
+    <rect x="380" y="240" width="40" height="44"/>
+    <rect x="420" y="240" width="40" height="44"/>
+    <rect x="460" y="240" width="40" height="44"/>
+    <rect x="500" y="240" width="40" height="44"/>
+    <rect x="540" y="240" width="40" height="44"/>
+    <rect x="580" y="240" width="40" height="44"/>
+    <rect x="620" y="240" width="40" height="44"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="240" width="560" height="44"/>
+    <line x1="140" y1="240" x2="140" y2="284"/>
+    <line x1="180" y1="240" x2="180" y2="284"/>
+    <line x1="220" y1="240" x2="220" y2="284"/>
+    <line x1="260" y1="240" x2="260" y2="284"/>
+    <line x1="300" y1="240" x2="300" y2="284"/>
+    <line x1="340" y1="240" x2="340" y2="284"/>
+    <line x1="380" y1="240" x2="380" y2="284"/>
+    <line x1="420" y1="240" x2="420" y2="284"/>
+    <line x1="460" y1="240" x2="460" y2="284"/>
+    <line x1="500" y1="240" x2="500" y2="284"/>
+    <line x1="540" y1="240" x2="540" y2="284"/>
+    <line x1="580" y1="240" x2="580" y2="284"/>
+    <line x1="620" y1="240" x2="620" y2="284"/>
+  </g>
+  <text x="120" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="160" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="200" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="240" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="280" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="320" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="360" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="400" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="440" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="480" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="520" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="560" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="600" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="640" y="267" font-size="11" fill="currentColor" text-anchor="middle">Rs 15</text>
+  <text x="668" y="267" font-size="13" fill="currentColor">Rs 210</text>
+  <text x="380" y="316" font-size="13" fill="currentColor" text-anchor="middle">the unit rate Rs 15 per pen serves both pedals</text>
+  <text x="380" y="340" font-size="12" fill="currentColor" text-anchor="middle">the checks: 6 × 15 = 90 and 14 × 15 = 210</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1605,6 +1747,71 @@ export const chapter06: Chapter = {
                     'Hence 60 km/h and 420 km; the checks: $60 \\times 4 = 240$ and 420 km in 7 h returns $420 \\div 7 = 60$.',
                   ],
                   answer: '60 km/h; 420 km',
+                  figures: [
+                    {
+                      caption:
+                        'The 7-hour journey grown out of the 4-hour one: the four solid cells are the given 240 km, the three dashed cells ride the same 60 km per hour and add 180 km — 60 × 7 = 420 km in all. The hour ticks below keep every cell honest.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A seven-hour bar at sixty kilometres per hour: four solid hour cells carry 240 kilometres, three dashed cells extend the journey by 180 kilometres to 420 kilometres in all">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">four hours bought 240 km; seven hours buy 60 × 7 = 420 km</text>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="420" y1="86" x2="660" y2="86"/>
+    <line x1="420" y1="80" x2="420" y2="92"/>
+    <line x1="660" y1="80" x2="660" y2="92"/>
+  </g>
+  <text x="540" y="76" font-size="12" fill="currentColor" text-anchor="middle">+3 h more → +180 km</text>
+  <text x="92" y="130" font-size="13" fill="currentColor" text-anchor="end">bus</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="100" y="100" width="80" height="50"/>
+    <rect x="180" y="100" width="80" height="50"/>
+    <rect x="260" y="100" width="80" height="50"/>
+    <rect x="340" y="100" width="80" height="50"/>
+  </g>
+  <g fill="#16a34a" opacity="0.14">
+    <rect x="420" y="100" width="80" height="50"/>
+    <rect x="500" y="100" width="80" height="50"/>
+    <rect x="580" y="100" width="80" height="50"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="100" width="560" height="50"/>
+    <line x1="180" y1="100" x2="180" y2="150"/>
+    <line x1="260" y1="100" x2="260" y2="150"/>
+    <line x1="340" y1="100" x2="340" y2="150"/>
+    <line x1="420" y1="100" x2="420" y2="150"/>
+    <line x1="500" y1="100" x2="500" y2="150"/>
+    <line x1="580" y1="100" x2="580" y2="150"/>
+  </g>
+  <g stroke="#16a34a" stroke-width="1.2" fill="none" stroke-dasharray="5 4">
+    <rect x="420" y="100" width="240" height="50"/>
+    <line x1="500" y1="100" x2="500" y2="150"/>
+    <line x1="580" y1="100" x2="580" y2="150"/>
+  </g>
+  <text x="140" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="220" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="300" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="380" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="460" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="540" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="620" y="130" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="100" y="172">0 h</text>
+    <text x="180" y="172">1 h</text>
+    <text x="260" y="172">2 h</text>
+    <text x="340" y="172">3 h</text>
+    <text x="420" y="172">4 h</text>
+    <text x="500" y="172">5 h</text>
+    <text x="580" y="172">6 h</text>
+    <text x="660" y="172">7 h</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="100" y1="196" x2="660" y2="196"/>
+    <line x1="100" y1="190" x2="100" y2="202"/>
+    <line x1="660" y1="190" x2="660" y2="202"/>
+  </g>
+  <text x="380" y="222" font-size="13" fill="currentColor" text-anchor="middle">420 km in 7 h — the read-back 60 × 7 = 420</text>
+  <text x="380" y="260" font-size="12" fill="currentColor" text-anchor="middle">speed first: 240 ÷ 4 = 60 km/h; then the same 60 km rides every extra hour</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Which is the better buy: 3 kg for Rs 87 or 4 kg for Rs 116?',
@@ -1628,6 +1835,35 @@ export const chapter06: Chapter = {
                     'Hence 15 m/s; the read-back: $15 \\times 3.6 = 54$.',
                   ],
                   answer: '15 m/s',
+                  figures: [
+                    {
+                      caption:
+                        'The 5/18 bridge between the two dresses of one speed: multiplying 54 km/h by 5/18 (54 × 5 = 270, then 270 ÷ 18) lands on 15 m/s, and the return arrow multiplies by 3.6 — 15 × 3.6 = 54 — proving nothing was lost in the change of clothes.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A conversion bridge between two plates: fifty-four kilometres per hour converts down to fifteen metres per second by multiplying by five-eighteenths, and the read-back multiplies fifteen by three point six to return fifty-four">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">the same speed in two dresses — km/h and m/s</text>
+  <rect x="120" y="95" width="170" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="205" y="131" font-size="16" font-weight="bold" fill="#1c1917" text-anchor="middle">54 km/h</text>
+  <text x="205" y="149" font-size="11" fill="#1c1917" text-anchor="middle">the road's dress</text>
+  <rect x="470" y="95" width="170" height="64" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>
+  <text x="555" y="131" font-size="16" font-weight="bold" fill="#1c1917" text-anchor="middle">15 m/s</text>
+  <text x="555" y="149" font-size="11" fill="#1c1917" text-anchor="middle">the scientist's dress</text>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <line x1="296" y1="112" x2="454" y2="112"/>
+    <polygon points="464,112 452,106 452,118" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="380" y="104" font-size="12" fill="currentColor" text-anchor="middle">× 5/18</text>
+  <text x="380" y="126" font-size="11" fill="currentColor" text-anchor="middle">54 × 5 = 270;  270 ÷ 18 = 15</text>
+  <g stroke="currentColor" stroke-width="1.4" fill="none">
+    <line x1="464" y1="146" x2="306" y2="146"/>
+    <polygon points="296,146 308,140 308,152" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="380" y="164" font-size="12" fill="currentColor" text-anchor="middle">× 3.6</text>
+  <text x="380" y="184" font-size="11" fill="currentColor" text-anchor="middle">15 × 3.6 = 54</text>
+  <text x="380" y="212" font-size="13" fill="currentColor" text-anchor="middle">down to m/s: multiply by 5/18 — up to km/h: multiply by 3.6</text>
+  <text x="380" y="240" font-size="12" fill="currentColor" text-anchor="middle">the read-back closes the loop: 54 → 15 → 54</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Express 10 m/s in km/h.',
@@ -1660,6 +1896,51 @@ export const chapter06: Chapter = {
                     'Hence 54 km/h; the plain mean $(50 + 60) \\div 2 = 55$ is the fraud — $55 \\times 5 = 275$ km, and the journey ran 270.',
                   ],
                   answer: '54 km/h',
+                  figures: [
+                    {
+                      caption:
+                        'The two legs laid cell by cell — three cells of 50 km, then two of 60 km: 270 km in 5 h gives the honest average 54 km/h, while the plain mean 55 is exposed in the red plate: 55 × 5 h = 275 km of driving the car never did.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A two-leg journey bar: three hour-cells of fifty kilometres then two hour-cells of sixty kilometres make 270 kilometres in five hours, giving the honest average 54 kilometres per hour, while the plain mean 55 is exposed as a fraud claiming 275 kilometres">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">two legs of unequal time: 270 km in 5 h</text>
+  <text x="235" y="68" font-size="12" fill="currentColor" text-anchor="middle">leg 1 — 3 h at 50 km/h</text>
+  <text x="460" y="68" font-size="12" fill="currentColor" text-anchor="middle">leg 2 — 2 h at 60 km/h</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="100" y="80" width="90" height="46"/>
+    <rect x="190" y="80" width="90" height="46"/>
+    <rect x="280" y="80" width="90" height="46"/>
+  </g>
+  <g fill="#ffedd5">
+    <rect x="370" y="80" width="90" height="46"/>
+    <rect x="460" y="80" width="90" height="46"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="80" width="450" height="46"/>
+    <line x1="190" y1="80" x2="190" y2="126"/>
+    <line x1="280" y1="80" x2="280" y2="126"/>
+    <line x1="370" y1="80" x2="370" y2="126"/>
+    <line x1="460" y1="80" x2="460" y2="126"/>
+  </g>
+  <text x="145" y="108" font-size="12" fill="currentColor" text-anchor="middle">50 km</text>
+  <text x="235" y="108" font-size="12" fill="currentColor" text-anchor="middle">50 km</text>
+  <text x="325" y="108" font-size="12" fill="currentColor" text-anchor="middle">50 km</text>
+  <text x="415" y="108" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <text x="505" y="108" font-size="12" fill="currentColor" text-anchor="middle">60 km</text>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="100" y1="150" x2="550" y2="150"/>
+    <line x1="100" y1="144" x2="100" y2="156"/>
+    <line x1="550" y1="144" x2="550" y2="156"/>
+  </g>
+  <text x="325" y="176" font-size="13" fill="currentColor" text-anchor="middle">the whole journey: 150 + 120 = 270 km in 3 + 2 = 5 h</text>
+  <rect x="100" y="200" width="300" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="250" y="222" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">honest average: 270 ÷ 5</text>
+  <text x="250" y="242" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">= 54 km/h</text>
+  <rect x="430" y="200" width="260" height="52" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="560" y="222" font-size="12" fill="#7f1d1d" text-anchor="middle">plain mean: (50 + 60) ÷ 2 = 55</text>
+  <text x="560" y="242" font-size="12" fill="#7f1d1d" text-anchor="middle">55 × 5 h = 275 km — never driven</text>
+  <text x="380" y="288" font-size="12" fill="currentColor" text-anchor="middle">the weights are the times, not the speeds — average over the whole</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1684,6 +1965,46 @@ export const chapter06: Chapter = {
                     'Hence 70 km/h — and the fraud exposed: $75 \\times 3 = 225$ km, while the car drove 210. Average over the whole, not over the numbers.',
                   ],
                   answer: '70 km/h; the mean 75 ignores the unequal leg times',
+                  figures: [
+                    {
+                      caption:
+                        'The bar widths ride the leg TIMES: the 2-hour leg at 60 km/h is twice as wide as the 1-hour leg at 90 km/h — 210 km over 3 h averages 70 km/h, while the red plate shows the plain mean 75 claiming 225 km the car never drove.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar whose widths are the leg times: a two-hour cell at sixty kilometres per hour covers 120 kilometres and a one-hour cell at ninety kilometres per hour covers 90 kilometres, so 210 kilometres in three hours averages 70, while the plain mean 75 falsely claims 225 kilometres">
+  <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">the bar's widths are the TIMES, not the distances</text>
+  <g font-size="11" fill="currentColor" text-anchor="middle">
+    <text x="100" y="80">0 h</text>
+    <text x="220" y="80">1 h</text>
+    <text x="340" y="80">2 h</text>
+    <text x="460" y="80">3 h</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1" fill="none">
+    <line x1="100" y1="84" x2="100" y2="92"/>
+    <line x1="220" y1="84" x2="220" y2="92"/>
+    <line x1="340" y1="84" x2="340" y2="92"/>
+    <line x1="460" y1="84" x2="460" y2="92"/>
+  </g>
+  <rect x="100" y="90" width="240" height="50" fill="#fef3c7"/>
+  <rect x="340" y="90" width="120" height="50" fill="#ffedd5"/>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="100" y="90" width="360" height="50"/>
+    <line x1="340" y1="90" x2="340" y2="140"/>
+  </g>
+  <text x="220" y="112" font-size="13" fill="currentColor" text-anchor="middle">60 km/h</text>
+  <text x="220" y="130" font-size="11" fill="currentColor" text-anchor="middle">for 2 h</text>
+  <text x="400" y="112" font-size="12" fill="currentColor" text-anchor="middle">90 km/h</text>
+  <text x="400" y="130" font-size="11" fill="currentColor" text-anchor="middle">1 h</text>
+  <text x="220" y="162" font-size="12" fill="currentColor" text-anchor="middle">120 km</text>
+  <text x="400" y="162" font-size="12" fill="currentColor" text-anchor="middle">90 km</text>
+  <rect x="100" y="196" width="300" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="250" y="218" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">honest average: 210 ÷ 3</text>
+  <text x="250" y="238" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">= 70 km/h</text>
+  <rect x="430" y="196" width="280" height="52" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="570" y="218" font-size="12" fill="#7f1d1d" text-anchor="middle">plain mean: (60 + 90) ÷ 2 = 75</text>
+  <text x="570" y="238" font-size="12" fill="#7f1d1d" text-anchor="middle">75 × 3 h = 225 km — never driven</text>
+  <text x="380" y="288" font-size="12" fill="currentColor" text-anchor="middle">the journey spent twice as long at 60 — the average rides the times</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
