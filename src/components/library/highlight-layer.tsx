@@ -9,23 +9,24 @@
  *    six highlighter colours PLUS an undo button that erases whatever the
  *    selection itself has highlighted (owner directive 2026-11-11: “where
  *    you choose the colour, there also undo the selected highlight”)
- *  - THE BOX HIGHLIGHTER IS A TOGGLE, NOT A GESTURE (owner directive
- *    2026-12-05, replacing the triple-tap-and-drag of 2026-12-04): the
- *    “Box highlighter” button above the reading pane switches draw mode
- *    ON; while it is on, a plain press-DRAG anywhere in the pane frames a
- *    translucent box over anything — prose, an SVG figure, a raster image,
- *    a table. The same six-colour palette commits it; the box lands in the
- *    same panel with the same notes and persistence. Geometry, not text —
- *    the complement to the double-tap-and-drag text highlighter, covering
- *    everything text selection cannot reach. Escape (or the button again)
- *    switches the mode off.
- *  - RIGHT-CLICK THE READING PANE (owner directive 2026-12-06: “the box
- *    highliter should [have an]other method to activete it using cursor”):
- *    a context menu opens AT THE CURSOR with the same switch — “Box
- *    highlighter”, one tap and the pane arms. No reaching for the button
- *    above; the tool is always exactly where the pointer is. Right-click
- *    ON a committed box also offers “Erase this box”. Real controls
- *    (links, quiz options, inputs) keep their native menu.
+ *  - THE BOX HIGHLIGHTER IS CTRL+DRAG (owner directive 2026-12-06:
+ *    “make the box highliter be when i press ctrl and drag then it
+ *    should highlite … remove that box highliter icon from the corner”,
+ *    superseding the 2026-12-05 toggle — and its 2026-12-06 right-click
+ *    switch, and the 2026-12-04 triple-tap before it): hold Ctrl (⌘ on a
+ *    Mac) and press-DRAG anywhere in the reading pane to frame a
+ *    translucent box over anything — prose, an SVG figure, a raster
+ *    image, a table. No mode to switch on and no button to reach for —
+ *    the corner pill is gone by the same directive; the pane wears its
+ *    crosshair the whole time the modifier is held, and a plain drag is
+ *    never intercepted. The same six-colour palette commits it; the box
+ *    lands in the same panel with the same notes and persistence.
+ *    Geometry, not text — the complement to the double-tap-and-drag text
+ *    highlighter, covering everything text selection cannot reach.
+ *  - RIGHT-CLICK A COMMITTED BOX (the survivor of the 2026-12-06 menu,
+ *    now that activation lives on Ctrl+drag): a small menu at the
+ *    cursor offers “Erase this box”. Right-click anywhere else is the
+ *    browser's native menu again — nothing of ours swallows it.
  *  - AFTER A COLOUR COMMITS, the new box wears its resize handles for ~3
  *    seconds (owner directive 2026-12-06: “after i highlite using box i
  *    should be able to resize the box”) — resizing is not a hidden
@@ -189,9 +190,9 @@ interface PopoverState {
   below: boolean
 }
 
-/** the right-click context menu (owner directive 2026-12-06) — the
- *  cursor-path activation of the box highlighter. `boxId` is set when the
- *  right-click landed on a committed box, which gains its own erase row */
+/** the right-click menu of a committed box (owner directive 2026-12-06,
+ *  re-scoped by the Ctrl+drag follow-up: the activation rows left with the
+ *  mode, the erase row stayed) — `boxId` is set whenever the menu is open */
 interface BoxMenuState {
   x: number
   y: number
@@ -201,15 +202,9 @@ interface BoxMenuState {
 export function HighlighterLayer({
   lessonId,
   rootRef,
-  boxMode,
-  onBoxModeChange,
 }: {
   lessonId: string
   rootRef: React.RefObject<HTMLElement | null>
-  /** the Box-highlighter toggle (owner directive 2026-12-05): while true,
-   *  a plain press-drag anywhere in the reading pane draws a box */
-  boxMode: boolean
-  onBoxModeChange: (next: boolean) => void
 }) {
   const add = useHighlightStore((s) => s.add)
   const remove = useHighlightStore((s) => s.remove)
@@ -242,8 +237,9 @@ export function HighlighterLayer({
   >({})
   /** bumped by the resize/mutation observers to re-sync box geometry */
   const [layoutTick, setLayoutTick] = useState(0)
-  /** armed by the Box-highlighter toggle: {start point, drawing?, pointerId}
-   *  — the press-draw that frames the translucent rectangle */
+  /** armed by a Ctrl-press in the pane (owner directive 2026-12-06): {start
+   *  point, drawing?, pointerId} — the Ctrl+drag that frames the translucent
+   *  rectangle; the modifier IS the mode, there is no toggle any more */
   const armRef = useRef<{ x: number; y: number; drawing: boolean; pointerId: number } | null>(null)
 
   /* ---- drag-to-move a committed box (owner directive 2026-12-04, the
@@ -296,6 +292,11 @@ export function HighlighterLayer({
   /** when the last move/resize drag ended — the click a browser fires right
    *  after a drag must not pop the popover */
   const lastBoxDragEndRef = useRef(0)
+  /** when the last Ctrl-draw ended — macOS maps Ctrl+click to right-click,
+   *  so a contextmenu can fire milliseconds after a draw's pointerup; a
+   *  menu riding that tail would read as a bug, so it is suppressed for a
+   *  beat */
+  const lastDrawEndRef = useRef(0)
   /** the right-click context menu (owner directive 2026-12-06) — the
    *  cursor-path switch of the box highlighter, plus “Erase this box”
    *  when the right-click landed on one */
@@ -402,14 +403,14 @@ export function HighlighterLayer({
     }
   }, [rootRef])
 
-  /* ---- the Box-highlighter draw mode (owner directive 2026-12-05,
-   * replacing the triple-tap-and-drag of 2026-12-04). While the toggle
-   * above the reading pane is ON, a plain press-DRAG anywhere in the pane
-   * frames the translucent box — no tap counting, no timing window, no
-   * radius. The double-tap-and-drag text-selection flow is never
-   * intercepted while the mode is OFF, and a press on a committed box is
-   * always the box's own gesture (move · resize · click), never a fresh
-   * draft — even while armed. */
+  /* ---- the Ctrl+drag draw gesture (owner directive 2026-12-06,
+   * superseding the 2026-12-05 toggle — and the 2026-12-06 right-click
+   * switch and the 2026-12-04 triple-tap before it). Hold Ctrl (⌘ on a
+   * Mac) and press-DRAG anywhere in the pane: the translucent box
+   * follows the pointer — no mode, no button, no menu trip. A plain drag
+   * (modifier up) is never intercepted, and a press on a committed box
+   * is always the box's own gesture (move · resize · click), never a
+   * fresh draft. */
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -417,12 +418,18 @@ export function HighlighterLayer({
 
     const onPointerDown = (e: PointerEvent) => {
       setBoxPalette((p) => (p ? null : p))
-      if (!boxMode) return
+      /* THE gesture: the modifier IS the mode (owner directive
+       * 2026-12-06: “when i press ctrl and drag then it should highlite”) */
+      if (!(e.ctrlKey || e.metaKey)) return
       if (armRef.current) return // second finger while drawing — ignored
       /* a press on a committed box is a move/resize/click gesture of the
        * box itself — it must never start laying a fresh draft */
       if (e.target instanceof Element && e.target.closest('.hl-box')) return
       if (e.pointerType === 'mouse' && e.button !== 0) return
+      /* cancel the press's native default — the text selection it would
+       * start and the image/link drag that would steal the gesture both
+       * die here, so the Ctrl-drag owns the pointer */
+      if (e.cancelable) e.preventDefault()
       armRef.current = { x: e.clientX, y: e.clientY, drawing: false, pointerId: e.pointerId }
       try {
         root.setPointerCapture(e.pointerId)
@@ -469,6 +476,7 @@ export function HighlighterLayer({
       if (!arm || e.pointerId !== arm.pointerId) return
       armRef.current = null
       root.classList.remove('hl-box-drawing')
+      if (arm.drawing) lastDrawEndRef.current = performance.now()
       try {
         root.releasePointerCapture(e.pointerId)
       } catch {
@@ -512,7 +520,15 @@ export function HighlighterLayer({
       if (!arm || e.pointerId !== arm.pointerId) return
       armRef.current = null
       root.classList.remove('hl-box-drawing')
+      if (arm.drawing) lastDrawEndRef.current = performance.now()
       setDraft(null)
+    }
+
+    /* belt to the press-cancel braces: a browser that still raises a
+     * native dragstart under a modifier-drag gets it cancelled while a
+     * Ctrl-draw is armed, so the image/link ghost never steals the box */
+    const onDragStart = (e: DragEvent) => {
+      if (armRef.current && e.cancelable) e.preventDefault()
     }
 
     root.addEventListener('pointerdown', onPointerDown)
@@ -520,50 +536,65 @@ export function HighlighterLayer({
     root.addEventListener('pointerup', onPointerUp)
     root.addEventListener('pointercancel', onPointerCancel)
     root.addEventListener('touchmove', onTouchMove, { passive: false })
+    root.addEventListener('dragstart', onDragStart)
     return () => {
       root.removeEventListener('pointerdown', onPointerDown)
       root.removeEventListener('pointermove', onPointerMove)
       root.removeEventListener('pointerup', onPointerUp)
       root.removeEventListener('pointercancel', onPointerCancel)
       root.removeEventListener('touchmove', onTouchMove)
+      root.removeEventListener('dragstart', onDragStart)
       root.classList.remove('hl-box-drawing')
     }
-  }, [rootRef, boxMode])
+  }, [rootRef])
 
-  /* while the draw mode is on, the pane IS a drawing surface: crosshair
-   * cursor and no text selection (the committed boxes keep their own
-   * grab/resize cursors — CSS handles the exception) */
+  /* while Ctrl (or ⌘) is HELD the pane wears its drawing-surface cursor —
+   * the crosshair that promises a drag will frame a box (owner directive
+   * 2026-12-06). Not a mode: the class tracks the modifier key, keydown
+   * to keyup, and the pane's text stays selectable the whole time (a
+   * Ctrl+A select-all must keep working — selection during a real draw
+   * is killed by the press-cancel + .hl-box-drawing, not by this class) */
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
-    root.classList.toggle('hl-box-armed', boxMode)
-    return () => root.classList.remove('hl-box-armed')
-  }, [rootRef, boxMode])
+    const arm = (e: KeyboardEvent) => {
+      if (e.key === 'Control' || e.key === 'Meta') root.classList.add('hl-box-armed')
+    }
+    const disarm = (e: KeyboardEvent) => {
+      if (e.key === 'Control' || e.key === 'Meta') root.classList.remove('hl-box-armed')
+    }
+    const clear = () => root.classList.remove('hl-box-armed')
+    window.addEventListener('keydown', arm)
+    window.addEventListener('keyup', disarm)
+    window.addEventListener('blur', clear)
+    return () => {
+      window.removeEventListener('keydown', arm)
+      window.removeEventListener('keyup', disarm)
+      window.removeEventListener('blur', clear)
+      clear()
+    }
+  }, [rootRef])
 
-  /* Escape exits the draw mode (and cancels any live draft first) */
+  /* Escape cancels a live Ctrl-draw draft (there is no mode to exit any
+   * more — the modifier key IS the mode) */
   useEffect(() => {
-    if (!boxMode) return
     const onKey = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return
-      const root = rootRef.current
-      if (armRef.current) {
-        armRef.current = null
-        setDraft(null)
-        root?.classList.remove('hl-box-drawing')
-      }
-      onBoxModeChange(false)
+      if (e.key !== 'Escape' || !armRef.current) return
+      armRef.current = null
+      setDraft(null)
+      rootRef.current?.classList.remove('hl-box-drawing')
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [boxMode, onBoxModeChange, rootRef])
+  }, [rootRef])
 
-  /* ---- the right-click context menu (owner directive 2026-12-06: “the
-   * box highliter should [have an]other method to activete it using
-   * cursor”). A contextmenu anywhere in the reading pane opens our own
-   * small menu AT THE CURSOR: the Box-highlighter switch (plus “Erase
-   * this box” when the click landed on one). Real controls — links, quiz
-   * options, inputs — keep their native menu; a live gesture (draw, move,
-   * resize) owns the pointer and gets no menu. */
+  /* ---- the right-click menu of a committed box (owner directive
+   * 2026-12-06, re-scoped by the Ctrl+drag follow-up: the activation
+   * rows are gone with the mode; the erase row stays). A contextmenu ON
+   * a committed box opens our small menu AT THE CURSOR; anywhere else the
+   * browser's native menu is back. A live gesture (draw, move, resize)
+   * owns the pointer and gets no menu at all — and neither does the
+   * contextmenu macOS fires on Ctrl-mouseup right after a draw. */
   useEffect(() => {
     const root = rootRef.current
     if (!root) return
@@ -572,27 +603,27 @@ export function HighlighterLayer({
         e.preventDefault() // mid-gesture — no menu, native or ours
         return
       }
+      /* macOS maps Ctrl+click to right-click, so a contextmenu can fire
+       * milliseconds after a Ctrl-draw's pointerup — the draw was the
+       * intent, no menu may ride its tail */
+      if (performance.now() - lastDrawEndRef.current < 400) {
+        e.preventDefault()
+        return
+      }
       const t = e.target as Element | null
-      /* native menu survives on interactive elements (the pane's own
-       * buttons, quiz options, links, form fields, collapsibles) — but a
-       * stale custom menu of ours, if one is open, steps aside for it */
-      if (
-        t?.closest?.(
-          'a, button, input, select, textarea, summary, label, [contenteditable="true"]',
-        )
-      ) {
-        setBoxMenu(null)
+      const boxEl = t?.closest?.('[data-hl-box-id]')
+      if (!boxEl) {
+        setBoxMenu(null) // not a box — the native menu takes the pane
         return
       }
       e.preventDefault()
-      const boxEl = t?.closest?.('[data-hl-box-id]')
       setToolbar(null)
       setPopover(null)
       setBoxPalette(null)
       setBoxMenu({
         x: e.clientX,
         y: e.clientY,
-        boxId: boxEl?.getAttribute('data-hl-box-id') ?? undefined,
+        boxId: boxEl.getAttribute('data-hl-box-id') ?? undefined,
       })
     }
     root.addEventListener('contextmenu', onContextMenu)
@@ -1166,37 +1197,23 @@ export function HighlighterLayer({
         </div>
       )}
 
-      {/* the right-click context menu (owner directive 2026-12-06) — the
-       * cursor-path switch of the box highlighter, parked exactly where the
-       * pointer was; “Erase this box” rides along on a committed box */}
+      {/* the right-click menu of a committed box (owner directive
+       * 2026-12-06, re-scoped by the Ctrl+drag follow-up) — activation
+       * lives on the modifier gesture now, so the menu's one row is the
+       * cursor-path erase; everywhere else the browser's native menu is
+       * back */}
       {boxMenu && (
         <div
           ref={boxMenuRef}
           className="hl-floating hl-boxmenu"
           role="menu"
-          aria-label="Highlighter tools"
+          aria-label="Box highlight actions"
           onContextMenu={(e) => e.preventDefault()}
           style={{
             left: Math.min(Math.max(boxMenu.x, 10), window.innerWidth - 240),
             top: Math.min(Math.max(boxMenu.y, 10), window.innerHeight - 120),
           }}
         >
-          <button
-            type="button"
-            role="menuitemcheckbox"
-            aria-checked={boxMode}
-            className="hl-boxmenu-item"
-            onClick={() => {
-              onBoxModeChange(!boxMode)
-              setBoxMenu(null)
-            }}
-          >
-            <SquareDashed className="h-3.5 w-3.5 shrink-0" aria-hidden />
-            <span className="flex-1 text-left">Box highlighter</span>
-            <span className="hl-boxmenu-hint">
-              {boxMode ? 'on · Esc ends' : 'then drag'}
-            </span>
-          </button>
           {boxMenu.boxId && (
             <button
               type="button"
@@ -1488,10 +1505,10 @@ export function HighlightsPanel({
     return (
       <p className="flex items-center gap-2 rounded-lg border border-dashed px-4 py-2.5 text-xs text-muted-foreground">
         <Highlighter className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Select text (double-tap and drag) to highlight it — or right-click the lesson and pick
-        Box highlighter (the button above works too), then drag to frame anything: paragraphs,
-        figures, images. Boxes move by dragging, resize by their corner and edge dots. Six
-        colours, private notes, all saved on this device.
+        Select text (double-tap and drag) to highlight it — or hold Ctrl (⌘) and drag to frame
+        anything in a translucent box: paragraphs, figures, images. Boxes move by dragging,
+        resize by their corner and edge dots. Six colours, private notes, all saved on this
+        device.
       </p>
     )
   }

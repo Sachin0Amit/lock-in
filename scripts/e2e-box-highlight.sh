@@ -1,4 +1,9 @@
 #!/usr/bin/env bash
+# SUPERSEDED by scripts/e2e-box-ctrl-drag.sh (owner directive 2026-12-06:
+# activation is Ctrl+drag, the corner pill is removed) — the triple-tap arm
+# path this suite drives no longer exists. Kept for the gesture-history
+# record; do not run it against the current tree.
+#
 # e2e-box-highlight.sh — BOX HIGHLIGHTER e2e (owner directive 2026-12-04:
 # "triple tap and drag … translucent box … anywhere on book … on svg or img
 # integrate it with highlighter as it is double tap and drag").

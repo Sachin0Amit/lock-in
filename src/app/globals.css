@@ -501,11 +501,10 @@ mark.hl-flash {
 }
 
 /* ------------------------------------------------------------------ */
-/* BOX HIGHLIGHTS (owner directives 2026-12-04 / 2026-12-05) — the     */
-/* Box-highlighter toggle + a plain drag draws a translucent rectangle */
-/* over anything: prose, SVG figures, raster images, tables. Geometry, */
-/* not text — the complement to the classic double-tap-and-drag text   */
-/* highlighter.                                                        */
+/* BOX HIGHLIGHTS (owner directives 2026-12-04 → 2026-12-06) —         */
+/* Ctrl+drag (⌘ on a Mac) draws a translucent rectangle over anything: */
+/* prose, SVG figures, raster images, tables. Geometry, not text — the */
+/* complement to the classic double-tap-and-drag text highlighter.     */
 /* ------------------------------------------------------------------ */
 
 /* the reading pane hosts the box overlay: pane-relative absolute boxes */
@@ -590,18 +589,16 @@ mark.hl-flash {
 }
 
 /* ------------------------------------------------------------------ */
-/* Box-highlighter draw mode (owner directive 2026-12-05) — the toggle */
-/* above the reading pane replaces the triple-tap gesture. While the  */
-/* mode is on the pane IS a drawing surface: crosshair, no text       */
-/* selection. Committed boxes keep their own grab/resize cursors.     */
+/* The Ctrl-held drawing surface (owner directive 2026-12-06) —       */
+/* holding Ctrl (⌘) IS the box-highlighter mode now; the pane         */
+/* promises it with a crosshair while the modifier is down. Text      */
+/* stays selectable (no user-select lockout — Ctrl+A must keep        */
+/* working; the draw itself cancels the press default and             */
+/* .hl-box-drawing locks selection for its duration). Committed       */
+/* boxes keep their own grab/resize cursors.                          */
 /* ------------------------------------------------------------------ */
 .lesson-body.hl-box-armed {
   cursor: crosshair;
-}
-.lesson-body.hl-box-armed,
-.lesson-body.hl-box-armed * {
-  user-select: none !important;
-  -webkit-user-select: none !important;
 }
 
 /* ------------------------------------------------------------------ */
@@ -665,10 +662,10 @@ mark.hl-flash {
 }
 
 /* ------------------------------------------------------------------ */
-/* Right-click context menu (owner directive 2026-12-06) — the CURSOR  */
-/* path to the box highlighter: right-click anywhere in the reading   */
-/* pane (real controls keep their native menu) and the tool switch is  */
-/* one tap away, exactly where the pointer is.                         */
+/* Right-click menu of a committed box (owner directive 2026-12-06,    */
+/* re-scoped by the Ctrl+drag follow-up) — activation lives on the     */
+/* modifier gesture now, so the menu opens only ON a box and its one   */
+/* row is the cursor-path erase. Everywhere else: the native menu.     */
 /* ------------------------------------------------------------------ */
 .hl-boxmenu {
   flex-direction: column;

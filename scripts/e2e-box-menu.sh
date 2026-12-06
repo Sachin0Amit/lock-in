@@ -1,4 +1,10 @@
 #!/usr/bin/env bash
+# SUPERSEDED by scripts/e2e-box-ctrl-drag.sh (owner directive 2026-12-06:
+# activation moved to Ctrl+drag; the corner pill and the menu's
+# Box-highlighter switch are removed) — M1-M5/M9/M10 below drive dead
+# paths. The M8 erase-row path lives on in the new suite (C13). Kept for
+# the record; do not run it against the current tree.
+#
 # e2e-box-menu.sh — BOX HIGHLIGHTER: the right-click context-menu activation
 # + the fresh-commit resize affordance (owner directive 2026-12-06: "the box
 # highliter should [have an]other method to activete it using cursor and it
