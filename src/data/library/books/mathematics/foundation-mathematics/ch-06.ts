@@ -2043,6 +2043,13 @@ export const chapter06: Chapter = {
           kind: 'para',
           text: 'A ratio is a **number** — the answer to "how many times?". A proportion is a **statement** — a sentence built from two ratios and an equality, and sentences can be true or false. The distinction is the old one from Lesson 2.2: $3 + 4$ is an expression (a number waiting to be evaluated), while $3 + 4 = 7$ is an equation (a claim that can be checked). In the same way $3 : 5$ is a ratio — a number — while $3 : 5 :: 6 : 10$ is a proportion — a claim, and in fact a true one. This lesson defines the claim, proves its central law, and turns the law into the working tool that examination papers call **cross-multiplication**.',
         },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-6-3-shop-sacks.webp',
+          alt: 'A soft storybook watercolor scene: a small village grocery shop with a neat row of plump jute rice sacks of different sizes standing side by side on the stone floor, a kind shopkeeper scooping rice from one sack with a small brass scoop, shelves of clay jars behind him, warm morning light falling through a small window.',
+          caption:
+            'One shop, many sacks, a single rate. The sacks differ — some hold 3 kg, some 5 kg, some 8 kg — but the shop prices every one of them at Rs 32 per kilogram, so each sack carries its own share of the same agreement: 3 kg for Rs 96, 5 kg for Rs 160, 8 kg for Rs 256. The picture carries no numerals on purpose — the pairs it dramatizes live on the rate line drawn later in this lesson, where any two of them pass the cross law: one rate, said as many times as the shop has sacks.',
+        },
         { kind: 'heading', text: 'The definition of proportion' },
         {
           kind: 'para',
@@ -2500,6 +2507,44 @@ export const chapter06: Chapter = {
                     'Hence in proportion — $6 : 8 :: 21 : 28$.',
                   ],
                   answer: 'Yes — both ratios are 3 : 4',
+                  figures: [
+                    {
+                      caption:
+                        'The cross test drawn on this claim: the extremes arc pairs 6 with 28 and the means arc pairs 8 with 21, and the two product plates land on the same 168 — one multiplication per side is the whole test, and the read-back shows both ratios wearing the simplest name 3 : 4.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cross-law test on six is to eight as twenty-one is to twenty-eight: the extremes arc pairs six and twenty-eight, the means arc pairs eight and twenty-one, both products are one hundred sixty-eight, so the proportion holds">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">the cross test on 6 : 8 :: 21 : 28 — one multiplication per side</text>
+  <text x="380" y="52" font-size="13" fill="currentColor" text-anchor="middle">the extremes — the outer pair (6, 28)</text>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <path d="M 118 78 Q 358 48 598 78" stroke-dasharray="4 3" />
+    <rect x="60" y="84" width="116" height="56" />
+    <rect x="220" y="84" width="116" height="56" />
+    <rect x="380" y="84" width="116" height="56" />
+    <rect x="540" y="84" width="116" height="56" />
+    <path d="M 278 148 Q 358 184 438 148" stroke-dasharray="4 3" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="118" font-size="19">6</text>
+    <text x="198" y="118" font-size="15">:</text>
+    <text x="278" y="118" font-size="19">8</text>
+    <text x="358" y="118" font-size="15">::</text>
+    <text x="438" y="118" font-size="19">21</text>
+    <text x="518" y="118" font-size="15">:</text>
+    <text x="598" y="118" font-size="19">28</text>
+    <text x="380" y="204" font-size="13">the means — the inner pair (8, 21)</text>
+  </g>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="60" y="214" width="280" height="48" rx="10" />
+    <rect x="420" y="214" width="280" height="48" rx="10" />
+  </g>
+  <g font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">
+    <text x="200" y="244">extremes: 6 × 28 = 168</text>
+    <text x="560" y="244">means: 8 × 21 = 168</text>
+    <text x="380" y="294">168 = 168 — in proportion (both ratios are 3 : 4)</text>
+  </g>
+  <text x="380" y="322" font-size="12" fill="currentColor" text-anchor="middle">the read-back: 6 : 8 = 3 : 4 and 21 : 28 = 3 : 4 — the same ratio twice</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Test whether $5 : 7$ and $35 : 48$ are in proportion.',
@@ -2532,6 +2577,43 @@ export const chapter06: Chapter = {
                     'Hence verified: $9 : 15 :: 24 : 40$ — both ratios are $3 : 5$.',
                   ],
                   answer: 'Extremes 9 and 40; means 15 and 24; both products 360',
+                  figures: [
+                    {
+                      caption:
+                        'The seat map of this proportion with the numbers in place: the outer pair (9 and 40) rides the upper arc, the inner pair (15 and 24) rides the lower arc, each seat carries its own name, and one plate holds both products — 360 and 360, agreeing, with both ratios reducing to 3 : 5.',
+                      svg: `<svg viewBox="0 0 760 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The seat map of nine is to fifteen as twenty-four is to forty: boxes labeled first second third fourth holding nine fifteen twenty-four forty, the extremes nine and forty bracketed above, the means fifteen and twenty-four bracketed below, products three hundred sixty each">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">the four seats of 9 : 15 :: 24 : 40 — who sits where</text>
+  <text x="380" y="54" font-size="13" fill="currentColor" text-anchor="middle">extremes — the outer pair: 9 and 40</text>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <path d="M 118 78 Q 358 48 598 78" stroke-dasharray="4 3" />
+    <rect x="60" y="84" width="116" height="56" />
+    <rect x="220" y="84" width="116" height="56" />
+    <rect x="380" y="84" width="116" height="56" />
+    <rect x="540" y="84" width="116" height="56" />
+    <path d="M 278 148 Q 358 184 438 148" stroke-dasharray="4 3" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="108" font-size="19">9</text>
+    <text x="198" y="108" font-size="15">:</text>
+    <text x="278" y="108" font-size="19">15</text>
+    <text x="358" y="108" font-size="15">::</text>
+    <text x="438" y="108" font-size="19">24</text>
+    <text x="518" y="108" font-size="15">:</text>
+    <text x="598" y="108" font-size="19">40</text>
+    <text x="118" y="130" font-size="10">first</text>
+    <text x="278" y="130" font-size="10">second</text>
+    <text x="438" y="130" font-size="10">third</text>
+    <text x="598" y="130" font-size="10">fourth</text>
+    <text x="380" y="204" font-size="13">means — the inner pair: 15 and 24</text>
+  </g>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="110" y="214" width="540" height="48" rx="10" />
+  </g>
+  <text x="380" y="244" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">9 × 40 = 360  and  15 × 24 = 360 — the products agree</text>
+  <text x="380" y="294" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">verified: 9 : 15 :: 24 : 40 — and both ratios reduce to 3 : 5</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2546,6 +2628,42 @@ export const chapter06: Chapter = {
                     'Hence the fourth term is $28$.',
                   ],
                   answer: '28',
+                  figures: [
+                    {
+                      caption:
+                        'Filling the fourth seat, drawn: the unknown x waits in the amber seat, the cross law hands the equation 12 × x = 336, one division lands x on 28, and the green plate records the fourth term the check confirms.',
+                      svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Filling the fourth seat of twelve is to sixteen as twenty-one is to x: the amber fourth seat holds x, the cross law gives twelve times x equals three hundred thirty-six, dividing by twelve lands on twenty-eight">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">filling the fourth seat: 12 : 16 = 21 : x</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="540" y="70" width="116" height="56" />
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <rect x="60" y="70" width="116" height="56" />
+    <rect x="220" y="70" width="116" height="56" />
+    <rect x="380" y="70" width="116" height="56" />
+    <rect x="540" y="70" width="116" height="56" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="104" font-size="19">12</text>
+    <text x="198" y="104" font-size="15">:</text>
+    <text x="278" y="104" font-size="19">16</text>
+    <text x="358" y="104" font-size="15">=</text>
+    <text x="438" y="104" font-size="19">21</text>
+    <text x="518" y="104" font-size="15">:</text>
+    <text x="598" y="104" font-size="19" font-style="italic">x</text>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="380" y="178" font-size="14">the cross law: 12 × x = 16 × 21 = 336</text>
+    <text x="380" y="208" font-size="14" font-weight="bold">so x = 336 ÷ 12 = 28</text>
+  </g>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="230" y="228" width="300" height="48" rx="10" />
+  </g>
+  <text x="380" y="258" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">the fourth term is 28</text>
+  <text x="380" y="304" font-size="12" fill="currentColor" text-anchor="middle">the check: 12 : 16 = 3 : 4 and 21 : 28 = 3 : 4</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The first, second and fourth terms of a proportion are 10, 25 and 55. Find the third term.',
@@ -2569,6 +2687,42 @@ export const chapter06: Chapter = {
                     'Hence the mean proportional is $21$.',
                   ],
                   answer: '21',
+                  figures: [
+                    {
+                      caption:
+                        'The continued proportion with its mean found: the amber middle seat is occupied by the same b twice, the cross law collapses the chain to b² = 7 × 63 = 441, the square root hands over b = 21, and the chain closes with both ratios at 1 : 3.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mean proportional between seven and sixty-three: the chain seven is to b as b is to sixty-three with the same b in both amber mean seats, b squared equals four hundred forty-one, b equals twenty-one">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">the mean proportional sits in both mean seats: 7 : b :: b : 63</text>
+  <g fill="#f59e0b" opacity="0.3">
+    <rect x="220" y="70" width="116" height="56" />
+    <rect x="380" y="70" width="116" height="56" />
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <rect x="60" y="70" width="116" height="56" />
+    <rect x="220" y="70" width="116" height="56" />
+    <rect x="380" y="70" width="116" height="56" />
+    <rect x="540" y="70" width="116" height="56" />
+    <path d="M 278 134 Q 358 168 438 134" stroke-dasharray="4 3" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="104" font-size="19">7</text>
+    <text x="198" y="104" font-size="15">:</text>
+    <text x="278" y="104" font-size="19" font-style="italic">b</text>
+    <text x="358" y="104" font-size="15">::</text>
+    <text x="438" y="104" font-size="19" font-style="italic">b</text>
+    <text x="518" y="104" font-size="15">:</text>
+    <text x="598" y="104" font-size="19">63</text>
+    <text x="380" y="204" font-size="13">the same b twice — one number in both mean seats</text>
+    <text x="380" y="240" font-size="14">b² = 7 × 63 = 441,  so  b = √441 = 21</text>
+  </g>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="180" y="256" width="400" height="48" rx="10" />
+  </g>
+  <text x="380" y="286" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">the mean proportional is 21</text>
+  <text x="380" y="326" font-size="12" fill="currentColor" text-anchor="middle">the chain closes: 7 : 21 = 1 : 3 = 21 : 63</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Six kg of rice costs Rs 210. What do 15 kg cost at the same rate?',
@@ -2601,6 +2755,39 @@ export const chapter06: Chapter = {
                     'Hence 21 cups.',
                   ],
                   answer: '21 cups',
+                  figures: [
+                    {
+                      caption:
+                        'The recipe scaled as one proportion: the 6-people/9-cups pairing and the 14-people/21-cups pairing sit on the same rate — both columns grow by the same factor 7/3 (14 ÷ 6) — and the per-person plate re-checks it at 1.5 cups each.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The recipe scaled as a proportion: six people pair with nine cups, fourteen people pair with twenty-one cups, both columns scale by seven thirds, and the per-person engine gives one and a half cups each times fourteen equals twenty-one">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">one rate, two seatings — the recipe scales as a proportion</text>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <rect x="110" y="60" width="180" height="52" />
+    <rect x="470" y="60" width="180" height="52" />
+    <line x1="290" y1="86" x2="470" y2="86" />
+    <rect x="110" y="174" width="180" height="52" />
+    <rect x="470" y="174" width="180" height="52" />
+    <line x1="290" y1="200" x2="470" y2="200" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="200" y="91" font-size="14">6 people</text>
+    <text x="560" y="91" font-size="14">9 cups</text>
+    <text x="200" y="205" font-size="14">14 people</text>
+    <text x="560" y="205" font-size="14">21 cups</text>
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <line x1="380" y1="122" x2="380" y2="162" />
+  </g>
+  <polygon points="380,168 375,158 385,158" fill="currentColor" />
+  <text x="396" y="150" font-size="12" fill="currentColor" text-anchor="start">both columns scale × 7/3 (14 ÷ 6)</text>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="130" y="254" width="500" height="48" rx="10" />
+  </g>
+  <text x="380" y="284" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">the per-person engine agrees: 9 ÷ 6 = 1.5 cups each, and 1.5 × 14 = 21</text>
+  <text x="380" y="334" font-size="12" fill="currentColor" text-anchor="middle">the cross law reads it: 14 : 6 = x : 9, so 6x = 126 and x = 21</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2625,6 +2812,56 @@ export const chapter06: Chapter = {
                     'Hence alternendo: the means may trade seats, because the cross products cannot tell.',
                   ],
                   answer: 'Proved — the cross products ad = bc serve the swapped claim too; 3 : 6 :: 5 : 10 checks',
+                  figures: [
+                    {
+                      caption:
+                        'Alternendo drawn as a seat trade: the double-headed arc swaps the means 5 and 6 between the two claims, and the product line shows the same 30 and 30 on both sides — the cross products cannot tell the swap happened, so both claims are true and both sides reduce to 1 : 2.',
+                      svg: `<svg viewBox="0 0 760 368" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Alternendo on three is to five as six is to ten: the means five and six trade seats along a double-headed arc giving three is to six as five is to ten, the cross products stay thirty and thirty, both claims true">
+  <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">alternendo: the means trade seats, the products never move</text>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <rect x="60" y="64" width="116" height="56" />
+    <rect x="220" y="64" width="116" height="56" />
+    <rect x="380" y="64" width="116" height="56" />
+    <rect x="540" y="64" width="116" height="56" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="98" font-size="19">3</text>
+    <text x="198" y="98" font-size="15">:</text>
+    <text x="278" y="98" font-size="19">5</text>
+    <text x="358" y="98" font-size="15">::</text>
+    <text x="438" y="98" font-size="19">6</text>
+    <text x="518" y="98" font-size="15">:</text>
+    <text x="598" y="98" font-size="19">10</text>
+  </g>
+  <g stroke="currentColor" fill="none" stroke-width="1.2">
+    <path d="M 278 128 Q 358 170 438 128" />
+  </g>
+  <polygon points="438,128 426,129 431,137" fill="currentColor" />
+  <polygon points="278,128 290,129 285,137" fill="currentColor" />
+  <text x="380" y="196" font-size="12" font-style="italic" fill="currentColor" text-anchor="middle">alternendo — swap the means</text>
+  <g stroke="currentColor" fill="none" stroke-width="1">
+    <rect x="60" y="214" width="116" height="56" />
+    <rect x="220" y="214" width="116" height="56" />
+    <rect x="380" y="214" width="116" height="56" />
+    <rect x="540" y="214" width="116" height="56" />
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="118" y="248" font-size="19">3</text>
+    <text x="198" y="248" font-size="15">:</text>
+    <text x="278" y="248" font-size="19">6</text>
+    <text x="358" y="248" font-size="15">::</text>
+    <text x="438" y="248" font-size="19">5</text>
+    <text x="518" y="248" font-size="15">:</text>
+    <text x="598" y="248" font-size="19">10</text>
+    <text x="380" y="296" font-size="13">the products cannot tell: 3 × 10 = 30 and 5 × 6 = 30, again 3 × 10 = 30 and 6 × 5 = 30</text>
+  </g>
+  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+    <rect x="130" y="312" width="500" height="44" rx="10" />
+  </g>
+  <text x="380" y="340" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">both claims are true — and both sides reduce to 1 : 2</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

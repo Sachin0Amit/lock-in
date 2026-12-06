@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-06 10:04:15 (Asia/Kolkata)",
+  "generated": "2026-12-06 22:04:46 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1769,8 +1769,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4132,
-                "readMins": 21,
+                "words": 4532,
+                "readMins": 23,
                 "concepts": [
                   "Proportion",
                   "Extremes and means",
@@ -1799,6 +1799,7 @@
                 ],
                 "blockCounts": {
                   "para": 20,
+                  "image": 1,
                   "heading": 7,
                   "example": 9,
                   "list": 2,
@@ -1968,7 +1969,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 22736
+            "words": 23136
           },
           {
             "number": 7,
@@ -65637,13 +65638,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 566,
-      "totalLines": 376580,
+      "totalLines": 376817,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 333833,
+        "src/data/library (content model + books)": 334070,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -122750,6 +122751,147 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "beebbc9f0f78404b01473ad569fb0818df9f574b",
+      "short": "beebbc9",
+      "date": "2026-12-06 04:36",
+      "message": "figures lane: run 24 — fm-rates-and-unit-rates (6.2) enriched: Pass A 2/2 clean (thirteenth consecutive clean Pass A; the recurring cream-card dark-capture premise error re-refuted by pixel sampling — page rgb(21,18,15) IS dark, panel rgb(255,253,245) card-by-design), Pass B ink-sketch watercolor road-journey raster 5/5 at road attempt 2 (slot 1; the first-choice grocer balance-scene family rejected 3/3 on physics coherence — pan detached from chains / beam tilted / pans resting on the table — then the road pivot's attempt 1 missed the regular post row; vintage car + regular equal-interval blank marker-post row in correct perspective, embedded after the units-dress para, caption ties the post rhythm to uniform speed and hands the numerals to the journey map, SOURCE_LOG fm-6-2-road-journey), Pass C +6 solution SVGs (L1Q1 the Rs 240 roll in eight Rs 30 metre cells; L2Q2 the two-pedal engine six Rs 15 cells = Rs 90 -> divide arrow -> fourteen Rs 15 cells = Rs 210; L3Q1 the 7-hour bar grown from the 4-hour one with green dashed +180 km extension; L4Q1 the 5/18 conversion bridge 54 km/h <-> 15 m/s with both arrows + arithmetic; L5Q2 the two-leg journey with green honest 270÷5=54 plate vs red mean-fraud 55×5=275 plate; L6Q2 the time-weighted bar — widths are the TIMES — honest 210÷3=70 vs red 75×3=225; every drawn value code-verified pre-draw via scripts/verify-fm-62-figures.py 35/35 incl. quiz keys [1,0,1,2,1]); the DOM detector caught L4Q1's '× 3.6' label grazing the down-arrow arithmetic band (TEXT/TEXT 2.4px) — fixed AT SOURCE with recomputed y rows 130→126/140→164/166→184, re-packed, re-audited 0 issues over all 8 expanded SVGs; three dark-sheet VLM misreads ('+2 h', '(30+60)', '0 km/h') REFUTED by 2x/3x close-crops ('+3 h more → +180 km', '(50 + 60) ÷ 2 = 55', '60 km/h / for 2 h' exact); gates tsc 0 errors repo-wide (the upstream pulls resolved the old 375-error wip baseline — new cleaner bar, 0 in ch-06) / lint 0 (5 standing warnings) / pack verify PASS / route 200 (dev server died twice mid-run, setsid restart law both times) / KaTeX 0 errors (118 nodes) / DOM 0 on all 8 expanded SVGs / VLM light 6/6 + dark 8/8 / raster naturalWidth 895 after scroll-into-view (lazy by design) / quiz 5/5 live 'You scored 5/5' on intended picks [1,0,1,2,1] (first drive mis-landed through the CtrlKSearch button matching the /^[A-D]/ option filter — re-driven cleanly on the quiz section's own buttons) / no overflow at 1280px AND 390px / console 0 errors (one benign Next LCP advisory); ledgers WORKLOG + SOURCE_LOG + FIGURE_AUDIT_LOG (+11) + queue refreshed + §10.3 doc sync (WORK_INVENTORY regenerated, PROGRESS updated line + figuresLaneRun24 key, counts unchanged figures-only) + pointer advanced (run 25: 6.3 fm-proportion-and-cross-multiplication, styleCursor 2 soft storybook watercolor)",
+      "filesChanged": 10,
+      "insertions": 4262,
+      "deletions": 3671,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 40,
+          "del": 33
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 35,
+          "del": 35
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3597,
+          "del": 3590
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 231,
+          "del": 13
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-6-2-road-journey.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-6-2-road-journey.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-06.ts",
+          "add": 321,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6d2d035cbd833a901b941a471cb6d97b75a6b0f2",
+      "short": "6d2d035",
+      "date": "2026-12-06 04:36",
+      "message": "figures lane: run 24 push record — aca3726..beebbc9 synced first-try, ls-remote verified == HEAD, tree clean at run end",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "35908e270dd19f8bd8cdf9a069b4e5347281aa57",
+      "short": "35908e2",
+      "date": "2026-12-06 04:37",
+      "message": "figures lane: run 24 push record amended — the recorded sha now names the tip this record itself pushed (6d2d035), ls-remote verified",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "18c6ed16f263eb9c5d37696103fa16cafe7b51b6",
+      "short": "18c6ed1",
+      "date": "2026-12-06 04:37",
+      "message": "figures lane: run 24 push record final — names the content-tree sha beebbc9 it verified (a record cannot name its own commit); record commits 6d2d035/35908e2 ride on top, each verified by the next ls-remote",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "3b070a34482e0c0b8f79fd1028096fee34674d1f",
+      "short": "3b070a3",
+      "date": "2026-12-06 08:25",
+      "message": "svg-audit: toolkit + report refresh (state/ gitignored)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "93ffceb4be739644b97bdd0df038a2bbdb06aa3e",
+      "short": "93ffceb",
+      "date": "2026-12-06 08:26",
+      "message": "svg-audit: report timestamp refresh",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -122759,7 +122901,7 @@
     "chaptersWritten": 88,
     "chaptersInProgress": 1,
     "lessonsWritten": 400,
-    "wordsAuthored": 2930417,
+    "wordsAuthored": 2930817,
     "termsDefined": 3628,
     "quizItems": 2000,
     "exerciseQuestions": 5206,
@@ -122769,7 +122911,7 @@
       "heading": 2804,
       "list": 417,
       "terms": 487,
-      "image": 51,
+      "image": 52,
       "equation": 663,
       "figure": 1316,
       "derivation": 827,

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-06 (figures lane run 24: fm-rates-and-unit-rates 6.2 enriched — 2 body re-audited clean (13th clean Pass A), road-journey ink-sketch watercolor raster (balance-scene family 3/3 rejected then pivot), 6 solution SVGs with 1 DOM label-graze fixed at source; counts unchanged, figures-only enrichment)",
+  "updated": "2026-12-07 (figures lane run 25: fm-proportion-and-cross-multiplication 6.3 enriched — 2 body re-audited clean (14th clean Pass A), storybook watercolor shop-sacks raster (first-attempt 5/5), 6 solution SVGs; counts unchanged, figures-only enrichment)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3607,5 +3607,11 @@
     "lesson": "foundation-mathematics 6.2 fm-rates-and-unit-rates",
     "shape": "ENRICH — three passes complete (A clean 2/2, B raster at road attempt 2 after balance-family 3/3 rejects + road reject 1, C +6 solution SVGs incl. 1 DOM catch fixed at source), gates green, pointer advanced to 6.3 slot 2",
     "detail": "Pass A: body 2/2 DOM 0 + VLM light+dark PASS (cream-card dark premise re-refuted by pixels) - 0 fixes, 13th consecutive clean Pass A. Pass B: fm-6-2-road-journey.webp ink sketch + watercolor wash (slot 1), embedded after the units-dress para, 5-point PASS. Pass C: 6 solution SVGs (L1Q1 metre-cell roll, L2Q2 two-pedal engine, L3Q1 7-hour bar, L4Q1 5/18 conversion bridge, L5Q2 two-leg honest-vs-fraud plates, L6Q2 time-weighted bar), all values code-verified (verify-fm-62-figures.py 35/35); DOM caught L4Q1 label graze, fixed at source, re-audit 0. Gates: tsc 0 repo-wide (cleaner baseline after upstream wip resolution), lint 0, pack PASS, route 200, KaTeX 0, DOM 0 all 8 expanded, VLM light 6/6 + dark 8/8, quiz 5/5 live [1,0,1,2,1], no overflow 1280+390, console 0. Counts unchanged."
+  },
+  "figuresLaneRun25": {
+    "date": "2026-12-07",
+    "fire": "scheduled 03:35 IST slot (job 557902, fired 00:05 +08:00)",
+    "lesson": "foundation-mathematics 6.3 fm-proportion-and-cross-multiplication",
+    "shape": "ENRICH — three passes complete (A clean 2/2 DOM 0 + VLM light/dark, 0 fixes, 14th consecutive clean Pass A; B raster first-attempt 5/5 storybook watercolor slot 2 fm-6-3-shop-sacks; C +6 solution SVGs all DOM 0 + VLM light+dark PASS, 87/87 value checks; quiz re-driven live 5/5 picks 0/1/2/3/2; gates tsc 0 / lint 0 / pack PASS / route 200 / KaTeX 0 / overflow 390+1280 none)"
   }
 }

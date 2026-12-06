@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-06 (run 24 done — fm-rates-and-unit-rates 6.2 enriched: Pass A 2/2 clean (thirteenth consecutive clean Pass A; cream-card dark premise re-refuted by pixel sampling), Pass B ink-sketch watercolor road-journey raster (road attempt 2 PASS 5/5 after the balance-scene family 3/3 physics rejects + road reject 1), Pass C +6 solution SVGs (L1Q1 metre-cell roll, L2Q2 two-pedal engine, L3Q1 7-hour bar, L4Q1 5/18 conversion bridge — 1 DOM label-graze fixed AT SOURCE, L5Q2 honest-vs-fraud plates, L6Q2 time-weighted bar; 35+ value checks ALL PASS via scripts/verify-fm-62-figures.py; quiz keys re-verified live 5/5 [1,0,1,2,1]); run 25 targets 6.3 fm-proportion-and-cross-multiplication, style slot 2 soft storybook watercolor",
+  "updated": "2026-12-07 (run 25 done — fm-proportion-and-cross-multiplication 6.3 enriched: Pass A 2/2 clean (fourteenth consecutive clean Pass A), Pass B storybook watercolor shop-sacks raster FIRST-ATTEMPT 5/5 (slot 2; SOURCE_LOG fm-6-3-shop-sacks), Pass C +6 solution SVGs (L1Q1 cross-test plates 168/168, L2Q2 numbered seat map 360/360, L3Q1 amber fourth-seat fill x=28, L4Q1 mean-proportional chain b²=441, L5Q2 recipe scaling ×7/3, L6Q2 alternendo seat trade 30/30; 87/87 value checks via scripts/verify-fm-63-figures.py incl. quiz keys); DOM 0 on all 8 expanded SVGs, VLM light 6/6 + dark 6/6; quiz re-driven live 5/5 picks 0/1/2/3/2; gates tsc 0 / lint 0 / pack PASS / route 200 / KaTeX 0 / overflow 390+1280 none); run 26 targets 6.4 fm-direct-and-inverse-variation, style slot 3 isometric miniature diorama",
   "lane": "figures",
   "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
   "current": {
     "book": "foundation-mathematics",
     "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
     "chapter": 6,
-    "lessonId": "fm-proportion-and-cross-multiplication",
-    "lessonTitle": "Proportion and Cross-Multiplication",
+    "lessonId": "fm-direct-and-inverse-variation",
+    "lessonTitle": "Direct and Inverse Variation",
     "status": "pending",
-    "statusNote": "run 25 target; 6.2 enriched in run 24 (2/2 body clean, road-journey ink-sketch raster, 6 solution SVGs incl. one DOM label-graze fix at source; quiz 5/5 re-verified live, no accuracy catch); chapter 6 continues — proportion and cross-multiplication (6.3), direct and inverse variation (6.4), scaling maps models and recipes (6.5)"
+    "statusNote": "run 26 target; 6.3 enriched in run 25 (2/2 body clean, storybook watercolor shop-sacks raster first-attempt 5/5, 6 solution SVGs all DOM 0 + VLM PASS; quiz 5/5 re-verified live, no accuracy catch); chapter 6 continues — direct and inverse variation (6.4), scaling maps models and recipes (6.5)"
   },
   "order": [
     {
@@ -54,8 +54,8 @@
     "paper-cut layered collage",
     "retro screen-print with grain, limited warm palette"
   ],
-  "styleCursor": 2,
-  "styleCursorNote": "run 24 carried slot 1 (hand-drawn ink sketch with warm watercolor wash) for fm-rates-and-unit-rates — the road-journey raster (vintage car + regular equal-interval blank marker-post row) PASSED the 5-point audit at road attempt 2 after the first-choice balance-scene family was rejected 3/3 on physics coherence (pan detached / beam tilted / pans resting) and road attempt 1 missed the regular post row (SOURCE_LOG fm-6-2-road-journey); the cursor advances per lesson, so run 25 for fm-proportion-and-cross-multiplication carries slot 2 (soft storybook watercolor scene).",
+  "styleCursor": 3,
+  "styleCursorNote": "run 25 carried slot 2 (soft storybook watercolor scene) for fm-proportion-and-cross-multiplication — the shop-sacks raster (village grocery shop, row of jute rice sacks of different sizes, shopkeeper scooping) PASSED the 5-point audit FIRST ATTEMPT (SOURCE_LOG fm-6-3-shop-sacks); the cursor advances per lesson, so run 26 for fm-direct-and-inverse-variation carries slot 3 (isometric miniature diorama).",
   "accuracyCatches": [
     {
       "run": 18,
@@ -78,10 +78,10 @@
     "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
   ],
   "lastDone": {
-    "lessonId": "fm-rates-and-unit-rates",
-    "date": "2026-12-06",
-    "run": "figures lane run 24 (job 557902, 09:35 IST slot)",
-    "summary": "Step-0: repo re-discovered at /home/z/my-project (recycle mounts the repo at project root); anonymous fetch 4f5e404..aca3726 fast-forwarded clean; tsc baseline improved upstream to 0 repo-wide. Pass A: body 2/2 audited (two-rulers kg↔Rs + journey map) — DOM 0, VLM light PASS both, dark PASS both (cream-card premise re-refuted by pixel sampling rgb(21,18,15)/rgb(255,253,245)); 0 fixes — thirteenth consecutive clean Pass A. Pass B: raster ADDED fm-6-2-road-journey.webp (ink sketch watercolor slot 1; road attempt 2 PASS 5/5 after balance family 3/3 physics rejects — pan detached/beam tilted/pans resting — and road reject 1; SOURCE_LOG fm-6-2-road-journey). Pass C: 6 solution SVGs (L1Q1 8-metre-cell roll; L2Q2 two-pedal engine 6×15=90→14×15=210; L3Q1 7-hour bar 4 solid+3 dashed; L4Q1 5/18 conversion bridge; L5Q2 two-leg honest 54 vs fraud 55×5=275; L6Q2 time-weighted honest 70 vs fraud 75×3=225) — all values code-verified pre-draw (scripts/verify-fm-62-figures.py 35/35); DOM caught L4Q1 TEXT/TEXT 2.4px label graze, fixed AT SOURCE (y rows 130→126/140→164/166→184), re-audit 0 over all 8 SVGs; three dark-sheet VLM misreads refuted by 2x/3x close-crops ('+3 h more', '(50+60)÷2=55', '60 km/h for 2 h' exact). Gates: tsc 0 repo-wide (upstream wip resolution; 0 in ch-06), lint 0 (5 standing warnings), pack verify PASS, route 200 (dev server died twice, setsid restarts), KaTeX 0 (118 nodes), DOM 0 all 8 expanded SVGs, VLM light 6/6 + dark 8/8, raster naturalWidth 895 after scroll-into-view, quiz 5/5 live [1,0,1,2,1] ('You scored 5/5', 5 check-icons, 0 rose), no overflow 1280+390, console 0 (one benign Next LCP advisory). TOOLING notes: audit-svg-overlaps.sh does not expand solutions — expanded one-at-a-time with fresh queries (cached-reference forEach race hits Radix re-renders) and the detector run inline; first quiz drive mis-landed through 'CtrlKSearch' matching the /^[A-D]/ option filter — re-driven on the quiz section's own buttons. Second-lesson deferral noted per the never-half-enrich law."
+    "lessonId": "fm-proportion-and-cross-multiplication",
+    "date": "2026-12-07",
+    "run": "figures lane run 25 (job 557902, 03:35 IST slot, fired 00:05 +08:00)",
+    "summary": "Step-0: repo re-discovered at /home/z/my-project; anonymous fetch aca3726..93ffceb fast-forwarded clean; tsc baseline 0 repo-wide. Pass A: body 2/2 audited (four-seats diagram + Rs 32/kg line-of-agreement) — DOM 0, VLM light PASS both, dark PASS both; 0 fixes — fourteenth consecutive clean Pass A. Pass B: raster ADDED fm-6-3-shop-sacks.webp (storybook watercolor slot 2; FIRST-ATTEMPT 5/5; SOURCE_LOG fm-6-3-shop-sacks). Pass C: 6 solution SVGs (L1Q1 cross-test 168/168; L2Q2 numbered seat map 360/360; L3Q1 amber fourth-seat fill 28; L4Q1 mean-proportional chain b²=441 with real ²/√ glyphs; L5Q2 recipe scaling ×7/3 both columns; L6Q2 alternendo seat trade 30/30) — all values code-verified pre-draw (scripts/verify-fm-63-figures.py 87/87 incl. quiz keys [0,1,2,3,2]); DOM 0 issues over all 8 expanded SVGs FIRST TIME; VLM light 6/6 + dark 6/6; raster naturalWidth 895 after scroll-into-view (lazy by design); quiz 5/5 live 'You scored 5/5' on intended picks [0,1,2,3,2]; observed console 401 = app's signed-out /api/auth/me probe (pre-existing, unrelated); no overflow at 1280px AND 390px. TOOLING note: agent-browser daemon unstable mid-run — capture/audit/E2E switched to direct Playwright scripts (scripts/capture-fig63.js, scripts/e2e-fm-63.js) with explicit headless-shell executablePath; dev server died once, setsid re-green. Gates: tsc 0 repo-wide / lint 0 (5 standing warnings) / pack verify PASS / route 200 / KaTeX 0. Second-lesson deferral noted per the never-half-enrich law."
   },
   "history": [
     {
@@ -265,6 +265,13 @@
       "lesson": "fm-rates-and-unit-rates",
       "verdict": "done",
       "figures": "2 body re-audited (0 fixes — thirteenth clean Pass A; 1 VLM premise error re-refuted by pixels) + raster added at road attempt 2 (balance family 3/3 rejects + road reject 1; slot 1 ink sketch) + 6 solution SVGs added (1 DOM label-graze fixed AT SOURCE, re-audited to 0; 3 dark-sheet misreads refuted by close-crop; 35/35 value checks; quiz keys re-verified live 5/5)"
+    },
+    {
+      "run": 25,
+      "date": "2026-12-07",
+      "lesson": "fm-proportion-and-cross-multiplication",
+      "verdict": "done",
+      "figures": "2 body re-audited (0 fixes — fourteenth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (storybook watercolor shop-sacks, slot 2) + 6 solution SVGs added (all first-pass PASS; 87/87 value checks incl. quiz keys; quiz keys re-verified live 5/5)"
     }
   ]
 }

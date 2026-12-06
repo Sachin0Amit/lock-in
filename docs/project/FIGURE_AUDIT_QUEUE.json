@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
@@ -241,8 +241,8 @@
       "chapter": 6,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-07",
+      "note": "figures lane run 25: 2 body figs re-audited DOM 0 + VLM light+dark PASS (0 fixes - 14th clean Pass A); +1 storybook watercolor shop-sacks raster (style slot 2; first-attempt 5/5, webp q88, in-context light+dark); +6 solution SVGs (L1Q1 cross-test plates 168/168; L2Q2 numbered seat map 360/360; L3Q1 amber fourth-seat fill x=28; L4Q1 mean-proportional chain b^2=441; L5Q2 recipe scaling both columns x 7/3; L6Q2 alternendo seat trade 30/30) - all DOM 0 on the expanded page, VLM light 6/6 + dark 6/6; 87/87 value checks scripts/verify-fm-63-figures.py incl. quiz keys; quiz re-driven live 5/5 picks 0/1/2/3/2; tsc 0, lint 0, pack PASS, KaTeX 0, overflow 390/1280 none; observed console error is the app's signed-out /api/auth/me probe (pre-existing, unrelated)"
     },
     {
       "lessonId": "fm-direct-and-inverse-variation",
