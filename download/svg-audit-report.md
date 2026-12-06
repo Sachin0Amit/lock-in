@@ -1,11 +1,11 @@
 # LockIn Library — SVG Deep Audit Report
 
-Generated 2026-12-05 16:25 · detector: root-space (CTM-mapped), house halo law (paint-order stroke + white stroke = clean), clip tolerance 1.5u, intentional strike / box / ring seatings exempt.
+Generated 2026-12-06 00:27 · detector: root-space (CTM-mapped), house halo law (paint-order stroke + white stroke = clean), clip tolerance 1.5u, intentional strike / box / ring seatings exempt.
 
 ## Scope
 
-- Lessons audited: **396 / 396** registered written lessons
-- Figures audited: **1377** (body figures + solution figures rendered in-page)
+- Lessons audited: **400 / 400** registered written lessons
+- Figures audited: **1408** (body figures + solution figures rendered in-page)
 - Error-figures: **0** across 0 lessons
 - Issue census: none
 
