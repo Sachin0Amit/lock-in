@@ -38,6 +38,12 @@
  * a committed box carries eight corner/edge handles; dragging one resizes
  * it and pointer-up re-anchors exactly like a move (same moveBox action:
  * geometry + label rewritten, colour, note and identity kept).
+ *
+ * Owner directive 2026-12-06: "the box highliter should [have an]other
+ * method to activete it using cursor" — the reading pane's right-click
+ * context menu carries the same draw-mode switch as the toggle pill (the
+ * store itself is unchanged; add() now returns the new id so the layer can
+ * light the just-committed box's resize handles for a beat).
  */
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'

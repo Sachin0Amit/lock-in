@@ -19,6 +19,18 @@
  *    the complement to the double-tap-and-drag text highlighter, covering
  *    everything text selection cannot reach. Escape (or the button again)
  *    switches the mode off.
+ *  - RIGHT-CLICK THE READING PANE (owner directive 2026-12-06: “the box
+ *    highliter should [have an]other method to activete it using cursor”):
+ *    a context menu opens AT THE CURSOR with the same switch — “Box
+ *    highlighter”, one tap and the pane arms. No reaching for the button
+ *    above; the tool is always exactly where the pointer is. Right-click
+ *    ON a committed box also offers “Erase this box”. Real controls
+ *    (links, quiz options, inputs) keep their native menu.
+ *  - AFTER A COLOUR COMMITS, the new box wears its resize handles for ~3
+ *    seconds (owner directive 2026-12-06: “after i highlite using box i
+ *    should be able to resize the box”) — resizing is not a hidden
+ *    hover-only trick but on screen the moment the ink lands; the handle
+ *    grab area is 22 px (a 12 px dot + an invisible apron).
  *  - DRAG a committed box to MOVE it (owner directive 2026-12-04, the
  *    follow-up: “i should be able to drag the box also after selection
  *    highlight feature updation”): press on the box and move — past 6 px
@@ -177,6 +189,15 @@ interface PopoverState {
   below: boolean
 }
 
+/** the right-click context menu (owner directive 2026-12-06) — the
+ *  cursor-path activation of the box highlighter. `boxId` is set when the
+ *  right-click landed on a committed box, which gains its own erase row */
+interface BoxMenuState {
+  x: number
+  y: number
+  boxId?: string
+}
+
 export function HighlighterLayer({
   lessonId,
   rootRef,
@@ -275,6 +296,14 @@ export function HighlighterLayer({
   /** when the last move/resize drag ended — the click a browser fires right
    *  after a drag must not pop the popover */
   const lastBoxDragEndRef = useRef(0)
+  /** the right-click context menu (owner directive 2026-12-06) — the
+   *  cursor-path switch of the box highlighter, plus “Erase this box”
+   *  when the right-click landed on one */
+  const [boxMenu, setBoxMenu] = useState<BoxMenuState | null>(null)
+  const boxMenuRef = useRef<HTMLDivElement>(null)
+  /** the box committed last (owner directive 2026-12-06) — its handles stay
+   *  visible ~3 s so “it resizes” is on screen the moment the colour lands */
+  const [freshBox, setFreshBox] = useState<string | null>(null)
 
   const boxes = useMemo(() => list.filter(isBox), [list])
 
@@ -528,6 +557,84 @@ export function HighlighterLayer({
     return () => window.removeEventListener('keydown', onKey)
   }, [boxMode, onBoxModeChange, rootRef])
 
+  /* ---- the right-click context menu (owner directive 2026-12-06: “the
+   * box highliter should [have an]other method to activete it using
+   * cursor”). A contextmenu anywhere in the reading pane opens our own
+   * small menu AT THE CURSOR: the Box-highlighter switch (plus “Erase
+   * this box” when the click landed on one). Real controls — links, quiz
+   * options, inputs — keep their native menu; a live gesture (draw, move,
+   * resize) owns the pointer and gets no menu. */
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const onContextMenu = (e: MouseEvent) => {
+      if (armRef.current || boxDragRef.current || boxResizeRef.current) {
+        e.preventDefault() // mid-gesture — no menu, native or ours
+        return
+      }
+      const t = e.target as Element | null
+      /* native menu survives on interactive elements (the pane's own
+       * buttons, quiz options, links, form fields, collapsibles) — but a
+       * stale custom menu of ours, if one is open, steps aside for it */
+      if (
+        t?.closest?.(
+          'a, button, input, select, textarea, summary, label, [contenteditable="true"]',
+        )
+      ) {
+        setBoxMenu(null)
+        return
+      }
+      e.preventDefault()
+      const boxEl = t?.closest?.('[data-hl-box-id]')
+      setToolbar(null)
+      setPopover(null)
+      setBoxPalette(null)
+      setBoxMenu({
+        x: e.clientX,
+        y: e.clientY,
+        boxId: boxEl?.getAttribute('data-hl-box-id') ?? undefined,
+      })
+    }
+    root.addEventListener('contextmenu', onContextMenu)
+    return () => root.removeEventListener('contextmenu', onContextMenu)
+  }, [rootRef])
+
+  /* close the context menu: outside pointerdown, Escape, scroll (only when
+   * the page actually moved — the position-aware guard every floater here
+   * carries, because scroll events fire async), resize */
+  useEffect(() => {
+    if (!boxMenu) return
+    const y0 = window.scrollY
+    const onPointerDown = (e: PointerEvent) => {
+      if (boxMenuRef.current && !boxMenuRef.current.contains(e.target as Node)) setBoxMenu(null)
+    }
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setBoxMenu(null)
+    }
+    const onClose = () => {
+      if (Math.abs(window.scrollY - y0) < 0.5) return
+      setBoxMenu(null)
+    }
+    document.addEventListener('pointerdown', onPointerDown, true)
+    document.addEventListener('keydown', onKey)
+    window.addEventListener('scroll', onClose, { passive: true, capture: true })
+    window.addEventListener('resize', onClose)
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown, true)
+      document.removeEventListener('keydown', onKey)
+      window.removeEventListener('scroll', onClose, { capture: true })
+      window.removeEventListener('resize', onClose)
+    }
+  }, [boxMenu])
+
+  /* the just-committed box keeps its handles for ~3 s (owner directive
+   * 2026-12-06) — then they retire to the hover/popover path as before */
+  useEffect(() => {
+    if (!freshBox) return
+    const t = window.setTimeout(() => setFreshBox(null), 3000)
+    return () => window.clearTimeout(t)
+  }, [freshBox])
+
   /* selection toolbar — follows the live selection inside the pane */
   useEffect(() => {
     if (typeof document === 'undefined') return
@@ -684,11 +791,15 @@ export function HighlighterLayer({
   )
 
   /* commit the just-drawn box in the chosen colour — the box-draft
-   * palette's counterpart of applyColor (owner directive 2026-12-04) */
+   * palette's counterpart of applyColor (owner directive 2026-12-04).
+   * The fresh id lights the box's resize handles for ~3 s (owner directive
+   * 2026-12-06) — “after i highlite using box i should be able to resize
+   * the box” is visible on screen the moment the ink lands */
   const applyBoxColor = useCallback(
     (color: HighlightColor) => {
       if (!boxPalette) return
-      add({ kind: 'box', lessonId, color, label: boxPalette.label, ...boxPalette.geom })
+      const id = add({ kind: 'box', lessonId, color, label: boxPalette.label, ...boxPalette.geom })
+      setFreshBox(id)
       setBoxPalette(null)
     },
     [add, lessonId, boxPalette],
@@ -946,8 +1057,10 @@ export function HighlighterLayer({
               const live = boxDrag?.id === b.id ? boxDrag : null
               const d = live ?? p
               /* the open popover keeps a box "selected" — the touch path to
-               * its resize handles (hover is the mouse path) */
+               * its resize handles (hover is the mouse path); a just-committed
+               * box shows them too for ~3 s (owner directive 2026-12-06) */
               const active = popover?.id === b.id
+              const fresh = freshBox === b.id
               return (
                 <div
                   key={b.id}
@@ -957,7 +1070,7 @@ export function HighlighterLayer({
                         ? ' hl-box-dragging'
                         : ' hl-box-resizing'
                       : ''
-                  }${active ? ' hl-box-active' : ''}`}
+                  }${active ? ' hl-box-active' : ''}${fresh ? ' hl-box-fresh' : ''}`}
                   data-hl-box-id={b.id}
                   role="button"
                   tabIndex={0}
@@ -1053,6 +1166,54 @@ export function HighlighterLayer({
         </div>
       )}
 
+      {/* the right-click context menu (owner directive 2026-12-06) — the
+       * cursor-path switch of the box highlighter, parked exactly where the
+       * pointer was; “Erase this box” rides along on a committed box */}
+      {boxMenu && (
+        <div
+          ref={boxMenuRef}
+          className="hl-floating hl-boxmenu"
+          role="menu"
+          aria-label="Highlighter tools"
+          onContextMenu={(e) => e.preventDefault()}
+          style={{
+            left: Math.min(Math.max(boxMenu.x, 10), window.innerWidth - 240),
+            top: Math.min(Math.max(boxMenu.y, 10), window.innerHeight - 120),
+          }}
+        >
+          <button
+            type="button"
+            role="menuitemcheckbox"
+            aria-checked={boxMode}
+            className="hl-boxmenu-item"
+            onClick={() => {
+              onBoxModeChange(!boxMode)
+              setBoxMenu(null)
+            }}
+          >
+            <SquareDashed className="h-3.5 w-3.5 shrink-0" aria-hidden />
+            <span className="flex-1 text-left">Box highlighter</span>
+            <span className="hl-boxmenu-hint">
+              {boxMode ? 'on · Esc ends' : 'then drag'}
+            </span>
+          </button>
+          {boxMenu.boxId && (
+            <button
+              type="button"
+              role="menuitem"
+              className="hl-boxmenu-item hl-boxmenu-danger"
+              onClick={() => {
+                remove(boxMenu.boxId as string)
+                setBoxMenu(null)
+              }}
+            >
+              <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden />
+              <span className="flex-1 text-left">Erase this box</span>
+            </button>
+          )}
+        </div>
+      )}
+
       {/* selection palette — six colours + undo for the selected highlight */}
       {toolbar && (
         <div
@@ -1138,6 +1299,11 @@ export function HighlighterLayer({
               <>&ldquo;{hl.text}&rdquo;</>
             )}
           </p>
+          {hl.kind === 'box' && (
+            <p className="mt-1 text-[11px] leading-4 text-muted-foreground">
+              Drag to move · drag the corner or edge dots to resize
+            </p>
+          )}
           <div className="mt-2.5 flex items-center gap-1.5">
             {HIGHLIGHT_COLORS.map((c) => (
               <button
@@ -1322,9 +1488,10 @@ export function HighlightsPanel({
     return (
       <p className="flex items-center gap-2 rounded-lg border border-dashed px-4 py-2.5 text-xs text-muted-foreground">
         <Highlighter className="h-3.5 w-3.5 shrink-0" aria-hidden />
-        Select text (double-tap and drag) to highlight it — or switch on the Box highlighter above the
-        lesson and drag to frame anything: paragraphs, figures, images. Boxes move by dragging, resize
-        by their corners. Six colours, private notes, all saved on this device.
+        Select text (double-tap and drag) to highlight it — or right-click the lesson and pick
+        Box highlighter (the button above works too), then drag to frame anything: paragraphs,
+        figures, images. Boxes move by dragging, resize by their corner and edge dots. Six
+        colours, private notes, all saved on this device.
       </p>
     )
   }

@@ -259,12 +259,15 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               MODE, not a gesture: switch it on and a plain press-drag
               frames a translucent box over anything in the reading pane
               (prose, figures, images). Sticky so the switch is always in
-              reach while reading; Escape turns it off too. */}
+              reach while reading; Escape turns it off too. The SAME switch
+              also lives in the reading pane's right-click context menu
+              (owner directive 2026-12-06) — right where the cursor is. */}
           <div className="sticky top-16 z-30 mb-4 flex justify-end">
             <button
               type="button"
               onClick={() => setBoxMode((v) => !v)}
               aria-pressed={boxMode}
+              title="Box-drawing mode — or right-click the lesson for the same switch"
               className={`inline-flex max-w-full items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium shadow-sm backdrop-blur transition-colors ${
                 boxMode
                   ? 'border-primary/60 bg-primary/10 text-primary'
@@ -277,7 +280,8 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
                 : 'Box highlighter'}
               <span className="sr-only">
                 {' '}— switches the box-highlighter drawing mode{' '}
-                {boxMode ? 'off' : 'on'}
+                {boxMode ? 'off' : 'on'}; the same switch is also in the
+                lesson's right-click menu
               </span>
             </button>
           </div>
@@ -286,8 +290,9 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               string inside renders as a highlight anchor host, so the
               multi-colour highlighter can paint any text a reader selects
               (owner directive 2026-11-11); the pane also hosts the box
-              highlighter's translucent overlay — with the Box highlighter
-              toggle above switched on, a plain drag lays a rectangle over
+              highlighter's translucent overlay — armed by the Box highlighter
+              toggle above OR the pane's right-click context menu (owner
+              directive 2026-12-06), a plain drag lays a rectangle over
               anything, prose/figures/images alike (owner directive
               2026-12-05), a committed box DRAGS to move (the 2026-12-04
               follow-up) and resizes by its corner/edge handles (the

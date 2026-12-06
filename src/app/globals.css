@@ -641,6 +641,84 @@ mark.hl-flash {
 .hl-h-sw { left: -6px;  bottom: -6px; cursor: nesw-resize; }
 .hl-h-w  { left: -6px;  top: 50%;     margin-top: -6px;  cursor: ew-resize; }
 
+/* the handle's GRAB area is larger than its 12px dot — a 22px invisible
+ * apron (owner directive 2026-12-06: the dots must be easy to grab,
+ * “after i highlite using box i should be able to resize the box”) */
+.hl-box-handle::after {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 8px;
+}
+
+/* a just-committed box (owner directive 2026-12-06): its handles stay
+ * visible ~3s after the colour lands, so the resize affordance is on
+ * screen immediately — not a hidden hover-only trick */
+.hl-box.hl-box-fresh {
+  box-shadow: 0 0 0 2px oklch(0 0 0 / 0.28), 0 2px 10px oklch(0 0 0 / 0.12);
+}
+.hl-box.hl-box-fresh .hl-box-handle {
+  opacity: 1;
+}
+.dark .hl-box.hl-box-fresh {
+  box-shadow: 0 0 0 2px oklch(1 0 0 / 0.34), 0 2px 10px oklch(0 0 0 / 0.4);
+}
+
+/* ------------------------------------------------------------------ */
+/* Right-click context menu (owner directive 2026-12-06) — the CURSOR  */
+/* path to the box highlighter: right-click anywhere in the reading   */
+/* pane (real controls keep their native menu) and the tool switch is  */
+/* one tap away, exactly where the pointer is.                         */
+/* ------------------------------------------------------------------ */
+.hl-boxmenu {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 212px;
+  max-width: 280px;
+  padding: 5px;
+}
+.hl-boxmenu-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  padding: 7px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--popover-foreground);
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+.hl-boxmenu-item:hover {
+  background: var(--accent);
+}
+.hl-boxmenu-item[aria-checked='true'] {
+  color: var(--primary);
+}
+.hl-boxmenu-hint {
+  font-size: 10.5px;
+  font-weight: 400;
+  color: var(--muted-foreground);
+  white-space: nowrap;
+}
+.hl-boxmenu-item[aria-checked='true'] .hl-boxmenu-hint {
+  color: var(--primary);
+  font-weight: 600;
+}
+.hl-boxmenu-danger:hover {
+  color: oklch(0.62 0.2 25);
+  background: oklch(0.96 0.03 25 / 0.5);
+}
+.dark .hl-boxmenu-danger:hover {
+  color: oklch(0.75 0.18 25);
+  background: oklch(0.3 0.08 25 / 0.4);
+}
+
 /* a box mid-resize — the same lifted ring as a move-drag, handles shown */
 .hl-box.hl-box-resizing {
   z-index: 7;
