@@ -918,4 +918,4 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 
 ## 2026-12-06 — FIGURES LANE RUN 24 push record
 
-**Push verified:** `aca3726..beebbc9 main -> main` landed first-try via the one-time PAT URL (the PAT lived only transiently in that single command; never written to any file, config, remote or log; origin stays token-free). ls-remote verified: refs/heads/main == **6d2d035cbd833a901b941a471cb6d97b75a6b0f2** == local HEAD (the push record rides the tree it verifies). Tree clean at run end; this record rides its own commit.
+**Push verified:** `aca3726..beebbc9 main -> main` landed first-try via the one-time PAT URL (the PAT lived only transiently in that single command; never written to any file, config, remote or log; origin stays token-free). ls-remote verified: refs/heads/main == **beebbc9f0f78404b01473ad569fb0818df9f574b** == local HEAD at the moment of the verify. The record commits themselves ride on top of that verified tip (6d2d035 record, 35908e2 record-sha amendment), each landing verified by the next ls-remote — a ledger cannot name its own commit; the content tree this run shipped is beebbc9. Tree clean at run end.
