@@ -1,3 +1,7 @@
+## 2026-12-06 — BOX-HIGHLIGHTER OWNER SESSION push record (token carried by the owner in chat)
+
+**Push verified:** the 2026-12-06 Ctrl+drag session's single feature commit (c7b86b7) shipped first-try — anonymous ls-remote before the push showed the remote unmoved at dd8ba47 (no FIRST-SHIPPED-STANDS reconcile needed this time), so the push was a clean fast-forward: **dd8ba47..c7b86b7 synced**; post-push anonymous ls-remote verified refs/heads/main == c7b86b78e976603e156bec0bcd1beea8ca75ac90 == local HEAD. **SYNCED.** The PAT (carried by the owner in chat) lived only inside the single-use HTTPS URL of the one push command (never written to any repo file, config, git remote, log or message, never echoed); origin stays token-free. Tree clean at push; this record rides its own commit.
+
 ## 2026-12-06 — OWNER SESSION (interactive): the box highlighter's activation is now CTRL+DRAG and the corner pill is GONE
 
 **Owner directive (verbatim):** *"make the box highliter be when i press ctrl and drag then it should highlite and remove that box highliter icon from the corner which click t strt highliting everything elses is good"*
