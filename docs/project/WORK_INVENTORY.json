@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 21:37:27 (Asia/Kolkata)",
+  "generated": "2026-12-08 03:30:09 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -45737,7 +45737,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -47670,22 +47670,399 @@
             "slug": "work-energy-power",
             "title": "Work, Energy and Power",
             "summary": "Work as force-times-displacement read by angle; kinetic and potential energy with the conservation law used on falling bodies and springs at school depth; and power with the commercial kilowatt-hour register tied honestly to the physics.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Work and Its Angle",
-              "Energy Forms and Conservation",
-              "Power and the Kilowatt-Hour",
-              "Work Depends on the Frame of Reference",
-              "Work Done by Gravity",
-              "Work Done by a Pair of Interacting Forces",
-              "Gears",
-              "Simple Machines",
-              "The Lever",
-              "The Wheel-and-Axle"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-work-and-its-angle",
+                "number": "6.1",
+                "title": "Work and Its Angle",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6772,
+                "readMins": 34,
+                "concepts": [
+                  "work",
+                  "joule",
+                  "work by a constant force",
+                  "angle between force and displacement",
+                  "positive negative zero work",
+                  "frame of reference",
+                  "dot product register"
+                ],
+                "objectives": [
+                  "State the work law W = F s cos θ for a constant force, name every symbol with its unit, and read it both ways — force component times displacement, and displacement component times force",
+                  "Evaluate the work done by any constant force at any angle to the displacement, including the registers 10 N at 60° over 5 m → 25 J and 100 N at 30° over 5 m → 433 J",
+                  "Sort any force’s work as positive, negative or zero from the angle alone, and recite the three distinct doors through which work can be zero",
+                  "Explain why work depends on the observer’s frame of reference while the force does not, and keep an energy ledger inside one inertial frame at a time",
+                  "Use the dot-product register W = F·s and the linearity of work to scale displacements, double forces and add the entries of several forces force by force"
+                ],
+                "prerequisites": [
+                  "pf-f-ma-and-action-reaction"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 17,
+                  "figure": 2,
+                  "equation": 1,
+                  "callout": 3,
+                  "derivation": 1,
+                  "table": 1,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 10
+              },
+              {
+                "id": "pf-energy-forms-and-conservation",
+                "number": "6.2",
+                "title": "Energy Forms and Conservation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8186,
+                "readMins": 41,
+                "concepts": [
+                  "kinetic energy",
+                  "potential energy",
+                  "work-energy theorem",
+                  "conservative force",
+                  "law of conservation of energy",
+                  "free-fall energy ledger",
+                  "work done by gravity",
+                  "interacting-force pairs"
+                ],
+                "objectives": [
+                  "Compute kinetic energy from mass and speed with KE = ½mv², and predict the fourfold growth that doubling the speed forces",
+                  "State the work-energy theorem exactly and convert net work into speed changes through W_net = ΔKE, forwards and backwards",
+                  "Book the work gravity does on rising and falling loads with W = ±mgh, and test any force for path independence with the conservative-force rules",
+                  "Run the free-fall energy ledger, splitting mgh into PE and KE at every rung of a fall and reading v = √(2gh) off the ground rung",
+                  "Decide whose work moves in an interacting-force pair, from the zero-work wall to the skater pair with equal momenta but unequal kinetic energies"
+                ],
+                "prerequisites": [
+                  "pf-work-and-its-angle"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 28,
+                  "table": 3,
+                  "equation": 4,
+                  "callout": 7,
+                  "derivation": 1,
+                  "figure": 2,
+                  "formula": 3,
+                  "example": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 3,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 10
+              },
+              {
+                "id": "pf-power-and-the-kilowatt-hour",
+                "number": "6.3",
+                "title": "Power and the Kilowatt-Hour",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6883,
+                "readMins": 34,
+                "concepts": [
+                  "power",
+                  "watt",
+                  "average power",
+                  "instantaneous power F v",
+                  "horsepower",
+                  "kilowatt-hour",
+                  "the electricity-bill register"
+                ],
+                "objectives": [
+                  "Define power as the rate of doing work, state the watt as one joule per second, and evaluate average power from total work and total time (600 J in 20 s gives 30 W)",
+                  "Derive and apply the instantaneous-power register P = Fv, booking the steady traction case (50 N at 20 m/s gives 1000 W) and the steady water-pump ledger (50 kg per minute through 3 m gives 24.5 W)",
+                  "Read body registers honestly: the same 1470 J stair climb done in 6 s costs 245 W and done in 3 s costs 490 W — same work, doubled power",
+                  "Convert between the engine register and the SI register using 1 hp = 746 W",
+                  "Book household energy in the commercial unit, 1 kWh = 3.6 × 10⁶ J, run the meter in units, and price a month register honestly in rupees per unit"
+                ],
+                "prerequisites": [
+                  "pf-energy-forms-and-conservation"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "equation": 2,
+                  "callout": 5,
+                  "terms": 1,
+                  "derivation": 2,
+                  "example": 3,
+                  "figure": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pf-simple-machines-and-the-lever",
+                "number": "6.4",
+                "title": "Simple Machines and the Lever",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7427,
+                "readMins": 37,
+                "concepts": [
+                  "simple machine",
+                  "mechanical advantage",
+                  "velocity ratio",
+                  "efficiency",
+                  "lever",
+                  "fulcrum",
+                  "law of the lever",
+                  "the three lever classes"
+                ],
+                "objectives": [
+                  "State what a machine can and cannot do: it trades force for distance (or distance for force) and never multiplies work, because the conservation law of lesson 6.2 forbids it",
+                  "Define and compute the three dials of any machine — MA = load/effort, VR = effort arm ÷ load arm, and η = MA/VR × 100% — and read an ideal machine as MA = VR with η = 100%",
+                  "State the law of the lever as balanced moments (effort × effort arm = load × load arm) and use it to decide see-saw and crowbar balances",
+                  "Sort levers into the three classes by what sits between the other two — fulcrum (Class I), load (Class II), effort (Class III) — and say what each class trades",
+                  "Work the full crowbar register — VR 5, ideal effort 240 N, real effort 300 N, η 80% — and account for the work friction took"
+                ],
+                "prerequisites": [
+                  "pf-power-and-the-kilowatt-hour"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 19,
+                  "callout": 6,
+                  "equation": 3,
+                  "table": 2,
+                  "figure": 2,
+                  "derivation": 1,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-the-wheel-and-axle-and-gears",
+                "number": "6.5",
+                "title": "The Wheel-and-Axle and Gears",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6962,
+                "readMins": 35,
+                "concepts": [
+                  "wheel and axle",
+                  "gear",
+                  "gear ratio",
+                  "torque trade",
+                  "gear train",
+                  "idler gear",
+                  "the bicycle register"
+                ],
+                "objectives": [
+                  "Read any wheel-and-axle as a rotating lever and compute its velocity ratio R/r, its ideal effort and its efficiency-taxed real effort",
+                  "Explain the no-slip pass-through at a meshed gear rim and compute what a gear ratio does to speed and to torque",
+                  "Multiply the ratios of a two-stage gear train and state exactly what an idler gear changes and what it leaves alone",
+                  "Run the bicycle register digit by digit — tooth ratio, wheel circumference, metres per pedal revolution and metres per minute at a given cadence",
+                  "Avoid the two classic traps: the gear ratio inverted, and diameters standing in where radii belong"
+                ],
+                "prerequisites": [
+                  "pf-simple-machines-and-the-lever"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "derivation": 1,
+                  "figure": 2,
+                  "equation": 1,
+                  "example": 3,
+                  "table": 2,
+                  "callout": 4,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 10
+              },
+              {
+                "id": "pf-the-work-energy-register",
+                "number": "6.6",
+                "title": "The Work-Energy Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6612,
+                "readMins": 33,
+                "concepts": [
+                  "work ledger",
+                  "energy conservation",
+                  "power register",
+                  "machine dials",
+                  "formula wall",
+                  "misconception sweep"
+                ],
+                "objectives": [
+                  "Read the chapter’s fifteen-row formula wall as one system — from W = F s cos θ to η = MA/VR — and quote every row with its pinned numbers",
+                  "Re-work the classic five cold: the 25 J angle push, the 392 J free-fall ledger closing at 19.8 m/s, the 245 W stair climb, the crowbar’s 4/5/80% triad and the bicycle’s 8.29 m per pedal turn",
+                  "Retire the chapter’s five standing misconceptions — from holding-is-not-working to the kilowatt-hour’s true identity — with register numbers rather than feelings",
+                  "Name the five exam archetypes — angle-work, ledger split, power-from-climb, machine triad, gear ratio — and map each to the seat that owns it",
+                  "Close the register honestly and hand the book on to ch.7 Heat at First Pass"
+                ],
+                "prerequisites": [
+                  "pf-work-and-its-angle",
+                  "pf-energy-forms-and-conservation",
+                  "pf-power-and-the-kilowatt-hour",
+                  "pf-simple-machines-and-the-lever",
+                  "pf-the-wheel-and-axle-and-gears"
+                ],
+                "sources": [
+                  "cengage-p1-work-energy-power",
+                  "ncert-class9-work-energy"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 2,
+                  "list": 1,
+                  "table": 1,
+                  "equation": 2,
+                  "callout": 3,
+                  "derivation": 1,
+                  "example": 5,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 42842
           },
           {
             "number": 7,
@@ -50895,9 +51272,9 @@
         "discipline": "economics-commerce",
         "level": "Absolute beginner → Class 12 first pass",
         "description": "The ladder’s opening: the economic problem and its cost vocabulary, the economist’s model craft with production possibilities, demand and supply’s first equilibrium, elasticities and their everyday registers, welfare and market failure at first pass, and the macro economy’s first map. Cross-references microeconomics and macroeconomics (the two deepening poles); hands off to each honestly.",
-        "status": "in-progress",
-        "chaptersPlanned": 3,
-        "chaptersWritten": 3,
+        "status": "complete",
+        "chaptersPlanned": 10,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -51895,6 +52272,2132 @@
               }
             ],
             "words": 22566
+          },
+          {
+            "number": 4,
+            "slug": "elasticities",
+            "title": "Elasticities at First Pass",
+            "summary": "Price elasticity of demand computed and classified; the total-revenue test read honestly; income and cross elasticities naming necessity, luxury and the complements-substitutes census; and the short-vs-long-run elasticity honesty.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-computing-elasticity",
+                "number": "4.1",
+                "title": "Computing Elasticity",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4833,
+                "readMins": 24,
+                "concepts": [
+                  "price elasticity of demand",
+                  "percentage change as the unit of responsiveness",
+                  "the absolute-value convention",
+                  "elastic, inelastic and unit elastic demand",
+                  "slope versus elasticity",
+                  "determinants of elasticity"
+                ],
+                "objectives": [
+                  "Compute the price elasticity of demand from a before-and-after pair of prices and quantities, using percentage changes.",
+                  "Classify demand as elastic, inelastic or unit elastic, and justify the label with the computed number.",
+                  "Explain why responsiveness is measured in percentages and why elasticity is not the same thing as slope.",
+                  "Name the five determinants of price elasticity of demand and give one example of each."
+                ],
+                "prerequisites": [
+                  "fecon-the-demand-law",
+                  "fecon-supply-demand-and-government-policies"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 7,
+                  "callout": 7,
+                  "example": 5,
+                  "equation": 1,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 1,
+                  "figure": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-the-revenue-test",
+                "number": "4.2",
+                "title": "The Revenue Test",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4478,
+                "readMins": 22,
+                "concepts": [
+                  "total revenue",
+                  "the revenue test",
+                  "price effect and quantity effect",
+                  "the revenue rectangle",
+                  "elasticity and pricing",
+                  "revenue versus profit"
+                ],
+                "objectives": [
+                  "Compute total revenue before and after a price change, and state the direction of the change.",
+                  "Apply the revenue test to classify demand as elastic, inelastic or unit elastic from the register alone.",
+                  "Show a revenue change as the net of a price-effect strip and a quantity-effect strip in a rectangle diagram.",
+                  "Explain why the revenue test speaks for revenue and not for profit, and where costs enter."
+                ],
+                "prerequisites": [
+                  "fecon-computing-elasticity"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "callout": 5,
+                  "equation": 1,
+                  "formula": 2,
+                  "table": 1,
+                  "derivation": 2,
+                  "figure": 2,
+                  "example": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "fecon-income-and-cross-registers",
+                "number": "4.3",
+                "title": "Income and Cross Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3188,
+                "readMins": 16,
+                "concepts": [
+                  "income elasticity of demand",
+                  "normal and inferior goods",
+                  "necessities and luxuries",
+                  "Engel's observation",
+                  "cross-price elasticity of demand",
+                  "substitutes and complements",
+                  "the elasticity family"
+                ],
+                "objectives": [
+                  "Define and compute the income elasticity of demand, and classify a good as normal or inferior, necessity or luxury, from its value.",
+                  "Define and compute the cross-price elasticity of demand, and classify a pair of goods as substitutes or complements from its sign.",
+                  "Explain what a change in income does to the demand curve of a normal good and of an inferior good, distinguishing a shift from a movement.",
+                  "State Engel's observation about the budget share of food, carefully and qualitatively.",
+                  "Place the three elasticities — own-price, income, cross-price — in one family and say what question each answers."
+                ],
+                "prerequisites": [
+                  "fecon-computing-elasticity",
+                  "fecon-the-demand-law"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 11,
+                  "heading": 5,
+                  "figure": 2,
+                  "callout": 5,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 2
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "fecon-the-time-honesty",
+                "number": "4.4",
+                "title": "The Time Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 2915,
+                "readMins": 15,
+                "concepts": [
+                  "elasticity as a situation, not a good",
+                  "short-run and long-run demand elasticity",
+                  "short-run and long-run supply elasticity",
+                  "habits and durable equipment",
+                  "capacity and entry",
+                  "the timing trap"
+                ],
+                "objectives": [
+                  "Explain why elasticity is a property of a situation rather than of a good, with the time horizon as the leading example.",
+                  "Say why demand for a good is typically more inelastic in the short run than in the long run, with the mechanism (habits, owned equipment, switching costs) spelled out.",
+                  "Say why supply is typically more inelastic in the short run than in the long run, with the mechanism (fixed capacity, then entry) spelled out.",
+                  "Explain the policy consequence: a change whose short-run effect looks small can have a large long-run effect, and vice versa.",
+                  "Distinguish \"no response observed yet\" from \"no response exists\" when reading evidence."
+                ],
+                "prerequisites": [
+                  "fecon-computing-elasticity"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 10,
+                  "heading": 4,
+                  "callout": 4,
+                  "figure": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fecon-percentage-changes-and-elasticities",
+                "number": "4.5",
+                "title": "Percentage Changes and Elasticities",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3050,
+                "readMins": 15,
+                "concepts": [
+                  "the base problem of percentage changes",
+                  "why direction changes the measured percentage",
+                  "the midpoint (arc) elasticity method",
+                  "symmetry of the midpoint formula",
+                  "elasticity along a linear demand curve",
+                  "unit-free measurement"
+                ],
+                "objectives": [
+                  "Compute a percentage change correctly, stating the base used, and show why the same distance gives different percentages in the two directions.",
+                  "Explain when the simple percentage formula is acceptable and when it becomes ambiguous.",
+                  "Compute the midpoint (arc) elasticity of demand between two points, and verify that it gives the same value in both directions.",
+                  "Show that elasticity varies along a straight-line demand curve — elastic at the top, unit at the middle, inelastic at the bottom — by computing it on all three segments.",
+                  "Verify that elasticity is unit-free: the same price-quantity table in rupees and paise gives the same elasticity."
+                ],
+                "prerequisites": [
+                  "fecon-computing-elasticity"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 9,
+                  "heading": 4,
+                  "figure": 2,
+                  "example": 3,
+                  "callout": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 2
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fecon-elasticity-and-its-applications",
+                "number": "4.6",
+                "title": "Elasticity and Its Applications",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 2857,
+                "readMins": 14,
+                "concepts": [
+                  "the bumper-harvest paradox",
+                  "inelastic demand and farm revenue",
+                  "short-run versus long-run tax bases",
+                  "peak and off-peak pricing",
+                  "elasticity as a policy number",
+                  "the revenue arithmetic of price changes"
+                ],
+                "objectives": [
+                  "Explain and compute why a bumper harvest can lower total revenue on a market whose demand is inelastic.",
+                  "Compute the revenue effect of a price change from an elasticity: revenue rises or falls as quantity moves against price.",
+                  "Show why a tax on a short-run-inelastic good raises revenue quickly and erodes slowly as the long-run response arrives.",
+                  "Distinguish peak from off-peak demand for a transport operator and say which one rewards a fare cut.",
+                  "Read a policy debate for the elasticity claim inside it, and say what number would have to be measured to settle it."
+                ],
+                "prerequisites": [
+                  "fecon-computing-elasticity",
+                  "fecon-the-revenue-test",
+                  "fecon-the-time-honesty"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 9,
+                  "heading": 4,
+                  "example": 2,
+                  "figure": 2,
+                  "table": 1,
+                  "callout": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 2
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              }
+            ],
+            "words": 21321
+          },
+          {
+            "number": 5,
+            "slug": "welfare-and-failure",
+            "title": "Welfare and Market Failure: First Pass",
+            "summary": "Consumer and producer surplus as the market’s gain ledger; the deadweight arithmetic of price control and tax; externalities, public goods and information asymmetry named as the failure register; and the government’s first-pass remedies priced.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-surplus-ledger",
+                "number": "5.1",
+                "title": "The Surplus Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5183,
+                "readMins": 26,
+                "concepts": [
+                  "willingness to pay",
+                  "consumer surplus",
+                  "producer surplus",
+                  "total surplus",
+                  "gains from trade",
+                  "the surplus ledger",
+                  "first-pass efficiency of equilibrium"
+                ],
+                "objectives": [
+                  "Read a demand curve as a ranking of buyers by willingness to pay and a supply curve as a ranking of sellers by marginal cost",
+                  "Compute consumer surplus and producer surplus as triangle areas on a linear market",
+                  "Build and verify the full surplus ledger of the standing market, including its unit-by-unit reading",
+                  "State, as a first-pass claim, why the competitive equilibrium maximizes total surplus",
+                  "Use the surplus ledger as the yardstick for judging every policy in the rest of the book"
+                ],
+                "prerequisites": [
+                  "fecon-the-clearing-price",
+                  "fecon-the-demand-law"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 7,
+                  "callout": 8,
+                  "list": 1,
+                  "derivation": 3,
+                  "terms": 2,
+                  "example": 2,
+                  "figure": 2,
+                  "table": 1,
+                  "equation": 2,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "insight": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-the-deadweight-arithmetic",
+                "number": "5.2",
+                "title": "The Deadweight Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5169,
+                "readMins": 26,
+                "concepts": [
+                  "deadweight loss",
+                  "the tax wedge",
+                  "government revenue as a transfer",
+                  "best-case rationing",
+                  "value-cost gap",
+                  "the square law of the wedge",
+                  "the welfare benchmark"
+                ],
+                "objectives": [
+                  "Recompute the surplus ledger under a binding price ceiling and a binding price floor, with best-case rationing",
+                  "Compute consumer surplus, producer surplus, government revenue and deadweight loss under a per-unit tax",
+                  "Define deadweight loss as the surplus of the trades that no longer happen, and distinguish it from transfers",
+                  "Show that the loss grows with the square of the wedge on linear curves, verifying it with ₹10 and ₹20 taxes",
+                  "State the assumptions behind the free-market benchmark that every deadweight computation needs"
+                ],
+                "prerequisites": [
+                  "fecon-the-surplus-ledger",
+                  "fecon-supply-demand-and-government-policies"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "table": 3,
+                  "equation": 1,
+                  "derivation": 3,
+                  "callout": 7,
+                  "figure": 3,
+                  "example": 2,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-the-failure-census",
+                "number": "5.3",
+                "title": "The Failure Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5462,
+                "readMins": 27,
+                "concepts": [
+                  "market failure",
+                  "market power",
+                  "negative and positive externalities",
+                  "public goods and the free-rider problem",
+                  "common resources",
+                  "tragedy of the commons",
+                  "information asymmetry",
+                  "adverse selection"
+                ],
+                "objectives": [
+                  "State the condition under which a free-market equilibrium maximises total surplus, and name the five census families in which that condition fails",
+                  "Classify a good as private, public, or common using the rivalry and excludability tests",
+                  "Compute the efficient quantity and the deadweight loss when a constant external cost or benefit rides on a linear market",
+                  "Explain the free-rider problem and the tragedy of the commons with everyday Indian examples",
+                  "Recognise adverse selection in used-car and insurance markets"
+                ],
+                "prerequisites": [
+                  "fecon-the-surplus-ledger"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "equation": 1,
+                  "heading": 7,
+                  "callout": 7,
+                  "figure": 2,
+                  "example": 3,
+                  "list": 1,
+                  "derivation": 3,
+                  "formula": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "fecon-the-remedy-register",
+                "number": "5.4",
+                "title": "The Remedy Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5242,
+                "readMins": 26,
+                "concepts": [
+                  "Pigouvian tax",
+                  "corrective subsidy",
+                  "internalising an externality",
+                  "Coase bargaining and transaction costs",
+                  "price versus quantity instruments",
+                  "compulsory finance of public goods",
+                  "quotas, licences and community management",
+                  "government failure"
+                ],
+                "objectives": [
+                  "Compute the new quantity, the two prices and the revenue when a Pigouvian tax equal to a constant external cost is levied on a linear market",
+                  "Compute the outcome and the outlay of a corrective subsidy equal to a constant external benefit",
+                  "State the conditions under which Coase bargaining can internalise an externality, and explain why those conditions fail at city scale",
+                  "Compare price and quantity instruments fairly, using abatement-cost arithmetic",
+                  "Explain compulsory finance for public goods, the management of common resources, and the comparative principle of imperfect market versus imperfect remedy"
+                ],
+                "prerequisites": [
+                  "fecon-the-failure-census",
+                  "fecon-the-deadweight-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 8,
+                  "figure": 2,
+                  "callout": 9,
+                  "list": 1,
+                  "derivation": 2,
+                  "equation": 1,
+                  "example": 3,
+                  "formula": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "fecon-interdependence-and-the-gains",
+                "number": "5.5",
+                "title": "Interdependence and the Gains",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4789,
+                "readMins": 24,
+                "concepts": [
+                  "voluntary exchange",
+                  "gains from trade",
+                  "consumer and producer surplus as a ledger of gains",
+                  "specialization and division of labour",
+                  "comparative advantage (preview)",
+                  "price signals and market coordination",
+                  "interdependence",
+                  "transmission of shocks"
+                ],
+                "objectives": [
+                  "Show why every completed voluntary trade leaves both parties better off by their own reckoning, and read consumer and producer surplus as the ledger of those gains",
+                  "Compute the change in total surplus when a small market opens to trade, and explain why the gains are real but unevenly shared",
+                  "Tell the cook-and-farmer parable in words and explain, without arithmetic, why specialization multiplies the gains from trade",
+                  "Trace how a fuel-price shock travels through a chain of trades and shrinks a town's surplus ledger"
+                ],
+                "prerequisites": [
+                  "fecon-the-surplus-ledger",
+                  "fecon-the-circular-flow"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 5,
+                  "figure": 2,
+                  "terms": 2,
+                  "callout": 5,
+                  "list": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 3,
+                  "example": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L3": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-externalities-public-goods-and-common-resources",
+                "number": "5.6",
+                "title": "Externalities, Public Goods and Common Resources",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4419,
+                "readMins": 22,
+                "concepts": [
+                  "negative externality",
+                  "marginal external cost",
+                  "corrective tax",
+                  "public good",
+                  "free-rider problem",
+                  "willingness-to-pay sum",
+                  "common resource",
+                  "open access and rent dissipation",
+                  "licence or quota"
+                ],
+                "objectives": [
+                  "Solve a linear externality numerically: private equilibrium, social optimum and deadweight loss",
+                  "Verify the corrective tax that restores the social optimum, and compute its revenue and welfare effect",
+                  "Apply the willingness-to-pay sum test to a public good and state the free-rider arithmetic",
+                  "Build a boats-and-catch schedule for a common resource and find where open access stops",
+                  "Match each of the three failures to the instrument that repairs it"
+                ],
+                "prerequisites": [
+                  "fecon-the-failure-census",
+                  "fecon-the-remedy-register"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 14,
+                  "heading": 4,
+                  "example": 3,
+                  "figure": 2,
+                  "derivation": 3,
+                  "callout": 5,
+                  "formula": 4,
+                  "table": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 3,
+                  "L3": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              }
+            ],
+            "words": 30264
+          },
+          {
+            "number": 6,
+            "slug": "firm-and-market-structures",
+            "title": "The Firm and Market Structures: First Pass",
+            "summary": "Production and cost arithmetic — fixed, variable, marginal — with the shutdown logic told simply; the market-structure census — perfect competition, monopoly, oligopoly, monopolistic competition — read by examples; and profit as revenue minus cost kept honest.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-cost-arithmetic",
+                "number": "6.1",
+                "title": "The Cost Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3813,
+                "readMins": 19,
+                "concepts": [
+                  "fixed cost and variable cost",
+                  "total cost as fixed plus variable",
+                  "average fixed, average variable and average total cost",
+                  "marginal cost",
+                  "diminishing returns and the U-shape",
+                  "MC crossing AVC and ATC at their minimums",
+                  "economic cost versus accounting cost"
+                ],
+                "objectives": [
+                  "Classify a firm's outlays as fixed or variable and compute total cost at any output, including zero",
+                  "Build a complete cost table (TC, AFC, AVC, ATC, MC) from TFC and TVC, checking ATC = AFC + AVC on every row",
+                  "Locate the minimum points of AVC and ATC in a table and explain why marginal cost cuts both curves exactly there",
+                  "State the marginal-cost test for producing one more unit and explain why it is the seed of the supply curve",
+                  "Compute economic cost by adding the owner's forgone salary and forgone interest to accounting cost"
+                ],
+                "prerequisites": [
+                  "fecon-marginal-analysis",
+                  "fecon-the-model-craft"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 5,
+                  "callout": 4,
+                  "list": 1,
+                  "equation": 1,
+                  "table": 1,
+                  "derivation": 3,
+                  "example": 2,
+                  "figure": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-the-shutdown-logic",
+                "number": "6.2",
+                "title": "The Shutdown Logic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4325,
+                "readMins": 22,
+                "concepts": [
+                  "profit as revenue minus cost",
+                  "the marginal rule: produce while price covers MC",
+                  "short-run shutdown rule",
+                  "sunk cost and unavoidable fixed cost",
+                  "shutdown versus exit",
+                  "break-even price",
+                  "the firm supply curve as MC above minimum AVC"
+                ],
+                "objectives": [
+                  "Compute revenue and profit at a given market price from the bakery cost table and pick the profit-maximising output where MC = price",
+                  "Apply the short-run shutdown rule and explain, with two prices, why fixed cost has no vote in it",
+                  "Distinguish temporary shutdown from long-run exit and state the exit condition on average total cost",
+                  "Show that the firm's supply curve is its MC curve above minimum AVC, and read quantity supplied off it as the price rises"
+                ],
+                "prerequisites": [
+                  "fecon-the-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 16,
+                  "heading": 4,
+                  "table": 1,
+                  "derivation": 3,
+                  "example": 3,
+                  "figure": 2,
+                  "callout": 5,
+                  "formula": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-the-structure-census",
+                "number": "6.3",
+                "title": "The Structure Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3797,
+                "readMins": 19,
+                "concepts": [
+                  "Market structure",
+                  "Perfect competition",
+                  "Monopolistic competition",
+                  "Oligopoly and interdependence",
+                  "Monopoly and barriers to entry",
+                  "Price-taker and price-maker",
+                  "Four-firm concentration ratio"
+                ],
+                "objectives": [
+                  "Classify a market into one of four structures using the census features: sellers, price control, entry and product type.",
+                  "Explain why a price-taker cannot lift price while a price-maker can.",
+                  "Describe what interdependence means for a few large sellers.",
+                  "Compute and read a four-firm concentration ratio from market shares.",
+                  "Say why the welfare arithmetic of Chapter 5 leans on the competitive benchmark."
+                ],
+                "prerequisites": [
+                  "fecon-the-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 8,
+                  "callout": 5,
+                  "list": 2,
+                  "figure": 2,
+                  "derivation": 2,
+                  "example": 2,
+                  "table": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-profit-kept-honest",
+                "number": "6.4",
+                "title": "Profit Kept Honest",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3309,
+                "readMins": 17,
+                "concepts": [
+                  "Accounting profit",
+                  "Economic profit",
+                  "Explicit and implicit costs",
+                  "Normal profit",
+                  "Economic loss",
+                  "Entry and exit",
+                  "Profit as a signal"
+                ],
+                "objectives": [
+                  "Compute accounting profit and economic profit from a listing of revenue, explicit costs and implicit costs.",
+                  "Identify the implicit costs hidden in a business description.",
+                  "Define normal profit and interpret zero economic profit correctly.",
+                  "Explain why positive economic profit attracts entry and economic loss drives exit."
+                ],
+                "prerequisites": [
+                  "fecon-the-cost-arithmetic",
+                  "fecon-opportunity-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 14,
+                  "heading": 5,
+                  "callout": 6,
+                  "list": 1,
+                  "equation": 1,
+                  "formula": 3,
+                  "example": 2,
+                  "table": 1,
+                  "figure": 2,
+                  "derivation": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "fecon-monopoly-oligopoly-and-price-discrimination-first-pass",
+                "number": "6.5",
+                "title": "Monopoly, Oligopoly and Price Discrimination First Pass",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4661,
+                "readMins": 23,
+                "concepts": [
+                  "single seller and the whole demand curve",
+                  "price above marginal cost",
+                  "deadweight loss of monopoly",
+                  "oligopoly and interdependence",
+                  "cartel fragility",
+                  "price discrimination",
+                  "degrees of price discrimination"
+                ],
+                "objectives": [
+                  "Compute a single seller's profit at candidate prices on the demand curve $P = 100 - 2Q$ with flat $MC = 20$, and locate the exact profit-maximising price and quantity",
+                  "Explain why the monopoly price sits above marginal cost and its quantity below the competitive level, and measure the deadweight-loss triangle",
+                  "Describe oligopoly pricing in words: interdependence, price wars, tacit understandings and the fragility of cartels",
+                  "Define price discrimination, name its degrees with everyday examples, and show with numbers how it can raise profit and output together"
+                ],
+                "prerequisites": [
+                  "fecon-the-structure-census",
+                  "fecon-the-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 7,
+                  "callout": 8,
+                  "list": 2,
+                  "terms": 3,
+                  "table": 3,
+                  "example": 3,
+                  "equation": 1,
+                  "derivation": 2,
+                  "figure": 2,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 16
+              },
+              {
+                "id": "fecon-in-the-news-europe-versus-google",
+                "number": "6.6",
+                "title": "IN THE NEWS: Europe versus Google",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3784,
+                "readMins": 19,
+                "concepts": [
+                  "network effects on platforms",
+                  "default placement and switching costs",
+                  "abuse of dominance and foreclosure",
+                  "the antitrust case versus the defence",
+                  "market power on a zero-price platform",
+                  "the Competition Commission of India"
+                ],
+                "objectives": [
+                  "State, in general terms, the two practices the European rulings against Google targeted.",
+                  "Explain why network effects and defaults make a leading platform hard to displace even when switching costs are tiny.",
+                  "Distinguish being dominant from abusing dominance, and read a platform fee on the paying side as a markup.",
+                  "Present the antitrust case and the platform defence fairly, without adjudicating.",
+                  "Describe, qualitatively, the Indian competition register on platforms."
+                ],
+                "prerequisites": [
+                  "fecon-the-structure-census",
+                  "fecon-monopoly-oligopoly-and-price-discrimination-first-pass"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 6,
+                  "list": 2,
+                  "callout": 5,
+                  "figure": 3,
+                  "terms": 2,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              }
+            ],
+            "words": 23689
+          },
+          {
+            "number": 7,
+            "slug": "gdp-and-macro-first-pass",
+            "title": "GDP and the Macro Economy: First Pass",
+            "summary": "The GDP idea with the expenditure map — C, I, G and the external ledger; inflation and unemployment named as the twin worries; the central bank’s rate register previewed; and the growth register told as the long-run question.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-gdp-idea",
+                "number": "7.1",
+                "title": "The GDP Idea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3798,
+                "readMins": 19,
+                "concepts": [
+                  "gross domestic product",
+                  "market value",
+                  "final and intermediate goods",
+                  "value added",
+                  "double counting",
+                  "flow versus stock",
+                  "what GDP leaves out",
+                  "activity versus wellbeing"
+                ],
+                "objectives": [
+                  "State the definition of GDP and unpack each of its six key phrases",
+                  "Sort a given rupee flow into final, intermediate, second-hand or purely financial",
+                  "Compute a small economy's GDP by the final-goods rule and by value added, and show the two agree",
+                  "Name the main exclusions of GDP and explain why it measures activity rather than wellbeing"
+                ],
+                "prerequisites": [
+                  "fecon-the-circular-flow"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 33,
+                  "heading": 6,
+                  "callout": 7,
+                  "list": 1,
+                  "figure": 2,
+                  "example": 2,
+                  "terms": 2,
+                  "equation": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 3,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-the-expenditure-map",
+                "number": "7.2",
+                "title": "The Expenditure Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3781,
+                "readMins": 19,
+                "concepts": [
+                  "expenditure identity",
+                  "consumption",
+                  "investment and inventories",
+                  "government purchases versus transfers",
+                  "net exports",
+                  "why imports are subtracted",
+                  "the two-car comparison",
+                  "expenditure shares of GDP"
+                ],
+                "objectives": [
+                  "Write the expenditure identity and name the buyer behind each of its four letters.",
+                  "Sort any listed purchase into C, I, G, X or M, rejecting the two classic confusions: share-buying counted as investment, transfers counted as government purchases.",
+                  "Compute GDP from a component ledger and compute the share of each bin, checking that the shares sum to one.",
+                  "Show with the two-car comparison why an imported consumer good leaves home GDP unchanged.",
+                  "Explain why each letter of the identity is a policy handle for the chapters ahead."
+                ],
+                "prerequisites": [
+                  "fecon-the-gdp-idea"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 7,
+                  "callout": 6,
+                  "figure": 2,
+                  "equation": 1,
+                  "list": 3,
+                  "derivation": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "example": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-the-twin-worries",
+                "number": "7.3",
+                "title": "The Twin Worries",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3908,
+                "readMins": 20,
+                "concepts": [
+                  "Inflation as a sustained rise in the general price level",
+                  "The Consumer Price Index basket",
+                  "Purchasing power and its quiet erosion",
+                  "Real versus nominal interest rates",
+                  "The labour force and the unemployment rate",
+                  "Lost output and the production possibility frontier",
+                  "The see-saw: a short-run first pass"
+                ],
+                "objectives": [
+                  "Define inflation and distinguish it from a single good becoming dearer",
+                  "Compute a basket cost, turn it into an index with a base year, and read off the inflation rate",
+                  "Compute a first-pass real interest rate as nominal minus inflation",
+                  "Define the labour force and compute an unemployment rate over it",
+                  "Explain why unemployment wastes output, not only income, using the frontier idea"
+                ],
+                "prerequisites": [
+                  "fecon-the-expenditure-map"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 6,
+                  "callout": 7,
+                  "list": 2,
+                  "example": 3,
+                  "table": 2,
+                  "figure": 2,
+                  "derivation": 3,
+                  "formula": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "fecon-the-long-run-question",
+                "number": "7.4",
+                "title": "The Long-Run Question",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4070,
+                "readMins": 20,
+                "concepts": [
+                  "The long-run question: growth, not fluctuations",
+                  "The four engines: labour, capital, technology, institutions",
+                  "Human capital",
+                  "Compounding of growth rates",
+                  "The rule of 72",
+                  "Level shifts versus growth-rate shifts",
+                  "India since the reforms era"
+                ],
+                "objectives": [
+                  "State the long-run question and distinguish a growth trend from year-to-year fluctuations",
+                  "Name the four engines of growth and give a one-line example of each",
+                  "Verify doubling times with growth multiples: 3% doubles in about 24 years, 6% in about 12",
+                  "Use the rule of 72 and check it against compounding arithmetic",
+                  "Distinguish a one-off level shift from a change in the growth rate, and say why the difference compounds"
+                ],
+                "prerequisites": [
+                  "fecon-the-gdp-idea"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 6,
+                  "callout": 6,
+                  "formula": 3,
+                  "list": 1,
+                  "table": 2,
+                  "figure": 2,
+                  "derivation": 2,
+                  "example": 3,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              }
+            ],
+            "words": 15557
+          },
+          {
+            "number": 8,
+            "slug": "money-and-banking-first-pass",
+            "title": "Money and Banking: First Pass",
+            "summary": "Money’s functions and forms; the bank as the intermediary’s first pass with the credit-creation seed; the RBI named as the institution’s head; and inflation’s first arithmetic — too much money chasing too few goods told honestly.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-moneys-functions",
+                "number": "8.1",
+                "title": "Money’s Functions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3771,
+                "readMins": 19,
+                "concepts": [
+                  "barter and the double coincidence of wants",
+                  "medium of exchange",
+                  "unit of account",
+                  "store of value",
+                  "commodity money to fiat money",
+                  "legal tender",
+                  "narrow money and broad money"
+                ],
+                "objectives": [
+                  "Tell the weaver–potter parable and state precisely why barter fails without a double coincidence of wants",
+                  "List the three functions of money and give an everyday Indian example of each",
+                  "Order the evolution of money from commodity money to electronic money and say what made each stage work",
+                  "Explain why acceptability, trust and the state’s guarantee make a printed note count as money",
+                  "Distinguish narrow money from broad money in a single paragraph"
+                ],
+                "prerequisites": [
+                  "fecon-the-clearing-price"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 5,
+                  "callout": 5,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 2,
+                  "figure": 2,
+                  "terms": 5,
+                  "list": 2,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "fecon-the-banks-first-pass",
+                "number": "8.2",
+                "title": "The Bank’s First Pass",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3411,
+                "readMins": 17,
+                "concepts": [
+                  "financial intermediary",
+                  "deposits, loans and the balance sheet",
+                  "reserve ratio",
+                  "credit creation",
+                  "deposit multiplier as a ceiling",
+                  "bank run",
+                  "lender of last resort"
+                ],
+                "objectives": [
+                  "Draw and balance a one-line bank ledger with deposits on one side and reserves plus loans on the other",
+                  "Work one full round of credit creation with a 10 per cent reserve ratio and state the 1 ÷ 0.1 = 10 multiplier as a theoretical ceiling",
+                  "Explain precisely why a bank run is possible even at a sound bank, and why it is self-fulfilling",
+                  "Say why banks keep reserves and why the Reserve Bank of India stands behind them as lender of last resort"
+                ],
+                "prerequisites": [
+                  "fecon-moneys-functions",
+                  "fecon-the-agent-register"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 15,
+                  "heading": 4,
+                  "figure": 2,
+                  "callout": 5,
+                  "list": 1,
+                  "terms": 4,
+                  "example": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-the-rbi-named",
+                "number": "8.3",
+                "title": "The RBI Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3794,
+                "readMins": 19,
+                "concepts": [
+                  "central bank",
+                  "Reserve Bank of India",
+                  "lender of last resort",
+                  "repo rate",
+                  "cash reserve ratio",
+                  "open-market operations",
+                  "monetary policy",
+                  "the transmission chain"
+                ],
+                "objectives": [
+                  "Name the RBI, state the year of its establishment, and list its four jobs at the head of the system",
+                  "Say what a central bank does that no ordinary bank does — and whom it refuses to serve",
+                  "Explain in one honest sentence each how the repo rate, the CRR and open-market operations work",
+                  "Compute the one-month cost of a bank's repo borrowing and the reserves locked by a given CRR",
+                  "Draw the repo-rate transmission chain from the policy rate to spending in the economy"
+                ],
+                "prerequisites": [
+                  "fecon-the-banks-first-pass"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 5,
+                  "callout": 8,
+                  "list": 2,
+                  "terms": 3,
+                  "figure": 2,
+                  "table": 2,
+                  "example": 3,
+                  "derivation": 2,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-inflations-first-arithmetic",
+                "number": "8.4",
+                "title": "Inflation’s First Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3786,
+                "readMins": 19,
+                "concepts": [
+                  "quantity theory of money",
+                  "the quantity equation M × V = P × Y",
+                  "velocity of circulation",
+                  "nominal and real interest rates",
+                  "the Fisher relation",
+                  "shoe-leather costs",
+                  "menu costs"
+                ],
+                "objectives": [
+                  "State the quantity equation, name every symbol in it, and solve it for the price level",
+                  "Show with numbers that doubling M with V and Y assumed held doubles P",
+                  "State the classical claim and its honest short-run caveats in your own words",
+                  "Compute a real interest rate from a nominal rate and inflation, and check it exactly",
+                  "Name the shoe-leather and menu costs of inflation in a sentence each"
+                ],
+                "prerequisites": [
+                  "fecon-the-twin-worries",
+                  "fecon-moneys-functions"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 6,
+                  "callout": 7,
+                  "list": 2,
+                  "terms": 3,
+                  "equation": 2,
+                  "table": 1,
+                  "derivation": 2,
+                  "figure": 2,
+                  "example": 4,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              }
+            ],
+            "words": 14762
+          },
+          {
+            "number": 9,
+            "slug": "government-and-policy-first-pass",
+            "title": "Government and Policy: First Pass",
+            "summary": "The budget as the government’s ledger — revenue and expenditure sides; deficit named with the debt honesty; taxes classified direct and indirect with the GST’s Indian register previewed; and the redistribution question told as the fairness register.",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-budget-ledger",
+                "number": "9.1",
+                "title": "The Budget Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4506,
+                "readMins": 23,
+                "concepts": [
+                  "government budget as a two-sided ledger",
+                  "tax revenue and non-tax revenue",
+                  "borrowing is not income",
+                  "current expenditure",
+                  "capital expenditure",
+                  "transfer payments",
+                  "the Union Budget and Article 112"
+                ],
+                "objectives": [
+                  "Draw the government budget as a two-sided ledger and place any receipt or expenditure head on the correct side",
+                  "Compute total revenue receipts and total expenditure from itemised entries, and read off the gap between the panes",
+                  "Distinguish a transfer payment from a purchase of a good or service",
+                  "Explain why borrowing is kept out of income and what that honesty protects",
+                  "State the constitutional name of India's Union Budget and describe how it reaches Parliament"
+                ],
+                "prerequisites": [
+                  "fecon-the-agent-register",
+                  "fecon-the-expenditure-map"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 5,
+                  "callout": 5,
+                  "terms": 3,
+                  "example": 3,
+                  "list": 1,
+                  "figure": 2,
+                  "derivation": 2,
+                  "equation": 1,
+                  "table": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-deficit-honesty",
+                "number": "9.2",
+                "title": "Deficit Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4334,
+                "readMins": 22,
+                "concepts": [
+                  "revenue deficit",
+                  "fiscal deficit as the borrowing need",
+                  "primary deficit",
+                  "deficit is a flow, debt is a stock",
+                  "public debt accumulation",
+                  "spreading the cost of long-lived capital",
+                  "crowding out by interest",
+                  "rollover risk and the FRBM Act"
+                ],
+                "objectives": [
+                  "Compute the revenue deficit, fiscal deficit and primary deficit from an itemised budget ledger",
+                  "Distinguish a deficit (a flow) from the debt (a stock) and track a debt stock across years of deficits",
+                  "Make the honest case for financing long-lived capital by borrowing, and say what that case does not justify",
+                  "Compute an interest bill on a debt stock and express it as a share of the budget",
+                  "Describe, qualitatively, the FRBM framework and why deficits are scaled by GDP"
+                ],
+                "prerequisites": [
+                  "fecon-the-budget-ledger"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 5,
+                  "callout": 8,
+                  "formula": 4,
+                  "derivation": 2,
+                  "example": 4,
+                  "figure": 2,
+                  "list": 1,
+                  "terms": 3,
+                  "equation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 2,
+                  "warn": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-direct-and-indirect",
+                "number": "9.3",
+                "title": "Direct and Indirect",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5259,
+                "readMins": 26,
+                "concepts": [
+                  "direct tax",
+                  "indirect tax",
+                  "legal and economic incidence",
+                  "tax wedge",
+                  "incidence and elasticity",
+                  "GST and input tax credit",
+                  "cascading",
+                  "regressivity"
+                ],
+                "objectives": [
+                  "Classify any named tax as direct or indirect, stating its base and its burden logic.",
+                  "Compute the buyer price, the seller price and the burden split for a per-unit tax on linear demand and supply curves.",
+                  "State the incidence rule linking elasticity to who bears a tax, and verify it with an elasticity check.",
+                  "Describe the structural design of the GST — destination basis, input tax credits, Council-governed multi-rate bands — without quoting rates.",
+                  "Argue one merit and one limit of each tax family, using the word regressive correctly."
+                ],
+                "prerequisites": [
+                  "fecon-the-budget-ledger",
+                  "fecon-supply-demand-and-government-policies"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 29,
+                  "heading": 5,
+                  "callout": 7,
+                  "list": 3,
+                  "figure": 3,
+                  "table": 2,
+                  "terms": 3,
+                  "equation": 1,
+                  "derivation": 3,
+                  "example": 3,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "fecon-the-fairness-register",
+                "number": "9.4",
+                "title": "The Fairness Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3804,
+                "readMins": 19,
+                "concepts": [
+                  "Benefits principle",
+                  "Ability-to-pay principle",
+                  "Lorenz curve",
+                  "Gini coefficient",
+                  "Transfer payment",
+                  "In-kind provision",
+                  "Equity–efficiency trade-off"
+                ],
+                "objectives": [
+                  "State the benefits and ability-to-pay principles with one example of each",
+                  "Build a Lorenz table and plot the curve for a five-household economy",
+                  "Compute a Gini coefficient by the trapezoid method, showing every step",
+                  "Name the three tools of redistribution with an Indian register of each",
+                  "Separate the positive arithmetic of redistribution from the normative question of fairness"
+                ],
+                "prerequisites": [
+                  "fecon-direct-and-indirect",
+                  "fecon-positive-versus-normative"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 4,
+                  "callout": 10,
+                  "list": 3,
+                  "example": 3,
+                  "figure": 2,
+                  "table": 2,
+                  "equation": 2,
+                  "derivation": 3,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 2,
+                  "theorem": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "fecon-ask-the-experts-the-laffer-curve",
+                "number": "9.5",
+                "title": "ASK THE EXPERTS: The Laffer Curve",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3800,
+                "readMins": 19,
+                "concepts": [
+                  "Laffer curve",
+                  "Taxable base",
+                  "Revenue-maximizing rate",
+                  "Rate effect and base effect",
+                  "Elasticity of taxable activity",
+                  "Self-financing tax cut",
+                  "Prohibitive range",
+                  "Existence versus location"
+                ],
+                "objectives": [
+                  "State the two-endpoint argument — revenue is zero at a 0% rate and, by the standard telling, at a 100% rate — and explain why it forces a peak in between.",
+                  "Compute revenue at each of five assumed rates from a ₹1,000 untaxed base, tabulate and plot the curve, and identify the assumed peak.",
+                  "Restate the Lesson 4.6 revenue-effect arithmetic for a tax and use the base elasticity to tell the rising side of the curve from the falling side.",
+                  "Present both readings of the evidence on the peak's location fairly, and explain why the lesson does not decide between them.",
+                  "Structure an exam-style answer covering the curve's logic and its limits."
+                ],
+                "prerequisites": [
+                  "fecon-direct-and-indirect",
+                  "fecon-elasticity-and-its-applications"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 5,
+                  "callout": 5,
+                  "list": 1,
+                  "derivation": 2,
+                  "formula": 3,
+                  "table": 1,
+                  "figure": 2,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              }
+            ],
+            "words": 21703
+          },
+          {
+            "number": 10,
+            "slug": "trade-and-the-doorway",
+            "title": "Trade and the Doorway",
+            "summary": "Comparative advantage as the trade logic’s first pass — the baker-and-brewer arithmetic; the exchange-rate idea named; globalisation’s register told with its gains and its discontents priced honestly; and the doorway map of the shelf’s deep books.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-comparative-logic",
+                "number": "10.1",
+                "title": "The Comparative Logic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5037,
+                "readMins": 25,
+                "concepts": [
+                  "absolute advantage",
+                  "comparative advantage",
+                  "opportunity cost per good",
+                  "specialization and trade",
+                  "gains from trade",
+                  "terms of trade",
+                  "the three-step method"
+                ],
+                "objectives": [
+                  "Compute the opportunity cost of each good for each of two producers from one day of output.",
+                  "Identify each producer's comparative advantage and explain why absolute advantage does not decide it.",
+                  "Build the before-and-after table of self-sufficiency versus specialization and read off the gains in both goods.",
+                  "State the three-step method and the band of rates at which both sides gain from trade.",
+                  "Explain why total gains from trade are compatible with losers inside a trading pair."
+                ],
+                "prerequisites": [
+                  "fecon-interdependence-and-the-gains",
+                  "fecon-opportunity-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 6,
+                  "table": 2,
+                  "callout": 7,
+                  "list": 3,
+                  "derivation": 3,
+                  "figure": 2,
+                  "terms": 2,
+                  "example": 2,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fecon-the-exchange-rate-idea",
+                "number": "10.2",
+                "title": "The Exchange-Rate Idea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3566,
+                "readMins": 18,
+                "concepts": [
+                  "exchange rate",
+                  "the two-way quote",
+                  "reciprocal arithmetic",
+                  "demand for and supply of dollars",
+                  "the clearing rate",
+                  "depreciation and appreciation",
+                  "floating and managed rates"
+                ],
+                "objectives": [
+                  "Define an exchange rate and read a quote such as 80 rupees a dollar.",
+                  "Quote any money in terms of the other using the reciprocal, and convert amounts in both directions.",
+                  "Identify who demands and who supplies dollars and explain the rate as the market's clearing price.",
+                  "Recompute the rupee price of an imported item and the rupee earnings of an exported item after a depreciation.",
+                  "Distinguish a floating rate from a managed rate in one honest paragraph."
+                ],
+                "prerequisites": [
+                  "fecon-moneys-functions",
+                  "fecon-the-clearing-price"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 13,
+                  "heading": 4,
+                  "callout": 5,
+                  "list": 1,
+                  "derivation": 2,
+                  "figure": 3,
+                  "example": 2,
+                  "formula": 3,
+                  "terms": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "fecon-globalisations-register",
+                "number": "10.3",
+                "title": "Globalisation’s Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4430,
+                "readMins": 22,
+                "concepts": [
+                  "globalisation as market integration",
+                  "gains from trade and remittances",
+                  "volatile capital flows and the exchange rate",
+                  "tariffs and the deadweight wedge",
+                  "the WTO and trade agreements",
+                  "the 1991 liberalisation",
+                  "the fairness question of adjustment"
+                ],
+                "objectives": [
+                  "Define globalisation as the integration of the markets for goods, capital, people and ideas across borders, with an Indian example of each flow.",
+                  "Record the gains column: specialisation on comparative advantage, larger markets, cheaper inputs, technology transfer and remittances.",
+                  "Record the discontents column: import competition and the shrinking industry, volatile capital flows moving the exchange rate, and the fairness question.",
+                  "Compute a tariff's revenue and its two deadweight losses with the chapter-5 wedge arithmetic, and explain who pays the wedge.",
+                  "Tell the Indian story since 1991 qualitatively: liberalisation, services exports and the standing debate on openness."
+                ],
+                "prerequisites": [
+                  "fecon-the-comparative-logic",
+                  "fecon-the-exchange-rate-idea"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 6,
+                  "callout": 5,
+                  "list": 1,
+                  "figure": 2,
+                  "terms": 1,
+                  "example": 3,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "fecon-the-shelfs-doorway-map",
+                "number": "10.4",
+                "title": "The Shelf’s Doorway Map",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3931,
+                "readMins": 20,
+                "concepts": [
+                  "the ten-station arc",
+                  "the shelf map of sibling books",
+                  "what a first pass is",
+                  "the doorway table",
+                  "gains from specialization recalled",
+                  "the spending identity recalled",
+                  "the standing honesty of the shelf"
+                ],
+                "objectives": [
+                  "State each of the book's ten chapters as a one-line idea",
+                  "Name the sibling book that deepens each chapter and say what it adds",
+                  "Choose the next book to open from an unfinished question",
+                  "Define a first pass and explain why every deeper book assumes one",
+                  "Recompute the gains from specialization and the spending identity from memory"
+                ],
+                "prerequisites": [
+                  "fecon-society-and-the-three-questions",
+                  "fecon-the-long-run-question"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 6,
+                  "figure": 2,
+                  "list": 2,
+                  "callout": 5,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              }
+            ],
+            "words": 16964
           }
         ]
       },
@@ -67731,14 +70234,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 572,
-      "totalLines": 395633,
+      "srcFilesTracked": 580,
+      "totalLines": 412212,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 352886,
+        "src/data/library (content model + books)": 369465,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -126539,34 +129042,528 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "4deee0720711abf5b895d208f575d5a532f96c84",
+      "short": "4deee07",
+      "date": "2026-12-07 16:07",
+      "message": "PHYSICS RUN 7 close-out: ledgers + pointer -> ch.6 'Work, Energy and Power' (the book HALF-WAY at 5 of 10, ~200,200 words) + the ch.5 e2e/VLM battery scripts (18/18 passes green, floors at 85 percent of measured; VLM 24-crop sweep 22 PASS + 2 adjudicated responsive-table capture artifacts) — no token",
+      "filesChanged": 7,
+      "insertions": 241,
+      "deletions": 10,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 129,
+          "del": 1
+        },
+        {
+          "path": "scripts/sweep_vlm_pf5.sh",
+          "add": 79,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a1d1cdb14d633b90ed87a8b600bb033b8a507e9e",
+      "short": "a1d1cdb",
+      "date": "2026-12-07 16:10",
+      "message": "PHYSICS RUN 7 push record: 4d5cb6b..4deee07 synced (ls-remote verified) + the concurrent-instance note per the RUN-4 precedent — no token",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4732719ee4075969d3597c92aa9cb24d54ac666c",
+      "short": "4732719",
+      "date": "2026-12-07 16:38",
+      "message": "svg deep-audit run: safe autofix pass (4 inserted lines) — root-space detector, house halo law, viewBox grow repairs; report download/svg-audit-report.md",
+      "filesChanged": 4,
+      "insertions": 75,
+      "deletions": 12,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 66,
+          "del": 6
+        },
+        {
+          "path": "scripts/svg-audit/pipeline.sh",
+          "add": 5,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-06.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-03.ts",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "126dd13eb246525620c6979779e9a3ce3936819f",
+      "short": "126dd13",
+      "date": "2026-12-07 16:48",
+      "message": "svg deep-audit hand-fix pass: 6 residual error-figures to zero across 4 lessons — dld ch-06 double-1 detector CP-rail label moved below the rail (x=32,y=60, clear of the gate annotation above and the x input label), state-diagram legend shifted to x=60 clear of the 11-state 1/1 loop label; fecon ch-03 tax+subsidy wedge viewBoxes 590->640 so the Supply-after labels clear the right edge; physics ch-04 classic-five strip 60 N label nudged x 836->848 clear of The crate panel title; physics ch-05 inverse-square ladder viewBox height 340->440 so the r=2r=3r rings (bottom edge y=435) no longer clip; re-audit 0 error-figures, tsc(touched) 0, lint clean, lib repacked",
+      "filesChanged": 4,
+      "insertions": 6,
+      "deletions": 6,
+      "files": [
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-03.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-05.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "2649f05d8c1c6eeef5a0e224db959f6a32e1735f",
+      "short": "2649f05",
+      "date": "2026-12-07 16:48",
+      "message": "svg-audit: report refresh — 0 error-figures after hand-fix pass (436 lessons / 1511 figures)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 55,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 4,
+          "del": 55
+        }
+      ]
+    },
+    {
+      "sha": "a532d62517153da63d14b3218f5820f8d5e5acdf",
+      "short": "a532d62",
+      "date": "2026-12-07 12:41",
+      "message": "economics: Foundation Economics ch.4 'Elasticities at First Pass' — 6 lessons (computing elasticity, revenue test, income and cross registers, time honesty, percentage changes, applications)",
+      "filesChanged": 2,
+      "insertions": 1631,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-04.ts",
+          "add": 1629,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "771b88ed9469d83c82e6766ace0a03a47e1c52ec",
+      "short": "771b88e",
+      "date": "2026-12-07 15:49",
+      "message": "economics: Foundation Economics ch.6-8 — ch.7 'GDP and the Macro Economy' (4 lessons), ch.8 'Money and Banking' (4 lessons); ch.6 pending its last lesson",
+      "filesChanged": 5,
+      "insertions": 6529,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-03.ts",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-04.ts",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-05.ts",
+          "add": 2687,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-07.ts",
+          "add": 1887,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-08.ts",
+          "add": 1955,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4c29dc93d8d3de6960d7aefe7e5309ca864bad06",
+      "short": "4c29dc9",
+      "date": "2026-12-07 15:53",
+      "message": "economics: Foundation Economics ch.6 'The Firm and Market Structures' — 6 lessons (cost arithmetic, shutdown logic, structure census, profit kept honest, monopoly/oligopoly/price discrimination, the Google case)",
+      "filesChanged": 1,
+      "insertions": 2415,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-06.ts",
+          "add": 2415,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "caff950a30038a6f0269a8181ccb039200b204be",
+      "short": "caff950",
+      "date": "2026-12-07 17:34",
+      "message": "economics: Foundation Economics ch.9-10 — the book CLOSES 10/10 COMPLETE: ch.9 'Government and Policy' (5 lessons), ch.10 'Trade and the Doorway' (4 lessons); 51 lessons, ~300k words",
+      "filesChanged": 4,
+      "insertions": 3777,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 15,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-06.ts",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-09.ts",
+          "add": 2138,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-10.ts",
+          "add": 1624,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5665411a52c25a0293942319921609d5d4e60d93",
+      "short": "5665411",
+      "date": "2026-12-07 21:18",
+      "message": "PHYSICS RUN 8 verify-first banked: pin_check_pf6 78/78 GREEN (the ch.6 'Work, Energy and Power' pins + quiz keys + extended re-set registers), the six seat harnesses v-pf601..606 generated (engines 10/10 each), the SPEC_CORE + six seat briefs (letters S-X), and the reference scan bank: Cengage P1 ch.8 'Work, Energy and Power' (Drive file 8, 70 MB scan, 87 pp, pp.1-26 VLM-extracted in six batches -> p1-ch8-ref.txt 82,295 chars) + the NCERT class 9 ch.11 register (ncert.nic.in SSL-blocked from the sandbox; the register banked from the official-chapter research passes)",
+      "filesChanged": 19,
+      "insertions": 1623,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch06-wip/SPEC_CORE.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/ncert-class9-work-energy-register.txt",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/p1-ch8-ref.txt",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf601.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf602.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf603.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf604.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf605.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/spec-pf606.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf601.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf602.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf603.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf604.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf605.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/v-pf606.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/wep-coaching-notes.txt",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/extract_p1_ch08.sh",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf6_harnesses.py",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf6.py",
+          "add": 115,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a95ea431aa66e2f24c175e11e78a99ece5bd9c14",
+      "short": "a95ea43",
+      "date": "2026-12-07 21:46",
+      "message": "PHYSICS RUN 8 swarm banked: ALL SIX SEATS GREEN ON FIRST LAUNCH — part-pf601..606 (letters S-X; 6,772/8,186/6,883/7,427/6,962/6,612 words; every harness v-pf601..606 ENGINE 10/10 + PINS 56/56 re-verified by the orchestrator on the banked tree; quiz keys [1,0,3,2,0]/[2,3,0,1,2]/[0,1,2,3,1]/[3,0,1,2,3]/[1,2,0,3,1]/[0,3,1,2,0] pairwise distinct; 2 body figures + >=2 solution figures per seat; the 10 plannedLessons titles folded into the honest 6-seat spine)",
+      "filesChanged": 6,
+      "insertions": 2160,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf601.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf602.ts",
+          "add": 398,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf603.ts",
+          "add": 349,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf604.ts",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf605.ts",
+          "add": 370,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf606.ts",
+          "add": 353,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ef70e751e272bc8a8dfc8cce50079db932fb2b26",
+      "short": "ef70e75",
+      "date": "2026-12-07 21:48",
+      "message": "PHYSICS RUN 8 ASSEMBLED + chapter verifier ALL GREEN: assemble_pf6.py byte-pass-through -> ch-06.ts (2,237 lines), verify-pf-ch06.ts 479/479 ALL GREEN (six harness sections 66 each re-reading the SHIPPED chapter + PT deep-compare 6/6 + CLOSED-Z 77/77 — chapter 42,842 words >= 38,000; quiz keys pinned + pairwise distinct; exercises 12 x 6 spanning L1-L6; figures 2 body + >=2 solution per seat; Z08 prereq chains exact; Z13b amendment-15 gate green; Z16 the 10 planned titles folded with zero leaks), book.ts ch.6 swap + STATUS refresh (the book stands 6 of 10)",
+      "filesChanged": 4,
+      "insertions": 3684,
+      "deletions": 29,
+      "files": [
+        {
+          "path": "scripts/assemble_pf6.py",
+          "add": 499,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch06.ts",
+          "add": 934,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 14,
+          "del": 29
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-06.ts",
+          "add": 2237,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "873604d95d325e6835a812aadb9a8982ca563ff6",
+      "short": "873604d",
+      "date": "2026-12-07 21:55",
+      "message": "PHYSICS RUN 8 e2e battery GREEN: gen-pf6-e2e.py emits the six per-lesson .page.js probes + e2e-pf6-direct.mjs (the direct-Playwright fallback, the sanctioned RUN-26 pattern); measure pass 270/270 then calibrated pass 270/270 ALL GREEN at the 85%-law floors (katex 8/17/16/9/13/41 of measured 10/21/19/11/16/49; svgAll 19/19/14/18/18/18 of measured 20/20/15/19/19/19; tables 1/3/1/2/2/1 measured) — quiz 5/5 live on the shipped keys x18 passes, raw-dollar 0, no raw LaTeX in SVGs, no overflow 390 AND 1280, console clean",
+      "filesChanged": 8,
+      "insertions": 607,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/e2e-pf-61.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-62.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-63.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-64.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-65.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-66.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf6-direct.mjs",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf6-e2e.py",
+          "add": 200,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8f86275d7dbbc69130f19857d5908d1cda1c3503",
+      "short": "8f86275",
+      "date": "2026-12-07 21:58",
+      "message": "PHYSICS RUN 8 VLM sweep GREEN: capture-pf6-figures.mjs shot 250 figure crops light+dark (19-23 SVGs x 6 lessons x 2 themes), the >=8KB real-figure filter kept 48 (the RUN-7 filter class), one z-ai vision call per lesson (audit_vlm_pf6.sh): 6/6 lessons OVERALL PASS, zero blank/broken regions, zero overlaps, zero clipped labels, numbering legible — first-pass clean sweep",
+      "filesChanged": 2,
+      "insertions": 112,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/audit_vlm_pf6.sh",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/capture-pf6-figures.mjs",
+          "add": 76,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 95,
+    "chaptersWritten": 103,
     "chaptersInProgress": 0,
-    "lessonsWritten": 436,
-    "wordsAuthored": 3185246,
-    "termsDefined": 4026,
-    "quizItems": 2180,
-    "exerciseQuestions": 5501,
+    "lessonsWritten": 477,
+    "wordsAuthored": 3372348,
+    "termsDefined": 4459,
+    "quizItems": 2385,
+    "exerciseQuestions": 5783,
     "blockTotals": {
-      "para": 9539,
-      "callout": 3064,
-      "heading": 3079,
-      "list": 465,
-      "terms": 545,
+      "para": 10356,
+      "callout": 3300,
+      "heading": 3311,
+      "list": 512,
+      "terms": 611,
       "image": 53,
-      "equation": 707,
-      "figure": 1418,
-      "derivation": 895,
-      "table": 874,
-      "example": 2135,
-      "quiz": 436,
-      "exercises": 436,
-      "formula": 1654,
+      "equation": 742,
+      "figure": 1504,
+      "derivation": 973,
+      "table": 929,
+      "example": 2244,
+      "quiz": 477,
+      "exercises": 477,
+      "formula": 1762,
       "algorithm": 82
     }
   }

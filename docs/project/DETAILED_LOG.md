@@ -4427,3 +4427,18 @@ First-ride catches (fixed at the WIP source, reassembled, repacked, re-ridden):
 
 ## 2026-12-08 — PHYSICS RUN 7 (foundation-physics ch.5 'Gravitation at First Pass' closed COMPLETE 6/6)
 The 13 Drive-TOC planned titles folded into the honest 6-seat spine (5.1 The Universal Law; 5.2 Mass, Weight and g; 5.3 Thrust, Pressure and Hydrostatics; 5.4 Archimedes and Apparent Weight; 5.5 g's Variations and the Satellite Register; 5.6 The Gravitation Register — 44,308 chapter words). References: Cengage P2 ch.5 Gravitation + ch.6 Fluid Mechanics (Drive scans, VLM-extracted 48,997 + 57,529 chars) + NCERT keph107 + class 9 register + exemplar. pin_check 63/63 -> six harnesses GREEN -> verify-pf-ch05 482/482 -> tsc/lint/lib gates -> routes 200 x6 -> e2e 270/270 (direct-Playwright fallback after the agent-browser daemon degraded) -> VLM 50-crop sweep 49 first-pass PASS + 1 defect fixed at source. A same-lane concurrent invocation was reconciled per FIRST-SHIPPED-STANDS (its committed registry line stands; this session's Earth-label defect fix re-derived on top; both lines 482/482). Pushed ea11358..a14af26, then the 555d044 push-record rider — origin verified synced. The book: 5 of 10 chapters, ~200,200 words, HALF-WAY. Ch.6 'Work, Energy and Power' rides the next fire (pointer carries the full RUN-8 nextAction).
+
+## 2026-12-08 — PHYSICS RUN 8 (foundation-physics ch.6 'Work, Energy and Power' closed COMPLETE 6/6)
+
+Files created/changed:
+- docs/research/pf-ch06-wip/ (NEW, research phase): p1-ch8-ref.txt (Cengage P1 ch.8 extract, 82,295 chars, six VLM batches over pp.1-26), ncert-class9-work-energy-register.txt (the class 9 register; ncert.nic.in SSL-blocked, the register banked from the official-chapter research passes), SPEC_CORE.md (the seat contract, letters S-X, g = 9.8 convention), spec-pf601..606.md (six seat briefs), v-pf601..606.ts (six seat harnesses), part-pf601..606.ts (six green parts; ALL SIX GREEN ON FIRST LAUNCH — 6,772/8,186/6,883/7,427/6,962/6,612 words).
+- scripts/pin_check_pf6.py (NEW — the verify-first engine; 78/78 incl. the extended re-set registers).
+- scripts/gen_pf6_harnesses.py (NEW — the harness generator, seats 601-606, engines 10/10 each before any prose existed).
+- scripts/extract_p1_ch08.sh (NEW — the reference-scan VLM extraction driver, 20 s batch pacing).
+- scripts/assemble_pf6.py (NEW — byte-pass-through assembly: ch-06.ts 2,237 lines, verify-pf-ch06.ts 934 lines, book.ts ch.6 swap + STATUS refresh).
+- scripts/verify-pf-ch06.ts (NEW — the chapter verifier, 479/479 ALL GREEN).
+- scripts/gen-pf6-e2e.py + scripts/e2e-pf6-direct.mjs + scripts/e2e-pf-61..66.page.js (NEW — the chapter battery; 270/270 calibrated ALL GREEN).
+- scripts/capture-pf6-figures.mjs + scripts/audit_vlm_pf6.sh (NEW — the VLM sweep; 250 crops light+dark, 48 audited, 6/6 OVERALL PASS).
+- src/data/library/books/physics/foundation-physics/ch-06.ts — NEW (2,237 lines): six lessons 6.1-6.6, status 'complete'.
+- src/data/library/books/physics/foundation-physics/book.ts — chapter6 swap + STATUS header (6 of 10 complete).
+- docs/project/PROGRESS.json + WORKLOG.md + SOURCE_LOG.md + DETAILED_LOG.md + PHYSICS_AUTHORING_POINTER.json — the RUN 8 records.
