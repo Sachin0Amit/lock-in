@@ -6,7 +6,7 @@ import { chapter3 } from './ch-03'
 /**
  * Foundation Economics — the first book of the Economics, Commerce & Finance shelf.
  *
- * STATUS: IN PROGRESS (Economics, Commerce & Finance authoring pass, 2026-12-07) — 3 of 10 chapters written.
+ * STATUS: IN PROGRESS (Economics, Commerce & Finance authoring pass, 2026-12-07) — 4 of 10 chapters written.
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Economics owns the school first-pass (the NCERT class 9-12 introduction register and Mankiw’s principles arc). Microeconomics and macroeconomics own the intermediate deepening; business-studies owns the enterprise-side first pass; every deep book’s register is previewed here, never re-derived.
@@ -20,6 +20,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
+  chapter4,
 ]
 
 export const foundationEconomics: Book = {
