@@ -4,21 +4,25 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 7, 2026-12-07 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 8, 2026-12-08 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
- * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.5 'Force and
- * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 7: 4.1 Inertia and the
- * First Law, 4.2 F = ma and Action-Reaction, 4.3 The Free-Body Ledger,
- * 4.4 Friction at First Pass, 4.5 Blocks, Planes and Pulleys, 4.6 The
- * Chapter in One Register — the 13 Drive-TOC planned titles folded into
- * the honest 6-lesson spine, all six seats green on first launch; the
- * book stands 4 of 10 chapters complete).
+ * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.4 'Force and
+ * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 6; ch.5 'Gravitation
+ * at First Pass' CLOSED COMPLETE 6 of 6 by RUN 7 (44,308 chapter
+ * words); ch.6 'Work, Energy and Power' CLOSED COMPLETE 6 of 6 by
+ * RUN 8: 6.1 Work and Its Angle, 6.2 Energy Forms and Conservation,
+ * 6.3 Power and the Kilowatt-Hour, 6.4 Simple Machines and the
+ * Lever, 6.5 The Wheel-and-Axle and Gears, 6.6 The Work-Energy
+ * Register — the 10 Drive-TOC planned titles folded into the honest
+ * 6-lesson spine, all six seats green on first launch; the book
+ * stands 6 of 10 chapters complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -38,27 +42,8 @@ const chapters: Chapter[] = [
 
   chapter5,
 
-  {
-    number: 6,
-    slug: 'work-energy-power',
-    title: 'Work, Energy and Power',
-    summary:
-      'Work as force-times-displacement read by angle; kinetic and potential energy with the conservation law used on falling bodies and springs at school depth; and power with the commercial kilowatt-hour register tied honestly to the physics.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Work and Its Angle',
-      'Energy Forms and Conservation',
-      'Power and the Kilowatt-Hour',
-      'Work Depends on the Frame of Reference',
-      'Work Done by Gravity',
-      'Work Done by a Pair of Interacting Forces',
-      'Gears',
-      'Simple Machines',
-      'The Lever',
-      'The Wheel-and-Axle',
-    ],
-  },
+  chapter6,
+
   {
     number: 7,
     slug: 'heat-first-pass',
