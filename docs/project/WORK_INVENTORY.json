@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 04:07:34 (Asia/Kolkata)",
+  "generated": "2026-12-07 10:16:15 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -1907,8 +1907,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4385,
-                "readMins": 22,
+                "words": 4715,
+                "readMins": 24,
                 "concepts": [
                   "Map scale",
                   "Bar scale",
@@ -1970,7 +1970,7 @@
                 "termsDefined": 7
               }
             ],
-            "words": 23547
+            "words": 23877
           },
           {
             "number": 7,
@@ -65639,13 +65639,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 566,
-      "totalLines": 376977,
+      "totalLines": 377263,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 334230,
+        "src/data/library (content model + books)": 334516,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -122981,6 +122981,94 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "9e08c911d865dea8457015499369c984b066b06c",
+      "short": "9e08c91",
+      "date": "2026-12-06 22:39",
+      "message": "figures lane: run 26 — fm-direct-and-inverse-variation (6.4) enriched: Pass A 2/2 clean (DOM 0 + VLM light/dark PASS, 0 fixes — fifteenth consecutive clean Pass A), Pass B isometric-diorama van-journey raster FIRST-ATTEMPT 5/5 (slot 3; fm-6-4-van-journey.webp q88 96KB, kind:'image' after the One-journey-two-bindings opening para + one prose reference sentence, caption ties clock/odometer/route to the two locks, numerals stay in prose + the graph panels), Pass C +6 solution SVGs (L1Q1 rate bars 110:176 = 325:520, k=65 both divisions; L2Q1 equal-area rectangles 90x4 vs 120x3 = 360 km at shared scales with speed x4/3 -> time x3/4 arrow; L2Q2 120-cell boards 8x15 vs 12x10 — the crew reshaped, the worker-days unmoved; L3Q2 equal 600px shelves 25 boxes x12 vs 15 x20, every box labelled; L4Q2 day bars 8x45 vs 9x40 = 360 min at 1.8 px/min with dashed equal-day guides; L5Q1 magnification ladder 0.0001 cm dot -> 2 cm x20,000 -> 5 cm x50,000, exact 2:5, x2/5 arrow — ONE FIX: missing x20,000 label added + caption px-claims reworded to ratio-only, re-audited PASS; all values code-verified pre-draw via scripts/verify-fm-64-figures.py 39/39 incl. quiz keys [2,1,1,2,1]); DOM 0 over all 8 expanded SVGs; VLM light 6/6 + dark 6/6 on the new figures; two auditor claims REFUTED by measurement (L3Q2 '24 boxes' vs live-DOM 25/25 probe; L2Q1-dark 'caption unreadable' vs crop); raster naturalWidth 895/390 after scroll-into-view (lazy by design), in-context light+dark PASS; quiz re-driven live 'You scored 5/5 · perfect' on picks 2/1/1/2/1 (observed console 401 = signed-out /api/auth/me probe, pre-existing); gates tsc 0 NEW (ch-06.ts clean; other lanes' wip errors untouched, lane-isolated; tsc needs 8GB heap after repo growth) / lint 0 (5 standing warnings) / pack verify PASS / route 200 / KaTeX 0 (347 nodes) / no overflow 1280+390 (dark 390 included); agent-browser daemon unstable again (dark NAV FAIL x2) — direct-Playwright chain banked (capture-fig64/audit-svg64/e2e-fm-64/probe-svg5-counts .mjs); dev server died once, setsid re-green; packed-DB serving law banked (source edits need lib:pack before captures); ledgers WORKLOG + FIGURE_AUDIT_LOG (+10) + SOURCE_LOG (fm-6-4-van-journey) + queue touched-entry refreshed + §10.3 doc sync (WORK_INVENTORY regenerated, PROGRESS date line + figuresLaneRun26 key, counts unchanged figures-only) + pointer advanced (run 27: 6.5 fm-scaling-maps-models-and-recipes, styleCursor 4 paper-cut layered collage)",
+      "filesChanged": 9,
+      "insertions": 854,
+      "deletions": 553,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 45,
+          "del": 36
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 33,
+          "del": 33
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 481,
+          "del": 475
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 97,
+          "del": 8
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-6-4-van-journey.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-06.ts",
+          "add": 161,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "d8d1c9feae69525cc7f6f73dadee5b3a8cc07b54",
+      "short": "d8d1c9f",
+      "date": "2026-12-06 22:39",
+      "message": "figures lane: run 26 push record — names the content-tree sha 9e08c91 it verified (a record cannot name its own commit); the record commit rides on top and lands verified by the next ls-remote",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7eae55e9c12b14dd82b8d23250c2d5b06e5111ce",
+      "short": "7eae55e",
+      "date": "2026-12-07 00:26",
+      "message": "svg-audit: toolkit + report refresh (state/ gitignored)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -122990,7 +123078,7 @@
     "chaptersWritten": 88,
     "chaptersInProgress": 1,
     "lessonsWritten": 400,
-    "wordsAuthored": 2931228,
+    "wordsAuthored": 2931558,
     "termsDefined": 3628,
     "quizItems": 2000,
     "exerciseQuestions": 5206,

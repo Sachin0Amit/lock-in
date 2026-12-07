@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-07 (figures lane run 25: fm-proportion-and-cross-multiplication 6.3 enriched \u2014 2 body re-audited clean (14th clean Pass A), storybook watercolor shop-sacks raster (first-attempt 5/5), 6 solution SVGs; counts unchanged, figures-only enrichment)",
+  "updated": "2026-12-07 (figures lane run 27: fm-scaling-maps-models-and-recipes 6.5 enriched \u2014 2 body re-audited clean (16th clean Pass A), raster skipped per the scene-family law (7 rejects), 6 solution SVGs; counts unchanged, figures-only enrichment)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing \u2014 validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first \u2014 ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3619,5 +3619,11 @@
     "fire": "scheduled 09:35 IST slot (job 557902, fired 06:05 +08:00)",
     "lesson": "foundation-mathematics 6.4 fm-direct-and-inverse-variation",
     "shape": "ENRICH \u2014 three passes complete (A clean 2/2 DOM 0 + VLM light/dark, 0 fixes, 15th consecutive clean Pass A; B raster first-attempt 5/5 isometric diorama slot 3 fm-6-4-van-journey; C +6 solution SVGs all DOM 0 + VLM light+dark PASS, 39/39 value checks incl. quiz keys [2,1,1,2,1]; one Pass C fix: L5Q1 missing x20,000 label added + caption px-claims reworded, re-audited PASS; two VLM claims refuted by measurement: shelf miscount 25/25 live-DOM probe, dark-caption misread by crop); quiz re-driven live 5/5 picks [2,1,1,2,1]; gates tsc 0 NEW (other lanes' wip errors untouched) / lint 0 / pack PASS / route 200 / KaTeX 0 / DOM 0 all 8 expanded / no overflow 1280+390. Counts unchanged (figures-only enrichment)."
+  },
+  "figuresLaneRun27": {
+    "date": "2026-12-07",
+    "fire": "scheduled 09:35 IST slot (job 557902, fired 12:05 +08:00)",
+    "lesson": "foundation-mathematics 6.5 fm-scaling-maps-models-and-recipes (chapter 6's last lesson)",
+    "shape": "ENRICH \u2014 three passes complete (A clean 2/2 DOM 0 + VLM light/dark, 0 fixes, 16th consecutive clean Pass A, 5 auditor claims refuted by deterministic measurement; B raster SKIPPED per the scene-family law \u2014 7 rejects across 3 scene families, the paper-cut road prior burned lane markings into every road variant, style cursor still advanced 3\u21924\u21925; C +6 solution SVGs all DOM 0 + VLM light+dark PASS, 42/42 value checks incl. quiz keys [0,1,0,2,1]; two Pass C fixes: L4Q1 arrows re-routed to attach at the plan rect edge, L6Q2 decorative arrow deleted for DOM 0 + its 1.25 bar-ratio claim refuted by live-DOM probe); quiz re-driven live 5/5 'You scored 5/5 \u00b7 perfect' picks [0,1,0,2,1]; gates tsc 0 NEW (ch-06.ts clean; other lanes' wip errors untouched) / lint 0 / pack PASS / route 200 / KaTeX 0 / DOM 0 all 8 expanded / no overflow 1280+390+dark. Counts unchanged (figures-only enrichment)."
   }
 }
