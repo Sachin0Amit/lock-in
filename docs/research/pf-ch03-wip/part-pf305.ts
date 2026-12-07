@@ -75,15 +75,15 @@ export const lessonPf305: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The chase map: the thief holds a steady 20 m/s while the police arrow ladder lengthens at a = 2 m/s2 to the catch at 400 m and t = 20 s; the inset replays the trains closing an 800 m gap at 40 m/s in 20 s.',
-      svg: pf3ESvg(640, 380, 'Chase map: police accelerating from rest at 2 m/s2 catch a thief holding 20 m/s at t = 20 s and 400 m, with a trains-approach inset', [
+      caption: 'The chase map: the thief holds a steady 20 m/s while the police arrow ladder lengthens at a = 2 m/s² to the catch at 400 m and t = 20 s; the inset replays the trains closing an 800 m gap at 40 m/s in 20 s.',
+      svg: pf3ESvg(640, 380, 'Chase map: police accelerating from rest at 2 m/s² catch a thief holding 20 m/s at t = 20 s and 400 m, with a trains-approach inset', [
         pf3ETxt(320, 26, 'The chase map', 15, cE.tealInk),
         pf3ETxt(96, 58, 'Thief: steady 20 m/s', 12, cE.red, 'start'),
         pf3ETxt(542, 58, 'Catch: t = 20 s', 12, cE.red, 'end'),
         pf3ETxt(542, 74, '400 m out, at 40 m/s', 12, cE.ink, 'end'),
         pf3ELine(550, 64, 550, 176, cE.red, 1.5, '4 4'),
         pf3EArrow(90, 84, 550, 84, cE.red, 3),
-        pf3ETxt(96, 112, 'Police: rest, a = 2 m/s2', 12, cE.green, 'start'),
+        pf3ETxt(96, 112, 'Police: rest, a = 2 m/s²', 12, cE.green, 'start'),
         pf3EArrow(90, 134, 136, 134, cE.green, 3),
         pf3EArrow(150, 134, 242, 134, cE.green, 3),
         pf3EArrow(256, 134, 394, 134, cE.green, 3),
@@ -116,7 +116,7 @@ export const lessonPf305: Lesson = {
     },
     {
       kind: 'example',
-      title: 'Police at a = 2 m/s2 net a thief doing 20 m/s',
+      title: 'Police at a = 2 m/s² net a thief doing 20 m/s',
       steps: [
         "Split the origins: one origin at the passing point, one clock, so thief $x = 20t$ and police $x = \\frac{1}{2} \\cdot 2 \\cdot t^2 = t^2$.",
         "Take the catch condition: equal positions give $t^2 = 20t$, so $t(t - 20) = 0$ and the catch root is $t = 20\\ \\text{s}$.",
@@ -177,7 +177,7 @@ export const lessonPf305: Lesson = {
         pf3EArrow(410, 338, 410, 246, cE.ink, 2),
         pf3ETxt(400, 296, 'rose 19.6875 m', 11, cE.ink, 'end'),
         pf3ETxt(320, 366, 'Origin at ground level: every displacement measured from one zero', 12, cE.ink),
-        pf3ETxt(320, 386, 'Dropped ball fell 25.3125 m; thrown ball rose 19.6875 m; g = 10 m/s2', 12, cE.ink)
+        pf3ETxt(320, 386, 'Dropped ball fell 25.3125 m; thrown ball rose 19.6875 m; g = 10 m/s²', 12, cE.ink)
       ])
     },
     {
@@ -390,7 +390,7 @@ export const lessonPf305: Lesson = {
               figures: [
                 {
                   caption: 'Chase mini: against a 15 m/s thief, the police ladder reaches 30 m/s at the catch — t = 10 s, 150 m out.',
-                  svg: pf3ESvg(420, 190, 'Mini chase map: police from rest at 3 m/s2 catch a thief at 15 m/s at t = 10 s and 150 m', [
+                  svg: pf3ESvg(420, 190, 'Mini chase map: police from rest at 3 m/s² catch a thief at 15 m/s at t = 10 s and 150 m', [
                     pf3ETxt(210, 22, 'Chase mini: a = 3 vs 15 m/s', 13, cE.tealInk),
                     pf3ETxt(62, 44, 'Thief 15 m/s', 11, cE.red, 'start'),
                     pf3ETxt(358, 44, 'Catch: 10 s', 11, cE.red, 'end'),

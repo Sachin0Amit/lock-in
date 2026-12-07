@@ -448,7 +448,7 @@ export const lessonPf306: Lesson = {
                     pf3FTxt(80, 188, '3 m east', 12, cF.tealInk),
                     pf3FTxt(120, 130, '4 m north', 12, cF.amber, 'start'),
                     pf3FTxt(120, 92, 'R = (3, 4)', 12, cF.green, 'start'),
-                    pf3FTxt(96, 156, '53.13 deg', 11, cF.ink, 'start')
+                    pf3FTxt(104, 163, '53.13°', 11, cF.ink, 'end')
                   ])
                 }
               ]

@@ -789,7 +789,7 @@ export const lessonPf302: Lesson = {
         "So, the acceleration is $a = \\frac{\\Delta v}{\\Delta t} = \\frac{27.78}{4.5} \\approx 6.17\\ \\text{m/s}^2$.",
         "Check by rebuilding: $6.17 \\times 4.5 \\approx 27.78\\ \\text{m/s}$ of velocity gained, which is $100\\ \\text{km/h}$ as required. The formula also scales: a launch completing the same rise in half the time, $2.25\\ \\text{s}$, would double the acceleration to about $12.3\\ \\text{m/s}^2$, since the clock sits in the denominator."
       ],
-      answer: "a ≈ 6.17 m/s2, a gain of about 6.17 m/s of velocity every second"
+      answer: "a ≈ 6.17 m/s², a gain of about 6.17 m/s of velocity every second"
     },
     { kind: 'heading', text: 'Reading a Position Function' },
     {
@@ -985,7 +985,7 @@ export const lessonPf302: Lesson = {
                 "Check: the minus sign says the acceleration points opposite the velocity, exactly the condition for the speed to fall.",
                 "Hence, $a = -4\\ \\text{m/s}^2$ in signed language, or a deceleration of $4\\ \\text{m/s}^2$ in magnitude language."
               ],
-              answer: "a = -4 m/s2, a deceleration of 4 m/s2"
+              answer: "a = -4 m/s², a deceleration of 4 m/s²"
             }
           ]
         },
@@ -1084,7 +1084,7 @@ export const lessonPf302: Lesson = {
                 "Check the constancy: the velocity gains $10\\ \\text{m/s}$ each second, $v(1) = 8$, $v(2) = 18$, $v(3) = 28$.",
                 "Hence, $v(3) = 28\\ \\text{m/s}$ with a uniform acceleration of $10\\ \\text{m/s}^2$."
               ],
-              answer: "v(t) = 10t - 2, v(3) = 28 m/s, a = 10 m/s2 uniform"
+              answer: "v(t) = 10t - 2, v(3) = 28 m/s, a = 10 m/s² uniform"
             },
             {
               q: "For $x(t) = t^3 - 6t^2 + 9t$, obtain $a(t)$ and evaluate it at the two stopping times t = 1 s and t = 3 s, commenting on the sign flip.",
@@ -1095,7 +1095,7 @@ export const lessonPf302: Lesson = {
                 "Check the flip point: $6t - 12 = 0$ at $t = 2\\ \\text{s}$, the bottom of the velocity dip, where the backward speed peaks.",
                 "Hence, $-6\\ \\text{m/s}^2$ at the first stop and $+6\\ \\text{m/s}^2$ at the second: the acceleration changes sign exactly as the motion turns around."
               ],
-              answer: "a(t) = 6t - 12; a(1) = -6 m/s2, a(3) = +6 m/s2, sign flip at t = 2 s"
+              answer: "a(t) = 6t - 12; a(1) = -6 m/s², a(3) = +6 m/s², sign flip at t = 2 s"
             }
           ]
         },
@@ -1233,9 +1233,9 @@ export const lessonPf303: Lesson = {
       pf3CTxt(318, 240, '48 m', 12, cC.amber, 'middle', '700'),
       pf3CTxt(488, 302, '16 m', 12, cC.orange, 'middle', '700'),
       // slope labels clear of every line
-      pf3CTxt(114, 240, '+2 m/s2', 10.5, cC.tealInk, 'end'),
+      pf3CTxt(160, 200, '+2 m/s²', 10.5, cC.tealInk, 'end'),
       pf3CTxt(318, 124, 'steady 8 m/s', 10.5, cC.ink),
-      pf3CTxt(500, 230, '-2 m/s2', 10.5, cC.orange, 'start'),
+      pf3CTxt(500, 230, '-2 m/s²', 10.5, cC.orange, 'start'),
       // totals
       pf3CTxt(320, 380, 'total 80 m in 14 s — average 80/14 = 5.71 m/s', 12, cC.ink, 'middle', '700'),
     ]) },
@@ -1259,11 +1259,11 @@ export const lessonPf303: Lesson = {
     ] },
     { kind: 'para', text: 'The ladder also explains why the $v$-$t$ graph is the examiner\'s favourite: it is the only one where both slots carry a different, examinable meaning. A single trapezoid on $v$-$t$ can be asked for its slope (the accelerations), its areas (the distance and displacement), and its values (the cruise speed) — three question families from one drawing. When you sketch motion yourself, sketch it on $v$-$t$ first for the same reason: it is the graph richest in readable structure, and the $x$-$t$ and $a$-$t$ twins can be derived from it by the ladder rules.' },
   { kind: 'derivation', title: 'Reading the ladder in one worked pass', statement: 'From the day-trip profile alone, derive the acceleration during each stage and the displacement in the first 4 s — using only the two slots.', steps: [
-    { label: 'Slope of stage one', formula: 'a = (8 - 0)/4 = 2\\ \\text{m/s}^2', explanation: 'The ramp rises 8 m/s in 4 s, so its slope — the acceleration — is +2 m/s2.' },
+    { label: 'Slope of stage one', formula: 'a = (8 - 0)/4 = 2\\ \\text{m/s}^2', explanation: 'The ramp rises 8 m/s in 4 s, so its slope — the acceleration — is +2 m/s².' },
     { label: 'Slope of stage two', formula: 'a = (8 - 8)/6 = 0', explanation: 'The cruise is horizontal: zero slope, zero acceleration, the definition of steady velocity.' },
-    { label: 'Slope of stage three', formula: 'a = (0 - 8)/4 = -2\\ \\text{m/s}^2', explanation: 'The final ramp falls 8 m/s in 4 s: braking at -2 m/s2, the sign doing the vector work.' },
+    { label: 'Slope of stage three', formula: 'a = (0 - 8)/4 = -2\\ \\text{m/s}^2', explanation: 'The final ramp falls 8 m/s in 4 s: braking at -2 m/s², the sign doing the vector work.' },
     { label: 'Area of the first stage', formula: 'x(4) = \\frac{1}{2} \\times 4 \\times 8 = 16\\ \\text{m}', explanation: 'The triangle under the ramp books 16 m of displacement in the first 4 s — the area slot paying out.' },
-  ], result: 'Slopes +2, 0, -2 m/s2 and a first-stage displacement of 16 m — both slots of the v-t graph read in a single pass.' },
+  ], result: 'Slopes +2, 0, -2 m/s² and a first-stage displacement of 16 m — both slots of the v-t graph read in a single pass.' },
   { kind: 'para', text: 'The worked pass shows the double duty at full stretch: three slopes and an area, all from one drawing, no equation touched. Notice how the signs rode along for free — the braking slope came out negative because the line falls, and nobody had to declare a separate "deceleration" convention. This is the quiet advantage the graph holds over the formula sheet: the geometry keeps the bookkeeping, and the reader merely quotes what the slots report.' },
 
     { kind: 'heading', text: 'Signed Areas' },
@@ -1271,7 +1271,7 @@ export const lessonPf303: Lesson = {
     { kind: 'para', text: 'Figure 2 draws the most instructive signed-area case on the shelf: a ball thrown straight up at 19.6 m/s under $g = 9.8$ m/s². Its velocity falls linearly, crosses zero at $t = 2$ s (the apex), and goes negative until it returns to the thrower\'s hand at $t = 4$ s. The triangle above the axis has area $\\frac{1}{2} \\times 2 \\times 19.6 = 19.6$ m; the triangle below has the same area, counting negative. The displacement is $19.6 - 19.6 = 0$ — the ball came home — but the distance is $19.6 + 19.6 = 39.2$ m, because the ball genuinely climbed 19.6 m and then genuinely fell 19.6 m. One curve, two honest totals.' },
     { kind: 'figure', caption: 'The thrown ball: v-t falls from +19.6 m/s through zero at t = 2 s to -19.6 m/s at t = 4 s; the two triangles both carry 19.6 m of area, so displacement is 0 and distance is 39.2 m.', svg: pf3CSvg(640, 400, 'Velocity-time line for a ball thrown up at 19.6 metres per second: crosses zero at t = 2 seconds, reaches negative 19.6 at t = 4; above-axis and below-axis triangles each carry 19.6 metres of area', [
       pf3CTxt(320, 34, 'The thrown ball: signed areas on v-t', 17, cC.tealInk, 'middle', '700'),
-      pf3CTxt(320, 54, 'g = 9.8 m/s2, launched at +19.6 m/s, caught at t = 4 s', 11.5, cC.ink, 'middle'),
+      pf3CTxt(320, 54, 'g = 9.8 m/s², launched at +19.6 m/s, caught at t = 4 s', 11.5, cC.ink, 'middle'),
       // axes: t horizontal at v=0 (y=200); v vertical at x=90
       pf3CLine(90, 200, 500, 200, cC.ink, 2), pf3CLine(90, 60, 90, 340, cC.ink, 2),
       // ticks: t = 0..4 at x = 100 + 115 t
@@ -1319,17 +1319,17 @@ export const lessonPf303: Lesson = {
     { kind: 'para', text: 'The cure for all four is the same two-beat ritual: read the axes, then ask which slot the question wants. Slope questions are about rates; area questions are about totals; value questions are about the moment. A reader who runs the ritual on every graph question converts the misread gallery from a hazard into a checklist — and the checklist, unlike memory, does not degrade under exam pressure.' },
   { kind: 'para', text: 'Watch the ritual repair a live misread. A question shows a v-t line falling steeply and asks "how far did it travel in the first second?"; the panicked answer quotes the velocity. The ritual catches it: axes read (velocity, time); the slot named is a total, so area, not value; the area of the first second is the small triangle under the line, computed at half the base times the height. One breath of ritual converts a wrong number into a right one — and the same breath works when the trap is an x-t "area", a dropped below-axis region, or an apex asked for its acceleration.' },
   { kind: 'para', text: 'The gallery has one more resident worth naming: the unit slip. An area on a v-t graph carries the units of its factors — metres per second TIMES seconds — so the displacement arrives in metres, not in metres per second. A candidate who writes "the area is 80 m/s" has read the right slot and reported the wrong unit, and examiners penalise the slip as a reading error, not a typo. Attach the units at the moment you name the slot; the habit costs one second and saves the mark.' },
-  { kind: 'para', text: 'The gallery closes with the meta-misread: answering a graph question with a formula instead of a reading. A candidate who sees "uniform acceleration" and reaches for the three equations of lesson 3.4 is not wrong about physics — but the question asked what the GRAPH says, and the graph answers in slopes and areas. On a marked script the distinction is visible instantly: the graph-reader writes "slope = 2 m/s2 from the ramp" and the formula-reacher writes "v = u + at" and computes a number the graph never drew. When the question names a graph, the graph is the evidence; the equations are for the stages the graph cannot reach.' },
+  { kind: 'para', text: 'The gallery closes with the meta-misread: answering a graph question with a formula instead of a reading. A candidate who sees "uniform acceleration" and reaches for the three equations of lesson 3.4 is not wrong about physics — but the question asked what the GRAPH says, and the graph answers in slopes and areas. On a marked script the distinction is visible instantly: the graph-reader writes "slope = 2 m/s² from the ramp" and the formula-reacher writes "v = u + at" and computes a number the graph never drew. When the question names a graph, the graph is the evidence; the equations are for the stages the graph cannot reach.' },
     { kind: 'terms', items: [
       { term: 'chord slope', def: 'The slope of the straight line joining two points on an x-t curve; it gives the average velocity over that interval.' },
       { term: 'signed area', def: 'The area between a v-t curve and the time axis counted positive above and negative below; its sum is the displacement.' },
-      { term: 'apex', def: 'The highest point of a vertical flight, where the velocity crosses zero while the acceleration stays at the full -9.8 m/s2.' },
+      { term: 'apex', def: 'The highest point of a vertical flight, where the velocity crosses zero while the acceleration stays at the full -9.8 m/s².' },
       { term: 'trapezoid profile', def: 'A compound v-t shape made of ramp-cruise-ramp pieces, whose regions are read one area at a time.' },
       { term: 'graph ladder', def: 'The mapping in which slope hands down the next kinematic quantity (x-t gives v, v-t gives a) and area hands one back up (v-t area gives x, a-t area gives v).' },
     ] },
     { kind: 'callout', tone: 'exam', title: 'The examiner\'s contract', text: 'Graph questions are graded on the slot, not the shape: state which graph you are reading, which slot (slope, area or value) the question names, and the units of the result. An answer of "5.71" without "m/s" and without "average speed" earns half marks at best; the same number wearing its slot and unit earns full marks.' },
     { kind: 'heading', text: 'Twin Sketches: Reading Backward' },
-    { kind: 'para', text: 'The covenant cuts both ways: it tells you how to read a given graph, and it tells you how to BUILD the graph a description implies. Given "accelerates steadily from rest for 4 s to 8 m/s, cruises 6 s, brakes steadily to rest in 4 s", the v-t sketch is the trapezoid of Figure 1 directly; the x-t twin is obtained by integrating each stage (the areas accumulate: 16 m at t = 4, 64 m at t = 10, 80 m at t = 14), producing a curve that steepens, then straightens at the cruise slope, then flattens as the braking spends the velocity. The a-t twin is the three-step staircase at +2, 0, -2 m/s2. One description, three twins, all derived — never guessed.' },
+    { kind: 'para', text: 'The covenant cuts both ways: it tells you how to read a given graph, and it tells you how to BUILD the graph a description implies. Given "accelerates steadily from rest for 4 s to 8 m/s, cruises 6 s, brakes steadily to rest in 4 s", the v-t sketch is the trapezoid of Figure 1 directly; the x-t twin is obtained by integrating each stage (the areas accumulate: 16 m at t = 4, 64 m at t = 10, 80 m at t = 14), producing a curve that steepens, then straightens at the cruise slope, then flattens as the braking spends the velocity. The a-t twin is the three-step staircase at +2, 0, -2 m/s². One description, three twins, all derived — never guessed.' },
     { kind: 'para', text: 'Twin-building is the strongest self-test this chapter offers, because the ladder leaves no freedom: an error in any stage shows up as a kink in the wrong place or an area that fails to total. A four-point audit catches everything — check the slopes against the stages, check the accumulated areas against the distances, check the end values against the story\'s last line. When all three agree, the sketch is honest; when they disagree, the disagreement locates the misunderstanding better than any marking scheme could.' },
     { kind: 'list', items: [
       'Rest on x-t: a horizontal stretch; on v-t: the whole curve sitting on the axis; on a-t: nothing special — rest is a velocity statement, not an acceleration one.',
@@ -1342,14 +1342,14 @@ export const lessonPf303: Lesson = {
 
     { kind: 'quiz', items: [
       { q: 'On a velocity-time graph, the displacement between two times is read as:', options: ['the signed area between the curve and the time axis', 'the slope of the curve at the later time', 'the length of the curve itself', 'the value of the curve at the midpoint'], answer: 0, explain: 'The covenant books displacement in the area slot of the v-t graph, counted positive above the axis and negative below; slope on this graph gives acceleration, and curve length means nothing kinematic.' },
-      { q: 'A ball is thrown straight up at 19.6 m/s with g = 9.8 m/s2. On its v-t graph, the curve crosses the time axis at:', options: ['0.5 s', '4 s', '2 s', 'the curve never crosses'], answer: 2, explain: 'The velocity falls by 9.8 m/s every second from +19.6, so it reaches zero at 19.6/9.8 = 2 s — the apex — and the crossing of the axis is exactly the turn-around mark the signed-area reading needs.' },
+      { q: 'A ball is thrown straight up at 19.6 m/s with g = 9.8 m/s². On its v-t graph, the curve crosses the time axis at:', options: ['0.5 s', '4 s', '2 s', 'the curve never crosses'], answer: 2, explain: 'The velocity falls by 9.8 m/s every second from +19.6, so it reaches zero at 19.6/9.8 = 2 s — the apex — and the crossing of the axis is exactly the turn-around mark the signed-area reading needs.' },
       { q: 'The slope of the chord joining two points on a curved position-time graph gives:', options: ['the instantaneous velocity at the second point', 'the average velocity over that interval', 'the acceleration over that interval', 'the distance travelled in that interval'], answer: 1, explain: 'Chord slope is the interval average by definition — (change in position)/(change in time) — while the instantaneous value belongs to the tangent, and acceleration lives on the v-t graph, not on x-t.' },
       { q: 'On the day-trip profile (ramp to 8 m/s over 4 s, cruise at 8 m/s for 6 s, ramp down over 4 s), the total distance is:', options: ['64 m', '72 m', '96 m', '80 m'], answer: 3, explain: 'The three regions carry 16 + 48 + 16 = 80 m; the two ramp triangles hold 16 m each and the cruise rectangle holds 48 m, so 80 m over 14 s gives the honest average of about 5.71 m/s.' },
       { q: 'A region of a v-t graph lying below the time axis contributes:', options: ['negative displacement, and the distance ledger still counts its size', 'nothing — only areas above the axis count', 'a positive displacement, since area cannot be negative', 'an error state: the graph must be redrawn'], answer: 0, explain: 'Below-axis area books negative displacement while the distance ledger counts the same region as positive travel — the thrown ball\'s two triangles (0 m displacement, 39.2 m distance) are the canonical demonstration.' },
     ] },
     { kind: 'exercises', title: 'Practice — reading graphs honestly', sets: [
       { level: 'L1', questions: [
-        { q: 'A bicycle ramps up from 0 to 6 m/s in 3 s at a steady rate. What acceleration does the v-t slope report, and what shape is the region under the profile?', solution: ['Take the slope: $a = (6 - 0)/3 = 2$ m/s².', 'Check the shape: a steady ramp on $v$-$t$ is a straight rising line.', 'So, the slope reports $a = 2$ m/s², and the region under it is a right triangle.'], answer: 'a = 2 m/s2; triangle' },
+        { q: 'A bicycle ramps up from 0 to 6 m/s in 3 s at a steady rate. What acceleration does the v-t slope report, and what shape is the region under the profile?', solution: ['Take the slope: $a = (6 - 0)/3 = 2$ m/s².', 'Check the shape: a steady ramp on $v$-$t$ is a straight rising line.', 'So, the slope reports $a = 2$ m/s², and the region under it is a right triangle.'], answer: 'a = 2 m/s²; triangle' },
         { q: 'A cart cruises at a steady 5 m/s for 6 s. Compute the distance from the v-t area.', solution: ['Split: steady cruise is a rectangle on $v$-$t$.', 'Take the area: $5 \\times 6 = 30$ m.', 'Hence the cart covers 30 m.'], answer: '30 m' },
       ] },
       { level: 'L2', questions: [
@@ -1368,7 +1368,7 @@ export const lessonPf303: Lesson = {
           pf3CTxt(238, 148, '-19.6 m', 10, cC.orange, 'middle', '700'),
           pf3CTxt(186, 104, 't = 2 s', 9.5, cC.red, 'start'),
         ]) }] },
-        { q: 'An acceleration-time graph holds a steady 3 m/s2 for 5 s. What change in velocity does its area report?', solution: ['Take the area: $3 \\times 5 = 15$ m/s.', 'Name the slot: $a$-$t$ area gives $\\Delta v$.', 'Hence the velocity grows by 15 m/s over the interval.'], answer: 'delta-v = 15 m/s' },
+        { q: 'An acceleration-time graph holds a steady 3 m/s² for 5 s. What change in velocity does its area report?', solution: ['Take the area: $3 \\times 5 = 15$ m/s.', 'Name the slot: $a$-$t$ area gives $\\Delta v$.', 'Hence the velocity grows by 15 m/s over the interval.'], answer: 'delta-v = 15 m/s' },
       ] },
       { level: 'L4', questions: [
         { q: 'A runner accelerates steadily from rest to 12 m/s in 6 s. From the v-t triangle, find the distance covered and the average speed.', solution: ['Split: one ramp, so one triangle.', 'Take the area: $\\frac{1}{2} \\times 6 \\times 12 = 36$ m.', 'So, average speed $= 36/6 = 6$ m/s — exactly half the final speed, as the triangle guarantees.', 'Check: the chord on the matching $x$-$t$ parabola would agree.'], answer: '36 m; average 6 m/s', figures: [{ caption: 'The ramp triangle: half of 6 s times 12 m/s gives 36 m.', svg: pf3CSvg(320, 200, 'Mini triangle sketch: v ramps from 0 to 12 in 6 seconds, shaded triangle labelled 36 m', [
@@ -1388,7 +1388,7 @@ export const lessonPf303: Lesson = {
       ] },
       { level: 'L6', questions: [
         { q: 'A puck slides at +10 m/s for 3 s, then at -6 m/s for 5 s. Show that it returns to its start, and compute the total path length.', solution: ['Take the areas: $+30$ m above, $-30$ m below the axis.', 'Signed ledger: $30 - 30 = 0$ m displacement — it is back home.', 'Unsigned ledger: $30 + 30 = 60$ m of genuine travel.', 'So, the two ledgers part company exactly as the axis crossing demands.'], answer: 'displacement 0 m, distance 60 m' },
-        { q: 'An a-t profile: acceleration ramps linearly from 0 to 6 m/s2 over 3 s, holds 6 m/s2 for 3 s, then ramps back to 0 over 3 s. Find the total change in velocity.', solution: ['Split: two ramp triangles and one rectangle.', 'Take the areas: $\\frac{1}{2} \\times 3 \\times 6 = 9$ m/s; $3 \\times 6 = 18$ m/s; $\\frac{1}{2} \\times 3 \\times 6 = 9$ m/s.', 'So, $\\Delta v = 9 + 18 + 9 = 36$ m/s.', 'Check: the same trapezoid logic as the day trip, one rung down the ladder.'], answer: 'delta-v = 36 m/s' },
+        { q: 'An a-t profile: acceleration ramps linearly from 0 to 6 m/s² over 3 s, holds 6 m/s² for 3 s, then ramps back to 0 over 3 s. Find the total change in velocity.', solution: ['Split: two ramp triangles and one rectangle.', 'Take the areas: $\\frac{1}{2} \\times 3 \\times 6 = 9$ m/s; $3 \\times 6 = 18$ m/s; $\\frac{1}{2} \\times 3 \\times 6 = 9$ m/s.', 'So, $\\Delta v = 9 + 18 + 9 = 36$ m/s.', 'Check: the same trapezoid logic as the day trip, one rung down the ladder.'], answer: 'delta-v = 36 m/s' },
       ] },
     ] },
   ],
@@ -1478,10 +1478,10 @@ export const lessonPf304: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The area machine at honest scale: for u = 5 m/s, a = 2 m/s2 and t = 3 s the trapezoid under the v-t line splits into the rectangle ut = 15 m and the triangle at2/2 = 9 m, totalling s = 24 m.',
-      svg: pf3DSvg(640, 380, 'Area machine: velocity-time graph from u = 5 m/s climbing at a = 2 m/s2 for 3 s; rectangle 15 m plus triangle 9 m equals displacement 24 m', [
+      caption: 'The area machine at honest scale: for u = 5 m/s, a = 2 m/s² and t = 3 s the trapezoid under the v-t line splits into the rectangle ut = 15 m and the triangle at2/2 = 9 m, totalling s = 24 m.',
+      svg: pf3DSvg(640, 380, 'Area machine: velocity-time graph from u = 5 m/s climbing at a = 2 m/s² for 3 s; rectangle 15 m plus triangle 9 m equals displacement 24 m', [
         pf3DTxt(320, 28, 'The Area Machine', 16, cD.tealInk),
-        pf3DTxt(320, 46, 'u = 5 m/s, a = 2 m/s2, t = 3 s: the v-t area is the displacement s', 10, cD.mid),
+        pf3DTxt(320, 46, 'u = 5 m/s, a = 2 m/s², t = 3 s: the v-t area is the displacement s', 10, cD.mid),
         pf3DTxt(320, 68, 's = rectangle 15 m + triangle 9 m = 24 m', 11, cD.tealInk),
         pf3DArrow(80, 330, 80, 84, cD.ink, 2),
         pf3DArrow(80, 330, 560, 330, cD.ink, 2),
@@ -1512,7 +1512,7 @@ export const lessonPf304: Lesson = {
         pf3DTxt(290, 288, 'rectangle ut = 15 m', 11, cD.orange),
         pf3DTxt(352, 196, 'triangle', 11, cD.amber),
         pf3DTxt(352, 212, '(a t2)/2 = 9 m', 11, cD.amber),
-        pf3DTxt(320, 368, 'the roof climbs at a = 2 m/s2: its slope IS the acceleration', 10, cD.mid)
+        pf3DTxt(320, 368, 'the roof climbs at a = 2 m/s²: its slope IS the acceleration', 10, cD.mid)
       ])
     },
     {
@@ -1636,10 +1636,10 @@ export const lessonPf304: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The braking register at a = -5 m/s2: the left panel shades the 62.5 m braking area under the line from 25 m/s to rest in 5 s; the right panel ladders the braking distances 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s — double the speed, four times the stop.',
+      caption: 'The braking register at a = -5 m/s²: the left panel shades the 62.5 m braking area under the line from 25 m/s to rest in 5 s; the right panel ladders the braking distances 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s — double the speed, four times the stop.',
       svg: pf3DSvg(640, 380, 'Braking register: velocity-time line braking from 25 m/s to rest in 5 s covering 62.5 m, and braking-distance bars 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s', [
         pf3DTxt(320, 28, 'The Braking Register', 16, cD.tealInk),
-        pf3DTxt(320, 46, 'same brakes, same a = -5 m/s2: only the entry speed changes', 10, cD.mid),
+        pf3DTxt(320, 46, 'same brakes, same a = -5 m/s²: only the entry speed changes', 10, cD.mid),
         pf3DTxt(180, 68, 'the 25 m/s stop', 12, cD.ink),
         pf3DTxt(480, 68, 'the 4x ladder', 12, cD.ink),
         pf3DTxt(480, 90, '2x the speed, 4x the stop', 11, cD.red),
@@ -1675,7 +1675,7 @@ export const lessonPf304: Lesson = {
         pf3DTxt(76, 98, 'v = 25', 10, cD.ink, 'start'),
         pf3DTxt(160, 292, 'braking area = 62.5 m', 10, cD.ink),
         pf3DTxt(196, 320, 'stops at t = 5 s', 10, cD.ink),
-        pf3DTxt(180, 366, 'deceleration a = -5 m/s2: the line falls 25 m/s in 5 s', 10, cD.mid),
+        pf3DTxt(180, 366, 'deceleration a = -5 m/s²: the line falls 25 m/s in 5 s', 10, cD.mid),
         pf3DLine(360, 330, 608, 330, cD.ink, 2),
         pf3DBox(372, 274, 56, 56, cD.teal, cD.tealInk, 3),
         pf3DBox(447, 220, 56, 110, cD.amber, cD.orange, 3),
@@ -1835,9 +1835,9 @@ export const lessonPf304: Lesson = {
               figures: [
                 {
                   caption: "The area machine for the cyclist: under the line from 4 to 10 m/s over 4 s, the rectangle ut = 16 m plus the triangle 12 m gives s = 28 m.",
-                  svg: pf3DSvg(520, 220, 'Mini area machine: from 4 m/s at 1.5 m/s2 for 4 s; rectangle 16 m plus triangle 12 m gives displacement 28 m', [
+                  svg: pf3DSvg(520, 220, 'Mini area machine: from 4 m/s at 1.5 m/s² for 4 s; rectangle 16 m plus triangle 12 m gives displacement 28 m', [
                     pf3DTxt(260, 24, 'The area machine, again', 12, cD.tealInk),
-                    pf3DTxt(260, 42, 'u = 4 m/s, a = 1.5 m/s2, t = 4 s: s = 16 + 12 = 28 m', 10, cD.mid),
+                    pf3DTxt(260, 42, 'u = 4 m/s, a = 1.5 m/s², t = 4 s: s = 16 + 12 = 28 m', 10, cD.mid),
                     pf3DArrow(70, 190, 70, 56, cD.ink, 2),
                     pf3DArrow(70, 190, 470, 190, cD.ink, 2),
                     pf3DTxt(70, 48, 'v (m/s)', 10, cD.ink),
@@ -1948,9 +1948,9 @@ export const lessonPf304: Lesson = {
               answer: "40 m and 160 m; 160 = 4 x 40",
               figures: [
                 {
-                  caption: "The braking ladder at a = -5 m/s2: braking from 20 m/s covers 40 m while braking from 40 m/s covers 160 m, four times as far at twice the speed.",
-                  svg: pf3DSvg(520, 224, 'Mini braking ladder: 40 m from 20 m/s versus 160 m from 40 m/s at the same a = -5 m/s2, the four-times law', [
-                    pf3DTxt(170, 22, 'The 4x ladder at a = -5 m/s2', 12, cD.tealInk),
+                  caption: "The braking ladder at a = -5 m/s²: braking from 20 m/s covers 40 m while braking from 40 m/s covers 160 m, four times as far at twice the speed.",
+                  svg: pf3DSvg(520, 224, 'Mini braking ladder: 40 m from 20 m/s versus 160 m from 40 m/s at the same a = -5 m/s², the four-times law', [
+                    pf3DTxt(170, 22, 'The 4x ladder at a = -5 m/s²', 12, cD.tealInk),
                     pf3DTxt(445, 30, '2x speed, 4x stop', 11, cD.red),
                     pf3DLine(100, 180, 420, 180, cD.ink, 2),
                     pf3DBox(120, 144, 70, 36, cD.teal, cD.tealInk, 3),
@@ -2079,15 +2079,15 @@ export const lessonPf305: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The chase map: the thief holds a steady 20 m/s while the police arrow ladder lengthens at a = 2 m/s2 to the catch at 400 m and t = 20 s; the inset replays the trains closing an 800 m gap at 40 m/s in 20 s.',
-      svg: pf3ESvg(640, 380, 'Chase map: police accelerating from rest at 2 m/s2 catch a thief holding 20 m/s at t = 20 s and 400 m, with a trains-approach inset', [
+      caption: 'The chase map: the thief holds a steady 20 m/s while the police arrow ladder lengthens at a = 2 m/s² to the catch at 400 m and t = 20 s; the inset replays the trains closing an 800 m gap at 40 m/s in 20 s.',
+      svg: pf3ESvg(640, 380, 'Chase map: police accelerating from rest at 2 m/s² catch a thief holding 20 m/s at t = 20 s and 400 m, with a trains-approach inset', [
         pf3ETxt(320, 26, 'The chase map', 15, cE.tealInk),
         pf3ETxt(96, 58, 'Thief: steady 20 m/s', 12, cE.red, 'start'),
         pf3ETxt(542, 58, 'Catch: t = 20 s', 12, cE.red, 'end'),
         pf3ETxt(542, 74, '400 m out, at 40 m/s', 12, cE.ink, 'end'),
         pf3ELine(550, 64, 550, 176, cE.red, 1.5, '4 4'),
         pf3EArrow(90, 84, 550, 84, cE.red, 3),
-        pf3ETxt(96, 112, 'Police: rest, a = 2 m/s2', 12, cE.green, 'start'),
+        pf3ETxt(96, 112, 'Police: rest, a = 2 m/s²', 12, cE.green, 'start'),
         pf3EArrow(90, 134, 136, 134, cE.green, 3),
         pf3EArrow(150, 134, 242, 134, cE.green, 3),
         pf3EArrow(256, 134, 394, 134, cE.green, 3),
@@ -2120,7 +2120,7 @@ export const lessonPf305: Lesson = {
     },
     {
       kind: 'example',
-      title: 'Police at a = 2 m/s2 net a thief doing 20 m/s',
+      title: 'Police at a = 2 m/s² net a thief doing 20 m/s',
       steps: [
         "Split the origins: one origin at the passing point, one clock, so thief $x = 20t$ and police $x = \\frac{1}{2} \\cdot 2 \\cdot t^2 = t^2$.",
         "Take the catch condition: equal positions give $t^2 = 20t$, so $t(t - 20) = 0$ and the catch root is $t = 20\\ \\text{s}$.",
@@ -2181,7 +2181,7 @@ export const lessonPf305: Lesson = {
         pf3EArrow(410, 338, 410, 246, cE.ink, 2),
         pf3ETxt(400, 296, 'rose 19.6875 m', 11, cE.ink, 'end'),
         pf3ETxt(320, 366, 'Origin at ground level: every displacement measured from one zero', 12, cE.ink),
-        pf3ETxt(320, 386, 'Dropped ball fell 25.3125 m; thrown ball rose 19.6875 m; g = 10 m/s2', 12, cE.ink)
+        pf3ETxt(320, 386, 'Dropped ball fell 25.3125 m; thrown ball rose 19.6875 m; g = 10 m/s²', 12, cE.ink)
       ])
     },
     {
@@ -2394,7 +2394,7 @@ export const lessonPf305: Lesson = {
               figures: [
                 {
                   caption: 'Chase mini: against a 15 m/s thief, the police ladder reaches 30 m/s at the catch — t = 10 s, 150 m out.',
-                  svg: pf3ESvg(420, 190, 'Mini chase map: police from rest at 3 m/s2 catch a thief at 15 m/s at t = 10 s and 150 m', [
+                  svg: pf3ESvg(420, 190, 'Mini chase map: police from rest at 3 m/s² catch a thief at 15 m/s at t = 10 s and 150 m', [
                     pf3ETxt(210, 22, 'Chase mini: a = 3 vs 15 m/s', 13, cE.tealInk),
                     pf3ETxt(62, 44, 'Thief 15 m/s', 11, cE.red, 'start'),
                     pf3ETxt(358, 44, 'Catch: 10 s', 11, cE.red, 'end'),
@@ -2991,7 +2991,7 @@ export const lessonPf306: Lesson = {
                     pf3FTxt(80, 188, '3 m east', 12, cF.tealInk),
                     pf3FTxt(120, 130, '4 m north', 12, cF.amber, 'start'),
                     pf3FTxt(120, 92, 'R = (3, 4)', 12, cF.green, 'start'),
-                    pf3FTxt(96, 156, '53.13 deg', 11, cF.ink, 'start')
+                    pf3FTxt(104, 163, '53.13°', 11, cF.ink, 'end')
                   ])
                 }
               ]

@@ -1224,3 +1224,16 @@ server.log
 !/scripts/sweep_vlm_wh_ch5.sh
 !/scripts/audit_vlm_wh_ch5.sh
 
+
+# physics run 6 riders: pf3 e2e generator + probes + driver + vlm sweep + census + fixer
+!/scripts/gen-pf3-e2e.py
+!/scripts/e2e-pf3.sh
+!/scripts/e2e-pf-31.page.js
+!/scripts/e2e-pf-32.page.js
+!/scripts/e2e-pf-33.page.js
+!/scripts/e2e-pf-34.page.js
+!/scripts/e2e-pf-35.page.js
+!/scripts/e2e-pf-36.page.js
+!/scripts/sweep_vlm_pf3.sh
+!/scripts/measure_pf3_census.py
+!/scripts/fix_pf3_rider_defects.py

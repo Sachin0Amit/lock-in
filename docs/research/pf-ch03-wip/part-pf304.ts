@@ -79,10 +79,10 @@ export const lessonPf304: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The area machine at honest scale: for u = 5 m/s, a = 2 m/s2 and t = 3 s the trapezoid under the v-t line splits into the rectangle ut = 15 m and the triangle at2/2 = 9 m, totalling s = 24 m.',
-      svg: pf3DSvg(640, 380, 'Area machine: velocity-time graph from u = 5 m/s climbing at a = 2 m/s2 for 3 s; rectangle 15 m plus triangle 9 m equals displacement 24 m', [
+      caption: 'The area machine at honest scale: for u = 5 m/s, a = 2 m/s² and t = 3 s the trapezoid under the v-t line splits into the rectangle ut = 15 m and the triangle at2/2 = 9 m, totalling s = 24 m.',
+      svg: pf3DSvg(640, 380, 'Area machine: velocity-time graph from u = 5 m/s climbing at a = 2 m/s² for 3 s; rectangle 15 m plus triangle 9 m equals displacement 24 m', [
         pf3DTxt(320, 28, 'The Area Machine', 16, cD.tealInk),
-        pf3DTxt(320, 46, 'u = 5 m/s, a = 2 m/s2, t = 3 s: the v-t area is the displacement s', 10, cD.mid),
+        pf3DTxt(320, 46, 'u = 5 m/s, a = 2 m/s², t = 3 s: the v-t area is the displacement s', 10, cD.mid),
         pf3DTxt(320, 68, 's = rectangle 15 m + triangle 9 m = 24 m', 11, cD.tealInk),
         pf3DArrow(80, 330, 80, 84, cD.ink, 2),
         pf3DArrow(80, 330, 560, 330, cD.ink, 2),
@@ -113,7 +113,7 @@ export const lessonPf304: Lesson = {
         pf3DTxt(290, 288, 'rectangle ut = 15 m', 11, cD.orange),
         pf3DTxt(352, 196, 'triangle', 11, cD.amber),
         pf3DTxt(352, 212, '(a t2)/2 = 9 m', 11, cD.amber),
-        pf3DTxt(320, 368, 'the roof climbs at a = 2 m/s2: its slope IS the acceleration', 10, cD.mid)
+        pf3DTxt(320, 368, 'the roof climbs at a = 2 m/s²: its slope IS the acceleration', 10, cD.mid)
       ])
     },
     {
@@ -237,10 +237,10 @@ export const lessonPf304: Lesson = {
     },
     {
       kind: 'figure',
-      caption: 'The braking register at a = -5 m/s2: the left panel shades the 62.5 m braking area under the line from 25 m/s to rest in 5 s; the right panel ladders the braking distances 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s — double the speed, four times the stop.',
+      caption: 'The braking register at a = -5 m/s²: the left panel shades the 62.5 m braking area under the line from 25 m/s to rest in 5 s; the right panel ladders the braking distances 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s — double the speed, four times the stop.',
       svg: pf3DSvg(640, 380, 'Braking register: velocity-time line braking from 25 m/s to rest in 5 s covering 62.5 m, and braking-distance bars 62.5, 122.5 and 250 m for entry speeds 25, 35 and 50 m/s', [
         pf3DTxt(320, 28, 'The Braking Register', 16, cD.tealInk),
-        pf3DTxt(320, 46, 'same brakes, same a = -5 m/s2: only the entry speed changes', 10, cD.mid),
+        pf3DTxt(320, 46, 'same brakes, same a = -5 m/s²: only the entry speed changes', 10, cD.mid),
         pf3DTxt(180, 68, 'the 25 m/s stop', 12, cD.ink),
         pf3DTxt(480, 68, 'the 4x ladder', 12, cD.ink),
         pf3DTxt(480, 90, '2x the speed, 4x the stop', 11, cD.red),
@@ -276,7 +276,7 @@ export const lessonPf304: Lesson = {
         pf3DTxt(76, 98, 'v = 25', 10, cD.ink, 'start'),
         pf3DTxt(160, 292, 'braking area = 62.5 m', 10, cD.ink),
         pf3DTxt(196, 320, 'stops at t = 5 s', 10, cD.ink),
-        pf3DTxt(180, 366, 'deceleration a = -5 m/s2: the line falls 25 m/s in 5 s', 10, cD.mid),
+        pf3DTxt(180, 366, 'deceleration a = -5 m/s²: the line falls 25 m/s in 5 s', 10, cD.mid),
         pf3DLine(360, 330, 608, 330, cD.ink, 2),
         pf3DBox(372, 274, 56, 56, cD.teal, cD.tealInk, 3),
         pf3DBox(447, 220, 56, 110, cD.amber, cD.orange, 3),
@@ -436,9 +436,9 @@ export const lessonPf304: Lesson = {
               figures: [
                 {
                   caption: "The area machine for the cyclist: under the line from 4 to 10 m/s over 4 s, the rectangle ut = 16 m plus the triangle 12 m gives s = 28 m.",
-                  svg: pf3DSvg(520, 220, 'Mini area machine: from 4 m/s at 1.5 m/s2 for 4 s; rectangle 16 m plus triangle 12 m gives displacement 28 m', [
+                  svg: pf3DSvg(520, 220, 'Mini area machine: from 4 m/s at 1.5 m/s² for 4 s; rectangle 16 m plus triangle 12 m gives displacement 28 m', [
                     pf3DTxt(260, 24, 'The area machine, again', 12, cD.tealInk),
-                    pf3DTxt(260, 42, 'u = 4 m/s, a = 1.5 m/s2, t = 4 s: s = 16 + 12 = 28 m', 10, cD.mid),
+                    pf3DTxt(260, 42, 'u = 4 m/s, a = 1.5 m/s², t = 4 s: s = 16 + 12 = 28 m', 10, cD.mid),
                     pf3DArrow(70, 190, 70, 56, cD.ink, 2),
                     pf3DArrow(70, 190, 470, 190, cD.ink, 2),
                     pf3DTxt(70, 48, 'v (m/s)', 10, cD.ink),
@@ -549,9 +549,9 @@ export const lessonPf304: Lesson = {
               answer: "40 m and 160 m; 160 = 4 x 40",
               figures: [
                 {
-                  caption: "The braking ladder at a = -5 m/s2: braking from 20 m/s covers 40 m while braking from 40 m/s covers 160 m, four times as far at twice the speed.",
-                  svg: pf3DSvg(520, 224, 'Mini braking ladder: 40 m from 20 m/s versus 160 m from 40 m/s at the same a = -5 m/s2, the four-times law', [
-                    pf3DTxt(170, 22, 'The 4x ladder at a = -5 m/s2', 12, cD.tealInk),
+                  caption: "The braking ladder at a = -5 m/s²: braking from 20 m/s covers 40 m while braking from 40 m/s covers 160 m, four times as far at twice the speed.",
+                  svg: pf3DSvg(520, 224, 'Mini braking ladder: 40 m from 20 m/s versus 160 m from 40 m/s at the same a = -5 m/s², the four-times law', [
+                    pf3DTxt(170, 22, 'The 4x ladder at a = -5 m/s²', 12, cD.tealInk),
                     pf3DTxt(445, 30, '2x speed, 4x stop', 11, cD.red),
                     pf3DLine(100, 180, 420, 180, cD.ink, 2),
                     pf3DBox(120, 144, 70, 36, cD.teal, cD.tealInk, 3),

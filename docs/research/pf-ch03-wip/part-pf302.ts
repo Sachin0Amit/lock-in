@@ -185,7 +185,7 @@ export const lessonPf302: Lesson = {
         "So, the acceleration is $a = \\frac{\\Delta v}{\\Delta t} = \\frac{27.78}{4.5} \\approx 6.17\\ \\text{m/s}^2$.",
         "Check by rebuilding: $6.17 \\times 4.5 \\approx 27.78\\ \\text{m/s}$ of velocity gained, which is $100\\ \\text{km/h}$ as required. The formula also scales: a launch completing the same rise in half the time, $2.25\\ \\text{s}$, would double the acceleration to about $12.3\\ \\text{m/s}^2$, since the clock sits in the denominator."
       ],
-      answer: "a ≈ 6.17 m/s2, a gain of about 6.17 m/s of velocity every second"
+      answer: "a ≈ 6.17 m/s², a gain of about 6.17 m/s of velocity every second"
     },
     { kind: 'heading', text: 'Reading a Position Function' },
     {
@@ -381,7 +381,7 @@ export const lessonPf302: Lesson = {
                 "Check: the minus sign says the acceleration points opposite the velocity, exactly the condition for the speed to fall.",
                 "Hence, $a = -4\\ \\text{m/s}^2$ in signed language, or a deceleration of $4\\ \\text{m/s}^2$ in magnitude language."
               ],
-              answer: "a = -4 m/s2, a deceleration of 4 m/s2"
+              answer: "a = -4 m/s², a deceleration of 4 m/s²"
             }
           ]
         },
@@ -480,7 +480,7 @@ export const lessonPf302: Lesson = {
                 "Check the constancy: the velocity gains $10\\ \\text{m/s}$ each second, $v(1) = 8$, $v(2) = 18$, $v(3) = 28$.",
                 "Hence, $v(3) = 28\\ \\text{m/s}$ with a uniform acceleration of $10\\ \\text{m/s}^2$."
               ],
-              answer: "v(t) = 10t - 2, v(3) = 28 m/s, a = 10 m/s2 uniform"
+              answer: "v(t) = 10t - 2, v(3) = 28 m/s, a = 10 m/s² uniform"
             },
             {
               q: "For $x(t) = t^3 - 6t^2 + 9t$, obtain $a(t)$ and evaluate it at the two stopping times t = 1 s and t = 3 s, commenting on the sign flip.",
@@ -491,7 +491,7 @@ export const lessonPf302: Lesson = {
                 "Check the flip point: $6t - 12 = 0$ at $t = 2\\ \\text{s}$, the bottom of the velocity dip, where the backward speed peaks.",
                 "Hence, $-6\\ \\text{m/s}^2$ at the first stop and $+6\\ \\text{m/s}^2$ at the second: the acceleration changes sign exactly as the motion turns around."
               ],
-              answer: "a(t) = 6t - 12; a(1) = -6 m/s2, a(3) = +6 m/s2, sign flip at t = 2 s"
+              answer: "a(t) = 6t - 12; a(1) = -6 m/s², a(3) = +6 m/s², sign flip at t = 2 s"
             }
           ]
         },
