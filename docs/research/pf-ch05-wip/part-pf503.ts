@@ -28,7 +28,7 @@ export const lessonPf503: Lesson = {
     'Apply Pascal\u2019s law to a hydraulic press, showing how a 10:1 area ratio turns a 50 N input into a 500 N output, and state the travel trade that conserves work',
   ],
   prerequisites: ['pf-mass-weight-and-g'],
-  sources: ['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation'],
+  sources: ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
   blocks: [
     { kind: 'heading', text: 'From Weight to the Area It Lands On' },
     { kind: 'para', text: 'Lesson 5.2 (Mass, Weight and g, pf-mass-weight-and-g) closed with a number in hand: near the Earth\u2019s surface, every kilogram of matter is pulled down with a force fixed by the register value g = 9.8 m/s², so the 2.5 kg brick that anchors this lesson weighs exactly 24.5 N. That lesson settled what the pull is and how big it is; it deliberately left unanswered a question that everyday life asks constantly — what does the pull DO to the thing underneath it? A weight is a force, and a force delivered to a surface is felt by that surface, but \u201cfelt\u201d is not a single quantity. The same force can crush one surface and barely register on another, and the difference between those two outcomes is the subject of this lesson. When a force presses on an area, physics needs a word for how hard each unit of that area is worked. The word is pressure, and it is the hinge on which the whole second half of this chapter turns.' },

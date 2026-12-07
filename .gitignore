@@ -1270,3 +1270,5 @@ server.log
 !/scripts/recover_pf5_pipeline.py
 !/scripts/recover_pf5_pipeline2.py
 !/scripts/recover_pf5_briefs.py
+!/scripts/assemble_pf5.py
+!/scripts/verify-pf-ch05.ts
