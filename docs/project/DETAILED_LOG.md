@@ -4406,3 +4406,21 @@ Geometry (book 5 of the Mathematics shelf) ch.12 'The Synthesis and the Doorstep
 - src/data/library/books/physics/foundation-physics/book.ts — chapter4 swap + STATUS header (4 of 10 complete).
 - scripts/verify-pf-ch04.ts — NEW: the chapter verifier (485/485).
 - docs/research/pf-ch04-wip/ — SPEC_CORE, six seat briefs, two reference banks, six green parts, six harnesses.
+## 2026-12-07 — CS RUN 29: DLD ch.6 'Sequential Logic' whole-chapter open-and-close (5 lessons, 35-lesson book)
+
+Files created/changed:
+- docs/research/dld-ch06-wip/ (NEW, research phase): mano-ch6-ref.txt (4,913-line Mano ch.6 extract), COMMON_SPEC.md, spec-dld61/62/63/64/6R.md, pins-dld6.txt (engine ALL GREEN), part-dld61-a/b/c.ts, part-dld62-a/b/c.ts, part-dld63-a/b/c.ts, part-dld64-a/b/c.ts, part-dld6R-a/b/c.ts (15 swarm part files; part-dld62-a.ts orchestrator-authored after 3 gateway timeouts; seat 6.1 + 6.2b re-authored after the sandbox incident; 6.R quiz rekeyed to [4,2,0,1,3] after a banked collision).
+- scripts/pins_dld6.py (NEW — the verify-first engine; recreated after deletion, byte-equivalent, re-ran ALL GREEN).
+- scripts/assemble_cs29.py + scripts/fix_cs29_meta.py + scripts/rekey_6r_quiz.py (NEW — assembly + one-shot fixers).
+- scripts/verify-cs-dld-ch06.ts (NEW — the five-lesson Z census, 184/184).
+- scripts/verify-cs-dld-ch05.ts + verify-cs-dld-ch04.ts (census pins 30→35, the RUN 28 precedent).
+- scripts/e2e-cs29.sh (NEW — the five-seat rider; ALL PASS).
+- scripts/probe_cs29.ts + scripts/probe_dollars_cs29.ts + scripts/probe_fix (orchestrator probes; probe files kept for the record).
+- src/data/library/books/computer-science/digital-logic-design/ch-06.ts (NEW — 572,577 B, 5 lessons: dld-flip-flops-triggering, dld-analysis-sequential-circuits, dld-state-reduction-assignment, dld-counter-design-procedure, dld-unit-6-completion-review).
+- src/data/library/books/computer-science/digital-logic-design/book.ts (chapter6 import + entry; STATUS header → chapters 1-6 COMPLETE, 35 lessons).
+- docs/project/WORKLOG.md, DETAILED_LOG.md, SOURCE_LOG.md, PROGRESS.json, WORK_INVENTORY.json, CS_AUTHORING_POINTER.json (ledger batch).
+
+First-ride catches (fixed at the WIP source, reassembled, repacked, re-ridden):
+- 6.3 formula name 'Flip-flops needed for $S$ states' → 'S states' (formula names render plain).
+- 6.R term 'Mod-$N$ counter' → 'Mod-N counter' (terms render plain).
+- 6.R quiz rekey [2,1,0,4,3] → [4,2,0,1,3] (banked-tuple collision; options reordered, positional explain references verified preserved).

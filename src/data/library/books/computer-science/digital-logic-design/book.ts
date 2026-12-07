@@ -4,17 +4,18 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: chapters 1-5 COMPLETE (CS RUNS 16-28, 2026-12-01 to
+ * STATUS: chapters 1-6 COMPLETE (CS RUNS 16-29, 2026-12-01 to
  *   2026-12-07): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
  *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5,
- *   'Combinational Design' 6/6 and 'Combinational MSI and LSI
- *   Blocks' 6/6 (5.1 RUN 26; 5.3, 5.4 RUN 27; 5.2, 5.5, 5.R RUN 28
- *   — whole-chapter close) = 30 lessons. Chapter 6 'Sequential
- *   Logic' is next per the CS lane pointer.
+ *   'Combinational Design' 6/6, 'Combinational MSI and LSI Blocks'
+ *   6/6 and 'Sequential Logic' 5/5 (whole-chapter open-and-close
+ *   by RUN 29) = 35 lessons. Chapter 7 'Registers, Counters and
+ *   the Memory Unit' is next per the CS lane pointer.
  * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
  *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
  *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
@@ -56,21 +57,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'sequential-logic',
-    title: 'Sequential Logic',
-    summary:
-      'Circuits that remember: flip-flops (SR, JK, D, T) and their triggering (edge versus level, the race problem), analysis of clocked sequential circuits (state tables and diagrams), state reduction and assignment, excitation tables, and the design procedure for counters — the craft that lifts machines from calculators to state-keepers.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Flip-Flops and Their Triggering',
-      'Analysis of Clocked Sequential Circuits',
-      'State Reduction and Assignment',
-      'The Counter Design Procedure',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'registers-counters-memory',

@@ -1,0 +1,125 @@
+pins_dld6.py — CS RUN 29 engine (verify-first, ch.6 Sequential Logic).
+
+========================================================================
+A. LATCH FIXED-POINT LAWS (seat 6.1)
+========================================================================
+OK   NOR SR latch: (1,0)->set Q=1, (0,1)->clear Q=0, (0,0)->hold (from both starts), (1,1)->invalid Q=Qn=0
+OK   NOR latch memory law: after S=1,R=0 and S back to 0, Q stays 1 (the bit is held)
+OK   NAND SR latch (active-low): (0,1)->set, (1,0)->clear, (1,1)->hold, (0,0)->invalid Q=Qn=1 (mirror of NOR)
+
+========================================================================
+B. CHARACTERISTIC TABLES AND EQUATIONS (seat 6.1)
+========================================================================
+OK   RS law Q(t+1) = S + R'Q holds on all 6/6 legal rows (SR=0); (1,1) indeterminate
+OK   RS illegal census: exactly 2 rows have S=R=1 (the indeterminate pair)
+OK   JK law Q(t+1) = JQ' + K'Q holds on all 8/8 rows (no illegal row)
+OK   T law Q(t+1) = T XOR Q on all 4/4 rows
+OK   D law Q(t+1) = D on all 4/4 (Q, D) rows — independent of present state
+OK   the JK refinement law: gating S=JQ', R=KQ inside the SR skeleton removes the illegal pair (8/8)
+
+========================================================================
+C. FLIP-FLOP CONVERSION CENSUS (seat 6.1)
+========================================================================
+OK   SR->D: S=D, R=D' gives the D law on 4/4 rows
+OK   SR->T: S=TQ', R=TQ gives the T law on 4/4 rows
+OK   SR->JK: S=JQ', R=KQ gives the JK law on 8/8 rows
+OK   JK->D: J=D, K=D' gives the D law on 4/4 rows
+OK   JK->T: J=K=T gives the T law on 4/4 rows
+OK   D->T: D = T XOR Q gives the T law on 4/4 rows
+OK   D->JK: D = JQ' + K'Q gives the JK law on 8/8 rows
+OK   T->JK: T = JQ' + KQ gives the JK law on 8/8 rows
+OK   conversion census: 8/8 routes engine-verified
+
+========================================================================
+D. RACE-AROUND, MASTER-SLAVE, DIRECT INPUTS (seat 6.1)
+========================================================================
+OK   race-around witness: level JK, J=K=1, CP held high -> Q after 1..5 propagation deltas = 1,0,1,0,1 (the final value depends on how long CP stayed high)
+OK   master-slave timeline (CP, master Y, slave Q) = 000 -> 110 -> 110 -> 011 -> 011: master samples at the positive edge, slave copies at the negative edge
+OK   direct clear census: clear=0 forces Q=0 on all 8 (J,K,CP) combinations (clock and J,K fully overridden)
+OK   direct preset census: preset=0 forces Q=1 on the same 8 combinations (the reset ritual before clocked operation)
+
+========================================================================
+E. ANALYSIS FLAGSHIP: DA=xB, DB=x, y=xB (seat 6.2)
+========================================================================
+OK   detector state table on 8/8 rows (DA=xB, DB=x, y=xB): x=0 -> 00/y0 always; x=1: 00->01/y0, 01->11/y1, 10->01/y0, 11->11/y1
+OK   reachability census from reset 00: reachable {00, 01, 11}; state 10 is UNREACHABLE (a synthesis don't-care when reset is guaranteed)
+OK   trace witness, input 0,1,1,0,1,1,1 from 00: states 00 00 01 11 00 01 11 11
+OK   trace witness outputs 0,0,1,0,0,1,1: y fires exactly on the 2nd and later pulses of every run of 1s
+OK   A(t+1) = xB = Sigma m(3,7) over (A,B,x)
+OK   B(t+1) = x = Sigma m(1,3,5,7) over (A,B,x) — a ONE-literal next-state function
+OK   y = xB = Sigma m(3,7): the SAME function feeds D of A and the output (one gate, two jobs)
+OK   run-of-1s law: y=1 exactly when the current run of consecutive 1s has length >= 2 — verified on all 16 length-4 inputs
+OK   Mealy/Moore shift witness: Mealy y=xB (2 FFs) fires during the pulse (0,0,1,0,0,1,1); the honest Moore re-encoding (3 states S0,S1,S2, y=AB on S2) fires the SAME pattern one clock later (0,0,0,1,0,0,1)
+OK   Moore census: S0 -(x=1)-> S1 -(x=1)-> S2 -(x=1)-> S2; every x=0 returns to S0 (the 3-state re-encode of the same detector semantics)
+
+========================================================================
+F. JK ANALYSIS: JA=KA=x, JB=KB=A (seat 6.2)
+========================================================================
+OK   XOR machine state table 8/8: A(t+1) = x XOR A, B(t+1) = A XOR B (from JA=KA=x, JB=KB=A)
+OK   x=1 closed 4-cycle: 00 -> 10 -> 01 -> 11 -> 00 (a reflected walk); x=0 splits the graph: self-loops on 00 and 01, the pair 10 <-> 11 exchanging
+OK   XOR machine A(t+1) = x XOR A = Sigma m(1,3,4,6) (the checkerboard pattern)
+OK   XOR machine B(t+1) = A XOR B = Sigma m(2,3,4,5)
+
+========================================================================
+G. STATE REDUCTION: 6 -> 4 STATES, SAVES A FLIP-FLOP (seat 6.3)
+========================================================================
+OK   direct equivalence: p1 and p2 rows are identical -> p2 merges into p1
+OK   cascade equivalence: p3 and p4 rows are identical -> p4 merges into p3
+OK   refinement round 1 (by output signature): {p0,p1,p2} {p3,p4} {p5}
+OK   refinement round 2 (by next-state classes): {p0} {p1,p2} {p3,p4} {p5} -> 4 classes
+OK   refinement round 3 = round 2: the partition is STABLE at 4 classes
+OK   reduced machine: 4 states {p0, p1, p3, p5} (6 -> 4; three flip-flops -> TWO — a flip-flop actually saved)
+OK   witness input 0,1,0,0,1,1,0,1: original and reduced outputs identical = [0, 0, 0, 1, 0, 0, 0, 0]
+OK   equivalence brute-force: ALL 256 length-8 input sequences produce identical outputs from p0
+OK   flip-flop census: 6 states need 3 flip-flops (2^3=8), 4 states need 2 (2^2=4): the reduction saves one flip-flop
+
+========================================================================
+H. ASSIGNMENT ORBITS + PRICING (seat 6.3)
+========================================================================
+OK   brute-force orbits (4 states, 2 FFs) = 3: exactly 3 distinct assignments
+OK   brute-force orbits (5 states, 3 FFs) = 140 (the classic 140)
+OK   orbit formula N!/((N-S)!*2^m*m!) reproduces 3 and 140
+OK   orbit census: 6 states/3 FFs -> 420, 7 states/3 FFs -> 840 distinct assignments
+OK   assignment 1 (p0=00, p1=01, p3=10, p5=11): D_A=6, D_B=3, z=6 literals, total 15
+OK   assignment 2 (p3=11, p5=10 swap): D_B = A' drops to ONE literal (and D_A to 3: B + Ax), total 10
+OK   assignment 3 (p1=11, p3=01): D_A=3, D_B=4, z=6, total 13
+OK   assignment pricing verdict: assignment 2 wins at 10 literals vs 15 and 13 — same machine, same behavior, a third of the logic saved by the coding alone
+
+========================================================================
+I. BINARY T-COUNTER LAW (seat 6.4)
+========================================================================
+OK   4-bit binary T-counter law TAk = A(k-1)...A0 (bit k toggles iff all lower bits are 1) verified on 16/16 transitions
+OK   canonical T set: TA0=1, TA1=A0, TA2=A1A0, TA3=A2A1A0 (the 16/16 census covers each)
+
+========================================================================
+J. REFLECTED-GRAY 6-STATE COUNTER, JK FLAGSHIP (seat 6.4)
+========================================================================
+OK   JK flagship J2=Q1Q0, K2=Q1'Q0', J1=Q0, K1=Q1Q0', J0=Q2', K0=Q2Q1 walks 000->001->011->111->110->100->000 on 6/6 transitions
+OK   self-correction witness 1: unused state 010 -> 001 (re-enters the main cycle in ONE pulse)
+OK   self-correction witness 2: unused state 101 -> 111 (re-enters the main cycle in ONE pulse)
+OK   lockout census: ALL 8 states step into the 6-state cycle within one pulse (no closed invalid loop exists)
+OK   literal census: six JK functions cost 10 literals (J2=2, K2=2, J1=1, K1=2, J0=1, K0=2); every input is a raw FF output or its complement — zero external inverters
+OK   excitation census derived row by row for all 18 (state, bit) pairs of the cycle (entries 0/1/X per the JK excitation law)
+OK   D-route trio D2=Q2Q1+Q2Q0+Q1Q0, D1=Q0, D0=Q1'Q0+Q2'Q1+Q2'Q0' walks the same cycle 6/6 and self-corrects from both unused states (010->001, 101->111)
+OK   D-route literal census: 6+1+6 = 13 vs JK 10: the JK don't-cares earn a three-literal win (the honest comparison)
+OK   lockout witness: a cover that resolves the two don't-care states into each other (010->101->010) traps the machine in a closed invalid 2-cycle forever
+
+========================================================================
+K. MOD-N FLIP-FLOP CENSUS + PROCEDURE (seat 6.4)
+========================================================================
+OK   mod-N census: 5->3, 6->3, 9->4, 16->4 flip-flops (m = ceil(log2 N))
+OK   our 6-state counter in 3 flip-flops leaves exactly 2 unused states (010, 101) as synthesis don't-cares
+
+========================================================================
+L. QUIZ KEYS (pinned tuples, engine-checked permutations)
+========================================================================
+OK   quiz keys pinned: 6.1=[2,0,3,1,4], 6.2=[1,3,0,2,4], 6.3=[3,2,4,0,1], 6.4=[0,4,2,3,1], 6.R=[4,2,0,1,3] (each a permutation of 0..4; 6.R rekeyed after a banked-tuple collision, RUN 29)
+
+========================================================================
+M. UNIT REVIEW CENSUS (seat 6.R)
+========================================================================
+OK   unit census: five seats (6.1 latches/triggering, 6.2 analysis, 6.3 reduction/assignment, 6.4 counter design, 6.R review)
+
+========================================================================
+ALL GREEN — every ch.6 pin engine-verified. The prose may print these and only these.
+========================================================================

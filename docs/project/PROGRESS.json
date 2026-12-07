@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-07 (PHYSICS RUN 6: riders PAID + foundation-physics ch.4 'Force and Newton's Laws' whole-chapter close 6-of-6 — the first fully-clean first-launch swarm; e2e 270/270 + VLM 78-crop sweep green after the pull-vs-push fix; the book stands 4 of 10)",
+  "updated": "2026-12-07 (parallel lanes shipped: PHYSICS RUN 6 — foundation-physics ch.4 'Force and Newton's Laws' whole-chapter close 6-of-6, the first fully-clean first-launch swarm, e2e 270/270 + VLM 78-crop green, the book 4 of 10; CS RUN 29 — DLD ch.6 Sequential Logic whole-chapter open-and-close 5-of-5, the 15-part swarm + verify-first engine, ch.1-6 COMPLETE 35 lessons, e2e-cs29 all-pass with two first-ride catches fixed)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -2133,7 +2133,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "physics lane run 3 (2026-12-01): foundation-physics ch.1 'What Physics Measures' CLOSED COMPLETE 6 of 6 and shipped (~35,323 chapter words; verify-pf-ch01 536/536; e2e 270/270; VLM light+dark PASS)",
+  "lastCompleted": "cs lane RUN 29 (2026-12-07): digital-logic-design ch.6 'Sequential Logic' CLOSED COMPLETE 5 of 5 in one run (~59,900 chapter words; verify-cs-dld-ch06 184/184; e2e-cs29 ALL PASS; DLD ch.1-6, 35 lessons)",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -3639,6 +3639,23 @@
     "swarm": "7 single-part agents in two small waves (3 + 4) — SEVEN OF SEVEN LANDED, zero gateway deaths (the small-waves law vindicated)",
     "firstRideCatches": "5.3's three formula fields carried $...$ into the TeX-only formula field (fixed: \\text form); 5.2's banked part-a heading carried math into a raw-rendered heading (fixed: Unicode subscripts)",
     "gates": "verify-cs-dld-ch05 230/230; verify-cs-dld-ch04 145/145 (total 30); tsc 0 NEW; lint 0; lib:pack v3 PASS 414 lessons; e2e-cs28 ALL PASS (5 seats, both viewports + dark); DOM overlap 0 on the three new lessons",
+    "push": "run-end push recorded in WORKLOG"
+  },
+  "csRun29": {
+    "date": "2026-12-07",
+    "fire": "owner-directed continuous authoring",
+    "chapter": "digital-logic-design ch.6 'Sequential Logic'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 5-of-5 in one run (6.1, 6.2, 6.3, 6.4, 6.R); DLD ch.1-6 COMPLETE, 35 lessons",
+    "seats": {
+      "6.1": "SHIPPED — 13,347 counted words, 9 figures, 6 exercises, quiz [2,0,3,1,4]",
+      "6.2": "SHIPPED — 9,641 counted words, 10 figures, 6 exercises, quiz [1,3,0,2,4]",
+      "6.3": "SHIPPED — 11,703 counted words, 8 figures, 7 exercises, quiz [3,2,4,0,1]",
+      "6.4": "SHIPPED — 12,766 counted words, 10 figures, 7 exercises, quiz [0,4,2,3,1]",
+      "6.R": "SHIPPED — 12,443 counted words, 6 figures, 7 exercises, quiz [4,2,0,1,3] (rekeyed after a banked collision)"
+    },
+    "swarm": "15 single-part agents in three waves (5+5+5) + 1 orchestrator-authored part (6.2a, after 3 gateway timeouts) + a 4-part re-authoring wave after a sandbox incident (vanished files + a stray amend on 0705aaa, repaired with git reset --soft; pins_dld6.py recreated byte-equivalent)",
+    "firstRideCatches": "6.3's formula NAME carried $S$ into a plain-rendered field; 6.R's term 'Mod-$N$ counter' the same — both fixed at the WIP source (plain text), reassembled, repacked, re-ridden",
+    "gates": "verify-cs-dld-ch06 184/184; ch05 regression 230/230; ch04 regression 145/145 (both census pins 30→35); lint 0; tsc: full-repo OOMs on the 4 GB box — touched-surface (ch-06.ts+book.ts+types) 0 errors, baseline files untouched; lib:pack PASS 419 lessons; e2e-cs29 ALL PASS (5 seats, both viewports + dark, quiz 5/5 live on 6.R); DOM overlap 0 × 5",
     "push": "run-end push recorded in WORKLOG"
   }
 }

@@ -1,0 +1,4914 @@
+6
+
+C h a p t e r
+
+Sequential Logic
+
+6.1
+
+Introduction
+
+The digital circuits considered thus far have been combinational, i.e., the outputs at any instant of
+time are entirely dependent upon the inputs present at that time. Although every digital system is
+likely to have combinational circuits, most systems encountered in practice also include memory
+elements, which require that the system be described in terms of sequential logic.
+A block diagram of a sequential circuit is shown in Fig. 6-1. It consists of a combinational
+circuit to which memory elements are connected to form a feedback path. The memory elements
+are devices capable of storing binary information within them. The binary information stored in
+the memory elements at any given time defines the state of the sequential circuit. The sequential
+circuit receives binary information from external inputs. These inputs, together with the present state of the memory elements, determine the binary value al the output terminals. They also
+determine the condition for changing the state in the memory elements. The block diagram demonstrates that the external outputs in a sequential circuit are a function not only of external inputs
+but also of the present state of the memory elements. The next state of the memory elements is
+also a function of external inputs and the present state. Thus, a sequential circuit is specified by
+a time sequence of inputs, outputs, and internal states.
+There are two main types of sequential circuits. Their classification depends on the timing
+of their signals. A synchronous sequential circuit is a system whose behavior can be defined
+from the knowledge of its signals at discrete instants of time. The behavior of an asynchronous
+sequential circuit depends upon the order in which its input signals change and can be affected at
+any instant of time. The memory elements commonly used in asynchronous sequential circuits
+are time-delay devices. The memory capability of a time-delay device is due to the fact that it
+
+Inputs
+
+Combinational
+circuit
+
+Outputs
+Memory
+elements
+
+Figure 6.1
+
+Block diagram of a sequential circuit
+
+180 Chapter 6
+
+takes a finite time for the signal to propagate through the device. In practice, the internal propagation delay of logic gates is of sufficient duration to produce the needed delay, so that physical
+time-delay units may be unnecessary. In gate-type asynchronous systems, the memory elements
+of Fig. 6-1 consist of logic gates whose propagation delays constitute the required memory. Thus,
+an asynchronous sequential circuit may be regarded as a combinational circuit with feedback.
+Because of the feedback among logic gates, an asynchronous sequential circuit may, at times,
+become unstable. The instability problem imposes many difficulties on the designer. Hence they
+are not as commonly used as synchronous systems.
+A synchronous sequential logic system, by definition, must employ signals that affect the
+memory elements only at discrete instants of time. One way of achieving this goal is to use
+pulses of limited duration throughout the system so that one pulse amplitude represents logic-1
+and another pulse amplitude (or the absence of a pulse) represents logic-0. The difficulty with a
+system of pulses is that any two pulses arriving from separate independent sources to the inputs
+of the same gate will exhibit unpredictable delays, will separate the pulses slightly, and will result
+in unreliable operation.
+Practical synchronous sequential logic systems use fixed amplitudes such as voltage levels
+for the binary signals. Synchronization is achieved by a timing device called a master-clock generator which generates a periodic train of clock pulses. The clock pulses are distributed throughout the system in such a way that memory elements are affected only with the arrival of the
+synchronization pulse. In practice, the clock pulses are applied into AND gates together with the
+signals that specify the required change in memory elements. The AND gate outputs can transmit
+signals only at instants which coincide with the arrival of clock pulses. Synchronous sequential
+circuits that use clock pulses in the inputs of memory elements are called clocked sequential circuits. Clocked sequential circuits are the type encountered most frequently. They do not manifest
+instability problems and their timing is easily broken down into independent discrete steps, each
+of which is considered separately. The sequential circuits discussed in this book are exclusively
+of the clocked type.
+The memory elements used in clocked sequential circuits are called flip-flops. These circuits
+are binary cells capable of storing one bit of information. A flip-flop circuit has two outputs, one
+for the normal value and one for the complement value of the bit stored in it. Binary information
+can enter a flip-flop in a variety of ways, a fact which gives rise to different types of flip-flops.
+In the next section we examine the various types of flip-flops and define their logical properties.
+
+6.2
+
+Flip-Flops
+
+A flip-Hop circuit can maintain a binary state indefinitely (as long as power is delivered to the
+circuit) until directed by an input signal to switch states. The major differences among various
+types of flip-flops are in the number of inputs they possess and m the manner in which the inputs
+affect the binary state. The most common types of flip-flops are discussed below,
+
+6.2.1 Basic Flip-Flop Circuit
+It was mentioned in Sections 4-7 and 4-8 that a flip-flop circuit can be constructed from two
+NAND gates or two NOR gates. These constructions are shown in the logic diagrams of Figs.
+6-2 and 6-3. Each circuit forms a basic flip-flop upon which other more complicated types can
+be built. The cross-coupled connection from the output of one gate to the input of the other gate
+constitutes a feedback path. For this reason, the circuits are classified as asynchronous sequential
+
+Sequential Logic 181
+
+1
+0
+
+R(reset)
+
+1
+
+Q
+
+S(set)
+
+2
+
+Q´
+
+1
+0
+
+S
+1
+0
+0
+0
+1
+
+R
+0
+0
+1
+0
+1
+
+Q
+1
+1
+0
+0
+0
+
+(a) Logic diragram				
+Figure 6.2
+
+Q´
+0
+0 (after S = 1, R = 0)
+1
+1 (after S = 0, R = 1)
+0
+
+(b) Truth table
+
+Basic flip–flop circuit with NOR gates
+
+circuits. Each flip-flop has two outputs, Q and Q′, and two inputs, set and reset. This type of flipflop is sometimes called a direct-coupled RS flip-flop or SR latch. The R and S are the first letters
+of the two input names.
+To analyze the operation of the circuit of Fig, 6-2, we must remember that the output of a
+NOR gate is 0 if any input is 1, and that the output is 1 only when all inputs are 0. As a starting
+point, assume that the set input is 1 and the reset input is 0. Since gate 2 has an input of 1, its
+output Q′ must be 0, which puts both inputs of gate 1 at 0, so that output Q is 1. When the set
+input is returned to 0, the outputs remain the same, because output Q remains a 1, leaving one
+input of gate 2 at 1. That causes output Q′ to stay at 0, which leaves both inputs of gate number
+1 at 0, so that output Q is a 1. In the same manner it is possible to show that a 1 in the reset input
+changes output Q to 0 and Q′ to 1. When the reset input returns to 0, the outputs do not change.
+When a 1 is applied to both the set and the reset inputs, both Q and Q′ outputs go to 0. This
+condition violates the fact that outputs Q and Q′ are the complements of each other. In normal
+operation this condition must be avoided by making sure that l’s are not applied to both inputs
+simultaneously.
+A flip-flop has two useful states. When Q = 1 and Q′ = 0, it is in the set state (or I-state).
+When Q = 0 and Q′ = 1, it is in the clear state (or 0-state). The outputs Q and Q′ are complements
+of each other and are referred to as the normal and complement outputs, respectively. The binary
+state of the flip-flop is taken to be the value of the normal output.
+Under normal operation, both inputs remain at 0 unless the state of the flip-flop has to be
+changed. The application of a momentary 1 to the set input causes the flip-flop to go to the set
+state. The set input must go back to 0 before a 1 is applied to the reset input. A momentary 1
+applied to the reset input causes the flip-flop to go the clear state. When both inputs are initially
+0, a 1 applied to the set input while the flip-flop is in the set state or a 1 applied to the reset input
+while the flip-flop is in the clear state leaves the outputs unchanged. When a 1 is applied to both
+1
+0
+
+S(set)
+
+1
+
+1
+
+Q
+
+2
+
+Q´
+
+0
+
+R(reset)
+
+		
+
+(a) Logic diagram				
+Figure 6.3
+
+S
+1
+1
+0
+1
+0
+
+R
+0
+1
+1
+1
+0
+
+Q
+0
+0
+1
+1
+1
+
+Q´
+1
+1 (after S = 1, R = 0)
+0
+0 (after S = 0, R = 1)
+1
+
+(b) Truth table
+
+Basic flip – flop circuit with NAND gates
+
+182 Chapter 6
+
+the set and the reset inputs, both outputs go to 0. This state is undefined and is usually avoided.
+If both inputs now go to 0, the state of the flip-flop is indeterminate and depends on which input
+remains a 1 longer before the transition to 0.
+The NAND basic flip-flop circuit of Fig, 6-3 operates with both inputs normally at 1 unless
+the state of the flip-flop has to be changed. The application of a momentary 0 to the set input
+causes output Q to go to 1 and Q′ to go to 0, thus putting the flip-flop into the set state. After the
+set input returns to 1, a momentary 0 to the reset input causes a transition to the clear state. When
+both inputs go to 0, both outputs go to 1—a condition avoided in normal flip-flop operation.
+
+6.2.2
+
+Clocked RS Flip-Flop
+
+The basic flip-flop as it stands is an asynchronous sequential circuit. By adding gates to the
+inputs of the basic circuit, the flip-flop can be made to respond to input levels during the occurrence of a clock pulse. The clocked RS flip-flop shown in Fig. 6-4(a) consists of a basic NOR
+flip-flop and two AND gates. The outputs of the two AND gates remain at 0 as long as the clock
+pulse (abbreviated CP) is 0, regardless of the S and R input values. When the clock pulse goes
+to 1, information from the S and R inputs is allowed to reach the basic flip-flop. The set state is
+reached with S = 1, R = 0. and CP = 1. To change to the clear state, the inputs must be S = 0,
+R = 1, and CP = 1. With both S = 1 and R = 1, the occurrence of a clock pulse causes both outputs
+to momentarily go to 0. When the pulse is removed, the state of the flip-flop is indeterminate,
+i.e., either state may result, depending on whether the set or the reset input of the basic flip-flop
+remains a 1 longer before the transition to 0 at the end of the pulse.
+The graphic symbol for the clocked RS flip-flop is shown in Fig, 6-4(b). It has three inputs:
+S, R, and CP. The CP input is not written within the box because it is recognized from the marked
+R
+Q
+CP
+(Clock
+pulses)
+S
+
+Q´
+
+Q
+0
+0
+0
+0
+1
+1
+1
+1
+
+S
+0
+0
+1
+1
+0
+0
+1
+1
+
+(a) Logic diagram
+
+SR
+00
+
+0
+Q
+S
+
+Q(t+1)
+0
+0
+1
+indeterminate
+1
+0
+1
+indeterminate
+
+(c) Characteristic table
+
+Q
+
+Q´
+R
+
+R
+0
+1
+0
+1
+0
+1
+0
+1
+
+Q 1
+
+1
+
+S
+01
+
+11
+
+10
+
+X
+
+1
+
+X
+
+1
+
+CP
+
+R
+Q(r+1) = S+R´Q
+SR = 0
+
+(b) Graphic symbol
+
+(d) Characteristic equation
+
+Figure 6.4
+
+Clocked RS flip-flop
+
+Sequential Logic 183
+
+small triangle. The triangle is a symbol for a dynamic indicator and denotes the fact that the flipflop responds to an input clock transition from a low-level (binary 0) to a high-level (binary 1)
+signal. The outputs of the flip-flop are marked with Q and Q′ within the box. The flip-flop can be
+assigned a different variable name even though Q, is written inside the box. In that case the letter
+chosen for the flip-flop variable is marked outside the box along the output line. The state of the
+flip-flop is determined from the value of its normal output Q. If one wishes to obtain the complement of the normal output, it is not necessary to insert an inverter, because the complemented
+value is available directly from output Q′.
+The characteristic table for the flip-flop is shown in Fig. 6-4(c). This table summarizes the
+operation of the flip-flop in a tabular form. Q is the binary state of the flip-flop at a given time
+(referred to as present state), the S and R columns give the possible values of the inputs, and
+Q(t + 1) is the state of the flip-flop after the occurrence of a clock pulse (referred to as next state).
+The characteristic equation of the flip-flop is derived in the map of Fig. 6-4(d). This equation specifies the value of the next state as a function of the present state and the inputs. The
+characteristic equation is an algebraic expression for the binary information of the characteristic
+table. The two indeterminate states are marked by X’s in the map, since they may result in either
+a 1 or a 0. However, the relation SR = 0 must be included as pan of the characteristic equation to
+specify that both S and R cannot equal 1 simultaneously.
+
+6.2.3
+
+D Flip-Flop
+
+The D flip-flop shown in Fig. 6-5 is a modification of the clocked RS flip-flop. NAND gates 1
+and 2 form a basic flip-flop and gates 3 and 4 modify it into a clocked RS flip-flop. The D input
+goes directly to the S input, and its complement, through gate 5, is applied to the R input. As long
+as the clock pulse input is at 0, gates 3 and 4 have a 1 in their outputs, regardless of the value of
+the other inputs. This conforms to the requirement that the two inputs of a basic NAND flip-flop
+D
+
+3
+
+1
+
+Q
+
+2
+
+Q´
+
+CP
+4
+
+5
+
+(a) Logic diagram with NAND gates
+D
+Q´
+
+Q
+D
+
+CP
+
+(b) Graphic symbol
+
+0
+
+Q
+0
+0
+1
+1
+
+D
+0
+1
+0
+1
+
+Q(t + 1)
+0
+1
+0
+1
+
+(c) Characteristic table
+Figure 6.5
+
+1
+
+0
+
+1
+
+Q 1
+
+1
+Q(t + 1) = D
+
+(d) Characteristic equation
+
+Clocked D flip-flop
+
+184 Chapter 6
+
+K
+
+Q
+
+CP
+Q´
+
+J
+
+(a) Logic diagram
+
+Q
+J
+
+Q´
+K
+
+CP
+
+(b) Graphic symbol
+
+Q
+0
+0
+0
+0
+1
+1
+1
+1
+
+J
+0
+0
+1
+1
+0
+0
+1
+1
+
+K
+0
+1
+0
+1
+0
+1
+0
+1
+
+Q(t+1)
+0
+0
+1
+1
+1
+0
+1
+0
+
+(c) Characteristic table
+Figure 6.6
+
+Q
+
+JK
+00
+
+0
+Q 1
+
+1
+
+J
+01
+
+11
+
+10
+
+1
+
+1
+1
+
+K
+Q(j+1) + JQ´ − K´Q
+
+(d) Characteristic equation
+
+Clocked JK flip–flop
+
+(Fig. 6-3) remain initially at the 1 level. The D input is sampled during the occurrence of a clock
+pulse, if it is 1, the output of gate 3 goes to 0, switching the flip-flop to the set state (unless it
+was already set). If it is 0, the output of gate 4 goes to 0, switching the flip-flop to the clear state.
+The D flip-flop receives the designation from its ability to transfer “data” into a flip-flop. It
+is basically an RS flip-flop with an inverter in the R input. The added inverter reduces the number
+of inputs from two to one. This type of flip-flop is sometimes called a gated D-latch. The CP
+input is often given the variable designation G (for gate) to indicate that this input enables the
+gated latch to make possible the data entry into the flip-flop.
+The symbol for a clocked D flip-flop is shown in Fig. 6-5(b). The characteristic table is
+listed in part (c) and the characteristic equation is derived in part (d), The characteristic equation
+shows that the next state of the flip-flop is the same as the D input and is independent of the value
+of the present state.
+
+6.2.4
+
+JK Flip-Flop
+
+A JK flip-flop is a refinement of the RS flip-flop in that the indeterminate state of the RS type is
+defined in the JK type. Inputs J and K behave like inputs S and R to set and clear the flip-flop
+(note that in a JK flip-flop, the letter J is for set and the letter K is for clear). When inputs are
+
+Sequential Logic 185
+
+applied to both J and K simultaneously, the flip-flop switches to its complement state, that is, if
+Q = 1, it switches to Q = 0, and vice versa.
+A clocked JK flip-flop is shown in Fig. 6-6(a). Output Q is ANDed with K and CP inputs
+so that the flip-flop is cleared during a clock pulse only if Q was previously 1. Similarly, output
+Q′ is ANDed with J and CP inputs so that the flip-flop is set with a clock pulse only if Q′ was
+previously I.
+As shown in the characteristic table in Fig. 6-6(c), the JK flip-flop behaves like an RS
+flip-flop, except when both J and K are equal to 1. When both J and K are 1, the clock pulse is
+transmitted through one AND gate only—the one whose input is connected to the flip-flop output which is presently equal to 1. Thus, if Q = 1, the output of the upper AND gate becomes 1
+upon application of a clock pulse, and the flip-flop is cleared. If Q′ = 1, the output of the lower
+AND gate becomes a 1 and the flip-flop is set. In either case, the output state of the flip-flop is
+complemented.
+The inputs in the graphic symbol for the JK flip-flop must be marked with a J (under Q) and
+K (under (Q′). The characteristic equation is given in Fig. 6-4(d) and is derived from the map of
+the characteristic table.
+Note that because of the feedback connection in the JK flip-flop, a CP signal which remains
+a 1 (while J = K = 1) after the outputs have been complemented once will cause repeated and
+continuous transitions of the outputs. To avoid this undesirable operation, the clock pulses must
+have a time duration which is shorter than the propagation delay through the flip-flop. This is a
+restrictive requirement, since the operation of the circuit depends on the width of the pulses. For
+this reason, JK flip-flops are never constructed as shown in Fig, 6-6(a). The restriction on the
+pulse width can be eliminated with a master-slave or edge-triggered construction, as discussed in
+the next section. The same reasoning applies to the T flip-flop presented below.
+The T flip-flop is a single-input version of the JK flip-flop. As shown in Fig. 6-7(a), the T
+flip-flop is obtained from a JK type if both inputs are tied together. The designation T comes from
+the ability of the flip-flop to “toggle,” or change state. Regardless of the present state of the flipflop, it assumes the complement state when the clock pulse occurs while input T is logic-1. The
+symbol, characteristic table, and characteristic equation of the T flip-flop are shown in Fig. 6-7,
+parts (b), (c), and (d), respectively.
+The flip-flops introduced in this section are the most common types available commercially.
+The analysis and design procedures developed in this chapter are applicable for any clocked flipflop once its characteristic table is defined.
+
+6.3 Triggering of Flip-flops
+The state of a flip-flop is switched by a momentary change in the input signal. This momentary
+change is called a trigger and the transition it causes is said to trigger the flip-flop. Asynchronous
+flip-flops, such as the basic circuits of Figs. 6-2 and 6-3, require an input trigger defined by a
+change of signal level. This level must be returned to its initial value (0 in the NOR and 1 in the
+NAND flip-flop) before a second trigger is applied. Clocked flip-flops are triggered by pulses. A
+pulse starts from an initial value of 0, goes momentarily to 1, and after a short time, returns to
+its initial 0 value. The time interval from the application of the pulse until the output transition
+occurs is a critical factor that needs further investigation.
+As seen from the block diagram of Fig. 6-1, a sequential circuit has a feedback path between the combinational circuit and the memory elements. This path can produce instability if
+
+186 Chapter 6
+
+T
+
+Q
+
+CP
+Q´
+
+(a) Logic diagram
+T
+0
+Q´
+
+Q
+T
+
+CP
+
+(b) Graphic symbol
+
+Q
+0
+0
+1
+1
+
+T
+0
+1
+0
+1
+
+0
+1
+1
+0
+
+(c) Characteristic table
+Figure 6.7
+
+0
+
+Q(t+1)
+
+Q 1
+
+1
+1
+
+1
+
+Q(t − 1) = TQ´ − T´Q
+
+(d) Characteristic equation
+
+Clocked T flip-flop
+
+the outputs of memory elements (flip-flops) are changing while the outputs of the combinational
+circuit that go to flip-flop inputs are being sampled by the clock pulse. This timing problem can
+be prevented if the outputs of flip-flops do not start changing until the pulse input has returned
+to 0. To ensure such an operation, a flip-flop must have a signal propagation delay from input to
+output in excess of the pulse duration. This delay is usually very difficult to control if the designer
+depends entirely on the propagation delay of logic gates. One way of ensuring the proper delay is
+to include within the flip-flop circuit a physical delay unit having a delay equal to or greater than
+the pulse duration. A better way to solve the feedback timing problem is to make the flip-flop
+sensitive to the pulse transition rather than the pulse duration.
+A clock pulse may be either positive or negative. A positive clock source remains at 0 during the interval between pulses and goes to 1 during the occurrence of a pulse. The pulse goes
+through two signal transitions; from 0 to 1 and the return from 1 to 0. As shown in Fig. 6-8, the
+positive transition is defined as the positive edge and the negative transition as the negative edge.
+This definition applies also to negative pulses.
+The clocked flip-flops introduced in Section 6-2 are triggered during the positive edge of
+the pulse, and the state transition starts as soon as the pulse reaches the logic-1 level. The new
+state of the flip-flop may appear at the output terminals while the input pulse is still 1. If the other
+inputs of the flip-flop change while the clock is still 1, the flip-flop will start responding to these
+new values and a new output state may occur. When this happens, the output of one flip-flop
+cannot be applied to the inputs of another flip-flop when both are triggered by the same clock
+
+Sequential Logic 187
+
+Positive pulse
+
+Negative pulse
+
+1
+
+0
+
+Positive
+edge
+
+Negative
+edge
+
+Figure 6.8
+
+Negative
+edge
+
+Positive
+edge
+
+Definition of clock pulse transition
+
+pulse. However, if we can make the flip-flop respond to the positive (or negative) edge transition
+only, instead of the entire pulse duration, then the multiple-transition problem can be eliminated.
+One way to make the flip-flop respond only to a pulse transition is to use capacitive coupling. In this configuration, an RC (resistor-capacitor) circuit is inserted in the clock input of
+the flip-flop. This circuit generates a spike in response to a momentary change of input signal.
+A positive edge emerges from such a circuit with a positive spike, and a negative edge emerges
+with a negative spike. Edge triggering is achieved by designing the flip-flop to neglect one spike
+and trigger on the occurrence of the other spike. Another way to achieve edge triggering is to use
+a master-slave or edge-triggered flip-flop as discussed below.
+
+6.3.1 Master-Slave Flip-Flop
+A master-slave flip-flop is constructed from two separate flip-flops. One circuit serves as a master
+and the other as a slave, and the overall circuit is referred to as a master-stave flip-flop. The logic
+diagram of an RS master-slave flip-flop is shown in Fig. 6-9. It consists of a master flip-flop, a
+slave flip-flop, and an inverter. When clock pulse CP is 0, the output of the inverter is 1. Since the
+
+S
+
+Y
+
+S
+
+S
+
+Master
+R
+
+R
+
+Q
+Slave
+
+Y´
+
+R
+
+CP
+MASTER-SLAVE FLIP-FLOP
+
+Figure 6.9
+
+Logic diagram of master-slave flip-flop
+
+Q´
+
+188 Chapter 6
+
+CP
+S
+
+Y
+Q
+
+Figure 6.10
+
+Timing relationships in a master-slave flip-flop
+
+clock input of the slave is 1, the flip-flop is enabled and output Q is equal to Y, while Q′ is equal
+to Y′. The master flip-flop is disabled because CP = 0. When the pulse becomes 1, the information then at the external R and S inputs is transmitted to the master flip-flop. The slave flip-flop,
+however, is isolated as long as the pulse is at its 1 level, because the output of the inverter is 0.
+When the pulse returns to 0, the master flip-flop is isolated, which prevents the external inputs
+from affecting it. The slave flip-flop then goes to the same state as the master flip-flop.
+The timing relationships shown in Fig. 6-10 illustrate the sequence of events that occur in
+a master-slave flip-flop. Assume that the flip-flop is in the clear state prior to the occurrence of
+a pulse, so that Y = 0 and Q = 0. The input conditions are S = 1, R = 0, and the next clock pulse
+should change the flip-flop to the set state with Q = 1. During the pulse transition from 0 to 1,
+the master flip-flop is set and changes Y to 1. The slave flip-flop is not affected because its CP
+input is 0. Since the master flip-flop is an internal circuit, its change of state is not noticeable in
+the outputs Q and Q′. When the pulse returns to 0, the information from the master is allowed to
+pass through to the slave, making the external output Q = 1. Note that the external S input can be
+changed at the same time that the pulse goes through its negative edge transition. This is because,
+once the CP reaches 0, the master is disabled and its R and S inputs have no influence until the
+next clock pulse occurs. Thus, in a master-slave flip-flop, it is possible to switch the output of the
+flip-flop and its input information with the same clock pulse. It must be realized that the S input
+could come from the output of another master-slave flip-flop that was switched with the same
+clock pulse.
+The behavior of the master-slave flip-flop just described dictates that the state changes in all
+flip-flops coincide with the negative edge transition of the pulse. However, some IC master-slave
+flip-flops change output states in the positive edge transition of clock pulses. This happens in flipflops that have an additional inverter between the CP terminal and the input of the master. Such
+flip-flops are triggered with negative pulses (see Fig. 6-8), so that the negative edge of the pulse
+affects the master and the positive edge affects the slave and the output terminals.
+The master-slave combination can be constructed for any type of flip-flop by adding a
+clocked RS flip-flop with an inverted clock to form the slave. An example of a master-slave JK
+flip-flop constructed with NAND gates is shown in Fig. 6-11. It consists of two flip-flops; gates
+1 through 4 form the master flip-flop, and gates 5 through 8 form the slave flip-flop. The infor-
+
+Sequential Logic 189
+
+J
+
+K
+CP
+
+1
+
+3
+
+4
+
+2
+
+Y
+5
+
+Y´
+
+6
+
+7
+
+Q
+
+8
+
+Q´
+
+9
+
+Figure 6.11
+
+Clocked master-slave JK flip-flop
+
+mation present at the J and K inputs is transmitted to the master flip-flop on the positive edge of
+a clock pulse and is held there until the negative edge of the clock pulse occurs, after which it
+is allowed to pass through to the slave flip-flop. The clock input is normally 0, which keeps the
+outputs of gates 1 and 2 at the 1 level. This prevents the J and K inputs from affecting the master
+flip-flop. The slave flip-flop is a clocked RS type, with the master flip-flop supplying the inputs
+and the clock input being inverted by gate 9. When the clock is 0, the output of gate 9 is 1, so
+that output Q is equal to Y. and Q′ is equal to Y′. When the positive edge of a clock pulse occurs,
+the master flip-flop is affected and may switch states. The slave flip-flop is isolated as long as the
+clock is at the 1 level, because the output of gate 9 provides a 1 to both inputs of the NAND basic
+flip-flop of gates 7 and 8. When the clock input returns to 0, the master flip-flop is isolated from
+the J and K inputs and the slave flip-flop goes to the same state as the master flip-flop.
+Now consider a digital system containing many master-slave flip-flops, with the outputs of
+some flip-flops going to the inputs of other flip-flops. Assume that clock pulse inputs to all flipflops are synchronized (occur at the same time). At the beginning of each clock pulse, some of
+the master elements change state, but all flip-flop outputs remain at their previous values. After
+the clock pulse returns to 0. some of the outputs change state, but none of these new states have
+an effect on any of the master elements until the next clock pulse. Thus the states of flip-flops in
+the system can be changed simultaneously during the same clock pulse, even though outputs of
+flip-flops are connected to inputs of flip-flops. This is possible because the new state appears at
+the output terminals only after the clock pulse has returned to 0. Therefore, the binary content of
+one flip-flop can be transferred to a second flip-flop and the content of the second transferred to
+the first, and both transfers can occur during the same clock pulse.
+
+6.3.2 Edge-Triggered Flip-Flop
+Another type of flip-flop that synchronizes the state changes during a clock pulse transition is the
+edge-triggered flip-flop. In this type of flip-flop, output transitions occur at a specific level of the
+clock pulse. When the pulse input level exceeds this threshold level, the inputs are locked out and
+the flip-flop is therefore unresponsive to further changes in inputs until the clock pulse returns to
+0 and another pulse occurs. Some edge-triggered flip-flops cause a transition on the positive edge
+of the pulse, and others cause a transition on the negative edge of the pulse.
+
+190 Chapter 6
+
+1
+
+2
+
+S
+5
+
+Q
+
+6
+
+Q´
+
+CP
+
+3
+
+D
+
+Figure 6.12
+
+R
+
+4
+
+D-type positive-edge-triggered flip-flop
+
+The logic diagram of a D-type positive-edge-triggered flip-flop is shown in Fig. 6-12. It
+consists of three basic flip-flops of the type shown in Fig, 6-3. NAND gates 1 and 2 make up
+one basic flip-flop and gates 3 and 4 another. The third basic flip-flop comprising gates 5 and 6
+provides the outputs to the circuit. Inputs 5 and R of the third basic flip-flop must be maintained
+at logic-1 for the outputs to remain in their steady-state values, When S = 0 and R = 1, the output
+goes to the set state with Q = 1. When S = 1 and R = 0, the output goes to the clear state with Q =
+0. Inputs S and R are determined from the states of the other two basic flip-flops. These two basic
+flip-flops respond to the external inputs D (data) and CP (clock pulse).
+The operation of the circuit is explained in Fig. 6-13, where gates 1-4 are redrawn to show
+all possible transitions. Outputs S and R from gates 2 and 3 go to gates 5 and 6, as shown in Fig.
+6-12, to provide the actual outputs of the flip-flop. Figure 6-13(a) shows the binary values at the
+outputs of the four gates when CP = 0. Input D may be equal to 0 or 1. In either case, a CP of 0
+causes the outputs of gates 2 and 3 to go to I, thus making S = R = 1, which is the condition for
+a steady-state output. When D = 0, gate 4 has a 1 output, which causes the output of gate 1 to go
+to 0. When D = 1, gate 4 goes to 0, which causes the output of gate 1 to go to 1. These are the
+two possible conditions when the CP terminal, being 0, disables any changes at the outputs of the
+flip-flop, no matter what the value of D happens to be.
+There is a definite time, called the setup time, in which the D input must be maintained at
+a constant value prior to the application of the pulse. The setup time is equal to the propagation
+delay through gates 4 and 1 since a change in D causes a change in the outputs of these two gates.
+Assume now that D does not change during the setup time and that input CP becomes 1. This
+situation is depicted in Fig. 6-13(b). If D = 0 when CP becomes I. then S remains 1 but R changes
+to 0. This causes the output of the flip-flop Q to go to 0 (in Fig, 6-12). If now, while CP = 1, there
+is a change in the D input, the output of gate 4 will remain at 1 (even if D goes to 1), since one
+of the gate inputs comes from R which is maintained at 0. Only when CP returns to 0 can the
+output of gate 4 change; but then both R and S become 1, disabling any changes in the output
+
+Sequential Logic 191
+
+1
+
+2
+CP = 0
+3
+
+4
+
+D=0
+
+0
+
+1
+
+1
+
+1
+
+S
+
+2
+CP = 0
+3
+
+R
+
+1
+
+D=1
+
+1
+
+1
+
+1
+
+4
+
+0
+
+1
+
+1
+
+S
+
+R
+
+(a) With CP = 0
+
+1
+
+2
+CP = 0
+3
+
+4
+
+D=0
+
+0
+
+1
+
+0
+
+1
+
+S
+
+2
+CP = 1
+3
+
+R
+
+D=1
+
+4
+
+0
+
+1
+
+S
+
+R
+
+0
+
+(b) With CP = 1
+Figure 6.13
+
+Operation of the D-type edge-triggered flip-flop
+
+of the flip-flop. However, there is a definite time, called the hold time, that the D input must not
+change after the application of the positive-going transition of the pulse. The hold time is equal
+to the propagation delay of gate 3, since it must be ensured that R becomes 0 in order to maintain
+the output of gate 4 at 1, regardless of the value of D.
+If D = 1 when CP = 1, then S changes to 0 but R remains at 1, which causes the output of
+the flip-flop Q to go to 1. A change in D while CP = 1 does not alter S and R because gate t is
+maintained at 1 by the 0 signal from S. When CP goes to zero, both S and R go to 1 to prevent the
+output from undergoing any changes.
+In summary, when the input clock pulse makes a positive-going transition, the value of D
+is transferred to Q. Changes in D when CP is maintained at a steady 1 value do not affect Q.
+Moreover, a negative pulse transition does not affect the output, nor does it when CP = 0. Hence,
+the edge-triggered flip-flop eliminates any feedback problems in sequential circuits just as a
+master-slave flip-flop does. The setup time and hold time must be taken into consideration when
+using this type of flip-flop.
+
+192 Chapter 6
+
+Function table
+Inputs
+Clear
+
+Q
+J
+
+Q´
+K
+
+CP
+
+Figure 6.14
+
+Outputs
+
+Clear
+
+Clock
+
+J
+
+K
+
+Q
+
+0
+1
+1
+1
+1
+
+X
+↓
+↓
+↓
+↓
+
+X
+0
+0
+1
+1
+
+X
+0
+1
+0
+1
+
+0
+1
+No change
+0
+1
+1
+0
+Toggle
+
+Q´
+
+JK flip-flop with direct clear
+
+When using different types of flip-flops in the same sequential circuit, one must ensure that
+all flip-flop outputs make their transitions at the same time, i.e., during either the negative edge
+or the positive edge of the pulse. Those flip-flops that behave opposite from the adopted polarity
+transition can be changed easily by the addition of inverters in their clock inputs. An alternate
+procedure is to provide both positive and negative pulses (by means of an inverter), and then apply the positive pulses to flip-flops that trigger during the negative edge and negative pulses to
+flip-flops that trigger during the positive edge, or vice versa.
+
+6.3.3 Direct Inputs
+Flip-flops available in IC packages sometimes provide special inputs for setting or clearing the
+flip-flop asynchronously. These inputs are usually called direct preset and direct clear. They affect the flip-flop on a positive (or negative) value of the input signal without the need for a clock
+pulse. These inputs are useful for bringing all flip-flops to an initial state prior to their clocked
+operation. For example, after power is turned on in a digital system, the states or its flip-flops are
+indeterminate. A clear switch clears all the flip-flops to an initial cleared state and a start switch
+begins the system’s clocked operation. The clear switch must clear all flip-flops asynchronously
+without the need for a pulse.
+The graphic symbol of a master-slave flip-flop with direct clear is shown in Fig. 6-14. The
+clock or CP input has a circle under the small triangle to indicate that the outputs change during
+the negative transition of the pulse. (The absence of the small circle would indicate a positiveedge-triggered flip-flop.) The direct clear input also has a small circle to indicate that, normally,
+this input must be maintained at 1. If the clear input is maintained at 0, the flip-flop remains
+cleared, regardless of the other inputs or the clock pulse. The function table specifies the circuit
+operation. The X’s are don’t-care conditions which indicate that a 0 in the direct clear input disables all other inputs. Only when the clear input is 1 would a negative transition of the clock have
+an effect on the outputs. The outputs do not change if J = K = 0. The flip-flop toggles or complements when J = K = 1. Some flip-flops may also have a direct preset input which sets the output
+Q to 1 (and Q′ to 0) asynchronously.
+When direct asynchronous inputs are available in a master-slave flip-flop, they must connect to both the master and the stave in order to override the other inputs and the clock. A direct
+clear in the JK master-slave flip-flop of Fig. 6-10 is connected to the inputs of gales 1, 4, and 8.
+A direct clear in the D edge-triggered flip-flop of Fig. 6-12 is connected to the inputs of gates 2
+and 6.
+
+Sequential Logic 193
+
+x
+A
+B´
+
+y
+
+CP
+x´
+A
+x
+
+1
+
+R Q´
+
+B´
+
+2
+
+S Q
+
+B
+
+3
+
+R Q´
+
+A´
+
+4
+
+S Q
+
+A
+
+A´
+
+x
+B´
+x´
+B
+
+Figure 6.15
+
+Example of a clocked sequential circuit
+
+6.4 Analysis of Clocked Sequential Circuits
+The behavior of a sequential circuit is determined from the inputs, the outputs, and the states
+of its flip-flops. Both the outputs and the next state are a function of the inputs and the present
+state. The analysis of sequential circuits consists of obtain­ing a table or a diagram for the time
+sequence of inputs, outputs, and internal states. It is also possible to write Boolean expressions
+that describe the behavior of sequential circuits. However, these expressions must include the
+necessary time sequence either directly or indirectly.
+A logic diagram is recognized as the circuit of a sequential circuit if it includes flip-flops.
+The flip-flops may be of any type and the logic diagram may or may not include combinational
+gates. In this section, we first introduce a specific example of a clocked sequential circuit and
+then present various methods for describing the behavior of sequential circuits. The specific example will be used throughout the discussion to illustrate the various methods.
+
+6.4.1 An Example of a Sequential Circuit
+An example of a clocked sequential circuit is shown in Fig. 6-15. It has one input variable x, one
+output variable y, and two clocked RS flip-flops labeled A and B. The cross-connections from
+outputs of flip-flops to inputs of gates are not shown by line drawings so as to facilitate the tracing of the circuit. Instead, the connections are recognized from the letter symbol marked in each
+input. For example, the input marked x′ in gate 1 designates an input from the complement of x.
+The second input marked A designates a connection to the normal output of flip-flop A.
+We shall assume negative edge triggering in both flip-flops and in the source that produces
+the external input x. Therefore, the signals for a given present, state are available during the time
+from the termination of a clock pulse to the termination of the next clock pulse, at which time
+the circuit goes to the next state.
+
+194 Chapter 6
+
+Table 6-1 State table for circuit of Fig. 6-15
+Next state
+
+Output
+
+Present State
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+AB
+
+AB
+
+AB
+
+y
+
+y
+
+00
+
+00
+
+01
+
+0
+
+0
+
+01
+
+11
+
+01
+
+0
+
+0
+
+10
+
+10
+
+00
+
+0
+
+1
+
+11
+
+10
+
+11
+
+0
+
+0
+
+6.4.2 State Table
+The time sequence of inputs, outputs, and flip-flop states may be enumerated in a state table.* The
+state table for the circuit of Fig. 6-15 is shown in Table 6-1. It consists of three sections labeled
+present state, next state, and output. The present state designates the states of flip-flops before the
+occurrence of a clock pulse. The next state shows the states of flip-flops after the application of a
+clock pulse, and the output section lists the values of the output variables during the present state.
+Both the next state and output sections have two columns, one for x = 0 and the other for x = 1.
+The derivation of the state table starts from an assumed initial state. The initial state of most
+practical sequential circuits is defined to be the state with 0’s in all flip-flops. Some sequential
+circuits have a different initial state and some have none at all. In either case, the analysis can
+always start from any arbitrary state. In this example, we start deriving the state table from the
+initial state 00.
+When the present state is 00, A = 0 and B = 0. From the logic diagram, we see that with
+both flip-flops cleared and x = 0, none of the AND gates produce a logic-1 signal. Therefore, the
+next state remains unchanged. With AB = 00 and x = 1, gate 2 produces a logic-1 signal at the S
+input of flip-flop B and gate 3 produces a logic-1 signal at the R input of flip-flop A. When a clock
+pulse triggers the flip-flops, A is cleared and B is set, making the next state 01. This information
+is listed in the first row of the state table.
+In a similar manner, we can derive the next state starting from the other three possible present states. In general, the next state is a function of the inputs, the present state, and the type of
+flip-flop used. With RS flip-flops, for example, we must remember that a 1 in input S sets the
+flip-flop and a 1 in input R clears the flip-flop, regardless of its previous state. A 0 in both the S’
+and R inputs leaves the flip-flop unchanged, whereas a 1 in both the S and R inputs shows a bad
+design and an indeterminate state table.
+The entries for the output section are easier to derive. In this example, output y is equal to
+1 only when x = 1, A = 1, and B = 0. Therefore, the output columns are marked with 0’s, except
+when the present state is 10 and input x = 1, for which y is marked with a 1.
+The state table of any sequential circuit is obtained by the same procedure used in the example. In general, a sequential circuit with m flip-flops and n input variables will have 2m rows,
+one for each state. The next state and output sections each will have 2n columns, one for each
+input combination.
+Switching circuit theory books call this table a transition table. They reserve the name state table for a
+table with internal states represented by arbitrary symbols.
+
+*
+
+Sequential Logic 195
+
+0/0
+00
+1/1
+
+1/0
+01
+1/0
+
+0/0
+10
+
+0/0
+0/0
+11
+1/0
+
+Figure 6.16
+
+State diagram for the circuit of Fig. 6.16
+
+The external outputs of a sequential circuit may come from logic gates or from memory elements. The output section in the state table is necessary only if there are outputs from logic gates.
+Any external output taken directly from a flip-flop is already listed in the present state column
+of the state table. Therefore, the output section of the state table can be excluded if there are no
+external outputs from logic gates.
+
+6.4.3 State Diagram
+The information available in a state table may be represented graphically in a state diagram. In
+this diagram, a state is represented by a circle, and the transition between states is indicated by
+directed lines connecting the circles. The state diagram of the sequential circuit of Fig. 6-15 is
+shown in Fig. 6-16. The binary number inside each circle identifies the state the circle represents.
+The directed lines are labeled with two binary numbers separated by a /. The input value that
+causes the state transition is labeled first; the number after the symbol / gives the value of the
+output during the present state. For example, the directed line from state 00 to 01 is labeled 1/0,
+meaning that the sequential circuit is in a present state 00 while x = 1 and x = 0, and that on the
+termination of the next clock pulse, the circuit goes to next state 01. A directed line connecting
+a circle with itself indicates that no change of state occurs. The state diagram provides the same
+information as the state table and is obtained directly from Table 6-1.
+There is no difference between a state table and a state diagram except in the manner of
+representation. The state table is easier to derive from a given logic diagram and the state diagram
+follows directly from a state table. The state diagram gives a pictorial view of state transitions
+and is in a form suitable for human interpretation of the circuit operation. The state diagram is
+often used as the initial design specification of a sequential circuit.
+
+6.4.4 State Equations
+A state equation (also known as an application equation) is an algebraic expression that specifies
+the conditions for a flip-flop state transition. The left side of the equation denotes the next state
+of a flip-flop and the right side, a Boolean function that specifies the present state conditions
+
+196 Chapter 6
+
+A
+
+Bx
+00
+
+B
+01
+
+11
+
+0
+A 1
+
+1
+
+1
+
+Bx
+00
+
+10
+1
+
+0
+
+1
+
+A 1
+
+x
+A(t+1) = Bx´ + (B + x´)A
+= Bx´ + (B´x)´A
+
+Figure 6.17
+
+B
+01
+
+11
+
+10
+
+1
+
+1
+
+1
+
+1
+x
+B(t + 1) = A´x + (A´+ x)B
+= Ax + (Ax´)´B
+
+State equation for flip-flops A and B
+
+that make the next state equal to 1. A state equation is similar in form to a flip-flop characteristic
+equation, except that it specifies the next state conditions in terms of external input variables and
+other flip-flop values. The state equation is derived directly from a state table. For example, the
+state equation for flip-flop A is derived from inspection of Table 6-1. From the next state columns,
+we note that flip-flop A goes to the 1 state four times: when x = 0 and AB = 01 or 10 or 11, or when
+x = 1 and AB = 11. This can be expressed algebraically in a state equation as follows:
+A(t + 1) = (A′B + AB′ + AB) x′ + ABx
+The right-hand side of the state equation is a Boolean function for a present state. When this
+function is equal to 1, the occurrence of a clock pulse causes flip-flop A to have a next state of 1.
+When the function is equal to 0, the clock pulse causes A to have a next state of 0. The left side
+of the equation identifies the flip-flop by its letter symbol, followed by the time function designation (t + 1), to emphasize that this value is to be reached by the flip-flop one pulse sequence later.
+The state equation is a Boolean function with time included. It is applicable only in clock
+sequential circuits, since A (t + 1) is defined to change value with the occurrence of a clock pulse
+at discrete instants of time.
+The state equation for flip-flop A is simplified by means of a map as shown in Fig. 6-17(a).
+With some algebraic manipulation, the function can be expressed in the following form:
+A (t + 1) = B′x + (B′x)′A
+If we let Bx′ = S and B′ x = R. we obtain the relationship:
+A (t + 1) = S + R′A
+which is the characteristic equation of an RS flip-flop [Fig. 6-4(d)]. This relationship between
+the state equation and the flip-flop characteristic equation can be justified from inspection of
+the logic diagram of Fig. 6-15. In it we see that the S input of flip-flop A is equal to the Boolean
+function Bx′ and the R input is equal to B′x. Substituting these functions into the flip-flop characteristic equation results in its state equation for this sequential circuit.
+The state equation for a flip-flop in a sequential circuit may be derived from a state table or
+from a logic diagram. The derivation from the state table consists of obtaining the Boolean function specifying the conditions that make the next state of the flip-flop a 1. The derivation from a
+
+Sequential Logic 197
+
+logic diagram consists of obtaining the functions of the flip-flop inputs and substituting them into
+the flip-flop characteristic equation.
+The derivation of the state equation for flip-flop B from the state table is shown in the map
+of Fig. 6-17(b). The 1’s marked in the map are the present state and input combinations that cause
+the flip-flop to go to a next state of 1. These conditions are obtained directly from Table 6-1. The
+simplified form obtained in the map is manipulated algebraically, and the state equation obtained
+is:
+B(t + 1) = A′x + (Ax′)′ B
+The state equation can be derived directly from the logic diagram. From Fig. 6-15, we see
+that the signal for input S of flip-flop B is generated by the function A′ x and the signal for input
+R by the function Ax′. Substituting S = A′ x and R = Ax′ into an RS flip-flop characteristic equation given by:
+B (t + 1) = S + R′B
+we obtain the state equation derived above.
+The state equations of all flip-flops, together with the output functions, fully specify a sequential circuit. They represent, algebraically, the same information a state table represents in
+tabular form and a state diagram represents in graphical form.
+
+6.4.5 Flip-flop Input Functions
+The logic diagram of a sequential circuit consists of memory elements and gates. The type of
+flip-flops and their characteristic table specify the logical properties of the memory elements.
+The interconnections among the gates form a combinational circuit and may be specified algebraically with Boolean functions. Thus, knowledge of the type of flip-flops and a list of the
+Boolean functions of the combinational circuit provide all the information needed to draw the
+logic diagram of a sequential circuit. The part of the combinational circuit that generates external outputs is described algebraically by the circuit output functions. The part of the circuit that
+generates the inputs to flip-flops are described algebraically by a set of Boolean functions called
+flip-flop input functions or sometimes input equations.
+We shall adopt the convention of using two letters to designate a flip-flop input variable: the
+first to designate the name of the input and the second the name of the flip-flop. As an example,
+consider the following flip-flop input functions:
+JA = BC′ x + B′Cx′
+KA = B + y
+JA and KA designate two Boolean variables. The first letter in each denotes the J and K input,
+respectively, of a JK flip-flop. The second letter A is the symbol name of the flip-flop. The right
+side of each equation is a Boolean function for the corresponding flip-flop input variable. The
+implementation of the two input functions is shown in the logic diagram of Fig. 6-18. The JK flipflop has an output symbol A and two inputs labeled J and K. The combinational circuit drawn in
+the diagram is the implementation of the algebraic expression given by the input functions. The
+outputs of the combinational circuit are denoted by JA and KA in the input functions and go to
+the J and K inputs, respectively, of flip-flop A.
+
+198 Chapter 6
+
+CP
+
+B
+C´
+x
+
+B
+y
+
+K Q´
+
+A´
+
+J
+
+A
+
+Q
+
+B´
+C
+x´
+
+Figure 6.18 Implementation of the flip-flop input functions JA = BC′ x + B′Cx′ and KA = B + y
+
+From this example, we see that a flip-flop input function is an algebraic expression for a
+combinational circuit. The two-letter designation is a variable name for an output of the combinational circuit. This output is always connected to the input (designated by the first letter) of a
+flip-flop (designated by the second letter).
+The sequential circuit of Fig. 6-15 has one input x, one output y and two RS flip-flops
+denoted by A and B. The logic diagram can be expressed algebraically with four flip-flop input
+functions and one circuit output function as follows:
+SA = Bx′		
+RA = B′x
+SB = A′x		
+RB = Ax′
+y = AB′x	 
+This set of Boolean functions fully specifies the logic diagram, Variables SA and RA specify
+an RS flip-flop labeled A; variables SB and RB specify a second RS flip-flop labeled B. Variable
+y denotes the output. The Boolean expressions for the variables specify the combinational circuit
+part of the sequential circuit.
+The flip-flop input functions constitute a convenient algebraic form for specifying a logic
+diagram of a sequential circuit. They imply the type of flip-flop from the first letter of the input
+variable and they fully specify the combinational circuit that drives the flip-flop. Time is not included explicitly in these equations but is implied from the clock pulse operation. It is sometimes
+convenient to specify a sequential circuit algebraically with circuit output functions and flip-flop
+input functions instead of drawing the logic diagram.
+
+6.5 State Reduction and Assignment†
+The analysis of sequential circuits starts from a circuit diagram and culminates in a state table or
+diagram. The design of a sequential circuit starts from a set of specifications and culminates in a
+logic diagram. Design procedures are presented starting from Section 6-7. This section discusses
+certain properties of sequential circuits that may be used to reduce the number of gates and flipflops during the design.
+†
+
+This section may be omitted without loss of continuity.
+
+Sequential Logic 199
+
+6.5.1 State Reduction
+Any design process must consider the problem of minimizing the cost of the final circuit. The
+two most obvious cost reductions are reductions in the number of flip-flops and the number of
+gates. Because these two items seem the most obvious, they have been extensively studied and
+investigated. In fact, a large portion of the subject of switching theory is concerned with finding
+algorithms for minimizing the number of flip-flops and gates in sequential circuits.
+The reduction of the number of flip-flops in a sequential circuit is referred to as the state
+reduction problem. State reduction algorithms are concerned with procedures for reducing the
+number of states in a state table while keeping the external input-output requirements unchanged. Since m flip-flops produce 2m states, a reduction in the number of states may (or may not)
+result in a reduction in the number of flip-flops. An unpredictable effect in reducing the number
+of flip-flops is that sometimes the equivalent circuit (with less flip-flops) may require more combinational gates.
+We shall illustrate the need for state reduction with an example. We start with a sequential
+circuit whose specification is given in the state diagram of Fig. 6-19. In this example, only the
+input-output sequences are important; the internal states are used merely to provide the required
+sequences. For this reason, the states marked inside the circles are denoted by letter symbols
+instead of by their binary values. This is in contrast to a binary counter, where the binary value
+sequence of the states themselves are taken as the outputs.
+There are an infinite number of input sequences that may be applied to the circuit; each
+results in a unique output sequence. As an example, consider the input sequence 01010110100
+starting from the initial state a. Each input of 0 or 1 produces an output of 0 or 1 and causes the
+circuit to go to the next state. From the state diagram, we obtain the output and state sequence
+for the given input sequence as follows: With the circuit in initial state a, an input of 0 produces
+an output of 0 and the circuit remains in state a. With present state a, and input of 1, the output
+
+0/0
+
+0/0
+a
+
+0/0
+
+1/0
+
+0/0
+
+0/0
+
+b
+
+c
+
+1/0
+1/0
+d
+
+g
+0/0
+
+0/0
+
+1/1
+
+1/1
+f
+
+1/1
+1/1
+
+Figure 6-19
+
+State diagram
+
+e
+
+200 Chapter 6
+
+Table 6-2
+
+State table
+
+Next state
+
+Output
+
+Present state
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+a
+
+a
+
+b
+
+0
+
+0
+
+b
+
+c
+
+d
+
+0
+
+0
+
+c
+
+a
+
+d
+
+0
+
+0
+
+d
+
+e
+
+f
+
+0
+
+1
+
+e
+
+a
+
+f
+
+0
+
+1
+
+f
+
+g
+
+f
+
+0
+
+1
+
+g
+
+a
+
+f
+
+0
+
+1
+
+is 0 and the next state is b. With present state b and input of 0, the output is 0 and next state is c.
+Continuing this process, we find the complete sequence to be as follows:
+state
+
+a
+
+a
+
+b
+
+c
+
+d
+
+e
+
+f
+
+f
+
+g
+
+f
+
+g
+
+input
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+output
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+a
+
+In each column, we have the present state, input value, and output value. The next state is written on top of the next column. It is important to realize that in this circuit the states themselves
+are of secondary importance because we are interested only in output sequences caused by input
+sequences.
+Now let us assume that we have found a sequential circuit whose state diagram has less than
+seven states and we wish to compare it with the circuit whose state diagram is given by Fig. 6-19.
+If identical input sequences are applied to the two circuits and identical outputs occur for all input
+sequences, then the two circuits are said to be equivalent (as far as the input-output is concerned)
+and one may be replaced by the other. The problem of state reduction is to find ways of reducing
+the number of states in a sequential circuit without altering the input-output relationships.
+We shall now proceed to reduce the number of states for this example. First, we need the
+state table; it is more convenient to apply procedures for state reduction here than in state diagrams. The state table of the circuit is listed in Table 6-2 and is obtained directly from the state
+diagram of Fig. 6-19.
+An algorithm for the state reduction of a completely specified state table is given here
+without proof: “Two states are said to be equivalent if, for each member of the set of inputs, they
+give exactly the same output and send the circuit either to the same state or to an equivalent state.
+When two states are equivalent, one of them can be removed without altering the input-output
+relationships.”
+We shall apply this algorithm to Table 6-2. Going through the state table, we look for two
+present states that go to the same next state and have the same output for both input combinations. States g and e are two such states; they both go to states a and f and have outputs of 0 and
+1 for x = 0 and x = 1, respectively. Therefore, states g and e are equivalent; one can be removed.
+
+Sequential Logic 201
+
+Table 6-3
+
+Reducing the state table
+
+Next state
+
+Output
+
+Present state
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+a
+
+a
+
+b
+
+0
+
+0
+
+b
+
+c
+
+d
+
+0
+
+0
+
+c
+
+a
+
+d
+
+0
+
+0
+
+d
+
+e
+
+fd
+
+0
+
+1
+
+e
+
+a
+
+fd
+
+0
+
+1
+
+f
+
+ge
+
+f
+
+0
+
+1
+
+g
+
+a
+
+f
+
+0
+
+1
+
+The procedure of removing a state and replacing it by its equivalent is demonstrated in Table 6-3.
+The row with present state g is crossed out and state g is replaced by state e each time it occurs
+in the next state columns.
+Present state f now has next states e and f and outputs 0 and 1 for x = 0 and x = 1, respectively. The same next states and outputs appear in the row with present state d. Therefore, states f
+and d are equivalent; state f can be removed and replaced by d. The final reduced table is shown
+in Table 6-4. The state diagram for the reduced table consists of only five states and is shown in
+Fig. 6-20. This state diagram satisfies the original input-output specifications and will produce
+the required output sequence for any given input sequence. The following list derived from the
+state diagram of Fig. 6-20 is for the input sequence used previously. We note that the same output
+sequence results although the state sequence is different:
+state
+
+a
+
+a
+
+b
+
+c
+
+d
+
+e
+
+d
+
+d
+
+e
+
+d
+
+e
+
+input
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+output
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+a
+
+In fact, this sequence is exactly the same as that obtained for Fig. 6-19, if we replace e by
+g and d by f.
+It is worth noting that the reduction in the number of states of a sequential circuit is possible
+if one is interested only in external input-output relationships. When external outputs are taken
+Table 6-4 Reduced state table
+Next state
+
+Output
+
+Present state
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+a
+
+a
+
+b
+
+0
+
+0
+
+b
+
+c
+
+d
+
+0
+
+0
+
+c
+
+a
+
+d
+
+0
+
+0
+
+d
+
+e
+
+d
+
+0
+
+1
+
+e
+
+a
+
+d
+
+0
+
+1
+
+202 Chapter 6
+
+0/0
+a
+0/0
+
+1/0
+
+e
+
+0/0
+0/0
+
+b
+
+c
+
+1/0
+0/0
+
+1/1
+d
+
+1/0
+1/1
+
+Figure 6-20
+
+Reduced state diagram
+
+directly from flip-flops, the outputs must be independent of the number of states before state
+reduction algorithms are applied.
+The sequential circuit of this example was reduced from seven to five states. In either case,
+the representation of the states with physical components requires that we use three flip-flops,
+because m flip-flops can represent up to 2m distinct states. With three flip-flops, we can formulate
+up to eight binary states denoted by binary numbers 000 through 111, with each bit designating
+the state of one flip-flop. If the state table of Table 6-2 is used, we must assign binary values to
+seven states; the remaining state is unused. If the state table of Table 6-4 is used, only five states
+need binary assignment, and we are left with three unused states, Unused states are treated as
+don’t-care conditions during the design of the circuit. Since don’t-care conditions usually help in
+obtaining a simpler Boolean function, it is more likely that the circuit with five states will require
+fewer combinational gates than the one with seven states. In any case, the reduction from seven
+to five states does not reduce the number of flip-flops. In general, reducing the number of states
+in a state table is likely to result in a circuit with less equipment. However, the fact that a state
+table has been reduced to fewer states does not guarantee a saving in the number of flip-flops or
+the number of gates.
+
+6.5.2 State Assignment
+The cost of the combinational circuit part of a sequential circuit can be reduced by using the
+known simplification methods for combinational circuits. However, there is another factor,
+known as the state assignment problem, that comes into play in minimizing the combinational
+gates. State assignment procedures are concerned with methods for assigning binary values to
+states in such a way as to reduce the cost of the combinational circuit that drives the flip-flops.
+This is particularly helpful when a sequential circuit is viewed from its external input-output
+terminals. Such a circuit may follow a sequence of internal states, but the binary values of the
+individual states may be of no consequence as long as the circuit produces the required sequence
+of outputs for any given sequence of inputs. This does not apply to circuits whose external outputs are taken directly from flip-flops with binary sequences fully specified.
+The binary state assignment alternatives available can be demonstrated in conjunction with
+the sequential circuit specified in Table 6-4. Remember that, in this example, the binary values
+
+Sequential Logic 203
+
+Table 6-5 Three possible binary state assignments
+State
+
+Assignment I
+
+Assignment 2
+
+Assignment 3
+
+a
+
+001
+
+000
+
+000
+
+b
+
+010
+
+010
+
+100
+
+c
+
+011
+
+011
+
+010
+
+d
+
+100
+
+101
+
+101
+
+e
+
+101
+
+111
+
+011
+
+of the states are immaterial as long as their sequence maintains the proper input-output relationships. For this reason, any binary number assignment is satisfactory as long as each state is
+assigned a unique number. Three examples of possible binary assignments are shown in Table
+6-5 for the five states of the reduced table. Assignment 1 is a straight binary assignment for the
+sequence of states from a through e. The other two assignments are chosen arbitrarily. In fact,
+there are 140 different distinct assignments for this circuit (11).
+Table 6-6 is the reduced state table with binary assignment 1 substituted for the letter symbols of the five states.‡ It is obvious that a different binary assignment will result in a state table
+with different binary values for the states, while the input-output relationships remain the same.
+The binary form of the state table is used to derive the combinational circuit part of the sequential circuit. The complexity of the combinational circuit obtained depends on the binary state
+assignment chosen. The design of the sequential circuit presented in this section is completed in
+Example 6-1 of Section 6-7.
+Various procedures have been suggested that lead to a particular binary assignment from
+the many available. The most common criterion is that the chosen assignment should result in a
+simple combinational circuit for the flip-flop inputs. However, to date, there are no state assignment procedures that guarantee a minimal-cost combinational circuit. State assignment is one of
+the challenging problems of switching theory. The interested reader will find a rich and growing
+literature on this topic. Techniques for dealing with the state assignment problem are beyond the
+scope of this book.
+‡
+
+A state table with binary assignment is sometimes called a transition table.
+
+Table 6-6
+
+Reduced state table with binary assignment 1
+Next state
+
+Output
+
+Present state
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+001
+
+001
+
+010
+
+0
+
+0
+
+010
+
+011
+
+100
+
+0
+
+0
+
+011
+
+001
+
+100
+
+0
+
+0
+
+100
+
+101
+
+100
+
+0
+
+1
+
+101
+
+001
+
+100
+
+0
+
+1
+
+204 Chapter 6
+
+6.6 Flip-flop Excitation Tables
+The characteristic tables for the various flip-flops were presented in Section 6-2. A characteristic table defines the logical property of the flip-flop and completely characterizes its operation.
+Integrated-circuit flip-flops are sometimes defined by a characteristic table tabulated somewhat
+differently. This second form of the char­acteristic tables for RS, JK, D, and T flip-flops is shown
+in Table 6-7. They represent the same information as the characteristic tables of Figs. 6-4(c)
+through 6-7(c).
+Table 6-7 defines the state of each flip-flop as a function of its inputs and previous state. Q
+(t) refers to the present state and Q(t + 1) to the next state after the occurrence of a clock pulse.
+The characteristic table for the RS flip-flop shows that the next state is equal to the present state
+when inputs S and R are both 0. When the R input is equal to 1, the next clock pulse clears the
+flip-flop. When the S input is equal to 1, the next clock pulse sets the flip-flop. The question mark
+for the next state when S and R are both equal to 1 simultaneously designates an indeterminate
+next state.
+The table for the JK flip-flop is the same as that for the RS when J and K are replaced by
+S and R, respectively, except for the indeterminate case. When both A and K are equal to 1, the
+next state is equal to the complement of the present state, i.e., Q(t + 1) = Q′(t). The next state of
+the D flip-flop is completely dependent on the input D and independent of the present state. The
+next state of the T flip-flop is the same as the present state if T = 0 and complemented if T = 1.
+The characteristic table is useful for analysis and for defining the operation of the flip-flop.
+It specifies the next state when the inputs and present state are known. During the design process
+we usually know the transition from present state to next state and wish to find the flip-flop input
+conditions that will cause the required transition. For this reason, we need a table that lists the
+required inputs for a given change of state. Such a list is called an excitation table.
+Table 6-8 presents the excitation tables for the four flip-flops. Each table consists of two
+columns, Q (t) and Q(t + 1), and a column for each input to show how the required transition
+is achieved. There are four possible transitions from present state to next state. The required input conditions for each of the four transitions are derived from the information available in the
+
+Table 6-7
+
+Flip-flop characteristic tables
+
+S
+
+R
+
+Q(t + 1)
+
+J
+
+K
+
+Q(t + 1)
+
+0
+
+0
+
+Q(t)
+
+0
+
+0
+
+Q (t)
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+?
+
+1
+
+1
+
+Q′(t)
+
+				
+
+				
+
+(a) RS				
+
+(b) JK
+
+D
+
+Q (t + 1)
+
+T
+
+Q (t + 1)
+
+0
+
+0
+
+0
+
+Q (t)
+
+1
+
+1
+
+1
+
+Q′(t)
+
+(c) D			
+
+(d) T
+
+Sequential Logic 205
+
+Table 6-8 Flip-flop excitation tables
+Q(t)
+
+Q(t + 1)
+
+S
+
+R
+
+Q(t)
+
+Q(t + 1)
+
+J
+
+K
+
+0
+
+0
+
+0
+
+X
+
+0
+
+0
+
+0
+
+X
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+X
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+X
+
+1
+
+1
+
+1
+
+X
+
+0
+
+1
+
+1
+
+X
+
+0
+
+(a) RS				
+
+(b) JK
+
+Q(t)
+
+Q(t + 1)
+
+D
+
+Q(t)
+
+Q(t + 1)
+
+T
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+l
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+			
+
+(c) D					
+
+(d) T
+
+characteristic table. The symbol X in the tables represents a don’t-care condition, i.e., it does not
+matter whether the input is 1 or 0.
+
+6.6.1
+
+RS Flip-flop
+
+The excitation table for the RS flip-flop is shown in Table 6-8(a). The first row shows the flip-flop
+in the 0-state at time t. It is desired to leave it in the 0-state after the occurrence of the pulse.
+From the characteristic table, we find that if S and R are both 0, the flip-flop will not change state.
+Therefore, both S and R inputs should be 0. However, it really doesn’t matter if R is made a 1
+when the pulse occurs, since it results in leaving the flip-flop in the 0-state. Thus, R can be 1 or
+0 and the flip-flop will remain in the 0-state at t + 1, Therefore, the entry under R is marked by
+the don’t-care condition X.
+If the flip-flop is in the 0-state and it is desired to have it go to the l-state, then from the characteristic table, we find that the only way to make Q(t + 1) equal to 1 is to make S = 1 and R = 0.
+If the flip-flop is to have a transition from the 1-state to the 0-state, we must have S = 0 and R = 1.
+The last condition that may occur is for the flip-flop to be in the 1-state and remain in the
+1-state. Certainly R must be 0; we do not want to clear the flip-flop. However, S may be either
+a 0 or a 1. If it is 0, the flip-flop does not change and remains in the 1-state; if it is 1, it sets the
+flip-flop to the 1-state as desired. Therefore, S is listed as a don’t-care condition.
+
+6.6.2 JK Flip-Flop
+The excitation table for the JK flip-flop is shown in Table 6-8(b). When both present state and
+next state are 0, the J input must remain at 0 and the K input can be either 0 or 1. Similarly, when
+both present state and next state are 1, the K input must remain at 0 while the J input can be 0 or
+1. If the flip-flop is to have a transition from the 0-state to the 1-state. J must be equal to 1 since
+the J input sets the flip-flop. However, input K may be either 0 or a 1. If K = 0, the J = 1 condition
+
+206 Chapter 6
+
+sets the flip-flop as required; if K = 1 and J =1, the flip-flop is complemented and goes from the
+0-state to the 1-state as required. Therefore the K input is marked with a don’t-care condition for
+the 0-to-1 transition. For a transition from the 1-state to the 0-state, we must have K = 1, since
+the K input clears the flip-flop. However, the J input may be either 0 or 1, since J = 0 has no effect, and J = 1 together with K = 1 complements the flip-flop with a resultant transition from the
+1-state to the 0-state.
+The excitation table for the JK flip-flop illustrates the advantage of using this type when
+designing sequential circuits. The fact that it has so many don’t-care conditions indicates that the
+combinational circuits for the input functions are likely to be simpler because don’t-care terms
+usually simplify a function.
+
+6.6.3 D Flip-Flop
+The excitation table for the D flip-flop is shown in Table 6-8(c). From the characteristic table,
+Table 6-7(c), we note that the next state is always equal to the D input and independent of the
+present state. Therefore, D must be 0 if Q(t + 1) has to be 0, and 1 if Q(t + 1) has to be 1, regardless of the value of Q (t).
+
+6.6.4 T Flip-Flop
+The excitation table for the T flip-flop is shown in Table 6-8(d). From the characteristic table,
+Table 6-7(d), we find that when input T = 1, the state of the flip-flop is complemented; when
+T = 0, the state of the flip-flop remains unchanged. Therefore, when the state of the flip-flop must
+remain the same, the requirement is that T = 0. When the state of the flip-flop has to be complemented, T must equal 1.
+
+6.6.5 Other Flip-Flops
+The design procedure to be described in this chapter can be used with any flip-flop. It is necessary that the flip-flop characteristic table, from which it is possible to develop a new excitation
+table, be known. The excitation table is then used to determine the flip-flop input functions, as
+explained in the next section.
+
+6.7 Design Procedure
+The design of a clocked sequential circuit starts from a set of specifications and culminates in
+a logic diagram or a list of Boolean functions from which the logic diagram can be obtained.
+In contrast to a combinational circuit, which is fully specified by a truth table, a sequential
+circuit requires a state table for its specification. The first step in the design of sequential circuits is to obtain a state table or an equivalent representation, such as a state diagram or state
+equations.
+A synchronous sequential circuit is made up of flip-flops and combinational gates. The
+design of the circuit consists of choosing the flip-flops and then finding a combinational gate
+structure which, together with the flip-flops, produces a circuit that fulfills the stated specifications. The number of flip-flops is determined from the number of states needed in the circuit.
+The combinational circuit is derived from the state table by methods presented in this chapter.
+In fact, once the type and number of flip-flops are determined, the design process involves a
+
+Sequential Logic 207
+
+transformation from the sequential circuit problem into a combinational circuit problem. In this
+way the techniques of combinational circuit design can be applied.
+This section presents a procedure for the design of sequential circuits. Although intended to
+serve as a guide for the beginner, this procedure can be shortened with experience. The procedure
+is first summarized by a list of consecutive recommended steps as follows:
+1. The word description of the circuit behavior is stated. This may be accompanied by a
+state diagram, a timing diagram, or other pertinent information.
+2. From the given information about the circuit, obtain the state table.
+3. The number of states may be reduced by state reduction methods if the sequential circuit
+can be characterized by input-output relationships independent of the number of states.
+4. Assign binary values to each state if the state table obtained in step 2 or 3 contains letter
+symbols.
+5. Determine the number of flip-flops needed and assign a letter symbol to each.
+6. Choose the type of flip-flop to be used.
+7. From the state table, derive the circuit excitation and output tables.
+8. Using the map or any other simplification method, derive the circuit output functions and
+the flip-flop input functions.
+9. Draw the logic diagram.
+The word specification of the circuit behavior usually assumes that the reader is familiar
+with digital logic terminology. It is necessary that the designer use intuition and experience to
+arrive at the correct interpretation of the circuit specifications, because word descriptions may be
+incomplete and inexact. However, once such a specification has been set down and the state table
+obtained, it is possible to make use of the formal procedure to design the circuit.
+The reduction of the number of states and the assignment of binary values to the states were
+discussed in Section 6-5. The examples that follow assume that the number of states and the binary assignment for the states are known. As a consequence, steps 3 and 4 of the design will not
+be considered in subsequent discussions.
+It has already been mentioned that the number of flip-flops is determined from the number
+of states. A circuit may have unused binary states if the total number of states is less than 2m. The
+unused states are taken as don’t-care conditions during the design of the combinational circuit
+part of the circuit.
+The type of flip-flop to be used may be included in the design specifications or may depend
+on what is available to the designer. Many digital systems are constructed entirely with JK flipflops because they are the most versatile available. When many types of flip-flops are available,
+it is advisable to use the RS or D flip-flop for applications requiring transfer of data (such as shift
+registers), the T type for applications involving complementation (such as binary counters), and
+the JK type for general applications.
+The external output information is specified in the output section of the state table. From it
+we can derive the circuit output functions. The excitation table for the circuit is similar to that of
+the individual flip-flops, except that the input conditions are dictated by the information available
+in the present state and next state columns of the state table. The method of obtaining the excitation table and the simplified flip-flop input functions is best illustrated by an example.
+
+208 Chapter 6
+
+0
+00
+1
+01
+
+0
+
+1
+
+11
+
+1
+
+1
+0
+10
+0
+
+Figure 6-21
+
+State diagram
+
+We wish to design the clocked sequential circuit whose state diagram is given in Fig. 6-21.
+The type of flip-flop to be used is JK.
+The state diagram consists of four states with binary values already assigned. Since the directed lines are marked with a single binary digit without a /, we conclude that there is one input
+variable and no output variables. (The state of the flip-flops may be considered the outputs of the
+circuit.) The two flip-flops needed to represent the four states are designated A and B. The input
+variable is designated x.
+The state table for this circuit, derived from the state diagram, is shown in Table 6-9. Note
+that there is no output section for this circuit. We shall now show the procedure for obtaining the
+excitation table and the combinational gate structure.
+The derivation of the excitation table is facilitated if we arrange the state table in a different
+form. This form is shown in Table 6-10, where the present state and input variables are arranged
+in the form of a truth table. The next state value for each present state and input conditions is
+copied from Table 6-9. The excitation table of a circuit is a list of flip-flop input conditions that
+will cause the required state transitions and is a function of the type of flip-flop used. Since this
+example specified JK flip-flops, we need columns for the J and K inputs of flip-flops A (denoted
+by JA and KA) and B (denoted by JB and KB).
+The excitation table for the JK flip-flop was derived in Table 6-8(b). This table is now used
+to derive the excitation table of the circuit. For example, in the first row of Table 6-10 we have a
+transition for flip-flop A from 0 in the present state to 0 in the next state. In Table 6-8(b) we find
+that a transition of states from 0 to 0 requires that input J = 0 and input K = X. So 0 and X are
+Table 6-9
+
+State table
+Next state
+
+Present state
+A
+
+B
+
+x=0
+A
+
+x=1
+B
+
+A
+
+B
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+Sequential Logic 209
+
+Table 6-10
+
+Excitation table
+
+Inputs of combinational circuit
+Present state
+A
+
+B
+
+Outputs of combinational circuit
+
+Input
+X
+
+Next state
+A
+
+B
+
+Flip-flop inputs
+JA
+
+KA
+
+JB
+
+KB
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+X
+
+0
+
+X
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+X
+
+1
+
+X
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+X
+
+X
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+X
+
+X
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+X
+
+0
+
+0
+
+X
+
+1
+
+0
+
+1
+
+1
+
+1
+
+X
+
+0
+
+1
+
+X
+
+1
+
+1
+
+0
+
+1
+
+1
+
+X
+
+0
+
+X
+
+0
+
+I
+
+1
+
+1
+
+0
+
+0
+
+X
+
+1
+
+X
+
+1
+
+copied in the first row under JA and KA, respectively. Since the first row also shows a transition
+for flip-flop B from 0 in the present state to 0 in the next state, 0 and X are copied in the first row
+under JB and KB. The second row of Table 6-10 shows a transition for flip-flop B from 0 in the
+present state to 1 in the next state. From Table 6-8(b) we find that a transition from 0 to 1 requires
+that input J = 1 and input K = X. So 1 and X are copied in the second row under JB and KB,
+respectively. This process is continued for each row of the table and for each flip-flop, with the
+input conditions as specified in Table 6-8(b) being copied into the proper row of the particular
+flip-flop being considered.
+Let us now pause and consider the information available in an excitation table such as Table
+6-10. We know chat a sequential circuit consists of a number of flip-flops and a combinational
+circuit. Figure 6-22 shows the two JK flip-flops needed for the circuit and a box to represent the
+combinational circuit. From the block diagram, it is clear that the outputs of the combinational
+circuit go to flip-flop inputs and external outputs (if specified). The inputs to the combinational
+circuit are the external inputs and the present state values of the flip-flops. Moreover, the Boolean functions that specify a combinational circuit are derived from a truth table that shows the
+input-output relations of the circuit. The truth table that describes the combinational circuit is
+available in the excitation table. The combinational circuit inputs are specified under the present
+state and input columns, and the combinational circuit outputs are specified under the flip-flop
+input columns. Thus, an excitation table transforms a state diagram to the truth table needed for
+the design of the combinational circuit part of the sequential circuit.
+The simplified Boolean functions for the combinational circuit can now be derived. The
+inputs are the variables A, B, and x; the outputs are the variables JA, KA, JB, and KB. The information from the truth table is transferred into the maps of Fig. 6-23, where the four simplified
+flip-flop input functions are derived:
+JA = Bx′
+JB = x		
+
+KA = Bx
+KB = A  x
+
+The logic diagram is drawn in Fig. 6-24 and consists of two flip-flops, two AND gates, one
+equivalence gate, and one inverter.
+
+210 Chapter 6
+
+A´
+
+B
+
+A
+
+B´
+
+Q´
+
+Q
+
+Q´
+
+Q
+
+K
+
+J
+
+K
+
+J
+CP
+
+KA
+
+JA
+
+KB
+
+JB
+External
+outputs
+(none)
+
+A´
+A
+
+Combinational
+circuit
+
+B´
+B
+
+x
+
+External
+inputs
+
+Figure 6-22
+
+A
+
+Block digram of sequential circuit
+
+B
+
+Bx
+00
+
+01
+
+11
+
+10
+
+0
+A 1
+
+1
+X
+
+X
+
+X
+
+X
+
+X
+
+KA = Bx
+
+1
+
+X
+
+X
+
+1
+
+X
+
+X
+
+Figure 6-23
+
+X
+
+1
+
+x
+JA = Bx´
+
+JB = x
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+1
+1
+
+KB = Ax
+
+Maps for combinational circuit
+
+Sequential Logic 211
+
+With some experience, it is possible to reduce the amount of work involved in the design
+of the combinational circuit. For example, it is possible to obtain the information for the maps of
+Fig. 6-23 directly from Table 6-9, without having to derive Table 6-10. This is done by systematically going through each present state and input combination in Table 6-9 and comparing it with
+the binary values of the corresponding next state. The required input conditions as specified by
+the flip-flop excitation in Table 6-8 is then determined. Instead of inserting the 0, 1, or X thus
+obtained into the excitation table, it can be written down directly into the appropriate square of
+the appropriate map.
+The excitation table of a sequential circuit with m flip-flops, k inputs per flip-flop, and n
+external inputs consists of m + n columns for the present state and input variables and up to
+2m + n rows listed in some convenient binary count. The next state section has m columns, one
+for each flip-flop. The flip-flop input values are listed in mk columns, one for each input of each
+flip-flop. If the circuit contains j outputs, the table must include j columns. The truth table of
+the combinational circuit is taken from the excitation table by considering the m + n present
+state and input columns as inputs and the mk + j flip-flop input values and external outputs as
+outputs.
+
+6.7.1 Design with Unused States
+A circuit with m flip-flops would have 2m states. There are occasions when a sequential circuit
+may use less than this maximum number of states. States that are not used in specifying the sequential circuit are not listed in the state table. When simplifying the input functions to flip-flops,
+the unused states can be treated as don’t-care conditions.
+EXAMPLE 6-1: Complete the design of the sequential circuit presented in Section 6-5. Use
+the reduced state table with assignment 1 as given in Table 6-6. The circuit is to employ RS
+flip-flops.
+The state table of Table 6-6 is redrawn in Table 6-11 in the form convenient for obtaining
+the excitation table. The flip-flop input conditions are derived from the present state and next
+state columns of the state table. Since RS flip-flops are used, we need to refer to Table 6-8(a)
+for the excitation conditions of this type of flip-flop. The three flip-flops are given variable
+names A, B, and C. The input variable is x and the output variable is y. The excitation table of
+the circuit provides all the information needed for the design.
+There are three unused states in this circuit: binary states 000, 110, and 111. When an
+input of 0 or 1 is included with these unused states, we obtain six don’t-care minterms: 0, 1,
+12, 13, 14, and 15. These six binary combinations are not listed in the table under present state
+and input and are treated as don’t-care terms.
+The combinational circuit part of the sequential circuit is simplified in the maps of
+Fig. 6-25. There are seven maps in the diagram. Six maps are for simplifying the input functions for the three RS flip-flops. The seventh map is for simplifying the output y. Each map has
+six X’s in the squares of the don’t-care minterms 0, 1, 2, 13, 14, and 15. The other don’t-care
+terms in the maps come from the X’s in the flip-flop input columns of the table. The simplified
+functions are listed under each map. The logic diagram obtained from these Boolean functions is drawn in Fig. 6-26.
+
+212 Chapter 6
+
+A
+B
+
+Q’
+
+Q
+
+Q’
+
+Q
+
+K
+
+J
+
+K
+
+J
+CP
+
+x
+
+Figure 6-24
+
+Logic diagram of sequential circuit
+
+One factor neglected up to this point in the design is the initial state of a sequential circuit.
+When power is first turned on in a digital system, one does not know in what state the flip-flops
+will settle. It is customary to provide a master-reset input whose purpose is to initialize the states
+of all flip-flops in the system. Typically, the master reset is a signal applied to all flip-flops asynchronously before the clocked operations start. In most cases flip-flops are cleared to 0 by the
+master-reset signal, but some may be set to 1. For example, the circuit of Fig. 6-26 may initially
+be reset to a state ABC = 001, since state 000 is not a valid state for this circuit.
+But what if a circuit is not reset to an initial valid state? Or worse, what if, because of a
+noise signal or any other unforeseen reason, the circuit finds itself in one of its invalid states?
+Table 6-11
+Present state
+
+Input
+
+Excitation table for Example 6-1
+
+Next state
+
+Flip-flop inputs
+
+Output
+
+A
+
+B
+
+C
+
+x
+
+A
+
+B
+
+C
+
+SA
+
+RA
+
+SB
+
+RB
+
+SC
+
+RC
+
+y
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+X
+
+0
+
+X
+
+X
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+X
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+X
+
+X
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+X
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+X
+
+0
+
+1
+
+X
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+X
+
+0
+
+0
+
+X
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+X
+
+0
+
+0
+
+X
+
+0
+
+X
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+X
+
+X
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+X
+
+0
+
+0
+
+X
+
+0
+
+1
+
+1
+
+Sequential Logic 213
+
+C
+
+Cx
+AB 00
+
+01
+
+00
+
+X
+
+X
+
+10
+
+X
+
+01
+
+A
+
+11
+
+1
+
+1
+
+11
+
+X
+
+X
+
+X
+
+10
+
+X
+
+X
+
+X
+
+B
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+1
+
+X
+
+X
+
+X
+
+1
+x
+SA = Bx
+
+X
+
+X
+
+RA = Cx´
+
+X
+
+X
+1
+
+1
+
+1
+
+1
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+X
+
+SB = A´B´x
+
+X
+
+X
+
+X
+
+X
+
+X
+
+1
+
+X
+
+X
+
+X
+
+X
+
+SC = x´
+
+RB = BC + Bx
+X
+
+X
+
+X
+
+X
+
+X
+
+1
+
+1
+
+X
+
+X
+
+1
+
+X
+
+1
+
+X
+
+X
+
+X
+
+1
+
+X
+
+RC = x
+
+X
+
+Y = Ax
+
+Figure 6-25
+
+Maps for simplifying the sequential circuit of Example 6-1
+
+In that case it is necessary to ensure that the circuit eventually goes into one of the valid states
+so it can resume normal operation. Otherwise, if the sequential circuit circulates among invalid
+states, there will be no way to bring it back to its intended sequence of state transitions. Although
+one can assume that this undesirable condition is not supposed to occur, a careful designer must
+ensure that this situation never occurs.
+It was stated previously that unused states in a sequential circuit can be treated as don’t-care
+conditions. Once the circuit is designed, the m flip-flops in the system can be in any one of 2m
+possible states. If some of these states were taken as don’t-care conditions, the circuit must be
+investigated to determine the effect of these unused states. The next state from invalid states can
+
+214 Chapter 6
+
+y
+S Q
+
+x
+
+R Q´
+
+A
+
+A´
+
+S Q
+
+R Q´
+
+S Q
+
+B
+
+B´
+
+C´
+
+R Q´
+
+CP
+
+Figure 6-26
+
+Logic diagram for Example 6-1
+
+be determined from the analysis of the circuit. In any case, it is always wise to analyze a circuit
+obtained from a design to ensure that no mistakes were made during the design process.
+EXAMPLE 6-2: Analyze the sequential circuit obtained in Example 6-1 and determine the
+effect of the unused states.
+The unused states are 000, 110, and 111. The analysis of the circuit is done by the
+method outlined in Section 6-4. The maps of Fig. 6-25 may also help in the analysis. What is
+needed here is to start with the circuit diagram of Fig. 6-26 and derive the state table or diagram. If the derived state table is identical to Table 6-6 (or the state-table part of Table 6-11),
+then we know that the design is correct. In addition, we must determine the next states from
+the unused states 000. 110, and 111.
+The maps of Fig. 6-25 can help in finding the next state from each of the unused states.
+Take, for instance, the unused state 000. If the circuit, for some reason, happens to be in the
+present state 000, an input x = 0 will transfer the circuit to some next state and an input x = 1
+will transfer it to another (or the same) next state. We first investigate minterm ABCx = 0000.
+From the maps, we see that this minterm is not included in any function except for SC, i.e.,
+the set input of flip-flop C. Therefore, flip-flops A and B will not change but flip-flop C will
+
+Sequential Logic 215
+
+0/0
+0/0
+
+001
+
+0/0
+0/0
+011
+
+101
+0/0
+
+1/1
+
+0/0
+
+1/0
+
+1/0
+
+0/0
+
+000
+1/0
+
+010
+
+110
+1/0
+
+1/1
+
+0/0
+
+100
+1/1
+
+Figure 6-27
+
+1/1
+
+111
+
+State diagram for the circuit of Fig. 6-26
+
+be set to 1. Since the present state is ABC = 000, the next state will be ABC = 001. The maps
+also show that minterm ABCx = 0001 is included in the functions for SB and RC. Therefore,
+B will be set and C will be cleared. Starting with ABC = 000 and setting B, we obtain the next
+state ABC = 010 (C is already cleared). Investigation of the map for outputs y shows that y
+will be 0 for these two minterms.
+The result of the analysis procedure is shown in the state diagram of Fig. 6-27. The circuit operates as intended, as long as it stays within the states 001, 010, 011, 010, and 101. If it
+ever finds itself in one of the invalid states 000, 110, or 111, it goes to one of the valid states
+within one or two clock pulses. Thus the circuit is self-starting and self-correcting, since it
+eventually goes to a valid state from which it continues to operate as required.
+An undesirable situation would have occurred if the next state of 110 for x = 1 happened
+to be 111 and the next state of 111 for x = 0 or 1 happened to be 110. Then, if the circuit starts
+from 110 or 111, it will circulate and stay between these two states forever. Unused states
+that cause such undesirable behavior should be avoided; if they are found to exist, the circuit
+should be redesigned. This can be done most easily by specifying a valid next state for any
+unused state that is found to circulate among invalid states.
+
+6.8 Design of Counters
+A sequential circuit that goes through a prescribed sequence of states upon the application of
+input pulses is called a counter. The input pulses, called count pulses, may be clock pulses, or
+they may originate from an external source and may occur at prescribed intervals of time or at
+random. In a counter, the sequence of states may follow a binary count or any other sequence
+of states. Counters are found in almost all equipment containing digital logic. They are used for
+counting the number of occurrences of an event and are useful for generating timing sequences
+to control operations in a digital system.
+Of the various sequences a counter may follow, the straight binary sequence is the simplest
+and most straightforward. A counter that follows the binary sequence is called a binary counter,
+
+216 Chapter 6
+
+000
+001
+
+111
+
+010
+
+110
+
+101
+
+011
+100
+
+Figure 6-28
+
+State diagram of a 3-bit binary counter
+
+An n-bit binary counter consists of n flip-flops and can count in binary from 0 to 2n - 1. As an
+example, the state diagram of a 3-bit counter is shown in Fig. 6-28. As seen from the binary states
+indicated inside the circles, the flip-flop outputs repeat the binary count sequence with a return
+to 000 after 111. The directed lines between circles are not marked with input-output values as in
+other state diagrams. Remember that state transitions in clocked sequential circuits occur during
+a clock pulse; the flip-flops remain in their present states if no pulse occurs. For this reason, the
+clock pulse variable CP does not appear explicitly as an input variable in a state diagram or state
+table. From this point of view, the state diagram of a counter does not have to show input-output
+values along the directed lines. The only input to the circuit is the count pulse, and the outputs are
+directly specified by the present states of the flip-flops. The next state of a counter depends entirely on its present state, and the state transition occurs every time the pulse occurs. Because of
+this property, a counter is completely specified by a list of the count sequence, i.e., the sequence
+of binary states that it undergoes.
+The count sequence of a 3-bit binary counter is given in Table 6-12. The next number in the
+sequence represents the next state reached by the circuit upon the application of a count pulse.
+
+Table 6-12
+
+Excitation table for a 3-bit binary counter
+
+Count sequence
+
+Flip-flop inputs
+
+A2
+
+A1
+
+A0
+
+TA2
+
+TA1
+
+TA0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+0
+
+I
+
+1
+
+0
+
+1
+
+0
+
+1
+
+I
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+Sequential Logic 217
+
+A1
+1
+1
+
+A2
+A0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+TA1=A0
+
+TA2 = A1A0
+
+Figure 6-29
+
+TA0=1
+
+Maps for a 3-bit binary counter
+
+The count sequence repeats after it reaches the last value, so that state 000 is the next state after
+111. The count sequence gives all the information needed to design the circuit. It is not necessary to list the next states in a separate column because they can be read from the next number in
+the sequence. The design of counters follows the same procedure as that outlined in Section 6-7,
+except that the excitation table can be obtained directly from the count sequence.
+Table 6-12 is the excitation table for the 3-bit binary counter. The three flip-flops are given
+variable designations A2, A1, and A0. Binary counters are most efficiently constructed with T
+flip-flops (or JK flip-flop with J and K lied together). The flip-flop excitation for the T inputs is
+derived from the excitation table of the T flip-flop and from inspection of the state transition from
+a given count (present state) to the next below it (next state). As an illustration, consider the flipflop input entries for row 001. The present state here is 001 and the next state is 010, which is the
+next count in the sequence. Comparing these two counts, we note that A2 goes from 0 to 0; so TA2
+is marked with a 0 because flip-flop A2 must remain unchanged when a clock pulse occurs. A1
+goes from 0 to 1; so TA1 is marked with a 1 because this flip-flop must be complemented in the
+next clock pulse. Similarly, A0 goes from 1 to 0, indicating that it must be complemented; so TA0
+is marked with a 1. The last row with present state 111 is compared with the first count 000 which
+is its next state. Going from all 1’s to all 0’s requires that all three flip-flops be complemented.
+The flip-flop input functions from the excitation tables are simplified in the maps of Fig.
+6-29. The Boolean functions listed under each map specify the combinational-circuit part of the
+counter. Including these functions with the three flip-flops, we obtain the logic diagram of the
+counter as shown in Fig. 6-30.
+A counter with n flip-flops may have a binary sequence of less than 2n numbers. A BCD
+counter counts the binary sequence from 0000 to 1001 and returns to 0000 to repeat the
+A2
+
+A1
+
+A0
+
+Q
+T
+
+Q
+T
+
+Q
+T
+
+Count
+pulses
+
+1
+
+Figure 6-30
+
+Logic diagram of 3-bit binary counter
+
+218 Chapter 6
+
+sequence. Other counters may follow an arbitrary sequence which may not be the straight binary
+sequence. In any case, the design procedure is the same. The count sequence is listed and the
+excitation table is obtained by comparing a present count with the next count listed below it. A
+tabulated count sequence always assumes a repeated count, so that the next state of the last entry
+is the first count listed.
+EXAMPLE 6-3: Design a counter that has a repeated sequence of six states as listed in Table
+6-13.
+In this sequence, flip-flops B and C repeat the binary count 00, 01, 10, while flip-flop A
+alternates between 0 and 1 every three counts. The count sequence for A, B, C is not straight
+binary and two states, 011 and 111, are not used. The choice of JK flip-flops results in the
+excitation table of Table 6-13. Inputs KB and KC have only 1’s and X’s in their columns, so
+these inputs are always 1. The other flip-flop input functions can be simplified using minterms
+3 and 7 as don’t-care conditions. The simplified functions are:
+KA = B
+KB = 1
+KC = 1
+
+JA = B
+JB = C		
+JC= B′
+
+The logic diagram of the counter is shown in Fig, 6-31(a). Since there are two unused
+states, we analyze the circuit to determine their effect. The state diagram so obtained is drawn
+in Fig. 6-31(b). If the circuit ever goes to an invalid state, the next count pulse transfers it to
+one of the valid states, and it continues to count correctly. Thus the counter is self-starting.
+A self-starting counter is one that can start from any state but eventually reaches the normal
+count sequence.
+
+6.9 Design with State Equations
+A sequential circuit can be designed by means of state equations rather than an excitation table.
+As shown in Section 6-4, a state equation is an algebraic expression that gives the conditions
+for the next state as a function of the present state and input variables. The state equations of a
+sequential circuit express in algebraic form the same information which is expressed in tabular
+form in a state table.
+Table 6-13
+
+Excitation table for Example 6-3
+
+Count sequence
+A
+
+B
+
+C
+
+Flip-flop inputs
+JA
+
+KA
+
+JB
+
+KB
+
+JC
+
+KC
+
+0
+
+0
+
+0
+
+0
+
+X
+
+0
+
+X
+
+1
+
+X
+
+0
+
+0
+
+1
+
+0
+
+X
+
+1
+
+X
+
+X
+
+1
+
+0
+
+1
+
+0
+
+1
+
+X
+
+X
+
+1
+
+0
+
+X
+
+1
+
+0
+
+0
+
+X
+
+0
+
+0
+
+X
+
+1
+
+X
+
+1
+
+0
+
+1
+
+X
+
+0
+
+1
+
+X
+
+X
+
+1
+
+1
+
+1
+
+0
+
+X
+
+1
+
+X
+
+1
+
+0
+
+X
+
+Sequential Logic 219
+
+A
+
+Count
+pulses
+
+Q´
+
+Q
+J
+
+K
+
+C
+
+B
+
+K
+
+Q
+J
+
+Q
+J
+
+K
+
+1
+
+(a) Logic diagram of counter
+000
+
+111
+
+001
+
+110
+
+010
+
+101
+
+100
+
+011
+
+(b) State diagram of counter
+Figure 6-31
+
+Solution to Example 6-3
+
+The state equation method is convenient when the circuit is already specified in this form
+or when the state equations are easily derived from the state table. This is the preferred method
+when D flip-flops are used. The method may sometimes be convenient to use with JK flip-flops.
+The application of this procedure to circuits with RS or T flip-flops is possible but involves a considerable amount of algebraic manipulation. Here we will show the application of this method to
+sequential circuits employing D or JK flip-flops. The starting point in each case is the flip-flop
+characteristic equation derived in Section 6-2.
+
+6.9.1 Sequential Circuits with D Flip-flops
+The characteristic equation of the D flip-flop is derived in Fig, 6-5(d):
+Q(t + 1) = D
+This equation states that the next state of the flip-flop is equal to the present value of its D input
+and is independent of the value of the present state. This means that the entries for the next state
+in the state table are exactly the same as the D inputs. Therefore, it is not necessary to derive the
+
+220 Chapter 6
+
+flip-flop input conditions for the excitation table because this information is already available in
+the next state columns.
+Take, for example, the excitation table of Table 6-10. The next state column for A has four
+1’s, and so does the column for the next state of B. To design this circuit with D flip-flops, we
+write the state equations and equate them to the corresponding D inputs:
+A(t + 1) = DA(A, B, x) = ∑(2,4,5,6)
+B(t + 1) = DB(A, B, x) = ∑(1,3,5.6)
+where DA and DB are the flip-flop input functions for D flip-flops A and B, respectively, and each
+function is expressed as the sum of four minterms. The simplified functions can be obtained by
+means of two three-variable maps. The simplified flip-flop input functions are:
+DA = AB′ + Bx′
+DB = A′ x + B′ x + A B x′
+If there are unused states in the sequential circuit, they must be considered, together with
+the inputs, as don’t-care combinations. The don’t-care minterms thus obtained can be used to
+simplify the state equations of the D flip-flop input functions.
+
+EXAMPLE 6-4: Design a sequential circuit with four flip-flops, A, B, C, and D. The next
+states of B, C, and D are equal to the present states of A, B, and C. respectively. The next state
+of A is equal to the exclusive-OR, of the present states of C and D.
+From the statement of the problem, it is convenient to first write the state equations for
+the circuit:
+A(t + 1) = C ⊕ D
+B(t + 1) = A
+C(t +1) = B
+D(t + 1) = C
+This circuit specifies a feedback shift register. In a feedback shift register, each flip-flop transfers or shifts its content to the next flip-flop when a clock pulse occurs, but the next state of
+the first flip-flop (A in this case) is some function of the present state of other flip-flops. Since
+the state equations are very simple, the most convenient flip-flop to use is the D type.
+The flip-flop input functions for this circuit are taken directly from the state equations,
+with the next state variable replaced by the flip-flop input variable:
+DA = C ⊕ D
+DB = A
+DC = B
+DD = C
+The circuit can be constructed with four D flip-flops and one exclusive-OR gate.
+
+Sequential Logic 221
+
+6.9.2 State Equations with JK Flip-flops§
+The characteristic equation for the JK flip-flop is derived in Fig. 6-6(d):
+Q(t + 1) = (J)Q′ + (K′)Q
+Input variables J and K are enclosed in parentheses so as not to confuse the AND terms of
+the characteristic equation with the two-letter convention which has been used to represent the
+flip-flop input variables.
+The sequential circuit can be derived directly from the state equations without having to
+draw the excitation table. This is done by means of a matching process between the state equation for each flip-flop and the general characteristic equation of the JK flip-flop. The matching
+process consists of manipulating each state equation until it is in the form of the characteristic
+equation. Once this is done, the functions for inputs J and K can be extracted and simplified. This
+must be done for each state equation listed, and its flip-flop variable name A, B, C, etc., must
+replace the letter Q in the characteristic equation.
+A given state equation for Q(t + 1) may be already expressed as a function of Q and Q′.
+More often, either Q or Q′ or both would be absent in the Boolean expression. It is then necessary
+to manipulate the expression algebraically until both Q and Q′ are included in the expression.
+The following example demonstrates all the possibilities that may be encountered.
+EXAMPLE 6-5: Design a sequential circuit with JK flip-flops to satisfy the following state
+equations:
+A(t + 1) = A′B′CD + A′B′C + ACD + AC′D′
+B(t + 1) = A′C + CD′ + A′BC
+C(t + 1) = B
+D(t + 1) = D′
+The input functions for flip-flop A are derived by this method by arranging the state
+equation and matching it with the characteristic equation as follows:
+A(t + 1) = (B′CD + B′C)A′ + (CD + C′D′)A
+= (J)A′+ (K′)A
+From the equality of the two equations, we deduce the input functions for flip-flop A to be:
+J = B′CD + B′C= B′C
+K = (CD + C′D′)′ = CD′ + CD
+The state equation for flip-flop B can be arranged as follows:
+B(t + 1) = (A′C + CD′) + (A′C′)B
+
+This part may be omitted without loss of continuity.
+
+§
+
+222 Chapter 6
+
+However, this form is not suitable for matching with the characteristic equation because the
+variable B′ is missing. If the first quantity in parentheses is ANDed with (B′ + B), the equation
+remains the same but with the variable B′ included. Thus:
+B(t + 1) = (A′C + CD′)(B′ + B) + (A′C′)B
+= (A′C + CD′)B′ + (A′C + CD′ + A′C′)B
+= (J)B′ + (K′)B
+From the equality of the two equations, we deduce the input functions for flip-flop B:
+J = A′C + CD′
+K = (A′C + CD′ + A′C′)′ = AC′ + AD
+The state equation for flip-flop C can be manipulated as follows:
+C(t + 1′) = B = B(C′ + C) = BC′ + BC
+= (J)C′ + (K′)C
+The input functions for flip-flop C are:
+J=B
+K = B’
+Finally, the state equation for flip-flop D may be manipulated for the purpose of matching as follows:
+D(t + 1) = D′ = 1.D′ + O.D
+= (J)D′ + (K′)D
+which gives the input function:
+J=K=1
+The derived input functions can be accumulated and listed together. The two-letter convention to designate the flip-flop input variable, not used in the above derivation, is used below:
+JA = B′C		
+JB = A′C + CD′
+JC = B		
+JD = 1			
+
+KA = CD′ + C′D
+KB = AC′ + AD
+KC = B′
+KD = 1
+
+The design procedure introduced here is an alternative method for determining the flip-flop
+input functions of a sequential circuit when JK flip-flops are employed. To use this procedure
+when a state diagram or state table is initially specified, it is necessary that the state equations
+be derived by the procedure outlined in Section 6-4. The state-equation method for finding flipflop input functions can be extended to cover unused states which are considered as don’t-care
+conditions. The don’t-care minterms are written in the form of a state equation and manipulated
+
+Sequential Logic 223
+
+until they are in the form of the characteristic equation for the particular flip-flop considered. The
+J and K functions in the don’t-care state equation are then taken as don’t-care minterms when
+simplifying the input functions for a particular flip-flop.
+
+REFERENCES
+1.
+
+Marcus, M. P., Switching Circuits for Engineers, 3rd ed. Englewood Cliffs, NJ.; Prentice-Hall, 1975.
+
+2.
+
+McCluskey, E. J., Introduction to the Theory of Switching Circuits. New York: McGraw-Hill Book
+Co., 1965.
+
+3.
+
+Miller, R. E., Switching Theory, two volumes. New York: John Wiley and Sons, 1965.
+
+4.
+
+Krieger, M., Basic Switching Circuit Theory. New York: The Macmillan Co., 1967.
+
+5.
+
+Hill. F. J., and G. R. Peterson, Introduction to Switching Theory and Logical Design. New York: John
+Wiley and Sons, 1974,
+
+6.
+
+Givone, D. D., Introduction to Switching Circuit Theory. New York: McGraw-Hill Book Co., 1970.
+
+7.
+
+Kohavi, Z., Switching and Finite Automata Theory. New York: McGraw-Hill Book Co., 1970.
+
+8.
+
+Phister M., The Logical Design of Digital Computers. New York: John Wiley and Sons, 1958.
+
+9.
+
+Paull, M. C. and S. H. Unger, “Minimizing the Number of States in Incompletely Specified Sequential Switching Functions.” IRE Trans on Electronic Computers, Vol. EC-8, No. 3 (September 1959),
+356-66.
+
+10.
+
+Hartmanis, J., “On the State Assignment Problem for Sequential Machines I.” IRE Trans, on Electronic Computers, Vol. EC-10, No. 2 (June 1961), 157-65.
+
+11.
+
+McCluskey, E. J., and S. H. Unger, “A Note on the Number of Internal Assignments for Sequential
+Circuits.” IRE Trans. on Electronic Computer, Vol. EC-8, No. 4 (December 1959), 439-40.
+
+PROBLEMS
+6-1.
+
+Show the logic diagram of a clocked RS flip-flop with four NAND gates.
+
+6-2.
+
+Show the logic diagram of a clocked D flip-flop with AND and NOR gates.
+
+6-3.
+
+Show that the clocked D flip-flop of Fig. 6-5(a) can be reduced by one gate.
+
+6-4.
+
+Consider a JK′ flip-flop, i.e., a JK flip-flop with an inverter between external input K′ and internal
+input K.
+(a) Obtain the flip-flop characteristic table.
+(b) Obtain the characteristic equation.
+(c) Show that tying the two external inputs together forms a D flip-flop.
+
+6-5.
+
+A set-dominate flip-flop has a set and a reset input. It differs from a conventional RS flip-flop in that
+an attempt to simultaneously set and reset results in setting the flip-flop.
+(a) Obtain the characteristic table and characteristic equation for the set-dominate flip-flop.
+(b) Obtain a logic diagram for an asynchronous set-dominate flip-flop.
+
+6-6.
+
+Obtain the logic diagram of a master-slave JK flip-flop with AND and NOR gates. Include a provision for setting and clearing the flip-flop asynchronously (without a clock).
+
+224 Chapter 6
+
+6-7.
+
+This problem investigates the operation of the master-slave JK flip-flop through the binary transition
+in the internal gales of Fig. 6-11. Evaluate the binary values (0 or 1) in the outputs of the nine gates
+when the inputs to the circuit go through the following sequence:
+(a) CP = 0, Y = 0, Q = 0, and J = K = 1.
+(b) After CP goes to 1 (Y should go to 1; Q remains at 0).
+(c) After CP goes to 0 and immediately after that J goes to 0(Q should go to 1; Y is unaffected).
+(d) After CP goes to 1 again (Y should go to 0).
+(e) After CP goes back to 0 and immediately after that K goes to 0 (Q should go to 0).
+(f) All succeeding pulses have no effect as long as J and K remain at 0.
+
+6-8.
+
+Connect an asynchronous clear terminal to the inputs of gates 2 and 6 of the flip-flop in Fig. 6-12.
+(a) Show that when the clear input is 0, the flip-flop is cleared, and remains cleared, regardless of
+the values of CP and D inputs.
+(b) Show that when the clear input is 1, it has no effect on the normal clocked operations.
+
+6-9.
+
+The full-adder of Fig. P6-10 receives two external inputs x and y; the third input z comes from the
+output of a D flip-flop. The carry output is transferred to the flip-flop every clock pulse. The external
+S output gives the sum of x, y, and z. Obtain the state table and state diagram of the sequential circuit.
+x
+
+S
+
+Full
+adder
+
+y
+
+z
+
+C
+
+Q
+D
+CP
+
+Figure P6-10
+6-10. Derive the state table and state diagram of the sequential circuit of Fig. P6-11. What is the function
+of the circuit?
+
+A´
+Q´
+
+A
+Q
+T
+
+B´
+Q´
+
+B
+Q
+T
+CP
+
+Figure P6-11
+
+Sequential Logic 225
+
+6-11. A sequential circuit has four flip-flops A, B, C, D and an input x. It is described by the following state
+equations:
+A(t + 1) = (CD′ + C′D)x + (CD + C′D′)x′
+B(t +1) =A
+C(t + 1) = B
+D(t + 1) = C
+(a) Obtain the sequence of states when x = 1, starting from state ABCD = 0001.
+(b) Obtain the sequence of states when x = 0, starting from state ABCD = 0000.
+6-12. A sequential circuit has two flip-flops (A and B), two inputs (x and y) and an output (z). The flip-flop
+input functions and the circuit output function are as follows:
+JA = xB + y′B′
+
+KA = xy′ B′
+
+JB = xA′		
+
+KB = xy′ + A
+
+z = xyA + x′y′B
+Obtain the logic diagram, state table, state diagram, and state equations.
+6-13. Reduce the number of states in the following state table and tabulate the reduced state table.
+Present state
+
+Next state
+
+Output
+
+x=0
+
+x=1
+
+x=0
+
+x=1
+
+a
+
+f
+
+b
+
+0
+
+0
+
+b
+
+d
+
+c
+
+0
+
+0
+
+c
+
+f
+
+e
+
+0
+
+0
+
+d
+
+g
+
+a
+
+1
+
+0
+
+e
+
+d
+
+c
+
+0
+
+0
+
+f
+
+f
+
+b
+
+1
+
+1
+
+g
+
+g
+
+h
+
+0
+
+1
+
+h
+
+g
+
+a
+
+1
+
+0
+
+6-14. Starting from state a of the state table in problem 6-14, find the output sequence generated with an
+input sequence 01110010011.
+6-15. Repeal problem 6-15 using the reduced table of problem 6-14. Show that the same output sequence
+is obtained.
+6-16. Substitute binary assignment 2 of Table 6-5 to the states in Table 6-4 and obtain the binary state table.
+Repeal with binary assignment 3.
+6-17. Obtain the excitation table of the JK′ flip-flop described in problem 6-4.
+6-18. Obtain the excitation table of the set-dominate flip-flop described in problem 6-5.
+6-19. A sequential circuit has one input and one output. The state diagram is shown in Fig. P6-20. Design
+the sequential circuit with (a) T flip-flops, (b) RS flip-flops, and (c) JK flip-flops.
+6-20. Design the circuit of a 4-bit register that converts the binary number stored in the register to its 2’s
+complement value when input x = 1. The flip-flops of the register are of the RST type. This flip-flop
+has three inputs: two inputs have RS capabilities and one has a T capability. The RS inputs are used
+to transfer the 4-bit number when an input y = 1. Use the T input for the conversion.
+6-21. Repeat Example 6-1 with binary assignment 3 of Table 6-5. Use JK flip-flops.
+
+226 Chapter 6
+
+6-22. Design a BCD counter with JK flip-flops.
+0/0
+001
+0/0
+1/1
+1/0
+
+100
+1/1
+
+0/0
+
+011
+
+0/0
+1/1
+
+0/0
+
+010
+1/1
+000
+
+Figure P6-20
+6-23. Design a counter that counts the decimal digits according to the 2, 4, 2, 1 code (Table 1-2). Use T
+flip-flops.
+6-24. Verify the circuit obtained in Example 6-5 by using the excitation table method.
+6-25. Design the sequential circuit described by the following state equations. Use JK flip-flops.
+A(t + 1) = xAB + yA′C + xy
+B(t + 1) = xAC + y′BC′
+C(t + 1) = x′B + yAB′
+6-26. (a) Derive the state equations for the sequential circuit specified by Table 6-6, Section 6-5. List the
+don’t-care terms. (b) Derive the flip-flop input functions from the state equations (and don’t-care
+terms) using the method outlined in Example 6-5. Use JK flip-flops.
+6-27. Differentiate between sequential circuit and combinational circuit.
+6-28. What is the problem found in RS flip-flop? Explain how it is solved in JK flip flop.
+6-29. What is the necessity of mater-slave flip-flop? Explain working of D master-slave flip-flip. Realize
+with all NOR gates.
+6-30. Covert t flip-flip to D flip-flop.
+6-31. With help of JK flip-flop design a counter which counts following binary sequence 2, 3, 1, 7, 4, 0 and
+repeat.
+6-32. With help of RS flip-flop design a counter which counts following binary sequence 1, 3, 5, 7, 9 and
+repeat.
+6-33. With help of T flip-flop design a counter which counts following binary sequence 0, 2, 4, 6, 8 and
+repeat.
+6-34. With help of D flip-flop design a counter which counts following binary sequence 1, 2, 6, 4, 3 and
+repeat.
+6-35. What is lock out in a counter? How it can be avoided?
+6-36. Bring out the differences between edge triggered and level triggered flip-flip.
+6-37. Design a counter with JK flip-flip which counts binary sequence of 7, 4, 2, 1, 5….. . Is there a chance
+of lockout? Explain why. How can you improve that? Explain with your design.
+6-38. Explain up-down counter which counts decimal digits according to 84-2-1 with JK flip-flop. Use one
+control bit for up and down counter.
+
+Sequential Logic 227
+
+Solved example
+With the help of SR flip-flip, realize T flip-flop.
+Step 1 – (Logic Diagram)
+
+S
+T
+
+Conversion
+Logic
+
+Q
+SR Flip-flop
+Q´
+
+R
+
+Step 2
+Truth Table of required (T) flip-flop
+FF input
+
+Present state
+
+Next State
+
+T
+
+Qn
+
+Qn + 1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+Excitation table of given (SR) flip-flop
+Present state
+
+Next State
+
+Qn
+
+Qn + 1
+
+S
+
+Flip-flop inputs
+R
+
+0
+
+0
+
+0
+
+X
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+X
+
+0
+
+Step 3
+Truth table of the required flip-flip (combining truth table and excitation table)
+FF input
+
+Present state
+
+Next State
+
+T
+
+Qn
+
+Qn + 1
+
+S
+
+Flip-flop inputs
+R
+
+0
+
+0
+
+0
+
+0
+
+X
+
+1
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+1
+
+X
+
+0
+
+228 Chapter 6
+
+Step 4
+Finding the expression of given flip in terms of required flip-flop
+0
+Qn
+
+T
+0
+
+1
+
+X
+
+1
+
+1
+
+R = TQ
+0
+Qn
+
+T
+
+1
+X
+
+0
+1
+
+1
+
+S = TQ′
+Step 5
+Logic Diagram of the converted Flip-flop.
+
+T
+
+Q
+
+S
+
+Qn
+
+C SR FF
+R
+
+Q´
+
+Qn´
+
+

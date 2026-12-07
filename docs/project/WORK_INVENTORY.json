@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 19:21:52 (Asia/Kolkata)",
+  "generated": "2026-12-07 20:04:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24032,7 +24032,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -25964,16 +25964,340 @@
             "slug": "sequential-logic",
             "title": "Sequential Logic",
             "summary": "Circuits that remember: flip-flops (SR, JK, D, T) and their triggering (edge versus level, the race problem), analysis of clocked sequential circuits (state tables and diagrams), state reduction and assignment, excitation tables, and the design procedure for counters — the craft that lifts machines from calculators to state-keepers.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Flip-Flops and Their Triggering",
-              "Analysis of Clocked Sequential Circuits",
-              "State Reduction and Assignment",
-              "The Counter Design Procedure"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dld-flip-flops-triggering",
+                "number": "6.1",
+                "title": "Flip-Flops and Their Triggering",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13347,
+                "readMins": 67,
+                "concepts": [
+                  "the memoryless ceiling: why combinational machines cannot remember",
+                  "the sequential block diagram: combinational circuit plus memory elements plus the feedback path",
+                  "the SR latch from cross-coupled NOR and NAND gates and its forbidden pair",
+                  "the clocked family census: RS, D, JK and T characteristic tables and equations",
+                  "the race-around condition and its three cures: pulse-width discipline, master-slave, edge triggering",
+                  "direct asynchronous preset and clear: the master-reset ritual",
+                  "the 8-route flip-flop conversion census: gate by Q or feed the XOR"
+                ],
+                "objectives": [
+                  "state the sequential block diagram and define state, synchronous and asynchronous",
+                  "derive the SR latch census on all 4 input pairs and explain the forbidden pair and the release race",
+                  "derive all four characteristic equations from their tables (RS S+R′Q with SR=0, JK JQ′+K′Q on 8 rows, D, T XOR)",
+                  "explain the race-around condition and how master-slave and edge-triggered constructions each kill it",
+                  "use direct inputs to force an initial state on all 8 (J,K,CP) combinations",
+                  "derive all 8 conversion wirings between the SR, JK, D and T families"
+                ],
+                "prerequisites": [
+                  "dld-gate-census-ic-families",
+                  "dld-nand-nor-implementation",
+                  "dld-rom-pla-logic-as-memory"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-nptel-seq"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 44,
+                  "callout": 11,
+                  "terms": 4,
+                  "figure": 6,
+                  "derivation": 4,
+                  "table": 10,
+                  "example": 2,
+                  "equation": 1,
+                  "formula": 3,
+                  "list": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "theorem": 1,
+                  "warn": 3,
+                  "definition": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 22
+              },
+              {
+                "id": "dld-analysis-sequential-circuits",
+                "number": "6.2",
+                "title": "Analysis of Clocked Sequential Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9641,
+                "readMins": 48,
+                "concepts": [
+                  "analysis as design run backwards: the four instruments",
+                  "the double-1 detector flagship DA=xB, DB=x, y=xB and its 8-row state table",
+                  "the state diagram with input/output edge labels and the Mealy reading",
+                  "state equations as minterm censuses over (A,B,x)",
+                  "the XOR machine JA=KA=x, JB=KB=A: A(t+1) = x XOR A",
+                  "the two-letter flip-flop input function convention",
+                  "Mealy versus Moore: the 3-state re-encode and the one-clock shift",
+                  "unreachable states as synthesis don’t-cares"
+                ],
+                "objectives": [
+                  "state the census law (m flip-flops and n inputs give 2^m rows and 2^n columns)",
+                  "derive the detector state table on all 8 rows and read its run-of-1s law",
+                  "translate between state table, state diagram and state equations in both directions",
+                  "analyse a JK machine by substituting its input functions into the characteristic equation",
+                  "re-encode a Mealy detector as a Moore machine and predict the one-clock output shift",
+                  "identify unreachable states and state when their rows are don’t-cares"
+                ],
+                "prerequisites": [
+                  "dld-flip-flops-triggering",
+                  "dld-canonical-standard-forms",
+                  "dld-map-method-two-three-vars"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-nptel-seq"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 35,
+                  "terms": 2,
+                  "callout": 9,
+                  "figure": 7,
+                  "example": 3,
+                  "table": 4,
+                  "derivation": 1,
+                  "equation": 3,
+                  "formula": 3,
+                  "list": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              },
+              {
+                "id": "dld-state-reduction-assignment",
+                "number": "6.3",
+                "title": "State Reduction and Assignment",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11703,
+                "readMins": 59,
+                "concepts": [
+                  "the two independent cost levers: fewer states and smarter codes",
+                  "the equivalence law and the partition-refinement procedure",
+                  "the 6-to-4 reduction flagship that actually removes a flip-flop",
+                  "the excitation tables of the RS, JK, D and T families (the designer’s reverse gear)",
+                  "the assignment-orbit census: 3, 140, 420, 840 distinct assignments",
+                  "the 15/10/13 pricing table: the coding IS logic",
+                  "unused codes after assignment as don’t-cares with an audit duty"
+                ],
+                "objectives": [
+                  "state the equivalence law and refine a partition to stability",
+                  "merge equivalent states and verify the reduction on a witness input sequence",
+                  "count the distinct assignments with N!/((N-S)!*2^m*m!)",
+                  "price a reduced machine under D flip-flops for all canonical assignments and pick the winner",
+                  "derive all four excitation tables from the characteristic tables",
+                  "explain when unused codes are don’t-cares and what the audit must check"
+                ],
+                "prerequisites": [
+                  "dld-analysis-sequential-circuits",
+                  "dld-map-method-two-three-vars",
+                  "dld-dont-cares-tabulation-method"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-nptel-seq"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 44,
+                  "callout": 11,
+                  "terms": 3,
+                  "equation": 1,
+                  "algorithm": 2,
+                  "table": 8,
+                  "example": 3,
+                  "figure": 5,
+                  "formula": 2,
+                  "derivation": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 3,
+                  "theorem": 2,
+                  "insight": 3,
+                  "definition": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 10
+              },
+              {
+                "id": "dld-counter-design-procedure",
+                "number": "6.4",
+                "title": "The Counter Design Procedure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12766,
+                "readMins": 64,
+                "concepts": [
+                  "the condensed design procedure as the sequential twin of 4.1’s six-step discipline",
+                  "the 4-bit binary counter canon and the T law TAk = product of all lower bits (16/16)",
+                  "the reflected-Gray 6-state counter flagship with JK flip-flops",
+                  "the six winning equations J2=Q1Q0, K2=Q1′Q0′, J1=Q0, K1=Q1Q0′, J0=Q2′, K0=Q2Q1 (10 literals, zero inverters)",
+                  "self-correction and lockout: the one-pulse witnesses 010->001 and 101->111",
+                  "the D-route trio and the honest 13-vs-10 comparison",
+                  "the mod-N flip-flop census m = ceil(log2 N)"
+                ],
+                "objectives": [
+                  "run the full procedure from word specification to logic diagram",
+                  "derive the T law and verify it on all 16 transitions of a 4-bit counter",
+                  "build the excitation table of the reflected-Gray counter and read the six maps to the winning equations",
+                  "audit the unused states of any chosen cover and redesign if lockout appears",
+                  "compare the JK and D routes honestly by literal count",
+                  "size a mod-N counter with m = ceil(log2 N) and book its unused-state ledger"
+                ],
+                "prerequisites": [
+                  "dld-state-reduction-assignment",
+                  "dld-design-procedure-discipline",
+                  "dld-dont-cares-tabulation-method"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-nptel-seq"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 41,
+                  "list": 1,
+                  "callout": 10,
+                  "terms": 3,
+                  "derivation": 5,
+                  "formula": 5,
+                  "figure": 7,
+                  "table": 8,
+                  "example": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "exam": 3,
+                  "theorem": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 11
+              },
+              {
+                "id": "dld-unit-6-completion-review",
+                "number": "6.R",
+                "title": "Unit 6 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12442,
+                "readMins": 62,
+                "concepts": [
+                  "the unit census: five seats, five engine-verified flagships",
+                  "the concept map: latch to characteristic table to state equation to design pipeline",
+                  "the XOR bloodline from 4.5 through the checkerboard to the reflected-Gray cycle",
+                  "the don′t-care craft across 3.4, unused codes and unused states",
+                  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+                  "the spaced-repetition schedule: two forgettables against two keepers",
+                  "the doorstep to registers, counters and the memory unit"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name the bridge each edge carries",
+                  "take the ten-question self-test cold and grade yourself against the pinned witnesses",
+                  "schedule the week: drill the conversion census and the pricing table, keep the detector and the Gray cycle"
+                ],
+                "prerequisites": [
+                  "dld-flip-flops-triggering",
+                  "dld-analysis-sequential-circuits",
+                  "dld-state-reduction-assignment",
+                  "dld-counter-design-procedure"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-nptel-seq"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 36,
+                  "figure": 4,
+                  "formula": 3,
+                  "derivation": 1,
+                  "table": 6,
+                  "example": 11,
+                  "callout": 6,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 59899
           },
           {
             "number": 7,
@@ -50189,8 +50513,8 @@
         "level": "Absolute beginner → Class 12 first pass",
         "description": "The ladder’s opening: the economic problem and its cost vocabulary, the economist’s model craft with production possibilities, demand and supply’s first equilibrium, elasticities and their everyday registers, welfare and market failure at first pass, and the macro economy’s first map. Cross-references microeconomics and macroeconomics (the two deepening poles); hands off to each honestly.",
         "status": "in-progress",
-        "chaptersPlanned": 2,
-        "chaptersWritten": 2,
+        "chaptersPlanned": 3,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -50874,6 +51198,320 @@
               }
             ],
             "words": 16099
+          },
+          {
+            "number": 3,
+            "slug": "demand-and-supply",
+            "title": "Demand and Supply: First Equilibrium",
+            "summary": "The demand curve’s law with its movement-against-shift discipline; the supply curve the same way; equilibrium as the price that clears the market; surplus and shortage arithmetic; and the everyday market registers — the vegetable stall to the housing ledger.",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-demand-law",
+                "number": "3.1",
+                "title": "The Demand Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3876,
+                "readMins": 19,
+                "concepts": [
+                  "quantity demanded",
+                  "the law of demand",
+                  "income effect and substitution effect",
+                  "demand schedule and demand curve",
+                  "market demand as a horizontal sum",
+                  "movement along a demand curve",
+                  "shift of a demand curve",
+                  "determinants of demand"
+                ],
+                "objectives": [
+                  "Define quantity demanded and distinguish it from demand itself.",
+                  "State the law of demand and explain it using the income effect and the substitution effect.",
+                  "Convert a demand schedule into a demand curve and read price and quantity off it.",
+                  "Build a market demand curve by adding individual demand curves horizontally.",
+                  "Classify any event as a movement along the demand curve or a shift of the curve, and state its direction."
+                ],
+                "prerequisites": [
+                  "fecon-marginal-analysis",
+                  "fecon-the-model-craft"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 5,
+                  "callout": 7,
+                  "list": 3,
+                  "table": 3,
+                  "equation": 1,
+                  "derivation": 2,
+                  "figure": 3,
+                  "terms": 2,
+                  "example": 2,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "fecon-the-supply-law",
+                "number": "3.2",
+                "title": "The Supply Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5157,
+                "readMins": 26,
+                "concepts": [
+                  "quantity supplied",
+                  "law of supply",
+                  "supply schedule and supply curve",
+                  "rising marginal cost",
+                  "market supply by horizontal summation",
+                  "movement along versus shift of the curve",
+                  "determinants of supply"
+                ],
+                "objectives": [
+                  "Define quantity supplied precisely, with a price and a period attached, and distinguish it from supply as a whole schedule",
+                  "Explain in plain words why a higher price raises quantity supplied: it covers the rising marginal cost of the next unit",
+                  "Build the market supply curve by horizontally summing the supplies of two sellers",
+                  "Classify any event as a movement along the supply curve or a shift of it, and name the determinant at work"
+                ],
+                "prerequisites": [
+                  "fecon-the-demand-law",
+                  "fecon-marginal-analysis"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "callout": 8,
+                  "list": 2,
+                  "table": 4,
+                  "equation": 1,
+                  "figure": 3,
+                  "example": 3,
+                  "terms": 2,
+                  "derivation": 2,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "fecon-the-clearing-price",
+                "number": "3.3",
+                "title": "The Clearing Price",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4962,
+                "readMins": 25,
+                "concepts": [
+                  "equilibrium price and quantity",
+                  "market clearing",
+                  "surplus (excess supply)",
+                  "shortage (excess demand)",
+                  "price adjustment",
+                  "shifts of demand and supply",
+                  "simultaneous shifts",
+                  "the invisible hand"
+                ],
+                "objectives": [
+                  "Define equilibrium, surplus and shortage, and identify each on a demand and supply diagram.",
+                  "Solve numerically for the equilibrium price and quantity from linear demand and supply equations, and measure the surplus or shortage at any other price.",
+                  "Explain why a price above or below the equilibrium is pushed back towards it, and why the movement stops there.",
+                  "Predict the effect on equilibrium price and quantity of a rise or fall in demand or in supply, and say which variable is uncertain when both curves shift.",
+                  "Describe the rationing and signalling jobs that the equilibrium price does."
+                ],
+                "prerequisites": [
+                  "fecon-the-demand-law",
+                  "fecon-the-supply-law"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 7,
+                  "callout": 8,
+                  "equation": 2,
+                  "figure": 2,
+                  "derivation": 2,
+                  "example": 3,
+                  "formula": 2,
+                  "list": 1,
+                  "table": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "fecon-supply-demand-and-government-policies",
+                "number": "3.4",
+                "title": "Supply, Demand and Government Policies",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4397,
+                "readMins": 22,
+                "concepts": [
+                  "price ceiling",
+                  "price floor",
+                  "binding and non-binding controls",
+                  "shortage and surplus under controls",
+                  "per-unit tax",
+                  "tax wedge",
+                  "statutory versus economic incidence",
+                  "subsidy"
+                ],
+                "objectives": [
+                  "Define a price ceiling and a price floor, and say when each one binds and when it does nothing.",
+                  "Compute the shortage a binding ceiling creates and the surplus a binding floor creates from linear demand and supply equations.",
+                  "Show on a diagram and with arithmetic how a per-unit tax on sellers or on buyers creates a wedge between the price buyers pay and the price sellers keep.",
+                  "State and apply the incidence rule: the side of the market that responds less bears more of the tax.",
+                  "Show that a subsidy is the mirror image of a tax, and compute the budget cost of one."
+                ],
+                "prerequisites": [
+                  "fecon-the-clearing-price"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 14,
+                  "heading": 5,
+                  "terms": 1,
+                  "callout": 8,
+                  "example": 2,
+                  "figure": 4,
+                  "derivation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "fecon-adam-smith-would-have-loved-uber",
+                "number": "3.5",
+                "title": "CASE STUDY: Adam Smith Would Have Loved Uber",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4174,
+                "readMins": 21,
+                "concepts": [
+                  "dynamic pricing",
+                  "surge pricing and the surge multiplier",
+                  "rationing by price",
+                  "movement along the supply curve",
+                  "the invisible hand",
+                  "price ceiling on a peak fare",
+                  "excess demand",
+                  "market power"
+                ],
+                "objectives": [
+                  "Given assumed linear demand and supply curves, compute the new equilibrium fare and rides per hour after a demand shift, and state the surge multiplier.",
+                  "Split an increase in rides wanted at the old fare into the part met by new supply and the part rationed away by the higher fare.",
+                  "Use the price-ceiling analysis of Lesson 3.4 to compute the shortage a cap on the surge multiplier would create.",
+                  "State the efficiency and fairness arguments for and against surge pricing without deciding between them."
+                ],
+                "prerequisites": [
+                  "fecon-the-clearing-price",
+                  "fecon-supply-demand-and-government-policies"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 5,
+                  "list": 1,
+                  "equation": 2,
+                  "example": 3,
+                  "figure": 2,
+                  "derivation": 2,
+                  "table": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              }
+            ],
+            "words": 22566
           }
         ]
       },
@@ -66710,14 +67348,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 568,
-      "totalLines": 383758,
+      "srcFilesTracked": 571,
+      "totalLines": 393269,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 341011,
+        "src/data/library (content model + books)": 350522,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -124405,6 +125043,37 @@
       ]
     },
     {
+      "sha": "f2b2f2c327836631c5792a008b41663cb42ea4ef",
+      "short": "f2b2f2c",
+      "date": "2026-12-07 11:31",
+      "message": "economics: Foundation Economics ch.3 'Demand and Supply: First Equilibrium' — 5 lessons (demand law, supply law, clearing price, government policies, the Uber case)",
+      "filesChanged": 4,
+      "insertions": 2753,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-01.ts",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-02.ts",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-03.ts",
+          "add": 2751,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "b90a27a426ad604ca22f51d15a3ee6c54112e218",
       "short": "b90a27a",
       "date": "2026-12-07 12:01",
@@ -124504,35 +125173,318 @@
           "del": 36
         }
       ]
+    },
+    {
+      "sha": "30b27dad7b16a7780ff5d454b18f8917d30d4a60",
+      "short": "30b27da",
+      "date": "2026-12-07 13:52",
+      "message": "PHYSICS RUN 6: riders PAID + foundation-physics ch.4 'Force and Newton's Laws' OPENED and CLOSED COMPLETE 6/6 — (riders) pf-ch3 e2e battery 270/270 (the aref-selector repair, KaTeX floors recalibrated to 85% of measured) + 58-crop VLM sweep (33-f0 slope label + 36-f4 angle label fixed live, 76-conversion amendment-15 superscript pass over ch-03 + parts 302-305, verify-pf-ch03 479/479 re-green) — then the whole-chapter swarm: pin_check_pf4 66/66 pre-prose; Cengage P1 ch.6 'Newton Without Friction' + ch.7 'With Friction' (two new five/four-batch VLM reference banks) + NCERT class 9 ch.9 + class 11 ch.5; the 13 planned titles folded into the honest 6-seat spine 4.1-4.6; SIX agents in one message, ALL SIX GREEN ON FIRST LAUNCH (65 engine + 336 pins — the lane's first fully-clean swarm); assemble_pf4 byte-pass-through; verify-pf-ch04 485/485 ALL GREEN (PT + CLOSED-Z incl. the Z13b amendment-15 gate; 44,178 chapter words); tsc 0 physics; lint 0 errors; lib:pack v16 269/420/3,058,473 + check PASS; routes 200 x6; e2e-pf4 270/270 (floors at 85% of measured); 78-crop VLM sweep (72 PASS, 2 capture-artifact classes adjudicated per the pf2 precedents, the pull-vs-push mg-arrow class fixed live + re-verified PASS x4); ledgers + pointer -> ch.5 'Gravitation at First Pass' whole; the book stands 4 of 10 (~155,900 words)",
+      "filesChanged": 45,
+      "insertions": 9752,
+      "deletions": 82,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 669,
+          "del": 41
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/SPEC_CORE.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/p1-ch6-ref.txt",
+          "add": 620,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/p1-ch7-ref.txt",
+          "add": 435,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf401.ts",
+          "add": 358,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf402.ts",
+          "add": 431,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf403.ts",
+          "add": 352,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf404.ts",
+          "add": 259,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf405.ts",
+          "add": 331,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf406.ts",
+          "add": 405,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf401.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf402.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf403.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf404.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf405.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/spec-pf406.md",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf401.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf402.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf403.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf404.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf405.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/v-pf406.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf4.py",
+          "add": 494,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-41.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-42.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-43.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-44.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-45.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-46.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf4.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/extract_pf4_refs.py",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf4-e2e.py",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf4.py",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "scripts/run6_ledger_close.py",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_pf4.sh",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch04.ts",
+          "add": 937,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 11,
+          "del": 31
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-04.ts",
+          "add": 2216,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "87d66aa87e006c1b8d4aac86158b63d3416e8c87",
+      "short": "87d66aa",
+      "date": "2026-12-07 13:52",
+      "message": "MERGE remote main f2b2f2c into the PHYSICS RUN 6 line — FIRST-SHIPPED-STANDS reconcile: sibling line kept, physics chapter files disjoint; shared ledgers unioned per the append law",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "9ba63d5f7f65be816abffdba166eaae0a43474b1",
+      "short": "9ba63d5",
+      "date": "2026-12-07 13:54",
+      "message": "MERGE remote main f2b2f2c (economics ch.3 close) into the PHYSICS RUN 6 line + the one-line build-integrity repair of the sibling's book.ts (their chapters array references chapter3 without the import — the whole-library chain broke; the import line completes their own declared intent, nothing reverted) + verify-pf-ch04 re-green 485/485 + lib repack/check PASS — FIRST-SHIPPED-STANDS, no token",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f08c6a284ac595f90b3ed2b026b4884c8a78a421",
+      "short": "f08c6a2",
+      "date": "2026-12-07 13:54",
+      "message": "PHYSICS RUN 6 push record: f2b2f2c..9ba63d5 synced (ls-remote verified, anonymous form) — no token",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 92,
+    "chaptersWritten": 94,
     "chaptersInProgress": 0,
-    "lessonsWritten": 420,
-    "wordsAuthored": 3058473,
-    "termsDefined": 3850,
-    "quizItems": 2100,
-    "exerciseQuestions": 5366,
+    "lessonsWritten": 430,
+    "wordsAuthored": 3140938,
+    "termsDefined": 3969,
+    "quizItems": 2150,
+    "exerciseQuestions": 5429,
     "blockTotals": {
-      "para": 9081,
-      "callout": 2943,
-      "heading": 2960,
-      "list": 446,
-      "terms": 519,
+      "para": 9391,
+      "callout": 3026,
+      "heading": 3036,
+      "list": 459,
+      "terms": 539,
       "image": 53,
-      "equation": 685,
-      "figure": 1363,
-      "derivation": 864,
-      "table": 812,
-      "example": 2081,
-      "quiz": 420,
-      "exercises": 420,
-      "formula": 1617,
-      "algorithm": 77
+      "equation": 696,
+      "figure": 1406,
+      "derivation": 886,
+      "table": 860,
+      "example": 2115,
+      "quiz": 430,
+      "exercises": 430,
+      "formula": 1647,
+      "algorithm": 82
     }
   }
 }

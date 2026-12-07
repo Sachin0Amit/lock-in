@@ -1253,3 +1253,14 @@ server.log
 !/scripts/e2e-pf-45.page.js
 !/scripts/e2e-pf-46.page.js
 !/scripts/sweep_vlm_pf4.sh
+
+# exception: CS RUN 29 — DLD ch.6 whole-chapter open-and-close (verify-first engine, assembler, Z census, e2e rider + the run's one-shot fixers/probes kept for the record)
+!/scripts/pins_dld6.py
+!/scripts/assemble_cs29.py
+!/scripts/verify-cs-dld-ch06.ts
+!/scripts/e2e-cs29.sh
+!/scripts/fix_cs29_meta.py
+!/scripts/rekey_6r_quiz.py
+!/scripts/ledger_cs29.py
+!/scripts/probe_cs29.ts
+!/scripts/probe_dollars_cs29.ts
