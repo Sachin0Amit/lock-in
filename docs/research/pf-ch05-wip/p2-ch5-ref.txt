@@ -2,443 +2,291 @@
 
 ===== BATCH pages 1-6 =====
 
-# GRAVITATION — Transcription
+PAGE 1:
+(1) Headings/theory: Book "Mechanics II", CHAPTER 5, Gravitation (pp. 5.1–5.46). Table of contents (this is the whole page):
+Introduction 5.1; Kepler's Laws of Planetary Motion 5.1 (First Law: Law of Orbits 5.1; Second Law: Law of Area 5.1; Third Law: Law of Periods 5.2); Concept Application Exercise 5.1 5.3; Newton's Law of Universal Gravitation 5.3 (Gravity and Gravitation 5.4; Gravitation and the Principle of Superposition 5.5; Gravitational Force Between an Extended Object and a Particle 5.7; Gravitational Force Between a Uniform Sphere or Spherical Shell and a Particle 5.7); Inertial and Gravitational Masses 5.8 (Inertial Mass 5.8; Gravitational Mass 5.8; Equivalence of Inertial and Gravitational Masses 5.8); Concept Application Exercise 5.2 5.9; Gravitational Field 5.9 (Intensity of Gravitational Field 5.10); Gravitational Field Intensity Due to Continuous Mass Distribution 5.11 (Field Due to a Uniform Circular Ring at a Point on Its Axis 5.11; Field Due to a Uniform Disc at a Point on Its Axis 5.11); Acceleration Due to Gravity 5.12 (Relation Between g and G 5.12); Variation of Acceleration Due to Gravity 5.13 (Variation in g with Height 5.13; Variation in g with Depth 5.13; Effect of Shape of Earth 5.14; Effect of Rotation of Earth About Its Axis 5.15); Concept Application Exercise 5.3 5.16; Gravitational Potential 5.17 (Expression for Gravitational Potential at a Point 5.17; Gravitational Potential at a Point Due to the Earth 5.17; Relation Between Gravitational Field and Potential 5.18).
+(2) Examples: none.
+(3) Figures: none.
+(4) Table: the contents list itself (heading -> page number).
 
-PAGE 1: (Contents page, Mechanics II, Chapter 5, pp. 5.1–5.46)
-
-TOC entries (section → page):
-Introduction 5.1; Kepler's Laws of Planetary Motion 5.1 (First Law: Law of Orbits 5.1; Second Law: Law of Area 5.1; Third Law: Law of Periods 5.2); Concept Application Exercise 5.1 5.3; Newton's Law of Universal Gravitation 5.3 (Gravity and Gravitation 5.4; Gravitation and the Principle of Superposition 5.5; Gravitational Force Between an Extended Object and a Particle 5.7; Gravitational Force Between a Uniform Sphere or Spherical Shell and a Particle 5.7); Inertial and Gravitational Masses 5.8 (Inertial Mass; Gravitational Mass; Equivalence of Inertial and Gravitational Masses 5.8); Concept Application Exercise 5.2 5.9; Gravitational Field 5.9 (Intensity of Gravitational Field 5.10); Gravitational Field Intensity Due to Continuous Mass Distribution 5.11 (Field Due to Uniform Circular Ring at a Point on Its Axis 5.11; Field Due to Uniform Disc at a Point on Its Axis 5.11); Acceleration Due to Gravity 5.12 (Relation Between g and G 5.12); Variation of Acceleration Due to Gravity 5.13 (Variation in g with Height 5.13; Variation in g with Depth 5.13; Effect of Shape of Earth 5.14; Effect of Rotation of Earth About Its Axis 5.15); Concept Application Exercise 5.3 5.16; Gravitational Potential 5.17 (Expression for Gravitational Potential at a Point 5.17; Gravitational Potential at a Point Due to the Earth 5.17; Relation Between Gravitational Field and Potential 5.18).
-
-PAGE 2: (Contents continued)
-
-Gravitational Potential Energy 5.19 (Expression for Gravitational Potential Energy 5.19); Escape Speed 5.22; Concept Application Exercise 5.4 5.23; Artificial Satellite 5.23 (Orbital Velocity of Satellite 5.24; Time Period of Satellite 5.24; Height of Satellite 5.25; Angular Momentum, L 5.25; Energy of an Orbiting Satellite 5.26; Binding Energy of a Satellite 5.26; Geostationary and Polar Satellites 5.27); Weightlessness 5.27 (Weightlessness in a Satellite 5.28); Concept Application Exercise 5.5 5.28; Exercises 5.30 (Single Correct Answer Type 5.30; Multiple Correct Answers Type 5.35; Linked Comprehension Type 5.38; Matrix Match Type 5.41; Numerical Value Type 5.42); Archives 5.44; Answers Key 5.46.
+PAGE 2:
+(1) Contents continuation: Gravitational Potential Energy 5.19 (Expression for Gravitational Potential Energy 5.19); Escape Speed 5.22; Concept Application Exercise 5.4 5.23; Artificial Satellite 5.23 (Orbital Velocity of Satellite 5.24; Time Period of Satellite 5.24; Height of Satellite 5.25; Angular Momentum, L 5.25; Energy of an Orbiting Satellite 5.26; Binding Energy of a Satellite 5.26; Geostationary and Polar Satellites 5.27); Weightlessness 5.27 (Weightlessness in a Satellite 5.28); Concept Application Exercise 5.5 5.28; Exercises 5.30 (Single Correct Answer Type 5.30; Multiple Correct Answers Type 5.35; Linked Comprehension Type 5.38; Matrix Match Type 5.41; Numerical Value Type 5.42); Archives 5.44; Answers Key 5.46.
+(2)–(4): none (contents only).
 
 PAGE 3:
+(1) Theory:
+INTRODUCTION: Gravitation = force of attraction between any two bodies in the universe; discovered by Newton 1665 (apple). Weakest of four fundamental forces but most important (star birth, structure of universe).
+KEPLER'S LAWS OF PLANETARY MOTION: Kepler used empirical observations; laws published 1609 and 1619; challenged geocentric theory. Copernicus and Galileo made it heliocentric. Solar system of nine planets: Mercury (smallest, closest, hottest), Jupiter (largest, max 12 moons), Venus (closest to Earth, brightest).
+KEPLER'S FIRST LAW: THE LAW OF ORBITS — Every planet moves around the sun in an elliptical orbit with sun at one of the foci; circular orbit is special case.
+Ellipse geometry: two foci F1, F2; curve where r1 + r2 = constant. Longest distance through centre = major axis (2a); half = semi-major axis (a). Shortest through centre = minor axis (2b). Sun at one focus; nothing at other focus.
+Aphelion = farthest point from Sun (apogee for Earth orbit); perihelion = nearest (perigee for Earth orbit).
+KEPLER'S SECOND LAW: THE LAW OF AREA — "The line joining the sun to the planet sweeps out equal areas in equal interval of time, i.e., areal velocity is constant." Planet slowest farthest from sun, fastest nearest. Equivalent to conservation of angular momentum.
+(2) Examples: none.
+(3) Figures:
+- Photo: solar system lineup, labels Sun, Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Other.
+- Ellipse diagram: planet on ellipse, Sun at focus F1, other focus F2, radii r1 and r2 to planet; labels Perihelion, Aphelion, Semi major axis (a), Major axis (2a), Minor axis (2b).
+- Area-law diagram: ellipse with Sun, shaded equal-area sectors; caption "The line joining the sun to the planet sweeps out equal area in equal interval of time"; labels Slower (far side), Faster (near side).
+(4) Tables: none.
 
-(1) THEORY:
-- INTRODUCTION: Gravitation = force of attraction between any two bodies in the universe; discovered by Newton in 1665 (apple falling). Weakest of the four fundamental forces but most important (birth of stars, structure of universe).
-- KEPLER'S LAWS OF PLANETARY MOTION: Derived empirically by Johannes Kepler (published 1609, 1619). Challenged geocentric theory; Copernicus/Galileo -> heliocentric. Solar system: nine planets Mercury...Pluto. Mercury smallest/closest/hottest; Jupiter largest, max moons (12); Venus closest to Earth, brightest.
-- KEPLER'S FIRST LAW (LAW OF ORBITS): Every planet moves around the sun in an elliptical orbit with sun at one of the foci; circular orbit is a special case.
-- Geometry of ellipse: two foci F1, F2; curve such that r1 + r2 = constant. Major axis (2a), minor axis (2b), semi-major axis (a). For planetary orbit, Sun at one focus, nothing at other focus. Far point = aphelion (apogee for Earth orbit); near point = perihelion (perigee).
-- KEPLER'S SECOND LAW (LAW OF AREA): The line joining the sun to the planet sweeps out equal areas in equal intervals of time, i.e., areal velocity is constant. Planet moves slowly when farthest, rapidly when nearest; equivalent to conservation of angular momentum.
+PAGE 4 (5.2 Mechanics II):
+(1) Theory:
+Proof of Kepler's second law: planet mass m in circular orbit radius r around sun mass M, orbital speed v. In time dt, planet moves A -> B; AB = r d(theta).
+dA = area of triangle ABS = (1/2) base x perpendicular; dA = (1/2) AB x AS ... (i)
+dA = (1/2) r d(theta) x r = (1/2) r^2 d(theta) ... (ii)
+dA/dt = (1/2) r^2 d(theta)/dt, or dA/dt = (1/2) r^2 omega ... (iii), where omega = d(theta)/dt is angular speed, dA/dt = areal velocity.
+Multiply/divide RHS by m: dA/dt = (1/2m) m r^2 omega ... (iv). Since m r^2 omega = L (angular momentum about sun) and no external torque acts, L constant, so dA/dt = L/(2m) = constant. Proves Kepler's second law.
+KEPLER'S THIRD LAW: THE LAW OF PERIODS — square of period T of any planet around sun is directly proportional to cube of semi-major axis; T^2 prop a^3 or T^2 = K a^3, where a = semi-major axis. K independent of planet mass; different for satellites of other bodies (e.g., Moon about Earth).
+(2) Worked examples:
+ILLUSTRATION 5.1: Jupiter period T_J = 11.6 years; find r_J. Given T_e = 1 year, r_e = 1.5 x 10^11 m. Method: T_J^2/T_e^2 = r_J^3/r_e^3 -> r_J = r_e (T_J/T_e)^(2/3) = 1.5 x 10^11 (11.6)^(2/3). Answer: r_J = 7.68 x 10^11 m.
+ILLUSTRATION 5.2: Mars mean distance = 1.524 x Earth's; find Mars period. T^2 prop r^3: T_1 = T_2 (r_1/r_2)^(3/2) = (1 year)(1.524)^(3/2). Answer: 1.88 years.
+ILLUSTRATION 5.3: Planet speed at perihelion P is v_P, Sun–planet distance r_P; relate to aphelion (r_A, v_A); does planet take equal times on BAC and CPB? Sol: r_P perp v_P and r_A perp v_A. Conservation of angular momentum: m_P v_P r_P = m_A v_A r_A -> v_P/v_A = r_A/r_P. Since r_A > r_P, v_P > v_A. Area SBAC > area SCPB; areal velocity constant, equal areas in equal times — planet takes longer to traverse BAC than CPB (times NOT equal).
+(3) Figures:
+- Circle orbit diagram: sun S at centre, radius r, points A (mass m, velocity v) and B, angle d(theta) at S.
+- Ellipse: perihelion P at left, aphelion A at right, sun S at focus inside, centre S', vertical chord BC through focus region; dashed lines from S to B and C.
+- Same ellipse repeated in Sol with vectors: v_P (upward arrow at P), r_P from P toward S, r_A from S toward A, v_A (downward arrow at A), dashed lines S–B, S–C.
+(4) Tables: none.
 
-(2) No worked examples.
-
-(3) FIGURES:
-- Photo: solar system lineup, Sun, Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune, Pluto, Other.
-- Ellipse diagram: planet on ellipse, foci F1, F2, Sun at F1; r1, r2; semi major axis (a); Major axis (2a); Minor axis (2b); Perihelion, Aphelion.
-- Areal-velocity diagram: Sun at focus, shaded equal-area sectors, "The line joining the sun to the planet sweeps out equal area in equal interval of time"; labels Slower (far side), Faster (near side).
-
-(4) No table.
-
-PAGE 4:
-
-(1) THEORY:
-- Proof of Kepler's second law: planet mass m, sun M, circular orbit radius r, speed v; A -> B in time dt; dA = area of triangle ABS = (1/2) AB x AS ... (i); AB = r dtheta, AS = r -> dA = (1/2) r dtheta x r = (1/2) r^2 dtheta ... (ii); dA/dt = (1/2) r^2 dtheta/dt = (1/2) r^2 omega ... (iii); omega = dtheta/dt = angular speed; dA/dt = areal velocity. Multiply/divide by m: dA/dt = (1/2m) m r^2 omega ... (iv). Since m r^2 omega = L (angular momentum about sun axis) and no external torque acts, L constant -> dA/dt = L/(2m) = constant. Proves Kepler's second law.
-- KEPLER'S THIRD LAW (LAW OF PERIODS): Square of period of revolution (T) of any planet around sun is directly proportional to cube of the semi-major axis of the orbit; valid for both circular and elliptical orbits: T^2 ∝ a^3 or T^2 = K a^3, where a = semi-major axis. Constant K independent of planet's mass; different value for satellite of a different parent body (e.g., Moon about Earth).
-
-(2) WORKED EXAMPLES:
-- ILLUSTRATION 5.1: Jupiter period T_J = 11.6 years; Earth T_e = 1 year, r_e = 1.5 x 10^11 m; find r_J. Method: T_J^2/T_e^2 = r_J^3/r_e^3 -> r_J = r_e (T_J/T_e)^(2/3) = 1.5 x 10^11 (11.6)^(2/3) = 7.68 x 10^11 m.
-- ILLUSTRATION 5.2: Mars mean distance = 1.524 times Earth's; find Mars year. T^2 ∝ r^3 -> T_1 = T_2 (r_1/r_2)^(3/2) = (1 year)(1.524)^(3/2) = 1.88 years.
-- ILLUSTRATION 5.3: Planet speed v_P at perihelion P (Sun–planet distance r_P); relate to aphelion (r_A, v_A); does it take equal times to traverse BAC and CPB? Sol: r_P ⊥ v_P, r_A ⊥ v_A; conservation of angular momentum: m_P v_P r_P = m_A v_A r_A -> v_P/v_A = r_A/r_P; since r_A > r_P, v_P > v_A. Area SBAC > area SCPB; constant areal velocity -> longer time for BAC than CPB.
-
-(3) FIGURES:
-- Circle with sun S, planet at A -> B, radius r, dtheta, v at B, mass m.
-- Ellipse with foci S, S', perihelion P, aphelion A, points B (top), C (bottom), vertical chord BC dashed.
-- Same ellipse in Sol with vectors v_P (up at P... actually at P arrow), r_P (P to S), r_A (S to A), v_A (down at A).
-
-(4) No table.
-
-PAGE 5:
-
-(1) THEORY:
-- End of Il. 5.3 discussion: planet takes longer time to traverse BAC than CPB.
-- CONCEPT APPLICATION EXERCISE 5.1 (questions below) with ANSWERS.
-- NEWTON'S LAW OF UNIVERSAL GRAVITATION: Newton (1687, Mathematical Principles of Natural Philosophy). Law states: "every particle in the Universe attracts every other particle with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between them."
-  F_g = G m1 m2 / r^2 ... (i)
-  G = universal gravitational constant, SI value G = 6.674 x 10^-11 Nm^2/kg^2.
-- Vector form: F_12 = -G (m1 m2 / r^2) r_hat_21 = (-G m1 m2 / r^3) r_vec_21 = (-G m1 m2 / |r_vec_21|^3) r_vec_21 ... (ii). Negative sign: force on particle 2 directed toward particle 1. Newton's third law: F_21 = -F_12 (action-reaction pair).
-- Important Points: Newton did not express law with constant G; G first evaluated late nineteenth century; lab value first determined by Cavendish using torsional balance. Force law is an inverse-square law.
-
-(2) WORKED EXAMPLES (Concept Application Exercise 5.1):
-1. Planet sweeps areas A and 2A in time intervals Δt1, Δt2. Find Δt1/Δt2. [Fig: sun with shaded sectors A, 2A.] Ans: 1/2.
-2. Ratio of (a) velocities (b) KE (c) areal velocities at points 1 and 2 of ellipse with distances r1, r2. Ans: (a) r2/r1 (b) (r2/r1)^2 (c) 1.
-3. Ratio of time periods of revolution of planets 1 and 2 (elliptical orbits with semi-major axes a, a+b, a+c geometry). Ans: ((a+b)/(a+c))^(3/2).
-4. Planet in circular path of period T suddenly stopped; time to collapse onto the sun? Ans: T/2^(3/2).
-5. Particle mass m with constant velocity v0 along x direction at distance b from x axis (points A, B, C, D): (a) angular momentum about origin? (b) why constant/changes; (c) show Kepler's second law via shaded triangles having equal area when t_(D) - t_(C) = t_(B) - t_(A).
-
-(3) FIGURES:
-- Sun with shaded sweep sectors A, 2A (Q1).
-- Ellipse with sun at focus, points 1, 2 at distances r1, r2 along major axis (Q2).
-- Two nested ellipses with sun, points 1, 2, semi-major-axis markings a, b, c (Q3).
-- Particle with v0 moving parallel to x-axis at height b, rays from origin O to positions A, B, C, D with two shaded triangles (Q5).
-- Two spheres m1, m2 with force arrows F_12, F_21, separation r, unit vector r_hat_12; note box "Consistent with Newton's third law, F_21 = -F_12."
-
-(4) No table.
-
-PAGE 6:
-
-(1) THEORY:
-- Force law caveat: law stated for point masses; for arbitrary finite bodies no unique separation R (figure m1...m2, R = ?); but for uniform spheres, separation r = distance between centres (sphere behaves as point mass for external points).
-- GRAVITY AND GRAVITATION: Gravitation = attraction between any two bodies of universe. Gravity = earth's gravitational pull on a body on/near earth's surface (special case of gravitation). Force between two bodies on earth's surface = gravitation; between body and earth = gravity. Weight = force of attraction exerted by earth on body towards its centre. Gravity pull = Weight of body = m g. Unit/dimensions of weight = those of force.
-- Be clear on g and G: g = magnitude of free-fall acceleration near a planet; at Earth's surface average g = 9.8 m/s^2. G = universal constant, same everywhere; independent of nature/size of bodies and of medium between them; G very small -> gravitational forces small unless mass huge.
-
-(2) WORKED EXAMPLES:
-- ILLUSTRATION 5.4: Two point masses m and M at separation r; force F. Point mass 3m placed next to m; find (a) force on M due to m, (b) total force on M. Sol: (a) Force between point masses independent of other masses: F = G M m / r^2. (b) Total force F = G M (m + 3m) / r^2 = 4 G M m / r^2 = 4F.
-- ILLUSTRATION 5.5: M_J = 1.9 x 10^27 kg, M_S = 1.99 x 10^30 kg, r = 7.8 x 10^11 m, G = 6.67 x 10^-11 Nm^2 kg^-2. Find Sun's force on Jupiter and Jupiter's orbital speed. Sol: F = G M_J M_S / r^2 = (6.67 x 10^-11 x 1.9 x 10^27 x 1.99 x 10^30)/(7.8 x 10^11)^2 = 4.15 x 10^23 N. Sun's pull provides centripetal force: F = M_J v^2 / r -> v = sqrt(F r / M_J) = sqrt(4.15 x 10^23 x 7.8 x 10^11 / 1.9 x 10^27) = 1.3 x 10^4 ms^-1.
-- ILLUSTRATION 5.6: Earth mass m = 6 x 10^24 kg, orbit radius r = 1.5 x 10^11 m (circle, Sun at centre), T = 3.2 x 10^7 s. (a)(i) omega = 2π/T = 2π/3.2 x 10^7 = 1.96 x 10^-7 rad s^-1. (ii) Centripetal force F = m r omega^2 = 6 x 10^24 x 1.5 x 10^11 x (1.96 x 10^-7)^2 = 3.46 x 10^22 N. (b)(i) gravitational pull of the Sun provides the necessary centripetal force. (ii) determine mass of Sun [setup continued].
-
-(3) FIGURES:
-- Two blobs m1, m2 with "R = ?" separation, then two spheres m1, m2 with separation r.
-- Circle with Sun at centre, Earth E on circle, radius R.
-
-(4) No table.
+PAGE 5 (5.3):
+(1) Theory (continuation + new section):
+CONCEPT APPLICATION EXERCISE 5.1 (questions, with answers):
+1. Planet sweeps areas A and 2A in intervals dt_1 and dt_2; find dt_1/dt_2. [Ans: 1/2]
+2. Find ratio of (a) velocities (b) KE (c) areal velocities at points 1 and 2 of an ellipse (distances r1, r2 from sun at focus). [Ans: (a) r2/r1, (b) (r2/r1)^2, (c) 1]
+3. Ratio of time periods of planets 1 and 2 with semi-major axes a and a+b (c total shown). [Ans: ((a+b)/(a+c))^(3/2)]
+4. Planet in circular orbit of period T suddenly stopped; time to collapse onto sun? [Ans: T/2^(3/2)]
+5. Particle mass m moves with constant velocity v0 along line parallel to x axis at distance b; (a) does it possess angular momentum about origin? (b) why should L change or stay constant? (c) show Kepler's second law satisfied: two shaded triangles have equal area when t_(D) - t_(C) = t_(B) - t_(A).
+NEWTON'S LAW OF UNIVERSAL GRAVITATION: History (pre-1687 data, no force theory; Newton, celestial mechanics, apple falling, Moon analysis; published in Mathematical Principles of Natural Philosophy).
+Newton's law of universal gravitation: "every particle in the Universe attracts every other particle with a force that is directly proportional to the product of their masses and inversely proportional to the square of the distance between them."
+F_g = G m_1 m_2 / r^2 ... (i), G = universal gravitational constant, G = 6.674 x 10^-11 Nm^2/kg^2.
+Vector form: F_12 = -G (m_1 m_2 / r^2) rhat_21 = -(G m_1 m_2 / r^3) r_21 = -(G m_1 m_2 / |r_21|^3) r_21 ... (ii), where rhat_21 directed from particle 1 toward particle 2; negative sign = attraction; Newton's third law: F_21 = -F_12.
+Important Points: Newton did not express law with constant G; G first evaluated late 19th century, first measured in lab by Cavendish using torsional balance. Force law Eq. (i) called an inverse-square law.
+(2) Worked examples: none beyond the exercise above (answers given).
+(3) Figures:
+- Ellipse with sun at focus; shaded sectors of areas A and 2A (Q1).
+- Ellipse with sun at focus, points 1 (distance r1) and 2 (distance r2) (Q2).
+- Two coplanar orbits, planet 1 at distance a from sun, planet 2 farther, distances b and c marked (Q3).
+- Particle m moving with velocity v0 along dashed horizontal line at height b above x axis; rays from origin O to positions A, B, C, D; shaded triangles OA–D (Q5).
+- Force pair diagram: spheres m_1 and m_2 separated by r; vectors F_12 (on m_2, toward m_1), F_21 (on m_1, toward m_2), unit vector rhat_12; note "Consistent with Newton's third law, F_21 = -F_12."
+(4) Tables: none (answers listed inline as above).
 
 ===== BATCH pages 7-12 =====
 
-PAGE 1: (Gravitation 5.5)
-
-Theory:
-- Sun mass derivation: GMm/r^2 = F -> M = Fr^2/(Gm) = 3.46e22 x (1.5e11)^2 / (6.67e-11 x 6e24) = 1.95 x 10^30 kg
-- Kepler's third law proof (circular orbits): centripetal force = gravitational pull, mv^2/r = GMm/r^2 or v = sqrt(GM/r) ...(i)
-  T = circumference/orbital velocity = 2 pi r / sqrt(GM/r), or T^2 = (4 pi^2/GM) r^3 ...(ii)
-  Since 4 pi^2/GM is constant: T^2 = constant x r^3 or T^2 ∝ r^3. Square of period proportional to cube of orbit radius; proves Kepler's third law.
-- GRAVITATION AND THE PRINCIPLE OF SUPERPOSITION:
-  Net gravitational force on a particle = vector sum of individual forces:
-  F_1,net = F_1,2 + F_1,3 + F_1,4 ... + F_1,n ...(i)
-  Compact form: F_1,net = sum(i=2 to i=n) F_i,i ...(ii)
-
-Worked Examples:
-- Illustration 5.7: Prove Kepler's third law from Newton's laws assuming circular orbits. (Method above.)
-- Illustration 5.8: Three identical bodies each mass m at vertices of equilateral triangle side r, revolving in circumscribing circular orbit. Sol: F_1 = Gmm/r^2 = Gm^2/r^2 along CA; F_2 = Gm^2/r^2 along CB. Forces inclined at 60 deg. Resultant:
-  F = sqrt(F1^2 + F2^2 + 2 F1 F2 cos 60deg) = sqrt(F1^2 + F2^2 + 2 F1 F2)^(1/2) = sqrt(3) F1 = sqrt(3) Gm^2/r^2 acting along CD (since F1 = F2 = Gm^2/r^2).
-  Here OC = (2/3) CD = (2/3) AC sin 60deg = (2/3) r x (sqrt3/2) = r/sqrt3.
-  Centripetal: Mv^2/(r/sqrt3) = sqrt3 Gm^2/r^2 or v = sqrt(Gm/r).
-- Illustration 5.9: Three equal masses m kg at vertices of equilateral triangle ABC.
-  (a) Force on mass 2m at centroid G? (b) Force if mass at vertex A doubled? AG = BG = CG = 1 m.
-  Sol (a): F1 = G(m x 2m)/1^2 = 2Gm^2 along GA; F2 = 2Gm^2 along BG; F3 = G(m x 2m)/1^2 = 2Gm^2 along GC.
-  Draw DE parallel to BC through G; angle EGC = 30deg = angle DGB. Resolving:
-  F2 cos 30 along GD, F2 sin 30 along GH; F3 cos 30 along GE, F3 sin 30 along GH.
-  F2 cos 30 and F3 cos 30 cancel. Resultant = F1 - (F2 sin 30 + F3 sin 30) = 2Gm^2 - (2Gm^2 x 1/2 + 2Gm^2 x 1/2) = 0.
-  (b) Mass at A = 2m: F1' = G(2m x 2m)/1^2 = 4Gm^2 along GA.
-  Resultant = F1' - (F2 sin 30 + F3 sin 30) = 4Gm^2 - (2Gm^2 x 1/2 + 2Gm^2 x 1/2) = 2Gm^2 along GA.
-
-Figures:
-- Fig (Ill 5.8): equilateral triangle A (top, 60deg), B, C; sides r; centroid O; dashed medians D on AB; forces F1 along CA, F1 along CB, F along CD toward O; 60deg angle at C.
-- Fig (Ill 5.9): equilateral triangle A (top), B, C with centroid G (dot), dashed medians.
-
-PAGE 2: (Mechanics II 5.6)
-
-Worked Examples (continued):
-- Illustration 5.10: Solid lead sphere mass M radius R; spherical hollow dug out, boundary through centre also touching boundary of solid sphere. Find force on mass m at P, distance r from O along line of centres.
-  Sol: O = centre of solid sphere, O' = centre of hollow. For external point sphere acts as point mass at centre.
-  F = G Mm/r^2, along PO.
-  Hollow sphere diameter R, radius OO' = R/2. Force due to sphere of mass M':
-  F' = G M'm/(r - R/2)^2 along PO' (distance PO' = r - R/2).
-  Radius half of original, so M' = M/8.
-  Therefore F' = G Mm/[8(r - R/2)^2] along PO'.
-  Both same direction: F - F' = GMm/r^2 - GMm/[8r^2(1 - R/(2r))^2] = (GMm/r^2)[1 - 1/(8(1 - R/(2r))^2)].
-- Illustration 5.11: Approximate gravitational force on moon by earth and sun: (a) solar eclipse (b) lunar eclipse.
-  Given: M_s = 2 x 10^30 kg, M_e = 6 x 10^24 kg, M_m = 7.4 x 10^22 kg, r_es = 1.5 x 10^11 m, r_em = 3.8 x 10^8 m, G = 6.67 x 10^-11 N m^2 kg^-2.
-  Sol: F_em = G M_e M_m / r_em^2 = 6.67e-11 x 6e24 x 7.4e22 / (3.8e8)^2 = 2.05 x 10^20 N.
-  F_sm = G M_s M_m / r_sm^2 = G M_s M_m / (r_es +/- r_em)^2.
-  -ve sign: moon between sun and earth (solar eclipse); +ve: earth between sun and moon (lunar eclipse). Since r_em << r_es, r_es +/- r_em ≈ r_es.
-  F_sm = 6.67e-11 x 2e30 x 7.4e22 / (1.5e11)^2 = 4.39 x 10^20 N.
-  (a) Solar eclipse: sun and earth forces on moon opposite directions.
-
-Figures:
-- Fig (Ill 5.9 continued): triangle A (top, mass m), B, C (masses m), centroid G; F1 up along GA, F2, F3 from G at 30deg angles to dashed line DE (parallel to BC), H on BC.
-- Fig (Ill 5.10): large sphere centre O radius R (arrow), small hollow sphere centre O' inside touching, point P at distance r along line of centres.
-- Fig (Ill 5.11 solar eclipse): Sun with moon M between Sun and Earth; forces F_sm and F_em on moon opposite; distances r_es and r_em marked.
-
-PAGE 3: (Gravitation 5.7)
-
-Worked Examples (continued):
-- Illustration 5.11 continued: Solar eclipse net force:
-  F_solar = F_sm - F_em = 4.39e20 - 2.05e20 = 2.34 x 10^20 N (towards the sun).
-  (b) Lunar eclipse: forces same direction.
-  F_lunar = F_sm + F_em = 4.39e20 + 2.05e20 = 6.44 x 10^20 N (towards the sun).
-- Illustration 5.12: Magnitude of gravitational force on particle due to rod?
-  Sol: Divide rod into differential parts of mass dm. dF = G(m)(dm)/r^2 = G(m)(M/L)dr / r^2.
-  F = integral(d to L+d) (GMm/L)(1/r^2) dr
-  => F = (GMm/L)(-1/r) | d to L+d = GMm/[d(L+d)].
-
-Theory:
-- GRAVITATIONAL FORCE BETWEEN AN EXTENDED OBJECT AND A PARTICLE:
-  Law of universal gravitation valid only for particles. For extended object: divide into differential parts of mass dm producing differential force dF; vector sum becomes integral over entire object:
-  F_1,net = integral dF ...(i)
-- GRAVITATIONAL FORCE BETWEEN A UNIFORM SPHERE OR SPHERICAL SHELL AND A PARTICLE:
-  Treat object's mass as concentrated at center (point mass).
-- Spherical Shell:
-  Case I: particle mass m at P outside shell of mass M: shell attracts as if mass concentrated at centre:
-  F = G Mm/r^2.
-  Case II: particle at Q inside shell: force is zero, F = 0.
-  Combined results: F = G Mm/r^2 for r >= R; F = 0 for r <= R.
-- Solid Sphere:
-  Case I: particle at P outside homogeneous solid sphere of mass M: F = G Mm/r^2. [Follows from shell Case I since solid sphere = collection of concentric spherical shells.]
-  Case II: particle at Q inside solid sphere of mass M: force due only to mass M_r within sphere of radius r:
-  F = G M_r m / r^2 = (GMm/R^3) r.
-
-Figures:
-- Fig (Ill 5.11 lunar eclipse): Sun, Earth, Moon M collinear with Earth between; F_em and F_sm same direction; r_es, r_em marked.
-- Fig (shell): spherical shell mass M radius R, centre; point Q inside (F=0), point P outside with force F toward shell, distance r marked.
-- Fig (Ill 5.12): particle m, distance d to rod start, element dm at distance r with dr, rod length L.
-- Fig (solid sphere): sphere mass M radius R, internal point Q at r with M_r (dashed circle), external point P, force F toward sphere, distance r marked.
-
-PAGE 4: (Mechanics II 5.8)
-
-Theory:
-- Uniform density: M_r/M = V_r rho/(V rho) = [(4pi/3)r^3 rho]/[(4pi/3)R^3 rho] = r^3/R^3, or M_r = M r^3/R^3.
-  Combined: F = G Mm/r^2 for r >= R, or F = (GMm/R^3) r for r <= R.
-- INERTIAL AND GRAVITATIONAL MASSES:
-- INERTIAL MASS: related to inertia of linear motion, defined by Newton's second law. Body mass m_i acceleration a under force F:
-  F = m_i a or m_i = F/a ...(i)
-  If a = 1, m_i = F. Inertial mass = magnitude of external force producing unit acceleration; measure of ability to oppose production of acceleration.
-  Properties of Inertial Mass:
-  * proportional to quantity of matter in body.
-  * independent of size, shape and state of body.
-  * does not depend on temperature.
-  * not affected by presence or absence of other bodies near it.
-  * conserved when two bodies combine physically or chemically.
-  * can be added by simple laws of algebra, irrespective of materials.
-  * increases with speed: m = m_0 / sqrt(1 - v^2/c^2), m_0 rest mass, c velocity of light; affected only when v comparable to c.
-- GRAVITATIONAL MASS: related to gravitational pull, defined by Newton's law of gravitation. Body of mass m_G on surface of earth (radius R, mass M):
-  F = G M m_G / R^2 => m_G = F/(GM/R^2) = F/I ...(i)
-  I is gravitational field intensity. If I = 1, m_G = F. Gravitational mass = magnitude of gravitational pull in a field of unit intensity.
-- Comparison of Inertial Mass and Gravitational Mass:
-  1. Both measured in same units.
-  2. Both scalar quantities.
-  3. Both do not depend on shape and state of body.
-  4. Gravitational mass affected by presence of other bodies; inertial mass unaffected.
-  5. Inertial mass measured by finding acceleration produced by applied force (gravity plays no role); gravitational mass measured by finding gravitational pull (inertia plays no part).
-  6. Gravitational mass measured by spring balance; inertial mass by inertial balance.
-  7. Both equivalent to each other.
-- EQUIVALENCE OF INERTIAL AND GRAVITATIONAL MASSES:
-  Bodies A, B with gravitational masses m_G, m'_G at equal distance R from third body C (earth, gravitational mass M):
-  F = G M m_G / R^2; F' = G M m'_G / R^2.
-  F/F' = m_G/m'_G ...(i)
-  If fall in vacuum with acceleration g: F = m_i g, F' = m'_i g.
-  F/F' = m_i/m'_i ...(ii)
-  From (i) and (ii): m_G/m'_G = m_i/m'_i.
-  Gravitational mass proportional to inertial mass; identical for bodies moving under gravity.
-
-No figures, no tables on this page.
-
-PAGE 5: (Gravitation 5.9)
-
-Theory (end of equivalence): gravitational mass proportional to inertial mass; identical for bodies under gravity.
-
-Concept Application Exercise 5.2:
-1. Solid sphere mass m radius r inside hollow thin spherical shell mass M radius R; particle m' on line of centres at distance x from point of contact. Resultant force if (a) r < x < 2r, (b) 2r < x < 2R, (c) x > 2R.
-2. Two spheres mass m and third mass M form equilateral triangle; fourth sphere m_4 at centre; net force on central sphere zero. (a) M in terms of m? (b) If m_4 doubled, net force on central sphere?
-3. Three identical particles mass m at vertices of equilateral triangle side a, revolving in circular orbit under mutual gravity. Find speed of each.
-4. Planets X and Y counterclockwise circular orbits about star, radii ratio 3:1; aligned; in 5 years X moves 90.0deg; angular displacement of Y?
-5. Thin rod mass M bent in semicircle radius R. (a) Force (magnitude and direction) on particle mass m at P, centre of curvature? (b) Force if rod were complete circle?
-6. Binary system: two equal-mass stars revolve in circular orbit about centre of mass midway between them; orbital speed |v| = 200 km/s, period 20 days. Find mass M of each star.
-7. Three identical masses m at vertices A, B, C of cube side 'a'; fourth identical mass at centre point D. (a) Where to place fifth identical mass so net force on mass at D is zero? (b) Net gravitational force on mass at D?
-8. Hollow sphere inside lead sphere radius R; hollow surface passes through centre and touches right side. Mass before hollowing M. Force on small sphere mass m at distance d from centre, on line of centres?
-9. Balls m and 2m separated by d; third ball m on line such that net force on first ball is 6Gm^2/d^2. Location of third ball?
-
-ANSWERS:
-2. (a) m = M (b) zero; 3. sqrt(Gm/a); 4. 468deg; 5. (a) 2GMm/pi r^2 (b) 0; 6. 1.32 x 10^32 kg; 7. (a) at E (b) 4Gm^2/3a^2; 9. d / 2 sqrt2
-
-GRAVITATIONAL FIELD: Earth attracts every body toward its centre; force varies inversely as square of distance from centre; shows that in space...
-
-Figures:
-- Ex.1: circle (shell, radius R) with small sphere (radius r) at bottom inside touching.
-- Ex.2: equilateral triangle, M at top vertex, m and m at base vertices, side l, m_4 at centre.
-- Ex.4: two circular dashed orbits (a) X and Y aligned with star; (b) X displaced 90deg, Y on inner orbit.
-- Ex.5: semicircular arc radius R with centre point.
-- Ex.6: dashed circular orbit with two masses M, velocity vectors v, centre CM marked.
-- Ex.7: cube with vertices labeled A, B, C, D (centre), E, F, G, H, I; side a marked.
-
-PAGE 6: (Mechanics II 5.10)
-
-Theory:
-- Gravitational field: space around material body where its pull experienced = its gravitational field. Particle modifies space around it; another particle in field experiences attractive force.
-- INTENSITY OF GRAVITATIONAL FIELD:
-  Forces transmitted by direct contact vs through empty space without contact (Sun-Earth, Earth-Moon) = action at a distance. Field concept:
-  (i) every mass creates gravitational field around it;
-  (ii) any other mass placed in the field feels a force.
-  "Gravitational field around a mass is the sphere of influence within which its force of attraction can be experienced and the intensity of the gravitational field at any point is equal to the force experienced by a unit mass placed at that point."
-  Body mass M, centre of gravity O; test mass m_0 at P, OP = x:
-  F = M G m_0 / x^2 (Newton's law).
-  Intensity at P: I = F/m_0 = GMm_0/x^2 / m_0 = GM/x^2 ...(i)
-  Vector form: I = -(Gm/x^2) x_hat ...(ii)
-  Negative sign shows attractive force; as x increases I decreases; x = infinity, I = 0 (zero only at infinite distance).
-  F = m_0 a or F/m_0 = a ...(iii); from (ii), (iii): I = a.
-  Intensity of field at a point = acceleration of test mass placed there.
-  If field due to earth and P on surface, x = R: I = GM/R^2 = g, where g = acceleration due to gravity at surface.
-  Unit of intensity: SI: N kg^-1 or m s^-2; CGS: dyne g^-1 or cm s^-2.
-  Dimensional formula: I = F/m_0 = MLT^-2/[M] = [M^0 L T^-2].
-
-Worked Examples:
-- Illustration 5.13: Relation between fields on surfaces of planets A (m_A, R_A) and B (m_B, R_B) if (a) equal mass (b) equal uniform density.
-  Sol: E_A = GM_A/R_A^2 = G(4/3 pi R_A^3 rho_A)/R_A^2 = (4G/3) pi rho_A R_A.
-  E_B = (4G/3) pi rho_B R_B.
-  (a) m_A = m_B: E_A/E_B = R_B^2/R_A^2. (b) rho_A = rho_B: E_A/E_B = R_A/R_B.
-- Illustration 5.14: Bodies 100 kg and 10,000 kg, 1 m apart; where is resultant field zero?
-  Sol: x from 100 kg body: G x 100/x^2 = G x 10,000/(1-x)^2 => 100 x^2 = (1-x)^2 => 10x = 1 - x => 11x = 1, x = 1/11 m.
-- Illustration 5.15: Masses 90 kg and 160 kg, 5 m apart; intensity at point 3 m from 90 kg and 4 m from 160 kg; G = 6.67 x 10^-11 kg^-2. Sol begins: A, B positions of masses, P the point... (continues next page).
-
-Figures:
-- Fig: body mass M with centre O, test mass m_0 at P, force F toward O, distance x marked.
-- No tables on this page.
-
-===== BATCH pages 13-18 =====
-
-PAGE 1 (5.11):
+PAGE 1 (Gravitation 5.5):
 (1) Theory:
-- End of previous result: E = GMx/(x^2+R^2)^(3/2) ... (ii) [field due to ring]
-- GRAVITATIONAL FIELD INTENSITY DUE TO CONTINUOUS MASS DISTRIBUTION
-  - Gravitational Field Due to a Uniform Circular Ring at a Point on Its Axis: Ring of mass M, radius R in YZ plane, centre at origin; P on axis at distance x. Element dl: dm = M/(2*pi*R) ... (i). dE = G dm/(x^2+R^2) = GM dx/(2*pi*R(x^2+R^2)). Components dE cos(theta) along axis, dE sin(theta) perpendicular; perpendicular cancels by symmetry. Net:
-    E = ∫dE cos(theta) = GMx/(2*pi*R(x^2+R^2)^(3/2)) * ∫dl = GMx/(2*pi*R(x^2+R^2)^(3/2)) * [2*pi*R]
-  - Gravitational Field Due to a Uniform Disc at a Point on Its Axis: Disc mass M, radius R, centre O, P on axis at distance x. Ring of radius r, width dr: dm = (M/(pi*R^2)) 2*pi*r dr = 2Mr dr/R^2. dE = G(2Mr dr/R^2)x/(x^2+r^2)^(3/2) = (2GMx/R^2) r dr/(x^2+r^2)^(3/2). Integrate r = 0 to R:
-    E = ∫(2GMx/R^2) r dr/(x^2+r^2)^(3/2) = (2GMx/R^2) ∫ x dx/(x^2+r^2)^(3/2) ... (i)
-    Sub x^2+r^2 = z^2, 2r dr = 2z dz; ∫ x dx/(x^2+r^2)^(3/2) = ∫ z dz/z^3 = -1/z = -1/sqrt(x^2+r^2)
-    E = (2GMx/R^2)[1/x - 1/sqrt(x^2+R^2)] ... (ii)
-    In terms of half-angle theta subtended by radius of disc at P: E = (2GM/R^2)(1 - cos(theta))
-(2) Worked example (unnumbered, top left): Masses at A (90 kg) and B (160 kg) joined by 5 m base; P above with AP = 3 m, PB = 4 m, angle APB = 90 deg. E_A = G*90/3^2 = 10G along PA; E_B = G*160/4^2 = 10G along PB. Since AB^2 = AP^2+PB^2, perpendicular: E = sqrt(E_A^2+E_B^2) = sqrt((10G)^2+(10G)^2) = 10*sqrt(2)G = 10*sqrt(2)*6.67e-11 N/kg = 9.43e-10 N kg^-1.
+- Continuation of sun-mass example: GMm/r^2 = F; M = F r^2/(G m) = 3.46e22 x (1.5e11)^2 / (6.67e-11 x 6e24) = 1.95 x 10^30 kg.
+- Section: GRAVITATION AND THE PRINCIPLE OF SUPERPOSITION. Net force found by vector sum of individual forces: F_1,net = F_1,2 + F_1,3 + ... + F_1,n ...(i); compactly F_1,net = sum_{i=2}^{i=n} F_1,i ...(ii).
+
+(2) Worked examples:
+- ILLUSTRATION 5.7: Circular orbits; prove Kepler's third law from Newton's laws. Sol: centripetal force = gravity: m v^2/r = GMm/r^2 -> v = sqrt(GM/r) ...(i). Period T = 2 pi r / sqrt(GM/r); so T^2 = (4 pi^2/GM) r^3 ...(ii). Since 4 pi^2/GM constant, T^2 = constant x r^3, i.e. T^2 proportional r^3 (Kepler's third law).
+- ILLUSTRATION 5.8: Three identical bodies of mass m at vertices of equilateral triangle side r, revolving in circular orbit circumscribing the triangle. Sol: force on body at C due to A: F_1 = Gmm/r^2 = Gm^2/r^2 along CA; due to B: F_2 = Gm^2/r^2 along CB. Forces inclined at 60 deg; resultant F = sqrt(F_1^2 + F_2^2 + 2 F_1 F_2 cos60) = sqrt(3) F_1 = sqrt(3) Gm^2/r^2 along CD (F_1 = F_2 = Gm^2/r^2). OC = (2/3)CD = (2/3) AC sin60 = (2/3) r x sqrt(3)/2 = r/sqrt(3). Centripetal: M v^2/(r/sqrt(3)) = sqrt(3) Gm^2/r^2 -> v = sqrt(Gm/r).
+- ILLUSTRATION 5.9: Three equal masses m at vertices of equilateral triangle ABC. (a) Force on mass 2m at centroid G? (b) Force if mass at A is doubled? AG = BG = CG = 1 m. Sol (a): F_1 = G(m x 2m)/1^2 = 2Gm^2 along GA; F_2 = 2Gm^2 along BG; F_3 = 2Gm^2 along GC. Draw DE parallel BC through G; angle EGC = 30 deg = angle DGB. Resolving: F_2 cos30 along GD, F_2 sin30 along GH; F_3 cos30 along GE, F_3 sin30 along GH. Transverse components cancel; resultant = F_1 - (F_2 sin30 + F_3 sin30) = 2Gm^2 - (2Gm^2 x 1/2 + 2Gm^2 x 1/2) = 0. (b) mass at A = 2m: F_1' = G(2m x 2m)/1^2 = 4Gm^2 along GA; resultant = 4Gm^2 - (2Gm^2 x 1/2 + 2Gm^2 x 1/2) = 2Gm^2 along GA.
+
 (3) Figures:
-- Triangle A-P-B: P top with E_A, E_B arrows, 90 deg at P; sides 3 m, 4 m; base AB 5 m; A = 90 kg, B = 160 kg.
-- Ring figure: ring in YZ plane (axes y, x, z), centre O, radius R, element dl/dm at top, distance r to P on x-axis; dE resolved into dE cos(theta) along x and dE sin(theta) perpendicular.
-- Disc figure: disc in YZ plane, centre O, radius R, ring element dm between r and r+dr, P on x-axis at distance x, angle theta between axis and line to disc edge.
+- Fig (Ill. 5.8): Equilateral triangle ABC, angle A = 60 deg, side r; centroid O; dashed lines; at C force F_1 along CA, F_1 along CB direction, resultant F at 60 deg to side; labels D, O, B, C, 60 deg.
+- Fig (Ill. 5.9a): Equilateral triangle ABC with dashed medians meeting at centroid G (mass 2m at G).
+- Fig (page 2 top, Ill. 5.9 cont.): Triangle with masses m at A, B, C; forces F_1 (up toward A), F_2, F_3 at G; line DE through G with angle 30 deg; H midpoint of BC.
+
+PAGE 2 (Mechanics II 5.6):
+(1) Theory: (Ill. 5.9 continuation as above; then Ill. 5.10 setup.) Hollowed sphere: F' = G M'm/(r - R/2)^2 along PO' (distance PO' = r - R/2). Smaller sphere radius R/2 so M' = M/8. F' = G M m/[8(r - R/2)^2] along PO'. Force due to hollowed sphere: F - F' = GMm/r^2 - GMm/[8r^2(1 - R/(2r))^2] = (GMm/r^2)[1 - 1/(8(1 - R/(2r))^2)].
+
+(2) Worked examples:
+- ILLUSTRATION 5.10: Solid lead sphere mass M, radius R; spherical hollow dug out, boundary passing through centre and touching outer boundary. Find gravitational force on mass m at P, distance r from O along line of centres. Sol: F = G Mm/r^2 along PO (original sphere acts as point mass at O). F' = G M'm/(r - R/2)^2 along PO', M' = M/8. Net F - F' = (GMm/r^2)[1 - 1/(8(1 - R/(2r))^2)].
+- ILLUSTRATION 5.11: Gravitational force on moon by earth and sun (a) solar eclipse (b) lunar eclipse. Given: M_s = 2 x 10^30 kg, M_e = 6 x 10^24 kg, M_m = 7.4 x 10^22 kg, r_es = 1.5 x 10^11 m, r_em = 3.8 x 10^8 m, G = 6.67 x 10^-11 N m^2 kg^-2. Sol: F_em = G M_e M_m / r_em^2 = (6.67e-11 x 6e24 x 7.4e22)/(3.8e8)^2 = 2.05 x 10^20 N. F_sm = G M_s M_m / r_sm^2 = G M_s M_m/(r_es +/- r_em)^2; -ve sign for solar eclipse (moon between sun and earth), +ve for lunar eclipse. Since r_em << r_es, r_es +/- r_em ~ r_es: F_sm = (6.67e-11 x 2e30 x 7.4e22)/(1.5e11)^2 = 4.39 x 10^20 N. (a) Solar eclipse: forces opposite; F_solar = F_sm - F_em = 4.39e20 - 2.05e20 = 2.34 x 10^20 N (towards the sun). (b) Lunar eclipse: forces same direction; F_lunar = F_sm + F_em = 4.39e20 + 2.05e20 = 6.44 x 10^20 N (towards the sun).
+
+(3) Figures:
+- Fig (Ill. 5.10): Large sphere radius R, centre O; hollow sphere centre O' radius R/2 touching boundary; point P at distance r from O along line of centres; labels O, O', R, r, P.
+- Fig (Ill. 5.11a solar eclipse): Sun (mass M) with moon between sun and earth; forces F_sm (toward sun) and F_em (opposite) on moon; distances r_es and r_em marked.
+- Fig (Ill. 5.9 continuation, top-left): triangle with forces F_1, F_2, F_3 at centroid G, angle 30 deg, line DE, points B, C, H.
+
+PAGE 3 (Gravitation 5.7):
+(1) Theory:
+- Solar eclipse net force: F_solar = F_sm - F_em = 4.39e20 - 2.05e20 = 2.34 x 10^20 N (towards the sun). Lunar eclipse: forces same direction; F_lunar = F_sm + F_em = 6.44 x 10^20 N (towards the sun).
+- Section: GRAVITATIONAL FORCE BETWEEN AN EXTENDED OBJECT AND A PARTICLE. Universal gravitation valid for particles; for extended object divide into differential parts of mass dm each giving dF; F_1,net = integral dF ...(i).
+- Section: GRAVITATIONAL FORCE BETWEEN A UNIFORM SPHERE OR SPHERICAL SHELL AND A PARTICLE. Treat object's mass as concentrated at centre (point mass).
+- Spherical Shell: Case I: particle at P outside shell of mass M: shell attracts as if mass concentrated at centre: F = G Mm/r^2. Case II: particle at Q inside shell: F = 0. Summary: F = G Mm/r^2 for r >= R; F = 0 for r <= R.
+- Solid Sphere: Case I: particle at P outside homogeneous solid sphere of mass M: F = G Mm/r^2. [Follows from shell case: sphere = collection of concentric shells.] Case II: particle at Q inside solid sphere: force due only to mass M_r within radius r (dashed circle): F = G M_r m/r^2 = (GMm/R^3) r.
+
+(2) Worked examples:
+- ILLUSTRATION 5.12: Magnitude of gravitational force on particle due to rod. Sol: divide rod into elements dm; dF = G(m)(dm)/r^2 = G(m)(M/L)dr/r^2. Integrate r from d to L + d: F = integral_d^{L+d} (GMm/L)(1/r^2) dr => F = (GMm/L)(-1/r)|_d^{L+d} = GMm/[d(L + d)].
+
+(3) Figures:
+- Fig (lunar eclipse): Sun, earth, moon M aligned; forces F_em and F_sm on moon same direction; distances r_es, r_em.
+- Fig (spherical shell): Shell of mass M, radius R; centre; point Q inside marked (F = 0); point P at distance r outside with force F toward shell; mass m at P.
+- Fig (rod, Ill. 5.12): Point mass m at distance d from left end of rod length L; element dm at distance r from m with width dr.
+- Fig (solid sphere): Sphere mass M radius R; interior point Q at distance r from centre with enclosed mass M_r; point P outside at distance r with force F; mass m at P.
+
+PAGE 4 (Mechanics II 5.8):
+(1) Theory:
+- Uniform density: M_r/M = V_r rho/(V rho) = (4 pi/3)r^3 rho / [(4 pi/3)R^3 rho] = r^3/R^3, so M_r = M r^3/R^3.
+- Summary: F = G Mm/r^2 for r >= R; or F = (GMm/R^3) r for r <= R.
+- Section: INERTIAL AND GRAVITATIONAL MASSES. Mass = quantity of matter; two concepts.
+- INERTIAL MASS: defined by Newton's second law: F = m_i a or m_i = F/a ...(i). If a = 1, m_i = F. Inertial mass = magnitude of external force producing unit acceleration; measure of ability to oppose acceleration.
+- Properties of Inertial Mass (box): proportional to quantity of matter; independent of size, shape, state; independent of temperature; not affected by presence/absence of other bodies; conserved when bodies combine physically or chemically; additive by simple algebra irrespective of materials; increases with speed: m = m_0/sqrt(1 - v^2/c^2), where m_0 rest mass, c velocity of light; m affected only when v comparable to c.
+- GRAVITATIONAL MASS: defined by Newton's law of gravitation. Body of mass m_G on surface of earth (radius R, mass M): F = GMm_G/R^2 => m_G = F/(GM/R^2) = F/I ...(i), where I = gravitational field intensity. If I = 1, m_G = F. Gravitational mass = magnitude of gravitational pull in field of unit intensity.
+- Comparison of Inertial and Gravitational Mass (7 points): 1. same units. 2. both scalars. 3. both independent of shape and state. 4. gravitational mass affected by presence of other bodies; inertial mass unaffected. 5. inertial mass measured via acceleration produced by applied force (gravity plays no role); gravitational mass measured via gravitational pull (inertia plays no part). 6. gravitational mass measured by spring balance; inertial mass by inertial balance. 7. both equivalent.
+- EQUIVALENCE OF INERTIAL AND GRAVITATIONAL MASSES: Bodies A and B with gravitational masses m_G, m_G' at equal distance R from body C (mass M, gravitational). F = GMm_G/R^2; F' = GMm_G'/R^2. Therefore F/F' = m_G/m_G' ...(i). Falling in vacuum with acceleration g: F = m_i g, F' = m_i' g, so F/F' = m_i/m_i' ...(ii). From (i) and (ii): m_G/m_G' = m_i/m_i'.
+
+(2) Worked examples: none on this page.
+
+(3) Figures: none.
+
+(4) Tables: none (the 7-point comparison list as above).
+
+PAGE 5 (Gravitation 5.9):
+(1) Theory:
+- Gravitational mass proportional to inertial mass; identical for bodies moving under gravity.
+- CONCEPT APPLICATION EXERCISE 5.2 (questions):
+1. Solid sphere (mass m, radius r) inside hollow thin spherical shell (mass M, radius R); particle m' on line of centres at distance x from point of contact. Find resultant force magnitude for (a) r < x < 2r, (b) 2r < x < 2R, (c) x > 2R.
+2. Two spheres of mass m and third of mass M form equilateral triangle; fourth sphere m_4 at centre; net force on central sphere zero. (a) M in terms of m? (b) If m_4 doubled, magnitude of net force on central sphere?
+3. Three identical particles mass m at vertices of equilateral triangle side a, revolving in circular orbit under mutual gravity. Find speed of each particle.
+4. Planets X and Y, orbit radii ratio 3:1. Aligned with star (Fig a); over 5 years X moves 90.0 deg (Fig b). Find angular displacement of Y.
+5. Thin rod mass M bent into semicircle radius R. (a) Force (magnitude, direction) on particle m at P, centre of curvature? (b) Force if rod were complete circle?
+6. Binary system: two equal stars in circular orbit about midpoint; |v| = 200 km/s, period 20 days. Find mass M of each star.
+7. Three identical masses m at vertices A, B, C of cube side a; another identical mass at centre point D. (a) Where to place fifth identical mass so net force on mass at D is zero? (b) Calculate net force on mass at D.
+8. Hollow sphere inside lead sphere radius R; hollow passes through centre, "touches" right side; mass before hollowing M. Force of hollowed sphere on small sphere mass m at distance d from centre, on line of centres?
+9. Two balls masses m and 2m separated by d; third ball m placed on the line so net force on first ball is 6Gm^2/d^2. Location of third ball?
+- ANSWERS: 2. (a) m = M (b) zero; 3. sqrt(Gm/a); 4. 468 deg; 5. (a) 2GMm/(pi r^2) (b) 0; 6. 1.32 x 10^32 kg; 7. (a) at E (b) 4Gm^2/(3a^2); 9. d/(2 sqrt(2)).
+- Section: GRAVITATIONAL FIELD. Earth attracts every body towards its centre; force varies inversely as square of distance from centre; space around a material body in which its gravitational pull can be experienced is called its gravitational field. (Continues on next page.)
+
+(2) Worked examples: none (exercise set above).
+
+(3) Figures:
+- Q1: Hollow shell (blue) with solid sphere inside touching bottom; dashed axis; labels m, M, r, R, m'.
+- Q2: Equilateral triangle of spheres: M at top vertex, m and m at bottom vertices separated by l; m_4 at centre.
+- Q4: Two circular orbits about star: (a) planets Y (inner) and X (outer) aligned with star; (b) X displaced 90 deg, Y displaced further.
+- Q5: Semicircular arc of radius R; arrow from centre of curvature P to arc.
+- Q6: Two equal stars M on dashed circular orbit about centre of mass CM; velocities v opposite.
+- Q7: Cube side a with vertices labeled A, B, C, D (centre), E, F, G, H, I.
+- Q8: Large sphere radius R with inner hollow touching right edge; small sphere m at distance d from centre, on line of centres.
+
+===== BATCH pages 13-16 =====
+
+PAGE 1:
+(1) Theory: Continuation of worked example (two masses at A and B, field at P):
+E_A = G(90/3^2) = 10G, along PA; E_B = G(160/4^2) = 10G, along PB.
+Triangle APB: AB^2 = AP^2 + PB^2 (angle APB = 90 deg).
+Resultant: E = sqrt(E_A^2 + E_B^2) = sqrt((10G)^2 + (10G)^2) = 10 sqrt(2) G = 10 sqrt(2) x 6.67e-11 N/kg = 9.43e-10 N kg^-1.
+
+Section: GRAVITATIONAL FIELD INTENSITY DUE TO CONTINUOUS MASS DISTRIBUTION
+- Gravitational Field Due to a Uniform Circular Ring at a Point on Its Axis:
+Ring of mass M, radius R in YZ plane, centre at origin; point P on axis at distance x. Element dl, dm = M/(2 pi R) ... (i).
+dE = G dm/(x^2 + R^2) = G M dx/[2 pi R (x^2 + R^2)].
+Components: dE cos(theta) along axis, dE sin(theta) perpendicular; sin component cancels by symmetry.
+E = INT dE cos(theta) = INT_0^(2 pi) [GM dx/(2 pi R (x^2+R^2))] x [x/sqrt(x^2+R^2)]
+= GMx/[2 pi R (x^2+R^2)^(3/2)] INT_0^(2 pi R) dl = GMx/[2 pi R (x^2+R^2)^(3/2)] (2 pi R)
+=> E = GMx/(x^2 + R^2)^(3/2) ... (ii)
+
+- Gravitational Field Due to a Uniform Disc at a Point on Its Axis:
+Disc mass M, radius R, centre O; P on axis at distance x. Ring of radius r, thickness dr: area 2 pi r dr, disc area pi R^2.
+dm = (M/(pi R^2)) 2 pi r dr = 2 M r dr/R^2.
+dE = G(2Mrdr/R^2) x/(x^2+r^2)^(3/2) = (2GMx/R^2) r dr/(x^2+r^2)^(3/2).
+E = INT_0^R (2GMx/R^2) r dr/(x^2+r^2)^(3/2) = (2GMx/R^2) INT_0^a x dx/(x^2+r^2)^(3/2) ... (i)
+Substitute x^2 + r^2 = z^2, 2r dr = 2z dz:
+INT x dx/(x^2+r^2)^(3/2) = INT z dz/z^3; INT (1/z^2) dz = -1/z = -1/sqrt(x^2+r^2).
+E = (2GMx/R^2)[-1/sqrt(x^2+r^2)]_0^a
+E = (2GMx/R^2)[1/x - 1/sqrt(x^2+R^2)] ... (ii)
+In terms of angle theta subtended by a radius of disc at P: E = (2GM/R^2)(1 - cos(theta)).
+
+(2) Worked example (top left, continuation): masses 90 kg at A, 160 kg at B, PA = 3 m, PB = 4 m, AB = 5 m, angle APB = 90 deg. Answer E = 9.43e-10 N kg^-1.
+
+(3) Figures:
+- Triangle APB: P apex with 90 deg angle; E_A and E_B arrows along PA and PB; sides 3 m (AP), 4 m (PB), 5 m (AB); A = 90 kg, B = 160 kg.
+- Ring in YZ plane: axes y (up), x (axis to P), z; labels R, r, dl, dm, dE, dE cos(theta) (along x), dE sin(theta), angle theta at P, distance x from O.
+- Disc: disc in YZ plane with centre O, point P on x-axis at distance x; dm element, radius r, ring dr, angle theta; axes y, x, z.
+
 (4) No tables.
 
-PAGE 2 (5.12, Mechanics II):
+PAGE 2:
 (1) Theory:
-- ILLUSTRATION 5.16 setup (see below), then ACCELERATION DUE TO GRAVITY: F = ma (Newton's second law); if force is gravity, acceleration = g, a = g; F = mg or g = F/m. If m = 1, g = F/1 = F: acceleration due to gravity = force of gravity on unit mass at/near earth's surface. SI unit m s^-2 or N kg^-1. Value of g independent of shape, size, mass of body; depends on mass and radius of earth/planet. Bodies of different masses fall together in vacuum; in air, smaller volume reaches earth earlier (less upward thrust).
-- RELATION BETWEEN g AND G: Earth sphere mass M, radius R, centre O, body of mass m on surface. Force attracting body to earth centre = weight. F = GMm/R^2 ... (i); also F = mg ... (ii); mg = GMm/R^2, so g = GM/R^2. With M = (4/3)pi R^3 rho: g = (G/R^2)(4/3 pi R^3 rho), i.e. g = (4/3) pi rho G R.
-- Important Points: g = GM/R^2 = (4/3)pi rho G R depends on mass, radius, density of planet; independent of mass/shape/density of body placed on surface. Greater (M/R^2) or rho R -> greater g. g is a vector, directed towards centre of planet. Dimensional formula [g] = [LT^-2]. Average value 9.8 m/s^2 or 981 cm/s^2 or 32 feet/s^2 at mean sea level.
+ILLUSTRATION 5.16 solution: hollow hemisphere mass M radius R, field at centre O of open base. Elemental ring: dm = (M/(2 pi R^2)) 2 pi R sin(theta) (R d theta). Field due to ring at O: dE = G dm R cos(theta)/R^3; dE = (GM/R^2) sin(theta) cos(theta) d theta.
+E = INT_0^(pi/2) (GM/R^2) sin(theta) cos(theta) d theta => E = GM/(2R^2).
+
+Section: ACCELERATION DUE TO GRAVITY
+F = ma; if force is gravity, a = g: F = mg or g = F/m.
+If m = 1, g = F: acceleration due to gravity = force of gravity on unit mass at/near earth's surface.
+Free fall: acceleration = g; SI unit m s^-2 or N kg^-1.
+g independent of shape, size, mass of body; depends on mass and radius of earth/planet.
+Bodies of different masses fall together in vacuum; in air, smaller-volume body falls earlier (less upward thrust).
+RELATION BETWEEN g AND G: earth sphere mass M, radius R, body mass m on surface.
+F = GMm/R^2 ... (i); F = mg ... (ii); mg = GMm/R^2 => g = GM/R^2.
+With M = (4/3) pi R^3 rho: g = (G/R^2)(4/3 pi R^3 rho) => g = (4/3) pi rho G R.
+Important Points:
+- g = GM/R^2 = (4/3) pi rho G R depends on mass, radius, density of planet; independent of mass/shape/density of body.
+- Greater (M/R^2) or rho R -> greater g.
+- g is vector, directed towards centre of planet.
+- Dimensional formula [g] = [LT^-2].
+- Average value 9.8 m/s^2 or 981 cm/s^2 or 32 feet/s^2 at mean sea level.
+
 (2) Worked examples:
-- ILLUSTRATION 5.16: Field intensity at centre O of base of hollow hemisphere (mass M, radius R, base open). Elemental ring: dm = (M/(2*pi*R^2)) 2*pi*R sin(theta)(R d(theta)); field of ring at O: dE = G dm R cos(theta)/R^3 = (GM/R^2) sin(theta) cos(theta) d(theta); integrate theta = 0 to pi/2: E = GM/(2R^2).
-- ILLUSTRATION 5.17: Given Earth radius and g = 9.80 m/s^2 at surface, find average density of Earth (uniform density, perfect sphere). M_E = g R_E^2/G; rho_E = M_E/V_E = (gR_E^2/G)/((4/3)pi R_E^3) = (3/4) g/(pi G R_E) = (3/4) * 9.80 / (pi * 6.674e-11 * 6.37e6) = 5.50e3 kg/m^3.
+- Illustration 5.16: field at centre of base of hollow hemisphere (mass M, radius R, open base). Method as above; answer E = GM/(2R^2).
+- Illustration 5.17: given radius of Earth and g = 9.80 m/s^2 at surface, find average density of Earth (uniform density, perfect sphere).
+g = GM_E/R_E^2 => M_E = g R_E^2/G.
+rho_E = M_E/V_E = (g R_E^2/G)/((4/3) pi R_E^3) = (3/4) g/(pi G R_E)
+= (3/4) [9.80 m/s^2 / (pi (6.674e-11 N m^2/kg^2)(6.37e6 m))] = 5.50e3 kg/m^3.
+
 (3) Figures:
-- Hemisphere: hollow hemisphere with centre O, elemental strip Rd(theta) at angle theta, width R sin(theta) from axis.
+- Hollow hemisphere: shell with elemental strip at angle theta from axis, labels R sin(theta), R d theta, d theta, centre O.
+- (No other figures; Illustration 5.17 has none.)
+
+(4) No tables (Important Points box only).
+
+PAGE 3:
+(1) Theory:
+Section: VARIATION OF ACCELERATION DUE TO GRAVITY (with height, depth, shape, rotation).
+VARIATION IN g WITH HEIGHT: Earth sphere radius R, centre O; M = earth mass at centre; g = gravity at surface point P; h = height; g' = gravity at P' at height h.
+g = GM/R^2 ... (i); g' = GM/(R+h)^2 ... (ii)
+g' = g (R/(R+h))^2 = g R^2/r^2 ... (iii); g' = GM/r^2 [r = R+h] ... (iv)
+Important Points:
+- g decreases with height: g' proportional to 1/r^2.
+- r = infinity -> g' = 0.
+- h << R: g' = g(R/(R+h))^2 = g(1 + h/R)^(-2) = g[1 - 2h/R] [h << R]
+Absolute decrease: Delta g = g - g' = 2hg/R
+Fractional decrease: Delta g/g = (g-g')/g = 2h/R
+Percentage decrease: (Delta g/g) x 100% = (2h/R) x 100%
+VARIATION IN g WITH DEPTH: homogeneous sphere, rho = mean density, M = earth mass at centre, R = radius, g at surface point P, d = depth of point P'', g_d = gravity at P''.
+g = GM/R^2 = G(4 pi/3) R^3 rho/R^2 = (4 pi/3) G R rho ... (i)
+Draw imaginary sphere radius (R-d): (i) shell of thickness d (I), (ii) sphere of radius (R-d) (II). Force on body at P'' due to shell I and sphere II.
+
+(2) Worked examples:
+- Illustration 5.18: Moon surface gravity g = 1.67 m/s^2, R = 1.74e6 m, G = 6.67e-11 Nm^2/kg^2. M = gR^2/G = (1.67)(1.74e6)^2 / (6.67e-11) = 7.6e22 kg.
+- Illustration 5.19: height where g reduces by 36% (g' = (64/100)g); R = 6400 km.
+g' = g R^2/(R+h)^2 => (64/100)g = g R^2/(R+h)^2 => 8/10 = R/(R+h) => 8R + 8h = 10R => h = 2R/8 = R/4 = 6.4e6/4 = 1.6e6 m.
+- Illustration 5.20: fractional decrease in g lifted from surface to elevation h (h << R):
+g = GM/R^2 => dg/dR = -2GM/R^3 => dg/g = -2 (1/R) dR => dg/g = -2(h/R).
+
+(3) Figures:
+- Earth with surface point P (g) and point P' at height h (g'), distance r from centre O, radius R.
+- Earth cross-section: surface point P(g), inner point P''(g_d) at depth d, inner sphere radius (R-d), centre O, radii R and d.
+
 (4) No tables.
 
-PAGE 3 (5.13):
+PAGE 4:
 (1) Theory:
-- VARIATION OF ACCELERATION DUE TO GRAVITY: g changes with height (altitude), depth, shape of earth, rotation of earth.
-- Variation in g with Height: Earth = perfect sphere radius R, centre O; M = earth mass (concentrated at centre); g = gravity at surface point P; h = height; g' = gravity at P'. g = GM/R^2 ... (i); g' = GM/(R+h)^2 ... (ii); g' = g(R/(R+h))^2 = g R^2/r^2 ... (iii); g' = GM/r^2 [r = R+h] ... (iv).
-- Important Points: g decreases above surface since g' ∝ 1/r^2; r = infinity -> g' = 0. If h << R: g' = g(R/(R+h))^2 = g(1+h/R)^(-2) = g[1 - 2h/R] [h << R]. Absolute decrease: Delta g = g - g' = 2hg/R. Fractional decrease: Delta g/g = (g-g')/g = 2h/R. Percentage decrease: (Delta g/g)*100% = (2h/R)*100%.
-- Variation in g with Depth: Homogeneous sphere, density rho; M concentrated at centre; R radius; g at surface point P; d = depth of point P''; g_d = gravity at P''. g = GM/R^2 = G(4/3 pi R^3 rho)/R^2 = (4/3)pi G R rho ... (i). Imaginary sphere of radius (R - d) divides earth into (i) shell I of thickness d, (ii) sphere II of radius (R-d). Force on body at P'' due to shell I and sphere II (continued next page).
+Body inside shell feels no force; force at P'' due only to sphere II. g_d = gravity at P'' due to sphere II.
+Replace R by (R-d): g_d = (4 pi/3) G(R-d) rho ... (ii)
+Dividing (ii) by (i): g_d/g = (R-d)/R = (1 - d/R), or g_d = g(1 - d/R).
+g decreases with depth (gravity in mines < surface). At centre d = R: g_d = g(1 - d/R) = zero -> gravity at earth's centre is zero.
+Important Points:
+- g decreases below surface: g' proportional to (R-d); d increases -> g decreases.
+- d = R => g' = 0 at centre.
+- Decrease with depth:
+Absolute decrease: Delta g = g - g' = dg/R (note: dg x d / R form; as printed Delta g = g - g' = dg/R)
+Fractional decrease: Delta g/g = (g-g')/g = d/R
+Percentage decrease: (Delta g/g) x 100% = (d/R) x 100%
+- Rate of decrease of gravity outside earth (h << R) is double that inside.
+EFFECT OF SHAPE OF EARTH: Earth flattened at poles, bulges at equator; equatorial radius R_e about 21 km greater than polar radius R_p.
+g = GM/R^2; At equator: g_e = GM/R_e^2 ... (i)
+
 (2) Worked examples:
-- ILLUSTRATION 5.18: Moon's surface g = 1.67 m/s^2, R = 1.74e6 m, G = 6.67e-11 Nm^2/kg^2. M = gR^2/G = (1.67)(1.74e6)^2 / 6.67e-11 = 7.6e22 kg.
-- ILLUSTRATION 5.19: Height where g reduces by 36% of surface value; R = 6400 km. g' = (64/100)g = g R^2/(R+h)^2; 8/10 = R/(R+h); 8R+8h = 10R; h = 2R/8 = R/4 = 6.4e6/4 = 1.6e6 m.
-- ILLUSTRATION 5.20: Fractional decrease in g lifted from surface to elevation h (h << R). g = GM/R^2 => dg/dR = -2GM/R^3; dg/g = -(2GM/R^2)(1/R) = -2(h/R); i.e. dg/g = -2(h/R).
+- Illustration 5.21: R = 6400 km, d = 16 km. g' = g(1 - d/R) = g(1 - 16/6400) = (399/400)g.
+g - g' = (1/400)g = 2.5e-3 g. % decrease in weight = (mg - mg')/mg x 100 = (g-g')/g x 100 = 2.5e-3 x 100 = 0.25%.
+At centre: mg' = mg(1 - d/R) = mg(1 - R/R) = 0 (weight zero at centre).
+- Illustration 5.22: (a) height where g is 25% of surface value (R = 6400 km):
+g' = g(R/(R+h))^2 => (1/4) = (R/(R+h))^2 => R/(R+h) = 1/2 => h = R = 6400 km.
+(b) percentage decrease in g at depth h = 4 km:
+g' = g(1 - h/R) => g'/g = 1 - 4/6400; (g-g')/g = 4/6400 => Delta g/g = 1/1600; % decrease = (Delta g/g) x 100 = (1/16)% decrease.
+
 (3) Figures:
-- Earth sphere with centre O, radius R; surface point P (g), point P' at height h (g'), distance r from centre to P'; labels Earth.
-- Cross-section circle for depth: outer circle I (shell thickness d), inner circle II radius (R-d) with centre O; point P(g) on surface, P''(g_d) inside; radius R and (R-d) marked.
+- Graph "Variation of g with height and depth": axes g' vs r; rises linearly from O (inside Earth, g proportional to r) to peak g at r = R ("g at surface of Earth"), then falls outside Earth (g_h proportional to 1/r^2).
+- Oblate Earth: polar radius R_p with g_p arrow, equatorial radius R_e with g_e arrow, flattened poles/bulging equator.
+
 (4) No tables.
-
-PAGE 4 (5.14, Mechanics II):
-(1) Theory:
-- Body inside a shell experiences no force; force at P'' due only to sphere II. g_d = gravity at P'' due to sphere II. Replace R by (R-d) in Eq. (i): g_d = (4/3)pi G(R-d)rho ... (ii). Dividing (ii) by (i): g_d/g = (R-d)/R, i.e. g_d = g(1 - d/R). Gravity decreases with depth (mines < surface). At centre O, d = R: g_d = g(1 - d/R) = zero; gravity at centre of Earth is zero.
-- Important Points: g decreases below surface, g' ∝ (R-d); d increases -> g decreases; at centre d = R, g' = 0. Decrease with depth: Absolute decrease Delta g = g - g' = dg/R [as printed]; Fractional decrease Delta g/g = (g-g')/g = d/R; Percentage decrease (Delta g/g)*100% = (d/R)*100%. Rate of decrease of gravity outside earth (h << R) is double that inside.
-- EFFECT OF SHAPE OF EARTH: Earth flattened at poles, bulges at equator; equatorial radius R_e about 21 km greater than polar radius R_p. g = GM/R^2; At equator: g_e = GM/R_e^2 ... (i).
-(2) Worked examples:
-- ILLUSTRATION 5.21: Percentage decrease in weight 16 km below surface, R = 6400 km; weight at centre? g' = g(1 - d/R) = g(1 - 16/6400) = (399/400)g; g - g' = (1/400)g = 2.5e-3 g; % decrease = (g-g')/g *100 = 0.25%. At centre: mg' = mg(1 - d/R) = mg(1 - R/R) = 0 (weight zero).
-- ILLUSTRATION 5.22: (a) Height where g = 25% of surface value (R = 6400 km): g' = g(R/(R+h))^2 => R/(R+h) = 1/2 => h = R = 6400 km. (b) % decrease at depth h = 4 km: g' = g(1 - h/R) => g'/g = 1 - 4/6400; (g-g')/g = 4/6400 => Delta g/g = 1/1600; % decrease = (Delta g/g)*100 = (1/16)%.
-(3) Figures:
-- Graph: Variation of g with height and depth. Axes g' vs r; rises linearly from O (inside Earth, g ∝ r) to g at r = R ("g at surface of Earth"), then falls outside Earth (g_h ∝ 1/r^2).
-(4) No tables.
-
-PAGE 5 (5.15):
-(1) Theory:
-- At poles: g_p = GM/R_p^2 ... (ii). From (i),(ii): g_e/g_p = R_p^2/R_e^2. Since R_equator > R_pole: g_pole > g_equator and g_p = g_e + 0.018 m s^-2. g least at equator, maximum at pole; increases from equator to pole. At sea level g at pole exceeds equator value by 1.80 cm s^-2.
-- EFFECT OF ROTATION OF EARTH ABOUT ITS AXIS: Earth spins about N-S axis with angular speed omega; point P at latitude lambda; PO_1 perpendicular to spin axis, P rotates in circle of radius r = PO_1. Gravity force F_G = GMm/R^2 along PO. In earth's (non-inertial) frame add centrifugal pseudo force F_C = m omega^2 r (along O_1P). Apparent force F = vector sum of F_G and F_C: |F| = sqrt(F_G^2 + F_C^2 - 2 F_G F_C cos(lambda)); F = sqrt((GMm/R^2)^2 + (m omega^2 r)^2 - 2(GMm/R^2)(m omega^2 r) cos(lambda)). Put r = R cos(lambda):
-  g' = sqrt((GM/R^2)^2 + (omega^2 R cos(lambda))^2 - 2(GM/R^2) R omega^2 cos^2(lambda)).
-  With GM/R^2 = g and omega^2 R = (2*pi/86400)^2 * 6.4e6 = 0.034 m/s^2 (negligible higher powers):
-  g' = sqrt(g^2 - 2gR omega^2 cos^2(lambda)) = g(1 - 2R omega^2 cos^2(lambda)/g)^(1/2).
-  Binomial expansion: g' = g[1 - R omega^2 cos^2(lambda)/g + higher powers...] => g' = g - R omega^2 cos^2(lambda).
-  Alternative: centripetal force components along and normal to OP: m omega^2(R cos(lambda)) cos(lambda) and m omega^2(R cos(lambda)) sin(lambda); normal component negligible. Net force along PO: GMm/R^2 - m omega^2 R cos^2(lambda); g' = F/m = g - R omega^2 cos^2(lambda).
-- Important Points: At poles lambda = 90 deg, cos(lambda) = 0: g_p = g - 0 = g [g = GM/R^2] ... (i). At equator lambda = 0 deg, cos(lambda) = 1: g_e = g - R omega^2 ... (ii). Gravity at equator < at poles. Direction of apparent g slightly away from earth's centre. Equations apply to any planet with its M and R.
-(2) Worked example:
-- ILLUSTRATION 5.23: Body taken pole to equator, ignore shape of Earth; % change in g. g_p = g, g_e = g - R omega^2, so g_e = g_p - R omega^2 (continues next page).
-(3) Figures:
-- Rotating earth: axis through N and S with omega arrow; point P at latitude lambda, circle radius r, O centre, O_1 on axis, equatorial plane marked; forces F_C (outward) and F_G (towards O). Adjacent vector diagram: O_1, P, F_C horizontal, F_G along PO, resultant F; O at bottom.
-(4) No tables.
-
-PAGE 6 (5.16, Mechanics II):
-(1) Theory:
-- (Continuation) Required % change = ((g_e - g_p)/g_p)*100 = -(R omega^2/g_p)*100. (Used in Illustration 5.23.)
-- CONCEPT APPLICATION EXERCISE 5.3 (questions, see below).
-(2) Worked examples:
-- ILLUSTRATION 5.23 (result): % change = -(64e5/9.8)*(2*pi/86400)^2*100 = -0.34%.
-- ILLUSTRATION 5.24: % increase in earth's angular velocity so bodies on equator just leave surface (uniform sphere). At present: 9.8 = GM/R^2 - R omega_0^2 ... (i). When g_e = 0: 0 = GM/R^2 - R omega^2 => R omega^2 = GM/R^2 ... (ii). From (i),(ii): 9.8 = R omega^2 - R omega_0^2 => omega^2 - omega_0^2 = 9.8/R => omega^2 = 9.8/R + omega_0^2. % increase = ((omega - omega_0)/omega_0)*100 = (sqrt(9.8/(omega_0^2 R)) + 1 - 1)*100; with omega_0 = 2*pi/86400 rad/s, R = 64e5 m, value ≈ 1700% (angular velocity should increase about 17 times).
-- ILLUSTRATION 5.25: Change in g at latitude 45 deg if earth stops spinning, R = 6.4e6 m. g' = g - R omega^2 cos^2(lambda); if omega = 0, g'' = g; change = g'' - g' = R omega^2 cos^2(lambda) = 6.4e6*(2*pi/86400)^2*cos^2(45 deg) ≈ 0.0168 m/s^2. g increases by about 0.0168 m/s^2.
-- ILLUSTRATION 5.26: Train mass m along equator at speed v; difference in thrust on earth (east-to-west vs west-to-east); omega_0 = earth angular velocity. Latitude lambda = 0; effective g' = g - R omega^2 (omega = angular velocity of reference frame). West-to-east: omega = omega_0 + v/R; force on earth F_1 = m g' = m[g - R(omega_0 + v/R)^2] ... (i). East-to-west: omega = omega_0 - v/R [assuming omega_0 > v/R]; F_2 = m[g - R(omega_0 - v/R)^2] ... (ii). Subtracting: F_2 - F_1 = mR[(omega_0+v/R)^2 - (omega_0-v/R)^2] = mR[4 omega_0 v/R] = 4 m omega_0 v.
-(3) Figures:
-- Earth circle with Equator labelled, centre O/N; arrows omega_0 (earth rotation) and v/R = omega' marked on either side of equator (train moving with and against rotation).
-(4) CONCEPT APPLICATION EXERCISE 5.3:
-  1. Particle released from rest at point A; find accelerations and velocities at B and C under gravity of thin spherical shell of mass M, radius R (figure: shell with centre C, radius R, B on surface, A outside at distance 2R from B along line through C).
-  2. Two spheres of masses 64 kg and 289 kg placed 10 m apart; find point on line joining centres where gravitational field is zero.
-  3. If radius of Earth is 6000 km, weight of 120 kg body at height 2000 km above sea level?
-
-===== BATCH pages 19-24 =====
-
-PAGE 1 (5.17):
-(1) Theory:
-- Exercise Q4-Q11 (gravitation problems): Q4 weigh more 2 km above vs below surface; Q5 max change in spring balance reading, block m pole->equator; Q6 height where g = (3/4)g_surface (radius R); Q7 % change in g at altitude R/100; Q8 depth d where g = (2/3)g_surface, find d in terms of R; Q9 earth-moon distance 3.8 x 10^5 km, earth mass 81x moon mass, find point where net field zero, R_earth = 6.4 x 10^6 m; Q10 solid sphere mass M radius a surrounded by thin shell equal mass radius 2a; field at (a) 3a/2, (b) 5a/2 from centre; Q11 depth h1 = R/2, g changes by dg1 per 1 km down; height h2, dg2 per km up; dg1 = dg2, find h2.
-- ANSWERS: 1. a_A = GM/9R^2, a_B = GM/R^2, a_C = 0; 2. 3.2 m from 64 kg mass; 3. 67.5 kg-wt; 5. 0.033 N; 6. h = (2 sqrt(3) - 3)R/3; 7. 2%; 8. d = R/3; 11. h2 = R(2^(1/3) - 1).
-- GRAVITATIONAL POTENTIAL: defined as work done in bringing unit mass from infinity to that point without acceleration; V = W/m0; scalar; SI unit J kg^-1, cgs erg g^-1; dimensional formula W/m0 = [ML^2T^-2]/[M] = [M^0 L^2 T^-2].
-- EXPRESSION FOR GRAVITATIONAL POTENTIAL AT A POINT: earth = sphere radius R mass M concentrated at centre O; point P with OP = r, r > R; A, B with OA = x, AB = dx. Force on unit mass at A: F = GM x 1 / x^2 = GM/x^2. dW = F dx = (GM/x^2) dx. W = integral inf->r (GM/x^2) dx = -(GM/x)| = -GM[1/r - 1/inf]. V_P = W = -GM/r ...(i). Notes: (1) V always negative; (2) r = inf -> V_P = 0 (max at infinity); (3) at r = R, V_P = -GM/R.
-- GRAVITATIONAL POTENTIAL AT A POINT DUE TO THE EARTH: Outside: W = -GMm/r for r > R; V = W/m = -GM/r, r > R. Inside the earth: (figure, derivation continues).
-(3) FIGURES: (a) Sphere O, point P at distance r, points A (x) and B (dx) on line produced; (b) Earth with points Q, P, O, arrows F, ds, -ds, r = infinity, r marked.
-
-PAGE 2 (5.18):
-(1) Theory:
-- Potential at P (inside): V_P = [W_inf->P]/m = -1/m[integral inf->R F.ds + integral R->r F.ds] = -1/m[integral inf->R GMm/r^2(-dr) + integral R->r GMm/r^2(-dr)]; [Fds = Fds cos(theta) = Fds]. Result: V_P = -GM[(3R^2 - r^2)/2R^3] = -(GM/2R)[3 - r^2/R^2].
-- Potential at different points: V = -GM/r, r > R; V = -GM/R, r = R; V = -GM[(3R^2 - r^2)/2R^3], r < R; V = (3/2)(-GM/R), r = 0; or V_centre = (3/2) V_surface.
-- RELATION BETWEEN GRAVITATIONAL FIELD AND POTENTIAL: work by external agent to move unit mass slowly through dr in direction of field E = -Edr. Thus dV = -Edr => E = -dV/dr. Gravitational field = negative gradient of potential.
-- Comparison of field and potential of spherical shell (mass M, radius R): (table below).
-- Illustration 5.27: field E = -(20 N kg^-1)(i + j); find V at origin. Sol: V = -integral E.dr = [integral E_x dx + integral E_y dy] = 20x + 20y => V = 0 at origin (0,0).
-- Illustration 5.28: field intensity and potential at centre of base of solid hemisphere mass m, radius R. Sol: elemental disc radius R sin(theta), thickness R d(theta); dM = M/((2/3)pi R^3) pi (R sin(theta))^2 (R d(theta) sin(theta)) => dM = (3M/2) sin^3(theta) d(theta). dE = 2G dM(1 - cos(theta))/(R sin(theta))^2 => dE = 3GM sin(theta)(1 - cos(theta)) d(theta)/R^2. E = integral 0->pi/2 = (3GM/R^2)[-cos(theta) + cos^2(theta)/2]|_0^pi/2 => E = 3GM/2R^2. Potential: dV = -2G dM/r (cosec(theta) - cot(theta)).
-(2) Worked examples: 5.27 answer V = 0; 5.28 E = 3GM/2R^2 (V continues next page).
-(3) FIGURES: (a) Graph V vs x for solid sphere: curve from 0, labels -GM/R at surface (x = R dashed) and -(3/2)GM/R at centre; "Variation of gravitational potential in case of solid sphere". (b) Hemisphere with elemental disc: R sin(theta), R d(theta), R, theta, d(theta), centre O.
-(4) TABLE (shell, mass M radius R): Intensity: i. E = -GM/r^2, r > R; ii. E = -GM/R^2, r = R; iii. E = 0, r < R. Potential: i. V = -GM/r, r > R; ii. V = -GM/R, r = R; iii. V = -GM[(3R^2 - r^2)/2R^3].
-- FIGURE: V vs x for shell: V proportional 1/x outside, V = constant inside, -GM/R at r = R; "Variation of gravitational potential of spherical shell".
-
-PAGE 3 (5.19):
-(1) Theory:
-- (Hemisphere contd.) dV = -3GM sin^3(theta)(cosec(theta) - cot(theta)) d(theta)/(R sin(theta)); V = -(3GM/R) integral 0->pi/2 (sin(theta) - cos(theta) sin(theta)) d(theta) = -(3GM/R)[-cos(theta) + cos^2(theta)/2]|_0^pi/2 => V = -3GM/2R.
-- Alternative method: hemispherical shell radius r thickness dr; dm = M/((2/3)pi R^3)(2 pi r^2 dr) or dm = 3M r^2 dr/R^3. dV = -G dm/r = -3GM r dr/R^3; V = integral 0->R dV = -3GM/2R.
-- GRAVITATIONAL POTENTIAL ENERGY: PE = energy stored at that position; change in PE = work done by forces; path-independent => gravitational forces conservative. Body at infinity: PE = 0 (zero level). If W0 = zero level and W = work to raise from zero level: PE = W + W0. If initially at infinity, W0 = 0, PE = W. GPE of body at a point = work done bringing it from infinity without acceleration.
-- EXPRESSION FOR GRAVITATIONAL POTENTIAL ENERGY: earth mass M radius R, mass at centre O; body mass m at P, OP = r > R; OA = x, AB = dx. F = GMm/x^2. dW = F dx = (GMm/x^2) dx. W = integral inf->r GMm/x^2 dx = -GMm[1/r - 1/inf] = -GMm/r ...(i). U = -GMm/r ...(ii). U = V_P x m; GPE = gravitational potential x mass. For 3+ particles: sum over pairs; U_total = U_12 + U_13 + U_23 = -(m1 m2/r_12 + m1 m3/r_13 + m2 m3/r_23) ...(iii). |U_total| = work needed to separate particles to infinity.
-- Discussion of Result: (1) negative sign shows PE due to attractive force by earth; work done by gravitational field bringing body from infinity. (2) as r increases, U increases (less negative); r = inf -> U = 0 (maximum).
-(2) Worked examples: Illustration 5.29: three particles mass m at corners of equilateral triangle side d. (a) U1 = U12 + U23 + U31 = -3Gmm/d = -3Gm^2/d; (b) d -> 2d: U_f = -3Gm^2/2d; W = U_f - U_i = 3Gm^2/2d.
-- Illustration 5.30: g on surface, gain in PE raising mass m from surface to height R. Sol: g = GM/R^2, GM = gR^2 ...(i). U1 = -GMm/R, U2 = -GMm/2R; U2 - U1 = GMm/2R = (gR^2)m/2R = (1/2)mgR.
-- Illustration 5.31: masses m and M start at rest at infinite separation; find speeds at separation d. Sol: Loss in GPE = Gain in KE: GMm/d = (1/2)mv1^2 + (1/2)Mv2^2; momentum conservation 0 = mv1 - Mv2; => v1 = sqrt(2GM^2/(d(m+M))), v2 = sqrt(2Gm^2/(d(m+M))).
-(3) FIGURES: (a) Sphere O, P, dx, B, A with distances r and x; (b) hemispherical shell cross-section radius r, thickness dr; (c) Earth (mass M_E) with U vs r graph: curve rising to 0 as r -> inf, U = -GM_E m/R at r = R_E; note "potential energy goes to zero as r approaches infinity"; (d) three particles 1, 2, 3 triangle with separations r_12, r_13, r_23; (e) triangle A, B, C each mass m, side d, angle 60 deg.
-
-PAGE 4 (5.20):
-(1) Theory:
-- (3) Move mass m from r1 to r2: delta-U = integral r1->r2 GMm/x^2 dx = GMm[1/r1 - 1/r2] ...(iv). If r1 > r2, delta-U negative (PE decreases nearer earth).
-- (4) Surface to height h (r1 = R, r2 = R + h): delta-U = GMm[1/R - 1/(R+h)] = (GMm/R)[1 - (1 + h/R)^-1] = (GMm/R)[1 - (1 - h/R + ...)] (binomial) = GMm h/R^2 = (GM/R^2) m h = mgh. So delta-U = mgh.
-- Important Points: PE of point mass m at r (>R): (GMmh/R^2) = gmh form; PE at surface relative to infinity: U = -GMm/R (r = R); PE at centre of earth: U = mV_C = -(3/2)GMm/R [V_C = (3/2)V_S = -3GM/2R]; PE at centre is minimum but not zero.
-(2) Worked examples: Illustration 5.32 (bottom left, setup): three particles each mass m at corners of equilateral triangle side d; calculate (a) PE of system, (b) work done if side changed d -> 2d. (Solution on previous page: (a) U1 = -3Gm^2/d; (b) W = 3Gm^2/2d.)
-- Illustration 5.29 (top right): Sol: (a) U1 = U12 + U23 + U31 = -3Gmm/d = -3Gm^2/d; (b) U_f = -3Gm^2/2d; W = U_f - U_i = 3Gm^2/2d.
-- Illustration 5.30: gain in PE raising object mass m from surface to height R: U2 - U1 = GMm/2R = (gR^2)m/2R = (1/2)mgR.
-- Illustration 5.31: two masses m, M from rest at infinity, speeds at separation d: v1 = sqrt(2GM^2/(d(m+M))), v2 = sqrt(2Gm^2/(d(m+M))).
-(3) FIGURE: equilateral triangle A, B, C, each corner mass m, side d, angle 60 deg at C.
-(4) No table.
-
-PAGE 5 (5.21):
-(2) Worked examples:
-- Illustration 5.32: body released far from earth's surface; speed near surface; g = 9.8 m/s^2, R = 6.37 x 10^6 m. Sol: 0 + 0 = (1/2)mv^2 - GMm/R; v = sqrt(2GM/R) = sqrt(2(R^2 g)/R) = sqrt(2Rg) approx 11.2 x 10^3 m/s.
-- Illustration 5.33: velocity to throw body vertically up to reach height 10R; R = 6.4 x 10^8 m (as printed), earth mass = 6 x 10^24 kg, G = 6.7 x 10^-11 Nm^2 kg^-2. Sol: U(R) = -GMm/11R; U(11R) = -GMm/11R (at 11R from centre); U(11R) - U(R) = (10/11)GMm/R; (1/2)mv^2 = (10/11)GMm/R => v = sqrt((20/11)GM/R); substituting: v = sqrt[(20 x 6.7e-11 x 6e24)/(11 x 6.4e6)] = 1.07 x 10^4 m/s.
-- Illustration 5.34: two stars distance 10a apart, masses M and 16M, radii a and 2a; body fired from larger star surface towards smaller; minimum speed? Sol: point P where net field zero: GM/r^2 - G(16M)/(10a - r)^2 = 0 => (10a - r)^2 = 16r^2 => 10a - r = 4r => r = 2a. V_P = -GM/2a - G(16M)/a = -GM/2a - 2GM/a = -5GM/2a. Energy condition: (1/2)mv^2 - G(16M)m/2a - GMm/8a = m v_P => v^2/2 - 8GM/a - GM/8a = -5GM/2a => v^2 = 45GM/4a => v_min = (3/2)sqrt(5GM/a).
-- Illustration 5.35: more energy to lift satellite to 1600 km than to orbit there (R = 6400 km)? Same for 3200 km, 4800 km? Sol: E1 = -GMm/(R+h) - (-GMm/R) = GMm(1/R - 1/(R+h)) = GMm h/(R(R+h)). E2 = KE = (1/2)m(GM/r) = GMm/2r = GMm/2(R+h). E1/E2 = 2h/R = 2(1600)/6400 = 1/2 = 0.5. h = 3200 km: E1/E2 = 2(3200)/6400 = 1.10 (as printed). h = 4800 km: E1/E2 = 2(4800)/6400 = 3/2 = 1.5.
-(3) FIGURE: two spheres: small mass M radius a, large mass 16M radius 20a, separation 10a; point P on line where field zero, distance r from M; V arrow from larger planet.
-(4) No table.
-
-PAGE 6 (5.22):
-(1) Theory:
-- ESCAPE SPEED: minimum velocity of projection to just overcome gravitational pull = escape velocity. Earth sphere mass M radius R; body mass m at P distance x: F = GMm/x^2. dW = F dx = (GMm/x^2) dx ...(i). W = integral R->inf GMm/x^2 dx = -GMm[1/inf - 1/R] = GMm/R. KE at surface = this work: (1/2)m v_e^2 = GMm/R => v_e = sqrt(2GM/R) ...(ii). With g = GM/R^2: v_e = sqrt(2gR^2/R) => v_e = sqrt(2gR) ...(iii). Note: air resistance neglected; actual escape speed slightly greater.
-- Important Points: escape speed depends on planet mass and size (Jupiter > earth); independent of mass of body; independent of mass m and angle of projection; depends on planet's mass and radius. For earth g = 9.8 m/s^2, R = 6.4 x 10^6 m: v_e = sqrt(2 g R_e) = sqrt(2 x 9.8 x 6.4 x 10^6) = 11.2 x 10^3 m/s = 11.2 km/s. If v < v_e: body reaches a height, may orbit or fall back. If v > v_e: escapes with residual speed v': (1/2)mv^2 + (-GMm/R) = (1/2)mv'^2 + 0; v'^2 = v^2 - 2GM/R = v^2 - v_e^2 [v_e = sqrt(2GM/R)]; v' = sqrt(v^2 - v_e^2).
-(2) Worked examples:
-- Illustration 5.36: escape speed on planet mass 7.5 x 10^25 g, radius 1.6 x 10^6 m; G = 6.67 x 10^-8 dyne cm^2 g^-2. Sol: M = 7.5 x 10^25 g, R = 1.6 x 10^8 cm; v_e = sqrt(2GM/R) = sqrt(2 x 6.67e-8 x 7.5e25/1.6e8) = 2.5006 x 10^5 cm/s.
-- Illustration 5.37: escape speed from earth 11 km/s; planet radius twice earth, same mean density; find escape speed. Sol: v_e = sqrt(2GM/R) = sqrt((2G/R) x (4/3) pi R^3 rho) = sqrt(8 pi G rho R^2 / 3); v_e proportional R => planet v_e = 2 x 11 = 22 km/s.
-(3) FIGURE: earth with radius R, body of mass m at point P distance x from centre, point A on surface, point Q at infinity, dx element, upward arrow.
-(4) No table (Important Points box as above).
