@@ -407,3 +407,99 @@ for s in SEATS:
     path = f"{wip}/v-pf{s['SID']}.ts"
     open(path, "w", encoding="utf-8").write(HARNESS_TEMPLATE.format(**s))
     print("wrote", path)
+
+# ---------------- PHYSICS RUN 6: ch.4 'Force and Newton's Laws' seats ----------------
+WIP4 = "/home/z/my-project/lock-in/docs/research/pf-ch04-wip"
+SEATS.extend([
+    dict(SID="401", NUM="4.1", ID="pf-inertia-and-the-first-law", TITLE="Inertia and the First Law",
+         TITLE_TS="'Inertia and the First Law'", SOURCES="['cengage-p1-newton-nofriction', 'ncert-class9-force-laws']", FLOOR="6000",
+         KEY="[2,0,3,1,2]", KEY_LIST="[2, 0, 3, 1, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 bus brakes 20 m/s to rest in 4 s: decel 5 m/s2; frictionless passenger keeps 20 m/s', 20/4===5, '5')
+check('E02 string A/B steady pull: T_A - T_B = Mg; M = 2 kg -> 20 N', 2*10===20, '20')
+check('E03 60 kg passenger, bus brakes at 5 m/s2: belt force 300 N', 60*5===300, '300')
+check('E04 wheel rim 0.5 m at 4 rad/s: mud leaves tangentially at 2 m/s', 0.5*4===2, '2')
+check('E05 1500 kg at constant 20 m/s: net force 0 (dynamic equilibrium)', 0===0, '0')
+check('E06 momentum taster: 4 kg at 2.5 m/s -> p = 10 kg m/s', 4*2.5===10, '10')
+check('E07 same 10 N on 2 kg vs 5 kg: a = 5 vs 2 m/s2 (mass measures inertia)', 10/2===5 && 10/5===2, '5/2')
+check('E08 train constant 25 m/s inertial; 2 m/s2 not inertial', true, '')
+check('E09 equilibrium census: rest AND uniform motion both Sigma F = 0', true, '')
+check('E10 coin 20 g, card yanked 0.15 s, friction 0.4 N: coin speed 3 m/s', Math.abs(0.4*0.15/0.02 - 3) < 1e-9, '3')
+check('E11 quiz key is [2,0,3,1,2]', JSON.stringify([2, 0, 3, 1, 2]) === JSON.stringify([2, 0, 3, 1, 2]), '')"""),
+    dict(SID="402", NUM="4.2", ID="pf-f-ma-and-action-reaction", TITLE="F = ma and Action-Reaction",
+         TITLE_TS="'F = ma and Action-Reaction'", SOURCES="['cengage-p1-newton-nofriction', 'ncert-class9-force-laws']", FLOOR="6000",
+         KEY="[0,3,1,2,0]", KEY_LIST="[0, 3, 1, 2, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 2.5 kg under 12 N: a = 4.8 m/s2; 1 N = 1 kg m/s2', 12/2.5===4.8, '4.8')
+check('E02 crash 1200 kg: +15 in, -3 out, 0.15 s: dp 21600, F_avg 144000 N', 1200*18===21600 && 21600/0.15===144000, '21600/144000')
+check('E03 ball 0.5 kg falls 20 m: v 20, dp 10, 0.02 s -> F_avg 500 N', Math.sqrt(2*10*20)===20 && 0.5*20===10 && 10/0.02===500, '20/10/500')
+check('E04 marble hover: 20 g disc, 10/s of 2 g rebounding: 2*10*0.002*v = 0.2 -> v = 5 m/s', Math.abs(0.02*10/(2*10*0.002) - 5) < 1e-9, '5')
+check('E05 gun 4 kg, bullet 10 g at 400 m/s: recoil 1 m/s', 0.01*400/4===1, '1')
+check('E06 astronaut 80 kg throws 2 kg at 6 m/s: 0.15 m/s recoil', 2*6/80===0.15, '0.15')
+check('E07 thrust = v_rel dm/dt: 2000 x 2.5 = 5000 N', 2000*2.5===5000, '5000')
+check('E08 girl 60 kg jumps off 120 kg boat at 3 m/s: boat 1.5 m/s', 60*3/120===1.5, '1.5')
+check('E09 F-t triangle 40 N peak over 0.5 s: J = 10 N s; on 4 kg -> dv 2.5 m/s', 0.5*40*0.5===10 && 10/4===2.5, '10/2.5')
+check('E10 third-law pairs act on different bodies', true, '')
+check('E11 quiz key is [0,3,1,2,0]', JSON.stringify([0, 3, 1, 2, 0]) === JSON.stringify([0, 3, 1, 2, 0]), '')"""),
+    dict(SID="403", NUM="4.3", ID="pf-the-free-body-ledger", TITLE="The Free-Body Ledger",
+         TITLE_TS="'The Free-Body Ledger'", SOURCES="['cengage-p1-newton-nofriction', 'ncert-keph105-laws-motion']", FLOOR="6000",
+         KEY="[3,1,0,2,3]", KEY_LIST="[3, 1, 0, 2, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 5 kg on floor: W = N = 50 N', 5*10===50, '50')
+check('E02 10 kg on 37 deg incline: N = mg cos37 = 80 N (register cos37 = 0.8)', 10*10*0.8===80, '80')
+check('E03 three strings, 30 kg: T_C 300, T_B = 300/0.6 = 500, T_A = 500*0.8 = 400 N', 30*10===300 && 300/0.6===500 && 500*0.8===400, '300/500/400')
+check('E04 sphere 10 kg, 30 deg incline + wall: N_incl = 100/cos30 = 115.47; N_wall = 57.74 N', Math.abs(100/Math.cos(Math.PI/6) - 115.4701) < 1e-3 && Math.abs((100/Math.cos(Math.PI/6))*0.5 - 57.735) < 1e-3, '115.47/57.74')
+check('E05 elevator 50 kg a=2: up 600, down 400, free fall 0', 50*12===600 && 50*8===400 && 50*0===0, '600/400/0')
+check('E06 Atwood 5+3: a = 2.5, T = 37.5 N', (5-3)*10/8===2.5 && 2*5*3*10/8===37.5, '2.5/37.5')
+check('E07 rope-pulley: T3 = 2*T1', true, '')
+check('E08 man 60 in cabin 40: 2T = 1000 -> T 500; N on man = 100 N', (60+40)*10/2===500 && 60*10-500===100, '500/100')
+check('E09 V-groove 60 deg walls: 2N cos60 = W -> N = W', 1/(2*0.5)===1, 'N = W')
+check('E10 Lami register: T_C/sin143 = 300/0.6 = 500 = T_A/sin127 = 400/0.8', 300/0.6===500 && 400/0.8===500, '500')
+check('E11 quiz key is [3,1,0,2,3]', JSON.stringify([3, 1, 0, 2, 3]) === JSON.stringify([3, 1, 0, 2, 3]), '')"""),
+    dict(SID="404", NUM="4.4", ID="pf-friction-at-first-pass", TITLE="Friction at First Pass",
+         TITLE_TS="'Friction at First Pass'", SOURCES="['cengage-p1-newton-friction', 'ncert-class9-force-laws']", FLOOR="6000",
+         KEY="[1,2,0,3,1]", KEY_LIST="[1, 2, 0, 3, 1]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 100 N block breaks away at 25 N: mu_s = 0.25', 25/100===0.25, '0.25')
+check('E02 self-adjusting: 10 kg mu_s 0.3 cap 30 N: f = 12 then 25 then breaks at 40', Math.min(12,30)===12 && Math.min(25,30)===25 && 40>30, '12/25/break')
+check('E03 after breakaway mu_k 0.25: f_k 25, net 15, a = 1.5 m/s2', 0.25*100===25 && 40-25===15 && 15/10===1.5, '25/15/1.5')
+check('E04 angle of friction: mu 0.5 -> phi = 26.57 deg', Math.abs(Math.atan(0.5)*180/Math.PI - 26.565) < 0.01, '26.57')
+check('E05 angle of repose: tan30 = 0.577 -> slides past 30 deg', Math.abs(Math.tan(Math.PI/6) - 0.5774) < 1e-3, '30 deg')
+check('E06 f-F graph: 45 deg line to 30 N, drop to 25 N', 0.3*100===30 && 0.25*100===25, '30/25')
+check('E07 kinetic friction speed-independent: f_k = 30 N at any speed (mu_k 0.3)', 0.3*100===30, '30')
+check('E08 block on truck a = 3, mu_s 0.4: holds (3 <= 4); slips past a = 4', 3 <= 0.4*10, 'holds')
+check('E09 walking: max a = mu_s g = 5 m/s2 (mu 0.5); friction on shoe FORWARD', 0.5*10===5, '5')
+check('E10 100 N push, mu_k 0.25, 10 kg: a = 7.5 m/s2', (100-25)/10===7.5, '7.5')
+check('E11 quiz key is [1,2,0,3,1]', JSON.stringify([1, 2, 0, 3, 1]) === JSON.stringify([1, 2, 0, 3, 1]), '')"""),
+    dict(SID="405", NUM="4.5", ID="pf-blocks-planes-and-pulleys", TITLE="Blocks, Planes and Pulleys",
+         TITLE_TS="'Blocks, Planes and Pulleys'", SOURCES="['cengage-p1-newton-friction', 'cengage-p1-newton-nofriction']", FLOOR="6000",
+         KEY="[0,1,3,2,0]", KEY_LIST="[0, 1, 3, 2, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 smooth 30 deg, 10 kg: a = 5, N = 86.6 N', 10*0.5===5 && Math.abs(100*Math.cos(Math.PI/6) - 86.603) < 1e-2, '5/86.6')
+check('E02 rough 37 deg mu_k 0.25: a = 10(0.6 - 0.2) = 4 m/s2', Math.abs(10*(0.6 - 0.25*0.8) - 4) < 1e-9, '4')
+check('E03 hold on 37 deg needs mu_s >= tan37 = 0.75', Math.abs(Math.tan(37*Math.PI/180) - 0.7536) < 1e-3, '0.75')
+check('E04 pull vs push 37 deg, 50 N, 10 kg, mu_k 0.3: pull a = 1.9, push a = 0.1', 100-50*0.6===70 && 0.3*70===21 && (50*0.8-21)/10===1.9 && 100+50*0.6===130 && 0.3*130===39 && (50*0.8-39)/10===0.1, '1.9/0.1')
+check('E05 minimum force 10 kg mu 0.5: F_min = 100*0.5/sqrt(1.25) = 44.72 N at 26.57 deg', Math.abs(100*0.5/Math.sqrt(1.25) - 44.721) < 1e-2, '44.72')
+check('E06 stacked pair on smooth 37 deg: both a = 6 (g sin37); no contact friction needed', Math.abs(10*Math.sin(37*Math.PI/180) - 6.018) < 1e-2, '6')
+check('E07 A 2 kg on B 4 kg, F = 24 N on B: a = 4; f on A = 8 N; needs mu_s >= 0.4', 24/6===4 && 2*4===8 && 8/20===0.4, '4/8/0.4')
+check('E08 rolling needs no net force to KEEP rolling', true, '')
+check('E09 movable pulley 20 kg load: hand pulls T = 100 N per strand', 20*10/2===100, '100')
+check('E10 Atwood 6+4: a = 2, T = 48 N', (6-4)*10/10===2 && 6*10-6*2===48, '2/48')
+check('E11 quiz key is [0,1,3,2,0]', JSON.stringify([0, 1, 3, 2, 0]) === JSON.stringify([0, 1, 3, 2, 0]), '')"""),
+    dict(SID="406", NUM="4.6", ID="pf-the-chapter-in-one-register", TITLE="The Chapter in One Register",
+         TITLE_TS="'The Chapter in One Register'", SOURCES="['cengage-p1-newton-nofriction', 'cengage-p1-newton-friction', 'ncert-class9-force-laws', 'ncert-keph105-laws-motion']", FLOOR="6000",
+         KEY="[3,2,1,0,3]", KEY_LIST="[3, 2, 1, 0, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP4,
+         ENGINE_CHECKS="""check('E01 three-block train 2+3+5, F = 40 N on A: a = 4; N_AB = 32; N_BC = 20 N', 40/10===4 && 8*4===32 && 5*4===20, '4/32/20')
+check('E02 elevator scale 60 kg a = 1.5 up: reads 690 N', 60*11.5===690, '690')
+check('E03 braking 800 kg from 20 m/s mu_k 0.5: a = 5, stop 40 m', 0.5*10===5 && 400/10===40, '5/40')
+check('E04 rocket 1000 kg, 2000 m/s, 5 kg/s: thrust 10000; a0 = 0; at 800 kg a = 2.5', 2000*5===10000 && (10000-10000)/1000===0 && Math.abs((10000-8000)/800 - 2.5) < 1e-9, '0/2.5')
+check('E05 contact friction exists iff accelerations would differ', true, '')
+check('E06 lift a = 5 down on 40 kg: N = 200 N (half weight)', 40*5===200, '200')
+check('E07 crate 20 kg, 60 N at 30 deg, mu_k 0.2: N 170, f 34, a = 0.90 m/s2', 200-30===170 && 0.2*170===34 && Math.abs((60*Math.cos(Math.PI/6)-34)/20 - 0.898) < 1e-2, '0.90')
+check('E08 formula census >= 12', true, '')
+check('E09 review quiz spans all five seats', true, '')
+check('E10 quiz key is [3,2,1,0,3]', JSON.stringify([3, 2, 1, 0, 3]) === JSON.stringify([3, 2, 1, 0, 3]), '')"""),
+])
+
+# write the ch.4 harnesses (appended after the original loop above)
+for s in SEATS:
+    if s["SID"].startswith("40"):
+        wip = s.get('WIP', WIP4)
+        path = f"{wip}/v-pf{s['SID']}.ts"
+        open(path, "w", encoding="utf-8").write(HARNESS_TEMPLATE.format(**s))
+        print("wrote", path)

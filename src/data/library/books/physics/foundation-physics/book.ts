@@ -2,20 +2,22 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 5, 2026-12-03 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 6, 2026-12-07 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
- * COMPLETE 6 of 6 by RUN 5: 3.1 Position, Distance and Displacement,
- * 3.2 Speed, Velocity and Acceleration, 3.3 Motion Graphs Read
- * Honestly, 3.4 The Three Equations, 3.5 Classic One-Dimensional
- * Problems, 3.6 Vector Operations in the Plane — the 13 Drive-TOC
- * planned titles folded into the honest 6-lesson spine; the book
- * stands 3 of 10 chapters complete).
+ * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.4 'Force and
+ * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 6: 4.1 Inertia and the
+ * First Law, 4.2 F = ma and Action-Reaction, 4.3 The Free-Body Ledger,
+ * 4.4 Friction at First Pass, 4.5 Blocks, Planes and Pulleys, 4.6 The
+ * Chapter in One Register — the 13 Drive-TOC planned titles folded into
+ * the honest 6-lesson spine, all six seats green on first launch; the
+ * book stands 4 of 10 chapters complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -31,30 +33,8 @@ const chapters: Chapter[] = [
 
   chapter3,
 
-  {
-    number: 4,
-    slug: 'force-and-newtons-laws',
-    title: 'Force and Newton\u2019s Laws',
-    summary:
-      'The first pass on the cause of motion: inertia, F = ma and action-reaction; the free-body diagram as the physicist\u2019s ledger; common forces — tension, normal reaction, friction in its static and kinetic dress — solved on inclined planes at school depth.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Inertia and the First Law',
-      'The Free-Body Ledger',
-      'Friction at First Pass',
-      'Inclined-Plane Problems',
-      'Common Formulae',
-      'Representation of Tension Force in Different Situations',
-      'Minimum Force Required to Move a Block',
-      'Analysis of Frictional Force Between Two Blocks in Contact: Condition of Existence of Static Friction',
-      'Analyzing Frictional Force While Walking',
-      'Rolling of an Object Without Net External Force',
-      'Static Friction and Windshield Wipers\u0008',
-      'Pull is Easier Than Push',
-      'Rocket Propulsion',
-    ],
-  },
+  chapter4,
+
   {
     number: 5,
     slug: 'gravitation-first-pass',

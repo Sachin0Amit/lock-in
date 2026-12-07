@@ -1237,3 +1237,19 @@ server.log
 !/scripts/sweep_vlm_pf3.sh
 !/scripts/measure_pf3_census.py
 !/scripts/fix_pf3_rider_defects.py
+
+# physics run 6: ch.4 pipeline + ledger close
+!/scripts/pin_check_pf4.py
+!/scripts/assemble_pf4.py
+!/scripts/verify-pf-ch04.ts
+!/scripts/run6_ledger_close.py
+!/scripts/extract_pf4_refs.py
+!/scripts/gen-pf4-e2e.py
+!/scripts/e2e-pf4.sh
+!/scripts/e2e-pf-41.page.js
+!/scripts/e2e-pf-42.page.js
+!/scripts/e2e-pf-43.page.js
+!/scripts/e2e-pf-44.page.js
+!/scripts/e2e-pf-45.page.js
+!/scripts/e2e-pf-46.page.js
+!/scripts/sweep_vlm_pf4.sh

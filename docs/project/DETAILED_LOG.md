@@ -4387,3 +4387,22 @@ Geometry (book 5 of the Mathematics shelf) ch.12 'The Synthesis and the Doorstep
 **Shipped:**
 - src/data/library/books/computer-science/digital-logic-design/ch-05.ts — regenerated (483,770 bytes): six lessons 5.1-5.R, status 'complete', plannedLessons [].
 - src/data/library/books/computer-science/digital-logic-design/book.ts — STATUS header → chapters 1-5 COMPLETE (CS RUNS 16-28, 30 lessons); chapter 6 next per the CS pointer.
+
+### 2026-12-07 — PHYSICS RUN 6 — foundation-physics ch.4 close
+
+**New scripts:**
+- scripts/pin_check_pf4.py — the ch.4 pin engine (66/66 green pre-prose).
+- scripts/gen_pf_harnesses.py — extended with the six ch.4 seats (WIP4; engine checks from the pin register).
+- docs/research/pf-ch04-wip/v-pf401..406.ts — the six seat harnesses (generated).
+- scripts/assemble_pf4.py — the ch.4 assembler (ch-04.ts + verify-pf-ch04.ts + book.ts swap + STATUS).
+- scripts/gen-pf3-e2e.py + scripts/e2e-pf3.sh + e2e-pf-31..36.page.js — the RUN-5 rider battery (the aref-selector repair).
+- scripts/sweep_vlm_pf3.sh — the RUN-5 rider VLM sweep (58 crops).
+- scripts/measure_pf3_census.py, scripts/fix_pf3_rider_defects.py, scripts/extract_pf4_refs.py — census, rider fixes, reference extraction.
+- scripts/gen-pf4-e2e.py + scripts/e2e-pf4.sh + e2e-pf-41..46.page.js + scripts/sweep_vlm_pf4.sh — the ch.4 chapter battery.
+
+**Shipped:**
+- src/data/library/books/physics/foundation-physics/ch-04.ts — NEW (2,216 lines): six lessons 4.1-4.6, status 'complete'.
+- src/data/library/books/physics/foundation-physics/ch-03.ts — the rider fixes (2 label relocations + 76 superscript conversions) with parts 302-305 re-synced.
+- src/data/library/books/physics/foundation-physics/book.ts — chapter4 swap + STATUS header (4 of 10 complete).
+- scripts/verify-pf-ch04.ts — NEW: the chapter verifier (485/485).
+- docs/research/pf-ch04-wip/ — SPEC_CORE, six seat briefs, two reference banks, six green parts, six harnesses.

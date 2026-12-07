@@ -1,0 +1,435 @@
+
+
+===== BATCH pages 1-6 =====
+
+PAGE 1: (Chapter opener / contents page)
+
+- Mechanics I; CHAPTER 7: Newton's Laws of Motion (With Friction), pp. 7.1–7.48
+- Contents list: Introduction 7.1; Friction and Frictional Force 7.1; Static and Kinetic Friction 7.1; Properties of Friction 7.1; Direction of Frictional Force 7.2; Concept Application Exercise 7.1 (7.9); Angle of Friction 7.10; Pull is Easier Than Push 7.10; Minimum Force Required to Move a Block 7.10; Angle of Repose or Angle of Sliding 7.11; Two Blocks in Contact Moving on an Inclined Plane 7.16; Concept Application Exercise 7.2 (7.17); Analysis of Frictional Force Between Two Blocks in Contact: Condition of Existence of Static Friction 7.18; Friction Acting on Multiple Surfaces 7.21; If Force Applied on Lower Block 7.21; If Force Applied on Upper Block 7.21; Analyzing Frictional Force While Walking 7.25; Concept Application Exercise 7.3 (7.26); Exercises 7.28 (Single Correct Answer Type 7.28; Multiple Correct Answers Type 7.34; Linked Comprehension Type 7.37; Matrix Match Type 7.41; Numerical Value Type 7.43); Archives 7.45; Answers Key 7.48.
+
+PAGE 2: (7.1)
+
+(1) Theory:
+- INTRODUCTION: Previous chapter ignored friction; here objects moving with friction are modelled. When an object moves on a surface or through a viscous medium (air/water), resistance arises from interaction with surroundings — this resistance is a force of friction.
+- FRICTION AND FRICTIONAL FORCE: Component of contact force parallel to surface resists relative motion of object w.r.t. contacting surface; resistive force = frictional force. Friction arises from nature of two surfaces: contact only at few points (peaks); microscopic contact area much less than apparent macroscopic area (perhaps thousands of times less). At contact points molecules exert strong attractive intermolecular forces ("cold welds"); friction partly from peaks physically blocking each other, partly from chemical bonding ("spot welds"); ultimately an electrical interaction between atoms/molecules. Frictional forces oppose tendency of contacting surfaces to slip relative to each other.
+- STATIC AND KINETIC FRICTION: Friction acts only when there is relative motion or tendency of relative motion between contact surfaces; frictional forces oppose relative (or impending) motion; direction parallel to surfaces in contact. Block resting on rough surface with no tendency: no friction. Block pushed but not sliding: friction (static) exactly balances pushing force; this stage is called static friction. When block finally slides: kinetic friction. Distinguish static friction (object at rest relative to supporting surface) vs kinetic friction (object moving across surface).
+- PROPERTIES OF FRICTION: For a dry, unlubricated body pressed against a surface, frictional force has three properties (listed next page).
+
+(2) No worked examples.
+
+(3) Figures:
+- Intro figure: man pushing cube on plank; magnified view of contact: "Two surfaces in contact", "Actual contact points", "Very few points are actual in contact", "Molecular bonds between the two materials. These bonds break while sliding."
+- Three-panel box: Fig. (a) block resting on rough surface, label "Surface with friction", caption "The block is resting on rough surface". Fig. (b) man tries to slide block but block not sliding. Fig. (c) block with frictional force f (force applied by surface on block, opposing) and force F applied by man on block.
+
+(4) No table.
+
+PAGE 3: (7.2)
+
+(1) Theory:
+- Property 1: For external force on object at rest, frictional force exactly equal in magnitude, opposite in direction to external force (or its component along contact surface). If body does not move, static friction and parallel component balance each other.
+- Property 2: If applied force increases, block "breaks away" and slides. Magnitude f_s of static friction has any value from zero up to a maximum depending on applied force. f_s <= f_s,max ... (i). Equality holds at verge of slipping: f = f_s,max = mu_s N, where mu_s = coefficient of static friction, N = normal force; this is impending motion. If applied parallel component exceeds f_s,max, body slides.
+- Property 3: If body slides, frictional force rapidly decreases to f_k given by f_k = mu_k N ... (ii). N measures how firmly body presses against surface; mu_k = coefficient of kinetic friction, always >= 0 (mu_k = 0 is frictionless approximation, never perfectly reached); in almost all cases mu_k < 1 (some racing tire surfaces can exceed 1). Direction of kinetic friction is always opposite to direction of motion of object relative to the surface.
+- Important Points (boxed): friction on moving object proportional to normal force; friction independent of size of contact area; friction depends on roughness of surfaces (smoother interface -> less friction); friction independent of velocity of object.
+- Bulleted box: Static friction = tangential contact force preventing relative sliding between points of contact. 0 <= f_s <= mu_s N. Static friction is of self-adjusting nature and can change its magnitude and direction as per requirement. mu_k and mu_s depend on nature of surfaces; mu_k generally less than mu_s. Direction of friction opposite to actual motion (kinetic) or impending motion (static) relative to contacting surface.
+- DIRECTION OF FRICTIONAL FORCE: Block on horizontal floor given initial push; block stops after travelling some distance. Retarding force = kinetic frictional force; direction of friction opposite to relative motion; kinetic friction opposite velocity. Example: plank (1) moves on rough horizontal surface with velocity 2v; block (2) projected with velocity v in same direction; top of plank rough. Relative velocity of block w.r.t. plank: v21 = v2 - v1 = v(i) - 2v(i) = -v(i). Block observed to move left w.r.t. plank, so friction f_k2 acts forward on block (opposing relative velocity v21); equal and opposite kinetic friction f_k1 acts backward on plank (action-reaction pair). As plank moves right w.r.t. ground, kinetic friction f_k1 on plank (bottom surface) is towards left.
+
+(2) No worked examples (only illustrative discussion above).
+
+(3) Figures:
+- Small figure: block on floor with velocity v to right, friction f_k to left; label "f_k opposes v".
+- Graph: friction f vs applied force F; region "Static friction": f < f_max (= mu_s N) rising along 45-degree line; slipping begins (f_max = mu_s N) at peak f_max; then "Kinetic friction" region: f_k = mu_k N (lower horizontal line); axis F.
+- Pulley/plank figure: Observer 1 and Observer 2 standing beside plank (1) moving at 2v; block (2) on plank with velocity v; friction f_k2 forward on block, f_k2 backward on plank top, f_k1 on bottom surface of plank; relative velocity v21 arrow left; caption: "f_k2 on the block opposes v21 and f_k2 on this plane opposes v12; f_k1 on bottom surface of the plank opposes the relative motion of plank w.r.t. ground."
+
+(4) No table.
+
+PAGE 4: (7.3)
+
+(1) Theory: continued direction discussion — plank moves right w.r.t. observer (1)/ground; kinetic friction f_k1 on plank towards left. Second example: block at rest in accelerating cart (acceleration a); frictional force f is the only horizontal force causing block's acceleration; friction is static nature and acts in forward direction.
+
+(2) Worked examples:
+- ILLUSTRATION 7.1: Block mass 1 kg sliding on rough platform with velocity 2 m/s; external force F = 1 N acting opposite to velocity as shown. Find direction of kinetic friction (a) on block exerted by ground, (b) on ground exerted by block. Sol: kinetic friction opposite relative motion of surface; contact point moves right, so kinetic friction on block acts left, on ground acts right.
+- ILLUSTRATION 7.2: Two blocks A (upper) and B (lower) moving on rough platform; A moves at 4 m/s, B at 2 m/s (same direction). All surfaces rough. Find direction of kinetic friction on each block. Sol: relative motion of A w.r.t. B is right; friction on A acts left, friction on B (top) acts right. Relative motion of B w.r.t. platform is right; kinetic friction on lower surface of B acts left, on platform acts right.
+- ILLUSTRATION 7.3: Block of mass m at rest on rough inclined plane (angle theta); mu_s and mu_k given. Is there friction on block? Draw FBD and calculate frictional force. Sol: block at rest but gravity component parallel to incline gives tendency to slide down; friction acts up the incline, static nature; friction = mg sin(theta) (self-adjusting, balances weight component).
+- ILLUSTRATION 7.4: Block weight 100 N on horizontal surface just begins to move when horizontal force 25 N applied. Determine mu_s. Sol: at point of sliding frictional force = mu_s N; N = 100 N; mu_s N = 25 => mu_s = 0.25.
+- ILLUSTRATION 7.5: Determine magnitude of frictional force and acceleration in each case. Case I: 10 kg block, driving force 20 N, mu_k = 0.25, mu_s = 0.3. Case II: 10 kg block, driving force 60 N, mu_k = 0.25, mu_s = 0.3. Sol continued on next page: force parallel to surface = driving force.
+
+(3) Figures:
+- Cart figure: block on wheeled accelerating cart, frictional force f forward on block, acceleration a to right.
+- Illustration 7.1 figure: block "1 kg" with velocity V = 2 m/s arrow right, F = 1 N arrow left.
+- Illustration 7.1 sol figure: same block with friction f left on block and f right on ground.
+- Illustration 7.2 figure: stacked blocks A (4 m/s) on B (2 m/s) on platform; sol figure shows friction f left on A, f right on B top, f_k left on B bottom, f_k right on platform.
+- Illustration 7.3 figure: block on rough inclined plane, base angle theta, "Rough" label; FBD: forces mg sin(theta) (down incline), mg cos(theta) (perpendicular into incline), mg (down), N (normal), f (up incline); labels "Action and reaction pairs", "Free body diagram of block".
+- Illustration 7.4 FBD: block with N up, 100 N down, 25 N applied right, mu_s N left.
+- Illustration 7.5 figure: Case I: 10 kg block with 20 N horizontal force, mu_k = 0.25, mu_s = 0.3; Case II: 10 kg block with 60 N horizontal force, mu_k = 0.25, mu_s = 0.3.
+
+(4) No table.
+
+PAGE 5: (7.4)
+
+(1) Theory: none (all worked examples).
+
+(2) Worked examples:
+- Illustration 7.5 (contd) Case I: driving force = 20 N; N = 100 N; f_max = f_lim = mu_s N = 0.3 x 100 = 30 N. Max resisting force (30 N) > driving force (20 N) => block does not move; friction static, self-adjusting; f = 20 N.
+- Case II: driving force = 60 N; f_max = f_lim = mu_s N = 0.3 x 100 = 30 N. Max resisting force (30 N) < driving force (60 N) => relative motion; kinetic friction f = f_k = mu_k N = 0.25 x 100 = 25 N. Acceleration: a = (60 - 25)/10 = 3.5 m/s^2.
+- ILLUSTRATION 7.6: Press physics book of mass m between vertical palms so it stays in equilibrium; how much force should be applied? mu_s = coefficient of static friction between palms and book. Sol: FBD of book: static friction acts up on both surfaces (book tends to slide down); force applied by palms = normal reaction. From FBD: 2f = mg => f = mg/2. For friction static: f <= mu_s N => mg/2 <= mu_s F or F >= mg/(2 mu_s). Minimum force applied should be mg/(2 mu_s).
+- ILLUSTRATION 7.7: Monkey of mass m climbing rope hanging from roof with acceleration a; coefficient of static friction between monkey body and rope = mu. Find direction and value of friction force on monkey and tension in string. Sol: no sliding between monkey and rope, so friction static. From FBD: f - mg = ma => f = m(g + a) (upward). This friction equals tension in string: f = T = m(g + a).
+- ILLUSTRATION 7.8: Block mass m = 1 kg at rest on rough horizontal surface, mu_s = 0.2, mu_k = 0.15. Discuss frictional forces if horizontal force F applied, for F = 1 N, 2 N, 2.5 N. Sol: friction opposes relative motion (leftward direction). f_max = f_lim = mu_s N = 0.2 x 1 x 10 = 2 N. (a) F = 1.0 N: block at rest, f = F = 1.0 N; f < f_lim so static friction, acceleration zero. (b) F = 2.0 N: applied force equals limiting friction; block on verge of slipping; f = f_lim = 2.0 N. (c) F = 2.5 N: applied force exceeds maximum static friction; friction kinetic: f = f_k = mu_k N = 0.15 x 1 x 10 = 1.5 N.
+
+(3) Figures:
+- Case I figure: 10 kg block with 20 N applied; FBD: 100 N down, N up, 20 N right, f left; mu_k = 0.25, mu_s = 0.3.
+- Case II figure: 10 kg block with 60 N applied; FBD: 100 N down, N up, 60 N right, f left; mu_k = 0.25, mu_s = 0.3.
+- Illustration 7.6 figure: book ("Physics") held between two vertical palms; FBD: F forces horizontal (both sides), f up on both surfaces, mg down.
+- Illustration 7.7 figure: monkey hanging/climbing rope from roof; FBD: f up, a up, mg down.
+- Illustration 7.8 figure/table: table with S.No. and Value of F: 1. 1 N, 2. 2 N, 3. 2.5 N; picture of block of mass m pulled via rope by man with force F; FBD: N up, mg down, F right, f left.
+
+(4) Table in Illustration 7.8: S.No. 1/2/3 vs Value of F = 1 N / 2 N / 2.5 N (see above).
+
+PAGE 6: (7.5)
+
+(1) Theory: none.
+
+(2) Worked examples:
+- Illustration 7.8 parts (b), (c) recap: (b) F = 2.0 N: applied force equals limiting friction; f = f_lim = 2.0 N. (c) F = 2.5 N: f = f_k = mu_k N = 0.15 x 1 x 10 = 1.5 N (kinetic).
+- ILLUSTRATION 7.9: Force F gradually increased from zero; block M connected by string to wall, block on ground with mu_s. Draw graph of applied force F vs tension T in string. Sol: F increasing from zero is compensated by friction; string bears no tension. When limiting friction reached (F = mu_s m g), further increase transferred to string. When F < mu_s mg: friction static, T = 0. When F >= mu_s mg: T = F - mu_s mg. Graph: T vs F is zero line up to F = mu_s m g, then straight line at 45 degrees.
+- ILLUSTRATION 7.10: Calculate tension in string connecting wall and block (10 kg on ground, mu_k = 0.25, mu_s = 0.30) if (i) F = 20 N, (ii) F = 60 N (man pushes/pulls block away from wall toward string side). Sol: Case (i): driving force = 20 N; f_max = f_lim = mu_s N = 0.3 x 100 = 30 N. Max resisting (30 N) > driving (20 N); friction static, self-adjusting; f = 20 N; tension in string T = 0. Case (ii): driving force = 60 N; f_max = f_lim = mu_s N = 0.3 x 100 = 30 N. Max resisting (30 N) < driving (60 N). Block cannot move (connected with string); friction static f = 30 N. From FBD of block: T + 30 = 60 => T = 60 - 30 = 30 N.
+- ILLUSTRATION 7.11: Find least pulling force P acting at angle 45 degrees with horizontal which will slide a body weighing 5 kg along rough horizontal surface; mu_s = mu_k = 1/3. If force of double this magnitude applied along same direction, find resulting acceleration. Sol: at verge of sliding f = mu_s N. Vertical: N + P sin 45deg = mg => N = mg - P sin 45deg. Horizontal: P cos 45deg = mu_s N = mu_s (mg - P sin 45deg). So P = mu_s m g / (cos 45deg + mu_s sin 45deg) = 25/sqrt(2) N. If applied force is 2P: friction kinetic, f = mu_k N. N = mg - 2P sin 45deg; 2P cos 45deg - mu_k N = ma => 2P cos 45deg - mu_k (mg - 2P sin 45deg) = ma. a = (2P/(m sqrt(2))) (mu_k + 1) - mu_k g = 10/3 m/s^2.
+
+(3) Figures:
+- Illustration 7.9 setup: block M on ground, string to vertical wall, applied force F pulling away from wall; mu_s labeled. Sol figures: FBD of block: Mg down, N up, F left, T right, friction f_r; graph of T vs F with horizontal segment (T = 0) then 45-degree rising line breaking at F = mu_s m g.
+- Illustration 7.10 figure: 10 kg block on ground next to brick wall, man applying force F toward wall/string side; mu_k = 0.25 and mu_s = 0.30. Case (i) FBD: 100 N down, N up, 20 N right (F), T left, f left; Case (ii) FBD: 100 N down, N up, 60 N right, T left, f left.
+- Illustration 7.11 figure: block of mass m on ground; pulling force P at 45 degrees above horizontal (dashed horizontal reference).
+
+(4) No table.
+
+===== BATCH pages 7-12 =====
+
+PAGE 1 (7.6, Mechanics I):
+
+THEORY (top right, continuation of Illustration 7.13 sol.):
+- Actual friction < f_lim -> friction is static. Direction of static friction opposite resultant F_net; magnitude 25 N at angle tan(theta) = 15/20 = 3/4, theta = 37 deg.
+
+ILLUSTRATION 7.12: Force F gradually increased from zero; block (10 kg, mu_s = 0.5) pulled by F at 37 deg above horizontal. Will block first slide or lift up?
+Sol.: Compare minimum forces for sliding vs lifting. FBD shows F sin 37 deg (up), F cos 37 deg (right), f (left), N (up), 10g (down).
+- Lifting: F sin 37 deg + N >= Mg; N = 0 at lifting condition -> F >= Mg/sin 37 deg = 10g/(3/5) = 500/3 N, so F_lift >= 500/3 N.
+- Sliding: F cos 37 deg >= mu_s N, N = 10g - F sin 37 deg -> F cos 37 deg > 0.5[10g - F sin 37 deg] -> F_slide > 50/(cos 37 deg + 0.5 sin 37 deg) = 500/11 N.
+- F_slide (500/11 N) < F_lift (500/3 N) -> block slides before lifting.
+
+FIGURES: block 10 kg with F at 37 deg, mu_s = 0.5; FBD with components; second FBD box showing f_s at theta, 20 N, 15 N, F_net at theta = 37 deg.
+
+ILLUSTRATION 7.13: Mass M = 10 kg on rough table (top view): forces 20 N (along +x) and 15 N (along -y). mu = 0.4. Find direction of static friction if object does not move.
+Sol.: f_lim = mu_s N = 0.4 x 10 x 10 = 40 N. Resultant F_net = sqrt(15^2 + 20^2) = 25 N. If at rest, f = F_net = 25 N. As f < f_lim, friction static, acting opposite F_net (at tan theta = 15/20 = 3/4, theta = 37 deg from resultant direction).
+FIGURES: top view of block on plane with 20 N along x, 15 N along -y, axes x, y; FBD N up, Mg down.
+
+ILLUSTRATION 7.14: 2 kg block pushed normally against rough vertical wall with 40 N; mu_s = 0.5; another horizontal force of 15 N applied parallel to wall. Will block move? If yes direction and acceleration; if no, find friction.
+Sol.: Driving forces = weight (20 N) and applied 15 N; resultant F = sqrt(20^2 + 15^2) = 25 N at tan^-1(15/20) = 37 deg with vertical. f_lim = muN = 0.5 x 40 = 20 N. Driving force 25 N > 20 N -> block moves, friction kinetic, f_r = 20 N, opposite net force. a = (F_net - f_r)/m = (25 - 20)/2 = 2.5 m/s^2.
+FIGURES: 3D wall-block scene (15 N, 40 N, mg); front view FBD (f_r at theta, 15 N, 20 N, 25 N resultant, direction of net force); side view (N, 40 N, 15 N, 20 N).
+
+PAGE 2 (7.7, Newton's Laws of Motion With Friction):
+
+ILLUSTRATION 7.15: Find frictional force and acceleration in each case (blocks pushed against vertical wall):
+Case I: 5 kg, 100 N horizontal, mu_k = 0.3, mu_s = 0.4.
+Case II: 5 kg, 500 N horizontal, mu_k = 0.3, mu_s = 0.4.
+Case III: 12 kg, 500 N at 37 deg below horizontal pushing into wall, mu_k = 0.3, mu_s = 0.4.
+Sol. Case I: N_1 = 100 N, mg = 50 N; f_l = mu_s N_1 = 40 N, f_k = mu_k N_1 = 30 N. mg > f_l -> slides down; kinetic friction acts up. a = (mg - f_k)/m = (50-30)/5 = 4 m/s^2. f = f_k = 30 N, a = 4 m/s^2 downwards.
+Case II: N_2 = 500 N, mg = 50 N; f_l = mu_s N_2 = 200 N, f_k = mu_k N_2 = 150 N. f_l > mg -> block stays. a = 0, f = mg = 50 N.
+Case III: N_3 = 400 N (500 cos 37 deg = 400 N); f_l = mu_s N_3 = 160 N, f_k = mu_k N_3 = 120 N. Upward driving force = 500 sin 37 deg - 120 = 300 - 120 = 180 N > f_l -> accelerates up. a = (180 - 120)/12 = 5 m/s^2 upwards; f = f_k = 120 N.
+FIGURES: three wall-push scenes; FBDs (f_k up, N, mg, a down for Case I; etc.), Case III with 500 cos 37 = 400 N, 500 sin 37 = 300 N, 120 N.
+
+ILLUSTRATION 7.16: Block of mass m supported on rough wall by force F at angle theta above horizontal; coefficients mu_s, mu_k. Range of F for static equilibrium?
+Sol.: Components: F cos theta horizontal (into wall), F sin theta vertical (up).
+Case (i) maximum F: tendency upward, friction downward. N = F cos theta. Static: (F sin theta - mg) <= mu_s(F cos theta) -> F(sin theta - mu_s cos theta) <= mg -> F <= mg/(sin theta - mu_s cos theta). F_max = mg/(sin theta - mu_s cos theta).
+Case (ii) minimum F: tendency downward, friction upward. Driving = mg - F sin theta. Static: (mg - F sin theta) <= mu_s(F cos theta) -> F(sin theta + mu_s cos theta) >= mg -> F >= mg/(sin theta + mu_s cos theta). F_min = mg/(sin theta + mu_s cos theta).
+Result: mg/(sin theta + mu cos theta) <= F <= mg/(sin theta - mu cos theta).
+FIGURES: wall scene (mu_s, mu_k, m, F at theta); two FBDs (block m, N, F cos theta, F sin theta, mg, f up or down).
+
+ILLUSTRATION 7.17: Blocks A (on horizontal table) and B (hanging) connected by light inextensible string over fixed smooth pulley; string over A makes theta = 37 deg with horizontal. mu = 0.5 between A and table. If A just about to slip, find ratio of masses.
+FIGURE: pulley setup, m_A with theta = 37 deg, m_B hanging.
+
+PAGE 3 (7.8, Mechanics I):
+
+ILLUSTRATION 7.17 (Sol.): Friction at limiting: f_lim = mu N ...(i).
+From FBD of A: N + T sin theta = m_A g ...(ii); T cos theta = f_max = mu N ...(iii).
+From (ii): N = m_A g - T sin theta ...(iv). From (iii),(iv): T cos theta = mu m_A g - mu T sin theta ...(v); T(cos theta + mu sin theta) = mu m_A g ...(vi).
+From FBD of B: T = m_B g ...(vii). Ratio (vi)/(vii): mu/(cos theta + mu sin theta) = m_B/m_A.
+So m_A/m_B = (cos theta + mu sin theta)/mu = [cos 37 deg + 0.5 sin 37 deg]/0.5 = 11/5.
+FIGURES: pulley scene; FBD of A (N, T sin theta, T cos theta, f_lim, m_A g), hanging B with T, m_B g.
+
+ILLUSTRATION 7.18: Block A weighs 4 N, block B weighs 8 N; mu_k = 0.25 for all surfaces. Find force F to slide B at constant speed when (a) A held at rest, (b) A and B connected by light cord over smooth pulley.
+Sol. (a): Friction on top and bottom of B kinetic. f_1 = mu N_1 = mu m_A g (top), f_2 = mu N_2 = mu(m_A + m_B)g (bottom). Constant speed: F = f_1 + f_2 = mu m_A g + mu(m_A + m_B)g = mu(2m_A + m_B)g = 0.25(2 x 4 + 8) = 4 N.
+(b): A moves right, B moves left; friction directions opposite relative motion. From FBD of A: T = f_1 = mu N_1 = mu m_A g. From FBD of B: F = f_1 + f_2 + T = 2f_1 + f_2 = 2 mu m_A g + mu(m_A + m_B)g => F = mu(3m_A + m_B)g.
+FIGURES: (a) A on B, F pulling B, wall behind; (b) same plus cord over pulley to wall; FBDs of A and B (N_1, N_2, f_1, f_2, T, F, m_A g, m_B g).
+
+ILLUSTRATION 7.19: Board (mass m) on floor, man (mass M) standing on board pulls rope over pulleys attached to wall/ceiling; friction coefficient between board and floor is mu. Find maximum force man can exert on rope so board does not slip.
+Sol.: T = F (man pulls rope). Man in vertical equilibrium: sum F_v = 0: N + T = (M + m)g -> N = (M + m)g - T. Board not sliding: f = T with f <= f_max; for maximum T: T = f_max = mu N = mu[(M+m)g - T] => T = [mu(M+m)g]/(1 + mu). F = T, hence F = mu(M+m)g/(1 + mu).
+FIGURES: apparatus with man M on board m, three pulleys and rope; FBD circle (man+board system: (M+m)g, T up, N, f, T horizontal).
+
+PAGE 4 (7.9): CONCEPT APPLICATION EXERCISE 7.1 (problems only):
+
+1. Block weighing 20 N on horizontal surface, mu_s = 0.4, mu_k = 0.20. (a) friction force? (b) friction if horizontal 5 N applied? (c) minimum force to start motion? (d) minimum force to keep moving? (e) friction if horizontal force 10 N?
+2. Block mass m on rough floor, coefficient mu. (a) Two boys apply force P at angle theta to horizontal; one pushes, one pulls — which needs less effort for impending motion? (b) minimum force to move block by pulling? (c) Show that if pushed at a certain angle theta_0 it cannot be moved for any P.
+3. Value of friction f for applied force F = (a) 1 N (b) 2 N (c) 3 N (d) 4 N (e) 20 N; mu_s = 0.3, mu_k = 0.25, m = 1 kg, g = 10 m/s^2. [Figure: block M with F horizontal]
+4. 5 kg block on rough horizontal surface; 10 N just moves it; 8 N maintains motion. Find mu_k and mu_s. [Figure: 5 kg block, F]
+5. Body mass m on rough surface (coefficient mu), force P applied horizontally, not moving. Find net force F exerted by surface on body.
+6. 5-kg box moved at constant speed by 30 N force at 30 deg above horizontal. (a) friction force impeding motion? (b) mu_k between box and floor? [Figure: m = 5 kg, 30 N at 30 deg]
+7. m = 2 kg on rough horizontal surface; F = 5 N just slides it. Find mu_s. If F = 4 N, what is friction? [Figure: block m, F]
+8. Man of mass 60 kg pulls mass M by light rope over smooth massless pulley; rope at 60 deg with horizontal (figure). mu between man and ground = 1/2. Find maximum M pullable without slipping. [Figure: man, pulley, 60 deg, hanging M]
+9. m = 2 kg accelerated by F = 20 N applied via smooth light pulley (figure, mu = 0.3 between block and surface). Find acceleration. [Figure: block m on floor, string over pulley P, F on pulley]
+10. Find frictional force f in each case: (a) 5 kg, 100 N horizontal push against wall, mu = 0.2; (b) 5 kg, 500 N horizontal, mu = 0.2; (c) 5 kg, 100 N at 30 deg below horizontal into wall, mu = 0.2.
+11. Block pushed with velocity on horizontal plane moving with velocity (a) 2 v_0 i-hat (b) -v_0 j-hat. mu_k between particle and plane is mu; find friction force on particle. [Figure: cube with v_0 on plane, x-y axes]
+12. Block m projected at t = 0 with horizontal velocity v_0 on stationary plank which starts moving with constant horizontal acceleration a_0; mu_k between block and plank. Find (a) magnitude/direction of friction on block at t = 0, (b) time t_0 after which block comes to rest relative to plank. [Figure: block m with v_0 on plank/cart with a_0]
+
+ANSWERS:
+1. (a) 0 (b) 5 N (c) 8 N (d) 4 N (e) 4 N
+2. (a) First case (pulling) less effort; (b) P_min = mu m g / sqrt(1 + mu^2)
+3. (a) 1 N (b) 2 N (c) 3 N (d) 2.5 N (e) 2.5 N
+4. f_K = 8, mu_K = 0.16
+5. sqrt(P^2 + m^2 g^2)
+6. (a) 15 sqrt(3) N (b) 3 sqrt(3)/7
+7. 0.25, 4 N
+8. 120/(sqrt(3) + 2) kg
+9. 2 m/s^2
+10. (a) 20 N (b) 50 N (c) 0
+11. (a) mu m g, acts in forward direction (b) -(mu m g / sqrt(2))(i-hat + j-hat)
+12. (a) mu m g, acts in backward direction (b) t_0 = v_0/(mu g + a_0)
+
+PAGE 5 (7.10, Mechanics I):
+
+ANGLE OF FRICTION:
+- Definition: angle of friction between two surfaces = angle which resultant of limiting friction force F and normal reaction R makes with direction of normal reaction R; denoted phi.
+- Construction: OA represents normal reaction R balancing mg; OB represents F (limiting friction) when body tends to move right; complete parallelogram OACB; OC = resultant of N and F_lim; angle AOC = phi = angle of friction. Value depends on material and nature of surfaces.
+- Relation between mu_s and phi: in triangle AOC, tan(phi) = AC/OA = OB/OA = f_lim/N = mu_s. Hence mu_s = tan(phi).
+FIGURE: block with N up, mg down, P right, f_lim left, resultant OC at phi; points A, B, C, O.
+
+PULL IS EASIER THAN PUSH:
+Push: block mass m, coefficient mu, push F at angle theta below horizontal. Equilibrium y: sum f_y = 0 -> N = mg + F sin(theta). Just moving: F cos(theta) = mu N = mu(mg + F sin(theta)) -> F = mu m g/(cos(theta) - mu sin(theta)) ...(i)
+Pull: N = mg - F sin(theta); F cos(theta) = mu(mg - F sin(theta)) -> F = mu m g/(cos(theta) + mu sin(theta)) ...(ii)
+Conclusion: pull force smaller than push force.
+FIGURE: push vs pull sledge scenes; FBDs (push: F at theta, F sin theta down-component, F cos theta, mg, f, N, N = mg + F sin theta; pull: F at theta above horizontal, N = mg - F sin theta).
+
+MINIMUM FORCE REQUIRED TO MOVE A BLOCK:
+- Block mass m at rest on rough horizontal surface, mu_s; pulled by force F at angle theta above horizontal. Effects: reduces normal reaction (hence friction); tends to move block along surface. Minimum F at angle where limiting friction equals horizontal component: F cos(theta) = f = mu_s N; F cos(theta) = mu_s(mg - F sin(theta)); F(cos(theta) + mu_s sin(theta)) = mu_s m g => F = mu_s m g/(cos(theta) + mu_s sin(theta)) ...(i)
+- For minimum F, (cos theta + mu_s sin theta) maximum. Let y = cos(theta) + mu_s sin(theta); dy/dtheta = -sin(theta) + mu_s cos(theta) = 0 => tan(theta) = mu_s. d^2y/dtheta^2 = -cos(theta) - mu_s sin(theta); since theta < 90 deg, negative -> maximum at theta = tan^-1(mu_s) (angle of friction). So pulling at angle equal to angle of friction gives minimum force.
+- Substituting: F_min = mu_s m g/(cos theta + mu_s sin theta); with mu_s = tan(theta): F_min = (tan theta)mg/(cos theta + (tan theta) sin theta) = [(sin theta/cos theta)mg]/[(cos^2 theta + sin^2 theta)/cos theta] => F_min = m g sin(theta).
+FIGURE: man pulling block m by rope F at angle theta; FBD (mg, F sin theta up, F cos theta right, f left, N up, mu_s).
+
+PAGE 6 (7.11, Newton's Laws of Motion With Friction):
+
+IMPORTANT POINTS:
+- Block moved with least effort on rough surface (mu) if force applied at angle of friction (lambda): phi = tan^-1(mu_s) = lambda.
+- Minimum magnitude of force: F_min = m g sin(lambda).
+FIGURE: block with R (resultant) at angle lambda, N up, f_s,max left, F at phi above horizontal.
+
+ILLUSTRATION 7.20: Sledge m = 10 kg pulled on horizontal rough surface with minimum force, mu_s = 0.75. (i) angle theta = ? (ii) magnitude of F = ?
+Sol.: (i) theta = tan^-1(mu_s) = tan^-1(0.75) = 37 deg. (ii) f_min = mg sin(theta) = (10)(10) sin 37 deg = 10 x 10 x 3/5 = 60 N.
+FIGURE: person pulling sledge, F at theta, mu_s = 0.75.
+
+ANGLE OF REPOSE OR ANGLE OF SLIDING:
+- Definition: minimum angle of inclination of plane with horizontal such that a body placed on it just begins to slide down; depends on material and nature of surfaces.
+- In figure AB inclined plane, angle BAC = alpha = angle of repose. Forces: (1) weight mg vertically down; (2) normal reaction N perpendicular to AB; (3) friction f up the plane AB. Components: mg cos(alpha) opposite N, mg sin(alpha) opposite F.
+Equilibrium: f = mg sin(alpha) ...(i); N = mg cos(alpha) ...(ii). Dividing: f/N = mg sin(alpha)/(mg cos(alpha)) = mu_s, i.e., mu = tan(alpha) ...(iii).
+Hence coefficient of limiting friction = tangent of angle of repose.
+FIGURE: inclined plane AB with angle alpha at A, base AC; block on plane with N, f up plane, mg down, mg sin(alpha) and mg cos(alpha) components, angle alpha between mg and mg cos(alpha).
+
+ILLUSTRATION 7.21: Block on inclined plane, weight 50 N; just begins to slide when inclination = 30 deg. Find mu_s.
+Sol.: 30 deg = angle of repose; mu_s = tan 30 deg = 1/sqrt(3).
+Note: minimum angle for sliding = angle of repose; independent of mass.
+
+ILLUSTRATION 7.22: Block mass m on rough inclined plane (mu_s = 0.75, mu_k = 0.70), plane at 60 deg. Released from rest — slides or not?
+Sol.: Angle of repose theta = tan^-1(0.75) = 37 deg < 60 deg -> object starts sliding when released.
+FIGURE: man pushing block m up 60 deg incline, labels mu_s = 0.75, mu_k = 0.70.
+
+ILLUSTRATION 7.23: Block on incline (mu_s = 0.75, mu_k = 0.70, inclination 30 deg) connected by string to wall at top; initially no tension. Released from rest — find tension after release.
+Sol.: Angle of repose = tan^-1(0.75) = 37 deg > 30 deg inclination -> block does not slide; friction static. f = mg sin 30 deg = mg/2.
+FIGURE: man pushing block m up 30 deg incline, string to wall, labels mu_s = 0.75, mu_k = 0.70.
+
+===== BATCH pages 13-18 =====
+
+PAGE 1 (7.12 Mechanics I):
+(1) Theory text: From F.B.D. of block on 30° incline with string: T + f = mg sin 30°, or T + mg sin 30° = mg sin 30° => T = 0.
+
+(2) Worked examples:
+- ILLUSTRATION 7.24: 10 kg object kept at rest on 37° incline by force F along plane upward; mu_s = 0.2; g = 10 m/s^2. Find F. Sol: mg sin 37° = 10 x 10 x 3/5 = 60 N; limited friction f_l = mu N = 0.2 mg cos 37° = 0.2 x 10 x 10 x 4/5 = 16 N. Friction alone cannot balance mg sin 37°, F required. Case I (tendency to slide down, friction up): F + 16 = 60 => F = 44 N (minimum). Case II (tendency to slide up, friction down): F = 60 + 16 => F = 76 N (maximum). For balancing 44 N <= F <= 76 N.
+- ILLUSTRATION 7.25: 5-kg block slides down 30° incline. (a) acceleration if frictionless: mg sin 30° = ma, a = g sin 30° = 5 m/s^2 down plane. (b) mu_k = 1/2 sqrt(3): mg sin 30° - mu_k N = ma, a = g sin 30° - mu_k g cos 30° = 5/2 m/s^2.
+- ILLUSTRATION 7.26: 5-kg block projected up 30° plane with u = 10 m/s; mu_k = 0.2. (a) How far up? (b) How long moving up? (c) Time to return to bottom and arrival speed. Sol: going up, 5g sin 30° and mu_k N both act down: a = (5g sin 30° + mu_k N)/5 = g sin 30° + mu_k g cos 30° = 6.7 m/s^2 (N = 5g cos 30°). (a) 0^2 = u^2 - 2al => l = u^2/(2a) = 100/(2 x 6.7) = 7.46 m. (b) v = u + at => 0 = 10 - 6.7t => t = 10/6.7 = 1.5 s. (c) friction acts upward on descent: a = (5g sin 30° - mu_k N)/5 = 3.26 m/s^2. Starting from rest: l = (1/2)at^2 => t = sqrt(2l/a) = sqrt(2 x 7.46/3.26) = 2.14 s. Total time = 1.5 + 2.14 = 3.64 s.
+
+(3) Figures:
+- Block m on 30° incline attached by string (T) to wall at top, friction f shown on FBD; mu_s = 0.75, mu_k = 0.70; forces mg sin 30°, T, f; 30° angle.
+- Two FBDs of block on 30° incline: frictionless (N, mg sin 30°, mg cos 30°, acc down) and with friction (N, mu_k N, mg sin 30°, mg cos 30°, acc).
+- Ill 7.24: block on 37° incline, force F up plane, mu_s = 0.2; given sin 37° = 0.6, cos 37° = 0.8.
+- FBD: block on incline with N up-normal, F up-plane, mg sin 37° down-plane, mg cos 37° into plane; 37° angle.
+- Case (i)/Case (ii) diagrams: block with 60 N down-plane, F and f_l = 16 N up-plane (Case i); block with 60 N and f_l = 16 N down-plane, F up-plane (Case ii).
+- Ill 7.26 solution FBDs: block on 30° incline with N, v, a, mu_k N, 5g sin 30°, 5g cos 30° (going up); block with N, a, mu_k N, 5g sin 30°, 5g cos 30° (coming down), 30° angle.
+
+PAGE 2 (7.13 Newton's Laws of Motion (With Friction)):
+(1) Theory: angle of repose alpha = tan^-1(mu_s) or mu_s = tan alpha; tan alpha = 1/2 here; tan 37° = 3/4 so alpha < 37°, block slides. Mg sin theta - mu N = Ma => a = g sin theta - mu g cos theta. Net driving force f_driving = F - Mg sin theta; limiting friction f_lim = mu_s Mg cos theta. If F_driving < f_resisting, block static. Contact force etc.
+
+(2) Worked examples:
+- ILLUSTRATION 7.27: M = 10 kg on 37° incline, mu = 0.5. (a) acceleration when released. (b) F = 75 N applied up plane, acceleration if initially at rest. (c) force to add to 75 N so block starts moving up. (d) minimum force replacing 75 N so block does not move. Sol: (a) angle of repose alpha: tan alpha = 1/2 < tan 37° = 3/4 => alpha < 37°, block slides, friction acts up plane. Mg sin theta - mu N = Ma => a = g sin theta - mu g cos theta = 10(sin 37° - 0.5 cos 37°). (b) F_driving = F - Mg sin theta = 75 - 10 x 10 x sin 37° = 75 - 60 = 15 N. f_lim = mu_s Mg cos theta = 0.5 x 10 x 10 x cos 37° = 40 N. F_driving < f_resisting => block will not move, static friction acts downward. (c) least driving force to move = 40 N; driving force is 15 N; add delta F: 60 + 40 = 75 + delta F => delta F = 25 N. (d) With F removed, weight component 60 N drives down; friction (max 40 N) acts up; required equilibrium F: F + 40 = 60 => F = 20 N.
+- ILLUSTRATION 7.28: Two blocks M and m over pulley; M = 50 kg on 37° incline, mu_s = 0.60, mu_k = 0.50; find min and max m to keep M stationary. Sol: 37° > angle of repose (tan 37° > 0.5), M tends to slide down, friction acts up plane. Equilibrium of M: f = Mg sin theta - T ...(i); equilibrium of m: T = mg ...(ii); from (i),(ii): f = Mg sin theta - mg ...(iii). For static friction f < f_max: Mg sin theta - mg < mu_s(Mg cos theta) => M(sin theta - mu_s cos theta) < m. Hence m > M(sin theta - mu_s cos theta) ...(iv).
+
+(3) Figures:
+- Block M (mu = 0.5) on incline theta = 37° (released); same incline with F = 75 N applied up plane, mu = 0.5.
+- FBDs: block on incline theta with N, f up-plane, Mg sin theta down-plane, Mg cos theta into plane; second FBD with F and f both up-plane.
+- Ill 7.28: pulley at top of 37° incline, block M (mu_s = 0.60, mu_k = 0.50) on incline connected over pulley to hanging block m.
+- FBDs for 7.28: block M on incline (N, T, f, Mg sin theta, Mg cos theta, angle theta dashed); hanging block m with T up, mg down.
+
+PAGE 3 (7.14 Mechanics I):
+(1) Theory: continuation of 7.28. Min mass: m > 50(3/5 - (3/5)(4/5)) => m > 6; m_min = 6 kg. If M tends to slide up, friction acts down: m < M(sin theta - (-mu_s) cos theta) => m < M(sin theta + mu_s cos theta); m < 50(3/5 + (3/5)(4/5)) => m < 54 kg; m_max = 54 kg.
+
+(2) Worked examples:
+- ILLUSTRATION 7.29: Blocks A (m_A = 10 kg) and B (m_B = 20 kg) on rough horizontal surface, connected by string; mu_A = 0.9, mu_B = 0.3; forces 120 N (left, on A) and 100 N (right, on B) applied at rest. Find string tension. Sol: assume system moves left: F_driving = 120 - 100 = 20 N; f_resisting = mu_A N_A + mu_B N_B = 90 + 60 = 150 N. Since f_resisting > F_driving, system stationary. Two possibilities: friction static on both blocks (tension zero) — but f_A = 120 N, f_B = 100 N while (f_A)_max = 90 N, (f_B)_max = 60 N: impossible. So one block static, other limiting. Assume 10-kg block reaches limiting friction first: If A at rest: 120 = T + 90 => T = 30 N. From FBD of B: T + f = 100 => 30 + f = 100 => f = 70 N, not possible (limiting value 60 N for B). Assumption wrong; take 20-kg block limiting: From FBD of B: T + 60 = 100 => T = 40 N. From FBD of A: f + T = 120 => f = 80 N, acceptable (< 90 N). Hence tension T = 40 N.
+- ILLUSTRATION 7.30: Block A (mass m) and block B (mass 2m) on fixed triangular wedge, both sides inclined 45°, connected by light inextensible string over frictionless pulley at apex. mu_A = 2/3, mu_B = 1/3. Released from rest; find (a) acceleration of A, (b) tension, (c) magnitude/direction of friction on A. Sol: (a) Without friction B moves down, A moves up; friction opposes. FBD of A: T - mg sin 45° - f_1 = ma ...(i); FBD of B: 2mg sin 45° - f_2 - T = 2ma ...(ii).
+
+(3) Figures:
+- FBD pair: A with 120 N left, T right, f right; B with T left, f left (60 N), 100 N right.
+- System sketch: 120 N <- [A] -- string -- [B] -> 100 N; mu_A = 0.9, mu_B = 0.3; circled system with f_A(max) = 90 N, f_B(max) = 60 N.
+- Diagram: [A] -- T = 0 -- [B] with 120 N, 100 N, f_A(max) = 90 N, f_B(max) = 60 N.
+- Individual FBDs: A: 120 N left, T and 90 N right; B: T and f left, 100 N right.
+- Wedge 45°/45° with blocks A (m) and B (2m), string over pulley at apex.
+- FBD of A: N_1, T, mg sin 45° down-plane, f_1, mg cos 45°, 45° angle.
+- FBD of B: T, f_2, N_2, 2mg sin 45°, 2mg cos 45°, 45° angle.
+
+PAGE 4 (7.15 Newton's Laws of Motion (With Friction)):
+(1) Theory (continuation of 7.30): Adding (i),(ii): mg sin 45° - (f_1 + f_2) = 3ma. For a nonzero, mg sin 45° must exceed max of (f_1 + f_2): (f_1 + f_2)_max = mu_1 N_1 + mu_2 N_2 = (mu_1 m_1 + 2 mu_2 m_2) g cos 45° = (4/3) mg cos 45° => mg sin 45° < (f_1 + f_2)_max; blocks remain stationary. (b) mu_2 N_2 = (1/3)(2mg cos 45°) = 2mg/(3 sqrt 2); (W_||)_B = 2mg sin 45° = 2mg/sqrt 2. Since 2mg sin 45° > f_2(max), B tends to slide down; for B at rest: T + f_2(max) = 2mg sin 45° => T = (mg/sqrt 2)(2 - 2/3) = 4mg/(3 sqrt 2) = (2 sqrt 2/3) mg. (c) (W_||)_A = mg sin 45° = mg/sqrt 2; T > (W_||)_A so A tends to move up; friction on A acts down plane. FBD of A: mg sin 45° + f = T => f = T - mg sin 45° = 2 sqrt 2 mg/3 - mg/sqrt 2 = mg/(3 sqrt 2). General result (Ill 7.31): block mass m on rough incline theta held by force F (parallel, up-plane), mu_s, mu_k. Driving force F_driving = F - mg sin theta; if at rest f = F - mg sin theta; N = mg cos theta. Static: f <= mu_s N => (F - mg sin theta) <= mu_s (mg cos theta) => F <= mg sin theta + mu_s mg cos theta. Maximum F = mg(sin theta + mu_s cos theta). Case (ii): minimum F, tendency downward, friction up: F_driving = mg sin theta - F; f = mg sin theta - F; N = mg cos theta; static: (mg sin theta - F) <= mu_s (mg cos theta) => F >= mg sin theta - mu_s mg cos theta. Minimum F = mg(sin theta - mu_s cos theta). Block stationary if F_min <= F <= F_max: mg(sin theta - mu_s cos theta) <= F <= mg(sin theta + mu_s cos theta).
+
+(2) Worked examples:
+- ILLUSTRATION 7.31: Block of mass m on rough incline (theta), force F applied up plane; mu_s and mu_k between block and plane. Find range of F for static equilibrium. Sol: two cases as above; answer mg(sin theta - mu_s cos theta) <= F <= mg(sin theta + mu_s cos theta).
+- ILLUSTRATION 7.32: Packet dropped from rest onto conveyor belt moving with velocity v; kinetic friction coefficient mu. Find (a) max sliding distance of packet relative to (i) ground (ii) belt, (b) time of relative sliding. Sol continues on page 5: friction acts forward on packet until it reaches belt speed v, then friction disappears.
+
+(3) Figures:
+- Block m on incline with force F up-plane, N, f, mg sin theta, mg cos theta (Case i, friction down-plane); second FBD with friction f up-plane, F applied (Case ii). Dotted line parallel to incline; angle theta.
+- Ill 7.31 apparatus: inclined plane angle theta, block m, mu_s, mu_k, force F arrow up-plane.
+- Ill 7.32: conveyor belt moving with velocity v, packet m dropped on it.
+
+PAGE 5 (7.16 Mechanics I):
+(1) Theory (completion of Ill 7.32): FBD: block m with mg down, N up, f_k forward. Acceleration of block a = mu mg/m = mu g. Acceleration of block w.r.t. belt: a_block,belt = a_block - a_plank = mu mg - 0 = mu mg. W.r.t. ground: u = 0, final velocity = v; using v^2 = u^2 + 2as => v^2 = 0 + 2(mu g)s => s = v^2/(2 mu g). W.r.t. belt: a_block,belt = mu g - 0 = mu g; initial velocity w.r.t. belt u = 0 - v = -v; final velocity w.r.t. belt v = 0. Using v^2 = u^2 + 2as: 0 = (-v)^2 + 2(mu g)s' => s' = -v^2/(2 mu g). Using v = u + at => 0 = -v + (mu g)t => t = v/(mu g).
+Section: TWO BLOCKS IN CONTACT MOVING ON AN INCLINED PLANE. Two blocks on incline in contact; masses m_1, m_2; friction coefficients mu_1, mu_2 with incline; inclination theta; released from rest; find accelerations. Two cases: (i) both blocks move separately with accelerations a_1, a_2; (ii) both move together with common acceleration a. Assume both accelerate down; contact force between m_1 and m_2 is N; must not be negative or zero; contact force reduces to zero when bodies separate. Newton's second law: Block 1: Sum F_x = m_1 g sin theta + N - mu_1 N_1 = m_1 a ...(i); Sum F_y = N_1 - m_1 g cos theta = 0 => N_1 = m_1 g cos theta ...(ii). Block 2: Sum F_x = m_2 g sin theta - N - mu_2 N_2 = m_2 a ...(iii); Sum F_y = N_2 - m_2 g cos theta = 0 => N_2 = m_2 g cos theta ...(iv). Substituting N_1, N_2 and adding: a = [(m_1 + m_2) g sin theta - (mu_1 m_1 + mu_2 m_2) g cos theta]/(m_1 + m_2). From (i): N = (mu_1 - mu_2) m_1 m_2 g cos theta/(m_1 + m_2). If mu_2 > mu_1, N is negative — impossible; blocks separated. Then a_1 = (m_1 g sin theta - mu_1 N_1)/m_1 = g(sin theta - mu_1 cos theta); a_2 = (m_2 g sin theta - mu_2 N_2)/m_2 = g(sin theta - mu_2 cos theta).
+Important Points: If mu between upper block and plane > mu between lower block and plane, blocks move separately with different accelerations; lower block's acceleration greater. If mu_1 = mu_2, blocks move separately with same acceleration. If mu_1 = mu_2, blocks move in contact with common acceleration. (Text as printed: "If mu_1 = mu_2" for both bullets.)
+
+(2) Worked example:
+- ILLUSTRATION 7.33: Two blocks (4 kg and 2 kg) in contact sliding down incline 30°; mu_1 = 0.30 (4 kg block), mu_2 = 0.20 (2 kg block); g = 10 m/s^2. Find acceleration of 2.0-kg block. Sol: mu_1 > mu_2, so 2-kg block would accelerate more if separate; treated as system of mass 6 kg with common acceleration. Net force down plane F = (m_1 + m_2)g sin theta - mu_1 m_1 g cos theta - mu_2 m_2 g cos theta (computed on next page).
+
+(3) Figures:
+- FBD of packet on belt: mg down, N up, f_k forward.
+- Incline theta with blocks m_2 (upper, mu_2) and m_1 (lower, mu_1) in contact.
+- FBD diagram with x-y axes: block m_2 with mu_2 N_2, N_2, N, m_2 g sin theta, m_2 g cos theta; block m_1 with N, mu_1 N_1, N_1, m_1 g sin theta, m_1 g cos theta; angle theta.
+- Ill 7.33: incline 30° with blocks "4 kg" and "2 kg" in contact.
+
+PAGE 6 (7.17 Newton's Laws of Motion (With Friction)):
+(1) Theory (continuation of 7.33): F = (m_1 + m_2)g sin theta - mu_1 m_1 g cos theta - mu_2 m_2 g cos theta = (4+2)g sin 30° - (0.2)(2)g cos 30° - (0.3)(4)g cos 30° = (6)(10)(1/2) - (0.4)(10)(sqrt 3/2) - (1.2)(10)(sqrt 3/2) = 30 - 13.76 = 16.24 N. Acceleration of both blocks: a = F/(m_1 + m_2) = 16.24/6 = 2.7 m/s^2.
+Concept Application Exercise 7.2 (questions):
+1. Block m = 3 kg slides on rough incline, mu = 0.2, theta = 45°; find resultant force offered by plane on block.
+2. Block slides down 60° incline with acceleration g/2; find coefficient of kinetic friction.
+3. Insect crawls up hemispherical surface slowly; mu = 1/3; line from center to insect makes angle alpha with vertical; find maximum alpha.
+4. Blocks 2 kg (mu_1 = 0.1) and 3 kg (mu_2 = 0.2) connected by string on horizontal surface; forces 1 N (left, on 2 kg) and 8 N (right, on 3 kg); f_1, f_2, T initially zero tension; find values.
+5. Find frictional force on 2-kg block: 2 kg block on 30° incline (mu = 0.5) connected over pulley to hanging 1-kg block.
+6. Coefficient of friction between M and incline mu = 1/sqrt 3, theta = 60°; block M = 10 kg held by rod of mass m on incline; find minimum mass m.
+7. Thin rod length 1 m fixed vertical in train accelerating horizontally at 4 m/s^2; bead slides on rod, mu = 1/2; released from rest at top; find time to reach bottom.
+8. Block projected with velocity v_0 from end A of conveyor belt of length L moving with constant velocity v toward A; friction coefficient mu; find minimum v_0 to reach end B.
+9. Uniform chain at rest over rough horizontal table with (1/n)th part hanging vertically (length L total, hanging part x); find coefficient of static friction.
+10. Two small spheres m_1 (top, against smooth vertical wall) and m_2 (on rough floor) connected by light rigid rod; friction between floor and m_2 is mu; find minimum theta so system does not slip.
+11. Three blocks: block 1 (1 kg, mu_1 = 0.4) and block 2 (2 kg, mu_2 = 0.2) on table, connected by string A; block 2 connected by string B over pulley to hanging 6-kg block. (a) Find accelerations and tensions in A and B. (b) If 6-kg block replaced by 0.3-kg block, find new accelerations and tensions.
+12. Spring balance reading 32 N; accelerations of both blocks 0.5 m/s^2; arrangement: 4-kg block on floor (mu_1), 8-kg block on 30° fixed incline (mu_2), connected by string over pulleys with spring balance; find mu_1 and mu_2.
+
+(2) ANSWERS (table of results):
+1. 6 sqrt 13 N
+2. sqrt 3 - 1
+3. cot^-1 3
+4. f_1 = 2 N, f_2 = 6 N, T = 2 N
+5. No friction force is required.
+6. 20 kg
+7. (1/2) s
+8. sqrt(2 mu g L)
+9. mu = eta/(1 - eta)
+10. theta = cot^-1[mu(1 + m_2/m_1)]
+11. (a) 52/9 m/s^2 (b) Acceleration of the system will be zero. T_B = 3 N, T_A = 0
+12. mu_1 = 3/4, mu_2 = 1/(10 sqrt 3)
+
+(3) Figures:
+- Q8: conveyor belt length L between pulleys A and B; belt moves with velocity v (arrow left); block m projected with v_0 at A; friction mu.
+- Q9: chain length L over table edge with hanging part x.
+- Q10: sphere m_1 at wall (Smooth), rod down to sphere m_2 on floor; angle theta at floor.
+- Q11: table with 1-kg block (mu_1 = 0.4) and 2-kg block (mu_2 = 0.2), strings A and B, pulley at edge, hanging 6-kg block.
+- Q4: two blocks (2 kg and 3 kg) on surface, 1 N left, 8 N right, mu_1 = 0.1 (2 kg), mu_2 = 0.2 (3 kg).
+- Q5: 2-kg block on 30° incline (mu = 0.5) over pulley to 1-kg hanging block.
+- Q6: rod of mass m pushing block M on incline theta = 60°.
+- Q7: vertical rod in accelerating train (a_0 = 4 m/s^2), bead at top with mu = 0.5.
+- Q12: fixed wedge 30°, spring balance, 4-kg block (mu_1) on floor, 8-kg block (mu_2) on incline, pulleys.
+
+===== BATCH pages 19-20 =====
+
+PAGE 1 (7.18 Mechanics I):
+
+(1) THEORY — Analysis of Frictional Force Between Two Blocks in Contact: Condition of Existence of Static Friction
+- When surfaces tend to slide (but do not slide), static friction comes into play.
+- Method: mentally eliminate friction at contact points; find accelerations a1 and a2 of those points from all other forces. If relative acceleration a_rel (= |a1 - a2|) is not zero, surfaces tend to slide.
+- If net forces (ignoring friction between the considered surface) are F1 and F2 on bodies in contact: a1 = F1/m1 and a2 = F2/m2. If |a1 - a2| != 0, friction (static or kinetic) exists. If a1 = a2, no tendency of sliding, no friction exists (f_s = 0) when a1 = a2.
+- Case analysis (two stacked blocks m1 on m2, forces F1 on m1, F2 on m2, ground smooth):
+  For m1: F1 - f = m1 a ... (i); For m2: F2 + f = m2 a ... (ii)
+  Since static friction: a1 = a2; substituting: (F1 - f)/m1 = (F2 + f)/m2
+  -> f = (m2 F1 - m1 F2)/(m1 + m2) ... (iv)
+  From (iii) and (iv): a = (F1 + F2)/(m1 + m2)
+- Bullet cases:
+  * If m2 F1 > m1 F2: friction on m1 backward, on m2 forward.
+  * If m2 F1 < m1 F2: friction on upper block forward, on lower block backward.
+  * If F1 = 0, F2 = F: f = -m1 F/(m1 + m2). Friction on upper block forward, lower block backward.
+  As friction is static: f <= mu m1 g, or m1 F/(m1 + m2) <= mu m1 g => F <= mu (m1 + m2) g.
+  Maximum force for both blocks to move together: F_max = mu (m1 + m2) g.
+  * If F2 = 0, F1 = F: f = m2 F/(m1 + m2). Friction on upper block backward, lower block forward.
+  Static condition: f <= mu N, m2 F/(m1 + m2) <= mu m1 g => F <= mu (m1/m2)(m1 + m2) g.
+  Maximum force: F_max = mu (m1/m2)(m1 + m2) g.
+
+(2) WORKED EXAMPLES
+ILLUSTRATION 7.34: Two blocks m1 (upper) and m2 (lower) acted by forces F1 and F2 as shown; no relative sliding, ground smooth; find static friction between blocks, discuss cases.
+Sol: Friction static; assumed friction on m1 as f(<-), on m2 as f(->); FBD without normal reactions and weights. Equations (i), (ii) above -> f = (m2 F1 - m1 F2)/(m1 + m2); a = (F1 - f)/m1 = (F2 + f)/m2 ... (iii); case discussion as in theory bullets, with F_max results above.
+
+ILLUSTRATION 7.35: Block m2 loaded on block m1... wait, text says "Block m2 is loaded on block m1" (figure shows m1 on top of m2). No relative sliding, inclined plane smooth, angle theta; find frictional force between blocks. (Solution continues on next page.)
+
+(3) FIGURES
+- Stacked blocks m1 on m2 with F1 (on m1, rightward) and F2 (on m2, rightward) — Illustration 7.34 setup.
+- FBD for 7.34: m1 with F1 right, f left, a dashed arrow; m2 with f right, F2 right, a dashed arrow.
+- FBD (right column, case F2=0): upper block m1 with m1 g down, f right, F right, N1 up; lower block m2 with N1 down, f left, F right. (Also similar FBD for case F1=0 with labels m1 g, N1, f, F, m2.)
+- Illustration 7.35 figure: two blocks on incline, m1 on top of m2, incline angle theta at base.
+
+(4) TABLES: none.
+
+PAGE 2 (7.19 Newton's Laws of Motion (With Friction)):
+
+(1) THEORY (continuation of Illustration 7.35 solution):
+- Assuming no friction, acceleration of block (1): a1 = m1 g sin(theta)/m1 = g sin(theta).
+- Acceleration of block (2): a2 = m2 g sin(theta)/m2 = g sin(theta).
+- |a1 - a2| = |g sin(theta) - g sin(theta)| = 0 -> no tendency of relative sliding, hence no friction between blocks (1) and (2).
+
+ILLUSTRATION 7.36 theory/solution:
+- Two blocks M (lower) and m (upper), no friction between ground and M; static/kinetic friction coefficients between M and m are mu_s, mu_k.
+- (a) If both move together, friction between m and M is static (self-adjusting, 0 <= f <= mu_s N). System acceleration a = F/(M + m) ... (i).
+  Equation of motion of m: f = ma = m F/(M + m) ... (ii).
+  No sliding condition f <= f_s-max: mF/(M + m) <= mu_s (mg) => F <= mu_s (M + m) g.
+- (b) If F > mu_s (M + m) g, relative sliding between M and m starts; friction becomes kinetic.
+
+(2) WORKED EXAMPLES
+ILLUSTRATION 7.36: setup as above; questions (a) max F for moving together: answer F <= mu_s (M + m) g; (b) accelerations if F greater: friction kinetic, f_k = mu_k N.
+- Continuation (right column top): friction reaches limiting value, f_k = mu_k N. FBDs of m and M.
+  Equation of motion of m: mu_k (mg) = m a1 -> a1 = mu_k g.
+  Equation of motion of M: F - mu_k m g = M a2 -> a2 = (F - mu_k m g)/M.
+
+ILLUSTRATION 7.37: Same setup but force F acts on the upper block m (not on M); no friction between ground and M; coefficients mu_s, mu_k.
+(a) Max F so system moves together:
+  a = F/(M + m).
+  From FBD of M: f = Ma = M(F/(M + m)) ... (i).
+  No sliding: M(F/(M + m)) <= mu_s m g => F <= mu_s (m/M)(M + m) g.
+(b) If F > mu_s (m/M)(M + m) g, relative sliding starts; friction kinetic, blocks move with different accelerations:
+  Equation of motion of m: F - mu_k m g = m a1.
+  Equation of motion of M: mu_k m g = M a2.
+  (FBDs show f_k = m_k N i.e. mu_k N on each block; a1 on m, a2 on M.)
+
+(3) FIGURES
+- Incline figure: two blocks on incline, block 1 (m1) above block 2 (m2), weight components m1 g sin(theta), m2 g sin(theta) along incline, angle theta at base — Illustration 7.35 solution.
+- Illustration 7.36 setup: block m on block M on smooth ground, F applied to M (rightward).
+- FBD for 7.36(a): upper block m: mg down, N up... (mg down, f right, a right); lower block M: Mg down, N down (from m), N' up, f left, F right.
+- FBD for 7.36(b): m with mg down, f_k = mu_k N, a1 right, N up; M with Mg, N down, f_k = mu_k N left, F right, a2 right, N' up.
+- Illustration 7.37 setup: m on M, F applied to m (rightward).
+- FBDs for 7.37(a): block m: mg down, N up, F right, f left, a right; block M: Mg down, N down, N' up, f right, a right.
+- FBDs for 7.37(b): m: mg down, F right, f_k = mu_k N left, a1 right, N up; M: Mg down, f_k = mu_k N right, a2 right, N' up.
+
+(4) TABLES: none.

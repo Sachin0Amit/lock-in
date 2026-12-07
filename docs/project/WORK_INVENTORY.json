@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 15:14:53 (Asia/Kolkata)",
+  "generated": "2026-12-07 19:21:52 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -45413,7 +45413,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -46534,25 +46534,404 @@
             "slug": "force-and-newtons-laws",
             "title": "Force and Newton’s Laws",
             "summary": "The first pass on the cause of motion: inertia, F = ma and action-reaction; the free-body diagram as the physicist’s ledger; common forces — tension, normal reaction, friction in its static and kinetic dress — solved on inclined planes at school depth.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Inertia and the First Law",
-              "The Free-Body Ledger",
-              "Friction at First Pass",
-              "Inclined-Plane Problems",
-              "Common Formulae",
-              "Representation of Tension Force in Different Situations",
-              "Minimum Force Required to Move a Block",
-              "Analysis of Frictional Force Between Two Blocks in Contact: Condition of Existence of Static Friction",
-              "Analyzing Frictional Force While Walking",
-              "Rolling of an Object Without Net External Force",
-              "Static Friction and Windshield Wipers\b",
-              "Pull is Easier Than Push",
-              "Rocket Propulsion"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-inertia-and-the-first-law",
+                "number": "4.1",
+                "title": "Inertia and the First Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8500,
+                "readMins": 43,
+                "concepts": [
+                  "force",
+                  "inertia",
+                  "Newton's first law",
+                  "inertial frame",
+                  "equilibrium",
+                  "contact and field forces",
+                  "mass as the measure of inertia"
+                ],
+                "objectives": [
+                  "Define force as the push or pull of an interaction, classify the school set into contact and field forces, and give an everyday example of each",
+                  "State Newton’s first law exactly, and explain why rest and uniform motion are equivalent states that need no force to sustain them",
+                  "Predict, using the three dresses of inertia, which way loose objects and passengers move when a vehicle starts, brakes, turns or is struck",
+                  "Distinguish inertial from non-inertial frames, and apply the equilibrium condition of zero net force to bodies at rest and in uniform motion"
+                ],
+                "prerequisites": [
+                  "pf-motion-graphs-read-honestly"
+                ],
+                "sources": [
+                  "cengage-p1-newton-nofriction",
+                  "ncert-class9-force-laws"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 36,
+                  "callout": 6,
+                  "list": 1,
+                  "table": 2,
+                  "figure": 2,
+                  "example": 3,
+                  "derivation": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 11
+              },
+              {
+                "id": "pf-f-ma-and-action-reaction",
+                "number": "4.2",
+                "title": "F = ma and Action-Reaction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6885,
+                "readMins": 34,
+                "concepts": [
+                  "Newton's second law",
+                  "linear momentum",
+                  "Newton's third law",
+                  "impulse",
+                  "conservation of momentum",
+                  "recoil",
+                  "rocket thrust"
+                ],
+                "objectives": [
+                  "Compute momentum as a vector, p = mv in kg m/s, and explain why a 4 kg ball rolling at 2.5 m/s and a 0.5 kg ball flying at 20 m/s both carry 10 kg m/s",
+                  "Derive F = ma from Newton's momentum-rate statement F = dp/dt, define the newton as 1 kg m/s², and verify the law on a 2.5 kg trolley under 12 N (a = 4.8 m/s²)",
+                  "Apply the impulse-momentum theorem to read force-time areas, from the 40 N, 0.5 s triangle (J = 10 N s) to the 1200 kg crash (F_avg = 144,000 N) and the caught ball (500 N)",
+                  "Identify action-reaction pairs acting on different bodies, and compute recoil speeds: the 4 kg rifle (1 m/s), the 80 kg astronaut (0.15 m/s) and the 120 kg boat (1.5 m/s)",
+                  "Use conservation of momentum on the marble hover (v = 5 m/s) and rocket thrust (5,000 N), and explain why a constant-thrust rocket accelerates harder as it lightens"
+                ],
+                "prerequisites": [
+                  "pf-inertia-and-the-first-law"
+                ],
+                "sources": [
+                  "cengage-p1-newton-nofriction",
+                  "ncert-class9-force-laws"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 28,
+                  "callout": 11,
+                  "equation": 4,
+                  "example": 8,
+                  "formula": 5,
+                  "figure": 2,
+                  "derivation": 2,
+                  "table": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "theorem": 2,
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pf-the-free-body-ledger",
+                "number": "4.3",
+                "title": "The Free-Body Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7112,
+                "readMins": 36,
+                "concepts": [
+                  "free-body diagram",
+                  "weight",
+                  "normal reaction",
+                  "tension",
+                  "equilibrium of a particle",
+                  "Lami's theorem",
+                  "apparent weight"
+                ],
+                "objectives": [
+                  "Isolate a single body and draw its free-body diagram, booking every external force acting on it and none of the forces it exerts on others",
+                  "State the direction rules for weight, normal reaction, tension and friction, and name the classic mistake attached to each account",
+                  "Compute normal reactions in floor, incline, corner and stacked configurations, reproducing the register values 50 N, 80 N, 115.47 N and 57.74 N",
+                  "Close a concurrent-force ledger by components or by Lami's theorem, reproducing the three-string register of 300 N, 500 N and 400 N",
+                  "Compute apparent weight in lifts and the Atwood machine, including the 600/400/0 N elevator ladder and the 2.5 m/s², 37.5 N Atwood register"
+                ],
+                "prerequisites": [
+                  "pf-f-ma-and-action-reaction"
+                ],
+                "sources": [
+                  "cengage-p1-newton-nofriction",
+                  "ncert-keph105-laws-motion"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 28,
+                  "callout": 6,
+                  "table": 1,
+                  "formula": 4,
+                  "figure": 2,
+                  "example": 4,
+                  "list": 1,
+                  "derivation": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-friction-at-first-pass",
+                "number": "4.4",
+                "title": "Friction at First Pass",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7050,
+                "readMins": 35,
+                "concepts": [
+                  "static friction",
+                  "kinetic friction",
+                  "coefficient of friction",
+                  "self-adjusting friction",
+                  "angle of friction",
+                  "angle of repose",
+                  "direction of friction"
+                ],
+                "objectives": [
+                  "State the three properties of friction: static friction balances the applied push up to the ceiling μₛN, and sliding drops the force to a fixed μₖN",
+                  "Draw and read the f–F graph, locating the 45-degree static line, the breakaway peak and the kinetic plateau",
+                  "Assign the direction of friction by the relative-slip test, and explain cases where friction points forward and accelerates the body",
+                  "Compute breakaway coefficients, sliding accelerations and the riding limit of a block on an accelerating truck",
+                  "Connect the coefficient to geometry through the angle of friction and the angle of repose, whose tangents both equal μₛ"
+                ],
+                "prerequisites": [
+                  "pf-the-free-body-ledger"
+                ],
+                "sources": [
+                  "cengage-p1-newton-friction",
+                  "ncert-class9-force-laws"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 30,
+                  "figure": 2,
+                  "callout": 5,
+                  "table": 1,
+                  "formula": 2,
+                  "example": 3,
+                  "derivation": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pf-blocks-planes-and-pulleys",
+                "number": "4.5",
+                "title": "Blocks, Planes and Pulleys",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7864,
+                "readMins": 39,
+                "concepts": [
+                  "inclined plane",
+                  "pull versus push",
+                  "minimum force to move",
+                  "two-block systems",
+                  "rolling without net force",
+                  "pulley constraint",
+                  "Atwood machine"
+                ],
+                "objectives": [
+                  "Resolve gravity on an incline into along-plane and into-plane components and work the smooth and rough registers, including the hold-on condition of μ at least tan θ",
+                  "Prove with paired free-body diagrams that a pull at an angle unloads a contact while a push loads it, and work the 50 N at 37° pair to 1.9 versus 0.1 m/s²",
+                  "Derive the minimum force to move a block, F = μmg/(cos α + μ sin α), and show it acts at the angle of friction — 44.72 N at 26.57° for the 10 kg, μ = 0.5 register",
+                  "Apply the friction-existence law to stacked blocks, distinguishing pairs that need contact friction from pairs whose contact stays silent",
+                  "Use the pulley constraint and the Atwood formulas on rope systems, quoting the 6 kg + 4 kg register of a = 2 m/s² and T = 48 N"
+                ],
+                "prerequisites": [
+                  "pf-friction-at-first-pass"
+                ],
+                "sources": [
+                  "cengage-p1-newton-friction",
+                  "cengage-p1-newton-nofriction"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "callout": 8,
+                  "figure": 2,
+                  "example": 7,
+                  "equation": 1,
+                  "table": 2,
+                  "formula": 4,
+                  "derivation": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pf-the-chapter-in-one-register",
+                "number": "4.6",
+                "title": "The Chapter in One Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6767,
+                "readMins": 34,
+                "concepts": [
+                  "force",
+                  "Newton's laws",
+                  "free-body diagram",
+                  "friction",
+                  "inclined plane",
+                  "momentum conservation",
+                  "apparent weight"
+                ],
+                "objectives": [
+                  "Read the chapter as one machine — stage, ledger, bookkeeping, grip and engine — and name which lesson owns each part",
+                  "Use the formula wall as a working reference: pick the row that answers a given question and quote its statement exactly",
+                  "Re-derive the five classics — the train, the elevator scale, the braking stop, the rocket and the pulled crate — from the wall with the chapter's pinned numbers",
+                  "Apply the friction-existence law to stacked configurations and sweep the chapter's classic misconceptions",
+                  "State honestly what this first pass owns and what the next chapter and the deep books will take further"
+                ],
+                "prerequisites": [
+                  "pf-inertia-and-the-first-law",
+                  "pf-f-ma-and-action-reaction",
+                  "pf-the-free-body-ledger",
+                  "pf-friction-at-first-pass",
+                  "pf-blocks-planes-and-pulleys"
+                ],
+                "sources": [
+                  "cengage-p1-newton-nofriction",
+                  "cengage-p1-newton-friction",
+                  "ncert-class9-force-laws",
+                  "ncert-keph105-laws-motion"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 32,
+                  "figure": 2,
+                  "table": 1,
+                  "example": 5,
+                  "callout": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44178
           },
           {
             "number": 5,
@@ -66332,13 +66711,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 568,
-      "totalLines": 383778,
+      "totalLines": 383758,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 341031,
+        "src/data/library (content model + books)": 341011,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -123876,34 +124255,283 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "eb6e74701b0c2f97e56dadb62e89d13f9203ce33",
+      "short": "eb6e747",
+      "date": "2026-12-07 08:28",
+      "message": "svg-audit: toolkit + report refresh (state/ gitignored)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "download/svg-audit-report.md",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "2d7b79b2e4b3089f23e6c0d2310c378c4b847615",
+      "short": "2d7b79b",
+      "date": "2026-12-07 09:45",
+      "message": "cs-author: dld ch.5 closed 6-of-6 — 5.2 Multiplexers, 5.5 Combinational ICs, 5.R Unit Review (DLD ch.1-5 COMPLETE, 30 lessons)",
+      "filesChanged": 21,
+      "insertions": 4694,
+      "deletions": 762,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 493,
+          "del": 478
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1000,
+          "del": 193
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld52-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld52-b.ts",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld52-c.ts",
+          "add": 270,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld53-c.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld55-b.ts",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld55-c.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld5R-a.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld5R-b.ts",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch05-wip/part-dld5R-c.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs25.py",
+          "add": 50,
+          "del": 39
+        },
+        {
+          "path": "scripts/e2e-cs28.sh",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch05.ts",
+          "add": 59,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 7,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-05.ts",
+          "add": 1615,
+          "del": 16
+        }
+      ]
+    },
+    {
+      "sha": "0705aaa9615e0f03566582f2835e0317c282bcc3",
+      "short": "0705aaa",
+      "date": "2026-12-07 09:46",
+      "message": "cs-author: RUN 28 push record — 2d7b79b synced (names the content-tree sha it verified; rides on top, lands verified by the next ls-remote)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b90a27a426ad604ca22f51d15a3ee6c54112e218",
+      "short": "b90a27a",
+      "date": "2026-12-07 12:01",
+      "message": "PHYSICS RUN 6 riders PAID: pf-ch3 e2e battery 270/270 ALL GREEN (six lessons x desktop/mobile/dark, quiz 5/5 on shipped keys, KaTeX floors recalibrated to 85% of measured census 127/248/120/243/324/337 -> 107/210/102/206/275/286, the pf2 aref-selector typo repaired) + 58-crop VLM light+dark sweep: 54 first-pass PASS, 2 defect classes fixed live and re-verified PASS x4 (33-f0 slope label relocated to the white channel at (160,200) clear of axis+ticks+ramp line by >=10px; 36-f4 angle label relocated inside the wedge as 53.13-degrees at (104,163) anchor end, >=6px clear of all three strokes) + amendment-15 residual class closed: 76 plain m/s2 -> m/s2-superscript conversions across ch-03.ts + parts 302-305 (KaTeX text{m/s}^2 forms untouched) + lib repacked v15 (269/414/3,014,295) + check PASS + verify-pf-ch03 479/479 re-green + tsc 0 on physics + lint 0 errors — bank-first per the recycle-protection law",
+      "filesChanged": 18,
+      "insertions": 857,
+      "deletions": 72,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf302.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf303.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf304.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf305.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pf-ch03-wip/part-pf306.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-pf-31.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-32.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-33.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-34.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-35.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-36.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf3.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_pf3_rider_defects.py",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf3-e2e.py",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "scripts/measure_pf3_census.py",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_pf3.sh",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-03.ts",
+          "add": 36,
+          "del": 36
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 91,
+    "chaptersWritten": 92,
     "chaptersInProgress": 0,
-    "lessonsWritten": 414,
-    "wordsAuthored": 3014295,
-    "termsDefined": 3802,
-    "quizItems": 2070,
-    "exerciseQuestions": 5294,
+    "lessonsWritten": 420,
+    "wordsAuthored": 3058473,
+    "termsDefined": 3850,
+    "quizItems": 2100,
+    "exerciseQuestions": 5366,
     "blockTotals": {
-      "para": 8894,
-      "callout": 2906,
-      "heading": 2913,
-      "list": 440,
-      "terms": 513,
+      "para": 9081,
+      "callout": 2943,
+      "heading": 2960,
+      "list": 446,
+      "terms": 519,
       "image": 53,
-      "equation": 679,
-      "figure": 1351,
-      "derivation": 856,
-      "table": 802,
-      "example": 2051,
-      "quiz": 414,
-      "exercises": 414,
-      "formula": 1601,
+      "equation": 685,
+      "figure": 1363,
+      "derivation": 864,
+      "table": 812,
+      "example": 2081,
+      "quiz": 420,
+      "exercises": 420,
+      "formula": 1617,
       "algorithm": 77
     }
   }

@@ -1,0 +1,620 @@
+
+
+===== BATCH pages 1-6 =====
+
+PAGE 1:
+(1) Headings/theory: Chapter opener / table of contents.
+- Mechanics I, CHAPTER 6: Newton's Laws of Motion (Without Friction), pages 6.1-6.66.
+- Introduction 6.1; Newtonian Mechanics 6.1; Concept of Force 6.1; Classification of Forces 6.1; Newton's Laws of Motion 6.1; Newton's First Law of Motion 6.1; Inertial Frame of Reference 6.2; Newton's Second Law of Motion 6.2; Principle of Conservation of Linear momentum 6.3; Impulse 6.3; Concept Application Exercise 6.1 (6.5); Newton's Third Law of motion 6.6; Free-Body Diagrams 6.7; Weight 6.7; Normal Force 6.7; Representing Normal Reaction in Different Situations 6.7; Representing Normal Reactions and Weight in Free-Body Diagrams 6.8; Tension 6.8; Representation of Tension Force in Different Situations 6.9; Friction 6.9; Equilibrium of a Particle 6.9; Concurrent Forces 6.9; Lami's Theorem 6.9; Problem-Solving by Applying Newton's Laws 6.10; Concept Application Exercise 6.2 (6.13); Dynamics of Particles: Translational Motion of Accelerated Bodies 6.14; Analysis of Newton's Laws of Motion in Connected Bodies: Problems Based on Normal Reaction 6.16; Apparent Weight 6.17; Concept Application Exercise 6.3 (6.18); Problems Based on Blocks Connected with Strings 6.19; Problems of String with Mass 6.22; Concept Application Exercise 6.4 (6.23); Non-Inertial Frame of Reference and Pseudo (Fictitious) Force 6.24; Concept Application Exercise 6.5 (6.28); Constraint Relations 6.29.
+(2) Worked examples: none.
+(3) Figures: none (page decoration only).
+(4) Table: contents listing with page numbers (above).
+
+PAGE 2:
+(1) Headings/theory: continuation of table of contents.
+- Pulley Constraint 6.29; Wedge Constraint: Normal Constraint 6.35; Pulley and Wedge Constraint 6.36; General Constraints 6.39; Concept Application Exercise 6.6 (6.40); Spring Force and Combinations of Springs 6.42; Force Constant of Composite Springs 6.42; Springs in Parallel 6.42; Springs in Series 6.42; Concept Application Exercise 6.7 (6.45); Exercises 6.47; Single Correct Answer Type 6.47; Multiple Correct Answers Type 6.55; Linked Comprehension Type 6.57; Matrix Match Type 6.60; Numerical Value Type 6.62; Archives 6.64; Answers Key 6.65.
+(2) Worked examples: none.
+(3) Figures: none.
+(4) Table: contents listing (above).
+
+PAGE 3:
+(1) Theory:
+- INTRODUCTION: kinematics describes motion without cause; this chapter covers causes of change in motion via force and mass; three fundamental laws of motion formulated by Sir Isaac Newton.
+- NEWTONIAN MECHANICS: relation between force and acceleration first understood by Isaac Newton; study called Newtonian mechanics. Not applicable when speeds comparable to speed of light (use Einstein's special theory of relativity); at atomic scale use quantum mechanics.
+- CONCEPT OF FORCE: interaction of body with environment is called force; force gives quantitative description of interaction between two bodies; force is associated with muscular activity and change in state of motion; force does not always cause motion (e.g., gravitational force acts on person reading; pushing a heavy stone fails to move it).
+  - FIGURE (chart): FORCE = external form of push or pull which: produces or tries to produce motion in a body at rest; stops or tries to stop a moving body; changes or tries to change the direction of motion of body; produces a change in the shape of body.
+- CLASSIFICATION OF FORCES: Contact forces: tension, normal reaction, friction, etc. — act between bodies in contact. Field forces (Non-contact forces): weight, electrostatic forces, etc. — act between bodies separated by distance without contact.
+- NEWTON'S LAWS OF MOTION: entire classical mechanics based on Newton's laws of motion; basis for understanding effect of forces on an object.
+- NEWTON'S FIRST LAW OF MOTION: verbatim: "a body continues to be in its state of rest or uniform motion along a straight line unless it is acted upon by some external force to change the state." Body at rest cannot start moving on its own; absent friction/air resistance, a body moving uniformly never stops on its own. Inability of a body to change by itself its state of rest or uniform motion is called inertia; Newton's first law defines inertia, called the law of inertia. Quantitatively, inertia measured by mass of body; heavier body -> greater inertia. Three types of inertia: inertia of rest, inertia of motion, inertia of direction.
+- Inertia of rest: inability of a body to change by itself its state of rest; a body at rest remains at rest and cannot start moving by its own.
+(2) Worked examples: none.
+(3) Figures: the FORCE flow-chart described above.
+(4) Table: none.
+
+PAGE 4:
+(1) Theory:
+- Examples (inertia of rest): 1. Person standing freely in a bus is thrown backward when bus starts suddenly. 2. String-mass arrangement (mass M hung from string A, string B below mass pulled by hand): (a) if string B pulled with sudden jerk, B experiences tension but due to inertia of rest of mass M force not transmitted to A, so string B breaks; (b) if B pulled steadily, force transmitted from B to A through mass M; tension in A exceeds that in B by Mg (weight of mass M), so string A breaks. 3. Coin on smooth cardboard over a glass; strike cardboard suddenly — cardboard slips away, coin falls into glass (inertia of rest).
+- Inertia of motion: inability of a body to change itself its state of uniform motion; body in uniform motion can neither accelerate nor retard by its own.
+  Examples: 1. Person jumping out of moving train may fall forward. 2. Athlete runs a certain distance before long jump; running velocity adds to jump velocity, so longer jump.
+- Inertia of direction: inability of a body to change by itself the direction of motion.
+  Examples: 1. Rotating wheel of vehicle throws out mud tangentially due to directional inertia. 2. Car goes round curve suddenly — person inside thrown outwards.
+- Important Points: Newton's first law: state of rest (zero velocity) and constant velocity are completely equivalent; neither requires net force to sustain it. Object continues at rest or constant velocity unless compelled by net force. First law: two possible states with no net force — object at rest is in static equilibrium; object moving with constant velocity is in dynamic equilibrium.
+- INERTIAL FRAME OF REFERENCE: frames in which Newton's first law (and rest of Newtonian mechanics) holds are inertial reference frames; acceleration of inertial frame is zero. Newton's laws valid only in inertial frames; Earth is a good approximation of an inertial frame. Any frame moving with constant velocity relative to an inertial frame is itself inertial. Newton's first law does not hold for accelerating frames; all accelerating reference frames are non-inertial.
+- Linear Momentum, p: vector quantity, quantity of motion; product of mass and velocity: p = mv. Vector form p_vec = m v_vec; direction of p same as v.
+- NEWTON'S SECOND LAW OF MOTION: verbatim: "the rate of change of linear momentum of a body is directly proportional to the external force applied on the body and this change takes place always in the direction of the force applied."
+  F_ext = d p_vec / dt, where p_vec = m v_vec.
+  F_ext = d/dt (m v_vec) = (dm/dt) v_vec + m (d v_vec / dt).
+  If m constant (dm/dt = 0) => F_ext = m a_vec. Acceleration inversely proportional to mass, directly proportional to resultant force: sum F = m a_vec; equivalent to sum F_x = m a_x, sum F_y = m a_y, sum F_z = m a_z.
+- Important Points: F_vec = 0 -> a_vec = 0 (consistent with first law). Second law is a vector law: net external force changes only the velocity component in the direction of force. Strictly applies to particles/point masses; with center of mass concept can apply to extended bodies/systems of particles.
+(2) Worked examples: see inertia examples 1-3 above (string A/B arrangement result: B breaks on sudden jerk, A breaks on steady pull since T_A = T_B + Mg).
+(3) Figures: hanging block M on string A from ceiling, string B below block pulled by hand (labels A, M, B).
+(4) Table: none.
+
+PAGE 5 (page header 6.3):
+(1) Theory:
+- Second law is a local law: applies to a particle at a particular instant, independent of history. As F_vec = d p_vec/dt, slope of momentum vs time graph gives force; tan(alpha) gives force at t = t_1, tan(beta) gives force at t = t_2. F in the law is net external force; internal forces not included.
+  - FIGURE: p-t graph (p vertical, t horizontal) with curve through points P (at t1, tangent angle alpha) and Q (at t2, tangent angle beta).
+- PRINCIPLE OF CONSERVATION OF LINEAR MOMENTUM: F_net = d p_vec/dt. If F_net = 0 then p_vec = constant: if no external force acts on a system, linear momentum remains constant — principle of conservation of momentum.
+- Practical Applications: (a) Gun recoil: gun mass M, bullet mass m, both initially at rest; after firing bullet velocity v_vec, gun velocity V_vec. Conservation: 0 = M V_vec + m v_vec -> V_vec = -(m/M) v_vec. Negative sign: V and v opposite; bullet forward, gun backward (recoil of gun). (b) Man jumps from boat to shore: boat slightly moves away; total momentum of man + boat zero only if boat moves opposite direction. (c) Rocket: works on conservation of momentum; burnt gases leave rocket downward with large velocity providing upthrust; constant fuel burn rate -> constant rate of change of momentum; as mass decreases, velocity increases more rapidly. Rocket propulsion = conservation of momentum with changing system mass. (d) Astronaut in open space returns to ship by throwing object opposite to ship's direction; recoil moves astronaut toward ship.
+- IMPULSE: sum F_vec = d p_vec/dt or d p_vec = sum F_vec dt ... (i). Integrating from t_i to t_f: delta p_vec = p_f - p_i = integral from t_i to t_f of (sum F_vec) dt ... (ii). Impulse of net force: J_vec = integral from t_i to t_f of (sum F_vec) dt ... (iii). Impulse is a vector; magnitude = area under force-time curve over delta t = t_f - t_i; direction = direction of change in momentum; dimensions ML/T; not a property of a particle. Eq. (ii) is the impulse-momentum theorem; area under average force vs time graph gives impulse.
+(2) Worked examples: gun recoil (setup and result above).
+(3) Figures: momentum-time graph with points P, Q, angles alpha at t1 and beta at t2.
+(4) Table: none.
+
+PAGE 6 (header 6.4 Mechanics I):
+(1) Theory:
+- FIGURES: (a) average force vs t: constant rectangular force between t1 and t2 (shaded area); (b) F vs t curve with varying force, shaded area between t1 and t2.
+- J = integral_{t1}^{t2} F dt = integral_{t1}^{t2} dp = Total change in linear momentum = Impulse.
+(2) Worked examples:
+- ILLUSTRATION 6.1: Crash test: car mass 1500 kg collides with wall; v_i = -15.0 i_hat m/s, v_f = 5.00 i_hat m/s; collision lasts 0.150 s. Find impulse and average force.
+  Sol: impulse approximation (wall force >> friction/air resistance; gravity and normal force perpendicular to motion). p_i = m v_i = (1500)(-15.0 i) = -2.25x10^4 i kg m/s; p_f = (1500)(5.0 i) = 0.75x10^4 i kg m/s. J = delta p = p_f - p_i = 0.75x10^4 i - (-2.25x10^4 i) = 3.00x10^4 i kg m/s. F_avg = delta p / delta t = (3.00x10^4 i)/(0.150 s) = 2.00x10^5 i N.
+  - FIGURE: car before collision moving toward wall at -15.0 m/s; after collision moving away at 5.0 m/s.
+- ILLUSTRATION 6.2: Body of mass m = 1 kg falls from h = 20 m (g = 10 m/s^2). (a) magnitude of total change in momentum before striking ground; (b) corresponding average force experienced by it.
+  Sol (a): v = sqrt(2gh) (from v^2 = u^2 + 2as with a = g, s = h). delta p = |mv - 0| = m sqrt(2gh) = (1)sqrt(2 x 10 x 20) kg m/s = 20 kg m/s ... (i).
+  Sol (b): F_av = delta p_vec / delta t; delta t = t. From s = ut + (1/2)at^2 (u = 0, s = h, a = g): h = (1/2)gt^2 -> t = sqrt(2h/g). F_av = delta p / t = m sqrt(2gh) / sqrt(2h/g) = mg -> F_av = m g_vec (vertically downward). Body experiences constant downward force of magnitude mg.
+- ILLUSTRATION 6.3: Iron ball m = 50 g falls from h_1 = 5 m, rises to h_2 = 3.2 m after colliding with horizontal surface; contact time delta t = 0.02 s. Find average contact force on ball by surface.
+  Sol: delta p_vec = m v_2 - m v_1 = m(v_2 - v_1) = m[v_2 j_hat - (-v_1 j_hat)] = m(v_1 + v_2) j_hat. F = delta p_vec / delta t = m(v_1 + v_2) j_hat / delta t. v_1 and v_2 found by kinematics using v^2 = u^2 + 2as.
+  - FIGURE: ball bouncing on horizontal surface with incoming velocity v_1 downward and rebound velocity v_2 upward; x-y axes shown.
+(3) Figures: listed above.
+(4) Table: none.
+
+===== BATCH pages 7-12 =====
+
+PAGE 1 (6.5, Newton's Laws of Motion Without Friction):
+
+(1) Theory/continuation:
+- Putting a = g, s = h: v1 = sqrt(2gh1), v2 = sqrt(2gh2); F = m(sqrt(2gh1)+sqrt(2gh2))j / delta_t = (50/1000)(sqrt(2*10*5)+sqrt(2*10*3.2))/0.02 j = 45 j N. During collision the surface pushes ball up with average force 45 N.
+- Impulse: J = change in linear momentum delta_P = integral F dt = i-integral Fx dt + j-integral Fy dt + k-integral Fz dt. Area under Fy-t graph gives integral Fy dt; area under Fz-t graph gives integral Fz dt.
+
+Worked example (end of Illustration before 6.4): ball falls height 5 m, rebounds from 3.2 m, m = 50 g, contact time 0.02 s -> average force = 45 j N upward.
+
+(2) ILLUSTRATION 6.4: Disc of mass 10 g floating horizontally, 10 marbles/s thrown against it from below; each marble mass 5 g; find marble strike speed; marbles strike normally, rebound downward with same speed.
+Sol: rate of change of momentum of 10 marbles balances weight. p1 = 10(mv), p2 = 10(-mv) = -10mv; delta_p = p2 - p1 = -20mv; (F_av)_mar = delta_p/delta_t = -20mv (downward on marbles), so force by marbles on disc = +20mv upward. Floating: (F_av)_disc = Mg -> 20 * 5*10^-3 v = 10*10^-3 * 10 -> v = 1 m/s.
+
+(3) ILLUSTRATION 6.5: Particle acted by force for 1 s; Fx = 5 sqrt(19) N constant; Fy, Fz vary linearly with time as in graph (Fz rises 0->100 N, Fy rises 0->50 N in 1 s). Find magnitude of change of momentum in 1 s and angle impulse makes with x-axis.
+Sol: J = delta_P = i(integral 0..1 of 5 sqrt(19) dt) + j(1/2*50*1) + k(1/2*100*1) = (5 sqrt(19) i + 25 j + 50 k) Ns. |J| = sqrt((5 sqrt(19))^2 + 25^2 + 50^2) = 60 Ns. cos(theta) = 5 sqrt(19)/60 = sqrt(19)/12 -> theta = cos^-1(sqrt(19)/12).
+
+(4) FIGURES:
+- Fig for Illustration 6.4: disc with mg downward, (F_av)_disc upward, marbles moving up with speed v on left, down with v on right; + axis up.
+- Fig for Illustration 6.5: N-t graph, Fz line from O to 100 N at t = 1 s, Fy line from O to 50 N at t = 1 s; axes N vs t(s).
+- Exercise Fig 1: (a) ball hitting wall normally with speed v, reflecting; (b) ball of mass m striking wall at angle theta with speed v, reflected; x-y axes shown.
+- Exercise Fig 2: x(cm) vs T(s) triangular wave, peaks x = 2 cm at A, troughs at B; time marks 2,4,...,16 s.
+- Exercise Fig 3: rubber ball falls from 5.0 m, rebounds to 1.25 m; ground hatched; j-hat up, i-hat horizontal.
+
+(5) CONCEPT APPLICATION EXERCISE 6.1:
+1. Two identical balls strike a rigid wall with equal speeds at different angles of incidence; reflected without speed loss. (a) direction of force exerted by each ball on wall; (b) ratio of impulses imparted by the two balls.
+2. Position-time graph of particle of mass 0.04 kg (triangular wave); suggest physical context; time between consecutive impulses; magnitude of each impulse.
+3. Rubber ball mass 50 g falls from 5 m, rebounds to 1.25 m; find impulse and average force if contact time 0.1 s.
+
+PAGE 2 (6.6, Mechanics I):
+
+(1) Exercise items 4-8 (Concept Application 6.1 continued):
+4. 3-kg steel ball strikes wall with speed 10.0 m/s at angle 60.0 deg with wall surface; bounces off with same speed and angle; contact time 0.2 s; find average force exerted by wall on ball.
+5. Net x-force on 2.50-kg particle varies with time (trapezium graph, F in N vs t in s, peak 4 N between t = 2 and 3 s, zero at t = 0 and 5 s). Find (a) impulse, (b) final velocity if initially at rest, (c) final velocity if initial velocity = -2.0 m/s, (d) average force over 0-5 s.
+6. Hailstones of average diameter 1.0 cm fall at average speed 20 m/s; 2000 hailstones strike every square meter of a 10 m x 10 m roof per second perpendicularly, no rebound; density 900 kg/m^3; find average force on roof.
+7. U-shaped smooth wire with semicircular bend between A and B (separation d); bead of mass m moving with uniform speed v enters bend at A, leaves at B; find average force exerted by bead on part AB of wire.
+8. Wind velocity 100 km/h blows normally against wall of house, area 108 m^2; air moves parallel to wall after striking; density 1.2 kg/m^3; find force on wall.
+
+ANSWERS:
+1. (a) Force along x-direction on wall. (b) 2mv/(2mv cos(theta)), 1/cos(theta)
+2. 8*10^-4 Ns, 2 s
+3. 0.75 j Ns, 7.5 N
+4. 150 sqrt(3) N
+5. (a) 12 Ns (b) 4.8 m/s (c) 2.8 m/s (d) 2.40 N
+6. 1900 N
+7. 4mv^2/(pi d)
+8. 1.2 ~ 10^5 N
+
+(2) NEWTON'S THIRD LAW OF MOTION:
+- Force is always a two-body interaction; first law qualitative, second quantitative.
+- If two objects interact, force F_12 exerted by object 1 on object 2 is equal in magnitude and opposite in direction to F_21: F_12 = -F_21 (minus sign = opposite directions). Action force / reaction force; they act on different bodies.
+- Statement: To every action, there is always an opposed equal reaction. Which force is called action/reaction is arbitrary; they are co-pairs of a single interaction.
+- Examples: walking (you push floor, floor pushes you, simultaneous); car tires push road, road pushes tires; swimming (push water backwards, water pushes you forward). Reaction forces account for motion; depend on friction (ice example).
+
+(3) FIGURES:
+- Q4 fig: wall along y-axis; incoming and outgoing ball paths making 60.0 deg with wall (dashed lines), x-axis horizontal, y vertical.
+- Q5 fig: F(N) vs t(s) trapezium: rises 0->4 N over t = 0..2 s, constant 4 N for t = 2..3 s, falls 4->0 N over t = 3..5 s.
+- Q7 fig: U-shaped wire with semicircular bend between A and B, bead of mass m with velocity v entering, separation d between straight sections.
+- Third law fig: object 2 (large sphere) and object 1 (small sphere); F_12 arrow from 2 toward 1 ("force exerted by object 1 on object 2"), F_21 arrow from 1 toward 2 ("force exerted by object 2 on object 1"), dashed line joining centers.
+
+PAGE 3 (6.7):
+
+(1) ILLUSTRATION 6.6: Man A of mass 60 kg pushes man B of mass 75 kg on smooth surface; B accelerates at 3 m/s^2; find acceleration of A at that instant.
+Sol: F_net on B = m_B a_B = 75 * 3 = 225 N. Reaction of this force acts on A (equal magnitude, opposite direction). From FBD of A: a_A = 225/60 = 15/4 m/s^2.
+
+Theory (Newton's third law restated): force F_AB exerted by A on B equals in magnitude and opposite in direction force F_BA exerted by B on A.
+
+FREE-BODY DIAGRAMS:
+- In FBDs the object of interest is isolated from surroundings; interactions represented as forces.
+- Mentally free (isolate) bodies; consider all forces on all particles.
+- Common forces: 1. Weight, 2. Normal force, 3. Tension, 4. Frictional force, 5. Elastic spring force.
+
+WEIGHT: Weight is gravitational force with which Earth pulls object; directed towards Earth's center; for small flat stretch of surface, g uniform pointing vertically downwards; weight = mg directed vertically downwards.
+
+Gravitational pull from the earth (boxed): Earth attracts man with F_gravity = m*g, directed toward center of Earth; magnitude called weight. Man also attracts Earth with same force (action-reaction pairs). In FBD gravitational force shown as downward arrow. Car on incline: component of weight parallel to incline = mg sin(theta); component perpendicular = mg cos(theta).
+
+NORMAL FORCE: When two surfaces are in contact they press each other with contact force; component perpendicular to surface = normal reaction; component along surface = frictional force. Normal reaction computed using sum F = m a. Normal forces on a block drawn normal to contact surface directed towards block; N >= 0.
+
+REPRESENTING NORMAL REACTION IN DIFFERENT SITUATIONS (figures): ladder/rod leaning against wall and floor (N_B horizontal at wall, N_A vertical at floor); rod on step (N_B, N_A); sphere in corner (N_A vertical, N_B along radius through contact); man on platform showing action-reaction pair: N applied by platform on man, N applied by man on platform.
+
+PAGE 4 (6.8):
+
+(1) If direction of contact force cannot be determined, show as two components N_X, N_Y.
+Important Points (normal force):
+- Normal force perpendicular to surface of contact.
+- Normal reaction is a pushing force.
+- If perpendicular to contact surface cannot be drawn, normal force acts perpendicular to surface of the body.
+- If neither can be done, draw normal force as two components (x and y directions); no relation between them; independent.
+- Number of normal forces depends on number of points/surfaces of contact.
+
+REPRESENTING NORMAL REACTIONS AND WEIGHT IN FBDs (table, Situation | FBD):
+- Block of mass m on smooth surface: FBD of block (N up, mg down); action-reaction pair N between block and platform; FBD of platform.
+- Two blocks m on M with force F on M: FBD of m (N up, N1 down from M, mg down); FBD of M (N up, N1 down? shown: N, F, N1, Mg, N from ground, (M+m)g for system); FBD of M+m system ((M+m)g, F); action-reaction pairs N1 between m and M.
+- Block released from fixed smooth inclined plane (angle theta): FBD of block: N normal to incline, mg down, components mg cos(theta) (perpendicular) and mg sin(theta) (parallel); action-reaction pair N, N.
+
+Figure: two blocks m1 and m2 side by side on smooth horizontal surface, force F applied on m1; systems: System-1 (both blocks, F, a), System-2 (m1: F and N), System-3 (m2: N); action-reaction pair N between blocks.
+
+TENSION:
+- String can pull but cannot push. Tension is intermolecular force between atoms of string, acts when string stretched.
+- Tension acts on a body in direction away from point of contact/tied ends (man pulls box with string; tension on box away from tied point, on man away from it).
+- If string massless and frictionless, tension throughout constant. If massless but not frictionless, tension changes at every contact; if not light, tension differs at each point depending on acceleration.
+- If a force F directly applied on a string, tension equals applied force irrespective of motion of pulling agent/box.
+
+Figures: man pulling string tied to post, tension T on post and T on man, applied force F; "Tension force of strings" panel: lamp suspended from chain of negligible mass; tension is pulling force acting away from point of application; forces on lamp = downward gravity (mg) and upward chain tension T. Crate pulled by man: F_gravity,block, T, N_ground,block; F_gravity,man, T, N_ground,man. Sled pulled by rope: F_gravity, T, N_ground; F_gravity,man, T, N_ground,man.
+
+PAGE 5 (6.9):
+
+(1) Important Points (tension):
+- String assumed inextensible unless stated -> magnitude of acceleration of any masses connected through string is same.
+- String assumed massless unless stated -> tension everywhere same and equal to applied force; if string has mass, tension differs at points: maximum (= applied force) at end where force applied, minimum at other end.
+
+REPRESENTATION OF TENSION FORCE IN DIFFERENT SITUATIONS (figures):
+- Two blocks of masses m_A and m_B with pulleys (Pulley 1, Pulley 2; String 1, String 2, String 3; tensions T1, T2, T3); FBDs of block m_A (T1 up, m_A g down), block m_B (T2 up, m_B g down), Pulley 1 (T1, T1 up; T2 down), Pulley 2 (T3 up; T1, T1 down).
+- Three blocks m_A, m_B, m_C with pulley and Strings 1, 2, 3; FBDs of m_A (T1 up, m_A g down), m_B (T1 up, T2 and m_B g down), m_C (T2 up, m_C g down), pulley (T3 up, T1, T1 down).
+
+Important Points: Tension always pulls a body; can never push; tension across massless/frictionless pulley remains constant; ropes become slack when tension becomes zero.
+
+FRICTION:
+- When surface of solid body slides (or tends to slide) on surface of another solid body, motion (or tendency) is opposed; opposing force = frictional force.
+- Origin: molecular/electrical interaction; contact surfaces irregular at atomic level; atoms cling, snap apart, vibration ensues.
+- Block pushed on table: table pushes block back tangentially along contact surface — tangential contact.
+
+FRICTION table (Situation | FBD):
+- Man pushing block M on rough horizontal surface: FBD: F forward, friction f backward, N up, Mg down.
+- Block m sliding down rough inclined plane (angle theta): FBD of block: N normal, f up the incline, mg down; components mg cos(theta) perpendicular, mg sin(theta) parallel; action-reaction pairs of friction force (f, f) and normal (N, N).
+
+EQUILIBRIUM OF A PARTICLE: equilibrium when net external force on particle is zero. For rigid bodies (extended), two conditions: net external force = 0 AND net external torque = 0.
+
+CONCURRENT FORCES: two or more forces acting on the same particle.
+
+LAMI'S THEOREM: If three concurrent forces P, Q, R keep a particle in equilibrium:
+P/sin(alpha) = Q/sin(beta) = R/sin(gamma),
+where alpha is angle opposite to P, beta opposite to Q, gamma opposite to R.
+Figure: three force arrows P, Q, R from a point with angles alpha, beta, gamma between them.
+
+PAGE 6 (6.10):
+
+(1) Note: If concurrent forces are coplanar but more than three, resolve along two mutually perpendicular directions; resultant of each set is zero:
+sum F_x = 0; sum F_y = 0.
+If forces not coplanar, resolve along three mutually perpendicular directions:
+sum F_x = 0; sum F_y = 0; sum F_z = 0.
+
+PROBLEM-SOLVING BY APPLYING NEWTON'S LAWS (Steps):
+- Step 1: Draw simple neat diagram of system; establish convenient coordinate axes for each object.
+- Step 2: If acceleration component is zero, model as particle in equilibrium in that direction (sum F = 0); otherwise particle under net force (sum F = m a).
+- Step 3: Isolate object; draw free-body diagram (arrows showing each force); separate FBD for each object in a system; do not include forces exerted by object on surroundings. Find components along axes; apply Newton's second law sum F = m a in component form; check dimensions.
+- Step 4: Solve component equations for unknowns; need as many independent equations as unknowns.
+- Step 5: Check results consistent with FBD; check predictions for extreme values to detect errors.
+
+(2) ILLUSTRATION 6.7: String connected between surface and block of mass 1 kg; another string pulled with F = 10 N. Find (i) tension in string (1), (ii) tension in string (2).
+Sol: FBD of block: tensions T1 (bottom), T2 (top), weight mg. Tension in string (2) equals applied force: T2 = F = 10 N. Newton's second law, sum F_y = m a_y; a_y = 0 -> sum F_y = 0: T2 = T1 + mg -> 10 = T1 + 10 -> T1 = 0.
+Figure: 1 kg block hanging; string 1 below tied to ground, string 2 above pulled with F = 10 N; FBD: T2 up, T1 down, mg down; ground below.
+
+(3) ILLUSTRATION 6.8: Breaking strength of string connecting wall and block B is 175 N. Find magnitude of weight of block A for which system stationary. Block B weighs 700 N.
+Sol: Breaking strength = maximum possible tension. System at rest: sum F = m a, a = 0 -> sum F = 0.
+From FBD of A: sum F_y = 0 -> T_A = W_A ...(i)
+From FBD of B: sum F_x = 0 -> T_B = T1 = 175 N ...(ii)
+From FBD of junction O: horizontal: T2 cos(30 deg) = T_B -> T2 (sqrt(3)/2) = 175 -> T2 = 350/sqrt(3) N.
+Vertical: T2 sin(30 deg) = T_A = W_A -> (350/sqrt(3)) * (1/2) = W_A -> W_A = 175/sqrt(3) N.
+Figure: block B on floor tied by string T1 to wall; string T_B from B to junction O; from O a string over a support at 30 deg above horizontal with tension T2, and vertical string down to hanging block A (weight W_A, tension T_A). FBDs: block B (T1 left, T_B right); block A (T_A up, W_A down); junction O (T_B toward B, T_A down, T2 at 30 deg with components T2 cos 30 deg horizontal, T2 sin 30 deg vertical).
+
+No tables of formulae beyond FBD situation tables already listed.
+
+===== BATCH pages 13-18 =====
+
+PAGE 1 (6.11, Newton's Laws of Motion Without Friction):
+
+THEORY/EQUILIBRIUM METHOD: At rest -> net force zero; resolve sum Fx = 0, sum Fy = 0. Normal reaction acts radial (toward cylinder center); weight acts down through center.
+
+ILLUSTRATION 6.9: Cylinder weight W rests in V-groove of two smooth inclined planes, each at 60 deg to horizontal (groove half-angle 60 deg on each side). Smooth surface.
+(a) Draw FBD of sphere. (b) Find normal reactions between cylinder and walls.
+Sol: Two contact normal forces N, one weight W. Symmetric.
+Horizontal: sum Fx = 0. Vertical: sum Fy = 0 or 2N cos(60) = W -> 2N(1/2) = W -> N = W.
+FIGURE: cylinder in V-groove, 60-60-60 angles, labels W (down), N sin(60) horizontal components, N cos(60) vertical components, N along each wall, "Smooth".
+
+ILLUSTRATION 6.10: A 50-kg homogeneous smooth sphere rests on 30 deg incline A and bears against smooth vertical wall B. Find contact forces at A and B.
+Sol: FBD: mg = 50 x 10 = 500 N down; N1 horizontal from wall; N2 perpendicular to incline. Components N2 sin(30) horizontal, N2 cos(30) vertical.
+Vertical: sum Fy = 0: N2 cos(30) = 500 -> N2 x (sqrt3/2) = 500 -> N2 = 1000/sqrt3 N.
+Horizontal: sum Fx = 0: N1 = N2 sin(30) = (1000/sqrt3)(1/2) = 500/sqrt3 N.
+FIGURE: sphere on 30 deg incline against brick wall B; FBD shows mg = 500 N, N1, N2, N2 sin(30), N2 cos(30).
+
+ILLUSTRATION 6.11: Block of mass 30 kg suspended by three strings (A horizontal to wall, B at 37 deg to ceiling, C vertical holding 300 N weight). Find tension in each string.
+Sol Method I (equilibrium of each part, sum F = 0): From FBD of block C, TC = 300 N.
+At point O: sum Fx = 0: TB cos(37) - TA = 0 -> TA = TB cos(37) = (4/5)TB ... (i)
+sum Fy = 0: TB sin(37) - TC = 0 ... (ii) -> TB = TC/sin(37) = 300/(3/5) = 500 N.
+TA = (4/5)(500) = 400 N.
+Method II (Lami's theorem): angles between forces: (180 - 37), 90, (90 + 37).
+TA/sin(90+37) = TB/sin(90) = TC/sin(180-37).
+TA = TC [sin(90+37)/sin(180-37)] = 300(cos37/sin37) = 400 N; TB = 500 N.
+FIGURE: wall-ceiling corner, strings A (horizontal), B (37 deg to ceiling), C vertical to 300 N block; FBD at point O with axes x, y, TA, TB (37 deg), TC, 300 N.
+
+PAGE 2 (6.12, Mechanics I):
+
+Continuation of 6.11 (Lami): TC = 300 N; TB = 300/(3/5) = 500 N;
+TA = TC[sin(90+37)/sin(180-37)] = 300(cos37/sin37) = 400 N.
+
+ILLUSTRATION 6.12: Two particles of masses 10 kg and 35 kg connected with four strings at points B and D. 100 N hangs from B, 350 N hangs from D. String angles: at B string C makes 30 deg with vertical (wall side string A horizontal, tension T4); at D strings T1 at 45 deg to horizontal toward E (45 deg at wall), T2 at 37 deg. Determine tensions in all segments.
+Sol: FBD of whole system.
+Equilibrium of point D:
+sum Fx = 0: T1 sin(45) - T2 sin(37) = 0 ... (i)
+sum Fy = 0: T1 cos(45) + T2 cos(37) = 350 ... (ii)
+From (i): T2 = T1 sin(45)/sin(37).
+Substitute: T1 cos45 + (T1 sin45/sin37) cos37 = 350 -> T1/sqrt2 + (T1/sqrt2)(4/3) = 350 -> (T1/sqrt2)[1 + 4/3] = 350 -> T1 = 150 sqrt2 N.
+T2 = T1 sin45/sin37 = (150 sqrt2)(1/sqrt2)/(3/5) = 250 N.
+Equilibrium of point B:
+sum Fx = 0: T2 sin37 + T3 sin30 - T4 = 0 ... (i)
+sum Fy = 0: T3 cos30 - T2 cos37 - 100 = 0 ... (ii)
+From (ii): T3 cos30 - 250(4/5) - 100 = 0 -> T3 = 200 sqrt3 N.
+From (i): T4 = 150 + 100 sqrt3 = 50(3 + 2 sqrt3) N.
+FIGURE: wall-ceiling strings: A to left wall (T4), C up at 30 deg from vertical, B point with 100 N down, 37 deg to string toward D; D with 350 N down, strings T1 (45 deg to E on right wall) and T2 (37 deg); FBDs at B and D with dashed boxes, axes.
+
+ILLUSTRATION 6.13: Three blocks A, B, C each of mass m = 10 kg on smooth horizontal table. No friction between blocks. Horizontal force F = 40 N applied on A (rightward) and on C (leftward), wedge-cut contact faces at 53 deg. Find (i) normal reaction between A-B and B-C, (ii) normal reaction by ground on A, B, C.
+Sol: Equal and opposite forces -> no net external force -> system in equilibrium.
+Block A FBD (F right, mg down, N1 up, NAB at 53 deg, components NAB sin53 horizontal, NAB cos53 vertical):
+Horizontal: NAB sin(53) = F -> NAB = (5/4)F = 50 N.
+Vertical: N1 = NAB cos53 + mg = 50(3/5) + 10x10 = 130 N.
+Block B FBD (NBA and NBC at 53 deg both sides, mg down, N2 up):
+Horizontal: NBC sin53 = NBA sin53 -> NBC = NBA = NAB = 50 N.
+Vertical: N2 = mg = 10 x 10 = 100 N.
+Block C FBD (F left, NCB at 53 deg, mg, N3):
+Horizontal: NCB sin53 = F -> NCB = (5/4)(40) = 50 N.
+Vertical: N3 + NCB cos53 = mg -> N3 + 50(3/5) = 100 -> N3 = 70 N.
+FIGURE: 3D blocks A,B,C on table, F arrows, 53 deg face angles; FBDs of A, B, C with mg, N1/N2/N3, NAB/NBA/NBC/N CB and components.
+
+PAGE 3 (6.13):
+
+Continuation 6.13 (block C): NCB = (5/4)F = (5/4)(40) = 50 N; N3 + 50(3/5) = 10 x 10 -> N3 = 70 N.
+
+ILLUSTRATION 6.14: Man of mass m in hanging cabin of mass M keeps himself + cabin at equilibrium via pulley (man holds free end of rope passing over pulley attached to cabin top).
+(i) Draw forces on man and cabin. (ii) Force by man on rope and normal reaction of floor on man.
+Sol: sum F = 0.
+TABLE (Free body diagrams | Equation of motion):
+FBD of cabin+man system: two tensions T up (both rope segments), (M+m)g down.
+From FBD of man and cabin: 2T = (M + m)g -> T = ((m+M)/2) g ... (i)
+FBD of man: T up (rope), N up (floor), mg down: T + N = mg ... (ii)
+Solving (i) and (ii): ((m+M)/2)g + N = mg -> N = ((m - M)/2) g.
+FIGURES: pulley above cabin, man inside holding rope; FBDs: cabin with 2T up, (M+m)g down; man with T up, mg down, N up.
+
+CONCEPT APPLICATION EXERCISE 6.2:
+1. Given diagram: force F pushes small block m against large block M on horizontal surface. FBD of M shown (F and N leftward on M, Mg down, N' up) — is it correct or incorrect? All surfaces frictionless.
+2. Mass m placed on body of mass M; no friction anywhere; force F applied on M which moves with acceleration a. Find force (along x-axis) on top body. FIGURE: m atop M, F on M, axes x-y.
+3. Man of mass M on inclined wedge (angle theta) with weighing machine; all stationary. Calculate mass registered by weighing machine. FIGURE: wedge, theta, stick figure.
+4. Small object suspended at rest from two strings; each string exerts 10 sqrt2 N; strings at 45 deg to horizontal on each side. Find mass of object. FIGURE: two strings at 45 deg each, block hanging.
+5. Object weighs 40 kg and hangs at rest; find tensions in three cords. FIGURE: ceiling cords: one at 53 deg to horizontal, one at 37 deg to wall/horizontal, vertical cord to 40 kg block.
+6. Block m = 10 kg suspended by three strings; find T1 (vertical string to ceiling) and T2 (horizontal string to wall). FIGURE: T1 vertical, T2 horizontal to wall, 10 kg block.
+7. Determine tension T4 in figure. FIGURE: wall-ceiling: T4 to ceiling at 60 deg from vertical dashed, T3 horizontal to wall, T2 at 30 deg, T1 vertical, 10 kg block hanging.
+8. Block of mass 25 kg raised by a 50-kg man in two ways (a) man on platform pulling rope up over his own pulley direct, (b) rope over overhead pulley. What is action on floor by man in two cases? If the floor yields to a normal force of 700 N, which mode should the man adopt to lift the block without the floor yielding? FIGURE: (a) man on brick stack pulling rope attached below to 25 kg, (b) man pulling rope over pulley above, 25 kg on other end.
+
+PAGE 4 (6.14):
+
+Exercise 6.2 continued: 8 text: "...to a normal force of 700 N, which mode should the man adopt..." Figures (a) and (b), 25 kg blocks.
+9. Two configurations in equilibrium; find ratio TA/TB (ignore mass of rope and pulley). FIGURE: (a) pulley hanging from ceiling, mass M on one side, TA pulling down on other side (rope over free pulley); (b) same pulley, mass M hanging, TB pulling up on free end.
+ANSWERS (table):
+1. Incorrect
+2. No force is acting in horizontal direction on m
+3. M cos(theta)
+4. 2 kg
+5. T1 = 240 N and T2 = 320 N
+6. T1 = 100 N, T2 = 0
+7. 200 N
+8. Case (b)
+9. 2
+
+SECTION HEADING: DYNAMICS OF PARTICLES: TRANSLATIONAL MOTION OF ACCELERATED BODIES — understand Newton's laws via application in different situations. Key relation: ax = sum Fx/m, ay = sum Fy/m.
+
+ILLUSTRATION 6.15: Three blocks A, B, C of masses m1, m2, m3 stacked (A on B on C on ground). Horizontal force F applied on B; all surfaces frictionless. Find (1) acceleration of A, B, C; (2) normal reactions between A-B, B-C, C-ground.
+Sol: System cannot be in equilibrium: net external horizontal force F. Vertical forces are internal action-reaction pairs, cancel.
+FIGURES: stack A/B/C with F on B; FBDs: A: N1 up, m1g down; B: N2 up, N1 down, F right, m2g down; C: N3 up, N2 down, m3g down; ground with N3 down.
+Body A: no external force -> aA = 0; N1 = m1 g ... (i)
+Body B: vertically N2 = N1 + m2 g = (m1 + m2) g ... (ii); horizontally F = m2 aB ... (iii) -> aB = F/m2.
+Body C and earth: N3 = N2 + m3 g ... (iv); N3 = (m1 + m2 + m3) g ... (v); aC = 0.
+
+ILLUSTRATION 6.16: Three boys, each of mass 45 kg, pull simultaneously a block of mass 20.0 kg on smooth surface. Forces: F1 at 37 deg above horizontal, F3 at 45 deg below horizontal, F2 vertically up (per figure). (a) Find acceleration of block. (b) Find acceleration of boy exerting F1 (no friction between boy and surface). Given F1 = 90 N, F2 = 114 N, F3 = 128 sqrt2 N.
+Sol: Resolve into components:
+sum Fx = F1 cos37 + F3 cos45; sum Fy = F1 sin37 + F2 - F3 sin45.
+ax = (90.0 cos37 + 128 sqrt2 cos45)/20.0 = 10 m/s^2.
+ay = (90.0 sin37 + 114 - 128 sqrt2 sin45)/20.0 = 2 m/s^2.
+Newton's third law: force on boy by block = F1' = 90 N -> a1 = F1'/m = 90.0/45 = 2 m/s^2.
+FIGURE: block with F1 at 37 deg (upper right), F3 at 45 deg (lower left direction), F2 up; component diagram with axes, 37 deg, 45 deg; small block with F1, F1'.
+
+PAGE 5 (6.15):
+
+Continuation 6.16 results: ax = 10 m/s^2, ay = 2 m/s^2, a1 = 2 m/s^2.
+
+ILLUSTRATION 6.17: Block of mass m on horizontal surface pulled by force F = 5mg at angle theta = 37 deg with horizontal. Find acceleration at that instant.
+Sol: Forces: mg down, F = 5mg at 37 deg, N up. Resolved horizontal component 4mg (=F cos37), vertical component 3mg (=F sin37).
+sum Fx = ma_x: 4mg = ma_x -> a_x = 4g ... (i)
+sum Fy = ma_y: 3mg - mg + N = ma_y -> 2mg + N = ma_y ... (iii)
+Let a_y = 0 -> N = -2mg. Negative N means ground cannot pull block down -> block loses contact: N = 0.
+Then from (iii): a_y = 2g up.
+Net acceleration |a| = sqrt(a_x^2 + a_y^2) = sqrt((4g)^2 + (2g)^2) = 2 sqrt5 g.
+FIGURE: block m with F = 5mg arrow at theta = 37 deg; FBD with 5mg, resolved 4mg horizontal and 3mg vertical, N up, mg down, axes.
+
+ILLUSTRATION 6.18: Smooth box of mass m on incline of angle theta. Force F applied (i) horizontally, (ii) at angle phi with inclined plane. If box does not lose contact, find (a) acceleration of block, (b) normal reaction offered by box on incline.
+Sol: Motion parallel to incline; resolve forces parallel/perpendicular.
+Case (i) FBD: components F cos(theta) up-slope... actually: along incline: F cos(theta) component; normal direction: F sin(theta), mg cos(theta), mg sin(theta).
+sum Fx = ma_x: F cos(theta) - mg sin(theta) = ma_x -> a_x = (F cos(theta) - mg sin(theta))/m ... (i)
+sum Fy = ma_y, a_y = 0 -> sum Fy = 0: N = F sin(theta) + mg cos(theta) ... (ii)
+Case (ii) FBD (F at phi above incline):
+sum Fx = ma_x: F cos(phi) - mg sin(theta) = ma_x -> a_x = (F cos(phi) - mg sin(theta))/m ... (i)
+sum Fy = 0: N = mg cos(theta) - F sin(phi) ... (ii)
+FIGURES: Case (i): incline theta, box, F horizontal; FBD with N, F, mg, mg sin(theta), mg cos(theta), F sin(theta), F cos(theta), axes x-y. Case (ii): F at phi to incline; FBD with F sin(phi), F cos(phi), N, mg sin(theta), mg cos(theta), mg.
+
+PAGE 6 (6.16):
+
+SECTION HEADING: ANALYSIS OF NEWTON'S LAWS OF MOTION IN CONNECTED BODIES: PROBLEMS BASED ON NORMAL REACTION.
+
+ILLUSTRATION 6.19: Two blocks m1, m2 side by side on smooth horizontal surface; horizontal force F applied on m1. (a) acceleration of each block; (b) normal reaction between blocks.
+Sol Method 1: blocks move with same acceleration. FBDs of m1 (F right, N left, m1g down, N1 up) and m2 (N right, m2g down, N2 up).
+For m1: F - N = m1 a ... (i); for m2: N = m2 a ... (ii). Adding: F = (m1 + m2)a -> a = F/(m1 + m2).
+N = m2 a = F m2/(m1 + m2).
+Method 2: treat both blocks as one system (FBD of both together): a = F/(m1 + m2). Net force on m2 must be m2 a, which is the normal reaction from m1: N = m2 a = m2 F/(m1 + m2).
+FIGURES: F -> [m1][m2]; FBDs of m1, m2; combined FBD with dashed ellipse, FBD of m2.
+
+ILLUSTRATION 6.20: Two blocks 1 kg and 2 kg in contact on smooth horizontal surface. Horizontal force 6 N applied (a) on 1-kg block (b) on 2-kg block. Find force of interaction.
+Sol: Both move together with a = Fnet/Mtotal = 6/(2+1) = 2 m/s^2.
+Case (a): interaction R1; Newton's second law for 2-kg block: R1 = 2a = 2 x 2 = 4 N.
+Case (b): interaction R2; Newton's second law for 1-kg block: R2 = 1a = 1 x 2 = 2 N.
+FIGURE: 6 N -> [1 kg][2 kg] and [1 kg][2 kg] <- 6 N; two-panel table with FBDs: 6N, R1 arrows; 1 kg <--R2-- / --R2--> 2 kg <- 6 N, dashed system boxes.
+
+ILLUSTRATION 6.21: Force F applied at angle theta (downward on top block m3) to three contact blocks m3, m2, m1 in a row on horizontal surface. Find force of interaction between the bodies.
+Sol: All move together with a = [F_horizontal]net / Mtotal = F cos(theta)/(m1 + m2 + m3).
+By Newton's second law for block m1: N1 = m1 a = m1 (F cos(theta)/(m1 + m2 + m3)).
+For block m2: N2 - N1 = m2 a -> N2 = N1 + m2(F cos(theta)/(m1 + m2 + m3)).
+Interaction is compressive. Hence N2 = (m1 + m2) F cos(theta)/(m1 + m2 + m3).
+FIGURE: F at theta onto m3, blocks m3, m2, m1; FBD chain: F sin(theta) down, F cos(theta) ->, N2, N1 between blocks; (a) three-block FBD, (b) m2, m1 FBD.
+
+===== BATCH pages 19-24 =====
+
+PAGE 1 (6.17, Newton's Laws of Motion Without Friction):
+(1) Theory: Normal between stacked blocks pushed by F cos(theta): N_2 = (m_1 + m_2)a = (m_1+m_2)F cos(theta)/(m_1+m_2+m_3).
+
+(2) Worked examples:
+- Illustration 6.22: Toy cart 4 kg on smooth surface; blocks A,B,C,D of 2,2,1,1 kg; F = 60 N applied to A. Find contact force between D and cart's front wall. Method: system = cart+blocks; a = F/(2+2+1+1+4) = 60/10 = 6 m/s^2; FBD of cart: N_D,cart = m_cart*a = 4*6 = 24 N.
+- Illustration 6.23: Solid sphere 2 kg inside cube, v = (5t i + 2t j) m/s, all smooth; total force exerted by sphere on cube. Method: a = dv/dt = (5 i + 2 j) m/s^2, a_x = 5, a_y = 2; from FBD: N_x = ma_x = 2*5 = 10 N; N_y - mg = ma_y => N_y = 2*10 + 2*2 = 24 N; Total force = sqrt(N_x^2 + N_y^2) = sqrt(100+576) = 26 N.
+- Illustration 6.24: Blocks m and M on platform accelerating up with a; find normal between blocks and on platform. Method: for m: sum F_y = ma => N_1 - mg = ma, N_1 = m(a+g); for M: N_2 - Mg = Ma, N_2 = (m+M)(a+g).
+- Illustration 6.25: Man of mass M on weighing machine in elevator; reading if lift accelerates (i) up with a, (ii) down with a. (Solution on page 2.)
+
+(3) Figures: cart with blocks A,B,C,D and F arrow; FBD of cart with N_D,cart; cube (A,B,C,D walls) with sphere at corner, x-y axes; platform with blocks m on M, upward acceleration a; FBDs of m and M with mg, N_1, N_2, Mg, a; sphere FBD with N_x, N_y, mg, a_x, a_y.
+
+(4) APPARENT WEIGHT (section): apparent weight = force object exerts on weighing machine; reading may differ from true weight.
+
+PAGE 2 (6.18, Mechanics I):
+(1) Theory (Apparent Weight, Illustration 6.25 solution): Lift accelerating upwards: N - Mg = Ma => N = M(g+a); downwards: Mg - N = Ma => N = M(g-a). Important Points: elevator accelerating up -> apparent > true; down -> apparent < true; free fall (a = g) -> apparent weight zero ("weightless").
+
+(3) Figures: two-column table of lift accelerating up/down with FBDs of man (Mg, N, a) in elevator; elevator image for 6.25.
+
+(2) Concept Application Exercise 6.3:
+1. Blocks A,B,C masses 1, 2, 0.5 kg, all smooth; F = 50 N on A (C on top of B). Find force A exerts on B and acceleration of C.
+2. Seven identical dominoes m = 1 kg stacked in three columns, pushed by horizontal 10 N on frictionless ice; dominoes don't slip w.r.t. each other. (a) maximize acceleration, (b) maximize force of column B on C, (c) maximize net force on B due to A and C, (d) maximize force on B due to A.
+3. Inclined plane moved right with a = 5 m/s^2; 5 kg block on 37-degree incline; find force block exerts on incline (all smooth).
+4. Cubical block m on triangular block M, smooth incline at theta to horizontal; horizontal F on m so both move without slipping; smooth floor. Find (a) normal between m and M, (b) F in terms of m, M, theta, g.
+5. Block 1 kg on tilted floor of lift moving down with 3 m/s^2; incline 2.1 m at 37 degrees; released from rest; time to reach bottom?
+6. Lift going up, total mass 1500 kg; v-t graph (0->3.6 m/s from t=0 to 2 s, constant to 10 s, back to 0 at 12 s, points A, B, C). (a) tension in rope at t = 1 s, 6 s, 11 s; (b) average velocity and average acceleration over entire motion.
+7. Block of weight W on wedge (30 degrees) on cart; find F to hold cart in equilibrium, no friction.
+
+(4) ANSWERS: 1. 100/3 N; 2. (a) independent of number of blocks, (b) A(1), B(1), C(5), (c) A(1), B(5), C(1), (d) A(1), remaining six anywhere; 3. 55 N; 4. (a) (M+m)a, (b) (mg/M)(m+M)tan(theta); 5. 1 s; 6. (a) (i) 17700 N, (ii) 15000 N, (iii) 12300 N, (b) 3 m/s, 0 m/s^2; 7. sqrt(3)W/4.
+
+PAGE 3 (6.19):
+(1) Section: PROBLEMS BASED ON BLOCKS CONNECTED WITH STRINGS.
+
+(2) Worked examples:
+- Illustration 6.26: Smooth blocks m and 3m connected by light string; forces F (on m, leftward) and 2F (on 3m, rightward). Find (a) tension, (b) acceleration. Method: from FBD of m: T - F = ma (i); from FBD of 3m: 2F - T = 3ma (ii); solving: T = 5F/4, a = F/(4m).
+- Illustration 6.27: Blocks 4 kg, 2 kg, 1 kg on smooth surface in a row, F = 28 N on 1 kg block. Find (a) acceleration, (b) tensions. Method: system: 28 = (4+2+1)a => a = 28/7 = 4 m/s^2; for 1 kg: F - T_1 = (1)(4) => T_1 = 28 - 4 = 24 N; for 4 kg: T_2 = (4)(4) = 16 N.
+- Illustration 6.28: Masses m_1, m_2 on flexible inextensible massless rope over frictionless massless pulley (Atwood). Find accelerations and tension. Method: tension constant throughout ideal rope; m_2 down with a, m_1 up with a; T - m_1 g = m_1 a (i); m_2 g - T = m_2 a (ii); adding: a = ((m_2 - m_1)/(m_2 + m_1))g (iii); T = m_1 g + m_1((m_2 - m_1)/(m_2 + m_1))g = 2m_1 m_2 g/(m_1 + m_2) (iv). Note: accelerations of rope-connected masses not always equal; depends on pulley-rope configuration (rope length constant, rope not slack).
+
+(3) Figures: m and 3m blocks with F and 2F arrows and FBDs (N_1, N_2, T, mg, 3mg); 4-2-1 kg block train with F = 28 N; FBDs with T_1, T_2; Atwood pulley with m_1, m_2; FBDs of m_1, m_2 with T, m_1 g, m_2 g, a.
+
+PAGE 4 (6.20):
+(1) Important Points: For same-acceleration connected bodies: a = F_net/M_total = Driving force/Total mass. Driving force: (a) mass vertical -> mg; (b) mass horizontal -> zero; mass on incline theta -> mg sin(theta). External forces parallel to string positive if in direction of motion, negative if opposite. Example: F_net = m_2 g - m_1 g; a = (m_2 g - m_1 g)/(m_1 + m_2) = (m_2 - m_1)g/(m_1 + m_2).
+
+(2) Worked examples:
+- Illustration 6.29: Find acceleration in Case I (m_1 on table over pulley, m_2 hanging) and Case II (2m hanging, m on incline theta over pulley).
+  Case I: for m_1: T = m_1 a (i); for m_2: m_2 g - T = m_2 a (ii); a = m_2 g/(m_1 + m_2). Approach 2: F_net = m_2 g, a = m_2 g/(m_1+m_2).
+  Case II: T - mg sin(theta) = ma (i); 2mg - T = 2ma (ii); 2mg - mg sin(theta) = (m + 2m)a => a = ((2 - sin(theta))/3)g. Approach 2: F_net = 2mg - mg sin(theta); a = (2mg - mg sin(theta))/(2m + m) = ((2 - sin(theta))/3)g.
+- Illustration 6.30: Blocks A (m_A = 1 kg) and B (m_B = 2 kg) on smooth 30-degree incline, A below B, connected by string; B connected to hanging C over smooth pulley at top. (a) system at rest: find mass of C. (b) mass of C twice that: find acceleration.
+  (a) FBD of A: N_A = m_A g cos(theta) = 10 cos 30 = 5 sqrt(3) N; T_1 = m_A g sin(theta) = 10 sin 30 = 5 N. FBD of B: N_B = m_B g cos 30 = 20 cos 30 = 10 sqrt(3) N; T_2 = T_1 + m_B g sin 30 = 5 + 20*(1/2) = 15 N. Force on C: m_C g = T_2, m_C = 1.5 kg. (b) m_C = 3 kg; blocks move up incline, C down: FBD A: T_1 - 10 sin 30 = 1a (i); FBD B: T_2 - T_1 - 20 sin 30 = 2a (ii); FBD C: 30 - T_2 = 3a (iii); solving: a = 2.5 m/s^2.
+
+(3) Figures: table-top pulley with m_1, m_2 (Case I); incline theta with m, hanging 2m (Case II); FBDs (N_1, T, m_1 g; T, m_2 g); Case II FBDs (2m: T, 2mg, a down; m on incline: T, mg cos(theta), mg sin(theta), N, theta); Illustration 6.30 incline 30 degrees with A, B, C and FBDs of A, B, C.
+
+PAGE 5 (6.21):
+(2) Worked examples:
+- (Continuation of 6.30, part b done above; B has two tensions T_1 (down, string A-B) and T_2 (up, string B-C).)
+- Illustration 6.31: Block A of mass m/2 connected over pulley; man of mass m climbs other end with relative acceleration g/6 w.r.t. rope. Find acceleration of A and tension. Method: a_man = a_man,rope + a_rope => a = g/6 - a_0 (block/rope acceleration a_0 upward); man: T - mg = ma = m(g/6 - a_0) (i); block A: T - (m/2)g = (m/2)a_0 (ii); subtracting (i) from (ii): (3/2)ma_0 = mg/2 + mg/6 => a_0 = (4/9)g; T = (m/2)a_0 + (m/2)g = (m/2)(4/9)g + (m/2)g => T = 13mg/18.
+- Illustration 6.32: Man of mass M on plank in box (plank + box mass m); light string over fixed smooth pulley connects man and box; box stationary; find tension and force by man on plank (M > m). Method: forces: (a) weight Mg, (b) tension T, (c) normal N between man and plank, (d) weight mg. Man: T + N = Mg (i); lift/box: T = N + mg (ii); solving: T = (M+m)g/2, N = (M-m)g/2.
+- Illustration 6.33: All surfaces smooth; blocks A, B mass m each, block C mass 2m; pulleys massless fixed to C; strings light; horizontal force F at free end. Find accelerations. Method: FBD of C: net horizontal force zero => C does not move.
+
+(3) Figures: man climbing rope with pulley and block A (m/2), g/6 arrow; FBDs of man and block A (T, mg, (m/2)g, a_0, g/6 - a_0); man-on-plank-in-box with pulley; FBDs of man (T, Mg, N) and box (T, N, mg); system of A (m), B (m) on top of C (2m) with pulleys and F.
+
+PAGE 6 (6.22):
+(2) Worked examples:
+- (Illustration 6.33 contd.): Blocks A and B connected directly by string, same acceleration a. Block A: T = ma (i); block B: F - T = ma (ii); a = F/(2m).
+- Illustration 6.34: Two men of masses M and M + m climb from ground up free ends of massless inextensible rope over smooth pulley at height h, with uniform accelerations, starting simultaneously. (a) Who reaches pulley first? (b) If first man takes time t, find distance of second man from pulley.
+  (a) T - Mg = Ma_1 => a_1 = T/M - g (i); T - (M+m)g = (M+m)a_2 => a_2 = T/(M+m) - g (ii); a_2 < a_1, so lighter man reaches pulley first.
+  (b) a_2 = (Ma_1 - mg)/(M+m); h = (1/2)a_1 t^2 => a_1 = 2h/t^2 (iii); s = (1/2)a_2 t^2 = (t^2/2)[M a_1/(M+m) - mg/(M+m)] = t^2/(2(M+m))[M(2h/t^2) - mg] = (1/(2(M+m)))[2Mh - mgt^2]; distance of second man from pulley: h - s = (1/(M+m))[Mh + mh - Mh + mgt^2/2] = (m/(M+m))[gt^2/2 + h].
+- (Section: PROBLEMS OF STRING WITH MASS) Illustration 6.35: Block mass M pulled via string of mass m and length L; horizontal force F by man on string; block on frictionless surface, string uniform. Determine: (a) force of string on block and system acceleration; (b) tension at midpoint; (c) tension at distance x from end where force applied.
+  (a) System I (block): T = Ma (ii); System II (string): F - T = ma (i); solving: a = F/(M+m), T = MF/(M+m).
+  (b) System 1 = block + half string (mass m/2, length L/2); System 2 = other half: F - T_1 = (m/2)a (iii); mass per unit length = m/L, mass of L/2 = m/2; System I: T_1 = (M + m/2)a (iv); solving: a = F/(M+m), T_1 = (M + m/2)F/(M+m).
+
+(3) Figures: FBD of blocks A (m), B (m), C (2m) with tensions T and F at pulleys; two men climbing rope over pulley at height h (Man 1 (M), Man 2 (M+m)); FBDs of man 1 and man 2 (T, Mg, (M+m)g, a_1, a_2); block M with rope of mass m and man pulling with F; System I/II diagrams (block M with T; string m with T and F; then block + m/2 string with T_1, L/2 labels).
+
+===== BATCH pages 25-28 =====
+
+PAGE 1: (Newton's Laws of Motion (Without Friction), 6.23)
+
+THEORY (continued part (c), string with mass):
+- Redefine system: block + string of length L - x (System I), string segment of length x (System II).
+- System II: F - T2 = (m/L * x) a ... (v)
+- System I: T2 = { (m/L)(L - x) + M } a ... (vi)
+- Solving (v), (vi): a = F/(M + m) and T2 = {m(L - x)/L + M} F / (M + m)
+- Acceleration in each part is same, but tension changes along the string.
+
+FIGURES: Two dashed ovals: System I shows block M with string of mass m(L-x)/L, length L - x, tension T2, acceleration a; System II shows string segment Mx/L, length x, forces T2 and F, acceleration a.
+
+ILLUSTRATION 6.36:
+Setup: A body of mass M hangs by an inextensible string of mass m. The free end of the string accelerates up with constant acceleration a; find variation of tension in string as function of distance measured from mass M (bottom of string).
+Sol: Let T be tension at distance x from bottom. Force equation for m1:
+T - m1 g - M g = (M + m1) a ... (i)
+Substituting m1 = (m/l) x:
+T = (M + mx/l)(g + a)
+At x = l, T = (M + m)(g + a) = F (say).
+FIGURES: Vertical string of mass m with block M at bottom, acceleration a upward; FBDs showing segment (L - x) with mass m2, forces T down and m2 g; segment x with mass M1, block M, forces T up and (M + m1) g down.
+
+CONCEPT APPLICATION EXERCISE 6.4:
+1. System released from rest; find tension in cord between 1 kg and 2 kg blocks. FIGURE: pulley with 2 kg above 1 kg hanging.
+2. System released from rest; calculate tension in strings and force exerted by strings on pulleys (massless pulleys/strings). FIGURE: two pulleys, block 3 kg on top, 2 kg hanging left, 1 kg hanging right.
+3. Find acceleration of blocks and tension in cord in device shown; assume no friction anywhere. FIGURE: inclined plane, angle at base 30 deg, upper angle 60 deg, block 4 kg on incline, string over pulley at top to hanging 1 kg block.
+4. Two monkeys of masses 10 kg and 8 kg move along a vertical rope. Former climbing up with acceleration 2 m/s^2; latter coming down with uniform velocity 2 m/s. Find tension in rope at fixed support. FIGURE: rope from hatched support, tension T, monkey 10 kg above monkey 8 kg.
+5. A homogeneous rod of length L acted upon by two forces F1 and F2 applied to its ends, directed opposite. With what force F will the rod be stretched at cross section at distance l from the end where F1 is applied?
+6. A 20-kg monkey holds a light rope over a frictionless pulley attached to a 20-kg bunch of bananas. Monkey climbs the rope.
+(a) As monkey climbs, do bananas move up, down, or remain at rest?
+(b) Does distance between monkey and bananas decrease, increase, or remain constant?
+(c) Monkey releases hold; what happens to distance while falling?
+(d) Before reaching ground monkey grabs rope to stop fall; what do bananas do?
+FIGURE: pulley, monkey 20 kg one side, bananas 20 kg other side.
+7. Block of mass M at rest on floor. At what acceleration should a boy of mass m climb along the rope of negligible mass so as to lift the block from the floor? FIGURE: ceiling pulley, block M on floor one side, boy m climbing rope other side.
+
+PAGE 2: (Mechanics I, 6.24)
+
+EXERCISE (continued):
+8. Minimum force P applied to string so block of mass m just begins to move up frictionless plane? FIGURE: inclined plane angle theta, block M on incline, string parallel to incline over small pulley, force P at angle theta to string direction.
+9. Three blocks m1, m2, m3 arranged as shown. If m2 = 5 kg and m3 = 8 kg, at what value of m1 will 8 kg mass be at rest? FIGURE: fixed pulley at top; rope over it supports a lower movable pulley and hanging m3 (8 kg); over lower pulley hang m1 and m2 (5 kg).
+10. Man and platform together weigh 950 N. Pulley frictionless. Determine how hard man pulls rope to lift himself upward above ground with constant velocity. If weight of man is 550 N, what is normal reaction between them? FIGURE: man on platform pulling rope over ceiling pulley.
+11. Locomotive accelerates train of identical railway carts numbered consecutively (cart next to locomotive = 1). Tension between carts 4 and 5 is three times tension between carts 14 and 15. What is number of the last cart? No resistance to motion.
+12. Two identical small masses each of mass m connected by light inextensible string (length l) on smooth horizontal floor. Constant force F applied at midpoint of string. Find acceleration of each mass towards each other. FIGURE: two masses m at ends of string length l, F at midpoint.
+13. Body hangs from spring balance supported from roof of elevator.
+(a) If elevator has upward acceleration 2.45 m/s^2 and balance reads 50 N, what is true weight?
+(b) Under what circumstances will balance read 30 N?
+(c) What will be balance reading if elevator cable breaks?
+
+ANSWERS:
+1. 8 N
+2. T1 = 7g/6 N; T2 = 5g/3 N; Force on pulley P1 = sqrt(2) T1; Force on pulley P2 = sqrt(2) T2
+3. 2 m/s^2, 12 N
+4. 200 N
+5. (F2 - F1) l / L + F1
+6. (a) Bananas move up. (b) Distance stays the same. (c) Distance does not change. (d) Bananas slow down at same rate as monkey; if monkey stops, bananas stop.
+7. a > (M/m - 1) g
+8. mg sin(theta) / (1 + cos(theta))
+9. 10/3 kg
+10. 950 N, 1500 N
+11. 19
+12. F/(2m) tan(theta)
+13. (a) 40 N (b) a = -g/4 (c) 0 N
+
+SECTION: NON-INERTIAL FRAME OF REFERENCE AND PSEUDO (FICTITIOUS) FORCE
+- A coordinate system whose origin either accelerates or rotates is a non-inertial frame of reference.
+- Particle P studied from frames S (inertial) and S' (non-inertial); position vectors r and r'; origin of S' has position vector R w.r.t. S.
+- From vector triangle OO'P: r' = r - R
+- Differentiating twice: d^2 r'/dt^2 = d^2 r/dt^2 - d^2 R/dt^2 => a' = a - A
+- a' = acceleration of P relative to S'; a = acceleration relative to S; A = acceleration of S' relative to S.
+- Multiply by m: m a' = m a - m A => F' = F_real - m A => F' = F_real + (-m A)
+- Additional force (-m A) apart from real forces, seen by observer in frame S'.
+
+FIGURE: Two coordinate systems: frame S with axes X, Y at origin O; frame S' with axes X', Y' at origin O'; particle P with vectors r (from O), R (from O to O'), r' (from O').
+
+PAGE 3: (Newton's Laws of Motion (Without Friction), 6.25)
+
+THEORY (pseudo force, continued):
+- Box on railway platform: only forces are weight W downwards and normal reaction R upwards; W and R equal and opposite; net external force zero; box at rest.
+- Three observers: person P on platform; person Q in train moving with uniform velocity v parallel to platform; person M in train moving parallel with acceleration a.
+- Box at rest w.r.t. P; uniform motion w.r.t. Q (moving with -v); (negative) acceleration w.r.t. M. For all three observers forces are same (W and R); net external force zero.
+- Box has -a acceleration w.r.t. accelerating train even though no net external material force acts: neither first nor second law valid w.r.t. accelerating train.
+- To apply Newton's laws in non-inertial frame, include additional force, the pseudo force, in the free-body diagram.
+- Apply imaginary force ma opposite to direction of motion of observer M: Newton's laws can be applied w.r.t. non-inertial frame provided extra force -ma is included. This force has no existence in reality; called "pseudo force" or "fictitious force" or "inertial force."
+FIGURES: (i) persons P (on platform), Q (on cart, velocity v), box with forces R up and W down, M on cart with acceleration a; (ii) FBD as seen from observers P and Q: W down, R up; (iii) FBD as seen from observer M: W down, R up, F_pseudo = ma pointing opposite to a.
+
+ILLUSTRATION 6.37:
+Setup: Block of mass m in equilibrium relative to smooth wedge of mass M pushed by horizontal force F. Find pseudo force acting on (a) m, (b) M as viewed by observer sitting on wedge. (c) Are these pseudo forces equal and opposite action-reaction pairs? Explain.
+Sol: Block and wedge as system; net horizontal force = F; total mass = M + m; acceleration a = F/(M + m) => a_vec = F/(M + m) i.
+(a) Pseudo force on m opposite to observer acceleration, magnitude = mass * observer acceleration: F_PS = -m a i = -(mF/(M + m)) i
+(b) Pseudo force on M: F'_PS = -M a i = -(MF/(M + m)) i
+(c) Pseudo force is not a real force; applied to solve non-inertial frame problems; does not have action-reaction pairs.
+FIGURE: wedge M with angle theta at base, block m on incline, horizontal force F applied to wedge.
+
+ILLUSTRATION 6.38:
+Setup: Rail-road car moving right with acceleration a. Man A accelerates toward left with acceleration a/3 w.r.t. car. Dog of mass m follows man A with acceleration a/3 relative to car. Observer B on ground observes dog and man A. Find:
+(a) net force experienced by dog as seen by observer B on ground;
+(b) rate of change of linear momentum of dog relative to man A;
+(c) pseudo-force on dog as seen from man A.
+Sol:
+(a) F = m a_dog,ground = m a_d ... (i); a_d = a_d,c + a_c = -(a/3) i + a i = (2a/3) i; hence F = (2ma/3) i.
+(b) dp/dt = m a_d,A ... (ii); a_d,A = a_d,C - a_A,C = -(a/3) i - (-(a/3) i) = 0; hence dp/dt = 0.
+(c) See page 4.
+FIGURE: observer B standing beside track; trolley/car with acceleration a (rightward); man A running left with a/3; dog running left with a/3.
+
+PAGE 4: (Mechanics I, 6.26)
+
+ILLUSTRATION 6.38 (c), continued:
+Pseudo-force on dog viewed by man A: F_pseudo = -m a_A,ground, where a_A,ground = a_A,C + a_C = -(a/3) i + a i = (2a/3) i. This gives F_pseudo = -(2ma/3) i.
+
+ILLUSTRATION 6.39:
+Setup: Man of mass M stands on a weighing machine in an elevator accelerating upwards with acceleration a. Draw FBD of man as observed by observer A (stationary on ground) and observer B (stationary in elevator). Calculate reading of weighing machine.
+Sol:
+Method 1 (observer A on ground): From FBD w.r.t. A, Newton's second law: N - Mg = Ma => N = M(g + a). N is reading of weighing machine.
+Method 2 (observer B in elevator): Man at rest w.r.t. elevator; apply pseudo force Ma downward apart from real forces. From FBD: N = Mg + ma => N = M(g + a). Same value from both methods.
+FIGURES: elevator with acceleration a upward, man M on weighing machine inside, observer A outside and observer B inside; FBD w.r.t. A (N up, Mg down); FBD w.r.t. B (N up, Mg down, pseudo force Ma down, a = 0 label).
+
+ILLUSTRATION 6.40:
+Setup: Bob of mass m = 50 g suspended from ceiling of trolley by light inextensible string. Trolley accelerates horizontally; string makes angle theta = 37 deg with vertical. Find acceleration of trolley.
+Sol:
+Method 1 (ground frame): Observer on ground sees bob moving with acceleration a same as trolley; only real forces: weight and tension.
+Vertical equilibrium: T cos(theta) = mg ... (i)
+Horizontal: T sin(theta) = ma ... (ii)
+Using (i), (ii): tan(theta) = a/g => a = g tan(theta) = 10 tan 37 deg = 7.5 m/s^2. Acceleration of trolley is 7.5 m/s^2.
+Method 2 (non-inertial frame, observer in trolley): Bob at rest; apply pseudo force ma apart from real forces.
+Vertical equilibrium: T cos(theta) = mg ... (iii)
+Horizontal (at rest): T sin(theta) = ma ... (iv)
+Using (iii), (iv): tan(theta) = a/g => a = g tan(theta) = 10 tan 37 deg = 7.5 m/s^2.
+FIGURES: trolley with acceleration a, string at angle theta to vertical, bob m; FBD w.r.t. ground observer (T cos theta up, T sin theta horizontal, mg down, angle theta between T and vertical); FBD w.r.t. observer in trolley (T cos theta, T sin theta, mg down, pseudo force ma horizontal, angle theta).
+
+ILLUSTRATION 6.41:
+Setup: Bead of mass m fitted on a rod, moves without friction; initially bead is in middle of rod. Rod moves translationally in horizontal plane with acceleration a in direction forming angle alpha with the rod. Find acceleration of bead relative to rod.
+Sol:
+Method 1 (ground frame): Let a_r be acceleration of bead relative to rod. a_r cos(alpha) = leftward relative acceleration; a_r sin(alpha) = downward relative acceleration.
+(a_bead)_x = (a_bead,rod)_x + (a_rod)_x, i.e. a_x = a_r cos(alpha) + a ... (i)
+a_r sin(alpha) = a_y - 0, i.e. a_y = a_r sin(alpha) ... (ii)
+From FBD of bead (projecting forces vertically and horizontally):
+mg - N cos(alpha) = m a_r sin(alpha) ... (i)
+N sin(alpha) = m (a_r cos(alpha) + a) ... (ii)
+FIGURES: rod inclined at angle alpha to horizontal, bead on it with acceleration a (leftward arrow); FBD of bead: N perpendicular to rod with components N cos(alpha) and N sin(alpha), mg downward, angle alpha between rod and horizontal, angle alpha between N and vertical.
