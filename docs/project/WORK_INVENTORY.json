@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 10:16:15 (Asia/Kolkata)",
+  "generated": "2026-12-07 15:14:53 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24032,7 +24032,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -25573,13 +25573,9 @@
             "slug": "msi-and-lsi-blocks",
             "title": "Combinational MSI and LSI Blocks",
             "summary": "The medium-scale blocks real machines are built from: decoders and encoders (and the demux reading), multiplexers as data selectors (plus the Mux-realizes-any-function trick), magnitude comparators, binary parallel and decimal adders, and the programmable read-only memories — ROM and PLA as logic.",
-            "status": "in-progress",
-            "lessonsWritten": 3,
-            "plannedLessons": [
-              "Multiplexers: the Data Selector",
-              "Combinational functions available as ICs",
-              "Unit 5 Completion Review"
-            ],
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
             "lessons": [
               {
                 "id": "dld-decoders-encoders",
@@ -25646,6 +25642,68 @@
                 },
                 "exerciseQuestions": 7,
                 "termsDefined": 0
+              },
+              {
+                "id": "dld-multiplexers-data-selector",
+                "number": "5.2",
+                "title": "Multiplexers: the Data Selector",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9903,
+                "readMins": 50,
+                "concepts": [
+                  "the addressable data switch: data lines carry the payload, selects carry the decision",
+                  "the AND-OR skeleton and the select law Y = I(2s1+s0)",
+                  "the mux as a decoder with the OR gate pre-wired",
+                  "the 8-to-1 realization: the truth-table column as the data word",
+                  "the residual method and the {0, 1, z, z′} alphabet",
+                  "the size law: an (n+1)-variable function on a 2^n-to-1 mux",
+                  "the quad 2-to-1: word-wide selection under one common select and enable"
+                ],
+                "objectives": [
+                  "read the 4-to-1 skeleton gate by gate and sample the select law on data word 1010",
+                  "wire any 3-variable function onto an 8-to-1 mux as its data word (Σm(0,1,3,6) = [1,1,0,1,0,0,1,0])",
+                  "derive the residual data lines from the four pair-readings and verify the word on all 8 rows",
+                  "apply the size law to shrink an (n+1)-variable realization to a 2^n-to-1 part",
+                  "read the 74157-class quad as a word-pair selector and walk its E/S law on all four operating rows"
+                ],
+                "prerequisites": [
+                  "dld-decoders-encoders",
+                  "dld-canonical-standard-forms",
+                  "dld-map-method-two-three-vars"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 34,
+                  "terms": 3,
+                  "equation": 2,
+                  "figure": 4,
+                  "callout": 5,
+                  "table": 3,
+                  "derivation": 3,
+                  "list": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
               },
               {
                 "id": "dld-magnitude-comparators-decimal-adders",
@@ -25774,9 +25832,132 @@
                 },
                 "exerciseQuestions": 7,
                 "termsDefined": 13
+              },
+              {
+                "id": "dld-combinational-ics",
+                "number": "5.5",
+                "title": "Combinational Functions Available as ICs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10034,
+                "readMins": 50,
+                "concepts": [
+                  "the iterative method and the escape from the 512-row classical table",
+                  "the 74283 as the MSI archetype",
+                  "the stated delay model: the ripple’s n stages vs the look-ahead’s three flat levels",
+                  "generate and propagate signals and the four carry expansions",
+                  "the adder as a universal primitive: BCD-to-excess-3 by a wired constant",
+                  "the three-block BCD adder as an IC composition and the 82S83",
+                  "the package census: seven parts, book facts only",
+                  "the 16-bit chain and the block-level ripple"
+                ],
+                "objectives": [
+                  "replace the 512-row table with the eight-row cell and trust the 256/256 census",
+                  "state the delay model honestly and compare ripple stages against look-ahead levels",
+                  "derive the C2 expansion and read its three routes on all 32 witness rows",
+                  "convert BCD to excess-3 with one adder and the constant 0011 (all ten digits, carry always 0)",
+                  "re-read the 3-block BCD adder as two 74283-class packages plus correction gates (200/200)",
+                  "print the package census and price wider builds in packages plus wires"
+                ],
+                "prerequisites": [
+                  "dld-magnitude-comparators-decimal-adders",
+                  "dld-rom-pla-logic-as-memory",
+                  "dld-adders-subtractors"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 36,
+                  "terms": 2,
+                  "callout": 7,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 3,
+                  "figure": 4,
+                  "list": 1,
+                  "equation": 4,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "dld-unit-5-completion-review",
+                "number": "5.R",
+                "title": "Unit 5 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9456,
+                "readMins": 47,
+                "concepts": [
+                  "the unit census: five seats, five engine-verified flagships",
+                  "the concept map: the decoder headwater, the XNOR bloodline, the package compositions",
+                  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+                  "the spaced-repetition schedule: two forgettables against two keepers",
+                  "the doorstep to sequential logic: circuits that remember"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name the bridge each edge carries",
+                  "take the ten-question self-test cold and grade yourself against the pinned witnesses",
+                  "schedule the week: drill the residual method and the BCD traces, keep the censuses"
+                ],
+                "prerequisites": [
+                  "dld-decoders-encoders",
+                  "dld-multiplexers-data-selector",
+                  "dld-magnitude-comparators-decimal-adders",
+                  "dld-rom-pla-logic-as-memory",
+                  "dld-combinational-ics"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-nptel-comb"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "terms": 1,
+                  "table": 1,
+                  "callout": 2,
+                  "example": 2,
+                  "list": 1,
+                  "figure": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 6
               }
             ],
-            "words": 23512
+            "words": 52905
           },
           {
             "number": 6,
@@ -49628,180 +49809,692 @@
         "discipline": "economics-commerce",
         "level": "Absolute beginner → Class 12 first pass",
         "description": "The ladder’s opening: the economic problem and its cost vocabulary, the economist’s model craft with production possibilities, demand and supply’s first equilibrium, elasticities and their everyday registers, welfare and market failure at first pass, and the macro economy’s first map. Cross-references microeconomics and macroeconomics (the two deepening poles); hands off to each honestly.",
-        "status": "planned",
-        "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "status": "in-progress",
+        "chaptersPlanned": 2,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
             "slug": "the-economic-problem",
             "title": "The Economic Problem",
             "summary": "Scarcity as the founding condition; choice and its opportunity-cost arithmetic; the economic-agent register — households, firms, government; positive against normative statements told honestly; and the factors-of-production census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Scarcity and Choice",
-              "Opportunity Cost Arithmetic",
-              "The Agent Register",
-              "Positive versus Normative",
-              "FYI: Adam Smith and the Invisible Hand",
-              "CASE STUDY: Monopoly Drugs versus Generic Drugs",
-              "Society"
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-scarcity-and-choice",
+                "number": "1.1",
+                "title": "Scarcity and Choice",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5060,
+                "readMins": 25,
+                "concepts": [
+                  "Unlimited wants and limited resources",
+                  "Scarcity",
+                  "Economic goods and free goods",
+                  "Choice",
+                  "What, how and for whom to produce",
+                  "Factors of production and their payments",
+                  "Goods and services",
+                  "Scarcity versus shortage"
+                ],
+                "objectives": [
+                  "Define scarcity and use the wants-against-resources test to classify a good as scarce (an economic good) or free.",
+                  "Explain why scarcity forces choice, and state the three basic economic questions every society must answer.",
+                  "Identify the four factors of production in a given situation and name the payment each one earns.",
+                  "Distinguish a good from a service, and a shortage from scarcity, with an example of each.",
+                  "Allocate a fixed budget or a fixed number of hours among competing wants, and account for every rupee or hour."
+                ],
+                "prerequisites": [],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 8,
+                  "figure": 3,
+                  "example": 2,
+                  "formula": 2,
+                  "derivation": 2,
+                  "table": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 19
+              },
+              {
+                "id": "fecon-opportunity-cost-arithmetic",
+                "number": "1.2",
+                "title": "Opportunity Cost Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6468,
+                "readMins": 32,
+                "concepts": [
+                  "opportunity cost",
+                  "next best alternative",
+                  "explicit cost",
+                  "implicit cost",
+                  "economic cost",
+                  "forgone earnings",
+                  "sunk cost",
+                  "economic profit"
+                ],
+                "objectives": [
+                  "Define opportunity cost as the value of the next best alternative forgone, and identify that alternative in a stated choice.",
+                  "Separate the explicit costs of a choice from its implicit costs, and add them into the economic cost.",
+                  "Compute the opportunity cost of a year of study, of a crop on a field and of a business investment, showing every subtraction.",
+                  "Distinguish accounting profit from economic profit, and say when a venture covers its opportunity cost.",
+                  "Exclude sunk costs from a decision that looks forward, and avoid the two classic errors: adding every forgone alternative, and counting only the money paid."
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 29,
+                  "callout": 11,
+                  "equation": 1,
+                  "heading": 7,
+                  "figure": 2,
+                  "formula": 4,
+                  "list": 2,
+                  "terms": 2,
+                  "example": 5,
+                  "derivation": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "warn": 3,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "fecon-the-agent-register",
+                "number": "1.3",
+                "title": "The Agent Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4913,
+                "readMins": 25,
+                "concepts": [
+                  "economic agents",
+                  "households",
+                  "firms",
+                  "government",
+                  "foreign sector",
+                  "factor services",
+                  "net exports",
+                  "interdependence"
+                ],
+                "objectives": [
+                  "name the four economic agents and say what each one owns, buys and sells",
+                  "compute a household's factor income and allocate it between consumption, saving and taxes",
+                  "show that a firm's revenue is exhausted by the four factor payments",
+                  "compute net exports and the first-pass fiscal balance, and read a remittance correctly",
+                  "state the rational-agent assumption and its bounded-rationality limit"
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice",
+                  "fecon-opportunity-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 7,
+                  "callout": 7,
+                  "list": 3,
+                  "figure": 2,
+                  "terms": 2,
+                  "equation": 1,
+                  "derivation": 4,
+                  "example": 3,
+                  "formula": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "fecon-positive-versus-normative",
+                "number": "1.4",
+                "title": "Positive versus Normative",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7454,
+                "readMins": 37,
+                "concepts": [
+                  "positive statement",
+                  "normative statement",
+                  "value judgement",
+                  "evidence test",
+                  "positive and normative disagreement",
+                  "mixed sentence",
+                  "simplifying assumption",
+                  "prediction error"
+                ],
+                "objectives": [
+                  "classify a statement about the economy as a positive statement or a normative statement, using the evidence test",
+                  "find the value judgement hidden in a sentence that uses words such as 'should', 'too low' or 'fair'",
+                  "sort a disagreement between two economists into a positive disagreement, about models or data, or a normative disagreement, about values",
+                  "separate the positive statement and the value judgement that together support a policy recommendation",
+                  "derive a prediction from an assumed figure and measure its prediction error against a recorded value"
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice",
+                  "fecon-the-agent-register"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 51,
+                  "heading": 10,
+                  "callout": 9,
+                  "list": 4,
+                  "terms": 2,
+                  "figure": 2,
+                  "formula": 4,
+                  "table": 2,
+                  "example": 2,
+                  "equation": 2,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "fecon-adam-smith-and-the-invisible-hand",
+                "number": "1.5",
+                "title": "FYI: Adam Smith and the Invisible Hand",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4474,
+                "readMins": 22,
+                "concepts": [
+                  "Adam Smith",
+                  "The Theory of Moral Sentiments (1759)",
+                  "The Wealth of Nations (1776)",
+                  "The invisible hand",
+                  "The price mechanism",
+                  "Self-interest and incentives",
+                  "Division of labour and the pin factory",
+                  "Limits of the invisible hand"
+                ],
+                "objectives": [
+                  "Recall who Adam Smith was and name his two books with their years.",
+                  "Explain what the invisible hand claims and what it does not claim.",
+                  "Trace how a shortage raises a price, invites a larger quantity supplied and closes.",
+                  "Compute a shortage or a surplus from the quantities demanded and supplied.",
+                  "Describe the pin factory and compute output per worker."
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 8,
+                  "callout": 7,
+                  "terms": 2,
+                  "figure": 3,
+                  "list": 1,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 2,
+                  "insight": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "fecon-monopoly-drugs-versus-generic-drugs",
+                "number": "1.6",
+                "title": "CASE STUDY: Monopoly Drugs versus Generic Drugs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4379,
+                "readMins": 22,
+                "concepts": [
+                  "Patent as a temporary monopoly",
+                  "Fixed cost versus marginal cost",
+                  "Price above marginal cost",
+                  "Generic entry and price competition",
+                  "Consumer gain from a price fall",
+                  "Cheap drugs now versus new drugs later",
+                  "Positive and normative analysis"
+                ],
+                "objectives": [
+                  "Explain, using a large fixed cost and a small marginal cost, why a society may grant a temporary patent.",
+                  "Draw and interpret a price-quantity diagram showing the monopoly price above the competitive price and the monopoly quantity below it.",
+                  "Compute a break-even recovery period for an assumed development cost.",
+                  "Describe what happens to price, quantity, buyers and the innovator when a patent expires and generic producers enter.",
+                  "Separate the positive parts of the cheap-drugs-now question from the normative part."
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice",
+                  "fecon-opportunity-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 7,
+                  "callout": 6,
+                  "equation": 1,
+                  "derivation": 2,
+                  "example": 2,
+                  "figure": 2,
+                  "table": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-society-and-the-three-questions",
+                "number": "1.7",
+                "title": "Society",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4497,
+                "readMins": 22,
+                "concepts": [
+                  "the three questions of economics",
+                  "economic system",
+                  "traditional economy",
+                  "command economy",
+                  "market economy",
+                  "mixed economy",
+                  "public goods",
+                  "redistribution"
+                ],
+                "objectives": [
+                  "State the three questions a society must answer and explain why no society can avoid them.",
+                  "Define the traditional, command and market economies and give one concrete example of each.",
+                  "Compare the strengths and weaknesses of custom, central planning and the price mechanism.",
+                  "Explain why India is described as a mixed economy and identify its private, public and planning elements.",
+                  "Preview the three roles of government in a mixed economy."
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice",
+                  "fecon-the-agent-register",
+                  "fecon-positive-versus-normative"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "callout": 5,
+                  "heading": 8,
+                  "figure": 2,
+                  "terms": 4,
+                  "list": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "formula": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37245
           },
           {
             "number": 2,
             "slug": "thinking-like-an-economist",
             "title": "Thinking Like an Economist",
             "summary": "The model craft: assumptions as simplifications told honestly; the production-possibility frontier read as scarcity’s geometry — points within, on and beyond; marginal analysis as the economist’s method; and the circular-flow map’s first pass.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Model Craft",
-              "The Frontier Geometry",
-              "Marginal Analysis",
-              "The Circular Flow"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fecon-the-model-craft",
+                "number": "2.1",
+                "title": "The Model Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3800,
+                "readMins": 19,
+                "concepts": [
+                  "Economic model",
+                  "Simplification and abstraction",
+                  "Ceteris paribus",
+                  "Endogenous and exogenous variables",
+                  "The model-building cycle",
+                  "Assumptions versus predictions",
+                  "Natural experiments"
+                ],
+                "objectives": [
+                  "Define an economic model and explain, using the map analogy, why a model must be simpler than the reality it describes.",
+                  "State the ceteris paribus assumption and use it to separate one influence from everything else that changes at the same time.",
+                  "Classify the variables of a small economic model as endogenous or exogenous, and explain what fixes the classification.",
+                  "Describe the five stages of the model-building cycle and explain how a model is tested when controlled experiments are impossible.",
+                  "Distinguish an unrealistic assumption from a wrong prediction, and judge a model by what it predicts rather than by how literal it is."
+                ],
+                "prerequisites": [
+                  "fecon-scarcity-and-choice"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 8,
+                  "figure": 2,
+                  "list": 2,
+                  "example": 2,
+                  "equation": 1,
+                  "table": 1,
+                  "derivation": 2,
+                  "formula": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "fecon-the-frontier-geometry",
+                "number": "2.2",
+                "title": "The Frontier Geometry",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 3799,
+                "readMins": 19,
+                "concepts": [
+                  "Production possibility frontier",
+                  "Attainable, efficient and unattainable combinations",
+                  "Full employment and productive efficiency",
+                  "Opportunity cost as the slope of the frontier",
+                  "Increasing opportunity cost",
+                  "Economic growth as an outward shift",
+                  "Movement along the frontier versus a shift of it"
+                ],
+                "objectives": [
+                  "Define the production possibility frontier and state the five assumptions on which it rests.",
+                  "Classify a point as on, inside or outside the frontier, and say what each position means for efficiency and employment.",
+                  "Compute the opportunity cost of a move between two points on the frontier from a table of combinations.",
+                  "Explain why the frontier bows outward, using the transfer-of-resources argument.",
+                  "Distinguish a movement along the frontier from a shift of the frontier, and say what causes each."
+                ],
+                "prerequisites": [
+                  "fecon-the-model-craft",
+                  "fecon-opportunity-cost-arithmetic"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 7,
+                  "callout": 5,
+                  "figure": 2,
+                  "list": 1,
+                  "table": 2,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "terms": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "fecon-marginal-analysis",
+                "number": "2.3",
+                "title": "Marginal Analysis",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4301,
+                "readMins": 22,
+                "concepts": [
+                  "marginal change",
+                  "marginal benefit and marginal cost",
+                  "net marginal gain",
+                  "the rational rule",
+                  "diminishing marginal benefit",
+                  "rising marginal cost",
+                  "sunk cost",
+                  "average versus marginal"
+                ],
+                "objectives": [
+                  "Compute the marginal benefit and marginal cost of one more unit from a schedule of totals.",
+                  "Apply the rational rule and locate the optimum quantity where marginal benefit equals marginal cost.",
+                  "Explain why diminishing marginal benefit and rising marginal cost make the crossing a maximum.",
+                  "Ignore sunk costs in forward-looking decisions and justify doing so with arithmetic.",
+                  "Distinguish average cost from marginal cost and predict which way the average will move."
+                ],
+                "prerequisites": [
+                  "fecon-opportunity-cost-arithmetic",
+                  "fecon-the-frontier-geometry"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 7,
+                  "callout": 8,
+                  "terms": 2,
+                  "list": 2,
+                  "equation": 1,
+                  "formula": 2,
+                  "example": 5,
+                  "figure": 3,
+                  "derivation": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "fecon-the-circular-flow",
+                "number": "2.4",
+                "title": "The Circular Flow",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4199,
+                "readMins": 21,
+                "concepts": [
+                  "circular flow of income",
+                  "households and firms",
+                  "factor market and goods market",
+                  "real flow and money flow",
+                  "spending equals income equals output",
+                  "government and the foreign sector",
+                  "leakages and injections"
+                ],
+                "objectives": [
+                  "Draw and label the circular-flow diagram with households, firms, two markets, two real flows and two money flows.",
+                  "Trace a payment around the loop and explain why the loop closes.",
+                  "State the identity of spending, income and output, and explain why it is an accounting identity rather than a behavioural law.",
+                  "Place taxes, transfers, government spending, exports and imports correctly in the extended diagram.",
+                  "Name the three leakages and the three injections, and say why each earns its name."
+                ],
+                "prerequisites": [
+                  "fecon-the-agent-register",
+                  "fecon-the-model-craft"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 6,
+                  "callout": 5,
+                  "terms": 2,
+                  "figure": 2,
+                  "list": 2,
+                  "equation": 1,
+                  "derivation": 2,
+                  "formula": 2,
+                  "example": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              }
             ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 3,
-            "slug": "demand-and-supply",
-            "title": "Demand and Supply: First Equilibrium",
-            "summary": "The demand curve’s law with its movement-against-shift discipline; the supply curve the same way; equilibrium as the price that clears the market; surplus and shortage arithmetic; and the everyday market registers — the vegetable stall to the housing ledger.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Demand Law",
-              "The Supply Law",
-              "The Clearing Price",
-              "Supply, Demand and Government Policies",
-              "CASE STUDY: Adam Smith Would Have Loved Uber"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 4,
-            "slug": "elasticities",
-            "title": "Elasticities at First Pass",
-            "summary": "Price elasticity of demand computed and classified; the total-revenue test read honestly; income and cross elasticities naming necessity, luxury and the complements-substitutes census; and the short-vs-long-run elasticity honesty.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Computing Elasticity",
-              "The Revenue Test",
-              "Income and Cross Registers",
-              "The Time Honesty",
-              "Percentage Changes and Elasticities",
-              "Elasticity and Its Applications"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 5,
-            "slug": "welfare-and-failure",
-            "title": "Welfare and Market Failure: First Pass",
-            "summary": "Consumer and producer surplus as the market’s gain ledger; the deadweight arithmetic of price control and tax; externalities, public goods and information asymmetry named as the failure register; and the government’s first-pass remedies priced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Surplus Ledger",
-              "The Deadweight Arithmetic",
-              "The Failure Census",
-              "The Remedy Register",
-              "Interdependence and the Gains",
-              "Externalities, Public Goods and Common Resources"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 6,
-            "slug": "firm-and-market-structures",
-            "title": "The Firm and Market Structures: First Pass",
-            "summary": "Production and cost arithmetic — fixed, variable, marginal — with the shutdown logic told simply; the market-structure census — perfect competition, monopoly, oligopoly, monopolistic competition — read by examples; and profit as revenue minus cost kept honest.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Cost Arithmetic",
-              "The Shutdown Logic",
-              "The Structure Census",
-              "Profit Kept Honest",
-              "Monopoly, Oligopoly and Price Discrimination First Pass",
-              "IN THE NEWS: Europe versus Google"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 7,
-            "slug": "gdp-and-macro-first-pass",
-            "title": "GDP and the Macro Economy: First Pass",
-            "summary": "The GDP idea with the expenditure map — C, I, G and the external ledger; inflation and unemployment named as the twin worries; the central bank’s rate register previewed; and the growth register told as the long-run question.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The GDP Idea",
-              "The Expenditure Map",
-              "The Twin Worries",
-              "The Long-Run Question"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 8,
-            "slug": "money-and-banking-first-pass",
-            "title": "Money and Banking: First Pass",
-            "summary": "Money’s functions and forms; the bank as the intermediary’s first pass with the credit-creation seed; the RBI named as the institution’s head; and inflation’s first arithmetic — too much money chasing too few goods told honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Money’s Functions",
-              "The Bank’s First Pass",
-              "The RBI Named",
-              "Inflation’s First Arithmetic"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 9,
-            "slug": "government-and-policy-first-pass",
-            "title": "Government and Policy: First Pass",
-            "summary": "The budget as the government’s ledger — revenue and expenditure sides; deficit named with the debt honesty; taxes classified direct and indirect with the GST’s Indian register previewed; and the redistribution question told as the fairness register.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Budget Ledger",
-              "Deficit Honesty",
-              "Direct and Indirect",
-              "The Fairness Register",
-              "ASK THE EXPERTS: The Laffer Curve"
-            ],
-            "lessons": [],
-            "words": 0
-          },
-          {
-            "number": 10,
-            "slug": "trade-and-the-doorway",
-            "title": "Trade and the Doorway",
-            "summary": "Comparative advantage as the trade logic’s first pass — the baker-and-brewer arithmetic; the exchange-rate idea named; globalisation’s register told with its gains and its discontents priced honestly; and the doorway map of the shelf’s deep books.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Comparative Logic",
-              "The Exchange-Rate Idea",
-              "Globalisation’s Register",
-              "The Shelf’s Doorway Map"
-            ],
-            "lessons": [],
-            "words": 0
+            "words": 16099
           }
         ]
       },
@@ -65638,14 +66331,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 566,
-      "totalLines": 377263,
+      "srcFilesTracked": 568,
+      "totalLines": 383778,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 334516,
+        "src/data/library (content model + books)": 341031,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -123069,34 +123762,148 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "71cc3905131b0c06c9a82823109ecdae6e60d9fe",
+      "short": "71cc390",
+      "date": "2026-12-07 04:48",
+      "message": "figures lane: run 27 — fm-scaling-maps-models-and-recipes (6.5, chapter 6's last lesson) enriched: Pass A 2/2 clean (DOM 0 + VLM light/dark PASS, 0 fixes — sixteenth consecutive clean Pass A; 5 auditor claims refuted by measurement: bar segments exactly 100 vb px each, caption fully rendered, van/stamp ratios 24:1 and 5:1 exact, figcaption theme color 6.2:1 on the dark sheet), Pass B raster SKIPPED per the scene-family law (7 rejects across 3 scene families — the paper-cut road prior burned lane dashes/arrowheads/quasi-numeric markings into every road variant, all §3.3 violations; failed PNGs deleted, nothing unverified shipped; style cursor advanced 3→4→5 regardless per the per-lesson law), Pass C +6 solution SVGs (L1Q2 backward-engine squeeze 280→140 px 2:1 exact; L2Q2 per-serving 75 g plates 450/300; L3Q2 bridge-then-multiply paired 168 px bars 1 cm ↔ 2 km; L4Q1 area-law two-arrow panels — ONE FIX: arrows re-routed to attach at the plan rect's left edge, re-audited PASS; L5Q1 nested 5:1 stamp/print — caption px-claims reworded ratio-only per run-26 precedent, re-audited PASS; L6Q2 photocopy-fraud bars 150/120 px = 1/0.8 exact — ONE FIX: decorative transform arrow deleted for DOM 0; VLM 'bars 1.20' claim refuted by live-DOM probe 1.25 exact; all values code-verified scripts/verify-fm-65-figures.py 42/42 incl. quiz keys [0,1,0,2,1]); DOM 0 over all 8 expanded SVGs; VLM light+dark PASS on every figure; quiz re-driven live 'You scored 5/5 · perfect' picks [0,1,0,2,1]; gates tsc 0 NEW (ch-06.ts clean, other lanes' wip untouched) / lint 0 / pack PASS / route 200 / KaTeX 0 / no overflow 1280+390+dark; dev server died twice (setsid re-greened), agent-browser daemon dead — direct-Playwright chain banked; ledgers + queue + §10.3 sync + pointer advanced (run 28: 7.1 fm-negative-numbers-why-they-exist, styleCursor 5 retro screen-print)",
+      "filesChanged": 8,
+      "insertions": 471,
+      "deletions": 54,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 36,
+          "del": 36
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 95,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-06.ts",
+          "add": 286,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cc44f7443de9a25c52ee746272e97f8413608c6c",
+      "short": "cc44f74",
+      "date": "2026-12-07 04:49",
+      "message": "figures lane: run 27 push record — names the content-tree sha 71cc390 it verified (a record cannot name its own commit); the record commit rides on top and lands verified by the next ls-remote",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "28ab28bd9cf7f9ed9a07680855f8262cad476834",
+      "short": "28ab28b",
+      "date": "2026-12-07 07:57",
+      "message": "economics: Foundation Economics ch.1 (7 lessons, 37,245 words) + ch.2 (4 lessons, 16,099 words) — the shelf's authoring pass opens",
+      "filesChanged": 4,
+      "insertions": 5088,
+      "deletions": 165,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 7,
+          "del": 165
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-01.ts",
+          "add": 2855,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-02.ts",
+          "add": 2218,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "09c6591f48ab16b4fc3f1a849e166db8873135f7",
+      "short": "09c6591",
+      "date": "2026-12-07 08:00",
+      "message": "economics: fix a stray control character in foundation-economics book.ts (assembler indentation bug — status/accent lines)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/book.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 88,
-    "chaptersInProgress": 1,
-    "lessonsWritten": 400,
-    "wordsAuthored": 2931558,
-    "termsDefined": 3628,
-    "quizItems": 2000,
-    "exerciseQuestions": 5206,
+    "chaptersWritten": 91,
+    "chaptersInProgress": 0,
+    "lessonsWritten": 414,
+    "wordsAuthored": 3014295,
+    "termsDefined": 3802,
+    "quizItems": 2070,
+    "exerciseQuestions": 5294,
     "blockTotals": {
-      "para": 8517,
-      "callout": 2813,
-      "heading": 2804,
-      "list": 417,
-      "terms": 487,
+      "para": 8894,
+      "callout": 2906,
+      "heading": 2913,
+      "list": 440,
+      "terms": 513,
       "image": 53,
-      "equation": 663,
-      "figure": 1316,
-      "derivation": 827,
-      "table": 780,
-      "example": 2015,
-      "quiz": 400,
-      "exercises": 400,
-      "formula": 1570,
+      "equation": 679,
+      "figure": 1351,
+      "derivation": 856,
+      "table": 802,
+      "example": 2051,
+      "quiz": 414,
+      "exercises": 414,
+      "formula": 1601,
       "algorithm": 77
     }
   }

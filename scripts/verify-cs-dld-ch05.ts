@@ -1,16 +1,15 @@
 /**
  * verify-cs-dld-ch05.ts — the chapter verifier for Digital Logic Design
- * ch.5 "Combinational MSI and LSI Blocks", partial close 3-of-6 shape (CS
- * RUN 27, 2026-12-05: the 15-agent swarm landed 6 parts, two gateway-death
- * waves killed the rest, orchestrator-solo closed 5.3-c and 5.4-a; shipped
- * 5.1 (RUN 26), 5.3, 5.4; 5.2/5.5/5.R planned with banked part-a files).
+ * ch.5 "Combinational MSI and LSI Blocks", WHOLE-CHAPTER CLOSE 6-of-6 (CS
+ * RUN 28, 2026-12-07: 5.1 shipped RUN 26; 5.3, 5.4 RUN 27; this run wired
+ * 5.2/5.5 from banked part-a + staged parts and authored 5.R whole).
  * This file re-reads the SHIPPED chapter and closes the Z census:
- *   (Z1) the 3-of-6 shape + lesson metas (5.1, 5.3, 5.4)
- *   (Z2) quiz-key census: keys equal the pinned V-DLD51/53/54 tuples,
+ *   (Z1) the 6-of-6 shape + lesson metas (5.1..5.R)
+ *   (Z2) quiz-key census: keys equal the pinned V-DLD51..5R tuples,
  *        pairwise distinct, disjoint from the banked tuples
  *   (Z3) word/figure floors, entity law, $ pairing, placeholders, shapes
  *   (Z4) pins spot-checks (shipped prose carries the engine's verdicts)
- *   (Z5) book wiring: 3-of-6 status/plannedLessons + global id uniqueness
+ *   (Z5) book wiring: complete status/plannedLessons [] + global id uniqueness
  * Run: bun run scripts/verify-cs-dld-ch05.ts   (exit 0 = ALL GREEN)
  */
 import { chapter5 } from '../src/data/library/books/computer-science/digital-logic-design/ch-05'
@@ -33,15 +32,21 @@ function section(id: string, fn: () => void) {
 
 const PINNED: Record<string, number[]> = {
   '5.1': [1, 0, 3, 2, 4],
+  '5.2': [4, 1, 0, 2, 3],
   '5.3': [2, 0, 4, 1, 3],
   '5.4': [2, 4, 1, 3, 0],
+  '5.5': [3, 2, 1, 4, 0],
+  '5.R': [4, 2, 1, 3, 0],
 }
 const PINNED_TITLES: Record<string, string> = {
   '5.1': 'Decoders and Encoders',
+  '5.2': 'Multiplexers: the Data Selector',
   '5.3': 'Magnitude Comparators and Decimal Adders',
   '5.4': 'ROM and PLA: Logic as Memory',
+  '5.5': 'Combinational Functions Available as ICs',
+  '5.R': 'Unit 5 Completion Review',
 }
-const PLANNED = ['Multiplexers: the Data Selector', 'Combinational functions available as ICs', 'Unit 5 Completion Review']
+const PLANNED: string[] = []
 
 function textsOf(blocks: Block[]): string[] {
   const out: string[] = []
@@ -80,16 +85,16 @@ function quizKey(blocks: Block[]): number[] {
   return quizzes[0].items.map((it) => it.answer)
 }
 
-// ---------- Z1: the 3-of-6 shape + metas ----------
+// ---------- Z1: the 6-of-6 shape + metas ----------
 section('Z1-shape', () => {
   const ok = (globalThis as any).__ok as (c: boolean, m: string) => void
-  ok(chapter5.status === 'in-progress', `status ${chapter5.status} !== in-progress (3-of-6)`)
+  ok(chapter5.status === 'complete', `status ${chapter5.status} !== complete (whole-chapter close)`)
   ok(chapter5.number === 5 && chapter5.slug === 'msi-and-lsi-blocks', 'chapter number/slug')
-  ok(chapter5.lessons.length === 3, `lessons ${chapter5.lessons.length} !== 3 (partial close 3-of-6)`)
-  ok(chapter5.plannedLessons.length === 3, `plannedLessons ${chapter5.plannedLessons.length} !== 3`)
+  ok(chapter5.lessons.length === 6, `lessons ${chapter5.lessons.length} !== 6 (whole-chapter close)`)
+  ok(chapter5.plannedLessons.length === 0, `plannedLessons ${chapter5.plannedLessons.length} !== 0`)
   ok(chapter5.plannedLessons.join('|') === PLANNED.join('|'), `plannedLessons ${chapter5.plannedLessons.join('|')}`)
   const nums = chapter5.lessons.map((l) => l.number)
-  ok(nums.join(',') === '5.1,5.3,5.4', `lesson numbers ${nums.join(',')} !== 5.1,5.3,5.4`)
+  ok(nums.join(',') === '5.1,5.2,5.3,5.4,5.5,5.R', `lesson numbers ${nums.join(',')} !== 5.1,5.2,5.3,5.4,5.5,5.R`)
   for (const l of chapter5.lessons) {
     ok(l.id.length > 0 && l.title === PINNED_TITLES[l.number], `lesson ${l.number} title ${l.title}`)
     ok(l.concepts.length >= 5, `lesson ${l.number} concepts ${l.concepts.length} < 5`)
@@ -123,7 +128,7 @@ section('Z2-keys', () => {
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
   const bankedSet = new Set(banked)
-  ok(banked.length === 67, `banked tuples ${banked.length} !== 67 (measured 2026-12-05)`)
+  ok(banked.length === 67, `banked tuples ${banked.length} !== 67 (measured 2026-12-05)`) // ch-05 is NOT banked (it is the shipped census under test)
   for (const [k, num] of seen) ok(!bankedSet.has(k), `lesson ${num} key [${k}] collides with a banked lesson`)
 })
 
@@ -142,8 +147,15 @@ section('Z3-quality', () => {
     ok(unp.length === 0, `lesson ${l.number} has ${unp.length} unpaired-$ fields`)
     const ph = texts.filter((t) => /TODO|FIXME|XXX|【|\\u/.test(t))
     ok(ph.length === 0, `lesson ${l.number} has placeholders`)
+    // amendment 15: carets inside $...$ KaTeX spans are legal.
+    // amendment 16: derivation step formulas render via <Math tex={step.formula}>
+    // (blocks.tsx) — their carets are KaTeX superscripts too, never literal —
+    // precedent: ch-01 ships seven caret formulas, verifier green.
+    const caretExempt = new Set<string>()
+    for (const b of l.blocks) if (b.kind === 'derivation') b.steps.forEach((s) => { if (s.formula !== undefined) caretExempt.add(s.formula) })
     const caret = texts
-      .map((t) => t.replace(/\$[^$]*\$/g, '')) // carets inside $...$ KaTeX spans are legal (amendment 15)
+      .filter((t) => !caretExempt.has(t))
+      .map((t) => t.replace(/\$[^$]*\$/g, ''))
       .filter((t) => /\^/.test(t))
     ok(caret.length === 0, `lesson ${l.number} has ${caret.length} caret-power fields outside KaTeX (superscript law)`)
     const quizzes = l.blocks.filter((b): b is Extract<Block, { kind: 'quiz' }> => b.kind === 'quiz')
@@ -164,6 +176,15 @@ const PIN_SPOTS: Record<string, [string, string][]> = {
     ['demux equivalence', 'a demultiplexer is EXACTLY a decoder whose enable input carries the data'],
     ['guard absorption identity', 'A + A′B = A + B'],
   ],
+  '5.2': [
+    ['the structural identity', 'decoder with the OR gate already wired in'],
+    ['the data word law', 'the data word IS the minterm list'],
+    ['the flagship data word', '[1,1,0,1,0,0,1,0]'],
+    ['the residual word', '[1, z, 0, z'],
+    ['the size law', 'one doubling handed back'],
+    ['the quad E/S law', 'the pinned E/S law'],
+    ['the 74157-class fact', '74157-class'],
+  ],
   '5.3': [
     ['1-bit cell exactly-one law', 'exactly one verdict high per row'],
     ['4-bit identity census', '256'],
@@ -180,6 +201,25 @@ const PIN_SPOTS: Record<string, [string, string][]> = {
     ['two-costumes agreement', '8/8'],
     ['PLA pair product terms', 'four'],
     ['82S100 census', '16 inputs × 48 product terms × 8 outputs'],
+  ],
+  '5.5': [
+    ['the classical table count', '512'],
+    ['the delay model honesty', 'model arithmetic, not a datasheet'],
+    ['the C2 expansion', 'C_2 = G_1 + P_1G_0 + P_1P_0C_0'],
+    ['the CLA equivalence census', 'all 256 census rows'],
+    ['the excess-3 wiring', 'the constant 0011'],
+    ['the composition law', 'catalogue parts compose into catalogue parts'],
+    ['the sixteen-bit chain', 'four hand-offs'],
+    ['the package census row', '82S100'],
+  ],
+  '5.R': [
+    ['the census bar', 'five seats, five engine verdicts'],
+    ['the census walkthrough', 'five seats, five flagships'],
+    ['the ROM census spot', '000 \\to 0000 \\ldots 111 \\to 1001'],
+    ['the BCD trace spot', '47+35 = 82'],
+    ['the PLA sharing spot', 'four shared product terms'],
+    ['the self-test census', 'ten questions'],
+    ['the spaced-repetition split', 'two forgettables'],
   ],
 }
 section('Z4-pins', () => {
@@ -198,13 +238,13 @@ section('Z5-wiring', () => {
   ok(digitalLogicDesign.title === 'Digital Logic Design', 'book title')
   const ch5 = digitalLogicDesign.chapters.find((c) => c.number === 5)
   ok(ch5 !== undefined, 'chapter 5 not in book')
-  ok(ch5!.status === 'in-progress', 'book-level ch.5 status (3-of-6)')
-  ok(ch5!.lessons.length === 3, 'book-level ch.5 lessons (3 of 6)')
-  ok(ch5!.plannedLessons.length === 3, 'book-level ch.5 plannedLessons (3 remaining)')
+  ok(ch5!.status === 'complete', 'book-level ch.5 status (whole-chapter close)')
+  ok(ch5!.lessons.length === 6, 'book-level ch.5 lessons (6 of 6)')
+  ok(ch5!.plannedLessons.length === 0, 'book-level ch.5 plannedLessons (none remaining)')
   const ch4 = digitalLogicDesign.chapters.find((c) => c.number === 4)
   ok(ch4 !== undefined && ch4!.status === 'complete' && ch4!.lessons.length === 6, 'ch.4 still complete 6/6 after wiring')
   const total = digitalLogicDesign.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 27, `DLD book lessons ${total} !== 27 (24 + 5.1 + 5.3 + 5.4)`)
+  ok(total === 30, `DLD book lessons ${total} !== 30 (24 + ch.5's six)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()
