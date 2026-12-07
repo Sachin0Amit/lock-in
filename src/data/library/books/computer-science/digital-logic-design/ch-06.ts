@@ -950,7 +950,7 @@ export function dld62DetectorSvg(): string {
   s += `<text x="348" y="286" font-size="12" fill="${ink}" ${halo}>Q&#8242;</text>`
   // CP rail
   s += `<line x1="18" y1="40" x2="464" y2="40" stroke="${muted}" stroke-width="1.3" stroke-dasharray="5 4"></line>`
-  s += `<text x="24" y="32" font-size="12" fill="${muted}" ${halo}>CP rail (both flip-flops)</text>`
+  s += `<text x="32" y="60" font-size="12" fill="${muted}" ${halo}>CP rail (both flip-flops)</text>`
   s += `<line x1="299" y1="40" x2="299" y2="100" stroke="${muted}" stroke-width="1.2" stroke-dasharray="5 4"></line>`
   s += `<line x1="314" y1="40" x2="314" y2="206" stroke="${muted}" stroke-width="1.2" stroke-dasharray="5 4"></line>`
   // the annotation
@@ -1011,7 +1011,7 @@ export function dld62StateDiagramSvg(): string {
   s += `<path d="M 414 ${96 + r + 10} l 10 -5 l -8 -8 z" fill="${warn}"></path>`
   s += `<text x="478" y="176" text-anchor="middle" font-size="12" fill="${warn}" ${halo}>1/0</text>`
   // legend
-  s += `<text x="120" y="318" font-size="11" fill="${muted}" ${halo}>solid = reachable from reset 00</text>`
+  s += `<text x="60" y="318" font-size="11" fill="${muted}" ${halo}>solid = reachable from reset 00</text>`
   s += `<text x="400" y="318" text-anchor="middle" font-size="11" fill="${muted}" ${halo}>labels: input / output</text>`
   s += `</svg>`
   return s

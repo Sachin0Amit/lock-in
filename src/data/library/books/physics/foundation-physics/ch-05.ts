@@ -156,7 +156,7 @@ export const lessonPf501: Lesson = {
       'Distance halved — the force rises to 4F: the same ladder climbed downward.',
       'Both masses doubled and the distance doubled — the two effects cancel exactly, and the force is unchanged.',
     ] },
-    { kind: 'figure', caption: 'The inverse-square ladder: a source mass M sends its pull across rings at r, 2r and 3r, and the ledger reads the force as F, F/4 and F/9 — triple the distance and the pull falls to one-ninth.', svg: pf5MSvg(680, 340, 'The inverse-square ladder: a source mass M on the left is ringed by three circles at radii r, 2r and 3r, crossed by a horizontal ray with dots at each ring; a ledger panel reads force F at distance r, F over 4 at distance 2r, and F over 9 at distance 3r.', [
+    { kind: 'figure', caption: 'The inverse-square ladder: a source mass M sends its pull across rings at r, 2r and 3r, and the ledger reads the force as F, F/4 and F/9 — triple the distance and the pull falls to one-ninth.', svg: pf5MSvg(680, 440, 'The inverse-square ladder: a source mass M on the left is ringed by three circles at radii r, 2r and 3r, crossed by a horizontal ray with dots at each ring; a ledger panel reads force F at distance r, F over 4 at distance 2r, and F over 9 at distance 3r.', [
       pf5MTxt(340, 28, 'The inverse-square ladder', 16, cM.tealInk, 'middle', '700'),
       pf5MTxt(340, 46, 'the pull falls as the square of the distance', 10.5, cM.ink),
       pf5MCircle(200, 255, 60, 'none', cM.teal, 1.7),
