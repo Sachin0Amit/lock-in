@@ -1,6 +1,7 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Foundation Economics — the first book of the Economics, Commerce & Finance shelf.
