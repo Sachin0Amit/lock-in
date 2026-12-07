@@ -32,7 +32,7 @@ async function runPins(): Promise<void> {
   pcheck('P03 number exact', lesson.number === '5.4', lesson.number)
   pcheck('P04 title exact', lesson.title === 'Archimedes and Apparent Weight', lesson.title)
   pcheck('P05 concepts count 5-8', lesson.concepts.length >= 5 && lesson.concepts.length <= 8, String(lesson.concepts.length))
-  pcheck('P06 sources exact', JSON.stringify(lesson.sources) === JSON.stringify(['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation']), JSON.stringify(lesson.sources))
+  pcheck('P06 sources exact', JSON.stringify(lesson.sources) === JSON.stringify(['cengage-p2-gravitation', 'ncert-class9-gravitation']), JSON.stringify(lesson.sources))
 
   const wc = countLessonWords(lesson)
   pcheck('P07 word floor >= 6000', wc >= 6000, String(wc))

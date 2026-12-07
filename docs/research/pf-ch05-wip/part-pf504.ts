@@ -27,7 +27,7 @@ export const lessonPf504: Lesson = {
     'Convert between density and relative density in both directions, and explain why relative density is a pure number with no unit',
   ],
   prerequisites: ['pf-thrust-pressure-and-hydrostatics'],
-  sources: ['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation'],
+  sources: ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
   blocks: [
     { kind: 'heading', text: 'The Push That Comes From Below' },
     { kind: 'para', text: 'The lesson on thrust, pressure and hydrostatics (pf-thrust-pressure-and-hydrostatics) closed on a promise. Fluids press on every surface they touch — sideways against a dam wall, downward on the floor of a tank — and the pressure grows with depth, $P = \\rho g h$, which is why a dam is built thick at the bottom and thin at the top. Now put a body IN the fluid, and let every one of its faces become a surface the fluid presses. The left and right faces are pushed sideways with equal firmness, and those two pushes cancel. The top face is pressed straight down. The bottom face — which sits deeper, where the pressure is greater — is pressed straight up, and pressed harder. Two vertical pushes of different sizes, one down and one up: the pair cannot cancel, and the leftover points up. That leftover is the subject of this whole lesson. It is the push that comes from below.' },

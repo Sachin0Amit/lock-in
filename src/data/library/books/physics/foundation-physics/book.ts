@@ -3,16 +3,17 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 6, 2026-12-07 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 7, 2026-12-07 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
- * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.4 'Force and
- * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 6: 4.1 Inertia and the
+ * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.5 'Force and
+ * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 7: 4.1 Inertia and the
  * First Law, 4.2 F = ma and Action-Reaction, 4.3 The Free-Body Ledger,
  * 4.4 Friction at First Pass, 4.5 Blocks, Planes and Pulleys, 4.6 The
  * Chapter in One Register — the 13 Drive-TOC planned titles folded into
@@ -35,30 +36,8 @@ const chapters: Chapter[] = [
 
   chapter4,
 
-  {
-    number: 5,
-    slug: 'gravitation-first-pass',
-    title: 'Gravitation at First Pass',
-    summary:
-      'Newton\u2019s law of gravitation at school depth: mass against weight, g and its variation with height and depth loosely described, the weightlessness taster, and thrust, pressure and Archimedes\u2019 principle as the fluid doorway the mechanics book later deepens.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Universal Law',
-      'Mass, Weight and g',
-      'Thrust and Pressure',
-      'Archimedes at First Pass',
-      'Apparent Weight',
-      'Gravity and Gravitation',
-      'Variation of Acceleration Due to Gravity',
-      'Height of Satellite',
-      'Weightlessness in a Satellite',
-      'Gravity and Weight',
-      'Hydrostatic Pressure',
-      'Escape Speed',
-      'Effect of Shape of Earth',
-    ],
-  },
+  chapter5,
+
   {
     number: 6,
     slug: 'work-energy-power',

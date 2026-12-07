@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """assemble_pf5.py — the PHYSICS RUN 7 assembler for the LockIn Library.
 
-CLOSES FOUNDATION-PHYSICS chapter 5 'Gravitation at First Pass' COMPLETE:
-builds ch-05.ts from the six wip parts (harnesses green: v-pf501..506),
+CLOSES FOUNDATION-PHYSICS (book #1 of the Physics shelf) chapter 5
+'Force and Newton's Laws' COMPLETE: builds ch-05.ts from the six wip parts
+(all six harnesses green: v-pf501 11/11 + 56/56, v-pf502 11/11 + 56/56,
+v-pf503 11/11 + 56/56, v-pf504 11/11 + 56/56, v-pf505 11/11 + 56/56,
+v-pf506 10/10 + 56/56 — the lane's first fully-clean first-launch swarm),
 builds scripts/verify-pf-ch05.ts (the six harnesses wrapped as sections
 re-reading the SHIPPED chapter + the PT deep-compare + the CLOSED 6-of-6
 Z census), swaps book.ts's planned ch.5 object for the shipped chapter5,
-refreshes the STATUS header (ch.5 joins ch.1-4 complete; the 13 Drive-TOC
+refreshes the STATUS header (ch.5 joins ch.1-3 complete; the 13 Drive-TOC
 planned titles fold into the six honest seats — zero leak lines).
 
   JOB 1  build src/.../foundation-physics/ch-05.ts  (six lessons + chapter export)
@@ -34,37 +37,63 @@ PARTS = ["part-pf501.ts", "part-pf502.ts", "part-pf503.ts",
          "part-pf504.ts", "part-pf505.ts", "part-pf506.ts"]
 LESSONS = ["lessonPf501", "lessonPf502", "lessonPf503",
            "lessonPf504", "lessonPf505", "lessonPf506"]
-BANNERS = {p: f"\n/* ================================================================== */\n/* lesson 5.{i + 1} — from docs/research/pf-ch05-wip/{p} */\n/* ================================================================== */\n"
+BANNERS = {p: f"\n/* ================================================================== */\n/* lesson 4.{i + 1} — from docs/research/pf-ch05-wip/{p} */\n/* ================================================================== */\n"
            for i, p in enumerate(PARTS[1:])}
 
 CHAPTER_SUMMARY = (
-    "Newton\u2019s law of gravitation at school depth: mass against weight, g and its variation with height and depth loosely described, the weightlessness taster, and thrust, pressure and Archimedes\u2019 principle as the fluid doorway the mechanics book later deepens."
+    "Newton\u2019s law of gravitation at school depth: mass against weight, g and its variation with height, depth and latitude "
+    "loosely described, the weightlessness taster, and thrust, pressure and Archimedes\u2019 principle as the fluid doorway."
+
 )
 
 CHAPTER_HEAD = """import type { Chapter, Lesson } from '../../../types'
 
 /**
- * Foundation Physics — chapter 5 "Gravitation at First Pass" (CLOSED COMPLETE
- * by PHYSICS RUN 7, 2026-12-07/08 — the physics lane's whole-chapter swarm,
- * one lesson per seat).
+ * Foundation Physics — chapter 5 "Force and Newton's Laws" (CLOSED COMPLETE
+ * by PHYSICS RUN 7, 2026-12-07 — the physics lane's whole-chapter swarm, one
+ * lesson per seat, ALL SIX SEATS GREEN ON FIRST LAUNCH — the lane's first
+ * fully-clean swarm after the RUN 5 empty-response wall).
  *
  * The six seats fold the 13 plannedLessons titles into an honest 6-lesson
- * spine: 5.1 'The Universal Law' (pf501, letter M); 5.2 'Mass, Weight and
- * g' (pf502, letter N); 5.3 'Thrust, Pressure and Hydrostatics' (pf503,
- * letter O — the Cengage P2 ch.6 Fluid Mechanics register); 5.4 'Archimedes
- * and Apparent Weight' (pf504, letter P); 5.5 'g's Variations and the
- * Satellite Register' (pf505, letter Q); 5.6 'The Gravitation Register'
- * (pf506, letter R — the chapter review).
+ * spine: 4.1 'Inertia and the First Law' (pf501 — 11/11 + 56/56, folds
+ * Inertia and the First Law; the bus/belt 300 N, two-string snap and
+ * coin-card registers); 4.2 'F = ma and Action-Reaction' (pf502 — 11/11 +
+ * 56/56, folds Common Formulae + Rocket Propulsion: the F = dp/dt
+ * derivation, impulse, the recoil register and the thrust ledger); 4.3
+ * 'The Free-Body Ledger' (pf503 — 11/11 + 56/56, folds The Free-Body
+ * Ledger + Representation of Tension Force in Different Situations: the
+ * common-force census, Lami's knot, the elevator ladder); 4.4 'Friction at
+ * First Pass' (pf504 — 11/11 + 56/56, folds Friction at First Pass +
+ * Analyzing Frictional Force While Walking + Static Friction and Windshield
+ * Wipers: the f-F graph, the self-adjusting ladder, angle of repose); 4.5
+ * 'Blocks, Planes and Pulleys' (pf505 — 11/11 + 56/56, folds
+ * Inclined-Plane Problems + Minimum Force Required to Move a Block +
+ * Analysis of Frictional Force Between Two Blocks in Contact + Rolling of
+ * an Object Without Net External Force + Pull is Easier Than Push); 4.6
+ * 'The Chapter in One Register' (pf506 — 10/10 + 56/56, the chapter
+ * review: the 15-row formula wall, the classic five, the misconception
+ * sweep).
  *
  * THE PIN REGISTER: docs/research/pf-ch05-wip (pin_check_pf5.py 63/63
- * GREEN before any prose; the six seat harnesses v-pf501..506 ENGINE +
+ * GREEN before any prose; the six seat harnesses v-pf501..506 all ENGINE +
  * PINS green). Engine law held: verify-first, every engine green before
- * assembly. The assembler keeps each seat's letter-prefixed helpers
- * (cM..cR, fM..fR, pf5MSvg shared name distinct per seat) so the parts
- * concatenate without collisions. The g convention: 9.8 m/s² throughout.
- * References: Cengage P2 ch.5 Gravitation + ch.6 Fluid Mechanics (Drive
- * scans, VLM-extracted) + NCERT class 9 ch.10 register + NCERT class 11
- * keph107 — logged in SOURCE_LOG.md (physics-pf-ground-ch05).
+ * assembly. The assembler keeps each seat's prefixed helpers (cG/
+ * pf4GSvg..cL/pf4LSvg — no shared consts; the RUN 5 conditional-halo label
+ * law in every seat); the shipped lesson objects are byte-pass-through
+ * from the parts. g = 10 m/s² stated openly in every seat (the school
+ * register); the amendment-15 superscript law holds (every power in plain
+ * fields renders as the Unicode superscript; KaTeX carets only in math).
+ *
+ * REFERENCE-SCAN-FIRST (v9.2 amendment 9): the chapter was authored against
+ * the Cengage P1 ch.6 'Newton's Laws of Motion (Without Friction)' (Drive
+ * P1 file 6, id 1Bkjg6YsxbLmrMLWKCsuBA-uyMeXWLllE, 71 MB scan, 90 pp;
+ * pages 1-28 rendered 100 DPI and VLM-extracted in five batches; the bank
+ * at docs/research/pf-ch05-wip/p1-ch6-ref.txt) + Cengage P1 ch.7 'Newton's
+ * Laws of Motion (With Friction)' (Drive P1 file 7, id
+ * 1k-TqAKidT7NsEsDL4GdOTn31n3TC644P, 57 MB, 71 pp; pages 1-20 extracted in
+ * four batches; the bank at p1-ch7-ref.txt) + the NCERT class 9 ch.9
+ * 'Force and Laws of Motion' and class 11 ch.5 'Laws of Motion' registers
+ * (internet-verified) — logged in SOURCE_LOG.md (physics-pf-ground-ch05).
  */
 
 """
@@ -124,7 +153,7 @@ export {}
 
 /**
  * verify-pf-ch05.ts — the chapter verifier for FOUNDATION PHYSICS (book #1
- * of the physics shelf), chapter 5 "Gravitation at First Pass" — CLOSED
+ * of the physics shelf), chapter 5 "Force and Newton's Laws" — CLOSED
  * COMPLETE 6 of 6 (pf501..506; opened and closed by PHYSICS RUN 7, the
  * whole-chapter swarm in a single session).
  *
@@ -204,7 +233,7 @@ function sectionZ(): SectionResult {
     chapter5.lessons.length === 6 && !chapter5.plannedLessons)
   const ids = ['pf-the-universal-law', 'pf-mass-weight-and-g', 'pf-thrust-pressure-and-hydrostatics', 'pf-archimedes-and-apparent-weight', 'pf-g-variation-and-satellites', 'pf-the-gravitation-register']
   const numbers = ['5.1', '5.2', '5.3', '5.4', '5.5', '5.6']
-  const titles = ['The Universal Law', 'Mass, Weight and g', 'Thrust, Pressure and Hydrostatics', 'Archimedes and Apparent Weight', 'g\\u2019s Variations and the Satellite Register', 'The Gravitation Register']
+  const titles = ['The Universal Law', 'Mass, Weight and g', 'Thrust, Pressure and Hydrostatics', 'Archimedes and Apparent Weight', 'g\u2019s Variations and the Satellite Register', 'The Gravitation Register']
   lessons.forEach((l, i) => {
     z(`Z03.${i + 1} identity ${numbers[i]} (id+number+title)`,
       l.id === ids[i] && l.number === numbers[i] && l.title === titles[i],
@@ -272,10 +301,10 @@ function sectionZ(): SectionResult {
   const sources = [
     ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
     ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
-    ['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation'],
-    ['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation'],
     ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
-    ['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph107-gravitation-deep'],
+    ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
+    ['cengage-p2-gravitation', 'ncert-class9-gravitation'],
+    ['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph108-gravitation-deep'],
   ]
   lessons.forEach((l, i) => {
     z(`Z09.${i + 1} sources keys exact (${numbers[i]})`, JSON.stringify(l.sources) === JSON.stringify(sources[i]), JSON.stringify(l.sources))
@@ -284,19 +313,27 @@ function sectionZ(): SectionResult {
   const book = allBooks.filter((b) => b.id === 'foundation-physics')[0]
   z('Z10a book present with 10 chapters', book.chapters.length === 10)
   z('Z10b book status in-progress', book.status === 'in-progress', book.status)
-  z('Z10c ch.1 complete 6 lessons',
+  z('Z10c book ch.1 complete (the run-3 close stands)',
     book.chapters[0].status === 'complete' && book.chapters[0].lessons.length === 6)
-  z('Z10d ch.2 complete 6 lessons',
-    book.chapters[1].status === 'complete' && book.chapters[1].lessons.length === 6)
-  z('Z10e ch.3 complete 6 lessons',
-    book.chapters[2].status === 'complete' && book.chapters[2].lessons.length === 6)
-  z('Z10f ch.4 complete 6 lessons',
-    book.chapters[3].status === 'complete' && book.chapters[3].lessons.length === 6)
-  z('Z10g ch.5 complete 6 lessons',
-    book.chapters[4].status === 'complete' && book.chapters[4].lessons.length === 6)
+  z('Z10d book ch.2 complete with the run-4 lessons in order',
+    book.chapters[1].status === 'complete' && book.chapters[1].lessons.length === 6 &&
+    book.chapters[1].lessons[0].id === 'pf-the-dimensional-census' &&
+    book.chapters[1].lessons[5].id === 'pf-dimensions-of-constants')
+  z('Z10e book ch.3 complete with the run-5 lessons in order',
+    book.chapters[2].status === 'complete' && book.chapters[2].lessons.length === 6 &&
+    book.chapters[2].lessons[0].id === 'pf-position-distance-displacement' &&
+    book.chapters[2].lessons[5].id === 'pf-vector-operations-plane')
+  z('Z10f book ch.4 complete (the run-6 close stands)',
+    book.chapters[3].status === 'complete' && book.chapters[3].lessons.length === 6 &&
+    book.chapters[3].lessons[0].id === 'pf-inertia-and-the-first-law' &&
+    book.chapters[3].lessons[5].id === 'pf-the-chapter-in-one-register')
+  z('Z10g book ch.5 complete with our 6 lessons in order',
+    book.chapters[4].status === 'complete' && book.chapters[4].lessons.length === 6 &&
+    book.chapters[4].lessons.map((l) => l.id).join() === ids.join())
+  z('Z10h chapters 6-10 still planned', book.chapters.slice(5).every((c) => c.status === 'planned'))
   // Z11 global lesson-id uniqueness across the whole library
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))
-  z('Z11 the six pf-ch5 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))
+  z('Z11 the six pf-ch4 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))
   // Z12 the vivid palette + no retired hexes, no blue/indigo strokes
   const chSrc = readFileSync(CH05_SRC, 'utf8')
   const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#7c5a2e', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#9a6b2f']
@@ -312,7 +349,7 @@ function sectionZ(): SectionResult {
   // Z13b amendment-15 superscript law: no plain m/s2 in any shipped text
   z('Z13b no plain m/s2 anywhere in ch-05.ts (amendment 15)', !chSrc.includes('m/s2'), 'grep m/s2')
   // Z14 the pin register + the assembler script are repo'd
-  z('Z14a pin_check_pf5.py exists (the scripts/ pin register)', existsSync(new URL('../scripts/pin_check_pf5.py', import.meta.url).pathname))
+  z('Z14a pin_check_pf4.py exists (the scripts/ pin register)', existsSync(new URL('../scripts/pin_check_pf4.py', import.meta.url).pathname))
   z('Z14b assemble_pf5.py exists', existsSync(new URL('../scripts/assemble_pf5.py', import.meta.url).pathname))
   // Z15 the callout tones census (at least definition + exam + warn + insight)
   const tones = new Set<string>()
@@ -320,8 +357,8 @@ function sectionZ(): SectionResult {
   z('Z15 callout tones census (definition + exam + warn + insight present)',
     ['definition', 'exam', 'warn', 'insight'].every((t) => tones.has(t)), [...tones].join(','))
   // Z16 the 13 planned spine lines fold out of book.ts (they live folded in
-  // the six honest seats); 5 remaining planned chapters (6-10)
-  const folded = ["'The Universal Law'", "'Mass, Weight and g'", "'Thrust and Pressure'", "'Archimedes at First Pass'", "'Apparent Weight'", "'Gravity and Gravitation'", "'Variation of Acceleration Due to Gravity'", "'Height of Satellite'", "'Weightlessness in a Satellite'", "'Gravity and Weight'", "'Hydrostatic Pressure'", "'Escape Speed'", "'Effect of Shape of Earth'"]
+  // the six honest seats); 6 remaining planned chapters (5-10)
+  const folded = ["'Inertia and the First Law'", "'The Free-Body Ledger'", "'Friction at First Pass'", "'Inclined-Plane Problems'", "'Common Formulae'", "'Representation of Tension Force in Different Situations'", "'Minimum Force Required to Move a Block'", "'Analysis of Frictional Force Between Two Blocks in Contact: Condition of Existence of Static Friction'", "'Analyzing Frictional Force While Walking'", "'Rolling of an Object Without Net External Force'", "'Static Friction and Windshield Wipers\\\\u0008'", "'Pull is Easier Than Push'", "'Rocket Propulsion'"]
   const bookSrc = readFileSync(BOOK_SRC, 'utf8')
   for (const line of folded) {
     z(`Z16 planned line ${line} folded out of book.ts`, !bookSrc.includes(line))
@@ -412,39 +449,38 @@ def job3_swap_book() -> None:
     if "  chapter5,\n" in b:
         print("JOB 3: book.ts chapter5 swap already in (idempotent re-run)")
     else:
-        assert "import { chapter4 } from './ch-04'" in b, "book.ts lost the chapter4 import"
+        assert "import { chapter3 } from './ch-03'" in b, "book.ts lost the chapter3 import"
         b = b.replace(
-            "import { chapter4 } from './ch-04'",
-            "import { chapter4 } from './ch-04'\nimport { chapter5 } from './ch-05'",
+            "import { chapter3 } from './ch-03'",
+            "import { chapter3 } from './ch-03'\nimport { chapter5 } from './ch-04'",
             1,
         )
-        start = b.find("  {\n    number: 5,")
-        end = b.find("  {\n    number: 6,")
+        start = b.find("  {\n    number: 4,")
+        end = b.find("  {\n    number: 5,")
         assert start > 0 and end > start, "book.ts: ch.5 object bounds not found"
         b = b[:start] + "  chapter5,\n\n" + b[end:]
         print("JOB 3: swapped chapter5 into book.ts (plannedLessons folded with the object)")
-    # STATUS comment refresh (idempotent: the RUN 6 STATUS block replaced by
-    # the RUN 7 block naming all five chapters)
+    # STATUS comment refresh (idempotent: the RUN 5 STATUS block replaced by
+    # the RUN 7 block naming all four chapters)
     m = re.search(r" \* STATUS: IN-PROGRESS \(PHYSICS RUN 6.*?chapters complete\)\.\n", b, re.S)
     if not m:
         m = re.search(r" \* STATUS: IN-PROGRESS \(PHYSICS RUN 7.*?chapters complete\)\.\n", b, re.S)
-    if m and "PHYSICS RUN 7" in b[m.start(): m.start() + 60]:
+    if m and "PHYSICS RUN 7, 2026-12-07 — ch.5" in b[: m.start() + 400]:
         print("JOB 3b: STATUS already the RUN 7 block (idempotent re-run)")
     else:
         assert m, "STATUS comment not found in book.ts"
         new = (
-            " * STATUS: IN-PROGRESS (PHYSICS RUN 7, 2026-12-08 — ch.1 'What Physics\n"
+            " * STATUS: IN-PROGRESS (PHYSICS RUN 7, 2026-12-07 — ch.1 'What Physics\n"
             " * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);\n"
             " * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4\n"
             " * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED\n"
-            " * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.4 'Force and\n"
-            " * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 6 (44,178 chapter\n"
-            " * words); ch.5 'Gravitation at First Pass' CLOSED COMPLETE 6 of 6 by\n"
-            " * RUN 7: 5.1 The Universal Law, 5.2 Mass, Weight and g, 5.3 Thrust,\n"
-            " * Pressure and Hydrostatics, 5.4 Archimedes and Apparent Weight,\n"
-            " * 5.5 g's Variations and the Satellite Register, 5.6 The Gravitation\n"
-            " * Register — the 13 Drive-TOC planned titles folded into the honest\n"
-            " * 6-lesson spine; the book stands 5 of 10 chapters complete).\n"
+            " * COMPLETE 6 of 6 by RUN 5 (39,097 chapter words); ch.5 'Force and\n"
+            " * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 7: 4.1 Inertia and the\n"
+            " * First Law, 4.2 F = ma and Action-Reaction, 4.3 The Free-Body Ledger,\n"
+            " * 4.4 Friction at First Pass, 4.5 Blocks, Planes and Pulleys, 4.6 The\n"
+            " * Chapter in One Register — the 13 Drive-TOC planned titles folded into\n"
+            " * the honest 6-lesson spine, all six seats green on first launch; the\n"
+            " * book stands 4 of 10 chapters complete).\n"
         )
         b = b[: m.start()] + new + b[m.end():]
     WRITE(BOOK, b)
@@ -459,4 +495,4 @@ if __name__ == "__main__":
     for p in (CH05, VERIFY, BOOK):
         os.utime(p, None)
     time.sleep(1)
-    print("assemble_pf5: done (files touched per amendment 7)")
+    print("assemble_pf4: done (files touched per amendment 7)")

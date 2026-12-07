@@ -27,7 +27,7 @@ export const lessonPf506: Lesson = {
     'Place the escape ladder (11.2 km/s Earth, 2.38 km/s Moon) and the Kepler III taster (the 27.3-day ratio) in the chapter’s frame, and hand on to Work, Energy and Power',
   ],
   prerequisites: ['pf-the-universal-law', 'pf-mass-weight-and-g', 'pf-thrust-pressure-and-hydrostatics', 'pf-archimedes-and-apparent-weight', 'pf-g-variation-and-satellites'],
-  sources: ['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph107-gravitation-deep'],
+  sources: ['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph108-gravitation-deep'],
   blocks: [
     { kind: 'heading', text: 'Five Lessons, One Register' },
     { kind: 'para', text: 'Chapter 5 has been building a single register, entry by entry. The Universal Law (pf-the-universal-law) opened it with the pull that every pair of masses exerts on every other — $F = G\\,m_1m_2/r^2$, the one law this whole book keeps returning to. Mass, Weight and g (pf-mass-weight-and-g) cashed that pull at the surface as $g = GM/R^2 \\approx 9.8$ m/s² and taught the chapter’s first great distinction: mass in kilograms against weight in newtons. Thrust, Pressure and Hydrostatics (pf-thrust-pressure-and-hydrostatics) followed the weight onto the surfaces it presses, and into the water it presses through. Archimedes and Apparent Weight (pf-archimedes-and-apparent-weight) found the water pushing back, and priced the push in displaced newtons. And g’s Variations and the Satellite Register (pf-g-variation-and-satellites) carried the same law upstairs — to weakening g, to circling satellites, to the escape ladder. Five lessons, five entries, one story: this lesson adds nothing new, and that is exactly its job.' },
