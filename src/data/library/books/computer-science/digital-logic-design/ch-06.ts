@@ -136,7 +136,7 @@ export function dld61TriptychSvg(): string {
   const warn = '#d97706'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   let s = ''
-  s += `<svg viewBox="0 0 680 576" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three stacked timing panels. Panel 1, level-triggered with J and K equal to 1: while CP stays high, Q toggles every propagation delay, racing 1, 0, 1, 0, 1. Panel 2, master-slave: master Y flips at the positive edge and slave Q copies at the negative edge; the timeline of CP, master Y, slave Q reads 000, 110, 110, 011, 011. Panel 3, edge-triggered: Q samples D once at the rising edge and ignores D’s mid-pulse change.">`
+  s += `<svg viewBox="0 0 702 576" font-family="ui-sans-serif, system-ui, sans-serif" role="img" aria-label="Three stacked timing panels. Panel 1, level-triggered with J and K equal to 1: while CP stays high, Q toggles every propagation delay, racing 1, 0, 1, 0, 1. Panel 2, master-slave: master Y flips at the positive edge and slave Q copies at the negative edge; the timeline of CP, master Y, slave Q reads 000, 110, 110, 011, 011. Panel 3, edge-triggered: Q samples D once at the rising edge and ignores D’s mid-pulse change.">`
   // ---------- panel 1: the race-around ----------
   s += `<text x="20" y="30" font-size="12.5" font-weight="600" fill="${ink}" ${halo}>1 · Level-triggered — the race-around (J = K = 1)</text>`
   s += `<rect x="150" y="36" width="380" height="108" fill="${danger}" fill-opacity="0.06"></rect>`

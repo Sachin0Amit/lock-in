@@ -99,9 +99,12 @@ if [ "${phase}" = "gates" ]; then
     done
     [ $BAD -eq 1 ] && { say "GATE FAIL tsc"; exit 1; }
     bun run lint >/tmp/lint-out.txt 2>&1 || true
+    # strip Babel's "deoptimised styling" perf notes — they name big files but
+    # are NOT lint issues (they false-positived the filename grep on 500KB+ chapters)
+    rg -v '\[BABEL\] Note:' /tmp/lint-out.txt > /tmp/lint-out.f.txt || true
     for f in "${FILES[@]}"; do
-      HITS=$(rg -c "$f" /tmp/lint-out.txt || true)
-      if [ "${HITS:-0}" -gt 0 ]; then say "ESLINT issues in $f:"; rg "$f" /tmp/lint-out.txt | head -6; BAD=1; fi
+      HITS=$(rg -c "$f" /tmp/lint-out.f.txt || true)
+      if [ "${HITS:-0}" -gt 0 ]; then say "ESLINT issues in $f:"; rg "$f" /tmp/lint-out.f.txt | head -6; BAD=1; fi
     done
     [ $BAD -eq 1 ] && { say "GATE FAIL eslint"; exit 1; }
     say "gates green on touched files; repacking library DB"
