@@ -1,0 +1,876 @@
+NCERT solutions for class 9 science chapter 10 Gravitation
+Q1. State the universal law of gravitation.
+Answer:
+
+ut
+e
+
+The universal law of gravitation states that everybody in the universe attracts every
+
+other body by the virtue of its mass. This force is directly proportional to the product of
+the masses of the two bodies and inversely proportional to the square of the distance
+
+tit
+
+between them.
+
+Let there be two bodies of masses m 1 and m 2 and let the distance between them be r.
+
+In
+s
+
+The gravitational force F g between them would be given by
+
+sh
+
+where G is the universal gravitational constant and is equal to
+
+Q2. Write the formula to find the magnitude of the gravitational force between the earth
+and an object on the surface of the earth.
+
+ka
+
+Answer:
+
+Let M E and m be the masses of the earth and the body and let the distance between
+
+Aa
+
+the centre of Earth and the body be d. The magnitude of the gravitational force between
+the earth and the object would be given by the relation.
+
+Mass of Earth,
+d would be approximately equal to the radius of the earth.
+
+ut
+e
+
+Radius of Earth
+
+Topic 10.2 Free fall
+
+In
+s
+
+Q1. What do you mean by free fall?
+
+tit
+
+Solutions for NCERT class 9 science chapter 10 Gravitation
+
+Answer:
+
+We say an object is freely falling when it is dropped from some height and is attracted
+by the gravitational force of earth only and is under the influence of no other
+
+sh
+
+considerable force.
+
+Q2. What do you mean by the acceleration due to gravity?
+
+ka
+
+Answer:
+
+Each object on the Earth is under the influence of the gravitational force of the earth.
+
+Aa
+
+The acceleration due to the earth's gravitational force is known as acceleration due to
+gravity.
+
+CBSE NCERT solutions for class 9 science chapter 10 Gravitation
+Topic 10.4 Weight
+Q1. What are the differences between the mass of an object and its weight?
+
+Answer:
+The following are the differences between the mass of a body and its weight
+Weight
+
+(i) Mass is the amount of
+
+(i) Weight is the gravitational force
+
+matter contained in the
+
+experienced by the body.
+
+ut
+e
+
+Mass
+
+(ii) Mass of a body is
+
+(ii) Weight of a body depends on the
+
+always constant.
+
+In
+s
+
+tit
+
+body.
+
+(iii) Mass is the measure of
+the inertia of the body.
+
+place where it is at.
+
+(iii) Weight is the measure of the
+gravitational force acting on the
+
+(iv) Since weight is a force it naturally
+
+magnitude.
+
+has a direction associated with it as
+
+(v) It's SI unit is the
+
+(v) It's SI unit is Newton (kg m s -2 )
+
+Aa
+
+(iv) Mass only has
+
+ka
+
+sh
+
+body.
+
+kilogram (kg).
+
+well
+
+Q2. Why is the weight of an object on the moon
+
+its weight on the earth?
+
+Answer:
+
+ut
+e
+
+The weight of an object on the moon would be given by
+
+and G is the gravitational constant.
+
+tit
+
+where M M is the mass of the moon, m is mass of the body, r M is the radius of the moon
+
+In
+s
+
+The weight of an object on the Earth would be given by
+
+sh
+
+where M E and r E are the mass and radius of the earth respectively.
+
+ka
+
+The above ratio is approximately equal to 1/6 and this is why the weight of an object on
+the moon (1/6) th of its weight on the earth .
+
+Aa
+
+NCERT textbook solutions for class 9 science chapter 10 Gravitation
+Topic 10.5 Thrust and Pressure
+Q1. Why is it difficult to hold a school bag having a strap made of a thin and strong
+string?
+
+Answer:
+
+It is difficult to hold a school bag having a strap made of a thin and strong string
+because as the surface area of the string in contact with the shoulders is very less and
+due to this, its weight applies a large pressure on the shoulders.
+
+ut
+e
+
+Q2. What do you mean by buoyancy?
+Answer:
+
+When an object is placed in a fluid it displaces a volume of liquid equal to its own
+
+tit
+
+volume. Due to this, the liquid exerts an upward force on the body called the Buoyant
+force. This tendency of a liquid to exert the upward buoyant force is called buoyancy.
+
+In
+s
+
+Q3. Why does an object float or sink when placed on the surface of the water?
+Answer:
+
+When an object is placed on the surface of the water it displaces a certain volume of
+
+sh
+
+water. If the density of the object is less than that of water the buoyant force due to this
+displacement of water is equal to the weight of the object and it floats on the surface of
+
+ka
+
+the water. If the density of the object is more than the density of water, the volume of
+water displaced would be equal to the volume of the object itself and the buoyant force
+acting upwards due to this displacement of water would be less than the weight of the
+
+Aa
+
+object and the object would sink.
+
+NCERT solutions for class 9 science chapter 10 Gravitation
+Topic 10.6 Archimedes' Principle
+Q1. You find your mass to be
+than
+
+?
+
+on a weighing machine. Is your mass more or less
+
+Answer:
+The weighing scale shows the reading according to the weight applied to it. The weight
+on the weighing scale would be slightly less than our weight because there is a small
+upward force acting on us due to the buoyancy of the atmosphere and the reading
+
+ut
+e
+
+would be slightly lower than our actual weight, therefore, our mass must be more than
+42 kg.
+
+Q2. You have a bag of cotton and an iron bar, each indicating a mass of
+
+when
+
+tit
+
+measured on a weighing machine. In reality, one is heavier than other. Can you say
+
+In
+s
+
+which one is heavier and why?
+Answer:
+
+The volume of the bag of cotton would be much more than the iron bar and the upward
+buoyant force on the bag of cotton would be more than that acting on the iron bar and
+
+sh
+
+therefore the value is shown in case of the bag of cotton must be lesser than the actual
+value by a larger amount and therefore the bag of cotton is heavier than the iron bar.
+
+ka
+
+NCERT Solutions for Class 9 Science Chapter 10 Gravitation: Solved
+Exercise Questions
+
+Aa
+
+Q1. How does the force of gravitation between two objects change when the distance
+between them is reduced to half?
+Answer:
+
+Let there be two bodies of masses m 1 and m 2 and let the distance between them be r.
+The gravitational force F between them would be given by
+
+Let the distance between them be halved by two. The gravitational force between them
+
+ut
+e
+
+would now be given by
+
+tit
+
+The force of gravitation between two objects would increase by 4 times if the distance
+between them is halved.
+
+In
+s
+
+Q2. Gravitational force acts on all objects in proportion to their masses. Why then, a
+heavy object does not fall faster than a light object?
+Answer:
+
+sh
+
+The gravitational force acting is definitely more in the case of a heavier object than a
+light object but the acceleration depends on the ratio of the force acting on the body to
+the mass of the body and since gravitational force acting on a body is proportional to its
+
+ka
+
+mass the acceleration due to gravity is the same for all bodies irrespective of their
+masses.
+
+Aa
+
+Q.3. What is the magnitude of the gravitational force between the earth and
+a
+
+object on its surface? (Mass of the earth is
+
+earth is
+
+Answer:
+Mass of Earth M E is
+
+)
+
+and radius of the
+
+.
+
+Mass of the body m is 1 kg
+The radius of the earth R E is
+
+ut
+e
+
+Universal gravitational constant, G =
+
+In
+s
+
+tit
+
+The magnitude of the gravitational force between the earth and the body would be
+
+Q4. The earth and the moon are attracted to each other by gravitational force. Does the
+earth attract the moon with a force that is greater or smaller or the same as the force
+
+Answer:
+
+sh
+
+with which the moon attracts the earth? Why?
+
+The earth attracts the moon with the same force as the moon attracts the earth.
+
+ka
+
+We know from the third law of motion that each force has an equal and opposite force
+and the universal gravitational law also states the same i.e. the gravitational force of
+
+Aa
+
+attraction between two bodies is the same.
+Q5. If the moon attracts the earth, why does the earth not move towards the moon?
+Answer:
+
+The moon and the earth attract each other with the same gravitational force. It is
+because of the much larger mass of the earth than the mass of the moon the earth does
+not move towards the moon.
+
+Q6. (i) What happens to the force between two objects, if
+•
+
+the mass of one object is doubled?
+
+ut
+e
+
+Answer:
+As the force between the objects is directly proportional to the product of masses of the
+objects if the mass of one object is doubled the force between them will also double.
+
+tit
+
+Q6.(ii) What happens to the force between two objects, if
+
+In
+s
+
+The distance between the objects is doubled and tripled?
+Answer:
+
+The force between two objects is inversely proportional to the square of the distance
+between them. Therefore if the distance between the objects is doubled and tripled the
+
+respectively.
+
+sh
+
+force between them would become one fourth and one-ninth of the initial value
+
+the masses of both objects are doubled?
+Answer:
+
+Aa
+
+•
+
+ka
+
+Q.6.(iii) What happens to the force between two objects, if
+
+As the force between the objects is directly proportional to the product of masses of the
+objects if the masses of both objects are doubled the force will become four times the
+initial value.
+
+Q7. What is the importance of the universal law of gravitation?
+
+Answer:
+The importance of universal law of gravitation lies in the fact that it proves that every
+object in the universe is attracted by every other object in the universe by the virtue of
+
+ut
+e
+
+their masses.
+Q8. What is the acceleration of free fall?
+
+tit
+
+Answer:
+
+The acceleration of free fall on earth is 9.8 m s -2 and is the same for all objects i.e. its
+
+In
+s
+
+value is independent of their masses.
+
+Q9. What do we call the gravitational force between the earth and an object?
+Answer:
+
+object.
+
+sh
+
+The gravitational force between the earth and an object is called the weight of the
+
+ka
+
+Q10. Amit buys few grams of gold at the poles as per the instruction of one of his
+friends. He hands over the same when he meets him at the equator. Will the friend
+agree with the weight of gold bought? If not, why? [Hint: The value of g is greater at the
+
+Aa
+
+poles than at the equator.]
+Answer:
+
+As the value of g is more at the poles than that at the equator the weight of the same
+amount of gold would be more at the poles than that at the equator and therefore the
+friend will not agree with the weight of gold bought.
+
+Q11. Why will a sheet of paper fall slower than one that is crumpled into a ball?
+Answer:
+A sheet of paper has much more area than the same paper crumbled and due to this
+
+ut
+e
+
+the sheet experiences more air resistance and thus falls at a speed slower than when it
+is crumbled.
+
+Q12. The gravitational force on the surface of the moon is only
+
+as strong as
+
+object on the
+
+tit
+
+gravitational force on the earth. What is the weight in newtons of a
+
+In
+s
+
+moon and on the earth?
+Answer:
+
+The weight of an object on earth is given by w = mg where m is the mass of the object
+
+g = 9.8 m s -2
+
+sh
+
+and g is the gravitational acceleration.
+
+ka
+
+Weight of a 10 kg object on earth = 10 X 9.8 = 98 N
+As the gravitational force on the surface of the moon is only 1/6th of that on earth the
+
+Aa
+
+gravitational accelerations on the moon would be equal to g/6.
+Weight of an object of mass 10 kg on the moon is therefore given as follows
+
+Q13.(i) A ball is thrown vertically upwards with a velocity of
+
+. Calculate
+
+•
+
+the maximum height to which it rises,
+Answer:
+
+Final velocity at the highest point would be v = 0
+
+ut
+e
+
+The initial velocity of the ball u = 49 m s -1
+
+Acceleration, a = -g = -9.8 m s -2
+
+In
+s
+
+Let the maximum height to which it rises be s
+
+tit
+
+The magnitude of the acceleration is equal to the acceleration due to gravity g
+
+sh
+
+Using the third equation of motion we have
+
+ka
+
+The ball would rise to a maximum value of 112.5 m.
+Q13.(ii) A ball is thrown vertically upwards with a velocity of
+The total time it takes to return to the surface of the earth.
+
+Aa
+
+•
+
+Answer:
+
+Let the time taken by the ball to reach the highest point be t
+
+. Calculate
+
+At the same time, t would be taken to come back to the ground from the highest point.
+Therefore the total time it takes to return to the surface of the earth = 2t = 10 s.
+
+velocity just before touching the ground.
+Answer:
+
+tit
+
+Initial velocity u = 0
+
+Let the final velocity be v
+
+In
+s
+
+Acceleration, a = g = 9.8 m s -2
+Distance travelled, s = 19.6 m
+
+Calculate its final
+
+ut
+e
+
+Q14. A stone is released from the top of a tower of height
+
+ka
+
+sh
+
+According to the third equation of motion
+
+Aa
+
+Its final velocity just before touching the ground will be 19.6 m s -1 .
+
+Q15. A stone is thrown vertically upward with an initial velocity
+of
+
+Taking
+
+find the maximum height reached by the stone. What
+
+are the net displacement and the total distance covered by the stone?
+
+Answer:
+Initial velocity u = 40 m s -1
+
+Final velocity at the highest point would be v = 0
+
+In
+s
+
+As per the third equation of motion
+
+tit
+
+Let the maximum height reached be s
+
+ut
+e
+
+Acceleration a = -g = -10 m s -2
+
+was thrown.
+
+sh
+
+The net displacement would be zero as the stone will return to the point from where it
+
+Aa
+
+ka
+
+The total distance covered by the stone = 2s = 160 m
+
+Q16. Calculate the force of gravitation between the earth and the Sun, given that the
+mass of the earth
+
+between the two is
+Answer:
+
+Mass of the earth, M E
+
+and of the Sun
+
+The average distance
+
+Mass of the Sun, M S
+Distance between the earth and the sun,
+
+ut
+e
+
+Universal gravitational constant,
+
+In
+s
+
+tit
+
+The force of gravitation between the earth and the Sun would be given as
+
+Q17. A stone is allowed to fall from the top of a tower
+
+high and at the same time,
+
+another stone is projected vertically upwards from the ground with a velocity
+. Calculate when and where the two stones will meet.
+
+Answer:
+
+sh
+
+of
+
+Let the distance travelled by the stone which is dropped from the top upto the instant
+
+ka
+
+when the two stones meet be x
+Initial velocity u = 0
+
+Aa
+
+Acceleration a = g = 9.8 m s -2
+
+Using the second equation of motion
+
+The distance travelled by the stone which is projected vertically upwards from the
+ground up to the instant when the two stones meet would be equal to 100 - x
+
+Using the second equation of motion
+
+4.9t 2 = 4.9t 2 - 25t + 100
+25t = 100
+
+x = 4.9t 2
+
+ka
+
+x = 4.9 X 4 2
+
+sh
+
+t = 4s
+
+In
+s
+
+Equating x from (i) and (ii) we get
+
+tit
+
+Acceleration a = -g = -9.8 m s -2
+
+ut
+e
+
+Initial velocity = 25 m s -1
+
+x = 78.4 m
+
+Aa
+
+100 - x = 100 - 78.4 = 21.6 m
+
+The stones meet after a time of 4 seconds at a height of 21.6 meters from the ground.
+Q18. A ball thrown up vertically returns to the thrower after 6 s. Find
+(a) the velocity with which it was thrown up,
+
+(b) the maximum height it reaches, and
+(c) its position after 4 s.
+
+(a) Let the ball be thrown with initial velocity u
+Time taken to get back to the thrower = 6 s
+
+In
+s
+
+Final velocity at the highest point is v = 0
+
+tit
+
+Time taken to reach the highest point is t = 6/2 = 3 s
+
+ut
+e
+
+Answer:
+
+Acceleration a = -g = -9.8 m s -2
+
+sh
+
+Using the first equation of motion
+
+ka
+
+(b) Let the maximum height it reaches be s
+
+Aa
+
+Using the second equation of motion
+
+(c) Out of the 4 seconds, 3 have been spent in reaching the highest point
+The distance travelled by the ball in the next 1 second is s' given by
+
+ut
+e
+
+Distance from the ground after 4 seconds = s - s' = 44.1 - 4.9 = 39.2 m
+The position of the ball after 4 seconds is 39.2 m from the ground.
+
+Q19. In what direction does the buoyant force on an object immersed in a liquid act?
+
+tit
+
+Answer:
+
+gravitational force.
+
+In
+s
+
+The buoyant force acts on an object in the vertically upward direction opposite to that of
+
+Q20. Why does a block of plastic released under water come up to the surface of
+
+Answer:
+
+sh
+
+water?
+
+The density of plastic is less than that of water and due to which the upwards acting
+
+ka
+
+buoyant force is more than the downwards acting gravitational force. Due to this, a
+block of plastic released under water comes up to the surface of the water.
+
+Aa
+
+Q21. The volume of
+is
+
+of a substance is
+
+will the substance float or sink?
+
+Answer:
+
+Mass of the given amount of substance = 50 g
+Volume of the given amount of substance = 20 cm 3
+
+If the density of water
+
+Density of the given substance is
+
+Q22. T he volume of a
+
+sealed packet is
+
+water if the density of water is
+
+ut
+e
+
+As the given substance has a higher density than that of water it will be sinking in water.
+. Will the packet float or sink in
+
+? What will be the mass of the water displaced
+
+tit
+
+by this packet? What will be the mass of the water displaced by this packet?
+
+Mass of the packet = 500 g
+
+In
+s
+
+Answer:
+
+Volume of the packet = 350 cm 3
+
+ka
+
+sh
+
+Density of the packet is given by
+
+As the density of the packet is less than that of water it will sink in water.
+
+Aa
+
+Volume of the water displaced by the packet = volume of the packet = 350 cm 3
+Mass of the water displaced by the packet = Volume of the water displaced by the
+packet X Density of water
+= 350 X 1
+= 350 g
+
+Aa
+
+ka
+
+sh
+
+In
+s
+
+tit
+
+ut
+e
+
+Mass of water displaced is less than the mass of packet, so the packet will sink.
+
+

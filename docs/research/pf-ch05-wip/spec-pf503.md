@@ -1,12 +1,13 @@
 # BRIEF seat 503 — lesson 5.3 'Thrust, Pressure and Hydrostatics' (part-pf503.ts, letter O)
 
 Read `docs/research/pf-ch05-wip/SPEC_CORE.md` FIRST and obey every rule. This brief adds YOUR arc.
+REFERENCE EXTRACTS ON DISK (study before writing; study-never-reproduce absolute): `docs/research/pf-ch05-wip/p2-ch5-ref.txt` (Cengage P2 ch.5 Gravitation scan transcription) + `docs/research/pf-ch05-wip/p2-ch6-ref.txt` (Cengage P2 ch.6 Fluid Mechanics scan transcription; the hydrostatics/Archimedes register) + the NCERT anchors logged in SOURCE_LOG physics-pf-ground-ch05. Quote only the PINNED numbers below; the extracts are for structure, register and verification.
 
 ## Identity
 - File: `docs/research/pf-ch05-wip/part-pf503.ts`; export `lessonPf503`; harness `v-pf503.ts`.
 - id `pf-thrust-pressure-and-hydrostatics`, number `5.3`, title `Thrust, Pressure and Hydrostatics`.
 - concepts (exact, 7): `['thrust', 'pressure', 'the pascal', 'hydrostatic pressure', 'P = rho g h', "Pascal's law", 'hydraulic press']`
-- sources (exact): `['cengage-p2-gravitation', 'ncert-class9-gravitation']`
+- sources (exact): `['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation']` (503/504: the Cengage P2 ch.6 Fluid Mechanics module is the hydrostatics/Archimedes register's primary real-book reference)
 - prerequisites: `['pf-mass-weight-and-g']`
 
 ## Arc (sections in order)

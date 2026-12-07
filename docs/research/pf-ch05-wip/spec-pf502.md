@@ -1,6 +1,7 @@
 # BRIEF seat 502 — lesson 5.2 'Mass, Weight and g' (part-pf502.ts, letter N)
 
 Read `docs/research/pf-ch05-wip/SPEC_CORE.md` FIRST and obey every rule. This brief adds YOUR arc.
+REFERENCE EXTRACTS ON DISK (study before writing; study-never-reproduce absolute): `docs/research/pf-ch05-wip/p2-ch5-ref.txt` (Cengage P2 ch.5 Gravitation scan transcription) + `docs/research/pf-ch05-wip/p2-ch6-ref.txt` (Cengage P2 ch.6 Fluid Mechanics scan transcription; the hydrostatics/Archimedes register) + the NCERT anchors logged in SOURCE_LOG physics-pf-ground-ch05. Quote only the PINNED numbers below; the extracts are for structure, register and verification.
 
 ## Identity
 - File: `docs/research/pf-ch05-wip/part-pf502.ts`; export `lessonPf502`; harness `v-pf502.ts`.

@@ -1,12 +1,13 @@
 # BRIEF seat 504 — lesson 5.4 'Archimedes and Apparent Weight' (part-pf504.ts, letter P)
 
 Read `docs/research/pf-ch05-wip/SPEC_CORE.md` FIRST and obey every rule. This brief adds YOUR arc.
+REFERENCE EXTRACTS ON DISK (study before writing; study-never-reproduce absolute): `docs/research/pf-ch05-wip/p2-ch5-ref.txt` (Cengage P2 ch.5 Gravitation scan transcription) + `docs/research/pf-ch05-wip/p2-ch6-ref.txt` (Cengage P2 ch.6 Fluid Mechanics scan transcription; the hydrostatics/Archimedes register) + the NCERT anchors logged in SOURCE_LOG physics-pf-ground-ch05. Quote only the PINNED numbers below; the extracts are for structure, register and verification.
 
 ## Identity
 - File: `docs/research/pf-ch05-wip/part-pf504.ts`; export `lessonPf504`; harness `v-pf504.ts`.
 - id `pf-archimedes-and-apparent-weight`, number `5.4`, title `Archimedes and Apparent Weight`.
 - concepts (exact, 7): `['buoyant force', "Archimedes' principle", 'apparent weight', 'relative density', 'float and sink law', 'displaced fluid', 'floating equilibrium']`
-- sources (exact): `['cengage-p2-gravitation', 'ncert-class9-gravitation']`
+- sources (exact): `['cengage-p2-gravitation', 'cengage-p2-fluid', 'ncert-class9-gravitation']` (503/504: the Cengage P2 ch.6 Fluid Mechanics module is the hydrostatics/Archimedes register's primary real-book reference)
 - prerequisites: `['pf-thrust-pressure-and-hydrostatics']`
 
 ## Arc (sections in order)

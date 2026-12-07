@@ -1,0 +1,459 @@
+
+
+===== BATCH pages 1-6 =====
+
+PAGE 1:
+(1) Contents page. Mechanics II, CHAPTER 6, Fluid Mechanics, 6.1–6.60. Sections: Introduction 6.1; Hydrostatics 6.1 (Pressure 6.1; Measuring Pressure 6.1; Some Properties of Pressure 6.1; Pascal's Law 6.4; Concept Application Exercise 6.1 — 6.5); Measurement of Pressure 6.6; Pressure Diagrams and Force on Boundaries 6.8; Force on Surface Immersed in a Liquid and Centre of Force 6.8; Hydrostatic Forces on Inclined Surfaces Immersed in Liquid 6.10; Force on Curved Surface 6.12; Concept Application Exercise 6.2 — 6.13; Fluid in Uniformly Accelerating Motion 6.14 (Liquid Subjected to Constant Horizontal Acceleration 6.14; Analysis of Pressure in Horizontal Accelerated Liquid 6.15; Equipressure Lines 6.15; Fluid Subjected to Constant Vertical Acceleration 6.15; Fluid Subjected to Combined Horizontal and Vertical Acceleration 6.16; Pressure Distribution in a Closed Accelerated Container 6.16; Modified Manometric Equation 6.16; Liquid in a Vessel Rotating with Constant Angular Velocity 6.16; Finding Pressure Difference in Rotating Fluids 6.17; Concept Application Exercise 6.3 — 6.18); Archimedes' Principle 6.19 (Calculation of Buoyant Force 6.19; Floating Body 6.20; Buoyant Force in Accelerating Fluid 6.23; Concept Application Exercise 6.4 — 6.25); Hydrodynamics 6.26 (Types of Flow 6.26; Visualization of Flow 6.26); Principle of Continuity: The Continuity Equation 6.26.
+(2) No worked examples. (3) No figures. (4) No tables (only TOC).
+
+PAGE 2:
+(1) Continuation of contents: Applications of Principle of Continuity 6.27; Energy Associated with a Moving Liquid 6.27 (Potential Energy 6.27; Kinetic Energy 6.27; Pressure Energy 6.27); Bernoulli's Equation 6.28; Other Forms of Bernoulli's Equation 6.28; Proof of Bernoulli's Equation 6.28; Applications of Bernoulli's Theorem 6.31; Venturimeter 6.32; Static Pressure and Dynamic Pressure 6.33; Pitot Tube 6.33; Velocity of Efflux: Torricelli's Theorem 6.34; Horizontal Range of the Escaping Liquid 6.35; Force of Reaction Due to Ejection of Liquid 6.35; Concept Application Exercise 6.5 — 6.36; Exercises 6.38 (Single Correct Answer Type 6.38; Multiple Correct Answers Type 6.46; Linked Comprehension Type 6.50; Matrix Match Type 6.53; Numerical Value Type 6.55); Archives 6.57; Answers Key 6.59.
+(2) None. (3) None. (4) None.
+
+PAGE 3:
+(1) INTRODUCTION: A fluid = substance (liquid/gas) with no rigidity like solids; liquids distinguished from gases by presence of a surface; fluids cannot support shearing stress; layers slide -> ability to flow. Chapter confined to liquids.
+HYDROSTATICS — PRESSURE: If uniform force F normal to area A: P = F/A. Note: area A is actual area of contact; for solids actual contact area < apparent area -> pressure concept useless for solids; for liquids actual = apparent area. If F non-uniform, pressure at a point: P = lim(dA->0) dF/dA. Pressure is scalar; acts normal to surface, always compressive; SI unit N/m^2 = pascal (Pa); other units atmosphere, bar. 1 atm = 1.013 x 10^5 Pa, 1 bar = 10^5 Pa.
+MEASURING PRESSURE: Mercury barometer (invented by Torricelli): long glass tube (~1 m) filled with mercury, inverted with open end in dish of mercury; mercury column falls and rests at vertical height h = 76 cm above dish level. Figure reasoning: space above mercury in tube is vacuum, P_A = 0; at point C only atmospheric pressure: P_C = P_B (points B, C at same level). Thus P_C = P_B = P_A + rho g h; P_A = 0, therefore P_C = rho g h. For mercury barometer h = 76 cm = 0.76 m, rho = 13.6 x 10^3 kg/m^3: P_C = P_B = 0.76 x 13.6 x 10^3 x 9.81 = 1.013 x 10^5 N/m^2. Note: space above free surface contains a little mercury vapour but vapour pressure negligible; hence P = 0 in the free space.
+SOME PROPERTIES OF PRESSURE: 1. Pressure is isotropic: pressure exerted by a liquid at a point is the same in all directions (small cubic element in equilibrium -> equal forces on each lateral face).
+(3) FIGURES: (a) Barometer: inverted tube in mercury dish; labels Vacuum, A with P_A = 0 at top, height h, points C and B at dish surface with P_C, P_B, "Mercury" label. (b) Small element dF over area dA (point pressure definition). (c) Two beakers: (a) cubic element of liquid inside fluid with forces on each face; (b) point element with arrows in all directions — pressure isotropic.
+(2) None. (4) None.
+
+PAGE 4:
+(1) As element reduces to a point, top and bottom forces also equal — every point within liquid equally compressed from all directions.
+2. Pressure is uniform on a horizontal plane: liquid at rest (or uniform velocity or vertical acceleration) — pressure same at all points on same horizontal level. Cylindrical volume: elemental cross-section ds; force on face A = P_1 ds, on face B = P_2 ds. Equilibrium F_1 = F_2 -> P_1 ds = P_2 ds -> P_1 = P_2. On any horizontal plane in stationary liquid pressure same everywhere; e.g. P_A = P_B = P_C = P_D.
+Important Point: pressure at a point depends only on vertical depth and density of liquid, not container shape. Bottom pressure of three vessels with same liquid to same height is the same — hydrostatic paradox (depth, not total quantity, determines pressure).
+3. Fluids in equilibrium exert pressure at right angles to surface of contact: force on liquid at point A along some direction PA. Since action–reaction equal/opposite, container surface gives equal reaction along AP; resolve into AX, AY. Liquid cannot resist tangential force; liquid at rest -> no component along AX. Points: (1) force on liquid in equilibrium is perpendicular to container surface; (2) force exerted by liquid on any contacting surface = thrust of the liquid; (3) thrust per unit area = pressure. Demonstration: globe with holes fitted with piston, filled with water; pushing piston -> water flows out radially from all holes -> water exerts pressure at right angles to walls.
+4. Pressure varies with depth and height: volume element of area A, thickness dy at depth y; P_0 atmospheric pressure on free surface; downward force on top face F = P x A; upward force on bottom face = (P + dP) x A; weight dW. Equilibrium: (P + dP)A - PA = dW -> dP x A = (A x dy) rho g -> dP = rho g dy. Integrate: int(P_a to P) dP = int(0 to h) rho g dy -> P = P_a + rho g h.
+(3) FIGURES: (a) horizontal cylinder AB in liquid with pressures P_1, P_2, elemental length ds. (b) three containers (A, B, C in first vessel; A, B, C, D across irregular/curved vessels) — equal pressures on same horizontal dashed level. (c) three vessels of different shapes (tapered, cylindrical, wide funnel) filled to same height — same bottom pressure. (d) vessel with point A on wall, force P along direction PA, axes X, Y — fluid in equilibrium. (e) globe with holes and piston; water squirting radially from all holes. (f) liquid container: free surface with P_a, element of area A, thickness dy at depth y; forces F = P x A (down), F(P + dP)A (up), dW (weight).
+(2) None. (4) None.
+
+PAGE 5:
+(1) Note: liquid pressure same at all points at same depth; total (absolute) pressure at depth h below free surface exceeds atmospheric by rho g h; pressure at bottom independent of container shape/size.
+Pressure increases with depth linearly: rate of increase = specific weight (weight per unit volume = rho g): dp/dy = rho g.
+Pressure decreases with height linearly: dp/dy = -rho g. Pressure at point A: dp = -rho g dy -> p = -rho g y + c; at y = H, p = p_0 -> c = p_0 + rho g H; thus p = rho g (H - y) + p_0; since H - y = h_0, p = rho g h_0 + p_0.
+5. A liquid may exert thrust greater than its weight: cylindrical vessel base area A, height h, thin stem of cross-section a; liquid density rho poured to height H (H > h). Thrust on base F_base = (rho g H)A ... (i). Weight of liquid: W_liquid = [Ah + a(H - h)]rho g ... (iii) (from Volume x density x g = [AH - (A - a)(H - h)]rho g ... (ii)). Force on base exceeds weight of liquid. Pressure diagram: thrust on bottom face F_1 = rho g H A (downwards); on top face F_2 = rho g (H - h)(A - a) (upwards); net thrust on horizontal faces F_1 - F_2 = [Ah - a(H - h)]rho g (downwards), which is exactly the weight of liquid [Eq. (iii)]. Total thrust on lower face (rho g H A) = weight of liquid [Ah + (H - h)a]rho g plus downward normal reaction of upper horizontal face [(A - a)(H - h)rho g].
+ILLUSTRATION 6.1: Open tube contains water and a less dense liquid poured in right-hand side; unknown liquid density rho_x; show rho_x = (rho_w h_w)/h_x.
+Sol: Levels D and A: water does not flow -> P_D = P_A. P_A = P_atm + rho_w g h_w, P_D = P_atm + rho_x g h_x. Equating: rho_x = (rho_w h_w)/h_x.
+ILLUSTRATION 6.2: Vertical U tube uniform cross-section with mercury in both arms. Glycerine (d = 1.3 g/cm^3) column of length 10 cm in one arm; oil of density 0.8 g/cm^3 poured in other arm until upper surfaces of oil and glycerine are at same horizontal level. Find length of oil column. Density of mercury = 13.6 g/cm^3. (Solution on next page.)
+(3) FIGURES: (a) vessel with pressure diagram: top stem Area 'a', cylinder height H, liquid height h, (H - h); side triangle of pressure distribution labeled rho g (H - h) at top and rho g H at bottom; bottom Area 'A'; F_2 = rho g (H - h)(A - a) and F_1 = rho g H A with arrows. (b) vessel with stem Area = a, cylinder height H, base Area = A, point O; arrows on base. (c) beaker: height H, point A at depth h_0 below surface, density rho, y measured upward. (d) Illustration 6.1: U-tube, water left arm (height h_w to level C), Liquid B (unknown) in right arm height h_x, points D and A on same dashed horizontal level. (e) Illustration 6.2: U-tube; left arm glycerine column 10 cm (A top, B bottom), right arm oil column length x (C top, D bottom), DE = 10 - x mercury in right arm; mercury (Hg) at bottom.
+(2) See Illustrations 6.1 (result rho_x = rho_w h_w / h_x) and 6.2 setup above. (4) None.
+
+PAGE 6:
+(1) Sol. (Illustration 6.2): Let length of oil column = CD = x cm; length of glycerine = AB = 10 cm; DE = (10 - x) cm. Equating pressure at horizontal level BE in both arms: P_oil + P_Hg = P_glycerine -> x d_oil g + (10 - x) rho_Hg g = 10 d_glycerine g. or x(0.8) + (10 - x)13.6 = 10(1.3) -> x = (136 - 13)/12.8 = 9.6 cm.
+ILLUSTRATION 6.3: Two communicating cylindrical tubes contain mercury; diameter of one vessel four times the other. Column of water of height 70 cm poured into narrow vessel. How much will mercury level rise in the other vessel and sink in the narrow one? How much will mercury rise in narrow vessel if a 70 cm water column is poured into the broad vessel?
+Sol: Let x = rise of Hg level in broad vessel, y = drop in narrow vessel. x A_1 = y A_2 -> 16x = y (volume displaced equal). Equating pressures at A and B on same horizontal plane: 70 x 1 x g = (x + y) x 13.6 x g -> x + y = 70/13.6. Solving: x = 0.3 cm, y = 4.8 cm. If 70 cm water column poured into broad vessel: x' = 16y' and (x' + y') x 13.6 = 70 x 1 -> x' = 4.8 cm, y' = 0.3 cm.
+PASCAL'S LAW: (Toothpaste tube example.) Formulated by Blaise Pascal; fundamental principle of hydrostatics. States: "In an enclosed fluid, if an external pressure is produced in any part of the fluid, then this change of pressure is transmitted undiminished to all the other parts of the fluid." Experimental proof: vessel with openings of cross-sectional areas A_1, A_2, A_3, A_4 fitted with water-tight movable pistons A, B, C, D; vessel completely filled with water. Pressing piston A inwards -> all other pistons move outwards -> external pressure transmitted in all directions. If force F_1 applied on piston A, pressure F_1/A_1 exerted on liquid; to prevent motion of other pistons, forces F_2, F_3, F_4 applied on B, C, D. Found: F_1/A_1 = F_2/A_2 = F_3/A_3 = F_4/A_4 ... (i). Each piston acted upon by same pressure as applied to A -> change in pressure transmitted undiminished in all directions.
+Application of Pascal's Principle in the Hydraulic Lift: Two cylinders A and B joined by connecting pipe, filled with liquid (oil); cylinder B has larger cross-section than A; pistons P_1 and P_2 of areas A_1 and A_2. External force F_1 downward on input piston (area A_1); pressure transmitted through incompressible liquid to larger output piston (area A_2) producing upward force F_2. Since increase in pressure (delta p) same on both sides: delta p = F_1/A_1 = F_2/A_2, so F_2 = F_1 (A_2/A_1). If A_2 > A_1, large output force from small input force. Applications: hydraulic brakes, car lifts, hydraulic jacks, forklifts.
+(3) FIGURES: (a) Illustration 6.3: communicating vessels, water column 70 cm in narrow tube, original Hg level dashed, Hg drops y in narrow tube (point A) and rises x in broad tube (point D); horizontal levels through A, B and D. (b) Pascal's law vessel: spherical vessel with four pistons A (area A_1, force F_1 down), B (area A_2, force F_2), C (area A_3, force F_3 up), D (area A_4, force F_4). (c) Hydraulic lift: small input piston area A_1 with force F_1, large output piston area A_2 lifting a car, liquid below, upward force F_2.
+(2) Illustration 6.2 answer x = 9.6 cm; Illustration 6.3 answers x = 0.3 cm, y = 4.8 cm; reversed case x' = 4.8 cm, y' = 0.3 cm. (4) None.
+
+===== BATCH pages 7-12 =====
+
+PAGE 1 (Fluid Mechanics 6.5):
+
+(1) Theory:
+- Hydraulic press/lift: pressure equal at same level: F1/A1 = F2/A2 -> F2 = F1(A2/A1); F1 = F2(A1/A2) = mg(A1/A2) ... (i); x = F1/k ... (ii)
+
+(2) Worked examples:
+- ILLUSTRATION 6.4: Hydraulic car lift, input piston radius r1 = 0.010 m, output plunger radius r2 = 0.20 m, combined weight of car + plunger = 20000 N, h = 0 m. Find F1.
+  Sol: F2 = 20000 N; F1/A1 = F2/A2; F1 = F2(A1/A2) = F2(pi r1^2 / pi r2^2) = 20000(0.01/0.2)^2 = 50 N.
+- ILLUSTRATION 6.5: Hydraulic chamber, spring constant k = 1600 N/m on input piston, rock mass 40.0 kg on output plunger, areas: piston 15 cm^2, plunger 75 cm^2. Spring compression x?
+  Sol: F1/A1 = F2/A2; F2 = F1(A2/A1); F2 = mg; F1 = mg(A1/A2); x = F1/k = mg(A1/A2)/k = (40)(10)(15/75)/1600 = 5.0x10^-2 m.
+
+(3) Figures:
+- Hydraulic car lift: F1 down on small piston A1, height h to dashed level A, large plunger holding car.
+- Hydraulic chamber with spring on piston (area 15 cm^2) and rock on plunger (area 75 cm^2).
+- Concept Application Exercise 6.1 Q1: containers A (wide), B (narrow), C (V-shaped) filled to same height.
+- Q2: U-tube, Liquid 1 resting on Liquid 2, open both ends.
+- Exercise 6.1 questions: (1) which container has greatest bottom pressure (options a-e); (2) relation of rho1 vs rho2 (options a-d); (3) hole of area 5 cm^2 in ship side 3 m below water level, minimum force? (continues)
+
+PAGE 2 (Mechanics II 6.6):
+
+(1) Theory:
+- Exercise continuation (Q3 patch force; Q4 barometer tube inclined 60 deg to vertical, atm = 75 cm Hg, find mercury column length; Q5 water pressure gauge 270 kPa at ground, height water rises; Q6 Torricelli barometer with alcohol density 984 kg/m^3, P_atm = 1.013x10^5 N/m^2, find alcohol column height; Q7 bicycle tyre gauge pressure 6.0x10^5 Pa, bicycle + rider mass 90 kg, contact area of each tyre; Q8 hydraulic lift, piston diameters 10 cm and 30 cm, car weight 1.44x10^4 N; (a) force on input piston, (b) pressure on input piston).
+- ANSWERS table: 1.(e) 2.(b) 3. 15 N 4. 150 cm 5. 27 m 6. 10.5 m 7. 7.5x10^-4 m^2 8.(a) 1.6x10^3 N (b) 2.04x10^5 N/m^2
+- MEASUREMENT OF PRESSURE — Absolute Pressure and Gauge Pressure: absolute pressure includes atmosphere; gauge pressure excludes it.
+  p_absolute = p_gauge + p_atm
+  At depth h: p_gauge = rho g h; p_absolute = rho g h + p_0.
+  Note: absolute pressure always positive, never zero; gauge may be +, 0, or −; positive gauge > atmospheric; negative gauge < atmospheric; exact absolute pressure not measurable (atmospheric varies).
+- Manometers: Measurement of Gauge Pressure:
+  1. Simple manometer: vertical glass tube attached to vessel, open top; height h of liquid balances pressure; gauge pressure at A: P_A = rho g h (rho = liquid density).
+     Limitations: cannot measure gas pressure; only positive gauge pressures in liquids; cannot measure very large pressures (very long tube needed).
+  2. U-tube manometer: two tubes joined in U; measures +/- gauge pressures in liquids and gases; works on Pascal's law.
+     Writing Manometric Equation: start at point where pressure sought, move toward free end; down -> pressure increases (+), up -> decreases (−), horizontal -> unchanged. Take increase positive, decrease negative; equate with free surface pressure; free surface = 0 gives gauge pressure; = atmospheric gives absolute pressure.
+
+(3) Figures:
+- Container with liquid, P_0 at surface, density rho, point A at depth h_0.
+- Simple manometer: vessel (point A, density rho) connected to vertical tube, liquid height h.
+- U-tube manometer: vessel (p_0) connected to U-tube; labels M, N on same level (P_M = P_N), "pressure increases" down left limb, "pressure decreases" up right limb, liquid density rho.
+
+PAGE 3 (Fluid Mechanics 6.7):
+
+(2) Worked examples:
+- ILLUSTRATION 6.6: Container A with fluid of density rho_0 connected to U-tube manometer, two cases; find pressure of container.
+  Sol Case I: gauge pressure at A = p_A; move down h_1: +rho_0 g h_1; B and C equal; move up (h_1 + h_2): −rho g (h_1 + h_2); open to atmosphere:
+    p_A + rho_0 g h_1 − rho g (h_1 + h_2) = 0 -> p_A = rho g (h_1 + h_2) − rho_0 g h_1.
+    Absolute: p'_A + rho_0 g h_1 − rho g (h_1 + h_2) = p_0 -> p'_A = (h_1 + h_2) rho g − rho_0 g h_1 + p_0.
+  Case II: gauge: p_A + rho_0 g h_1 + rho g (h_2 − h_1) = 0; absolute: p'_A + rho_0 g h_1 + rho g (h_2 − h_1) = p_0.
+  Note: pressures at B and C equal; absolute pressure >= 0, gauge can be negative; in same liquid pressure same at all points at same level (P1 != P2, P3 = P4, P5 = P6 example with U-tube of liquids rho_1, rho_2, heights h_1, h_2).
+- ILLUSTRATION 6.7: Inverted U-tube manometer measures water level difference between Tank 1 and Tank 2; liquid sp. gravity 0.9 in top of tube; 40 cm indicated. Manometric equation: p_a + h_1 rho g − 40 rho_1 g + 40 rho g = p_a + h_2 rho g; h_2 rho g − h_1 rho g = 40 rho g − 40 rho_1 g. Given rho_1 = 0.9 rho: (h_2 − h_1) rho g = 40 rho g − 36 rho g -> h_2 − h_1 = 4 cm.
+- ILLUSTRATION 6.8: U-tube open at left, closed at right; pressure above liquid in right arm = p; d_2 = 2 x 13.6 g/cm^3, d_1 = 13.6 g/cm^3; y = 25 cm, x = 26 cm; p_a = 76 cm Hg. Find p.
+  Sol: line AB through same liquid -> p_A = p_B. p_a + d_2 y g + d_1 x g = p -> p_a + 13.6x2x0.25xg + 13.6x0.26xg = p -> p = 2 x 13.6 x g x 76/100 = 2 p_a.
+- ILLUSTRATION 6.9: Zig-zag tube open at N, liquids rho_1, rho_2, rho_3 in vertical plane; each limb length l; pressure at M = atmospheric. Find P_A, P_B and angle theta.
+  Sol: P_A = P_atm − rho_1 g l sin theta; P_B = P_atm + rho_2 g h; also P_B = P_A + rho_3 g l sin theta. Combining: sin theta = rho_2 h / ((rho_3 − rho_1) l).
+
+(3) Figures:
+- Case I and Case II manometer setups: vessel (A, rho_0) to U-tube with heights h_1, h_2, liquid rho, points B, C.
+- U-tube with two liquids (rho_1 left, rho_2 right), levels 1-2, 3-4, 5-6 showing P1 != P2, P3 = P4, P5 = P6.
+- Inverted U-tube between Tank 1 and Tank 2 (both water), liquid sp. gravity 0.9, 40 cm marking.
+- Modified figure with rho_1 at top, water levels h_2 (Tank 1), h_1 (Tank 2), 40 cm.
+- U-tube Illustration 6.8: left limb d_2 liquid column y = 25 cm, right closed arm pressure p, x = 26 cm, bottom d_1; second version with p_a at open left end, levels A--B.
+- Illustration 6.9: zig-zag tube M -> A -> B -> N, segments l each with rho_1, rho_3, rho_2; angles theta at M and B; height h at N (P_atm).
+
+PAGE 4 (Mechanics II 6.8):
+
+(1) Theory:
+- Pressure Diagrams and Force on Boundaries: pressure diagram = graphical representation of pressure intensity variation over a surface; areas of pressure diagrams give thrust per unit width; application to dams. Force at a point acts normal to surface; pressures plotted normal to surface.
+- Pressure diagrams for horizontal plane surface (uniform rho g h_1), vertical plane surface (triangle 0 -> rho g h_2 over depth h_2), inclined plane surface (rho g h_1 to rho g h_2).
+- Vessels of different shapes (b, c, d, e: rectangular, rotated wall, V, tilted) filled to height h all have base pressure rho g h; wall pressure diagrams triangular rho g h.
+- FORCE ON SURFACE IMMERSED IN A LIQUID AND CENTRE OF FORCE: rectangular plane area A vertical in static liquid density rho; top edge depth h_1, bottom h_2; P_1 = rho g h_1, P_2 = rho g h_2; average pressure:
+  P_av = (P_1 + P_2)/2 = rho g ((h_1 + h_2)/2)
+  Net force: F = P_av x Area = rho g ((h_1 + h_2)/2) x A.
+  Thrust = (Area) x (Hydrostatic pressure at the centroid of the area).
+
+(2) Worked example:
+- ILLUSTRATION 6.10: Circular tube of uniform cross-section filled with two liquids rho_1, rho_2, each occupying a quarter of volume; line joining free surfaces makes angle theta with horizontal; find theta.
+  Sol: Pressure at lowest point 1: P_1 = rho_1 g h_1 ... (i); P_2 = rho_1 g h_2 + rho_2 g h'_2 ... (ii); equate: rho_1 h_2 + rho_2 h'_2 = rho_1 h_1 ... (iii). With h'_2 = R sin theta + R cos theta, h_2 = R(1 − cos theta), h_1 = R(1 − sin theta): rho_1 R(1 − cos theta) + rho_2 R(sin theta + cos theta) = rho_1 R(1 − sin theta) -> (cos theta + sin theta)/(cos theta − sin theta) = rho_1/rho_2 -> tan theta = (rho_1 − rho_2)/(rho_1 + rho_2). Then theta = tan^-1((rho_1 − rho_2)/(rho_1 + rho_2)).
+
+(3) Figures:
+- Pressure diagrams: horizontal plane surface (arrows rho g h_1 over depth h_1); vertical plane surface (triangular, 0 at free surface to rho g h_2 at depth h_2); inclined plane surface (rho g h_1 to rho g h_2); free liquid surface marked.
+- Tanks (b) rectangular h, base pressure rho g h; (c) wall rotated with triangular diagram rho g h; (d) V-shaped tank with triangular wall diagram; (e) inclined wall tank with triangular diagram rho g h.
+- Circular tube (Illustration 6.10): ring with rho_2 (upper right quarter) and rho_1 (lower quarter), center O, angle theta twice.
+- Circle geometry: R sin theta, R cos theta, h'_2, h_1 = R(1 − sin theta), h_2 = R(1 − cos theta), point A at bottom, rho_1, rho_2.
+- Arbitrary shaped surface with strip dh, width b, depths H_1, H_2.
+
+PAGE 5 (Fluid Mechanics 6.9):
+
+(1) Theory:
+- Plane surface arbitrary shape in liquid density rho, horizontal strips width b, thickness dh at depth h: dF = Pressure x Area = rho g h (b dh).
+  F = Sum dF = rho g Sum(b h dh) from h_1 to h_2; centroid depth h_bar: Sum(bdh)h = A h_bar -> F = (rho g h_bar) A ... (i).
+  Force on vertical immersed surface = pressure at centroid x area of surface.
+- Force on tank base/walls: base pressure uniform p = rho g H: F_base = rho g H (lb) = rho g V = weight of liquid in tank.
+  Note: force per unit width F/b = p l = rho g H l = area of pressure diagram.
+  Vertical wall: pressure non-uniform, p = rho g h increasing linearly.
+
+(2) Worked examples:
+- ILLUSTRATION 6.11: Triangular plate (base b, height a, apex A at depth h_0 below surface, base BC horizontal) submerged in liquid density rho; hydrostatic force on one face?
+  Sol Method 1: P = rho g (y + h_0); dF = rho g (y + h_0) x dy; F = Integral_0^a rho g (y + h_0) x dy; with x = (b/a) y:
+  F = rho g (b/a) Integral_0^a (y^2 dy + h_0 y dy) = rho g b [a^2/3 + h_0 a/2].
+  Method 2: F_H = pressure at centroid of plate x area of plate; P_O = rho g (h_0 + 2a/3); A = (1/2) a b; F = P_O A = rho g (2a/3 + h_0) x (1/2)ab = rho g b [a^2/3 + h_0 a/2].
+- ILLUSTRATION 6.12: Rectangular tank (l x b) filled with liquid density rho to height H; force at base and on walls.
+  Sol: 1. Force at base: F = rho g H (lb) = rho g (lbH) = rho g V = weight of liquid. Note: F/b = p l = rho g H l.
+  2. Force on vertical wall: pressure increases linearly with depth, p = rho g h.
+
+(3) Figures:
+- Triangular plate ABC in liquid, apex A at depth h_0, centroid O at y_c, base b.
+- Element figure: h_0, a, strip x dy, y_c.
+- Tank of base l, liquid height H, density rho.
+- Pressure diagrams: (a) base uniform rho g h over width H; (b) wall triangular rho g h -> rho g H over height H.
+
+PAGE 6 (Mechanics II 6.10):
+
+(1) Theory:
+- Vertical wall force: dF = p(b dh) = (rho g h)(b dh) = rho g b h dh.
+  F = rho g b Integral_0^H h dh = (1/2) rho g b H^2; per unit width F/b = (1/2) rho g H^2.
+  Note: force per unit width = area of pressure diagram: F/b = (1/2)(base)(height) = (1/2)(rho g H)(H) = (1/2) rho g H^2.
+  Centre of force: h_C = (1/F) Integral_0^H h dF; Integral h dF = rho g b Integral h^2 dh = (1/3) rho g b H^3; F = (1/2) rho g b H^2 -> h_C = (2/3) H.
+  Note: total force acts through centroid of pressure diagram, at depth 2/3 H from top of liquid level.
+- HYDROSTATIC FORCES ON INCLINED SURFACES IMMERSED IN LIQUID:
+  Method 1: plane surface length a, width b, inclined at theta; element dy at distance y from O; depth h = y sin theta; P = rho g h = rho g (y sin theta); dF = P(b dy) = rho g b sin theta y dy.
+  F = Integral_l^(l+a) dF = rho g b sin theta Integral y dy = rho g b (sin theta/2)[(l+a)^2 − l^2] = (rho g a b/2)[a + 2l] sin theta.
+  Method 2: force per unit width = area of pressure diagram: F/b = (1/2)[rho g (l+a) sin theta + rho g l sin theta] a = (rho g a sin theta/2)[l + a + l]; F = (rho g a b sin theta/2)[a + 2l].
+  Method 3: F = P_av x area of surface = (1/2)[rho g l sin theta + rho g (l+a) sin theta] x ab = (1/2) rho g ab sin theta [a + 2l].
+  Method 4: F = pressure at centroid of surface x area = [rho g (l + a/2) sin theta] ab = (rho g a b sin theta/2)[a + 2l].
+  Method 5: resolve components: projection of surface area on vertical plane = (ab sin theta);
+  F_H = force on area projected on vertical plane = (1/2)[rho g l sin theta + rho g (l+a) sin theta](ab sin theta).
+
+(3) Figures:
+- Tank (a) with wall height H, liquid rho, element dF at depth h; (b) enlarged wall of width b showing dF arrows over strip dh.
+- Inclined surface Method 1: liquid surface, plane at angle theta from O, element dy at distance y, width b, length a.
+- Pressure diagram on inclined surface: lengths (l+a) sin theta, (l+a)/2 sin theta, l sin theta; pressures rho g (l+a) sin theta, rho g l sin theta; angle theta.
+- Method 5 figure: inclined surface (area ab), vertical projection (ab sin theta), F_V, F_H components, depths (l+a) sin theta and l sin theta, angle theta.
+
+===== BATCH pages 13-18 =====
+
+PAGE 1 (6.11):
+(1) Theory:
+- Continuation of force on inclined wall: F_H = (1/2) rho g ab sin^2(theta) (2l + a) ...(i)
+- Vertical component F_V = Weight of water prism above the inclined surface = (1/2)[l sin(theta) + (l+a) sin(theta)] a cos(theta) b rho g = (1/2) rho g ab sin(theta) cos(theta) (2l + a) ...(ii)
+- Net force F = sqrt(F_H^2 + F_V^2) = sqrt[ ( (1/2) rho g ab sin(theta)(2l+a) )^2 (sin^2 + cos^2) ] = (1/2) rho g ab sin(theta)(2l+a)
+
+ILLUSTRATION 6.13: Container with inclined wall at angle theta, wall length b (into plane). Liquid density rho, height H. Find horizontal and vertical force components per unit width on wall.
+Sol. Method 1: Total force per unit width of inclined wall = area of pressure diagram:
+(F_wall/b) = (1/2) rho g H x H/sin(theta) = (1/2) rho g H^2 cosec(theta)
+F_wall = (1/2) rho g H^2 b cosec(theta)
+Vertical component per unit width: (F_wall/b)_vertical = (F_wall/b) cos(theta) = (1/2) rho g H^2 cosec(theta) cos(theta) => (F_wall/b)_vertical = (1/2) rho g H^2 cot(theta)
+Horizontal component: (F_wall/b)_horizontal = (F_wall/b) sin(theta) = (1/2) rho g H^2 cosec(theta) sin(theta) => (F_wall/b)_horizontal = (1/2) rho g H^2
+Method 2: Vertical component of force = weight of water wedge above inclined wall: W = (1/2) H (H cot(theta)) b rho g = (1/2) rho g H^2 b cot(theta) => (F_wall/b)_vertical = (1/2) rho g H^2 cot(theta). Horizontal force F_x acts on vertical projection of wall. F_H = average pressure on vertical projection x area: F_H = ((0 + rho g H)/2) Hb = (1/2) rho g H^2 b => (F_wall/b)_horizontal = (1/2) rho g H^2
+
+ILLUSTRATION 6.14: Same container; a window made on inclined wall (depths h1 to h2). Find horizontal and vertical force components per unit width on window.
+Sol. Vertical component = weight of water prism above window (continued on next page).
+
+(3) Figures:
+- Container with inclined wall (angle theta, liquid height H)
+- Pressure diagram on inclined wall: pi = rho g h triangular distribution over slant length H/sin(theta); components (F_wall)_horizontal, (F_wall)_vertical, F_wall
+- Figure for Method 2: wedge with H cot(theta) top width, slant H/sin(theta), F_H on vertical projection of width b
+- Illustration 6.14 container with window (h1, h2) on incline, F_H arrow, density rho, height H
+- 3-D prism sketch of water above window, width b
+
+PAGE 2 (6.12):
+(1) Theory:
+- Weight of water prism above window: F_V = W = ((h1+h2)/2)(h2 - h1) cot(theta) b rho g = ((h2^2 - h1^2)/2) b cot(theta) rho g
+- Horizontal component on gate = force on vertical projection: F_H = ((rho g h1 + rho g h2)/2)(h2 - h1) b = (rho b g/2)(h2^2 - h1^2)
+
+FORCE ON CURVED SURFACE: Curved surface in static liquid density rho. Element dA at depth h: dF = P(dA) = rho g h (dA) ...(i); resolving with dF at angle theta with vertical: dF_H = dF sin(theta) = rho g h(dA) sin(theta) ...(ii); dF_V = dF cos(theta) = rho g h(dA) cos(theta) ...(iii)
+F_H = integral dF_H = rho g integral h(dA) sin(theta) ...(iv); F_V = integral dF_V = rho g integral h(dA) cos(theta) ...(v)
+dA sin(theta) = vertical projection of dA; dA cos(theta) = horizontal projection. rho g integral h(dA) sin(theta) = total force on vertical projection of curved surface (trace CD): horizontal component = force on projected vertical area. rho g integral h(dA) cos(theta) = weight of liquid in portion ABCDEFA vertically above curved surface up to free surface.
+Resultant: F = sqrt(F_H^2 + F_V^2).
+
+(2) Worked example:
+ILLUSTRATION 6.15: Water retained by curved gate AB, quarter of a cylinder, gate 4 m wide, water density rho = 1000 kg/m^3, water depth 15 m, cylinder radius 5 m (B at 10 m depth, C at 15 m depth).
+Sol. Horizontal component = force on vertical projection BA'. Pressure at depth y: P = rho g y. dF_H = P(4dy) = 4 rho g y dy. F_H = 4 rho g integral(y=10 to 15) y dy = 4 rho g [y^2/2](10..15) = 4 x 1000 x 10 x (15^2 - 10^2)/2 = 250 x 10^4 N.
+Vertical component = weight of water above curved surface; divide volume into rectangular parallelepiped + quarter cylinder (continued next page).
+
+(3) Figures:
+- Container with inclined window: F_V = W, h1, h2, theta, (h2-h1) cot(theta), (h2-h1) cosec(theta), H, rho
+- Curved surface theory figure: water level, points E, F, D, A, B, C; dF resolved into dF_H, dF_y; element dA with dA sin(theta), dA cos(theta) at angle theta
+- Illustration 6.15: quarter-cylinder gate AB (radius 5 m) at bottom of 15 m water, B and C labeled
+- Strip integration figure: 15 m depth, B at 10 m below surface, strip dy, A-A' bottom
+
+PAGE 3 (6.13):
+(1) Theory:
+- F_V = Weight of water in DEFB + Weight of water in ACBF = rho(V1 + V2) g = 1000[10 x 4 x 4 + pi(5)^2 x 4 / 4] x 10 = [8 x pi] x 10^4 N
+- Resultant on gate: F = sqrt(F_H^2 + F_V^2)
+
+(2) Worked example:
+ILLUSTRATION 6.16: Solid hemisphere radius R just sinks in liquid density rho. Find (a) vertical thrust on curved surface, (b) vertical thrust on flat surface, (c) side thrust, (d) total hydrostatic force.
+Sol. (a) F_V = V rho g, V = volume of cylinder - volume of hemisphere = (pi R^2)R - (2/3) pi R^3 = pi R^3/3 => F_V = (pi R^3/3) rho g (down)
+(b) Upward thrust on base: F'_V = V' rho g, V' = (pi R^2)R = pi R^3 => F'_V = pi R^3 rho g (upward)
+(c) Side thrust F_h = 0
+(d) Total: F = F'_V - F_V = pi R^3 rho g - (pi R^3/3) rho g = (2/3) pi R^3 rho g (upward)
+
+(3) CONCEPT APPLICATION EXERCISE 6.2:
+1. Absolute pressure on swimmer 10 m below lake surface; atmospheric pressure 1 x 10^5 N/m^2.
+2. Length of mercury column in barometer tube when atmospheric pressure is 75 cm Hg and tube inclined at 60 degrees with horizontal (figure: inclined tube, height h, angle 60 deg, length l).
+3. U-tube with water and methylated spirit separated by mercury; mercury levels same; 10 cm water in one arm, 12.5 cm spirit in other. Find specific gravity of spirit (figure: U-tube, Spirit 12.5 cm, Water 10 cm, Mercury, points A, F, B, width l).
+4. U-tube: left limb cross-section one-third of right limb; mercury density 13.6 g/cm^3; mercury in narrow limb 30 cm from upper end; left limb filled to top with water. Find rise in right limb (neglect surface tension) (figure: U-tube, 30 cm, Hg).
+5. Figure (b) shows p vs h variation along vertical wall supporting two liquids (Fig a: heights h1 density rho1 over h2 density rho2; Fig b: p-h graph, break at interface, lines a, b, c). Identify correct variation of pressure in liquid of density rho2.
+6. Water depth 15 m behind reservoir dam; horizontal pipe 4 cm diameter passes through dam 6 m below surface; plug secures opening. Find friction between plug and pipe wall (figure: dam, 15 m depth, pipe at 6 m).
+
+(4) ANSWERS table (page 4, but listed here conceptually; see PAGE 4).
+
+PAGE 4 (6.14):
+(1) Exercises (continued) and answers:
+7. Glass full of water: bottom area 20 cm^2, top area 20 cm^2, height 20 cm, volume half a litre. (a) force by water on bottom; (b) equilibrium of water: resultant force exerted by sides of glass on water. Atmospheric pressure = 1.0 x 10^5 N/m^2, density of water = 1000 kg/m^3, g = 10 m/s^2.
+8. Isosceles triangular plate, base 3 m, altitude 3 m, immersed vertically in oil with base coinciding with free surface; oil relative density 0.8. Determine total thrust.
+9. Semi-cylindrical massless gate pivoted at O holding stationary liquid density rho; cylinder length l; height R from top of gate to liquid surface region, total 3R. Calculate horizontal force exerted by liquid on gate.
+10. Composite plate: triangular area (1) + rectangular area (2). Triangular plate in liquid rho1, rectangular in liquid rho2. Find hydrostatic forces on (a) area 1, (b) area 2, (c) total composite area. rho1 = rho, rho2 = 2 rho.
+11. Heavy cylinder (radius R) on smooth surface separates two liquids of densities 2 rho and 3 rho. Find height h for equilibrium of cylinder.
+ANSWERS: 1. 2.00 N/m^2; 2. 86.6 cm; 3. 0.8; 4. 0.58 cm; 6. 74 N; 7.(a) 4 N (b) 1 N; 8. 36 kN; 9. 4 rho g R^2 l; 10.(a) rho g h^2 b/3 (b) rho g h^2 b (c) (7/3) rho g h^2 b; 11. h = sqrt(3/2) R
+
+FLUID IN UNIFORMLY ACCELERATING MOTION — LIQUID SUBJECTED TO CONSTANT HORIZONTAL ACCELERATION:
+Tank moving with constant acceleration a; free surface inclines. Consider cylinder of liquid length l, cross-section A. F1 = P1 A (left face), F2 = P2 A (right face), P1 = rho g y1, P2 = rho g y2, mass m = A l rho. Newton's second law:
+F1 - F2 = ma; P1 A - P2 A = ma or (rho g y1 - rho g y2) A = A l rho a => (y1 - y2)/l = a/g
+From figure, (y1 - y2)/l = tan(theta) => tan(theta) = a/g
+
+Comparison of an Accelerated Fluid with an Accelerated Pendulum: liquid in horizontally accelerated container behaves like pendulum in accelerated trolley. Weight mg down, pseudo-force ma horizontal; pendulum orients along net effective gravity g_eff: tan(theta) = a/g. Every fluid element attains equilibrium under gravity + pseudo-force; free surface perpendicular to g_eff: tan(theta) = a/g. Pressure varies horizontally; rate of change of pressure in x direction:
+
+(3) Figures:
+- Glass with water: 20 cm height, 20 cm^2 bottom
+- Semi-cylindrical gate: pivot O, radius R, h = R, total height 3R, points A, B, density rho
+- Composite plate: Level of liquid 1 (rho1, triangle height h), Level of liquid 2 (rho2, rectangle height h)
+- Cylinder (radius R) between liquids 2 rho and 3 rho, height h, cylinder radius R
+- Accelerated tank: free surface inclined at theta, element with F1, F2, length l, depths y1, y2, acceleration a
+- Trolley with pendulum at angle theta, ma and mg forces, g_eff vector diagram (g_eff, g, a), x-y axes, acceleration a
+- Fluid free surface inclined at theta with g_eff and g, a arrow
+
+PAGE 5 (6.15):
+(1) Theory:
+- dp/dx = -rho a_x; negative sign shows pressure increases in direction opposite to acceleration.
+ANALYSIS OF PRESSURE IN HORIZONTAL ACCELERATED LIQUID:
+- P_A = P_0 + H rho sqrt(a^2 + g^2) ...(i), where H = depth of A below free surface along effective gravity, P_0 = atmospheric pressure.
+- Alternative via Pascal's law: P_a = P_0 + H_V rho g ...(ii), H_V = H sec(theta) = H sqrt(a^2 + g^2)/g => P_A = P_0 + H rho sqrt(a^2 + g^2) ...(iii) (same as (i))
+- Via horizontal distance H_h: P_A = P_0 + H_h rho a ...(iv), H_h = H cosec(theta) = H sqrt(g^2 + a^2)/a => P_A = P_0 + H rho sqrt(g^2 + a^2) ...(v) (same as (i))
+EQUIPRESSURE LINES: pressure equal between points A and B on straight line AB. Since P_C = P_A + rho g y1 and P_B = P_C - rho a x1: P_B - P_A = rho(g y1 - a x1). With P_B = P_A: y1 = (a/g) x1 => y1/x1 = tan(theta); hence theta = tan^-1(a/g). Equipressure lines are parallel straight lines at obtuse angle phi = 180 - tan^-1(a/g) with acceleration direction; phi independent of density.
+
+FLUID SUBJECTED TO CONSTANT VERTICAL ACCELERATION — Pressure Difference When Liquid Accelerating Vertically:
+Cylindrical element height h, area A; top force P1 A, bottom force P2 A: P2 A - (mg + P1 A) = ma, m = h A rho => P2 A - (h A rho g + P1 A) = (h A rho) a => P2 - P1 = rho(g + a) h = rho g_eff h.
+Constant Downward Acceleration (a < g): free surface stays horizontal; P = rho(g - a)h = rho g_eff h at point A at depth h. Pressure zero everywhere when a = g.
+Constant Downward Acceleration (a > g): fluid occupies upper part of container; g_eff = a - g (upward).
+
+(3) Figures:
+- (a) Accelerated container: point A, depth H along effective gravity, free surface at angle theta, acceleration a
+- (b) Same: H_V, H, H_h components at point A, angle theta
+- Accelerated tank: points A, B, C, depth y1, distance x1, angle theta, wheels, acceleration a; second sketch: equipressure lines (hatched parallel lines), theta = tan^-1(a/g), angle phi, acceleration a
+- Vertical acceleration element: cylinder height h with P1 A down on top, P2 A up on bottom, mg down, acceleration a upward
+- Downward acceleration (a < g): container with liquid density rho, point A at depth h, arrow a down
+- Downward acceleration (a > g): liquid at top of container, g_eff upward, a > g, g_eff = a - g
+
+(4) No formula tables on this page beyond equations above.
+
+===== BATCH pages 19-24 =====
+
+PAGE 1 (6.17):
+(1) Theory:
+- Rotating liquid in cylinder: y_max = R^2 w^2/(2g) + y_min; general equation y = x^2 w^2/(2g) + y_min ... (iv)
+- Volume of paraboloid of revolution = half of circumscribing cylinder: V_paraboloid = ((y_max - y_min)/2) A
+- If liquid originally up to height y_0: y_0 = y_min + (y_max - y_min)/2 = (y_max + y_min)/2; y_max = y_0 + w^2 R^2/(4g) (using Eq. iv)
+- Finding Pressure Difference in Rotating Fluids: in accelerating fluids pressure increases opposite to acceleration; in rotating fluid pressure increases moving away from rotational axis. Liquid density rho in tube of area A rotating with angular velocity w. Element dx at distance x: dm = (rho A dx). Centripetal acceleration a = x w^2 (as a = R w^2). Balance: (p + dp)A - (p)A = (dm)a = (rho A dx)(x w^2); dp = (rho x w^2) dx; Delta_p = Integral_0^x (rho w^2) x dx = rho w^2 x^2 / 2. Pressure increase at distance x from axis = rho w^2 x^2/2.
+- Important Point: take Delta_p = +rho w^2 x^2/2 moving away from axis, Delta_p = -rho w^2 x^2/2 moving towards axis.
+(2) Worked examples:
+- ILLUSTRATION 6.17: Cylindrical tank radius 20 cm, height 50 cm, water up to 30 cm; angular velocity 10 rad/s. Find rise of liquid at periphery and frequency when water just spills. Sol: h2 = H + w^2 r^2/(4g) => h2 - H = (10)^2 x (20)^2/(4 x 1000) = 10 cm. Rise = 10 cm. For spilling h_max = 50 cm, y0 = 30 cm, R = 20 cm, g = 10 m/s^2: 50x10^-2 = 30x10^-2 + w^2(20x10^-2)^2/(4x10) => w^2 x 10^-3 = 20x10^-2 => w^2 = 200 => w = 10 sqrt(2) rad/s. f = w/(2pi) = 5 sqrt(2)/pi s^-1.
+- ILLUSTRATION 6.18: U-tube, horizontal arm length L, ends open to pressure P0, liquid density rho just fills horizontal part. One open end sealed, tube rotated about axis through other vertical arm with angular speed w0. Vertical arms length H, liquid rises to height h in sealed end; find pressure in sealed tube during rotation. Sol: liquid flows radially outward, air compressed; shift of liquid y; cross-section S. Pressure difference between A and B by integrating across element dx: (P + dP)A - PA = dm w^2 x = (rho A dx) w^2 x => dP = rho w^2 x dx. Integrating A to B: P_B - P_A = Integral_y^L rho w^2 x dx = (rho w^2/2)(L^2 - h^2); P_B = P0 + (rho w^2/2)(L^2 - h^2). At point C: P_C = P_B - h rho g = (rho w^2/2)(L^2 - h^2) + P0 - h rho g (point A at atmospheric pressure).
+(3) Figures:
+- Cylinder rotating about vertical axis showing paraboloid free surface: labels y_max, y_min, y_0, (y_max - y_min)/2.
+- Tube rotating with angular velocity w; element dx at distance x with pressures P and P + dP, mass dm.
+- U-tube: horizontal arm L, vertical arms H, sealed arm liquid height h; rotation axis w through one vertical arm; second figure shows H - h, points A, B, C, element dx with P and P + dP, dm.
+
+PAGE 2 (6.18):
+(1) Theory: continuation of Illustration 6.18 solution (equations above).
+(2) CONCEPT APPLICATION EXERCISE 6.3 (questions):
+1. Rectangular box completely filled with liquid density rho, accelerated horizontally with constant a; determine gauge pressures at four points A, B, C, D (box: length L, height H, points D, A top; C, B bottom, acceleration a to right).
+2. L-shaped tube filled with liquid to height H; find horizontal acceleration a so pressure at point A becomes atmospheric (vertical arm H, horizontal arm L, point B top of vertical arm).
+3. Barometer in elevator accelerating upwards reads 76 cm Hg; possible air pressure inside elevator?
+4. Barometer reads 76 cm at rest; reading when elevator accelerates upwards?
+5. Container accelerated horizontally with a; minimum a for liquid to just spill (tank height 3 m, water depth 2 m, length 5 m).
+6. Closed rectangular tank 10 m long, 5 m wide, 3 m deep completely filled with oil of specific gravity 0.92. Find pressure difference between rear and front corners if moving with acceleration 3 m/s^2 horizontal.
+7. Trolley with liquid slides down smooth incline of angle alpha; find angle theta of free surface with horizontal (a = g sin theta shown).
+8. Cylinder radius R, height H, liquid unknown height h; rotated at unknown constant angular velocity w; base just exposed when liquid just starts spilling. (a) Find height h. (b) Find angular speed w. (Figure: paraboloid reaching bottom, height H, radius R.)
+9. Cylinder R = 1 m, H = 3 m, two-thirds filled with water, rotated about vertical axis. Speed of rotation when (a) water just starts spilling over rim, (b) point at centre of base just exposed. (Figure: H, h = (2/3)H, R.)
+10. U-tube with two liquids specific gravities rho_1, rho_2 given acceleration a horizontal; find ratio rho_1 : rho_2 (figure: heights h_1, h_2, base length l).
+11. U-tube of length L contains liquid; mounted on horizontal turntable rotating with angular speed w about one of its arms. Find difference in heights (h) between liquid columns in two vertical arms (figure: h, L).
+(3) Figures: box on wheels with points A, B, C, D; L-shaped tube; inclined trolley with free surface angle theta, a = g sin theta; rotating cylinder with paraboloid; rotating partly filled cylinder; U-tube with two liquids; U-tube on rotating turntable.
+
+PAGE 3 (6.19):
+(1) ANSWERS to Exercise 6.3:
+2. g(H/L); 5. 4 m/s^2; 6. 27.6 kPa; 7. theta = alpha; 8. (a) H/2, (b) sqrt(2gH/R); 9. (a) sqrt(40) rad/s, (b) sqrt(60) rad/s; 10. (l a + h_2 g)/(h_1 g); 11. w^2 L^2/(2g).
+- ARCHIMEDES' PRINCIPLE: irregular object at rest in fluid; pressure increases with depth so thrust at deeper point Q greater than at P; net effect is upward buoyant force. Magnitude B = v_submerge rho g, where v_submerge = volume of solid inside liquid, rho = liquid density. A body partially or entirely submerged feels an upward force equal to weight of displaced fluid.
+- CALCULATION OF BUOYANT FORCE: submerged cylinder, top depth h_1, bottom depth h_2, area A. Horizontal forces cancel. F_1 = P_1 A where P_1 = P_0 + rho g h_1 (downward); F_2 = P_2 A where P_2 = P_0 + rho g h_2 (upward). F_b = F_2 - F_1 = P_2 A - P_1 A = (P_0 + rho g h_2)A - (P_0 + rho g h_1)A = rho g A (h_2 - h_1). A(h_2 - h_1) = displaced volume V; therefore F_b = (rho V) g = mg (weight of fluid displaced) — Archimedes' principle: "buoyant force acting on a submerged volume equals weight of an equivalent volume of the fluid displaced".
+- Important Points: Buoyancy force = V_buoyant = V_displaced rho_liquid g; independent of body's mass, size, density; depends only on volume of body inside fluid; depends on nature of fluid; depends on g (no buoyant force in gravity-free space); acts through centroid of displaced fluid; acts perpendicular to free water surface.
+(2) Worked examples:
+- ILLUSTRATION 6.19: Cylinder floating in beaker with two liquids; heights h_1 and h_2 submerged in liquids of densities rho_1 and rho_2. Change in submerged length in fluid-2 if height of fluid-1 above fluid-2 increased? Sol: Net up-thrust = rho_1 l_1 A g + rho_2 l_2 A g; free from depth of liquid above cylinder (h); hence no change in submergence.
+- ILLUSTRATION 6.20: Beaker with water on balance reads M. Sugar lump mass m, volume v suspended by thread fully immersed, no overflow, no touching beaker. How does reading change with time? Sol: Initially balance shows M plus thrust; Thrust = v sigma g = (m/rho) x 1 x g [as v = m/rho, sigma = 1] where rho = density of sugar, sigma = density of water. W_1 = (M + m/rho)g = (M + m/(2 rho) + m/(2 rho))g ... (i). As sugar dissolves thrust decreases but solution weight increases; when half dissolved: W_2 = (M + m/(2 rho) + m/2) g ... (ii).
+(3) Figures:
+- Irregular submerged body with B = V_submerge rho g upward, points P (shallow) and Q (deep).
+- Submerged cylinder: P_0 at top, F_1 = P_1 A, F_2 = P_2 A, depths h_1, h_2, h_2 - h_1, Area A.
+- Two-liquid cylinder figure: fluid-1 density rho_1 above, fluid-2 density rho_2 below; labels h, F_1, F_2, l_1, l_2.
+
+PAGE 4 (6.20):
+(1) Theory:
+- When all sugar dissolved: W_3 = (M + m)g = (M + m/2 + m/2)g ... (iii). Since rho > 1, m/2 > m/(2 rho); comparing (i), (ii), (iii): reading gradually increases till all sugar dissolves, finally constant at (M + m)g.
+- FLOATING BODY: when buoyant force = weight, net force zero, body floats in equilibrium. Body of total volume V, density d floating on liquid of density rho, volume v inside liquid.
+(2) Worked examples:
+- ILLUSTRATION 6.21: Ice floating in water; what happens to water level when all ice melts? What if beaker filled with liquid (a) denser than water (b) lighter than water? Sol: M grams of ice in liquid density sigma_L: Mg = V_D sigma_L g; V_D = M/sigma_L ... (i). Melted water volume V_F = M/sigma_w ... (ii). If sigma_L = sigma_w, V_D = V_F, level unchanged. (a) If sigma_L > sigma_w: M/sigma_L < M/sigma_w i.e. V_D < V_F -> level rises. (b) If sigma_L < sigma_w: V_D > V_F -> level falls.
+- ILLUSTRATION 6.22: Jeweler sells crown of weight 9.0 N; weight in water 8.0 N. (a) Is it pure gold (relative density of gold = 9.3)? (b) If copper mixed (relative density 8.9), find mass of pure gold. Sol (a): In air T_1 = mg = 9.0 N; in water T_2 = mg - B, so B = mg - T_2. Density of crown: rho_c = m/V_c = mg/(V_c g) = mg/(B/rho_w) = mg rho_w / B = mg rho_w/(mg - T_2). T_2 = 8.0 N; rho_c = (9.0 N)(1000 kg/m^3)/(9.0 N - 8.0 N) = 9.0 x 10^3 kg/m^3. Given density of gold 9.3 g/cm^3; since calculated density less, not pure gold. (b) m = 9 N/10 = 0.90 kg = 900 g; m' = 8 N/10 = 0.80 kg = 800 g. Volume of gold = m/9.3; volume of copper = (900 - m)/8.9. Archimedes: loss of weight = buoyant force: (900 - 800)g = (m/9.3 + (900 - m)/8.9) x 1 x g => 100 = m/9.3 + 900/8.9 - m/8.9 => m/8.9 - m/9.3 = 1.1236 => m = 232.5 g.
+(3) Figures:
+- Two spring-balance FBDs: crown in air (T_1 up, mg down) and crown in water (T_2 up, F_B up, mg down), beaker of water.
+(4) No tables.
+
+PAGE 5 (6.21):
+(1) Theory:
+- Floating body: B = mg (for floating body); v rho g = V d g.
+- Important Points: in air net downward force = mg = Vdg (weight); in liquid of density sigma net downward force = mg - B; Buoyant force = Vdg - v rho g; apparent weight = mg - B; body feels lighter due to buoyant force, buoyant force = loss in weight (= v rho g); net force on floating object zero (weight = buoyant force); Buoyant force in accelerating fluids: body dipped in liquid density rho_L in elevator with acceleration a: F = V rho_L g_eff, g_eff = |g - a|.
+- Centre of Buoyancy: centre of gravity of displaced fluid = buoyant centre / centre of buoyancy; buoyant force applied there. With solid density rho_s, fluid density rho_l, submerged volume V_s, total volume V: W = B => V rho_s g = V_s rho_l g => V_s/V = rho_s/rho_l. Net torque zero: centre of gravity and buoyant centre lie on same vertical line.
+(2) Worked examples:
+- ILLUSTRATION 6.23: Boat with pieces of material floating in pond; water level on unloading if piece (a) floats (b) sinks? Sol: Initially (V_D)_before rho_w g = (M + m)g; (V_D)_before = (M + m)/rho_w = M/rho_w + m/rho_w. (a) Objects float: (V_D)_ship = M/rho_w, (V_D)_objects = m/rho_w; (V_D)_after = M/rho_w + m/rho_w = (V_D)_before -> water level same. (b) Objects sink: (V_D)_ship = M/rho_w, (V_D)_objects = m/rho_o; (V_D)_after = M/rho_w + m/rho_o < (V_D)_before -> water level falls.
+- ILLUSTRATION 6.24: Liquid density rho in beaker of cross section S up to height H; cylinder of mass m and cross section s floats; atmospheric pressure p_0. Find pressure (a) at top face A, (b) at bottom face C of cylinder, (c) at base B of beaker; can the three be equal? Sol: (a) p_A = atmospheric pressure = p_0. (b) p_C = p_0 + mg/s. (c) p_B = p_0 + rho g H. If free fall (satellite), g -> 0: p_A = p_C = p_B = p_0 [as weight = 0].
+(3) Figures:
+- Sphere floating (B up, mg down) beside fully submerged sphere.
+- Floating body showing C.G. of body and C.G. of displaced volume V_s below it, total volume V.
+- Boat in pond (rho_w), second boat with stones sunk at bottom (rho_w).
+- Beaker: cylinder (mass m, cross-section s) floating, top face A, bottom face C, base B, liquid height H, beaker cross-section S.
+
+PAGE 6 (6.22):
+(1) Theory: none (all illustrations).
+(2) Worked examples:
+- ILLUSTRATION 6.25: Fraction of iceberg beneath sea surface: rho (sea water) = 1.028 x 10^3 kg/m^3, d (ice) = 0.917 x 10^3 kg/m^3. Sol: Weight = Buoyant force: V d g = v rho g; v/V = d/rho = 0.917x10^3/1.028x10^3 = 0.892. About 89.2% of iceberg remains inside.
+- ILLUSTRATION 6.26: Cubical wood block 10 cm side floats at oil-water interface, lowest surface 2 cm below interface; heights of oil and water columns 10 cm each, rho_oil = 0.8 g/cc. Find (a) mass of block, (b) liquid pressure at lower surface. Sol: (a) mg = B_oil + B_water = 8x10^2 x rho_oil g + 2x10^2 rho_w g => m = 800 x 0.8 + 200 x 1 = 640 + 200 = 840 g. (b) P_oil + P_w = (10/100)(0.8x10^3)(9.8) + (2/100)(1x10^3)(9.8) = 980 N/m^2 (using h_oil = 10 cm, h_w = 2 cm above lower surface).
+- ILLUSTRATION 6.27: Cube of wood supporting 200 g mass just floats; when mass removed cube rises by 2 cm. Find size of cube. Sol: "just floats" = fully under water. (m + 200)g = l^3 rho g ... (i); when mass removed mg = (l - 2) l^2 rho g ... (ii). Subtracting: 200 = rho [l^3 - (l-2) l^2] => l = 10 cm (using rho = 1 g/cc of water).
+- ILLUSTRATION 6.28: Cylindrical ice block of height H floating in water, 10% of volume outside water. Kerosene oil (relative density = 0.8) poured slowly on top; oil does not mix. (a) How does volume of ice above water level change? (b) Thickness of kerosene layer when 20% of ice volume above water surface? (c) Ratio of volume of ice in kerosene to volume in water after kerosene rises above top of ice (block completely submerged); neglect melting. Sol: 90% of ice volume inside water => relative density of ice = 0.9. (a) Pouring kerosene increases pressure at bottom of ice cylinder, pushes ice out of water; after block completely submerged no change in pressure difference; ice block does not move after this. (b) A = cross-section of cylinder, H = height, F_1 = force on top due to atmospheric pressure P_0, F_2 = force on bottom due to water pressure. Equilibrium F_2 = F_1 + W ... (i): [P_0 + rho_k g x + rho_w g (0.8H)] A = P_0 A + A H rho_ice g (with x = kerosene layer thickness).
+(3) Figures:
+- Iceberg: B up, mg down.
+- Oil (10 cm) over water (10 cm) with cube 10 cm, 8 cm in oil, 2 cm in water.
+- (a) Cube with 200 g mass on top, submerged depth l; (b) cube alone, 2 cm above water, l - 2 submerged.
+- Ice cylinder in kerosene oil layer over water: F_1 down on top, W down, F_2 up, x = kerosene thickness, 0.8H in water.
+(4) No tables.
+
+===== BATCH pages 25-26 =====
+
+PAGE 1:
+(1) THEORY (top of page, continuation of ice-in-kerosene/water problem):
+(rho_k/rho_w) x + 0.8H = (rho_ice/rho_w) H
+or 0.8x + 0.8H = 0.9H => x = H/8
+Archimedes principle form: Buoyancy force = weight of cylinder = weight of water displaced + weight of kerosene displaced = W: 0.8HA rho_w g + xA rho_k g = HA rho_ice g
+(c) Ah_1 rho_k g + Ah_2 rho_w g = A(h_1+h_2) rho_ice g; solving gives h_1 = h_2
+
+SECTION: BUOYANT FORCE IN ACCELERATING FLUID
+Body submerged in liquid density rho accelerating upwards with acceleration a:
+F_b - mg = ma, or F_b = m(g+a); m = mass of displaced liquid = V rho, so F_b = rho V (g+a)
+
+Important Points:
+- F_buoyant = V_displaced rho_liquid g_eff (use effective gravity g_eff)
+- Vertical acceleration: B = V_dis rho_w (g+a) if up; B = V_dis rho_w (g-a) if down; g_eff = (g+a) or (g-a)
+- Horizontal acceleration: free surface inclines at tan(theta) = a/g; buoyancy acts normal (perpendicular) to free surface, not vertical: B = V_dis rho_w sqrt(g^2 + a^2); g_eff = sqrt(g^2 + a^2)
+
+(2) Worked Example — ILLUSTRATION 6.29:
+Setup: Wooden cylinder length L, radius R, density rho, small metal piece mass m (negligible volume) attached at one end. Find minimum m so rod floats vertically in liquid of density sigma.
+Method: For stable equilibrium CG below center of buoyancy; minimum m when they coincide.
+- Translational equilibrium: (M+m)g = pi R^2 h sigma g ... (i), where M = pi R^2 L rho (h = immersed length)
+- y_cm = (M)(L/2) + m(0) over (m+M) = ML / [2(m+M)] ... (ii)
+- For minimum m, y_cm = h/2: h/2 = ML/[2(m+M)] => h = ML/(m+M) ... (iii)
+- Substituting: (M+m)g = pi R^2 sigma g * [ML/(m+M)]
+- (M+m)^2 = pi R^2 sigma ML
+- M+m = sqrt(M pi R^2 sigma L) = sqrt(pi R^2 L rho * pi R^2 sigma L)
+- Answer: m = pi R^2 L sqrt(sigma rho) - pi R^2 L rho = pi R^2 L rho ( sqrt(sigma/rho) - 1 )
+
+(3) FIGURES:
+- FIG: Cylinder floating in two layers — top kerosene oil (immersion h_1), bottom water (immersion h_1); labels Kerosene oil, Water.
+- FIG: Beaker with upward arrow a; submerged block, F_b up arrow, weight down arrow.
+- FIG: Two beakers side by side with cylinder (length L, immersed l, density rho_w): left B = V_dis rho_w (g+a), a up, g_eff = (g+a); right B = V_dis rho_w (g-a), a down, g_eff = (g-a); point A, forces g and a shown.
+- FIG: Beaker with horizontal acceleration a, tilted cylinder (L), tilted liquid surface angle theta; B = V_dis rho_w sqrt(g^2 + a^2); g_eff = sqrt(g^2 + a^2); rho_w at bottom.
+- FIG (Illustration 6.29): vertical rod in liquid, immersed length h, L/2 to top, center C, y_cm marked from bottom.
+
+PAGE 2:
+(1) THEORY: none beyond example solutions.
+
+(2) Worked Examples:
+
+ILLUSTRATION 6.30:
+Setup: Cylinder floating in beaker of water (cylinder density sigma, water rho_w); change in submerged length when beaker accelerates upward with a?
+Method:
+- At rest: B = mg; (lA) rho_w g = (LA sigma) g => l = L(sigma/rho_w)
+- Accelerating: B - mg = ma => (l'A) rho_w g_eff - (LA sigma) g = (LA sigma) a; l'A rho_w (g+a) = LA sigma (g+a)
+- Answer: l' = L(sigma/rho_w) — no change in submerged length.
+
+ILLUSTRATION 6.31:
+Setup: Same cylinder; change in submerged length when beaker accelerates horizontally with a.
+Method: tan(theta) = a/g => cos(theta) = g/sqrt(g^2 + a^2); B cos(theta) = mg; (l'A) rho_w g_eff cos(theta) = (LA sigma) g; l'A rho_w sqrt(g^2+a^2) * g/sqrt(g^2+a^2) = LA sigma g
+- Answer: l' rho_w = L sigma => l' = L(sigma/rho_w) — submerged length unchanged.
+
+ILLUSTRATION 6.32:
+Setup: Solid sphere mass m = 2 kg, specific gravity s = 0.5, held stationary in water tank by thread to bottom; tank accelerates vertically upward with a = 2 m/s^2. rho = 1000 kg/m^3, g = 10 m/s^2.
+(a) Tension in thread; (b) if thread snaps, acceleration of sphere relative to tank.
+Method:
+- Density of sphere = s rho = 0.5 * 1000 = 500 kg/m^3; V = m/(s rho)
+- Mass of displaced water m_rho = m/s = 2/0.5 = 4 kg
+- (a) g' = g + a = 12 m/s^2; upthrust F = m_rho (g+a) = 48 N
+- FBD: F - mg - T = ma => T = F - mg - ma = 24 N
+- (b) Thread snaps: F - mg = mb => b = 14 m/s^2 (absolute). Relative to tank: b - a = 12 m/s^2 upward.
+Answers: (a) T = 24 N; (b) b - a = 12 m/s^2.
+
+(3) FIGURES:
+- FIG (6.30, at rest): beaker, cylinder length L, immersed l, density sigma, water rho_w, upward arrow a.
+- FIG (6.30, accelerating): same beaker with B up-right arrow, mg down arrow, immersed l', rho_w.
+- FIG (6.31, accelerating): beaker with horizontal arrow a, tilted cylinder (L, sigma), tilted surface angle theta, B at angle, B cos(theta) horizontal component, mg down, immersed l, rho_w.
+- FIG (6.32, sphere in tank): tank of water with sphere tied by thread to bottom.
+- FIG (6.32a FBD): sphere with mg down, F up (two up arrows = buoyancy), T down, dashed ma up arrow.
+- FIG (6.32b FBD): sphere with mg down, F up, dashed mb up arrow.
+
+(4) No tables of formulae on this page.

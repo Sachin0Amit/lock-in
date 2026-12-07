@@ -1,12 +1,13 @@
 # BRIEF seat 506 — lesson 5.6 'The Gravitation Register' (part-pf506.ts, letter R)
 
-Read `docs/research/pf-ch05-wip/SPEC_CORE.md` FIRST and obey every rule. This brief adds YOUR arc. This seat is the CHAPTER REVIEW — collects and re-works; no new laws.
+Read `docs/research/pf-ch05-wip/SPEC_CORE.md` FIRST and obey every rule. This brief adds YOUR arc.
+REFERENCE EXTRACTS ON DISK (study before writing; study-never-reproduce absolute): `docs/research/pf-ch05-wip/p2-ch5-ref.txt` (Cengage P2 ch.5 Gravitation scan transcription) + `docs/research/pf-ch05-wip/p2-ch6-ref.txt` (Cengage P2 ch.6 Fluid Mechanics scan transcription; the hydrostatics/Archimedes register) + the NCERT anchors logged in SOURCE_LOG physics-pf-ground-ch05. Quote only the PINNED numbers below; the extracts are for structure, register and verification. This seat is the CHAPTER REVIEW — collects and re-works; no new laws.
 
 ## Identity
 - File: `docs/research/pf-ch05-wip/part-pf506.ts`; export `lessonPf506`; harness `v-pf506.ts`.
 - id `pf-the-gravitation-register`, number `5.6`, title `The Gravitation Register`.
 - concepts (exact, 7): `['gravitation', 'g', 'pressure', 'buoyancy', 'relative density', 'orbital motion', 'escape speed']`
-- sources (exact): `['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph108-gravitation-deep']`
+- sources (exact): `['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph107-gravitation-deep']`
 - prerequisites: `['pf-the-universal-law', 'pf-mass-weight-and-g', 'pf-thrust-pressure-and-hydrostatics', 'pf-archimedes-and-apparent-weight', 'pf-g-variation-and-satellites']`
 
 ## Arc (sections in order)

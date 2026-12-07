@@ -5,7 +5,7 @@ ONE TypeScript file at `docs/research/pf-ch05-wip/part-pf5XX.ts`. No other files
 
 ## File shape (mirror `docs/research/pf-ch04-wip/part-pf401.ts` — read it once as the shape mirror)
 1. First line: `import type { Lesson } from '../../../src/data/library/types'` — the ONLY import.
-2. A palette const + SVG helper functions (see below), named with YOUR seat letter suffix (G/H/I/J/K/L per the brief — ch.4 uses G-L, NOT ch.3's A-F, because all six parts concatenate into one ch-04.ts).
+2. A palette const + SVG helper functions (see below), named with YOUR seat letter suffix (M/N/O/P/Q/R per the brief — all six parts concatenate into one ch-05.ts, so the letters must be DISTINCT per seat).
 3. `export const lessonPf5XX: Lesson = { ... }` (export name given in the brief).
 
 ## Helpers (exact pattern; YOUR seat letter L replaces X everywhere (M for 501, N for 502, O for 503, P for 504, Q for 505, R for 506): cM/fM/pf5MSvg for seat 501, cN for 502, cO for 503, cP for 504, cQ for 505, cR for 506)
@@ -14,15 +14,15 @@ const cM = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e'
 const fM = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5MSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
-const pf5MTxt = (x: number, y: number, s: string, size = 13, color = cG.ink, anchor = 'middle', weight = '600'): string =>
-  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fG}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const pf5MTxt = (x: number, y: number, s: string, size = 13, color = cM.ink, anchor = 'middle', weight = '600'): string =>
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${fM}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
 const pf5MLine = (x1: number, y1: number, x2: number, y2: number, color = cG.ink, w = 2.5, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf5MBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf5MCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf5MArrow = (x1: number, y1: number, x2: number, y2: number, color = cG.ink, w = 2.5): string =>
+const pf5MArrow = (x1: number, y1: number, x2: number, y2: number, color = cM.ink, w = 2.5): string =>
   pf5MLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 ```
 (Swap every M for your seat letter. The palette values stay identical. NOTE: the label stroke is CONDITIONAL on the fill not being white — the RUN 5 halo law; copy the helpers exactly as written, never the unconditional-halo variant.)
@@ -54,7 +54,7 @@ const pf5MArrow = (x1: number, y1: number, x2: number, y2: number, color = cG.in
 - No Markdown syntax anywhere in text fields.
 - Scientific notation in prose: `$9.4607 \\times 10^{15}\\ \\text{m}$` style.
 - **SUPERSCRIPT NOTATION LAW (amendment 15, ABSOLUTE):** in every PLAIN-TEXT field — SVG figure text (including aria-labels), table cells, quiz q/options/explain, captions, objectives, terms, `answer` strings, `example.answer` — a power renders as a true Unicode superscript: `m/s²`, `m s⁻²`, `kg m/s²`, `cm²`, `2ⁿ` — NEVER `m/s2` or `m/s^2`. Carets live ONLY inside `$...$` KaTeX spans and latex:/formula: fields. In prose text fields, prefer `$m/s^2$` KaTeX; in SVG labels and short `answer` strings use the Unicode `²`/`³`/`⁻¹`/`⁻²` glyphs (they render fine in the site fonts).
-- g = 10 m/s² throughout chapter 4 (stated openly in your seat's opening; the school register convention).
+- g = 9.8 m/s² throughout chapter 5 (stated openly in your seat's opening; the chapter's pinned convention — the briefs' numbers assume it: 50 kg → 490 N, 1 kgf = 9.8 N, 2.5 kg → 24.5 N).
 
 ## SVG rules (hard)
 - Every svg: `role="img"` + honest `aria-label`; ALL text ≥ 8px inside the viewBox; ~0.6 × fontSize px per character for width planning; no overlapping labels AND no line/stroke/axis crossing through any text (the RUN 5/6 VLM-sweep law: keep every label inside a clear rectangle of whitespace — check each label's left/right/top/bottom neighbours before placing it; a label riding near a stroke needs ≥ 8px clearance on every side).
@@ -62,7 +62,7 @@ const pf5MArrow = (x1: number, y1: number, x2: number, y2: number, color = cG.in
 - Palette fills only (dark-mode safe, no pure black/white text except `white` on colored fills); ≥ 8px margins.
 - Figures must be referenced by surrounding prose; captions are one accurate line each.
 - Superscripts inside SVG text: Unicode glyphs only (`m/s²`, `kg m/s²`, `s⁻²`) — NEVER caret forms and NEVER plain `m/s2` (amendment 15; the RUN-6 rider closed exactly this class in ch.3 — do not reintroduce it).
-- Graph figures: draw axes with pf4?Line, tick marks + numeric labels at honest scale, the curve as a polyline of pf4?Line segments at TRUE SLOPES (recompute before drawing), and area shading (if used) as `<polygon>` with a faint fill from the palette (e.g. fill '#fef3c7' opacity 0.55 — never a text-bearing fill).
+- Graph figures: draw axes with pf5?Line, tick marks + numeric labels at honest scale, the curve as a polyline of pf5?Line segments at TRUE SLOPES (recompute before drawing), and area shading (if used) as `<polygon>` with a faint fill from the palette (e.g. fill '#fef3c7' opacity 0.55 — never a text-bearing fill).
 
 ## Quality bar (hard)
 - Quiz: exactly 5 items × 4 plausible options; the answer indexes match the brief's EXACT key, in order; every `explain` ≥ 60 chars; the correct option carries the pinned value/phrase.
