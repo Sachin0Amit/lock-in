@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-07 (parallel lanes shipped: PHYSICS RUN 6 — foundation-physics ch.4 'Force and Newton's Laws' whole-chapter close 6-of-6, the first fully-clean first-launch swarm, e2e 270/270 + VLM 78-crop green, the book 4 of 10; CS RUN 29 — DLD ch.6 Sequential Logic whole-chapter open-and-close 5-of-5, the 15-part swarm + verify-first engine, ch.1-6 COMPLETE 35 lessons, e2e-cs29 all-pass with two first-ride catches fixed)",
+  "updated": "2026-12-08 (PHYSICS RUN 7 — foundation-physics ch.5 'Gravitation at First Pass' whole-chapter close 6-of-6, 44,308 words, e2e 270/270 + VLM 50-crop green with one defect fixed at source, the book 5 of 10 HALF-WAY; a concurrent physics-lane invocation reconciled per FIRST-SHIPPED-STANDS)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3657,5 +3657,13 @@
     "firstRideCatches": "6.3's formula NAME carried $S$ into a plain-rendered field; 6.R's term 'Mod-$N$ counter' the same — both fixed at the WIP source (plain text), reassembled, repacked, re-ridden",
     "gates": "verify-cs-dld-ch06 184/184; ch05 regression 230/230; ch04 regression 145/145 (both census pins 30→35); lint 0; tsc: full-repo OOMs on the 4 GB box — touched-surface (ch-06.ts+book.ts+types) 0 errors, baseline files untouched; lib:pack PASS 419 lessons; e2e-cs29 ALL PASS (5 seats, both viewports + dark, quiz 5/5 live on 6.R); DOM overlap 0 × 5",
     "push": "run-end push recorded in WORKLOG"
+  },
+  "physicsRun7": {
+    "run": "PHYSICS RUN 7 (2026-12-07/08, the owner-directed continuing session)",
+    "what": "foundation-physics ch.5 'Gravitation at First Pass' OPENED and CLOSED COMPLETE 6/6 — the 13 Drive-TOC planned titles folded into the honest 6-seat spine (5.1 The Universal Law; 5.2 Mass, Weight and g; 5.3 Thrust, Pressure and Hydrostatics; 5.4 Archimedes and Apparent Weight; 5.5 g's Variations and the Satellite Register; 5.6 The Gravitation Register), 44,308 chapter words",
+    "references": "Cengage P2 ch.5 Gravitation (Drive id 1D5-l0hhuhCpNMN_8GgwoxHDjzJe9tPVV, 24 pp VLM-extracted, 48,997 chars) + Cengage P2 ch.6 Fluid Mechanics (id 1nqhxCnmvei971w_gCjq7kNSlG-kwQYMY, 26 pp, 57,529 chars) + NCERT class 11 keph107 + class 9 ch.10 register + exemplar — SOURCE_LOG physics-pf-ground-ch05",
+    "gates": "pin_check_pf5 63/63; six harnesses engines 10/9/10/10/12/10 + pins 56/56 x6; verify-pf-ch05 482/482 (PT + CLOSED-Z); tsc 0 physics; lint 0 errors; lib:pack + lib:check PASS (436 lessons); routes 200 x6; e2e-pf5-direct 270/270 ALL GREEN (floors recalibrated to 85% of measured live 8/42/29/53/71/55 -> 2/35/24/45/60/46); VLM sweep 50 crops: 49 first-pass PASS + 1 real defect (the pf-56 orbit figure's dashed radius line through the 'Earth' label) fixed at part level, re-captured + re-audited PASS x2 themes",
+    "collision": "a concurrent physics-lane invocation banked the same chapter (f71590f retry-swarm + deb2d4f re-extract + b27b571 assembly, which reversed the keph107/fluid source-key edits as its 'unauthorized agent harness edits'); FIRST-SHIPPED-STANDS applied: the sibling's committed line stands as the registry truth (keph108 key, no fluid key in 503/504 sources), the orchestrator's novel defect fix (the Earth-label relocation) re-derived on top; both lines' assemblies converged byte-identically except the fix",
+    "book": "foundation-physics stands 5 of 10 chapters complete (~200,200 words), HALF-WAY"
   }
 }

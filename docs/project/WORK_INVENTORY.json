@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 20:04:19 (Asia/Kolkata)",
+  "generated": "2026-12-07 21:25:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -45737,7 +45737,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -47261,26 +47261,409 @@
             "number": 5,
             "slug": "gravitation-first-pass",
             "title": "Gravitation at First Pass",
-            "summary": "Newton’s law of gravitation at school depth: mass against weight, g and its variation with height and depth loosely described, the weightlessness taster, and thrust, pressure and Archimedes’ principle as the fluid doorway the mechanics book later deepens.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Universal Law",
-              "Mass, Weight and g",
-              "Thrust and Pressure",
-              "Archimedes at First Pass",
-              "Apparent Weight",
-              "Gravity and Gravitation",
-              "Variation of Acceleration Due to Gravity",
-              "Height of Satellite",
-              "Weightlessness in a Satellite",
-              "Gravity and Weight",
-              "Hydrostatic Pressure",
-              "Escape Speed",
-              "Effect of Shape of Earth"
+            "summary": "Newton’s law of gravitation at school depth: mass against weight, g and its variation with height, depth and latitude loosely described, the weightlessness taster, and thrust, pressure and Archimedes’ principle as the fluid doorway.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-the-universal-law",
+                "number": "5.1",
+                "title": "The Universal Law",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7989,
+                "readMins": 40,
+                "concepts": [
+                  "gravitation",
+                  "universal law of gravitation",
+                  "gravitational constant G",
+                  "inverse-square law",
+                  "superposition",
+                  "gravitational mass",
+                  "gravity versus gravitation"
+                ],
+                "objectives": [
+                  "State the universal law of gravitation exactly, name every symbol in F = Gm₁m₂/r² with its unit, and explain why the unit of G is forced to be N m²/kg²",
+                  "Evaluate the gravitational pull between two masses — from a 1 kg laboratory pair to the Earth and Moon — and explain how one tiny constant covers every scale",
+                  "Apply the inverse-square clause to predict the force when the separation is doubled, tripled or halved, alone or combined with changes of mass",
+                  "Add gravitational forces by superposition, including perpendicular pulls (30 N + 40 N → 50 N) and signed addition along a line",
+                  "Distinguish gravitation from gravity and gravitational mass from inertial mass, and state the equivalence that connects the two definitions of mass"
+                ],
+                "prerequisites": [
+                  "pf-f-ma-and-action-reaction"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "callout": 6,
+                  "equation": 1,
+                  "figure": 2,
+                  "table": 2,
+                  "example": 3,
+                  "list": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "historical": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 10
+              },
+              {
+                "id": "pf-mass-weight-and-g",
+                "number": "5.2",
+                "title": "Mass, Weight and g",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7576,
+                "readMins": 38,
+                "concepts": [
+                  "acceleration due to gravity",
+                  "g from G",
+                  "mass versus weight",
+                  "kilogram-force",
+                  "free fall",
+                  "spring balance",
+                  "beam balance"
+                ],
+                "objectives": [
+                  "Derive g = GM/R² from the universal law and Newton’s second law, and evaluate it at the Earth’s surface as 9.77 ≈ 9.8 m/s² from the register constants G, M and R",
+                  "Distinguish mass from weight — quantity of matter versus gravitational pull, kilogram versus newton, constant versus place-dependent — and convert between them with W = mg",
+                  "Explain the kilogram-force (1 kgf = 9.8 N) and why a shop label printed in kilograms states a mass rather than a force",
+                  "Weigh a 60 kg traveller on Earth (588 N) and on the moon (≈ 100 N), and predict what a beam balance and a spring balance read in each place",
+                  "Show, from the cancellation of the falling mass, why heavy and light bodies fall with the same acceleration, and tell the Aristotle-versus-Galileo story correctly"
+                ],
+                "prerequisites": [
+                  "pf-the-universal-law"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "derivation": 1,
+                  "equation": 1,
+                  "figure": 2,
+                  "callout": 8,
+                  "formula": 2,
+                  "table": 2,
+                  "example": 3,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "definition": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 11
+              },
+              {
+                "id": "pf-thrust-pressure-and-hydrostatics",
+                "number": "5.3",
+                "title": "Thrust, Pressure and Hydrostatics",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8046,
+                "readMins": 40,
+                "concepts": [
+                  "thrust",
+                  "pressure",
+                  "the pascal",
+                  "hydrostatic pressure",
+                  "P = rho g h",
+                  "Pascal's law",
+                  "hydraulic press"
+                ],
+                "objectives": [
+                  "Define thrust and pressure, keep them apart as force and force-per-area, and quote the unit exactly as 1 Pa = 1 N/m²",
+                  "Compute the pressure under a body resting on each of its faces, using the 2.5 kg brick and its 1225/2450/4900 Pa ladder as the anchor register",
+                  "Derive and apply P = ρgh, computing hydrostatic pressure at 1 m, 5 m and 10 m (9800, 49000 and 98000 Pa) and arguing that depth alone decides it",
+                  "Use the half-depth average pressure to find the total force on a vertical dam wall (9.8 × 10⁶ N on the 20 m wide wall), and explain the dam’s thick-based profile",
+                  "Apply Pascal’s law to a hydraulic press, showing how a 10:1 area ratio turns a 50 N input into a 500 N output, and state the travel trade that conserves work"
+                ],
+                "prerequisites": [
+                  "pf-mass-weight-and-g"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 27,
+                  "callout": 10,
+                  "list": 1,
+                  "equation": 2,
+                  "table": 3,
+                  "example": 3,
+                  "figure": 2,
+                  "derivation": 1,
+                  "formula": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 4,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              },
+              {
+                "id": "pf-archimedes-and-apparent-weight",
+                "number": "5.4",
+                "title": "Archimedes and Apparent Weight",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6926,
+                "readMins": 35,
+                "concepts": [
+                  "buoyant force",
+                  "Archimedes' principle",
+                  "apparent weight",
+                  "relative density",
+                  "float and sink law",
+                  "displaced fluid",
+                  "floating equilibrium"
+                ],
+                "objectives": [
+                  "State Archimedes’ principle verbatim, and trace the upthrust to the pressure difference between a submerged body’s top and bottom faces",
+                  "Run the buoyancy ledger F = ρVg for a fully submerged body, and compute the apparent weight a spring balance reports in water",
+                  "Predict float, hover or sink from the density comparison, and find the submerged fraction of a floating body such as the iceberg (91.7%)",
+                  "Convert between density and relative density in both directions, and explain why relative density is a pure number with no unit"
+                ],
+                "prerequisites": [
+                  "pf-thrust-pressure-and-hydrostatics"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 25,
+                  "callout": 7,
+                  "equation": 3,
+                  "derivation": 2,
+                  "figure": 2,
+                  "list": 2,
+                  "example": 3,
+                  "table": 2,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              },
+              {
+                "id": "pf-g-variation-and-satellites",
+                "number": "5.5",
+                "title": "g’s Variations and the Satellite Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7110,
+                "readMins": 36,
+                "concepts": [
+                  "variation of g with height",
+                  "variation of g with depth",
+                  "shape of the Earth",
+                  "orbital velocity",
+                  "geostationary satellite",
+                  "weightlessness in orbit",
+                  "escape speed"
+                ],
+                "objectives": [
+                  "Apply the height law g = gR²/(R+h)² to evaluate g at altitude: 2.45 m/s² at h = R, 1.089 m/s² at h = 2R, and 9.7 m/s² at 32 km by the small-height shortcut",
+                  "Derive and apply the depth law g = g(1 − d/R) for a uniform Earth: 4.9 m/s² at depth R/2 and zero at the centre, fading linearly where the height law fades as an inverse square",
+                  "Explain the latitude variation of g — 9.83 m/s² at the poles against 9.78 m/s² at the equator — through the equatorial bulge, with the spin term ω²R = 0.034 m/s² as the rider",
+                  "Compute the satellite register: the near-surface orbital speed 7.92 km/s with its 84.6-minute period, the 5.6 km/s orbit at h = R, and the geostationary ring at about 36000 km with a 24-hour period",
+                  "Explain weightlessness in orbit as free fall together — gravity at the ISS’s 400 km still runs at 8.7 m/s², 89% of the surface value — and verify the escape speed 11.2 km/s = √2 × 7.92 km/s"
+                ],
+                "prerequisites": [
+                  "pf-archimedes-and-apparent-weight"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "derivation": 3,
+                  "equation": 3,
+                  "example": 3,
+                  "callout": 4,
+                  "figure": 2,
+                  "table": 2,
+                  "list": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 10
+              },
+              {
+                "id": "pf-the-gravitation-register",
+                "number": "5.6",
+                "title": "The Gravitation Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6661,
+                "readMins": 33,
+                "concepts": [
+                  "gravitation",
+                  "g",
+                  "pressure",
+                  "buoyancy",
+                  "relative density",
+                  "orbital motion",
+                  "escape speed"
+                ],
+                "objectives": [
+                  "Read the chapter’s formula wall as one connected system — sixteen statements from F = Gm₁m₂/r² to vₑ = √(2gR) — and quote each with its pinned numbers",
+                  "Re-work the classic five cold: the h = R satellite (2.45 m/s² and 5.6 km/s), the moon weight pair (588 N and about 100 N), the dam thrust (9.8 × 10⁶ N), the spring balance (49 N falling to 29.4 N) and the half-depth mine (4.9 m/s²)",
+                  "Retire the chapter’s six standing misconceptions with register numbers, from \"heavier falls faster\" to \"weightlessness means no gravity\"",
+                  "Place the escape ladder (11.2 km/s Earth, 2.38 km/s Moon) and the Kepler III taster (the 27.3-day ratio) in the chapter’s frame, and hand on to Work, Energy and Power"
+                ],
+                "prerequisites": [
+                  "pf-the-universal-law",
+                  "pf-mass-weight-and-g",
+                  "pf-thrust-pressure-and-hydrostatics",
+                  "pf-archimedes-and-apparent-weight",
+                  "pf-g-variation-and-satellites"
+                ],
+                "sources": [
+                  "cengage-p2-gravitation",
+                  "ncert-class9-gravitation",
+                  "ncert-keph108-gravitation-deep"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 20,
+                  "figure": 2,
+                  "list": 1,
+                  "table": 3,
+                  "callout": 3,
+                  "derivation": 1,
+                  "example": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44308
           },
           {
             "number": 6,
@@ -67348,14 +67731,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 571,
-      "totalLines": 393269,
+      "srcFilesTracked": 572,
+      "totalLines": 395633,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 350522,
+        "src/data/library (content model + books)": 352886,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -125456,34 +125839,606 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fd9e04523e636a94f219c74aa11bc0dcfa5a9880",
+      "short": "fd9e045",
+      "date": "2026-12-07 14:32",
+      "message": "cs-author: dld ch.6 closed 5-of-5 — 6.1 Flip-Flops and Their Triggering, 6.2 Analysis, 6.3 Reduction and Assignment, 6.4 Counter Design, 6.R Unit Review (DLD ch.1-6 COMPLETE, 35 lessons)",
+      "filesChanged": 43,
+      "insertions": 16591,
+      "deletions": 63,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 988,
+          "del": 36
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/COMMON_SPEC.md",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/mano-ch6-ref.txt",
+          "add": 4914,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld61-a.ts",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld61-b.ts",
+          "add": 298,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld61-c.ts",
+          "add": 341,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld62-a.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld62-b.ts",
+          "add": 220,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld62-c.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld63-a.ts",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld63-b.ts",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld63-c.ts",
+          "add": 393,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld64-a.ts",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld64-b.ts",
+          "add": 227,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld64-c.ts",
+          "add": 495,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld6R-a.ts",
+          "add": 392,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld6R-b.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/part-dld6R-c.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/pins-dld6.txt",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/spec-dld61.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/spec-dld62.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/spec-dld63.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/spec-dld64.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch06-wip/spec-dld6R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs29.py",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs29.sh",
+          "add": 118,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_cs29_meta.py",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs29.py",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld6.py",
+          "add": 498,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_cs29.ts",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe_dollars_cs29.ts",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "scripts/rekey_6r_quiz.py",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch06.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-06.ts",
+          "add": 4552,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7a0347e97e953ff7f77be62eed13e33b65ec3cf1",
+      "short": "7a0347e",
+      "date": "2026-12-07 14:35",
+      "message": "cs-author: RUN 29 push record — fd9e045 synced (names the content-tree sha it verified; rides on top, lands verified by the next ls-remote)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e69b5f3eba77588019c87c77d42e9ebecb6938bf",
+      "short": "e69b5f3",
+      "date": "2026-12-07 14:56",
+      "message": "PHYSICS RUN 7 infrastructure banked (post-recycle recovery): the mid-session platform recycle wiped the uncommitted ch.5 pipeline (the standing pattern; the pushed RUN-6 line survived intact via the bank-first law — tree reset to the fetched 7a0347e which carries it); rebuilt from the run plan: pin_check_pf5.py 63/63 GREEN + the ch.5 harness seats (engines 10/9/10/10/12/10 ALL GREEN) + SPEC_CORE (letters M-R, the real-constant register) + six seat briefs + the reference re-download running — bank-first BEFORE the swarm this time",
+      "filesChanged": 19,
+      "insertions": 1640,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/SPEC_CORE.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf501.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf502.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf503.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf504.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf505.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf506.md",
+          "add": 42,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf501.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf502.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf503.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf504.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf505.ts",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf506.ts",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_pf_harnesses.py",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf5.py",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/recover_pf5_briefs.py",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "scripts/recover_pf5_pipeline.py",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "scripts/recover_pf5_pipeline2.py",
+          "add": 106,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea11358cb947caf9be7d6cb5727f6a4edd989501",
+      "short": "ea11358",
+      "date": "2026-12-07 15:24",
+      "message": "PHYSICS RUN 7 reference bank + swarm parts: the p2-ch5/p2-ch6 VLM extracts (Cengage P2 ch.5 Gravitation 24pp + ch.6 Fluid Mechanics 26pp, Drive ids 1D5-l0hhuhCpNMN_8GgwoxHDjzJe9tPVV + 1nqhxCnmvei971w_gCjq7kNSlG-kwQYMY) + NCERT keph107/class-9 register/exemplar anchors + SOURCE_LOG physics-pf-ground-ch05; SPEC_CORE template fixes (cM/fM helper refs, g=9.8 law, pf5 line helpers); briefs 503/504 sources + cengage-p2-fluid, 506 keph107; the six seat parts LANDED GREEN (engines 10/9/10/10/12/10, pins 56/56 x6 after the 506 keph seam fix) — bank-first before assembly",
+      "filesChanged": 24,
+      "insertions": 6803,
+      "deletions": 13,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/SPEC_CORE.md",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/keph107-ncert-class11-gravitation.txt",
+          "add": 1988,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/ncert-class9-exemplar-keep110.txt",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/ncert-class9-gravitation-register.txt",
+          "add": 876,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/p2-ch5-ref.txt",
+          "add": 444,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/p2-ch6-ref.txt",
+          "add": 459,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf501.ts",
+          "add": 336,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf502.ts",
+          "add": 372,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf503.ts",
+          "add": 398,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf504.ts",
+          "add": 402,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf505.ts",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf506.ts",
+          "add": 446,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf501.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf502.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf503.md",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf504.md",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf505.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/spec-pf506.md",
+          "add": 3,
+          "del": 2
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf503.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf504.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf506.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_pf5.py",
+          "add": 462,
+          "del": 0
+        },
+        {
+          "path": "scripts/extract_pf5_refs.py",
+          "add": 65,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f71590f056c8b64d7277afda2ca587584649c583",
+      "short": "f71590f",
+      "date": "2026-12-07 15:25",
+      "message": "PHYSICS RUN 7: all six ch.5 seats banked green on the retry swarm — v-pf501 10/10 + 56/56, v-pf502 9/9 + 56/56, v-pf503 10/10 + 56/56 (after the orchestrator repaired the seat's unauthorized harness edit: the unscanned cengage-p2-fluid source key removed, the pinned two-source expectation restored), v-pf504 10/10 + 56/56, v-pf505 12/12 + 56/56, v-pf506 10/10 + 56/56 — 61 engine + 336 pins; parts ~7,989/7,576/8,046/6,926/7,110/6,661 words — bank-first BEFORE assembly per the recycle-protection law",
+      "filesChanged": 3,
+      "insertions": 4,
+      "deletions": 2,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf503.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf503.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "deb2d4fa30491b7b0387600a5f297218e23f65be",
+      "short": "deb2d4f",
+      "date": "2026-12-07 15:30",
+      "message": "PHYSICS RUN 7: the Cengage P2 ch.5 'Gravitation' reference bank re-extracted post-recycle (Drive P2 file 5, id 1D5-l0hhuhCpNMN_8GgwoxHDjzJe9tPVV, 59 MB, 72 pp; pp.1-16 at 100 DPI in three VLM batches -> pf-ch05-wip/p2-ch5-ref.txt) — the amendment-9 reference ground restored",
+      "filesChanged": 1,
+      "insertions": 249,
+      "deletions": 401,
+      "files": [
+        {
+          "path": "docs/research/pf-ch05-wip/p2-ch5-ref.txt",
+          "add": 249,
+          "del": 401
+        }
+      ]
+    },
+    {
+      "sha": "b27b5712bd21239aad5cc081ccde1dd40c7fe499",
+      "short": "b27b571",
+      "date": "2026-12-07 15:41",
+      "message": "PHYSICS RUN 7: foundation-physics ch.5 'Gravitation at First Pass' ASSEMBLED + CLOSED — verify-pf-ch05 482/482 ALL GREEN (PT + CLOSED-Z; 44,308 chapter words; quiz keys [1,0,2,3,1]/[2,3,0,1,2]/[0,1,3,2,0]/[3,0,1,2,3]/[1,2,3,0,1]/[2,1,0,3,2]; the two unauthorized agent harness edits repaired (503/504 fluid key, 506 keph107->keph108); tsc 0 physics; lint 0 errors; lib packed + check PASS) — the book stands 5 of 10, HALF-WAY — bank-first",
+      "filesChanged": 8,
+      "insertions": 3424,
+      "deletions": 88,
+      "files": [
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf504.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf506.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf504.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/v-pf506.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_pf5.py",
+          "add": 93,
+          "del": 57
+        },
+        {
+          "path": "scripts/verify-pf-ch05.ts",
+          "add": 937,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 6,
+          "del": 27
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-05.ts",
+          "add": 2384,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 94,
+    "chaptersWritten": 95,
     "chaptersInProgress": 0,
-    "lessonsWritten": 430,
-    "wordsAuthored": 3140938,
-    "termsDefined": 3969,
-    "quizItems": 2150,
-    "exerciseQuestions": 5429,
+    "lessonsWritten": 436,
+    "wordsAuthored": 3185246,
+    "termsDefined": 4026,
+    "quizItems": 2180,
+    "exerciseQuestions": 5501,
     "blockTotals": {
-      "para": 9391,
-      "callout": 3026,
-      "heading": 3036,
-      "list": 459,
-      "terms": 539,
+      "para": 9539,
+      "callout": 3064,
+      "heading": 3079,
+      "list": 465,
+      "terms": 545,
       "image": 53,
-      "equation": 696,
-      "figure": 1406,
-      "derivation": 886,
-      "table": 860,
-      "example": 2115,
-      "quiz": 430,
-      "exercises": 430,
-      "formula": 1647,
+      "equation": 707,
+      "figure": 1418,
+      "derivation": 895,
+      "table": 874,
+      "example": 2135,
+      "quiz": 436,
+      "exercises": 436,
+      "formula": 1654,
       "algorithm": 82
     }
   }

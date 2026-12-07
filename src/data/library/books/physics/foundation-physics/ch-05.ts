@@ -2273,7 +2273,7 @@ export const lessonPf506: Lesson = {
           pf5RTxt(160, 40, 'orbit radius r = R + h = 2R', 9.5, cR.ink),
           `<circle cx="110" cy="132" r="62" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 5"/>`,
           pf5RCircle(110, 132, 31, cR.teal, '#166534', 2),
-          pf5RTxt(110, 136, 'Earth', 9.5, cR.white),
+          pf5RTxt(110, 121, 'Earth', 9.5, cR.white),
           pf5RLine(110, 132, 164, 132, cR.ink, 1.5, '4 3'),
           pf5RTxt(118, 148, 'R', 9.5, cR.white, 'middle', '700'),
           pf5RCircle(172, 132, 4.5, cR.orange),
