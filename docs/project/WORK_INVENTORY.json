@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-07 21:25:20 (Asia/Kolkata)",
+  "generated": "2026-12-07 21:37:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -126408,6 +126408,134 @@
         {
           "path": "src/data/library/books/physics/foundation-physics/ch-05.ts",
           "add": 2384,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a14af2621b353651de1fceca4373960e2b784ac3",
+      "short": "a14af26",
+      "date": "2026-12-07 15:56",
+      "message": "PHYSICS RUN 7 chapter close: the pf-56 orbit-figure defect fixed at source ('Earth' label y=136 -> y=121 clearing the dashed radius line; harness re-green 10/10 + 56/56, verify-pf-ch05 482/482 re-verified PT byte-honest, lib repacked + check PASS, fixed crop re-captured + VLM re-audited PASS light+dark) + the RUN-7 ledgers (WORKLOG full entry incl. the same-lane concurrent-invocation collision reconciled per FIRST-SHIPPED-STANDS — sibling line stands, fix re-derived on top; PROGRESS physicsRun7; pointer -> RUN 8 ch.6 'Work, Energy and Power' with the full nextAction; WORK_INVENTORY rebuilt) + the ch.5 battery tooling banked (gen-pf5-e2e.py, e2e-pf5.sh, e2e-pf5-direct.mjs the direct-Playwright fallback with dev-respawn guard, six page probes, capture-pf5-figures.mjs, audit_vlm_pf5.sh; e2e 270/270, VLM 50-crop 49 first-pass + 1 fixed) — the book stands 5 of 10, HALF-WAY",
+      "filesChanged": 17,
+      "insertions": 1812,
+      "deletions": 49,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 998,
+          "del": 43
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf506.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/audit_vlm_pf5.sh",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "scripts/capture-pf5-figures.mjs",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-51.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-52.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-53.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-54.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-55.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-56.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf5-direct.mjs",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf5.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-pf5-e2e.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-05.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "555d044f6f0d3513f34632144b61bcb505ca55e7",
+      "short": "555d044",
+      "date": "2026-12-07 15:57",
+      "message": "cs-author-style push record rider: PHYSICS RUN 7 push verified a14af26 synced (rides on top, lands verified by the next ls-remote)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4d5cb6b2c3bc9c56ae17f77e014fd76edb50af04",
+      "short": "4d5cb6b",
+      "date": "2026-12-07 15:57",
+      "message": "PHYSICS RUN 7 DETAILED_LOG rider (STEP 6 sync)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
           "del": 0
         }
       ]

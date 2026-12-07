@@ -1272,3 +1272,14 @@ server.log
 !/scripts/recover_pf5_briefs.py
 !/scripts/assemble_pf5.py
 !/scripts/verify-pf-ch05.ts
+
+# physics run 7 battery + ledger scripts
+!/scripts/gen-pf5-e2e.py
+!/scripts/e2e-pf5.sh
+!/scripts/e2e-pf-51.page.js
+!/scripts/e2e-pf-52.page.js
+!/scripts/e2e-pf-53.page.js
+!/scripts/e2e-pf-54.page.js
+!/scripts/e2e-pf-55.page.js
+!/scripts/e2e-pf-56.page.js
+!/scripts/sweep_vlm_pf5.sh

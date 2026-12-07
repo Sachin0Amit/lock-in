@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-08 (PHYSICS RUN 7 — foundation-physics ch.5 'Gravitation at First Pass' whole-chapter close 6-of-6, 44,308 words, e2e 270/270 + VLM 50-crop green with one defect fixed at source, the book 5 of 10 HALF-WAY; a concurrent physics-lane invocation reconciled per FIRST-SHIPPED-STANDS)",
+  "updated": "2026-12-07 (PHYSICS RUN 7: foundation-physics ch.5 'Gravitation at First Pass' whole-chapter close 6-of-6 after the recycle recovery — 5 of 10, HALF-WAY)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -360,11 +360,11 @@
         "title": "Foundation Physics",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
-        "lessonsWritten": 24,
+        "chaptersWritten": 5,
+        "lessonsWritten": 30,
         "lessonsPlanned": 40,
         "termsAvailableForFlashcards": 0,
-        "notes": "IN-PROGRESS (PHYSICS RUN 6, 2026-12-07) — ch.1 'What Physics Measures' CLOSED COMPLETE 6/6 by RUN 3 (~35,323 words, verify-pf-ch01 536/536, e2e 270/270); ch.2 'Dimensions and Errors' CLOSED COMPLETE 6/6 by RUN 4 (37,291 words, verify-pf-ch02 472/472, e2e 270/270, VLM 56/56); ch.3 'Motion in One Dimension' CLOSED COMPLETE 6/6 by RUN 5 (39,097 words, verify-pf-ch03 479/479; the RUN-6 riders PAID: e2e 270/270 + VLM 58-crop sweep with 2 defect classes fixed + the 76-conversion amendment-15 pass); ch.4 'Force and Newton's Laws' CLOSED COMPLETE 6/6 by RUN 6 (44,178 words, verify-pf-ch04 485/485, e2e 270/270, VLM 78-crop sweep with the pull-vs-push arrow class fixed; the first fully-clean first-launch swarm); ch.5 'Gravitation at First Pass' next (13 planned titles to fold honestly)"
+        "notes": "IN-PROGRESS (PHYSICS RUN 7, 2026-12-07) — ch.1 complete by RUN 3 (~35,323 words); ch.2 by RUN 4 (37,291); ch.3 by RUN 5 (39,097; riders PAID RUN 6); ch.4 'Force and Newton's Laws' by RUN 6 (44,178 words, verify 485/485, e2e 270/270, VLM green); ch.5 'Gravitation at First Pass' by RUN 7 (44,308 words, verify-pf-ch05 482/482, e2e all-green, VLM 24-crop sweep green after the adjudicated table-crop artifacts; the mid-session recycle survived by the bank-first law); ch.6 'Work, Energy and Power' next — the book is HALF-WAY (5 of 10)"
       },
       {
         "id": "mechanics",
@@ -1786,8 +1786,8 @@
         "notes": "PLANNED (full-shelf pass 2026-11-16) — 5 ch / 20 planned lessons, `cwrit-` prefix reserved; research: Kostka Tonal Harmony full TOC + Bordwell Film Art TOC + Gardner cross-references + the graded registers, web. Authoring opens in backlog order after Advanced Algebra completes."
       }
     ],
-    "lessonsWritten": 221,
-    "wordsAuthored": 1344131,
+    "lessonsWritten": 227,
+    "wordsAuthored": 1388439,
     "termsAvailableForFlashcards": 1054,
     "totals": {
       "lessons": 139,
