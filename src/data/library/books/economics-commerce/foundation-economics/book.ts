@@ -2,11 +2,18 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Foundation Economics — the first book of the Economics, Commerce & Finance shelf.
  *
- * STATUS: IN PROGRESS (Economics, Commerce & Finance authoring pass, 2026-12-07) — 4 of 10 chapters written.
+ * STATUS: BOOK COMPLETE (Economics, Commerce & Finance authoring pass, 2026-12-07) — 10 chapters, all lessons written.
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Foundation Economics owns the school first-pass (the NCERT class 9-12 introduction register and Mankiw’s principles arc). Microeconomics and macroeconomics own the intermediate deepening; business-studies owns the enterprise-side first pass; every deep book’s register is previewed here, never re-derived.
@@ -21,6 +28,12 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
+  chapter5,
+  chapter6,
+  chapter7,
+  chapter8,
+  chapter9,
+  chapter10,
 ]
 
 export const foundationEconomics: Book = {
@@ -30,7 +43,7 @@ export const foundationEconomics: Book = {
   discipline: 'economics-commerce',
   level: 'Absolute beginner → Class 12 first pass',
   description: 'The ladder\u2019s opening: the economic problem and its cost vocabulary, the economist\u2019s model craft with production possibilities, demand and supply\u2019s first equilibrium, elasticities and their everyday registers, welfare and market failure at first pass, and the macro economy\u2019s first map. Cross-references microeconomics and macroeconomics (the two deepening poles); hands off to each honestly.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#34d399', '#064e3b'],
   chapters,
 }
