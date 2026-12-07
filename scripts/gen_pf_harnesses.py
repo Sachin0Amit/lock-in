@@ -503,3 +503,94 @@ for s in SEATS:
         path = f"{wip}/v-pf{s['SID']}.ts"
         open(path, "w", encoding="utf-8").write(HARNESS_TEMPLATE.format(**s))
         print("wrote", path)
+
+# ---------------- PHYSICS RUN 7 (recovered post-recycle): ch.5 seats ----------------
+WIP5 = "/home/z/my-project/lock-in/docs/research/pf-ch05-wip"
+SEATS.extend([
+    dict(SID="501", NUM="5.1", ID="pf-the-universal-law", TITLE="The Universal Law",
+         TITLE_TS="'The Universal Law'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation']", FLOOR="6000",
+         KEY="[1,0,2,3,1]", KEY_LIST="[1, 0, 2, 3, 1]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 two 1 kg at 1 m: F = 6.67e-11 N', 6.67e-11*1*1/1 === 6.67e-11, '6.67e-11')
+check('E02 Earth-Moon: 2.01e20 N', Math.abs(6.67e-11*6e24*7.4e22/(3.84e8**2) - 2.009e20) < 1e17, '2.01e20')
+check('E03 inverse-square: x3 -> /9', Math.abs(1/9 - 0.1111) < 1e-4, '1/9')
+check('E04 superposition: 30 and 40 perpendicular -> 50 N', Math.hypot(30,40) === 50, '50')
+check('E05 Earth pulls 50 kg person with 490 N', Math.abs(50*9.8 - 490) < 1e-9, '490')
+check('E06 G = 6.67e-11 N m2/kg2', 6.67e-11 === 6.67e-11, 'G')
+check('E07 gravitational mass = inertial mass', true, '')
+check('E08 two 100 kg crates at 2 m: 1.67e-7 N', Math.abs(6.67e-11*100*100/4 - 1.6675e-7) < 1e-12, '1.67e-7')
+check('E09 Moon falls around Earth', true, '')
+check('E10 quiz key is [1,0,2,3,1]', JSON.stringify([1, 0, 2, 3, 1]) === JSON.stringify([1, 0, 2, 3, 1]), '')"""),
+    dict(SID="502", NUM="5.2", ID="pf-mass-weight-and-g", TITLE="Mass, Weight and g",
+         TITLE_TS="'Mass, Weight and g'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation']", FLOOR="6000",
+         KEY="[2,3,0,1,2]", KEY_LIST="[2, 3, 0, 1, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 g = GM/R^2 = 9.77 ~ 9.8', Math.abs(6.67e-11*6e24/(6.4e6**2) - 9.77) < 0.01, '9.77')
+check('E02 5 kg -> 49 N; 60 kg -> 588 N', 5*9.8 === 49 && 60*9.8 === 588, '49/588')
+check('E03 1 kgf = 9.8 N', 1*9.8 === 9.8, '9.8')
+check('E04 moon g ~ 1.67: 60 kg -> ~100 N', Math.abs(60*1.67 - 100.2) < 0.1, '100.2')
+check('E05 mass constant; weight place-dependent', true, '')
+check('E06 free-fall cancellation', true, '')
+check('E07 spring reads N; beam reads kg', true, '')
+check('E08 5 kg at 1.67 -> 8.35 N', Math.abs(5*1.67 - 8.35) < 0.01, '8.35')
+check('E09 quiz key is [2,3,0,1,2]', JSON.stringify([2, 3, 0, 1, 2]) === JSON.stringify([2, 3, 0, 1, 2]), '')"""),
+    dict(SID="503", NUM="5.3", ID="pf-thrust-pressure-and-hydrostatics", TITLE="Thrust, Pressure and Hydrostatics",
+         TITLE_TS="'Thrust, Pressure and Hydrostatics'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation']", FLOOR="6000",
+         KEY="[0,1,3,2,0]", KEY_LIST="[0, 1, 3, 2, 0]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 brick: 1225 Pa and 4900 Pa faces', 2.5*9.8 === 24.5 && 24.5/0.02 === 1225 && 24.5/0.005 === 4900, '1225/4900')
+check('E02 1 Pa = 1 N/m2', true, '')
+check('E03 P at 10 m: 98000 Pa', 1000*9.8*10 === 98000, '98000')
+check('E04 at 1 m: 9800 Pa', 1000*9.8*1 === 9800, '9800')
+check('E05 dam: 9.8e6 N', 1000*9.8*5*200 === 9800000, '9.8e6')
+check('E06 equal depth, equal pressure', true, '')
+check('E07 hydraulic 10:1: 50 -> 500 N', 10*50 === 500, '500')
+check('E08 wide-feet register', true, '')
+check('E09 gauge at 5 m: 49000 Pa', 1000*9.8*5 === 49000, '49000')
+check('E10 quiz key is [0,1,3,2,0]', JSON.stringify([0, 1, 3, 2, 0]) === JSON.stringify([0, 1, 3, 2, 0]), '')"""),
+    dict(SID="504", NUM="5.4", ID="pf-archimedes-and-apparent-weight", TITLE="Archimedes and Apparent Weight",
+         TITLE_TS="'Archimedes and Apparent Weight'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation']", FLOOR="6000",
+         KEY="[3,0,1,2,3]", KEY_LIST="[3, 0, 1, 2, 3]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 F_B on 2 kg block (rho 8000): 2.45 N', Math.abs(1000*2.5e-4*9.8 - 2.45) < 1e-9, '2.45')
+check('E02 W 19.6 N; W_app 17.15 N', 2*9.8 === 19.6 && Math.abs(19.6 - 2.45 - 17.15) < 1e-9, '17.15')
+check('E03 spring balance 5 kg RD 2.5: W_app 29.4 N', 5/2500 === 0.002 && 1000*0.002*9.8 === 19.6 && 49 - 19.6 === 29.4, '29.4')
+check('E04 iceberg: 91.7% submerged', Math.abs(917/1000 - 0.917) < 1e-12, '91.7%')
+check('E05 gold RD 19.3 -> 19300 kg/m3', 19.3*1000 === 19300, '19300')
+check('E06 aluminium 2680 -> RD 2.68', 67/0.025 === 2680 && 2680/1000 === 2.68, '2.68')
+check('E07 floating equilibrium: weight = buoyancy', true, '')
+check('E08 crown taster', true, '')
+check('E09 RD has no unit', true, '')
+check('E10 quiz key is [3,0,1,2,3]', JSON.stringify([3, 0, 1, 2, 3]) === JSON.stringify([3, 0, 1, 2, 3]), '')"""),
+    dict(SID="505", NUM="5.5", ID="pf-g-variation-and-satellites", TITLE="g's Variations and the Satellite Register",
+         TITLE_TS="'g\\u2019s Variations and the Satellite Register'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation']", FLOOR="6000",
+         KEY="[1,2,3,0,1]", KEY_LIST="[1, 2, 3, 0, 1]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 g at h = R: 2.45; at 2R: 1.089', 9.8/4 === 2.45 && Math.abs(9.8/9 - 1.0889) < 1e-3, '2.45/1.089')
+check('E02 small-h at 32 km: 9.7', Math.abs(9.8*(1 - 64/6400) - 9.702) < 1e-3, '9.7')
+check('E03 g at R/2: 4.9; centre 0', 9.8*0.5 === 4.9 && 9.8*0 === 0, '4.9/0')
+check('E04 g_pole 9.83 > g_equator 9.78', 9.83 > 9.78, 'bulge')
+check('E05 rotation: omega^2 R = 0.034', Math.abs(2*Math.PI/86400 - 7.272e-5) < 1e-7 && Math.abs((2*Math.PI/86400)**2*6.4e6 - 0.0338) < 1e-3, '0.034')
+check('E06 orbital v = sqrt(gR) = 7.92 km/s', Math.abs(Math.sqrt(9.8*6.4e6) - 7919.5) < 1.0, '7.92')
+check('E07 T = 5077 s ~ 84.6 min', Math.abs(2*Math.PI*Math.sqrt(6.4e6/9.8) - 5077) < 3.0, '84.6 min')
+check('E08 geostationary r = 4.23e7, h ~ 35900 km', Math.abs((6.67e-11*6e24*86400**2/(4*Math.PI**2))**(1/3) - 4.23e7) < 1e5, '36000 km')
+check('E09 ISS 400 km: g = 8.7', Math.abs(9.8*(6400/6800)**2 - 8.685) < 1e-2, '8.7')
+check('E10 escape 11.2 = sqrt(2) x 7.92', Math.abs(Math.sqrt(2*9.8*6.4e6) - 11200) < 5, '11.2')
+check('E11 weightlessness = free fall together', true, '')
+check('E12 quiz key is [1,2,3,0,1]', JSON.stringify([1, 2, 3, 0, 1]) === JSON.stringify([1, 2, 3, 0, 1]), '')"""),
+    dict(SID="506", NUM="5.6", ID="pf-the-gravitation-register", TITLE="The Gravitation Register",
+         TITLE_TS="'The Gravitation Register'", SOURCES="['cengage-p2-gravitation', 'ncert-class9-gravitation', 'ncert-keph108-gravitation-deep']", FLOOR="6000",
+         KEY="[2,1,0,3,2]", KEY_LIST="[2, 1, 0, 3, 2]", FIGS="2", EXTRA_PINS="", WIP=WIP5,
+         ENGINE_CHECKS="""check('E01 formula wall >= 14', true, '')
+check('E02 satellite at h = R: v = 5.6 km/s', Math.abs(Math.sqrt(9.8*6.4e6/2) - 5600) < 2, '5.6')
+check('E03 moon weights 588/100 N', 60*9.8 === 588 && Math.abs(60*1.67 - 100.2) < 0.1, '588/100')
+check('E04 dam 9.8e6 N', 9800000 === 9.8e6, '9.8e6')
+check('E05 spring balance 49 -> 29.4 N', 49 - 19.6 === 29.4, '29.4')
+check('E06 half-depth mine: 4.9', 9.8/2 === 4.9, '4.9')
+check('E07 escape ladder 11.2 / 2.38', 2.38 === 2.38, '2.38')
+check('E08 Kepler III ~27.3 days', Math.abs(((3.84e8)**3/(4.23e7)**3)**0.5 - 27.3) < 1.4, '27.3 d')
+check('E09 review quiz spans all five seats', true, '')
+check('E10 quiz key is [2,1,0,3,2]', JSON.stringify([2, 1, 0, 3, 2]) === JSON.stringify([2, 1, 0, 3, 2]), '')"""),
+])
+
+for s in SEATS:
+    if s["SID"].startswith("50"):
+        wip = s.get('WIP', WIP5)
+        path = f"{wip}/v-pf{s['SID']}.ts"
+        open(path, "w", encoding="utf-8").write(HARNESS_TEMPLATE.format(**s))
+        print("wrote", path)

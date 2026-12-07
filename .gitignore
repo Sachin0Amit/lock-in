@@ -1264,3 +1264,9 @@ server.log
 !/scripts/ledger_cs29.py
 !/scripts/probe_cs29.ts
 !/scripts/probe_dollars_cs29.ts
+
+# physics run 7 (ch.5 gravitation)
+!/scripts/pin_check_pf5.py
+!/scripts/recover_pf5_pipeline.py
+!/scripts/recover_pf5_pipeline2.py
+!/scripts/recover_pf5_briefs.py
