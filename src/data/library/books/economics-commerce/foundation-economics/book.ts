@@ -28,6 +28,6 @@ export const foundationEconomics: Book = {
   level: 'Absolute beginner → Class 12 first pass',
   description: 'The ladder\u2019s opening: the economic problem and its cost vocabulary, the economist\u2019s model craft with production possibilities, demand and supply\u2019s first equilibrium, elasticities and their everyday registers, welfare and market failure at first pass, and the macro economy\u2019s first map. Cross-references microeconomics and macroeconomics (the two deepening poles); hands off to each honestly.',
   status: 'in-progress',
-accent: ['#34d399', '#064e3b'],
+  accent: ['#34d399', '#064e3b'],
   chapters,
 }
