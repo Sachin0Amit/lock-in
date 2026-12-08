@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Macroeconomics — the third book of the Economics, Commerce & Finance shelf.
  *
- * STATUS: PLANNED (Economics, Commerce & Finance full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 53 planned lessons, zero written. Lesson ids will use the `macro-` prefix
- * (verified unused across all existing lesson ids).
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 5, 2026-12-08/09) — ch.1 'National Income
+ * Accounting' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 4). Chapters
+ * 2-10 planned. Lesson ids use the `macro-` prefix (verified unused across all
+ * existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Macroeconomics owns the aggregate register (UGC NET Economics unit 2 read this pass). Monetary-economics owns the money-and-banking deep side; public-economics owns the government-budget deep side; international-economics owns the open-economy deep side; each is previewed here, never duplicated.
  *
@@ -15,21 +17,7 @@ import type { Book, Chapter } from '../../../types'
  * - The NCERT introductory macro register priced as the school ladder beneath.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'national-income-accounting',
-    title: 'National Income Accounting',
-    summary:
-      'GDP defined by the three lenses — expenditure, income, value added; the circular flow re-read at depth; nominal against real with the deflator arithmetic; GDP\u2019s honest limits — the home ledger, the informal register, the wellbeing question; and the Indian accounting register named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Three Lenses',
-      'The Deflator Arithmetic',
-      'GDP\u2019s Honest Limits',
-      'The Indian Register',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'money-and-the-economy-first',
@@ -176,7 +164,7 @@ export const macroeconomics: Book = {
   discipline: 'economics-commerce',
   level: 'University intermediate + UGC NET unit 2 + competitive',
   description: 'The intermediate macro course: national-income accounting\u2019s measurement craft, the IS-LM aggregate-demand machinery, the Phillips-curve and expectations register, fiscal and monetary policy\u2019s transmission, growth theory\u2019s Solow engine, and the open-economy preview with the doorway to the modern research register. Cross-references monetary-economics (the banking deepening), international-economics (the open-economy register) and public-economics; hands off honestly.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#059669', '#064e3b'],
   chapters,
 }
