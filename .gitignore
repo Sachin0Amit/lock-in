@@ -1356,3 +1356,8 @@ server.log
 !/scripts/e2e-cg148.sh
 !/scripts/audit_vlm_cg148.sh
 !/scripts/capture_cg148_figures.mjs
+
+# EXAM-GAP RUN 5 (macroeconomics ch.1): the verify-first infrastructure
+!/docs/research/macroeconomics-ch01-wip/
+!/scripts/assemble_macro1.py
+!/scripts/verify-macro-ch01.ts

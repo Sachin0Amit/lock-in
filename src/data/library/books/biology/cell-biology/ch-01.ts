@@ -877,7 +877,8 @@ const cell1CFig1 = (o: { aria: string }): string => {
   const ax = 280 // column axis
   p.push(cell1CTxt(360, 30, 'the TEM column: the stack a beam falls through', 13, c1c.ink, 'middle', '700'))
   // vacuum column outline
-  p.push(cell1CRect(200, 66, 160, 584, c1c.panel, c1c.green, 1.8, 16))
+  // column outline ends at y 586: the three bottom texts (y 608+) sit clear of the side strokes (run-5 rider fix)
+  p.push(cell1CRect(200, 66, 160, 520, c1c.panel, c1c.green, 1.8, 16))
   // electron gun: filament V + anode
   p.push(cell1CLine(268, 92, ax, 116, c1c.ink, 1.8))
   p.push(cell1CLine(292, 92, ax, 116, c1c.ink, 1.8))
@@ -941,7 +942,7 @@ const cell1CFig2 = (o: { aria: string }): string => {
   p.push(cell1CTxt(670, 90, 'SEM — THE BEAM OFF', 13, c1c.ink, 'middle', '700'))
   p.push(cell1CTxt(670, 112, 'scanning: the beam rasters the surface', 12, c1c.tealInk, 'middle'))
   p.push(cell1CArrow(670, 136, 670, 236, c1c.orange, 1.8))
-  p.push(cell1CTxt(708.5, 185.7, 'beam, rastered line by line', 12, c1c.orange, 'start', '700'))
+  p.push(cell1CTxt(656, 192, 'beam, rastered line by line', 12, c1c.orange, 'end', '700'))
   p.push(cell1CRect(560, 240, 220, 92, c1c.sep, c1c.amber, 1.8))
   p.push(cell1CLine(560, 240, 780, 240, c1c.amber, 2))
   p.push(cell1CDot(670, 240, c1c.red, 5.5))
@@ -1306,9 +1307,9 @@ const cell1DFig1 = (o: { aria: string }): string => {
   p.push(cell1DLine(148, 118, 148, 268, c1d.amber, 1.8)) // pestle rod
   p.push(cell1DRrect(132, 268, 33, 42, 10, c1d.sep, c1d.amber, 1.8)) // Teflon tip
   p.push(cell1DLine(180, 150, 180, 300, c1d.faint, 1.6, '4 4'))
-  p.push(cell1DTxt(209, 236, 'tight, controlled', 11, c1d.tealInk, 'start'))
-  p.push(cell1DTxt(209, 254, 'clearance — gentle', 11, c1d.tealInk, 'start'))
-  p.push(cell1DTxt(209, 272, 'shear', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 236, 'tight, even', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 254, 'clearance —', 11, c1d.tealInk, 'start'))
+  p.push(cell1DTxt(209, 272, 'gentle shear', 11, c1d.tealInk, 'start'))
   p.push(cell1DTxt(165, 358, 'soft animal tissue,', 12, c1d.ink))
   p.push(cell1DTxt(165, 376, 'organelles intact', 12, c1d.green, 'middle', '700'))
   /* panel B — Dounce */
@@ -1424,7 +1425,7 @@ const cell1DFig3 = (o: { aria: string }): string => {
   p.push(`<path d="M ${cx - 66} ${cy - 26} A 72 72 0 0 1 ${cx + 64} ${cy - 28}" fill="none" stroke="${c1d.orange}" stroke-width="1.8"/>`)
   p.push(cell1DHead(cx + 64, cy - 28, 12, c1d.orange, 10))
   p.push(cell1DTxt(cx, cy - 96, '15,000 RPM', 13.5, c1d.orange, 'middle', '700'))
-  p.push(cell1DTxt(cx, cy + 8, 'rotor', 12, c1d.tealInk, 'middle', '700'))
+  p.push(cell1DTxt(cx, cy + 66, 'rotor', 12, c1d.tealInk, 'middle', '700'))
   /* annotation panel */
   p.push(cell1DRrect(470, 84, 300, 440, 16, c1d.panel2, c1d.amber, 1.8))
   p.push(cell1DTxt(620, 116, 'THE ROTOR ARITHMETIC', 13, c1d.ink, 'middle', '700'))
@@ -1646,14 +1647,15 @@ const cell1DSol3 = (o: { aria: string }): string => {
   p.push(cell1DTxt(230, base - 70, '4 U/mg', 12.5, c1d.tealInk, 'middle', '700'))
   p.push(cell1DTxt(230, base + 24, 'assay at once', 12, c1d.ink, 'middle'))
   /* harsh branch */
-  /* the 240-tall bar (the honest 4:1 ratio) re-enters its label box, so
-     bar + value are painted first; box + labels sit over them (halo-safe) */
+  /* the 240-tall bar (the honest 4:1 ratio) re-enters its label box, so the
+     box paints over the bar's top (halo-safe); NO connector arrow — the run-4
+     sweep caught it striking through the HARSH labels; the value rides INSIDE
+     the bar's visible body in white, painted last (run-5 rider fix) */
   p.push(cell1DBar(500, base - 240, 110, 240, c1d.orange, c1d.amber, 1.8))
-  p.push(cell1DTxt(555, base - 252, '16 U/mg', 12.5, c1d.orange, 'middle', '700'))
   p.push(cell1DRrect(430, 84, 250, 60, 12, c1d.panel2, c1d.red, 1.8))
   p.push(cell1DTxt(555, 110, 'HARSH: freeze–thaw,', 12, c1d.ink, 'middle', '700'))
   p.push(cell1DTxt(555, 130, 'detergent, blade', 12, c1d.ink, 'middle'))
-  p.push(cell1DArrow(555, 144, 555, base - 246, c1d.amber, 1.8))
+  p.push(cell1DTxt(555, 170, '16 U/mg', 12.5, c1d.white, 'middle', '700'))
   p.push(cell1DTxt(555, base + 24, 'assay after breakage', 12, c1d.ink, 'middle'))
   /* ratio annotation */
   p.push(cell1DLine(340, base - 240, 340, base - 60, c1d.tealInk, 2))

@@ -1,7 +1,7 @@
 {
   "lane": "exam-gap (the eighth lane)",
   "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "updated": "2026-11-30 (run 4 fire: anatomy ch.1 CLOSED COMPLETE 4/4 — the rotation slot 3 visit, the medical-sciences shelf's first written chapter; pointer advanced to rotation slot 4: economics-commerce / microeconomics ch.1)",
+  "updated": "2026-12-09 (run 5 fire: microeconomics ch.1 found ALREADY COMPLETE 11/11 on the remote (the 2026-12-07 economics authoring pass) — the slot-4 unit re-derived to macroeconomics ch.1; macroeconomics ch.1 National Income Accounting CLOSED COMPLETE 4/4 — the economics-commerce shelf’s first exam-gap chapters; pointer advanced: slot 5 (languages/english) SKIPPED for one cycle — the lang lane is ON english ch.3 (LANG_AUTHORING_POINTER.json, run 7) = a direct book collision; current unit -> rotation slot 6: humanities / political-science ch.1 (hss lane is on world-history ch.6 — no collision)",
   "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
   "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
   "rotation": [
@@ -84,39 +84,23 @@
     "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
   },
   "current": {
-    "book": "microeconomics",
+    "book": "political-science",
     "chapter": 1,
-    "title": "(resolve at STATE time from microeconomics/book.ts plannedLessons)",
-    "discipline": "economics-commerce (rotation slot 4 — the third no-lane shelf)",
-    "why": "CUET economics, UGC-NET Economics, A-Level Economics, IB Economics, AP Micro/Macro, IES ground — no dedicated econ lane exists, so this lane serves it",
-    "plannedLessons": "(resolve at STATE time: read src/data/library/books/economics-commerce/microeconomics/book.ts, take ch.1 plannedLessons whole)",
+    "title": "(resolve at STATE time from humanities/political-science/book.ts plannedLessons)",
+    "discipline": "humanities (rotation slot 6 — slot 5 skipped one cycle: the lang lane owns english ch.3)",
+    "why": "UPSC polity ground, CUET political science, A-Level/IB Global Politics, UGC-NET Political Science — no dedicated non-hss lane touches political-science; the hss-lane check (world-history ch.6, its registry opens there) passes",
+    "plannedLessons": "(resolve at STATE time: read src/data/library/books/humanities/political-science/book.ts, take ch.1 plannedLessons whole; the slot-5 skip rejoins english next cycle at the queue’s tail)",
     "lessonIds": "(derive at STATE time; check the id prefix named in the book header)",
-    "method": "whole-chapter swarm per RUN_PROTOCOL v9.5; collision-check the sibling pointers at STATE time; NEW-DISCIPLINE duty: verify the econ flagship exams in the registry first; riders: (a) the anat ch.1 full E2E grid + VLM sweep, (b) the cell 1.3/1.4 figure fixes the run-4 sweep surfaced (five label-coordinate patches), (c) the cell 1.3/1.4 re-audit after the fix"
+    "method": "whole-chapter swarm per RUN_PROTOCOL v9.7; collision-check the sibling pointers at STATE time; NEW-DISCIPLINE duty: political-science’s flagship exams (UPSC polity, CUET PS, UGC-NET PS) verified in the registry first; riders: (a) the macro ch.1 live exam-corner E2E (quiz 5/5 x4 on the pinned keys + dark mode, deferred this fire by the dev-server OOM wall), (b) the anat ch.1 full 3-viewport E2E grid + VLM sweep (deferred from run 4), (c) the cell 1.3/1.4 VLM re-audit after the run-5 label fixes (DOM audit clean this fire; VLM sweep deferred)"
   },
   "queue": [
-    {
-      "rotationSlot": 4,
-      "discipline": "economics-commerce",
-      "book": "microeconomics",
-      "chapter": 1,
-      "title": "(see the book plan)",
-      "note": "CUET/UGC-NET/A-Level/IB/AP ground - the third no-lane shelf"
-    },
-    {
-      "rotationSlot": 5,
-      "discipline": "languages",
-      "book": "english",
-      "chapter": 1,
-      "title": "(see the book plan)",
-      "note": "IELTS/TOEFL/Cambridge ground - resolve the unit shape from the book plan at STATE time"
-    },
     {
       "rotationSlot": 6,
       "discipline": "humanities",
       "book": "political-science",
       "chapter": 1,
       "title": "(see the book plan)",
-      "note": "UPSC/CUET/IB Global Politics ground - hss-lane collision check at STATE time"
+      "note": "UPSC/CUET/IB Global Politics ground - hss-lane collision check at STATE time (hss is on world-history ch.6)"
     },
     {
       "rotationSlot": 7,
@@ -132,7 +116,7 @@
       "book": "database-management-systems",
       "chapter": 1,
       "title": "(see the book plan)",
-      "note": "GATE CS/UGC-NET ground - cs-lane collision check at STATE time (their registry opens at computer-fundamentals)"
+      "note": "GATE CS/UGC-NET ground - cs-lane collision check at STATE time (they are on operating-systems ch.5)"
     },
     {
       "rotationSlot": 9,
@@ -140,7 +124,7 @@
       "book": "modern-physics",
       "chapter": 1,
       "title": "(see the book plan)",
-      "note": "JEE/NEET modern-physics ground - physics-lane collision check at STATE time (their registry has 10 books ahead of modern-physics)"
+      "note": "JEE/NEET modern-physics ground - physics-lane collision check at STATE time"
     },
     {
       "rotationSlot": 10,
@@ -148,7 +132,15 @@
       "book": "quantum-chemistry",
       "chapter": 1,
       "title": "(see the book plan)",
-      "note": "JEE Adv/CSIR-NET ground - chemistry-lane collision check at STATE time (their registry has 7 books ahead of quantum-chemistry)"
+      "note": "JEE Adv/CSIR-NET ground - chemistry-lane collision check at STATE time"
+    },
+    {
+      "rotationSlot": 5,
+      "discipline": "languages",
+      "book": "english",
+      "chapter": 1,
+      "title": "(see the book plan)",
+      "note": "SKIPPED in the run-5 cycle (the lang lane owns english ch.3); rejoins here at the tail of the cycle if the lang lane has moved past the book’s opening chapters"
     },
     {
       "rotationSlot": 1,
@@ -157,14 +149,6 @@
       "chapter": 3,
       "title": "Dispersion",
       "note": "the cycle restarts: JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test"
-    },
-    {
-      "rotationSlot": 1,
-      "discipline": "mathematics",
-      "book": "statistics",
-      "chapter": 3,
-      "title": "Dispersion",
-      "note": "the cycle restarts after slot 10: JEE variance/SD/MD; the box-plot ground SAT/A-Level/IB/HKDSE all test"
     }
   ],
   "enrichmentQueue": [
@@ -205,6 +189,11 @@
       "run": 4,
       "date": "2026-11-30",
       "what": "STEP 0 pull-first found the run-3 push already on the remote (this delivery = the authorized re-fire of job 555249; the pointer had advanced) -> reset onto a129424 + mode-noise silenced; RIDERS: the cell ch.1 VLM sweep with THE EQUATION-EXCLUSION FIX (border-l-2 rail targeting, /katex/i exclusion, mount retries) — 58 crops, 1.1/1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL with FIVE real label defects in the shipped figures (fixes ride run 5); THE UNIT: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4/4 (26,743 words; pin 42/42; engines 53+50+48+46 — anat102/anat103 orchestrator-built after double empty seat deaths, the amendment-5 ladder; verifier 70/70; keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]]; pack 301 written; routes 200 x4; overlap audit 0; live quiz 5/5 x4 on keys; topic-coverage 758/758; toc 4023/4023; lint 0; tsc 0 new — one of our own run-3 engines repaired: v-cell104 it.title->it.q); RESEARCH DUTY: mcat scope-noted + fmge + usmle-step1 added researched, 59/40; NEXT: rotation slot 4 economics-commerce/microeconomics ch.1"
+    },
+    {
+      "run": 5,
+      "date": "2026-12-08/09",
+      "what": "STEP 0 pull-first: local behind remote 822626d2 (cg148 bank) — fast-forwarded; the task text’s stale RUN-3 shape superseded by the pointer (runs 3-4 of this job had already cleared those riders). THE UNIT: the pointer’s slot 4 (economics-commerce) re-derived — microeconomics found COMPLETE 11/11 (the 2026-12-07 economics pass on the remote) — macroeconomics ch.1 National Income Accounting authored WHOLE 4/4 (economics-commerce’s first exam-gap chapter): pin_check_macro1 88/88 GREEN pre-prose (it caught TWO quiz-key collisions with the shipped cell keys — [1,4,0,3,2]/[4,2,1,0,3] — re-keyed to [3,0,1,4,2]/[1,2,4,0,3] before prose); the seat swarm died EMPTY TWICE (8 empty Task launches, the run-4 wall again) -> the ORCHESTRATOR-WRITES law invoked (the cs-os ch.4 precedent): all four seats authored orchestrator-solo — 1.1 Three Lenses (41/41, 4+3 figs, the official FY25 seven-row identity), 1.2 Deflator Arithmetic (45/45, the 175.92/107.10 two-ruler contrast, Laspeyres 110.0 vs Paasche 107.83), 1.3 GDP’s Honest Limits (38/38, the +40% home ledger, the 0.4/0.8 median probe), 1.4 Indian Register (39/39, the two bridges, the stack 300.22+30.46=330.68, the 27 Feb 2026 new series); assemble_macro1.py -> ch-01.ts (299,709 chars, byte pass-through) + book.ts swap (planned -> in-progress); verify-macro-ch01 33/33 ALL GREEN (the four engines re-run as subprocesses + the Z census: word floors 6,600-7,000/lesson, quiz keys pinned pairwise-distinct, 15-exercise census 2/3/3/3/2/2 x4 steps-array, 4+3 figs x4, prerequisites resolve across the library, global id uniqueness); GATES: lint 0 errors, tsc 0 (the sibling debt now 0), lib:pack+check PASS 578 written (+4 exactly), routes 200 x4 (/book/macroeconomics/lesson/...), SVG DOM audit 0 issues x4 lessons after two seat-D geometry fixes (the bridge labels’ box collisions + the white-on-orange halo smudge + the sector-bars viewBox clip) and one seat-C rescale; topic-coverage 764/764, toc 4023/4023; RIDERS DEFERRED by the dev-server OOM wall (3 kills logged): the macro live quiz E2E, the anat E2E grid + VLM sweep, the cell 1.3/1.4 VLM re-audit (the DOM audit for the cell fixes ran clean); RESEARCH DUTY: ies-iss ADDED researched (ies.gov.in arthapedia — the NEW-DISCIPLINE flagship verification) + ugc-net/cuet-ug econ scope notes, 62 exams; NEXT: rotation slot 6 political-science ch.1 (slot 5 english SKIPPED one cycle — the lang lane owns english ch.3)"
     }
   ]
 }

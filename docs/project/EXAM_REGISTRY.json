@@ -1,7 +1,7 @@
 {
   "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
   "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
-  "updated": "2026-11-29 (exam-gap lane run 1: hkdse + singapore-h2-math + bitsat ADDED and researched; ap gained AP Precalculus units; viteee + igcse upgraded adjacent->researched from official sources; coverage maps extended; 59 examinations now, 35 researched)",
+  "updated": "2026-12-09 (exam-gap RUN 5: the economics-commerce rotation opened - ies-iss ADDED researched from ies.gov.in arthapedia; ugc-net + cuet-ug econ scope notes; 62 exams)",
   "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
   "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
   "exams": [
@@ -189,7 +189,7 @@
       "category": "pg-fellowship",
       "conductor": "NTA",
       "status": "researched",
-      "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15)",
+      "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family",
       "mathSection": "Paper 1 (teaching/research aptitude, common)",
       "mathUnits": [
         "mathematical reasoning: number series, letter series, codes and coding-decoding, relationships",
@@ -255,7 +255,7 @@
       "category": "university-entrance",
       "conductor": "NTA",
       "status": "researched",
-      "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15)",
+      "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine)",
       "mathSection": "Section II Domain: Mathematics / Applied Mathematics",
       "mathUnits": [
         "algebra: matrices, determinants, linear equations",
@@ -1610,6 +1610,19 @@
         }
       ],
       "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"
+    },
+    {
+      "id": "ies-iss",
+      "name": "IES / ISS (Indian Economic Service / Indian Statistical Service)",
+      "region": "India",
+      "category": "civil-services",
+      "conductor": "UPSC",
+      "status": "researched",
+      "researched": "exam-gap lane RUN 5 (2026-12-09, the economics-commerce rotation's NEW-DISCIPLINE flagship verification): the UPSC-conducted IES/ISS examination carries general economics papers I-V (IES) with the national-income accounting register at its core — the official ies.gov.in 'arthapedia' concept pages verified live this fire: the GVA identity chain (GVA at factor cost + production taxes - production subsidies = GVA at basic prices; GDP at market prices = GVA at basic prices + product taxes - product subsidies) with the official production/product tax-and-subsidy examples, the CSO-as-estimator lineage, and the 2011-12 revised-series register. Macro ch.1 'National Income Accounting' (the three lenses, the deflator, the limits register, the Indian register) closes the IES ground for the national-income unit; the syllabus rows also name growth, public finance and international economics - the macro book's chapters 2-10 and the sibling econ books queue them.",
+      "sources": [
+        "ies-arthapedia-gva",
+        "ugc-net-econ-syllabus"
+      ]
     }
   ],
   "coverageMaps": [

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (RUN 149: cg ch.1 staged 4 of 6 — cg103 adopted+completed, cg104 orchestrator-solo, both harness-green, pushed)",
+  "updated": "2026-12-09 (the maths lane's RUN 149 staged close cg ch.1 4 of 6 UNION the exam-gap lane's RUN 5 macroeconomics ch.1 closed 4/4 — shared ledger, both lanes' work carried)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3807,6 +3807,13 @@
     "pinFix": "pin_check_cg148.py cg104 section corrected at source (the two tautological chks asserting 6cos60=3/6sin60=5.1961524/sqrt27=5.1961524 with a FALSE geometric story replaced by the true witness: r=6cos60=3, Cartesian (1.5, 2.5980762), distance 3 from (3,0) exactly) — engine now 106/106 GREEN",
     "harness": "v-cg103.ts (covers cg103 + cg104): 54/54 ALL GREEN; v-cg101.ts (cg101 + cg105): 26/26 standing",
     "staged": "STAGED 4 of 6 — cg102 (148-b) and cg106 (148-f) died empty three times each and ride the next fire; the 35-minute law ended authoring at 03:11 IST (~54 min left: a full cg106 write could not honestly gate inside the cap)",
-    "push": "milestone push at the staged close, ls-remote verified (see WORKLOG)"
+    "push": "milestone push at the staged close, ls-remote verified (see WORKLOG)",
+  "examGapRun5": {
+    "date": "2026-12-09",
+    "lane": "exam-gap (job 555249, the 2026-12-09 03:20 IST fire)",
+    "unit": "economics-commerce / macroeconomics ch.1 National Income Accounting — CLOSED COMPLETE 4/4 (the rotation slot 4; microeconomics found complete, the unit re-derived to macroeconomics)",
+    "gates": "pin 88/88; engines 41+45+38+39; verify-macro-ch01 33/33; lint 0; tsc 0; lib 578 written PASS; routes 200 x4; SVG audit 0 x4 lessons; coverage 764/764; toc 4023/4023",
+    "research": "ies-iss added researched; ugc-net + cuet-ug econ scope notes; 62 exams"
+  }
   }
 }

@@ -115,7 +115,7 @@ const cell1CFig1 = (o: { aria: string }): string => {
   const ax = 280 // column axis
   p.push(cell1CTxt(360, 30, 'the TEM column: the stack a beam falls through', 13, c1c.ink, 'middle', '700'))
   // vacuum column outline
-  p.push(cell1CRect(200, 66, 160, 584, c1c.panel, c1c.green, 2.5, 16))
+  p.push(cell1CRect(200, 66, 160, 520, c1c.panel, c1c.green, 2.5, 16))
   // electron gun: filament V + anode
   p.push(cell1CLine(268, 92, ax, 116, c1c.ink, 2.6))
   p.push(cell1CLine(292, 92, ax, 116, c1c.ink, 2.6))
@@ -179,7 +179,7 @@ const cell1CFig2 = (o: { aria: string }): string => {
   p.push(cell1CTxt(670, 90, 'SEM — THE BEAM OFF', 13, c1c.ink, 'middle', '700'))
   p.push(cell1CTxt(670, 112, 'scanning: the beam rasters the surface', 12, c1c.tealInk, 'middle'))
   p.push(cell1CArrow(670, 136, 670, 236, c1c.orange, 2.6))
-  p.push(cell1CTxt(684, 186, 'beam, rastered line by line', 12, c1c.orange, 'start', '700'))
+  p.push(cell1CTxt(656, 192, 'beam, rastered line by line', 12, c1c.orange, 'end', '700'))
   p.push(cell1CRect(560, 240, 220, 92, c1c.sep, c1c.amber, 2.4))
   p.push(cell1CLine(560, 240, 780, 240, c1c.amber, 2.8))
   p.push(cell1CDot(670, 240, c1c.red, 5.5))
