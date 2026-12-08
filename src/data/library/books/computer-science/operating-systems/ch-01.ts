@@ -3641,7 +3641,7 @@ export const lesson1R: Lesson = {
   title: 'Unit 1 Completion Review',
   concepts: ['the manager recap', 'the three illusions', 'the nine services', 'dual mode and the trap', 'the six syscall categories', 'the five structures', 'the six boot stages', 'the exam map'],
   objectives: ['compress the whole unit into its load-bearing sentences', 'answer mixed questions across all four seats', "read the unit's concept map fluently", 'know exactly which exam lines this unit serves'],
-  prerequisites: [['os-the-manager-layer-and-its-illusions', 'os-system-calls-kernel-versus-user', 'os-the-structures-census', 'os-a-linux-boots-the-live-tour']],
+  prerequisites: ['os-the-manager-layer-and-its-illusions', 'os-system-calls-kernel-versus-user', 'os-the-structures-census', 'os-a-linux-boots-the-live-tour'],
   sources: ['cs-os-osc10e-ch1-2', 'cs-os-hlw3e-ch1-5-6', 'cs-os-web-syscalls', 'cs-os-web-the-systemd'],
   blocks: [...blocks1Ra, ...blocks1Rb, ...blocks1Rc],
 }

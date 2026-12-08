@@ -1308,3 +1308,5 @@ server.log
 !/scripts/assemble_cs33.py
 !/scripts/verify-cs-dld-ch10.ts
 !/scripts/pins_os2.py
+!/scripts/assemble_cs34.py
+!/scripts/verify-cs-os-ch02.ts

@@ -1,12 +1,14 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: IN-PROGRESS (CS RUN 23, 2026-12-04) — ch.1 'What an Operating
- *   System Is' COMPLETE 5/5 (the book OPENS here by owner directive
- *   2026-12-04; DLD rides a HOLD) — 10 chapters /
+ * STATUS: chapters 1-2 COMPLETE (CS RUNS 23 + 34, 2026-12-04 to
+ *   2026-12-08): 'What an Operating System Is' 5/5 and 'Processes and
+ *   Threads' 5/5 (whole-chapter open-and-close by RUN 34) = 10 lessons.
+ *   Chapter 3 'CPU Scheduling' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -35,22 +37,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'processes-and-threads',
-    title: 'Processes and Threads',
-    summary:
-      'The program in motion: the process concept and its PCB, states and transitions (the diagram priced on real traces), the fork/exec discipline of creation, threads as address-space sharing (their own stacks and registers — multicore programming priced, the multithreading models with thread libraries and implicit threading named, interprocess communication\u2019s census — pipes, shared memory, signals; Java\u2019s concurrency craft cross-referenced), and the practical census — TLPI\u2019s processes and Linux\u2019s /proc window.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Process Concept and Its State Diagram',
-      'Fork and Exec: Creation the Unix Way',
-      'Threads: Sharing the Address Space',
-      'Thread Libraries, Implicit Threading and IPC',
-      'Unit 2 Completion Review',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'cpu-scheduling',
