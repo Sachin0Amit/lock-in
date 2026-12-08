@@ -7,18 +7,18 @@ const pf1Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf1Txt = (x: number, y: number, s: string, size = 13, color = c1.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f1}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5, dash = ''): string =>
+const pf1Line = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf1Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf1Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 2.5): string =>
+const pf1Arrow = (x1: number, y1: number, x2: number, y2: number, color = c1.ink, w = 1.8): string =>
   pf1Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 // F1 — the length ladder: log10(m) of each rung, mapped onto y = 580 -> 30 across the span 61.4 decades
 const rung = (y: number, label: string, val: string, fill: string): string[] => [
-  pf1Line(150, y, 430, y, c1.sep, 3),
+  pf1Line(150, y, 430, y, c1.sep, 2),
   pf1Box(150, y - 17, 280, 34, fill, c1.tealInk, 6),
   pf1Txt(172, y + 5, label, 13.5, c1.ink, 'start'),
   pf1Txt(424, y + 5, val, 12.5, c1.tealInk, 'end'),
@@ -175,7 +175,7 @@ export const lessonPf101: Lesson = {
       ] },
       { level: 'L3', questions: [
         { q: 'A satellite orbits at 400 km altitude. Place it on the length ladder relative to Earth\u2019s radius.', solution: ['Convert: 400 km $= 4 \\times 10^{5}\\ \\text{m}$.', 'Earth\u2019s mean radius is $6.37 \\times 10^{6}\\ \\text{m}$.', 'Check the ratio: $\\frac{6.37 \\times 10^{6}}{4 \\times 10^{5}} = 15.9$, so the orbit sits less than one order of magnitude above the surface.', 'Hence the satellite is only about 1.2 decades above the human scale and just under one decade below Earth\u2019s radius.'], answer: 'Just under one order of magnitude below Earth\u2019s radius ($\\approx 15.9\\times$ smaller)', figures: [{ caption: 'The satellite placed on the length ladder: two decades of context around the 400 km orbit', svg: pf1Svg(520, 200, 'Satellite orbit versus Earth radius on the length ladder', [
-        pf1Line(40, 150, 480, 150, c1.sep, 3),
+        pf1Line(40, 150, 480, 150, c1.sep, 2),
         pf1Box(120, 132, 120, 36, c1.paper, c1.tealInk, 6),
         pf1Txt(180, 155, 'human 1.7 m', 12, c1.ink, 'middle'),
         pf1Box(270, 132, 120, 36, c1.panel2, c1.amber, 6),
@@ -196,7 +196,7 @@ export const lessonPf101: Lesson = {
       ] },
       { level: 'L5', questions: [
         { q: 'Show that the mass ladder spans about 83 orders of magnitude.', solution: ['Ceiling: ordinary matter in the observable universe, about $10^{53}\\ \\text{kg}$.', 'Floor: the electron, $9.109 \\times 10^{-31}\\ \\text{kg}$.', 'Take the ratio: $\\frac{10^{53}}{9.109 \\times 10^{-31}} = 1.098 \\times 10^{83}$.', 'Hence $\\log_{10}(1.098 \\times 10^{83}) = 83.04$, about 83 orders.'], answer: 'About 83 orders of magnitude ($1.098 \\times 10^{83}$)', figures: [{ caption: 'The mass-ladder span audit: floor, ceiling and the 83-decade gap', svg: pf1Svg(520, 180, 'Mass ladder span from electron to universe matter', [
-        pf1Line(60, 130, 460, 130, c1.sep, 3),
+        pf1Line(60, 130, 460, 130, c1.sep, 2),
         pf1Circle(80, 130, 10, c1.teal),
         pf1Txt(80, 158, 'electron 9.109e-31 kg', 11, c1.ink, 'middle'),
         pf1Circle(440, 130, 10, c1.amber),
@@ -215,3 +215,8 @@ export const lessonPf101: Lesson = {
     ] },
   ],
 }
+
+
+/* ================================================================== */
+/* lesson 1.2 — from docs/research/pf-ch01-wip/part-pf102.ts            */
+/* ================================================================== */

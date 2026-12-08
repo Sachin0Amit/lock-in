@@ -7,13 +7,13 @@ const pf4Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf4Txt = (x: number, y: number, s: string, size = 13, color = c4.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f4}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5, dash = ''): string =>
+const pf4Line = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf4Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf4Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf4Arrow = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 2.5): string =>
+const pf4Arrow = (x1: number, y1: number, x2: number, y2: number, color = c4.ink, w = 1.8): string =>
   pf4Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf104: Lesson = {
@@ -49,11 +49,11 @@ export const lessonPf104: Lesson = {
     { kind: 'para', text: 'One worked height shows the tool at work. Stand 30 m from a tree and sight its top: the elevation angle from the ground line to the sight line is $36.87^{\\circ}$ — the 3-4-5 angle. The tree, the sight line and the ground form a right triangle whose adjacent side is the 30 m you paced and whose opposite side is the height you want. The tangent ratio hands it over: $\\tan 36.87^{\\circ} = 0.75 = \\frac{h}{30}$, so $h = 30 \\times 0.75 = 22.5\\ \\text{m}$. Three quantities entered — an angle, a distance, a ratio — and an unclimbable height came out, exactly.' },
     { kind: 'figure', caption: 'The 3-4-5 indirect-height triangle: a 30 m pace and a 36.87-degree sight angle return a 22.5 m tree, with the 0.75 ratio doing the work.', svg: pf4Svg(620, 380, 'Indirect height measurement with the 3-4-5 right triangle', [
       pf4Txt(310, 26, 'One Angle, One Pace, One Height', 16, c4.tealInk, 'middle', '700'),
-      pf4Line(80, 320, 480, 320, c4.ink, 3),
-      pf4Line(480, 320, 480, 95, c4.green, 5),
+      pf4Line(80, 320, 480, 320, c4.ink, 2),
+      pf4Line(480, 320, 480, 95, c4.green, 1.8),
       pf4Circle(478, 88, 9, c4.mid),
       pf4Txt(500, 100, 'treetop', 11.5, c4.green, 'start'),
-      pf4Line(80, 320, 480, 95, c4.amber, 2.5),
+      pf4Line(80, 320, 480, 95, c4.amber, 1.8),
       pf4Txt(300, 190, 'sight line (hypotenuse 37.5 m)', 12, c4.amber, 'middle'),
       pf4Txt(280, 342, 'ground: 30 m paced from the observer', 12, c4.ink, 'middle'),
       pf4Txt(497, 210, 'tree 22.5 m', 12, c4.green, 'start', '700'),
@@ -107,7 +107,7 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       pf4Line(60, 250, 60, 70, c4.ink, 2),
       pf4Txt(180, 274, 't (s)', 11.5, c4.ink, 'middle'),
       pf4Txt(46, 160, 'x (m)', 11.5, c4.ink, 'middle'),
-      pf4Line(60, 250, 300, 90, c4.teal, 3),
+      pf4Line(60, 250, 300, 90, c4.teal, 2),
       pf4Circle(120, 210, 4, c4.teal), pf4Circle(180, 170, 4, c4.teal), pf4Circle(240, 130, 4, c4.teal),
       pf4Line(180, 170, 240, 170, c4.mid, 2, '5 4'),
       pf4Line(240, 170, 240, 130, c4.mid, 2, '5 4'),
@@ -118,13 +118,13 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       pf4Line(380, 250, 380, 70, c4.ink, 2),
       pf4Txt(510, 274, 't (s)', 11.5, c4.ink, 'middle'),
       pf4Txt(366, 160, 'x (m)', 11.5, c4.ink, 'middle'),
-      pf4Line(380, 250, 460, 250, c4.orange, 3.5),
-      pf4Line(460, 250, 480, 226, c4.orange, 3.5),
-      pf4Line(480, 226, 500, 178, c4.orange, 3.5),
-      pf4Line(500, 178, 520, 106, c4.orange, 3.5),
+      pf4Line(380, 250, 460, 250, c4.orange, 2),
+      pf4Line(460, 250, 480, 226, c4.orange, 2),
+      pf4Line(480, 226, 500, 178, c4.orange, 2),
+      pf4Line(500, 178, 520, 106, c4.orange, 2),
       pf4Line(380, 250, 530, 178, c4.mid, 2, '6 4'),
       pf4Txt(445, 205, 'secant 0-2 s: avg 6 m/s', 10, c4.mid, 'middle'),
-      pf4Line(452, 176, 585, 65, c4.amber, 2.5),
+      pf4Line(452, 176, 585, 65, c4.amber, 1.8),
       pf4Circle(480, 122, 4.5, c4.amber),
       pf4Txt(565, 100, 'tangent at 2 s: 12 m/s', 10, c4.amber, 'middle'),
       pf4Txt(510, 300, 'the tangent steepens as the curve bends', 11, c4.tealInk, 'middle'),
@@ -212,16 +212,16 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
       ] },
       { level: 'L5', questions: [
         { q: 'Show the full similar-triangle scaling from the 3-4-5 anchor to the 8 m flagpole problem, with a diagram.', solution: ['Split: the anchor triangle is 3-4-5 with $\\tan\\theta = \\frac{3}{4} = 0.75$.', 'Take: the flagpole triangle has adjacent 8 m, so the scale factor is $\\frac{8}{4} = 2$.', 'Now, every side doubles: opposite $3 \\times 2 = 6\\ \\text{m}$, hypotenuse $5 \\times 2 = 10\\ \\text{m}$.', 'Hence the ratio survived the scaling untouched — $\\tan\\theta = 0.75$ still — and the height fell out as 6 m.'], answer: 'Scale factor 2: the 6-8-10 triangle, height 6 m, ratio 0.75 unchanged', figures: [{ caption: 'The similar-triangle scaling map: one anchor angle, two baselines, one unchanged ratio', svg: pf4Svg(520, 200, 'Similar triangles scaling map from the 3-4-5 anchor to the flagpole triangle', [
-          pf4Line(60, 150, 200, 150, c4.ink, 2.5),
-          pf4Line(200, 150, 200, 100, c4.green, 4),
+          pf4Line(60, 150, 200, 150, c4.ink, 1.8),
+          pf4Line(200, 150, 200, 100, c4.green, 1.8),
           pf4Line(60, 150, 200, 100, c4.amber, 2),
           pf4Txt(130, 168, '3-4-5 anchor', 11, c4.ink, 'middle'),
           pf4Txt(240, 122, 'tan = 3/4 = 0.75', 11.5, c4.orange, 'middle', '700'),
           pf4Arrow(215, 138, 265, 138, c4.mid, 2),
           pf4Txt(240, 108, 'scale x2', 10, c4.mid, 'middle'),
-          pf4Line(265, 170, 465, 170, c4.ink, 2.5),
-          pf4Line(465, 170, 465, 70, c4.green, 4.5),
-          pf4Line(265, 170, 465, 70, c4.amber, 2.5),
+          pf4Line(265, 170, 465, 170, c4.ink, 1.8),
+          pf4Line(465, 170, 465, 70, c4.green, 1.8),
+          pf4Line(265, 170, 465, 70, c4.amber, 1.8),
           pf4Txt(365, 188, '6-8-10 flagpole triangle', 11, c4.ink, 'middle'),
           pf4Txt(482, 120, '6 m', 11.5, c4.green, 'start', '700'),
           pf4Txt(365, 60, 'tan still 0.75', 11.5, c4.tealInk, 'middle', '700'),
@@ -232,13 +232,13 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
         { q: 'On x = 3t\u00b2, argue from the pinned numbers why the tangent at 2 s is the better representative of the motion at that instant than the 0-to-2 secant.', solution: ['Split: the secant averages a whole interval; the tangent speaks for one instant.', 'Take: the interval\\u2019s average is $\\frac{12 - 0}{2} = 6\\ \\text{m/s}$, blending the slow start with the fast finish.', 'Now, at the 2 s mark itself the curve\\u2019s steepness is $6t = 12\\ \\text{m/s}$ \\u2014 twice the interval average.', 'Check: the average of 0-to-1 and 1-to-2 secants (3 and 9) is 6, confirming the blend.', 'Hence the tangent is the motion\u2019s truth AT the point; the secant is the interval\\u2019s bookkeeping \\u2014 12 versus 6, both honest, different questions.'], answer: 'The tangent carries the instant (12 m/s); the secant averages the interval (6 m/s)', figures: [{ caption: 'Secant versus tangent on x = 3t\u00b2: the interval average and the instant truth, 6 against 12', svg: pf4Svg(520, 210, 'Secant versus tangent mini graph on the 3t-squared curve', [
           pf4Line(60, 160, 480, 160, c4.ink, 2),
           pf4Line(60, 160, 60, 40, c4.ink, 2),
-          pf4Line(60, 160, 140, 160, c4.orange, 3),
-          pf4Line(140, 160, 175, 128, c4.orange, 3),
-          pf4Line(175, 128, 210, 64, c4.orange, 3),
+          pf4Line(60, 160, 140, 160, c4.orange, 2),
+          pf4Line(140, 160, 175, 128, c4.orange, 2),
+          pf4Line(175, 128, 210, 64, c4.orange, 2),
           pf4Txt(270, 145, 'x = 3t\u00b2', 12, c4.orange, 'middle', '700'),
           pf4Line(60, 160, 230, 112, c4.mid, 2, '6 4'),
           pf4Txt(205, 176, 'secant: avg 6 m/s', 10.5, c4.mid, 'middle'),
-          pf4Line(158, 128, 305, 40, c4.amber, 2.5),
+          pf4Line(158, 128, 305, 40, c4.amber, 1.8),
           pf4Circle(210, 64, 4.5, c4.amber),
           pf4Txt(330, 55, 'tangent: 12 m/s at 2 s', 10.5, c4.amber, 'middle'),
           pf4Txt(270, 195, 'both slopes honest \\u2014 different questions', 10.5, c4.tealInk, 'middle'),
@@ -248,3 +248,8 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
     ] },
   ],
 }
+
+
+/* ================================================================== */
+/* lesson 1.5 — from docs/research/pf-ch01-wip/part-pf105.ts            */
+/* ================================================================== */

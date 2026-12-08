@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-08 15:19:09 (Asia/Kolkata)",
+  "generated": "2026-12-08 15:33:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24032,7 +24032,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -26961,16 +26961,278 @@
             "slug": "programmable-and-modern-logic",
             "title": "Programmable and Modern Logic",
             "summary": "The modern arc the classic chapters door into: hardware description languages (Verilog/VHDL structure and the RTL idea), the programmable ladder from PLA/PAL to CPLD and FPGA (the look-up-table idea), the synthesis flow, and a census of how real digital products are built today — with the logic-verification craft named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Hardware Description Languages: the RTL Idea",
-              "From PLA to FPGA: the Programmable Ladder",
-              "The Synthesis Flow and Verification Craft",
-              "ELEVEN: Programmable Logic Devices"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dld-hardware-description-languages",
+                "number": "9.1",
+                "title": "Hardware Description Languages: the RTL Idea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8440,
+                "readMins": 42,
+                "concepts": [
+                  "the RTL idea: registers and the combinational clouds between them, written as code",
+                  "the standards census: Verilog IEEE 1364 with the 1364.1 synthesis subset, SystemVerilog IEEE 1800, VHDL IEEE 1076",
+                  "the three description styles: structural, dataflow, behavioural",
+                  "the register flagship: a 4-bit register with synchronous reset inferred as 4 D flip-flops",
+                  "the counter flagship: the 3-bit up counter’s next-state equations re-derived from code",
+                  "the two readers: simulator and synthesiser, the synthesizable-subset law",
+                  "HDL as specification, not program"
+                ],
+                "objectives": [
+                  "state the RTL trio and match it to 7.4’s register-transfer notation",
+                  "classify an HDL excerpt as structural, dataflow or behavioural",
+                  "read a posedge block and count the flip-flops it infers",
+                  "derive the counter next-state equations from the always block",
+                  "separate the synthesizable subset from simulation-only constructs",
+                  "explain why an HDL is a specification of hardware, not a program"
+                ],
+                "prerequisites": [
+                  "dld-flip-flops-triggering",
+                  "dld-counter-design-procedure",
+                  "dld-register-transfer-language"
+                ],
+                "sources": [
+                  "cs-dld-proglogic-census",
+                  "cs-dld-mano-ch5"
+                ],
+                "blockCounts": {
+                  "para": 34,
+                  "callout": 7,
+                  "table": 2,
+                  "terms": 2,
+                  "heading": 6,
+                  "equation": 2,
+                  "figure": 3,
+                  "derivation": 2,
+                  "list": 2,
+                  "example": 2,
+                  "algorithm": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 3,
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "dld-from-pla-to-fpga",
+                "number": "9.2",
+                "title": "From PLA to FPGA: the Programmable Ladder",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8295,
+                "readMins": 41,
+                "concepts": [
+                  "the PLA: programmable AND plane and programmable OR plane, the shared product-term economy",
+                  "the 82S100 census: 16 inputs x 48 product terms x 8 outputs",
+                  "the PAL trade: programmable AND, fixed OR — faster, cheaper, no sharing",
+                  "the CPLD: PAL macrocell blocks plus a programmable interconnect",
+                  "the LUT law: a k-input LUT holds 2^k configuration bits read by 2^k − 1 muxes",
+                  "the FPGA fabric: LUT and flip-flop elements, routing sea, IO blocks, block RAM and DSP",
+                  "the fracturable pair: two 4-LUTs and a mux cover any 5-input function",
+                  "the ladder census: which rung still wins which job"
+                ],
+                "objectives": [
+                  "program a small PLA from a two-output function pair and count the distinct product terms",
+                  "state the PAL trade against the PLA in one sentence each way",
+                  "place the CPLD between the PAL and the FPGA on the ladder",
+                  "compute LUT bit counts and mux-tree sizes with the 2^k laws",
+                  "trace a LUT readout for one input combination",
+                  "walk the ladder census table rung by rung"
+                ],
+                "prerequisites": [
+                  "dld-rom-pla-logic-as-memory",
+                  "dld-multiplexers-data-selector",
+                  "dld-memory-unit-logic-level"
+                ],
+                "sources": [
+                  "cs-dld-proglogic-census",
+                  "cs-dld-mano-ch5"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "list": 2,
+                  "callout": 7,
+                  "terms": 3,
+                  "equation": 1,
+                  "figure": 3,
+                  "example": 3,
+                  "table": 3,
+                  "algorithm": 2,
+                  "formula": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 15
+              },
+              {
+                "id": "dld-synthesis-flow-verification",
+                "number": "9.3",
+                "title": "The Synthesis Flow and Verification Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9570,
+                "readMins": 48,
+                "concepts": [
+                  "the 7-station flow: elaboration, synthesis, technology mapping, placement, routing, static timing, bitstream",
+                  "the arithmetic of mapping: the full adder as a one-bit 2-LUT slice",
+                  "the ripple flagship: 64 LUTs at carry depth 32",
+                  "the timing budget: 32 stages x 0.5 ns + 1.2 + 0.8 = 18.0 ns",
+                  "the verification census: testbench, coverage, equivalence, static timing, gate-level simulation",
+                  "the open-tool roster: Yosys, nextpnr, Verilator, Icarus Verilog",
+                  "mappings followed by verifiers: the flow as a chain of proof obligations"
+                ],
+                "objectives": [
+                  "recite the seven stations and name each station’s verifier",
+                  "map a full adder onto two 4-LUTs by hand",
+                  "scale the LUT count and carry depth for n-bit ripple adders",
+                  "compute the timing budget of a ripple chain and state the pipelining trade",
+                  "write a testbench skeleton for the counter flagship",
+                  "distinguish what the simulator proves from what equivalence and static timing prove"
+                ],
+                "prerequisites": [
+                  "dld-hardware-description-languages",
+                  "dld-from-pla-to-fpga",
+                  "dld-analysis-sequential-circuits"
+                ],
+                "sources": [
+                  "cs-dld-proglogic-census",
+                  "cs-dld-mano-ch5"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 33,
+                  "callout": 9,
+                  "list": 2,
+                  "figure": 4,
+                  "table": 4,
+                  "algorithm": 2,
+                  "terms": 2,
+                  "equation": 2,
+                  "derivation": 2,
+                  "example": 3,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "exam": 2,
+                  "warn": 1,
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 15
+              },
+              {
+                "id": "dld-unit-9-completion-review",
+                "number": "9.R",
+                "title": "Unit 9 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8761,
+                "readMins": 44,
+                "concepts": [
+                  "the unit census: three seats, three engine-verified flagships",
+                  "the concept map: notation to code to fabric to bitstream",
+                  "the three bloodlines: abstraction, economics, verification",
+                  "the honest trades recap: hand-drawn versus synthesised, PLA sharing versus PAL speed, ripple depth versus pipeline",
+                  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+                  "the spaced-repetition week plan",
+                  "the doorstep: ch.10’s whole-book map and COA’s data path"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "trace the three bloodlines through the unit and into the shelf",
+                  "take the ten-question self-test cold and grade honestly",
+                  "schedule the week’s drills against the censuses"
+                ],
+                "prerequisites": [
+                  "dld-hardware-description-languages",
+                  "dld-from-pla-to-fpga",
+                  "dld-synthesis-flow-verification"
+                ],
+                "sources": [
+                  "cs-dld-proglogic-census",
+                  "cs-dld-mano-ch5"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "equation": 1,
+                  "callout": 5,
+                  "formula": 2,
+                  "figure": 2,
+                  "table": 3,
+                  "terms": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 35066
           },
           {
             "number": 10,
@@ -74404,14 +74666,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 593,
-      "totalLines": 442733,
+      "srcFilesTracked": 595,
+      "totalLines": 449372,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 399986,
+        "src/data/library (content model + books)": 406625,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -134630,17 +134892,174 @@
       ]
     },
     {
-      "sha": "718717fbbaa4790d32df1ead33a6c088d37d85b4",
-      "short": "718717fb",
-      "date": "2026-12-08 04:51",
-      "message": "PHYSICS RUN 9 bank-first: ch.7 verify-first infrastructure + seat 4's green part survived the mid-run sandbox recycle (which rolled the box to its pre-fire snapshot, wiping seats 1-2's green parts + all WIP) — pin_check_pf7 80/80, six harnesses regenerated, SPEC_CORE + six briefs restored, part-pf704 ALL GREEN (10/10 + 26/26); relaunching seats 1/2/3/5/6 bank-first",
-      "filesChanged": 17,
-      "insertions": 1683,
-      "deletions": 0,
+      "sha": "2771e72ad9b416dc9a455384ef2e4ce3f106269d",
+      "short": "2771e72a",
+      "date": "2026-12-08 08:30",
+      "message": "cs: DLD ch.9 bank — pins engine ALL GREEN 26/26 (pins_dld9), COMMON_SPEC + four seat specs (9.1 HDL/RTL, 9.2 PLA->FPGA, 9.3 flow+verification, 9.R review), proglogic web census logged (cs-dld-proglogic-census), book.ts ch.9 TOC artifact repaired (the stray ELEVEN line -> Unit 9 Completion Review, matching ch.1-8's review pattern)",
+      "filesChanged": 10,
+      "insertions": 330,
+      "deletions": 1,
       "files": [
         {
           "path": ".gitignore",
           "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/COMMON_SPEC.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/pins-dld9.txt",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/spec-dld91.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/spec-dld92.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/spec-dld93.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/spec-dld9R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld9.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "5006692be362f4a73923bf3be8c071902bee92e3",
+      "short": "5006692b",
+      "date": "2026-12-08 09:39",
+      "message": "cs-author: dld ch.9 closed 4-of-4 — 9.1 Hardware Description Languages: the RTL Idea, 9.2 From PLA to FPGA: the Programmable Ladder, 9.3 The Synthesis Flow and Verification Craft, 9.R Unit 9 Completion Review (whole-chapter open-and-close by the swarm: pins_dld9 26/26 first, 12 part files in two waves, the part-level repairs — the Q_0 prime escape, the dollar-task law, the 2^4 caret into math, the budget-ladder solution figure; verify-cs-dld-ch09 154/154 ALL GREEN, tsc 0; 49 lessons in the book, ~35k chapter words)",
+      "filesChanged": 17,
+      "insertions": 8645,
+      "deletions": 20,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld91-a.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld91-b.ts",
+          "add": 324,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld91-c.ts",
+          "add": 348,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld92-a.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld92-b.ts",
+          "add": 329,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld92-c.ts",
+          "add": 410,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld93-a.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld93-b.ts",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld93-c.ts",
+          "add": 485,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld9R-a.ts",
+          "add": 474,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld9R-b.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch09-wip/part-dld9R-c.ts",
+          "add": 409,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs32.py",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch09.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-09.ts",
+          "add": 4169,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "980a3506d60b571ff98918a84d385321b3b86a3b",
+      "short": "980a3506",
+      "date": "2026-12-08 04:51",
+      "message": "PHYSICS RUN 9 bank-first: ch.7 verify-first infrastructure + seat 4's green part survived the mid-run sandbox recycle (which rolled the box to its pre-fire snapshot, wiping seats 1-2's green parts + all WIP) — pin_check_pf7 80/80, six harnesses regenerated, SPEC_CORE + six briefs restored, part-pf704 ALL GREEN (10/10 + 26/26); relaunching seats 1/2/3/5/6 bank-first",
+      "filesChanged": 17,
+      "insertions": 1685,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
           "del": 0
         },
         {
@@ -134724,35 +135143,212 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fb2e98842648ddbf3a76716bb38311537d740139",
+      "short": "fb2e9884",
+      "date": "2026-12-08 09:52",
+      "message": "PHYSICS RUN 9+10: foundation-physics ch.7 'Heat at First Pass' OPENED bank-first (RUN 9, interrupted by a mid-run sandbox recycle that wiped in-flight WIP — the bank kept pin_check_pf7 80/80 + six harnesses + SPEC_CORE/briefs + seat 4's green part-pf704) and CLOSED COMPLETE 6/6 by RUN 10 (seats 1/2/3/5/6 relaunched bank-first in two waves, all green): 7.1 Temperature versus Heat, 7.2 Thermometers, 7.3 Expansion at First Pass, 7.4 Calorimetry's Simple Ledger, 7.5 How Heat Moves, 7.6 The Heat Register — 51,076 chapter words, the 4 planned titles folded into the honest 6-seat spine; verify-pf-ch07 289/289 (5 lone-backslash KaTeX escapes + the 704 title apostrophe caught and fixed at the WIP source); verify-pf-ch06 regression 479/479 (the svg-audit lane's lever fix ported back into the WIP part per FIRST-SHIPPED-STANDS); keph203 NCERT extract + school-heat web register logged (physics-pf-ground-ch07); tsc(touched) 0, lint 0, lib packed 547 lessons + check PASS, routes 200 x6, e2e-pf7-direct 270/270, DOM overlap 0 (body + solutions expanded); the book stands 7 of 10",
+      "filesChanged": 30,
+      "insertions": 13725,
+      "deletions": 960,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 4736,
+          "del": 911
+        },
+        {
+          "path": "docs/research/pf-ch06-wip/part-pf604.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/keph203-thermal-properties.txt",
+          "add": 2449,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf701.ts",
+          "add": 371,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf702.ts",
+          "add": 415,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf703.ts",
+          "add": 427,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf704.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf705.ts",
+          "add": 429,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/part-pf706.ts",
+          "add": 396,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch07-wip/v-pf704.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_pf7.py",
+          "add": 513,
+          "del": 0
+        },
+        {
+          "path": "scripts/census_pf7.py",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-71.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-72.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-73.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-74.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-75.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf-76.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf7-direct.mjs",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pf7-overlaps-expanded.mjs",
+          "add": 64,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-pf-ch07.ts",
+          "add": 915,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 14,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-07.ts",
+          "add": 2481,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "158b68ecb81fe76cd48a3cb05ecfa641dce566c4",
+      "short": "158b68ec",
+      "date": "2026-12-08 09:54",
+      "message": "physics: RUN 9+10 push record — fb2e9884 synced (the FIRST-SHIPPED-STANDS rebase over the cs lane's DLD ch.9 landing; union-law .gitignore/SOURCE_LOG resolutions; merged-tree re-verify 289/289 + 479/479 + lib 551 lessons PASS; rides the next push)",
+      "filesChanged": 1,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 4,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 117,
+    "chaptersWritten": 118,
     "chaptersInProgress": 0,
-    "lessonsWritten": 547,
-    "wordsAuthored": 3762344,
-    "termsDefined": 5222,
-    "quizItems": 2735,
-    "exerciseQuestions": 6241,
+    "lessonsWritten": 551,
+    "wordsAuthored": 3797410,
+    "termsDefined": 5276,
+    "quizItems": 2755,
+    "exerciseQuestions": 6268,
     "blockTotals": {
-      "para": 11930,
-      "callout": 3734,
-      "heading": 3743,
-      "list": 617,
-      "terms": 753,
+      "para": 12058,
+      "callout": 3762,
+      "heading": 3767,
+      "list": 625,
+      "terms": 761,
       "image": 53,
-      "equation": 830,
-      "figure": 1669,
-      "derivation": 1122,
-      "table": 1055,
-      "example": 2449,
-      "quiz": 547,
-      "exercises": 547,
-      "formula": 1956,
-      "algorithm": 85
+      "equation": 836,
+      "figure": 1681,
+      "derivation": 1128,
+      "table": 1067,
+      "example": 2459,
+      "quiz": 551,
+      "exercises": 551,
+      "formula": 1962,
+      "algorithm": 93
     }
   }
 }

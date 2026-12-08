@@ -7,11 +7,11 @@ const pf2Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf2Txt = (x: number, y: number, s: string, size = 13, color = c2.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f2}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf2Line = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 2.5, dash = ''): string =>
+const pf2Line = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf2Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
-const pf2Arrow = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 2.5): string =>
+const pf2Arrow = (x1: number, y1: number, x2: number, y2: number, color = c2.ink, w = 1.8): string =>
   pf2Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 const constBox = (y: number, sym: string, val: string, unit: string, fill: string): string[] => [
@@ -19,7 +19,7 @@ const constBox = (y: number, sym: string, val: string, unit: string, fill: strin
   pf2Txt(48, y + 5, sym, 14, c2.ink, 'start', '700'),
   pf2Txt(196, y + 5, val, 12.5, c2.tealInk, 'end'),
   pf2Txt(216, y + 5, unit, 11.5, c2.ink, 'start'),
-  pf2Arrow(334, y, 408, y, c2.mid, 2.5),
+  pf2Arrow(334, y, 408, y, c2.mid, 1.8),
   pf2Box(412, y - 20, 238, 40, c2.paper, c2.amber, 6),
   pf2Txt(531, y + 5, unit.replace(/^-/, ''), 15, c2.amber, 'middle', '700'),
 ]
@@ -125,7 +125,7 @@ export const lessonPf102: Lesson = {
     { kind: 'callout', tone: 'warn', title: 'The kilogram trap', text: 'The kilogram is the only base unit whose name already contains a prefix: kilo-gram. The base unit is still the kilogram, and $1\\ \\text{kg} = 1000\\ \\text{g}$ — the gram is a prefixed unit, not the base. The safest route is always through grams: convert to grams, then to kilograms, and the factors write themselves. Converting masses therefore needs one extra step of care: $1\\ \\text{mg} = 10^{-6}\\ \\text{kg}$, not $10^{-3}$. Write the chain through grams and the trap never fires.' },
     { kind: 'figure', caption: 'The prefix ladder as a walk: six decades from quecto to quetta with the 2022 additions tagged.', svg: pf2Svg(640, 360, 'The SI prefix ladder from quecto 10⁻³⁰ to quetta 10³⁰', [
       pf2Txt(320, 26, 'The Prefix Ladder: sixty named decades', 15, c2.tealInk, 'middle', '700'),
-      pf2Line(320, 60, 320, 320, c2.sep, 4),
+      pf2Line(320, 60, 320, 320, c2.sep, 1.8),
       pf2Txt(335, 78, 'Q quetta  1e30', 13.5, c2.amber, 'start', '700'),
       pf2Txt(335, 108, 'R ronna   1e27  (CGPM 2022)', 13, c2.ink, 'start'),
       pf2Txt(335, 138, 'Y yotta   1e24', 13, c2.ink, 'start'),
@@ -190,12 +190,12 @@ export const lessonPf102: Lesson = {
       ] },
       { level: 'L5', questions: [
         { q: 'Light travels 1 m in 3.335641e-9 s. How far does light travel in 1 microsecond?', solution: ['Distance = speed x time: $299{,}792{,}458 \\times 10^{-6}\\ \\text{m}$.', 'Check: $299{,}792{,}458 \\times 0.000001 = 299.792458$.', 'Hence about $299.79\\ \\text{m}$ — light crosses three football fields in a microsecond.'], answer: '299.792458 m', figures: [{ caption: 'Light in a microsecond: the 299.792458 m journey on a school-scale map', svg: pf2Svg(520, 190, 'Light travels 299.792458 m in one microsecond', [
-        pf2Line(40, 140, 480, 140, c2.sep, 3),
+        pf2Line(40, 140, 480, 140, c2.sep, 2),
         pf2Box(40, 118, 120, 44, c2.paper, c2.tealInk, 6),
         pf2Txt(100, 145, 'start 0 m', 12, c2.ink, 'middle'),
         pf2Box(360, 118, 120, 44, c2.panel2, c2.amber, 6),
         pf2Txt(420, 145, '299.792458 m', 11.5, c2.amber, 'middle'),
-        pf2Arrow(160, 140, 360, 140, c2.mid, 2.5),
+        pf2Arrow(160, 140, 360, 140, c2.mid, 1.8),
         pf2Txt(260, 128, '1 microsecond of flight', 11.5, c2.tealInk, 'middle'),
         pf2Txt(260, 170, 'three football fields per microsecond', 11, c2.ink, 'middle'),
       ]) }] },
@@ -222,3 +222,8 @@ export const lessonPf102: Lesson = {
     ] },
   ],
 }
+
+
+/* ================================================================== */
+/* lesson 1.3 — from docs/research/pf-ch01-wip/part-pf103.ts            */
+/* ================================================================== */

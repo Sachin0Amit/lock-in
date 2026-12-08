@@ -209,7 +209,7 @@ export const lessonPf406: Lesson = {
       pf4LBox(762, 112, 52, 34, cL.panel, cL.sep, 3),
       pf4LTxt(788, 133, '20 kg', 10.5, cL.ink),
       pf4LArrow(806, 110, 852, 84, cL.orange, 2.5),
-      pf4LTxt(836, 70, '60 N', 10, cL.orange),
+      pf4LTxt(848, 70, '60 N', 10, cL.orange),
       pf4LTxt(862, 100, '30°', 10, cL.ink, 'start'),
       pf4LTxt(804, 196, 'a = 0.90 m/s²', 12, cL.tealInk, 'middle', '700'),
       pf4LTxt(804, 214, 'N = 170 N, f = 34 N', 10, cL.ink),

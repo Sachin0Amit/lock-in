@@ -1,6 +1,5 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-// Seat pf1R — palette + SVG helpers (SPEC_CORE pattern, seat suffix R)
 const cR = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
 const fR = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -8,13 +7,13 @@ const pfRSvg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pfRTxt = (x: number, y: number, s: string, size = 13, color = cR.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${fR}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pfRLine = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 2.5, dash = ''): string =>
+const pfRLine = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pfRBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pfRCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pfRArrow = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 2.5): string =>
+const pfRArrow = (x1: number, y1: number, x2: number, y2: number, color = cR.ink, w = 1.8): string =>
   pfRLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 // F1 — the unit map: five lesson boxes converge on 1.R; one dashed arrow opens chapter 2
@@ -50,7 +49,7 @@ const unitMapSvg = pfRSvg(720, 360, 'Chapter 1 unit map: five lessons converge o
   pfRBox(250, 222, 220, 58, cR.panel2, cR.amber, 8),
   pfRTxt(360, 246, '1.R Unit Review', 14, cR.amber, 'middle', '700'),
   pfRTxt(360, 266, 'five lessons, one spine', 11, cR.ink, 'middle'),
-  pfRLine(360, 280, 360, 306, cR.amber, 2.5, '6 4'),
+  pfRLine(360, 280, 360, 306, cR.amber, 1.8, '6 4'),
   pfRCircle(360, 306, 3.5, cR.amber),
   pfRBox(230, 310, 260, 42, cR.white, cR.mid, 8),
   pfRTxt(360, 326, 'CHAPTER 2', 10, cR.mid, 'middle', '700'),
@@ -87,7 +86,7 @@ const prefixHopSvg = pfRSvg(520, 190, 'Prefix hop conversion map: 45 nanometres 
 const ladderSpanSvg = pfRSvg(520, 190, 'Length ladder floor and ceiling rungs sixty-one decades apart', [
   pfRTxt(260, 24, 'Counting the length ladder', 13, cR.tealInk, 'middle', '700'),
   pfRTxt(260, 46, '4.4e26 / 1.616e-35 = 2.72e61 -> log10 = 61.4', 11.5, cR.amber, 'middle'),
-  pfRLine(50, 140, 470, 140, cR.sep, 3),
+  pfRLine(50, 140, 470, 140, cR.sep, 2),
   pfRCircle(90, 140, 10, cR.teal),
   pfRTxt(90, 166, 'Planck 1.616e-35 m', 11, cR.ink, 'middle'),
   pfRCircle(430, 140, 10, cR.amber),

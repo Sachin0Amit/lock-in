@@ -7,13 +7,13 @@ const pf3Svg = (w: number, h: number, label: string, body: string | string[]): s
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf3Txt = (x: number, y: number, s: string, size = 13, color = c3.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f3}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5, dash = ''): string =>
+const pf3Line = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf3Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf3Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf3Arrow = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 2.5): string =>
+const pf3Arrow = (x1: number, y1: number, x2: number, y2: number, color = c3.ink, w = 1.8): string =>
   pf3Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf103: Lesson = {
@@ -95,7 +95,7 @@ export const lessonPf103: Lesson = {
     { kind: 'figure', caption: 'The distance ladder beyond the solar system: four rungs on a logarithmic axis, with the parsec bridging the gap between the Sun\u2019s neighborhood and the light-year.', svg: pf3Svg(680, 340, 'Distance ladder from Earth-Moon to the Milky Way with the parsec bridge', [
       pf3Txt(340, 26, 'The Astronomical Distance Ladder', 16, c3.tealInk, 'middle', '700'),
       pf3Txt(340, 46, 'each rung about 3.5 to 4 decades above the last', 11.5, c3.ink, 'middle'),
-      pf3Line(60, 300, 640, 300, c3.sep, 3),
+      pf3Line(60, 300, 640, 300, c3.sep, 2),
       pf3Box(48, 170, 130, 44, c3.paper, c3.tealInk, 7),
       pf3Txt(113, 188, 'Earth to Moon', 12.5, c3.ink, 'middle', '700'),
       pf3Txt(113, 205, '3.844e8 m', 12, c3.tealInk, 'middle'),
@@ -108,11 +108,11 @@ export const lessonPf103: Lesson = {
       pf3Box(560, 170, 110, 44, c3.panel, c3.tealInk, 7),
       pf3Txt(615, 188, 'Milky Way', 12.5, c3.ink, 'middle', '700'),
       pf3Txt(615, 205, '9.4607e20 m', 12, c3.tealInk, 'middle'),
-      pf3Arrow(178, 192, 212, 192, c3.mid, 2.5),
+      pf3Arrow(178, 192, 212, 192, c3.mid, 1.8),
       pf3Txt(195, 180, 'x 3.9e2', 10.5, c3.ink, 'middle'),
-      pf3Arrow(342, 192, 408, 192, c3.mid, 2.5),
+      pf3Arrow(342, 192, 408, 192, c3.mid, 1.8),
       pf3Txt(375, 180, 'x 6.3e4', 10.5, c3.ink, 'middle'),
-      pf3Arrow(538, 192, 560, 192, c3.mid, 2.5),
+      pf3Arrow(538, 192, 560, 192, c3.mid, 1.8),
       pf3Txt(549, 180, 'x 1e5', 10.5, c3.ink, 'middle'),
       pf3Box(432, 92, 200, 40, c3.panel2, c3.amber, 7),
       pf3Txt(532, 108, 'parsec bridge', 12, c3.amber, 'middle', '700'),
@@ -133,7 +133,7 @@ export const lessonPf103: Lesson = {
     { kind: 'figure', caption: 'Eratosthenes\u2019 measurement: parallel noon rays, an overhead Sun at Syene, and a 7.2-degree shadow angle at Alexandria that divides the full circle fifty times.', svg: pf3Svg(640, 400, 'Eratosthenes geometry with parallel sun rays and the 7.2 degree shadow angle', [
       pf3Txt(320, 26, 'Two Cities, One Noon, One Angle', 16, c3.tealInk, 'middle', '700'),
       '<defs><clipPath id="pf3erato"><rect x="0" y="0" width="640" height="400"/></clipPath></defs>',
-      '<g clip-path="url(#pf3erato)">' + pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 2.5) + pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5') + pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5') + '</g>',
+      '<g clip-path="url(#pf3erato)">' + pf3Circle(320, 1080, 810, c3.paper, c3.tealInk, 1.8) + pf3Line(240, 262, 320, 560, c3.mid, 2, '6 5') + pf3Line(470, 244, 320, 560, c3.mid, 2, '6 5') + '</g>',
       pf3Line(240, 271, 240, 60, c3.amber, 2),
       pf3Line(470, 253, 470, 60, c3.amber, 2),
       pf3Arrow(240, 120, 240, 262, c3.amber, 2),
@@ -141,7 +141,7 @@ export const lessonPf103: Lesson = {
       pf3Txt(238, 106, 'parallel noon rays', 11.5, c3.amber, 'middle'),
       pf3Box(230, 200, 20, 62, c3.panel2, c3.amber, 3),
       pf3Txt(240, 196, 'pillar', 10.5, c3.amber, 'middle'),
-      pf3Line(240, 262, 204, 262, c3.ink, 3),
+      pf3Line(240, 262, 204, 262, c3.ink, 2),
       pf3Txt(212, 280, 'shadow', 10.5, c3.ink, 'middle'),
       pf3Box(455, 236, 30, 18, c3.panel, c3.tealInk, 3),
       pf3Txt(470, 232, 'the well, Sun overhead', 10.5, c3.tealInk, 'middle'),
@@ -150,7 +150,7 @@ export const lessonPf103: Lesson = {
       pf3Txt(450, 368, 'Earth\u2019s centre (off-map)', 10.5, c3.mid, 'start'),
       pf3Txt(196, 262, '7.2 deg', 12, c3.orange, 'middle', '700'),
       pf3Txt(320, 340, 'central angle between the cities = 7.2 deg = 360/50', 11.5, c3.orange, 'middle'),
-      pf3Arrow(262, 300, 448, 300, c3.tealInk, 2.5),
+      pf3Arrow(262, 300, 448, 300, c3.tealInk, 1.8),
       pf3Txt(355, 292, '5000 stadia apart', 11.5, c3.tealInk, 'middle'),
       pf3Txt(320, 384, '50 arcs of 7.2 deg close the circle: circumference = 50 x 5000 = 250,000 stadia', 11.5, c3.tealInk, 'middle'),
     ]) },
@@ -225,7 +225,7 @@ export const lessonPf103: Lesson = {
           pf3Box(200, 60, 120, 44, c3.paper, c3.tealInk, 7),
           pf3Txt(260, 78, 'second factor', 11, c3.ink, 'middle', '700'),
           pf3Txt(260, 95, '5 x 10⁻⁴', 12, c3.tealInk, 'middle'),
-          pf3Arrow(140, 82, 200, 82, c3.mid, 2.5),
+          pf3Arrow(140, 82, 200, 82, c3.mid, 1.8),
           pf3Txt(170, 70, 'multiply', 10, c3.mid, 'middle'),
           pf3Box(340, 60, 160, 44, c3.panel, c3.tealInk, 7),
           pf3Txt(420, 78, 'mantissas: 6 x 5 = 30', 10.5, c3.ink, 'middle'),
@@ -236,7 +236,7 @@ export const lessonPf103: Lesson = {
       ] },
       { level: 'L6', questions: [
         { q: 'Both the 157.5 m and the 185 m stadion versions of Eratosthenes are quoted. Recompute both shortfalls and argue which stadion his sources more plausibly used.', solution: ['157.5 m version: $250{,}000 \\times 157.5 = 39{,}375\\ \\text{km}$; shortfall $\\frac{40{,}075 - 39{,}375}{40{,}075} = 1.75\\%$.', '185 m version: $250{,}000 \\times 185 = 46{,}250\\ \\text{km}$; overshoot $\\frac{46{,}250 - 40{,}075}{40{,}075} = 15.4\\%$.', 'Now, the caravan pace and the bematists\u2019 stride are the chain\u2019s weakest links, and a 1.7 percent miss needs no luck while a 15.4 percent miss needs a systematic error elsewhere.', 'Hence the 157.5 m stadion is the more plausible reconstruction — though honesty keeps both on the table, since the stadion\u2019s true value is not independently pinned.'], answer: '1.7 percent short versus 15.4 percent over; the 157.5 m stadion fits better', figures: [{ caption: 'The Eratosthenes ratio map: two stadion reconstructions against the modern circumference', svg: pf3Svg(540, 190, 'Eratosthenes ratio map comparing the two stadion reconstructions', [
-          pf3Line(60, 150, 500, 150, c3.sep, 3),
+          pf3Line(60, 150, 500, 150, c3.sep, 2),
           pf3Box(90, 118, 110, 30, c3.panel, c3.tealInk, 6),
           pf3Txt(145, 138, '157.5 m stadion', 10.5, c3.ink, 'middle'),
           pf3Box(240, 118, 110, 30, c3.paper, c3.tealInk, 6),
@@ -253,3 +253,8 @@ export const lessonPf103: Lesson = {
     ] },
   ],
 }
+
+
+/* ================================================================== */
+/* lesson 1.4 — from docs/research/pf-ch01-wip/part-pf104.ts            */
+/* ================================================================== */

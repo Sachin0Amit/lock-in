@@ -7,13 +7,13 @@ const pf05Svg = (w: number, h: number, label: string, body: string | string[]): 
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
 const pf05Txt = (x: number, y: number, s: string, size = 13, color = c05.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f05}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-const pf05Line = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 2.5, dash = ''): string =>
+const pf05Line = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 1.8, dash = ''): string =>
   `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
 const pf05Box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
   `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
 const pf05Circle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
   `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
-const pf05Arrow = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 2.5): string =>
+const pf05Arrow = (x1: number, y1: number, x2: number, y2: number, color = c05.ink, w = 1.8): string =>
   pf05Line(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
 export const lessonPf105: Lesson = {
@@ -74,10 +74,10 @@ export const lessonPf105: Lesson = {
       pf05Box(50, 118, 110, 44, c05.paper, c05.tealInk, 7),
       pf05Txt(105, 136, 'Claim', 13, c05.ink, 'middle', '700'),
       pf05Txt(105, 152, 'T as sqrt L', 10, c05.tealInk, 'middle'),
-      pf05Arrow(378, 76, 498, 112, c05.mid, 2.5),
-      pf05Arrow(548, 166, 515, 230, c05.mid, 2.5),
-      pf05Arrow(410, 258, 230, 258, c05.mid, 2.5),
-      pf05Arrow(162, 232, 112, 168, c05.mid, 2.5),
+      pf05Arrow(378, 76, 498, 112, c05.mid, 1.8),
+      pf05Arrow(548, 166, 515, 230, c05.mid, 1.8),
+      pf05Arrow(410, 258, 230, 258, c05.mid, 1.8),
+      pf05Arrow(162, 232, 112, 168, c05.mid, 1.8),
       pf05Line(108, 114, 262, 68, c05.amber, 2, '5 4'),
       pf05Circle(262, 68, 3.5, c05.amber),
       pf05Txt(185, 82, 'Test', 11, c05.amber, 'middle', '700'),
@@ -104,7 +104,7 @@ export const lessonPf105: Lesson = {
     { kind: 'figure', caption: 'Left: the inquiry\u2019s two pendulums on strings of honest 4:1 ratio — the 1.0 m string swinging with period 2.006 s, the 0.25 m string with 1.003 s. Right: both readings on a T-versus-L graph, with the square-root curve passing through the two points.', svg: pf05Svg(680, 340, 'Two pendulums of length 1.0 metre and 0.25 metre with periods 2.006 and 1.003 seconds, beside a T-versus-L scatter with the square-root curve through both data points', [
       pf05Txt(340, 24, 'The Pendulum Pair and Its Graph', 15, c05.tealInk, 'middle', '700'),
       pf05Txt(150, 56, 'one stopwatch, two strings', 11, c05.ink, 'middle'),
-      pf05Line(55, 78, 245, 78, c05.sep, 4),
+      pf05Line(55, 78, 245, 78, c05.sep, 1.8),
       pf05Circle(110, 78, 3, c05.ink),
       pf05Circle(200, 78, 3, c05.ink),
       pf05Line(110, 78, 110, 258, c05.ink, 1.8),
@@ -138,18 +138,18 @@ export const lessonPf105: Lesson = {
       pf05Line(603, 96, 603, 272, c05.sep, 1.5, '3 4'),
       pf05Line(428, 184, 472, 184, c05.sep, 1.5, '3 4'),
       pf05Line(472, 184, 472, 272, c05.sep, 1.5, '3 4'),
-      pf05Line(428, 272, 446, 217, c05.mid, 2.5),
-      pf05Line(446, 217, 463, 194, c05.mid, 2.5),
-      pf05Line(463, 194, 481, 176, c05.mid, 2.5),
-      pf05Line(481, 176, 498, 161, c05.mid, 2.5),
-      pf05Line(498, 161, 516, 148, c05.mid, 2.5),
-      pf05Line(516, 148, 533, 136, c05.mid, 2.5),
-      pf05Line(533, 136, 551, 125, c05.mid, 2.5),
-      pf05Line(551, 125, 568, 115, c05.mid, 2.5),
-      pf05Line(568, 115, 586, 106, c05.mid, 2.5),
-      pf05Line(586, 106, 603, 96, c05.mid, 2.5),
-      pf05Line(603, 96, 620, 88, c05.mid, 2.5),
-      pf05Line(620, 88, 638, 80, c05.mid, 2.5),
+      pf05Line(428, 272, 446, 217, c05.mid, 1.8),
+      pf05Line(446, 217, 463, 194, c05.mid, 1.8),
+      pf05Line(463, 194, 481, 176, c05.mid, 1.8),
+      pf05Line(481, 176, 498, 161, c05.mid, 1.8),
+      pf05Line(498, 161, 516, 148, c05.mid, 1.8),
+      pf05Line(516, 148, 533, 136, c05.mid, 1.8),
+      pf05Line(533, 136, 551, 125, c05.mid, 1.8),
+      pf05Line(551, 125, 568, 115, c05.mid, 1.8),
+      pf05Line(568, 115, 586, 106, c05.mid, 1.8),
+      pf05Line(586, 106, 603, 96, c05.mid, 1.8),
+      pf05Line(603, 96, 620, 88, c05.mid, 1.8),
+      pf05Line(620, 88, 638, 80, c05.mid, 1.8),
       pf05Circle(603, 96, 5.5, c05.amber, c05.paper, 1.5),
       pf05Circle(472, 184, 5.5, c05.amber, c05.paper, 1.5),
       pf05Txt(596, 82, 'T = 2.006 s', 10.5, c05.amber, 'end', '700'),
@@ -213,7 +213,7 @@ export const lessonPf105: Lesson = {
           pf05Txt(415, 66, 'pendulum 2', 11, c05.ink, 'middle', '700'),
           pf05Txt(415, 82, 'L = 1.0 m', 11.5, c05.tealInk, 'middle'),
           pf05Txt(415, 98, 'T = 2.006 s', 11.5, c05.tealInk, 'middle'),
-          pf05Arrow(185, 77, 335, 77, c05.mid, 2.5),
+          pf05Arrow(185, 77, 335, 77, c05.mid, 1.8),
           pf05Txt(260, 64, 'length x 4', 10.5, c05.ink, 'middle'),
           pf05Txt(260, 94, 'period x 2', 10.5, c05.amber, 'middle', '700'),
           pf05Box(105, 120, 310, 42, c05.panel2, c05.amber, 7),
@@ -228,13 +228,13 @@ export const lessonPf105: Lesson = {
           pf05Txt(260, 24, 'One Reading, One Range', 13, c05.tealInk, 'middle', '700'),
           pf05Txt(260, 44, 'the stopwatch reads 2.0 s', 11.5, c05.ink, 'middle', '700'),
           pf05Box(160, 52, 200, 40, c05.panel, c05.amber, 4),
-          pf05Line(260, 52, 260, 92, c05.amber, 2.5),
+          pf05Line(260, 52, 260, 92, c05.amber, 1.8),
           pf05Circle(266, 72, 6, c05.green, c05.paper, 1.5),
           pf05Txt(280, 76, 'true 2.006 s', 11, c05.green, 'start', '700'),
           pf05Txt(152, 76, '\u00b1 0.1 s', 11, c05.amber, 'end', '700'),
           pf05Line(160, 92, 160, 104, c05.amber, 1.5, '3 3'),
           pf05Line(360, 92, 360, 104, c05.amber, 1.5, '3 3'),
-          pf05Line(50, 110, 470, 110, c05.sep, 3),
+          pf05Line(50, 110, 470, 110, c05.sep, 2),
           pf05Line(60, 104, 60, 116, c05.ink, 2),
           pf05Line(160, 104, 160, 116, c05.ink, 2),
           pf05Line(260, 104, 260, 116, c05.ink, 2),
@@ -264,3 +264,9 @@ export const lessonPf105: Lesson = {
   ],
 }
 
+
+/* ================================================================== */
+/* lesson 1.R — from docs/research/pf-ch01-wip/part-pf1R.ts             */
+/* ================================================================== */
+
+// Seat pf1R — palette + SVG helpers (SPEC_CORE pattern, seat suffix R)
