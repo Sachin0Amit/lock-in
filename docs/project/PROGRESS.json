@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-07 (PHYSICS RUN 7: foundation-physics ch.5 'Gravitation at First Pass' whole-chapter close 6-of-6 after the recycle recovery — 5 of 10, HALF-WAY)",
+  "updated": "2026-12-08 (CS RUN 30: DLD ch.7 Registers, Counters and the Memory Unit whole-chapter open-and-close 6-of-6 — the 18-part swarm + verify-first engine; ch.1-7 COMPLETE, 41 lessons; e2e-cs30 all-pass with one first-ride catch fixed; owner continuous-authoring directive)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -2133,7 +2133,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "cs lane RUN 29 (2026-12-07): digital-logic-design ch.6 'Sequential Logic' CLOSED COMPLETE 5 of 5 in one run (~59,900 chapter words; verify-cs-dld-ch06 184/184; e2e-cs29 ALL PASS; DLD ch.1-6, 35 lessons)",
+  "lastCompleted": "cs lane RUN 30 (2026-12-08): digital-logic-design ch.7 'Registers, Counters and the Memory Unit' CLOSED COMPLETE 6 of 6 in one run (~69,540 chapter words; verify-cs-dld-ch07 214/214; e2e-cs30 ALL PASS; DLD ch.1-7, 41 lessons)",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -3672,5 +3672,23 @@
     "references": "Cengage P1 ch.8 'Work, Energy and Power' (Drive file 8, id 1WWVG46_kShbuLiBc4EJZi1vvX8NQFWPp, 70 MB scan, 87 pp, no text layer; pp.1-26 rendered 100 DPI + VLM-extracted in six batches -> docs/research/pf-ch06-wip/p1-ch8-ref.txt, 82,295 chars) + the NCERT class 9 ch.11 'Work and Energy' register (ncert.nic.in SSL-blocked from the sandbox; the register banked from the official-chapter research passes, ncert-class9-work-energy-register.txt) — SOURCE_LOG physics-pf-ground-ch06",
     "gates": "pin_check_pf6 78/78 (incl. the extended re-set registers); six harnesses v-pf601..606 engines 10/10 + PINS 56/56 x6 (ALL SIX GREEN ON FIRST LAUNCH — the lane's second fully-clean swarm); verify-pf-ch06 479/479 (six sections x66 re-reading the SHIPPED chapter + PT deep-compare 6/6 + CLOSED-Z 77/77); tsc 0 errors on the shipped content (the accepted TS2591 bun-runtime pattern on the harness scripts only); lint 0 errors / 5 standing warnings; lib:pack + lib:check PASS (269 books / 477 lessons / 3,372,348 words, pack v19); routes 200 x6; e2e-pf6-direct 270/270 ALL GREEN (measure pass then calibrated at the 85%-law floors katex 8/17/16/9/13/41, svgAll 19/19/14/18/18/18, tables 1/3/1/2/2/1); VLM sweep 250 crops captured light+dark, the >=8KB real-figure filter kept 48, 6/6 lessons OVERALL PASS first pass — zero defects",
     "book": "foundation-physics stands 6 of 10 chapters complete (~243,000 words total)"
+  },
+  "csRun30": {
+    "date": "2026-12-08",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "digital-logic-design ch.7 'Registers, Counters and the Memory Unit'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 6-of-6 in one run (7.1, 7.2, 7.3, 7.4, 7.5, 7.R); DLD ch.1-7 COMPLETE, 41 lessons",
+    "seats": {
+      "7.1": "SHIPPED — 11,164 counted words, 7 figures, 6 exercises, quiz [1,3,0,4,2]",
+      "7.2": "SHIPPED — 11,136 counted words, 7 figures, 7 exercises, quiz [4,0,1,3,2]",
+      "7.3": "SHIPPED — 10,536 counted words, 8 figures, 6 exercises, quiz [0,2,4,3,1] (heading $-leak fixed at source)",
+      "7.4": "SHIPPED — 10,934 counted words, 8 figures, 6 exercises, quiz [3,1,4,0,2]",
+      "7.5": "SHIPPED — 11,244 counted words, 6 figures, 6 exercises, quiz [2,3,1,4,0]",
+      "7.R": "SHIPPED — 14,526 counted words, 5 figures, 6 exercises, quiz [4,2,3,0,1]"
+    },
+    "swarm": "18 single-part agents in four waves landed 18/18 part files (7.1-a's file landed despite its report timeout; 7.2-b re-launched after a gateway timeout)",
+    "firstRideCatches": "7.3's H2 heading carried $2^k$ into a plain-rendered heading -> 'the word-count law' (found via the live-page text walker after the e2e dollar-scan tripped; fix required lib:pack re-run + .next purge); dark-pass solution-figure mount fixed in the harness",
+    "gates": "verify-cs-dld-ch07 214/214; ch06 regression 184/184 (ch.7 assertion updated to the RUN 30 close); ch05 230/230 and ch04 145/145 (census 41); lint 0; tsc: full-repo OOMs on the 4 GB box — touched-surface 0 errors; lib:pack PASS 488 lessons; e2e-cs30 ALL PASS (6 seats, both viewports + dark on 7.2/7.5, quiz 5/5 live on 7.R); DOM overlap 0 x 6",
+    "push": "run-end push recorded in WORKLOG"
   }
 }

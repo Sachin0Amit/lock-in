@@ -4442,3 +4442,21 @@ Files created/changed:
 - src/data/library/books/physics/foundation-physics/ch-06.ts — NEW (2,237 lines): six lessons 6.1-6.6, status 'complete'.
 - src/data/library/books/physics/foundation-physics/book.ts — chapter6 swap + STATUS header (6 of 10 complete).
 - docs/project/PROGRESS.json + WORKLOG.md + SOURCE_LOG.md + DETAILED_LOG.md + PHYSICS_AUTHORING_POINTER.json — the RUN 8 records.
+
+## 2026-12-08 — CS RUN 30: DLD ch.7 'Registers, Counters and the Memory Unit' whole-chapter open-and-close (6 lessons, 41-lesson book)
+
+Files created/changed:
+- docs/research/dld-ch07-wip/ (NEW, research phase): mano-ch7-ref.txt (3,403-line Mano ch.7 extract, PDF pp.242-285 = book pp.229-270), COMMON_SPEC.md (the entity law + the plain-field law + the register/timing figure laws), spec-dld71/72/73/74/75/7R.md (six seat specs with builder registries + pinned witnesses), pins-dld7.txt (engine ALL GREEN, 104 lines), part-dld71-a/b/c.ts, part-dld72-a/b/c.ts, part-dld73-a/b/c.ts, part-dld74-a/b/c.ts, part-dld75-a/b/c.ts, part-dld7R-a/b/c.ts (18 swarm part files; 7.1-a's agent timed out on its report but its file landed complete; 7.2-b re-launched after a gateway timeout).
+- scripts/pins_dld7.py (NEW — the verify-first engine; caught three of my own first-guess errors pre-prose: the serial-adder LSB-first sum bits 0,1,0,1; the BCD D-quartet needing Q3'(Q1 XOR Q0) for the 9->0 wrap; the frequency-division census 16/8/4/2; plus the Johnson uniform-state decode honesty).
+- scripts/assemble_cs30.py (NEW — the cs29 pattern; sibling-import strip for part-dld75-b; idempotent STATUS regex).
+- scripts/verify-cs-dld-ch07.ts (NEW — the six-lesson Z census, 214/214).
+- scripts/verify-cs-dld-ch04.ts + verify-cs-dld-ch05.ts + verify-cs-dld-ch06.ts (census pins 35->41; ch.6's ch.7-planned assertion updated to the RUN 30 close).
+- scripts/e2e-cs30.sh (NEW — the six-seat rider; ALL PASS; dark pass opens solution figures before counting).
+- src/data/library/books/computer-science/digital-logic-design/ch-07.ts (NEW — 686,418 B, 6 lessons: dld-register-family-shift-registers, dld-ripple-versus-synchronous-counters, dld-memory-unit-logic-level, dld-register-transfer-language, dld-modulo-n-counter-timing, dld-unit-7-completion-review).
+- src/data/library/books/computer-science/digital-logic-design/book.ts (chapter7 import + entry; STATUS header -> chapters 1-7 COMPLETE, 41 lessons).
+- docs/project/WORKLOG.md, DETAILED_LOG.md, SOURCE_LOG.md, PROGRESS.json, WORK_INVENTORY.json, CS_AUTHORING_POINTER.json (ledger batch).
+
+First-ride catches (fixed at the WIP source, reassembled, repacked, re-ridden):
+- 7.3 H2 heading 'The memory array: $2^k$ words from $k$ bits' -> 'The memory array: the word-count law' (headings render plain; caught by the e2e dollar-scan on the live page, found by the text-tree walker).
+- e2e dark pass undercounted solution figures (mount-on-expand) -> the dark sequence now clicks 'show solution' before counting (harness fix).
+- Two assembler LESSON_META strings carried ASCII apostrophes into TS single-quoted strings (L' in the mux law, 2's-complement) -> the house Unicode prime ′ and curly ' (the ch.6 precedent), re-assembled before first verify.

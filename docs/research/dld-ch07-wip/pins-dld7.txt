@@ -1,0 +1,104 @@
+pins_dld7.py — CS RUN 30 engine (verify-first, ch.7 Registers, Counters and the Memory Unit).
+
+========================================================================
+A. PARALLEL-LOAD MUX LAW (seat 7.1)
+========================================================================
+OK   parallel-load 32-row census: next = Load?Input:State, per-bit law d = L*I + L'*Q (2-bit x all states x L x inputs = 32 rows)
+OK   witness 1: register 0110, Load=1, input 1011 -> after the pulse the register holds 1011
+OK   witness 2: Load=0 with input 1011 present -> the register holds 0110 (hold path wins)
+
+========================================================================
+B. SHIFT REGISTERS (seat 7.1)
+========================================================================
+OK   shift-register witness: SI sequence 1,1,0,1 (the word 1011 LSB-first) drives 0000 -> 1000 -> 1100 -> 0110 -> 1011 (4 pulses, register ends holding 1011)
+OK   serial-transfer circulation law: A = 1011 returns to 1011 after 4 pulses (rotate-right by n restores the word)
+OK   serial-transfer A trace: 1011 -> 1101 -> 1110 -> 0111 -> 1011 (rotation, no bit lost)
+OK   serial-transfer witness: B starts 0000 and after the same 4 pulses holds 1011 = A's original word (B receives LSB-first)
+OK   universal 01: 0110 shift-right SI_R=1 -> 1011
+OK   universal 10: 1011 shift-left SI_L=0 -> 0110
+OK   universal 00: 0110 hold -> 0110
+OK   universal 11: 0110 parallel-load 1001 -> 1001
+OK   universal-register 64-row census: s1s0 = 00 hold / 01 shift-right / 10 shift-left / 11 load, on all 16 states
+OK   serial-adder flagship: 0111 (7) + 0011 (3): sum bits LSB-first 0,1,0,1 with carries 1,1,1,0 -> A ends holding 1010 (10), carry FF 0
+OK   serial-adder overflow witness: 1011 (11) + 0110 (6) = 10001 (17): the 4-bit register ends 0001 and the final carry FF = 1 (the fifth bit)
+
+========================================================================
+C. RIPPLE VERSUS SYNCHRONOUS COUNTERS (seat 7.2)
+========================================================================
+OK   4-bit binary ripple census: 16/16 states 0000..1111 then the wrap 1111 -> 0000 (T flip-flops, bit k+1 toggles when bit k falls 1->0)
+OK   the four-fall witness: 0111 -> 1000 complements all four flip-flops (A1 by the pulse, A2/A3/A4 each by its neighbour's 1->0 fall)
+OK   ripple timing law: worst-case settling 4 x 50 ns = 200 ns (the carries ripple through all four); synchronous route = one t_pd + one AND gate = 50 + 20 = 70 ns
+OK   BCD ripple witness: 0,1,2,3,4,5,6,7,8,9 then the 1010 transient (10) for one clear-delay before returning to 0000
+OK   synchronous binary census: T_k = product of all lower bits, verified on 16/16 transitions
+OK   up census: mode M=1 counts 0 -> 15 -> 0 (T_k = M . (all lower 1) + M' . (all lower 0))
+OK   down census: mode M=0 counts 15 -> 0 -> 15
+OK   up-down mixed witness: 0 count-up x3 -> 3, then count-down x2 -> 1
+OK   BCD synchronous flagship: D0 = Q0', D1 = Q3'(Q1 XOR Q0), D2 = Q2 XOR (Q1Q0), D3 = Q3Q0' + Q2Q1Q0 walks 0000..1001 and 1001 -> 0000 (10/10 transitions)
+OK   BCD unused-state audit: all six codes re-enter the 10-state cycle within two pulses (10->9, 11->4, 13->4, 15->8 in one step; the two-step routes 12->13->4 and 14->13->4 — the D-quartet self-corrects)
+OK   parallel-load witness: load 1100 (12), count x3 -> 1101, 1110, 1111; RCO = Count . Q3Q2Q1Q0 fires at 1111 (15); the next pulse wraps to 0000
+
+========================================================================
+D. THE MEMORY UNIT AT LOGIC LEVEL (seat 7.3)
+========================================================================
+OK   RAM-cell 8-row census: S=0 holds and the output gate is closed (0); S=1 writes I into the latch and the output gate passes Q (read and write share the select)
+OK   4x3 RAM witness: write 101/011/110/100 into addresses 00..11; read-back in the order 11,01,00,10 returns 100,011,101,110 (any order, no loss)
+OK   the 2^k law: 1K words = 10 address bits, 4K = 12, 16K = 14, 64K = 16 (k address bits select 2^k words)
+OK   decoder literal law: a k-to-2^k decoder costs 2^k . k gate-input literals (2->4: 8, 3->8: 24, 4->16: 64)
+OK   expansion flagship: 16Kx8 memory from 4Kx4 chips = (16K/4K) x (8/4) = 4 x 2 = 8 chips; total 131,072 bits on both ledgers
+OK   expansion address split: 14 address bits = 12 chip-internal + 2 row-select (the 2-to-4 decoder on the high pair)
+OK   coincident-current law: two half-select lines each carry I/2; only the crossed cell sees I = I/2 + I/2
+
+========================================================================
+E. REGISTER-TRANSFER: THE MACHINE LANGUAGE OF DESIGN (seat 7.4)
+========================================================================
+OK   shl 1011 -> 0110 (MSB 1 lost, 0 enters at the right)
+OK   shr 1011 -> 0101 (LSB 1 lost, 0 enters at the left)
+OK   cil 1011 -> 0111 (MSB 1 wraps to the LSB: circulate-left)
+OK   cir 1011 -> 1101 (LSB 1 wraps to the MSB: circulate-right)
+OK   arithmetic census: 0110 + 0011 = 1001 (9)
+OK   2's-complement route: 0011 -> complement 1100 -> +1 = 1101; 0110 + 1101 = 10011; drop the carry -> 0011 (the subtraction 6 - 3 = 3)
+OK   logic census on 0110, 0011: AND = 0010, OR = 0111, XOR = 0101
+OK   the two-line program: T0: R2 <- R1 (R2 = 0101); T1: R1 <- R1 + R1 (R1 = 1010: the doubling = shl)
+OK   truncation-overflow witness: 1010 + 1010 = 10100; the 4-bit register keeps 0100 and the lost MSB is the overflow flag (the register cannot hold 20)
+OK   bus census: 2 select bits steer one of 4 source registers onto the bus (sel = 10 -> 1010)
+
+========================================================================
+F. TIMING SEQUENCES AND THE MODULO-N FLAGSHIP (seat 7.5)
+========================================================================
+OK   ring counter: 1000 -> 0100 -> 0010 -> 0001 -> 1000 (the single circulating 1 IS the timing signal: no decoder needed)
+OK   rotation-orbit census: the 16 states of the rotate-right map fall into 6 orbits of sizes 1 (0000), 1 (1111), 2 (1010/0101), 4 (single-1), 4 (single-0), 4 (adjacent-pair) — rotation preserves weight, so a stray 0110 NEVER reaches the ring (the lockout defect)
+OK   Johnson switch-tail: 0000 -> 1000 -> 1100 -> 1110 -> 1111 -> 0111 -> 0011 -> 0001 -> 0000 (2n = 8 states from 4 flip-flops)
+OK   Johnson orbit census: the 16 states split into exactly TWO 8-state orbits (the switch-tail complementarity) — half of all power-up states would lock out without correction
+OK   Johnson decode census: each of the six BOUNDARY states (1000, 1100, 1110, 0111, 0011, 0001) has at least one two-literal decode Q_a.Q_b' unique within the cycle; the two uniform states 0000 and 1111 admit NO two-literal product (0000 has no 1 to gate on, 1111 no 0) — their honest decodes are the four-literal Q3'Q2'Q1'Q0' and Q3Q2Q1Q0
+  boundary decode table (one verified decode per state):
+    1000: Q3Q2' (1 candidates)
+    1100: Q2Q1' (1 candidates)
+    1110: Q1Q0' (1 candidates)
+    0111: Q2Q3' (1 candidates)
+    0011: Q1Q2' (1 candidates)
+    0001: Q0Q1' (1 candidates)
+OK   decode honesty: Q3Q0' is NOT a Johnson decode — it fires on THREE cycle states (1000, 1100, 1110) plus the unused 1010; the decode must sit at the 1->0 boundary of each state
+OK   decode honesty ledger: Q3Q2' fires on 1000 (in cycle) and on the unused 1001, 1010, 1011 — the two-literal decode is unique only WITHIN the cycle; the lockout correction (or the unused-state audit) must cover the second orbit
+OK   3-bit Johnson mod-6 flagship: 000 -> 100 -> 110 -> 111 -> 011 -> 001 -> 000 (2n = 6 timing states from 3 flip-flops)
+OK   3-bit Johnson lockout: the two excluded states 010 <-> 101 form a stuck two-cycle (the odd-n Johnson defect)
+OK   the forced-reset correction: detecting Q2Q1'Q0 (101) and clearing re-enters the main 6-cycle at 000 (engine walk confirms the correction)
+OK   word-time duty law: the 2-bit counter + 2-to-4 decoder gives T0..T3 each firing 1 pulse in 4 (duty 25%); ANDing T0 with CP yields the f/4 word-time train
+OK   frequency-division census over 16 pulses: Q0 toggles every pulse (16 toggles, full square-wave period 2 pulses = f/2), Q1 8 (period 4 = f/4), Q2 4 (period 8 = f/8), Q3 2 (period 16 = f/16)
+
+========================================================================
+G. QUIZ KEYS (pinned, banked-disjoint)
+========================================================================
+banked tuples measured live: 76 across 15 chapter files
+OK   the six pinned keys are pairwise distinct within the chapter
+OK   the six pinned keys are disjoint from the 76 banked tuples (collisions: [])
+  V-DLD71: [1, 3, 0, 4, 2]
+  V-DLD72: [4, 0, 1, 3, 2]
+  V-DLD73: [0, 2, 4, 3, 1]
+  V-DLD74: [3, 1, 4, 0, 2]
+  V-DLD75: [2, 3, 1, 4, 0]
+  V-DLD7R: [4, 2, 3, 0, 1]
+
+========================================================================
+VERDICT
+========================================================================
+pins_dld7.py: ALL GREEN

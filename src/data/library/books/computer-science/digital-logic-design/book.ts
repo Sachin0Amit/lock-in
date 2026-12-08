@@ -5,17 +5,19 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: chapters 1-6 COMPLETE (CS RUNS 16-29, 2026-12-01 to
- *   2026-12-07): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
+ * STATUS: chapters 1-7 COMPLETE (CS RUNS 16-30, 2026-12-01 to
+ *   2026-12-08): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
  *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5,
  *   'Combinational Design' 6/6, 'Combinational MSI and LSI Blocks'
- *   6/6 and 'Sequential Logic' 5/5 (whole-chapter open-and-close
- *   by RUN 29) = 35 lessons. Chapter 7 'Registers, Counters and
- *   the Memory Unit' is next per the CS lane pointer.
+ *   6/6, 'Sequential Logic' 5/5 and 'Registers, Counters and the
+ *   Memory Unit' 6/6 (whole-chapter open-and-close by RUN 30) = 41
+ *   lessons. Chapter 8 'Asynchronous and Pulse-Mode Circuits' is
+ *   next per the CS lane pointer.
  * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
  *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
  *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
@@ -58,22 +60,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'registers-counters-memory',
-    title: 'Registers, Counters and the Memory Unit',
-    summary:
-      'The register family (shift registers, universal registers, the ripple-versus-synchronous counter census and their timing), the memory unit at logic level (RAM cells, memory arrays, read/write cycles), and the register-transfer language that describes machines moving data — the doorstep to Computer Organization and Architecture.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Register Family and Shift Registers',
-      'Counters: Ripple versus Synchronous',
-      'The Memory Unit at Logic Level',
-      'Register-Transfer: the Machine Language of Design',
-      'Modulo-n counter: a timing example',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'asynchronous-circuits',

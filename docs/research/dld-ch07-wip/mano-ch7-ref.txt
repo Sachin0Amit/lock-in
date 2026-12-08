@@ -1,0 +1,3404 @@
+7
+
+C h a p t e r
+
+Registers, Counters, and the
+Memory Unit
+7.1
+
+Introduction
+
+A clocked sequential circuit consists of a group of flip-flops and combinational gates connected
+to form a feedback path. The flip-flops are essential because, in their absence, the circuit reduces
+to a purely combinational circuit (provided there is no feedback path). A circuit with only flipflops is considered a sequential circuit even in the absence of combinational gates.
+An MSI circuit that contains storage cells within it is, by definition, a sequential circuit.
+MSI circuits that include flip-flops or other storage cells are usually classified by the function
+they perform rather than by the name “sequential circuit.” These MSI circuits are classified in
+one of three categories: registers, counters, or random-access memory. This chapter presents
+various registers and counters available in IC form and explains their operation. The organization
+of the random-access memory is also presented.
+A register is a group of binary storage cells suitable for holding binary information. A
+group of flip-flops constitutes a register, since each flip-flop is a binary cell capable of storing
+one bit of information. An n-bit register has a group of n flip-flops and is capable of storing any
+binary information containing n bits. In addition to the flip-flops, a register may have combinational gates that perform certain data-processing tasks. In its broadest definition, a register
+consists of a group of flip-flops and gates that effect their transition. The flip-flops hold binary
+information and the gates control when and how new information is transferred into the register.
+Counters were introduced in Section 6-8. A counter is essentially a register that goes
+through a predetermined sequence of states upon the application of input pulses. The gates in a
+counter are connected in such a way as to produce a prescribed sequence of binary states in the
+register. Although counters are a special type of register, it is common to differentiate them by
+giving them a special name.
+A memory unit is a collection of storage cells together with associated circuits needed to
+transfer information in and out of storage. A random-access memory (RAM) differs from a readonly memory (ROM) in that a RAM can transfer the stored information out (read) and is also
+capable of receiving new information in for storage (write). A more appropriate name for such a
+memory would be read-write memory.
+Registers, counters, and memories are extensively used in the design of digital systems in
+general and digital computers in particular. Registers can also be used to facilitate the design of
+sequential circuits. Counters are useful for generating timing variables to sequence and control
+
+230 Chapter 7
+
+A4
+
+A3
+
+A2
+
+A1
+
+Q
+D
+
+Q
+D
+
+Q
+D
+
+Q
+D
+
+l4
+
+l3
+
+l2
+
+l1
+
+CP
+
+Figure 7-1
+
+4-bit register
+
+the operations in a digital system. Memories are essential for storage of programs and data in a
+digital computer. Knowledge of the operation of these components is indispensable for the understanding of the organization and design of digital systems.
+
+7.2
+
+Registers
+
+Various types of registers are available in MSI circuits. The simplest possible register is one
+that consists of only flip-flops without any external gates. Figure 7-1 shows such a register constructed with four D-type flip-flops and a common clock pulse input. The clock pulse input, CP,
+enables all flip-flops so that the information presently available at the four inputs can be transferred into the 4-bit register. The four outputs can be sampled to obtain the information presently
+stored in the register.
+The way that the flip-flops in a register are triggered is of primary importance. If the flipflops are constructed with gated D-type latches as in Fig, 6-5, then information present at a data
+(D) input is transferred to the Q output when the enable (CP) is 1, and the Q output follows the
+input data as long as the CP signal remains 1. When CP goes to 0, the information that was
+present at the data input just before the transition is retained at the Q output. In other words, the
+flip-flops are sensitive to the pulse duration, and the register is enabled for as long as CP = 1. A
+register that responds to the pulse duration is commonly called a gated latch, and the CP input is
+frequently labeled with the variable G (instead of CP). Latches are suitable for use as temporary
+storage of binary information that is to be transferred to an external destination. They should not
+be used in the design of sequential circuits that have feedback connections.
+As explained in Section 6-3, a flip-flop can be used in the design of clocked sequential circuits provided it is sensitive to the pulse transition rather than the pulse duration. This means that
+the flip-flops in the register must be of the edge-triggered or master-slave type. Normally, it is not
+possible to distinguish from a logic diagram whether a flip-flop is a gated latch, edge-triggered,
+or master-slave, because the graphic symbols for all three are the same. The distinction must be
+made from the name given to the unit. A group of flip-flops sensitive to pulse duration is usually
+called a latch, whereas a group of flip-flops sensitive to pulse transition is called a register.* A
+register can always replace a latch, but the converse should be done with caution to make sure
+that outputs from a latch never go to other flip-flop inputs that are triggered with the same common clock pulse. In subsequent discussions, we will always assume that any group of flip-flops
+For example, IC type 7475 is a 4-bit latch, whereas type 74175 is a 4-bit register.
+
+*
+
+Registers, Counters, and the Memory Unit 231
+
+drawn constitutes a register and that all flip-flops are of the edge-triggered or master-slave type.
+If the register is sensitive to the pulse duration, it will be referred to as a latch.
+
+7.2.1 Register with Parallel Load
+The transfer of new information into a register is referred to as loading the register. If all the
+bits of the register are loaded simultaneously with a single clock pulse, we say that the loading
+is done in parallel. A pulse applied to the CP input of the register of Fig. 7-1 will load all four
+inputs in parallel. In this configuration, the clock pulse must be inhibited from the CP terminal if
+the content of the register must be left unchanged. In other words, the CP input acts as an enable
+signal which controls the loading of new information into the register. When CP goes to 1, the
+input information is loaded into the register. If CP remains at 0, the content of the register is not
+changed. Note that the change of state in the outputs occurs at the positive edge of the pulse. If a
+flip-flop changes state at the negative edge, there will be a small circle under the triangle symbol
+in the CP input of the flip-flop.
+Most digital systems have a master-clock generator that supplies a continuous train of clock
+pulses. All clock pulses are applied to all flip-flops and registers in the system. The master-clock
+generator acts like a pump that supplies a constant beat to all parts of the system. A separate
+control signal then decides what specific clock pulses will have an effect on a particular register.
+In such a system, the clock pulses must be ANDed with the control signal, and the output of the
+AND gate is then applied to the CP terminal of the register shown in Fig. 7-1. When the control
+signal is 0, the output of the AND gate is 0, and the stored information in the register remains
+unchanged. Only when the control signal is a 1 does the clock pulse pass through the AND gate
+and into the CP terminal for new information to be loaded into the register. Such a control variable is called a load control input.
+Inserting an AND gate in the path of clock pulses means that logic is performed with clock
+pulses. The insertion of logic gates produces propagation delays between the master-clock generator and the clock inputs of flip-flops. To fully synchronize the system, we must ensure that all
+clock pulses arrive at the same time to all inputs of alt flip-flops so that they can all change simultaneously. Performing logic with clock pulses inserts variable delays and may throw the system
+out of synchronism. For this reason, it is advisable (but not necessary, as long as the delays are
+taken into consideration) to apply clock pulses directly to all flip-flops and control the operation
+of the register with other inputs, such as the R and S inputs of an RS flip-flop.
+A 4-bit register with a load control input using RS flip-flops is shown in Fig. 7-2. The CP
+input of the register receives continuous synchronized pulses which are applied to ail flip-flops.
+The inverter in the CP path causes all flip-flops to be triggered by the negative edge of the incoming pulses. The purpose of the inverter is to reduce the loading of the master-clock generator.
+This is because the CP input is connected to only one gate (the inverter) instead of the four-gate
+inputs that would have been required if the connections were made directly into the flip-flop
+clock inputs (marked with small triangles).
+The clear input goes to a special terminal in each, flip-flop through a noninverting buffer
+gate. When this terminal goes to 0, the flip-flop is cleared asynchronously. The clear input is
+useful for clearing the register to all 0’s prior to its clocked operation. The clear input must be
+maintained at 1 during normal clocked operations (see Fig. 6-14).
+The load input goes through a buffer gate (to reduce loading) and through a series of AND
+gates to the R and S inputs of each flip-flop. Although clock pulses are continuously present, it is
+
+232 Chapter 7
+
+Load
+S Q
+
+l1
+
+A1
+
+R
+
+S Q
+
+l2
+
+A2
+
+R
+
+S Q
+
+l3
+
+A3
+
+R
+
+S Q
+
+l4
+
+A4
+
+R
+CP
+Clear
+
+Figure 7-2
+
+4-bit register with parallel load
+
+the load input that controls the operation of the register. The two AND gates and the inverter associated with each input I determine the values of R and S. If the load input is 0, both R and S are
+0, and no change of state occurs with any clock pulse. Thus, the load input is a control variable
+which can prevent any information change in the register as long as its input is 0. When the load
+control goes to 1, inputs I1, through I4 specify what binary information is loaded into the register
+on the next clock pulse. For each I that is equal to 1, the corresponding flip-flop inputs are S = 1,
+R = 0. For each I that is equal to 0, the corresponding flip-flop inputs are S = 0, R = 1, Thus, the
+input value is transferred into the register provided the load input is 1, the clear input is 1, and a
+clock pulse goes from 1 to 0. This type of transfer is called a parallel-load transfer because all
+bits of the register are loaded simultaneously. If the buffer gate associated with the load input
+is changed to an inverter gate, then the register is loaded when the load input is 0 and inhibited
+when the load input is 1.
+A register with parallel load can be constructed with D flip-flops as shown in Fig. 7-3.
+The clock and clear inputs are the same as before. When the load input is 1, the I inputs are
+transferred into the register on the next clock pulse. When the load input is 0, the circuit inputs
+are inhibited and the D flip-flops are reloaded with their present value, thus maintaining the con-
+
+Registers, Counters, and the Memory Unit 233
+
+Load
+D Q
+
+A1
+
+D Q
+
+A2
+
+D Q
+
+A3
+
+D Q
+
+A4
+
+l1
+
+l2
+
+l3
+
+l4
+
+CP
+Clear
+
+Figure 7-3
+
+Register with parallel load using D flip-flops
+
+tent of the register. The feedback connection in each Flip-flop is necessary when D type is used
+because a D flip-flop does not have a “no-change” input condition. With each clock pulse, the D
+input determines the next state of the output. To leave the output unchanged, it is necessary to
+make the D input equal to the present Q output in each flip-flop.
+
+7.2.2 Sequential Logic Implementation
+We saw in Chapter 6 that a clocked sequential circuit consists of a group of flip-flops and combinational gates. Since registers are readily available as MSI circuits, it becomes convenient at
+times to employ a register as part of the sequential circuit. A block diagram of a sequential circuit
+that uses a register is shown in Fig. 7-4. The present state of the register and the external inputs
+determine the next state of the register and the values of external outputs. Part of the combinational circuit determines the next state and the other part generates the outputs. The next state value
+from the combinational circuit is loaded into the register with a clock pulse. If the register has a
+load input, it must be set to I; otherwise, if the register has no load input (as in Fig. 7-1), the next
+state value will be transferred automatically every clock pulse.
+
+234 Chapter 7
+
+Next state value
+
+Register
+
+Combinational
+circuit
+
+CP
+Inputs
+
+Figure 7-4
+
+Outputs
+
+Block diagram of a sequential circuit
+
+The combinational circuit part of a sequential circuit can be implemented by any of the
+methods discussed in Chapter 5. It can be constructed with SSI gates, with ROM, or with a
+programmable logic array (PLA). By using a register, it is possible to reduce the design of a
+sequential circuit to that of a combinational circuit connected to a register.
+EXAMPLE 7-1: Design the sequential circuit whose state table is listed in Fig, 7-5(a).
+The state table specifies two flip-flops A1 and A2, one input x, and one output y. The next
+state and output information is obtained directly from the table:
+A1(t + 1) = ∑(4,6)
+A2(t + 1) = ∑(1, 2, 5, 6)
+y(A1, A2, x) = ∑ (3, 7)
+The minterm values are for variables A1, A2, and x, which are the present state and input variables. The functions for the next state and output can be simplified by means of maps to give:
+A1(t + 1) = A1x’
+A2(t + 1) = A2 ⊕ x
+y = A2x
+The logic diagram is shown in Fig. 7-5(b).
+
+EXAMPLE 7-2: Repeat Example 7-1, but now use a ROM and a register.
+The ROM can be used to implement the combinational circuit and the register will
+provide the flip-flops. The number of inputs to the ROM is equal to the number of flip-flops
+plus the number of external inputs. The number of outputs of the ROM is equal to the number
+of flip-flops plus the number of external outputs. In this case we have three inputs and three
+outputs for the ROM; so its size must be 8 × 3. The implementation is shown in Fig. 7-6. The
+ROM truth table is identical to the state table with “present state” and “inputs” specifying the
+address of ROM and “next state” and “outputs” specifying the ROM outputs. The next state
+values must be connected from the ROM outputs to the register inputs.
+
+Registers, Counters, and the Memory Unit 235
+
+Present
+state Input
+A1 A2 x
+0 0 0
+0 0 1
+0 1 0
+0 1 1
+1 0 0
+1 0 1
+1 1 0
+1 1 1
+
+Next
+Output
+state
+A1 A2
+y
+0
+0
+0
+0
+1
+0
+0
+1
+0
+0
+0
+1
+1
+0
+0
+0
+1
+0
+1
+1
+0
+0
+0
+1
+
+A1
+A2
+
+y
+
+x
+
+(a) State Table			
+Figure 7-5
+
+(b) Logic Diagram
+
+Example of sequential-circuit implementation
+
+7.3 Shift Registers
+A register capable of shifting its binary information either to the right or to the left is called a shift
+register. The logical configuration of a shift register consists of a chain of flip-flops connected in
+cascade, with the output of one flip-flop connected to the input of the next flip-flop. All flip-flops
+receive a common clock pulse which causes the shift from one stage to the next.
+The simplest possible shift register is one that uses only flip-flops, as shown in Fig. 7-7. The
+Q output of a given flip-flop is connected to the D input of the flip-flop at its right. Each clock
+pulse shifts the contents of the register one bit position to the right. The serial input determines
+
+ROM truth table
+1
+0
+0
+0
+0
+1
+1
+1
+1
+
+Address
+2 3
+0 0
+0 1
+1 0
+1 1
+0 0
+0 1
+1 0
+1 1
+
+Outputs
+1
+2 3
+0 0
+0
+0 1
+0
+0 1
+0
+0 0
+1
+1 0
+0
+0 1
+0
+1 1
+0
+0 0
+1
+
+Figure 7-6
+Serial
+input
+
+Sl
+
+D Q
+
+A1
+
+1
+
+A2
+
+2
+
+x
+
+3
+
+1
+8×3
+ROM
+
+2
+3
+
+y
+
+Sequential circuit using a register and a ROM
+
+D Q
+
+D Q
+
+Figure 7-7
+
+Shift register
+
+CP
+
+D Q
+
+SO
+
+Serial
+output
+
+236 Chapter 7
+
+what goes into the leftmost flip-flop during the shift. The serial output is taken from the output of
+the rightmost flip-flop prior to the application of a pulse. Although this register shifts its contents
+to the right, if we turn the page upside down, we find that the register shifts its contents to the left.
+Thus a unidirectional shift register can function either as a shift-right or as a shift-left register.
+The register in Fig. 7-7 shifts its contents with every clock pulse during the negative edge
+of the pulse transition. (This is indicated by the small circle associated with the clock input in all
+flip-flops.) If we want to control the shift so that it occurs only with certain pulses but not with
+others, we must control the CP input of the register. It will be shown later that the shift operations can be controlled through the D inputs of the flip-flops rather than through the CP input.
+If, however, the shift register in Fig. 7-7 is used, the shift can easily be controlled by means of an
+external AND gate as shown below.
+
+7.3.1 Serial Transfer
+A digital system is said to operate in a serial mode when information is transferred and manipulated one bit at a time. The content of one register is transferred to another by shifting the bits
+from one register to the other. The information is transferred one bit at a time by shifting the bits
+out of the source register into the destination register.
+The serial transfer of information from register A to register B is done with shift registers,
+as shown in the block diagram of Fig. 7-8(a). The serial output (SO) of register A goes to the serial input (SI) of register B. To prevent the loss of information stored in the source register, the
+A register is made to circulate its information by connecting the serial output to its serial input
+
+Sl
+
+Shift register A
+
+SO
+
+Sl
+
+Shift register B
+
+CP
+
+Clock
+Shift
+control
+
+(a) Block diagram
+Clock
+
+Shift
+control
+
+Word-time
+
+CP
+
+T1
+
+T2
+
+T3
+
+T4
+
+(b) Timing diagram
+Figure 7-8
+
+Serial transfer from register A to register B
+
+SO
+
+Registers, Counters, and the Memory Unit 237
+
+Table 7-1
+
+Serial transfer example
+
+Timing pulse
+
+Shift register A
+
+Initial value
+
+1
+
+0
+
+Shift register B
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+Serial output of B
+0
+
+After T1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+After T2
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+After T1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+0
+
+After T4
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+terminal. The initial content of register B is shifted out through its serial output and is lost unless
+it is transferred to a third shift register. The shift-control input determines when and by how many
+times the registers are shifted. This is done by the AND gate that allows clock pulses to pass into
+the CP terminals only when the shift-control is 1.
+Suppose the shift registers have four bits each. The control unit that supervises the transfer
+must be designed in such a way that it enables the shift registers, through the shift-control signal,
+for a fixed time duration equal to four clock pulses. This is shown in the timing diagram of Fig.
+7-8(b). The shift-control signal is synchronized with the clock and changes value just after the
+negative edge of a clock pulse. The next four clock pulses find the shift-control signal in the I
+state, so the output of the AND gate connected to the CP terminals produces the four pulses T1,
+T2, T3, and T4. The fourth pulse changes the shift control to 0 and the shift registers are disabled.
+Assume that the binary content of A before the shift is 1011 and that of B, 0010. The serial
+transfer from A to B will occur in four steps as shown in Table 7-1. After the first pulse T1, the
+rightmost bit of A is shifted into the leftmost bit of B and, at the same time, this bit is circulated
+into the leftmost position of A. The other bits of A and B are shifted once to the right. The previous serial output from B is lost and its value changes from 0 to 1. The next three pulses perform
+identical operations, shifting the bits of A into S, one at a time. After the fourth shift, the shift
+control goes to 0 and both registers A and B have the value 1011. Thus, the content of A is transferred into B while the content of A remains unchanged.
+The difference between serial and parallel modes of operation should be apparent from this
+example. In the parallel mode, information is available from all bits of a register and all bits can
+be transferred simultaneously during one clock pulse. In the serial mode, the registers have a
+single serial input and a single serial output. The information is transferred one bit at a time while
+the registers are shifted in the same direction.
+Computers may operate in a serial mode, a parallel mode, or in a combination of both. Serial operations are slower because of the time it takes to transfer information in and out of shift
+registers. Serial computers, however, require less hardware to perform operations because one
+common circuit can be used over and over again to manipulate the bits coming out of shift registers in a sequential manner. The time interval between clock pulses is called the bit time, and the
+time required to shift the entire contents of a shift register is called the word time. These timing
+sequences are generated by the control section of the system. In a parallel computer, control
+signals are enabled during one clock pulse interval. Transfers into registers are in parallel, and
+they occur upon application of a single clock pulse. In a serial computer, control signals must
+be maintained for a period equal to one word time. The pulse applied every bit time transfers the
+
+238 Chapter 7
+
+result of the operation, one at a time, into a shift register. Most computers operate in a parallel
+mode because this is a faster mode of operation.
+
+7.3.2 Bidirectional Shift Register with Parallel Load
+Shift registers can be used for convening serial data to parallel data, and vice versa. If we have
+access to all the flip-flop outputs of a shift register, then information entered serially by shifting
+can be taken out in parallel from the outputs of the flip-flops. If a parallel load capability is added
+to a shift register, then data entered in parallel can be taken out in serial fashion by shifting the
+data stored in the register.
+Some shift registers provide the necessary input and output terminals for parallel transfer.
+They may also have both shift-right and shift-left capabilities. The most general shift register has
+all the capabilities listed below. Others may have only some of these functions, with at least one
+shift operation.
+1. A clear control to clear the register to 0.
+2. A CP input for clock pulses to synchronize all operations.
+3. A shift-right control to enable the shift-right operation and the serial input and output lines
+associated with the shift-right.
+4. A shift-left control to enable the shift-left operation and the serial input and output lines
+associated with the shift-left.
+5. A parallel-bad control to enable a parallel transfer and the n input lines associated with the
+parallel transfer.
+6. n parallel output lines.
+7. A control state that leaves the information in the register unchanged even though clock
+pulses are continuously applied.
+A register capable of shifting both right and left is called a bidirectional shift register. One
+that can shift in only one direction is called a unidirectional shift register. If the register has both
+shift and parallel-load capabilities, it is called a shift register with parallel load.
+The diagram of a shift register that has all the capabilities listed above is shown in
+Fig. 7-9.† It consists of four D flip-flops, although RS flip-flops could be used provided an inverter
+is inserted between the S and R terminals. The four multiplexers (MUX) are part of the register
+and are drawn here in block diagram form. (See Fig. 5-16 for the logic diagram of the multiplexer.) The four multiplexers have two common selection variables, s1 and s0. Input 0 in each
+MUX is selected when s1s0 = 00, input 1 is selected when s1s0 = 01, and similarly for the other
+two inputs to the multiplexers.
+The s1 and s0 inputs control the mode of operation of the register as specified in the function
+entries of Table 7-2. When s1s0 = 00. the present value of the register is applied to the D inputs of
+the flip-flops. This condition forms a path from the output of each flip-flop into the input of the
+same flip-flop. The next clock pulse transfers into each flip-flop the binary value it held previously, and no change of state occurs. When s1s0 = 01, terminals 1 of the multiplexer inputs have
+a path to the D inputs of the flip-flops. This causes a shift-right operation, with the serial input
+This is similar to IC type 74194.
+
+†
+
+CP
+
+Clear
+
+Serial
+input for
+shift-right
+
+s0
+
+s1
+
+l4
+
+3
+
+1
+
+0
+
+l3
+
+3
+
+2
+
+0
+
+Parallel inputs
+
+1
+
+4⋅1
+MUX
+
+Q
+D
+
+Q
+D
+
+l2
+
+3
+
+2
+
+1
+
+4⋅1
+MUX
+0
+
+Q
+D
+
+A2
+
+Figure 7-9 4-bit bidirectional shift register with parallel load
+
+2
+
+4⋅1
+MUX
+
+A3
+
+A4
+
+Parallel outputs
+
+l1
+
+3
+
+2
+
+1
+
+4⋅1
+MUX
+0
+
+Q
+D
+
+A1
+
+Serial
+input for
+shift-left
+
+Registers, Counters, and the Memory Unit 239
+
+240 Chapter 7
+
+Table 7-2
+
+Function table for the register of Fig. 7-9
+Mode control
+s1
+
+s0
+
+0
+0
+1
+1
+
+0
+1
+0
+1
+
+Register operation
+No change
+Shirt right
+Shift left
+Parallel load
+
+transferred into flip-flop A4. When s1s0= 10, a shift-left operation results, with the other serial
+input going into flip-flop A1. Finally, when s1s0 = 11, the binary information on the parallel input
+lines is transferred into the register simultaneously during the next clock pulse.
+A bidirectional shift register with parallel load is a general-purpose register capable of performing three operations: shift left, shift right, and parallel load. Not all shift registers available
+in MSI circuits have all these capabilities. The particular application dictates the choice of one
+MSI shift register over another.
+
+7.3.3 Serial Addition
+Operations in digital computers are mostly done in parallel because this is a faster mode of operation. Serial operations are slower but require less equipment. To demonstrate the serial mode
+of operation, we present here the design of a serial adder. The parallel counterpart was discussed
+in Section 5-2.
+The two binary numbers to be added serially are stored in two shift registers. Bits are added
+one pair at a time, sequentially, through a single full-adder (FA) circuit, as shown in Fig. 7-10.
+The carry out of the full-adder is transferred to a D flip-flop. The output of this flip-flop is then
+used as an input carry for the next pair of significant bits. The two shift registers are shifted to the
+right for one word-time period. The sum bits from the S output of the full-adder could be transferred into a third shift register. By shifting the sum into A white the bits of A are shifted out, it
+is possible to use one register for storing both the augend and the sum bits. The serial input (SI)
+of register B is able to receive a new binary number while the addend bits are shifted out during
+the addition.
+The operation of the serial adder is as follows. Initially, the A register holds the augend, the
+B register holds the addend, and the carry flip-flop is cleared to 0. The serial outputs (SO) of A
+and B provide a pair of significant bits for the full-adder at x and y. Output Q of the flip-flop gives
+the input carry at z. The shift-right control enables both registers and the carry flip-flop; so at the
+next clock pulse, both registers are shifted once to the right, the sum bit from S enters the leftmost
+flip-flop of A, and the output carry is transferred into flip-flop Q. The shift-right control enables
+the registers for a number of clock pulses equal to the number of bits in the registers. For each
+succeeding clock pulse, a new sum bit is transferred to A, a new carry is transferred to Q, and both
+registers are shifted once to the right. This process continues until the shift-right control is disabled. Thus, the addition is accomplished by passing each pair of bits together with the previous
+carry through a single full-adder circuit and transferring the sum, one bit at a time, into register A.
+If a new number has to be added to the contents of register A, this number must be first
+transferred serially into register B. Repeating the process once more will add the second number
+to the previous number in A.
+
+Registers, Counters, and the Memory Unit 241
+
+SI
+Shift-right
+CP
+
+Shift-register A
+
+SO
+x
+
+S
+
+y
+External
+input
+
+SI
+Shift-register B
+
+SO
+
+C
+
+z
+
+Q
+
+D
+
+Clear
+
+Figure 7-10
+
+Serial adder
+
+Comparing the serial adder with the parallel adder described in Section 5-2, we note the
+following differences. The parallel adder must use registers with parallel-load capability, whereas
+the serial adder uses shift registers. The number of full-adder circuits in the parallel adder is
+equal to the number of bits in the binary numbers, whereas the serial adder requires only one
+full-adder circuit and a carry flip-flop. Excluding the registers, the parallel adder is a purely
+combinational circuit, whereas the serial adder is a sequential circuit. The sequential circuit in
+the serial adder consists of a full-adder circuit and a flip-flop that stores the output carry. This is
+typical in serial operations because the result of a bit-time operation may depend not only on the
+present inputs but also on previous inputs.
+To show that bit-time operations in serial computers may require a sequential circuit, we
+will redesign the serial adder by considering it a sequential circuit.
+EXAMPLE 7-3: Design a serial adder using a sequential-logic procedure.
+First, we must stipulate that two shift registers are available to store the binary numbers
+to be added serially. The serial outputs from the registers are designated by variables x and y.
+The sequential circuit to be designed will not include the shift registers; they will be inserted
+later to show the complete unit. The sequential circuit proper has two inputs, x and y, that
+provide a pair of significant bits, an output S that generates the sum bit, and flip-flop Q for
+storing the carry. The present state of Q provides the present value of the carry. The clock
+pulse that shifts the registers enables flip-flop Q to load the next carry. This carry is then used
+with the next pair of bits in x and y. The state table that specifies the sequential circuit is given
+in Table 7-3.
+
+242 Chapter 7
+
+Table 7-3
+Present state
+
+Excitation table for serial adder
+
+Inputs
+
+Next state
+
+Output
+
+Flip-flop inputs
+
+Q
+
+x
+
+y
+
+Q
+
+S
+
+JQ
+
+KQ
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+X
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+X
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+X
+
+0
+
+1
+
+1
+
+1
+
+0
+
+1
+
+X
+
+1
+
+0
+
+0
+
+0
+
+1
+
+X
+
+1
+
+1
+
+0
+
+1
+
+1
+
+0
+
+X
+
+0
+
+1
+
+1
+
+0
+
+1
+
+0
+
+X
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+X
+
+0
+
+The present state of Q is the present value of the carry. The present carry in Q is added
+together with inputs x and y to produce the sum bit in output S. The next state of Q is equivalent to the output carry. Note that the state table entries are identical to the entries in a fulladder truth table, except that the input carry is now the present state of Q and the output carry
+is now the next state of Q.
+If we use a D flip-flop for Q, we obtain the same circuit as in Fig. 7-10 because the input
+requirements of the D input are the same as the next state values. If we use a JK flip-flop for
+Q, we obtain the input excitation requirements listed m Table 7-3. The three Boolean functions of interest are the flip-flop input functions for JQ and KQ and output S. These functions
+are specified in the excitation table and can be simplified by means of maps:
+JQ = xy
+KQ = x¢y¢ = (x + y)’
+S=x⊕y⊕Q
+As shown in Fig. 7-11, the circuit consists of three gates and a JK flip-flop. The two shift registers are also included in the diagram to show the complete serial adder. Note that output S is
+a function not only of x and y but also of the present state of Q, The next state of Q is a function of the present values of x and y that come out of the serial outputs of the shift registers.
+
+7.4 RIPPLE COUNTERS
+MSI counters come in two categories: ripple counters and synchronous counters. In a ripple
+counter, the flip-flop output transition serves as a source for triggering other flip-flops. In other
+words, the CP inputs of all flip-flops (except the first) are triggered not by the incoming pulses
+but rather by the transition that occurs in other flip-flops. In a synchronous counter, the input
+pulses are applied to all CP inputs of all flip-flops. The change of state of a particular flip-flop
+is dependent on the present state of other flip-flops. Synchronous MSI counters are discussed in
+the next section. Here we present some common MSI ripple counters and explain their operation.
+
+Registers, Counters, and the Memory Unit 243
+
+SI
+Shift-right
+CP
+
+Shift-register A
+
+SI
+
+External
+input
+
+Shift-register B
+
+SO = x
+
+S
+
+J
+
+SO = y
+
+Q
+
+K
+
+Clear
+
+Figure 7-11
+
+Second form of a serial adder
+
+7.4.1 Binary Ripple Counter
+A binary ripple counter consists of a series connection of complementing flip-flops (T or JK
+type), with the output of each flip-flop connected to the CP input of the next higher-order flipflop. The flip-flop holding the least significant bit receives the incoming count pulses. The diagram of a 4-bit binary ripple counter is shown in Fig. 7-12. All J and K inputs are equal to 1.
+The small circle in the CP input indicates that the flip-flop complements during a negative-going
+transition or when the output to which it is connected goes from 1 to 0. To understand the operation of the binary counter, refer to its count sequence given in Table 7-4. It is obvious that the
+lowest-order bit A1 must be complemented with each count pulse. Every time A1 goes from 1 to
+0, it complements A2. Every time A2 goes from 1 to 0, it complements A3, and so on. For example,
+take the transition from count 0111 to 1000. The arrows in the table emphasize the transitions in
+this case, A1 is complemented with the count pulse. Since A1 goes from 1 to 0, it triggers A2 and
+complements it. As a result, A2 goes from 1 to 0, which in turn complements A3, A3 now goes
+from 1 to 0, which complements A4. The output transition of A4, if connected to a next stage, will
+not trigger the next flip-flop since it goes from 0 to 1. The flip-flops change one at a time in rapid
+succession, and the signal propagates through the counter in a ripple fashion. Ripple counters are
+sometimes called asynchronous counters.
+A4
+To next
+stage
+
+A3
+
+Q
+
+J
+
+K
+
+1
+
+1
+
+Figure 7-12
+
+A1
+
+A2
+
+Q J
+
+K
+
+1
+
+1
+
+Q J
+
+K
+
+1
+
+1
+
+4-bit binary ripple counter
+
+Q J
+
+K
+
+1
+Count
+pulses
+1
+
+244 Chapter 7
+
+Table 7-4
+
+Count sequence for a binary ripple counter
+
+Count sequence
+
+Conditions for complementing flip-flops
+
+A4
+
+A3
+
+A2
+
+A1
+
+0
+
+0
+
+0
+
+0
+
+Complement A1
+
+0
+
+0
+
+0
+
+1
+
+Complement A1
+
+0
+
+0
+
+1
+
+0
+
+Complement A1
+
+0
+
+0
+
+1
+
+1
+
+Complement A1
+
+A1 will go from 1 to 0 and complement A2
+A1 will go from 1 to 0 and complement A2;
+A2 will go from 1 to 0 and complement A3
+
+0
+
+1
+
+0
+
+0
+
+Complement A1
+
+0
+
+1
+
+0
+
+1
+
+Complement A1
+
+0
+
+1
+
+1
+
+0
+
+Complement A1
+
+0
+
+1
+
+1
+
+1
+
+Complement A1
+
+A1 will go from 1 to 0 and complement A2
+A1 will go from 1 to 0 and complement A2;
+A2 will go from 1 to 0 and complement A3;
+A3 will go from 1 to 0 and complement A4
+
+1
+
+0
+
+0
+
+0
+
+and so on…
+
+A binary counter with a reverse count is called a binary down-counter. In a down-counter,
+the binary count is decremented by 1 with every input count pulse. The count of a 4-bit downcounter starts from binary 15 and continues to binary counts 14, 13, 12, .... 0 and then back to 15.
+The circuit of Fig. 7-12 will function as a binary down-counter if the outputs are taken from the
+complement terminals Q’ of all flip-flops. If only the normal outputs of flip-flops are available,
+the circuit must be modified slightly as described below.
+A list of the count sequence of a count-down binary counter shows that the lowest-order bit
+must be complemented with every count pulse. Any other bit in the sequence is complemented
+if its previous lower-order bit goes from 0 to 1. Therefore, the diagram of a binary down-counter
+looks the same as in Fig. 7-12, provided all flip-flops trigger on the positive edge of the pulse.
+(The small circles in the CP inputs must be absent.) If negative-edge-triggered flip-flops are
+used, then the CP input of each flip-flop must be connected to the Q’ output of the previous flipflop. Then when Q goes from 0 to 1. Q’ will go from 1 to 0 and complement the next flip-flop as
+required.
+
+7.4.2 BCD Ripple Counter
+A decimal counter follows a sequence of ten states and returns to 0 after the count of 9. Such a
+counter must have at least four flip-flops to represent each decimal digit, since a decimal digit is
+represented by a binary code with at least four bits. The sequence of states in a decimal counter
+is dictated by the binary code used to represent a decimal digit. If BCD is used, the sequence of
+states is as shown in the state diagram of Fig. 7-13. This is similar to a binary counter, except that
+the state after 1001 (code for decimal digit 9) is 0000 (code for decimal digit 0).
+The design of a decimal ripple counter or of any ripple counter not following the binary
+sequence is not a straightforward procedure. The formal tools of logic design can serve only as a
+guide. A satisfactory end product requires the ingenuity and imagination of the designer.
+
+Registers, Counters, and the Memory Unit 245
+
+0000
+
+0001
+
+0010
+
+0011
+
+0100
+
+1001
+
+1000
+
+0111
+
+0110
+
+0101
+
+Figure 7-13
+
+State diagram of a decimal BCD counter
+
+The logic diagram of a BCD ripple counter is shown in Fig, 7-14.‡ The four outputs are
+designated by the letter symbol Q with a numeric subscript equal to the binary weight of the
+corresponding bit in the BCD code. The flip-flops trigger on the negative edge, i.e., when the CP
+signal goes from 1 to 0. Note that the output of Q1, is applied to the CP inputs of both Q2 and Q8
+and the output of Q2 is applied to the CP input of Q4. The J and K inputs are connected either to
+a permanent 1 signal or to outputs of flip-flops, as shown in the diagram.
+A ripple counter is an asynchronous sequential circuit and cannot be described by Boolean
+equations developed for describing clocked sequential circuits. Signals that affect the flip-flop
+transition depend on the order in which they change from 1 to 0. The operation of the counter can
+be explained by a list of conditions for flip-flop transitions. These conditions are derived from
+the logic diagram and from knowledge of how a JK flip-flop operates. Remember that when the
+CP input goes from 1 to 0, the flip-flop is set if J = 1, is cleared if K = 1, is complemented if J
+= K = 1. and is left unchanged if J = K = 0. The following are the conditions for each flip-flop
+state transition:
+1. Q1 is complemented on the negative edge of every count pulse.
+2. Q2 is complemented if Q8 = 0 and Q1 goes from 1 to 0. Q2 is cleared if Q8 = 1 and Q1 goes
+from 1 to 0.
+This circuit is similar to IC type 7490.
+
+‡
+
+Q8
+
+Q4
+
+Q
+
+Q
+
+J
+
+Q´ K
+
+Q2
+
+J
+
+K
+
+1
+
+Figure 7-14
+
+1
+
+1
+
+Q1
+
+Q
+
+K
+
+Q
+
+J
+
+K
+
+1
+
+Logic diagram of a BCD ripple counter
+
+J
+
+1
+
+K
+
+Count
+pulses
+1
+
+246 Chapter 7
+
+Count
+pulses
+
+Q1 0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+0
+
+0
+
+0
+
+Q8 0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+Q2
+Q4
+
+Figure 7-15
+
+Timing diagram for the decimal counter of Fig. 7-14
+
+3. Q4 is complemented when Q2 goes from 1 to 0.
+4. Q8 is complemented when Q4Q2 = 11 and Q1 goes from 1 to 0. Q8 is cleared if either Q4 or
+Q2 is 0 and Q1 goes from 1 to 0.
+To verify that these conditions result in the sequence required by a BCD ripple counter, it
+is necessary to verify that the flip-flop transitions indeed follow a sequence of states as specified
+by the state diagram of Fig. 7-13. Another way to verify the operation of the counter is to derive
+the timing diagram for each flip-flop from the conditions listed above. This diagram is shown in
+Fig. 7-15 with the binary states listed after each clock pulse. Q1 changes state after each clock
+pulse. Q2 complements every time Q1 goes from 1 to 0 as long as Q8 = 0. When Q8 becomes 1,
+Q2 remains cleared at 0. Q4 complements every time Q2 goes from 1 to 0. Q8 remains cleared as
+long as Q2 or Q1 is 0. When both Q2 and Q4 become 1’s, Q8 complements when Q1 goes from 1 to
+0. Q8 is cleared on the next transition of Q1.
+The BCD counter of Fig. 7-14 is a decade counter, since it counts from 0 to 9. To count in
+decimal from 0 to 99, we need a two-decade counter. To count from 0 to 999, we need a threedecade counter. Multiple-decade counters can be constructed by connecting BCD counters in
+cascade, one for each decade. A three-decade counter is shown in Fig. 7-16. The inputs to the
+second and third decades come from Q8 of the previous decade. When Q8 in one decade goes
+from 1 to 0, it triggers the count for the next higher-order decade while its own decade goes from
+9 to 0. For instance, the count after 399 will be 400.
+
+Q8 Q4 Q2 Q1
+
+Q8 Q4 Q2 Q1
+
+Q8 Q4 Q2 Q1
+
+BCD
+Counter
+102 digit
+
+BCD
+Counter
+101 digit
+
+BCD
+Counter
+100 digit
+
+Figure 7-16
+
+Count
+pulses
+
+Block diagram of a 3-decade decimal BCD counter
+
+Registers, Counters, and the Memory Unit 247
+
+7.5
+
+Synchronous-counters
+
+Synchronous counters are distinguished from ripple counters in that clock pulses are applied to
+the CP inputs of all flip-flops. The common pulse triggers all the flip-flops simultaneously, rather
+than one at a lime in succession as in a ripple counter. The decision whether a flip-flop is to be
+complemented or not is determined from the values of the J and K inputs at the time of the pulse.
+If J = K = 0, the flip-flop remains unchanged. If J = K = 1, the flip-flop complements.
+A design procedure for any type of synchronous counter was presented in Section 6-8. The
+design of a 3-bit binary counter was carried out in detail and is illustrated in Fig. 6-30. In this
+section, we present some typical MSI synchronous counters and explain their operation. It must
+be realized that there is no need to design a counter if it is already available commercially in IC
+form.
+
+7.5.1 Binary Counter
+The design of synchronous binary counters is so simple that there is no need to go through a
+rigorous sequential-logic design process. In a synchronous binary counter, the flip-flop in the
+lowest-order position is complemented with every pulse.
+This means that its J and K inputs must be maintained at logic-1. A flip-flop in any other
+position is complemented with a pulse provided all the bits in the lower-order positions are equal
+to 1, because the lower-order bits (when all l’s) will change to 0’s on the next count pulse. The
+binary count dictates that the next higher-order bit be complemented. For example, if the present
+state of a 4-bit counter is A4A3A2A1 = 0011, the next count will be 0100. A1 is always complemented. A1 is complemented because the present state of A1 = 1. A3 is complemented because the
+present state of A2A1 = 11. But A4 is not complemented because the present state of A3A2A1= 011,
+which does not give an all-1’s condition.
+Synchronous binary counters have a regular pattern and can easily be constructed with
+complementing flip-flops and gates. The regular pattern can be clearly seen from the 4-bit counter depicted in Fig. 7-17. The CP terminals of all flip-flops are connected to a common clockpulse source. The first stage A1 has its J and K equal to 1 if the counter is enabled. The other J and
+K inputs are equal to 1 if all previous low-order bits are equal to 1 and the count is enabled. The
+chain of AND gates generates the required logic for the J and K inputs in each stage. The counter
+can be extended to any number of stages, with each stage having an additional flip-flop and an
+AND gate that gives an output of 1 if all previous flip-flop outputs are 1’s.
+Note that the flip-flops trigger on the negative edge of the pulse. This is not essential here
+as it was with the ripple counter. The counter could also be triggered on the positive edge of the
+pulse.
+
+7.5.2 Binary Up-Down Counter
+In a synchronous count-down binary counter, the flip-flop in the lowest-order position is complemented with every pulse. A flip-flop in any other position is complemented with a pulse provided
+all the lower-order bits are equal to 0. For example, if the present state of a 4-bit count-down
+binary counter is A4A3A2A1 = 1100, the next count will be 1011, A1 is always complemented. A2
+is complemented because the present state of A1 = 0. A3 is complemented because the present
+state of A2A1 = 00. But A4 is not complemented because the present state of A3A2A1 = 100, which
+is not an all-0’s condition.
+
+Figure 7-17 4-bit synchronous binary counter
+
+K
+
+Q
+
+K
+
+To
+next
+stage
+
+Q
+J
+
+Q
+
+J
+
+A2
+
+A1
+
+J
+
+Q
+
+J
+K
+
+A3
+
+K
+
+A4
+
+Count
+enable
+
+CP
+
+248 Chapter 7
+
+Registers, Counters, and the Memory Unit 249
+
+A count-down binary counter can be constructed as shown in Fig. 7-17, except that the
+inputs to the AND gates must come from the complement outputs Q’ and not from the normal
+outputs Q of the previous flip-flops. The two operations can be combined in one circuit. A binary
+counter capable of counting either up or down is shown in Fig. 7-18. The T flip-flops employed
+in this circuit may be considered as JK flip-flops with the J and K terminals tied together. When
+the up input control is 1, the circuit counts up, since the T inputs are determined from the previous values of the normal outputs in Q. When the down input control is 1, the circuit counts down,
+since the complement outputs Q’ determine the states of the T inputs. When both the up and down
+signals are 0’s, the register does not change state but remains in the same count.
+
+7.5.3 BCD Counter
+A BCD counter counts in binary-coded decimal from 0000 to 1001 and back to 0000. Because
+of the return to 0 after a count of 9, a BCD counter does not have a regular pattern as in a straight
+binary count. To derive the circuit of a BCD synchronous counter, it is necessary to go through a
+design procedure as discussed in Section 6-8.
+The count sequence of a BCD counter is given in Table 7-5. The excitation for the T flipflops is obtained from the count sequence. An output y is also shown in the table. This output
+is equal to 1 when the counter present state is 1001. In this way, y can enable the count of the
+next-higher-order decade while the same pulse switches the present decade from 1001 to 0000.
+The flip-flop input functions from the excitation table can be simplified by means of maps.
+The unused states for minterms 10 to 15 are taken as don’t-care terms. The simplified functions
+are listed below:
+TQ1 = 1
+TQ2 = Q8Q1
+TQ4 = Q2Q1
+TQ8 = Q8Q1 + Q4Q2Q1
+y = Q8Q1
+The circuit can he easily drawn with four T flip-flops, five AND gates, and one OR gate.
+Synchronous BCD counters can be cascaded to form a counter for decimal numbers of any
+length. The cascading is done as in Fig. 7-16, except that output y must be connected to the count
+input of the next-higher-order decade.
+
+7.5.4 Binary Counter with Parallel Load
+Counters employed in digital systems quite often require a parallel-load capability for transferring an initial binary number prior to the count operation. Figure 7-19 shows the logic diagram
+of a register that has a parallel-load capability and can also operate as a counter.§ The input load
+control, when equal to 1, disables the count sequence and causes a transfer of data from inputs
+I1 through I4 into flip-flops A1 through A4, respectively. If the load input is 0 and the count input
+control is 1, the circuit operates as a counter. The clock pulses then cause the state of the flipflops to change according to the binary count sequence. If both control inputs are 0, clock pulses
+do not change the state of the register.
+This is similar but not identical to IC type 74161.
+
+§
+
+To next
+stage
+
+T
+
+Q´
+
+A4
+
+Q
+
+Q
+T
+
+Q´
+
+Figure 7-18 4-bit up-down binary counter
+
+T
+
+Q´
+
+A3
+
+A2
+
+T
+
+Q´
+
+A1
+
+Down
+
+Up
+
+CP
+
+250 Chapter 7
+
+Q
+
+Q
+
+Registers, Counters, and the Memory Unit 251
+
+Q8
+
+Table 7-5
+
+Excitation table for a BCD counter
+
+Count sequence
+
+Flip-flop inputs
+
+Q4
+
+Q2
+
+Q1
+
+TQ8
+
+TQ4
+
+TQ2
+
+Output carry
+TQ1
+
+y
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+1
+
+1
+
+0
+
+1
+
+1
+
+1
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+1
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+1
+
+0
+
+0
+
+1
+
+1
+
+0
+
+0
+
+1
+
+1
+
+The carry-out terminal becomes a 1 if all flip-flops are equal to 1 while the count input is
+enabled. This is the condition for complementing the flip-flop holding the next-higher-order bit.
+This output is useful for expanding the counter to more than four bits. The speed of the counter
+is increased if this carry is generated directly from the outputs of all four flip-flops instead of
+going through a chain of AND gates. Similarly, each flip-flop is associated with an AND gate
+that receives all previous flip-flop outputs directly to determine when the flip-flop should he
+complemented.
+The operation of the counter is summarized in Table 7-6. The four control inputs: clear, CP,
+load, and count determine the next output state. The clear input is asynchronous and, when equal
+to 0, causes the counter to be cleared to all 0’s, regardless of the presence of clock pulse’s or other
+inputs. This is indicated in the table by the X entries, which symbolize don’t-care conditions for
+the other inputs, so their value can be either 0 or 1. The clear input must go to the 1 state for the
+clocked operations listed in the next three entries in the table. With the load and count inputs
+both at 0, the outputs do not change, whether a pulse is applied in the CP terminal or not. A load
+input of 1 causes a transfer from inputs I1 - I4 into the register during the positive edge of an input
+pulse. The input information is loaded into the register regardless of the value of the count input,
+because the count input is inhibited when the load input is 1. If the load input is maintained at
+0, the count input controls the operation of the counter. The outputs change to the next binary
+count on the positive-edge transition of every clock pulse, but no change of state occurs if the
+count input is 0.
+The 4-bit counter shown in Fig. 7-19 can be enclosed in one IC package. Two ICs are necessary for the construction of an 8-bit counter; four ICs for a 16-bit counter; and so on. The carry
+output of one IC must be connected to the count input of the IC holding the four next-higherorder bits of the counter.
+Counters with parallel-load capability having a specified number of bits are very useful in
+the design of digital systems. Later we will refer to them as registers with load and increment
+
+252 Chapter 7
+
+Table 7-6
+
+Clear
+0
+1
+1
+
+CP
+X
+X
+
+1
+
+Function table for the counter of Fig. 7-19
+
+↑
+
+Load
+X
+0
+1
+
+Count
+X
+0
+X
+
+↑
+
+0
+
+1
+
+Function
+Clear to 0
+No change
+Load inputs
+Count next binary state
+
+Count
+
+Load
+l1
+
+J
+
+Q
+
+A1
+
+Q
+
+A2
+
+Q
+
+A3
+
+Q
+
+A4
+
+K
+
+l2
+
+J
+
+K
+
+l3
+
+J
+K
+
+l4
+
+J
+K
+
+Clear
+CP
+
+Carry-out
+
+Figure 7-19
+
+4-bit binary counter with parallel load
+
+Registers, Counters, and the Memory Unit 253
+
+capabilities. The increment function is an operation that adds 1 to the present content of a register. By enabling the count control during one clock pulse period, the content of the register can
+be incremented by 1.
+A counter with parallel load can be used to generate any desired number of count sequences. A modulo- N (abbreviated mod N) counter is a counter that goes through a repeated sequence
+of N counts. For example, a 4-bit binary counter is a mod-16 counter. A BCD counter is a mod-10
+counter. In some applications, one may not be concerned with the particular N states that a modN counter uses. If this is the case, then a counter with parallel load can be used to construct any
+mod-N counter, with N being any value desired. This is shown in the following example.
+EXAMPLE 7-4: Construct a mod-6 counter using the MSI circuit specified in Fig. 7-19.
+Figure 7-20 shows four ways in which a counter with parallel load can be used to generate a sequence of six counts. In each case the count control is set to 1 to enable the count
+through the pulses in the CP input. We also use the facts that the load control inhibits the
+count and that the clear operation is independent of other control inputs.
+The AND gate in Fig. 7-20(a) detects the occurrence of state 0101 in the output. When
+the counter is in this state, the load input is enabled and an all-0’s input is loaded into the
+register. Thus, the counter goes through binary states 0, 1, 2, 3, 4, and 5 and then returns to 0.
+This produces a sequence of six counts.
+The clear input of the register is asynchronous, i.e., it does not depend on the clock. In
+Fig. 7-20(b), the NAND gate detects the count of 0110, but as soon as this count occurs, the
+register is cleared. The count 0110 has no chance of staying on for any appreciable time because the register goes immediately to 0. A momentary spike occurs in output A2 as the count
+goes from 0101 to 0110 and immediately to 0000. This momentary spike may be undesirable
+and for this reason this configuration is not recommended. If the counter has a synchronous
+clear input, it would be possible to clear the counter with the clock after an occurrence of the
+0101 count.
+Instead of using the first six counts, we may want to choose the last six counts from 10
+to 15. In this case it is possible to take advantage of the output carry to load a number in the
+register. In Fig. 7-20(c), the counter starts with count 1010 and continues to 1111. The output carry generated during the last state enables the load control, which then loads the input
+which is set at 1010.
+It is also possible to choose any intermediate count of six states. The mod-6 counter of
+Fig. 7-20(d) goes through the count sequence 3, 4, 5, 6, 7, and 8. When the last count 1000
+is reached, output A4 goes to 1 and the load control is enabled. This loads into the register the
+value of 0011, and the binary count continues from this state.
+
+7.6 Timing Sequences
+The sequence of operations in a digital system are specified by a control unit. The control unit
+that supervises the operations in a digital system would normally consist of timing signals that
+determine the time sequence in which the operations are executed. The timing sequences in the
+control unit can be easily generated by means of counters or shift registers. This section demonstrates the use of these MSI functions in the generation of timing signals for a control unit.
+
+254 Chapter 7
+
+A4 A3 A2 A1
+
+A4 A3 A2 A1
+
+Clear
+
+Load
+
+Count = 1
+
+Counter
+of Fig. 7-19
+
+Count = 1
+
+Counter
+of Fig. 7-19
+
+Clear = 1
+
+Load = 0
+CP
+
+CP
+Inputs = 0
+
+Inputs have no effect
+
+(a) Binary states 0, 1, 2, 3, 4, 5.		
+
+(b) Binary states 0, 1, 2, 3, 4, 5.
+A4 A3 A2 A1
+
+A4 A3 A2 A1
+
+Carry-out
+
+Count = 1
+
+Counter
+of Fig. 7-19
+
+Load
+l4
+
+l3
+
+l2
+
+l1
+
+1
+
+0
+
+1
+
+0
+
+CP
+
+Count = 1
+
+Counter
+of Fig. 7-19
+
+Clear = 1
+
+(c) Binary states 10, 11, 12, 13, 14, 15.
+Figure 7-20
+
+Load
+
+Clear = 1
+
+l4
+
+l3
+
+l2
+
+l1
+
+0
+
+0
+
+1
+
+1
+
+CP
+
+(d) Binary states 3, 4, 5, 6, 7, 8.
+
+Four ways to achieve a mod-6 counter using a counter with parallel load
+
+7.6.1 Word-time Generation
+First, we demonstrate a circuit that generates the required timing signal for serial mode of operation. Serial transfer of information was discussed in Section 7-3, with an example depicted in
+Fig. 7-8. The control unit in a serial computer must generate a word-time signal that stays on for
+a number of pulses equal to the number of bits in the shift registers. The word-time signal can be
+generated by means of a counter that counts the required number of pulses.
+Assume that the word-time signal to be generated must stay on for a period of eight clock
+pulses. Figure 7-21(a) shows a counter circuit that accomplishes this task. Initially, the 3-bit
+counter is cleared to 0. A start signal will set flip-flop Q. The output of this flip-flop supplies the
+word-time control and also enables the counter. After the count of eight pulses, the flip-flop is reset and Q goes to 0. The timing diagram of Fig. 7-21(b) demonstrates the operation of the circuit.
+The start signal is synchronized with the clock and stays on for one clock pulse period. After Q
+is set to 1, the counter starts counting the clock pulses. When the counter reaches the count of 7
+(binary 111), it sends a stop signal to the reset input of the flip-flop. The stop signal becomes a 1
+after the negative-edge transition of pulse 7. The next clock pulse switches the counter to the 000
+state and also clears Q. Now the counter is disabled and the word-time signal stays at 0. Note that
+the word-time control stays on for a period of eight pulses. Note also that the stop signal in this
+
+Registers, Counters, and the Memory Unit 255
+
+Start
+
+S
+
+Q
+
+Word-time
+control
+
+CP
+Stop
+
+R
+
+Count enable
+3-bit-counter
+
+CP
+
+(a) Circuit diagram
+CP
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+0
+
+Start
+Stop
+Q
+
+Word-time=8 pulses
+
+(b) Timing diagram
+Figure 7-21
+
+Generation of a word-time control for serial operations
+
+circuit can be used to start another word-count control in another circuit just as the start signal
+is used in this circuit.
+
+7.6.2 Timing Signals
+In a parallel mode of operation, a single clock pulse can specify the time at which an operation
+should be executed. The control unit in a digital system that operates in the parallel mode must
+generate timing signals that stay on for only one clock pulse period, but these timing signals must
+be distinguished from each other.
+Timing signals that control the sequence of operations in a digital system can be generated
+with a shift register or a counter with a decoder. A ring counter is a circular shift register with
+only one flip-flop being set at any particular lime; all others are cleared. The single bit is shifted
+from one flip-flop lo the other to produce the sequence of timing signals. Figure 7-22(a) shows
+a 4-bit shift register connected as a ring counter. The initial value of the register is 1000, which
+produces the variable T0. The single bit is shifted right with every clock pulse and circulates back
+from T3 to T0. Each flip-flop is in the 1 state once every four clock pulses and produces one of
+the four timing signals shown in Fig. 7-22(c). Each output becomes a 1 after the negative-edge
+transition of a clock pulse and remains 1 during the next clock pulse.
+The liming signals can be generated also by continuously enabling a 2-bit counter that goes
+through four distinct states. The decoder shown in Fig. 7-22(b) decodes the four states of the
+counter and generates the required sequence of timing signals.
+The liming signals, when enabled by the clock pulses, will provide multiple-phase clock
+pulses. For example, if T0 is ANDed with CP, the output of the AND gate will generate clock
+pulses at one-fourth the frequency of the master-clock pulses. Multiple-phase clock pulses can
+be used for controlling different registers with different time scales.
+
+256 Chapter 7
+
+T 0 T1
+
+T2 T3
+
+2¥4
+decoder
+
+Shift
+right
+
+T0
+
+T1
+
+T2
+
+T3
+
+(a) Ring-counter (initial value = 1000)
+
+Count
+enable
+
+2-bit counter
+
+(b) Counter and decoder
+
+CP
+
+T0
+
+T1
+
+T2
+T3
+
+(c) Sequence of four timing signals
+Figure 7-22
+
+Generation of timing signals
+
+To generate 2n timing signals, we need either a shift register with 2n flip-flops or an n-bit
+counter together with an n-to-2n line decoder. For example, 16 timing signals can be generated
+with a 16-bit shift register connected as a ring counter or with a 4-bit counter and a 4-to-16 line
+decoder, in the first case, we need 16 flip-flops. In the second case, we need four flip-flops and
+16 4-input AND gates for the decoder. It is also possible to generate the timing signals with a
+combination of a shift register and a decoder. In this way, the number of flip-flops is less than in a
+ring counter, and the decoder requires only 2-input gates. This combination is sometimes called
+a Johnson counter.
+
+7.6.3 Johnson Counter
+A k-bit ring counter circulates a single bit among the flip-flops to provide k distinguishable states.
+The number of states can be doubled if the shift register is connected as a switch-tail ring counter.
+A switch-tail ring counter is a circular shift register with the complement output of the last flipflop connected to the input of the first flip-flop. Figure 7-23(a) shows such a shift register. The
+
+Registers, Counters, and the Memory Unit 257
+
+D Q A
+
+Q´
+
+D Q B
+
+Q´
+
+A´
+
+D Q C
+
+Q´
+
+B´
+
+D Q
+
+C´
+
+Q´
+
+E
+
+E´
+
+CP
+
+(a) 4-stage switch-tail ring counter
+Sequence
+number
+1
+2
+3
+4
+5
+6
+7
+8
+
+Flip-flop outputs
+A
+0
+1
+1
+1
+1
+0
+0
+0
+
+B
+0
+0
+1
+1
+1
+1
+0
+0
+
+C
+0
+0
+0
+1
+1
+1
+1
+0
+
+D
+0
+0
+0
+0
+1
+1
+1
+1
+
+AND gate required
+for output
+A´E´
+AB´
+BC´
+CE´
+AE
+A´B
+B´C
+C´E
+
+(b) Count sequence and required decoding
+Figure 7-23
+
+Construction of a Johnson counter
+
+circular connection is made from the complement output of the rightmost flip-flop to the input
+of the leftmost flip-flop. The register shifts us contents once to the right with every clock pulse,
+and at the same time, the complement value of the E flip-flop is transferred into the A flip-flop.
+Starting from a cleared state, the switch-tail ring counter goes through a sequence of eight states
+as listed in Fig. 7-23(b). In general, a k-bit switch-tail ring counter will go through a sequence
+of 2k states. Starting from all 0’s, each shift operation inserts 1’s from the left until the register
+is filled with all 1’s. In the following sequences, 0’s are inserted from the left until the register is
+again filled with all 0’s.
+A Johnson counter is a k-bit switch-tail ring counter with 2k decoding gates to provide outputs for 2k timing signals. The decoding gates are not shown in Fig. 7-23 but are specified in the
+last column of the table. The eight AND gates listed in the table, when connected to the circuit,
+will complete the construction of the Johnson counter. Since each gate is enabled during one
+particular state sequence, the outputs of the gates generate eight timing sequences in succession.
+The decoding of a k-bit switch-tail ring counter to obtain 2k timing sequences follows a
+regular pattern. The all-0’s state is decoded by taking the complement of the two extreme flip-flop
+outputs. The all-l’s state is decoded by taking the normal outputs of the two extreme flip-flops.
+All other states are decoded from an adjacent 1, 0 or 0, 1 pattern in the sequence. For example,
+sequence 7 has an adjacent 0, 1 pattern in flip-flops B and C. The decoded output is then obtained
+by taking the complement of B and the normal output of C, or B’C.
+One disadvantage of the circuit in Fig. 7-23(a) is that, if it finds itself in an unused state,
+it will persist in moving from one invalid state to another and never find its way to a valid state.
+This difficulty can be corrected by modifying the circuit to avoid this undesirable condition. One
+
+258 Chapter 7
+
+correcting procedure is to disconnect the output from flip-flop B that goes to the D input of flipflop C, and instead enable the input of flip-flop C by the function:¶
+DC = (A + C)B
+where DC is the flip-flop input function for the D input of flip-flop C.
+Johnson counters can be constructed for any number of timing sequences. The number of
+flip-flops needed is one-half the number of timing signals. The number of decoding gates is equal
+to the number of timing signals and only 2-input gates are employed.
+
+7.7 The Memory Unit
+The registers in a digital computer may be classified as either operational or storage type. An
+operational register is capable of storing binary information in its flip-flops and, in addition,
+has combinational gates capable of data-processing tasks. A storage register is used solely for
+temporary storage of binary information. This information cannot be altered when transferred in
+and out of the register. A memory unit is a collection of storage registers together with the associated circuits needed to transfer information in and out of the registers. The storage registers in a
+memory unit are called memory registers.
+The bulk of the registers in a digital computer are memory registers, to which information
+is transferred for storage and from which information is available when needed for processing.
+Comparatively few operational registers are found in the processor unit. When data processing
+takes place, the information from selected registers in the memory unit is first transferred to the
+operational registers in the processor unit. Intermediate and final results obtained in the operational registers are transferred back to selected memory registers. Similarly, binary information
+received from input devices is first stored in memory registers; information transferred to output
+devices is taken from registers in the memory unit.
+The component that forms the binary cells of registers in a memory unit must have certain
+basic properties, the most important of which are: (1). It must have a reliable two-state property
+for binary representation. (2) It must be small in size. (3) The cost per bit of storage should be as
+low as possible. (4) The time of access to a memory register should be reasonably fast. Examples
+of memory unit components are magnetic cores, semiconductor ICs, and magnetic surfaces on
+tapes, drums, or disks.
+A memory unit stores binary information in groups called words, each word being stored
+in a memory register. A word in memory is an entity of n bits that moves in and out of storage
+as a unit. A memory word may represent an operand, an instruction, a group of alphanumeric
+characters, or any binary-coded information. The communication between a memory unit and its
+environment is achieved through two control signals and two external registers. The control signals specify the direction of transfer required, that is, whether a word is to be stored in a memory
+register or whether a word previously stored is to be transferred out of a memory register. One
+external register specifies the particular memory register chosen out of the thousands available;
+the other specifies the particular bit configuration of the word in question. The control signals and
+the registers are shown in the block diagram of Fig. 7-24.
+The memory address register specifies the memory word selected. Each word in memory is
+assigned a number identification starting from 0 up to the maximum number of words available.
+This is the way it is done in IC type 4022.
+
+¶
+
+Registers, Counters, and the Memory Unit 259
+
+MEMORY UNIT
+
+Memory address
+register
+
+n words
+m bits per world
+
+read
+Control
+Signals
+write
+
+Input address
+
+Memory buffer
+register
+
+In
+
+out
+
+Information
+
+Figure 7-24
+
+Block diagram of a memory unit showing communication with environment
+
+To communicate with a specific memory word its location number, or address, is transferred to
+the address register. The internal circuits of the memory unit accept this address from the register
+and open the paths needed to select the word called. An address register with n bits can specify up
+to 2n memory words. Computer memory units can range from 1024 words, requiring an address
+register of 10 bits, to 1,048,576 = 220 words, requiring a 20-bit address register.
+The two control signals applied to the memory unit are called read and write. A write signal
+specifies a transfer-in function; a read signal specifies a transfer-out function. Each is referenced
+from the memory unit. Upon accepting one of the control signals, the internal control circuits
+inside the memory unit provide the desired function. Certain types of storage units, because of
+their component characteristics, destroy the information stored in a cell when the bit in that cell
+is read out. Such a unit is said to be a destructive read-out memory, as opposed to a nondestructive memory where the information remains in the cell after it is read out. In either case, the old
+information is always destroyed when new information is written. The sequence of internal control in a destructive read-out memory must provide control signals that will cause the word to be
+restored into its binary cells if the application calls for a nondestructive function.
+The information transfer to and from registers in memory and the external environment is
+communicated through one common register called the memory buffer register (other names are
+information register and storage register). When the memory unit receives a write control signal,
+the internal control interprets the contents of the buffer register to be the bit configuration of the
+word to be stored in a memory register. With a read control signal, the internal control sends the
+word from a memory register into the buffer register. In each case the contents of the address
+register specify the particular memory register referenced for writing or reading.
+Let us summarize the information transfer characteristics of a memory unit by an example.
+Consider a memory unit of 1024 words with eight bits per word. To specify 1024 words, we need
+
+260 Chapter 7
+
+Address
+0-1023
+
+Memory unit
+43
+
+0000101010
+Memory address
+register (MAR)
+
+42
+
+01101110
+
+41
+40
+
+10010010
+Memory buffer register (MAR)
+
+Figure 7-25
+
+Initial values of registers
+
+an address of ten bits, since 210 = 1024. Therefore, the address register must contain ten flip-flops.
+The buffer register must have eight flip-flops to store the contents of words transferred into and
+out of memory. The memory unit has 1024 registers with assigned address numbers from 0 to
+1023.
+Figure 7-25 shows the initial contents of three registers; memory address register (MAR),
+memory buffer register (MBR), and the memory register addressed by MAR. Since the equivalent binary number in MAR is decimal 42, the memory register addressed by MAR is the one
+with address number 42.
+The sequence of operations needed to communicate with the memory unit for the purpose
+of transferring a word out to the MBR is:
+1. Transfer the address bits of the selected word into MAR.
+2. Activate the read control input.
+The result of the read operation is depicted in Fig. 7-26(a). The binary information presently
+stored in memory register 42 is transferred into MBR.
+The sequence of operations needed to store a new word into memory is:
+1. Transfer the address bits of the selected word into MAR.
+2. Transfer the data bits of the word into MBR.
+3. Activate the write control input.
+The result of the write operation is depicted in Fig. 7-26(b), The data bits from MBR are
+stored in memory register 42.
+In the above example, we assumed a memory unit with nondestructive read-out property. Such
+memories can be constructed with semiconductor ICs. They retain the information in the memory register when the register is sampled during the reading process so that no loss of information
+
+Registers, Counters, and the Memory Unit 261
+
+Memory unit
+
+Memory unit
+
+MAR = 42
+
+01101110
+
+MAR = 42
+
+10010010
+
+MBR
+
+01101110
+
+MBR
+
+10010010
+
+		
+
+(a) Read operation		
+Figure 7-26
+
+(b) Write operation
+
+Information transfer during read and write operations
+
+occurs. Another component commonly used in memory units is the magnetic core. A magnetic
+core characteristically has destructive read-out, i.e., it loses the stored binary information during the reading process. Examples of semiconductor and magnetic-core memories are presented
+in Section 7-8.
+Because of its destructive read-out property, a magnetic-core memory must provide additional control functions to restore the word into the memory register.
+A read control signal applied to a magnetic-core memory transfers the content of the addressed word into an external register and, at the same time, the memory register is automatically
+cleared. The sequence of internal control in a magnetic-core memory then provides appropriate
+signals to cause the restoration of the word into the memory register. The information transfer
+in a magnetic-core memory during a read operation is depicted in Fig. 7-27. A destructive read
+operation transfers the selected word into MBR but leaves the memory register with all 0’s. Normal memory operation requires that the content of the selected word remain in memory after a
+read operation. Therefore, it is necessary to go through a restore operation that writes the value
+in MBR into the selected memory register. During the restore operation, the contents of MAR
+and MBR must remain unchanged.
+A write control input applied to a magnetic-core memory causes a transfer of information
+as depicted in Fig. 7-28. To transfer new information into a selected register, the old information
+
+MAR = 42
+
+Memory unit
+
+Memory unit
+
+Memory unit
+
+01101110
+
+00000000
+
+01101110
+
+Anything
+
+01101110
+
+01101110
+
+Initial
+
+Destructive read
+
+Restore contents
+
+MBR
+
+Figure 7-27
+
+Information transfer in a magnetic-core memory during a read operation
+
+262 Chapter 7
+
+Memory unit
+
+Memory unit
+
+Memory unit
+
+MAR = 42
+
+01101110
+
+00000000
+
+10010010
+
+MBR
+
+10010010
+
+10010010
+
+10010010
+
+Clear word
+
+Write word
+
+Initial
+
+Figure 7-28
+
+Information transfer in a magnetic-core memory during a write operation
+
+must first be erased by clearing all the bits of the word to 0. After this is done, the content of MBR
+can be transferred to the selected word. MAR must not change during the operation to ensure that
+the same selected word that is cleared is the one that receives the new information.
+A magnetic-core memory requires two half-cycles either for reading or writing. The time it
+takes for the memory to go through both half-cycles is called the memory-cycle time.
+The mode of access of a memory system is determined by the type of components used. In
+a random-access memory, the registers may be thought of as being separated in space, with each
+register occupying one particular spatial location as in a magnetic-core memory. In a sequentialaccess memory, the information stored in some medium is not immediately accessible but is
+available only at certain intervals of time. A magnetic-tape unit is of this type. Each memory
+location passes the read and write heads in turn, but information is read out only when the
+requested word has been reached. The access time of a memory is the time required to select a
+word and either read or write it. In a random-access memory, the access time is always the same
+regardless of the word’s particular location in space. In a sequential memory, the access time depends on the position of the word at the time of request. If the word is just emerging from storage
+at the time it is requested, the access time is just the time necessary to read or write it. But, if the
+word happens to be in the last position, the access time also includes the time required for all the
+other words to move past the terminals. Thus, the access time in a sequential memory is variable.
+Memory units whose components lose stored information with time or when the power is
+turned off are said to be volatile. A semiconductor memory unit is of this category since its binary
+cells need external power to maintain the needed signals. In contrast, a nonvolatile memory unit,
+such as magnetic core or magnetic disk, retains its stored information after removal of power.
+This is because the stored information in magnetic components is manifested by the direction of
+magnetization, which is retained when power is turned off. A nonvolatile property is desirable in
+digital computers because many useful programs are left permanently in the memory unit. When
+power is turned off and then on again, the previously stored programs and other information are
+not lost but continue to reside in memory.
+
+7.8 Examples of Random-access Memories
+The internal construction of two different types of random-access memories are presented diagramatically in this section. The first is constructed with flip-flops and gates and the second with
+magnetic cores. To be able to include the entire memory unit in one diagram, a limited storage
+
+Registers, Counters, and the Memory Unit 263
+
+capacity must be used. For this reason, the memory units presented here have a small capacity
+of 12 bits arranged in four words of three bits each. Commercial random-access memories may
+have a capacity of thousands of words and each word may range somewhere between 8 and 64
+bits. The logical construction of large-capacity memory units would be a direct extension of the
+configuration shown here.
+
+7.8.1 Integrated-circuit Memory
+The internal construction of a random-access memory of m words with n bits per word consists
+of m × n binary storage cells and the associated logic for selecting individual words. The binary
+storage cell is the basic building block of a memory unit. The equivalent logic of a binary cell
+that stores one bit of information is shown in Fig. 7-29. Although the cell is shown to include
+gates and a flip-flop, internally it is constructed with two transistors having multiple inputs. A
+binary storage cell must be very small in order to be able to pack as many cells as possible in the
+small area available in the integrated-circuit chip. The binary cell has three inputs and one output.
+The select input enables the cell for reading or writing. The read/write input determines the cell
+operation when it is selected. A 1 in the read/write input forms a path from the flip-flop to the
+output terminal. The information in the input terminal is transferred into the flip-flop when the
+read/write control is 0. Note that the flip-flop operates without clock pulses and that its purpose
+is to store the information bit in the binary cell.
+Integrated-circuit memories sometimes have a single line for the read and write control.
+One binary state in the single line specifies a read operation and the other state specifies a write
+Select
+
+R
+
+Input
+
+S
+
+Q
+
+Read /write
+
+(a) Logic diagram
+Select
+
+Input
+
+BC
+
+Output
+
+Read /write
+
+(b) Block diagram
+Figure 7-29
+
+Memory cell
+
+Output
+
+264 Chapter 7
+
+Data
+inputs
+
+D0
+
+D1
+Address
+inputs
+
+Word 0
+
+D3
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+BC
+
+Word 1
+
+2¥4
+decoder
+D2
+
+BC
+
+Word 2
+
+Word 3
+
+Memory
+enable
+Read/ write
+
+Data
+outputs
+
+Figure 7-30
+
+Integrated-circuit memory
+
+operation. In addition, one or more enable lines are included to provide means for selecting the
+IC and for expanding several packages into a memory unit with a larger number of words. The
+logical construction of an IC RAM is shown in Fig. 7-30. It consists of 4 words of 3 bits each, for
+a total of 12 binary cells. The small boxes labeled BC represent a binary cell, and the three inputs
+and one output in each BC are as specified in the diagram of Fig. 7-29.
+The two address input lines go through an internal 2-to-4 line decoder. The decoder is enabled with the memory-enable input. When the memory enable is 0, all the outputs of the decoder
+are 0 and none of the memory words are selected. With the memory enable at 1, one of the four
+words is selected, depending on the value of the two address lines. Now, with the read/write control at 1, the bits of the selected word go through the three OR gates to the output terminals. The
+nonselected binary cells produce 0’s in the inputs of the OR gates and have no effect on the out-
+
+Registers, Counters, and the Memory Unit 265
+
+puts. With the read/write control at 0, the information available on the input lines is transferred
+into the binary cells of the selected word. The nonselected binary cells in the other words are
+disabled by their selection inputs and their previous values remain unchanged. With the memoryenable control at 0, the contents of all cells in the memory remain unchanged, regardless of the
+value of the read/write control.
+IC RAMs are constructed internally with cells having a wired-OR capability. This eliminates the need for the OR gates in the diagram. The external output lines can also form wired
+logic to facilitate the connection of two or more IC packages to form a memory unit with a larger
+number of words.
+
+7.8.2 Magnetic-core Memory
+A magnetic-core memory uses magnetic cores to store binary information. A magnetic core is
+a doughnut-shaped toroid made of magnetic material. In contrast to a semiconductor flip-flop
+that needs only one physical quantity such as voltage for its operation, a magnetic core employs
+three physical quantities; current, magnetic flux, and voltage. The signal that excites the core is a
+current pulse in a wire passing through the core. The binary information stored is represented by
+the direction of magnetic flux within the core. The output binary information is extracted from a
+wire linking the core in the form of a voltage pulse.
+The physical property that makes a magnetic core suitable for binary storage is its hysteresis loop, shown in Fig. 7-31(c). This is a plot of current vs magnetic flux, and it has the shape
+of a square loop. With zero current, a flux which is either positive (counter clockwise direction)
+or negative (clockwise direction) remains in the magnetized core. One direction, say counter
+clockwise magnetization, is used to represent a 1 and the other to represent a 0.
+A pulse of current applied to the winding through the core can shift the direction of
+magnetization. As shown in Fig. 7-31(a), current in the downward direction produces flux in the
+clockwise direction, causing the core to go to the 0 state. Figure 7-31(b) shows the current and
+flux directions for storing a 1. The path that the flux takes when the current pulse is applied is
+indicated by arrows in the hysteresis loop.
+Reading out the binary information stored in the core is complicated by the fact that flux
+cannot be detected when it is not changing. However, if flux is changing with respect to time, it
+induces a voltage in a wire that links the core. Thus, read-out could be accomplished by applying
+a current in the negative direction as shown in Fig. 7-32. If the core is in the 1 state, the current
+Flux
+Positive
+flux
+
+Negative
+flux
+
+1
+
+Current
+Negative
+current
+
+Positive
+current
+
+(a) Store 0
+Figure 7-31
+
+(b) Store 1
+
+0
+
+(c) Hysteresis loop
+
+Storing a bit into a magnetic core
+
+266 Chapter 7
+
+Volts
+
+Read 1
+Sense
+wire
+Read 0
+Read
+current
+
+Figure 7-32
+
+Time
+Output of sense wire
+
+Reading a bit from a magnetic core
+
+reverses the direction of magnetization, and the resulting change of flux produces a voltage pulse
+in the sense wire. If the core is already in the 0 state, the negative current leaves the core magnetized in the same direction, causing a very slight disturbance of magnetic flux which results in a
+very small output voltage in the sense wire. Note that this is a destructive read-out, since the read
+current always returns the core to the 0 state. The previously stored value is lost.
+Figure 7-33 shows the organization of S magnetic-core memory containing four words with
+three bits each. Comparing it with the IC memory unit of Fig. 7-30, we note that the binary cell
+now is a magnetic core and the wires linking it. The excitation of the core is accomplished by
+means of a current pulse generated in a driver (DR). The output information goes through a sense
+amplifier (SA) whose outputs set corresponding flip-flops in the buffer register. Three wires link
+each core. The word wire is excited by a word driver and goes through the three cores of a word.
+A bit wire is excited by a bit driver and goes through four cores in the same bit position. The
+sense wire links the same cores as the bit wire and is applied to a sense amplifier that shapes the
+voltage pulse when a 1 is read and rejects the small disturbance when a 0 is read.
+During a read operation, a word-driver current pulse is applied to the cores of the word selected by the decoder. The read current is in the negative direction (Fig. 7-32) and causes all cores
+of the selected word to go to the 0 state, regardless of their previous state. Cores which previously
+contained a 1 switch their flux and induce a voltage into their sense wire. The flux of cores which
+already contained a 0 is not changed. The voltage pulse on a sense wire of cores with a previous
+1 is amplified in the sense amplifier and sets the corresponding flip-flop in the buffer register.
+During a write operation, the buffer register holds the information to be stored in the word
+specified by the address register. We assume that all cores in the selected word are initially
+cleared, i.e., all are in the 0 state so that cores requiring a 1 need to undergo a change of state. A
+current pulse is generated simultaneously in the word driver selected by the decoder and in the bit
+driver, whose corresponding buffer register flip-flop contains a 1. Both currents are in the positive direction, but their magnitude is only half that needed to switch the flux to the 1 state. This
+half-current by itself is too small to change the direction of magnetization. But the sum of two
+half-currents is enough to switch the direction of magnetization to the 1 state. A core switches to
+the 1 state only if there is a coincidence of two half-currents from a word driver and a bit driver.
+The direction of magnetization of a core does not change if it receives only half-current from
+one of the drivers. The result is that the magnetization of cores is switched to the 1 state only if
+the word and bit wires intersect, that is only in the selected word and only in the bit position in
+which the buffer register is a 1.
+
+Registers, Counters, and the Memory Unit 267
+
+Read
+
+Write
+
+Decoder
+
+bit 1
+
+bit 2
+
+bit 3
+
+Word 0
+
+DR
+Address
+register
+
+00
+
+1
+
+Word 1
+
+DR
+
+0
+D
+
+01
+
+Word 2
+
+DR
+0
+D
+
+10
+
+1
+Word 3
+
+DR
+DR = Driver
+S.A = Sense amplifier
+
+11
+DR
+
+DR
+
+DR
+
+S A
+Input
+address
+
+S A
+
+S A
+
+Input
+information
+
+1
+
+B1
+
+D
+
+0
+
+1
+
+D
+
+0
+
+B2
+
+1
+
+D
+
+0
+
+Buffer
+register
+
+B3
+
+Output information
+
+Figure 7-33
+
+Magnetic-core memory unit
+
+The read and write operations described above are incomplete, because the information
+stored in the selected word is destroyed by the reading process and the write operation works
+properly only if the cores are initially cleared. As mentioned in Section 7-7, a read operation
+must be followed by another cycle that restores the values previously stored in the cores. A write
+operation is preceded by a cycle that clears the cores of the selected word.
+
+268 Chapter 7
+
+The restore operation during a read cycle is equivalent to a write operation which, in effect,
+writes the previously read information from the buffer register back into the word selected. The
+clear operation during a write cycle is equivalent to a read operation which destroys the stored
+information but prevents the read information from reaching the buffer register by inhibiting the
+sense amplifier. Restore and clear cycles are normally initiated by the memory internal control,
+so that the memory unit appears to the outside as having a nondestructive read-out property.
+
+REFERENCES
+1.
+2.
+3.
+4.
+5.
+6.
+7.
+8.
+
+The TTL Data Book for Design Engineers. Dallas, Texas: Texas Instruments, Inc., 1976.
+Blakeslee, T. R., Digital Design with Standard MSI and LSI. New York: John Wiley & Sons, 1975.
+Barna A., and D. I. Porat, Integrated Circuits in Digital Electronics. New York: John Wiley & Sons,
+1973.
+Taub, H., and D. Schilling, Digital Integrated Electronics. New York: McGraw-Hill Book Co., 1977.
+Grinich, V. H., and H. G. Jackson, Introduction to Integrated Electronics. New York: McGraw-Hill
+Book Co., 1975.
+Kostopoulos, G. K., Digital Engineering. New York: McGraw-Hill Book Co., 1975.
+Scott, N. R., Electronic Computer Technology. New York: McGraw-Hill Book Co., 1970, Chap. 10.
+Kline, R. M., Digital Computer Design. Englewood Cliffs. N.J.: Prentice-Hall, Inc., 1977, Chap. 9.
+
+PROBLEMS
+7-1.
+
+7-2.
+7-3.
+7-4.
+7-5.
+7-6.
+7-7.
+
+7-8.
+
+7-9.
+
+The register of Fig. 7-1 transfers the input information into the flip-flops when the CP input goes
+through a positive-edge transition. Modify the circuit so that the input information is transferred into
+the register when a clock pulse goes through a negative-edge transition, provided a load input control
+is equal to binary 1.
+The register of Fig. 7-3 loads the inputs during a negative transition of a clock pulse. What internal
+changes are necessary for the inputs to be loaded during the positive edge of a pulse?
+Verify the circuit of Fig. 7-5 using maps to simplify the next-state equations.
+Design a sequential circuit whose state diagram is given in Fig. 6-27 using a 3-bit register and a
+16 × 4 ROM.
+The content of a 4-bit shift register is initially 1101. The register is shifted six times to the right, with
+the serial input being 101101. What is the content of the register after each shift?
+What is the difference between serial and parallel transfer? What type of register is used in each
+case?
+The 4-bit bidirectional shift register of Fig. 7-9 is enclosed within one IC package.
+(a) Draw a block diagram of the IC showing all inputs and outputs.
+(b) Draw a block diagram using three ICs to produce a 12-bit bidirectional shift register.
+The serial adder of Fig. 7-10 uses two 4-bit shift registers. Register A holds the binary number 0101
+and register B holds 0111. The carry flip-flop Q is initially cleared. List the binary values in register
+A and flip-flop Q after each shift.
+What changes are needed in the circuit of Fig. 7-11 to convert it to a circuit that subtracts the content
+of B from the content of A?
+
+7-10. Design a serial counter; in other words, determine the circuit that must be included externally with a
+shift register in order to obtain a counter that operates in a serial fashion.
+
+Registers, Counters, and the Memory Unit 269
+
+7-11. A flip-flop has a 20-ns delay from the time its CP input goes from 1 to 0 to the tune the output is
+complemented. What is the maximum delay in a 10-bit binary ripple counter that uses these flipflops? What is the maximum frequency the counter can operate at reliably?
+7-12. How many flip-flops must be complemented in a 10-bit binary ripple counter to reach the next count
+after 0111111111?
+7-13. Draw the diagram of a 4-bit binary ripple down-counter using flip-flops that trigger on the (a) positive-edge transition and (b) negative-edge transition.
+7-14. Draw a timing diagram similar to that in Fig. 7-15 for the binary ripple counter of Fig. 7-12.
+7-15. Determine the next state for each of the six unused states in the BCD ripple counter of Fig. 7-14. Is
+the counter self-starting?
+7-16. The ripple counter shown in Fig. P7-18 uses flip-flops that trigger on the negative-edge transition of
+the CP input. Determine the count sequence of the counter. Is the counter self-starting?
+A
+
+B
+
+Q J
+
+C
+
+Q J
+
+1
+
+Q J
+Count
+pulses
+
+Q´ K
+
+Q´ K
+
+Figure P7-18
+
+1
+
+K
+
+Ripple counter
+
+7-17. What happens to the counter of Fig. 7-18 if both the up and down inputs are equal to 1 at the same
+time? Modify the circuit so that it will count up if this condition occurs.
+7-18. Verify the flip-flop input functions of the synchronous BCD counter specified in Table 7-5. Draw the
+logic diagram of the BCD counter and include a count-enable control input.
+7-19. Show the external connections of four IC binary counters with parallel load (Fig. 7-19) to produce a
+16-bit binary counter. Use a block diagram for each IC.
+7-20. Construct a BCD counter using the MSI circuit of Fig. 7-19.
+7-21. Construct a mod-12 counter using the MSI circuit specified in Fig. 7-19. Give four alternatives.
+7-22. Using two MSI circuits as specified in Fig. 7-19, construct a binary counter that counts from 0 to
+binary 64.
+7-23. Using the stop variable from Fig. 7-21 as a start signal, construct a second word-time control that
+stays on for a period of 16 clock pulses.
+7-24. Show that an n-bit binary counter connected to an n-to-2n line decoder if equivalent to a ring counter
+with 2n flip-flops. Draw the block diagrams of both circuits for n = 3. How many timing signals are
+generated?
+7-25. Include an enable input to the decoder of Fig. 7-22(b) and connect it to the clock pulses. Draw the
+timing signals that are now generated at the outputs of the decoder.
+7-26. Complete the design of the Johnson counter of Fig. 7-23, showing the outputs of the eight timing
+signals.
+7-27. (a) List the eight unused states in the switch-tail ring counter of Fig. 7-23. Determine the next state
+for each unused state and show that, if the circuit finds itself in an invalid state, it does not return to a
+valid state, (b) Modify the circuit as recommended in the text and show that (1) the circuit produces
+the same sequence of states as listed in Fig. 7-23(b), and (2) the circuit reaches a valid state from any
+one of the unused states.
+
+270 Chapter 7
+
+7-28. Construct a Johnson counter with ten timing signals.
+7-29. (a) The memory unit of Fig. 7-24 has a capacity of 8192 words of 32 bits per word. How many
+flip-flops are needed for the memory address register and memory buffer register?
+(b) How many words will the memory unit contain if the address register has 15 bits?
+7-30. When the number of words to be selected in a memory is too large, it is convenient to use a binary
+storage cell with two select inputs; one X (horizontal) and one Y (vertical) select input. Both X and Y
+must be enabled to select the cell.
+(a) Draw a binary cell similar to that in Fig. 7-29 with X and Y select inputs.
+(b) Show how two 4 × 16 decoders can be used to select a word in a 256-word memory.
+7-31. (a) Draw a block diagram of the 4 × 3 memory of Fig. 7-30, showing all inputs and outputs.
+(b) Construct an 8 × 3 memory using two such units. Use a block diagram construction.
+7-32. It is required to construct a memory with 256 words, 16 bits per word, organized as in Fig. 7-33.
+Cores are available in a matrix of 16 rows and 16 columns.
+(a) How many matrices are needed?
+(b) How many flip-flops are in the address and buffer registers?
+(c) How many cores receive current during a read cycle?
+(d) How many cores receive at least half-current during a write cycle?
+7-33. Differentiate between Ripple counter and synchronous counter.
+7-34. Write short notes on
+(a) Registers
+(b) Johnson counter
+(c) Ring counter
+(d) Random access memory
+(e) Parallel in Serial Out (PISO) Shift registrar
+7-35. Design a synchronous counter up-down with JK flip-flop which counts the odd number from 1 to 15
+in binary.
+7-36. Design a sequential circuit whose table is given bellow
+Present
+Sate Input
+A1 A2 x
+
+Next
+State
+A1 A2
+
+0
+0
+0
+0
+1
+1
+1
+1
+
+0
+1
+1
+1
+1
+0
+1
+0
+
+0
+0
+1
+1
+0
+0
+1
+1
+
+0
+1
+0
+1
+0
+1
+0
+1
+
+1
+1
+0
+1
+1
+1
+0
+0
+
+Out put
+y
+0
+0
+1
+1
+1
+0
+0
+0
+
+7-37. Repeat the problem 4 with ROM and a register.
+7-38. Design a MOD 10 synchronous binary up counter using T flip-flop and other necessary logic gates.
+Draw the timing diagram.
+7-39. Design a 4-bit up/ down asynchronous counter using JK flip-flops and other necessary logic gates.
+Use one directional control input. If P = 0, the counter will count up and for P = 1, the counter will
+count down.
+
+8
+
+C h a p t e r
+
+Register-Transfer Logic
+
+8.1
+
+Introduction
+
+A digital system is a sequential logic system constructed with flip-flops and gates. It was shown
+in previous chapters that a sequential circuit can be specified by means of a state table. To specify
+a large digital system with a state table would be very difficult, if not impossible, because the
+number of states would be prohibitively large. To overcome this difficulty, digital systems are
+invariably designed using a modular approach. The system is partitioned into modular subsystems, each of which performs some functional task. The modules are constructed from such
+digital functions as registers, counters, decoders, multiplexers, arithmetic elements, and control
+logic. The various modules are interconnected with common data and control paths to form a
+digital computer system. A typical digital system module would be the processor unit of a digital
+computer.
+The interconnection of digital functions to form a digital system module cannot be described by means of combinational or sequential logic techniques. These techniques were developed to describe a digital system at the gate and flip-flop level and are not suitable for describing
+the system at the digital function level. To describe a digital system in terms of functions such
+as adders, decoders, and registers, it is necessary to employ a higher-level mathematical notation. The register-transfer logic method fulfills this requirement. In this method, the registers are
+selected to be the primitive components in the digital system, rather than the gates and flip-flops
+as in sequential logic. In this way it is possible to describe, in a concise and precise manner,
+the information flow and processing tasks among the data stored in the registers. The registertransfer logic method uses a set of expressions and statements which resemble the statements
+used in programming languages. This notation provides the necessary tools for specifying a
+prescribed set of interconnections between various digital functions. An important characteristic
+of the register-transfer logic method of presentation is that it is closely related to the way people
+would prefer to specify the operations of a digital system.
+The basic components of this method are those that describe a digital system from the operational level. The operation of a digital system is best described by specifying:
+1.
+2.
+3.
+4.
+
+The set of registers in the system and their functions.
+The binary-coded information stored in the registers.
+The operations performed on the information stored in the registers.
+The control functions that initiate the sequence of operations.
+
+272 Chapter 8
+
+These four components form the basis of the register-transfer logic method for describing
+digital systems.
+A register, as defined in the register-transfer logic notation, not only implies a register as
+defined in Chapter 7, but also encompasses all other types of registers, such as shift registers,
+counters, and memory units. A counter is considered to be a register whose function is to increment by 1 the information stored within it. A memory unit is considered to be a collection of
+storage registers where information can be stored. A flip-flop standing alone is taken to be a 1-bit
+register. In fact, the flip-flops and associated gates of any sequential circuit are called a register
+by this method of designation.
+The binary information stored in registers may be binary numbers, binary-coded decimal
+numbers, alphanumeric characters, control information, or any other binary-coded information.
+The operations that are performed on the data stored in registers depend on the type of data
+encountered. Numbers are manipulated with arithmetic operations, whereas control information
+is usually manipulated with logic operations such as setting and clearing specified bits in the
+register.
+The operations performed on the data stored in registers are called microoperations. A microoperation is an elementary operation that can be performed in parallel during one clock pulse
+period. The result of the operation may replace the previous binary information of a register or
+may be transferred to another register. Examples of microoperations are shift, count, add, clear,
+and load. The digital functions introduced in Chapter 7 are registers that implement microoperations. A counter with parallel load is capable of performing the microoperations increment
+and load. A bidirectional shift register is capable of performing the shift-right and shift-left microoperations. The combinational MSI functions introduced in Chapter 5 can be used in some
+applications to perform microoperations. A binary parallel adder is useful for implementing the
+add microoperation on the contents of two registers that hold binary numbers. A microoperation
+requires only one clock pulse for execution if the operation is done in parallel. In serial computers, a microoperation requires a number of pulses equal to the word time in the system. This is
+equal to the number of bits in the shift registers that transfer the information serially while a
+microoperation is being executed.
+The control functions that initiate the sequence of operations consist of timing signals that
+sequence the operations one at a time. Certain conditions which depend on results of previous
+operations may also determine the state of control functions. A control function is a binary variable that, when in one binary state, initiates an operation and, when in the other binary state,
+inhibits the operation.
+The purpose of this chapter is to introduce the components of the register-transfer logic
+method in some detail. The chapter introduces a symbolic notation for representing registers,
+for specifying operations on the contents of registers, and for specifying control functions. This
+symbolic notation is sometimes called a register-transfer language or computer hardware description language. The register-transfer language adopted here is believed to be as simple as
+possible. It should be realized, however, that no standard symbology exists for a register-transfer
+language, and different sources adopt different conventions.
+A statement in a register-transfer language consists of a control function and a list of microoperations. The control function (which may be omitted sometimes) specifies the control
+condition and timing sequence for executing the listed micro-operations. The microoperations
+specify the elementary operations to be performed on the information stored in registers. The
+
+
