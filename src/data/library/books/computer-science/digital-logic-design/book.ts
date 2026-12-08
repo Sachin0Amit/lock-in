@@ -76,7 +76,7 @@ const chapters: Chapter[] = [
       'Hardware Description Languages: the RTL Idea',
       'From PLA to FPGA: the Programmable Ladder',
       'The Synthesis Flow and Verification Craft',
-      'ELEVEN: Programmable Logic Devices',
+      'Unit 9 Completion Review',
     ],
   },
   {
