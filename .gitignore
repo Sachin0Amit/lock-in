@@ -1286,3 +1286,5 @@ server.log
 
 # cs run 32 (DLD ch.9 programmable and modern logic)
 !/scripts/pins_dld9.py
+!/scripts/assemble_cs32.py
+!/scripts/verify-cs-dld-ch09.ts

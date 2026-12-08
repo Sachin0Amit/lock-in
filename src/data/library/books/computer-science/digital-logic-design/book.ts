@@ -7,19 +7,20 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: chapters 1-8 COMPLETE (CS RUNS 16-31, 2026-12-01 to
+ * STATUS: chapters 1-9 COMPLETE (CS RUNS 16-32, 2026-12-01 to
  *   2026-12-08): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
  *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5,
  *   'Combinational Design' 6/6, 'Combinational MSI and LSI Blocks'
  *   6/6, 'Sequential Logic' 5/5, 'Registers, Counters and the
- *   Memory Unit' 6/6 and 'Asynchronous and Pulse-Mode Circuits'
- *   4/4 (whole-chapter open-and-close by RUN 31) = 45 lessons.
- *   Chapter 9 'Programmable and Modern Logic' is next per the CS
- *   lane pointer.
+ *   Memory Unit' 6/6, 'Asynchronous and Pulse-Mode Circuits' 4/4
+ *   and 'Programmable and Modern Logic' 4/4 (whole-chapter
+ *   open-and-close by RUN 32) = 49 lessons. Chapter 10 'The
+ *   Synthesis and the Doorstep' is next per the CS pointer.
  * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
  *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
  *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
@@ -64,21 +65,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'programmable-and-modern-logic',
-    title: 'Programmable and Modern Logic',
-    summary:
-      'The modern arc the classic chapters door into: hardware description languages (Verilog/VHDL structure and the RTL idea), the programmable ladder from PLA/PAL to CPLD and FPGA (the look-up-table idea), the synthesis flow, and a census of how real digital products are built today — with the logic-verification craft named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Hardware Description Languages: the RTL Idea',
-      'From PLA to FPGA: the Programmable Ladder',
-      'The Synthesis Flow and Verification Craft',
-      'Unit 9 Completion Review',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'the-synthesis-and-the-doorstep',
