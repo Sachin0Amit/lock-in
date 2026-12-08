@@ -1,0 +1,22 @@
+# SPEC seat 2.4 — 'Thread Libraries, Implicit Threading and IPC' (part files part-os24-a/b/c.ts, blocks24a/b/c)
+
+**Lesson meta (orchestrator fills the Lesson object; you write only blocks + SVG builders):** id os-thread-libraries-ipc, number 2.4. Sources: cs-os-osc10e-ch3-4 (the banked extracts — 4.4-4.6 for the libraries and implicit threading, 3.4-3.6 for the IPC census) + cs-os-hlw3e-ch1-5-6 (the banked HLW extracts — the Linux tools view: /proc, signals, pipes from the userspace side).
+
+**Arc (sections):**
+1. Opening — threads must be created and herded; processes must talk. This seat closes the chapter with the two censuses: the library landscape and the IPC census.
+2. THE LIBRARY CENSUS: THREE main libraries — POSIX Pthreads (IEEE 1003.1c, a specification not an implementation; may be user-level or kernel-level), the Windows API (kernel-level), the Java API (runs on the host's library: the Windows API under a JVM on Windows, Pthreads on UNIX/Linux/macOS). The global-data note: for POSIX and Windows, data declared outside any function is shared among all threads; Java has no globals — sharing must be arranged explicitly.
+3. THE SUMMATION FLAGSHIP (the libraries' own ground): the multithreaded summation of 1..N — N = 5 sums to 15, N = 8 sums to 36; our own extensions N = 10 → 55 and N = 100 → 5,050. The pthread_create/pthread_join pair walked on this flagship (create the worker, the worker sums, join collects); the asynchronous-versus-synchronous strategy census (the parent resumes immediately vs the parent waits for all children to join — the summation is synchronous).
+4. THE MODEL CENSUS: many-to-one (many user threads on one kernel thread — the whole process blocks if one blocks), one-to-one (each user thread maps to a kernel thread — Linux and Windows), many-to-many (a pool of user threads onto a smaller-or-equal pool of kernel threads). The trade honestly: one-to-one risks unbounded kernel threads; many-to-many's flexibility costs the multiplexing.
+5. THE IMPLICIT CENSUS (the 4.5 arc): thread pools (create once, reuse — the fork-per-request cost avoided; the size honesty), OpenMP (compiler directives — #pragma omp parallel), Grand Central Dispatch (macOS/iOS: blocks and queues). The naming: IMPLICIT threading — the developer names the work, the system herds the threads.
+6. THE IPC CENSUS (the 3.4-3.6 arc): shared memory (the bounded buffer — our 4-slot ring with in = (in + 1) mod 4 walked 0→1→2→3→0) and message passing (direct versus indirect mailboxes, blocking versus non-blocking, zero/finite/infinite buffering); pipes unidirectional (half-duplex) — two pipes for bidirectional flow; signals named (1.2's trap census returns). The honest boundary: the shared buffer's race discipline is ch.4's to solve (name it, do not solve it).
+7. Close: the chapter's census — a process (2.1), born by fork (2.2), split into threads (2.3), herded by libraries and made to talk (2.4). Forward to ch.3 (the CPU scheduling discipline) and ch.4 (the synchronization solutions named twice already). GATE lens: the model census, the pipe's unidirectionality and the bounded-buffer walk are repeat marks.
+
+**Pinned witnesses you may print (all engine-verified in pins-os2.txt section D):** the three libraries; IEEE 1003.1c; the Java host note; the summation flagship (15/36/55/5,050); the strategy census; the model census; the implicit census (thread pools, OpenMP, GCD); the IPC census; the 4-slot ring walk (0→1→2→3→0); pipes half-duplex.
+
+**Quiz key (V-OS24): [1, 2, 0, 3, 4]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+
+**Figure plan:** body: (1) THE MODEL CENSUS PANEL — the three models side by side (user threads above, kernel threads below, the mapping arrows); (2) THE IPC CENSUS — the shared-memory ring (the 4-slot bounded buffer with the producer walking 0→1→2→3→0) beside a message-passing mailbox pair. SOLUTION figures (2-3): the summation walked in two threads (5 = 3 + 2 split, each thread's partial sum drawn); the library stack (Java on the host's Pthreads/Win API); the two-pipe duplex panel.
+
+**Illustrations:** Illustration 1 the summation split across two threads; Illustration 2 the ring buffer walked producer-step by producer-step; Illustration 3 the three models audited for the blocking question. Word floor 7,300 (engine floor 7,000).
+
+**Builder-name registry (orchestrator-assigned; parts must match exactly):** part-a: `os24ModelCensusSvg()`, `os24IpcCensusSvg()`; part-b: `os24SummationSplitSvg()`, `os24LibraryStackSvg()`; part-c: `os24PipeDuplexSvg()`.

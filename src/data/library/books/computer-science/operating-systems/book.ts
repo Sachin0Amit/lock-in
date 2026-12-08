@@ -48,6 +48,7 @@ const chapters: Chapter[] = [
       'Fork and Exec: Creation the Unix Way',
       'Threads: Sharing the Address Space',
       'Thread Libraries, Implicit Threading and IPC',
+      'Unit 2 Completion Review',
     ],
   },
   {
