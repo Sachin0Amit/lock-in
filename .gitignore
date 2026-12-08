@@ -1320,3 +1320,4 @@ server.log
 !/scripts/e2e-wh-62.page.js
 !/scripts/e2e-wh-63.page.js
 !/scripts/sweep_vlm_wh_ch6.sh
+!/scripts/pins_os3.py

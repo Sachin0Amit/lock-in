@@ -50,6 +50,7 @@ const chapters: Chapter[] = [
       'The Criteria, Defined Honestly',
       'The Algorithm Census with Gantt Arithmetic',
       'Multilevel Feedback and the Linux Reality',
+      'Unit 3 Completion Review',
     ],
   },
   {

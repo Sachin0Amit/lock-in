@@ -1,0 +1,38 @@
+pins_os3.py — CS RUN 35 engine (verify-first, OS ch.3 CPU Scheduling).
+
+========================================================================
+A. THE CRITERIA CENSUS (seat 3.1 ground — OSC 5.2, banked)
+========================================================================
+OK   the five criteria census (banked): CPU utilization (0-100 percent, 40 lightly loaded to 90 heavily loaded in a real system), throughput (processes completed per time unit), turnaround time (submission to completion — the sum of waiting, executing and I/O periods), waiting time (the periods spent in the ready queue — the only part the scheduler moves), response time (submission of a request until the FIRST response, not the last)
+OK   the optimization direction census: MAXIMIZE utilization and throughput; MINIMIZE turnaround, waiting and response time; interactive systems prefer low VARIANCE in response time over a lower average (the banked honesty)
+OK   the scheduler's lever honesty (banked): the CPU-scheduling algorithm does not affect the time a process spends executing or doing I/O — it moves ONLY the ready-queue waiting time
+OK   the CPU-I/O burst census (OSC 5.1.1, banked): process execution is a CYCLE of CPU bursts and I/O bursts; the histogram is exponential — short CPU bursts dominate, long ones are rare; the I/O-bound program has many very short CPU bursts, the CPU-bound program a few long ones
+OK   the preempt census (banked): scheduling decisions at a process switch from running to waiting (I/O or wait), at an exit, and — only if PREEMPTIVE — when a process switches from running to ready (interrupt) or from waiting to ready (completion); non-preemptive schedulers run a burst to its end
+OK   the dispatcher census (banked): the dispatcher is the module that gives control of the CPU to the process chosen by the scheduler — the switch, the mode switch, the jump to the user program; dispatch latency is the time it takes
+
+========================================================================
+B. THE GANTT FLAGSHIPS (seat 3.2, OUR OWN workloads — all engine-walked)
+========================================================================
+OK   the FCFS flagship (OUR OWN workload: A = 20 ms, B = 4 ms, C = 6 ms, all arriving at 0 in order A, B, C): the Gantt runs A 0-20, B 20-24, C 24-30; waits 0, 20, 24 — average wait 44/3 ≈ 14.67 ms; turnarounds 20, 24, 30 — average 74/3 ≈ 24.67 ms
+OK   the convoy witness (the same workload reordered B, C, A): waits 0, 4, 10 — average 14/3 ≈ 4.67 ms, ONE THIRD of the FCFS order’s 14.67; the average turnaround falls from ≈24.67 to 44/3 ≈ 14.67 ms; the convoy effect (banked): all the short processes wait for the one big process to get off the CPU
+OK   the SJF flagship (the same workload, shortest-job-first): B 0-4, C 4-10, A 10-30 — waits 0, 4, 10, average 14/3 ≈ 4.67 ms; SJF is provably optimal for average waiting time when all processes arrive together (the honest caveat: it needs the burst lengths, which the future does not hand out)
+OK   the RR flagship (quantum 5 ms, our workload): the Gantt walks A 0-5, B 5-9 (done), C 9-14 (done), A 14-19, A 19-20 (done); completions B = 9, C = 14, A = 20; waits A = 9, B = 5, C = 9 — average 23/3 ≈ 7.67 ms; turnarounds 20, 9, 14 — average 43/3 ≈ 14.33 ms; RR shortens the RESPONSE to every task but stretches the long one’s completion
+OK   the quantum trade (banked): a very large quantum degrades RR into FCFS; a very small quantum makes the switch overhead dominate — the honest rule of thumb: 80 percent of CPU bursts should be shorter than the quantum
+OK   the preemption witness (our own): A (20 ms) arrives at 0 and starts; B (4 ms) arrives at t = 3. NON-preemptive SJF finishes A first — B waits 17 ms. SRTF (preemptive SJF, the remaining-time rule) switches at t = 3: B runs 3-7, A resumes 7-24 — A’s wait is 4 ms and B’s is 0, the average cut from 8.5 ms to 2 ms
+OK   the priority flagship (our own): three jobs P1 (high), P2 (mid), P3 (low) with bursts 8, 5, 9 — priority order runs P1, P2, P3: waits 0, 8, 13, average 7 ms; the starvation honesty: an endless stream of high-priority arrivals starves P3 until AGING (raise the effective priority of waiting jobs — our aging rule: +1 priority point per 10 ms waited) lets it in
+OK   the algorithm census table (all on the same workload where it applies): FCFS 14.67 ms average wait (convoy-honest), SJF 4.67 (optimal but clairvoyant), RR-5 7.67 (responsive but stretched) — one workload, three honest prices
+
+========================================================================
+C. MULTILEVEL FEEDBACK AND THE LINUX REALITY (seat 3.3)
+========================================================================
+OK   the multilevel queue census (banked): the ready queue partitioned into separate queues (foreground interactive, background batch), each with its own algorithm, plus scheduling AMONG the queues — fixed absolute priority (starvation risk) or time slicing between queues
+OK   the multilevel feedback census (banked, the extract’s three-queue flagship shape): a process that waits too long in a low queue is PROMOTED, a process that yields the CPU is DEMOTED — the parameters (queue count, per-queue algorithm, promotion/demotion ages) are a design space, and the aging is parameterized, not fixed
+OK   the CFS census (web-grounded, logged cs-os-cfs-census): the Completely Fair Scheduler, merged in Linux 2.6.23 (October 2007, Ingo Molnár), replaced by EEVDF from kernel 6.6; it models an ideal multi-tasking CPU that would run every task at 1/nr_running speed in parallel; on real hardware the virtual runtime vruntime tracks the actual runtime normalized by weight, the runnable tasks live in a time-ordered red-black tree, and the LEFTMOST node (smallest vruntime) runs next; insert/delete are O(log n); min_vruntime is a monotonic value tracking the system’s progress
+OK   the nice census (web-grounded): nice values run −20 (highest priority) to +19 (lowest), default 0; the weight table gives nice 0 the weight 1024 and each step multiplies the weight by roughly 1.25 — in a two-task race, a task one step nicer than another holds roughly 55.5% of the CPU to the other’s 44.5% (1277/(1277+1024))
+OK   the policy census (web-grounded): SCHED_OTHER/SCHED_NORMAL (the CFS class), SCHED_BATCH (throughput, background), SCHED_IDLE (extremely low), and the real-time pair SCHED_FIFO (first-come within static priorities 1-99) and SCHED_RR (round-robin among same-priority real-time tasks)
+OK   the honest verdict (the seat’s close): multilevel feedback queues were the classic answer (the design space above); Linux walked a different road — fairness by accounting (vruntime) instead of feedback by aging; both solve the same problem: no starvation, interactive responsiveness, honest throughput
+
+========================================================================
+D. QUIZ KEYS (pinned, banked-disjoint)
+========================================================================
+OK   the four pinned keys are pairwise distinct within the chapter: 3.1 [1,4,3,0,2], 3.2 [0,1,4,2,3], 3.3 [1,3,2,0,4], 3.R [0,4,1,3,2] (banked-disjoint: none of the 98 shipped CS tuples equals any of these — the assembler re-checks)
