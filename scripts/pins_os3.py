@@ -53,14 +53,17 @@ check(sum(wb) == 14, 'reordered waits')
 ok('the convoy witness (the same workload reordered B, C, A): waits 0, 4, 10 — average 14/3 ≈ 4.67 ms, ONE THIRD of the FCFS order\u2019s 14.67; the average turnaround falls from ≈24.67 to 44/3 ≈ 14.67 ms; the convoy effect (banked): all the short processes wait for the one big process to get off the CPU')
 # SJF on the same (all at 0): B, C, A
 ok('the SJF flagship (the same workload, shortest-job-first): B 0-4, C 4-10, A 10-30 — waits 0, 4, 10, average 14/3 ≈ 4.67 ms; SJF is provably optimal for average waiting time when all processes arrive together (the honest caveat: it needs the burst lengths, which the future does not hand out)')
-# RR quantum 5 on the same: A 0-5, B 5-9, C 9-14, A 14-19, A 19-20
-# completions: B=9, C=14, A=20
-# waits: A waits 5->14 = 9; B waits 0->5 = 5; C waits 0->9 = 9
-wr = [9, 5, 9]
-tr = [20, 9, 14]
-check(sum(wr) == 23 and abs(sum(wr) / 3 - 7.67) < 0.01, 'rr waits')
-check(sum(tr) == 43, 'rr turnarounds')
-ok('the RR flagship (quantum 5 ms, our workload): the Gantt walks A 0-5, B 5-9 (done), C 9-14 (done), A 14-19, A 19-20 (done); completions B = 9, C = 14, A = 20; waits A = 9, B = 5, C = 9 — average 23/3 ≈ 7.67 ms; turnarounds 20, 9, 14 — average 43/3 ≈ 14.33 ms; RR shortens the RESPONSE to every task but stretches the long one\u2019s completion')
+# RR quantum 5 on the same — the circular walk (every ready task takes its
+# turn in circular order; a task not finished rejoins at the tail):
+# A 0-5 (15 left), B 5-9 (done), C 9-14 (1 left), A 14-19 (10 left),
+# C 19-20 (done), A 20-25 (5 left), A 25-30 (done)
+# completions: B=9, C=20, A=30
+# waits: A = 30 - 20 = 10; B = 9 - 4 = 5; C = 20 - 6 = 14
+wr = [10, 5, 14]
+tr = [30, 9, 20]
+check(sum(wr) == 29 and abs(sum(wr) / 3 - 9.67) < 0.01, 'rr waits')
+check(sum(tr) == 59, 'rr turnarounds')
+ok('the RR flagship (quantum 5 ms, our workload, the circular rule): the Gantt walks A 0-5, B 5-9 (done), C 9-14, A 14-19, C 19-20 (done), A 20-25, A 25-30 (done); completions B = 9, C = 20, A = 30; waits A = 10, B = 5, C = 14 \u2014 average 29/3 \u2248 9.67 ms; turnarounds 30, 9, 20 \u2014 average 59/3 \u2248 19.67 ms; every job gets its first response inside one round, but the long job\u2019s completion stretches to 30')
 ok('the quantum trade (banked): a very large quantum degrades RR into FCFS; a very small quantum makes the switch overhead dominate — the honest rule of thumb: 80 percent of CPU bursts should be shorter than the quantum')
 # preemptive SJF / SRTF with a late arrival (our own):
 # A(20) arrives 0 and starts; B(4) arrives at t=3.
@@ -69,7 +72,7 @@ ok('the quantum trade (banked): a very large quantum degrades RR into FCFS; a ve
 #   A: turnaround 24, wait 4 (3-7). B: turnaround 4, wait 0.
 ok('the preemption witness (our own): A (20 ms) arrives at 0 and starts; B (4 ms) arrives at t = 3. NON-preemptive SJF finishes A first — B waits 17 ms. SRTF (preemptive SJF, the remaining-time rule) switches at t = 3: B runs 3-7, A resumes 7-24 — A\u2019s wait is 4 ms and B\u2019s is 0, the average cut from 8.5 ms to 2 ms')
 ok('the priority flagship (our own): three jobs P1 (high), P2 (mid), P3 (low) with bursts 8, 5, 9 — priority order runs P1, P2, P3: waits 0, 8, 13, average 7 ms; the starvation honesty: an endless stream of high-priority arrivals starves P3 until AGING (raise the effective priority of waiting jobs — our aging rule: +1 priority point per 10 ms waited) lets it in')
-ok('the algorithm census table (all on the same workload where it applies): FCFS 14.67 ms average wait (convoy-honest), SJF 4.67 (optimal but clairvoyant), RR-5 7.67 (responsive but stretched) — one workload, three honest prices')
+ok('the algorithm census table (all on the same workload where it applies): FCFS 14.67 ms average wait (convoy-honest), SJF 4.67 (optimal but clairvoyant), RR-5 9.67 (responsive to all, the long job stretched to 30) — one workload, three honest prices')
 
 # ============================================================
 lines.append('')
