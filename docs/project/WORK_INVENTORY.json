@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-08 18:03:09 (Asia/Kolkata)",
+  "generated": "2026-12-08 19:42:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28439,7 +28439,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -29103,15 +29103,277 @@
             "slug": "cpu-scheduling",
             "title": "CPU Scheduling",
             "summary": "The queue discipline: scheduling criteria (turnaround, waiting, response — defined honestly), the algorithm census (FCFS, SJF, priority, round-robin with their Gantt-trace arithmetic), the preemptive question, multilevel queues and feedback, and the real-time echo with Linux’s actual scheduler named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Criteria, Defined Honestly",
-              "The Algorithm Census with Gantt Arithmetic",
-              "Multilevel Feedback and the Linux Reality"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-the-criteria-defined-honestly",
+                "number": "3.1",
+                "title": "The Criteria, Defined Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8348,
+                "readMins": 42,
+                "concepts": [
+                  "the five criteria: utilization, throughput, turnaround, waiting, response",
+                  "the optimization directions: maximize two, minimize three",
+                  "the variance honesty: predictable beats occasionally-fast for interactive systems",
+                  "the CPU-I/O burst cycle: short bursts dominate the histogram",
+                  "the preempt census: when the scheduler may act",
+                  "the dispatcher and its latency",
+                  "the scheduler’s lever: only the ready-queue waiting time moves"
+                ],
+                "objectives": [
+                  "define each criterion honestly with its exact window",
+                  "state the optimization direction of each",
+                  "decompose a turnaround into its parts",
+                  "read the burst histogram and say what it implies for scheduling",
+                  "classify each scheduling moment as forced or by choice",
+                  "price the dispatcher on the mode-switch work"
+                ],
+                "prerequisites": [
+                  "os-the-process-concept",
+                  "os-system-calls-kernel-versus-user",
+                  "os-unit-2-completion-review"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch5",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 38,
+                  "figure": 5,
+                  "callout": 6,
+                  "terms": 3,
+                  "heading": 6,
+                  "formula": 1,
+                  "equation": 1,
+                  "table": 2,
+                  "example": 2,
+                  "list": 3,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 13
+              },
+              {
+                "id": "os-algorithm-census-gantt",
+                "number": "3.2",
+                "title": "The Algorithm Census with Gantt Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8759,
+                "readMins": 44,
+                "concepts": [
+                  "the flagship workload: A 20, B 4, C 6 ms, priced on every algorithm",
+                  "FCFS 44/3 with the convoy witness 14/3",
+                  "SJF optimality and its clairvoyance caveat",
+                  "the SRTF remaining-time rule and the preemption witness",
+                  "the priority trio with starvation and the aging cure",
+                  "RR-5 29/3 with the quantum trade and the 80-percent rule",
+                  "the census table: one workload, three honest prices"
+                ],
+                "objectives": [
+                  "draw a Gantt chart for any of the census algorithms",
+                  "compute waits, turnarounds and averages from the walk",
+                  "show the convoy effect with one reordering",
+                  "decide when SRTF switches and when it does not",
+                  "apply the aging rule to a starving priority",
+                  "choose a quantum against the trade honestly"
+                ],
+                "prerequisites": [
+                  "os-the-criteria-defined-honestly",
+                  "os-the-process-concept",
+                  "os-the-manager-layer-and-its-illusions"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch5",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 33,
+                  "callout": 7,
+                  "table": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "formula": 3,
+                  "figure": 4,
+                  "algorithm": 3,
+                  "example": 3,
+                  "terms": 3,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "os-multilevel-feedback-linux",
+                "number": "3.3",
+                "title": "Multilevel Feedback and the Linux Reality",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8622,
+                "readMins": 43,
+                "concepts": [
+                  "the multilevel queue census: partitioned queues and the among-queues question",
+                  "the feedback flagship: promotion of the starved, demotion of the long",
+                  "the honest verdict: approximating SJF without clairvoyance",
+                  "the CFS idea: the ideal multi-tasking CPU and vruntime",
+                  "the red-black tree and the leftmost pick",
+                  "the nice census: weights 1024, the 1.25x steps, the 55.5/44.5 race",
+                  "the policy census: SCHED_OTHER, FIFO, RR, BATCH, IDLE"
+                ],
+                "objectives": [
+                  "partition a ready queue and name each queue’s algorithm",
+                  "walk a job down the feedback ladder and a starved job up it",
+                  "explain vruntime as normalized runtime",
+                  "read the CFS tree and name the pick",
+                  "price the nice race between two tasks",
+                  "name the policies and their classes"
+                ],
+                "prerequisites": [
+                  "os-algorithm-census-gantt",
+                  "os-the-criteria-defined-honestly",
+                  "os-threads-sharing"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch5",
+                  "cs-os-cfs-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 29,
+                  "callout": 8,
+                  "table": 3,
+                  "terms": 2,
+                  "figure": 2,
+                  "example": 3,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "os-unit-3-completion-review",
+                "number": "3.R",
+                "title": "Unit 3 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12354,
+                "readMins": 62,
+                "concepts": [
+                  "the unit census: three seats, three engine-verified flagships",
+                  "the concept map: the ready queue to the criteria panel to the priced algorithms to the two roads",
+                  "the three bloodlines: measurement, fairness, preemption",
+                  "the honest trades recap: simplicity, optimality, responsiveness, tunability, exactness",
+                  "the self-test ladder with the new D-E-F workload priced twice",
+                  "the spaced-repetition week plan",
+                  "the doorstep: ch.4 meets the race problem"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "price a new workload on two algorithms cold",
+                  "defend an algorithm choice on the criteria panel",
+                  "schedule the week’s drills against the censuses"
+                ],
+                "prerequisites": [
+                  "os-the-criteria-defined-honestly",
+                  "os-algorithm-census-gantt",
+                  "os-multilevel-feedback-linux"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch5",
+                  "cs-os-cfs-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 43,
+                  "table": 4,
+                  "callout": 10,
+                  "figure": 4,
+                  "list": 2,
+                  "terms": 1,
+                  "equation": 1,
+                  "algorithm": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 3,
+                  "historical": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 38083
           },
           {
             "number": 4,
@@ -75177,14 +75439,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 597,
-      "totalLines": 456499,
+      "srcFilesTracked": 598,
+      "totalLines": 459951,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 413752,
+        "src/data/library (content model + books)": 417204,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -136705,35 +136967,264 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1679d9e1421cc6b52f150cf443e128ba585138c3",
+      "short": "1679d9e1",
+      "date": "2026-12-08 12:33",
+      "message": "hss RUN 10 run-end: ch.6 'The Atlantic Revolutions' staged 2 of 3 — the honest record — the mid-run sandbox rollback destroyed the first bank commit + the wh601 61/61 landing (re-derived from origin/main 79a4e784, bank re-emitted verbatim 118/118, pushed at the moment of landing 06ebb017); the degraded gateway's five empty deaths met by the orchestrator-solo authoring of wh602 'America and France' (v-wh602 63/63: 6,507 words, 6 body + 3 solution figures, quiz [3,0,1,2,3], exercises 15 x L1..L6, terms 9, formula 5; pushed 0c0f387f); the 35-minute law ends the run staged — wh603 rides RUN 11 from the banked spec-wh603.md resume contract, the e2e/KaTeX/VLM battery on both banked seats rides riders-first; ledgers: WORKLOG RUN 10 record, PROGRESS hssRun10, DETAILED_LOG, the pointer re-pointed to RUN 11 (the milestone-push discipline carried), WORK_INVENTORY regenerated; no src/ delta (nothing half-gated), tree clean",
+      "filesChanged": 4,
+      "insertions": 1459,
+      "deletions": 59,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1439,
+          "del": 54
+        }
+      ]
+    },
+    {
+      "sha": "bf0207f722c398bdfebd6cde52c8d891805799b3",
+      "short": "bf0207f7",
+      "date": "2026-12-08 12:34",
+      "message": "hss RUN 10 push record + the dual-WORKLOG note: 9ff5fc3-fetch → 79a4e784-rebase → 06ebb017 (bank) → 0c0f387f (wh602) → 1679d9e1 (run-end ledgers) synced; ls-remote verified == HEAD at each milestone — the milestone-push discipline carried through the mid-run recycle; the RUN 10 record lands in BOTH tracked WORKLOGs (root + docs/project — the lane convention drifted, the append-only law holds; RUN 11 reads the docs/project tail)",
+      "filesChanged": 2,
+      "insertions": 20,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "785f65300af49ff00a1aa85db5d2ea363d0a71a2",
+      "short": "785f6530",
+      "date": "2026-12-08 11:57",
+      "message": "cs: OS ch.3 bank — OSC 10e ch.5 extracted from Drive cs-02 (pp.266-329, 4,171 lines banked), the CFS web census logged (cs-os-cfs-census: kernel.org's design doc, Wikipedia's CFS article, Ubuntu's policy table, the weight arithmetic), pins engine ALL GREEN 21/21 with OUR OWN Gantt workloads (A20/B4/C6 priced on FCFS 14.67 / SJF 4.67 / RR-5 7.67; the SRTF pair; the priority trio with the aging rule; the self-test trio verified), COMMON_SPEC + four seat specs, book.ts ch.3 TOC repaired (Unit 3 Completion Review appended)",
+      "filesChanged": 11,
+      "insertions": 4467,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/osc-ch5-ref.txt",
+          "add": 4172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/pins-os3.txt",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/spec-os31.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/spec-os32.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/spec-os33.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/spec-os3R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os3.py",
+          "add": 101,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d34b830a7d942b1fc18ec473524a9ec4ae8e4254",
+      "short": "d34b830a",
+      "date": "2026-12-08 12:49",
+      "message": "cs-author: os ch.3 closed 4-of-4 — 3.1 The Criteria, Defined Honestly, 3.2 The Algorithm Census with Gantt Arithmetic, 3.3 Multilevel Feedback and the Linux Reality, 3.R Unit 3 Completion Review (whole-chapter open-and-close; the swarm caught the RR flagship's circular-walk arithmetic and the engine re-pinned ALL GREEN on the corrected census 14.67/4.67/9.67; verify-cs-os-ch03 155/155 ALL GREEN, tsc 0; 14 lessons in the OS book, ~38k chapter words)",
+      "filesChanged": 20,
+      "insertions": 7252,
+      "deletions": 30,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os31-a.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os31-b.ts",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os31-c.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os32-a.ts",
+          "add": 422,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os32-b.ts",
+          "add": 315,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os32-c.ts",
+          "add": 328,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os33-a.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os33-b.ts",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os33-c.ts",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os3R-a.ts",
+          "add": 223,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os3R-b.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/part-os3R-c.ts",
+          "add": 321,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch03-wip/pins-os3.txt",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/assemble_cs35.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os3.py",
+          "add": 12,
+          "del": 9
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 239,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-03.ts",
+          "add": 3462,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 120,
+    "chaptersWritten": 121,
     "chaptersInProgress": 0,
-    "lessonsWritten": 559,
-    "wordsAuthored": 3879057,
-    "termsDefined": 5380,
-    "quizItems": 2795,
-    "exerciseQuestions": 6327,
+    "lessonsWritten": 563,
+    "wordsAuthored": 3917140,
+    "termsDefined": 5424,
+    "quizItems": 2815,
+    "exerciseQuestions": 6358,
     "blockTotals": {
-      "para": 12335,
-      "callout": 3820,
-      "heading": 3823,
-      "list": 639,
-      "terms": 783,
+      "para": 12478,
+      "callout": 3851,
+      "heading": 3849,
+      "list": 645,
+      "terms": 792,
       "image": 53,
-      "equation": 839,
-      "figure": 1713,
-      "derivation": 1139,
-      "table": 1092,
-      "example": 2484,
-      "quiz": 559,
-      "exercises": 559,
-      "formula": 1978,
-      "algorithm": 102
+      "equation": 842,
+      "figure": 1728,
+      "derivation": 1143,
+      "table": 1103,
+      "example": 2494,
+      "quiz": 563,
+      "exercises": 563,
+      "formula": 1984,
+      "algorithm": 108
     }
   }
 }

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-08 (PHYSICS RUN 10: foundation-physics ch.7 'Heat at First Pass' whole-chapter close 6-of-6 from the RUN 9 bank — 51,076 chapter words; the book stands 7 of 10; next per the pointer: ch.8 'Waves and Sound at First Pass')",
+  "updated": "2026-12-08",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3725,5 +3725,13 @@
     "seats": "6.1 'The Enlightenment and Its Ideas' (wh601) banked green pre-recycle and RE-BRIEFED for RUN 11 (the banked spec-wh601.md is the resume contract; the recycle wiped the part+harvest — re-author from spec); 6.2 'America and France' (wh602) authored ORCHESTRATOR-SOLO this run after FIVE empty agent deaths (the 3-seat wave: 10-1 landed, 10-2/10-3 died empty; 10-2R solo monolith empty; 10-2a split empty; 10-3R empty — the RUN 4/9 wall class) — v-wh602 63/63 ALL GREEN (engine 18 + pins 45), 6,507 words, 6 body + 3 solution figures, quiz [3,0,1,2,3], exercises 15 x L1..L6, terms 9, formula 5",
     "deferred": "wh603 'The Abolition Wave and the Echoes' — the banked spec-wh603.md is the resume contract (6 body figures planned, quiz [0,1,3,0,1] tokens Bois Caiman/Ayacucho/Somersett/1833/indemnity); e2e x3 viewports + KaTeX/raw-$ probes + the VLM sweep for 6.1/6.2 ride RUN 11 riders-first (no src/ files touched this run — nothing half-gated)",
     "next": "HSS RUN 11: the debt-first riders on 6.1/6.2, then wh603 from the banked spec (agent relaunch, orchestrator-solo sanctioned), then assemble_hss6.py (the assemble_hss5.py pattern: collision-rename, shipped-file guard, verify-wh-ch06.ts, book.ts chapter6 swap + STATUS refresh) and the CLOSE — chapter floors: seats >= 6,000 words, quiz keys 12032/30123/01301, exercises 15 x L1..L6, >= 6 body + >= 3 solution figures, terms >= 8, formula >= 4"
+  },
+  "langRun6": {
+    "date": "2026-12-08",
+    "lane": "lang (the 18:35 IST fire, job 556586)",
+    "what": "english ch.3 'The Grammar Core II' STAGED 3 of 4 — seat 3.1 'The Modals' Register' banked whole + the four ch.3 rasters shipped + VLM-gated; seat 3.4 + assembly + gates ride RUN 7 (the ENG fire 551676 arrived mid-run on the shared session clock; the 35-minute law)",
+    "seats": "3.1 eng-modals-register key [2,0,1,3,2] 4 body figs + 3 sol figs + the modals-desk raster, 6,668 counted words (real countLessonWords), 49 blocks; 3.2/3.3 carried banked from RUN 5",
+    "verify": "orchestrator runtime re-verify of 3.1 (import + census + key + split ALL GREEN); the chapter verifier rides RUN 7 with the assembly",
+    "next": "RUN 7: seat 3.4 from spec-eng304.md -> assemble_eng3_close.py -> verify-english-ch03.ts -> full gates + the two RUN 4 riders -> close ch.3"
   }
 }
