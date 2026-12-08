@@ -8,19 +8,20 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Digital Logic Design — the second book of the Computer Science shelf.
  *
- * STATUS: chapters 1-9 COMPLETE (CS RUNS 16-32, 2026-12-01 to
- *   2026-12-08): 'Binary Systems' 8/8, 'Boolean Algebra and Logic
- *   Gates' 5/5, 'Simplification of Boolean Functions' 5/5,
+ * STATUS: BOOK COMPLETE (CS RUNS 16-33, 2026-12-01 to 2026-12-08) —
+ *   all 10 chapters written: 'Binary Systems' 8/8, 'Boolean Algebra
+ *   and Logic Gates' 5/5, 'Simplification of Boolean Functions' 5/5,
  *   'Combinational Design' 6/6, 'Combinational MSI and LSI Blocks'
  *   6/6, 'Sequential Logic' 5/5, 'Registers, Counters and the
- *   Memory Unit' 6/6, 'Asynchronous and Pulse-Mode Circuits' 4/4
- *   and 'Programmable and Modern Logic' 4/4 (whole-chapter
- *   open-and-close by RUN 32) = 49 lessons. Chapter 10 'The
- *   Synthesis and the Doorstep' is next per the CS pointer.
+ *   Memory Unit' 6/6, 'Asynchronous and Pulse-Mode Circuits' 4/4,
+ *   'Programmable and Modern Logic' 4/4 and 'The Synthesis and
+ *   the Doorstep' 3/3 = 52 lessons, ~430k words. The book is
+ *   CLOSED; operating-systems ch.2 is next per the CS pointer.
  * OWNER HOLD RELEASED (directive 2026-12-04 'resume the digital logic book'):
  *   DLD authoring RESUMED at ch.4, CLOSED COMPLETE 6/6 by CS RUN 24 in the
  *   same fire; the operating-systems book (ch.1 closed by RUN 23) stays
@@ -66,20 +67,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The closing synthesis: the whole map from axiom to register-transfer (one page from Huntington\u2019s postulates to a data path), the craft census (K-map groupings, counter design, timing analysis at gate-exam level), and the doorstep — Computer Organization and Architecture takes the register-level machine and builds the processor; Theory of Computation asks what such machines can never do.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Map: from Axioms to Data Paths',
-      'The Craft Census',
-      'The Doorstep: Register-Level Machines',
-    ],
-  },
+  chapter10,
 ]
 
 export const digitalLogicDesign: Book = {
@@ -90,7 +78,7 @@ export const digitalLogicDesign: Book = {
   level: 'First serious digital-electronics course → register-level design readiness',
   description:
     'The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don\u2019t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#b91c1c', '#7f1d1d'],
   chapters,
 }

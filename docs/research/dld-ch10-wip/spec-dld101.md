@@ -1,0 +1,22 @@
+# SPEC seat 10.1 — 'The Map: from Axioms to Data Paths' (part files part-dld101-a/b/c.ts, blocks101a/b/c)
+
+**Lesson meta (orchestrator fills the Lesson object; you write only blocks + SVG builders):** id dld-the-map-from-axioms-to-data-paths, number 10.1. Sources: cs-dld-mano-ch5 (the banked ch.5 extract — the MSI-block layer of the map) + cs-dld-proglogic-census (the ch.9 ground of the map's modern layer).
+
+**Arc (sections):**
+1. Opening — one page, the whole book. You began with two voltage levels (1.1) and you end with a machine that computes. The map lesson walks the seven layers of the book in order, each layer named with its OWN lesson numbers, each bridge stated as an honest sentence: what the layer added and what it left for the next.
+2. LAYER 1-2: BINARY AND THE ALGEBRA (ch.1-2): the two-level idea (1.1) makes signals arithmetic-safe; the encodings (1.2-1.6: bases, complements, floating point, parity, codes) make numbers storable; Huntington's postulates P1-P6 (2.1) give the arithmetic of the two levels — an algebra whose every postulate has a dual (2.2's duality craft); the gate census (2.4) makes the algebra PHYSICAL (AND, OR, NOT as voltages).
+3. LAYER 3-4: SIMPLIFICATION AND COMBINATIONAL DESIGN (ch.3-5): the map method (3.1-3.2, the 2^k-cell census and the grouping law — a group of 2^g cells eliminates g variables) turns algebra into a craft; NAND/NOR universality (3.3) and don't-cares (3.4) complete it; the six-step discipline (4.1) turns a spec into a circuit; the adders (4.2), the shift-and-add discipline (4.3), the converters (4.4), the XOR craft (4.5); the MSI census (ch.5): decoders, muxes (5.2's law — any function of n+1 variables from an n-variable mux), comparators, ROM/PLA (5.4 — logic as memory).
+4. LAYER 5: SEQUENTIAL LOGIC (ch.6-7): the flip-flop (6.1) gives the circuit MEMORY; the analysis discipline (6.2) and state assignment (6.3) make state designable; the counter procedure (6.4); the register family (7.1), the ripple-versus-synchronous trade (7.2, the 200-vs-70 ns law), the memory unit (7.3), register-transfer (7.4 — the notation that becomes 9.1's RTL), the mod-6 timing example (7.5).
+5. LAYER 6-7: THE EDGE AND THE MODERN ARC (ch.8-9): removing the clock (8.1) exposes races and hazards (8.2) — the honest edge of the discipline, cured by analysis (8.3); the modern arc (ch.9): HDL and RTL (9.1), the programmable ladder to the FPGA (9.2, the LUT law), the synthesis flow and verification craft (9.3).
+6. THE MAP ASSEMBLED — THE DATA PATH (the seat's flagship figure): one honest machine diagram in which EVERY layer is visible: input registers (ch.7) feeding an ALU (ch.4's adder inside), a control unit (a 6.2 state machine) sequencing register transfers (7.4's notation), the whole thing describable in an HDL (9.1) and mappable to fabric (9.2-9.3). The bridge sentences: the axioms P1-P6 sit under the ALU's gates; the K-map sat under every minimisation the tools now do; the flip-flop sits under every register on the page.
+7. Close: the map is a READING ORDER — each layer assumed the one below. Forward to 10.2 (the craft census — what you must be able to DO) and 10.3 (the doorstep — the register-level machine COA builds). GATE lens: the map IS the syllabus's shape.
+
+**Pinned witnesses you may print (all engine-verified in pins-dld10.txt sections A-B):** the book census (10 chapters, 52 lessons: 8+5+5+6+6+5+6+4+4+3); Huntington's P1-P6 in pairs; the layer census; the 2^k-cell K-map census and the grouping law; the 200-vs-70 ns law; the LUT law of 9.2.
+
+**Quiz key (V-DLD101): [4, 2, 0, 4, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+
+**Figure plan:** body: (1) THE SEVEN-LAYER MAP — the whole book as seven stacked layers (chapter numbers on the left, what each layer added on the right, the bridge arrows between); (2) THE DATA PATH — the register-level machine: input registers, ALU, ACC, control unit (drawn as a state box), the bus, every block tagged with the chapter that built it. SOLUTION figures (2-3): the layer-detail panel; the axioms-under-the-gates panel; the map-as-reading-order strip.
+
+**Illustrations:** Illustration 1 the half-adder walked down all seven layers (from P1-P6 to a data-path slice); Illustration 2 the reading order audited. Word floor 7,300 (engine floor 7,000).
+
+**Builder-name registry (orchestrator-assigned; parts must match exactly):** part-a: `dld101SevenLayerSvg()`, `dld101DataPathSvg()`; part-b: `dld101LayerDetailSvg()`, `dld101AxiomGateSvg()`; part-c: `dld101ReadingOrderSvg()`.

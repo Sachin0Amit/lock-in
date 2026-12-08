@@ -1304,3 +1304,6 @@ server.log
 !/scripts/e2e-pf-75.page.js
 !/scripts/e2e-pf-76.page.js
 !/scripts/census_pf7.py
+!/scripts/pins_dld10.py
+!/scripts/assemble_cs33.py
+!/scripts/verify-cs-dld-ch10.ts
