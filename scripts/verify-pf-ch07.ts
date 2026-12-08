@@ -840,7 +840,7 @@ function sectionZ(): SectionResult {
   z('Z10i book ch.7 complete with our 6 lessons in order',
     book.chapters[6].status === 'complete' && book.chapters[6].lessons.length === 6 &&
     book.chapters[6].lessons.map((l) => l.id).join() === ids.join())
-  z('Z10j chapters 8-10 still planned', book.chapters.slice(7).every((c) => c.status === 'planned'))
+  z('Z10j chapters 9-10 still planned (updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', book.chapters.slice(8).every((c) => c.status === 'planned'))
   // Z11 global lesson-id uniqueness across the whole library
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))
   z('Z11 the six pf-ch7 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))
@@ -867,14 +867,14 @@ function sectionZ(): SectionResult {
   z('Z15 callout tones census (definition + exam + warn + insight present)',
     ['definition', 'exam', 'warn', 'insight'].every((t) => tones.has(t)), [...tones].join(','))
   // Z16 the 4 planned spine lines fold out of book.ts (they live folded in
-  // the six honest seats); 3 remaining planned chapters (8-10)
+  // the six honest seats); 2 remaining planned chapters (9-10)
   const folded = ["'Temperature versus Heat'", "'Thermometers'", "'Expansion at First Pass'", "'Calorimetry\u2019s Simple Ledger'"]
   const bookSrc = readFileSync(BOOK_SRC, 'utf8')
   for (const line of folded) {
     z(`Z16 planned line ${line} folded out of book.ts`, !bookSrc.includes(line))
   }
   const plannedCount = (bookSrc.match(/plannedLessons: \[/g) ?? []).length
-  z('Z16b 3 remaining planned chapters in book.ts (8-10)', plannedCount === 3, `${plannedCount}`)
+  z('Z16b 2 remaining planned chapters in book.ts (9-10; updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', plannedCount === 2, `${plannedCount}`)
   // Z17 each lesson id is DEFINED exactly once in the shipped file
   z('Z17 each lesson id defined exactly once in ch-07.ts',
     ids.every((id) => chSrc.split(`id: '${id}'`).length - 1 === 1), '')

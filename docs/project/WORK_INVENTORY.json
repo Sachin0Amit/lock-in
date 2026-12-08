@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-08 19:42:20 (Asia/Kolkata)",
+  "generated": "2026-12-08 21:33:44 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -47397,7 +47397,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -50130,19 +50130,415 @@
             "slug": "waves-and-sound-first-pass",
             "title": "Waves and Sound at First Pass",
             "summary": "The wave idea built from a rope: transverse against longitudinal, amplitude, wavelength and frequency; the echo and reverberation register; ultrasound’s medical uses named; and the characteristics of sound — loudness, pitch, timbre — read honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Wave Picture",
-              "Echo and Reverberation",
-              "Ultrasound and SONAR",
-              "Loudness, Pitch and Timbre",
-              "Uses of Polaroids",
-              "The Frequency Dependence of Permittivity",
-              "Factors Affecting Speed of Sound in Gas"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-the-wave-picture",
+                "number": "8.1",
+                "title": "The Wave Picture",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8062,
+                "readMins": 40,
+                "concepts": [
+                  "wave as a travelling disturbance",
+                  "pulse versus continuous wave",
+                  "transverse and longitudinal waves",
+                  "amplitude, wavelength, time period and frequency",
+                  "the wave relation v = λν",
+                  "speed set by the medium",
+                  "wavelength of audible sound"
+                ],
+                "objectives": [
+                  "Say what a wave is in one line — a disturbance that travels through a medium carrying energy from place to place while the particles of the medium merely oscillate about their mean positions — and defend it from the marked-point observation on a rope or a slinky",
+                  "Distinguish a single pulse from a continuous wave, and sort the familiar waves of school physics into the transverse and longitudinal families using the single test of which way the particles oscillate relative to the direction of travel",
+                  "Define amplitude, wavelength, time period and frequency, read all four off a graph, and move freely between frequency and period with ν = 1/T (a 100 Hz note completing each oscillation in 0.01 s)",
+                  "Apply the wave relation v = λν across the audible register — a 20 Hz bass note spanning λ = 17.2 m against λ = 1.72 cm at 20 kHz in air at 344 m/s — and state that the medium, never the frequency of the source, fixes the speed"
+                ],
+                "prerequisites": [
+                  "pf-the-heat-register"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "callout": 8,
+                  "figure": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "table": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-how-sound-travels",
+                "number": "8.2",
+                "title": "How Sound Travels",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9613,
+                "readMins": 48,
+                "concepts": [
+                  "sound needs a material medium",
+                  "compressions and rarefactions",
+                  "propagation by particle collision",
+                  "speed of sound in solids, liquids and gases",
+                  "temperature and humidity effects",
+                  "pressure and frequency independence",
+                  "the bell-jar experiment"
+                ],
+                "objectives": [
+                  "State and defend the bell-jar conclusion — sound is a mechanical wave that needs a material medium, cannot cross vacuum, and must go by radio between spacewalkers — naming the standard evidence for each part",
+                  "Describe propagation as a chain of pushes — a vibrating source crowds its neighbouring air into compressions and thins it into rarefactions, and the zones march outward while each parcel only sways about its own place — and define compression and rarefaction exactly",
+                  "Recite and use the media ladder at 15 °C — steel about 5000 m s⁻¹, water about 1500 m s⁻¹, air about 340 m s⁻¹, in ratios 4.41, 14.7 and 3.33 — and explain the ordering at first pass by the closeness and stiffness of the hand-offs",
+                  "Run the factor census for air — temperature and humidity raise the speed (331 m s⁻¹ at 0 °C to nearly 344 m s⁻¹ at 22 °C), pressure at fixed temperature and frequency do not, wind shifts the whole wave — and tell the Newton-280 against Laplace-331 story with its one hidden assumption"
+                ],
+                "prerequisites": [
+                  "pf-the-wave-picture"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "figure": 2,
+                  "callout": 9,
+                  "terms": 2,
+                  "list": 1,
+                  "table": 2,
+                  "example": 1,
+                  "equation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pf-echo-and-reverberation",
+                "number": "8.3",
+                "title": "Echo and Reverberation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8095,
+                "readMins": 40,
+                "concepts": [
+                  "reflection of sound",
+                  "the laws of reflection for sound",
+                  "echo and the 0.1 s persistence of hearing",
+                  "minimum echo distance",
+                  "reverberation",
+                  "absorbing and scattering surfaces",
+                  "uses of reflected sound"
+                ],
+                "objectives": [
+                  "State the laws of reflection for sound and recognise them as the laws of light carried over unchanged",
+                  "Compute the minimum echo distance from the 0.1 s persistence of hearing at a given speed of sound",
+                  "Distinguish an echo from reverberation, and explain how absorbing and scattering surfaces change what a room does to sound",
+                  "Use the echo rangefinder and the thunder count to measure distances by timing reflected sound"
+                ],
+                "prerequisites": [
+                  "pf-how-sound-travels"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 6,
+                  "callout": 8,
+                  "derivation": 1,
+                  "equation": 1,
+                  "figure": 2,
+                  "example": 1,
+                  "table": 1,
+                  "list": 1,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "warn": 2,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-ultrasound-and-sonar",
+                "number": "8.4",
+                "title": "Ultrasound and SONAR",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7712,
+                "readMins": 39,
+                "concepts": [
+                  "the audible range 20 Hz to 20 kHz",
+                  "infrasonic waves",
+                  "ultrasonic waves",
+                  "applications of ultrasound",
+                  "echolocation",
+                  "SONAR — sound navigation and ranging",
+                  "the echo rangefinder 2d = vt"
+                ],
+                "objectives": [
+                  "State the audible range — 20 Hz to 20,000 Hz — and name the infrasonic and ultrasonic registers either side of it, with the animals that hear in each: elephants below 20 Hz, dogs, cats, bats and dolphins above 20 kHz",
+                  "Explain at first pass why the fine work lives in the ultrasonic register: the shorter the wavelength, the finer the detail a wave carries and the tighter the beam from a small source — 1.72 cm at 20 kHz against 17.2 m at 20 Hz in air",
+                  "List the applications of ultrasound with one honest line each — ultrasonography, lithotripsy, ultrasonic welding, ultrasonic cleaning of delicate parts, and flaw detection inside metal blocks",
+                  "Describe echolocation as bats, dolphins, whales and some birds practise it, and SONAR as the engineered copy: a transmitter, an ultrasonic pulse, a timed echo",
+                  "Work the echo rangefinder 2d = v × t fluently in both directions — the naval register (0.90 s at 1530 m/s in seawater giving 688.5 m) and the depth register (4 s at 1500 m/s giving 3000 m) — always halving the clock"
+                ],
+                "prerequisites": [
+                  "pf-echo-and-reverberation"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 7,
+                  "table": 2,
+                  "figure": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "formula": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-loudness-pitch-and-timbre",
+                "number": "8.5",
+                "title": "Loudness, Pitch and Timbre",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7650,
+                "readMins": 38,
+                "concepts": [
+                  "loudness and amplitude",
+                  "the decibel register",
+                  "pitch and frequency",
+                  "timbre — the quality of sound",
+                  "intensity versus loudness",
+                  "the human ear and hearing",
+                  "noise versus music"
+                ],
+                "objectives": [
+                  "Distinguish the three listening dials — loudness, pitch and timbre — naming the one wave property behind each (amplitude, frequency, the waveform family) and refusing every swap between them",
+                  "Apply the first-pass loudness law that loudness grows as the square of the amplitude, so that doubling the amplitude gives four times the loudness and tripling it gives nine times",
+                  "Read the decibel register of everyday sound — breathing 10 dB, soft whisper at 5 m 30 dB, conversation 60 dB, traffic 70 dB, factory 80 dB, firecrackers above 100 dB — and treat the about-80 dB pain line as a hearing-safety fence",
+                  "Keep intensity (measurable, in W m⁻²) apart from loudness (the listener’s subjective report), and pitch apart from loudness, using the lion-and-bird register of independent dials",
+                  "Walk the ear’s receiving chain — pinna, auditory canal, eardrum, hammer, anvil, stirrup, cochlea, auditory nerve, brain — and explain why timbre lets a listener tell a veena from a tabla on one shared note"
+                ],
+                "prerequisites": [
+                  "pf-ultrasound-and-sonar"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 29,
+                  "figure": 3,
+                  "terms": 2,
+                  "callout": 6,
+                  "equation": 1,
+                  "formula": 1,
+                  "example": 2,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              },
+              {
+                "id": "pf-the-wave-and-sound-register",
+                "number": "8.6",
+                "title": "The Wave and Sound Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9695,
+                "readMins": 48,
+                "concepts": [
+                  "the wave and sound formula wall",
+                  "the v = λν register",
+                  "echo and SONAR rangefinding",
+                  "the speed-of-sound census",
+                  "the three dials of hearing",
+                  "the chapter's misconceptions retired"
+                ],
+                "objectives": [
+                  "Run the chapter’s five-row formula wall as one system — ν = 1/T, v = λν, 2d = v × t, loudness ∝ A², and i = r in one plane — and quote each row with the pinned witness number from its seat",
+                  "Re-work the classic five cold: the 17.2 m and 1.72 cm wavelength span at 344 m s⁻¹, the 17 m echo minimum from the 0.1 s persistence, the 85 m corridor rangefinder, the SONAR ledger’s 688.5 m and 3000 m, and the media census 5000/1500/340 with its ratios 14.7, 4.41 and 3.33",
+                  "Retire the chapter’s five standing misconceptions — sound crossing vacuum, the louder shout travelling faster, pitch confused with loudness, thunder before lightning, astronauts chatting across open space — each with the number or experiment that kills it",
+                  "Map the seven exam archetypes — unit conversion, the v = λν ladder, the echo rangefinder, the SONAR depth, the census ordering, the three-dial identification and the dB safety line — to the seats that own them and name the trap each one plants",
+                  "Run the R1-R10 self-test and the twelve-question spaced drill from L1 to L6, then carry the register’s habit — quote the row, halve the round trip, box the unit — into ch.9 Light at First Pass"
+                ],
+                "prerequisites": [
+                  "pf-loudness-pitch-and-timbre"
+                ],
+                "sources": [
+                  "ncert-class9-sound-waves",
+                  "ncert-class8-sound",
+                  "ncert-keph207-waves",
+                  "cengage-tw-sw",
+                  "school-sound-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "figure": 2,
+                  "list": 2,
+                  "formula": 5,
+                  "callout": 8,
+                  "example": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 5,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50827
           },
           {
             "number": 9,
@@ -75439,14 +75835,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 598,
-      "totalLines": 459951,
+      "srcFilesTracked": 599,
+      "totalLines": 462390,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 417204,
+        "src/data/library (content model + books)": 419643,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -75674,374 +76070,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -137196,34 +137230,253 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "05c6e1d03cece66cbc174ec93bd4e7db77be2e9d",
+      "short": "05c6e1d0",
+      "date": "2026-12-08 14:12",
+      "message": "lang RUN 6 bank-first (staged 3 of 4): english ch.3 seat 3.1 'The Modals' Register' banked whole — 49 blocks, 6,668 counted words (real countLessonWords), key 20132, 4 body + 3 solution figures, 15 exercises L1..L6 (the solo-relaunch pattern landed it first try after the wave died empty twice) + the four ch.3 rasters generated and VLM-gated under the NO-WATERMARK GATE (message-relay took 1 regen + 1 scene pivot for pseudo-text; provenance SOURCE_LOG lang-eng-ch03-rasters); seat 3.4 rides RUN 7 from spec-eng304.md (two solo deaths, zero staged writes; orchestrator-writes sanctioned); the shared session clock (ENG fire 551676 mid-run) invoked the 35-minute law; no src/ delta (nothing half-gated)",
+      "filesChanged": 12,
+      "insertions": 867,
+      "deletions": 38,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/LANG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 524,
+          "del": 33
+        },
+        {
+          "path": "docs/research/english-ch03-wip/part-eng301.ts",
+          "add": 300,
+          "del": 0
+        },
+        {
+          "path": "public/figures/english/eng-3-1-modals-desk.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/english/eng-3-2-ladder-roof.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/english/eng-3-3-message-relay.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/english/eng-3-4-spice-stall.webp",
+          "add": 0,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fbd1d86fbdcec79e31abb980058fb262ef27a814",
+      "short": "fbd1d86f",
+      "date": "2026-12-08 14:26",
+      "message": "physics: RUN 11 bank-first — foundation-physics ch.8 'Waves and Sound at First Pass' verify-first infrastructure: pin_check_pf8 65/65 ALL GREEN (the wave relation v=λν with the 17.2 m/1.72 cm audible pair, the media census steel 5000/water 1500/air 340 with ratios 14.7/4.41/3.33, the air ladder 331→344 with Newton 280 against Laplace √(γP/ρ) γ=7/5 ~331, echo 0.1 s→17 m/17.2 m + corridor 85 m + thunder 3 s≈1 km, SONAR 0.90 s@1530→688.5 m + 4 s@1500→3000 m, the three dials with loudness ∝ A² and the dB ladder, quiz keys [3,2,0,1,3]/[0,1,3,2,0]/[2,1,0,3,1]/[1,3,2,0,2]/[3,0,1,2,1]/[0,2,3,1,0] pairwise distinct + disjoint from ch.6/ch.7); six harnesses generated (engines 10/10/10/9/9/9 green); SPEC_CORE + six seat briefs staged; RIDER CLEARED — the owed ch.7 DOM overlap detector re-run 26 svgs 0 issues (e2e-pf7-overlaps-expanded.mjs, the RUN 10 PARSE-FAIL debt); reference spine banked: NCERT class 9 iesc110 'Sound Waves' (14.3 MB chunked-Range fetch through the ISRG-Root-YE partial-chain trust) + class 8 hesc110 'Sound' + class 11 keph207 'Waves' + the Cengage Travelling-Waves/Sound-Waves Drive modules (TOCs vision-extracted) + the school-sound web register (SOURCE_LOG physics-pf-ground-ch08); Drive inventory rebuilt (temporary-references/inventory.json, 89 entries)",
+      "filesChanged": 17,
+      "insertions": 6022,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/SPEC_CORE.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/keph207-waves.txt",
+          "add": 2307,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/ncert-class8-sound.txt",
+          "add": 1014,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/ncert-class9-sound-waves.txt",
+          "add": 1715,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf801.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf802.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf803.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf804.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf805.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/spec-pf806.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf801.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf802.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf803.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf804.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf805.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/v-pf806.ts",
+          "add": 112,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fc89d481c99dc743aac96134d98856ab06ae4041",
+      "short": "fc89d481",
+      "date": "2026-12-08 15:19",
+      "message": "physics: RUN 11 seat 801 relaunch landed green post-recycle — part-pf801 'The Wave Picture' ALL GREEN (ENGINE 10/10 + PINS 26/26, 8,062 words) — the mid-run sandbox recycle (the RUN 9 pattern again) rolled the box to its pre-fire snapshot AFTER five seats' parts had landed green, wiping parts 802-806 from the tree; the bank-first push (fbd1d86f) preserved the verify-first infrastructure + the ch.8 reference spine on GitHub, restored cleanly; seats 802-806 relaunch bank-first now",
+      "filesChanged": 1,
+      "insertions": 400,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf801.ts",
+          "add": 400,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "eecbce24a4cb9dc747d4907d047bc73d61ad337f",
+      "short": "eecbce24",
+      "date": "2026-12-08 15:38",
+      "message": "physics: RUN 11 swarm relaunch ALL SIX SEATS GREEN — parts 802-806 re-authored bank-first after the recycle (802 'How Sound Travels' 9,613w / 803 'Echo and Reverberation' 8,095w / 804 'Ultrasound and SONAR' 7,712w / 805 'Loudness, Pitch and Timbre' 7,650w / 806 'The Wave and Sound Register' 9,695w review seat), all harnesses ENGINE+PINS ALL GREEN on the orchestrator re-run; with the survivor 801 'The Wave Picture' 8,062w the chapter census ~50,827 words",
+      "filesChanged": 5,
+      "insertions": 1967,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf802.ts",
+          "add": 380,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf803.ts",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf804.ts",
+          "add": 380,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf805.ts",
+          "add": 423,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch08-wip/part-pf806.ts",
+          "add": 405,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 121,
+    "chaptersWritten": 122,
     "chaptersInProgress": 0,
-    "lessonsWritten": 563,
-    "wordsAuthored": 3917140,
-    "termsDefined": 5424,
-    "quizItems": 2815,
-    "exerciseQuestions": 6358,
+    "lessonsWritten": 569,
+    "wordsAuthored": 3967967,
+    "termsDefined": 5472,
+    "quizItems": 2845,
+    "exerciseQuestions": 6430,
     "blockTotals": {
-      "para": 12478,
-      "callout": 3851,
-      "heading": 3849,
-      "list": 645,
-      "terms": 792,
+      "para": 12619,
+      "callout": 3897,
+      "heading": 3892,
+      "list": 652,
+      "terms": 800,
       "image": 53,
-      "equation": 842,
-      "figure": 1728,
-      "derivation": 1143,
-      "table": 1103,
-      "example": 2494,
-      "quiz": 563,
-      "exercises": 563,
-      "formula": 1984,
+      "equation": 849,
+      "figure": 1741,
+      "derivation": 1146,
+      "table": 1111,
+      "example": 2507,
+      "quiz": 569,
+      "exercises": 569,
+      "formula": 1993,
       "algorithm": 108
     }
   }

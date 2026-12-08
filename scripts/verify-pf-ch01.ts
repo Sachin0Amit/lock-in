@@ -872,7 +872,7 @@ function sectionZ(): SectionResult {
   z('Z10c book ch.1 complete with our 6 lessons in order',
     book.chapters[0].status === 'complete' && book.chapters[0].lessons.length === 6 &&
     book.chapters[0].lessons.map((l) => l.id).join() === ids.join())
-  z('Z10d chapters 8-10 still planned (updated at the RUN 10 close: ch.7 Heat at First Pass shipped)', book.chapters.slice(7).every((c) => c.status === 'planned') && book.chapters.slice(0, 7).every((c) => c.status === 'complete'))
+  z('Z10d chapters 9-10 still planned (updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', book.chapters.slice(8).every((c) => c.status === 'planned') && book.chapters.slice(0, 8).every((c) => c.status === 'complete'))
   // Z11 global lesson-id uniqueness across the whole library
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))
   z('Z11 the six pf-ch1 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))
@@ -918,7 +918,7 @@ function sectionZ(): SectionResult {
   }
   // Z16d 9 remaining planned chapters in book.ts (2-10)
   const plannedCount = (bookSrc.match(/plannedLessons: \[/g) ?? []).length
-  z('Z16c 3 remaining planned chapters in book.ts (8-10)', plannedCount === 3, `${plannedCount}`)
+  z('Z16c 2 remaining planned chapters in book.ts (9-10; updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', plannedCount === 2, `${plannedCount}`)
   // Z17 each lesson id is DEFINED exactly once in the shipped file
   z('Z17 each lesson id defined exactly once in ch-01.ts (prerequisite references excluded)',
     ids.every((id) => chSrc.split(`id: '${id}'`).length - 1 === 1), '')

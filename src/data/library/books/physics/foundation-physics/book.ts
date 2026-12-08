@@ -6,11 +6,12 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 10, 2026-12-08 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 11, 2026-12-08 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
@@ -19,15 +20,18 @@ import { chapter7 } from './ch-07'
  * at First Pass' CLOSED COMPLETE 6 of 6 by RUN 7 (44,308 chapter
  * words); ch.6 'Work, Energy and Power' CLOSED COMPLETE 6 of 6 by
  * RUN 8 (42,842 chapter words); ch.7 'Heat at First Pass' CLOSED
- * COMPLETE 6 of 6 by RUN 10 (opened bank-first by RUN 9, whose
- * in-flight WIP a mid-run sandbox recycle wiped — the bank kept the
- * verify-first infrastructure + seat 4 green; RUN 10 relaunched
- * seats 1/2/3/5/6 and closed the chapter, 50,853 chapter words):
- * 7.1 Temperature versus Heat, 7.2 Thermometers, 7.3 Expansion at
- * First Pass, 7.4 Calorimetry's Simple Ledger, 7.5 How Heat Moves,
- * 7.6 The Heat Register — the 4 Drive-TOC planned titles folded
- * into the honest 6-lesson spine; the book stands 7 of 10 chapters
- * complete).
+ * COMPLETE 6 of 6 by RUN 10 (50,853 chapter words); ch.8 'Waves and
+ * Sound at First Pass' CLOSED COMPLETE 6 of 6 by RUN 11 (the
+ * whole-chapter swarm opened bank-first, lost five seats' green
+ * parts to a mid-run sandbox recycle — the bank-first push kept the
+ * verify-first infrastructure on GitHub, the seats relaunched whole:
+ * 8.1 The Wave Picture, 8.2 How Sound Travels, 8.3 Echo and
+ * Reverberation, 8.4 Ultrasound and SONAR, 8.5 Loudness, Pitch and
+ * Timbre, 8.6 The Wave and Sound Register — the 7 Drive-TOC planned
+ * titles folded into the honest 6-lesson spine (the two mis-slotted
+ * optics/EM titles, Uses of Polaroids and The Frequency Dependence
+ * of Permittivity, folded out to their own books); the book stands
+ * 8 of 10 chapters complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -51,24 +55,8 @@ const chapters: Chapter[] = [
 
   chapter7,
 
-  {
-    number: 8,
-    slug: 'waves-and-sound-first-pass',
-    title: 'Waves and Sound at First Pass',
-    summary:
-      'The wave idea built from a rope: transverse against longitudinal, amplitude, wavelength and frequency; the echo and reverberation register; ultrasound\u2019s medical uses named; and the characteristics of sound — loudness, pitch, timbre — read honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Wave Picture',
-      'Echo and Reverberation',
-      'Ultrasound and SONAR',
-      'Loudness, Pitch and Timbre',
-      'Uses of Polaroids',
-      'The Frequency Dependence of Permittivity',
-      'Factors Affecting Speed of Sound in Gas',
-    ],
-  },
+  chapter8,
+
   {
     number: 9,
     slug: 'light-first-pass',

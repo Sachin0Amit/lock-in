@@ -1323,3 +1323,19 @@ server.log
 !/scripts/pins_os3.py
 !/scripts/assemble_cs35.py
 !/scripts/verify-cs-os-ch03.ts
+
+# PHYSICS RUN 11 (ch.8 Waves and Sound at First Pass) — the pf8 tooling whitelist
+!/scripts/pin_check_pf8.py
+!/scripts/gen_harnesses_pf8.py
+!/scripts/assemble_pf8.py
+!/scripts/verify-pf-ch08.ts
+!/scripts/ncert_fetch_pf8.py
+!/scripts/ncert_fetch_chunked.py
+!/scripts/e2e-pf8-direct.mjs
+!/scripts/e2e-pf8-overlaps-expanded.mjs
+!/scripts/e2e-pf-81.page.js
+!/scripts/e2e-pf-82.page.js
+!/scripts/e2e-pf-83.page.js
+!/scripts/e2e-pf-84.page.js
+!/scripts/e2e-pf-85.page.js
+!/scripts/e2e-pf-86.page.js

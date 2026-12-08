@@ -3733,5 +3733,14 @@
     "seats": "3.1 eng-modals-register key [2,0,1,3,2] 4 body figs + 3 sol figs + the modals-desk raster, 6,668 counted words (real countLessonWords), 49 blocks; 3.2/3.3 carried banked from RUN 5",
     "verify": "orchestrator runtime re-verify of 3.1 (import + census + key + split ALL GREEN); the chapter verifier rides RUN 7 with the assembly",
     "next": "RUN 7: seat 3.4 from spec-eng304.md -> assemble_eng3_close.py -> verify-english-ch03.ts -> full gates + the two RUN 4 riders -> close ch.3"
+  },
+  "physicsRun11": {
+    "run": "PHYSICS RUN 11 (2026-12-08, the 20:35 IST fire, job 557872): RIDERS-FIRST then the whole chapter — both landed",
+    "what": "foundation-physics ch.8 'Waves and Sound at First Pass' OPENED bank-first and CLOSED COMPLETE 6/6 across a SECOND mid-run sandbox recycle (the five first-wave parts wiped from the tree after landing green; the pushed bank fbd1d86f kept every piece of verify-first infrastructure; all five seats relaunched whole): 8.1 The Wave Picture, 8.2 How Sound Travels (folds 'Factors Affecting Speed of Sound in Gas'), 8.3 Echo and Reverberation, 8.4 Ultrasound and SONAR, 8.5 Loudness Pitch and Timbre, 8.6 The Wave and Sound Register (review seat) — the 7 Drive-TOC planned titles folded into the honest 6-seat spine, the two mis-slotted optics/EM titles folded out; 50,827 chapter words",
+    "rider": "the RUN 10 DOM-overlap debt cleared: e2e-pf7-overlaps-expanded 26 svgs 0 issues over the six ch.7 lessons",
+    "referenceSpine": "NCERT class 9 iesc110 'Sound Waves' (the 2025 Exploration book, 14.3 MB chunked-Range fetch through the ISRG-Root-YE partial-chain trust) + class 8 hesc110 'Sound' + class 11 keph207 'Waves' + the Cengage Travelling-Waves / Sound-Waves-Doppler Drive modules (TOCs vision-extracted) + the school-sound web register — SOURCE_LOG physics-pf-ground-ch08",
+    "engine": "pin_check_pf8 65/65; six harnesses ENGINE+PINS green; verify-pf-ch08 295/295; regressions ch01 536 / ch02 472 / ch03 479 / ch04 485 / ch05 482 / ch06 479 / ch07 289 all green after the planned-chapter census advance",
+    "battery": "lint 0 errors; tsc touched-surface 0; lib:pack+check PASS (569 lessons, 3,967,967 words, pack v25); routes 200 x6; e2e-pf8-direct 270/270; DOM overlap 26 svgs 0 issues (after the seven TINY/PILL chips in 806 raised to the 9.5 floor and the library re-packed)",
+    "book": "foundation-physics stands 8 of 10 (~344,500 words); RUN 12 opens ch.9 'Light at First Pass'"
   }
 }
