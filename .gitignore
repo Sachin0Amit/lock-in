@@ -1310,3 +1310,13 @@ server.log
 !/scripts/pins_os2.py
 !/scripts/assemble_cs34.py
 !/scripts/verify-cs-os-ch02.ts
+
+# HSS RUN 10 (ch.6 'The Atlantic Revolutions' bank): the verify-first infrastructure
+!/docs/research/wh-ch06-wip/
+!/scripts/pin_check_wh6.py
+!/scripts/assemble_hss6.py
+!/scripts/verify-wh-ch06.ts
+!/scripts/e2e-wh-61.page.js
+!/scripts/e2e-wh-62.page.js
+!/scripts/e2e-wh-63.page.js
+!/scripts/sweep_vlm_wh_ch6.sh

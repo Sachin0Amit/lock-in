@@ -4268,3 +4268,52 @@ Study-never-reproduce absolute: every example, figure, quiz item and exercise is
 
 ### cs-os-osc10e-ch3-4 — Silberschatz, Operating System Concepts 10e, ch.3 'Processes' + ch.4 'Threads and Concurrency' (CS RUN 34, 2026-12-08)
 - Real book. Drive file cs-02, id `1A3uo5weeUEAB5zjKo_T-7V3R9EobBQdK` (link-shared; downloaded per scripts/download_drive_file.sh to /tmp/osdl/osc10e.pdf, 30 MB, 1,278 PDF pp, text layer). Ch.3 extracted via pdftotext pp.144-215 (book pp.106-177) -> docs/research/os-ch02-wip/osc-ch3-ref.txt (3,565 lines) and ch.4 pp.216-265 (book pp.178-227) -> osc-ch4-ref.txt (2,759 lines). Ground for OS ch.2 'Processes and Threads': the process concept and the program/process passive-active pair (3.1.1), the five-state census and the state diagram of Fig 3.2 with its six named transitions (3.1.2), the single-core law ('only one process can be running on any processor core at any instant'), the PCB census of 3.1.3 (state, pid, program counter, registers, scheduling info, memory-management info, accounting, I/O status) and the Linux task_struct/systemd ground (3.1.3-3.4.1), the fork/exec/wait discipline of 3.3 (the child's address-space copy, the 0/child-pid return split, execlp's overlay, exec's no-return, wait's pairing, the /bin/ls flagship program, CreateProcess's load-first contrast), the IPC census of 3.4-3.6 (shared memory's bounded buffer, message passing direct/indirect, blocking/non-blocking, zero/finite/infinite buffering, pipes unidirectional), the threads anatomy of 4.1 (own stack/registers/PC, shared code/data/heap/files), the four benefits (responsiveness, resource sharing, economy, scalability), the concurrency-versus-parallelism census of 4.2, the three multithreading models (4.3), the three thread libraries with IEEE 1003.1c Pthreads and the Java host note plus the summation flagship (N=5 -> 15, N=8 -> 36) and the async/sync strategy pair (4.4), and the implicit-threading census of thread pools, OpenMP and Grand Central Dispatch (4.5). STUDY-NEVER-REPRODUCE absolute: every roster, figure, quiz item and exercise in OS ch.2 is OUR OWN, engine-pinned in scripts/pins_os2.py (the fork-count arithmetic 2^n/2^n-1 with the wait-collapse; the summation extensions 55/5,050; the 4-slot ring walk 0->1->2->3->0; the state/transition/PCB censuses) and closed by the Z census (verify-cs-os-ch02.ts).
+
+## HSS RUN 10 note (2026-12-08, the 16:35 IST fire) — hss-wh-web-ground-ch06
+
+Reference ground (books AND internet both, amendment 9): (1) NCERT *India and the
+Contemporary World I* (class IX) ch.1 'The French Revolution' — the NCERT register
+(Estates 5 May 1789 first since 1614, Tennis Court Oath 20 June, Bastille 14 July,
+Rights of Man 26 Aug, the women's march 5-6 Oct, the Terror, the Directory, Napoleon);
+(2) Strayer & Nelson, *Ways of the World* Vol 2 ch.16 'Atlantic Revolutions, Global
+Echoes' — the survey-carried real-book anchor (survey lines 324-328: the chs 12-23 arc
+names 'the Atlantic revolutions'); (3) C.L.R. James, *The Black Jacobins* (1938) — the
+Haitian revolution's classic; (4) R.R. Palmer, *The Age of the Democratic Revolution* —
+the trans-Atlantic turn's two-volume classic; (5) Norman Lowe, *Mastering Modern World
+History* — the UPSC-tuned pole; (6) the AP World History: Modern Unit 5 'Revolutions'
+register (the chapter title's source, survey line 291; topics 5.1 The Enlightenment,
+5.2 Nationalism and Revolutions 1750-1900). Live-web records fetched this run (all
+Wikipedia unless noted): Reign_of_Terror + worldhistory.org/Reign_of_Terror (Sept 1793
+to July 1794, ~10 months; 16,594 death sentences per the covecollective chronology;
+~10,000 more died in prison or without trial; ~300,000 arrested suspects per Britannica;
+total-deaths estimates 30,000-50,000); Haitian_independence_debt (the 1825 ordinance of
+Charles X: 150 million francs in five annual payments of 30 million, delivered by
+French warships 21 years after 1804; the 1838 accord cut the remaining balance to 60
+million over 30 years — the renegotiated total widely reported as 90 million (the
+Haitian Times 2026-12-03); ~112 million francs actually paid; final loan payment 1947
+per the 2022 NYT analysis; Saint-Domingue 1790: 520,000 total, 425,000 enslaved;
+800,000 enslaved Africans brought 1697-1804; 40% of the Atlantic slave trade by the
+1780s; goods 30% of French colonial trade); Saint-Domingue + slaveryandremembrance.org
+(~40% of the sugar and ~60% of the coffee consumed in Europe); Britannica
+French_invasion_of_Russia (>450,000 crossed the Neman 24 June 1812; Moscow 14 Sept;
+retreat began 19 Oct 1812; ~112,000 returned to the frontier); Battle_of_Austerlitz +
+napoleon.org timeline (coronation 2 Dec 1804 Notre-Dame; Austerlitz 2 Dec 1805 — one
+year to the day); Congress_of_Vienna + Britannica (the Final Act signed 9 June 1815,
+nine days before Waterloo 18 June 1815); HM Treasury FOI 2018 (£20 million ≈ 40% of
+the government's annual budget in 1833) + the common register (~800,000 freed; the
+loan finally paid off 2015); Slave_Trade_Act_1807 (royal assent 25 March 1807);
+United_States_Bill_of_Rights + constitutioncenter.org (10 of 12 proposed amendments
+ratified 15 Dec 1791; 55 delegates, 39 signed 17 Sept 1787, 41 present);
+Tennis_Court_Oath + Britannica (Estates-General 5 May 1789 first since 1614; National
+Assembly 17 June; Oath 20 June 1789); Declaration_of_the_Rights_of_Man_and_of_the_
+Citizen + avalon.law.yale.edu (17 articles, 26 Aug 1789; the Women's March 5 Oct 1789);
+Battle_of_Ayacucho + Britannica (9 Dec 1824, Sucre, viceroy La Serna captured, the last
+great battle of the Spanish American wars); Battle_of_Vertières + Haitian Times
+(18 Nov 1803, Dessalines and Capois vs Rochambeau; independence 1 Jan 1804 at Gonaïves,
+six weeks later); Battle_of_Boyacá + history144.com (7 Aug 1819; the Republic of
+Colombia proclaimed 17 Dec 1819 at Angostura; Carabobo 24 June 1821); Encyclopédie
+(17 text volumes 1751-1765, 11 plates by 1772 — 28 total; ~25,000 sets sold);
+Kant 1784 'What is Enlightenment?' Sapere aude (fordham.edu sourcebook);
+latinamericanstudies.org + the registers above (Bois Caïman 14 Aug 1791, the
+northern-plain uprising 22 Aug 1791). STUDY-NEVER-REPRODUCE absolute: every roster,
+figure, quiz item and exercise in the chapter is OUR OWN.
