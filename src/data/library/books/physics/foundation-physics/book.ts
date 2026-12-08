@@ -5,11 +5,12 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 8, 2026-12-08 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 10, 2026-12-08 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
@@ -17,12 +18,16 @@ import { chapter6 } from './ch-06'
  * Newton's Laws' CLOSED COMPLETE 6 of 6 by RUN 6; ch.5 'Gravitation
  * at First Pass' CLOSED COMPLETE 6 of 6 by RUN 7 (44,308 chapter
  * words); ch.6 'Work, Energy and Power' CLOSED COMPLETE 6 of 6 by
- * RUN 8: 6.1 Work and Its Angle, 6.2 Energy Forms and Conservation,
- * 6.3 Power and the Kilowatt-Hour, 6.4 Simple Machines and the
- * Lever, 6.5 The Wheel-and-Axle and Gears, 6.6 The Work-Energy
- * Register — the 10 Drive-TOC planned titles folded into the honest
- * 6-lesson spine, all six seats green on first launch; the book
- * stands 6 of 10 chapters complete).
+ * RUN 8 (42,842 chapter words); ch.7 'Heat at First Pass' CLOSED
+ * COMPLETE 6 of 6 by RUN 10 (opened bank-first by RUN 9, whose
+ * in-flight WIP a mid-run sandbox recycle wiped — the bank kept the
+ * verify-first infrastructure + seat 4 green; RUN 10 relaunched
+ * seats 1/2/3/5/6 and closed the chapter, 50,853 chapter words):
+ * 7.1 Temperature versus Heat, 7.2 Thermometers, 7.3 Expansion at
+ * First Pass, 7.4 Calorimetry's Simple Ledger, 7.5 How Heat Moves,
+ * 7.6 The Heat Register — the 4 Drive-TOC planned titles folded
+ * into the honest 6-lesson spine; the book stands 7 of 10 chapters
+ * complete).
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -44,21 +49,8 @@ const chapters: Chapter[] = [
 
   chapter6,
 
-  {
-    number: 7,
-    slug: 'heat-first-pass',
-    title: 'Heat at First Pass',
-    summary:
-      'Temperature against heat; the thermometer\u2019s mercury and clinical registers; expansion of solids, liquids and gases at first pass; specific and latent heat with calorimetry\u2019s simplest ledger; and the transfer modes named before the deep book takes over.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Temperature versus Heat',
-      'Thermometers',
-      'Expansion at First Pass',
-      'Calorimetry\u2019s Simple Ledger',
-    ],
-  },
+  chapter7,
+
   {
     number: 8,
     slug: 'waves-and-sound-first-pass',

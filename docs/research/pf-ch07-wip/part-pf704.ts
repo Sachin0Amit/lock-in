@@ -18,7 +18,7 @@ const pf7VArrow = (x1: number, y1: number, x2: number, y2: number, color = cV.in
 export const lessonPf704: Lesson = {
   id: 'pf-calorimetrys-simple-ledger',
   number: '7.4',
-  title: "Calorimetry's Simple Ledger",
+  title: "Calorimetry’s Simple Ledger",
   concepts: ['specific heat capacity', 'heat equation Q = mc delta T', 'principle of mixtures', 'latent heat of fusion', 'latent heat of vaporisation', 'change of state', 'calorimeter'],
   objectives: [
     'Price sensible heat with Q = m c ΔT — read c off the register (water 4186, aluminium 900, iron 506.5, copper 386.4, silver 236.1, lead 127.7 J kg⁻¹ K⁻¹) and book entries digit by digit',

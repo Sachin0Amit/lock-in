@@ -1293,3 +1293,14 @@ server.log
 !/scripts/pin_check_pf7.py
 !/scripts/gen_harnesses_pf7.py
 !/scripts/assemble_pf7.py
+# PHYSICS RUN 10 (ch.7 'Heat at First Pass' close): the chapter battery artifacts
+!/scripts/verify-pf-ch07.ts
+!/scripts/e2e-pf7-direct.mjs
+!/scripts/e2e-pf7-overlaps-expanded.mjs
+!/scripts/e2e-pf-71.page.js
+!/scripts/e2e-pf-72.page.js
+!/scripts/e2e-pf-73.page.js
+!/scripts/e2e-pf-74.page.js
+!/scripts/e2e-pf-75.page.js
+!/scripts/e2e-pf-76.page.js
+!/scripts/census_pf7.py

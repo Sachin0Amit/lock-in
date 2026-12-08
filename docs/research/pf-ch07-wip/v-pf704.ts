@@ -30,7 +30,7 @@ async function runPins(): Promise<void> {
 
   pcheck('P02 id exact', lesson.id === 'pf-calorimetrys-simple-ledger', lesson.id)
   pcheck('P03 number exact', lesson.number === '7.4', lesson.number)
-  pcheck('P04 title exact', lesson.title === 'Calorimetry\'s Simple Ledger', lesson.title)
+  pcheck('P04 title exact', lesson.title === 'Calorimetry’s Simple Ledger', lesson.title)
   pcheck('P05 concepts count 5-8', lesson.concepts.length >= 5 && lesson.concepts.length <= 8, String(lesson.concepts.length))
   pcheck('P06 sources exact', JSON.stringify(lesson.sources) === JSON.stringify(['ncert-keph203-thermal-properties', 'school-heat-web-register']), JSON.stringify(lesson.sources))
 
