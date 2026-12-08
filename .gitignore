@@ -1288,3 +1288,8 @@ server.log
 !/scripts/pins_dld9.py
 !/scripts/assemble_cs32.py
 !/scripts/verify-cs-dld-ch09.ts
+
+# PHYSICS RUN 9 (ch.7 'Heat at First Pass' bank): the verify-first infrastructure
+!/scripts/pin_check_pf7.py
+!/scripts/gen_harnesses_pf7.py
+!/scripts/assemble_pf7.py
