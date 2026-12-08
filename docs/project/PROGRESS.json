@@ -3763,5 +3763,39 @@
     "gates": "verify-cs-os-ch04 204/204 ALL GREEN; lint 0 errors (29 standing warnings); touched-surface tsc 0; lib:pack+check PASS (269 books / 574 lessons / 4,004,630 words); routes 200 x5; e2e-cs36 ALL PASS (5 seats light-1280 + overflow-390 + console-0; dark passes on 4.2/4.3; figures 6/8/8/7/4 all rendered; live quiz 5/5 verified on 4.1 with the pinned key); DOM overlap 0 issues x 21 svgs x 5 lessons (the audit-served-stale-page trap diagnosed: the sandbox reaps the dev server between calls and the EADDRINUSE zombie served the old pack — per-lesson audits with fresh servers; .next wiped + re-packed after every figure fix)",
     "svgAudit": "115 first-ride overlap issues fixed at the WIP source with recomputed coordinates: the disciplines lane recomputed within 730px; the walk-ledger notes shortened; the Java echo notes shortened + the bottom line moved; the histogram bar-label SMUDGEs + the readers-dial SMUDGEs + the CRITICAL SMUDGEs stripped (conditional-white-fill halo law); the phantom <g transform> bboxes inlined absolute (the dial panels + the walk ledger); the rotated axis titles dropped (the detector's getBBox anchoring quirk); the tool ladder's verdict column removed; the philosopher cure labels bumped to 10.5; the monitor-house title shortened; 312 white halos added library-wide over the five lessons",
     "push": "bank-first (5ed2dfb) + parts milestone (15c4a0f) pushed and ls-remote verified mid-run; the close pushes at run end per the pointer"
+  },
+  "mathsRun148": {
+    "date": "2026-12-09",
+    "fire": "00:05 IST scheduled (job 555200)",
+    "book": "coordinate-geometry (book 6 of the Mathematics shelf)",
+    "chapter": "ch.1 'The Coordinate System and the Locus Idea' — STAGED 2 of 6 (not closed)",
+    "bank": "822626d2 (reference ground + pin engine 105/105 + master plan + six specs)",
+    "seatsLanded": [
+      {
+        "seat": "148-a",
+        "lesson": "1.1 Axes, Quadrants and the Address of a Point",
+        "file": "docs/research/cg-ch01-wip/part-cg101.ts",
+        "words": 12640,
+        "quizKey": "43010",
+        "figures": "8 body + 4 solution",
+        "harness": "v-cg101 26/26"
+      },
+      {
+        "seat": "148-e",
+        "lesson": "1.5 Locus and Its Equation",
+        "file": "docs/research/cg-ch01-wip/part-cg105.ts",
+        "words": 12808,
+        "quizKey": "14123",
+        "figures": "8 body + 4 solution",
+        "harness": "v-cg101 26/26"
+      }
+    ],
+    "seatsDeferred": [
+      "148-b (cg102)",
+      "148-c (cg103)",
+      "148-d (cg104)",
+      "148-f (cg106)"
+    ],
+    "reason": "degraded gateway (10 empty Task deaths) + the 35-minute law; resume contract in RESUME_POINTER.nextAction"
   }
 }
