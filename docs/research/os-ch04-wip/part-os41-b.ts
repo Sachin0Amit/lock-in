@@ -15,7 +15,7 @@ function os41OutcomeHistogramSvg(): string {
   const x0 = 150, bw = 120, gap = 110
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of the 20 interleaving schedules: 9 schedules end at 11, only 2 preserve the correct value 12, and 9 end at 13">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the 20-schedule census: count starts at 12, count++ races count--</text>`
+  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the 20-schedule census: count starts at 12, count++ races count--</text>`
   // axes
   s += `<line x1="110" y1="60" x2="110" y2="260" stroke="#65a30d" stroke-width="1.6"/>`
   s += `<line x1="110" y1="260" x2="700" y2="260" stroke="#65a30d" stroke-width="1.6"/>`
@@ -23,37 +23,36 @@ function os41OutcomeHistogramSvg(): string {
   ;[3, 6, 9].forEach((g) => {
     const gy = 260 - g * scale
     s += `<line x1="106" y1="${gy}" x2="700" y2="${gy}" stroke="#5eead4" stroke-width="0.8" stroke-dasharray="3 4"/>`
-    s += `<text x="100" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e">${g}</text>`
+    s += `<text x="100" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${g}</text>`
   })
-  s += `<text x="88" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e" transform="rotate(-90 88 162)">schedules (of 20)</text>`
   bars.forEach((b, i) => {
     const x = x0 + i * (bw + gap)
     const h = b.n * scale
     const y = 260 - h
     s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${b.color}" opacity="${b.n === 2 ? '0.9' : '0.45'}"/>`
     s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="none" stroke="${b.color}" stroke-width="1.6"/>`
-    s += `<text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${b.color}">${b.n}</text>`
+    s += `<text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${b.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.n}</text>`
     s += `<text x="${x + bw / 2}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="${b.n === 2 ? '#166534' : '#ffffff'}">${b.n === 2 ? 'SAFE' : 'LOST DATA'}</text>`
-    s += `<text x="${x + bw / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534">${b.label}</text>`
-    s += `<text x="${x + bw / 2}" y="298" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d">${b.sub}</text>`
+    s += `<text x="${x + bw / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.label}</text>`
+    s += `<text x="${x + bw / 2}" y="298" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
   })
-  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">18 of 20 interleavings corrupt the count — the race is the NORM, not the exception</text>`
+  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">18 of 20 interleavings corrupt the count — the race is the NORM, not the exception</text>`
   s += `</svg>`
   return s
 }
 
 function os41SerializedPanelSvg(): string {
   // The only two safe schedules: all-producer-then-all-consumer and its mirror.
-  const W = 760, H = 240
+  const W = 760, H = 248
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The only two schedules of the census that preserve the correct count: the producer's three steps run to completion before the consumer's begin, or the mirror image">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the only two schedules that land on 12</text>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the only two schedules that land on 12</text>`
   const lanes = [
     { y: 56, name: 'P0 P1 P2 | C0 C1 C2', detail: 'producer finishes first (count = 13 → consumer sees 13, lands 12)', color: '#16a34a' },
     { y: 148, name: 'C0 C1 C2 | P0 P1 P2', detail: 'consumer finishes first (count = 11 → producer sees 11, lands 12)', color: '#0d9488' },
   ]
   lanes.forEach((ln, li) => {
-    s += `<text x="24" y="${ln.y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#166534">schedule ${li + 1}</text>`
+    s += `<text x="24" y="${ln.y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">schedule ${li + 1}</text>`
     s += `<rect x="140" y="${ln.y}" width="480" height="44" rx="8" fill="${ln.color}" opacity="0.10"/>`
     s += `<rect x="140" y="${ln.y}" width="480" height="44" rx="8" fill="none" stroke="${ln.color}" stroke-width="1.5"/>`
     ln.name.split(' | ').forEach((half, hi) => {
@@ -64,11 +63,11 @@ function os41SerializedPanelSvg(): string {
         s += `<text x="${sx + 11}" y="${ln.y + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">${st}</text>`
       })
     })
-    s += `<text x="${W / 2}" y="${ln.y + 62}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d">${ln.detail}</text>`
+    s += `<text x="${W / 2}" y="${ln.y + 62}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${ln.detail}</text>`
   })
-  s += `<line x1="380" y1="40" x2="380" y2="200" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 4"/>`
-  s += `<text x="640" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706">statement boundary</text>`
-  s += `<text x="${W / 2}" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">both are FULLY SERIALIZED — correctness here is bought by giving up all overlap</text>`
+  s += `<line x1="380" y1="40" x2="380" y2="188" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 4"/>`
+  s += `<text x="640" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">statement boundary</text>`
+  s += `<text x="${W / 2}" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">both are FULLY SERIALIZED — correctness here is bought by giving up all overlap</text>`
   s += `</svg>`
   return s
 }
@@ -90,6 +89,7 @@ export const blocks41b: Block[] = [
   { kind: 'para', text: 'Which schedules survive? Exactly two, and they share a shape: the producer\u2019s three machine steps run to completion BEFORE the consumer\u2019s load begins (or the mirror image). Then the second thread loads the already-updated value — 13 or 11 — and its own arithmetic lands on 12. The moment any load happens BEFORE a foreign store, both threads have seen 12, and doom is sealed. Figure and census say the same thing from two sides: correctness requires that the load-modify-store pair never straddle a foreign store — and no amount of hoping will arrange that.' },
   { kind: 'figure', caption: 'The only two safe schedules. Both are fully serialized: one statement\u2019s three machine steps finish before the other statement\u2019s load begins. Every schedule that overlaps the two statements lands on 11 or 13.', svg: os41SerializedPanelSvg() },
   { kind: 'para', text: 'The two safe schedules suggest a brutal fix: forbid interleaving entirely — run each statement to completion, atomically. That is precisely what the rest of the chapter builds, layer by layer, but the naive version is already priced in the figure: full serialization gives up ALL overlap between the two statements, and a system that serialized everything would give up the throughput that motivated scheduling in the first place. The engineering problem, stated honestly, is: protect the minimum necessary region, as cheaply as possible, while keeping the progress guarantees a busy system needs. That problem statement is the next section\u2019s starting line.' },
+  { kind: 'para', text: 'One more property of the census deserves its own paragraph because it shapes everything the tools will do: the safe schedules are the two FULL SERIALIZATIONS \u2014 not \u201cthe schedules where the producer goes first\u201d in some loose sense, but exactly the two orders where one statement\u2019s three machine steps complete before the other\u2019s load begins. Partial serialization does not survive: a schedule that runs P0, P1, then interleaves C0 (the consumer loads 13 \u2014 the producer\u2019s update visible), then C1, C2 (stores 12), then P2 (stores 13 again) \u2014 walk it and the answer is 13, wrong: the consumer\u2019s decrement landed BETWEEN the producer\u2019s add and store and was erased by the store’s stale register. The lesson generalizes: correctness on shared read-modify-write regions is all-or-nothing \u2014 either the regions never overlap, or the census\u2019s arithmetic applies. There is no \u201cmostly exclusive\u201d, which is precisely why the tools ahead are absolute rather than advisory.' },
   { kind: 'heading', text: 'The Shape of the Failure' },
   { kind: 'para', text: 'Not every racing pair is equally dangerous, and the taxonomy is worth one section because it tells you where to spend your fear. The BENIGN race: two threads both READ a shared variable — no one writes — and no matter how the reads interleave, every thread sees the same true value. Reading is idempotent; overlap is harmless. The MALIGNANT race — the census’s kind — has at least one write, and every additional writer multiplies the schedule space of possible corruptions. The census’s arithmetic generalizes immediately: a 2-step read racing a 3-step write gives fewer interleavings than two 3-step read-modify-writes, and three racing threads (say C(9,3) = 84 schedules for three identical 3-step statements) corrupt more of them. Danger grows with the number of writers and the length of the write span — which is why the coming tools emphasize short critical sections: the discipline is not only correctness, it is shrinking the exposed region.' },
   { kind: 'para', text: 'The second axis of danger is what the racing variable CONTROLS. The census corrupted a counter — data. But the identical mechanism corrupts control: if the shared variable is a lock’s state, a race does not merely produce a wrong number, it produces a wrong DECISION — two processes both conclude the lock is free and both proceed into regions designed for one. The corrupted-counter failure is embarrassing; the corrupted-control failure is a security incident, a double-allocation, a file system handing the same block to two files. The critical-section contract of the next section exists precisely because the race’s blast radius depends on what the variable guards, and the protocol must be correct for the worst case, not the median one.' },

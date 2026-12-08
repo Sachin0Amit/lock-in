@@ -12,18 +12,16 @@ function os44BufferDialPanelSvg(): string {
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The bounded-buffer dial panel: the empty, full and mutex semaphore triple at the open state (8,0,1), after five placements (3,5,1), and after three consumptions (6,2,1) with the 8-slot buffer shown filled per state">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the bounded-buffer census: three semaphores own the answer</text>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the bounded-buffer census: three semaphores own the answer</text>`
   states.forEach((st, i) => {
     const x = 30 + i * 246
-    s += `<text x="${x + 100}" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#166534">${st.label}</text>`
+    s += `<text x="${x + 100}" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
     // the 8-slot buffer
-    s += `<g transform="translate(${x + 8} 66)">`
     for (let k = 0; k < 8; k++) {
       const filled = k < st.items
-      s += `<rect x="${k * 24}" y="0" width="20" height="34" rx="3" fill="${filled ? '#16a34a' : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
+      s += `<rect x="${x + 8 + k * 24}" y="66" width="20" height="34" rx="3" fill="${filled ? '#16a34a' : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
     }
-    s += `</g>`
-    s += `<text x="${x + 100}" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d">${st.items} item${st.items === 1 ? '' : 's'} in the buffer</text>`
+    s += `<text x="${x + 100}" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.items} item${st.items === 1 ? '' : 's'} in the buffer</text>`
     // the three dials
     const names = ['empty', 'full', 'mutex']
     const cols = ['#0d9488', '#16a34a', '#d97706']
@@ -33,17 +31,17 @@ function os44BufferDialPanelSvg(): string {
       const neg = v < 0
       s += `<rect x="${dx}" y="140" width="60" height="56" rx="7" fill="${cols[j]}" opacity="0.10"/>`
       s += `<rect x="${dx}" y="140" width="60" height="56" rx="7" fill="none" stroke="${cols[j]}" stroke-width="1.4"/>`
-      s += `<text x="${dx + 30}" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="${cols[j]}">${n}</text>`
-      s += `<text x="${dx + 30}" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${neg ? '#dc2626' : cols[j]}">${v}</text>`
+      s += `<text x="${dx + 30}" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="${cols[j]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${n}</text>`
+      s += `<text x="${dx + 30}" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${neg ? '#dc2626' : cols[j]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
     })
-    s += `<text x="${x + 100}" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d">${st.note}</text>`
+    s += `<text x="${x + 100}" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.note}</text>`
   })
   // the law band
   s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="#ea580c" opacity="0.10"/>`
   s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="none" stroke="#ea580c" stroke-width="1.5"/>`
-  s += `<text x="380" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ea580c">the law the census teaches: mutex guards the BUFFER TOUCH only</text>`
-  s += `<text x="380" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#ea580c">empty and full own the capacity accounting — wait on one, signal the other</text>`
-  s += `<text x="${W / 2}" y="312" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">final census (empty, full, mutex) = (6, 2, 1): 2 items in, 6 free permits, the guard closed</text>`
+  s += `<text x="380" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law the census teaches: mutex guards the BUFFER TOUCH only</text>`
+  s += `<text x="380" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty and full own the capacity accounting — wait on one, signal the other</text>`
+  s += `<text x="${W / 2}" y="312" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">final census (empty, full, mutex) = (6, 2, 1): 2 items in, 6 free permits, the guard closed</text>`
   s += `</svg>`
   return s
 }
@@ -54,6 +52,7 @@ export const blocks44a: Block[] = [
   { kind: 'heading', text: 'The Three Skeletons' },
   { kind: 'para', text: 'The chapter\u2019s kit is complete — the hardware atoms, the mutexes and semaphores, the monitors. What remains is the apprenticeship: three problems the field has reused for sixty years, not because they are hard but because each COMPRESSES a whole family of real situations into its skeleton. The bounded buffer is every producer-consumer pipeline (a logging thread feeding a writer, a network card feeding a driver); the readers-writers is every shared structure with asymmetric traffic (a config store read constantly and rewritten rarely); the dining philosophers is every ring of exclusive resources (transactions taking locks in some order, processes requesting devices). Solve each skeleton ONCE, honestly, with the pinned censuses this chapter carries, and the family is yours.' },
   { kind: 'para', text: 'The discipline of the seat: every solution is walked on OUR OWN numbers — the 8-slot buffer, the three-reader census, the five-chair table — and every walk\u2019s arithmetic was engine-verified before this prose existed. And one more discipline, the seat\u2019s title: SOLVED HONESTLY. Each classic carries a trap its popular solution hides — the buffer\u2019s mutex is not where the accounting lives; the readers-writers solution starves someone by construction; the philosophers\u2019 obvious protocol deadlocks on schedule one. Naming the trap is the lesson; the tools only work when you know what they do not cover.' },
+  { kind: 'para', text: 'Before the walk, one sentence on why the problem deserves its seniority: the bounded buffer is the smallest complete synchronization design in the book \u2014 it contains a capacity constraint (the producer must not overfill), a liveness constraint (the consumer must not starve waiting for items that exist), and an exclusion constraint (the array indices must not race), all interacting on one object. Every design mistake the unit warns about can be committed inside it, which is exactly why sixty years of courses open with it: it is the whole field in eight slots. Walk the solution slowly enough to see each constraint get its own tool \u2014 that mapping (constraint → tool) is the transferable skill; the buffer is only the practice ground.' },
   { kind: 'heading', text: 'The Bounded Buffer, Solved' },
   { kind: 'para', text: 'The problem: a fixed array of slots; producers place items, consumers remove them; no item may be lost, no slot double-filled, no consumer handed a stale slot. Seat 4.1 raced the naive version (the shared count); seat 4.3 wrapped a monitor around it. The semaphore solution — the one the reference census teaches and the exam requires — uses THREE semaphores, each with one job: **empty** (a counting semaphore initialized to the number of free slots — OUR census: 8), **full** (initialized to the number of filled slots — 0), and **mutex** (a binary semaphore initialized to 1 guarding the buffer TOUCH). The producer: wait(empty) — take a free-slot permit; wait(mutex) — enter the touch; place the item; signal(mutex) — leave the touch; signal(full) — announce a filled slot. The consumer mirrors: wait(full), wait(mutex), remove, signal(mutex), signal(empty).' },
   { kind: 'algorithm', title: 'The bounded buffer, the semaphore walk', lines: [

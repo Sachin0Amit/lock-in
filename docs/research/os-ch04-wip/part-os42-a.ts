@@ -7,33 +7,33 @@ function os42TasWitnessSvg(): string {
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The test-and-set witness: lock starts false, T0's call returns false and enters, T1's call returns true and spins, T0's release lets T1 enter">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the test_and_set witness: one lock, two threads, no overlap</text>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the test_and_set witness: one lock, two threads, no overlap</text>`
   // the lock cell
   s += `<rect x="30" y="70" width="140" height="130" rx="8" fill="#ffedd5" opacity="0.5"/>`
   s += `<rect x="30" y="70" width="140" height="130" rx="8" fill="none" stroke="#d97706" stroke-width="1.6"/>`
-  s += `<text x="100" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534">lock</text>`
-  s += `<text x="100" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ea580c">false → true</text>`
-  s += `<text x="100" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706">the atomic swap</text>`
-  s += `<text x="100" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706">returns the OLD value</text>`
+  s += `<text x="100" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">lock</text>`
+  s += `<text x="100" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">false → true</text>`
+  s += `<text x="100" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the atomic swap</text>`
+  s += `<text x="100" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">returns the OLD value</text>`
   // timeline lanes
   const lanes = [
     { name: 'T0', y: 62, color: '#16a34a', steps: ['tas → false', 'ENTERS the critical section', 'exit: lock = false'] },
     { name: 'T1', y: 168, color: '#0d9488', steps: ['tas → true', 'SPINS (busy wait)', 'tas → false → enters'] },
   ]
   lanes.forEach((ln) => {
-    s += `<text x="30" y="${ln.y + 26}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="${ln.color}">${ln.name}</text>`
+    s += `<text x="30" y="${ln.y + 26}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="${ln.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${ln.name}</text>`
     ln.steps.forEach((st, si) => {
       const bx = 200 + si * 180
       const win = ln.name === 'T0' ? si === 1 : si === 2
       s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="${win ? '#ea580c' : ln.color}" opacity="${win ? '0.16' : '0.10'}"/>`
       s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="none" stroke="${win ? '#ea580c' : ln.color}" stroke-width="1.5"/>`
-      s += `<text x="${bx + 82}" y="${ln.y + 22}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="${win ? '800' : '600'}" fill="${win ? '#ea580c' : ln.color}">${st}</text>`
-      s += `<text x="${bx + 82}" y="${ln.y + 40}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${win ? '#ea580c' : '#65a30d'}">${win ? 'holds the lock' : (si === 2 ? 'after T0 exits' : 'atomic: no split')}</text>`
+      s += `<text x="${bx + 82}" y="${ln.y + 22}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="${win ? '800' : '600'}" fill="${win ? '#ea580c' : ln.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st}</text>`
+      s += `<text x="${bx + 82}" y="${ln.y + 40}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${win ? '#ea580c' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${win ? 'holds the lock' : (si === 2 ? 'after T0 exits' : 'atomic: no split')}</text>`
     })
   })
   s += `<line x1="380" y1="118" x2="380" y2="164" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>`
-  s += `<text x="392" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706">the release T1 was spinning for</text>`
-  s += `<text x="${W / 2}" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">exactly ONE thread ever sees false per lock — the swap cannot be split</text>`
+  s += `<text x="392" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the release T1 was spinning for</text>`
+  s += `<text x="${W / 2}" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">exactly ONE thread ever sees false per lock — the swap cannot be split</text>`
   s += `</svg>`
   return s
 }

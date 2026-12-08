@@ -3,108 +3,100 @@ import type { Block } from '../../../src/data/library/types'
 // ==================== seat 4.3, part b ====================
 
 function os43WalkLedgerSvg(): string {
-  // The 8-slot monitor walk: free = 6 → 0 (P1 fills) → P2 suspends → C1 frees 1
-  // → P2 rechecks, produces → 0 free / 8 full.
-  const W = 760, H = 330
+  const W = 760, H = 344
+  const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   const rows = [
-    { state: '1. open', free: 6, who: 'P1 enters alone', note: 'the monitor law: nobody else inside' },
-    { state: '2. P1 produces x6', free: 0, who: 'P1 exits', note: 'the 6 free slots filled; buffer now FULL' },
-    { state: '3. P2 arrives', free: 0, who: 'P2 calls notFull.wait()', note: 'suspends on the condition queue — the monitor OPENS' },
-    { state: '4. C1 consumes', free: 1, who: 'C1 signals notFull, exits', note: 'one slot freed; the signal moves P2 back toward the entrance' },
-    { state: '5. P2 resumes', free: 1, who: 'P2 RECHECKS (while loop)', note: 'signal-and-continue: the condition may have moved' },
+    { state: '1. open', free: 6, who: 'P1 enters alone', note: 'the monitor law: no one else in' },
+    { state: '2. P1 produces x6', free: 0, who: 'P1 exits', note: 'buffer FULL; 6 slots filled' },
+    { state: '3. P2 arrives', free: 0, who: 'P2 calls notFull.wait()', note: 'suspends; the monitor OPENS' },
+    { state: '4. C1 consumes', free: 1, who: 'C1 signals notFull, exits', note: '1 slot freed; P2 re-competes' },
+    { state: '5. P2 resumes', free: 1, who: 'P2 RECHECKS (while loop)', note: 'the Mesa recheck law' },
     { state: '6. P2 produces, exits', free: 0, who: 'buffer FULL again', note: 'final census: 0 free, 8 full' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The monitor walk ledger: an 8-slot buffer starts with 6 free, P1 fills all six and exits, P2 waits on the notFull condition queue, C1 consumes one and signals, P2 rechecks and produces, ending with the buffer full">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
-  s += `<text x="30" y="56" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534">state</text>`
-  s += `<text x="200" y="56" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e">free slots</text>`
-  s += `<text x="320" y="56" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534">who acts</text>`
-  s += `<text x="560" y="56" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d">the law at work</text>`
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
+  s += `<text x="30" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">state</text>`
+  s += `<text x="200" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">free slots</text>`
+  s += `<text x="316" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">who acts</text>`
+  s += `<text x="548" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law at work</text>`
   rows.forEach((r, i) => {
     const y = 66 + i * 42
     s += `<rect x="16" y="${y}" width="728" height="36" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
-    s += `<text x="30" y="${y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534">${r.state}</text>`
+    s += `<text x="30" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.state}</text>`
     const fc = r.free === 0 ? '#dc2626' : '#16a34a'
-    // the 8-slot dial
     s += `<g transform="translate(200 ${y + 6})">`
     for (let k = 0; k < 8; k++) {
       const filled = k < (8 - r.free)
       s += `<rect x="${k * 13}" y="0" width="10" height="24" rx="2" fill="${filled ? fc : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
     }
     s += `</g>`
-    s += `<text x="316" y="${y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#166534'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}">${r.who}</text>`
-    s += `<text x="560" y="${y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d">${r.note}</text>`
+    s += `<text x="316" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#166534'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
+    s += `<text x="548" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
   })
-  s += `<text x="${W / 2}" y="${66 + 6 * 42 + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
+  s += `<text x="${W / 2}" y="330" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
   s += `</svg>`
   return s
 }
 
 function os43JavaEchoSvg(): string {
-  // Every Java object carries a monitor: lock + wait set; synchronized methods
-  // guard; wait/notify/notifyAll operate.
-  const W = 760, H = 280
+  const W = 760, H = 288
+  const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Every Java object carries a monitor: the object's lock and wait set, with synchronized methods guarded by the lock and wait, notify and notifyAll as the condition operations">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the Java echo: every object already is a monitor</text>`
-  // the object
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the Java echo: every object already is a monitor</text>`
   s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="#16a34a" opacity="0.08"/>`
   s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="none" stroke="#16a34a" stroke-width="1.7"/>`
-  s += `<text x="210" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a">a Java object</text>`
+  s += `<text x="210" y="88" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">a Java object</text>`
   s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="#ea580c" opacity="0.12"/>`
   s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="none" stroke="#ea580c" stroke-width="1.4"/>`
-  s += `<text x="210" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c">its lock (the monitor\u2019s mutex)</text>`
-  s += `<text x="210" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c">guarded by every synchronized method</text>`
+  s += `<text x="210" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">its lock (the monitor\u2019s mutex)</text>`
+  s += `<text x="210" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">guarded by every synchronized method</text>`
   s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="#0d9488" opacity="0.12"/>`
   s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="none" stroke="#0d9488" stroke-width="1.4"/>`
-  s += `<text x="210" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">its wait set (the condition queue)</text>`
-  s += `<text x="210" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e">wait() parks here, notify() wakes one</text>`
-  // the three calls
+  s += `<text x="210" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">its wait set (the condition queue)</text>`
+  s += `<text x="210" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() parks here, notify() wakes one</text>`
   const calls = [
-    { y: 66, color: '#16a34a', name: 'synchronized', note: 'the method is GUARDED — the compiler inserts the entry/exit discipline' },
-    { y: 138, color: '#0f766e', name: 'wait()', note: 'release the lock, park on the wait set — the release-on-wait law' },
-    { y: 210, color: '#ea580c', name: 'notify() / notifyAll()', note: 'wake ONE / ALL parked threads — they recheck and re-compete' },
+    { y: 66, color: '#16a34a', name: 'synchronized', note: 'the compiler inserts the guard' },
+    { y: 138, color: '#0f766e', name: 'wait()', note: 'release the lock, park, recheck later' },
+    { y: 210, color: '#ea580c', name: 'notify() / notifyAll()', note: 'wake ONE / ALL parked threads' },
   ]
   calls.forEach((c) => {
     s += `<rect x="430" y="${c.y}" width="300" height="56" rx="8" fill="${c.color}" opacity="0.10"/>`
     s += `<rect x="430" y="${c.y}" width="300" height="56" rx="8" fill="none" stroke="${c.color}" stroke-width="1.4"/>`
-    s += `<text x="446" y="${c.y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="${c.color}">${c.name}</text>`
-    s += `<text x="446" y="${c.y + 42}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${c.color}">${c.note}</text>`
+    s += `<text x="446" y="${c.y + 24}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${c.name}</text>`
+    s += `<text x="446" y="${c.y + 42}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${c.note}</text>`
   })
-  s += `<text x="${W / 2}" y="262" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">same monitor law, same condition semantics — Java chose the Mesa discipline (recheck always)</text>`
+  s += `<text x="215" y="268" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">Java chose Mesa — the recheck is always</text>`
   s += `</svg>`
   return s
 }
 
 function os43DisciplinesPanelSvg(): string {
-  // Signal-and-wait (Hoare) vs signal-and-continue (Mesa), two timelines.
   const W = 760, H = 330
+  const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The two signaling disciplines: signal-and-wait suspends the signaler until the resumed process leaves or waits again; signal-and-continue lets the signaler proceed and the resumed process rechecks in a while loop">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">two disciplines for one signal</text>`
-  // lane 1: signal-and-wait
-  s += `<text x="30" y="60" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a">signal-and-wait (Hoare)</text>`
+  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">two disciplines for one signal</text>`
+  s += `<text x="30" y="60" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-wait (Hoare)</text>`
   s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="#16a34a" opacity="0.07"/>`
   s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="none" stroke="#16a34a" stroke-width="1.3"/>`
-  ;[['signaler runs', 60, '#16a34a'], ['x.signal()', 220, '#ea580c'], ['signaler SUSPENDS', 330, '#dc2626'], ['resumed process runs', 500, '#16a34a'], ['signaler resumes', 660, '#16a34a']].forEach(([t, x, c], i) => {
-    s += `<rect x="${x}" y="92" width="${i === 2 ? 150 : 130}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
-    s += `<rect x="${x}" y="92" width="${i === 2 ? 150 : 130}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
-    s += `<text x="${Number(x) + (i === 2 ? 75 : 65)}" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}">${t}</text>`
+  ;(([['signaler runs', 44, 128, '#16a34a'], ['x.signal()', 190, 108, '#ea580c'], ['signaler SUSPENDS', 316, 148, '#dc2626'], ['resumed process runs', 482, 148, '#16a34a'], ['signaler resumes', 648, 76, '#16a34a']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
+    s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
+    s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
+    s += `<text x="${x + w / 2}" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="150" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#166534">the condition HOLDS at the instant of resume — no recheck needed</text>`
-  // lane 2: signal-and-continue
-  s += `<text x="30" y="196" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0d9488">signal-and-continue (Brinch Hansen / Mesa)</text>`
+  s += `<text x="30" y="150" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition HOLDS at the instant of resume — no recheck needed</text>`
+  s += `<text x="30" y="196" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0d9488" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-continue (Brinch Hansen / Mesa)</text>`
   s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="#0d9488" opacity="0.07"/>`
   s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="none" stroke="#0d9488" stroke-width="1.3"/>`
-  ;[['signaler runs', 60, '#0d9488'], ['x.signal()', 220, '#ea580c'], ['signaler CONTINUES', 330, '#16a34a'], ['resumed LATER', 500, '#0d9488'], ['WHILE recheck', 640, '#dc2626']].forEach(([t, x, c], i) => {
-    const w = i === 2 ? 150 : i === 4 ? 86 : 130
+  ;(([['signaler runs', 44, 128, '#0d9488'], ['x.signal()', 190, 108, '#ea580c'], ['signaler CONTINUES', 316, 148, '#16a34a'], ['resumed LATER', 482, 120, '#0d9488'], ['WHILE recheck', 620, 110, '#dc2626']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
-    s += `<text x="${Number(x) + w / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}">${t}</text>`
+    s += `<text x="${x + w / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="286" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
-  s += `<text x="${W / 2}" y="316" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
+  s += `<text x="30" y="286" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
+  s += `<text x="${W / 2}" y="316" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
   s += `</svg>`
   return s
 }

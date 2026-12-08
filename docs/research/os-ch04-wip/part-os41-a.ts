@@ -17,26 +17,26 @@ function os41InterleavingLedgerSvg(): string {
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The lost-update witness: six machine steps T0 to T5 on a shared count of 12; both registers load 12, the consumer stores 11, the producer stores last and count ends at 13">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="24" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534">step</text>`
-  s += `<text x="90" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534">machine statement</text>`
-  s += `<text x="430" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">producer register</text>`
-  s += `<text x="556" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">consumer register</text>`
-  s += `<text x="682" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e">shared count</text>`
+  s += `<text x="24" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
+  s += `<text x="90" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">machine statement</text>`
+  s += `<text x="440" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer reg</text>`
+  s += `<text x="565" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer reg</text>`
+  s += `<text x="688" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">count</text>`
   rows.forEach((r, i) => {
     const y = 52 + i * 34
     s += `<rect x="16" y="${y}" width="728" height="30" fill="#ffffff" opacity="${i % 2 === 0 ? '0.55' : '0.25'}"/>`
     const stepColor = r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#ea580c' : '#16a34a'
     s += `<circle cx="30" cy="${y + 15}" r="11" fill="${stepColor}" opacity="0.18" stroke="${stepColor}" stroke-width="1.4"/>`
-    s += `<text x="30" y="${y + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${stepColor}">${r.id}</text>`
-    s += `<text x="90" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#166534">${r.op}</text>`
-    s += `<text x="430" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#65a30d">${r.reg1}</text>`
-    s += `<text x="556" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${r.id === 'T3' || r.id === 'T4' ? '#d97706' : '#65a30d'}">${r.reg2}</text>`
-    s += `<text x="682" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${r.id === 'T4' || r.id === 'T5' ? '700' : '400'}" fill="${r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#ea580c' : '#65a30d'}">${r.count}</text>`
+    s += `<text x="30" y="${y + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${stepColor}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.id}</text>`
+    s += `<text x="90" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.op}</text>`
+    s += `<text x="430" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg1}</text>`
+    s += `<text x="556" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${r.id === 'T3' || r.id === 'T4' ? '#d97706' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg2}</text>`
+    s += `<text x="682" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${r.id === 'T4' || r.id === 'T5' ? '700' : '400'}" fill="${r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#ea580c' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.count}</text>`
   })
   const vy = 52 + 6 * 34 + 10
   s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="#ea580c" opacity="0.12"/>`
   s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
-  s += `<text x="${W / 2}" y="${vy + 27}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ea580c">count ends at 13 — the consumer's decrement (count should read 11) is lost</text>`
+  s += `<text x="${W / 2}" y="${vy + 27}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">count ends at 13 — the consumer's decrement (count should read 11) is lost</text>`
   s += `</svg>`
   return s
 }

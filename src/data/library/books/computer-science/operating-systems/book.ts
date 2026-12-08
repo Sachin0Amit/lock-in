@@ -2,15 +2,16 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-3 COMPLETE (CS RUNS 23 + 34-35, 2026-12-04 to
+ * STATUS: chapters 1-4 COMPLETE (CS RUNS 23 + 34-36, 2026-12-04 to
  *   2026-12-08): 'What an Operating System Is' 5/5, 'Processes and
- *   Threads' 5/5 and 'CPU Scheduling' 4/4 (whole-chapter open-and-
- *   close by RUN 35) = 14 lessons. Chapter 4 'Synchronization' is
- *   next per the CS pointer.
+ *   Threads' 5/5, 'CPU Scheduling' 4/4 and 'Synchronization' 5/5
+ *   (whole-chapter open-and-close by RUN 36, orchestrator-solo) =
+ *   19 lessons. Chapter 5 'Deadlocks' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -41,21 +42,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'synchronization',
-    title: 'Synchronization',
-    summary:
-      'The race problem priced on a real counter (the interleaving census computed), the critical-section requirement (mutual exclusion, progress, bounded waiting), locks and semaphores (their waits traced), monitors and condition variables as the structured discipline, and the classic problems solved honestly — producer-consumer, readers-writers, the dining philosophers.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Race Problem, Computed',
-      'Semaphores and Locks Traced',
-      'Monitors: the Structured Discipline',
-      'The Classic Problems, Solved Honestly',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'deadlocks',

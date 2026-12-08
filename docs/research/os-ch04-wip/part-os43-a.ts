@@ -3,52 +3,51 @@ import type { Block } from '../../../src/data/library/types'
 // ==================== SVG builders (seat 4.3, self-contained) ====================
 
 function os43MonitorHouseSvg(): string {
-  // The monitor as a house: entrance queue outside, one-active slot inside,
-  // condition queues with the exit door.
   const W = 760, H = 400
+  const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The monitor house: processes queue in the entrance queue, at most one is active inside the monitor body, suspended processes wait on condition queues, and the shared data is reachable only through the monitor's procedures">`
   s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534">the monitor house: one active, everyone else queued</text>`
+  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor house: one active, all queued</text>`
   // entrance queue (left, outside)
   s += `<rect x="24" y="70" width="150" height="270" rx="9" fill="#d97706" opacity="0.08"/>`
   s += `<rect x="24" y="70" width="150" height="270" rx="9" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>`
-  s += `<text x="99" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706">entrance queue</text>`
-  ;[['P3', 118], ['P4', 160], ['P5', 202]].forEach(([n, y]) => {
+  s += `<text x="99" y="96" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">entrance queue</text>`
+  ;[['P3', 124], ['P4', 166], ['P5', 208]].forEach(([n, y]) => {
     s += `<rect x="52" y="${y}" width="94" height="32" rx="6" fill="#d97706" opacity="0.14"/>`
     s += `<rect x="52" y="${y}" width="94" height="32" rx="6" fill="none" stroke="#d97706" stroke-width="1.2"/>`
-    s += `<text x="99" y="${Number(y) + 21}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706">${n}</text>`
+    s += `<text x="99" y="${Number(y) + 21}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">${n}</text>`
   })
+  s += `<text x="99" y="272" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">admitted when free</text>`
   // monitor body
   s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="#16a34a" opacity="0.07"/>`
   s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="none" stroke="#16a34a" stroke-width="1.8"/>`
-  s += `<text x="400" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a">the MONITOR — the ADT</text>`
+  s += `<text x="400" y="96" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">the MONITOR — the ADT</text>`
   // the one-active slot
-  s += `<rect x="244" y="112" width="140" height="90" rx="8" fill="#ea580c" opacity="0.14"/>`
-  s += `<rect x="244" y="112" width="140" height="90" rx="8" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
-  s += `<text x="314" y="140" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ea580c">ONE active</text>`
-  s += `<circle cx="314" cy="168" r="16" fill="#ea580c" opacity="0.5"/>`
-  s += `<text x="314" y="173" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff">P1</text>`
-  s += `<text x="314" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c">the mutual exclusion is the type\u2019s law</text>`
+  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="#ea580c" opacity="0.14"/>`
+  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
+  s += `<text x="310" y="138" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">ONE active</text>`
+  s += `<circle cx="310" cy="166" r="16" fill="#ea580c" opacity="0.5"/>`
+  s += `<text x="310" y="171" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff">P1</text>`
+  s += `<text x="310" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the type’s law</text>`
   // condition queue
-  s += `<rect x="410" y="112" width="146" height="90" rx="8" fill="#0d9488" opacity="0.10"/>`
-  s += `<rect x="410" y="112" width="146" height="90" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>`
-  s += `<text x="483" y="136" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">condition queue x</text>`
-  s += `<text x="483" y="154" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e">x.wait() suspended</text>`
-  s += `<rect x="440" y="162" width="86" height="30" rx="6" fill="#0d9488" opacity="0.16"/>`
-  s += `<text x="483" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">P2</text>`
+  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="#0d9488" opacity="0.10"/>`
+  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>`
+  s += `<text x="484" y="134" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">condition queue x</text>`
+  s += `<text x="484" y="152" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.wait() suspended</text>`
+  s += `<rect x="444" y="160" width="80" height="30" rx="6" fill="#0d9488" opacity="0.16"/>`
+  s += `<text x="484" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2</text>`
+  s += `<text x="484" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">releases the monitor</text>`
   // shared data
-  s += `<rect x="244" y="228" width="312" height="94" rx="8" fill="#ffedd5" opacity="0.5"/>`
-  s += `<rect x="244" y="228" width="312" height="94" rx="8" fill="none" stroke="#d97706" stroke-width="1.5"/>`
-  s += `<text x="400" y="254" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534">the shared data — reachable ONLY through the procedures</text>`
-  s += `<text x="400" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d">insert( ) · remove( ) · count( )</text>`
-  s += `<text x="400" y="304" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706">the compiler inserts wait(mutex) at entry, signal(mutex) at exit</text>`
+  s += `<rect x="240" y="234" width="314" height="92" rx="8" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="240" y="234" width="314" height="92" rx="8" fill="none" stroke="#d97706" stroke-width="1.5"/>`
+  s += `<text x="397" y="260" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shared data — via the procedures</text>`
+  s += `<text x="397" y="284" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">insert( ) · remove( ) · count( )</text>`
+  s += `<text x="397" y="310" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">entry/exit: compiler-generated</text>`
   // arrows
-  s += `<line x1="174" y1="134" x2="216" y2="150" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr43a1)"/>`
-  s += `<text x="176" y="122" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#d97706">admitted when free</text>`
-  s += `<line x1="384" y1="160" x2="406" y2="160" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr43a2)"/>`
-  s += `<text x="380" y="216" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#0f766e">x.wait() releases the monitor</text>`
-  s += `<line x1="483" y1="204" x2="440" y2="252" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr43a2)"/>`
-  s += `<text x="${W / 2}" y="366" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c">x.signal() moves ONE waiting process back toward the entrance queue</text>`
+  s += `<line x1="174" y1="140" x2="214" y2="156" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr43a1)"/>`
+  s += `<line x1="380" y1="160" x2="408" y2="160" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr43a2)"/>`
+  s += `<line x1="452" y1="198" x2="430" y2="230" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr43a2)"/>`
+  s += `<text x="${W / 2}" y="372" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.signal() moves ONE waiting process back toward the entrance queue</text>`
   s += `<defs>`
   s += `<marker id="arr43a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/></marker>`
   s += `<marker id="arr43a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/></marker>`
@@ -69,6 +68,7 @@ export const blocks43a: Block[] = [
   { kind: 'para', text: 'The design\u2019s first insight is a match made in abstraction: an abstract data type already owns its data — fields are private, procedures are the interface — so the type is the natural OWNER of the discipline too. A class that hides its buffer behind insert() and remove() has already promised that no caller touches the buffer directly; the monitor completes the promise by ensuring no TWO callers touch it CONCURRENTLY. The object-oriented instinct (wrap the data) and the concurrent instinct (guard the data) converge on the same construction, which is why the idea transferred so cleanly into every later object-oriented runtime — the Java mapping later in this seat is that convergence, shipped.' },
   { kind: 'para', text: 'The second insight is about failure surface. Every tool before the monitor leaves at least one CORRECTNESS-CRITICAL decision in application code: Peterson leaves the protocol itself; TAS/CAS leave the spin loops and the fairness; semaphores leave the pairing. The monitor’s application-code surface is smaller and, crucially, SEMANTIC — the programmer decides WHEN to wait (which condition, which state) and the type decides HOW waiting works (release, park, recheck, re-compete). Semantic decisions get code review and tests; mechanical decisions get forgotten at 2 a.m. Moving the mechanical half out of the programmer’s hands is the whole productivity argument for the monitor, and it is the same argument the field has repeated at every altitude: package the discipline once, correctly, and let everyone inherit it.' },
   { kind: 'callout', tone: 'historical', title: 'Concurrent Pascal ships it (1975)', text: 'Brinch Hansen did not stop at the proposal: his Concurrent Pascal language implemented monitors (with processes, monitors and queue variables as language constructs) and the pilot applications — an operating system kernel among them — ran on real hardware by 1975. The monitor was production-tested within two years of its paper; Hoare\u2019s 1974 description had already shown the semantics; and by the time Java made every object a monitor in 1995, the discipline had twenty years of field service. Few concurrency ideas have traveled so far on so small a primitive set.' },
+  { kind: 'example', title: 'Illustration 1. The wrong-wakeup priced', steps: ['Take the degenerate design: ONE condition variable waitAny shared by producers (waiting for free slots) and consumers (waiting for items).', 'So, walk the waste: the buffer is FULL; C1 signals waitAny when it consumes \u2014 but the woken thread may be a PRODUCER (still no free slot), which rechecks and re-parks: the wakeup was spent on the wrong population.', 'Now, price it under load: with P-heavy traffic, most wakeups land on producers who cannot proceed \u2014 the queue churns, latency climbs, and the correctness still holds ONLY because the while loop absorbs every wrong wake.', 'Check the per-reason rule: two conditions (notFull, notEmpty) spend each wakeup on the population that can use it \u2014 the same traffic, a fraction of the churn.', 'Hence: the wrong-wakeup is not a bug under Mesa \u2014 it is a PERFORMANCE bug the condition design avoids, and the exam asks it exactly that way.'], answer: 'One shared condition wakes the wrong population; per-reason conditions spend wakeups usefully.' },
   { kind: 'heading', text: 'Condition Variables: Waiting Without Holding' },
   { kind: 'para', text: 'A **condition variable** x carries exactly two operations, and their semantics are the seat\u2019s most exam-repeated lines. **x.wait()** — the calling process suspends itself on x\u2019s queue AND RELEASES the monitor (the one-active slot opens for someone else; this release is the whole point). **x.signal()** — wake exactly ONE process suspended on x\u2019s queue. The two queues in the picture: the ENTRANCE queue (processes waiting to be admitted to the monitor at all) and the CONDITION queue (processes admitted once, but suspended waiting for x). A process on a condition queue holds no slot — it is parked outside the one-active law until signaled back.' },
   { kind: 'para', text: 'Why must wait() release the monitor? Walk the counterfactual: suppose x.wait() suspended the caller WITHOUT releasing. The buffer-full producer would park itself inside the monitor holding the only slot; the consumer that could free a slot cannot ENTER to do it (the slot is held); the producer waits for a change only the consumer can make — the deadlock cycle of seat 4.2, built from one missing release. The release-on-wait rule is what makes the monitor\u2019s mutual exclusion COMPOSABLE with waiting: exclusion applies to the RUNNING code, not to the sleeping code. This is also why the entrance queue and the condition queue are different objects — a signaled process re-competes for admission rather than teleporting straight into the slot.' },
