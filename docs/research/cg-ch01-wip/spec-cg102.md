@@ -8,7 +8,7 @@ append later sections with Edit). Do NOT write any other file.
 READ FIRST:
 - `/home/z/my-project/docs/research/CG_CH01_MASTER_PLAN.md` (identity, engine, figure plan)
 - `/home/z/my-project/scripts/pin_check_cg148.py` — the `cg102` section pins YOUR numbers (ALL GREEN). Honor EVERY value.
-- `/home/z/my-project/docs/research/geo-ch12-wip/part-geo112.ts` — format exemplar (study SHAPE, never content; if missing, use part-geo111.ts)
+- `/home/z/my-project/docs/research/cg-ch01-wip/part-cg101.ts` — format exemplar (study SHAPE, never content; the geo exemplars are recycled)
 - `/home/z/my-project/src/data/library/types.ts` — types.
 
 ## 1. IDENTITY (verbatim)

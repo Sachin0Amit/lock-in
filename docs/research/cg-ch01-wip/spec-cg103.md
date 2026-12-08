@@ -7,7 +7,7 @@ Geometry voice. **Write in at least 4 STAGED SAVES.** Do NOT write any other fil
 READ FIRST:
 - `/home/z/my-project/docs/research/CG_CH01_MASTER_PLAN.md`
 - `/home/z/my-project/scripts/pin_check_cg148.py` — the `cg103` section pins YOUR numbers (ALL GREEN). Honor EVERY value.
-- `/home/z/my-project/docs/research/geo-ch12-wip/part-geo111.ts` — format exemplar (SHAPE only).
+- `/home/z/my-project/docs/research/cg-ch01-wip/part-cg101.ts` — format exemplar (SHAPE only; the geo exemplars are recycled).
 - `/home/z/my-project/src/data/library/types.ts`.
 
 ## 1. IDENTITY (verbatim)

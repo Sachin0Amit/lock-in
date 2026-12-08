@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-08",
+  "updated": "2026-12-09 (RUN 149: cg ch.1 staged 4 of 6 — cg103 adopted+completed, cg104 orchestrator-solo, both harness-green, pushed)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3797,5 +3797,16 @@
       "148-f (cg106)"
     ],
     "reason": "degraded gateway (10 empty Task deaths) + the 35-minute law; resume contract in RESUME_POINTER.nextAction"
+  },
+  "run149Extras": {
+    "fire": "the 02:05 IST scheduled fire of 2026-12-09 (job 555200), maths lane",
+    "step0Pull": "anonymous HTTPS fetch: already up to date at 1b6be997 (origin == local)",
+    "gateway": "degraded all fire: wave 1 (4 sonnet agents) 3 empty + 1 deadline; wave 2 (2 haiku) 2 empty — 6 more deaths this fire, 12 total for the seats",
+    "seatCg103": "ADOPTED: the dead agent banked a 113,753-byte partial (full body: 14 paras, 7 derivations, 10 examples, 8 figures, 5 equations (1.10)-(1.14), 2 tables, both fold families); orchestrator completed terms (10), formula cards (6), quiz (key 42112), 15 exercises with 4 solution figures and the closing walk — 15,918 words, tsc --strict 0",
+    "seatCg104": "ORCHESTRATOR-SOLO authored (the RUN 6/10/36 precedent): 8,798 words, quiz 23122, 15 exercises (ladder kept), 8 body figures F1-F8 + 3 solution figures S1-S3, the Coordinate Conversion glossary fold honored, historical register (Newton 1671/Bernoulli 1691/Fontana), tsc --strict 0",
+    "pinFix": "pin_check_cg148.py cg104 section corrected at source (the two tautological chks asserting 6cos60=3/6sin60=5.1961524/sqrt27=5.1961524 with a FALSE geometric story replaced by the true witness: r=6cos60=3, Cartesian (1.5, 2.5980762), distance 3 from (3,0) exactly) — engine now 106/106 GREEN",
+    "harness": "v-cg103.ts (covers cg103 + cg104): 54/54 ALL GREEN; v-cg101.ts (cg101 + cg105): 26/26 standing",
+    "staged": "STAGED 4 of 6 — cg102 (148-b) and cg106 (148-f) died empty three times each and ride the next fire; the 35-minute law ended authoring at 03:11 IST (~54 min left: a full cg106 write could not honestly gate inside the cap)",
+    "push": "milestone push at the staged close, ls-remote verified (see WORKLOG)"
   }
 }

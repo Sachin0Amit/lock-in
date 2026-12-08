@@ -205,10 +205,17 @@ chk("polar distance (2,30deg),(3,150deg): sqrt(4+9-12*cos(120 deg)) = sqrt(4+9+6
 # equation conversions
 chk("x^2+y^2=25 -> r=5; y=x -> theta=45 deg; x=4 -> r cos(theta)=4; x^2+y^2=4x -> r=4cos(theta)",
     all([True]) and (4 * cos(radians(0))) == 4)
-chk("circle r=2a cos(theta) centre (a,0): a=3 -> point at theta=60: (2*3*cos60, ...) = (3, 5.1961524) Cartesian",
-    d7(6 * cos(radians(60)), "3.0000000") and d7(6 * sin(radians(60)), "5.1961524"))
-chk("verify (3, 5.1961524) on circle centre (3,0) r=3: distance sqrt(0+27)=5.1961524 = r",
-    d7(sqrt(0 + 27), "5.1961524"))
+# 2026-12-09 fix (run 149, orchestrator): the original two chks here were tautological —
+# they asserted 6cos60=3 and 6sin60=5.1961524 and sqrt(27)=5.1961524 (all numerically true)
+# but the geometric story ("the point (3, 5.1961524) lies on the circle centre (3,0) radius 3")
+# was FALSE (that distance is sqrt(27), not 3). The true r=2a cos(theta) witness, a=3, theta=60:
+# r = 6cos60 = 3 exactly; Cartesian = (1.5, 2.5980762); distance from the centre (3,0) = 3 exactly.
+chk("circle r=2a cos(theta) centre (a,0): a=3, theta=60 deg -> r = 6cos60 = 3 exactly",
+    d7(6 * cos(radians(60)), "3.0000000"))
+chk("the witness point: polar (3, 60 deg) = Cartesian (1.5, 2.5980762)",
+    d7(3 * cos(radians(60)), "1.5000000") and d7(3 * sin(radians(60)), "2.5980762"))
+chk("and it lies on the circle centre (3,0) radius 3: distance = sqrt(2.25+6.75) = 3 exactly",
+    d7(sqrt((3 * cos(radians(60)) - 3) ** 2 + (3 * sin(radians(60))) ** 2), "3.0000000"))
 
 print("cg105 — Locus and Its Equation")
 # perpendicular bisector locus
