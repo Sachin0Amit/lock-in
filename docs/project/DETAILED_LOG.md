@@ -4460,3 +4460,18 @@ First-ride catches (fixed at the WIP source, reassembled, repacked, re-ridden):
 - 7.3 H2 heading 'The memory array: $2^k$ words from $k$ bits' -> 'The memory array: the word-count law' (headings render plain; caught by the e2e dollar-scan on the live page, found by the text-tree walker).
 - e2e dark pass undercounted solution figures (mount-on-expand) -> the dark sequence now clicks 'show solution' before counting (harness fix).
 - Two assembler LESSON_META strings carried ASCII apostrophes into TS single-quoted strings (L' in the mux law, 2's-complement) -> the house Unicode prime ′ and curly ' (the ch.6 precedent), re-assembled before first verify.
+
+## 2026-12-08 — CS RUN 31: DLD ch.8 'Asynchronous and Pulse-Mode Circuits' whole-chapter open-and-close (4 lessons, 45-lesson book)
+
+Files created/changed:
+- docs/research/dld-ch08-wip/ (NEW, research phase): COMMON_SPEC.md (the ch.7 form with the heading clause added to the plain-field law), spec-dld81/82/83/8R.md (four seat specs with builder registries + pinned witnesses), pins-dld8.txt (engine ALL GREEN, 50 lines), part-dld81-a/b/c.ts, part-dld82-a/b/c.ts, part-dld83-a/b/c.ts, part-dld8R-a/b/c.ts (12 swarm part files, all first-launch green).
+- scripts/pins_dld8.py (NEW — the verify-first engine; caught four first-guess errors pre-prose: the broken oscillator form, the diagonal in my first required-transition set, the wrong consensus 8-row expectation, two quiz-key collisions).
+- scripts/assemble_cs31.py (NEW — the cs30 pattern; idempotent STATUS regex 1-7/1-8).
+- scripts/verify-cs-dld-ch08.ts (NEW — the four-lesson Z census, 153/153).
+- scripts/verify-cs-dld-ch04/05/06/07.ts (census pins 41->45; ch.7's ch.8-planned assertion updated to the RUN 31 close).
+- scripts/e2e-cs31.sh (NEW — the four-seat rider; ALL PASS).
+- src/data/library/books/computer-science/digital-logic-design/ch-08.ts (NEW — 443,387 B, 4 lessons: dld-designing-without-the-clock, dld-races-essential-hazards, dld-analysis-fundamental-mode, dld-unit-8-completion-review).
+- src/data/library/books/computer-science/digital-logic-design/book.ts (chapter8 import + entry; STATUS header -> chapters 1-8 COMPLETE, 45 lessons).
+- docs/project/WORKLOG.md, DETAILED_LOG.md, SOURCE_LOG.md, PROGRESS.json, WORK_INVENTORY.json, CS_AUTHORING_POINTER.json (ledger batch).
+
+First-ride catches: the Z5 census caught my STATUS arithmetic (44 -> 45); two LESSON_META ASCII apostrophes caught by the first parse; no content defects.

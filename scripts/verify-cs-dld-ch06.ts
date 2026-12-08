@@ -220,7 +220,7 @@ section('Z5-wiring', () => {
   const ch7 = digitalLogicDesign.chapters.find((c) => c.number === 7)
   ok(ch7 !== undefined && ch7!.status === 'complete' && ch7!.lessons.length === 6, 'ch.7 complete 6/6 (closed by RUN 30; the never-start rule held through its own close)')
   const total = digitalLogicDesign.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 41, `DLD book lessons ${total} !== 41 (35 + ch.7's six, RUN 30)`)
+  ok(total === 45, `DLD book lessons ${total} !== 45 (35 + ch.8's four, RUN 31)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-08 (CS RUN 30: DLD ch.7 Registers, Counters and the Memory Unit whole-chapter open-and-close 6-of-6 — the 18-part swarm + verify-first engine; ch.1-7 COMPLETE, 41 lessons; e2e-cs30 all-pass with one first-ride catch fixed; owner continuous-authoring directive)",
+  "updated": "2026-12-08 (CS RUN 31: DLD ch.8 Asynchronous and Pulse-Mode Circuits whole-chapter open-and-close 4-of-4 — the 12-part swarm + verify-first engine; ch.1-8 COMPLETE, 45 lessons; e2e-cs31 all-pass with the Z5 arithmetic catch; owner continuous-authoring directive)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -2133,7 +2133,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "cs lane RUN 30 (2026-12-08): digital-logic-design ch.7 'Registers, Counters and the Memory Unit' CLOSED COMPLETE 6 of 6 in one run (~69,540 chapter words; verify-cs-dld-ch07 214/214; e2e-cs30 ALL PASS; DLD ch.1-7, 41 lessons)",
+  "lastCompleted": "cs lane RUN 31 (2026-12-08): digital-logic-design ch.8 'Asynchronous and Pulse-Mode Circuits' CLOSED COMPLETE 4 of 4 in one run (~46,399 chapter words; verify-cs-dld-ch08 153/153; e2e-cs31 ALL PASS; DLD ch.1-8, 45 lessons)",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -3689,6 +3689,22 @@
     "swarm": "18 single-part agents in four waves landed 18/18 part files (7.1-a's file landed despite its report timeout; 7.2-b re-launched after a gateway timeout)",
     "firstRideCatches": "7.3's H2 heading carried $2^k$ into a plain-rendered heading -> 'the word-count law' (found via the live-page text walker after the e2e dollar-scan tripped; fix required lib:pack re-run + .next purge); dark-pass solution-figure mount fixed in the harness",
     "gates": "verify-cs-dld-ch07 214/214; ch06 regression 184/184 (ch.7 assertion updated to the RUN 30 close); ch05 230/230 and ch04 145/145 (census 41); lint 0; tsc: full-repo OOMs on the 4 GB box — touched-surface 0 errors; lib:pack PASS 488 lessons; e2e-cs30 ALL PASS (6 seats, both viewports + dark on 7.2/7.5, quiz 5/5 live on 7.R); DOM overlap 0 x 6",
+    "push": "run-end push recorded in WORKLOG"
+  },
+  "csRun31": {
+    "date": "2026-12-08",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "digital-logic-design ch.8 'Asynchronous and Pulse-Mode Circuits'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 4-of-4 in one run (8.1, 8.2, 8.3, 8.R); DLD ch.1-8 COMPLETE, 45 lessons",
+    "seats": {
+      "8.1": "SHIPPED — 11,551 counted words, 7 figures, 6 exercises, quiz [3,0,1,4,2]",
+      "8.2": "SHIPPED — 10,295 counted words, 7 figures, 6 exercises, quiz [1,4,0,3,2]",
+      "8.3": "SHIPPED — 12,037 counted words, 7 figures, 6 exercises, quiz [1,2,4,0,3]",
+      "8.R": "SHIPPED — 12,516 counted words, 5 figures, 7 exercises, quiz [4,3,2,1,0]"
+    },
+    "swarm": "12 single-part agents in two waves, ALL first-launch green (the lane's second fully-clean swarm)",
+    "firstRideCatches": "the Z5 census caught my STATUS arithmetic (44 -> 45); two LESSON_META apostrophes caught by the first parse; no content defects",
+    "gates": "verify-cs-dld-ch08 153/153; ch07/ch06/ch05/ch04 regressions 214/214 + 184/184 + 230/230 + 145/145 (census 45); lint 0; touched-surface tsc 0 (full-repo OOMs honestly noted); lib:pack PASS 492 lessons; e2e-cs31 ALL PASS (4 seats, both viewports + dark on 8.2/8.3); DOM overlap 0 x 4",
     "push": "run-end push recorded in WORKLOG"
   }
 }

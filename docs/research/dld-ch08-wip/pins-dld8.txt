@@ -1,0 +1,50 @@
+pins_dld8.py — CS RUN 31 engine (verify-first, ch.8 Asynchronous and Pulse-Mode Circuits).
+
+========================================================================
+A. FUNDAMENTAL MODE AND THE SR-LATCH CENSUS (seat 8.1)
+========================================================================
+OK   SR-latch fundamental-mode census (Y = S + R'y): column (S,R)=(0,0) has TWO stable states y=0,y=1 (the memory column); (1,0) settles to y=1 (set); (0,1) settles to y=0 (clear); (1,1) settles to y=1 (the single-output idealization holds 1 — the forbidden pair shows in the two-output cross-coupled model, 6.1's census)
+OK   the latch memory law at async level: pulse (S,R)=(1,0) drives Y=1; returning to (0,0), Y = y keeps y=1 (the bit held by the feedback, no clock needed)
+OK   gated D latch at async level: Y = DE + yE' — E=1 writes D, E=0 holds y (8-row census, the 7.1 mux law reappearing without a clock)
+OK   oscillation witness: Y = x'y' with x=1 gives y+ = NOT y on both rows — NO stable state exists; the circuit oscillates at the gate-delay period (the async instability Mano warns about)
+OK   total-state census: n input columns x m secondary rows = 2^n x 2^m cells; our 2-in 2-secondary example has 4 x 4 = 16 total states
+OK   fundamental-mode assumptions (2 laws): (1) only ONE input changes at a time; (2) the change happens only when the circuit is STABLE — both pinned in the web census + Mano §6.1's delay-memory passages (banked mano-ch6-ref.txt)
+OK   pulse-mode census: inputs arrive as PULSES (never two simultaneous), state changes only on a pulse, and the circuit is stable between pulses — the level/pulse contrast pair
+
+========================================================================
+B. RACES, RACE-FREE ASSIGNMENT AND ESSENTIAL HAZARDS (seat 8.2)
+========================================================================
+OK   non-critical race witness: from y=00 with both excitations Y=11, flipping y1 first (path 00 -> 10 -> 11) and flipping y0 first (path 00 -> 01 -> 11) BOTH reach the stable state 11 — order does not matter
+OK   critical race witness: from y=00 with Y=11, the y1-first order settles 00 -> 10 (stable in basin A) while the y0-first order settles 00 -> 01 (stable in basin B) — the FINAL STATE depends on the race order (the circuit is order-sensitive)
+OK   race-free assignment witness: codes a=00, b=01, c=10, d=11 put every required transition pair (a-b, b-d, d-c, c-a — the four-step cycle) at Hamming distance 1 — single-variable transitions, no race possible
+OK   the racing assignment witness: codes a=00, b=11 place the a-b transition at Hamming distance 2 — BOTH secondaries must change simultaneously, the race the race-free coding eliminates
+OK   essential-hazard witness: ONE input change should move y 0 -> 1 once; with the X path arriving UNEQUALLY (the state row flip on the short path, the old X view delivered late on the long path), the machine moves 0 -> 1 -> 0 — a spurious double transition from a single intended change
+OK   the essential-hazard cure: making the affected path the LONGEST (delay ordering enforced, 3 vs 1) delivers both views in the safe order — the single transition survives; the cure is equalizing/controlling delays, NOT adding logic
+OK   static-1 hazard setup: f = xy + x'z with y=z=1 must stay 1 for BOTH x=1 and x=0 (the function value never changes)
+OK   static-1 hazard witness: in the 2-level delay model (xy gate drops its output BEFORE the x'z gate responds), the wire walks 1 -> 0 -> 1 — a 0-glitch on a constant-1 function; caught by the 3-instant census [1, 0, 1]
+OK   the consensus cure: adding the consensus term yz (f = xy + x'z + yz) is REDUNDANT on all 8 rows (the two functions agree everywhere) yet bridges the transition — with y=z=1 the yz term holds the wire at 1 through the x-change gap, removing the hazard without changing the function
+OK   static-0 witness (the dual): g = (x + y)(x' + z) with y=z=0 must stay 0; without the consensus factor (y + z) the OR gates can both read 1 mid-transition — a 1-glitch on a constant-0 function; the consensus factor removes it
+
+========================================================================
+C. ANALYSIS OF FUNDAMENTAL-MODE CIRCUITS (seat 8.3)
+========================================================================
+OK   the analysis procedure census (6 steps): (1) label each feedback path (excitation Y_i, secondary y_i); (2) write the excitation equations Y = f(inputs, y); (3) plot the transition table over inputs x secondaries; (4) circle the stable cells (Y = y); (5) name the stable states and draw the flow table; (6) write the output equations z = f(inputs, y)
+OK   flagship analysis census (Y = S + Ey): (S,E)=(0,0) stable only at y=0; (0,1) stable at both (the enabled-hold column — memory while E=1); (1,0) and (1,1) settle to y=1 (set dominates) — 4 columns x 2 rows = 8 total states, stable cells circled by the engine
+OK   the analysis walk: from y=0 pulse set (1,0) -> y=1; drop to (0,0) -> y=0 (no hold without E); raise E with S=0 -> holds y=0; pulse (1,1) -> y=1 (set through the gate); back to (0,1) -> HOLDS 1 (the enabled memory column) — the engine walks the census row by row
+OK   stability ledger: every column of the census has at least one stable state — no oscillation anywhere in this flagship (contrast the y+ = NOT y oscillator of 8.1)
+
+========================================================================
+D. QUIZ KEYS (pinned, banked-disjoint)
+========================================================================
+banked tuples measured live: 82 across 16 chapter files
+OK   the four pinned keys are pairwise distinct within the chapter
+OK   the four pinned keys are disjoint from the 82 banked tuples (collisions: [])
+  V-DLD81: [3, 0, 1, 4, 2]
+  V-DLD82: [1, 4, 0, 3, 2]
+  V-DLD83: [1, 2, 4, 0, 3]
+  V-DLD8R: [4, 3, 2, 1, 0]
+
+========================================================================
+VERDICT
+========================================================================
+pins_dld8.py: ALL GREEN

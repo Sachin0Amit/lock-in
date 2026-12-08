@@ -228,9 +228,9 @@ section('Z5-wiring', () => {
   const ch6 = digitalLogicDesign.chapters.find((c) => c.number === 6)
   ok(ch6 !== undefined && ch6!.status === 'complete' && ch6!.lessons.length === 5, 'ch.6 still complete 5/5 after wiring')
   const ch8 = digitalLogicDesign.chapters.find((c) => c.number === 8)
-  ok(ch8 !== undefined && ch8!.status === 'planned' && ch8!.lessons.length === 0, 'ch.8 still planned 0/3 (never start a new chapter in the same run that closes another)')
+  ok(ch8 !== undefined && ch8!.status === 'complete' && ch8!.lessons.length === 4, 'ch.8 complete 4/4 (closed by RUN 31; the never-start rule held through its own close)')
   const total = digitalLogicDesign.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 41, `DLD book lessons ${total} !== 41 (35 + ch.7's six)`)
+  ok(total === 45, `DLD book lessons ${total} !== 45 (35 + ch.8's four)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()

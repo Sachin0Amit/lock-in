@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-08 09:21:26 (Asia/Kolkata)",
+  "generated": "2026-12-08 10:18:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24032,7 +24032,7 @@
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -26694,15 +26694,267 @@
             "slug": "asynchronous-circuits",
             "title": "Asynchronous and Pulse-Mode Circuits",
             "summary": "Designing without the clock: asynchronous circuits and their timing hazards (races and the essential hazard census), analysis of asynchronous fundamental-mode circuits, pulse-mode design, and the honest engineering trade — why the synchronous discipline won, and where asynchronous still earns its keep.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Designing Without the Clock",
-              "Races and the Essential Hazards",
-              "Analysis of Fundamental-Mode Circuits"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dld-designing-without-the-clock",
+                "number": "8.1",
+                "title": "Designing Without the Clock",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11551,
+                "readMins": 58,
+                "concepts": [
+                  "the async block diagram: memory as time-delay devices in the feedback paths",
+                  "the excitation-variable view: Y the excitation, y the secondary, stability iff Y = y",
+                  "the total-state census: 2^n inputs x 2^m secondaries",
+                  "the fundamental-mode contract: one input change at a time, only on a stable circuit",
+                  "the SR latch as a fundamental-mode circuit: the memory column",
+                  "the gated D latch at async level: Y = DE + yE′",
+                  "the oscillation witness: a column with no stable state"
+                ],
+                "objectives": [
+                  "state the async block diagram and the combinational-with-feedback framing",
+                  "label feedback paths and define stability cell by cell",
+                  "count total states with the 2^n x 2^m census",
+                  "recite the two fundamental-mode laws and the pulse-mode contrast",
+                  "walk the SR-latch census column by column and name the memory column",
+                  "prove the oscillation witness and connect it to 6.1’s race-around"
+                ],
+                "prerequisites": [
+                  "dld-flip-flops-triggering",
+                  "dld-binary-codes-and-storage-registers",
+                  "dld-boolean-algebra-axioms"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-async-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "figure": 4,
+                  "callout": 6,
+                  "equation": 3,
+                  "formula": 2,
+                  "terms": 2,
+                  "table": 2,
+                  "example": 3,
+                  "derivation": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "dld-races-essential-hazards",
+                "number": "8.2",
+                "title": "Races and the Essential Hazards",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10295,
+                "readMins": 51,
+                "concepts": [
+                  "the race defined: two secondaries commanded to change simultaneously",
+                  "non-critical versus critical: the order-sensitivity taxonomy",
+                  "the two witnesses: both orders to 11 versus the diversion to different basins",
+                  "the race-free assignment: adjacency at Hamming distance 1",
+                  "the essential hazard: unequal delays along two paths from one input",
+                  "the essential-hazard cure: make the affected path the longest",
+                  "the combinational cousins: static-1, static-0 and dynamic hazards with the consensus cure"
+                ],
+                "objectives": [
+                  "define a race and explain why physical delay equality is impossible",
+                  "classify a race from its two variable orders using the honest taxonomy",
+                  "construct a race-free coding for a state-transition cycle",
+                  "narrate the essential-hazard double transition and its delay-order cure",
+                  "apply the consensus term to a static-1 hazard and prove its 8-row redundancy",
+                  "state the static-0 dual and name the dynamic hazard"
+                ],
+                "prerequisites": [
+                  "dld-designing-without-the-clock",
+                  "dld-state-reduction-assignment",
+                  "dld-flip-flops-triggering"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-async-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "list": 2,
+                  "callout": 6,
+                  "terms": 4,
+                  "example": 3,
+                  "figure": 4,
+                  "table": 3,
+                  "formula": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "dld-analysis-fundamental-mode",
+                "number": "8.3",
+                "title": "Analysis of Fundamental-Mode Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12037,
+                "readMins": 60,
+                "concepts": [
+                  "the six-step analysis procedure: from labelled loops to the flow table",
+                  "the flagship analysis: Y = S + Ey, the set-dominant gated cell",
+                  "the stability census: the enabled-hold column with two stable states",
+                  "the five-leg analysis walk read straight off the census",
+                  "from transition table to flow table: naming states and merging rows",
+                  "the output map and the Mealy/Moore honesty at async level",
+                  "latches as the honest async subset: the sync cures for async diseases"
+                ],
+                "objectives": [
+                  "recite the six steps and map them to 6.2’s four instruments",
+                  "build a transition table from an excitation equation and circle the stable cells",
+                  "walk a census leg by leg and read each settlement",
+                  "merge equivalent rows into a named flow table",
+                  "audit a flow table for oscillation columns",
+                  "explain why level-sensitive latches never belong in feedback paths"
+                ],
+                "prerequisites": [
+                  "dld-designing-without-the-clock",
+                  "dld-races-essential-hazards",
+                  "dld-analysis-sequential-circuits"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-async-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "algorithm": 1,
+                  "figure": 4,
+                  "callout": 7,
+                  "terms": 4,
+                  "equation": 2,
+                  "example": 3,
+                  "table": 5,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 16
+              },
+              {
+                "id": "dld-unit-8-completion-review",
+                "number": "8.R",
+                "title": "Unit 8 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12516,
+                "readMins": 63,
+                "concepts": [
+                  "the unit census: three seats, three engine-verified flagships",
+                  "the concept map: clocked flip-flop to the async view to the race problem to the analysis discipline to the honest verdict",
+                  "the three bloodlines: instability, coding, census",
+                  "the honest trades recap: clocked versus clockless, fundamental versus pulse, coding versus delay control",
+                  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+                  "the spaced-repetition schedule: forgettables against keepers",
+                  "the doorstep: programmable logic, handshakes and arbiters"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name the bridge each edge carries",
+                  "trace the three bloodlines through the unit and into the shelf",
+                  "take the ten-question self-test cold and grade against the pinned witnesses",
+                  "schedule the week: drill the race taxonomy and the essential-hazard cause, keep the censuses"
+                ],
+                "prerequisites": [
+                  "dld-designing-without-the-clock",
+                  "dld-races-essential-hazards",
+                  "dld-analysis-fundamental-mode"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch6",
+                  "cs-dld-async-census"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "figure": 3,
+                  "equation": 1,
+                  "formula": 1,
+                  "table": 3,
+                  "callout": 4,
+                  "terms": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 46399
           },
           {
             "number": 9,
@@ -70726,14 +70978,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 585,
-      "totalLines": 421251,
+      "srcFilesTracked": 586,
+      "totalLines": 426364,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 378504,
+        "src/data/library (content model + books)": 383617,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -130289,35 +130541,393 @@
           "del": 109
         }
       ]
+    },
+    {
+      "sha": "1aa71a598f1275e1e0458a800c8c851094e4f020",
+      "short": "1aa71a5",
+      "date": "2026-12-08 02:50",
+      "message": "push+pull sync record: aca3726..53ff2fd fast-forward pulled clean — 60 in-flight lane commits (physics run 8 whole, foundation-economics 10/10 close + micro ch.1-5, dld complete, svg-audit to 0 error-figures at 1608 figures, figures runs 24-27); zero local commits unsent — the box-highlighter line (c7b86b7 CTRL+DRAG + pill removed) already on the remote via figures run-24; push verified a no-op (anonymous ls-remote == HEAD); origin/main tracking ref refreshed; tree clean",
+      "filesChanged": 1,
+      "insertions": 11,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "16cca96a127cd632417ae87884fe3199ad518cb8",
+      "short": "16cca96",
+      "date": "2026-12-08 03:51",
+      "message": "cs-author: dld ch.7 closed 6-of-6 — 7.1 The Register Family and Shift Registers, 7.2 Ripple versus Synchronous, 7.3 The Memory Unit, 7.4 Register-Transfer, 7.5 Modulo-n Timing, 7.R Unit Review (DLD ch.1-7 COMPLETE, 41 lessons)",
+      "filesChanged": 63,
+      "insertions": 17631,
+      "deletions": 250,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 21,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 970,
+          "del": 217
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/COMMON_SPEC.md",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_check71a.mjs",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_check72b.mjs",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_check73a.mjs",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_check74a.mjs",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_check7Rb.mjs",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_gate75c.mjs",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_ladder7Rb.svg",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_overlap73c.mjs",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_overlap74c.mjs",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_svg73c.mjs",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_svg7Ra.mjs",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc71a.mjs",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc72all.mjs",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc73c.mjs",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc74c.mjs",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc75a.mjs",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc75b.mjs",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc75c.mjs",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc7Ra.mjs",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/_wc7Rc.mjs",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/mano-ch7-ref.txt",
+          "add": 3404,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld71-a.ts",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld71-b.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld71-c.ts",
+          "add": 284,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld72-a.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld72-b.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld72-c.ts",
+          "add": 445,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld73-a.ts",
+          "add": 223,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld73-b.ts",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld73-c.ts",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld74-a.ts",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld74-b.ts",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld74-c.ts",
+          "add": 371,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld75-a.ts",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld75-b.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld75-c.ts",
+          "add": 370,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld7R-a.ts",
+          "add": 282,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld7R-b.ts",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/part-dld7R-c.ts",
+          "add": 352,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/pins-dld7.txt",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld71.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld72.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld73.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld74.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld75.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch07-wip/spec-dld7R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs30.py",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs30.sh",
+          "add": 126,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs30.py",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld7.py",
+          "add": 436,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch05.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch07.ts",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 8,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-07.ts",
+          "add": 5123,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9971b6dddd3e4652371a08bc4c65c79fcc599256",
+      "short": "9971b6d",
+      "date": "2026-12-08 03:52",
+      "message": "cs-author: RUN 30 push record — 16cca96 synced (names the content-tree sha it verified; rides on top, lands verified by the next ls-remote)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 105,
+    "chaptersWritten": 106,
     "chaptersInProgress": 0,
-    "lessonsWritten": 488,
-    "wordsAuthored": 3462887,
-    "termsDefined": 4579,
-    "quizItems": 2440,
-    "exerciseQuestions": 5850,
+    "lessonsWritten": 492,
+    "wordsAuthored": 3509286,
+    "termsDefined": 4629,
+    "quizItems": 2460,
+    "exerciseQuestions": 5875,
     "blockTotals": {
-      "para": 10653,
-      "callout": 3359,
-      "heading": 3394,
-      "list": 526,
-      "terms": 638,
+      "para": 10767,
+      "callout": 3382,
+      "heading": 3422,
+      "list": 531,
+      "terms": 650,
       "image": 53,
-      "equation": 755,
-      "figure": 1537,
-      "derivation": 991,
-      "table": 960,
-      "example": 2287,
-      "quiz": 488,
-      "exercises": 488,
-      "formula": 1795,
-      "algorithm": 83
+      "equation": 761,
+      "figure": 1552,
+      "derivation": 994,
+      "table": 973,
+      "example": 2296,
+      "quiz": 492,
+      "exercises": 492,
+      "formula": 1801,
+      "algorithm": 84
     }
   }
 }
