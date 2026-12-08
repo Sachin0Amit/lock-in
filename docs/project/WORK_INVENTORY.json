@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-08 15:33:37 (Asia/Kolkata)",
+  "generated": "2026-12-08 18:03:09 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -24030,9 +24030,9 @@
         "discipline": "computer-science",
         "level": "First serious digital-electronics course → register-level design readiness",
         "description": "The book that absorbs the Digital Electronics and Boolean Algebra/Logic Gates arcs into one Mano-grounded shelf home. Binary systems and codes; Boolean algebra from the axioms through duality to canonical forms; simplification as a craft — Karnaugh maps to six variables, NAND/NOR implementation, don’t-cares, and the Quine-McCluskey tabulation method; combinational design with adders, subtractors, converters, XOR and equivalence; the MSI/LSI block census — decoders, multiplexers, comparators, ROM and PLA as logic; sequential logic — flip-flops, state analysis and reduction, counter design; registers, the memory unit and register-transfer; asynchronous circuits with their races and hazards honestly priced; the modern programmable ladder to HDLs and FPGAs. Cross-references Arithmetic and Number Systems (number theory), Mathematical Logic (proof theory) and hands off to Computer Organization and Architecture at register-level design.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -27239,15 +27239,205 @@
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
             "summary": "The closing synthesis: the whole map from axiom to register-transfer (one page from Huntington’s postulates to a data path), the craft census (K-map groupings, counter design, timing analysis at gate-exam level), and the doorstep — Computer Organization and Architecture takes the register-level machine and builds the processor; Theory of Computation asks what such machines can never do.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Map: from Axioms to Data Paths",
-              "The Craft Census",
-              "The Doorstep: Register-Level Machines"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dld-the-map-from-axioms-to-data-paths",
+                "number": "10.1",
+                "title": "The Map: from Axioms to Data Paths",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10366,
+                "readMins": 52,
+                "concepts": [
+                  "the whole-book census: 10 chapters, 52 lessons, each layer named with its own lesson numbers",
+                  "the layer census: binary systems, Boolean algebra, simplification, combinational design, sequential logic, the clockless edge, the modern arc, the machine",
+                  "the bridge sentences: what each layer added and what it left for the next",
+                  "Huntington’s postulates P1-P6 under the ALU’s gates",
+                  "the K-map under every minimisation the tools now do",
+                  "the flip-flop under every register on the page",
+                  "the map as a reading order: each layer assumed the one below"
+                ],
+                "objectives": [
+                  "recite the seven layers in order with their home chapters",
+                  "walk any one layer’s census with its own lesson numbers",
+                  "state the bridge sentence between adjacent layers",
+                  "audit a half-adder down all seven layers, from P1-P6 to a data-path slice",
+                  "explain why the map is a reading order, not a menu"
+                ],
+                "prerequisites": [
+                  "dld-boolean-algebra-axioms",
+                  "dld-register-transfer-language",
+                  "dld-synthesis-flow-verification"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-proglogic-census"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 41,
+                  "figure": 5,
+                  "callout": 6,
+                  "terms": 2,
+                  "table": 4,
+                  "formula": 3,
+                  "derivation": 1,
+                  "algorithm": 2,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 7
+              },
+              {
+                "id": "dld-the-craft-census",
+                "number": "10.2",
+                "title": "The Craft Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10737,
+                "readMins": 54,
+                "concepts": [
+                  "five crafts, five flagships: the map method, counter design, timing analysis, number-system arithmetic, the modern arm",
+                  "the flagship minimisation: two 4-cell groups, the wrapping group, the XNOR punchline",
+                  "the mod-6 census: 6 states, 3 flip-flops, the unused pair",
+                  "the 200-vs-70 ns law and the worked 6.8 ns witness",
+                  "the complement flagship with the discarded carry",
+                  "the 8-LUT 4-bit adder at depth 4",
+                  "the census table: each craft mapped to its home chapter and its drill"
+                ],
+                "objectives": [
+                  "minimise a 4-variable function on the map and read the wrap law honestly",
+                  "build a mod-6 counter’s excitation table and audit the unused pair",
+                  "price a register-to-register path through gate delays and setup",
+                  "subtract in 2’s complement and explain why the carry is discarded",
+                  "route a small RTL excerpt through the synthesis flow’s stations with each verifier named",
+                  "take the census as the exam’s numerical register"
+                ],
+                "prerequisites": [
+                  "dld-the-map-from-axioms-to-data-paths",
+                  "dld-counter-design-procedure",
+                  "dld-synthesis-flow-verification"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-proglogic-census"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 25,
+                  "callout": 8,
+                  "list": 1,
+                  "terms": 6,
+                  "formula": 3,
+                  "figure": 5,
+                  "example": 5,
+                  "derivation": 4,
+                  "table": 4,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 3,
+                  "insight": 4,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 24
+              },
+              {
+                "id": "dld-the-doorstep-register-level-machines",
+                "number": "10.3",
+                "title": "The Doorstep: Register-Level Machines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11337,
+                "readMins": 57,
+                "concepts": [
+                  "the register census: PC, IR, MAR, MDR, ACC plus the ALU and the control unit",
+                  "the fetch cycle’s four register transfers walked transfer by transfer",
+                  "the seven-transfer add-from-memory census",
+                  "the control unit as a state machine at machine scale",
+                  "the encoding-width census and the hardwired-versus-microcoded trade",
+                  "the machine on the flow: the same machine in an HDL, mapped to fabric",
+                  "the doorstep census: COA, ToC, the C book, the OS book"
+                ],
+                "objectives": [
+                  "name every register of the doorstep machine and its ch.7 job",
+                  "walk the fetch cycle transfer by transfer, naming the gates that open",
+                  "count and time the add instruction’s register transfers",
+                  "build the control unit’s state diagram from the transfer sequence",
+                  "read a small machine’s RTL description and say what the flow does with it",
+                  "state honestly where each shelf book takes this machine"
+                ],
+                "prerequisites": [
+                  "dld-the-map-from-axioms-to-data-paths",
+                  "dld-register-transfer-language",
+                  "dld-memory-unit-logic-level"
+                ],
+                "sources": [
+                  "cs-dld-mano-ch5",
+                  "cs-dld-proglogic-census"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 31,
+                  "callout": 7,
+                  "terms": 3,
+                  "formula": 3,
+                  "table": 5,
+                  "figure": 5,
+                  "algorithm": 1,
+                  "example": 4,
+                  "derivation": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32440
           }
         ]
       },
@@ -28249,7 +28439,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -28529,12 +28719,10 @@
                   "know exactly which exam lines this unit serves"
                 ],
                 "prerequisites": [
-                  [
-                    "os-the-manager-layer-and-its-illusions",
-                    "os-system-calls-kernel-versus-user",
-                    "os-the-structures-census",
-                    "os-a-linux-boots-the-live-tour"
-                  ]
+                  "os-the-manager-layer-and-its-illusions",
+                  "os-system-calls-kernel-versus-user",
+                  "os-the-structures-census",
+                  "os-a-linux-boots-the-live-tour"
                 ],
                 "sources": [
                   "cs-os-osc10e-ch1-2",
@@ -28576,16 +28764,339 @@
             "slug": "processes-and-threads",
             "title": "Processes and Threads",
             "summary": "The program in motion: the process concept and its PCB, states and transitions (the diagram priced on real traces), the fork/exec discipline of creation, threads as address-space sharing (their own stacks and registers — multicore programming priced, the multithreading models with thread libraries and implicit threading named, interprocess communication’s census — pipes, shared memory, signals; Java’s concurrency craft cross-referenced), and the practical census — TLPI’s processes and Linux’s /proc window.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Process Concept and Its State Diagram",
-              "Fork and Exec: Creation the Unix Way",
-              "Threads: Sharing the Address Space",
-              "Thread Libraries, Implicit Threading and IPC"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-the-process-concept",
+                "number": "2.1",
+                "title": "The Process Concept and Its State Diagram",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8702,
+                "readMins": 44,
+                "concepts": [
+                  "the program versus the process: the passive file and the active entity",
+                  "the five-state census: new, ready, running, waiting, terminated",
+                  "the six named transitions of the state diagram",
+                  "the single-core law: one running process per core at any instant",
+                  "the eight-field PCB census: the repository for restart",
+                  "the Linux ground: task_struct, pid, systemd at the root",
+                  "the queue preview: ready queue, device queues, the scheduler pair named"
+                ],
+                "objectives": [
+                  "state the passive-active pair and use it honestly",
+                  "draw the state diagram and name what fires each transition",
+                  "walk a trace through the diagram event by event",
+                  "recite the PCB census field by field",
+                  "explain the context switch the PCB enables and its cost honesty",
+                  "name the Linux structures and the /proc window"
+                ],
+                "prerequisites": [
+                  "os-system-calls-kernel-versus-user",
+                  "os-a-linux-boots-the-live-tour",
+                  "os-the-structures-census"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch3-4",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "callout": 8,
+                  "terms": 4,
+                  "heading": 6,
+                  "list": 2,
+                  "figure": 3,
+                  "table": 2,
+                  "algorithm": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 2,
+                  "exam": 2,
+                  "warn": 1,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "os-fork-exec-creation",
+                "number": "2.2",
+                "title": "Fork and Exec: Creation the Unix Way",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9111,
+                "readMins": 46,
+                "concepts": [
+                  "the fork census: the address-space copy, both continue, 0/child-pid/-1",
+                  "the exec census: the overlay that does not return",
+                  "the inheritance census: privileges, scheduling attributes, open files",
+                  "the wait/exit pairing and the zombie honesty",
+                  "CreateProcess contrasted: load first, no inheritance",
+                  "the fork-count arithmetic: 2^n processes, 2^n - 1 children, the wait-collapse to n+1",
+                  "the process tree with systemd at the root"
+                ],
+                "objectives": [
+                  "walk the /bin/ls fold syscall by syscall",
+                  "state the fork return-code census and its uses",
+                  "count processes in plain-fork and waited-fork programs",
+                  "explain why exec does not return",
+                  "contrast the Unix two-step with the Windows single step",
+                  "draw the fork tree and count it by edges"
+                ],
+                "prerequisites": [
+                  "os-the-process-concept",
+                  "os-system-calls-kernel-versus-user",
+                  "os-a-linux-boots-the-live-tour"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch3-4",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 34,
+                  "callout": 8,
+                  "terms": 2,
+                  "heading": 6,
+                  "table": 2,
+                  "figure": 4,
+                  "list": 2,
+                  "algorithm": 1,
+                  "example": 3,
+                  "formula": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 3,
+                  "warn": 2,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 11
+              },
+              {
+                "id": "os-threads-sharing",
+                "number": "2.3",
+                "title": "Threads: Sharing the Address Space",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9939,
+                "readMins": 50,
+                "concepts": [
+                  "the own/share census: owned stack, registers, PC; shared code, data, heap, files",
+                  "the four benefits: responsiveness, resource sharing, economy, scalability",
+                  "concurrency versus parallelism: the appearance and the actuality",
+                  "the single-core interleaving honesty",
+                  "the switch-cost honesty: no address-space change for a thread switch",
+                  "the heavyweight/lightweight pair: process and thread"
+                ],
+                "objectives": [
+                  "recite the own/share census and audit any thread layout with it",
+                  "price the four benefits on real examples",
+                  "distinguish concurrent from parallel execution honestly",
+                  "explain why the UI stays responsive when a worker blocks",
+                  "compare thread-switch and process-switch costs",
+                  "name the race problem without solving it"
+                ],
+                "prerequisites": [
+                  "os-fork-exec-creation",
+                  "os-the-process-concept",
+                  "os-the-structures-census"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch3-4",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 38,
+                  "callout": 7,
+                  "figure": 5,
+                  "table": 2,
+                  "example": 3,
+                  "list": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "os-thread-libraries-ipc",
+                "number": "2.4",
+                "title": "Thread Libraries, Implicit Threading and IPC",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10513,
+                "readMins": 53,
+                "concepts": [
+                  "the library census: Pthreads IEEE 1003.1c, the Windows API, Java on the host library",
+                  "the summation flagship: 15, 36, 55 and 5,050 across the libraries",
+                  "the strategy census: asynchronous versus synchronous threading",
+                  "the model census: many-to-one, one-to-one, many-to-many",
+                  "the implicit census: thread pools, OpenMP, Grand Central Dispatch",
+                  "the IPC census: shared memory, message passing, pipes half-duplex",
+                  "the 4-slot ring walk 0-1-2-3-0"
+                ],
+                "objectives": [
+                  "name the three libraries and their host relationships",
+                  "walk the summation split across two threads",
+                  "audit the three models for the blocking question",
+                  "explain what implicit threading buys and where",
+                  "walk the bounded-buffer ring producer-step by producer-step",
+                  "state the pipe census including the two-pipe duplex"
+                ],
+                "prerequisites": [
+                  "os-threads-sharing",
+                  "os-fork-exec-creation",
+                  "os-system-calls-kernel-versus-user"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch3-4",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 45,
+                  "heading": 6,
+                  "terms": 3,
+                  "callout": 8,
+                  "table": 3,
+                  "equation": 1,
+                  "algorithm": 2,
+                  "example": 3,
+                  "derivation": 1,
+                  "figure": 2,
+                  "list": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "exam": 3,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "os-unit-2-completion-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10942,
+                "readMins": 55,
+                "concepts": [
+                  "the unit census: four seats, four engine-verified flagships",
+                  "the concept map: the syscall doorway to fork to the tree to the thread to the libraries to the guarded buffer",
+                  "the three bloodlines: abstraction, economics, danger",
+                  "the honest trades recap: fork versus thread, one-to-one versus many-to-many, speed versus walls",
+                  "the self-test ladder: L1 recall, L2 combine, L3 synthesize",
+                  "the spaced-repetition week plan",
+                  "the doorstep: ch.3 scheduling and ch.4 synchronization"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "trace the three bloodlines through the unit",
+                  "take the ten-question self-test cold and grade honestly",
+                  "schedule the week’s drills against the censuses"
+                ],
+                "prerequisites": [
+                  "os-the-process-concept",
+                  "os-fork-exec-creation",
+                  "os-threads-sharing",
+                  "os-thread-libraries-ipc"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch3-4",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 35,
+                  "callout": 6,
+                  "heading": 6,
+                  "list": 5,
+                  "derivation": 1,
+                  "formula": 3,
+                  "equation": 1,
+                  "table": 3,
+                  "example": 2,
+                  "terms": 1,
+                  "figure": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "warn": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 5
+                },
+                "exerciseQuestions": 14,
+                "termsDefined": 13
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 49207
           },
           {
             "number": 3,
@@ -74666,14 +75177,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 595,
-      "totalLines": 449372,
+      "srcFilesTracked": 597,
+      "totalLines": 456499,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 406625,
+        "src/data/library (content model + books)": 413752,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -74901,12 +75412,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -135320,35 +136193,547 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "d5729d5246c7e15a3deeddce283a03fcc1c0c3cc",
+      "short": "d5729d52",
+      "date": "2026-12-08 10:08",
+      "message": "physics: RUN 10 continuation — the debt rider + honest ledgers on top of the pushed close (fb2e9884/158b68ec): scripts/replay_pf_parts_run10.py replays the 8 THIN-LINE-stale part mirrors (pf-ch01 x6 incl. 1R, pf-ch04 pf406, pf-ch05 pf501) from the shipped chapters; the five older verifiers' planned-chapter censuses advance to the ch.7 close (regressions re-run green: ch01 536, ch02 472, ch03 479, ch04 485, ch05 482, ch06 479, ch07 289); ledgers corrected to the verified census (50,853 chapter words, 551 written lessons / 3,797,410 words) with the honest DOM-detector debt note (PARSE FAIL in the recycled sandbox — VLM 6/6 + e2e 270/270 covered the class; the machine pass rides RUN 11 riders-first); POINTER advanced to ch.8 'Waves and Sound at First Pass'; VLM audit + capture scripts banked per the pf6 tracking convention",
+      "filesChanged": 21,
+      "insertions": 954,
+      "deletions": 129,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 634,
+          "del": 38
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf101.ts",
+          "add": 10,
+          "del": 5
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf102.ts",
+          "add": 11,
+          "del": 6
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf103.ts",
+          "add": 16,
+          "del": 11
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf104.ts",
+          "add": 25,
+          "del": 20
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf105.ts",
+          "add": 28,
+          "del": 22
+        },
+        {
+          "path": "docs/research/pf-ch01-wip/part-pf1R.ts",
+          "add": 4,
+          "del": 5
+        },
+        {
+          "path": "docs/research/pf-ch04-wip/part-pf406.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pf-ch05-wip/part-pf501.ts",
+          "add": 6,
+          "del": 1
+        },
+        {
+          "path": "scripts/audit_vlm_pf7.sh",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/capture-pf7-figures.mjs",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "scripts/replay_pf_parts_run10.py",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-pf-ch02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-pf-ch03.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-pf-ch04.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-pf-ch05.ts",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "326dd60bec09bf652cb9a277471557ec1f776b20",
+      "short": "326dd60b",
+      "date": "2026-12-08 10:08",
+      "message": "physics: RUN 9+10 push record — d5729d52 synced (the debt-rider delta: 8 mirror replays + 5 census advances + honest ledgers + pointer to ch.8; rides the next push)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9ff5fc32624536db61ca7d094b79eaa3706130a6",
+      "short": "9ff5fc32",
+      "date": "2026-12-08 10:53",
+      "message": "cs-author: THE DLD BOOK CLOSES — ch.10 'The Synthesis and the Doorstep' 3-of-3 (10.1 the map from axioms to data paths, 10.2 the craft census, 10.3 the doorstep: register-level machines) + the post-recycle recovery: the ch.10 bank rebuilt and re-committed, 9 possessive-apostrophe repairs, the label-signature tsc fix, the Mod6Ring/DataPath solution figures; verify-cs-dld-ch10 136/136 ALL GREEN + THE BOOK CLOSE gates (10/10 chapters complete, 52 lessons, zero planned); tsc 0; DLD COMPLETE: 10 chapters, 52 lessons, ~430k words",
+      "filesChanged": 21,
+      "insertions": 6496,
+      "deletions": 22,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/COMMON_SPEC.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld101-a.ts",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld101-b.ts",
+          "add": 215,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld101-c.ts",
+          "add": 425,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld102-a.ts",
+          "add": 444,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld102-b.ts",
+          "add": 388,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld102-c.ts",
+          "add": 366,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld103-a.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld103-b.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/part-dld103-c.ts",
+          "add": 293,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/pins-dld10.txt",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/spec-dld101.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/spec-dld102.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dld-ch10-wip/spec-dld103.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs33.py",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dld10.py",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch10.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/book.ts",
+          "add": 10,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-10.ts",
+          "add": 2959,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "19ca2206981dc238dec4fc76d8f8c4e5e52179c1",
+      "short": "19ca2206",
+      "date": "2026-12-08 10:58",
+      "message": "cs: OS ch.2 bank — the real-book ground (OSC 10e ch.3-4 downloaded from Drive cs-02 and extracted, 6,324 lines banked: osc-ch3-ref.txt + osc-ch4-ref.txt), pins engine ALL GREEN 28/28 (pins_os2: the five-state/six-transition/eight-field-PCB censuses, the fork arithmetic 2^n with the wait-collapse, the own/share census, the three libraries/models, the summation flagship, the 4-slot ring), COMMON_SPEC (the vivid warm palette law carried) + five seat specs (2.1 process concept, 2.2 fork/exec, 2.3 threads, 2.4 libraries+IPC, 2.R review), book.ts ch.2 TOC repaired (Unit 2 Completion Review appended), SOURCE_LOG cs-os-osc10e-ch3-4",
+      "filesChanged": 13,
+      "insertions": 6649,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/osc-ch3-ref.txt",
+          "add": 3566,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/osc-ch4-ref.txt",
+          "add": 2760,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/pins-os2.txt",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/spec-os21.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/spec-os22.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/spec-os23.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/spec-os24.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/spec-os2R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os2.py",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "79a4e7844242bbd5e11f73cdce61ec1aa7f70938",
+      "short": "79a4e784",
+      "date": "2026-12-08 11:53",
+      "message": "cs-author: os ch.2 closed 5-of-5 — 2.1 The Process Concept and Its State Diagram, 2.2 Fork and Exec: Creation the Unix Way, 2.3 Threads: Sharing the Address Space, 2.4 Thread Libraries, Implicit Threading and IPC, 2.R Unit 2 Completion Review (whole-chapter open-and-close, all five seats green on first launch; verify-cs-os-ch02 194/194 ALL GREEN, tsc 0 with the ch-01 lesson1R prerequisites build-integrity repair; 10 lessons in the OS book, ~49k chapter words)",
+      "filesChanged": 22,
+      "insertions": 8684,
+      "deletions": 20,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os21-a.ts",
+          "add": 277,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os21-b.ts",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os21-c.ts",
+          "add": 335,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os22-a.ts",
+          "add": 289,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os22-b.ts",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os22-c.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os23-a.ts",
+          "add": 310,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os23-b.ts",
+          "add": 283,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os23-c.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os24-a.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os24-b.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os24-c.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os2R-a.ts",
+          "add": 184,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os2R-b.ts",
+          "add": 85,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch02-wip/part-os2R-c.ts",
+          "add": 259,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs34.py",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 246,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 6,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-02.ts",
+          "add": 4190,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "06ebb0171808fb8778c60cbec9bbb85dff7359a9",
+      "short": "06ebb017",
+      "date": "2026-12-08 12:00",
+      "message": "hss RUN 10 bank-first (re-derived after the mid-run snapshot rollback): world-history ch.6 'The Atlantic Revolutions' verify-first infrastructure — WH_CH06_MASTER_PLAN.md (the reference register: 5 real books, the AP Unit 5 register, 15+ live-web records logged SOURCE_LOG hss-wh-web-ground-ch06; the pinned-number spine + the RUN-10 recycle record), pin_check_wh6.py 118 pins ALL GREEN before prose (frame 1789-1492=297 / 1815-1765=50; the Enlightenment gaps 59/14/2/12/8/8 + 17+11=28 Encyclopédie; America 11 / 115-day convention 55-39 / 1791; France 175-year Estates gap + 325-day Terror 16,594+10,000/300,000; Napoleon Dec-2-to-Dec-2 + Russia 450k/112k + the 110 Hundred Days + Vienna 9 days before Waterloo; Haiti 107/425k-of-520k/800k + 13-year revolution + the 1825 150M indemnity tail to 1947; Latin America 14-years junta-to-Ayacucho + ~15 states by 1830; abolition 1758/1772/1787/1807/1833-34 with £20M=40% budget paid off 2015; echoes Poland-1791 123 years erased + 1848; quiz keys 12032/30123/01301 pairwise distinct + disjoint from ch.5's bank), three staged seat specs",
+      "filesChanged": 7,
+      "insertions": 601,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch06-wip/WH_CH06_MASTER_PLAN.md",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch06-wip/spec-wh601.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch06-wip/spec-wh602.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch06-wip/spec-wh603.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_wh6.py",
+          "add": 168,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0c0f387fef58e1cb750acfd5926da2b5b0de2ab2",
+      "short": "0c0f387f",
+      "date": "2026-12-08 12:21",
+      "message": "hss RUN 10 seat 10-2: world-history 6.2 'America and France' authored ORCHESTRATOR-SOLO after three empty agent deaths (the wave, the solo monolith relaunch, the split 10-2a — the RUN 9 wh504 precedent), v-wh602 63/63 ALL GREEN (engine 18 + pins 45): 6,507 words, 6 body figures (twin-revolution timeline / Philadelphia panel 115-55-39 / Bastille-to-Terror ledger / Russia funnel / Dec-2-to-Dec-2 / endgame) + 3 solution figures (55-of-55 signed bar, the Terror ledger bars, the 450-to-112 funnel), quiz key [3,0,1,2,3] tokens Declaration/Bastille/Terror/Napoleon/Waterloo, exercises 15 spanning L1..L6 3/3/3/2/2/2, terms 9, formula 5, exercises LAST; the founding's unfinished-claim warn callout bridges 6.3",
+      "filesChanged": 2,
+      "insertions": 730,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/wh-ch06-wip/part-wh602.ts",
+          "add": 567,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch06-wip/v-wh602.ts",
+          "add": 163,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 118,
+    "chaptersWritten": 120,
     "chaptersInProgress": 0,
-    "lessonsWritten": 551,
-    "wordsAuthored": 3797410,
-    "termsDefined": 5276,
-    "quizItems": 2755,
-    "exerciseQuestions": 6268,
+    "lessonsWritten": 559,
+    "wordsAuthored": 3879057,
+    "termsDefined": 5380,
+    "quizItems": 2795,
+    "exerciseQuestions": 6327,
     "blockTotals": {
-      "para": 12058,
-      "callout": 3762,
-      "heading": 3767,
-      "list": 625,
-      "terms": 761,
+      "para": 12335,
+      "callout": 3820,
+      "heading": 3823,
+      "list": 639,
+      "terms": 783,
       "image": 53,
-      "equation": 836,
-      "figure": 1681,
-      "derivation": 1128,
-      "table": 1067,
-      "example": 2459,
-      "quiz": 551,
-      "exercises": 551,
-      "formula": 1962,
-      "algorithm": 93
+      "equation": 839,
+      "figure": 1713,
+      "derivation": 1139,
+      "table": 1092,
+      "example": 2484,
+      "quiz": 559,
+      "exercises": 559,
+      "formula": 1978,
+      "algorithm": 102
     }
   }
 }
