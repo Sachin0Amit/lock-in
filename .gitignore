@@ -1339,3 +1339,9 @@ server.log
 !/scripts/e2e-pf-84.page.js
 !/scripts/e2e-pf-85.page.js
 !/scripts/e2e-pf-86.page.js
+
+# CS RUN 36 (OS ch.4 Synchronization) — the cs36 tooling whitelist (the union law)
+!/scripts/pins_os4.py
+!/scripts/assemble_cs36.py
+!/scripts/verify-cs-os-ch04.ts
+!/scripts/e2e-cs36.sh
