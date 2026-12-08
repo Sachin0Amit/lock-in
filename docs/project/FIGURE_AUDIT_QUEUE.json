@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-07",
+  "updated": "2026-12-09 (run 28: fm-negative-numbers-why-they-exist audited done — 2 body + 1 raster + 6 solution figures, all light+dark)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 400,
-    "figureTotal": 1316,
+    "lessonsWithFigures": 578,
+    "figureTotal": 1782,
     "done": 79,
-    "pending": 321
+    "pending": 499
   },
   "items": [
     {
@@ -257,7 +257,7 @@
       "lessonId": "fm-scaling-maps-models-and-recipes",
       "bookId": "foundation-mathematics",
       "chapter": 6,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-07",
       "note": "figures lane run 27 (job 557902, 09:35 IST slot, fired 12:05 +08:00): Pass A 2 body figs 0 fixes (sixteenth clean Pass A; 5 auditor claims refuted by measurement — segment equality, caption crop, bar ratios 24:1/5:1, caption theme color); Pass B raster SKIPPED per the scene-family law (7 rejects across 3 scene families, paper-cut road prior burned lane markings into every variant; style cursor still advanced); Pass C +6 solution SVGs (L1Q2 backward-engine squeeze 2:1, L2Q2 per-serving 75 g plates 450/300, L3Q2 bridge-then-multiply paired 168px bars, L4Q1 area-law arrows fixed to attach at the plan rect edge, L5Q1 nested 5:1 stamp/print + caption px-claims reworded ratio-only, L6Q2 photocopy fraud 1.25:1 bars + decorative arrow deleted for DOM 0); all values code-verified scripts/verify-fm-65-figures.py 42/42 incl. quiz keys [0,1,0,2,1]; DOM 0 over all 8 expanded SVGs; VLM light+dark PASS on every figure; quiz re-driven live 5/5; tsc 0 NEW / lint 0 / pack PASS / route 200 / KaTeX 0 / no overflow 1280+390+dark"
@@ -266,10 +266,10 @@
       "lessonId": "fm-negative-numbers-why-they-exist",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 2,
+      "figures": 9,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-09",
+      "note": "run 28 (2026-12-09): 2 body re-audited + 1 raster shipped + 6 solution SVGs; DOM 0 + VLM light/dark PASS all"
     },
     {
       "lessonId": "fm-adding-subtracting-integers",
@@ -2354,6 +2354,13 @@
       "status": "pending"
     },
     {
+      "lessonId": "dld-multiplexers-data-selector",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "dld-magnitude-comparators-decimal-adders",
       "bookId": "digital-logic-design",
       "chapter": 5,
@@ -2365,6 +2372,174 @@
       "bookId": "digital-logic-design",
       "chapter": 5,
       "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-combinational-ics",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-5-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-flip-flops-triggering",
+      "bookId": "digital-logic-design",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-analysis-sequential-circuits",
+      "bookId": "digital-logic-design",
+      "chapter": 6,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-state-reduction-assignment",
+      "bookId": "digital-logic-design",
+      "chapter": 6,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-counter-design-procedure",
+      "bookId": "digital-logic-design",
+      "chapter": 6,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-6-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-register-family-shift-registers",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-ripple-versus-synchronous-counters",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-memory-unit-logic-level",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-register-transfer-language",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-modulo-n-counter-timing",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-7-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-designing-without-the-clock",
+      "bookId": "digital-logic-design",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-races-essential-hazards",
+      "bookId": "digital-logic-design",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-analysis-fundamental-mode",
+      "bookId": "digital-logic-design",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-8-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-hardware-description-languages",
+      "bookId": "digital-logic-design",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-from-pla-to-fpga",
+      "bookId": "digital-logic-design",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-synthesis-flow-verification",
+      "bookId": "digital-logic-design",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-unit-9-completion-review",
+      "bookId": "digital-logic-design",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-the-map-from-axioms-to-data-paths",
+      "bookId": "digital-logic-design",
+      "chapter": 10,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-the-craft-census",
+      "bookId": "digital-logic-design",
+      "chapter": 10,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dld-the-doorstep-register-level-machines",
+      "bookId": "digital-logic-design",
+      "chapter": 10,
+      "figures": 5,
       "status": "pending"
     },
     {
@@ -2400,6 +2575,104 @@
       "bookId": "operating-systems",
       "chapter": 1,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-process-concept",
+      "bookId": "operating-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-fork-exec-creation",
+      "bookId": "operating-systems",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-threads-sharing",
+      "bookId": "operating-systems",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-thread-libraries-ipc",
+      "bookId": "operating-systems",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-2-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-criteria-defined-honestly",
+      "bookId": "operating-systems",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-algorithm-census-gantt",
+      "bookId": "operating-systems",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-multilevel-feedback-linux",
+      "bookId": "operating-systems",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-3-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-race-problem-computed",
+      "bookId": "operating-systems",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-semaphores-locks-traced",
+      "bookId": "operating-systems",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-monitors-structured-discipline",
+      "bookId": "operating-systems",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-classic-problems-solved-honestly",
+      "bookId": "operating-systems",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-4-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 4,
+      "figures": 4,
       "status": "pending"
     },
     {
@@ -2764,6 +3037,979 @@
       "bookId": "foundation-physics",
       "chapter": 3,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-inertia-and-the-first-law",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-f-ma-and-action-reaction",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-free-body-ledger",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-friction-at-first-pass",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-blocks-planes-and-pulleys",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-chapter-in-one-register",
+      "bookId": "foundation-physics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-universal-law",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-mass-weight-and-g",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-thrust-pressure-and-hydrostatics",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-archimedes-and-apparent-weight",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-g-variation-and-satellites",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-gravitation-register",
+      "bookId": "foundation-physics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-work-and-its-angle",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-energy-forms-and-conservation",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-power-and-the-kilowatt-hour",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-simple-machines-and-the-lever",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-wheel-and-axle-and-gears",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-work-energy-register",
+      "bookId": "foundation-physics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-temperature-versus-heat",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-thermometers",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-expansion-at-first-pass",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-calorimetrys-simple-ledger",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-how-heat-moves",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-heat-register",
+      "bookId": "foundation-physics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-wave-picture",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-how-sound-travels",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-echo-and-reverberation",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-ultrasound-and-sonar",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-loudness-pitch-and-timbre",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-wave-and-sound-register",
+      "bookId": "foundation-physics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-scarcity-and-choice",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-opportunity-cost-arithmetic",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-agent-register",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-positive-versus-normative",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-adam-smith-and-the-invisible-hand",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-monopoly-drugs-versus-generic-drugs",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-society-and-the-three-questions",
+      "bookId": "foundation-economics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-model-craft",
+      "bookId": "foundation-economics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-frontier-geometry",
+      "bookId": "foundation-economics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-marginal-analysis",
+      "bookId": "foundation-economics",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-circular-flow",
+      "bookId": "foundation-economics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-demand-law",
+      "bookId": "foundation-economics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-supply-law",
+      "bookId": "foundation-economics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-clearing-price",
+      "bookId": "foundation-economics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-supply-demand-and-government-policies",
+      "bookId": "foundation-economics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-adam-smith-would-have-loved-uber",
+      "bookId": "foundation-economics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-computing-elasticity",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-revenue-test",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-income-and-cross-registers",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-time-honesty",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-percentage-changes-and-elasticities",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-elasticity-and-its-applications",
+      "bookId": "foundation-economics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-surplus-ledger",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-deadweight-arithmetic",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-failure-census",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-remedy-register",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-interdependence-and-the-gains",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-externalities-public-goods-and-common-resources",
+      "bookId": "foundation-economics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-cost-arithmetic",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-shutdown-logic",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-structure-census",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-profit-kept-honest",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-monopoly-oligopoly-and-price-discrimination-first-pass",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-in-the-news-europe-versus-google",
+      "bookId": "foundation-economics",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-gdp-idea",
+      "bookId": "foundation-economics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-expenditure-map",
+      "bookId": "foundation-economics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-twin-worries",
+      "bookId": "foundation-economics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-long-run-question",
+      "bookId": "foundation-economics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-moneys-functions",
+      "bookId": "foundation-economics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-banks-first-pass",
+      "bookId": "foundation-economics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-rbi-named",
+      "bookId": "foundation-economics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-inflations-first-arithmetic",
+      "bookId": "foundation-economics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-budget-ledger",
+      "bookId": "foundation-economics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-deficit-honesty",
+      "bookId": "foundation-economics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-direct-and-indirect",
+      "bookId": "foundation-economics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-fairness-register",
+      "bookId": "foundation-economics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-ask-the-experts-the-laffer-curve",
+      "bookId": "foundation-economics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-comparative-logic",
+      "bookId": "foundation-economics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-exchange-rate-idea",
+      "bookId": "foundation-economics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-globalisations-register",
+      "bookId": "foundation-economics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fecon-the-shelfs-doorway-map",
+      "bookId": "foundation-economics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-axioms-read",
+      "bookId": "microeconomics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-utilitys-ordinal-honesty",
+      "bookId": "microeconomics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-indifference-geometry",
+      "bookId": "microeconomics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-budget-line",
+      "bookId": "microeconomics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-introductory-microeconomics-introduction-theory-of-consumer-behaviour",
+      "bookId": "microeconomics",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-tangency-derived",
+      "bookId": "microeconomics",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-demand-extracted",
+      "bookId": "microeconomics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-corner-honesty",
+      "bookId": "microeconomics",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-engel-classification",
+      "bookId": "microeconomics",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-two-effects-separated",
+      "bookId": "microeconomics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-giffen-honesty",
+      "bookId": "microeconomics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-elasticity-registers",
+      "bookId": "microeconomics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-surplus-measured-again",
+      "bookId": "microeconomics",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-9-2c-effects-of-a-tariff",
+      "bookId": "microeconomics",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-product-curves",
+      "bookId": "microeconomics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-isoquants-and-scale",
+      "bookId": "microeconomics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-seven-cost-curves",
+      "bookId": "microeconomics",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-envelope-honesty",
+      "bookId": "microeconomics",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-price-takers-condition",
+      "bookId": "microeconomics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-shutdown-and-exit",
+      "bookId": "microeconomics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-industry-supply",
+      "bookId": "microeconomics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-benchmarks-distance",
+      "bookId": "microeconomics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-near-empty-restaurants-and-off-season",
+      "bookId": "microeconomics",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-mark-up-arithmetic",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-deadweight-ledger",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-discrimination-degrees",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-regulation-remedies",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-why-monopolies-arise",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-microsoft-case",
+      "bookId": "microeconomics",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-kinked-honesty",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-cournot-and-bertrand",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-stackelberg-leader",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-nash-introduced",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-prisoners-dilemma-tournament",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-controversies-over-antitrust-policy",
+      "bookId": "microeconomics",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-derived-demand",
+      "bookId": "microeconomics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-vmp-and-mrp",
+      "bookId": "microeconomics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-labour-supply-honesty",
+      "bookId": "microeconomics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-monopsony-named",
+      "bookId": "microeconomics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-earnings-and-discrimination",
+      "bookId": "microeconomics",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-edgeworth-box",
+      "bookId": "microeconomics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-contract-curve",
+      "bookId": "microeconomics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-welfare-theorems",
+      "bookId": "microeconomics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-efficiency-versus-equity",
+      "bookId": "microeconomics",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-externalities-priced",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-public-goods-and-riders",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-lemons-named",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-remedy-register",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-ask-the-experts-congesting-pricing",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-in-the-news-the-case-for-toll-roads",
+      "bookId": "microeconomics",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-minimum-wage-registers",
+      "bookId": "microeconomics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-price-supports",
+      "bookId": "microeconomics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-auction-registers",
+      "bookId": "microeconomics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "micro-the-behavioural-doorway",
+      "bookId": "microeconomics",
+      "chapter": 11,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-nia-three-lenses",
+      "bookId": "macroeconomics",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-nia-deflator-arithmetic",
+      "bookId": "macroeconomics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-nia-gdp-honest-limits",
+      "bookId": "macroeconomics",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-nia-indian-register",
+      "bookId": "macroeconomics",
+      "chapter": 1,
+      "figures": 6,
       "status": "pending"
     },
     {

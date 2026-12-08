@@ -465,6 +465,17 @@ export const chapter07: Chapter = {
         },
         {
           kind: 'para',
+          text: 'The same section deserves one look without any measuring lines on it, so the eye can feel the datum before the numbers ride on it. The picture below is a screen-printed travel-poster view of the chosen zero at work: the sea\u2019s surface runs across the scene as the one level everything is measured from, the snow-capped peak climbs high above it, and in the foreground a deep basin holds a lake whose surface sits far below the shore around it — above, at, and below the chosen zero, all in one frame.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-7-1-sea-level-section.webp',
+          alt: 'A retro screen-print travel-poster scene with visible halftone grain in a limited warm palette of cream, amber, burnt orange and teal: a snow-capped mountain peak rises high above a calm sea whose surface stretches as a bold horizontal band to the horizon, and in the foreground a deep round basin sunk below the cracked salt-flat shore holds a dark teal lake whose surface sits far below the level of the sea behind it.',
+          caption:
+            'The chosen zero as a travel poster. The sea\u2019s surface is the datum: the peak\u2019s country is the positive half of the line (Everest\u2019s $+8848.86$ m of figure 2), the basin lake\u2019s surface is the negative half (the Dead Sea\u2019s about $-440$ m), and the horizontal sea between them is the $0$ both are measured from. The picture carries no numerals — the measuring stayed with the schematic above; here the direction alone does the teaching.',
+        },
+        {
+          kind: 'para',
           text: 'One reading deserves its own illustration, because time-zone arithmetic is a daily fact of Indian life — every family with a cousin abroad runs it. The two offsets are integers-with-a-half, but the machinery is the line\u2019s, unchanged: find the gap between the offsets, then walk the clock.',
         },
         {
@@ -620,6 +631,46 @@ export const chapter07: Chapter = {
                     'Hence $-2500$; "in the red", as the ledgers say, is just a negative number with a wardrobe.',
                   ],
                   answer: '$-2500$',
+                  figures: [
+                    {
+                      caption:
+                        'The overdraft as a mirror pair about the no-overdraft zero: Rs 2,500 owed sits 2,500 steps left of 0, exactly as far as Rs 2,500 in hand sits right of it — $|-2500| = |+2500| = 2500$, so $-2500$ is the opposite of $+2500$.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A money number line with the no-overdraft zero in the middle: minus 2500, the overdraft, sits 2500 steps left of zero and plus 2500, money in hand, sits 2500 steps right of zero, both distances marked with equal braces">
+  <line x1="40" y1="95" x2="720" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,95 54,89 54,101" fill="currentColor"/>
+  <polygon points="720,95 706,89 706,101" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="120" y1="87" x2="120" y2="103"/>
+    <line x1="380" y1="87" x2="380" y2="103"/>
+    <line x1="640" y1="87" x2="640" y2="103"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="120" y1="56" x2="380" y2="56"/>
+    <line x1="120" y1="50" x2="120" y2="62"/>
+    <line x1="380" y1="50" x2="380" y2="62"/>
+    <line x1="380" y1="56" x2="640" y2="56"/>
+    <line x1="640" y1="50" x2="640" y2="62"/>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="250" y="46">the same 2500 steps</text>
+    <text x="510" y="46">the same 2500 steps</text>
+  </g>
+  <circle cx="120" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="380" cy="95" r="3" fill="currentColor"/>
+  <circle cx="640" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <g font-size="14" fill="currentColor" text-anchor="middle">
+    <text x="120" y="122">−2500</text>
+    <text x="380" y="122">0</text>
+    <text x="640" y="122">+2500</text>
+  </g>
+  <g font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text x="120" y="140">money owed</text>
+    <text x="380" y="140">no overdraft</text>
+    <text x="640" y="140">money in hand</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -643,6 +694,49 @@ export const chapter07: Chapter = {
                     'Hence $-2, -1, 0, 1$ — four integers, and note the $0$ among them: it, too, lives between any negative and any positive.',
                   ],
                   answer: '$-2, -1, 0, 1$',
+                  figures: [
+                    {
+                      caption:
+                        'Strictly between −3 and 2: the endpoints wear open rings — excluded from the set; the four amber ticks $-2, -1, 0, 1$ under the amber band are the whole answer, zero among them.',
+                      svg: `<svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus 3 to 2 where the two endpoints wear open rings and the four inner ticks minus 2, minus 1, 0 and 1 are filled amber under a highlight band">
+  <rect x="205" y="58" width="350" height="42" rx="8" fill="#fef3c7"/>
+  <text x="380" y="48" font-size="12" fill="currentColor" text-anchor="middle">the four answers</text>
+  <line x1="40" y1="86" x2="720" y2="86" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,86 54,80 54,92" fill="currentColor"/>
+  <polygon points="720,86 706,80 706,92" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="130" y1="78" x2="130" y2="94"/>
+    <line x1="230" y1="78" x2="230" y2="94"/>
+    <line x1="330" y1="78" x2="330" y2="94"/>
+    <line x1="430" y1="78" x2="430" y2="94"/>
+    <line x1="530" y1="78" x2="530" y2="94"/>
+    <line x1="630" y1="78" x2="630" y2="94"/>
+  </g>
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="130" cy="86" r="6.5"/>
+    <circle cx="630" cy="86" r="6.5"/>
+  </g>
+  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+    <circle cx="230" cy="86" r="5"/>
+    <circle cx="330" cy="86" r="5"/>
+    <circle cx="430" cy="86" r="5"/>
+    <circle cx="530" cy="86" r="5"/>
+  </g>
+  <g font-size="11" fill="currentColor" text-anchor="middle" opacity="0.85">
+    <text x="130" y="68">excluded</text>
+    <text x="630" y="68">excluded</text>
+  </g>
+  <g font-size="13.5" fill="currentColor" text-anchor="middle">
+    <text x="130" y="116">−3</text>
+    <text x="230" y="116">−2</text>
+    <text x="330" y="116">−1</text>
+    <text x="430" y="116">0</text>
+    <text x="530" y="116">1</text>
+    <text x="630" y="116">2</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -666,6 +760,62 @@ export const chapter07: Chapter = {
                     'Hence $-8 < -5 < -3 < -1$ — the cheque-book order, from heaviest debt to lightest.',
                   ],
                   answer: '$-8, -5, -3, -1$',
+                  figures: [
+                    {
+                      caption:
+                        'Two rows, one law: the magnitudes 8, 5, 3, 1 shrink left to right, yet the numbers themselves rise $-8 < -5 < -3 < -1$ — among negatives the order runs against the magnitude, deepest out first.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magnitude bars 8, 5, 3 and 1 shrinking from top to bottom above a number line whose ticks read minus 8, minus 5, minus 3 and minus 1 in ascending order left to right">
+  <text x="40" y="22" font-size="12" fill="currentColor" opacity="0.85">the magnitude of each (steps from zero)</text>
+  <g stroke="#f59e0b" stroke-width="1.2">
+    <rect x="140" y="28" width="160" height="16" fill="#ffedd5"/>
+    <rect x="140" y="54" width="100" height="16" fill="#ffedd5"/>
+    <rect x="140" y="80" width="60" height="16" fill="#ffedd5"/>
+    <rect x="140" y="106" width="20" height="16" fill="#ffedd5"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="end">
+    <text x="130" y="40">−8</text>
+    <text x="130" y="66">−5</text>
+    <text x="130" y="92">−3</text>
+    <text x="130" y="118">−1</text>
+  </g>
+  <g font-size="12" fill="currentColor">
+    <text x="310" y="40">8 steps out</text>
+    <text x="250" y="66">5 steps out</text>
+    <text x="210" y="92">3 steps out</text>
+    <text x="170" y="118">1 step out</text>
+  </g>
+  <line x1="40" y1="146" x2="720" y2="146" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.35"/>
+  <line x1="40" y1="190" x2="720" y2="190" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,190 54,184 54,196" fill="currentColor"/>
+  <polygon points="720,190 706,184 706,196" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="80" y1="182" x2="80" y2="198"/>
+    <line x1="200" y1="182" x2="200" y2="198"/>
+    <line x1="280" y1="182" x2="280" y2="198"/>
+    <line x1="360" y1="182" x2="360" y2="198"/>
+    <line x1="400" y1="182" x2="400" y2="198"/>
+  </g>
+  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+    <circle cx="80" cy="190" r="4.5"/>
+    <circle cx="200" cy="190" r="4.5"/>
+    <circle cx="280" cy="190" r="4.5"/>
+    <circle cx="360" cy="190" r="4.5"/>
+  </g>
+  <g font-size="13.5" fill="currentColor" text-anchor="middle">
+    <text x="80" y="216">−8</text>
+    <text x="200" y="216">−5</text>
+    <text x="280" y="216">−3</text>
+    <text x="360" y="216">−1</text>
+    <text x="400" y="216">0</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="80" y1="232" x2="354" y2="232"/>
+    <polygon points="360,232 348,226 348,238" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="220" y="248" font-size="12" fill="currentColor" text-anchor="middle">ascending: deepest out first</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -680,6 +830,36 @@ export const chapter07: Chapter = {
                     'Hence about 9289 m (rounded: $8849 + 440 = 9289$) — Lesson 7.2 will name the move "adding a negative"; today the line counts it.',
                   ],
                   answer: '9288.64 m (about 9289 m)',
+                  figures: [
+                    {
+                      caption:
+                        'Both heights hang from the one chosen zero, drawn at a single scale (1 px ≈ 63.2 m): 8848.86 steps up from the datum and 439.78 steps down — the bracket spans their sum, $8848.86 + 439.78 = 9288.64$ m ≈ 9289 m.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical section at one scale: Mount Everest drawn 140 pixels above the dashed sea-level line and the Dead Sea surface 7 pixels below it, with a bracket on the right spanning both legs labelled 8848.86 plus 439.78 equals 9288.64 metres">
+  <line x1="40" y1="170" x2="560" y2="170" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="44" y="160" font-size="12" fill="currentColor">sea level = 0</text>
+  <line x1="200" y1="170" x2="200" y2="30" stroke="currentColor" stroke-width="2"/>
+  <polygon points="200,26 194,40 206,40" fill="currentColor"/>
+  <circle cx="200" cy="170" r="2.5" fill="currentColor"/>
+  <text x="214" y="60" font-size="13" fill="currentColor">+8848.86 m</text>
+  <line x1="200" y1="170" x2="200" y2="177" stroke="currentColor" stroke-width="2"/>
+  <polygon points="200,181 194,169 206,169" fill="currentColor"/>
+  <text x="214" y="192" font-size="13" fill="currentColor">−439.78 m</text>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
+    <line x1="200" y1="30" x2="480" y2="30"/>
+    <line x1="200" y1="177" x2="480" y2="177"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="480" y1="30" x2="480" y2="177"/>
+    <line x1="474" y1="30" x2="486" y2="30"/>
+    <line x1="474" y1="177" x2="486" y2="177"/>
+  </g>
+  <g font-size="13.5" fill="currentColor">
+    <text x="494" y="98">8848.86 + 439.78</text>
+    <text x="494" y="116">= 9288.64 m ≈ 9289 m</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A lift starts at basement $2$ and rises to level $7$. How many storeys does it climb?',
@@ -703,6 +883,39 @@ export const chapter07: Chapter = {
                     'Hence 10:30 am the same day — and the negative offset did the walking: $UTC-5$ *is* the instruction "behind".',
                   ],
                   answer: '10:30 am the same day',
+                  figures: [
+                    {
+                      caption:
+                        'Delhi\'s 9:00 pm is minute 1260 of the day; New York\'s offset is the instruction “10.5 hours behind”, so the walk runs back 630 minutes and lands on minute 630 — 10:30 am, the same day.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A minutes-of-the-day line from midnight: Delhi nine pm sits at minute 1260 and an arrow walks back 630 minutes to minute 630, which reads 10:30 am">
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
+    <line x1="376" y1="92" x2="376" y2="74"/>
+    <line x1="672" y1="92" x2="672" y2="74"/>
+  </g>
+  <line x1="40" y1="100" x2="720" y2="100" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,100 54,94 54,106" fill="currentColor"/>
+  <polygon points="720,100 706,94 706,106" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="80" y1="92" x2="80" y2="108"/>
+    <line x1="376" y1="92" x2="376" y2="108"/>
+    <line x1="672" y1="92" x2="672" y2="108"/>
+  </g>
+  <circle cx="80" cy="100" r="3" fill="currentColor"/>
+  <circle cx="376" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="672" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="672" y1="70" x2="384" y2="70"/>
+    <polygon points="376,70 388,64 388,76" fill="currentColor" stroke="none"/>
+  </g>
+  <text x="524" y="58" font-size="12.5" fill="currentColor" text-anchor="middle">back 630 min (10.5 h)</text>
+  <g font-size="13.5" fill="currentColor" text-anchor="middle">
+    <text x="80" y="126">0 (midnight)</text>
+    <text x="376" y="126">630 min = 10:30 am</text>
+    <text x="672" y="126">1260 min = 9:00 pm</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The coldest air temperature ever recorded on Earth is $-89.2$°C (Vostok Station, 1983); India\u2019s hottest reliable reading is $51.0$°C (Phalodi, 2016). How many degrees of the line separate them?',
@@ -737,6 +950,50 @@ export const chapter07: Chapter = {
                     'Hence 12 storeys one way, 24 for the return — and Lesson 7.2\u2019s subtraction will write the one-way count as $9 - (-3) = 12$, the same three-step-plus-nine walk in one line.',
                   ],
                   answer: '12 storeys one way; 24 for the return',
+                  figures: [
+                    {
+                      caption:
+                        'The lift\'s two legs from the one zero: 3 storeys from B3 up to 0 and 9 storeys from 0 up to 9 — 12 one way; the return covers the same 12 again, $2 \\times 12 = 24$ in all.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A building shaft from floor minus 3 to floor 9 with the ground floor marked: a small bracket of 3 storeys below zero, a large bracket of 9 storeys above zero, and a total bracket reading 12 one way and 24 for the return">
+  <g stroke="currentColor" stroke-width="1">
+    <line x1="232" y1="40" x2="248" y2="40"/><line x1="232" y1="52" x2="248" y2="52"/><line x1="232" y1="64" x2="248" y2="64"/><line x1="232" y1="76" x2="248" y2="76"/><line x1="232" y1="88" x2="248" y2="88"/><line x1="232" y1="100" x2="248" y2="100"/><line x1="232" y1="112" x2="248" y2="112"/><line x1="232" y1="124" x2="248" y2="124"/><line x1="232" y1="136" x2="248" y2="136"/><line x1="232" y1="148" x2="248" y2="148"/><line x1="232" y1="160" x2="248" y2="160"/><line x1="232" y1="172" x2="248" y2="172"/><line x1="232" y1="184" x2="248" y2="184"/>
+  </g>
+  <line x1="240" y1="40" x2="240" y2="184" stroke="currentColor" stroke-width="2"/>
+  <g font-size="13" fill="currentColor" text-anchor="end">
+    <text x="222" y="44">9</text>
+    <text x="222" y="152">0</text>
+    <text x="222" y="188">−3</text>
+  </g>
+  <circle cx="240" cy="184" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="240" cy="40" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <text x="254" y="36" font-size="12" fill="currentColor">shop, level 9</text>
+  <text x="254" y="198" font-size="12" fill="currentColor">car park B3</text>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
+    <line x1="240" y1="40" x2="470" y2="40"/>
+    <line x1="240" y1="184" x2="470" y2="184"/>
+    <line x1="240" y1="148" x2="310" y2="148"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="310" y1="148" x2="310" y2="184"/>
+    <line x1="304" y1="148" x2="316" y2="148"/>
+    <line x1="304" y1="184" x2="316" y2="184"/>
+    <line x1="310" y1="40" x2="310" y2="148"/>
+    <line x1="304" y1="40" x2="316" y2="40"/>
+    <line x1="470" y1="40" x2="470" y2="184"/>
+    <line x1="464" y1="40" x2="476" y2="40"/>
+    <line x1="464" y1="184" x2="476" y2="184"/>
+  </g>
+  <g font-size="12.5" fill="currentColor">
+    <text x="322" y="170">3 storeys</text>
+    <text x="322" y="96">9 storeys</text>
+  </g>
+  <g font-size="13" fill="currentColor">
+    <text x="482" y="106">3 + 9 = 12 one way</text>
+    <text x="482" y="126">return: 2 × 12 = 24</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

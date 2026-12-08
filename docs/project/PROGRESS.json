@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (exam-gap RUN 6 rebased over the maths lane’s cg149 staging: pol ch.1’s five seats banked-first with the resume contract — expand to the word floors, assemble, gate, close)",
+  "updated": "2026-12-09",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3829,5 +3829,18 @@
     "unit": "humanities / political-science ch.1 What Is Politics? — STAGED 5 of 5 seats banked (structures complete, word floors pending; pin 36/36; keys pinned; no src/ delta)",
     "riders": "macro live quiz E2E COMPLETED (5/5 x4 pinned keys) + the macro quiz-block bug fixed; cell 1.3/1.4 label fixes extended + engines green",
     "research": "montevideo/faces/assembly registers verified live; ugc-net + cuet-ug PS scope notes"
+  },
+  "figuresLaneRun28": {
+    "date": "2026-12-09",
+    "lessonId": "fm-negative-numbers-why-they-exist",
+    "bodyAudited": 2,
+    "bodyFixed": 0,
+    "rasterShipped": 1,
+    "rasterRejects": 2,
+    "solutionSvgsAdded": 6,
+    "solutionFixes": 2,
+    "valueChecks": "26/26 incl. quiz keys [1,2,2,0,1]",
+    "quizLive": "5/5 perfect",
+    "next": "fm-adding-subtracting-integers (run 29), styleCursor 0"
   }
 }

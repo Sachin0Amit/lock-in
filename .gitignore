@@ -1369,3 +1369,11 @@ server.log
 !/scripts/e2e-macro-12.page.js
 !/scripts/e2e-macro-13.page.js
 !/scripts/e2e-macro-14.page.js
+
+# FIGURES LANE RUN 28 (fm 7.1): the audit/capture/e2e toolchain + the pre-draw verifier
+!/scripts/fig71-capture.mjs
+!/scripts/fig71-audit-expanded.mjs
+!/scripts/fig71-domprobe.mjs
+!/scripts/fig71-e2e.mjs
+!/scripts/fig71-retry-capture.sh
+!/scripts/verify-fm-71-figures.py
