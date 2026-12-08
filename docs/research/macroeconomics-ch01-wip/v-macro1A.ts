@@ -43,8 +43,10 @@ pcheck('P04 sources declared', (lesson.sources?.length ?? 0) >= 2)
 pcheck('P05 concepts 5-8, objectives 5', lesson.concepts.length >= 5 && lesson.concepts.length <= 8 && lesson.objectives.length === 5)
 const wc = countLessonWords(lesson)
 pcheck('P06 word count >= 6600 (Z floor 6000 + target)', wc >= 6600, `countLessonWords=${wc}`)
-/* quiz key */
-const quiz = lesson.quiz
+/* quiz key — the quiz rides as a kind:'quiz' BLOCK (the reader renders blocks only) */
+const quizBlock: any = lesson.blocks.find((b: any) => b.kind === 'quiz')
+const quiz = quizBlock ? quizBlock.items : []
+pcheck('P07b quiz block present in blocks[]', !!quizBlock)
 pcheck('P07 quiz 5 items x 5 options', quiz.length === 5 && quiz.every((q) => q.options.length === 5))
 const key = quiz.map((q) => q.answer)
 pcheck('P08 quiz key == pinned [3,0,1,4,2]', JSON.stringify(key) === JSON.stringify([3, 0, 1, 4, 2]), JSON.stringify(key))

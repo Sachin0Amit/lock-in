@@ -1617,9 +1617,14 @@ export const lessonMacro1A: Lesson = {
         },
       ],
     },
-  ],
-  /* quiz: pinned key [3,0,1,4,2] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Three Lenses \u2014 five questions',
+      items: [
     {
       q: 'The sum of value added across all the firms of an economy equals',
       options: [
@@ -1679,6 +1684,8 @@ export const lessonMacro1A: Lesson = {
       ],
       answer: 2,
       explain: 'GDP, then GNI = GDP + NFIA, then NNI = GNI − depreciation: each step deducts, so the chain narrows monotonically — the official FY25 real figures run 187.97 → 185.23 → 161.51 lakh crore. Every other ordering inserts a step in the wrong direction.',
+    },
+      ],
     },
   ],
 }
@@ -2226,10 +2233,14 @@ export const lessonMacro1B: Lesson = {
         },
       ],
     },
-
-  ],
-  /* quiz: pinned key [1,2,4,0,3] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Deflator Arithmetic \u2014 five questions',
+      items: [
     {
       q: 'The GDP deflator for year t is defined as',
       options: [
@@ -2289,6 +2300,8 @@ export const lessonMacro1B: Lesson = {
       ],
       answer: 3,
       explain: 'The exact real rate is $\\frac{1.08}{1.05} - 1 = 2.857\\%$, which rounds to $2.86\\%$ \u2014 the shortcut $8 - 5 = 3\\%$ OVERSHOOTS by the cross-term. Option (0) is the classic trap; (1), (2) and (4) are magnitudes with no derivation from the data.',
+    },
+      ],
     },
   ],
 }
@@ -2791,9 +2804,14 @@ export const lessonMacro1C: Lesson = {
         },
       ],
     },
-  ],
-  /* quiz: pinned key [2,1,4,3,0] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'GDP\u2019s Honest Limits \u2014 five questions',
+      items: [
     {
       q: 'The island\u2019s measured GDP is 3,000 and its unpriced home ledger is 1,200. The blind spot is what share of the measured total?',
       options: [
@@ -2853,6 +2871,8 @@ export const lessonMacro1C: Lesson = {
       ],
       answer: 0,
       explain: 'Composition blindness: the census is agnostic about what the production is FOR \u2014 the 2,000-for-schools and 2,000-for-tanks economies are identical in GDP. Option (0) is the BOUNDARY question; (1) is the SPREAD question; (3) is the damage ledger\u2019s cleanup side.',
+    },
+      ],
     },
   ],
 }
@@ -3385,10 +3405,14 @@ export const lessonMacro1D: Lesson = {
         },
       ],
     },
-
-  ],
-  /* quiz: pinned key [0,3,1,2,4] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Indian Register \u2014 five questions',
+      items: [
     {
       q: 'GVA at basic prices equals GVA at factor cost plus',
       options: [
@@ -3448,6 +3472,8 @@ export const lessonMacro1D: Lesson = {
       ],
       answer: 4,
       explain: 'Nine rungs from 1948-49 to 2022-23; the eighth ran from 2015; each rebase re-chooses the price structure, the basket and the sources. Option (0) miscounts; (1) invents a motive \u2014 the criterion is a recent NORMAL year, not a boom; (2) is false \u2014 growth rates travel, levels re-level; (4) is backwards \u2014 the SNA requires periodic rebasing.',
+    },
+      ],
     },
   ],
 }

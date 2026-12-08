@@ -775,10 +775,14 @@ export const lessonMacro1B: Lesson = {
         },
       ],
     },
-
-  ],
-  /* quiz: pinned key [1,2,4,0,3] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Deflator Arithmetic \u2014 five questions',
+      items: [
     {
       q: 'The GDP deflator for year t is defined as',
       options: [
@@ -838,6 +842,8 @@ export const lessonMacro1B: Lesson = {
       ],
       answer: 3,
       explain: 'The exact real rate is $\\frac{1.08}{1.05} - 1 = 2.857\\%$, which rounds to $2.86\\%$ \u2014 the shortcut $8 - 5 = 3\\%$ OVERSHOOTS by the cross-term. Option (0) is the classic trap; (1), (2) and (4) are magnitudes with no derivation from the data.',
+    },
+      ],
     },
   ],
 }

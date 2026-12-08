@@ -48,20 +48,22 @@ pcheck('B05 word floors >= 6000 per lesson', words.every((w) => w >= 6000), `cou
 pcheck('B06 chapter total >= 24000', words.reduce((a, b) => a + b, 0) >= 24000, `total=${words.reduce((a, b) => a + b, 0)}`)
 
 /* quiz keys: pinned + pairwise distinct across the WHOLE book */
+const quizBlocks = chapter1.lessons.map((l) => l.blocks.find((b) => b.kind === 'quiz') as any)
+pcheck('B06b every lesson ships the quiz as a kind-quiz BLOCK', quizBlocks.every((b) => !!b && Array.isArray(b.items) && b.items.length === 5))
 const KEYS: Record<string, number[]> = {
   'macro-nia-three-lenses': [3, 0, 1, 4, 2],
   'macro-nia-deflator-arithmetic': [1, 2, 4, 0, 3],
   'macro-nia-gdp-honest-limits': [2, 1, 4, 3, 0],
   'macro-nia-indian-register': [0, 3, 1, 2, 4],
 }
-pcheck('B07 quiz 5 items x 5 options in every lesson', chapter1.lessons.every((l) => l.quiz.length === 5 && l.quiz.every((q) => q.options.length === 5)))
-const keys = chapter1.lessons.map((l) => l.quiz.map((q) => q.answer))
+pcheck('B07 quiz 5 items x 5 options in every lesson (as blocks)', quizBlocks.every((b) => b.items.length === 5 && b.items.every((q: any) => q.options.length === 5)))
+const keys = quizBlocks.map((b) => b.items.map((q: any) => q.answer))
 for (const l of chapter1.lessons) {
-  pcheck(`B08 key pinned for ${l.id}`, JSON.stringify(l.quiz.map((q) => q.answer)) === JSON.stringify(KEYS[l.id]), JSON.stringify(l.quiz.map((q) => q.answer)))
+  pcheck(`B08 key pinned for ${l.id}`, JSON.stringify((l.blocks.find((b) => b.kind === 'quiz') as any)?.items.map((q: any) => q.answer)) === JSON.stringify(KEYS[l.id]), JSON.stringify((l.blocks.find((b) => b.kind === 'quiz') as any)?.items.map((q: any) => q.answer)))
 }
 const keyTuples = keys.map((k) => JSON.stringify(k))
 pcheck('B09 keys pairwise distinct across the chapter', new Set(keyTuples).size === 4)
-pcheck('B10 quiz explains on every item', chapter1.lessons.every((l) => l.quiz.every((q) => typeof q.explain === 'string' && q.explain.length > 40)))
+pcheck('B10 quiz explains on every item', quizBlocks.every((b) => b.items.every((q: any) => typeof q.explain === 'string' && q.explain.length > 40)))
 
 /* exercises census */
 const exBlocks = chapter1.lessons.map((l) => l.blocks.find((b) => b.kind === 'exercises') as any)

@@ -764,10 +764,14 @@ export const lessonMacro1D: Lesson = {
         },
       ],
     },
-
-  ],
-  /* quiz: pinned key [0,3,1,2,4] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Indian Register \u2014 five questions',
+      items: [
     {
       q: 'GVA at basic prices equals GVA at factor cost plus',
       options: [
@@ -827,6 +831,8 @@ export const lessonMacro1D: Lesson = {
       ],
       answer: 4,
       explain: 'Nine rungs from 1948-49 to 2022-23; the eighth ran from 2015; each rebase re-chooses the price structure, the basket and the sources. Option (0) miscounts; (1) invents a motive \u2014 the criterion is a recent NORMAL year, not a boom; (2) is false \u2014 growth rates travel, levels re-level; (4) is backwards \u2014 the SNA requires periodic rebasing.',
+    },
+      ],
     },
   ],
 }

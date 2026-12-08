@@ -706,9 +706,14 @@ export const lessonMacro1C: Lesson = {
         },
       ],
     },
-  ],
-  /* quiz: pinned key [2,1,4,3,0] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'GDP\u2019s Honest Limits \u2014 five questions',
+      items: [
     {
       q: 'The island\u2019s measured GDP is 3,000 and its unpriced home ledger is 1,200. The blind spot is what share of the measured total?',
       options: [
@@ -768,6 +773,8 @@ export const lessonMacro1C: Lesson = {
       ],
       answer: 0,
       explain: 'Composition blindness: the census is agnostic about what the production is FOR \u2014 the 2,000-for-schools and 2,000-for-tanks economies are identical in GDP. Option (0) is the BOUNDARY question; (1) is the SPREAD question; (3) is the damage ledger\u2019s cleanup side.',
+    },
+      ],
     },
   ],
 }

@@ -1361,3 +1361,11 @@ server.log
 !/docs/research/macroeconomics-ch01-wip/
 !/scripts/assemble_macro1.py
 !/scripts/verify-macro-ch01.ts
+
+# EXAM-GAP RUN 6 (political-science ch.1 bank): the verify-first infrastructure
+!/docs/research/pol-ch01-wip/
+!/scripts/e2e-macro1.sh
+!/scripts/e2e-macro-11.page.js
+!/scripts/e2e-macro-12.page.js
+!/scripts/e2e-macro-13.page.js
+!/scripts/e2e-macro-14.page.js

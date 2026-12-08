@@ -903,9 +903,14 @@ export const lessonMacro1A: Lesson = {
         },
       ],
     },
-  ],
-  /* quiz: pinned key [3,0,1,4,2] */
-  quiz: [
+    {
+      kind: 'heading',
+      text: 'Check yourself before moving on',
+    },
+    {
+      kind: 'quiz',
+      title: 'The Three Lenses \u2014 five questions',
+      items: [
     {
       q: 'The sum of value added across all the firms of an economy equals',
       options: [
@@ -965,6 +970,8 @@ export const lessonMacro1A: Lesson = {
       ],
       answer: 2,
       explain: 'GDP, then GNI = GDP + NFIA, then NNI = GNI − depreciation: each step deducts, so the chain narrows monotonically — the official FY25 real figures run 187.97 → 185.23 → 161.51 lakh crore. Every other ordering inserts a step in the wrong direction.',
+    },
+      ],
     },
   ],
 }
