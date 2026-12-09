@@ -1443,3 +1443,10 @@ server.log
 
 # EXAM-GAP RUN 7 (thermodynamics ch.1): the verify-first infrastructure
 !/docs/research/thermodynamics-ch01-wip/
+!/scripts/assemble_mod1.py
+!/scripts/verify-mod-ch01.ts
+!/scripts/e2e-mod1.sh
+!/scripts/e2e-mod-lesson.page.js
+
+# EXAM-GAP RUN 8 (modern-physics ch.1): the verify-first infrastructure
+!/docs/research/mod-ch01-wip/

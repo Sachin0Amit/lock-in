@@ -1,2080 +1,2099 @@
 {
-  "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
-  "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
-  "updated": "2026-12-10 (exam-gap RUN 7: the engineering/thermodynamics rotation opened — the NEW-DISCIPLINE flagship verification: GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K, both official PDFs fetched and transcribed verbatim; gate + fe-ncees coverageMaps extended with thermodynamics)",
-  "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
-  "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
-  "exams": [
+ "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
+ "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
+ "updated": "2026-12-10 (exam-gap RUN 8: ipho upgraded adjacent->researched from the official IPhO statutes-syllabus; ap-physics-2 ADDED researched from the official CED — the physics NEW-DISCIPLINE flagship verification; 63 exams / 45 researched)",
+ "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
+ "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
+ "exams": [
+  {
+   "id": "jee-main",
+   "name": "JEE Main",
+   "region": "India",
+   "category": "engineering-entrance",
+   "conductor": "NTA",
+   "status": "researched",
+   "researched": "units banked run 89 (the 2026 syllabus with the verified 2024 removals of induction/reasoning/LPP/heights-and-distances); NCERT class 11-12 chapters (web-checked 2026-11-10)",
+   "mathSection": "Mathematics (B.E./B.Tech paper, section A+B)",
+   "mathUnits": [
+    "sets/relations/functions (with composition)",
+    "complex numbers and quadratic equations",
+    "matrices and determinants",
+    "permutations and combinations",
+    "binomial theorem",
+    "sequences and series (AM/GM insertion)",
+    "limits/continuity/differentiability, applications of derivatives",
+    "integral calculus (definite + area)",
+    "differential equations",
+    "coordinate geometry (straight lines, circles, conics)",
+    "3D geometry and vectors",
+    "statistics and probability",
+    "trigonometry (identities, equations, inverse functions)"
+   ],
+   "coverageMap": [
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "probability-theory",
+    "statistics",
+    "combinatorics"
+   ]
+  },
+  {
+   "id": "jee-advanced",
+   "name": "JEE Advanced",
+   "region": "India",
+   "category": "engineering-entrance",
+   "conductor": "IIT (rotating)",
+   "status": "researched",
+   "researched": "jeeadv.ac.in 2026 syllabus PDF (8 units); module evidence docs/research/DRIVE_TOC_SURVEY.md (the Cengage M1-M5 census) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics paper 1/2",
+   "mathUnits": [
+    "algebra (theories of quadratic equations, complex numbers incl. cube roots of unity, log, sequences incl. AGP, binomial for any index, P&C",
+    "matrices and probability (determinants, elementary row ops; conditional probability, Bayes, binomial)",
+    "trigonometry (identities, equations, solutions of triangles, inverse functions)",
+    "analytical geometry (2D: lines through two points, angle bisectors, circles, conics incl. homogenization; 3D: distance formulae, direction cosines, planes)",
+    "differential calculus (limits, continuity, differentiability, Rolle/LMVT, tangents, monotonicity, maxima-minima)",
+    "integral calculus (indefinite by parts/partial fractions, definite + properties, areas)",
+    "differential equations (order/degree, variable separable, linear)"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "probability-theory",
+    "mathematical-logic",
+    "combinatorics"
+   ]
+  },
+  {
+   "id": "neet-ug",
+   "name": "NEET UG",
+   "region": "India",
+   "category": "medical-entrance",
+   "conductor": "NTA",
+   "status": "researched",
+   "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground)",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": [
+    "cell-biology"
+   ],
+   "note": "kept for completeness since 2026-11-10; 2026-11-30 the biology discipline opened under the ALL-SUBJECTS law and NEET UG was upgraded to researched with the biology scope (the flagship driver of rotation slot 2)",
+   "coverageDetail": [
     {
-      "id": "jee-main",
-      "name": "JEE Main",
-      "region": "India",
-      "category": "engineering-entrance",
-      "conductor": "NTA",
-      "status": "researched",
-      "researched": "units banked run 89 (the 2026 syllabus with the verified 2024 removals of induction/reasoning/LPP/heights-and-distances); NCERT class 11-12 chapters (web-checked 2026-11-10)",
-      "mathSection": "Mathematics (B.E./B.Tech paper, section A+B)",
-      "mathUnits": [
-        "sets/relations/functions (with composition)",
-        "complex numbers and quadratic equations",
-        "matrices and determinants",
-        "permutations and combinations",
-        "binomial theorem",
-        "sequences and series (AM/GM insertion)",
-        "limits/continuity/differentiability, applications of derivatives",
-        "integral calculus (definite + area)",
-        "differential equations",
-        "coordinate geometry (straight lines, circles, conics)",
-        "3D geometry and vectors",
-        "statistics and probability",
-        "trigonometry (identities, equations, inverse functions)"
-      ],
-      "coverageMap": [
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "probability-theory",
-        "statistics",
-        "combinatorics"
-      ]
-    },
-    {
-      "id": "jee-advanced",
-      "name": "JEE Advanced",
-      "region": "India",
-      "category": "engineering-entrance",
-      "conductor": "IIT (rotating)",
-      "status": "researched",
-      "researched": "jeeadv.ac.in 2026 syllabus PDF (8 units); module evidence docs/research/DRIVE_TOC_SURVEY.md (the Cengage M1-M5 census) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics paper 1/2",
-      "mathUnits": [
-        "algebra (theories of quadratic equations, complex numbers incl. cube roots of unity, log, sequences incl. AGP, binomial for any index, P&C",
-        "matrices and probability (determinants, elementary row ops; conditional probability, Bayes, binomial)",
-        "trigonometry (identities, equations, solutions of triangles, inverse functions)",
-        "analytical geometry (2D: lines through two points, angle bisectors, circles, conics incl. homogenization; 3D: distance formulae, direction cosines, planes)",
-        "differential calculus (limits, continuity, differentiability, Rolle/LMVT, tangents, monotonicity, maxima-minima)",
-        "integral calculus (indefinite by parts/partial fractions, definite + properties, areas)",
-        "differential equations (order/degree, variable separable, linear)"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "probability-theory",
-        "mathematical-logic",
-        "combinatorics"
-      ]
-    },
-    {
-      "id": "neet-ug",
-      "name": "NEET UG",
-      "region": "India",
-      "category": "medical-entrance",
-      "conductor": "NTA",
-      "status": "researched",
-      "researched": "2026-11-10 (mathematics scope: no maths section) + 2026-11-30 (BIOLOGY scope verified for the exam-gap lane ALL-SUBJECTS rotation slot 2: biology - the NTA NEET (UG) syllabus prices biology at HALF the paper: Botany + Zoology, 90 questions / 360 of 720 marks; Unit III \"Cell Structure and Function\" opens with \"cell theory and cell as the basic unit of life\", then the structure and function of the organelles; the techniques register (light and electron microscopy, cell fractionation) rides the same unit; cell-biology ch.1 \"The Theory and the Tools\" (cell101-104) closes this ground)",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": [
-        "cell-biology"
-      ],
-      "note": "kept for completeness since 2026-11-10; 2026-11-30 the biology discipline opened under the ALL-SUBJECTS law and NEET UG was upgraded to researched with the biology scope (the flagship driver of rotation slot 2)",
-      "coverageDetail": [
-        {
-          "book": "cell-biology",
-          "chapter": 1,
-          "lessons": [
-            "cell-the-doctrines-arc",
-            "cell-resolution-against-magnification",
-            "cell-the-two-electron-microscopes",
-            "cell-the-centrifuges-layers"
-          ],
-          "examUnit": "Unit III Cell Structure and Function (cell theory; cell as the basic unit of life)"
-        }
-      ]
-    },
-    {
-      "id": "upsc-cse",
-      "name": "UPSC Civil Services Examination",
-      "region": "India",
-      "category": "civil-service",
-      "conductor": "UPSC",
-      "status": "researched",
-      "researched": "CSAT paper 2 scope (comprehension, logical reasoning and analytical ability, general mental ability, basic numeracy, data interpretation; basic-numeracy topic census) (web-checked 2026-11-10)",
-      "mathSection": "CSAT Paper 2 (qualifying, 33%)",
-      "mathUnits": [
-        "basic numeracy: HCF/LCM, ratio and proportion, mixture and alligation, time-speed-distance, time and work, averages, percentages",
-        "data interpretation (charts, graphs, tables)",
-        "logical reasoning and general mental ability (number series, codes — Mathematical Logic's ground)"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "statistics",
-        "mathematical-logic"
-      ]
-    },
-    {
-      "id": "gate",
-      "name": "GATE",
-      "region": "India",
-      "category": "pg-entrance-engineering",
-      "conductor": "IISc/IITs",
-      "status": "researched",
-      "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf — the ten sections; web-checked 2026-11-15) + exam-gap RUN 7 (2026-12-10, the engineering rotation NEW-DISCIPLINE flagship verification): the GATE 2026 ME syllabus PDF (gate2026.iitg.ac.in ME_2026_Syllabus.pdf) fetched and its Section 3 Thermodynamics line transcribed VERBATIM: \"Thermodynamic systems and processes; properties of pure substances, behavior of ideal and real gases; zeroth and first laws of thermodynamics, calculation of work and heat in various processes; second law of thermodynamics; thermodynamic property charts and tables, availability and irreversibility; thermodynamic relations\" + the Applications line (compressors; vapour and gas power cycles with regeneration and reheat; IC engines air-standard Otto/Diesel/dual; refrigeration and psychrometry; turbomachinery). Thermodynamics ch.1 (systems/properties/zeroth law/processes-cycles) opens this register.",
-      "mathSection": "Engineering Mathematics section (XE-A) + MA paper",
-      "mathUnits": [
-        "linear algebra: matrix algebra, systems of linear equations, eigenvalues/eigenvectors, LU decomposition",
-        "calculus: limits, continuity, partial derivatives, maxima-minima, multiple integrals, line/surface integrals",
-        "differential equations: linear ODEs, initial-value problems, Laplace transforms, PDE basics",
-        "probability and statistics: distributions, expectation, variance, estimation",
-        "numerical methods: roots, integration, ODE solvers"
-      ],
-      "coverageMap": [
-        "linear-algebra",
-        "differential-calculus",
-        "multivariable-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "mathematical-methods-for-engineering",
-        "probability-theory",
-        "statistics",
-        "numerical-analysis",
-        "discrete-mathematics",
-        "digital-logic-design",
-        "computer-organization-architecture",
-        "c-programming",
-        "data-structures",
-        "algorithms",
-        "theory-of-computation",
-        "compiler-design",
-        "operating-systems",
-        "database-management-systems",
-        "computer-networks",
-        "assembly-and-microprocessors",
-        "abstract-algebra",
-        "thermodynamics"
-      ],
-      "note": "the GATE MA (Mathematics) paper additionally maps the real analysis / abstract algebra / topology / complex analysis spines — the shelf's university pole",
-      "csSection": "GATE CS paper (Computer Science and Information Technology), 10 sections",
-      "csUnits": [
-        "S1 Engineering Mathematics: discrete mathematics (logic, sets, relations, functions, partial orders, lattices, monoids, groups, graphs, combinatorics), linear algebra, calculus, probability and statistics",
-        "S2 Digital Logic: Boolean algebra, combinational and sequential circuits, minimization, number representations and computer arithmetic (fixed and floating point)",
-        "S3 Computer Organization and Architecture: machine instructions and addressing modes, ALU data-path and control unit, instruction pipelining and hazards, memory hierarchy, I/O interface (interrupt and DMA)",
-        "S4 Programming and Data Structures: programming in C, recursion, arrays, stacks, queues, linked lists, trees, BSTs, binary heaps, graphs",
-        "S5 Algorithms: searching, sorting, hashing, asymptotic complexity, greedy, dynamic programming, divide-and-conquer, graph traversals, MST, shortest paths",
-        "S6 Theory of Computation: regular expressions and finite automata, CFGs and PDAs, pumping lemma, Turing machines, undecidability",
-        "S7 Compiler Design: lexical analysis, parsing, syntax-directed translation, runtime environments, intermediate code generation, local optimisation, data-flow analyses",
-        "S8 Operating System: system calls, processes, threads, IPC, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, file systems",
-        "S9 Databases: ER model, relational algebra, tuple calculus, SQL, integrity constraints, normal forms, file organization and indexing (B/B+ trees), transactions and concurrency control",
-        "S10 Computer Networks: OSI and TCP/IP stacks, switching, data link layer, routing protocols, IP addressing and CIDR, ARP/DHCP/ICMP/NAT, UDP/TCP/sockets, DNS/SMTP/HTTP/FTP"
-      ]
-    },
-    {
-      "id": "ugc-net",
-      "name": "UGC NET",
-      "region": "India",
-      "category": "pg-fellowship",
-      "conductor": "NTA",
-      "status": "researched",
-      "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) — the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim)",
-      "mathSection": "Paper 1 (teaching/research aptitude, common)",
-      "mathUnits": [
-        "mathematical reasoning: number series, letter series, codes and coding-decoding, relationships",
-        "data interpretation: tables, charts, graphs",
-        "basic arithmetic aptitude"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "mathematical-logic",
-        "statistics",
-        "discrete-mathematics",
-        "probability-theory",
-        "abstract-algebra",
-        "optimization-and-operations-research",
-        "digital-logic-design",
-        "computer-organization-architecture",
-        "assembly-and-microprocessors",
-        "programming-languages-paradigms",
-        "c-programming",
-        "cpp-programming",
-        "object-oriented-programming",
-        "javascript-and-web-technologies",
-        "java-programming",
-        "backend-engineering",
-        "computer-graphics",
-        "database-management-systems",
-        "data-mining",
-        "big-data-engineering",
-        "operating-systems",
-        "compiler-design",
-        "distributed-systems",
-        "software-engineering",
-        "data-structures",
-        "algorithms",
-        "theory-of-computation",
-        "computer-networks",
-        "cryptography",
-        "cybersecurity",
-        "cloud-computing",
-        "internet-of-things",
-        "artificial-intelligence",
-        "natural-language-processing",
-        "machine-learning"
-      ],
-      "csSection": "Paper 2: Computer Science and Applications (code 87), 10 units",
-      "csUnits": [
-        "U1 Discrete Structures and Optimization: mathematical logic, sets and relations, counting and discrete probability, group theory, graph theory, Boolean algebra, linear programming, simplex, transportation and assignment, PERT-CPM",
-        "U2 Computer System Architecture: digital logic circuits and components, data representation, register transfer and microoperations, basic computer organization, machine/assembly programming, microprogrammed control, CPU, pipeline and vector processing, I/O organization, memory hierarchy, multiprocessors",
-        "U3 Programming Languages and Computer Graphics: language design and translation, elementary data types, programming in C, OOP, programming in C++, web programming (HTML, XML, servlets), computer graphics (raster algorithms, 2D and 3D transforms, viewing, curves, surfaces, rendering)",
-        "U4 DBMS: database concepts and architecture, data modeling, SQL, normalization, enhanced data models, data warehousing and data mining, big data (MapReduce, Hadoop, HDFS), NoSQL",
-        "U5 System Software and Operating System: compilers, interpreters, loaders, linkers, macros, process management, threads, CPU scheduling, deadlocks, memory management, storage, file and I/O systems, security, virtual machines, Linux, Windows, distributed systems",
-        "U6 Software Engineering: process models (prescriptive and agile), requirements, design, quality (McCall, ISO 9126), estimation (COCOMO), testing, configuration management",
-        "U7 Data Structures and Algorithms: the structure census, performance analysis, design techniques, lower bound theory, graph algorithms, complexity theory (P/NP), number-theoretic/FFT/string algorithms, parallel and approximation algorithms",
-        "U8 Theory of Computation and Compilers: formal languages, regular languages and automata, CFLs and PDAs, Turing machines, unsolvable problems, syntax/semantic analysis, run-time system, intermediate code, code generation and optimization",
-        "U9 Data Communication and Computer Networks: data communication, network models and OSI/TCP-IP layers, IPv4/IPv6, WWW (DNS, SMTP, FTP), network security (cryptography, steganography, VPN, firewalls), mobile technology (GSM, CDMA), cloud computing and IoT",
-        "U10 Artificial Intelligence: approaches to AI (Turing test, rational agents, heuristic search, game playing, minimax, alpha-beta), knowledge representation, planning, NLP, multi-agent systems, fuzzy sets, genetic algorithms, artificial neural networks"
-      ]
-    },
-    {
-      "id": "cuet-ug",
-      "name": "CUET UG",
-      "region": "India",
-      "category": "university-entrance",
-      "conductor": "NTA",
-      "status": "researched",
-      "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) — the pol ch.1 ground",
-      "mathSection": "Section II Domain: Mathematics / Applied Mathematics",
-      "mathUnits": [
-        "algebra: matrices, determinants, linear equations",
-        "calculus: continuity and differentiability, chain rule, inverse-trig derivatives, integration and applications, differential equations",
-        "numbers/quantification: LCM/HCF, surds, logarithms, sets and relations, functions",
-        "geometry: straight lines, circles, conics",
-        "statistics and probability",
-        "trigonometry",
-        "applied-math register (index numbers, time series, financial math incl. interest and annuities, EMI)"
-      ],
-      "coverageMap": [
-        "linear-algebra",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "advanced-algebra",
-        "coordinate-geometry",
-        "trigonometry",
-        "statistics",
-        "probability-theory",
-        "quantitative-aptitude",
-        "database-management-systems",
-        "computer-networks",
-        "python-programming",
-        "data-structures",
-        "algorithms",
-        "data-science",
-        "cybersecurity",
-        "frontend-engineering",
-        "computer-fundamentals"
-      ],
-      "csSection": "Section II Domain: Computer Science / Informatics Practices (308)",
-      "csUnits": [
-        "Section A (common): database concepts, SQL (DDL/DML, functions), computer networks (types, devices, topologies, MAC/IP)",
-        "Section B1 (Computer Science): Python exception and file handling, stack and queue, searching, sorting, hashing, understanding data, data communication, security aspects",
-        "Section B2 (Informatics Practices): SQL, data handling with pandas, descriptive statistics, plotting with Matplotlib, computer networks, societal impacts (IPR, FOSS, cyber laws, e-waste)"
-      ]
-    },
-    {
-      "id": "cuet-pg",
-      "name": "CUET PG",
-      "region": "India",
-      "category": "university-entrance",
-      "conductor": "NTA",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — discipline-specific papers; no common mathematics section (the UG exit level is the shelf's CUET scope)",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "cat",
-      "name": "CAT",
-      "region": "India",
-      "category": "management-entrance",
-      "conductor": "IIMs",
-      "status": "researched",
-      "researched": "the QA syllabus census (arithmetic-dominant: arithmetic, algebra, geometry and mensuration, number system, modern math; 22 questions/40 minutes) (web-checked 2026-11-10)",
-      "mathSection": "Quantitative Ability section",
-      "mathUnits": [
-        "arithmetic: percentages, profit-loss, interest, ratio, time-work, time-speed-distance, mixtures — the commercial family",
-        "algebra: equations, functions, logarithms, progressions, inequalities, maxima-minima",
-        "geometry and mensuration: triangles, circles, polygons, 3D solids",
-        "number system: divisibility, remainders, HCF/LCM, factors",
-        "modern math: P&C, probability, set theory, functions and graphs, number series"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "trigonometry",
-        "arithmetic-and-number-systems",
-        "combinatorics",
-        "probability-theory",
-        "set-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "clat",
-      "name": "CLAT",
-      "region": "India",
-      "category": "law-entrance",
-      "conductor": "Consortium of NLUs",
-      "status": "researched",
-      "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's adjacent upgrade): the official consortiumofnlus.ac.in CLAT UG question format verified live — 120 questions, one mark each; the five sections and their official weightages: Current Affairs including General Knowledge 28-32 questions (~25%), Legal Reasoning 28-32 (~25%), English Language 22-26 (~20%), Logical Reasoning 22-26 (~20%), Quantitative Techniques 10-14 (~10%, class-10 arithmetic and data interpretation). The political-science ch.1 register (power, authority, legitimacy, the state's definitions, the Constitution's making) prices the GK section's polity share directly",
-      "mathSection": "Quantitative Techniques section",
-      "mathUnits": [
-        "class-10 arithmetic",
-        "data interpretation"
-      ],
-      "coverageMap": [
-        "foundation-mathematics",
-        "quantitative-aptitude",
-        "statistics",
-        "political-science",
-        "law-and-legal-studies"
-      ],
-      "sourceUrls": [
-        "https://clat2026.consortiumofnlus.ac.in/clat-2026/ug-question-format.html",
-        "https://consortiumofnlus.ac.in/clat-2027/ug-syllabus.html"
-      ],
-      "note": "upgraded adjacent -> researched from the official consortium format page; the 28-32/28-32/22-26/22-26/10-14 split is the official register"
-    },
-    {
-      "id": "nda",
-      "name": "NDA",
-      "region": "India",
-      "category": "defence-entrance",
-      "conductor": "UPSC",
-      "status": "researched",
-      "researched": "the official mathematics syllabus census (algebra, matrices and determinants, trigonometry, geometry, calculus, vector algebra, statistics and probability) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics paper (300 marks)",
-      "mathUnits": [
-        "algebra (sets, Venn, relations, complex numbers, quadratics, binomial, log)",
-        "matrices and determinants",
-        "trigonometry (ratios, identities, inverse, heights and distances, properties of triangles)",
-        "analytical geometry (2D and 3D)",
-        "differential calculus + applications",
-        "integral calculus + differential equations",
-        "vector algebra",
-        "statistics and probability"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "linear-algebra",
-        "trigonometry",
-        "coordinate-geometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "probability-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "cds",
-      "name": "CDS",
-      "region": "India",
-      "category": "defence-entrance",
-      "conductor": "UPSC",
-      "status": "researched",
-      "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's second adjacent upgrade): the UPSC CDS written pattern verified live — IMA/INA/AFA three papers (English, General Knowledge, Elementary Mathematics, 100 marks each, 300 total; 120 questions per paper) and OTA two papers (English + GK, 200 total), two hours per paper with one-third negative marking; the GK paper spans current affairs, Indian history and culture, geography, polity, economics and general science — the polity share (roughly 17 of 120 questions in recent years) prices this lane's political-science register directly, and the Elementary Mathematics paper (arithmetic, number system, algebra, trigonometry, geometry, mensuration, statistics) is served by the maths shelf's written chapters",
-      "mathSection": "Elementary Mathematics paper",
-      "mathUnits": [
-        "arithmetic",
-        "algebra",
-        "trigonometry",
-        "geometry and mensuration",
-        "statistics"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "elementary-algebra",
-        "advanced-algebra",
-        "trigonometry",
-        "geometry",
-        "statistics",
-        "political-science",
-        "world-history",
-        "geography"
-      ],
-      "sourceUrls": [
-        "https://upsc.gov.in/exam/combined-defence-services"
-      ],
-      "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)"
-    },
-    {
-      "id": "ssc-cgl",
-      "name": "SSC CGL",
-      "region": "India",
-      "category": "govt-recruitment",
-      "conductor": "SSC",
-      "status": "researched",
-      "researched": "the tier-1/tier-2 quantitative aptitude syllabus (computation of whole numbers, decimals, fractions, relationships between numbers, profit and loss, discount...) (web-checked 2026-11-10)",
-      "mathSection": "Quantitative Aptitude (tier 1 + tier 2 paper 1)",
-      "mathUnits": [
-        "computation of whole numbers, decimals, fractions, ratio and proportion, percentage",
-        "profit and loss, discount, interest",
-        "time and work, time-speed-distance, mixtures and alligation",
-        "algebra (equations, surds, polynomials), geometry and mensuration",
-        "trigonometry, number system",
-        "data interpretation"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "geometry",
-        "trigonometry",
-        "statistics"
-      ]
-    },
-    {
-      "id": "ibps-po",
-      "name": "IBPS PO",
-      "region": "India",
-      "category": "banking",
-      "conductor": "IBPS",
-      "status": "adjacent",
-      "researched": "2026-11-10 — the banking aptitude census (Khattar QA's stated audience: Bank/LIC/Railways/SSC): simplification, approximation, number series, quadratic equations, arithmetic word problems, data interpretation and data sufficiency",
-      "mathSection": "Quantitative Aptitude section",
-      "mathUnits": [
-        "simplification and approximation",
-        "number series",
-        "quadratic equations",
-        "the arithmetic word-problem family",
-        "data interpretation and sufficiency"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "advanced-algebra",
-        "statistics"
-      ]
-    },
-    {
-      "id": "sbi-po",
-      "name": "SBI PO",
-      "region": "India",
-      "category": "banking",
-      "conductor": "SBI",
-      "status": "adjacent",
-      "researched": "2026-11-10 — the same banking aptitude census as IBPS PO (not separately web-checked this pass)",
-      "mathSection": "Quantitative Aptitude section",
-      "mathUnits": [
-        "the IBPS-family census",
-        "data interpretation"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "statistics"
-      ]
-    },
-    {
-      "id": "state-pscs",
-      "name": "State Public Service Commissions (group)",
-      "region": "India",
-      "category": "civil-service",
-      "conductor": "state PSCs",
-      "status": "adjacent",
-      "researched": "2026-11-10 — aptitude/prelims papers ride the CSAT scope (basic numeracy + data interpretation)",
-      "mathSection": "aptitude papers (varies by state)",
-      "mathUnits": [
-        "basic numeracy",
-        "data interpretation",
-        "reasoning"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "statistics",
-        "mathematical-logic"
-      ]
-    },
-    {
-      "id": "viteee",
-      "name": "VITEEE",
-      "region": "India",
-      "category": "engineering-entrance",
-      "conductor": "VIT",
-      "status": "researched",
-      "researched": "exam-gap lane run 1 (2026-11-29): the official VIT PDF (vit.ac.in, VITEEE 2026 MATHEMATICS) web-checked",
-      "mathSection": "Mathematics section",
-      "mathUnits": [
-        "matrices and their applications (algebra, determinants, adjoint and inverse, consistency)",
-        "trigonometry (functions, inverse functions, heights and distances — retained in VITEEE though dropped from JEE Main 2024)",
-        "complex numbers and quadratic equations",
-        "analytical geometry (2D straight lines/circles, 3D direction cosines/planes)",
-        "differential and integral calculus (limits, derivatives, applications, definite integrals, area, ODEs)",
-        "statistics and probability (distributions, standard deviation); linear programming"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "probability-theory",
-        "statistics",
-        "optimization-and-operations-research"
-      ]
-    },
-    {
-      "id": "state-cets",
-      "name": "State CETs (WBJEE / MHT-CET / KCET / COMEDK and kin)",
-      "region": "India",
-      "category": "engineering-entrance",
-      "conductor": "state bodies",
-      "status": "adjacent",
-      "researched": "2026-11-10 — the NCERT class 11/12 base with state-specific weightings (the JEE Main units minus the advanced tail); honest note: not separately web-checked this pass",
-      "mathSection": "Mathematics paper",
-      "mathUnits": [
-        "the NCERT 11/12 base",
-        "calculus and coordinate geometry typically heaviest"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "probability-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "iit-jam-math",
-      "name": "IIT JAM (Mathematics MA)",
-      "region": "India",
-      "category": "pg-entrance-mathematics",
-      "conductor": "IITs (rotating)",
-      "status": "researched",
-      "researched": "jam.iitkgp.ac.in MA syllabus PDF (real analysis; multivariable calculus and differential equations; linear algebra and algebra) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics (MA) paper",
-      "mathUnits": [
-        "real analysis: sequences and series of real numbers, functions of one real variable (continuity, differentiability, Riemann integration)",
-        "multivariable calculus and differential equations: partial derivatives, maxima-minima, double/triple integrals, vector calculus, linear ODEs",
-        "linear algebra and algebra: finite-dimensional vector spaces, matrices, eigenvalues, Cayley-Hamilton; groups, subgroups, cyclic/Lagrange basics"
-      ],
-      "coverageMap": [
-        "real-analysis",
-        "multivariable-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "abstract-algebra"
-      ]
-    },
-    {
-      "id": "ca-foundation",
-      "name": "CA Foundation (Paper 3: Quantitative Aptitude)",
-      "region": "India",
-      "category": "professional-qualification",
-      "conductor": "ICAI",
-      "status": "researched",
-      "researched": "icai.org Foundation course paper-3 contents (Part A business mathematics, Part B logical reasoning, Part C statistics) (web-checked 2026-11-10)",
-      "mathSection": "Paper 3: Business Mathematics, Logical Reasoning and Statistics",
-      "mathUnits": [
-        "business mathematics: ratio and proportion, indices, logarithms; equations (linear and quadratic); linear inequalities; simple and compound interest, time value of money, annuities, EMI; permutations and combinations, probability, set theory and functions",
-        "logical reasoning: number series, coding and decoding",
-        "statistics: central tendency, dispersion, correlation, probability distributions, index numbers"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "elementary-algebra",
-        "advanced-algebra",
-        "combinatorics",
-        "probability-theory",
-        "statistics",
-        "mathematical-logic"
-      ]
-    },
-    {
-      "id": "isi-admission",
-      "name": "ISI Admission Test (B.Stat / B.Math)",
-      "region": "India",
-      "category": "university-entrance-mathematics",
-      "conductor": "ISI (Kolkata/Bangalore)",
-      "status": "researched",
-      "researched": "admission.isical.ac.in syllabus/sample-questions page — algebra, geometry, trigonometry and calculus at the IIT-plus level, with the CMI entrance sharing this ground (web-checked 2026-11-10)",
-      "mathSection": "Mathematics paper (UGA)",
-      "mathUnits": [
-        "algebra at olympiad-adjacent depth (polynomials, inequalities)",
-        "geometry (synthetic + coordinate)",
-        "trigonometry",
-        "calculus (limits, derivatives, integrals)",
-        "number theory and combinatorics at the serious-problem level"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "number-theory",
-        "combinatorics"
-      ],
-      "note": "the CMI entrance rides the same scope — the olympiad craft census in Combinatorics ch. 6 and Number Theory's harder ground"
-    },
-    {
-      "id": "sat",
-      "name": "SAT (digital)",
-      "region": "International",
-      "category": "university-entrance",
-      "conductor": "College Board",
-      "status": "researched",
-      "researched": "satsuite.collegeboard.org math section (algebra; advanced math; problem-solving and data analysis; geometry and trigonometry) (web-checked 2026-11-10)",
-      "mathSection": "Math section (two adaptive modules)",
-      "mathUnits": [
-        "algebra (linear equations and systems, linear functions)",
-        "advanced math (nonlinear equations/functions, quadratics, exponentials)",
-        "problem-solving and data analysis (ratios, percentages, statistics, probability)",
-        "geometry and trigonometry"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "trigonometry",
-        "statistics",
-        "probability-theory",
-        "quantitative-aptitude"
-      ]
-    },
-    {
-      "id": "act",
-      "name": "ACT",
-      "region": "International",
-      "category": "university-entrance",
-      "conductor": "ACT Inc.",
-      "status": "researched",
-      "researched": "act.org math-test description (preparing for higher math: algebra, functions, geometry, statistics and probability, number and quantity) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics test (60 questions)",
-      "mathUnits": [
-        "number and quantity (real and complex numbers, vectors, matrices)",
-        "algebra and functions",
-        "geometry (incl. trigonometric ratios)",
-        "statistics and probability",
-        "integration of skills (modeling)"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "linear-algebra",
-        "geometry",
-        "trigonometry",
-        "statistics",
-        "probability-theory"
-      ]
-    },
-    {
-      "id": "ap",
-      "name": "Advanced Placement (Calculus AB/BC, Statistics)",
-      "region": "International",
-      "category": "school-leaving",
-      "conductor": "College Board",
-      "status": "researched",
-      "researched": "AP Calculus BC course topics (limits, derivatives, integrals, differential equations, series; parametric/polar/vector) + AP Statistics scope (web-checked 2026-11-10) + AP Computer Science A course units (apcentral.collegeboard.org; web-checked 2026-11-15)",
-      "mathSection": "AP Calculus AB/BC; AP Statistics",
-      "mathUnits": [
-        "precalculus (2023 course): polynomial and rational functions; exponential and logarithmic functions; trigonometric and polar functions; parametric functions and rates of change",
-        "limits and continuity",
-        "differentiation + applications (motion, optimization)",
-        "integration + applications",
-        "differential equations (incl. logistic)",
-        "series (convergence, Taylor/Maclaurin, radius)",
-        "parametric, polar and vector functions",
-        "statistics: exploratory data analysis, sampling, confidence, tests"
-      ],
-      "coverageMap": [
-        "differential-calculus",
-        "integral-calculus",
-        "multivariable-calculus",
-        "differential-equations",
-        "real-analysis",
-        "statistics",
-        "java-programming",
-        "object-oriented-programming",
-        "data-structures",
-        "algorithms",
-        "cybersecurity"
-      ],
-      "csSection": "AP Computer Science A (4 units) + CSP neighbours",
-      "csUnits": [
-        "Unit 1 Using Objects and Methods; Unit 2 Selection and Iteration; Unit 3 Class Creation; Unit 4 Data Collections (arrays, ArrayList, 2D arrays, searching, sorting, recursion, algorithm analysis); responsible computing ethics"
-      ]
-    },
-    {
-      "id": "ib",
-      "name": "International Baccalaureate (AA/AI, SL/HL)",
-      "region": "International",
-      "category": "school-leaving",
-      "conductor": "IBO",
-      "status": "researched",
-      "researched": "ibo.org DP mathematics courses (AA and AI, SL/HL subject briefs: number and algebra, functions, geometry and trigonometry, statistics and probability, calculus) (web-checked 2026-11-10) + IB DP Computer Science (the new 2027 themes via computersciencewiki.org mirror + ibo.org subject brief; web-checked 2026-11-15)",
-      "mathSection": "Mathematics AA or AI (SL/HL)",
-      "mathUnits": [
-        "number and algebra (exponents, logs, sequences, binomial; AA HL: complex numbers, proof)",
-        "functions (families, transformations, inverses, composition)",
-        "geometry and trigonometry (circle theorems, sine/cosine rules, identities; vectors at HL)",
-        "statistics and probability (descriptive statistics, distributions, hypothesis testing)",
-        "calculus (limits, derivatives, integrals, differential equations, series at AA HL)"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "elementary-algebra",
-        "geometry",
-        "trigonometry",
-        "coordinate-geometry",
-        "statistics",
-        "probability-theory",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "real-analysis",
-        "computer-fundamentals",
-        "computer-organization-architecture",
-        "operating-systems",
-        "compiler-design",
-        "computer-networks",
-        "cybersecurity",
-        "database-management-systems",
-        "big-data-engineering",
-        "machine-learning",
-        "optimization-and-operations-research",
-        "algorithms",
-        "python-programming",
-        "data-structures",
-        "object-oriented-programming",
-        "javascript-and-web-technologies",
-        "java-programming"
-      ],
-      "csSection": "DP Computer Science (the 2027 course: Theme A concepts, Theme B computational thinking; the legacy guide options through 2026)",
-      "csUnits": [
-        "Theme A: computer fundamentals (hardware, data representation, operating systems, translation HL), networking, databases (incl. alternative databases and warehouses HL), machine learning",
-        "Theme B: computational thinking approaches, programming (fundamentals, constructs, data structures, algorithms, file processing), OOP (single and multiple classes HL), abstract data types",
-        "Legacy options (through 2026): system fundamentals, computer organization, networks, abstract data structures HL, databases, modelling and simulation, web science, OOP"
-      ]
-    },
-    {
-      "id": "a-levels",
-      "name": "Cambridge/Edexcel A-Level Mathematics (and Further)",
-      "region": "International",
-      "category": "school-leaving",
-      "conductor": "Cambridge/Pearson",
-      "status": "researched",
-      "researched": "Pearson Edexcel A-Level Mathematics specification topic list + Cambridge 9709 pure 2/3 scope (web-checked 2026-11-10) + Cambridge 9618 2026 syllabus PDF (cambridgeinternational.org/Images/697372-2026-syllabus.pdf — 20 content sections; web-checked 2026-11-15)",
-      "mathSection": "Pure Mathematics 1-4 (+ Mechanics, Statistics)",
-      "mathUnits": [
-        "proof, algebra and functions (incl. modulus, partial fractions, composite/inverse, transformations)",
-        "coordinate geometry",
-        "sequences and series",
-        "trigonometry (identities, equations, reciprocal/inverse, double-angle)",
-        "exponentials and logarithms",
-        "differentiation + applications (chain/product/quotient, implicit, parametric)",
-        "integration + applications (substitution, parts, partial fractions, numerical methods, differential equations)",
-        "vectors",
-        "statistics: sampling, distributions, hypothesis testing",
-        "mechanics: kinematics, Newton, moments",
-        "Further pure: complex numbers, matrices, further calculus, polar coordinates, hyperbolics, differential equations"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "complex-analysis",
-        "statistics",
-        "probability-theory",
-        "numerical-analysis",
-        "computer-fundamentals",
-        "computer-organization-architecture",
-        "digital-logic-design",
-        "computer-networks",
-        "operating-systems",
-        "compiler-design",
-        "cybersecurity",
-        "cryptography",
-        "database-management-systems",
-        "algorithms",
-        "data-structures",
-        "programming-languages-paradigms",
-        "python-programming",
-        "software-engineering",
-        "artificial-intelligence"
-      ],
-      "csSection": "Cambridge International AS & A Level Computer Science 9618 (20 sections)",
-      "csUnits": [
-        "AS: information representation (data, multimedia, compression), communication/networks, hardware and logic gates, processor fundamentals (assembly, bit manipulation), system software, security, ethics and ownership, databases, algorithm design (computational thinking, pseudocode, flowcharts)",
-        "AS programming: data types and structures (arrays, files, ADTs), programming constructs, software development life cycle",
-        "A2: user-defined types and file organisation, floating-point, protocols and switching, virtual machines, Boolean algebra, translation software, encryption and digital certificates, AI, recursion, further programming paradigms"
-      ]
-    },
-    {
-      "id": "igcse",
-      "name": "IGCSE / O-Level Mathematics (Extended)",
-      "region": "International",
-      "category": "school-leaving",
-      "conductor": "Cambridge/Edexcel",
-      "status": "researched",
-      "researched": "exam-gap lane run 1 (2026-11-29): the Cambridge 0606 syllabus (2025-2027) web-checked",
-      "mathSection": "Cambridge IGCSE Mathematics (0580) and Additional Mathematics (0606)",
-      "mathUnits": [
-        "0580: number, algebra, geometry, mensuration, coordinate geometry, trigonometry, vectors, transformations, probability, statistics",
-        "0606 Additional: functions, quadratic functions, factors of polynomials, equations/inequalities, indices/surds/logarithms",
-        "0606 Additional: coordinate geometry (lines, circles), trigonometry (identities, equations, graphs), calculus (differentiation, integration, kinematics), binomial expansion, vectors in 2D"
-      ],
-      "coverageMap": [
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "probability-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "gaokao",
-      "name": "Gaokao (national college entrance examination)",
-      "region": "China",
-      "category": "university-entrance",
-      "conductor": "Ministry of Education",
-      "status": "researched",
-      "researched": "the standard content census (functions and derivatives, trigonometric functions, sequences, solid geometry, analytic geometry, probability and statistics, inequalities) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics (science/humanities tracks)",
-      "mathUnits": [
-        "sets and logic",
-        "functions (monotonicity, parity, transformations) and derivatives",
-        "trigonometric functions and triangle solutions",
-        "sequences (AP/GP and recursion)",
-        "inequalities (linear, quadratic, AM-GM)",
-        "solid geometry (space lines/planes, vectors)",
-        "analytic geometry (lines, circles, conics at depth)",
-        "counting, probability and statistics",
-        "complex numbers and vectors"
-      ],
-      "coverageMap": [
-        "set-theory",
-        "mathematical-logic",
-        "advanced-algebra",
-        "trigonometry",
-        "coordinate-geometry",
-        "geometry",
-        "differential-calculus",
-        "combinatorics",
-        "probability-theory",
-        "statistics",
-        "linear-algebra"
-      ]
-    },
-    {
-      "id": "korean-csat",
-      "name": "Korean CSAT (Suneung) Mathematics",
-      "region": "Korea",
-      "category": "university-entrance",
-      "conductor": "KICE",
-      "status": "researched",
-      "researched": "the Suneung mathematics area census (common Mathematics I + II; elective: Probability and Statistics / Calculus / Geometry) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics area (30 questions)",
-      "mathUnits": [
-        "Math I: exponentials/logs, trigonometric functions, sequences",
-        "Math II: limits of sequences/continuity, polynomial calculus, limits/derivatives of exponential-log-trig functions",
-        "elective Calculus: integrals, applications",
-        "elective Probability and Statistics: probability, statistics",
-        "elective Geometry: analytic geometry, vectors in space"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "coordinate-geometry",
-        "probability-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "eju",
-      "name": "EJU (Examination for Japanese University Admission)",
-      "region": "Japan",
-      "category": "university-entrance",
-      "conductor": "JASSO",
-      "status": "researched",
-      "researched": "jasso.go.jp mathematics syllabus (Course 1 topics 1-7; Course 2 all 20) (web-checked 2026-11-10)",
-      "mathSection": "Mathematics (Course 1 / Course 2)",
-      "mathUnits": [
-        "Course 1: expressions and calculation, sets and propositions, quadratic functions and graphs, trigonometric ratios, plane/3D geometry",
-        "Course 2 adds: various expressions (complex numbers, polynomials), sequences and series, vectors, the calculus family (differentiation/integration incl. applications and extensions), linear programming, probability and statistics, complex planes"
-      ],
-      "coverageMap": [
-        "set-theory",
-        "mathematical-logic",
-        "advanced-algebra",
-        "trigonometry",
-        "geometry",
-        "coordinate-geometry",
-        "linear-algebra",
-        "differential-calculus",
-        "integral-calculus",
-        "optimization-and-operations-research",
-        "probability-theory",
-        "statistics",
-        "complex-analysis"
-      ]
-    },
-    {
-      "id": "gre",
-      "name": "GRE General Test",
-      "region": "International",
-      "category": "pg-entrance",
-      "conductor": "ETS",
-      "status": "researched",
-      "researched": "ets.org GRE quantitative reasoning content (arithmetic, algebra, geometry, data analysis categories) (web-checked 2026-11-10)",
-      "mathSection": "Quantitative Reasoning (2 sections)",
-      "mathUnits": [
-        "arithmetic: integers, divisibility, factorization, primes, remainders, fractions, ratio, percents",
-        "algebra: expressions, equations, inequalities, functions, graphs, word problems, quadratics, coordinate",
-        "geometry: parallel/perpendicular lines, triangles (incl. special), circles, polygons, 3D solids, area/perimeter/volume",
-        "data analysis: descriptive statistics, counting methods, probability, interpretation of tables/graphs"
-      ],
-      "coverageMap": [
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "statistics",
-        "probability-theory",
-        "combinatorics",
-        "quantitative-aptitude"
-      ]
-    },
-    {
-      "id": "gmat",
-      "name": "GMAT (Focus Edition)",
-      "region": "International",
-      "category": "management-entrance",
-      "conductor": "GMAC",
-      "status": "researched",
-      "researched": "mba.com exam content (quantitative reasoning: 21 problem-solving questions on arithmetic and algebra; the two-statement data-sufficiency format lives in the Data Insights section) (web-checked 2026-11-10)",
-      "mathSection": "Quantitative Reasoning + Data Insights",
-      "mathUnits": [
-        "arithmetic (numbers, ratios, percents, rates)",
-        "algebra (equations, inequalities, functions)",
-        "word problems at business register",
-        "data sufficiency (in Data Insights) + graph/table/DS-style reasoning"
-      ],
-      "coverageMap": [
-        "quantitative-aptitude",
-        "elementary-algebra",
-        "advanced-algebra",
-        "statistics"
-      ]
-    },
-    {
-      "id": "lsat",
-      "name": "LSAT",
-      "region": "International",
-      "category": "law-entrance",
-      "conductor": "LSAC",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — analytical reasoning and logic, not mathematics (no quantitative section)",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "mcat",
-      "name": "MCAT",
-      "region": "International",
-      "category": "medical-entrance",
-      "conductor": "AAMC",
-      "status": "researched",
-      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract)",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": [
-        "anatomy"
-      ],
-      "coverageDetail": [
-        {
-          "book": "anatomy",
-          "chapter": 1,
-          "lessons": [
-            "anat-the-position-and-the-terms-by-drill",
-            "anat-the-three-planes-with-the-imaging-correlate",
-            "anat-the-nine-region-map-held",
-            "anat-the-surgical-safety-honesty"
-          ],
-          "examUnit": "Biological foundations passages (indirect: the anatomical language of the bio/biochem frames)"
-        }
-      ],
-      "note": "upgraded from not-applicable at run 4 with the honest indirect-scope verdict (AAMC frame; no dedicated anatomy domain)"
-    },
-    {
-      "id": "ucat",
-      "name": "UCAT",
-      "region": "UK/AU/NZ",
-      "category": "medical-entrance",
-      "conductor": "UCAT Consortium",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — no mathematics section (verbal/decision/situational reasoning)",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "ielts",
-      "name": "IELTS",
-      "region": "International",
-      "category": "language",
-      "conductor": "British Council/IDP/Cambridge",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "toefl",
-      "name": "TOEFL",
-      "region": "International",
-      "category": "language",
-      "conductor": "ETS",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "jlpt",
-      "name": "JLPT",
-      "region": "Japan",
-      "category": "language",
-      "conductor": "JEES",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "goethe",
-      "name": "Goethe-Zertifikat",
-      "region": "Germany",
-      "category": "language",
-      "conductor": "Goethe-Institut",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "delf-dalf",
-      "name": "DELF / DALF",
-      "region": "France",
-      "category": "language",
-      "conductor": "CIEP",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "dele",
-      "name": "DELE",
-      "region": "Spain",
-      "category": "language",
-      "conductor": "Instituto Cervantes",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "hsk",
-      "name": "HSK",
-      "region": "China",
-      "category": "language",
-      "conductor": "Chinese Testing International",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "topik",
-      "name": "TOPIK",
-      "region": "Korea",
-      "category": "language",
-      "conductor": "NIIED",
-      "status": "not-applicable",
-      "researched": "2026-11-10 — language examination",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": []
-    },
-    {
-      "id": "imo",
-      "name": "IMO (International Mathematical Olympiad)",
-      "region": "International",
-      "category": "olympiad",
-      "conductor": "IMO Foundation",
-      "status": "researched",
-      "researched": "the standard subject classification (algebra, combinatorics, geometry, number theory — the L6 problem craft; olympiad arc mapped in the full-shelf planning pass) (web-checked 2026-11-10)",
-      "mathSection": "6-problem, 2-day paper",
-      "mathUnits": [
-        "algebra (functional equations, inequalities, polynomials)",
-        "combinatorics (counting, extremal, Ramsey-style)",
-        "geometry (synthetic, the L1-L6 ladder)",
-        "number theory (divisibility, congruences, orders)"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "combinatorics",
-        "geometry",
-        "number-theory",
-        "real-analysis",
-        "trigonometry",
-        "mathematical-logic"
-      ]
-    },
-    {
-      "id": "amc-aime-usamo",
-      "name": "AMC 10/12 → AIME → USAMO/USAJMO (the MAA ladder)",
-      "region": "USA",
-      "category": "olympiad",
-      "conductor": "MAA",
-      "status": "researched",
-      "researched": "MAA competition census (pre-calculus scope: algebra, geometry, number theory, combinatorics; AIME adds probability; USAMO full proofs across the four) (web-checked 2026-11-10)",
-      "mathSection": "AMC 25-question / AIME 15 / USAMO 2-day proofs",
-      "mathUnits": [
-        "algebra (incl. complex numbers, polynomials)",
-        "geometry (Ptolemy and the classical census)",
-        "number theory",
-        "combinatorics and probability",
-        "USAMO-proof craft"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "geometry",
-        "number-theory",
-        "combinatorics",
-        "probability-theory",
-        "real-analysis"
-      ]
-    },
-    {
-      "id": "putnam",
-      "name": "William Lowell Putnam Mathematical Competition",
-      "region": "USA/Canada",
-      "category": "olympiad",
-      "conductor": "MAA",
-      "status": "researched",
-      "researched": "the Putnam topic census (geometry, algebra, trigonometry, calculus, linear algebra, combinatorics, probability, number theory, complex numbers — undergraduate problem-solving) (web-checked 2026-11-10)",
-      "mathSection": "12-problem, 2-session paper",
-      "mathUnits": [
-        "calculus and real analysis at problem depth",
-        "algebra and linear algebra",
-        "combinatorics and probability",
-        "number theory",
-        "complex numbers and geometry"
-      ],
-      "coverageMap": [
-        "real-analysis",
-        "differential-calculus",
-        "integral-calculus",
-        "linear-algebra",
-        "abstract-algebra",
-        "combinatorics",
-        "probability-theory",
-        "number-theory",
-        "complex-analysis",
-        "geometry"
-      ]
-    },
-    {
-      "id": "euclid",
-      "name": "Euclid Contest (CEMC, Waterloo)",
-      "region": "Canada/International",
-      "category": "olympiad",
-      "conductor": "University of Waterloo CEMC",
-      "status": "researched",
-      "researched": "cemc.uwaterloo.ca contest page (senior secondary: algebra, number theory, geometry, logic at grade-12 depth, short-answer + full-solution) (web-checked 2026-11-10)",
-      "mathSection": "2.5-hour paper",
-      "mathUnits": [
-        "algebra",
-        "number theory",
-        "geometry",
-        "logic and problem-solving craft"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "number-theory",
-        "geometry",
-        "mathematical-logic"
-      ]
-    },
-    {
-      "id": "step",
-      "name": "Cambridge STEP (II and III)",
-      "region": "UK",
-      "category": "university-entrance-mathematics",
-      "conductor": "Cambridge Assessment Admissions",
-      "status": "researched",
-      "researched": "the STEP 2/3 specification census (pure: polynomials, advanced algebra, calculus incl. advanced differentiation/integration, complex numbers, trigonometric identities, series expansions, probability; plus mechanics) (web-checked 2026-11-10)",
-      "mathSection": "3-hour paper each (12 questions)",
-      "mathUnits": [
-        "advanced algebra (incl. inequalities, series, binomial)",
-        "advanced calculus (differentiation/integration at STEP depth)",
-        "complex numbers",
-        "trigonometric identities",
-        "probability",
-        "mechanics"
-      ],
-      "coverageMap": [
-        "advanced-algebra",
-        "differential-calculus",
-        "integral-calculus",
-        "complex-analysis",
-        "trigonometry",
-        "probability-theory",
-        "real-analysis"
-      ]
-    },
-    {
-      "id": "oxford-mat",
-      "name": "Oxford MAT (Mathematics Admissions Test)",
-      "region": "UK",
-      "category": "university-entrance-mathematics",
-      "conductor": "University of Oxford",
-      "status": "researched",
-      "researched": "maths.ox.ac.uk MAT syllabus (polynomials, algebra, differentiation, integration, graphs, logarithms and powers, transformations, geometry) (web-checked 2026-11-10)",
-      "mathSection": "2.5-hour paper (multiple-choice + long)",
-      "mathUnits": [
-        "polynomials (quadratic formula, division, factor theorem)",
-        "algebra: simultaneous equations, inequalities, binomial",
-        "differentiation and integration",
-        "graphs and transformations",
-        "logarithms and powers",
-        "geometry (2D/trig)"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "differential-calculus",
-        "integral-calculus",
-        "trigonometry",
-        "geometry",
-        "coordinate-geometry"
-      ]
-    },
-    {
-      "id": "tmua",
-      "name": "TMUA (Test of Mathematics for University Admission)",
-      "region": "UK",
-      "category": "university-entrance-mathematics",
-      "conductor": "UAT/Cambridge",
-      "status": "researched",
-      "researched": "the TMUA content specification PDF (A-Level mathematics base + GCSE; two 75-minute papers of 20 MCQ; paper 2 stresses the logic of argument) (web-checked 2026-11-10)",
-      "mathSection": "Paper 1 + Paper 2",
-      "mathUnits": [
-        "A-Level pure base (algebra, functions, calculus, trigonometry, series, exponentials/logs, vectors)",
-        "proof and the logic of argument (paper 2: identifying conclusions, necessary/sufficient conditions)",
-        "GCSE geometry and statistics base"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "differential-calculus",
-        "integral-calculus",
-        "trigonometry",
-        "coordinate-geometry",
-        "mathematical-logic",
-        "statistics"
-      ]
-    },
-    {
-      "id": "fe-ncees",
-      "name": "FE (Fundamentals of Engineering) exam",
-      "region": "USA",
-      "category": "professional-licensing",
-      "conductor": "NCEES",
-      "status": "researched",
-      "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10) + exam-gap RUN 7 (2026-12-10): the NCEES FE Mechanical CBT specs PDF (ncees.org FE-Mechanical-CBT-specs.pdf) fetched; item 11 Thermodynamics carries 10-15 questions across topics A-K (properties of ideal gases and pure substances; energy transfers; laws of thermodynamics; processes; performance of components; power cycles; refrigeration and heat pump cycles; nonreacting mixtures; psychrometrics; HVAC; combustion). Thermodynamics ch.1 covers topics A/C/D at first-pass depth.",
-      "mathSection": "Mathematics + Probability and Statistics sections (all discipline specs)",
-      "mathUnits": [
-        "engineering mathematics: algebra, trigonometry, exponential/logarithmic functions, analytic geometry, calculus (single + partial), linear algebra, differential equations, numerical methods",
-        "probability and statistics: distributions, estimation, confidence, regression, curve fitting"
-      ],
-      "coverageMap": [
-        "mathematical-methods-for-engineering",
-        "differential-calculus",
-        "integral-calculus",
-        "multivariable-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "numerical-analysis",
-        "probability-theory",
-        "statistics",
-        "thermodynamics"
-      ]
-    },
-    {
-      "id": "ipho",
-      "name": "IPhO (Physics)",
-      "region": "International",
-      "category": "olympiad",
-      "conductor": "IPhO",
-      "status": "adjacent",
-      "researched": "2026-11-10 — physics; the mathematics shelf (calculus, vectors, differential equations) is the tool chest",
-      "mathSection": "-",
-      "mathUnits": [
-        "the calculus/vector shelf as tools"
-      ],
-      "coverageMap": [
-        "differential-calculus",
-        "integral-calculus",
-        "multivariable-calculus",
-        "differential-equations"
-      ]
-    },
-    {
-      "id": "icho",
-      "name": "IChO (Chemistry)",
-      "region": "International",
-      "category": "olympiad",
-      "conductor": "IChO",
-      "status": "adjacent",
-      "researched": "2026-11-10 — chemistry; arithmetic/algebra as tools",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": [
-        "foundation-mathematics",
-        "elementary-algebra"
-      ]
-    },
-    {
-      "id": "ibio",
-      "name": "IBO (Biology)",
-      "region": "International",
-      "category": "olympiad",
-      "conductor": "IBO",
-      "status": "researched",
-      "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool",
-      "mathSection": "-",
-      "mathUnits": [],
-      "coverageMap": [
-        "cell-biology",
-        "genetics",
-        "ecology",
-        "evolution",
-        "statistics"
-      ]
-    },
-    {
-      "id": "ioi",
-      "name": "IOI (Informatics)",
-      "region": "International",
-      "category": "olympiad",
-      "conductor": "IOI",
-      "status": "adjacent",
-      "researched": "2026-11-10 — computer science; the Discrete Mathematics + Combinatorics ground is the closest shelf neighbour + IOI Syllabus 2024 (ioinformatics.org/files/ioi-syllabus-2024.pdf — the ✓-category census; web-checked 2026-11-15)",
-      "mathSection": "-",
-      "mathUnits": [
-        "algorithmic thinking, graphs, counting"
-      ],
-      "coverageMap": [
-        "discrete-mathematics",
-        "combinatorics",
-        "mathematical-logic",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "geometry",
-        "number-theory",
-        "probability-theory",
-        "set-theory",
-        "c-programming",
-        "python-programming",
-        "algorithms",
-        "data-structures",
-        "software-engineering",
-        "computer-fundamentals",
-        "theory-of-computation"
-      ],
-      "csSection": "IOI syllabus (the ✓-category census)",
-      "csUnits": [
-        "Mathematics: integers and modular arithmetic, primes, fractions and percentages, plane geometry (points, vectors, polygons, distances)",
-        "Discrete structures: functions, relations and sets, basic logic, proof techniques, counting, graphs and trees, discrete probability",
-        "Programming fundamentals: constructs, problem-solving, fundamental data structures, recursion",
-        "Algorithms and complexity: analysis, algorithmic strategies, the algorithm census (number-theoretic, sorting, graph, string), the data-structure census (heaps, union-find, balanced trees, tries), amortized and geometric algorithms, BNF",
-        "Software engineering: lightweight design, APIs, tools and environments",
-        "Computer literacy: basic computer structure, OS, development tools, file management"
-      ]
-    },
-    {
-      "id": "ntse-inspire",
-      "name": "NTSE / INSPIRE (India, talent search)",
-      "region": "India",
-      "category": "olympiad",
-      "conductor": "NCERT/DST",
-      "status": "adjacent",
-      "researched": "2026-11-10 — NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSIPRE-SHE rides board marks (no separate math paper)",
-      "mathSection": "MAT/SAT (NTSE)",
-      "mathUnits": [
-        "school-level mathematical aptitude",
-        "NCERT class 10 base"
-      ],
-      "coverageMap": [
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "geometry",
-        "statistics"
-      ]
-    },
-    {
-      "id": "bitsat",
-      "name": "BITSAT",
-      "region": "India",
-      "category": "engineering-entrance",
-      "conductor": "BITS Pilani",
-      "status": "researched",
-      "researched": "exam-gap lane run 1 (2026-11-29): the 2026 syllabus web-checked (Algebra, Trigonometry, 2D/3D Coordinate Geometry, Differential Calculus, Integral Calculus, ODEs, Vectors, Statistics, Linear Programming, Probability)",
-      "mathSection": "Mathematics (Part B of the PCMB paper)",
-      "mathUnits": [
-        "algebra (complex numbers, quadratic equations, sequences and series, logarithms, exponential, permutations and combinations, binomial theorem, matrices and determinants, sets relations functions)",
-        "trigonometry (functions, identities, equations, inverse functions, heights and distances)",
-        "two-dimensional coordinate geometry (straight lines, circles, conic sections)",
-        "three-dimensional geometry (direction cosines, planes and lines)",
-        "differential calculus (limits, continuity, differentiability, applications, maxima and minima)",
-        "integral calculus (indefinite/definite, area, ODEs)",
-        "vectors (algebra, dot and cross products, applications)",
-        "statistics (mean, median, mode, variance, standard deviation) and linear programming",
-        "probability (addition/multiplication rules, conditional probability, Bayes, distributions)"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "probability-theory",
-        "statistics",
-        "optimization-and-operations-research"
-      ]
-    },
-    {
-      "id": "singapore-h2-math",
-      "name": "Singapore-Cambridge GCE A-Level H2 Mathematics (9758)",
-      "region": "Singapore",
-      "category": "school-leaving",
-      "conductor": "SEAB / MOE",
-      "status": "researched",
-      "researched": "exam-gap lane run 1 (2026-11-29): SEAB 2026 syllabus list web-checked; the 9758 topic registers (functions, graphs, vectors, complex numbers, calculus, probability and statistics incl. sampling, hypothesis testing, regression)",
-      "mathSection": "H2 Mathematics (paper 1 + paper 2)",
-      "mathUnits": [
-        "functions and graphs (incl. transformations, conic sections as loci)",
-        "equations and inequalities; system of linear equations",
-        "sequences and series (AP/GP, sigma notation, method of differences)",
-        "vectors (2D/3D, lines and planes, dot/cross products)",
-        "complex numbers (cartesian/polar, loci, de Moivre)",
-        "calculus (limits, differentiation, integration, Maclaurin series, differential equations, kinematics)",
-        "probability and statistics (probability, discrete random variables, normal distribution, sampling, estimation, hypothesis testing, correlation and regression)"
-      ],
-      "coverageMap": [
-        "elementary-algebra",
-        "advanced-algebra",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "differential-equations",
-        "linear-algebra",
-        "probability-theory",
-        "statistics"
-      ]
-    },
-    {
-      "id": "hkdse",
-      "name": "Hong Kong DSE Mathematics (Compulsory + Extended M1/M2)",
-      "region": "Hong Kong SAR",
-      "category": "school-leaving",
-      "conductor": "HKEAA",
-      "status": "researched",
-      "researched": "exam-gap lane run 1 (2026-11-29): EDB senior-secondary curriculum + HKEAA subject pages web-checked",
-      "mathSection": "Mathematics Compulsory Part; Extended Part M1 (Calculus and Statistics) or M2 (Algebra and Calculus)",
-      "mathUnits": [
-        "compulsory: number systems, percentages, rate and ratio, estimation",
-        "compulsory: algebraic expressions, equations, inequalities, functions",
-        "compulsory: mensuration, coordinate geometry, trigonometry, geometry",
-        "compulsory: probability (simple), statistics (data representation, measures of centre and spread, box plots)",
-        "M1: binomial/expansion, exponential and logarithmic functions; calculus (differentiation, integration and applications)",
-        "M1: probability and statistics (permutation/combination, discrete distributions binomial/geometric/Poisson, normal, point/interval estimation, hypothesis tests)",
-        "M2: algebra (determinants, vectors, complex numbers), calculus (limits, differentiation, integration, series)"
-      ],
-      "coverageMap": [
-        "foundation-mathematics",
-        "arithmetic-and-number-systems",
-        "elementary-algebra",
-        "advanced-algebra",
-        "geometry",
-        "coordinate-geometry",
-        "trigonometry",
-        "differential-calculus",
-        "integral-calculus",
-        "linear-algebra",
-        "probability-theory",
-        "statistics",
-        "quantitative-aptitude"
-      ]
-    },
-    {
-      "id": "fmge",
-      "name": "FMGE (Foreign Medical Graduate Examination)",
-      "region": "India",
-      "category": "medical-licensure",
-      "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
-      "status": "researched",
-      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground)",
-      "coverageMap": [
-        "anatomy"
-      ],
-      "coverageDetail": [
-        {
-          "book": "anatomy",
-          "chapter": 1,
-          "lessons": [
-            "anat-the-position-and-the-terms-by-drill",
-            "anat-the-three-planes-with-the-imaging-correlate",
-            "anat-the-nine-region-map-held",
-            "anat-the-surgical-safety-honesty"
-          ],
-          "examUnit": "Pre-clinical: Anatomy (the professional register: position, terms, planes, regions, quadrants)"
-        }
-      ],
-      "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)"
-    },
-    {
-      "id": "usmle-step1",
-      "name": "USMLE Step 1",
-      "region": "International (United States)",
-      "category": "medical-licensure",
-      "conductor": "NBME / FSMB (the USMLE program)",
-      "status": "researched",
-      "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes)",
-      "coverageMap": [
-        "anatomy"
-      ],
-      "coverageDetail": [
-        {
-          "book": "anatomy",
-          "chapter": 1,
-          "lessons": [
-            "anat-the-position-and-the-terms-by-drill",
-            "anat-the-three-planes-with-the-imaging-correlate",
-            "anat-the-nine-region-map-held",
-            "anat-the-surgical-safety-honesty"
-          ],
-          "examUnit": "Foundational science within the organ-system domains (the plane/region language of image-based stems)"
-        }
-      ],
-      "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"
-    },
-    {
-      "id": "ies-iss",
-      "name": "IES / ISS (Indian Economic Service / Indian Statistical Service)",
-      "region": "India",
-      "category": "civil-services",
-      "conductor": "UPSC",
-      "status": "researched",
-      "coverageMap": [
-        "macroeconomics",
-        "microeconomics",
-        "statistics-for-economics",
-        "statistics"
-      ],
-      "researched": "exam-gap lane RUN 5 (2026-12-09, the economics-commerce rotation's NEW-DISCIPLINE flagship verification): the UPSC-conducted IES/ISS examination carries general economics papers I-V (IES) with the national-income accounting register at its core — the official ies.gov.in 'arthapedia' concept pages verified live this fire: the GVA identity chain (GVA at factor cost + production taxes - production subsidies = GVA at basic prices; GDP at market prices = GVA at basic prices + product taxes - product subsidies) with the official production/product tax-and-subsidy examples, the CSO-as-estimator lineage, and the 2011-12 revised-series register. Macro ch.1 'National Income Accounting' (the three lenses, the deflator, the limits register, the Indian register) closes the IES ground for the national-income unit; the syllabus rows also name growth, public finance and international economics - the macro book's chapters 2-10 and the sibling econ books queue them.",
-      "sources": [
-        "ies-arthapedia-gva",
-        "ugc-net-econ-syllabus"
-      ]
+     "book": "cell-biology",
+     "chapter": 1,
+     "lessons": [
+      "cell-the-doctrines-arc",
+      "cell-resolution-against-magnification",
+      "cell-the-two-electron-microscopes",
+      "cell-the-centrifuges-layers"
+     ],
+     "examUnit": "Unit III Cell Structure and Function (cell theory; cell as the basic unit of life)"
     }
-  ],
-  "coverageMaps": [
+   ]
+  },
+  {
+   "id": "upsc-cse",
+   "name": "UPSC Civil Services Examination",
+   "region": "India",
+   "category": "civil-service",
+   "conductor": "UPSC",
+   "status": "researched",
+   "researched": "CSAT paper 2 scope (comprehension, logical reasoning and analytical ability, general mental ability, basic numeracy, data interpretation; basic-numeracy topic census) (web-checked 2026-11-10)",
+   "mathSection": "CSAT Paper 2 (qualifying, 33%)",
+   "mathUnits": [
+    "basic numeracy: HCF/LCM, ratio and proportion, mixture and alligation, time-speed-distance, time and work, averages, percentages",
+    "data interpretation (charts, graphs, tables)",
+    "logical reasoning and general mental ability (number series, codes — Mathematical Logic's ground)"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "statistics",
+    "mathematical-logic"
+   ]
+  },
+  {
+   "id": "gate",
+   "name": "GATE",
+   "region": "India",
+   "category": "pg-entrance-engineering",
+   "conductor": "IISc/IITs",
+   "status": "researched",
+   "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf — the ten sections; web-checked 2026-11-15) + exam-gap RUN 7 (2026-12-10, the engineering rotation NEW-DISCIPLINE flagship verification): the GATE 2026 ME syllabus PDF (gate2026.iitg.ac.in ME_2026_Syllabus.pdf) fetched and its Section 3 Thermodynamics line transcribed VERBATIM: \"Thermodynamic systems and processes; properties of pure substances, behavior of ideal and real gases; zeroth and first laws of thermodynamics, calculation of work and heat in various processes; second law of thermodynamics; thermodynamic property charts and tables, availability and irreversibility; thermodynamic relations\" + the Applications line (compressors; vapour and gas power cycles with regeneration and reheat; IC engines air-standard Otto/Diesel/dual; refrigeration and psychrometry; turbomachinery). Thermodynamics ch.1 (systems/properties/zeroth law/processes-cycles) opens this register.",
+   "mathSection": "Engineering Mathematics section (XE-A) + MA paper",
+   "mathUnits": [
+    "linear algebra: matrix algebra, systems of linear equations, eigenvalues/eigenvectors, LU decomposition",
+    "calculus: limits, continuity, partial derivatives, maxima-minima, multiple integrals, line/surface integrals",
+    "differential equations: linear ODEs, initial-value problems, Laplace transforms, PDE basics",
+    "probability and statistics: distributions, expectation, variance, estimation",
+    "numerical methods: roots, integration, ODE solvers"
+   ],
+   "coverageMap": [
+    "linear-algebra",
+    "differential-calculus",
+    "multivariable-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "mathematical-methods-for-engineering",
+    "probability-theory",
+    "statistics",
+    "numerical-analysis",
+    "discrete-mathematics",
+    "digital-logic-design",
+    "computer-organization-architecture",
+    "c-programming",
+    "data-structures",
+    "algorithms",
+    "theory-of-computation",
+    "compiler-design",
+    "operating-systems",
+    "database-management-systems",
+    "computer-networks",
+    "assembly-and-microprocessors",
+    "abstract-algebra",
+    "thermodynamics"
+   ],
+   "note": "the GATE MA (Mathematics) paper additionally maps the real analysis / abstract algebra / topology / complex analysis spines — the shelf's university pole",
+   "csSection": "GATE CS paper (Computer Science and Information Technology), 10 sections",
+   "csUnits": [
+    "S1 Engineering Mathematics: discrete mathematics (logic, sets, relations, functions, partial orders, lattices, monoids, groups, graphs, combinatorics), linear algebra, calculus, probability and statistics",
+    "S2 Digital Logic: Boolean algebra, combinational and sequential circuits, minimization, number representations and computer arithmetic (fixed and floating point)",
+    "S3 Computer Organization and Architecture: machine instructions and addressing modes, ALU data-path and control unit, instruction pipelining and hazards, memory hierarchy, I/O interface (interrupt and DMA)",
+    "S4 Programming and Data Structures: programming in C, recursion, arrays, stacks, queues, linked lists, trees, BSTs, binary heaps, graphs",
+    "S5 Algorithms: searching, sorting, hashing, asymptotic complexity, greedy, dynamic programming, divide-and-conquer, graph traversals, MST, shortest paths",
+    "S6 Theory of Computation: regular expressions and finite automata, CFGs and PDAs, pumping lemma, Turing machines, undecidability",
+    "S7 Compiler Design: lexical analysis, parsing, syntax-directed translation, runtime environments, intermediate code generation, local optimisation, data-flow analyses",
+    "S8 Operating System: system calls, processes, threads, IPC, concurrency and synchronization, deadlock, CPU and I/O scheduling, memory management and virtual memory, file systems",
+    "S9 Databases: ER model, relational algebra, tuple calculus, SQL, integrity constraints, normal forms, file organization and indexing (B/B+ trees), transactions and concurrency control",
+    "S10 Computer Networks: OSI and TCP/IP stacks, switching, data link layer, routing protocols, IP addressing and CIDR, ARP/DHCP/ICMP/NAT, UDP/TCP/sockets, DNS/SMTP/HTTP/FTP"
+   ]
+  },
+  {
+   "id": "ugc-net",
+   "name": "UGC NET",
+   "region": "India",
+   "category": "pg-fellowship",
+   "conductor": "NTA",
+   "status": "researched",
+   "researched": "paper 1 units: V mathematical reasoning and aptitude (number series, letter series, codes, relationships), VII data interpretation (web-checked 2026-11-10) + UGC NET CS&A code-87 syllabus PDF (ugcnetonline.in — the ten units; web-checked 2026-11-15) | exam-gap RUN 5: Economics paper-II unit 2 (macro) scope-noted from the ugcnetonline.in unit lists - national income determination and accounting, social accounting, the GDP/GVA concept family | exam-gap RUN 6: Political Science paper-II unit 1 scope-noted (political theory + the approaches) and unit 2 (research methodology and methods) — the unit-2 fold hosted as pol ch.1 lesson 1.5 (the planned lesson title verbatim)",
+   "mathSection": "Paper 1 (teaching/research aptitude, common)",
+   "mathUnits": [
+    "mathematical reasoning: number series, letter series, codes and coding-decoding, relationships",
+    "data interpretation: tables, charts, graphs",
+    "basic arithmetic aptitude"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "mathematical-logic",
+    "statistics",
+    "discrete-mathematics",
+    "probability-theory",
+    "abstract-algebra",
+    "optimization-and-operations-research",
+    "digital-logic-design",
+    "computer-organization-architecture",
+    "assembly-and-microprocessors",
+    "programming-languages-paradigms",
+    "c-programming",
+    "cpp-programming",
+    "object-oriented-programming",
+    "javascript-and-web-technologies",
+    "java-programming",
+    "backend-engineering",
+    "computer-graphics",
+    "database-management-systems",
+    "data-mining",
+    "big-data-engineering",
+    "operating-systems",
+    "compiler-design",
+    "distributed-systems",
+    "software-engineering",
+    "data-structures",
+    "algorithms",
+    "theory-of-computation",
+    "computer-networks",
+    "cryptography",
+    "cybersecurity",
+    "cloud-computing",
+    "internet-of-things",
+    "artificial-intelligence",
+    "natural-language-processing",
+    "machine-learning"
+   ],
+   "csSection": "Paper 2: Computer Science and Applications (code 87), 10 units",
+   "csUnits": [
+    "U1 Discrete Structures and Optimization: mathematical logic, sets and relations, counting and discrete probability, group theory, graph theory, Boolean algebra, linear programming, simplex, transportation and assignment, PERT-CPM",
+    "U2 Computer System Architecture: digital logic circuits and components, data representation, register transfer and microoperations, basic computer organization, machine/assembly programming, microprogrammed control, CPU, pipeline and vector processing, I/O organization, memory hierarchy, multiprocessors",
+    "U3 Programming Languages and Computer Graphics: language design and translation, elementary data types, programming in C, OOP, programming in C++, web programming (HTML, XML, servlets), computer graphics (raster algorithms, 2D and 3D transforms, viewing, curves, surfaces, rendering)",
+    "U4 DBMS: database concepts and architecture, data modeling, SQL, normalization, enhanced data models, data warehousing and data mining, big data (MapReduce, Hadoop, HDFS), NoSQL",
+    "U5 System Software and Operating System: compilers, interpreters, loaders, linkers, macros, process management, threads, CPU scheduling, deadlocks, memory management, storage, file and I/O systems, security, virtual machines, Linux, Windows, distributed systems",
+    "U6 Software Engineering: process models (prescriptive and agile), requirements, design, quality (McCall, ISO 9126), estimation (COCOMO), testing, configuration management",
+    "U7 Data Structures and Algorithms: the structure census, performance analysis, design techniques, lower bound theory, graph algorithms, complexity theory (P/NP), number-theoretic/FFT/string algorithms, parallel and approximation algorithms",
+    "U8 Theory of Computation and Compilers: formal languages, regular languages and automata, CFLs and PDAs, Turing machines, unsolvable problems, syntax/semantic analysis, run-time system, intermediate code, code generation and optimization",
+    "U9 Data Communication and Computer Networks: data communication, network models and OSI/TCP-IP layers, IPv4/IPv6, WWW (DNS, SMTP, FTP), network security (cryptography, steganography, VPN, firewalls), mobile technology (GSM, CDMA), cloud computing and IoT",
+    "U10 Artificial Intelligence: approaches to AI (Turing test, rational agents, heuristic search, game playing, minimax, alpha-beta), knowledge representation, planning, NLP, multi-agent systems, fuzzy sets, genetic algorithms, artificial neural networks"
+   ]
+  },
+  {
+   "id": "cuet-ug",
+   "name": "CUET UG",
+   "region": "India",
+   "category": "university-entrance",
+   "conductor": "NTA",
+   "status": "researched",
+   "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) — the pol ch.1 ground",
+   "mathSection": "Section II Domain: Mathematics / Applied Mathematics",
+   "mathUnits": [
+    "algebra: matrices, determinants, linear equations",
+    "calculus: continuity and differentiability, chain rule, inverse-trig derivatives, integration and applications, differential equations",
+    "numbers/quantification: LCM/HCF, surds, logarithms, sets and relations, functions",
+    "geometry: straight lines, circles, conics",
+    "statistics and probability",
+    "trigonometry",
+    "applied-math register (index numbers, time series, financial math incl. interest and annuities, EMI)"
+   ],
+   "coverageMap": [
+    "linear-algebra",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "advanced-algebra",
+    "coordinate-geometry",
+    "trigonometry",
+    "statistics",
+    "probability-theory",
+    "quantitative-aptitude",
+    "database-management-systems",
+    "computer-networks",
+    "python-programming",
+    "data-structures",
+    "algorithms",
+    "data-science",
+    "cybersecurity",
+    "frontend-engineering",
+    "computer-fundamentals"
+   ],
+   "csSection": "Section II Domain: Computer Science / Informatics Practices (308)",
+   "csUnits": [
+    "Section A (common): database concepts, SQL (DDL/DML, functions), computer networks (types, devices, topologies, MAC/IP)",
+    "Section B1 (Computer Science): Python exception and file handling, stack and queue, searching, sorting, hashing, understanding data, data communication, security aspects",
+    "Section B2 (Informatics Practices): SQL, data handling with pandas, descriptive statistics, plotting with Matplotlib, computer networks, societal impacts (IPR, FOSS, cyber laws, e-waste)"
+   ]
+  },
+  {
+   "id": "cuet-pg",
+   "name": "CUET PG",
+   "region": "India",
+   "category": "university-entrance",
+   "conductor": "NTA",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — discipline-specific papers; no common mathematics section (the UG exit level is the shelf's CUET scope)",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "cat",
+   "name": "CAT",
+   "region": "India",
+   "category": "management-entrance",
+   "conductor": "IIMs",
+   "status": "researched",
+   "researched": "the QA syllabus census (arithmetic-dominant: arithmetic, algebra, geometry and mensuration, number system, modern math; 22 questions/40 minutes) (web-checked 2026-11-10)",
+   "mathSection": "Quantitative Ability section",
+   "mathUnits": [
+    "arithmetic: percentages, profit-loss, interest, ratio, time-work, time-speed-distance, mixtures — the commercial family",
+    "algebra: equations, functions, logarithms, progressions, inequalities, maxima-minima",
+    "geometry and mensuration: triangles, circles, polygons, 3D solids",
+    "number system: divisibility, remainders, HCF/LCM, factors",
+    "modern math: P&C, probability, set theory, functions and graphs, number series"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "trigonometry",
+    "arithmetic-and-number-systems",
+    "combinatorics",
+    "probability-theory",
+    "set-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "clat",
+   "name": "CLAT",
+   "region": "India",
+   "category": "law-entrance",
+   "conductor": "Consortium of NLUs",
+   "status": "researched",
+   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's adjacent upgrade): the official consortiumofnlus.ac.in CLAT UG question format verified live — 120 questions, one mark each; the five sections and their official weightages: Current Affairs including General Knowledge 28-32 questions (~25%), Legal Reasoning 28-32 (~25%), English Language 22-26 (~20%), Logical Reasoning 22-26 (~20%), Quantitative Techniques 10-14 (~10%, class-10 arithmetic and data interpretation). The political-science ch.1 register (power, authority, legitimacy, the state's definitions, the Constitution's making) prices the GK section's polity share directly",
+   "mathSection": "Quantitative Techniques section",
+   "mathUnits": [
+    "class-10 arithmetic",
+    "data interpretation"
+   ],
+   "coverageMap": [
+    "foundation-mathematics",
+    "quantitative-aptitude",
+    "statistics",
+    "political-science",
+    "law-and-legal-studies"
+   ],
+   "sourceUrls": [
+    "https://clat2026.consortiumofnlus.ac.in/clat-2026/ug-question-format.html",
+    "https://consortiumofnlus.ac.in/clat-2027/ug-syllabus.html"
+   ],
+   "note": "upgraded adjacent -> researched from the official consortium format page; the 28-32/28-32/22-26/22-26/10-14 split is the official register"
+  },
+  {
+   "id": "nda",
+   "name": "NDA",
+   "region": "India",
+   "category": "defence-entrance",
+   "conductor": "UPSC",
+   "status": "researched",
+   "researched": "the official mathematics syllabus census (algebra, matrices and determinants, trigonometry, geometry, calculus, vector algebra, statistics and probability) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics paper (300 marks)",
+   "mathUnits": [
+    "algebra (sets, Venn, relations, complex numbers, quadratics, binomial, log)",
+    "matrices and determinants",
+    "trigonometry (ratios, identities, inverse, heights and distances, properties of triangles)",
+    "analytical geometry (2D and 3D)",
+    "differential calculus + applications",
+    "integral calculus + differential equations",
+    "vector algebra",
+    "statistics and probability"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "linear-algebra",
+    "trigonometry",
+    "coordinate-geometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "probability-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "cds",
+   "name": "CDS",
+   "region": "India",
+   "category": "defence-entrance",
+   "conductor": "UPSC",
+   "status": "researched",
+   "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's second adjacent upgrade): the UPSC CDS written pattern verified live — IMA/INA/AFA three papers (English, General Knowledge, Elementary Mathematics, 100 marks each, 300 total; 120 questions per paper) and OTA two papers (English + GK, 200 total), two hours per paper with one-third negative marking; the GK paper spans current affairs, Indian history and culture, geography, polity, economics and general science — the polity share (roughly 17 of 120 questions in recent years) prices this lane's political-science register directly, and the Elementary Mathematics paper (arithmetic, number system, algebra, trigonometry, geometry, mensuration, statistics) is served by the maths shelf's written chapters",
+   "mathSection": "Elementary Mathematics paper",
+   "mathUnits": [
+    "arithmetic",
+    "algebra",
+    "trigonometry",
+    "geometry and mensuration",
+    "statistics"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "elementary-algebra",
+    "advanced-algebra",
+    "trigonometry",
+    "geometry",
+    "statistics",
+    "political-science",
+    "world-history",
+    "geography"
+   ],
+   "sourceUrls": [
+    "https://upsc.gov.in/exam/combined-defence-services"
+   ],
+   "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)"
+  },
+  {
+   "id": "ssc-cgl",
+   "name": "SSC CGL",
+   "region": "India",
+   "category": "govt-recruitment",
+   "conductor": "SSC",
+   "status": "researched",
+   "researched": "the tier-1/tier-2 quantitative aptitude syllabus (computation of whole numbers, decimals, fractions, relationships between numbers, profit and loss, discount...) (web-checked 2026-11-10)",
+   "mathSection": "Quantitative Aptitude (tier 1 + tier 2 paper 1)",
+   "mathUnits": [
+    "computation of whole numbers, decimals, fractions, ratio and proportion, percentage",
+    "profit and loss, discount, interest",
+    "time and work, time-speed-distance, mixtures and alligation",
+    "algebra (equations, surds, polynomials), geometry and mensuration",
+    "trigonometry, number system",
+    "data interpretation"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "geometry",
+    "trigonometry",
+    "statistics"
+   ]
+  },
+  {
+   "id": "ibps-po",
+   "name": "IBPS PO",
+   "region": "India",
+   "category": "banking",
+   "conductor": "IBPS",
+   "status": "adjacent",
+   "researched": "2026-11-10 — the banking aptitude census (Khattar QA's stated audience: Bank/LIC/Railways/SSC): simplification, approximation, number series, quadratic equations, arithmetic word problems, data interpretation and data sufficiency",
+   "mathSection": "Quantitative Aptitude section",
+   "mathUnits": [
+    "simplification and approximation",
+    "number series",
+    "quadratic equations",
+    "the arithmetic word-problem family",
+    "data interpretation and sufficiency"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "advanced-algebra",
+    "statistics"
+   ]
+  },
+  {
+   "id": "sbi-po",
+   "name": "SBI PO",
+   "region": "India",
+   "category": "banking",
+   "conductor": "SBI",
+   "status": "adjacent",
+   "researched": "2026-11-10 — the same banking aptitude census as IBPS PO (not separately web-checked this pass)",
+   "mathSection": "Quantitative Aptitude section",
+   "mathUnits": [
+    "the IBPS-family census",
+    "data interpretation"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "statistics"
+   ]
+  },
+  {
+   "id": "state-pscs",
+   "name": "State Public Service Commissions (group)",
+   "region": "India",
+   "category": "civil-service",
+   "conductor": "state PSCs",
+   "status": "adjacent",
+   "researched": "2026-11-10 — aptitude/prelims papers ride the CSAT scope (basic numeracy + data interpretation)",
+   "mathSection": "aptitude papers (varies by state)",
+   "mathUnits": [
+    "basic numeracy",
+    "data interpretation",
+    "reasoning"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "statistics",
+    "mathematical-logic"
+   ]
+  },
+  {
+   "id": "viteee",
+   "name": "VITEEE",
+   "region": "India",
+   "category": "engineering-entrance",
+   "conductor": "VIT",
+   "status": "researched",
+   "researched": "exam-gap lane run 1 (2026-11-29): the official VIT PDF (vit.ac.in, VITEEE 2026 MATHEMATICS) web-checked",
+   "mathSection": "Mathematics section",
+   "mathUnits": [
+    "matrices and their applications (algebra, determinants, adjoint and inverse, consistency)",
+    "trigonometry (functions, inverse functions, heights and distances — retained in VITEEE though dropped from JEE Main 2024)",
+    "complex numbers and quadratic equations",
+    "analytical geometry (2D straight lines/circles, 3D direction cosines/planes)",
+    "differential and integral calculus (limits, derivatives, applications, definite integrals, area, ODEs)",
+    "statistics and probability (distributions, standard deviation); linear programming"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "probability-theory",
+    "statistics",
+    "optimization-and-operations-research"
+   ]
+  },
+  {
+   "id": "state-cets",
+   "name": "State CETs (WBJEE / MHT-CET / KCET / COMEDK and kin)",
+   "region": "India",
+   "category": "engineering-entrance",
+   "conductor": "state bodies",
+   "status": "adjacent",
+   "researched": "2026-11-10 — the NCERT class 11/12 base with state-specific weightings (the JEE Main units minus the advanced tail); honest note: not separately web-checked this pass",
+   "mathSection": "Mathematics paper",
+   "mathUnits": [
+    "the NCERT 11/12 base",
+    "calculus and coordinate geometry typically heaviest"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "probability-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "iit-jam-math",
+   "name": "IIT JAM (Mathematics MA)",
+   "region": "India",
+   "category": "pg-entrance-mathematics",
+   "conductor": "IITs (rotating)",
+   "status": "researched",
+   "researched": "jam.iitkgp.ac.in MA syllabus PDF (real analysis; multivariable calculus and differential equations; linear algebra and algebra) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics (MA) paper",
+   "mathUnits": [
+    "real analysis: sequences and series of real numbers, functions of one real variable (continuity, differentiability, Riemann integration)",
+    "multivariable calculus and differential equations: partial derivatives, maxima-minima, double/triple integrals, vector calculus, linear ODEs",
+    "linear algebra and algebra: finite-dimensional vector spaces, matrices, eigenvalues, Cayley-Hamilton; groups, subgroups, cyclic/Lagrange basics"
+   ],
+   "coverageMap": [
+    "real-analysis",
+    "multivariable-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "abstract-algebra"
+   ]
+  },
+  {
+   "id": "ca-foundation",
+   "name": "CA Foundation (Paper 3: Quantitative Aptitude)",
+   "region": "India",
+   "category": "professional-qualification",
+   "conductor": "ICAI",
+   "status": "researched",
+   "researched": "icai.org Foundation course paper-3 contents (Part A business mathematics, Part B logical reasoning, Part C statistics) (web-checked 2026-11-10)",
+   "mathSection": "Paper 3: Business Mathematics, Logical Reasoning and Statistics",
+   "mathUnits": [
+    "business mathematics: ratio and proportion, indices, logarithms; equations (linear and quadratic); linear inequalities; simple and compound interest, time value of money, annuities, EMI; permutations and combinations, probability, set theory and functions",
+    "logical reasoning: number series, coding and decoding",
+    "statistics: central tendency, dispersion, correlation, probability distributions, index numbers"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "elementary-algebra",
+    "advanced-algebra",
+    "combinatorics",
+    "probability-theory",
+    "statistics",
+    "mathematical-logic"
+   ]
+  },
+  {
+   "id": "isi-admission",
+   "name": "ISI Admission Test (B.Stat / B.Math)",
+   "region": "India",
+   "category": "university-entrance-mathematics",
+   "conductor": "ISI (Kolkata/Bangalore)",
+   "status": "researched",
+   "researched": "admission.isical.ac.in syllabus/sample-questions page — algebra, geometry, trigonometry and calculus at the IIT-plus level, with the CMI entrance sharing this ground (web-checked 2026-11-10)",
+   "mathSection": "Mathematics paper (UGA)",
+   "mathUnits": [
+    "algebra at olympiad-adjacent depth (polynomials, inequalities)",
+    "geometry (synthetic + coordinate)",
+    "trigonometry",
+    "calculus (limits, derivatives, integrals)",
+    "number theory and combinatorics at the serious-problem level"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "number-theory",
+    "combinatorics"
+   ],
+   "note": "the CMI entrance rides the same scope — the olympiad craft census in Combinatorics ch. 6 and Number Theory's harder ground"
+  },
+  {
+   "id": "sat",
+   "name": "SAT (digital)",
+   "region": "International",
+   "category": "university-entrance",
+   "conductor": "College Board",
+   "status": "researched",
+   "researched": "satsuite.collegeboard.org math section (algebra; advanced math; problem-solving and data analysis; geometry and trigonometry) (web-checked 2026-11-10)",
+   "mathSection": "Math section (two adaptive modules)",
+   "mathUnits": [
+    "algebra (linear equations and systems, linear functions)",
+    "advanced math (nonlinear equations/functions, quadratics, exponentials)",
+    "problem-solving and data analysis (ratios, percentages, statistics, probability)",
+    "geometry and trigonometry"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "trigonometry",
+    "statistics",
+    "probability-theory",
+    "quantitative-aptitude"
+   ]
+  },
+  {
+   "id": "act",
+   "name": "ACT",
+   "region": "International",
+   "category": "university-entrance",
+   "conductor": "ACT Inc.",
+   "status": "researched",
+   "researched": "act.org math-test description (preparing for higher math: algebra, functions, geometry, statistics and probability, number and quantity) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics test (60 questions)",
+   "mathUnits": [
+    "number and quantity (real and complex numbers, vectors, matrices)",
+    "algebra and functions",
+    "geometry (incl. trigonometric ratios)",
+    "statistics and probability",
+    "integration of skills (modeling)"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "linear-algebra",
+    "geometry",
+    "trigonometry",
+    "statistics",
+    "probability-theory"
+   ]
+  },
+  {
+   "id": "ap",
+   "name": "Advanced Placement (Calculus AB/BC, Statistics)",
+   "region": "International",
+   "category": "school-leaving",
+   "conductor": "College Board",
+   "status": "researched",
+   "researched": "AP Calculus BC course topics (limits, derivatives, integrals, differential equations, series; parametric/polar/vector) + AP Statistics scope (web-checked 2026-11-10) + AP Computer Science A course units (apcentral.collegeboard.org; web-checked 2026-11-15)",
+   "mathSection": "AP Calculus AB/BC; AP Statistics",
+   "mathUnits": [
+    "precalculus (2023 course): polynomial and rational functions; exponential and logarithmic functions; trigonometric and polar functions; parametric functions and rates of change",
+    "limits and continuity",
+    "differentiation + applications (motion, optimization)",
+    "integration + applications",
+    "differential equations (incl. logistic)",
+    "series (convergence, Taylor/Maclaurin, radius)",
+    "parametric, polar and vector functions",
+    "statistics: exploratory data analysis, sampling, confidence, tests"
+   ],
+   "coverageMap": [
+    "differential-calculus",
+    "integral-calculus",
+    "multivariable-calculus",
+    "differential-equations",
+    "real-analysis",
+    "statistics",
+    "java-programming",
+    "object-oriented-programming",
+    "data-structures",
+    "algorithms",
+    "cybersecurity"
+   ],
+   "csSection": "AP Computer Science A (4 units) + CSP neighbours",
+   "csUnits": [
+    "Unit 1 Using Objects and Methods; Unit 2 Selection and Iteration; Unit 3 Class Creation; Unit 4 Data Collections (arrays, ArrayList, 2D arrays, searching, sorting, recursion, algorithm analysis); responsible computing ethics"
+   ]
+  },
+  {
+   "id": "ib",
+   "name": "International Baccalaureate (AA/AI, SL/HL)",
+   "region": "International",
+   "category": "school-leaving",
+   "conductor": "IBO",
+   "status": "researched",
+   "researched": "ibo.org DP mathematics courses (AA and AI, SL/HL subject briefs: number and algebra, functions, geometry and trigonometry, statistics and probability, calculus) (web-checked 2026-11-10) + IB DP Computer Science (the new 2027 themes via computersciencewiki.org mirror + ibo.org subject brief; web-checked 2026-11-15)",
+   "mathSection": "Mathematics AA or AI (SL/HL)",
+   "mathUnits": [
+    "number and algebra (exponents, logs, sequences, binomial; AA HL: complex numbers, proof)",
+    "functions (families, transformations, inverses, composition)",
+    "geometry and trigonometry (circle theorems, sine/cosine rules, identities; vectors at HL)",
+    "statistics and probability (descriptive statistics, distributions, hypothesis testing)",
+    "calculus (limits, derivatives, integrals, differential equations, series at AA HL)"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "elementary-algebra",
+    "geometry",
+    "trigonometry",
+    "coordinate-geometry",
+    "statistics",
+    "probability-theory",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "real-analysis",
+    "computer-fundamentals",
+    "computer-organization-architecture",
+    "operating-systems",
+    "compiler-design",
+    "computer-networks",
+    "cybersecurity",
+    "database-management-systems",
+    "big-data-engineering",
+    "machine-learning",
+    "optimization-and-operations-research",
+    "algorithms",
+    "python-programming",
+    "data-structures",
+    "object-oriented-programming",
+    "javascript-and-web-technologies",
+    "java-programming"
+   ],
+   "csSection": "DP Computer Science (the 2027 course: Theme A concepts, Theme B computational thinking; the legacy guide options through 2026)",
+   "csUnits": [
+    "Theme A: computer fundamentals (hardware, data representation, operating systems, translation HL), networking, databases (incl. alternative databases and warehouses HL), machine learning",
+    "Theme B: computational thinking approaches, programming (fundamentals, constructs, data structures, algorithms, file processing), OOP (single and multiple classes HL), abstract data types",
+    "Legacy options (through 2026): system fundamentals, computer organization, networks, abstract data structures HL, databases, modelling and simulation, web science, OOP"
+   ]
+  },
+  {
+   "id": "a-levels",
+   "name": "Cambridge/Edexcel A-Level Mathematics (and Further)",
+   "region": "International",
+   "category": "school-leaving",
+   "conductor": "Cambridge/Pearson",
+   "status": "researched",
+   "researched": "Pearson Edexcel A-Level Mathematics specification topic list + Cambridge 9709 pure 2/3 scope (web-checked 2026-11-10) + Cambridge 9618 2026 syllabus PDF (cambridgeinternational.org/Images/697372-2026-syllabus.pdf — 20 content sections; web-checked 2026-11-15)",
+   "mathSection": "Pure Mathematics 1-4 (+ Mechanics, Statistics)",
+   "mathUnits": [
+    "proof, algebra and functions (incl. modulus, partial fractions, composite/inverse, transformations)",
+    "coordinate geometry",
+    "sequences and series",
+    "trigonometry (identities, equations, reciprocal/inverse, double-angle)",
+    "exponentials and logarithms",
+    "differentiation + applications (chain/product/quotient, implicit, parametric)",
+    "integration + applications (substitution, parts, partial fractions, numerical methods, differential equations)",
+    "vectors",
+    "statistics: sampling, distributions, hypothesis testing",
+    "mechanics: kinematics, Newton, moments",
+    "Further pure: complex numbers, matrices, further calculus, polar coordinates, hyperbolics, differential equations"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "complex-analysis",
+    "statistics",
+    "probability-theory",
+    "numerical-analysis",
+    "computer-fundamentals",
+    "computer-organization-architecture",
+    "digital-logic-design",
+    "computer-networks",
+    "operating-systems",
+    "compiler-design",
+    "cybersecurity",
+    "cryptography",
+    "database-management-systems",
+    "algorithms",
+    "data-structures",
+    "programming-languages-paradigms",
+    "python-programming",
+    "software-engineering",
+    "artificial-intelligence"
+   ],
+   "csSection": "Cambridge International AS & A Level Computer Science 9618 (20 sections)",
+   "csUnits": [
+    "AS: information representation (data, multimedia, compression), communication/networks, hardware and logic gates, processor fundamentals (assembly, bit manipulation), system software, security, ethics and ownership, databases, algorithm design (computational thinking, pseudocode, flowcharts)",
+    "AS programming: data types and structures (arrays, files, ADTs), programming constructs, software development life cycle",
+    "A2: user-defined types and file organisation, floating-point, protocols and switching, virtual machines, Boolean algebra, translation software, encryption and digital certificates, AI, recursion, further programming paradigms"
+   ]
+  },
+  {
+   "id": "igcse",
+   "name": "IGCSE / O-Level Mathematics (Extended)",
+   "region": "International",
+   "category": "school-leaving",
+   "conductor": "Cambridge/Edexcel",
+   "status": "researched",
+   "researched": "exam-gap lane run 1 (2026-11-29): the Cambridge 0606 syllabus (2025-2027) web-checked",
+   "mathSection": "Cambridge IGCSE Mathematics (0580) and Additional Mathematics (0606)",
+   "mathUnits": [
+    "0580: number, algebra, geometry, mensuration, coordinate geometry, trigonometry, vectors, transformations, probability, statistics",
+    "0606 Additional: functions, quadratic functions, factors of polynomials, equations/inequalities, indices/surds/logarithms",
+    "0606 Additional: coordinate geometry (lines, circles), trigonometry (identities, equations, graphs), calculus (differentiation, integration, kinematics), binomial expansion, vectors in 2D"
+   ],
+   "coverageMap": [
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "probability-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "gaokao",
+   "name": "Gaokao (national college entrance examination)",
+   "region": "China",
+   "category": "university-entrance",
+   "conductor": "Ministry of Education",
+   "status": "researched",
+   "researched": "the standard content census (functions and derivatives, trigonometric functions, sequences, solid geometry, analytic geometry, probability and statistics, inequalities) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics (science/humanities tracks)",
+   "mathUnits": [
+    "sets and logic",
+    "functions (monotonicity, parity, transformations) and derivatives",
+    "trigonometric functions and triangle solutions",
+    "sequences (AP/GP and recursion)",
+    "inequalities (linear, quadratic, AM-GM)",
+    "solid geometry (space lines/planes, vectors)",
+    "analytic geometry (lines, circles, conics at depth)",
+    "counting, probability and statistics",
+    "complex numbers and vectors"
+   ],
+   "coverageMap": [
+    "set-theory",
+    "mathematical-logic",
+    "advanced-algebra",
+    "trigonometry",
+    "coordinate-geometry",
+    "geometry",
+    "differential-calculus",
+    "combinatorics",
+    "probability-theory",
+    "statistics",
+    "linear-algebra"
+   ]
+  },
+  {
+   "id": "korean-csat",
+   "name": "Korean CSAT (Suneung) Mathematics",
+   "region": "Korea",
+   "category": "university-entrance",
+   "conductor": "KICE",
+   "status": "researched",
+   "researched": "the Suneung mathematics area census (common Mathematics I + II; elective: Probability and Statistics / Calculus / Geometry) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics area (30 questions)",
+   "mathUnits": [
+    "Math I: exponentials/logs, trigonometric functions, sequences",
+    "Math II: limits of sequences/continuity, polynomial calculus, limits/derivatives of exponential-log-trig functions",
+    "elective Calculus: integrals, applications",
+    "elective Probability and Statistics: probability, statistics",
+    "elective Geometry: analytic geometry, vectors in space"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "coordinate-geometry",
+    "probability-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "eju",
+   "name": "EJU (Examination for Japanese University Admission)",
+   "region": "Japan",
+   "category": "university-entrance",
+   "conductor": "JASSO",
+   "status": "researched",
+   "researched": "jasso.go.jp mathematics syllabus (Course 1 topics 1-7; Course 2 all 20) (web-checked 2026-11-10)",
+   "mathSection": "Mathematics (Course 1 / Course 2)",
+   "mathUnits": [
+    "Course 1: expressions and calculation, sets and propositions, quadratic functions and graphs, trigonometric ratios, plane/3D geometry",
+    "Course 2 adds: various expressions (complex numbers, polynomials), sequences and series, vectors, the calculus family (differentiation/integration incl. applications and extensions), linear programming, probability and statistics, complex planes"
+   ],
+   "coverageMap": [
+    "set-theory",
+    "mathematical-logic",
+    "advanced-algebra",
+    "trigonometry",
+    "geometry",
+    "coordinate-geometry",
+    "linear-algebra",
+    "differential-calculus",
+    "integral-calculus",
+    "optimization-and-operations-research",
+    "probability-theory",
+    "statistics",
+    "complex-analysis"
+   ]
+  },
+  {
+   "id": "gre",
+   "name": "GRE General Test",
+   "region": "International",
+   "category": "pg-entrance",
+   "conductor": "ETS",
+   "status": "researched",
+   "researched": "ets.org GRE quantitative reasoning content (arithmetic, algebra, geometry, data analysis categories) (web-checked 2026-11-10)",
+   "mathSection": "Quantitative Reasoning (2 sections)",
+   "mathUnits": [
+    "arithmetic: integers, divisibility, factorization, primes, remainders, fractions, ratio, percents",
+    "algebra: expressions, equations, inequalities, functions, graphs, word problems, quadratics, coordinate",
+    "geometry: parallel/perpendicular lines, triangles (incl. special), circles, polygons, 3D solids, area/perimeter/volume",
+    "data analysis: descriptive statistics, counting methods, probability, interpretation of tables/graphs"
+   ],
+   "coverageMap": [
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "statistics",
+    "probability-theory",
+    "combinatorics",
+    "quantitative-aptitude"
+   ]
+  },
+  {
+   "id": "gmat",
+   "name": "GMAT (Focus Edition)",
+   "region": "International",
+   "category": "management-entrance",
+   "conductor": "GMAC",
+   "status": "researched",
+   "researched": "mba.com exam content (quantitative reasoning: 21 problem-solving questions on arithmetic and algebra; the two-statement data-sufficiency format lives in the Data Insights section) (web-checked 2026-11-10)",
+   "mathSection": "Quantitative Reasoning + Data Insights",
+   "mathUnits": [
+    "arithmetic (numbers, ratios, percents, rates)",
+    "algebra (equations, inequalities, functions)",
+    "word problems at business register",
+    "data sufficiency (in Data Insights) + graph/table/DS-style reasoning"
+   ],
+   "coverageMap": [
+    "quantitative-aptitude",
+    "elementary-algebra",
+    "advanced-algebra",
+    "statistics"
+   ]
+  },
+  {
+   "id": "lsat",
+   "name": "LSAT",
+   "region": "International",
+   "category": "law-entrance",
+   "conductor": "LSAC",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — analytical reasoning and logic, not mathematics (no quantitative section)",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "mcat",
+   "name": "MCAT",
+   "region": "International",
+   "category": "medical-entrance",
+   "conductor": "AAMC",
+   "status": "researched",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract)",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": [
+    "anatomy"
+   ],
+   "coverageDetail": [
     {
-      "book": "quantitative-aptitude",
-      "serves": [
-        "cat",
-        "ssc-cgl",
-        "ibps-po",
-        "sbi-po",
-        "upsc-cse",
-        "ca-foundation",
-        "cuet-ug",
-        "gre",
-        "gmat",
-        "sat",
-        "clat",
-        "cds",
-        "state-pscs",
-        "ugc-net"
-      ]
-    },
-    {
-      "book": "foundation-mathematics",
-      "serves": [
-        "jee-main",
-        "cuet-ug",
-        "sat",
-        "act",
-        "ssc-cgl",
-        "upsc-cse",
-        "igcse",
-        "ntse-inspire"
-      ]
-    },
-    {
-      "book": "arithmetic-and-number-systems",
-      "serves": [
-        "jee-main",
-        "cat",
-        "gre",
-        "ssc-cgl",
-        "sat",
-        "igcse",
-        "ntse-inspire"
-      ]
-    },
-    {
-      "book": "elementary-algebra",
-      "serves": [
-        "jee-main",
-        "cat",
-        "gre",
-        "sat",
-        "act",
-        "cuet-ug",
-        "nda",
-        "oxford-mat",
-        "tmua",
-        "igcse",
-        "amc-aime-usamo"
-      ]
-    },
-    {
-      "book": "advanced-algebra",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "cat",
-        "gre",
-        "gmat",
-        "sat",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "nda",
-        "cuet-ug",
-        "oxford-mat",
-        "step",
-        "tmua",
-        "imo",
-        "amc-aime-usamo",
-        "putnam",
-        "euclid",
-        "isi-admission",
-        "hkdse",
-        "singapore-h2-math",
-        "bitsat",
-        "viteee"
-      ]
-    },
-    {
-      "book": "geometry",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "cat",
-        "gre",
-        "sat",
-        "act",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "nda",
-        "ssc-cgl",
-        "igcse",
-        "imo",
-        "amc-aime-usamo",
-        "putnam",
-        "euclid",
-        "isi-admission",
-        "oxford-mat"
-      ]
-    },
-    {
-      "book": "coordinate-geometry",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "nda",
-        "a-levels",
-        "ib",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "gre",
-        "oxford-mat",
-        "tmua",
-        "isi-admission",
-        "hkdse",
-        "singapore-h2-math",
-        "bitsat",
-        "viteee"
-      ]
-    },
-    {
-      "book": "trigonometry",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "nda",
-        "a-levels",
-        "ib",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "sat",
-        "act",
-        "step",
-        "tmua",
-        "putnam",
-        "isi-admission",
-        "ssc-cgl",
-        "clat",
-        "hkdse",
-        "singapore-h2-math",
-        "bitsat",
-        "viteee"
-      ]
-    },
-    {
-      "book": "differential-calculus",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gate",
-        "cuet-ug",
-        "nda",
-        "ap",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "oxford-mat",
-        "step",
-        "tmua",
-        "putnam",
-        "fe-ncees"
-      ]
-    },
-    {
-      "book": "integral-calculus",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gate",
-        "cuet-ug",
-        "nda",
-        "ap",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "oxford-mat",
-        "step",
-        "tmua",
-        "putnam",
-        "fe-ncees"
-      ]
-    },
-    {
-      "book": "multivariable-calculus",
-      "serves": [
-        "gate",
-        "iit-jam-math",
-        "fe-ncees",
-        "ipho"
-      ]
-    },
-    {
-      "book": "differential-equations",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gate",
-        "cuet-ug",
-        "nda",
-        "ap",
-        "ib",
-        "a-levels",
-        "iit-jam-math",
-        "fe-ncees",
-        "ipho"
-      ]
-    },
-    {
-      "book": "linear-algebra",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gate",
-        "cuet-ug",
-        "nda",
-        "iit-jam-math",
-        "act",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "putnam",
-        "fe-ncees",
-        "hkdse",
-        "singapore-h2-math",
-        "bitsat",
-        "viteee"
-      ]
-    },
-    {
-      "book": "discrete-mathematics",
-      "serves": [
-        "ioi",
-        "ugc-net",
-        "gaokao"
-      ]
-    },
-    {
-      "book": "number-theory",
-      "serves": [
-        "imo",
-        "amc-aime-usamo",
-        "putnam",
-        "euclid",
-        "isi-admission",
-        "gre"
-      ]
-    },
-    {
-      "book": "set-theory",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gaokao",
-        "eju",
-        "cat",
-        "cuet-ug"
-      ]
-    },
-    {
-      "book": "mathematical-logic",
-      "serves": [
-        "jee-advanced",
-        "ugc-net",
-        "gaokao",
-        "eju",
-        "tmua",
-        "upsc-cse",
-        "state-pscs",
-        "euclid",
-        "ioi"
-      ]
-    },
-    {
-      "book": "combinatorics",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "cat",
-        "gre",
-        "gmat",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "eju",
-        "imo",
-        "amc-aime-usamo",
-        "putnam",
-        "isi-admission",
-        "ioi",
-        "ca-foundation"
-      ]
-    },
-    {
-      "book": "probability-theory",
-      "serves": [
-        "jee-main",
-        "jee-advanced",
-        "gate",
-        "cat",
-        "gre",
-        "sat",
-        "act",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "nda",
-        "cuet-ug",
-        "step",
-        "amc-aime-usamo",
-        "putnam",
-        "fe-ncees",
-        "ca-foundation",
-        "hkdse",
-        "singapore-h2-math",
-        "bitsat",
-        "viteee"
-      ]
-    },
-    {
-      "book": "statistics",
-      "serves": [
-        "jee-main",
-        "gate",
-        "cat",
-        "gre",
-        "sat",
-        "act",
-        "ib",
-        "a-levels",
-        "gaokao",
-        "korean-csat",
-        "eju",
-        "nda",
-        "cuet-ug",
-        "upsc-cse",
-        "ssc-cgl",
-        "ugc-net",
-        "clat",
-        "ca-foundation",
-        "fe-ncees",
-        "ibio"
-      ]
-    },
-    {
-      "book": "real-analysis",
-      "serves": [
-        "iit-jam-math",
-        "putnam",
-        "step",
-        "imo",
-        "ib",
-        "ap"
-      ]
-    },
-    {
-      "book": "complex-analysis",
-      "serves": [
-        "a-levels",
-        "eju",
-        "step",
-        "amc-aime-usamo",
-        "putnam",
-        "iit-jam-math"
-      ]
-    },
-    {
-      "book": "abstract-algebra",
-      "serves": [
-        "iit-jam-math",
-        "putnam"
-      ]
-    },
-    {
-      "book": "topology",
-      "serves": [
-        "iit-jam-math"
-      ]
-    },
-    {
-      "book": "numerical-analysis",
-      "serves": [
-        "gate",
-        "fe-ncees",
-        "a-levels"
-      ]
-    },
-    {
-      "book": "mathematical-methods-for-engineering",
-      "serves": [
-        "gate",
-        "fe-ncees"
-      ]
-    },
-    {
-      "book": "optimization-and-operations-research",
-      "serves": [
-        "eju"
-      ]
-    },
-    {
-      "book": "advanced-mathematical-foundations",
-      "serves": [
-        "iit-jam-math",
-        "putnam",
-        "step",
-        "isi-admission"
-      ]
+     "book": "anatomy",
+     "chapter": 1,
+     "lessons": [
+      "anat-the-position-and-the-terms-by-drill",
+      "anat-the-three-planes-with-the-imaging-correlate",
+      "anat-the-nine-region-map-held",
+      "anat-the-surgical-safety-honesty"
+     ],
+     "examUnit": "Biological foundations passages (indirect: the anatomical language of the bio/biochem frames)"
     }
-  ],
-  "note": "The 2026-11-16 Engineering full-shelf planning pass mapped the GATE 2026 ME/CE/EE/EC syllabi (downloaded + extracted; every topic line routed to an owning engineering book — the registers live in docs/research/ENGINEERING_TOC_SURVEY.md). Per-examination research (registry entries carrying the branch papers' researched sections + coverage maps, the CS exam-coverage pass precedent) is still its own pending workflow — the natural next directive."
+   ],
+   "note": "upgraded from not-applicable at run 4 with the honest indirect-scope verdict (AAMC frame; no dedicated anatomy domain)"
+  },
+  {
+   "id": "ucat",
+   "name": "UCAT",
+   "region": "UK/AU/NZ",
+   "category": "medical-entrance",
+   "conductor": "UCAT Consortium",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — no mathematics section (verbal/decision/situational reasoning)",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "ielts",
+   "name": "IELTS",
+   "region": "International",
+   "category": "language",
+   "conductor": "British Council/IDP/Cambridge",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "toefl",
+   "name": "TOEFL",
+   "region": "International",
+   "category": "language",
+   "conductor": "ETS",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "jlpt",
+   "name": "JLPT",
+   "region": "Japan",
+   "category": "language",
+   "conductor": "JEES",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "goethe",
+   "name": "Goethe-Zertifikat",
+   "region": "Germany",
+   "category": "language",
+   "conductor": "Goethe-Institut",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "delf-dalf",
+   "name": "DELF / DALF",
+   "region": "France",
+   "category": "language",
+   "conductor": "CIEP",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "dele",
+   "name": "DELE",
+   "region": "Spain",
+   "category": "language",
+   "conductor": "Instituto Cervantes",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "hsk",
+   "name": "HSK",
+   "region": "China",
+   "category": "language",
+   "conductor": "Chinese Testing International",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "topik",
+   "name": "TOPIK",
+   "region": "Korea",
+   "category": "language",
+   "conductor": "NIIED",
+   "status": "not-applicable",
+   "researched": "2026-11-10 — language examination",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": []
+  },
+  {
+   "id": "imo",
+   "name": "IMO (International Mathematical Olympiad)",
+   "region": "International",
+   "category": "olympiad",
+   "conductor": "IMO Foundation",
+   "status": "researched",
+   "researched": "the standard subject classification (algebra, combinatorics, geometry, number theory — the L6 problem craft; olympiad arc mapped in the full-shelf planning pass) (web-checked 2026-11-10)",
+   "mathSection": "6-problem, 2-day paper",
+   "mathUnits": [
+    "algebra (functional equations, inequalities, polynomials)",
+    "combinatorics (counting, extremal, Ramsey-style)",
+    "geometry (synthetic, the L1-L6 ladder)",
+    "number theory (divisibility, congruences, orders)"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "combinatorics",
+    "geometry",
+    "number-theory",
+    "real-analysis",
+    "trigonometry",
+    "mathematical-logic"
+   ]
+  },
+  {
+   "id": "amc-aime-usamo",
+   "name": "AMC 10/12 → AIME → USAMO/USAJMO (the MAA ladder)",
+   "region": "USA",
+   "category": "olympiad",
+   "conductor": "MAA",
+   "status": "researched",
+   "researched": "MAA competition census (pre-calculus scope: algebra, geometry, number theory, combinatorics; AIME adds probability; USAMO full proofs across the four) (web-checked 2026-11-10)",
+   "mathSection": "AMC 25-question / AIME 15 / USAMO 2-day proofs",
+   "mathUnits": [
+    "algebra (incl. complex numbers, polynomials)",
+    "geometry (Ptolemy and the classical census)",
+    "number theory",
+    "combinatorics and probability",
+    "USAMO-proof craft"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "geometry",
+    "number-theory",
+    "combinatorics",
+    "probability-theory",
+    "real-analysis"
+   ]
+  },
+  {
+   "id": "putnam",
+   "name": "William Lowell Putnam Mathematical Competition",
+   "region": "USA/Canada",
+   "category": "olympiad",
+   "conductor": "MAA",
+   "status": "researched",
+   "researched": "the Putnam topic census (geometry, algebra, trigonometry, calculus, linear algebra, combinatorics, probability, number theory, complex numbers — undergraduate problem-solving) (web-checked 2026-11-10)",
+   "mathSection": "12-problem, 2-session paper",
+   "mathUnits": [
+    "calculus and real analysis at problem depth",
+    "algebra and linear algebra",
+    "combinatorics and probability",
+    "number theory",
+    "complex numbers and geometry"
+   ],
+   "coverageMap": [
+    "real-analysis",
+    "differential-calculus",
+    "integral-calculus",
+    "linear-algebra",
+    "abstract-algebra",
+    "combinatorics",
+    "probability-theory",
+    "number-theory",
+    "complex-analysis",
+    "geometry"
+   ]
+  },
+  {
+   "id": "euclid",
+   "name": "Euclid Contest (CEMC, Waterloo)",
+   "region": "Canada/International",
+   "category": "olympiad",
+   "conductor": "University of Waterloo CEMC",
+   "status": "researched",
+   "researched": "cemc.uwaterloo.ca contest page (senior secondary: algebra, number theory, geometry, logic at grade-12 depth, short-answer + full-solution) (web-checked 2026-11-10)",
+   "mathSection": "2.5-hour paper",
+   "mathUnits": [
+    "algebra",
+    "number theory",
+    "geometry",
+    "logic and problem-solving craft"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "number-theory",
+    "geometry",
+    "mathematical-logic"
+   ]
+  },
+  {
+   "id": "step",
+   "name": "Cambridge STEP (II and III)",
+   "region": "UK",
+   "category": "university-entrance-mathematics",
+   "conductor": "Cambridge Assessment Admissions",
+   "status": "researched",
+   "researched": "the STEP 2/3 specification census (pure: polynomials, advanced algebra, calculus incl. advanced differentiation/integration, complex numbers, trigonometric identities, series expansions, probability; plus mechanics) (web-checked 2026-11-10)",
+   "mathSection": "3-hour paper each (12 questions)",
+   "mathUnits": [
+    "advanced algebra (incl. inequalities, series, binomial)",
+    "advanced calculus (differentiation/integration at STEP depth)",
+    "complex numbers",
+    "trigonometric identities",
+    "probability",
+    "mechanics"
+   ],
+   "coverageMap": [
+    "advanced-algebra",
+    "differential-calculus",
+    "integral-calculus",
+    "complex-analysis",
+    "trigonometry",
+    "probability-theory",
+    "real-analysis"
+   ]
+  },
+  {
+   "id": "oxford-mat",
+   "name": "Oxford MAT (Mathematics Admissions Test)",
+   "region": "UK",
+   "category": "university-entrance-mathematics",
+   "conductor": "University of Oxford",
+   "status": "researched",
+   "researched": "maths.ox.ac.uk MAT syllabus (polynomials, algebra, differentiation, integration, graphs, logarithms and powers, transformations, geometry) (web-checked 2026-11-10)",
+   "mathSection": "2.5-hour paper (multiple-choice + long)",
+   "mathUnits": [
+    "polynomials (quadratic formula, division, factor theorem)",
+    "algebra: simultaneous equations, inequalities, binomial",
+    "differentiation and integration",
+    "graphs and transformations",
+    "logarithms and powers",
+    "geometry (2D/trig)"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "differential-calculus",
+    "integral-calculus",
+    "trigonometry",
+    "geometry",
+    "coordinate-geometry"
+   ]
+  },
+  {
+   "id": "tmua",
+   "name": "TMUA (Test of Mathematics for University Admission)",
+   "region": "UK",
+   "category": "university-entrance-mathematics",
+   "conductor": "UAT/Cambridge",
+   "status": "researched",
+   "researched": "the TMUA content specification PDF (A-Level mathematics base + GCSE; two 75-minute papers of 20 MCQ; paper 2 stresses the logic of argument) (web-checked 2026-11-10)",
+   "mathSection": "Paper 1 + Paper 2",
+   "mathUnits": [
+    "A-Level pure base (algebra, functions, calculus, trigonometry, series, exponentials/logs, vectors)",
+    "proof and the logic of argument (paper 2: identifying conclusions, necessary/sufficient conditions)",
+    "GCSE geometry and statistics base"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "differential-calculus",
+    "integral-calculus",
+    "trigonometry",
+    "coordinate-geometry",
+    "mathematical-logic",
+    "statistics"
+   ]
+  },
+  {
+   "id": "fe-ncees",
+   "name": "FE (Fundamentals of Engineering) exam",
+   "region": "USA",
+   "category": "professional-licensing",
+   "conductor": "NCEES",
+   "status": "researched",
+   "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10) + exam-gap RUN 7 (2026-12-10): the NCEES FE Mechanical CBT specs PDF (ncees.org FE-Mechanical-CBT-specs.pdf) fetched; item 11 Thermodynamics carries 10-15 questions across topics A-K (properties of ideal gases and pure substances; energy transfers; laws of thermodynamics; processes; performance of components; power cycles; refrigeration and heat pump cycles; nonreacting mixtures; psychrometrics; HVAC; combustion). Thermodynamics ch.1 covers topics A/C/D at first-pass depth.",
+   "mathSection": "Mathematics + Probability and Statistics sections (all discipline specs)",
+   "mathUnits": [
+    "engineering mathematics: algebra, trigonometry, exponential/logarithmic functions, analytic geometry, calculus (single + partial), linear algebra, differential equations, numerical methods",
+    "probability and statistics: distributions, estimation, confidence, regression, curve fitting"
+   ],
+   "coverageMap": [
+    "mathematical-methods-for-engineering",
+    "differential-calculus",
+    "integral-calculus",
+    "multivariable-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "numerical-analysis",
+    "probability-theory",
+    "statistics",
+    "thermodynamics"
+   ]
+  },
+  {
+   "id": "ipho",
+   "name": "IPhO (Physics)",
+   "region": "International",
+   "category": "olympiad",
+   "conductor": "IPhO",
+   "status": "researched",
+   "researched": "2026-12-10 — exam-gap RUN 8 NEW-DISCIPLINE flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Statutes of the International Physics Olympiads and Syllabus (ipho-new.org/statutes-syllabus, amended through IPhO 2023; the IPhO Syllabus Committee's document) fetched and transcribed this fire. VERBATIM statistical-physics line: \"Planck's law (explained qualitatively, does not need to be remembered), Wien's displacement law; the Stefan-Boltzmann law.\" — EXACTLY the ground modern-physics ch.1 'The Quantum Crisis' (mod101-104) now closes: the Planck distribution built from the quantised ladder, the displacement law DERIVED from the peak condition 5(1-e^-x)=x, the Stefan-Boltzmann law derived from the Bose integral. VERBATIM quantum-physics ground: \"Photoelectric effect.\" (Structure of matter); \"Particles (knowledge of charge and spin): electrons, electron neutrinos, protons, neutrons, photons; Compton scattering.\"; \"Energy levels of hydrogen-like atoms (circular orbits only) and of parabolic potentials; quantization of angular momentum.\" — the photoelectric/Compton ground is chapter 2's (planned); the hydrogen-levels ground is ch.3's. Thermodynamics/statistical physics section also names \"equipartition theorem\" — the classical failure mechanism of mod101. The syllabus's problem guidance notes the level is found from past IPhO questions.",
+   "mathSection": "-",
+   "mathUnits": [
+    "the calculus/vector shelf as tools"
+   ],
+   "coverageMap": [
+    "differential-calculus",
+    "integral-calculus",
+    "multivariable-calculus",
+    "differential-equations"
+   ],
+   "physicsSection": "Quantum Physics: probability waves (frequency-energy, wave vector-momentum relations; hydrogen-like energy levels circular orbits; quantization of angular momentum; uncertainty principle as theorem and tool); Structure of matter (emission/absorption spectra hydrogen-like, qualitative for other atoms; molecular oscillation spectra; Pauli exclusion; electrons/neutrinos/protons/neutrons/photons/Compton scattering; nuclei, alpha-beta-gamma decays, fission fusion neutron capture, mass defect, half-life; photoelectric effect). Statistical physics: Planck's law (qualitative), Wien's displacement law, Stefan-Boltzmann law."
+  },
+  {
+   "id": "icho",
+   "name": "IChO (Chemistry)",
+   "region": "International",
+   "category": "olympiad",
+   "conductor": "IChO",
+   "status": "adjacent",
+   "researched": "2026-11-10 — chemistry; arithmetic/algebra as tools",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": [
+    "foundation-mathematics",
+    "elementary-algebra"
+   ]
+  },
+  {
+   "id": "ibio",
+   "name": "IBO (Biology)",
+   "region": "International",
+   "category": "olympiad",
+   "conductor": "IBO",
+   "status": "researched",
+   "researched": "2026-11-30 (exam-gap lane run 2) — en.wikipedia.org/wiki/International_Biology_Olympiad: first held 1990 in Czechoslovakia, annual, hosted by a different country each year; every member country sends the four winners of its National Biology Olympiad (plus two jury members), selected through typically 3-5 national rounds that engage more than 1 million students in life sciences each year; IBO 2026 = Vilnius, Lithuania, July 12-19. The run-1 note stands: the theoretical exam spans cell biology, plant and animal anatomy and physiology, ecology and evolution, with statistics as a tool",
+   "mathSection": "-",
+   "mathUnits": [],
+   "coverageMap": [
+    "cell-biology",
+    "genetics",
+    "ecology",
+    "evolution",
+    "statistics"
+   ]
+  },
+  {
+   "id": "ioi",
+   "name": "IOI (Informatics)",
+   "region": "International",
+   "category": "olympiad",
+   "conductor": "IOI",
+   "status": "adjacent",
+   "researched": "2026-11-10 — computer science; the Discrete Mathematics + Combinatorics ground is the closest shelf neighbour + IOI Syllabus 2024 (ioinformatics.org/files/ioi-syllabus-2024.pdf — the ✓-category census; web-checked 2026-11-15)",
+   "mathSection": "-",
+   "mathUnits": [
+    "algorithmic thinking, graphs, counting"
+   ],
+   "coverageMap": [
+    "discrete-mathematics",
+    "combinatorics",
+    "mathematical-logic",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "geometry",
+    "number-theory",
+    "probability-theory",
+    "set-theory",
+    "c-programming",
+    "python-programming",
+    "algorithms",
+    "data-structures",
+    "software-engineering",
+    "computer-fundamentals",
+    "theory-of-computation"
+   ],
+   "csSection": "IOI syllabus (the ✓-category census)",
+   "csUnits": [
+    "Mathematics: integers and modular arithmetic, primes, fractions and percentages, plane geometry (points, vectors, polygons, distances)",
+    "Discrete structures: functions, relations and sets, basic logic, proof techniques, counting, graphs and trees, discrete probability",
+    "Programming fundamentals: constructs, problem-solving, fundamental data structures, recursion",
+    "Algorithms and complexity: analysis, algorithmic strategies, the algorithm census (number-theoretic, sorting, graph, string), the data-structure census (heaps, union-find, balanced trees, tries), amortized and geometric algorithms, BNF",
+    "Software engineering: lightweight design, APIs, tools and environments",
+    "Computer literacy: basic computer structure, OS, development tools, file management"
+   ]
+  },
+  {
+   "id": "ntse-inspire",
+   "name": "NTSE / INSPIRE (India, talent search)",
+   "region": "India",
+   "category": "olympiad",
+   "conductor": "NCERT/DST",
+   "status": "adjacent",
+   "researched": "2026-11-10 — NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSIPRE-SHE rides board marks (no separate math paper)",
+   "mathSection": "MAT/SAT (NTSE)",
+   "mathUnits": [
+    "school-level mathematical aptitude",
+    "NCERT class 10 base"
+   ],
+   "coverageMap": [
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "geometry",
+    "statistics"
+   ]
+  },
+  {
+   "id": "bitsat",
+   "name": "BITSAT",
+   "region": "India",
+   "category": "engineering-entrance",
+   "conductor": "BITS Pilani",
+   "status": "researched",
+   "researched": "exam-gap lane run 1 (2026-11-29): the 2026 syllabus web-checked (Algebra, Trigonometry, 2D/3D Coordinate Geometry, Differential Calculus, Integral Calculus, ODEs, Vectors, Statistics, Linear Programming, Probability)",
+   "mathSection": "Mathematics (Part B of the PCMB paper)",
+   "mathUnits": [
+    "algebra (complex numbers, quadratic equations, sequences and series, logarithms, exponential, permutations and combinations, binomial theorem, matrices and determinants, sets relations functions)",
+    "trigonometry (functions, identities, equations, inverse functions, heights and distances)",
+    "two-dimensional coordinate geometry (straight lines, circles, conic sections)",
+    "three-dimensional geometry (direction cosines, planes and lines)",
+    "differential calculus (limits, continuity, differentiability, applications, maxima and minima)",
+    "integral calculus (indefinite/definite, area, ODEs)",
+    "vectors (algebra, dot and cross products, applications)",
+    "statistics (mean, median, mode, variance, standard deviation) and linear programming",
+    "probability (addition/multiplication rules, conditional probability, Bayes, distributions)"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "probability-theory",
+    "statistics",
+    "optimization-and-operations-research"
+   ]
+  },
+  {
+   "id": "singapore-h2-math",
+   "name": "Singapore-Cambridge GCE A-Level H2 Mathematics (9758)",
+   "region": "Singapore",
+   "category": "school-leaving",
+   "conductor": "SEAB / MOE",
+   "status": "researched",
+   "researched": "exam-gap lane run 1 (2026-11-29): SEAB 2026 syllabus list web-checked; the 9758 topic registers (functions, graphs, vectors, complex numbers, calculus, probability and statistics incl. sampling, hypothesis testing, regression)",
+   "mathSection": "H2 Mathematics (paper 1 + paper 2)",
+   "mathUnits": [
+    "functions and graphs (incl. transformations, conic sections as loci)",
+    "equations and inequalities; system of linear equations",
+    "sequences and series (AP/GP, sigma notation, method of differences)",
+    "vectors (2D/3D, lines and planes, dot/cross products)",
+    "complex numbers (cartesian/polar, loci, de Moivre)",
+    "calculus (limits, differentiation, integration, Maclaurin series, differential equations, kinematics)",
+    "probability and statistics (probability, discrete random variables, normal distribution, sampling, estimation, hypothesis testing, correlation and regression)"
+   ],
+   "coverageMap": [
+    "elementary-algebra",
+    "advanced-algebra",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "differential-equations",
+    "linear-algebra",
+    "probability-theory",
+    "statistics"
+   ]
+  },
+  {
+   "id": "hkdse",
+   "name": "Hong Kong DSE Mathematics (Compulsory + Extended M1/M2)",
+   "region": "Hong Kong SAR",
+   "category": "school-leaving",
+   "conductor": "HKEAA",
+   "status": "researched",
+   "researched": "exam-gap lane run 1 (2026-11-29): EDB senior-secondary curriculum + HKEAA subject pages web-checked",
+   "mathSection": "Mathematics Compulsory Part; Extended Part M1 (Calculus and Statistics) or M2 (Algebra and Calculus)",
+   "mathUnits": [
+    "compulsory: number systems, percentages, rate and ratio, estimation",
+    "compulsory: algebraic expressions, equations, inequalities, functions",
+    "compulsory: mensuration, coordinate geometry, trigonometry, geometry",
+    "compulsory: probability (simple), statistics (data representation, measures of centre and spread, box plots)",
+    "M1: binomial/expansion, exponential and logarithmic functions; calculus (differentiation, integration and applications)",
+    "M1: probability and statistics (permutation/combination, discrete distributions binomial/geometric/Poisson, normal, point/interval estimation, hypothesis tests)",
+    "M2: algebra (determinants, vectors, complex numbers), calculus (limits, differentiation, integration, series)"
+   ],
+   "coverageMap": [
+    "foundation-mathematics",
+    "arithmetic-and-number-systems",
+    "elementary-algebra",
+    "advanced-algebra",
+    "geometry",
+    "coordinate-geometry",
+    "trigonometry",
+    "differential-calculus",
+    "integral-calculus",
+    "linear-algebra",
+    "probability-theory",
+    "statistics",
+    "quantitative-aptitude"
+   ]
+  },
+  {
+   "id": "fmge",
+   "name": "FMGE (Foreign Medical Graduate Examination)",
+   "region": "India",
+   "category": "medical-licensure",
+   "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
+   "status": "researched",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground)",
+   "coverageMap": [
+    "anatomy"
+   ],
+   "coverageDetail": [
+    {
+     "book": "anatomy",
+     "chapter": 1,
+     "lessons": [
+      "anat-the-position-and-the-terms-by-drill",
+      "anat-the-three-planes-with-the-imaging-correlate",
+      "anat-the-nine-region-map-held",
+      "anat-the-surgical-safety-honesty"
+     ],
+     "examUnit": "Pre-clinical: Anatomy (the professional register: position, terms, planes, regions, quadrants)"
+    }
+   ],
+   "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)"
+  },
+  {
+   "id": "usmle-step1",
+   "name": "USMLE Step 1",
+   "region": "International (United States)",
+   "category": "medical-licensure",
+   "conductor": "NBME / FSMB (the USMLE program)",
+   "status": "researched",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes)",
+   "coverageMap": [
+    "anatomy"
+   ],
+   "coverageDetail": [
+    {
+     "book": "anatomy",
+     "chapter": 1,
+     "lessons": [
+      "anat-the-position-and-the-terms-by-drill",
+      "anat-the-three-planes-with-the-imaging-correlate",
+      "anat-the-nine-region-map-held",
+      "anat-the-surgical-safety-honesty"
+     ],
+     "examUnit": "Foundational science within the organ-system domains (the plane/region language of image-based stems)"
+    }
+   ],
+   "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"
+  },
+  {
+   "id": "ies-iss",
+   "name": "IES / ISS (Indian Economic Service / Indian Statistical Service)",
+   "region": "India",
+   "category": "civil-services",
+   "conductor": "UPSC",
+   "status": "researched",
+   "coverageMap": [
+    "macroeconomics",
+    "microeconomics",
+    "statistics-for-economics",
+    "statistics"
+   ],
+   "researched": "exam-gap lane RUN 5 (2026-12-09, the economics-commerce rotation's NEW-DISCIPLINE flagship verification): the UPSC-conducted IES/ISS examination carries general economics papers I-V (IES) with the national-income accounting register at its core — the official ies.gov.in 'arthapedia' concept pages verified live this fire: the GVA identity chain (GVA at factor cost + production taxes - production subsidies = GVA at basic prices; GDP at market prices = GVA at basic prices + product taxes - product subsidies) with the official production/product tax-and-subsidy examples, the CSO-as-estimator lineage, and the 2011-12 revised-series register. Macro ch.1 'National Income Accounting' (the three lenses, the deflator, the limits register, the Indian register) closes the IES ground for the national-income unit; the syllabus rows also name growth, public finance and international economics - the macro book's chapters 2-10 and the sibling econ books queue them.",
+   "sources": [
+    "ies-arthapedia-gva",
+    "ugc-net-econ-syllabus"
+   ]
+  },
+  {
+   "id": "ap-physics-2",
+   "name": "AP Physics 2: Algebra-Based",
+   "region": "USA (international administration)",
+   "category": "school-exit",
+   "conductor": "College Board",
+   "status": "researched",
+   "researched": "2026-12-10 — exam-gap RUN 8 NEW-DISCIPLINE flagship verification, ADDED researched from the OFFICIAL source: the AP Physics 2 Course and Exam Description, Effective Fall 2019 (College Board, © 2019; PDF fetched and transcribed this fire) plus the AP Central exam page (apcentral.collegeboard.org, 42 MCQ + 4 FRQ, hybrid digital). VERBATIM unit weightings (multiple-choice section, the CED's seven units): Fluids 10–12%; Thermodynamics 12–18%; Electric Force, Field, and Potential 18–22%; Circuits 10–14%; Geometric and Physical Optics 12–14%; Quantum, Atomic, and Nuclear Physics 10–12%. The Quantum/Atomic/Nuclear unit is modern-physics ch.1-ch.2's exam ground: the CED's Big Idea 7 (PROBABILITY: \"the mathematics of probability can be used to ... interpret the behavior of quantum mechanical systems\") frames the blackbody/photon register that ch.1 'The Quantum Crisis' closes and ch.2 'Photons and the Photoelectric Effect' (planned) will close.",
+   "physicsSection": "Seven units (CED Fall 2019): 1 Fluids 10-12%; 2 Thermodynamics 12-18%; 3 Electric Force/Field/Potential 18-22%; 4 Circuits 10-14%; 5 Magnetism and Electromagnetism (weighting rides the E&M block); 6 Geometric and Physical Optics 12-14%; 7 Quantum, Atomic, and Nuclear Physics 10-12%. Big Ideas: WAVES (energy/momentum transfer without mass transfer) and PROBABILITY (quantum-system interpretation).",
+   "mathUnits": [],
+   "coverageMap": [
+    "modern-physics",
+    "heat-and-thermodynamics",
+    "electricity-and-magnetism",
+    "optics",
+    "waves-and-oscillations"
+   ]
+  }
+ ],
+ "coverageMaps": [
+  {
+   "book": "quantitative-aptitude",
+   "serves": [
+    "cat",
+    "ssc-cgl",
+    "ibps-po",
+    "sbi-po",
+    "upsc-cse",
+    "ca-foundation",
+    "cuet-ug",
+    "gre",
+    "gmat",
+    "sat",
+    "clat",
+    "cds",
+    "state-pscs",
+    "ugc-net"
+   ]
+  },
+  {
+   "book": "foundation-mathematics",
+   "serves": [
+    "jee-main",
+    "cuet-ug",
+    "sat",
+    "act",
+    "ssc-cgl",
+    "upsc-cse",
+    "igcse",
+    "ntse-inspire"
+   ]
+  },
+  {
+   "book": "arithmetic-and-number-systems",
+   "serves": [
+    "jee-main",
+    "cat",
+    "gre",
+    "ssc-cgl",
+    "sat",
+    "igcse",
+    "ntse-inspire"
+   ]
+  },
+  {
+   "book": "elementary-algebra",
+   "serves": [
+    "jee-main",
+    "cat",
+    "gre",
+    "sat",
+    "act",
+    "cuet-ug",
+    "nda",
+    "oxford-mat",
+    "tmua",
+    "igcse",
+    "amc-aime-usamo"
+   ]
+  },
+  {
+   "book": "advanced-algebra",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "cat",
+    "gre",
+    "gmat",
+    "sat",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "nda",
+    "cuet-ug",
+    "oxford-mat",
+    "step",
+    "tmua",
+    "imo",
+    "amc-aime-usamo",
+    "putnam",
+    "euclid",
+    "isi-admission",
+    "hkdse",
+    "singapore-h2-math",
+    "bitsat",
+    "viteee"
+   ]
+  },
+  {
+   "book": "geometry",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "cat",
+    "gre",
+    "sat",
+    "act",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "nda",
+    "ssc-cgl",
+    "igcse",
+    "imo",
+    "amc-aime-usamo",
+    "putnam",
+    "euclid",
+    "isi-admission",
+    "oxford-mat"
+   ]
+  },
+  {
+   "book": "coordinate-geometry",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "nda",
+    "a-levels",
+    "ib",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "gre",
+    "oxford-mat",
+    "tmua",
+    "isi-admission",
+    "hkdse",
+    "singapore-h2-math",
+    "bitsat",
+    "viteee"
+   ]
+  },
+  {
+   "book": "trigonometry",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "nda",
+    "a-levels",
+    "ib",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "sat",
+    "act",
+    "step",
+    "tmua",
+    "putnam",
+    "isi-admission",
+    "ssc-cgl",
+    "clat",
+    "hkdse",
+    "singapore-h2-math",
+    "bitsat",
+    "viteee"
+   ]
+  },
+  {
+   "book": "differential-calculus",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gate",
+    "cuet-ug",
+    "nda",
+    "ap",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "oxford-mat",
+    "step",
+    "tmua",
+    "putnam",
+    "fe-ncees"
+   ]
+  },
+  {
+   "book": "integral-calculus",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gate",
+    "cuet-ug",
+    "nda",
+    "ap",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "oxford-mat",
+    "step",
+    "tmua",
+    "putnam",
+    "fe-ncees"
+   ]
+  },
+  {
+   "book": "multivariable-calculus",
+   "serves": [
+    "gate",
+    "iit-jam-math",
+    "fe-ncees",
+    "ipho"
+   ]
+  },
+  {
+   "book": "differential-equations",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gate",
+    "cuet-ug",
+    "nda",
+    "ap",
+    "ib",
+    "a-levels",
+    "iit-jam-math",
+    "fe-ncees",
+    "ipho"
+   ]
+  },
+  {
+   "book": "linear-algebra",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gate",
+    "cuet-ug",
+    "nda",
+    "iit-jam-math",
+    "act",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "putnam",
+    "fe-ncees",
+    "hkdse",
+    "singapore-h2-math",
+    "bitsat",
+    "viteee"
+   ]
+  },
+  {
+   "book": "discrete-mathematics",
+   "serves": [
+    "ioi",
+    "ugc-net",
+    "gaokao"
+   ]
+  },
+  {
+   "book": "number-theory",
+   "serves": [
+    "imo",
+    "amc-aime-usamo",
+    "putnam",
+    "euclid",
+    "isi-admission",
+    "gre"
+   ]
+  },
+  {
+   "book": "set-theory",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gaokao",
+    "eju",
+    "cat",
+    "cuet-ug"
+   ]
+  },
+  {
+   "book": "mathematical-logic",
+   "serves": [
+    "jee-advanced",
+    "ugc-net",
+    "gaokao",
+    "eju",
+    "tmua",
+    "upsc-cse",
+    "state-pscs",
+    "euclid",
+    "ioi"
+   ]
+  },
+  {
+   "book": "combinatorics",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "cat",
+    "gre",
+    "gmat",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "eju",
+    "imo",
+    "amc-aime-usamo",
+    "putnam",
+    "isi-admission",
+    "ioi",
+    "ca-foundation"
+   ]
+  },
+  {
+   "book": "probability-theory",
+   "serves": [
+    "jee-main",
+    "jee-advanced",
+    "gate",
+    "cat",
+    "gre",
+    "sat",
+    "act",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "nda",
+    "cuet-ug",
+    "step",
+    "amc-aime-usamo",
+    "putnam",
+    "fe-ncees",
+    "ca-foundation",
+    "hkdse",
+    "singapore-h2-math",
+    "bitsat",
+    "viteee"
+   ]
+  },
+  {
+   "book": "statistics",
+   "serves": [
+    "jee-main",
+    "gate",
+    "cat",
+    "gre",
+    "sat",
+    "act",
+    "ib",
+    "a-levels",
+    "gaokao",
+    "korean-csat",
+    "eju",
+    "nda",
+    "cuet-ug",
+    "upsc-cse",
+    "ssc-cgl",
+    "ugc-net",
+    "clat",
+    "ca-foundation",
+    "fe-ncees",
+    "ibio"
+   ]
+  },
+  {
+   "book": "real-analysis",
+   "serves": [
+    "iit-jam-math",
+    "putnam",
+    "step",
+    "imo",
+    "ib",
+    "ap"
+   ]
+  },
+  {
+   "book": "complex-analysis",
+   "serves": [
+    "a-levels",
+    "eju",
+    "step",
+    "amc-aime-usamo",
+    "putnam",
+    "iit-jam-math"
+   ]
+  },
+  {
+   "book": "abstract-algebra",
+   "serves": [
+    "iit-jam-math",
+    "putnam"
+   ]
+  },
+  {
+   "book": "topology",
+   "serves": [
+    "iit-jam-math"
+   ]
+  },
+  {
+   "book": "numerical-analysis",
+   "serves": [
+    "gate",
+    "fe-ncees",
+    "a-levels"
+   ]
+  },
+  {
+   "book": "mathematical-methods-for-engineering",
+   "serves": [
+    "gate",
+    "fe-ncees"
+   ]
+  },
+  {
+   "book": "optimization-and-operations-research",
+   "serves": [
+    "eju"
+   ]
+  },
+  {
+   "book": "advanced-mathematical-foundations",
+   "serves": [
+    "iit-jam-math",
+    "putnam",
+    "step",
+    "isi-admission"
+   ]
+  }
+ ],
+ "note": "The 2026-11-16 Engineering full-shelf planning pass mapped the GATE 2026 ME/CE/EE/EC syllabi (downloaded + extracted; every topic line routed to an owning engineering book — the registers live in docs/research/ENGINEERING_TOC_SURVEY.md). Per-examination research (registry entries carrying the branch papers' researched sections + coverage maps, the CS exam-coverage pass precedent) is still its own pending workflow — the natural next directive."
 }

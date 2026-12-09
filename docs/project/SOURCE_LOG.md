@@ -4449,3 +4449,21 @@ Official/authoritative web sources fetched and read this fire (WebSearch, corrob
 - **si-brochure-2019** — the 2019 SI (26th CGPM, effective 20 May 2019): the kelvin defined via the exact Boltzmann constant k = 1.380649×10⁻²³ J/K; the triple point of water (273.16 K, 611.657 Pa) demoted to a measured consequence; R = k·N_A = 8.31446 J/(mol·K) exact. Standard constants cross-checked (Loschmidt ~2.6868×10¹⁹ cm⁻³; air mean free path ~68 nm; water density max ~999.97 kg/m³ at ~4 °C; ice ~917 kg/m³).
 - **cengel-boles-toc** — the thermodynamics book.ts header's Cengel & Boles 10e 18-chapter TOC record (banked at the 2026-11-16 shelf-planning pass) re-used as the arc evidence for ch.1's placement (Introduction/energy vocabulary before closed-system first law).
 - LESSON sources: therm-systems-boundaries-properties / therm-zeroth-law-temperature / therm-processes-and-cycles each carry ['gate2026-me-syllabus','fe-mechanical-specs', …] keys; all arithmetic pinned in docs/research/thermodynamics-ch01-wip/pin_check_thermo1.py (123/123 GREEN pre-prose).
+
+## 2026-12-10 — exam-gap RUN 8 (the physics rotation's NEW-DISCIPLINE flagship verification + chapter ground)
+
+### ipho-syllabus — the official IPhO Statutes and Syllabus (RUN 8, the rotation slot 9 physics fire)
+- URL: https://www.ipho-new.org/statutes-syllabus (fetched + transcribed 2026-12-10; the document amended through IPhO 2023, the IPhO Syllabus Committee's syllabus)
+- VERBATIM (statistical physics): "Planck's law (explained qualitatively, does not need to be remembered), Wien's displacement law; the Stefan-Boltzmann law."
+- VERBATIM (quantum physics, Structure of matter): "Photoelectric effect." and "Particles (knowledge of charge and spin): electrons, electron neutrinos, protons, neutrons, photons; Compton scattering."
+- VERBATIM (quantum physics, probability waves): "Energy levels of hydrogen-like atoms (circular orbits only) and of parabolic potentials; quantization of angular momentum."
+- Usage: the registry ipho entry upgraded adjacent->researched with these lines; the ground maps to modern-physics ch.1 (this fire's unit) and the planned ch.2/ch.3.
+
+### ap-physics-2-ced — AP Physics 2 Course and Exam Description, Effective Fall 2019 (RUN 8, ADDED researched)
+- URLs: https://s3.amazonaws.com/scschoolfiles/3165/ap-physics-2-course-and-exam-description.pdf (the official CED PDF, © 2019 College Board, fetched + transcribed 2026-12-10) + https://apcentral.collegeboard.org/courses/ap-physics-2/exam (exam format: 42 MCQ + 4 FRQ, hybrid digital)
+- VERBATIM unit weightings (the CED's seven units, multiple-choice weighting): Fluids 10–12%; Thermodynamics 12–18%; Electric Force, Field, and Potential 18–22%; Circuits 10–14%; Geometric and Physical Optics 12–14%; Quantum, Atomic, and Nuclear Physics 10–12%.
+- Usage: the registry ap-physics-2 entry ADDED with the unit table; the Quantum/Atomic/Nuclear unit is the exam ground for modern-physics ch.1-ch.2.
+
+### codata-2018 — the 2019-SI exact constants (the chapter's arithmetic spine)
+- Values used across mod101-104 (all exact by the 2019 SI redefinition): h = 6.62607015e-34 J s; k = 1.380649e-23 J/K; c = 299792458 m/s; e = 1.602176634e-19 C; and the CODATA derived set σ = 5.670374419e-8 W m⁻² K⁻⁴, Wien b = 2.897771955e-3 m·K, second radiation constant c2 = hc/k = 1.438776877e-2 m·K (all recomputed from the exact constants in pin_check_mod1.py — 151/151 GREEN).
+- Usage: every number in the four lessons is derived from these; no fitted constants quoted except the historical 1900 Planck values (h0 = 6.55e-34, k0 = 1.346e-23), which are quoted AS historical.

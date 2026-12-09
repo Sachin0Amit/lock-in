@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 02:05:18 (Asia/Kolkata)",
+  "generated": "2026-12-10 04:13:09 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -56174,25 +56174,287 @@
         "discipline": "physics",
         "level": "Class 12 + competitive → university first pass",
         "description": "The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen’s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-quantum-crisis",
             "title": "The Quantum Crisis",
-            "summary": "The classical failure register: the ultraviolet catastrophe told honestly from the Rayleigh-Jeans side; Planck’s quantisation postulate as the rescue; and the historical arithmetic — the radiation laws and the curves read before the photon’s formal arrival.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Classical Failure",
-              "Planck’s Postulate",
-              "The Radiation Laws",
-              "The Curves Read"
+            "summary": "The classical failure register in four lessons: the two clouds of 1900 and the ultraviolet catastrophe told from the Rayleigh-Jeans side (mode census 8πν²/c³, kT per mode, the divergence made numeric at 6.4392 and 51.5135 J/m³); Planck’s postulate and the geometric-series average (E = nhν, ⟨E⟩ = hν/(e^{hν/kT}−1), the two limits verified at 99.500833 and e⁻²⁰); the harvested radiation laws (σ = 2π⁵k⁴/15h³c² = 5.670374419×10⁻⁸ derived, b = 2.897771955×10⁻³ m·K from the 4.9651 bisection, the 882.6-vs-501.5 nm two-peak census, Earth’s 254.031 K ledger); and the curves read (the T⁵ peak against the T⁴ area, the wall’s 8.77×10⁶ suppression at x = 15.986410, the tail’s 0.92200, the universal summit coordinate from Sirius to the CMB). Official ground this fire: the IPhO official syllabus and AP Physics 2 (both logged in SOURCE_LOG.md), plus the 2019-SI exact constants.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mod-the-classical-failure",
+                "number": "1.1",
+                "title": "The Classical Failure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6808,
+                "readMins": 34,
+                "concepts": [
+                  "blackbody radiation",
+                  "cavity radiator",
+                  "spectral energy density",
+                  "electromagnetic mode",
+                  "equipartition theorem",
+                  "Rayleigh-Jeans law",
+                  "Wien's law",
+                  "ultraviolet catastrophe"
+                ],
+                "objectives": [
+                  "explain what a blackbody is and show why the small hole of a heated cavity is the practical blackbody",
+                  "count the electromagnetic modes of a cavity and derive the mode density g(ν) = 8πν²/c³",
+                  "apply the equipartition theorem mode-by-mode to obtain the Rayleigh-Jeans law and locate where it succeeds and where it explodes",
+                  "state Wien's 1896 exponential fit and explain why the far-infrared measurements rejected it",
+                  "narrate the 1900 crisis — the second cloud, the far-infrared data, the ultraviolet catastrophe — as the doorway Planck walked through"
+                ],
+                "prerequisites": [
+                  "pf-temperature-versus-heat",
+                  "therm-zeroth-law-temperature"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ipho-syllabus",
+                  "ap-physics-2-ced"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 16,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 4,
+                  "example": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "mod-plancks-postulate",
+                "number": "1.2",
+                "title": "Planck’s Postulate",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6021,
+                "readMins": 30,
+                "concepts": [
+                  "energy quantisation",
+                  "Planck’s constant",
+                  "oscillator ladder",
+                  "Boltzmann distribution",
+                  "geometric-series average",
+                  "Planck distribution",
+                  "classical limit",
+                  "Wien limit"
+                ],
+                "objectives": [
+                  "state the quantisation postulate E = nhν and read the oscillator’s allowed energies as a ladder with Boltzmann-spaced rungs",
+                  "derive the quantum mean energy per mode, ⟨E⟩ = hν/(e^{hν/kT} − 1), from the geometric-series average of the ladder",
+                  "verify both limits of the Planck distribution — the Rayleigh-Jeans tail and Wien’s exponential — from the single denominator e^x − 1",
+                  "evaluate the Planck spectral energy density at any (ν, T) pair using the 2019-SI exact constants",
+                  "tell the history honestly: the December 1900 report, the constants Planck extracted, and his own view of the quantum as a formal device"
+                ],
+                "prerequisites": [
+                  "mod-the-classical-failure"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ipho-syllabus",
+                  "ap-physics-2-ced"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 15,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 4,
+                  "list": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "table": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-the-radiation-laws",
+                "number": "1.3",
+                "title": "The Radiation Laws",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6075,
+                "readMins": 30,
+                "concepts": [
+                  "Stefan-Boltzmann law",
+                  "radiated flux",
+                  "Wien displacement law",
+                  "energy density constant",
+                  "radiation pressure",
+                  "planetary equilibrium temperature",
+                  "cosmic microwave background"
+                ],
+                "objectives": [
+                  "derive the Stefan-Boltzmann law by integrating Planck’s distribution and verify σ = 2π⁵k⁴/(15h³c²) from the exact constants",
+                  "derive the Wien displacement law from the peak condition of the wavelength-form spectrum and read λ_max = b/T as one division",
+                  "explain why the frequency-form and wavelength-form spectra peak at different coordinates (the 882.6-vs-501.5 nm census)",
+                  "run the energy-balance ledger that fixes a planet’s effective radiating temperature from its solar constant and albedo",
+                  "compute radiation pressures and energy densities of blackbody radiation, and place the cosmic microwave background on the same ladder"
+                ],
+                "prerequisites": [
+                  "mod-plancks-postulate"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ipho-syllabus",
+                  "ap-physics-2-ced"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 14,
+                  "callout": 5,
+                  "terms": 1,
+                  "derivation": 3,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mod-the-curves-read",
+                "number": "1.4",
+                "title": "The Curves Read",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6030,
+                "readMins": 30,
+                "concepts": [
+                  "Planck isotherm",
+                  "spectral peak",
+                  "short-wavelength wall",
+                  "long-wavelength tail",
+                  "T⁴ area vs T⁵ peak",
+                  "Kirchhoff universality",
+                  "crisis resolved"
+                ],
+                "objectives": [
+                  "read a Planck isotherm: locate its peak, wall and tail and name the regime governing each",
+                  "derive the T⁵ peak-height law and reconcile it with the T⁴ area law through the narrowing of the curve",
+                  "evaluate the exponential wall and the classical tail numerically on one 3000 K isotherm (x = 15.986410; exact/RJ = 0.92200)",
+                  "verify that every blackbody peaks at the same dimensionless coordinate x = 4.9651, from the Sun to the CMB",
+                  "state how the crisis resolved — which data forced what, and which doors (Einstein 1905, the photoelectric ground) the resolution opened"
+                ],
+                "prerequisites": [
+                  "mod-the-radiation-laws",
+                  "mod-the-classical-failure"
+                ],
+                "sources": [
+                  "codata-2018",
+                  "ipho-syllabus",
+                  "ap-physics-2-ced"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 15,
+                  "callout": 5,
+                  "terms": 1,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 2,
+                  "list": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 4
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24934
           },
           {
             "number": 2,
@@ -80217,14 +80479,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 614,
-      "totalLines": 520263,
+      "srcFilesTracked": 615,
+      "totalLines": 522872,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 477516,
+        "src/data/library (content model + books)": 480125,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -80505,13 +80767,13 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 43 researched with mathUnits + coverage maps, 8 adjacent, 11 not-applicable",
-      "entries": 62,
-      "researched": 43,
-      "adjacent": 8,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 45 researched with mathUnits + coverage maps, 7 adjacent, 11 not-applicable",
+      "entries": 63,
+      "researched": 45,
+      "adjacent": 7,
       "notApplicable": 11,
       "india": 25,
-      "intl": 37,
+      "intl": 38,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
   },
@@ -146916,34 +147178,197 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "f29a079c23c1d08b46c5a1b64ed08f42431e0222",
+      "short": "f29a079c",
+      "date": "2026-12-09 20:34",
+      "message": "exam-gap RUN 7 run-end: engineering/thermodynamics ch.1 'The Energy Worldview' CLOSED COMPLETE 3 of 3 — the ALL-SUBJECTS rotation slot 7, the book's FIRST written chapter (the gateway wall 4/4 empty -> ORCHESTRATOR-WRITES per the run-5/6 precedent; all three seats authored orchestrator-solo against banked specs: 1.1 Systems, Boundaries, Properties 6,046 words 54/54 key [0,2,4,1,3]; 1.2 The Zeroth Law and Temperature 6,049 words 53/53 key [3,4,0,1,2]; 1.3 Processes and Cycles 6,082 words 49/49 key [4,3,2,0,1]; 18,177 chapter words; pin_check_thermo1 123/123 GREEN pre-prose; assemble_thermo1.py -> ch-01.ts 174,735 chars + book.ts swap STATUS IN-PROGRESS; verify-thermo-ch01 39/39 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack 635 written (+3 exactly), routes 200 x4 (prod standalone after 3 dev-OOM kills), SVG audit 0 issues x3 lessons after the label fix cycle (triple-point row dropped from the ladder, the anomaly figure widened, the triangle/process labels re-homed), e2e-thermo1 108 PASS / 0 FAIL (3 lessons x desktop/mobile/dark, quiz 5/5 live on the pinned keys x9, KaTeX 0, no overflow 390+1280, console clean), coverage 785/785, toc 4023/4023; RIDER: verify-pol-ch01 B22 aligned to the DLD slate census -> 36/36; RESEARCH DUTY: the NEW-DISCIPLINE flagship verification — GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K transcribed VERBATIM from the two official PDFs, gate + fe-ncees upgraded + thermodynamics registry-mapped (62 exams / 43 researched); ledgers WORKLOG + PROGRESS + SOURCE_LOG + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> slot 8 computer-science/database-management-systems ch.1 with the cs-lane collision check named)",
+      "filesChanged": 24,
+      "insertions": 15136,
+      "deletions": 714,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 45,
+          "del": 40
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 8,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 56,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 10047,
+          "del": 646
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/part-therm1A.ts",
+          "add": 618,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/part-therm1B.ts",
+          "add": 550,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/part-therm1C.ts",
+          "add": 602,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/pin_check_thermo1.py",
+          "add": 318,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/spec-therm1A.md",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/spec-therm1B.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/spec-therm1C.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/v-therm1A.ts",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/v-therm1B.ts",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch01-wip/v-therm1C.ts",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo1.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo-lesson.page.js",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo1.sh",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pol-ch01.ts",
+          "add": 7,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-thermo-ch01.ts",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 7,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-01.ts",
+          "add": 1816,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5488733042449cbe6063a7fab8363de412f10979",
+      "short": "54887330",
+      "date": "2026-12-09 20:36",
+      "message": "exam-gap RUN 7 push record: e60a8340..f29a079c synced (the lang-lane mid-run collision ridden by the FIRST-SHIPPED-STANDS rebase; four ledger conflicts union-resolved; re-gated on the merged line: thermo verifier 39/39, pack v4 639 written, coverage 787/787, toc 4023/4023; ls-remote == HEAD == f29a079c; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2abc149729711a081c76686220d790a835ee022b",
+      "short": "2abc1497",
+      "date": "2026-12-09 20:36",
+      "message": "69324fb6-a8c9-4206-8fb0-c9ef71eb19f3-cron",
+      "filesChanged": 1,
+      "insertions": 17,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 17,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 137,
+    "chaptersWritten": 138,
     "chaptersInProgress": 0,
-    "lessonsWritten": 639,
-    "wordsAuthored": 4601580,
-    "termsDefined": 6250,
-    "quizItems": 3195,
-    "exerciseQuestions": 7183,
+    "lessonsWritten": 643,
+    "wordsAuthored": 4626514,
+    "termsDefined": 6284,
+    "quizItems": 3215,
+    "exerciseQuestions": 7243,
     "blockTotals": {
-      "para": 14601,
-      "callout": 4344,
-      "heading": 4373,
-      "list": 718,
-      "terms": 922,
+      "para": 14661,
+      "callout": 4366,
+      "heading": 4394,
+      "list": 722,
+      "terms": 926,
       "image": 60,
-      "equation": 910,
-      "figure": 2026,
-      "derivation": 1210,
-      "table": 1248,
-      "example": 2707,
-      "quiz": 639,
-      "exercises": 642,
-      "formula": 2130,
+      "equation": 912,
+      "figure": 2042,
+      "derivation": 1216,
+      "table": 1252,
+      "example": 2715,
+      "quiz": 643,
+      "exercises": 646,
+      "formula": 2146,
       "algorithm": 144
     }
   }

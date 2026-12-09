@@ -1,213 +1,210 @@
 {
-  "lane": "exam-gap (the eighth lane)",
-  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
-  "updated": "2026-12-10 (RUN 7: engineering/thermodynamics ch.1 CLOSED COMPLETE 3/3; pointer -> slot 8 computer-science/database-management-systems)",
-  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
-  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
-  "rotation": [
-    {
-      "slot": 1,
-      "discipline": "mathematics",
-      "standingBook": "statistics",
-      "note": "this lane's own opened book (run 1 closed ch.1; ch.2 is the current unit); each maths visit advances it one chapter"
-    },
-    {
-      "slot": 2,
-      "discipline": "biology",
-      "standingBook": "cell-biology",
-      "examDrivers": "NEET (bio is half the paper, ~2.4M candidates), IBO, A-Level Biology, AP Biology, MCAT biological foundations, IB Biology",
-      "collisionCheck": "no dedicated biology lane exists - zero sibling risk"
-    },
-    {
-      "slot": 3,
-      "discipline": "medical-sciences",
-      "standingBook": "anatomy",
-      "examDrivers": "NEET PG, USMLE Step 1, MCAT, FMGE, NEXT, IB/A-Level human biology ground",
-      "collisionCheck": "no dedicated medical lane exists - zero sibling risk"
-    },
-    {
-      "slot": 4,
-      "discipline": "economics-commerce",
-      "standingBook": "microeconomics",
-      "examDrivers": "CUET economics, UGC-NET Economics, A-Level Economics, IB Economics, AP Micro/Macro, IES ground",
-      "collisionCheck": "no dedicated econ lane exists - zero sibling risk"
-    },
-    {
-      "slot": 5,
-      "discipline": "languages",
-      "standingBook": "english",
-      "examDrivers": "IELTS, TOEFL, Cambridge B2 First/C1 Advanced, Duolingo English Test, CBSE English core",
-      "collisionCheck": "no dedicated languages lane exists; the english book's structure is resolved from its book plan at STATE time"
-    },
-    {
-      "slot": 6,
-      "discipline": "humanities",
-      "standingBook": "political-science",
-      "examDrivers": "UPSC polity ground, CUET political science, A-Level/IB Global Politics, UGC-NET Political Science",
-      "collisionCheck": "the hss lane is on world-history (its registry opens there); read HSS_AUTHORING_POINTER.json at STATE time and skip this slot only if the hss lane has reached or plans political-science"
-    },
-    {
-      "slot": 7,
-      "discipline": "engineering",
-      "standingBook": "thermodynamics",
-      "examDrivers": "GATE ME core, JEE Main physics-chemistry bridge ground, university thermodynamics papers, FE exam",
-      "collisionCheck": "the eng lane is on engineering-mechanics ch.4+ (registry order from engineering-mechanics); read ENG_AUTHORING_POINTER.json at STATE time and skip this slot only if the eng lane has reached or plans thermodynamics"
-    },
-    {
-      "slot": 8,
-      "discipline": "computer-science",
-      "standingBook": "database-management-systems",
-      "examDrivers": "GATE CS core (DBMS is a top-weighted GATE unit), UGC-NET CS, university DBMS papers, IB/A-Level CS databases option",
-      "collisionCheck": "the cs lane is on computer-fundamentals (44-book registry); read CS_AUTHORING_POINTER.json at STATE time and skip this slot only if the cs lane has reached or plans DBMS"
-    },
-    {
-      "slot": 9,
-      "discipline": "physics",
-      "standingBook": "modern-physics",
-      "examDrivers": "JEE Main modern physics unit (photoelectric effect, atoms and nuclei - ~3 questions every year), NEET physics, IB/A-Level modern physics, AP Physics 2",
-      "collisionCheck": "the physics lane is on foundation-physics ch.1 (19-book registry order: foundation -> mechanics -> ... -> modern-physics is 11th); read PHYSICS_AUTHORING_POINTER.json at STATE time and skip this slot only if the physics lane has reached or plans modern-physics"
-    },
-    {
-      "slot": 10,
-      "discipline": "chemistry",
-      "standingBook": "quantum-chemistry",
-      "examDrivers": "JEE Advanced / university physical-chemistry papers (quantum postulates, particle in a box), CSIR-NET chemical sciences, GATE CY",
-      "collisionCheck": "the chemistry lane is on foundation-chemistry ch.1 (10-book registry order: foundation -> physical -> organic -> inorganic -> analytical -> environmental -> biochemistry -> quantum is 8th); read CHEMISTRY_AUTHORING_POINTER.json at STATE time and skip this slot only if the chemistry lane has reached or plans quantum-chemistry"
-    }
-  ],
-  "researchPassState": {
-    "lastRun": 4,
-    "date": "2026-11-29",
-    "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
-    "registryGrowth": "run 4: mcat scope-noted (AAMC-corroborated) + fmge ADDED researched (NBEMS two-paper pattern, Anatomy pre-clinical) + usmle-step1 ADDED researched (NBME/usmle.org integrated content outline); 59 examinations / 40 researched",
-    "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
-    "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
+ "lane": "exam-gap (the eighth lane)",
+ "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
+ "updated": "2026-12-10 (RUN 8: rotation slot 9 physics/modern-physics ch.1 'The Quantum Crisis' CLOSED COMPLETE 4/4; slot 8 cs/DBMS ch.1 SKIPPED on the cs-lane collision and rejoins next cycle; pointer -> slot 10 chemistry/quantum-chemistry)",
+ "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
+ "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
+ "rotation": [
+  {
+   "slot": 1,
+   "discipline": "mathematics",
+   "standingBook": "statistics",
+   "note": "this lane's own opened book (run 1 closed ch.1; ch.2 is the current unit); each maths visit advances it one chapter"
   },
-  "current": {
-    "book": "computer-science",
-    "chapter": 1,
-    "title": "Database Management Systems — see the book plan",
-    "discipline": "computer-science (rotation slot 8)",
-    "why": "GATE CS core (DBMS is a top-weighted GATE unit), UGC-NET CS, university DBMS papers, IB/A-Level CS databases option — the cs-lane collision check at STATE time (they are on operating-systems per the run-38 stand-down record; their registry order runs data-structures/algorithms/OS before DBMS)",
-    "plannedLessons": "per the CS shelf's database-management-systems book plan (check src/data/library/books/computer-science/database-management-systems/book.ts at STATE time; author the WHOLE ch.1 whole-chapter swarm per the protocol)",
-    "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the 4-fire gateway record) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push"
+  {
+   "slot": 2,
+   "discipline": "biology",
+   "standingBook": "cell-biology",
+   "examDrivers": "NEET (bio is half the paper, ~2.4M candidates), IBO, A-Level Biology, AP Biology, MCAT biological foundations, IB Biology",
+   "collisionCheck": "no dedicated biology lane exists - zero sibling risk"
   },
-  "queue": [
-    {
-      "rotationSlot": 9,
-      "discipline": "physics",
-      "book": "modern-physics",
-      "chapter": 1,
-      "title": "(see the book plan)",
-      "note": "JEE/NEET modern-physics ground - physics-lane collision check at STATE time (the physics lane is on foundation-physics ch.10 per its RUN 13 pointer)"
-    },
-    {
-      "rotationSlot": 10,
-      "discipline": "chemistry",
-      "book": "quantum-chemistry",
-      "chapter": 1,
-      "title": "(see the book plan)",
-      "note": "JEE Adv/CSIR-NET ground - chemistry-lane collision check at STATE time"
-    },
-    {
-      "rotationSlot": 1,
-      "discipline": "mathematics",
-      "book": "statistics",
-      "chapter": 3,
-      "title": "Dispersion",
-      "note": "the cycle restarts: JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test"
-    },
-    {
-      "rotationSlot": 3,
-      "discipline": "medical-sciences",
-      "book": "anatomy",
-      "chapter": 2,
-      "title": "(see the book plan)",
-      "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances one chapter per visit"
-    },
-    {
-      "rotationSlot": 4,
-      "discipline": "economics-commerce",
-      "book": "macroeconomics",
-      "chapter": 2,
-      "title": "(see the book plan)",
-      "note": "CUET/UGC-NET/IES ground - the macro book advances (ch.1 closed in run 5)"
-    },
-    {
-      "rotationSlot": 6,
-      "discipline": "humanities",
-      "book": "political-science",
-      "chapter": 2,
-      "title": "(see the book plan)",
-      "note": "UPSC/CUET/IB Global Politics ground - the pol book advances (ch.1 closed in run 6-resume); hss-lane collision check at STATE time"
-    },
-    {
-      "rotationSlot": 7,
-      "discipline": "engineering",
-      "book": "thermodynamics",
-      "chapter": 2,
-      "title": "The First Law for Closed Systems",
-      "note": "the thermo book advances (ch.1 closed in run 7); eng-lane collision check at STATE time (they remain on engineering-mechanics)"
-    }
-  ],
-  "enrichmentQueue": [
-    "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the rotation is re-derived from it at cycle boundaries)",
-    "pre-written-lesson exam corners: where a written lesson's exam callout cites an exam whose scope moved (syllabus changes), update the callout add-only",
-    "the enrichment of pre-written lessons follows the figures-lane non-collision law: check FIGURES_LANE_POINTER.json's current lesson; never edit a lesson the figures lane holds in flight; the shared ledgers are appended, never forked"
-  ],
-  "rules": [
-    "ALL-SUBJECTS LAW (owner directive 2026-11-30): consecutive fires author DIFFERENT subjects; the rotation cycles every shelf before any repeats; collision-skip rule at STATE time per the allSubjectsLaw",
-    "one COMPLETE chapter per fire (the whole-chapter swarm, one seat per lesson, verify-first engines before prose)",
-    "never touch another lane's in-flight files: maths (geometry ch.8 geo801-804), cs (computer-fundamentals ch.8), eng (engineering-mechanics ch.4+), hss (world-history), physics (foundation-physics ch.1), chemistry (foundation-chemistry ch.1), figures (its pointer's current lesson)",
-    "step-0 pull-first IS THE FIRST TASK of every fire; the PAT push at run end IS THE LAST TASK; FIRST-SHIPPED-STANDS on any collision; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked",
-    "the PAT lives only in the cron payload; one-time HTTPS URLs only; never in any file, config, log or message",
-    "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
-  ],
-  "history": [
-    {
-      "run": 1,
-      "date": "2026-11-29",
-      "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)"
-    },
-    {
-      "run": 2,
-      "date": "2026-11-29/30",
-      "what": "the owner's all-subjects directive implemented: this pointer rewritten (the ALL-SUBJECTS ROTATION LAW + the 10-slot rotation across every discipline), the cron payload recreated with the corrected PAT and pull-FIRST/push-LAST named as the first and last tasks; the fire continues with the pointed unit (statistics ch.2 Central Tendency, rotation slot 1) before the rotation's first non-maths visit (cell-biology ch.1)"
-    },
-    {
-      "run": 2,
-      "date": "2026-11-29/30",
-      "what": "the ALL-SUBJECTS ROTATION LAW implemented + cron recreated as job 555179 (corrected PAT, pull-FIRST/push-LAST named) + statistics ch.2 'Central Tendency' CLOSED COMPLETE 3/3 (stat201 104/104 6,931w; stat202 103/103 7,198w via the amendment-5 retry + orchestrator engine; stat203 98/98 via the orchestrator's census fix; the ENGINE CAUGHT THE SPEC: the drop-the-12 median is UNMOVED at 5; verify-stat-ch02 51/51; routes 200; SVG audit 0 issues after five label-collision fixes; pack 285 written; tsc back to the 38 baseline) + ibio upgraded researched (IBO 2026 Vilnius) + two run-1 conflict-marker blocks union-resolved; riders for run 3: the ch.2 E2E grid + VLM sweep"
-    },
-    {
-      "run": 3,
-      "date": "2026-11-30",
-      "what": "STEP 0 pull-first found a scaffold-recycled sandbox (3-commit local history; 1,892 phantom mode-only diffs; zero novel) -> FIRST-SHIPPED-STANDS reset onto origin/main 509c8ee + DB rebuild; RIDERS cleared: the statistics ch.2 E2E grid 144/144 (two KaTeX-floor calibrations) + the VLM sweep/audit (2.2 and 2.3 10/10; 2.1 8/8 real-figure PASS + 2 capture artifacts on a KaTeX equation div — the sweep targeting needs an equation-exclusion fix, deferred to run 4 with the cell ch.1 VLM sweep); THE UNIT: biology cell-biology ch.1 CLOSED COMPLETE 4/4 (the biology shelf FIRST written lessons; 35,567 words; engines 89+39+128+183; verifier 66/66; pin check 86/86; cell E2E 192/192; pack v2 293 written; tsc 0 new from our files — 143 sibling-lane debt errors stand under FIRST-SHIPPED-STANDS); the cell102 seat died twice with empty responses -> the amendment-5 third relaunch (part-only) + the orchestrator-built engine; the plannedLessons AP-leak line dropped at close time and recorded; RESEARCH DUTY: neet-ug -> researched with the biology scope (bio = half the paper; Unit III), 59 exams / 37 researched; NEXT: rotation slot 3 medical-sciences/anatomy ch.1"
-    },
-    {
-      "run": 4,
-      "date": "2026-11-30",
-      "what": "STEP 0 pull-first found the run-3 push already on the remote (this delivery = the authorized re-fire of job 555249; the pointer had advanced) -> reset onto a129424 + mode-noise silenced; RIDERS: the cell ch.1 VLM sweep with THE EQUATION-EXCLUSION FIX (border-l-2 rail targeting, /katex/i exclusion, mount retries) — 58 crops, 1.1/1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL with FIVE real label defects in the shipped figures (fixes ride run 5); THE UNIT: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4/4 (26,743 words; pin 42/42; engines 53+50+48+46 — anat102/anat103 orchestrator-built after double empty seat deaths, the amendment-5 ladder; verifier 70/70; keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]]; pack 301 written; routes 200 x4; overlap audit 0; live quiz 5/5 x4 on keys; topic-coverage 758/758; toc 4023/4023; lint 0; tsc 0 new — one of our own run-3 engines repaired: v-cell104 it.title->it.q); RESEARCH DUTY: mcat scope-noted + fmge + usmle-step1 added researched, 59/40; NEXT: rotation slot 4 economics-commerce/microeconomics ch.1"
-    },
-    {
-      "run": 5,
-      "date": "2026-12-08/09",
-      "what": "STEP 0 pull-first: local behind remote 822626d2 (cg148 bank) — fast-forwarded; the task text’s stale RUN-3 shape superseded by the pointer (runs 3-4 of this job had already cleared those riders). THE UNIT: the pointer’s slot 4 (economics-commerce) re-derived — microeconomics found COMPLETE 11/11 (the 2026-12-07 economics pass on the remote) — macroeconomics ch.1 National Income Accounting authored WHOLE 4/4 (economics-commerce’s first exam-gap chapter): pin_check_macro1 88/88 GREEN pre-prose (it caught TWO quiz-key collisions with the shipped cell keys — [1,4,0,3,2]/[4,2,1,0,3] — re-keyed to [3,0,1,4,2]/[1,2,4,0,3] before prose); the seat swarm died EMPTY TWICE (8 empty Task launches, the run-4 wall again) -> the ORCHESTRATOR-WRITES law invoked (the cs-os ch.4 precedent): all four seats authored orchestrator-solo — 1.1 Three Lenses (41/41, 4+3 figs, the official FY25 seven-row identity), 1.2 Deflator Arithmetic (45/45, the 175.92/107.10 two-ruler contrast, Laspeyres 110.0 vs Paasche 107.83), 1.3 GDP’s Honest Limits (38/38, the +40% home ledger, the 0.4/0.8 median probe), 1.4 Indian Register (39/39, the two bridges, the stack 300.22+30.46=330.68, the 27 Feb 2026 new series); assemble_macro1.py -> ch-01.ts (299,709 chars, byte pass-through) + book.ts swap (planned -> in-progress); verify-macro-ch01 33/33 ALL GREEN (the four engines re-run as subprocesses + the Z census: word floors 6,600-7,000/lesson, quiz keys pinned pairwise-distinct, 15-exercise census 2/3/3/3/2/2 x4 steps-array, 4+3 figs x4, prerequisites resolve across the library, global id uniqueness); GATES: lint 0 errors, tsc 0 (the sibling debt now 0), lib:pack+check PASS 578 written (+4 exactly), routes 200 x4 (/book/macroeconomics/lesson/...), SVG DOM audit 0 issues x4 lessons after two seat-D geometry fixes (the bridge labels’ box collisions + the white-on-orange halo smudge + the sector-bars viewBox clip) and one seat-C rescale; topic-coverage 764/764, toc 4023/4023; RIDERS DEFERRED by the dev-server OOM wall (3 kills logged): the macro live quiz E2E, the anat E2E grid + VLM sweep, the cell 1.3/1.4 VLM re-audit (the DOM audit for the cell fixes ran clean); RESEARCH DUTY: ies-iss ADDED researched (ies.gov.in arthapedia — the NEW-DISCIPLINE flagship verification) + ugc-net/cuet-ug econ scope notes, 62 exams; NEXT: rotation slot 6 political-science ch.1 (slot 5 english SKIPPED one cycle — the lang lane owns english ch.3)"
-    },
-    {
-      "run": 6,
-      "date": "2026-12-09",
-      "what": "STEP 0: local ahead by one scratch-only cron auto-commit -> reset onto origin/main 0ae2ffed (the run-5 push record); the run-5 work intact. RIDERS: (a) COMPLETED — the macro ch.1 live quiz E2E built (e2e-macro1.sh + e2e-macro-11..14.page.js on the anat pattern) and run per-lesson against the OOM wall: quizClicked=5 on the pinned keys x4 lessons, katex errors 0, figures 4-6 render, no overflow at 1280; THE QUIZ-BLOCK BUG FOUND AND FIXED — the macro lessons’ quizzes were lesson-level FIELDS the reader never rendered; converted to kind-quiz BLOCKS in all four parts + engines + verifier (verify-macro-ch01 34/34), repacked, re-served; (b) the cell 1.3/1.4 label fixes extended — the VLM re-audit surfaced two more real defects (the secondary-electrons label crossing the SEM arrows; the thin-section label ON the TEM arrow axis) — both re-homed in part-cell103 + shipped ch-01, engines 128/128, repacked; the 1.1 VLM sweep 14/14 PASS; the 1.4 dark-caption flags adjudicated as reader-CSS (logged, not a figure defect); the 1.3 final VLM capture deferred (the browser session wedge). THE UNIT: political-science ch.1 (slot 6; slot 5 skipped on the lang-lane collision) — pin_check_pol1 36/36 GREEN pre-prose (caught one anatomy-key collision, re-keyed 1.1 to [4,1,3,2,0]); FIVE seats authored orchestrator-solo with the correct block contracts (quiz BLOCKS + exercise BLOCKS + 4 body figures), engines generated; the quiz keys programmatically re-keyed to the pins; STAGED NOT ASSEMBLED — the word floors (6,000/lesson) are the resume contract; RESEARCH DUTY: the montevideo-1933/faces-of-power-dates/constituent-assembly-census registers verified live (SOURCE_LOG run-6) + ugc-net/cuet-ug PS scope notes; NEXT: the resume contract above, then rotation slot 7 (engineering/thermodynamics) subject to the eng-lane collision check"
-    },
-    {
-      "run": "6-resume",
-      "date": "2026-12-09",
-      "what": "STEP 0: diverged (the figures lane's run 28 above our run-6 landing; the stray = 10 tmp/ debug files) -> FIRST-SHIPPED-STANDS reset onto 497f6dd. THE RESUME CONTRACT EXECUTED: seats B-E expanded to the 6,000 floors (C/D died empty twice as subagents -> orchestrator-solo; final census 6,010/6,498/6,049/6,067/6,540 = 31,164 chapter words); the P20 engine-variant bug repaired to the A-pattern; P18 fixed at source (C's Assembly seat-ledger waterfall 389 -90 299; D's relevance-rigor seesaw with the -4 deficit); E's P13/P14 met (the archer 2x2). THE SOLUTION-FIGURE AUDIT: the P15 placeholders masked the real embedding gap (3/2/2/2/1) -> four existing Sol builders embedded + one new builder -> 3/3/3/3/3. ASSEMBLED: assemble_pol1.py -> ch-01.ts 354,150 chars + book.ts IN-PROGRESS; verify-pol-ch01 36/36. GATES: lint 0, tsc 0 (baseline cleared), pack 583 written (+5), routes 200 x5, SVG audit 0 x23 after the 20-finding fix cycle (the E fig2 800-bar drew 1,760px tall — rescaled; A's three unbreakable KaTeX atoms shortened for the 390px gate), e2e-pol1 180 PASS / 0 FAIL (desktop+390+dark, quiz 5/5 live x15, Sol pills 17-19, console clean); coverage 785/785; toc 4023/4023. INFRA: the dev OOM wall (5 kills) routed via prod build+start; the pack-before-rebuild law caught. RESEARCH DUTY: clat + cds researched (official sources), ies-iss coverageMap repaired, 43/62. NEXT: slot 7 engineering/thermodynamics (eng-lane collision check at STATE time)"
-    },
-    {
-      "run": 7,
-      "date": "2026-12-10",
-      "what": "STEP 0 pull-first found local behind 4cf00457 (32 commits) -> reset; the task text's stale RUN-3 shape superseded by the pointer (the run-5 precedent); the eng-lane collision check NEGATIVE (they hold engineering-mechanics ch.4->5) so slot 7 proceeded. THE GATEWAY WALL (4th fire): the one-message 3-seat launch + the solo relaunch ALL died empty -> ORCHESTRATOR-WRITES (runs 5/6 precedent): all three seats authored orchestrator-solo against banked specs. VERIFY-FIRST: pin_check_thermo1.py 123/123 GREEN pre-prose (caught the 755-mm barometer constant, the mech prereq id, the 3^1.4 pow drift, and kept the quiz keys library-fresh). THE UNIT: engineering/thermodynamics ch.1 'The Energy Worldview' CLOSED COMPLETE 3/3 — the book's FIRST written chapter: 1.1 Systems, Boundaries, Properties (6,046 words, 54/54, key [0,2,4,1,3]), 1.2 The Zeroth Law and Temperature (6,049, 53/53, [3,4,0,1,2]), 1.3 Processes and Cycles (6,082, 49/49, [4,3,2,0,1]); 18,177 chapter words; assemble_thermo1.py -> ch-01.ts 174,735 chars + book.ts swap (STATUS IN-PROGRESS); verify-thermo-ch01 39/39; GATES: lint 0, tsc 0 repo-wide, pack 635 (+3 exactly), routes 200 x4 (prod standalone after 3 dev-OOM kills), SVG audit 0 x3 after the 17-finding label fix cycle (the triple-point row dropped from the ladder — unprintable at its scale — with the caption carrying it), e2e-thermo1 108 PASS / 0 FAIL (quiz 5/5 live x9, no overflow 390+1280, dark clean), coverage 785/785, toc 4023/4023; RIDER: verify-pol-ch01 B22 aligned to the slate census -> 36/36. RESEARCH DUTY: the NEW-DISCIPLINE flagship verification — GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K transcribed VERBATIM from the two official PDFs; gate + fe-ncees upgraded, thermodynamics registry-mapped, 62/43. NEXT: slot 8 computer-science/database-management-systems ch.1 (cs-lane collision check at STATE time)"
-    }
-  ]
+  {
+   "slot": 3,
+   "discipline": "medical-sciences",
+   "standingBook": "anatomy",
+   "examDrivers": "NEET PG, USMLE Step 1, MCAT, FMGE, NEXT, IB/A-Level human biology ground",
+   "collisionCheck": "no dedicated medical lane exists - zero sibling risk"
+  },
+  {
+   "slot": 4,
+   "discipline": "economics-commerce",
+   "standingBook": "microeconomics",
+   "examDrivers": "CUET economics, UGC-NET Economics, A-Level Economics, IB Economics, AP Micro/Macro, IES ground",
+   "collisionCheck": "no dedicated econ lane exists - zero sibling risk"
+  },
+  {
+   "slot": 5,
+   "discipline": "languages",
+   "standingBook": "english",
+   "examDrivers": "IELTS, TOEFL, Cambridge B2 First/C1 Advanced, Duolingo English Test, CBSE English core",
+   "collisionCheck": "no dedicated languages lane exists; the english book's structure is resolved from its book plan at STATE time"
+  },
+  {
+   "slot": 6,
+   "discipline": "humanities",
+   "standingBook": "political-science",
+   "examDrivers": "UPSC polity ground, CUET political science, A-Level/IB Global Politics, UGC-NET Political Science",
+   "collisionCheck": "the hss lane is on world-history (its registry opens there); read HSS_AUTHORING_POINTER.json at STATE time and skip this slot only if the hss lane has reached or plans political-science"
+  },
+  {
+   "slot": 7,
+   "discipline": "engineering",
+   "standingBook": "thermodynamics",
+   "examDrivers": "GATE ME core, JEE Main physics-chemistry bridge ground, university thermodynamics papers, FE exam",
+   "collisionCheck": "the eng lane is on engineering-mechanics ch.4+ (registry order from engineering-mechanics); read ENG_AUTHORING_POINTER.json at STATE time and skip this slot only if the eng lane has reached or plans thermodynamics"
+  },
+  {
+   "slot": 8,
+   "discipline": "computer-science",
+   "standingBook": "database-management-systems",
+   "examDrivers": "GATE CS core (DBMS is a top-weighted GATE unit), UGC-NET CS, university DBMS papers, IB/A-Level CS databases option",
+   "collisionCheck": "the cs lane is on computer-fundamentals (44-book registry); read CS_AUTHORING_POINTER.json at STATE time and skip this slot only if the cs lane has reached or plans DBMS"
+  },
+  {
+   "slot": 9,
+   "discipline": "physics",
+   "standingBook": "modern-physics",
+   "examDrivers": "JEE Main modern physics unit (photoelectric effect, atoms and nuclei - ~3 questions every year), NEET physics, IB/A-Level modern physics, AP Physics 2",
+   "collisionCheck": "the physics lane is on foundation-physics ch.1 (19-book registry order: foundation -> mechanics -> ... -> modern-physics is 11th); read PHYSICS_AUTHORING_POINTER.json at STATE time and skip this slot only if the physics lane has reached or plans modern-physics"
+  },
+  {
+   "slot": 10,
+   "discipline": "chemistry",
+   "standingBook": "quantum-chemistry",
+   "examDrivers": "JEE Advanced / university physical-chemistry papers (quantum postulates, particle in a box), CSIR-NET chemical sciences, GATE CY",
+   "collisionCheck": "the chemistry lane is on foundation-chemistry ch.1 (10-book registry order: foundation -> physical -> organic -> inorganic -> analytical -> environmental -> biochemistry -> quantum is 8th); read CHEMISTRY_AUTHORING_POINTER.json at STATE time and skip this slot only if the chemistry lane has reached or plans quantum-chemistry"
+  }
+ ],
+ "researchPassState": {
+  "lastRun": 4,
+  "date": "2026-11-29",
+  "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
+  "registryGrowth": "run 4: mcat scope-noted (AAMC-corroborated) + fmge ADDED researched (NBEMS two-paper pattern, Anatomy pre-clinical) + usmle-step1 ADDED researched (NBME/usmle.org integrated content outline); 59 examinations / 40 researched",
+  "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
+  "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
+ },
+ "current": {
+  "book": "chemistry",
+  "chapter": 1,
+  "title": "Quantum Chemistry — see the book plan",
+  "discipline": "chemistry (rotation slot 10)",
+  "why": "JEE Advanced / university physical-chemistry papers (quantum postulates, particle in a box), CSIR-NET chemical sciences, GATE CY — the chemistry-lane collision check at STATE time (CHEMISTRY_AUTHORING_POINTER.json: they are on foundation-chemistry ch.1+; quantum-chemistry is 8th in their registry order — expected clear)",
+  "plannedLessons": "per the chemistry shelf's quantum-chemistry book plan (check src/data/library/books/chemistry/quantum-chemistry/book.ts at STATE time; author the WHOLE ch.1 whole-chapter swarm per the protocol)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the 5-fire gateway record) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW LESSON from run 8: lib:pack MUST re-run after any assembly before any browser gate (the reader serves from the pack DB, not the TS bundle)."
+ },
+ "queue": [
+  {
+   "rotationSlot": 8,
+   "discipline": "computer-science",
+   "book": "database-management-systems",
+   "chapter": 1,
+   "title": "(re-derive at STATE time — the cs lane is authoring the DBMS book themselves: CS RUN 43 closed ch.1, CS RUN 44 pointed at ch.2 'The Relational Model')",
+   "note": "SKIPPED in run 8 on the STATE-time collision; rejoins its place next cycle per the allSubjectsLaw — the collision check re-runs then, and if the cs lane has closed ch.1-ch.2 the slot re-derives to the next UNWRITTEN DBMS chapter NOT in the cs lane's plan, or skips again"
+  },
+  {
+   "rotationSlot": 1,
+   "discipline": "mathematics",
+   "book": "statistics",
+   "chapter": 3,
+   "title": "Dispersion",
+   "note": "the cycle restarts: JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test"
+  },
+  {
+   "rotationSlot": 3,
+   "discipline": "medical-sciences",
+   "book": "anatomy",
+   "chapter": 2,
+   "title": "(see the book plan)",
+   "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances one chapter per visit"
+  },
+  {
+   "rotationSlot": 4,
+   "discipline": "economics-commerce",
+   "book": "macroeconomics",
+   "chapter": 2,
+   "title": "(see the book plan)",
+   "note": "CUET/UGC-NET/IES ground - the macro book advances (ch.1 closed in run 5)"
+  },
+  {
+   "rotationSlot": 6,
+   "discipline": "humanities",
+   "book": "political-science",
+   "chapter": 2,
+   "title": "(see the book plan)",
+   "note": "UPSC/CUET/IB Global Politics ground - the pol book advances (ch.1 closed in run 6-resume); hss-lane collision check at STATE time"
+  },
+  {
+   "rotationSlot": 7,
+   "discipline": "engineering",
+   "book": "thermodynamics",
+   "chapter": 2,
+   "title": "The First Law for Closed Systems",
+   "note": "the thermo book advances (ch.1 closed in run 7); eng-lane collision check at STATE time (they remain on engineering-mechanics)"
+  }
+ ],
+ "enrichmentQueue": [
+  "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the rotation is re-derived from it at cycle boundaries)",
+  "pre-written-lesson exam corners: where a written lesson's exam callout cites an exam whose scope moved (syllabus changes), update the callout add-only",
+  "the enrichment of pre-written lessons follows the figures-lane non-collision law: check FIGURES_LANE_POINTER.json's current lesson; never edit a lesson the figures lane holds in flight; the shared ledgers are appended, never forked"
+ ],
+ "rules": [
+  "ALL-SUBJECTS LAW (owner directive 2026-11-30): consecutive fires author DIFFERENT subjects; the rotation cycles every shelf before any repeats; collision-skip rule at STATE time per the allSubjectsLaw",
+  "one COMPLETE chapter per fire (the whole-chapter swarm, one seat per lesson, verify-first engines before prose)",
+  "never touch another lane's in-flight files: maths (geometry ch.8 geo801-804), cs (computer-fundamentals ch.8), eng (engineering-mechanics ch.4+), hss (world-history), physics (foundation-physics ch.1), chemistry (foundation-chemistry ch.1), figures (its pointer's current lesson)",
+  "step-0 pull-first IS THE FIRST TASK of every fire; the PAT push at run end IS THE LAST TASK; FIRST-SHIPPED-STANDS on any collision; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked",
+  "the PAT lives only in the cron payload; one-time HTTPS URLs only; never in any file, config, log or message",
+  "time budget: if fewer than ~35 minutes remain, finish/gate/log what is complete and defer; never thin, never half-gate"
+ ],
+ "history": [
+  {
+   "run": 1,
+   "date": "2026-11-29",
+   "what": "the research pass + statistics ch.1 'Data and Its Shapes' CLOSED COMPLETE 3/3 (stat101 80/80 + stat102 111/111 + stat103 111/111; 30,753 words; verify-stat-ch01 50/50; e2e 144/144; registry grown to 59/35)"
+  },
+  {
+   "run": 2,
+   "date": "2026-11-29/30",
+   "what": "the owner's all-subjects directive implemented: this pointer rewritten (the ALL-SUBJECTS ROTATION LAW + the 10-slot rotation across every discipline), the cron payload recreated with the corrected PAT and pull-FIRST/push-LAST named as the first and last tasks; the fire continues with the pointed unit (statistics ch.2 Central Tendency, rotation slot 1) before the rotation's first non-maths visit (cell-biology ch.1)"
+  },
+  {
+   "run": 2,
+   "date": "2026-11-29/30",
+   "what": "the ALL-SUBJECTS ROTATION LAW implemented + cron recreated as job 555179 (corrected PAT, pull-FIRST/push-LAST named) + statistics ch.2 'Central Tendency' CLOSED COMPLETE 3/3 (stat201 104/104 6,931w; stat202 103/103 7,198w via the amendment-5 retry + orchestrator engine; stat203 98/98 via the orchestrator's census fix; the ENGINE CAUGHT THE SPEC: the drop-the-12 median is UNMOVED at 5; verify-stat-ch02 51/51; routes 200; SVG audit 0 issues after five label-collision fixes; pack 285 written; tsc back to the 38 baseline) + ibio upgraded researched (IBO 2026 Vilnius) + two run-1 conflict-marker blocks union-resolved; riders for run 3: the ch.2 E2E grid + VLM sweep"
+  },
+  {
+   "run": 3,
+   "date": "2026-11-30",
+   "what": "STEP 0 pull-first found a scaffold-recycled sandbox (3-commit local history; 1,892 phantom mode-only diffs; zero novel) -> FIRST-SHIPPED-STANDS reset onto origin/main 509c8ee + DB rebuild; RIDERS cleared: the statistics ch.2 E2E grid 144/144 (two KaTeX-floor calibrations) + the VLM sweep/audit (2.2 and 2.3 10/10; 2.1 8/8 real-figure PASS + 2 capture artifacts on a KaTeX equation div — the sweep targeting needs an equation-exclusion fix, deferred to run 4 with the cell ch.1 VLM sweep); THE UNIT: biology cell-biology ch.1 CLOSED COMPLETE 4/4 (the biology shelf FIRST written lessons; 35,567 words; engines 89+39+128+183; verifier 66/66; pin check 86/86; cell E2E 192/192; pack v2 293 written; tsc 0 new from our files — 143 sibling-lane debt errors stand under FIRST-SHIPPED-STANDS); the cell102 seat died twice with empty responses -> the amendment-5 third relaunch (part-only) + the orchestrator-built engine; the plannedLessons AP-leak line dropped at close time and recorded; RESEARCH DUTY: neet-ug -> researched with the biology scope (bio = half the paper; Unit III), 59 exams / 37 researched; NEXT: rotation slot 3 medical-sciences/anatomy ch.1"
+  },
+  {
+   "run": 4,
+   "date": "2026-11-30",
+   "what": "STEP 0 pull-first found the run-3 push already on the remote (this delivery = the authorized re-fire of job 555249; the pointer had advanced) -> reset onto a129424 + mode-noise silenced; RIDERS: the cell ch.1 VLM sweep with THE EQUATION-EXCLUSION FIX (border-l-2 rail targeting, /katex/i exclusion, mount retries) — 58 crops, 1.1/1.2 14/14 PASS each, 1.3/1.4 OVERALL FAIL with FIVE real label defects in the shipped figures (fixes ride run 5); THE UNIT: anatomy ch.1 'The Language and the Planes' CLOSED COMPLETE 4/4 (26,743 words; pin 42/42; engines 53+50+48+46 — anat102/anat103 orchestrator-built after double empty seat deaths, the amendment-5 ladder; verifier 70/70; keys [[2,0,4,1,3],[0,3,2,4,1],[4,1,3,0,2],[1,4,0,2,3]]; pack 301 written; routes 200 x4; overlap audit 0; live quiz 5/5 x4 on keys; topic-coverage 758/758; toc 4023/4023; lint 0; tsc 0 new — one of our own run-3 engines repaired: v-cell104 it.title->it.q); RESEARCH DUTY: mcat scope-noted + fmge + usmle-step1 added researched, 59/40; NEXT: rotation slot 4 economics-commerce/microeconomics ch.1"
+  },
+  {
+   "run": 5,
+   "date": "2026-12-08/09",
+   "what": "STEP 0 pull-first: local behind remote 822626d2 (cg148 bank) — fast-forwarded; the task text’s stale RUN-3 shape superseded by the pointer (runs 3-4 of this job had already cleared those riders). THE UNIT: the pointer’s slot 4 (economics-commerce) re-derived — microeconomics found COMPLETE 11/11 (the 2026-12-07 economics pass on the remote) — macroeconomics ch.1 National Income Accounting authored WHOLE 4/4 (economics-commerce’s first exam-gap chapter): pin_check_macro1 88/88 GREEN pre-prose (it caught TWO quiz-key collisions with the shipped cell keys — [1,4,0,3,2]/[4,2,1,0,3] — re-keyed to [3,0,1,4,2]/[1,2,4,0,3] before prose); the seat swarm died EMPTY TWICE (8 empty Task launches, the run-4 wall again) -> the ORCHESTRATOR-WRITES law invoked (the cs-os ch.4 precedent): all four seats authored orchestrator-solo — 1.1 Three Lenses (41/41, 4+3 figs, the official FY25 seven-row identity), 1.2 Deflator Arithmetic (45/45, the 175.92/107.10 two-ruler contrast, Laspeyres 110.0 vs Paasche 107.83), 1.3 GDP’s Honest Limits (38/38, the +40% home ledger, the 0.4/0.8 median probe), 1.4 Indian Register (39/39, the two bridges, the stack 300.22+30.46=330.68, the 27 Feb 2026 new series); assemble_macro1.py -> ch-01.ts (299,709 chars, byte pass-through) + book.ts swap (planned -> in-progress); verify-macro-ch01 33/33 ALL GREEN (the four engines re-run as subprocesses + the Z census: word floors 6,600-7,000/lesson, quiz keys pinned pairwise-distinct, 15-exercise census 2/3/3/3/2/2 x4 steps-array, 4+3 figs x4, prerequisites resolve across the library, global id uniqueness); GATES: lint 0 errors, tsc 0 (the sibling debt now 0), lib:pack+check PASS 578 written (+4 exactly), routes 200 x4 (/book/macroeconomics/lesson/...), SVG DOM audit 0 issues x4 lessons after two seat-D geometry fixes (the bridge labels’ box collisions + the white-on-orange halo smudge + the sector-bars viewBox clip) and one seat-C rescale; topic-coverage 764/764, toc 4023/4023; RIDERS DEFERRED by the dev-server OOM wall (3 kills logged): the macro live quiz E2E, the anat E2E grid + VLM sweep, the cell 1.3/1.4 VLM re-audit (the DOM audit for the cell fixes ran clean); RESEARCH DUTY: ies-iss ADDED researched (ies.gov.in arthapedia — the NEW-DISCIPLINE flagship verification) + ugc-net/cuet-ug econ scope notes, 62 exams; NEXT: rotation slot 6 political-science ch.1 (slot 5 english SKIPPED one cycle — the lang lane owns english ch.3)"
+  },
+  {
+   "run": 6,
+   "date": "2026-12-09",
+   "what": "STEP 0: local ahead by one scratch-only cron auto-commit -> reset onto origin/main 0ae2ffed (the run-5 push record); the run-5 work intact. RIDERS: (a) COMPLETED — the macro ch.1 live quiz E2E built (e2e-macro1.sh + e2e-macro-11..14.page.js on the anat pattern) and run per-lesson against the OOM wall: quizClicked=5 on the pinned keys x4 lessons, katex errors 0, figures 4-6 render, no overflow at 1280; THE QUIZ-BLOCK BUG FOUND AND FIXED — the macro lessons’ quizzes were lesson-level FIELDS the reader never rendered; converted to kind-quiz BLOCKS in all four parts + engines + verifier (verify-macro-ch01 34/34), repacked, re-served; (b) the cell 1.3/1.4 label fixes extended — the VLM re-audit surfaced two more real defects (the secondary-electrons label crossing the SEM arrows; the thin-section label ON the TEM arrow axis) — both re-homed in part-cell103 + shipped ch-01, engines 128/128, repacked; the 1.1 VLM sweep 14/14 PASS; the 1.4 dark-caption flags adjudicated as reader-CSS (logged, not a figure defect); the 1.3 final VLM capture deferred (the browser session wedge). THE UNIT: political-science ch.1 (slot 6; slot 5 skipped on the lang-lane collision) — pin_check_pol1 36/36 GREEN pre-prose (caught one anatomy-key collision, re-keyed 1.1 to [4,1,3,2,0]); FIVE seats authored orchestrator-solo with the correct block contracts (quiz BLOCKS + exercise BLOCKS + 4 body figures), engines generated; the quiz keys programmatically re-keyed to the pins; STAGED NOT ASSEMBLED — the word floors (6,000/lesson) are the resume contract; RESEARCH DUTY: the montevideo-1933/faces-of-power-dates/constituent-assembly-census registers verified live (SOURCE_LOG run-6) + ugc-net/cuet-ug PS scope notes; NEXT: the resume contract above, then rotation slot 7 (engineering/thermodynamics) subject to the eng-lane collision check"
+  },
+  {
+   "run": "6-resume",
+   "date": "2026-12-09",
+   "what": "STEP 0: diverged (the figures lane's run 28 above our run-6 landing; the stray = 10 tmp/ debug files) -> FIRST-SHIPPED-STANDS reset onto 497f6dd. THE RESUME CONTRACT EXECUTED: seats B-E expanded to the 6,000 floors (C/D died empty twice as subagents -> orchestrator-solo; final census 6,010/6,498/6,049/6,067/6,540 = 31,164 chapter words); the P20 engine-variant bug repaired to the A-pattern; P18 fixed at source (C's Assembly seat-ledger waterfall 389 -90 299; D's relevance-rigor seesaw with the -4 deficit); E's P13/P14 met (the archer 2x2). THE SOLUTION-FIGURE AUDIT: the P15 placeholders masked the real embedding gap (3/2/2/2/1) -> four existing Sol builders embedded + one new builder -> 3/3/3/3/3. ASSEMBLED: assemble_pol1.py -> ch-01.ts 354,150 chars + book.ts IN-PROGRESS; verify-pol-ch01 36/36. GATES: lint 0, tsc 0 (baseline cleared), pack 583 written (+5), routes 200 x5, SVG audit 0 x23 after the 20-finding fix cycle (the E fig2 800-bar drew 1,760px tall — rescaled; A's three unbreakable KaTeX atoms shortened for the 390px gate), e2e-pol1 180 PASS / 0 FAIL (desktop+390+dark, quiz 5/5 live x15, Sol pills 17-19, console clean); coverage 785/785; toc 4023/4023. INFRA: the dev OOM wall (5 kills) routed via prod build+start; the pack-before-rebuild law caught. RESEARCH DUTY: clat + cds researched (official sources), ies-iss coverageMap repaired, 43/62. NEXT: slot 7 engineering/thermodynamics (eng-lane collision check at STATE time)"
+  },
+  {
+   "run": 7,
+   "date": "2026-12-10",
+   "what": "STEP 0 pull-first found local behind 4cf00457 (32 commits) -> reset; the task text's stale RUN-3 shape superseded by the pointer (the run-5 precedent); the eng-lane collision check NEGATIVE (they hold engineering-mechanics ch.4->5) so slot 7 proceeded. THE GATEWAY WALL (4th fire): the one-message 3-seat launch + the solo relaunch ALL died empty -> ORCHESTRATOR-WRITES (runs 5/6 precedent): all three seats authored orchestrator-solo against banked specs. VERIFY-FIRST: pin_check_thermo1.py 123/123 GREEN pre-prose (caught the 755-mm barometer constant, the mech prereq id, the 3^1.4 pow drift, and kept the quiz keys library-fresh). THE UNIT: engineering/thermodynamics ch.1 'The Energy Worldview' CLOSED COMPLETE 3/3 — the book's FIRST written chapter: 1.1 Systems, Boundaries, Properties (6,046 words, 54/54, key [0,2,4,1,3]), 1.2 The Zeroth Law and Temperature (6,049, 53/53, [3,4,0,1,2]), 1.3 Processes and Cycles (6,082, 49/49, [4,3,2,0,1]); 18,177 chapter words; assemble_thermo1.py -> ch-01.ts 174,735 chars + book.ts swap (STATUS IN-PROGRESS); verify-thermo-ch01 39/39; GATES: lint 0, tsc 0 repo-wide, pack 635 (+3 exactly), routes 200 x4 (prod standalone after 3 dev-OOM kills), SVG audit 0 x3 after the 17-finding label fix cycle (the triple-point row dropped from the ladder — unprintable at its scale — with the caption carrying it), e2e-thermo1 108 PASS / 0 FAIL (quiz 5/5 live x9, no overflow 390+1280, dark clean), coverage 785/785, toc 4023/4023; RIDER: verify-pol-ch01 B22 aligned to the slate census -> 36/36. RESEARCH DUTY: the NEW-DISCIPLINE flagship verification — GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K transcribed VERBATIM from the two official PDFs; gate + fe-ncees upgraded, thermodynamics registry-mapped, 62/43. NEXT: slot 8 computer-science/database-management-systems ch.1 (cs-lane collision check at STATE time)"
+  },
+  {
+   "run": 8,
+   "date": "2026-12-10",
+   "what": "STEP 0: local strictly ahead by one unpushed ledger append (no reset); STATE: slot-8 collision check POSITIVE (cs lane closed DBMS ch.1 run 43, points at ch.2) -> slot 8 SKIPPED per the allSubjectsLaw -> slot 9 THE UNIT: physics/modern-physics ch.1 'The Quantum Crisis' CLOSED COMPLETE 4/4 (the book's FIRST written chapter; 24,934 words; engines 60+60+64+60; pin 151/151; verify-mod-ch01 45/45; keys [0,1,4,2,3]/[1,2,0,3,4]/[2,3,1,0,4]/[1,4,3,0,2] pairwise-distinct + library-fresh; pack 643 written +4; SVG audit 0 x16 after the 27-finding cycle; e2e-mod1 144/144 with quiz 5/5 live x12; coverage 787/787; toc 4023/4023; the PACK-LAW lesson recorded — lib:pack after every assembly); the gateway wall hit 4/4 seats -> ORCHESTRATOR-SOLO x4; RESEARCH DUTY: the NEW-DISCIPLINE physics flagship verification — ipho upgraded adjacent->researched (official statutes-syllabus, the Planck/Wien/Stefan-Boltzmann line verbatim) + ap-physics-2 ADDED researched (official CED unit weightings); 63 exams / 45 researched; NEXT: rotation slot 10 chemistry/quantum-chemistry ch.1 with the chemistry-lane collision check at STATE time"
+  }
+ ]
 }

@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Modern Physics — the ninth book of the Physics shelf.
  *
- * STATUS: PLANNED (Physics full-shelf planning pass, 2026-11-16) — 8 chapters /
- * 42 planned lessons, zero written. Lesson ids will use the `mod-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 8, 2026-12-10) — ch.1 'The Quantum
+ * Crisis' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 9; slot 8
+ * skipped on the cs-lane collision). Chapters 2-8 planned. Lesson ids use
+ * the `mod-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Modern Physics owns the modern survey register (JEE/NEET Dual Nature, Atoms and Nuclei, Electronic Devices units). The quantum-mechanics book owns the formalism; atomic-physics owns the spectra craft deep; nuclear-physics owns the nucleus deep; solid-state-physics owns the band theory — each cross-referenced as the next rung the survey names.
  *
@@ -15,21 +17,7 @@ import type { Book, Chapter } from '../../../types'
  * - The CSIR NET syllabus (read this pass) pricing where the deep registers begin and this survey honestly stops.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-quantum-crisis',
-    title: 'The Quantum Crisis',
-    summary:
-      'The classical failure register: the ultraviolet catastrophe told honestly from the Rayleigh-Jeans side; Planck\u2019s quantisation postulate as the rescue; and the historical arithmetic — the radiation laws and the curves read before the photon\u2019s formal arrival.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Classical Failure',
-      'Planck\u2019s Postulate',
-      'The Radiation Laws',
-      'The Curves Read',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'photons-and-photoelectric',
@@ -153,7 +141,7 @@ export const modernPhysics: Book = {
   discipline: 'physics',
   level: 'Class 12 + competitive → university first pass',
   description: 'The survey book of the modern register: the classical crisis from blackbody radiation, the photon and photoelectric craft, atomic models and hydrogen\u2019s spectra, X-rays, matter waves and the uncertainty discipline, the nucleus at first pass, and the semiconductor device register. Cross-references quantum-mechanics (the duality register), atomic-physics and nuclear-physics — this book hands off to each honestly.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#fb7185', '#881337'],
   chapters,
 }
