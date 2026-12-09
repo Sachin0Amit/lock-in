@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (CS RUN 36 DUAL CLOSE, FIRST-SHIPPED-STANDS: operating-systems ch.4 'Synchronization' shipped by the parallel fire's orchestrator-solo pass (36,663 words, 33 figures, 51 exercises); the swarm draft stood down unshipped; the OS book stands 4 of 10)",
+  "updated": "2026-12-09 (figures lane run 29: fm-adding-subtracting-integers enriched — Pass A 2/2 clean, Pass B raster first-attempt 5/5 slot 0 flat vector, Pass C +6 solution SVGs all first-pass PASS, DOM 0 over 8 expanded SVGs, values 38/38, quiz live 5/5 perfect; CS RUN 37 OS ch.5 'Deadlocks' in flight per its lane pointer)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3873,5 +3873,18 @@
     "reconcile": "reset to origin/main 1bd89904 (the shipped line); the ch01/02/03 regression planned-chapter censuses advanced honestly to the ch.4 close (ch01's Z43 to ch.1-4 complete, its Z44 DLD-HOLD lifted to DLD COMPLETE per the RUN 32 close; ch02's ch.3/ch.4 assertions; ch03's ch.4 assertion; all lesson counts to 19) — re-verified green on the merged line: ch01 82/0, ch02 196/196, ch03 156/156, ch04 204/204",
     "ledgerGapClosed": "the RUN 33-35 OS ch.2/ch.3 closes landed their chapters + verifiers + gates (commits 79a4e784, 785f653, d34b830) but their fires ended before their WORKLOG/pointer entries were written — the commit messages carry their records; this batch re-points the pointer from RUN 31's stale position to the true head",
     "push": "ledger batch + regression advances pushed per the owner directive"
+  },
+  "figuresLaneRun29": {
+    "date": "2026-12-09",
+    "lessonId": "fm-adding-subtracting-integers",
+    "bodyAudited": 2,
+    "bodyFixed": 0,
+    "rasterShipped": 1,
+    "rasterRejects": 0,
+    "solutionSvgsAdded": 6,
+    "solutionFixes": 0,
+    "valueChecks": "38/38 incl. quiz keys [0,1,2,0,3] and all 12 exercise answers",
+    "quizLive": "5/5 perfect on picks [0,1,2,0,3]",
+    "next": "fm-multiplying-integers-sign-rules (7.3, run 30), styleCursor 1 ink sketch"
   }
 }

@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09 (run 28: fm-negative-numbers-why-they-exist audited done — 2 body + 1 raster + 6 solution figures, all light+dark)",
+  "updated": "2026-12-09",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 578,
-    "figureTotal": 1782,
+    "lessonsWithFigures": 589,
+    "figureTotal": 1853,
     "done": 79,
-    "pending": 499
+    "pending": 510
   },
   "items": [
     {
@@ -266,7 +266,7 @@
       "lessonId": "fm-negative-numbers-why-they-exist",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-09",
       "note": "run 28 (2026-12-09): 2 body re-audited + 1 raster shipped + 6 solution SVGs; DOM 0 + VLM light/dark PASS all"
@@ -275,10 +275,10 @@
       "lessonId": "fm-adding-subtracting-integers",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 2,
+      "figures": 9,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-09",
+      "note": "figures lane run 29 (job 557902): Pass A 2/2 body clean (DOM 0 + VLM light/dark), Pass B raster shipped first attempt 5/5 (flat vector slot 0, walk-road landscape), Pass C +6 solution SVGs all first-pass PASS (L1Q1 fight, L2Q1 crossing, L3Q1 flip-climb, L4Q1 dive profile 0.6 px/m, L5Q2 four stations 8 px/deg, L6Q2 interval dots); DOM 0 over all 8 expanded SVGs; values 38/38 incl. quiz keys [0,1,2,0,3] re-verified live 5/5 perfect"
     },
     {
       "lessonId": "fm-multiplying-integers-sign-rules",
@@ -1871,6 +1871,48 @@
       "status": "pending"
     },
     {
+      "lessonId": "cg-axes-quadrants-and-the-address-of-a-point",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-distance-section-and-the-area-of-a-polygon",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-the-centres-of-a-triangle-in-coordinates",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-polar-coordinates",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-locus-and-its-equation",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-cartesian-coordinates",
+      "bookId": "coordinate-geometry",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
       "lessonId": "stat-populations-samples-data-types",
       "bookId": "statistics",
       "chapter": 1,
@@ -2855,6 +2897,41 @@
       "bookId": "world-history",
       "chapter": 5,
       "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-power-and-its-faces",
+      "bookId": "political-science",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-authority-and-legitimacy",
+      "bookId": "political-science",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-state-and-sovereignty",
+      "bookId": "political-science",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-approaches-census",
+      "bookId": "political-science",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-research-methods",
+      "bookId": "political-science",
+      "chapter": 1,
+      "figures": 5,
       "status": "pending"
     },
     {

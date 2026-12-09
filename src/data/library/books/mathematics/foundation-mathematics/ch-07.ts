@@ -1134,6 +1134,17 @@ export const chapter07: Chapter = {
             'Hence $2 + (-6) = -4$ — the left leg won by four, and the sum keeps the winner\u2019s sign.',
           ],
         },
+        {
+          kind: 'para',
+          text: 'The walk deserves one look as a place, not just a journey. The picture below sets the whole line in a landscape: a walker strides along a road with a striped milestone post at its middle, the sunny amber hills climb to the right of the post, and a cool teal valley sinks away to its left. Every sum this lesson computes is a stroll on that road — start at the first addend, let the second point the direction, and read the landing off the ground under your feet.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-7-2-integer-walk.webp',
+          alt: 'A flat vector textbook scene on a cream background: a small walker with a satchel strides along a bold horizontal road across the frame, a tall striped milestone post stands at the middle of the road, the right side of the post climbs gentle sunlit amber hills dotted with orange trees under a golden sun, the left side slopes down into a cool teal valley with frosted pines and a pale moon, and bold arrows painted on the road surface point right on the hills side and left on the valley side.',
+          caption:
+            'The walk\u2019s road as a landscape. The striped milestone post is the chosen zero: the sunny hills to its right are the positive half of the line, the cool valley to its left the negative half — the same two countries figure 1 drew as one straight road. The arrows painted on the surface are the addends\u2019 directions; walking with one lands you at that addend\u2019s sign, walking against it lands you at its opposite. The picture carries no numerals — the measuring stayed with figure 1\u2019s panels; here the direction alone does the teaching.',
+        },
         { kind: 'heading', text: 'The sign rules, derived' },
         {
           kind: 'para',
@@ -1513,6 +1524,43 @@ export const chapter07: Chapter = {
                     'Hence $-3$.',
                   ],
                   answer: '$-3$',
+                  figures: [
+                    {
+                      caption:
+                        'The walk for $(-7) + 4$: standing at $-7$, the addend $+4$ orders four steps rightward, landing on $-3$. The two magnitudes fought $7$ against $4$; the $7$ wears the minus and wins by $7 - 4 = 3$ steps, so the sum keeps the minus.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus nine to three: an arc walks four steps right from minus seven and lands on minus three, the larger magnitude seven wearing the minus and winning by three">
+  <line x1="60" y1="95" x2="680" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="60,95 74,89 74,101" fill="currentColor"/>
+  <polygon points="680,95 666,89 666,101" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="120" y1="89" x2="120" y2="101"/><line x1="160" y1="89" x2="160" y2="101"/>
+    <line x1="200" y1="87" x2="200" y2="103"/><line x1="240" y1="89" x2="240" y2="101"/>
+    <line x1="280" y1="89" x2="280" y2="101"/><line x1="320" y1="89" x2="320" y2="101"/>
+    <line x1="360" y1="87" x2="360" y2="103"/><line x1="400" y1="89" x2="400" y2="101"/>
+    <line x1="440" y1="89" x2="440" y2="101"/><line x1="480" y1="89" x2="480" y2="101"/>
+    <line x1="520" y1="89" x2="520" y2="101"/><line x1="560" y1="89" x2="560" y2="101"/>
+    <line x1="600" y1="89" x2="600" y2="101"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="120" y="118">−9</text><text x="160" y="118">−8</text><text x="200" y="118">−7</text>
+    <text x="240" y="118">−6</text><text x="280" y="118">−5</text><text x="320" y="118">−4</text>
+    <text x="360" y="118">−3</text><text x="400" y="118">−2</text><text x="440" y="118">−1</text>
+    <text x="480" y="118">0</text><text x="520" y="118">1</text><text x="560" y="118">2</text>
+    <text x="600" y="118">3</text>
+  </g>
+  <path d="M 208 85 C 240 45, 320 45, 352 85" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="360,95 348,88 348,100" fill="currentColor"/>
+  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="360" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <text x="280" y="36" font-size="12" fill="currentColor" text-anchor="middle">4 steps right</text>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="200" y="140">starts at −7</text>
+    <text x="360" y="140">lands on −3</text>
+  </g>
+  <text x="380" y="164" font-size="12.5" fill="currentColor" text-anchor="middle">magnitudes 7 and 4 fight; the 7 wears the minus and wins by 7 − 4 = 3</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $(-2) + (-9)$.',
@@ -1536,6 +1584,45 @@ export const chapter07: Chapter = {
                     'Hence $-7$.',
                   ],
                   answer: '$-7$',
+                  figures: [
+                    {
+                      caption:
+                        'The rewrite as one walk: $5 - 12 = 5 + (-12)$, and the addend $-12$ orders twelve steps leftward — five carry the walk from $5$ down to the crossing at $0$, seven more land it on $-7$, the debt side of the line.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus nine to five: an arc walks twelve steps left from five, crosses the zero tick and lands on minus seven, with labels for the start, the crossing and the landing">
+  <line x1="60" y1="95" x2="720" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="60,95 74,89 74,101" fill="currentColor"/>
+  <polygon points="720,95 706,89 706,101" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="120" y1="89" x2="120" y2="101"/><line x1="160" y1="89" x2="160" y2="101"/>
+    <line x1="200" y1="87" x2="200" y2="103"/><line x1="240" y1="89" x2="240" y2="101"/>
+    <line x1="280" y1="89" x2="280" y2="101"/><line x1="320" y1="89" x2="320" y2="101"/>
+    <line x1="360" y1="89" x2="360" y2="101"/><line x1="400" y1="89" x2="400" y2="101"/>
+    <line x1="440" y1="89" x2="440" y2="101"/><line x1="480" y1="87" x2="480" y2="103"/>
+    <line x1="520" y1="89" x2="520" y2="101"/><line x1="560" y1="89" x2="560" y2="101"/>
+    <line x1="600" y1="89" x2="600" y2="101"/><line x1="640" y1="89" x2="640" y2="101"/>
+    <line x1="680" y1="87" x2="680" y2="103"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="120" y="118">−9</text><text x="160" y="118">−8</text><text x="200" y="118">−7</text>
+    <text x="240" y="118">−6</text><text x="280" y="118">−5</text><text x="320" y="118">−4</text>
+    <text x="360" y="118">−3</text><text x="400" y="118">−2</text><text x="440" y="118">−1</text>
+    <text x="480" y="118">0</text><text x="520" y="118">1</text><text x="560" y="118">2</text>
+    <text x="600" y="118">3</text><text x="640" y="118">4</text><text x="680" y="118">5</text>
+  </g>
+  <path d="M 672 85 C 560 38, 320 38, 208 85" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="200,95 212,88 212,100" fill="currentColor"/>
+  <circle cx="680" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <text x="440" y="30" font-size="12" fill="currentColor" text-anchor="middle">12 steps left: add −12</text>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="680" y="140">starts at 5</text>
+    <text x="480" y="140">crosses 0</text>
+    <text x="200" y="140">lands on −7</text>
+  </g>
+  <text x="380" y="164" font-size="12.5" fill="currentColor" text-anchor="middle">the rewrite makes one walk of it: 5 − 12 = 5 + (−12) = −7</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the integer that makes $(-6) + \\square = 0$ true.',
@@ -1559,6 +1646,44 @@ export const chapter07: Chapter = {
                     'Hence $-12$.',
                   ],
                   answer: '$-12$',
+                  figures: [
+                    {
+                      caption:
+                        'The flip, then the climb: subtracting $-8$ adds $+8$, so the walk stands at $-20$ and steps eight rightward, landing on $-12$ — eight of the twenty leftward steps reclaimed, twelve still owed.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus twenty-two to minus eight: an arc walks eight steps right from minus twenty and lands on minus twelve, after the flip turned subtracting minus eight into adding plus eight">
+  <line x1="60" y1="95" x2="720" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="60,95 74,89 74,101" fill="currentColor"/>
+  <polygon points="720,95 706,89 706,101" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="120" y1="89" x2="120" y2="101"/><line x1="160" y1="89" x2="160" y2="101"/>
+    <line x1="200" y1="87" x2="200" y2="103"/><line x1="240" y1="89" x2="240" y2="101"/>
+    <line x1="280" y1="89" x2="280" y2="101"/><line x1="320" y1="89" x2="320" y2="101"/>
+    <line x1="360" y1="89" x2="360" y2="101"/><line x1="400" y1="89" x2="400" y2="101"/>
+    <line x1="440" y1="89" x2="440" y2="101"/><line x1="480" y1="89" x2="480" y2="101"/>
+    <line x1="520" y1="87" x2="520" y2="103"/><line x1="560" y1="89" x2="560" y2="101"/>
+    <line x1="600" y1="89" x2="600" y2="101"/><line x1="640" y1="89" x2="640" y2="101"/>
+    <line x1="680" y1="89" x2="680" y2="101"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="120" y="118">−22</text><text x="160" y="118">−21</text><text x="200" y="118">−20</text>
+    <text x="240" y="118">−19</text><text x="280" y="118">−18</text><text x="320" y="118">−17</text>
+    <text x="360" y="118">−16</text><text x="400" y="118">−15</text><text x="440" y="118">−14</text>
+    <text x="480" y="118">−13</text><text x="520" y="118">−12</text><text x="560" y="118">−11</text>
+    <text x="600" y="118">−10</text><text x="640" y="118">−9</text><text x="680" y="118">−8</text>
+  </g>
+  <path d="M 208 85 C 300 40, 440 40, 512 85" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="520,95 508,88 508,100" fill="currentColor"/>
+  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="520" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <text x="360" y="30" font-size="12" fill="currentColor" text-anchor="middle">8 steps right: the flip turned −(−8) into +8</text>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="200" y="140">starts at −20</text>
+    <text x="520" y="140">lands on −12</text>
+  </g>
+  <text x="380" y="164" font-size="12.5" fill="currentColor" text-anchor="middle">(−20) − (−8) = (−20) + 8 = −12</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $(-3) + (-7) - (-6)$.',
@@ -1583,6 +1708,35 @@ export const chapter07: Chapter = {
                     'Hence $-285$ m — $285$ metres below the surface.',
                   ],
                   answer: '$-285$ m',
+                  figures: [
+                    {
+                      caption:
+                        'The dive profile on one depth scale (0.6 px per metre): the boat sits at $-240$ m, the rise lifts it $85$ m up the axis to $-155$ m, and the dive takes it $130$ m back down past the start to $-285$ m — every station read straight off the axis.',
+                      svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical depth profile on one scale: the sea surface at zero metres, a submarine starting at minus 240 metres, rising 85 metres to minus 155 metres, then diving 130 metres to end at minus 285 metres">
+  <rect x="60" y="42" width="580" height="196" fill="#0f766e" opacity="0.08"/>
+  <line x1="60" y1="42" x2="640" y2="42" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="64" y="34" font-size="12" fill="currentColor">the surface — 0 m</text>
+  <circle cx="200" cy="42" r="2.5" fill="currentColor"/>
+  <line x1="200" y1="42" x2="200" y2="226" stroke="currentColor" stroke-width="2"/>
+  <polygon points="200,240 194,226 206,226" fill="currentColor"/>
+  <circle cx="200" cy="135" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="186" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="213" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <g font-size="13" fill="currentColor" text-anchor="end">
+    <text x="186" y="139">−155 m</text>
+    <text x="186" y="190">−240 m</text>
+    <text x="186" y="217">−285 m</text>
+  </g>
+  <line x1="270" y1="186" x2="270" y2="139" stroke="currentColor" stroke-width="2"/>
+  <polygon points="270,131 264,145 276,145" fill="currentColor"/>
+  <text x="282" y="163" font-size="12.5" fill="currentColor">rise +85 m</text>
+  <line x1="400" y1="135" x2="400" y2="209" stroke="currentColor" stroke-width="2"/>
+  <polygon points="400,217 394,203 406,203" fill="currentColor"/>
+  <text x="412" y="178" font-size="12.5" fill="currentColor">dive −130 m</text>
+  <text x="380" y="252" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">one depth scale throughout: 0.6 px per metre</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'The sum of two integers is $-16$. One of them is $9$. Find the other.',
@@ -1616,6 +1770,56 @@ export const chapter07: Chapter = {
                     'Hence $-6$°C — the day ends where it began: the rises and falls cancel exactly.',
                   ],
                   answer: '$-6$°C',
+                  figures: [
+                    {
+                      caption:
+                        'The day\u2019s four stations on one temperature scale (8 px per degree): dawn $-6$°C, the rise $+8$° lifts noon to $+2$°C, the fall $-13$° drops evening to $-11$°C, and the last rise $+5$° returns midnight to $-6$°C — the profile ends exactly where it began.',
+                      svg: `<svg viewBox="0 0 760 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A temperature profile through the day at Srinagar: dawn at minus six degrees, noon at plus two, evening at minus eleven, midnight back at minus six, with arrows for the rises and falls between stations">
+  <line x1="100" y1="70" x2="700" y2="70" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+  <text x="92" y="74" font-size="12" fill="currentColor" text-anchor="end">0 °C</text>
+  <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
+    <line x1="160" y1="108" x2="160" y2="180"/>
+    <line x1="320" y1="44" x2="320" y2="180"/>
+    <line x1="480" y1="148" x2="480" y2="180"/>
+    <line x1="640" y1="108" x2="640" y2="180"/>
+  </g>
+  <line x1="160" y1="108" x2="307" y2="49" stroke="currentColor" stroke-width="2"/>
+  <polygon points="320,44 308.9,53.8 305.2,44.6" fill="currentColor"/>
+  <line x1="320" y1="44" x2="468" y2="140" stroke="currentColor" stroke-width="2"/>
+  <polygon points="480,148 465.6,144.6 471,136.2" fill="currentColor"/>
+  <line x1="480" y1="148" x2="626" y2="111" stroke="currentColor" stroke-width="2"/>
+  <polygon points="640,108 627.6,116.3 625.2,106.5" fill="currentColor"/>
+  <circle cx="160" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="320" cy="44" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="480" cy="148" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="640" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <g font-size="13" fill="currentColor">
+    <text x="146" y="112" text-anchor="end">−6°</text>
+    <text x="320" y="30" text-anchor="middle">2°</text>
+    <text x="466" y="164" text-anchor="end">−11°</text>
+    <text x="640" y="92" text-anchor="middle">−6°</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text x="240" y="62">+8°</text>
+    <text x="400" y="134">−13°</text>
+    <text x="552" y="106">+5°</text>
+  </g>
+  <line x1="120" y1="186" x2="690" y2="186" stroke="currentColor" stroke-width="1.5"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="160" y1="180" x2="160" y2="192"/>
+    <line x1="320" y1="180" x2="320" y2="192"/>
+    <line x1="480" y1="180" x2="480" y2="192"/>
+    <line x1="640" y1="180" x2="640" y2="192"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="160" y="208">dawn</text>
+    <text x="320" y="208">noon</text>
+    <text x="480" y="208">evening</text>
+    <text x="640" y="208">midnight</text>
+  </g>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1641,6 +1845,48 @@ export const chapter07: Chapter = {
                     'Hence the set $\\{-1, 0, 1, 2\\}$ with sum $2$ — Lesson 7.1\u2019s ordering and this lesson\u2019s operations in one breath.',
                   ],
                   answer: '$\\{-1, 0, 1, 2\\}$; the sum is $2$',
+                  figures: [
+                    {
+                      caption:
+                        'The two conditions as one line picture: $n > -2$ leaves an open circle at $-2$ (that integer itself fails the strict inequality) and $n \\le 2$ closes the interval with a filled dot at $2$; the amber dots are the four integers between — $\\{-1, 0, 1, 2\\}$ — and their sum is $(-1) + 0 + 1 + 2 = 2$.',
+                      svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus six to four: an open circle at minus two and a closed dot at two bound an amber interval holding the four solution integers minus one, zero, one and two, whose sum is two">
+  <line x1="100" y1="95" x2="640" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="100,95 114,89 114,101" fill="currentColor"/>
+  <polygon points="640,95 626,89 626,101" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="160" y1="89" x2="160" y2="101"/><line x1="200" y1="89" x2="200" y2="101"/>
+    <line x1="240" y1="89" x2="240" y2="101"/><line x1="280" y1="89" x2="280" y2="101"/>
+    <line x1="320" y1="87" x2="320" y2="103"/><line x1="360" y1="89" x2="360" y2="101"/>
+    <line x1="400" y1="89" x2="400" y2="101"/><line x1="440" y1="89" x2="440" y2="101"/>
+    <line x1="480" y1="87" x2="480" y2="103"/><line x1="520" y1="89" x2="520" y2="101"/>
+    <line x1="560" y1="89" x2="560" y2="101"/>
+  </g>
+  <line x1="320" y1="95" x2="480" y2="95" stroke="#f59e0b" stroke-width="10" opacity="0.3"/>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <line x1="360" y1="56" x2="480" y2="56"/>
+    <line x1="360" y1="50" x2="360" y2="62"/>
+    <line x1="480" y1="50" x2="480" y2="62"/>
+  </g>
+  <text x="420" y="46" font-size="12" fill="currentColor" text-anchor="middle">the four solutions — {−1, 0, 1, 2}</text>
+  <circle cx="320" cy="95" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+  <circle cx="360" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
+  <circle cx="400" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
+  <circle cx="440" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
+  <circle cx="480" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="160" y="118">−6</text><text x="200" y="118">−5</text><text x="240" y="118">−4</text>
+    <text x="280" y="118">−3</text><text x="320" y="118">−2</text><text x="360" y="118">−1</text>
+    <text x="400" y="118">0</text><text x="440" y="118">1</text><text x="480" y="118">2</text>
+    <text x="520" y="118">3</text><text x="560" y="118">4</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text x="320" y="140">n &gt; −2 (open)</text>
+    <text x="480" y="140">n ≤ 2 (closed)</text>
+  </g>
+  <text x="420" y="168" font-size="12.5" fill="currentColor" text-anchor="middle">their sum: (−1) + 0 + 1 + 2 = 2</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
