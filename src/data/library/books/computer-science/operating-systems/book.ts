@@ -68,6 +68,7 @@ const chapters: Chapter[] = [
       'The Manager on One Page',
       'The Craft Census',
       'The Doorsteps: Distributed and Cloud',
+      'Unit 10 and Book Completion Review',
     ],
   },
 ]

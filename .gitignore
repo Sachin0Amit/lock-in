@@ -1435,3 +1435,6 @@ server.log
 !/scripts/verify-cs-os-ch09.ts
 !/scripts/e2e-cs41.sh
 !/scripts/probe-ch09.ts
+
+# CS RUN 42 (OS ch.10 The Synthesis and the Doorstep) — the bank whitelist
+!/scripts/pins_os10.py
