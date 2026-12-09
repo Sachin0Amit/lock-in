@@ -3,17 +3,15 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 9, 2026-12-05 — ch.5 'Transoceanic
- * Interconnections' CLOSE 4 of 4 COMPLETE: 5.1 'The Voyages and Their
- * Instruments' (wh501, 57/57), 5.2 'The Columbian Exchange' (wh502,
- * 57/57), 5.3 'The Atlantic System Begins' (wh503, 55/55) and 5.4
- * 'The First Global Silver Economy' (wh504) shipped; the debt-first
- * riders (e2e x3 viewports, KaTeX/raw-$ probes, the VLM sweep that
- * caught and fixed the wh501 voyage-ladder label collision) ran
- * before the seat; verify-wh-ch05 4-section + CLOSE-Z census green;
- * the ch.7 Drive-TOC leak line trimmed at the RUN 8 swap; chs 1-5
- * complete, chs 6-10 planned — RUN 10 opens ch.6 'The Atlantic
- * Revolutions' whole.
+ * STATUS: IN-PROGRESS (HSS RUN 11, 2026-12-09 — ch.6 'The Atlantic
+ * Revolutions' CLOSE 3 of 3 COMPLETE: 6.1 'The Enlightenment and Its
+ * Ideas' (wh601, 69/69, re-authored from the banked spec after the RUN 10
+ * rollback loss), 6.2 'America and France' (wh602, 63/63, the RUN 10
+ * orchestrator-solo landing) and 6.3 'The Abolition Wave and the Echoes'
+ * (wh603, 73/73) shipped; the three warm-palette parts migrated to the DLD
+ * slate census at assembly (the 2284c81f library-wide directive);
+ * verify-wh-ch06 3-section + CLOSE-Z census green; chs 1-6 complete,
+ * chs 7-10 planned — RUN 12 opens ch.7 'Industry and Capital' whole.
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'
@@ -21,6 +19,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -32,20 +31,7 @@ const chapters: Chapter[] = [
 
   chapter5,
 
-  {
-    number: 6,
-    slug: 'the-atlantic-revolutions',
-    title: 'The Atlantic Revolutions',
-    summary:
-      'The Enlightenment\u2019s ideas and their combustions: the American revolution and its constitutional invention; the French Revolution from the Estates to the Terror, Napoleon and its impact; the Haitian revolution as the only successful slave revolt; the Latin American independence wars under Bolivar and San Martin; the abolition movement\u2019s first wave; and the revolutions\u2019 global echoes — the idea that sovereignty lives in the people crosses the world.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Enlightenment and Its Ideas',
-      'America and France',
-      'The Abolition Wave and the Echoes',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'industry-and-capital',
