@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09 (run 30 touched fm-multiplying-integers-sign-rules: 2->9 figures, done)",
+  "updated": "2026-12-09",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 623,
-    "figureTotal": 1957,
+    "lessonsWithFigures": 639,
+    "figureTotal": 2026,
     "done": 79,
-    "pending": 544
+    "pending": 560
   },
   "items": [
     {
@@ -284,7 +284,7 @@
       "lessonId": "fm-multiplying-integers-sign-rules",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-09",
       "note": "run 30 (job 557902, 00:05 +08:00 slot): Pass A body 2/2 clean (DOM 0 + VLM light+dark, 19th consecutive clean Pass A); Pass B raster SHIPPED FIRST ATTEMPT 5/5 (slot 1 ink sketch watercolor, the staircase as a landscape); Pass C +6 solution SVGs all first-pass PASS (L1Q1 the eight-leg walk, L2Q1 the sign-vote plates, L3Q2 the parity annihilation, L4Q1 the five-hour step profile, L5Q1 the distributive factoring, L6Q1 the derivation flow); one glyph fix ((-6)->(−6) hyphen->minus) caught by VLM and re-audited PASS; DOM 0 over all 8 expanded SVGs (fig73-audit-expanded.mjs); verify-fm-73-figures.py 54/54"
@@ -293,10 +293,10 @@
       "lessonId": "fm-absolute-value-as-distance",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 2,
+      "figures": 9,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-10",
+      "note": "run 31 (job 557902, 06:35 IST slot, fired 06:05 +08:00): full three-pass enrichment — Pass A 2/2 body clean (DOM 0 + VLM light/dark, dot-landing contacts = intended design; twentieth consecutive clean Pass A); Pass B raster SHIPPED attempt-2 5/5 (slot 2 soft storybook watercolor — one zero-pole, two measuring tapes diverge valley-left/hilltop-right; attempt 1 scene-rejected: the two-tape composition missing; webp q88 223,640 bytes; in-context light+dark PASS, naturalWidth 895 after scroll-priming); Pass C +6 solution SVGs ALL FIRST-PASS DOM 0 (L1Q1 the 15-step brace; L2Q1 two-route 27=27 convergence; L3Q1 the mirror-pair braces; L4Q1 the vertical shaft 340+160=500 at 0.44 px/m; L5Q1 the doubling-back walk + proportional 8-vs-4 bars; L6Q1 the four-box derivation flow cashed at (−5,8)); VLM light PASS on all six + dark verified by pixel probe (html.dark, cream card rgb(255,253,245), ink rgb(28,25,23) — the light-plate-in-dark pattern); verify-fm-74-figures.py 25/25 incl. quiz keys [2,1,0,1,3] + all 12 exercise answers; quiz re-driven live 'You scored 5/5 · perfect' on picks [2,1,0,1,3]"
     },
     {
       "lessonId": "fm-points-lines-and-planes",
@@ -3012,6 +3012,27 @@
       "status": "pending"
     },
     {
+      "lessonId": "therm-systems-boundaries-properties",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-zeroth-law-temperature",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-processes-and-cycles",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "wh-how-history-is-written",
       "bookId": "world-history",
       "chapter": 1,
@@ -3138,6 +3159,27 @@
       "status": "pending"
     },
     {
+      "lessonId": "wh-enlightenment-and-its-ideas",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-america-and-france",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-abolition-wave-and-the-echoes",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
       "lessonId": "pol-power-and-its-faces",
       "bookId": "political-science",
       "chapter": 1,
@@ -3225,6 +3267,34 @@
       "lessonId": "eng-first-drills-craft",
       "bookId": "english",
       "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-modals-register",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-conditional-ladder",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-reported-speech-tags",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-article-preposition-craft",
+      "bookId": "english",
+      "chapter": 3,
       "figures": 4,
       "status": "pending"
     },
@@ -3562,6 +3632,48 @@
       "bookId": "foundation-physics",
       "chapter": 8,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-reflection-and-plane-mirrors",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-images-in-spherical-mirrors",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-refraction-and-the-refractive-index",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-lenses-and-the-lens-formula",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-prisms-dispersion-and-the-human-eye",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-light-register",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
       "status": "pending"
     },
     {

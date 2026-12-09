@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 04:13:09 (Asia/Kolkata)",
+  "generated": "2026-12-10 04:32:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2196,8 +2196,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4207,
-                "readMins": 21,
+                "words": 4712,
+                "readMins": 24,
                 "concepts": [
                   "Absolute value as distance from zero",
                   "The piecewise rule",
@@ -2226,13 +2226,14 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 12,
+                  "para": 13,
                   "heading": 4,
                   "callout": 5,
                   "list": 2,
                   "equation": 2,
                   "derivation": 2,
                   "figure": 2,
+                  "image": 1,
                   "example": 8,
                   "table": 1,
                   "terms": 1,
@@ -2259,7 +2260,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 18043
+            "words": 18548
           },
           {
             "number": 8,
@@ -80480,13 +80481,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 615,
-      "totalLines": 522872,
+      "totalLines": 523095,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 480125,
+        "src/data/library (content model + books)": 480348,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -147341,6 +147342,173 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "753b90f86dbb1c818c5aa0e197de7a664987154c",
+      "short": "753b90f8",
+      "date": "2026-12-09 22:43",
+      "message": "exam-gap RUN 8 run-end: physics/modern-physics ch.1 'The Quantum Crisis' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 9 (slot 8 cs/DBMS ch.1 SKIPPED on the cs-lane collision, CS RUN 43 closed it; rejoins next cycle) — the book's FIRST written chapter: mod1A 'The Classical Failure' 6,808 words 60/60 key [0,1,4,2,3]; mod1B 'Planck's Postulate' 6,021 words 60/60 key [1,2,0,3,4]; mod1C 'The Radiation Laws' 6,075 words 64/64 key [2,3,1,0,4]; mod1D 'The Curves Read' 6,030 words 60/60 key [1,4,3,0,2]; 24,934 chapter words; pin_check_mod1 151/151 GREEN pre-prose; assemble_mod1.py -> ch-01.ts 256,605 chars + book.ts swap STATUS IN-PROGRESS; verify-mod-ch01 45/45 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack 643 written (+4 exactly, the PACK-LAW lesson recorded: lib:pack after every assembly), routes 200 x4 (prod standalone), SVG audit 0 issues x16 SVGs after the 27-finding fix cycle, e2e-mod1 144 PASS / 0 FAIL (4 lessons x 3 modes, quiz 5/5 live on the pinned keys x12), coverage 798/798, toc 4023/4023; the gateway wall ate all 4 seats -> ORCHESTRATOR-SOLO x4 per the run-5/6/7 precedent; RESEARCH DUTY: the NEW-DISCIPLINE physics flagship verification — ipho upgraded adjacent->researched (official IPhO statutes-syllabus, the Planck/Wien/Stefan-Boltzmann line transcribed verbatim) + ap-physics-2 ADDED researched (official CED Fall-2019 unit weightings); 63 exams / 45 researched; ledgers WORKLOG + PROGRESS + SOURCE_LOG + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> slot 10 chemistry/quantum-chemistry ch.1 with the chemistry-lane collision check named at STATE time",
+      "filesChanged": 27,
+      "insertions": 14040,
+      "deletions": 6487,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 208,
+          "del": 211
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2095,
+          "del": 2076
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4195,
+          "del": 4141
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 465,
+          "del": 40
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/part-mod1A.ts",
+          "add": 736,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/part-mod1B.ts",
+          "add": 582,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/part-mod1C.ts",
+          "add": 643,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/part-mod1D.ts",
+          "add": 615,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/pin_check_mod1.py",
+          "add": 518,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/spec-mod1A.md",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/spec-mod1B.md",
+          "add": 73,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/spec-mod1C.md",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/spec-mod1D.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/v-mod1A.ts",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/v-mod1B.ts",
+          "add": 114,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/v-mod1C.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mod-ch01-wip/v-mod1D.ts",
+          "add": 123,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mod1.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod-lesson.page.js",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mod1.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mod-ch01.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/physics/modern-physics/ch-01.ts",
+          "add": 2620,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "61a0f98492915abaa5338b1897d178b0bea1d02c",
+      "short": "61a0f984",
+      "date": "2026-12-09 22:44",
+      "message": "exam-gap RUN 8 push record: 54887330..753b90f8 synced (fast-forward; ls-remote == HEAD == 753b90f8; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -147350,17 +147518,17 @@
     "chaptersWritten": 138,
     "chaptersInProgress": 0,
     "lessonsWritten": 643,
-    "wordsAuthored": 4626514,
+    "wordsAuthored": 4627019,
     "termsDefined": 6284,
     "quizItems": 3215,
     "exerciseQuestions": 7243,
     "blockTotals": {
-      "para": 14661,
+      "para": 14662,
       "callout": 4366,
       "heading": 4394,
       "list": 722,
       "terms": 926,
-      "image": 60,
+      "image": 61,
       "equation": 912,
       "figure": 2042,
       "derivation": 1216,
