@@ -4,15 +4,17 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-5 COMPLETE (CS RUNS 23 + 34-37, 2026-12-04 to
+ * STATUS: chapters 1-6 COMPLETE (CS RUNS 23 + 34-38, 2026-12-04 to
  *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
- *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5 and
- *   'Deadlocks' 5/5 (whole-chapter open-and-close by RUN 37) = 24
- *   lessons. Chapter 6 'Memory Management' is next per the CS pointer.
+ *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
+ *   'Deadlocks' 5/5 and 'Memory Management' 5/5 (whole-chapter
+ *   open-and-close by RUN 38) = 29 lessons. Chapter 7 'File Systems
+ *   and I/O' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -45,22 +47,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'memory-management',
-    title: 'Memory Management',
-    summary:
-      'The illusion of endless memory: contiguous allocation and its fragmentation disease, paging (the address translation walked through the MMU, TLB as the cache of translations), segmentation named, and virtual memory — demand paging, page-replacement census (FIFO, LRU, clock with fault-rate arithmetic), thrashing and working sets.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Contiguous Allocation and Its Disease',
-      'Paging: the Translation Walked',
-      'Virtual Memory and the Replacement Census',
-      'Thrashing and Working Sets',
-      'Unit 6 Completion Review',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'file-systems-and-io',

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 10:43:27 (Asia/Kolkata)",
+  "generated": "2026-12-09 11:57:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28846,7 +28846,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -30435,16 +30435,334 @@
             "slug": "memory-management",
             "title": "Memory Management",
             "summary": "The illusion of endless memory: contiguous allocation and its fragmentation disease, paging (the address translation walked through the MMU, TLB as the cache of translations), segmentation named, and virtual memory — demand paging, page-replacement census (FIFO, LRU, clock with fault-rate arithmetic), thrashing and working sets.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Contiguous Allocation and Its Disease",
-              "Paging: the Translation Walked",
-              "Virtual Memory and the Replacement Census",
-              "Thrashing and Working Sets"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-contiguous-allocation-disease",
+                "number": "6.1",
+                "title": "Contiguous Allocation and Its Disease",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8903,
+                "readMins": 45,
+                "concepts": [
+                  "the two addresses: logical versus physical, the MMU as the run-time mapper",
+                  "the base and limit registers: the simplest MMU, the relocation walk",
+                  "the three fit policies: first-fit, best-fit, worst-fit",
+                  "external fragmentation: the holes sum to enough, no single hole fits",
+                  "internal fragmentation: the allocated-but-unused inside fixed partitions",
+                  "the 50-percent rule: first-fit leaves about half the holes unusably small",
+                  "compaction: sliding the blocks together, possible only with dynamic relocation"
+                ],
+                "objectives": [
+                  "distinguish the logical address from the physical address and say who translates",
+                  "walk the base-plus-limit relocation and name the trap condition",
+                  "place a request under each of the three fit policies and say which hole each picks",
+                  "exhibit the external-fragmentation witness and price the refused request",
+                  "distinguish external from internal fragmentation by where the waste lives",
+                  "explain why compaction needs dynamic relocation and what it costs"
+                ],
+                "prerequisites": [
+                  "os-unit-5-completion-review",
+                  "os-fork-exec-creation"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch9-10",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "list": 2,
+                  "heading": 4,
+                  "callout": 7,
+                  "equation": 1,
+                  "example": 3,
+                  "figure": 3,
+                  "terms": 3,
+                  "table": 2,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 18
+              },
+              {
+                "id": "os-paging-translation-walked",
+                "number": "6.2",
+                "title": "Paging: the Translation Walked",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8597,
+                "readMins": 43,
+                "concepts": [
+                  "the move: pages on one side, frames on the other, any page in any frame",
+                  "the page table and the translation walk: split, look up, re-glue",
+                  "the offset invariance law: the offset never changes",
+                  "the table-size census: 1,048,576 entries, the two-level split",
+                  "the TLB: the cache of translations, a hit costs one memory access",
+                  "the EAT arithmetic: 130 ns at 90 percent, 121 ns at 99",
+                  "segmentation named: division by meaning against division by frame"
+                ],
+                "objectives": [
+                  "explain how paging kills external fragmentation by construction",
+                  "walk a logical address through the split, the lookup and the re-glue",
+                  "compute a page table size for a given address space and page size",
+                  "derive the effective access time for a given hit ratio and timing census",
+                  "explain what the TLB caches and why the ASID lets entries survive switches",
+                  "distinguish segmentation from paging and name the hybrid"
+                ],
+                "prerequisites": [
+                  "os-contiguous-allocation-disease",
+                  "os-fork-exec-creation"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch9-10",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "list": 1,
+                  "heading": 6,
+                  "callout": 8,
+                  "table": 3,
+                  "terms": 3,
+                  "equation": 2,
+                  "algorithm": 2,
+                  "figure": 2,
+                  "example": 3,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 2,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "os-virtual-memory-replacement-census",
+                "number": "6.3",
+                "title": "Virtual Memory and the Replacement Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8451,
+                "readMins": 42,
+                "concepts": [
+                  "demand paging: the resident set does not have to be the whole address space",
+                  "the page-fault walk: trap, check, find, read, update, restart",
+                  "the effective-access-time honesty: even a tiny fault rate destroys the average",
+                  "copy-on-write: fork shares read-only, the first write copies one page",
+                  "the replacement census: FIFO 12, LRU 15, clock 15 on our own string",
+                  "the Belady anomaly: FIFO 9 faults on 3 frames but 10 on 4, never LRU",
+                  "OPT the yardstick, not a policy"
+                ],
+                "objectives": [
+                  "narrate the seven-step fault walk including the restart",
+                  "price the fault rate against the memory access honestly",
+                  "explain why fork is cheap under copy-on-write",
+                  "walk a reference string on 3 frames under each policy and count faults",
+                  "exhibit the Belady anomaly and explain the stack-algorithm distinction",
+                  "defend a replacement policy choice for a given workload"
+                ],
+                "prerequisites": [
+                  "os-paging-translation-walked",
+                  "os-fork-exec-creation"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch9-10",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 9,
+                  "terms": 5,
+                  "list": 1,
+                  "figure": 3,
+                  "example": 3,
+                  "equation": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "algorithm": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 3,
+                  "exam": 1,
+                  "theorem": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 18
+              },
+              {
+                "id": "os-thrashing-working-sets",
+                "number": "6.4",
+                "title": "Thrashing and Working Sets",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8709,
+                "readMins": 44,
+                "concepts": [
+                  "the frame-allocation ladder: equal, proportional, working-set demand",
+                  "thrashing defined: more time paging than executing",
+                  "the deadly feedback: low CPU usage admits more processes, which makes it worse",
+                  "the working-set window: the delta-10 walk, the peak of 5 pages",
+                  "the admission arithmetic: the union of working sets is the demand",
+                  "the PFF alternative: the two-threshold control loop"
+                ],
+                "objectives": [
+                  "recite the allocation ladder and price each rung",
+                  "trace the thrashing feedback loop link by link",
+                  "compute a working set over a reference trace with a given window",
+                  "apply the union-as-demand rule and decide the suspension",
+                  "explain the PFF control loop and when it beats the static window",
+                  "size a frame budget for a given process census"
+                ],
+                "prerequisites": [
+                  "os-virtual-memory-replacement-census",
+                  "os-paging-translation-walked"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch9-10",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "callout": 7,
+                  "figure": 3,
+                  "example": 4,
+                  "table": 3,
+                  "terms": 3,
+                  "list": 1,
+                  "derivation": 1,
+                  "equation": 1,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "os-unit-6-completion-review",
+                "number": "6.R",
+                "title": "Unit 6 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11559,
+                "readMins": 58,
+                "concepts": [
+                  "the unit census: four seats, four engine-verified flagships",
+                  "the concept map: the address space to the MMU to the disease to the cure to the census to the admission",
+                  "the three bloodlines: translation, illusion, control",
+                  "the honest trades recap: first versus best, table depth, hit ratio, anomaly ownership",
+                  "the self-test ladder with worked answers",
+                  "the drill week and the doorstep to file systems"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "walk the three bloodlines the full width of the unit",
+                  "re-price the honest trades and defend a design choice",
+                  "work the self-test ladder cold and check the keys",
+                  "schedule the drill week against the keepers and forgettables"
+                ],
+                "prerequisites": [
+                  "os-contiguous-allocation-disease",
+                  "os-paging-translation-walked",
+                  "os-virtual-memory-replacement-census",
+                  "os-thrashing-working-sets"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch9-10",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "list": 2,
+                  "heading": 6,
+                  "table": 3,
+                  "example": 6,
+                  "terms": 1,
+                  "figure": 4,
+                  "callout": 5,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 46219
           },
           {
             "number": 7,
@@ -77410,14 +77728,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 603,
-      "totalLines": 481389,
+      "srcFilesTracked": 604,
+      "totalLines": 485240,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 438642,
+        "src/data/library (content model + books)": 442493,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -140669,35 +140987,282 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "bba110508dabdb3125ac4a950c4e2a14ad8dc97d",
+      "short": "bba11050",
+      "date": "2026-12-09 05:13",
+      "message": "cs-author: os ch.5 closed 5-of-5 — 5.1 The Four Conditions Derived, 5.2 The Resource-Allocation Graph, 5.3 The Banker's Algorithm Worked (OUR OWN ledger A9/B4/C7, the P3-only safety walk, the zero-B unsafe witness), 5.4 Detection and Recovery (the matrix walk both ways), 5.R Unit 5 Completion Review (OS ch.1-5 COMPLETE, 24 lessons; closed THROUGH a mid-run sandbox recycle — the bank 94ccfb8b was already pushed, the untracked part files + ch-05.ts survived, recovered per the standing law; verify-cs-os-ch05 193/193 ALL GREEN on first run, regressions ch01-04 green with censuses advanced, lint 0, touched-surface tsc 0, lib:pack 594 lessons PASS, e2e-cs37 ALL PASS five seats light+390+dark with quiz 5/5 live on the pinned keys; pointer -> RUN 38 OS ch.6 Memory Management)",
+      "filesChanged": 33,
+      "insertions": 9750,
+      "deletions": 994,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 20,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1366,
+          "del": 960
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os51-a.ts",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os51-b.ts",
+          "add": 171,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os51-c.ts",
+          "add": 404,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os52-a.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os52-b.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os52-c.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os53-a.ts",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os53-b.ts",
+          "add": 97,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os53-c.ts",
+          "add": 264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os54-a.ts",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os54-b.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os54-c.ts",
+          "add": 420,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os5R-a.ts",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os5R-b.ts",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch05-wip/part-os5R-c.ts",
+          "add": 512,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs37.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs37.sh",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs37.py",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch05.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 7,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-05.ts",
+          "add": 3862,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fc89829f3b697dc9767ddcf718506800a6962150",
+      "short": "fc89829f",
+      "date": "2026-12-09 05:18",
+      "message": "cs: OS ch.6 bank — OSC 10e ch.9-10 extracted (pp.455-570, 7,123 lines banked), pins engine ALL GREEN 32/32 with OUR OWN translation walks (5,243 to 2,171 and 9,828 to 4,996), the TLB arithmetic (EAT 130 ns at 90%, 121 ns at 99%), the fit-policy census separated on a 55-KB request, the external-fragmentation witness (190 KB free, 100 KB refused), the replacement census on our own string (FIFO 12 / LRU 15 / clock 15), the Belady pair on our own spaced symbols (9 vs 10), and the working-set peak-5 walk, COMMON_SPEC + five seat specs (6.1 contiguous, 6.2 paging, 6.3 virtual memory, 6.4 thrashing, 6.R review), book.ts ch.6 TOC repaired (Unit 6 Completion Review appended); the quiz keys re-pinned after 3 first-guess collisions against the 114 banked (6.1 [0,1,3,2,4] / 6.2 [0,2,1,3,4] / 6.3 [0,3,2,4,1] / 6.4 [0,2,3,4,1] / 6.R [4,3,0,2,1])",
+      "filesChanged": 12,
+      "insertions": 7597,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/osc-ch9-10-ref.txt",
+          "add": 7124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/pins-os6.txt",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/spec-os61.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/spec-os62.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/spec-os63.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/spec-os64.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/spec-os6R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os6.py",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 127,
+    "chaptersWritten": 128,
     "chaptersInProgress": 0,
-    "lessonsWritten": 594,
-    "wordsAuthored": 4189026,
-    "termsDefined": 5668,
-    "quizItems": 2970,
-    "exerciseQuestions": 6746,
+    "lessonsWritten": 599,
+    "wordsAuthored": 4235245,
+    "termsDefined": 5739,
+    "quizItems": 2995,
+    "exerciseQuestions": 6783,
     "blockTotals": {
-      "para": 13318,
-      "callout": 4058,
-      "heading": 4088,
-      "list": 668,
-      "terms": 825,
+      "para": 13452,
+      "callout": 4094,
+      "heading": 4116,
+      "list": 675,
+      "terms": 840,
       "image": 55,
-      "equation": 883,
-      "figure": 1868,
-      "derivation": 1186,
-      "table": 1153,
-      "example": 2594,
-      "quiz": 594,
-      "exercises": 597,
-      "formula": 2047,
-      "algorithm": 116
+      "equation": 888,
+      "figure": 1883,
+      "derivation": 1189,
+      "table": 1166,
+      "example": 2613,
+      "quiz": 599,
+      "exercises": 602,
+      "formula": 2053,
+      "algorithm": 121
     }
   }
 }

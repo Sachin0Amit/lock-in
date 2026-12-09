@@ -137,9 +137,9 @@ ok('Z40 book imports chapter1 (ch-01.ts)', operatingSystems.chapters[0].title ==
   && operatingSystems.chapters[0].lessons.length === 5, `${operatingSystems.chapters[0].lessons.length} lessons`)
 ok('Z41 book status in-progress', operatingSystems.status === 'in-progress', operatingSystems.status)
 ok('Z42 book ch.1 status complete', operatingSystems.chapters[0].status === 'complete', operatingSystems.chapters[0].status)
-ok('Z43 book carries 10 chapters / ch.1-5 complete, ch.6+ still planned', operatingSystems.chapters.length === 10
-  && operatingSystems.chapters.slice(0, 5).every(c => c.status === 'complete')
-  && operatingSystems.chapters.slice(5).every(c => c.status === 'planned' && c.lessons.length === 0))
+ok('Z43 book carries 10 chapters / ch.1-6 complete, ch.7+ still planned', operatingSystems.chapters.length === 10
+  && operatingSystems.chapters.slice(0, 6).every(c => c.status === 'complete')
+  && operatingSystems.chapters.slice(6).every(c => c.status === 'planned' && c.lessons.length === 0))
 ok('Z44 DLD book COMPLETE (the HOLD lifted at RUN 32)', digitalLogicDesign.status === 'complete'
   && digitalLogicDesign.chapters.length === 10 && digitalLogicDesign.chapters.every(c => c.status === 'complete'))
 

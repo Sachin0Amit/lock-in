@@ -1400,3 +1400,10 @@ server.log
 
 # CS RUN 38 (OS ch.6 Memory Management) — the bank whitelist
 !/scripts/pins_os6.py
+
+# CS RUN 38 (OS ch.6 Memory Management) — the tooling whitelist
+!/scripts/assemble_cs38.py
+!/scripts/verify-cs-os-ch06.ts
+!/scripts/e2e-cs38.sh
+!/scripts/probe-ch06.ts
+!/scripts/ledger_cs38.py
