@@ -63,6 +63,7 @@ const chapters: Chapter[] = [
       'Devices as Files',
       'Signals and the Local IPC Census',
       'The Windows Pole: Registry, NTFS, Terminal Services',
+      'Unit 8 Completion Review',
     ],
   },
   {

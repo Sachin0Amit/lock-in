@@ -1416,3 +1416,6 @@ server.log
 !/scripts/verify-cs-os-ch07.ts
 !/scripts/e2e-cs39.sh
 !/scripts/probe-ch07.ts
+
+# CS RUN 40 (OS ch.8 The Linux Practice Pole) — the bank whitelist
+!/scripts/pins_os8.py
