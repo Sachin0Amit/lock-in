@@ -4083,5 +4083,18 @@
     "gates": "verify-pf-ch09 305/305 ALL GREEN; regressions ch01-08 ALL GREEN with the censuses honestly advanced (the palette-migration reconciliation: the ch.1-8 WIP part files migrated to the 11-hex slate scheme so the PT byte-honesty law holds again — 721 color tokens across 48 part files; Z10/Z12b/Z16 advanced to the RUN 12 truth: chapters 1-9 complete, 1 planned chapter remains, the blue-ban inverted to the slate census); tsc touched-surface 0 (tsconfig.pf-ch09.json); lint 0 errors; lib:pack + check PASS (629 lessons / 4,535,218 words, pack v27); routes 200 x6 + the book page; e2e-pf9-direct 270/270 (six seats x desktop/mobile/dark, quiz 5/5 live on the pinned keys); e2e-pf9-overlaps-expanded 33 svgs 0 issues",
     "book": "foundation-physics stands 9 of 10 chapters complete (~404,900 words); ONE chapter remains: ch.10 'Electricity at First Pass'",
     "push": "bank-first at both green milestones (05b0e1b4 the infrastructure bank, 34e96174 the six green parts — the latter rebased once over the figures lane's run-30 commits per FIRST-SHIPPED-STANDS), then the close push"
+  },
+  "date": "2026-12-09",
+  "hssRun11": {
+    "date": "2026-12-09",
+    "lane": "hss (the 22:35 IST fire, job 551675)",
+    "what": "world-history ch.6 'The Atlantic Revolutions' CLOSED COMPLETE 3 of 3 — wh601 re-authored from the banked spec (8,222w, 69/69, the RUN 10 rollback loss honestly recovered), wh603 authored (8,615w, 73/73), wh602 carried (6,507w, 63/63); the close-shape assembly rode the 2284c81f DLD slate migration (3 warm parts -> the 11-color census); verify-wh-ch06 112/112, e2e 108/108 x3 viewports, overlaps 28 svgs 0 issues after 15 part-level label fixes; the wh602/wh603 VLM sweep deferred to RUN 12 riders (dev-server OOM)",
+    "chapterWords": 23342,
+    "keys": [
+      "12032",
+      "30123",
+      "01301"
+    ],
+    "pushed": "b9387343"
   }
 }
