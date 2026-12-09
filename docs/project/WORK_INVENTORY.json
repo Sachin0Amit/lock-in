@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 13:11:31 (Asia/Kolkata)",
+  "generated": "2026-12-09 14:54:07 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28846,7 +28846,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -31096,16 +31096,319 @@
             "slug": "the-linux-practice-pole",
             "title": "The Linux Practice Pole",
             "summary": "The manager touched by hand (the How-Linux-Works/TLPI arc): the command line and the directory hierarchy, devices as files, the signals discipline and IPC census (pipes, FIFOs, sockets — the local family), the shell as the user’s lever into the kernel’s services, and the other pole the syllabi name — Windows’s design principles and system components (the registry, NTFS, terminal services and fast user switching, its networking stack) priced as the same discipline in a different dress.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Hierarchy and the Shell Lever",
-              "Devices as Files",
-              "Signals and the Local IPC Census",
-              "The Windows Pole: Registry, NTFS, Terminal Services"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-hierarchy-and-shell-lever",
+                "number": "8.1",
+                "title": "The Hierarchy and the Shell Lever",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10048,
+                "readMins": 50,
+                "concepts": [
+                  "the single tree: one root, mount grafts, the drive-letter contrast",
+                  "the path resolution walk: /var/log/syslog read root down",
+                  "the FHS census: bin, etc, home, var, usr, tmp, proc, dev",
+                  "the PATH walk: the first match wins, the shadow attack",
+                  "the permissions trio: r4 w2 x1, the 755/644/700 arithmetic",
+                  "the shell lever: read, expand, resolve, fork, exec, wait"
+                ],
+                "objectives": [
+                  "resolve absolute and relative paths with the dot-dot rule",
+                  "recite the FHS one-liners",
+                  "resolve a command through the PATH list and name the shadow risk",
+                  "price a permission mask in octal and per class",
+                  "narrate the shell REPL cycle",
+                  "connect the shell lever to ch.2 fork/exec"
+                ],
+                "prerequisites": [
+                  "os-unit-7-completion-review",
+                  "os-a-linux-boots-the-live-tour"
+                ],
+                "sources": [
+                  "cs-os-hlw3e-ch2-3-8",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 33,
+                  "callout": 11,
+                  "algorithm": 3,
+                  "terms": 3,
+                  "figure": 5,
+                  "table": 1,
+                  "example": 4,
+                  "equation": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 3,
+                  "warn": 3,
+                  "theorem": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "os-devices-as-files",
+                "number": "8.2",
+                "title": "Devices as Files",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8989,
+                "readMins": 45,
+                "concepts": [
+                  "the device-file census: reads and writes routed to drivers",
+                  "block devices against character devices",
+                  "the major-minor census: major 8 the sd family, the minor the instance",
+                  "the dd honesty: the byte mover that never asks",
+                  "mount and fstab: the graft and the ledger",
+                  "udev: the dynamic /dev built from hotplug events"
+                ],
+                "objectives": [
+                  "explain the everything-is-a-file answer to hardware access",
+                  "distinguish block from character devices by their access shape",
+                  "read an ls -l device line and name the driver and instance",
+                  "explain dd power and disarm the destructive joke",
+                  "read an fstab line and walk a mount",
+                  "explain why udev builds /dev dynamically"
+                ],
+                "prerequisites": [
+                  "os-hierarchy-and-shell-lever",
+                  "os-the-manager-layer-and-its-illusions"
+                ],
+                "sources": [
+                  "cs-os-hlw3e-ch2-3-8",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 35,
+                  "figure": 3,
+                  "callout": 4,
+                  "table": 2,
+                  "example": 3,
+                  "terms": 2,
+                  "list": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 1
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "os-signals-local-ipc-census",
+                "number": "8.3",
+                "title": "Signals and the Local IPC Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8475,
+                "readMins": 42,
+                "concepts": [
+                  "the signal census: 2 SIGINT, 9 SIGKILL, 15 SIGTERM, 18 SIGCONT, 19 SIGSTOP",
+                  "the disposition census: default, catch, block, ignore — the two exceptions",
+                  "the kill walk: the polite 15 against the uncatchable 9",
+                  "the local IPC census: pipe, FIFO, unix domain socket",
+                  "the pipeline trace: 4,096 bytes, 1 pipe write, 7 matches",
+                  "the exit honesty: the pipeline status is the LAST command exit"
+                ],
+                "objectives": [
+                  "recite the signal numbers with their catchability and defaults",
+                  "explain the four dispositions and the two exceptions",
+                  "walk kill -15 against kill -9 on a pid",
+                  "choose among the three IPC families for a given need",
+                  "trace the shell construction of a pipeline",
+                  "explain the block conditions on the pipe ends"
+                ],
+                "prerequisites": [
+                  "os-devices-as-files",
+                  "os-thread-libraries-ipc"
+                ],
+                "sources": [
+                  "cs-os-hlw3e-ch2-3-8",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 39,
+                  "callout": 4,
+                  "figure": 2,
+                  "example": 3,
+                  "table": 3,
+                  "terms": 2,
+                  "list": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "os-windows-pole",
+                "number": "8.4",
+                "title": "The Windows Pole: Registry, NTFS, Terminal Services",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9895,
+                "readMins": 49,
+                "concepts": [
+                  "the design census: HAL, kernel, executive, subsystems — the hybrid honesty",
+                  "the registry: five HKEY roots, keys and values, against /etc scattered text",
+                  "NTFS: the MFT, the small-file win, the journaling bridge to ch.7",
+                  "terminal services: sessions, fast user switching, the remote-desktop line",
+                  "the two-pole ledger: file-tree-text-pipes against object-registry-graph"
+                ],
+                "objectives": [
+                  "recite the Windows layers and the five executive managers",
+                  "walk the registry tree and contrast it with /etc honestly",
+                  "explain the MFT one-row-per-file and the small-file win",
+                  "connect NTFS journaling back to ch.7 durability ledger",
+                  "price the two poles as disciplined answers to the same problems"
+                ],
+                "prerequisites": [
+                  "os-durability-journaling-recovery",
+                  "os-unit-7-completion-review"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch21",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 9,
+                  "list": 2,
+                  "figure": 5,
+                  "terms": 4,
+                  "example": 3,
+                  "table": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 17
+              },
+              {
+                "id": "os-unit-8-completion-review",
+                "number": "8.R",
+                "title": "Unit 8 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11842,
+                "readMins": 59,
+                "concepts": [
+                  "the unit census: four seats, four engine-verified flagships",
+                  "the concept map: the boot tour to the shell to the tree to the devices to the signals to the pipeline to the Windows pole",
+                  "the three bloodlines: everything-is-a-file, resolution, discipline",
+                  "the honest trades recap: tree against letters, text against registry, catchable against uncatchable",
+                  "the self-test ladder with worked answers",
+                  "the drill week and the doorstep to protection and security"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "walk the three bloodlines the full width of the unit",
+                  "re-price the honest trades across the two poles",
+                  "work the self-test ladder cold and check the keys",
+                  "schedule the drill week against the keepers and forgettables"
+                ],
+                "prerequisites": [
+                  "os-hierarchy-and-shell-lever",
+                  "os-devices-as-files",
+                  "os-signals-local-ipc-census",
+                  "os-windows-pole"
+                ],
+                "sources": [
+                  "cs-os-hlw3e-ch2-3-8",
+                  "cs-os-osc10e-ch21"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "list": 2,
+                  "table": 4,
+                  "formula": 1,
+                  "callout": 5,
+                  "terms": 1,
+                  "figure": 2,
+                  "example": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 5
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 49249
           },
           {
             "number": 9,
@@ -78040,14 +78343,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 605,
-      "totalLines": 489935,
+      "srcFilesTracked": 606,
+      "totalLines": 494697,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 447188,
+        "src/data/library (content model + books)": 451950,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -141798,35 +142101,318 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "db7b795f7c87bf152d83a7f81f97ac7716927b2d",
+      "short": "db7b795f",
+      "date": "2026-12-09 07:41",
+      "message": "cs-author: os ch.7 closed 5-of-5 — 7.1 Files Metadata and the Inode Census (OUR OWN reach ladder 48 KB + 4 MB + 4 GB), 7.2 Allocation Methods and Directories (the bitmap walk, the 5-block refusal), 7.3 The Write Path and Disk Scheduling (the four schedulers 324/112/131/84), 7.4 The Durability Ledger (the three-transaction journal replay, tx3 ignored, idempotent), 7.R Unit 7 Completion Review (OS ch.1-7 COMPLETE, 34 lessons; closed THROUGH a third mid-run recycle — the bank f85b3758 was already pushed, the bank-first pattern held for every deadline-killed agent, 7.2's 17 interrupted-write apostrophes curled at source; verify-cs-os-ch07 191/191 ALL GREEN, regressions ch01-06 green with censuses advanced, lint 0, touched-surface tsc 0, lib:pack 604 lessons PASS, e2e-cs39 ALL PASS five seats light+390+dark with quiz 5/5 on the pinned keys; pointer -> RUN 40 OS ch.8 The Linux Practice Pole)",
+      "filesChanged": 34,
+      "insertions": 10678,
+      "deletions": 76,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 596,
+          "del": 32
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os71-a.ts",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os71-b.ts",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os71-c.ts",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os72-a.ts",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os72-b.ts",
+          "add": 290,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os72-c.ts",
+          "add": 375,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os73-a.ts",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os73-b.ts",
+          "add": 391,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os73-c.ts",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os74-a.ts",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os74-b.ts",
+          "add": 170,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os74-c.ts",
+          "add": 416,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os7R-a.ts",
+          "add": 342,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os7R-b.ts",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/part-os7R-c.ts",
+          "add": 525,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs39.py",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs39.sh",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch07.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch06.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch07.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-07.ts",
+          "add": 4773,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "048c04b654822c6b71662bef15fddf75e416fd5d",
+      "short": "048c04b6",
+      "date": "2026-12-09 07:45",
+      "message": "cs: OS ch.8 bank — the practice-pole ground extracted (HLW 3e ch.2/3/8: the hierarchy, devices, processes — 4,555 lines; OSC 10e ch.21 Windows 10: 3,977 lines), pins engine ALL GREEN 23/23 with the FHS census, the PATH resolution walk (ls to /usr/bin, ifconfig to /usr/sbin), the chmod arithmetic (755/644/700), the signal census (2/9/15/18/19 with the dispositions), the pipeline trace (4,096 bytes, 1 pipe write, 7 matches) and the two-pole ledger (the registry's five roots against /etc's single tree), COMMON_SPEC + five seat specs (8.1 hierarchy and shell, 8.2 devices, 8.3 signals and IPC, 8.4 the Windows pole, 8.R review), book.ts ch.8 TOC repaired (Unit 8 Completion Review appended); the quiz keys re-pinned after 5 collisions (8.1 [2,0,1,4,3] / 8.2 [3,0,4,2,1] / 8.3 [1,0,2,4,3] / 8.4 [4,1,2,0,3] / 8.R [0,1,2,3,4])",
+      "filesChanged": 15,
+      "insertions": 8910,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/hlw-ch2-hierarchy-ref.txt",
+          "add": 1923,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/hlw-ch3-devices-ref.txt",
+          "add": 1158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/hlw-ch8-processes-ref.txt",
+          "add": 1477,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/osc-ch21-windows-ref.txt",
+          "add": 3978,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/pins-os8.txt",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/spec-os81.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/spec-os82.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/spec-os83.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/spec-os84.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/spec-os8R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os8.py",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ca008dab44c15f7f60d67fce334545de6ee2725b",
+      "short": "ca008dab",
+      "date": "2026-12-09 08:27",
+      "message": "cs: RUN 38 stand-down record — the parallel cs fire closed ch.6+ch.7 first (db7b795f, 048c04b6); this session's duplicate ch.6 draft stands down unshipped per FIRST-SHIPPED-STANDS (reflog a66d4bb6); OS 7 of 10, pointer RUN 40; tree clean on the remote line; no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 129,
+    "chaptersWritten": 130,
     "chaptersInProgress": 0,
-    "lessonsWritten": 604,
-    "wordsAuthored": 4285558,
-    "termsDefined": 5810,
-    "quizItems": 3020,
-    "exerciseQuestions": 6819,
+    "lessonsWritten": 609,
+    "wordsAuthored": 4334807,
+    "termsDefined": 5873,
+    "quizItems": 3045,
+    "exerciseQuestions": 6857,
     "blockTotals": {
-      "para": 13593,
-      "callout": 4123,
-      "heading": 4147,
-      "list": 682,
-      "terms": 854,
+      "para": 13754,
+      "callout": 4156,
+      "heading": 4179,
+      "list": 690,
+      "terms": 866,
       "image": 55,
-      "equation": 888,
-      "figure": 1897,
+      "equation": 889,
+      "figure": 1914,
       "derivation": 1191,
-      "table": 1177,
-      "example": 2631,
-      "quiz": 604,
-      "exercises": 607,
-      "formula": 2059,
-      "algorithm": 125
+      "table": 1189,
+      "example": 2646,
+      "quiz": 609,
+      "exercises": 612,
+      "formula": 2061,
+      "algorithm": 132
     }
   }
 }

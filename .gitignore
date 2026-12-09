@@ -1419,3 +1419,10 @@ server.log
 
 # CS RUN 40 (OS ch.8 The Linux Practice Pole) — the bank whitelist
 !/scripts/pins_os8.py
+
+# CS RUN 40 (OS ch.8 The Linux Practice Pole) — the tooling whitelist
+!/scripts/assemble_cs40.py
+!/scripts/gen_assemble_cs40.py
+!/scripts/verify-cs-os-ch08.ts
+!/scripts/e2e-cs40.sh
+!/scripts/probe-ch08.ts

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (CS RUN 39: operating-systems ch.7 'File Systems and I/O' whole-chapter close 5-of-5 through a third recycle — the OS book stands 7 of 10 chapters, 34 lessons)",
+  "updated": "2026-12-09 (CS RUN 40: operating-systems ch.8 'The Linux Practice Pole' whole-chapter close 5-of-5 through a fourth recycle — the OS book stands 8 of 10 chapters, 39 lessons)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3938,6 +3938,23 @@
     "verifyFirst": "pins_os7.py ALL GREEN 23/33 pre-prose — the inode ladder 48 KB + 4 MB + 4 GB, the bitmap walk (9 free, the 5-block refusal), the disk queue (FCFS 324 / SSTF 112 / SCAN 131 / C-SCAN 84 — the engine correcting three hand-arithmetic slips), the journal replay (tx3 ignored, idempotent); 8 first-guess errors caught pre-prose",
     "theRecycle": "A THIRD mid-run recycle rolled the store back mid-swarm; the bank f85b3758 was already pushed; the wave-1 files survived untracked; recovered per the standing law; the bank-first pattern held for every deadline-killed agent (7.2, 7.3, 7.4 all landed complete files)",
     "gates": "verify-cs-os-ch07 191/191 ALL GREEN; regressions ch01-06 green with censuses advanced (82/0 + 197/197 + 157/157 + 206/206 + 194/194 + 192/192); lint 0; touched-surface tsc 0; lib:pack + lib:check PASS (604 lessons, 4,285,558 words); e2e-cs39 ALL PASS (five seats light+390+dark on 7.3/7.4, quiz 5/5 on the pinned keys)",
+    "push": "run-end push per the owner directive"
+  },
+  "csRun40": {
+    "date": "2026-12-09",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "operating-systems ch.8 'The Linux Practice Pole'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 5-of-5 (8.1-8.R); OS ch.1-8 COMPLETE, 39 lessons",
+    "seats": {
+      "8.1": "SHIPPED — 10,048 counted words, 7 figures, 6 exercises, quiz [2,0,1,4,3] (the relaunch after the recycle)",
+      "8.2": "SHIPPED — 8,989 counted words, 5 figures, 6 exercises, quiz [3,0,4,2,1] (the relaunch)",
+      "8.3": "SHIPPED — 8,475 counted words, 6 figures, 6 exercises, quiz [1,0,2,4,3] (the relaunch)",
+      "8.4": "SHIPPED — 9,895 counted words, 8 figures, 7 exercises, quiz [4,1,2,0,3] (survived the recycle)",
+      "8.R": "SHIPPED — 11,809 counted words, 5 figures, 13 exercises, quiz [0,1,2,3,4] (survived the recycle)"
+    },
+    "verifyFirst": "pins_os8.py ALL GREEN 23/23 pre-prose (the FHS census, the PATH walk, the chmod arithmetic, the signal census, the IPC census, the pipeline trace, the device census, the two-pole ledger); 6 first-guess catches",
+    "theRecycle": "A FOURTH mid-run recycle wiped the git store AND wave-1's nine part files (never yet committed); the bank 048c04b6 was already on GitHub; the three seats relaunched clean (a CS-lane first); 8.4/8.R's files survived on disk; the sibling parallel fire's stand-down record ca008dab found on the remote",
+    "gates": "verify-cs-os-ch08 194/194 ALL GREEN; regressions ch01-07 green with censuses advanced; lint 0; touched-surface tsc 0; lib:pack + lib:check PASS (609 lessons, 4,334,744 words); e2e-cs40 ALL PASS (five seats light+390+dark on 8.3/8.4, quiz 5/5 on the pinned keys) after the raw-dollar and overflow fixes rode the pack-then-ride law",
     "push": "run-end push per the owner directive"
   }
 }

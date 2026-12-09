@@ -4,18 +4,20 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter8 } from './ch-08'
 import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-7 COMPLETE (CS RUNS 23 + 34-39, 2026-12-04 to
+ * STATUS: chapters 1-8 COMPLETE (CS RUNS 23 + 34-40, 2026-12-04 to
  *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
  *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
- *   'Deadlocks' 5/5, 'Memory Management' 5/5 and 'File Systems and
- *   I/O' 5/5 (whole-chapter open-and-close by RUN 39) = 34 lessons.
- *   Chapter 8 'The Linux Practice Pole' is next per the CS pointer.
+ *   'Deadlocks' 5/5, 'Memory Management' 5/5, 'File Systems and
+ *   I/O' 5/5 and 'The Linux Practice Pole' 5/5 (whole-chapter
+ *   open-and-close by RUN 40) = 39 lessons. Chapter 9 'Protection,
+ *   Security and Virtual Machines' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -50,22 +52,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'the-linux-practice-pole',
-    title: 'The Linux Practice Pole',
-    summary:
-      'The manager touched by hand (the How-Linux-Works/TLPI arc): the command line and the directory hierarchy, devices as files, the signals discipline and IPC census (pipes, FIFOs, sockets — the local family), the shell as the user\u2019s lever into the kernel\u2019s services, and the other pole the syllabi name — Windows\u2019s design principles and system components (the registry, NTFS, terminal services and fast user switching, its networking stack) priced as the same discipline in a different dress.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Hierarchy and the Shell Lever',
-      'Devices as Files',
-      'Signals and the Local IPC Census',
-      'The Windows Pole: Registry, NTFS, Terminal Services',
-      'Unit 8 Completion Review',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'protection-security-and-vms',
