@@ -58,6 +58,7 @@ const chapters: Chapter[] = [
       'Paging: the Translation Walked',
       'Virtual Memory and the Replacement Census',
       'Thrashing and Working Sets',
+      'Unit 6 Completion Review',
     ],
   },
   {

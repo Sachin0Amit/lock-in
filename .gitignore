@@ -1397,3 +1397,6 @@ server.log
 !/scripts/probe-ch05.ts
 !/scripts/ledger_cs37.py
 !/scripts/ledger_cs36_reconcile.py
+
+# CS RUN 38 (OS ch.6 Memory Management) — the bank whitelist
+!/scripts/pins_os6.py

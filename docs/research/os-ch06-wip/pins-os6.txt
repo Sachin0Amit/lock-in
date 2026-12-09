@@ -1,0 +1,50 @@
+pins_os6.py — CS RUN 38 engine (verify-first, OS ch.6 Memory Management).
+
+A. THE ADDRESS SPACE + CONTIGUOUS ALLOCATION (seat 6.1 ground — OSC 9.1/9.2, banked)
+============================================================================
+OK   the two-addresses census (banked 9.1): the logical address is the CPU-generated offset-from-the-program-start; the physical address is the DRAM word; the MMU translates at run time — the simplest MMU is the base/relocation register plus the limit register (the base adds, the limit guards)
+OK   the relocation walk (OUR OWN): base 4,096, limit 1,024 — logical 730 maps to physical 4,826 (730 + 4,096); logical 500 maps to 4,596; logical 1,024 and logical 1,500 TRAP (>= the limit: the guard fires)
+OK   the fit census (OUR OWN, engine-checked): free holes at offsets 100 (50), 180 (80), 270 (60); a 40-KB request — first-fit picks the hole at 100 (the first that fits, 50 left after), best-fit picks the hole at 100 as well (50 - 40 = 10 left, the smallest that fits) — wait, best-fit must pick the SMALLEST fitting hole: 50 fits and is smallest; so give the request 55 to separate the policies
+OK   the policies separated (OUR OWN): a 55-KB request — first-fit picks the hole at 180 (the first >= 55), best-fit picks the hole at 270 (60 is the smallest >= 55, 5 left), worst-fit picks the hole at 180 (80 is the largest, 25 left); the three policies read the SAME hole list three different ways
+OK   the external-fragmentation witness (OUR OWN): the three free holes sum to 190 KB, yet a 100-KB request CANNOT be placed (no single hole >= 100; first/best/worst all refuse) — the memory is there, the contiguity is not; compaction slides the used blocks together to rebuild one big hole
+OK   the fragmentation census (banked 9.2): EXTERNAL — the holes exist but are scattered (fixed by compaction, at a cost only possible when relocation is dynamic); INTERNAL — the allocated block is bigger than the request (the fixed-partition disease; the sum of the differences)
+OK   the 50-percent rule (banked 9.2): first-fit statistically leaves about half the free holes unusably small after enough allocations — the empirical observation that motivated best-fit research (named, not derived)
+OK   the compaction honesty (banked 9.2): sliding blocks together is possible ONLY because the MMU adds the base at run time — every moved process just gets a new base register value; no address is burned into the code
+
+B. PAGING: THE TRANSLATION WALKED (seat 6.2 ground — OSC 9.3/9.4, banked)
+============================================================================
+OK   the translation walk (OUR OWN): page size 1,024 bytes; logical 5,243 splits as page 5, offset 123; page 5 maps to frame 2; physical = 2 x 1,024 + 123 = 2,171 — physical 2171
+OK   the second walk (OUR OWN): logical 9,828 splits as page 9, offset 900; page 9 maps to frame 4; physical = 4 x 1,024 + 900 = 4,996 — physical 4996
+OK   the frame-number arithmetic (banked 9.3): the physical address = frame number x page size + offset; the OFFSET never changes — the MMU splits, looks up, and re-glues the SAME offset onto a DIFFERENT frame
+OK   the page-table census (banked 9.3): a 32-bit space with 4-KB pages needs 1,048,576 entries (1024 K); at 4 bytes per entry the single-level table is 4 MB — too big to keep in registers, hence the multi-level split and the TLB
+OK   the two-level split (banked 9.3): 2^20 entries -> a 2^10-entry outer page (4 KB at 4 B/entry) pointing at 2^10-entry inner tables — the address splits page-directory bits, page-table bits, offset bits; a sparse address space leaves most inner tables ABSENT (the memory win)
+OK   the TLB arithmetic (OUR OWN): hit ratio 90%, TLB 20 ns, memory 100 ns — a hit costs 20 + 100 = 120 ns; a miss costs 20 + 100 + 100 = 220 ns (the TLB lookup, then the page-table walk in memory, then the data fetch); EAT = 0.9 x 120 + 0.1 x 220 = 130 ns — EAT 130.0 ns
+OK   the TLB sensitivity (OUR OWN): at 99% the EAT falls to 121 ns (0.99 x 120 + 0.01 x 220) — the hit ratio is the whole game; locality is what the hardware is buying — EAT 121.0 ns
+OK   the TLB census (banked 9.4): the TLB is the cache of TRANSLATIONS (not data); a hit means one memory access, a miss means two (the page table, then the data); entries carry the page number, the frame number and the protection bits; ASIDs let entries survive context switches
+OK   the segmentation census (banked 9.5): a segment is a logical unit (the code, the stack, the heap) with a base + limit pair; paging divides by the FRAME, segmentation divides by MEANING; the paged-segment hybrid composes them (the segment table points at page tables)
+OK   the protection census (banked 9.3/9.4): the PTE carries the valid bit, the dirty bit, the referenced bit, and the read/write/execute protection — the bits the replacement census of 6.3 will read
+
+C. VIRTUAL MEMORY + THE REPLACEMENT CENSUS (seat 6.3 ground — OSC 10.1-10.4, banked)
+============================================================================
+OK   the page-fault walk (banked 10.2, OUR OWN narration): (1) the CPU presents a virtual address whose PTE says invalid; (2) the trap to the kernel; (3) the OS checks the backing store and finds the page legitimate-but-resident-nowhere; (4) a free frame is found (or a victim chosen); (5) the disk read into the frame; (6) the PTE is updated (valid, frame number); (7) the instruction RESTARTS — the second run succeeds; the fault cost roughly a disk access (milliseconds) against a memory access (nanoseconds)
+OK   the demand-paging honesty (banked 10.2): pure demand paging starts with ZERO pages resident — the first instruction faults, then the locality of the program carries it; the effective access time = (1 - p) x memory + p x page-fault-service — even a tiny p destroys the average (the arithmetic is the whole argument)
+OK   the replacement census on OUR OWN string (engine-enumerated): reference string 2,5,3,1,4,2,5,1,3,4,1,2,3,5,4,2 on 3 frames — FIFO faults 12, LRU faults 15, clock faults 15 — FIFO 12 / LRU 15 / clock 15
+OK   the optimality honesty (banked 10.4): OPT (replace the page used FURTHEST in the future) is the provable lower bound but needs the future — it is the yardstick the practical algorithms are measured against, not a deployable policy
+OK   the monotonicity sanity (OUR OWN): LRU on 4 frames faults 12 <= its 3-frame count 15 — LRU is stack-algorithm safe (more frames never hurt); FIFO does NOT have this property (the Belady anomaly) — LRU 4-frame 12
+OK   the Belady witness (OUR OWN symbols, engine-verified): reference string 2,4,6,8,2,4,7,2,4,6,8,7 — FIFO faults 9 on 3 frames but 10 on 4 frames: MORE memory made it WORSE; the anomaly belongs to FIFO (a non-stack algorithm), never to LRU or OPT — 3f 9 / 4f 10
+OK   the copy-on-write census (banked 10.3): fork maps the child onto the PARENT's pages marked read-only; the first write traps; only THEN is the single written page copied — a fork of a 1-GB address space that writes one page copies one page, not a gigabyte; virtual memory is what makes fork cheap
+
+D. THRASHING AND WORKING SETS (seat 6.4 ground — OSC 10.5/10.6, banked)
+============================================================================
+OK   the working-set walk (OUR OWN, engine-checked): window delta = 10 over the 20-reference trace 1,2,1,3,1,2,4,1,2,3,1,2,5,1,2,3,4,1,2,3 — the set at reference t=9 (the first full window, 1,2,1,3,1,2,4,1,2,3) is {1,2,3,4} (4 pages); at t=13 the window 4,1,2,3,1,2,5,1,2,3 gives {1,2,3,4,5} (5); at t=19 the last window 3,4,1,2,3,4,1,2,3... gives the closing set; the PEAK working set is 5 pages — the process needs that many frames or it thrashes — sizes [4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5]
+OK   the thrashing census (banked 10.6): a process THRASHES when it spends more time paging than executing; the mechanism: too high a multiprogramming degree spreads the frames too thin, every process holds fewer than its working set, every reference faults, the ready queue empties, the CPU utilization collapses — the scheduler sees low CPU usage and admits MORE processes, which makes it worse (the deadly feedback)
+OK   the working-set cure (banked 10.6): track each process's working set (the window delta over its reference trace); the union of all working sets is the honest frame DEMAND; if demand exceeds supply, suspend (swap out) a process rather than starve everyone — the model turns the admission question into arithmetic
+OK   the page-fault-frequency alternative (banked 10.6): PFF watches the fault RATE — above the upper bound, give the process more frames; below the lower bound, take frames away; the control loop with the two thresholds beats the static window when locality shifts
+OK   the frame-allocation census (banked 10.5): equal allocation splits frames evenly (simple, ignores need); proportional splits by process SIZE (better, still ignores locality); the working-set model prices ACTUAL demand — the honest ladder
+
+E. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+OK   the five pinned keys are pairwise distinct within the chapter: 6.1 [0,1,3,2,4], 6.2 [0,2,1,3,4], 6.3 [0,3,2,4,1], 6.4 [0,2,3,4,1], 6.R [4,3,0,2,1]
+OK   the pinned keys are disjoint from the 114 banked CS tuples (OS ch.1-5 + CF + DLD) — banked 114, collisions []
+
+ALL GREEN
