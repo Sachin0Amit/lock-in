@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 16:48:57 (Asia/Kolkata)",
+  "generated": "2026-12-09 18:57:31 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -31954,26 +31954,383 @@
         "discipline": "computer-science",
         "level": "First database course → the internals doorstep",
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-database-idea",
             "title": "The Database Idea",
-            "summary": "Why files stop being enough (the redundancy, inconsistency and isolation census priced on a spreadsheet that grew), the database’s contract, schemas and instances, the three-schema architecture and data independence priced (external/conceptual/internal — what each insulates), data models as the census (relational named as this book’s spine; the enhanced models named — temporal, multimedia, deductive, mobile and spatial/GIS with the distributed echo cross-referenced to Distributed Systems and the XML/internet arc to Big Data Engineering), centralized and client/server architectures, and the engine census — the components a real system owns.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Why Files Stop Being Enough",
-              "Schemas, Instances and Data Models",
-              "The Three-Schema Architecture and Data Independence",
-              "The Enhanced-Model Census: Temporal, Deductive, Spatial",
-              "The Engine Census"
+            "summary": "The opening chapter prices the file problem on our own two-file payroll (12 rows, 6 duplicated addresses, the d-census and the update anomaly walked to its disagreement witness), sets the schema-vs-instance contract on the four-column instructor relation, walks the three-schema ladder with its two independences, censuses the data-model families (relational the spine; temporal, multimedia, deductive, mobile and spatial the enhanced five, their cross-references declared), and maps the engine — the storage manager, the query processor and the transaction manager with the 4/3/3 sub-censuses and the three-architecture census.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-why-files-stop-being-enough",
+                "number": "1.1",
+                "title": "Why Files Stop Being Enough",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8736,
+                "readMins": 44,
+                "concepts": [
+                  "the two-file roster: payroll.txt and benefits.txt, 12 rows, 6 duplicated addresses",
+                  "the update anomaly walked: one move, two copies, one missed — the disagreement witness",
+                  "the duplication census: d copies priced — every update touches d, one miss disagrees",
+                  "the file-problem census: redundancy, inconsistency, isolation",
+                  "the echo census: atomicity, security, integrity named honestly",
+                  "the database contract: one fact stored once"
+                ],
+                "objectives": [
+                  "price the redundancy on a two-file roster",
+                  "walk the update anomaly to its disagreement witness",
+                  "compute the duplication census at d = 2 and d = 3",
+                  "recite the file-problem census with its echoes",
+                  "state the database contract the census motivates"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 31,
+                  "table": 3,
+                  "figure": 3,
+                  "callout": 5,
+                  "example": 2,
+                  "terms": 3,
+                  "algorithm": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "db-schemas-instances-data-models",
+                "number": "1.2",
+                "title": "Schemas, Instances and Data Models",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8163,
+                "readMins": 41,
+                "concepts": [
+                  "the type-vs-value contract: schema the type, instance the values at a moment",
+                  "the instructor relation: ID, name, dept_name, salary — 4 columns",
+                  "the instance walk: 4 tuples at t1, 5 at t2, the schema held",
+                  "the model census: relational the spine, network and hierarchical the ancestors, object-based the fourth",
+                  "the relational dictionary: relations the tables, attributes the columns, tuples the rows",
+                  "the keys preview: the candidate key as a schema promise"
+                ],
+                "objectives": [
+                  "state the schema-instance contract in one sentence",
+                  "walk the instructor instance from t1 to t2 with the schema held",
+                  "recite the four-family model census",
+                  "translate the relational dictionary into table language",
+                  "explain why the keys preview belongs to the schema"
+                ],
+                "prerequisites": [
+                  "db-why-files-stop-being-enough"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 7,
+                  "equation": 1,
+                  "table": 3,
+                  "figure": 2,
+                  "example": 1,
+                  "terms": 2,
+                  "list": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "db-three-schema-data-independence",
+                "number": "1.3",
+                "title": "The Three-Schema Architecture and Data Independence",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7718,
+                "readMins": 39,
+                "concepts": [
+                  "the levels census: external views, conceptual whole, internal files",
+                  "logical data independence: the conceptual changes without breaking the external views",
+                  "physical data independence: the internal changes without breaking the conceptual",
+                  "the direction census: physical the everyday one, logical the rarer one",
+                  "the language census: DDL defines, DML manipulates",
+                  "the SQL preview named as chapter 3’s subject"
+                ],
+                "objectives": [
+                  "walk the three-schema ladder level by level",
+                  "price each independence with its direction",
+                  "classify a change ticket physical or logical",
+                  "split DDL from DML on a command roster",
+                  "map the ladder onto a real system’s components"
+                ],
+                "prerequisites": [
+                  "db-schemas-instances-data-models"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 6,
+                  "figure": 3,
+                  "terms": 1,
+                  "example": 2,
+                  "algorithm": 1,
+                  "table": 2,
+                  "derivation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "definition": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              },
+              {
+                "id": "db-enhanced-model-census",
+                "number": "1.4",
+                "title": "The Enhanced-Model Census: Temporal, Deductive, Spatial",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8785,
+                "readMins": 44,
+                "concepts": [
+                  "the enhanced census: temporal, multimedia, deductive, mobile, spatial — 5 families",
+                  "valid time against transaction time: the temporal honesty",
+                  "the blob ground: the multimedia family",
+                  "rules plus facts: the deductive family walked on a 3-fact advising chain",
+                  "the cross-references declared: Distributed Systems, Big Data Engineering, Big Data",
+                  "the history echo: the ancestors, the relational turn, the NoSQL eventual-consistency trade"
+                ],
+                "objectives": [
+                  "recite the five-family enhanced census with each one-line law",
+                  "separate valid time from transaction time on a worked week",
+                  "walk a three-fact advising derivation",
+                  "declare the cross-references without duplicating their ground",
+                  "name the NoSQL eventual-consistency trade honestly"
+                ],
+                "prerequisites": [
+                  "db-three-schema-data-independence"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 33,
+                  "figure": 2,
+                  "example": 2,
+                  "callout": 5,
+                  "equation": 1,
+                  "list": 1,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 16
+              },
+              {
+                "id": "db-engine-census",
+                "number": "1.5",
+                "title": "The Engine Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9619,
+                "readMins": 48,
+                "concepts": [
+                  "the engine census: the storage manager, the query processor, the transaction manager",
+                  "the storage sub-census: file manager, buffer manager, authorization and integrity manager, DDL interpreter",
+                  "the query sub-census: DML compiler, query interpreter, query optimizer",
+                  "the transaction sub-census: concurrency control, recovery, the deadlock echo",
+                  "the architecture census: centralized, client/server two-tier, three-tier",
+                  "the history echo: the tape and disk ancestors to the relational turn"
+                ],
+                "objectives": [
+                  "recite the three-component engine census",
+                  "walk a query through its engine path",
+                  "price the 4/3/3 sub-censuses",
+                  "classify the three architecture generations",
+                  "connect the transaction manager to the OS book’s ch.4/5 cross-references"
+                ],
+                "prerequisites": [
+                  "db-three-schema-data-independence",
+                  "db-enhanced-model-census"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 37,
+                  "callout": 5,
+                  "list": 3,
+                  "figure": 2,
+                  "example": 2,
+                  "terms": 3,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 16
+              },
+              {
+                "id": "db-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7805,
+                "readMins": 39,
+                "concepts": [
+                  "the unit census: five seats, five engines",
+                  "the concept map: the file problem to the contract to the levels to the families to the engine",
+                  "the bloodlines: one fact stored once, type vs value, insulation",
+                  "the week plan: one seat per day, the map redrawn, the doorstep",
+                  "the doorstep: chapter 2, the relational model"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat",
+                  "walk the concept map edge by edge",
+                  "recall the three bloodlines",
+                  "price the cousins cold across all five seats",
+                  "state the chapter 2 doorstep"
+                ],
+                "prerequisites": [
+                  "db-why-files-stop-being-enough",
+                  "db-schemas-instances-data-models",
+                  "db-three-schema-data-independence",
+                  "db-enhanced-model-census",
+                  "db-engine-census"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch1",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "example": 2,
+                  "table": 1,
+                  "callout": 4,
+                  "figure": 3,
+                  "list": 1,
+                  "equation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50826
           },
           {
             "number": 2,
@@ -78848,14 +79205,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 608,
-      "totalLines": 503301,
+      "srcFilesTracked": 609,
+      "totalLines": 507027,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 460554,
+        "src/data/library (content model + books)": 464280,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -143403,35 +143760,909 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "206592dbe0f3d9e4b95c767a6abbd3b043dbe8fa",
+      "short": "206592db",
+      "date": "2026-12-09 11:19",
+      "message": "cs-author: os ch.10 closed 4-of-4 — 10.1 The Manager on One Page (the ten-chapter ladder with every flagship mechanism beside its station, the ten-station arc, the Linux case study: 1991, the 80386, the LKM discipline), 10.2 The Craft Census (the W/X/Y/Z Gantt at 13.5 vs 9.5, the Banker cousin with the P2->P3->P1 safe walk and the (0,1) stuck state, the 140-ns EAT, the 16-process fork count — the four GATE numerical types repriced cold), 10.3 The Doorsteps (the distributed census, the migration trio, the five design issues, the five-nines ladder at 3.65 days/8.76 h/52.56 min/5.256 min), 10.R Unit 10 and Book Completion Review (11 exercises with the worked cousins M/N/O/P, Q-walk, 114 ns, 2^5, 99.95%); THE OS BOOK CLOSES COMPLETE — 10 of 10 chapters, 47 lessons, book status complete (RUNS 23 + 34-42); closed THROUGH a fifth recycle that rolled the git store back to the ch.7 bank after the bank push — FIRST-SHIPPED-STANDS: reset to the pushed line 6026b2ea, the 12 untracked part files survived, node_modules reinstalled, zero content lost; verify-cs-os-ch10 162/162 ALL GREEN, regressions ch01-09 green with the book-complete census, exam-coverage 757/757 (shelf census 1250), lint 0, touched-surface tsc 0, lib:pack 617 lessons PASS, e2e-cs42 ALL PASS four seats light+390+dark with quiz 5/5 on the pinned keys; pointer -> RUN 43 database-management-systems ch.1, the next book in the index order",
+      "filesChanged": 35,
+      "insertions": 8448,
+      "deletions": 80,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 525,
+          "del": 35
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os101-a.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os101-b.ts",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os101-c.ts",
+          "add": 311,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os102-a.ts",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os102-b.ts",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os102-c.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os103-a.ts",
+          "add": 326,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os103-b.ts",
+          "add": 337,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os103-c.ts",
+          "add": 357,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os10R-a.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os10R-b.ts",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/part-os10R-c.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs42.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs42.sh",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch10.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch07.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch08.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch09.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch10.ts",
+          "add": 239,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 11,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-10.ts",
+          "add": 3733,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch10.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "929b72dda22c64569f9ffccf17d86d1ea9043da8",
+      "short": "929b72dd",
+      "date": "2026-12-09 11:23",
+      "message": "cs: DBMS ch.1 bank — the Database Idea ground extracted (Silberschatz/Korth/Sudarshan 7e ch.1 'Introduction' PDF pp.30-63, 1,681 lines: the file-problem census, the view of data, database languages, database design, the engine components, the architectures, the history), pins engine ALL GREEN 35/35 with OUR OWN two-file roster (6 employees x 2 files = 12 rows, 6 duplicated addresses, the 2-copy update anomaly, the d-census), the schema-vs-instance contract (the 4-column instructor at 4-then-5 rows), the three-schema ladder with the two independences (logical: conceptual->external; physical: internal->conceptual), the 5-family enhanced census (temporal/multimedia/deductive/mobile/spatial), the engine census (3 components with the 4/3/3 sub-censuses) and the 3-architecture census; COMMON_SPEC + six seat specs (1.1-1.5 + the review — a six-seat opening chapter, the DLD 8-seat precedent); book.ts ch.1 TOC repaired (Unit 1 Completion Review appended); the quiz keys pinned banked-disjoint against the 137 banked (1.1 [1,2,3,0,4] / 1.2 [1,4,2,3,0] / 1.3 [2,0,3,4,1] / 1.4 [2,1,3,0,4] / 1.5 [2,1,3,4,0] / 1.R [2,3,0,1,4])",
+      "filesChanged": 12,
+      "insertions": 2094,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/db7e-ch1-intro-ref.txt",
+          "add": 1682,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/pins-db1.txt",
+          "add": 42,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db11.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db12.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db13.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db14.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db15.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/spec-db1R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_db1.py",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2284c81fe2af1b23e92497b6ebaacf9a10096b46",
+      "short": "2284c81f",
+      "date": "2026-12-09 12:25",
+      "message": "library-wide: the SVG palette migration — every authored book recolored to the Digital Logic Design scheme (owner directive). The 20 warm-palette books (mathematics x7, computer-fundamentals, operating-systems, engineering-mechanics, world-history, political-science, english, foundation-physics, economics x3, foundation-chemistry, cell-biology, anatomy) role-mapped onto the DLD slate scheme: green ink #166534 -> slate ink #1e293b, structure #16a34a -> blue #2563eb, lime #65a30d -> #64748b, teal #0d9488 -> emerald #059669, tealInk #0f766e -> #334155, orange accent #ea580c -> violet #7c3aed, panels #fef3c7/#ffedd5 -> #e2e8f0, separators/faint -> #94a3b8, paper #fffdf5 -> white, the 80 straggler variant shades mapped by family with the 12 ambiguous 300-shades resolved by fill/stroke context; the DLD book itself normalized only its #dc262b typo; the stale palette comments refreshed. 26,971 color tokens across 114 chapter files; the census assertion PASS — only the 11 DLD colors remain in every authored book; tsc 0; lib:pack PASS (269 books / 617 written); OS verifiers ch01/09/10 green; exam-coverage 757/757 (the shelf census honestly advanced 1250 -> 1251 for RUN 43's banked DBMS ch.1 review append); lint 0; pixel-verified renders — the OS access-matrix and FM place-value figures now show blue/violet/slate with zero warm-palette pixels",
+      "filesChanged": 118,
+      "insertions": 13822,
+      "deletions": 13649,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "scripts/migrate_palette_to_dld.py",
+          "add": 162,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-01.ts",
+          "add": 47,
+          "del": 47
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-01.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-02.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-03.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-01.ts",
+          "add": 243,
+          "del": 243
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-02.ts",
+          "add": 344,
+          "del": 344
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-03.ts",
+          "add": 165,
+          "del": 165
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-04.ts",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-05.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-06.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-07.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/computer-science/computer-fundamentals/ch-08.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-06.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/computer-science/digital-logic-design/ch-07.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-01.ts",
+          "add": 346,
+          "del": 346
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-02.ts",
+          "add": 490,
+          "del": 490
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-03.ts",
+          "add": 395,
+          "del": 395
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-04.ts",
+          "add": 412,
+          "del": 412
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-05.ts",
+          "add": 666,
+          "del": 666
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-06.ts",
+          "add": 564,
+          "del": 564
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-07.ts",
+          "add": 572,
+          "del": 572
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-08.ts",
+          "add": 592,
+          "del": 592
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-09.ts",
+          "add": 542,
+          "del": 542
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-10.ts",
+          "add": 457,
+          "del": 457
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-01.ts",
+          "add": 21,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-02.ts",
+          "add": 143,
+          "del": 143
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-03.ts",
+          "add": 79,
+          "del": 79
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-04.ts",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-05.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-06.ts",
+          "add": 20,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-07.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-08.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-09.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/foundation-economics/ch-10.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/ch-01.ts",
+          "add": 44,
+          "del": 44
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-01.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-02.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-03.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-04.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-05.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-06.ts",
+          "add": 18,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-07.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-08.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-09.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-10.ts",
+          "add": 19,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/microeconomics/ch-11.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-01.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-02.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-03.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-01.ts",
+          "add": 39,
+          "del": 39
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-01.ts",
+          "add": 13,
+          "del": 13
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-02.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-04.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-05.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-01.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-01.ts",
+          "add": 283,
+          "del": 283
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-02.ts",
+          "add": 78,
+          "del": 78
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-03.ts",
+          "add": 263,
+          "del": 263
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-04.ts",
+          "add": 258,
+          "del": 258
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-05.ts",
+          "add": 21,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-06.ts",
+          "add": 198,
+          "del": 198
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-07.ts",
+          "add": 250,
+          "del": 250
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-08.ts",
+          "add": 503,
+          "del": 503
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-09.ts",
+          "add": 742,
+          "del": 742
+        },
+        {
+          "path": "src/data/library/books/mathematics/advanced-algebra/ch-10.ts",
+          "add": 251,
+          "del": 251
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-01.ts",
+          "add": 78,
+          "del": 78
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-01.ts",
+          "add": 62,
+          "del": 62
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-02.ts",
+          "add": 93,
+          "del": 93
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-03.ts",
+          "add": 124,
+          "del": 124
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-04.ts",
+          "add": 160,
+          "del": 160
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-05.ts",
+          "add": 137,
+          "del": 137
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-06.ts",
+          "add": 188,
+          "del": 188
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-07.ts",
+          "add": 141,
+          "del": 141
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-08.ts",
+          "add": 166,
+          "del": 166
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-09.ts",
+          "add": 275,
+          "del": 275
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-10.ts",
+          "add": 209,
+          "del": 209
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-11.ts",
+          "add": 119,
+          "del": 119
+        },
+        {
+          "path": "src/data/library/books/mathematics/elementary-algebra/ch-12.ts",
+          "add": 97,
+          "del": 97
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-01.ts",
+          "add": 125,
+          "del": 125
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-02.ts",
+          "add": 312,
+          "del": 312
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-03.ts",
+          "add": 320,
+          "del": 320
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-04.ts",
+          "add": 185,
+          "del": 185
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-05.ts",
+          "add": 354,
+          "del": 354
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-06.ts",
+          "add": 145,
+          "del": 145
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-07.ts",
+          "add": 33,
+          "del": 33
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-10.ts",
+          "add": 32,
+          "del": 32
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-11.ts",
+          "add": 38,
+          "del": 38
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-01.ts",
+          "add": 47,
+          "del": 47
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-02.ts",
+          "add": 55,
+          "del": 55
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-03.ts",
+          "add": 66,
+          "del": 66
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-04.ts",
+          "add": 45,
+          "del": 45
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-05.ts",
+          "add": 38,
+          "del": 38
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-06.ts",
+          "add": 30,
+          "del": 30
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-07.ts",
+          "add": 78,
+          "del": 78
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-08.ts",
+          "add": 39,
+          "del": 39
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-09.ts",
+          "add": 30,
+          "del": 30
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-10.ts",
+          "add": 59,
+          "del": 59
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-11.ts",
+          "add": 38,
+          "del": 38
+        },
+        {
+          "path": "src/data/library/books/mathematics/geometry/ch-12.ts",
+          "add": 35,
+          "del": 35
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-01.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/mathematics/statistics/ch-02.ts",
+          "add": 11,
+          "del": 11
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-01.ts",
+          "add": 48,
+          "del": 48
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-01.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-02.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-03.ts",
+          "add": 14,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-04.ts",
+          "add": 31,
+          "del": 31
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-05.ts",
+          "add": 39,
+          "del": 39
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-06.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-07.ts",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-08.ts",
+          "add": 28,
+          "del": 28
+        }
+      ]
+    },
+    {
+      "sha": "4f15eff26e7a17a5c79a572a7dfff331f8811817",
+      "short": "4f15eff2",
+      "date": "2026-12-09 12:44",
+      "message": "db-ch01 bank repair (RUN 43 relaunch prep): COMMON_SPEC mission paragraph rewritten for the DBMS opening chapter (RUN 43, book #10 — the stale OS ch.10 'final chapter' mission was a copy-paste fossil), the palette law migrated to the DLD slate scheme (the 11-color library-wide standard since 2284c81f — the swarm now authors slate from the start, no post-migration pass needed), the os->db identifier examples, the DBMS GATE S9 exam line, and the Silberschatz 7e attribution; block-list typo fixed (heading)",
+      "filesChanged": 1,
+      "insertions": 13,
+      "deletions": 13,
+      "files": [
+        {
+          "path": "docs/research/db-ch01-wip/COMMON_SPEC.md",
+          "add": 13,
+          "del": 13
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 132,
+    "chaptersWritten": 133,
     "chaptersInProgress": 0,
-    "lessonsWritten": 617,
-    "wordsAuthored": 4423520,
-    "termsDefined": 6019,
-    "quizItems": 3085,
-    "exerciseQuestions": 6917,
+    "lessonsWritten": 623,
+    "wordsAuthored": 4474346,
+    "termsDefined": 6084,
+    "quizItems": 3115,
+    "exerciseQuestions": 6961,
     "blockTotals": {
-      "para": 14017,
-      "callout": 4217,
-      "heading": 4237,
-      "list": 699,
-      "terms": 891,
+      "para": 14195,
+      "callout": 4249,
+      "heading": 4270,
+      "list": 706,
+      "terms": 902,
       "image": 55,
-      "equation": 892,
-      "figure": 1942,
-      "derivation": 1198,
-      "table": 1211,
-      "example": 2666,
-      "quiz": 617,
-      "exercises": 620,
-      "formula": 2072,
-      "algorithm": 141
+      "equation": 896,
+      "figure": 1957,
+      "derivation": 1200,
+      "table": 1222,
+      "example": 2677,
+      "quiz": 623,
+      "exercises": 626,
+      "formula": 2074,
+      "algorithm": 144
     }
   }
 }

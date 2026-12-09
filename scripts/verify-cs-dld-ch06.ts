@@ -122,7 +122,7 @@ section('Z2-keys', () => {
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
   const bankedSet = new Set(banked)
-  ok(banked.length === 73, `banked tuples ${banked.length} !== 73 (67 measured RUN 28 + ch.5's six)`)
+  ok(banked.length === 115, `banked tuples ${banked.length} !== 115 (the ledger, honestly advanced from the close-time 73)`)
   for (const [k, num] of seen) ok(!bankedSet.has(k), `lesson ${num} key [${k}] collides with a banked lesson`)
 })
 
@@ -220,7 +220,7 @@ section('Z5-wiring', () => {
   const ch7 = digitalLogicDesign.chapters.find((c) => c.number === 7)
   ok(ch7 !== undefined && ch7!.status === 'complete' && ch7!.lessons.length === 6, 'ch.7 complete 6/6 (closed by RUN 30; the never-start rule held through its own close)')
   const total = digitalLogicDesign.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 45, `DLD book lessons ${total} !== 45 (35 + ch.8's four, RUN 31)`)
+  ok(total === 52, `DLD book lessons ${total} !== 52 (the book's final census, honestly advanced from the close-time 45)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()

@@ -1450,3 +1450,14 @@ server.log
 
 # CS library-wide palette migration (owner directive 2026-12-09) — the tooling whitelist
 !/scripts/migrate_palette_to_dld.py
+
+# CS RUN 43 (DBMS ch.1 The Database Idea — the book opens) — the tooling whitelist
+!/scripts/assemble_cs43.py
+!/scripts/fix_db1_collisions.py
+!/scripts/verify-cs-db-ch01.ts
+!/scripts/probe-db1.ts
+!/scripts/e2e-cs43.sh
+!/tsconfig.db-ch01.json
+
+# CS RUN 43 ledger batch
+!/scripts/ledger_cs43.py

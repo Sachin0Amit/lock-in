@@ -1,10 +1,17 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 10 chapters /
+ * STATUS: IN PROGRESS — ch.1 'The Database Idea' COMPLETE (CS RUN 43,
+ *   2026-12-09, whole-chapter 6-of-6: the two-file roster, the
+ *   schema-vs-instance contract, the three-schema ladder, the
+ *   enhanced-model census, the engine census, the unit review).
+ *   Chapters 2-10 planned (the relational model, SQL, E-R design,
+ *   normalization, storage and indexing, query processing,
+ *   transactions, concurrency control, recovery, the synthesis).
  * 40 planned lessons, zero written. Lesson ids will use the `db-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -34,23 +41,7 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-database-idea',
-    title: 'The Database Idea',
-    summary:
-      'Why files stop being enough (the redundancy, inconsistency and isolation census priced on a spreadsheet that grew), the database\u2019s contract, schemas and instances, the three-schema architecture and data independence priced (external/conceptual/internal — what each insulates), data models as the census (relational named as this book\u2019s spine; the enhanced models named — temporal, multimedia, deductive, mobile and spatial/GIS with the distributed echo cross-referenced to Distributed Systems and the XML/internet arc to Big Data Engineering), centralized and client/server architectures, and the engine census — the components a real system owns.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Why Files Stop Being Enough',
-      'Schemas, Instances and Data Models',
-      'The Three-Schema Architecture and Data Independence',
-      'The Enhanced-Model Census: Temporal, Deductive, Spatial',
-      'The Engine Census',
-      'Unit 1 Completion Review',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'the-relational-model',
@@ -195,7 +186,7 @@ export const databaseManagementSystems: Book = {
   level: 'First database course → the internals doorstep',
   description:
     'The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong\u2019s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer\u2019s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra\u2019s mathematics); hands off to Big Data Engineering and Backend Engineering.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#0e7490', '#155e75'],
   chapters,
 }

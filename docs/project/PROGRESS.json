@@ -3987,5 +3987,24 @@
   "theRecycle": "A FIFTH mid-run recycle rolled the git store back to the ch.7 bank AFTER the ch.10 bank was pushed (6026b2ea on GitHub); FIRST-SHIPPED-STANDS: fetch + reset --hard to the pushed line restored everything, the 12 untracked ch.10 part files survived on disk, node_modules reinstalled, no content lost",
   "gates": "verify-cs-os-ch10 162/162 ALL GREEN; regressions ch01-09 ALL GREEN with the book-complete census advances; verify-cs-exam-coverage 757/757 with the shelf census advanced 1249 -> 1250; lint 0 (29 standing warnings); touched-surface tsc 0 (tsconfig.os-ch10.json); lib:pack + lib:check PASS (269 books / 617 lessons / 4,423,520 words); e2e-cs42 ALL PASS — four seats light-1280 + overflow-390 + dark (10.3, 10R), quiz 5/5 on the pinned keys, the whole ride in one shell per the server law",
   "push": "run-end push per the owner directive"
+ },
+ "csRun43": {
+  "date": "2026-12-09",
+  "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+  "chapter": "database-management-systems ch.1 'The Database Idea' — the OPENING chapter; the DBMS book OPENS (book #10)",
+  "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 6-of-6 (1.1-1.R, the five-plus-review shape); the book IN PROGRESS: 1 of 10 chapters, 6 lessons",
+  "seats": {
+   "1.1": "SHIPPED — 8,736 counted words, 6 figures, 6 exercises, quiz [1,2,3,0,4] (the two-file roster: 12 rows, 6 duplicated addresses, the 2-copy anomaly, the d-census, the file-problem census)",
+   "1.2": "SHIPPED — 8,163 counted words, 5 figures, 6 exercises, quiz [1,4,2,3,0] (the schema-vs-instance contract, the 4-column instructor at 4-then-5, the model census, the relational dictionary)",
+   "1.3": "SHIPPED — 7,718 counted words, 6 figures, 6 exercises, quiz [2,0,3,4,1] (the three-schema ladder, the two independences with their directions, the DDL/DML census)",
+   "1.4": "SHIPPED — 8,785 counted words, 5 figures, 7 exercises, quiz [2,1,3,0,4] (the 5-family enhanced census, the cross-references declared, the history echo)",
+   "1.5": "SHIPPED — 9,619 counted words, 6 figures, 7 exercises, quiz [2,1,3,4,0] (the engine census 3 components with the 4/3/3 sub-censuses, the architecture census, the history echo)",
+   "1.R": "SHIPPED — 7,805 counted words, 5 figures, 12 exercises, quiz [2,3,0,1,4] (the unit census, the concept map edge by edge, the bloodlines, the week plan, the ch.2 doorstep)"
+  },
+  "verifyFirst": "pins_db1.py ALL GREEN 35/35 pre-prose (banked 929b72dd): the two-file roster, the d-census, the schema-vs-instance contract, the levels census with the two independences, the 5-family enhanced census, the engine 4/3/3 sub-censuses, the six pinned keys banked-disjoint against the 137 banked",
+  "theRecycle": "A SIXTH recycle ate the first swarm's 18 untracked part files (the bank survived committed as 929b72dd); the palette migration (2284c81f) and the COMMON_SPEC repair (4f15eff2 — the DLD slate palette law) landed between the wipe and the relaunch; the swarm relaunched clean from the banked specs and all six seats delivered green in one wave",
+  "collisions": "three families repaired at the WIP source (fix_db1_collisions.py): seat 13's per-part SVG helpers suffixed (tx13a/b/c...), seats 14/15's part-c self-contained builder copies renamed to *Sol — 60 unique top-level names across 18 files",
+  "gates": "verify-cs-db-ch01 233/233 ALL GREEN (one orchestrator plan-arithmetic pin honestly fixed first ride: 41-lesson plan, 35 still planned); regressions OS ch01-10 ALL GREEN + DLD ch04-10 ALL GREEN with 13 close-time pins honestly advanced (the shared ledger 92 -> 134; the DLD final census 52); exam-coverage 757/757 (shelf census 1,251 holds); lint 0 (29 standing warnings); touched-surface tsc 0 (tsconfig.db-ch01.json); lib:pack + lib:check PASS (269 books / 623 lessons / 4,474,346 words); e2e-cs43 ALL PASS — six seats light-1280 + overflow-390 + dark (1.5, 1R), quiz 5/5 on the pinned keys, 33/33 figures rendered, one shell per the server law; palette census PASS (1,063 tokens, zero non-DLD)",
+  "push": "run-end push per the owner directive"
  }
 }

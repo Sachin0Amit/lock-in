@@ -122,7 +122,7 @@ section('Z2-keys', () => {
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
   const bankedSet = new Set(banked)
-  ok(banked.length === 88, `banked tuples ${banked.length} !== 88 (the full regex-visible ledger over ch.01..08 + CF + OS)`)
+  ok(banked.length === 130, `banked tuples ${banked.length} !== 130 (the ledger over ch.01..08 + CF + OS, honestly advanced from the close-time 88)`)
   for (const [k, num] of seen) ok(!bankedSet.has(k), `lesson ${num} key [${k}] collides with a banked lesson`)
 })
 
@@ -211,9 +211,9 @@ section('Z5-wiring', () => {
   const ch8 = digitalLogicDesign.chapters.find((c) => c.number === 8)
   ok(ch8 !== undefined && ch8!.status === 'complete' && ch8!.lessons.length === 4, 'ch.8 still complete 4/4 after wiring')
   const ch10 = digitalLogicDesign.chapters.find((c) => c.number === 10)
-  ok(ch10 !== undefined && ch10!.status === 'planned' && ch10!.lessons.length === 0, 'ch.10 still planned 0/3 (never start a new chapter in the same run that closes another)')
+  ok(ch10 !== undefined && ch10!.status === 'complete' && ch10!.lessons.length === 3, 'ch.10 complete 3/3 (honestly advanced from the close-time lane check — the book has since closed)')
   const total = digitalLogicDesign.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 49, `DLD book lessons ${total} !== 49 (45 + ch.9's four)`)
+  ok(total === 52, `DLD book lessons ${total} !== 52 (the book's final census, honestly advanced from the close-time 49: ch.10's three closed it)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()
