@@ -57,23 +57,23 @@ function dominoChainSvg(): string {
         continue
       }
       if (fallen.includes(i)) {
-        s += `<rect x="${x - 6}" y="${y0 - 24}" width="46" height="18" rx="3" fill="#16a34a" stroke="#166534" stroke-width="1.6" transform="rotate(14 ${x + 4} ${y0 - 15})"/>`
+        s += `<rect x="${x - 6}" y="${y0 - 24}" width="46" height="18" rx="3" fill="#2563eb" stroke="#1e293b" stroke-width="1.6" transform="rotate(14 ${x + 4} ${y0 - 15})"/>`
       } else {
-        s += `<rect x="${x}" y="${y0 - 46}" width="20" height="46" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>`
+        s += `<rect x="${x}" y="${y0 - 46}" width="20" height="46" rx="3" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>`
       }
     }
     return s
   }
   const arrow = (x: number, y: number) =>
-    `<line x1="${x}" y1="${y}" x2="${x + 34}" y2="${y}" stroke="#ea580c" stroke-width="2"/><path d="M ${x + 34} ${y} l -9 -5 v 10 z" fill="#ea580c"/>`
+    `<line x1="${x}" y1="${y}" x2="${x + 34}" y2="${y}" stroke="#7c3aed" stroke-width="2"/><path d="M ${x + 34} ${y} l -9 -5 v 10 z" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 ${W} 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two domino chains. Top: the first domino is pushed, and because each standing domino touches the next, all eight fall — base case plus inductive step prove every case. Bottom: the fifth domino is missing, so the fall stops after the fourth — a chain with one gap never reaches the end, which is why the inductive step must be proved for every k.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the domino principle: base + step = all fall</text>
   ${chain(120, [0, 1, 2, 3, 4, 5, 6, 7], [])}
   ${arrow(36, 96)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="168" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">P(1) proved, and P(k) implies P(k+1) for every k — so P(n) holds for every n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="168" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">P(1) proved, and P(k) implies P(k+1) for every k — so P(n) holds for every n</text>
   ${chain(268, [0, 1, 2, 3], [4])}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="588" y="252" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">the fall stops here</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">one missing domino breaks the chain — the step must be proved for EVERY k, with no gap</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="306" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">one missing domino breaks the chain — the step must be proved for EVERY k, with no gap</text>
 </svg>`
 }
 
@@ -83,13 +83,13 @@ function gnomonSquaresSvg(): string {
   const cell = 56
   const ox = 60
   const oy = 64
-  const shellCols = ['#ea580c', '#d97706', '#16a34a', '#0d9488', '#65a30d']
+  const shellCols = ['#7c3aed', '#d97706', '#2563eb', '#059669', '#64748b']
   const shellOf = (r: number, c0: number) => Math.max(r, c0) // shell index 0..4
   let s = ''
   for (let r = 0; r < 5; r++) {
     for (let c0 = 0; c0 < 5; c0++) {
       const sh = shellOf(r, c0)
-      s += `<rect x="${ox + c0 * cell}" y="${oy + r * cell}" width="${cell - 5}" height="${cell - 5}" rx="6" fill="${shellCols[sh]}" fill-opacity="${sh % 2 === 0 ? 0.92 : 0.85}" stroke="#fffdf5" stroke-width="2"/>`
+      s += `<rect x="${ox + c0 * cell}" y="${oy + r * cell}" width="${cell - 5}" height="${cell - 5}" rx="6" fill="${shellCols[sh]}" fill-opacity="${sh % 2 === 0 ? 0.92 : 0.85}" stroke="#ffffff" stroke-width="2"/>`
     }
   }
   const labels = ['1', '3', '5', '7', '9']
@@ -99,12 +99,12 @@ function gnomonSquaresSvg(): string {
     s += `<text x="${x}" y="${y}" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">${t}</text>`
   })
   const legend = shellCols
-    .map((col, i) => `<rect x="${ox}" y="${oy + 5 * cell + 34 + i * 24}" width="15" height="15" rx="3" fill="${col}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ox + 22}" y="${oy + 5 * cell + 46 + i * 24}" font-size="11.5" font-weight="700" fill="#166534">shell ${i + 1} = ${2 * i + 1} cells — the odd number ${2 * i + 1}</text>`)
+    .map((col, i) => `<rect x="${ox}" y="${oy + 5 * cell + 34 + i * 24}" width="15" height="15" rx="3" fill="${col}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ox + 22}" y="${oy + 5 * cell + 46 + i * 24}" font-size="11.5" font-weight="700" fill="#1e293b">shell ${i + 1} = ${2 * i + 1} cells — the odd number ${2 * i + 1}</text>`)
     .join('')
   return `<svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A five by five square built from L-shaped shells: the first shell is 1 cell, each later shell is an L of 3, 5, 7 and 9 cells. The shells are exactly the odd numbers, so the odd-number sum is a square: 1 plus 3 plus 5 plus 7 plus 9 equals 25 equals 5 squared. Induction is what proves the square family for every size, not just this drawn one.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="30" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the odd numbers are L-shaped shells: the sum is a square</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="${oy + 5 * cell + 12}" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">1 + 3 + 5 + 7 + 9 = 25 = 5²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="${oy + 5 * cell + 12}" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">1 + 3 + 5 + 7 + 9 = 25 = 5²</text>
   ${legend}
 </svg>`
 }
@@ -423,10 +423,10 @@ function pascalTriangleSvg(): string {
     for (let r = 0; r <= n; r++) {
       const { x, y, v } = cell(n, r)
       const hot = mid !== null && r === mid
-      circles += `<circle cx="${x}" cy="${y}" r="${R}" fill="${hot ? '#ea580c' : '#fef3c7'}" stroke="#16a34a" stroke-width="1.8"/>`
-      texts += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 5}" font-size="12.5" font-weight="800" fill="${hot ? '#ffffff' : '#166534'}" text-anchor="middle">${v}</text>`
+      circles += `<circle cx="${x}" cy="${y}" r="${R}" fill="${hot ? '#7c3aed' : '#e2e8f0'}" stroke="#2563eb" stroke-width="1.8"/>`
+      texts += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 5}" font-size="12.5" font-weight="800" fill="${hot ? '#ffffff' : '#1e293b'}" text-anchor="middle">${v}</text>`
     }
-    texts += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx0 - (n / 2) * dx - 66}" y="${y0 + n * dy + 5}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">row ${n}</text>`
+    texts += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx0 - (n / 2) * dx - 66}" y="${y0 + n * dy + 5}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="end">row ${n}</text>`
   }
   // the two-parent arrows into C(4,2) = 6
   const a = cell(3, 1), b = cell(3, 2), t = cell(4, 2)
@@ -437,8 +437,8 @@ function pascalTriangleSvg(): string {
   ${circles}
   ${arrow(a, t)}${arrow(b, t)}
   ${texts}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="${y0 + 4 * dy + 34}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">3 + 3 = 6: Pascal's rule at work</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">row n carries the coefficients of (a + b)ⁿ — n + 1 entries, the middle one greatest</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="${y0 + 4 * dy + 34}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">3 + 3 = 6: Pascal's rule at work</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="382" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">row n carries the coefficients of (a + b)ⁿ — n + 1 entries, the middle one greatest</text>
 </svg>`
 }
 
@@ -466,18 +466,18 @@ function factorChoiceSvg(): string {
       let strip = ''
       for (let i = 0; i < 4; i++) {
         const donatesB = (r === 0 ? false : true) && i < r // the first r slots donate b (representative strips)
-        strip += `<rect x="${colX(r) + i * slotW}" y="${y}" width="${slotW - 3}" height="20" rx="3" fill="${donatesB ? '#ea580c' : '#fef3c7'}" stroke="#d97706" stroke-width="1.4"/>`
+        strip += `<rect x="${colX(r) + i * slotW}" y="${y}" width="${slotW - 3}" height="20" rx="3" fill="${donatesB ? '#7c3aed' : '#e2e8f0'}" stroke="#d97706" stroke-width="1.4"/>`
       }
       s += strip
     }
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(r) + stripW / 2 - 6}" y="${baseY + 20}" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">${g}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(r) + stripW / 2 - 6}" y="${baseY + 38}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${colLabels[r]}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(r) + stripW / 2 - 6}" y="${baseY + 20}" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">${g}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(r) + stripW / 2 - 6}" y="${baseY + 38}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">${colLabels[r]}</text>`
   }
   return `<svg viewBox="0 0 700 432" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The counting proof drawn out for a plus b to the fourth: sixteen strips, one per way to choose which of the four factors donates b. Grouped by how many factors donate b, the groups hold 1, 4, 6, 4 and 1 strips — exactly the coefficients of the expansion. The middle group of six, with two orange b-slots each, is the coefficient of a-squared b-squared.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the counting proof at (a + b)⁴: 16 products, grouped by b-count</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="${baseY + 66}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">the group sizes 1, 4, 6, 4, 1 ARE the coefficients</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="${baseY + 86}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">orange slot = that factor donates b; amber slot = it donates a — the coefficient of a²b² is the count of strips with two orange slots</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="${baseY + 66}" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">the group sizes 1, 4, 6, 4, 1 ARE the coefficients</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="${baseY + 86}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">orange slot = that factor donates b; amber slot = it donates a — the coefficient of a²b² is the count of strips with two orange slots</text>
 </svg>`
 }
 
@@ -797,23 +797,23 @@ function validityWindowSvg(): string {
   for (const t of ticks) {
     const x = xOf(t)
     tickMarks += `<line x1="${x}" y1="${axisY - 8}" x2="${x}" y2="${axisY + 8}" stroke="#d97706" stroke-width="2"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${axisY + 30}" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">${t}</text>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${axisY + 30}" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle">${t}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus two to two with the open window from minus one to one shaded green — the validity window of the binomial theorem for any rational index. The boundary points at minus one and one are drawn as red dashed hollow circles labelled diverges: on the boundary the partial sums of the row oscillate without ever settling. Ticks mark minus two, minus one, zero, one and two. The window rule: the never-ending row is valid only for x strictly between minus one and one.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the validity window of the any-index theorem: |x| &lt; 1</text>
-  <rect x="${xOf(-1)}" y="90" width="${xOf(1) - xOf(-1)}" height="84" fill="#16a34a" fill-opacity="0.13"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="112" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">valid: the open window |x| &lt; 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="196" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">inside: the terms shrink — the infinite row is a genuine number</text>
-  <line x1="52" y1="${axisY}" x2="668" y2="${axisY}" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 46 ${axisY} l 12 -6 v 12 z" fill="#0d9488"/>
-  <path d="M 674 ${axisY} l -12 -6 v 12 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="662" y="118" font-size="11" font-style="italic" font-weight="700" fill="#0f766e">x</text>
+  <rect x="${xOf(-1)}" y="90" width="${xOf(1) - xOf(-1)}" height="84" fill="#2563eb" fill-opacity="0.13"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="112" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">valid: the open window |x| &lt; 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="196" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">inside: the terms shrink — the infinite row is a genuine number</text>
+  <line x1="52" y1="${axisY}" x2="668" y2="${axisY}" stroke="#059669" stroke-width="2"/>
+  <path d="M 46 ${axisY} l 12 -6 v 12 z" fill="#059669"/>
+  <path d="M 674 ${axisY} l -12 -6 v 12 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="662" y="118" font-size="11" font-style="italic" font-weight="700" fill="#334155">x</text>
   ${tickMarks}
-  <circle cx="${xOf(-1)}" cy="${axisY}" r="10" fill="#fffdf5" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
-  <circle cx="${xOf(1)}" cy="${axisY}" r="10" fill="#fffdf5" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="${xOf(-1)}" cy="${axisY}" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
+  <circle cx="${xOf(1)}" cy="${axisY}" r="10" fill="#ffffff" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(-1)}" y="74" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">diverges</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(1)}" y="74" font-size="10.5" font-weight="700" fill="#dc2626" text-anchor="middle">diverges</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">the boundary points are excluded — the window is open, and it is the price of infiniteness</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">the boundary points are excluded — the window is open, and it is the price of infiniteness</text>
 </svg>`
 }
 
@@ -841,27 +841,27 @@ function geometricLadderSvg(): string {
     const x = xc(i)
     const top = yOf(s)
     bars += `<rect x="${x - barW / 2}" y="${top}" width="${barW}" height="${yOf(0) - top}" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>` +
-      `<circle cx="${x}" cy="${top}" r="4.5" fill="#16a34a" stroke="#fffdf5" stroke-width="1.5"/>` +
+      `<circle cx="${x}" cy="${top}" r="4.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.5"/>` +
       `<text x="${x}" y="${top + 17}" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">${s}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${yOf(0) + 18}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${i}</text>` +
-      `<line x1="${x}" y1="${yOf(0)}" x2="${x}" y2="${yOf(0) + 6}" stroke="#16a34a" stroke-width="1.6"/>`
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${yOf(0) + 18}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${i}</text>` +
+      `<line x1="${x}" y1="${yOf(0)}" x2="${x}" y2="${yOf(0) + 6}" stroke="#2563eb" stroke-width="1.6"/>`
   })
   const yTicks = [0, 0.5, 1, 1.5, 2]
   let yAxis = ''
   for (const t of yTicks) {
     const y = yOf(t)
-    yAxis += `<line x1="${ml - 6}" y1="${y}" x2="${ml}" y2="${y}" stroke="#16a34a" stroke-width="1.8"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml - 10}" y="${y + 3.5}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${t}</text>`
+    yAxis += `<line x1="${ml - 6}" y1="${y}" x2="${ml}" y2="${y}" stroke="#2563eb" stroke-width="1.8"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml - 10}" y="${y + 3.5}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">${t}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar chart of the first twelve partial sums of the geometric series one plus x plus x squared and so on at x equals 0.6. The amber bars climb through the pinned values 1, 1.6, 1.96, 2.176, 2.3056, 2.38336, 2.43002, 2.45801, 2.47481, 2.48488, 2.48993 and 2.49296, each labelled inside the bar, and close in on the dashed target line at 2.5 — the exact sum, one divided by one minus 0.6. Each gap between successive bar tops is the next term of the series, 0.6 to the power r, shrinking by the factor 0.6: the partial sums converge on the true value.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the geometric ladder: partial sums of (1 − x)⁻¹ at x = 0.6 closing on the true sum</text>
-  <line x1="${ml}" y1="${yOf(0)}" x2="${W - mr}" y2="${yOf(0)}" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${ml}" y1="${mt}" x2="${ml}" y2="${yOf(0)}" stroke="#16a34a" stroke-width="2"/>
+  <line x1="${ml}" y1="${yOf(0)}" x2="${W - mr}" y2="${yOf(0)}" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${ml}" y1="${mt}" x2="${ml}" y2="${yOf(0)}" stroke="#2563eb" stroke-width="2"/>
   ${yAxis}
-  <line x1="${ml}" y1="${yOf(target)}" x2="${W - mr}" y2="${yOf(target)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="8 5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + 8}" y="${yOf(target) - 11}" font-size="11" font-weight="700" fill="#ea580c">the sum: 1/(1 − 0.6) = 2.5</text>
+  <line x1="${ml}" y1="${yOf(target)}" x2="${W - mr}" y2="${yOf(target)}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="8 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + 8}" y="${yOf(target) - 11}" font-size="11" font-weight="700" fill="#7c3aed">the sum: 1/(1 − 0.6) = 2.5</text>
   ${bars}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + plotW / 2}" y="${H - 13}" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">partial-sum index r — the closed form is S_r = (1 − 0.6ʳ⁺¹)/0.4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + plotW / 2}" y="${H - 13}" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">partial-sum index r — the closed form is S_r = (1 − 0.6ʳ⁺¹)/0.4</text>
 </svg>`
 }
 
@@ -887,14 +887,14 @@ function oscillatingLadderSvg(): string {
     .map((s, r) => {
       const x = xOf(r)
       const y = yOf(s)
-      const col = s > limit ? '#d97706' : '#0d9488'
-      let out = `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#fffdf5" stroke-width="1.5"/>`
+      const col = s > limit ? '#d97706' : '#059669'
+      let out = `<circle cx="${x}" cy="${y}" r="5" fill="${col}" stroke="#ffffff" stroke-width="1.5"/>`
       if (labels[r] !== undefined) {
-        if (r === 0) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 4}" font-size="9.5" font-weight="700" fill="#166534">${labels[r]}</text>`
-        else if (r === 1) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 14}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${labels[r]}</text>`
-        else if (r === 10) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${y - 17}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="end">${labels[r]}</text>`
-        else if (r === 2 || r === 4) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 10}" y="${y + 3.5}" font-size="9.5" font-weight="700" fill="#166534">${labels[r]}</text>`
-        else out += `<text x="${x}" y="${y - 11}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle" stroke="#fffdf5" stroke-width="3" paint-order="stroke">${labels[r]}</text>`
+        if (r === 0) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 12}" y="${y + 4}" font-size="9.5" font-weight="700" fill="#1e293b">${labels[r]}</text>`
+        else if (r === 1) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 14}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">${labels[r]}</text>`
+        else if (r === 10) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${y - 17}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="end">${labels[r]}</text>`
+        else if (r === 2 || r === 4) out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 10}" y="${y + 3.5}" font-size="9.5" font-weight="700" fill="#1e293b">${labels[r]}</text>`
+        else out += `<text x="${x}" y="${y - 11}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle" stroke="#ffffff" stroke-width="3" paint-order="stroke">${labels[r]}</text>`
       }
       return out
     })
@@ -902,30 +902,30 @@ function oscillatingLadderSvg(): string {
   const poly = sums.map((s, r) => `${xOf(r)},${yOf(s)}`).join(' ')
   let xTicks = ''
   for (let r = 0; r <= 10; r++) {
-    xTicks += `<line x1="${xOf(r)}" y1="${yOf(0)}" x2="${xOf(r)}" y2="${yOf(0) + 5}" stroke="#16a34a" stroke-width="1.6"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(r)}" y="${yOf(0) + 16}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">${r}</text>`
+    xTicks += `<line x1="${xOf(r)}" y1="${yOf(0)}" x2="${xOf(r)}" y2="${yOf(0) + 5}" stroke="#2563eb" stroke-width="1.6"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(r)}" y="${yOf(0) + 16}" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">${r}</text>`
   }
   let yTicks = ''
   for (const t of [0, 0.25, 0.5, 0.75, 1]) {
     const y = yOf(t)
-    yTicks += `<line x1="${ml - 6}" y1="${y}" x2="${ml}" y2="${y}" stroke="#16a34a" stroke-width="1.8"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml - 10}" y="${y + 3.5}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="end">${t}</text>`
+    yTicks += `<line x1="${ml - 6}" y1="${y}" x2="${ml}" y2="${y}" stroke="#2563eb" stroke-width="1.8"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml - 10}" y="${y + 3.5}" font-size="9" font-weight="700" fill="#334155" text-anchor="end">${t}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The oscillating ladder: eleven dots showing the partial sums of one plus x to the power minus two at x equals one half, with values 1, 0, 0.75, 0.25, 0.5625, 0.375, 0.484375, 0.421875, 0.457031, 0.4375 and 0.448242. Dots above the dashed limit line are amber, dots below it are teal: the odd-indexed partial sums rise toward the line and the even-indexed ones fall toward it, both closing on the limit four over nine, about 0.4444, which equals one over one point five squared.">
-  <circle cx="240" cy="22" r="4.5" fill="#d97706" stroke="#fffdf5" stroke-width="1.5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="25.5" font-size="9" font-weight="700" fill="#166534">above the limit</text>
-  <circle cx="350" cy="22" r="4.5" fill="#0d9488" stroke="#fffdf5" stroke-width="1.5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="25.5" font-size="9" font-weight="700" fill="#166534">below the limit</text>
-  <line x1="${ml}" y1="${yOf(0)}" x2="${xOf(10)}" y2="${yOf(0)}" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${ml}" y1="${mt}" x2="${ml}" y2="${yOf(0)}" stroke="#16a34a" stroke-width="2"/>
+  <circle cx="240" cy="22" r="4.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="25.5" font-size="9" font-weight="700" fill="#1e293b">above the limit</text>
+  <circle cx="350" cy="22" r="4.5" fill="#059669" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="25.5" font-size="9" font-weight="700" fill="#1e293b">below the limit</text>
+  <line x1="${ml}" y1="${yOf(0)}" x2="${xOf(10)}" y2="${yOf(0)}" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${ml}" y1="${mt}" x2="${ml}" y2="${yOf(0)}" stroke="#2563eb" stroke-width="2"/>
   ${yTicks}
   ${xTicks}
-  <polyline points="${poly}" fill="none" stroke="#16a34a" stroke-width="1.6" stroke-linejoin="round"/>
-  <line x1="${ml}" y1="${yOf(limit)}" x2="${xOf(10)}" y2="${yOf(limit)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
-  <text x="${ml + 6}" y="${yOf(limit) - 9}" font-size="10" font-weight="700" fill="#ea580c" stroke="#fffdf5" stroke-width="4" paint-order="stroke">the limit 4/9 (about 0.4444)</text>
+  <polyline points="${poly}" fill="none" stroke="#2563eb" stroke-width="1.6" stroke-linejoin="round"/>
+  <line x1="${ml}" y1="${yOf(limit)}" x2="${xOf(10)}" y2="${yOf(limit)}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="${ml + 6}" y="${yOf(limit) - 9}" font-size="10" font-weight="700" fill="#7c3aed" stroke="#ffffff" stroke-width="4" paint-order="stroke">the limit 4/9 (about 0.4444)</text>
   ${dots}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + plotW / 2}" y="${H - 13}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">partial-sum index r</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="147" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle" transform="rotate(-90 14 147)">partial sum</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ml + plotW / 2}" y="${H - 13}" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">partial-sum index r</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="147" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle" transform="rotate(-90 14 147)">partial sum</text>
 </svg>`
 }
 
@@ -1227,7 +1227,7 @@ function termLatticeSvg(): string {
       if ((dq === 1 && dr === 0) || (dq === 0 && dr === 1) || (dq === 1 && dr === -1)) {
         const pa = P(a.q, a.r)
         const pb = P(b.q, b.r)
-        lines += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}" stroke="#0d9488" stroke-width="2"/>`
+        lines += `<line x1="${pa.x}" y1="${pa.y}" x2="${pb.x}" y2="${pb.y}" stroke="#059669" stroke-width="2"/>`
       }
     })
   })
@@ -1235,10 +1235,10 @@ function termLatticeSvg(): string {
   seats.forEach((st) => {
     const { x, y } = P(st.q, st.r)
     if (st.mono === 'abc') {
-      nodes += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
+      nodes += `<circle cx="${x}" cy="${y}" r="33" fill="none" stroke="#7c3aed" stroke-width="1.8"/>`
     }
-    nodes += `<circle cx="${x}" cy="${y}" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-    nodes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 4}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">${st.mono}</text>`
+    nodes += `<circle cx="${x}" cy="${y}" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+    nodes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y - 4}" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">${st.mono}</text>`
     nodes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 13}" font-size="12.5" font-weight="800" fill="#d97706" text-anchor="middle">${st.coef}</text>`
   })
   // the two degree axes, drawn as amber arrows from below the origin
@@ -1253,13 +1253,13 @@ function termLatticeSvg(): string {
   }
   return `<svg viewBox="0 0 660 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The ten terms of (a plus b plus c) cubed, drawn on a triangular degree lattice. The b-degree axis steps left-up and the c-degree axis steps right-up; the a-degree is forced as three minus b-degree minus c-degree, so the bottom corner is a cubed with coefficient one, the far top-left corner is b cubed and the far top-right corner is c cubed. The six edge seats — three a squared b, three a squared c, three a b squared, three a c squared, three b squared c, three b c squared — each carry coefficient three, and the orange-ringed centre is six a b c, the balanced seat one-one-one priced six factorial over one factorial one factorial one factorial. The ten coefficients sum to twenty-seven, three cubed.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the ten terms of (a+b+c)³ on the degree lattice</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="46" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">each node: its monomial, its coefficient (amber) — the ringed centre is the balanced seat 6abc</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="46" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">each node: its monomial, its coefficient (amber) — the ringed centre is the balanced seat 6abc</text>
   ${lines}
   ${nodes}
   ${axis(-1)}${axis(1)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="273" y="486" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">b-degree</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="387" y="486" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">c-degree</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="506" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the a-degree is forced: p = 3 − q − r — the seat grid is really the (q, r) lattice</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="506" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">the a-degree is forced: p = 3 − q − r — the seat grid is really the (q, r) lattice</text>
 </svg>`
 }
 
@@ -1274,25 +1274,25 @@ function distributionBridgeSvg(): string {
     { double: 'c', mixed: [['c', 'a'], ['a', 'c']], mono: 'c²', term: '2ca' },
   ]
   const slot = (x: number, y: number, ch: string) =>
-    `<rect x="${x}" y="${y}" width="15" height="22" rx="3" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 7.5}" y="${y + 15.5}" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">${ch}</text>`
+    `<rect x="${x}" y="${y}" width="15" height="22" rx="3" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 7.5}" y="${y + 15.5}" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">${ch}</text>`
   let s = ''
   rows.forEach((row, i) => {
     const y = 54 + i * 72
-    s += `<rect x="36" y="${y}" width="188" height="60" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
+    s += `<rect x="36" y="${y}" width="188" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
     s += slot(52, y + 19, row.double) + slot(70, y + 19, row.double)
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="${y + 37}" font-size="14" font-weight="800" fill="#166534">→ ${row.mono}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="${y + 37}" font-size="14" font-weight="800" fill="#1e293b">→ ${row.mono}</text>`
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="${y + 36}" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="end">1 word</text>`
-    s += `<rect x="244" y="${y}" width="388" height="60" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
+    s += `<rect x="244" y="${y}" width="388" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
     s += slot(262, y + 19, row.mixed[0][0]) + slot(280, y + 19, row.mixed[0][1])
     s += slot(304, y + 19, row.mixed[1][0]) + slot(322, y + 19, row.mixed[1][1])
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="${y + 37}" font-size="14" font-weight="800" fill="#166534">→ ${row.term}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="${y + 37}" font-size="14" font-weight="800" fill="#1e293b">→ ${row.term}</text>`
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="${y + 36}" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="end">2 words</text>`
   })
   return `<svg viewBox="0 0 660 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The six terms of (a plus b plus c) squared shown as six box-fillings, three rows of box-pairs, one per letter pair. Row one: the distribution a-a fills the a-squared seat, one word; the two distributions a-b and b-a both fill the 2ab seat, two words. Row two: b-b fills b-squared, one word; b-c and c-b fill 2bc, two words. Row three: c-c fills c-squared, one word; c-a and a-c fill 2ca, two words. Six seats in total, nine words in total — one plus two, three times, equals nine equals three squared — every word of length two over three letters lands in exactly one seat.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the bridge at n = 2: six seats, and the words that fill them</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="286" font-size="11" font-weight="800" text-anchor="middle" fill="#166534">each box = one seat (p, q, r) — one way to spend the degree-2 budget across the three letters</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="308" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">six seats, nine words: 1 + 2 + 1 + 2 + 1 + 2 = 9 = 3² — the term count and the coefficient census in one picture</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="286" font-size="11" font-weight="800" text-anchor="middle" fill="#1e293b">each box = one seat (p, q, r) — one way to spend the degree-2 budget across the three letters</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="308" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">six seats, nine words: 1 + 2 + 1 + 2 + 1 + 2 = 9 = 3² — the term count and the coefficient census in one picture</text>
 </svg>`
 }
 
@@ -1313,11 +1313,11 @@ function constraintTriplesSvg(): string {
       const { x, y } = pos(p, q)
       const price = hot[`${p},${q}`]
       if (price) {
-        grid += `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="7" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>`
-        grid += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>`
-        grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">${price}</text>`
+        grid += `<rect x="${x - 15}" y="${y - 15}" width="30" height="30" rx="7" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>`
+        grid += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>`
+        grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4.5}" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">${price}</text>`
       } else {
-        grid += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="5" fill="#5eead4" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.2"/>`
+        grid += `<rect x="${x - 12}" y="${y - 12}" width="24" height="24" rx="5" fill="#94a3b8" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.2"/>`
       }
     }
   }
@@ -1327,17 +1327,17 @@ function constraintTriplesSvg(): string {
   const t = (k: number) => ({ x: a.x + k * (b.x - a.x), y: a.y + k * (b.y - a.y) })
   const e1 = t(-0.2)
   const e2 = t(1.15)
-  const line = `<line x1="${e1.x.toFixed(1)}" y1="${e1.y.toFixed(1)}" x2="${e2.x.toFixed(1)}" y2="${e2.y.toFixed(1)}" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>`
+  const line = `<line x1="${e1.x.toFixed(1)}" y1="${e1.y.toFixed(1)}" x2="${e2.x.toFixed(1)}" y2="${e2.y.toFixed(1)}" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>`
   // axes: q along the top row, p down the left edge
-  const qArrow = `<line x1="72" y1="42" x2="134" y2="42" stroke="#d97706" stroke-width="2"/><path d="M 134 42 L 125 37.5 L 125 46.5 Z" fill="#d97706"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="46" font-size="11" font-weight="800" fill="#166534">q</text>`
-  const pArrow = `<line x1="64" y1="92" x2="93" y2="142" stroke="#d97706" stroke-width="2"/><path d="M 93 142 L 91.9 131.1 L 84.1 135.6 Z" fill="#d97706"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="126" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">p</text>`
+  const qArrow = `<line x1="72" y1="42" x2="134" y2="42" stroke="#d97706" stroke-width="2"/><path d="M 134 42 L 125 37.5 L 125 46.5 Z" fill="#d97706"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="148" y="46" font-size="11" font-weight="800" fill="#1e293b">q</text>`
+  const pArrow = `<line x1="64" y1="92" x2="93" y2="142" stroke="#d97706" stroke-width="2"/><path d="M 93 142 L 91.9 131.1 L 84.1 135.6 Z" fill="#d97706"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="126" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">p</text>`
   return `<svg viewBox="0 0 380 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The twenty-eight seats of the expansion of (1 + x + x squared) to the sixth power, drawn as a triangular lattice indexed by p and q, with r forced as six minus p minus q. The dashed orange constraint line q + 2r = 8 passes through exactly three cells — the triples (0,4,2), (1,2,3) and (2,0,4) — each highlighted with an orange ring and priced 15, 60 and 15. The other twenty-five seats are faint teal. The three prices sum to 90, the coefficient of x to the eighth.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="20" font-size="11.5" font-weight="700" fill="currentColor">the q + 2r = 8 cut of the p + q + r = 6 lattice</text>
   ${grid}
   ${line}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302" y="38" font-size="10" font-weight="800" fill="#ea580c">q + 2r = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302" y="38" font-size="10" font-weight="800" fill="#7c3aed">q + 2r = 8</text>
   ${qArrow}${pArrow}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="336" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">the cut admits exactly three seats — prices 15 + 60 + 15 = 90</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="336" font-size="10.5" font-weight="800" fill="#1e293b" text-anchor="middle">the cut admits exactly three seats — prices 15 + 60 + 15 = 90</text>
 </svg>`
 }
 
@@ -1626,30 +1626,30 @@ function rowProfile75Svg(): string {
     const h = v * px
     const x = centers[i] - 17
     const even = i % 2 === 0
-    bars += `<rect x="${x}" y="${(base - h).toFixed(2)}" width="34" height="${h.toFixed(2)}" fill="${even ? '#fef3c7' : '#ffedd5'}" stroke="${even ? '#16a34a' : '#d97706'}" stroke-width="1.6"/>`
+    bars += `<rect x="${x}" y="${(base - h).toFixed(2)}" width="34" height="${h.toFixed(2)}" fill="${even ? '#e2e8f0' : '#e2e8f0'}" stroke="${even ? '#2563eb' : '#d97706'}" stroke-width="1.6"/>`
     const ly = i === 6 ? 62 : base - h - 5
-    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${v}</text>`
-    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="366" font-size="9" fill="#65a30d" text-anchor="middle">${i}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">${v}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="366" font-size="9" fill="#64748b" text-anchor="middle">${i}</text>`
   })
   return `<svg viewBox="0 0 720 466" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A true-scale bar chart of row twelve of Pascal's triangle: thirteen bars with heights exactly proportional to the coefficients 1, 12, 66, 220, 495, 792, 924, 792, 495, 220, 66, 12, 1. Even seats r equals 0, 2, 4 up to 12 are drawn as green-stroked amber bars and odd seats as amber-stroked orange bars. The peak bar 924 at seat six is ringed in dashed orange and labelled the unique peak 924 equals C of 12 choose 6. Below the axis the split is annotated: the even seats 1 plus 66 plus 495 plus 924 plus 495 plus 66 plus 1 total 2048, which is two to the eleventh, and the odd seats 12 plus 220 plus 792 plus 792 plus 220 plus 12 also total 2048 — the two colour families weigh exactly the same, each half of the row total 4096.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="16" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the row profile of Pascal's triangle at n = 12 — bars at true scale</text>
-  <rect x="56" y="32" width="14" height="14" rx="3" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="44" font-size="10.5" font-weight="700" fill="#166534">even seats r = 0, 2, 4, …, 12</text>
-  <rect x="300" y="32" width="14" height="14" rx="3" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="44" font-size="10.5" font-weight="700" fill="#166534">odd seats r = 1, 3, …, 11</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="704" y="44" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">row total 4096 = 2¹²</text>
+  <rect x="56" y="32" width="14" height="14" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="44" font-size="10.5" font-weight="700" fill="#1e293b">even seats r = 0, 2, 4, …, 12</text>
+  <rect x="300" y="32" width="14" height="14" rx="3" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="44" font-size="10.5" font-weight="700" fill="#1e293b">odd seats r = 1, 3, …, 11</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="704" y="44" font-size="10.5" font-weight="700" fill="#334155" text-anchor="end">row total 4096 = 2¹²</text>
   ${bars}
-  <rect x="353" y="66" width="50" height="290" rx="6" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
+  <rect x="353" y="66" width="50" height="290" rx="6" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
   ${labels}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="86" font-size="11" font-weight="800" fill="#ea580c">the unique peak: 924 = C(12,6)</text>
-  <line x1="466" y1="92" x2="414" y2="78" stroke="#ea580c" stroke-width="2"/>
-  <path d="M 414 78 L 423.9 76 L 421.5 84.7 Z" fill="#ea580c"/>
-  <line x1="50" y1="350" x2="706" y2="350" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="386" font-size="9.5" fill="#0d9488" text-anchor="middle">seat r — the power of x in (1+x)¹²</text>
-  <line x1="56" y1="396" x2="704" y2="396" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">even seats (green bars): 1 + 66 + 495 + 924 + 495 + 66 + 1 = 2048 = 2¹¹</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="434" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">odd seats (amber bars): 12 + 220 + 792 + 792 + 220 + 12 = 2048 = 2¹¹</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="452" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">the split is exact — each family is half the row: the conjugate machine's 2ⁿ⁻¹</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="86" font-size="11" font-weight="800" fill="#7c3aed">the unique peak: 924 = C(12,6)</text>
+  <line x1="466" y1="92" x2="414" y2="78" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 414 78 L 423.9 76 L 421.5 84.7 Z" fill="#7c3aed"/>
+  <line x1="50" y1="350" x2="706" y2="350" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="386" font-size="9.5" fill="#059669" text-anchor="middle">seat r — the power of x in (1+x)¹²</text>
+  <line x1="56" y1="396" x2="704" y2="396" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">even seats (green bars): 1 + 66 + 495 + 924 + 495 + 66 + 1 = 2048 = 2¹¹</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="434" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">odd seats (amber bars): 12 + 220 + 792 + 792 + 220 + 12 = 2048 = 2¹¹</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="452" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">the split is exact — each family is half the row: the conjugate machine's 2ⁿ⁻¹</text>
 </svg>`
 }
 
@@ -1669,26 +1669,26 @@ function vandermonde75Svg(): string {
       .map((v, k) => {
         const x = x0 + k * 46
         const isHot = k === hot
-        return `<rect x="${x}" y="${y0}" width="40" height="32" rx="5" fill="${isHot ? '#ffedd5' : '#fef3c7'}" stroke="${isHot ? '#ea580c' : '#16a34a'}" stroke-width="${isHot ? 1.8 : 1.2}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 20}" y="${y0 + 21}" font-size="12.5" font-weight="800" fill="${isHot ? '#ea580c' : '#166534'}" text-anchor="middle">${v}</text>`
+        return `<rect x="${x}" y="${y0}" width="40" height="32" rx="5" fill="${isHot ? '#e2e8f0' : '#e2e8f0'}" stroke="${isHot ? '#7c3aed' : '#2563eb'}" stroke-width="${isHot ? 1.8 : 1.2}"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 20}" y="${y0 + 21}" font-size="12.5" font-weight="800" fill="${isHot ? '#7c3aed' : '#1e293b'}" text-anchor="middle">${v}</text>`
       })
       .join('')
   let body = ''
   rows.forEach((r) => {
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="${r.y + 22}" font-size="10" font-weight="700" fill="#65a30d">${r.split}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="${r.y + 22}" font-size="10" font-weight="700" fill="#64748b">${r.split}</text>`
     body += strip(100, r.y, r.a)
     body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="338" y="${r.y + 22}" font-size="16" font-weight="800" fill="#d97706" text-anchor="middle">×</text>`
     body += strip(352, r.y, r.b)
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${r.y + 18}" font-size="10" font-weight="700" fill="#65a30d">${r.c1}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${r.y + 42}" font-size="13" font-weight="800" fill="#166534">${r.c2}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${r.y + 18}" font-size="10" font-weight="700" fill="#64748b">${r.c1}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${r.y + 42}" font-size="13" font-weight="800" fill="#1e293b">${r.c2}</text>`
   })
   return `<svg viewBox="0 0 720 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The three ways to build the x-squared seat of the product of two copies of the expansion of 1 plus x to the fourth. Each of three rows shows a split of the two x-factors between the two expansions: split 0 plus 2 rings cell value 1 in the first copy of row 4 and cell value 6 in the second, contribution 1 times 6 equals 6; split 1 plus 1 rings cell 4 in each copy, contribution 4 times 4 equals 16; split 2 plus 0 rings cell 6 in the first copy and cell 1 in the second, contribution 6 times 1 equals 6. The three contributions sum to 6 plus 16 plus 6 equals 28, which equals C of 8 choose 2 — the same seat of the collapsed product 1 plus x to the eighth.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">building the x² seat of (1+x)⁴ · (1+x)⁴ — three ways, one total</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="50" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">first (1+x)⁴ row</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="50" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">second (1+x)⁴ row</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="50" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">contribution</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="212" y="50" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">first (1+x)⁴ row</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="464" y="50" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">second (1+x)⁴ row</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="50" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">contribution</text>
   ${body}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">6 + 16 + 6 = 28 = C(8,2) — one seat of (1+x)⁸, read three ways</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="356" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the sweep law at work: the product is (1+x)⁸, and the x² seat of (1+x)⁸ is C(8,2) = 28</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">6 + 16 + 6 = 28 = C(8,2) — one seat of (1+x)⁸, read three ways</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="356" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the sweep law at work: the product is (1+x)⁸, and the x² seat of (1+x)⁸ is C(8,2) = 28</text>
 </svg>`
 }
 
@@ -1736,33 +1736,33 @@ function complexWalk75Svg(): string {
   let dots = ''
   pts.forEach((p, i) => {
     if (i === pts.length - 1) {
-      dots += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>`
+      dots += `<circle cx="${p.x}" cy="${p.y}" r="9" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>`
     } else {
-      dots += `<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
+      dots += `<circle cx="${p.x}" cy="${p.y}" r="6.5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
     }
   })
   return `<svg viewBox="0 0 700 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The spiral walk of the powers of 1 plus i on the complex plane, axes drawn. Starting at the point 1 on the real axis, each multiplication by 1 plus i scales the length by root two and turns 45 degrees anticlockwise: the walk visits 1 plus i, then 2i on the imaginary axis, then minus 2 plus 2i, then minus 4 on the negative real axis, then minus 4 minus 4i, then minus 8i, then 8 minus 8i, and closes at 16 on the positive real axis — eight 45-degree turns make a full 360 degrees, and the accumulated scale root-two to the eighth power is 16, which is why the eighth power of 1 plus i is the real number 16.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the (1+i)⁸ walk — eight 45° turns close the spiral at 16</text>
-  <line x1="100" y1="210" x2="660" y2="210" stroke="#16a34a" stroke-width="1.6"/>
-  <path d="M 660 210 L 651 206 L 651 214 Z" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="228" font-size="9.5" font-weight="700" fill="#65a30d">real axis</text>
-  <line x1="240" y1="425" x2="240" y2="130" stroke="#16a34a" stroke-width="1.6"/>
-  <path d="M 240 130 L 236 139 L 244 139 Z" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="140" font-size="9.5" font-weight="700" fill="#65a30d">imaginary axis</text>
+  <line x1="100" y1="210" x2="660" y2="210" stroke="#2563eb" stroke-width="1.6"/>
+  <path d="M 660 210 L 651 206 L 651 214 Z" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="228" font-size="9.5" font-weight="700" fill="#64748b">real axis</text>
+  <line x1="240" y1="425" x2="240" y2="130" stroke="#2563eb" stroke-width="1.6"/>
+  <path d="M 240 130 L 236 139 L 244 139 Z" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="140" font-size="9.5" font-weight="700" fill="#64748b">imaginary axis</text>
   ${segs}
   ${dots}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="254" y="205" font-size="10" font-weight="700" fill="#166534" text-anchor="end">1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="181" font-size="10" font-weight="700" fill="#166534">1+i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="154" font-size="10" font-weight="700" fill="#166534">2i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="148" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">−2+2i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="136" y="205" font-size="10" font-weight="700" fill="#166534" text-anchor="end">−4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="136" y="262" font-size="10" font-weight="700" fill="#166534" text-anchor="end">−4−4i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="422" font-size="10" font-weight="700" fill="#166534">−8i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="424" font-size="10" font-weight="700" fill="#166534">8−8i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="190" font-size="11" font-weight="800" fill="#ea580c" text-anchor="middle">16 = (1+i)⁸</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="202" font-size="9" font-weight="700" fill="#65a30d">×(1+i)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="438" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">each step multiplies by (1+i): length ×√2, anticlockwise turn 45°</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="458" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">eight steps: total turn 8 × 45° = 360°, total scale (√2)⁸ = 16 — the walk closes on the positive real axis at 16</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="254" y="205" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="181" font-size="10" font-weight="700" fill="#1e293b">1+i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="154" font-size="10" font-weight="700" fill="#1e293b">2i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="148" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">−2+2i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="136" y="205" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">−4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="136" y="262" font-size="10" font-weight="700" fill="#1e293b" text-anchor="end">−4−4i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="422" font-size="10" font-weight="700" fill="#1e293b">−8i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="424" font-size="10" font-weight="700" fill="#1e293b">8−8i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="190" font-size="11" font-weight="800" fill="#7c3aed" text-anchor="middle">16 = (1+i)⁸</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="274" y="202" font-size="9" font-weight="700" fill="#64748b">×(1+i)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="438" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">each step multiplies by (1+i): length ×√2, anticlockwise turn 45°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="458" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">eight steps: total turn 8 × 45° = 360°, total scale (√2)⁸ = 16 — the walk closes on the positive real axis at 16</text>
 </svg>`
 }
 
@@ -1783,10 +1783,10 @@ function mirrorSeats75Svg(): string {
     const cx = 60 + i * 60
     const x = 34 + i * 60
     const neg = coefs[i].startsWith('−')
-    boxes += `<rect x="${x}" y="58" width="52" height="62" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
-    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="74" font-size="8.5" font-weight="700" fill="#0d9488" text-anchor="middle">r = ${i}</text>`
-    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="92" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">${exps[i]}</text>`
-    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="110" font-size="10.5" font-weight="800" fill="${neg ? '#dc2626' : '#65a30d'}" text-anchor="middle">${coefs[i]}</text>`
+    boxes += `<rect x="${x}" y="58" width="52" height="62" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
+    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="74" font-size="8.5" font-weight="700" fill="#059669" text-anchor="middle">r = ${i}</text>`
+    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="92" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">${exps[i]}</text>`
+    boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="110" font-size="10.5" font-weight="800" fill="${neg ? '#dc2626' : '#64748b'}" text-anchor="middle">${coefs[i]}</text>`
   }
   let arcs = ''
   const sags = [68, 56, 44, 32, 20]
@@ -1799,11 +1799,11 @@ function mirrorSeats75Svg(): string {
   return `<svg viewBox="0 0 720 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The eleven seats of the expansion of x minus 1 over x to the tenth, drawn as a row of boxes. Seat r carries the exponent 10 minus 2r, so the exponents read 10, 8, 6, 4, 2, 0, minus 2, minus 4, minus 6, minus 8, minus 10 across the row, and each box also shows its coefficient: plus 1, minus 10, plus 45, minus 120, plus 210, minus 252, plus 210, minus 120, plus 45, minus 10, plus 1. Amber arcs below the row connect each mirror pair r and 10 minus r — equal coefficient magnitudes with exponents negated. The middle seat r equals 5 is ringed in orange: it alone carries x to the zero, the constant term, priced minus C of 10 choose 5 equals minus 252.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the eleven seats of (x − 1/x)¹⁰ — seat r carries the exponent 10 − 2r</text>
   ${boxes}
-  <rect x="326" y="48" width="68" height="82" rx="10" fill="none" stroke="#ea580c" stroke-width="1.8"/>
+  <rect x="326" y="48" width="68" height="82" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
   ${arcs}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="214" font-size="10.5" font-weight="700" fill="#d97706" text-anchor="middle">amber arcs: mirror pairs r ↔ 10 − r — equal coefficient magnitudes, exponents negated</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="11.5" font-weight="800" fill="#ea580c" text-anchor="middle">the middle seat r = 5 alone carries x⁰ — the constant term</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="260" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">its price: (−1)⁵ · C(10,5) = −252 — the mirror discipline finds the constant seat</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="11.5" font-weight="800" fill="#7c3aed" text-anchor="middle">the middle seat r = 5 alone carries x⁰ — the constant term</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="260" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">its price: (−1)⁵ · C(10,5) = −252 — the mirror discipline finds the constant seat</text>
 </svg>`
 }
 
@@ -1822,28 +1822,28 @@ function equalBars75Svg(): string {
     const h = m * H
     const cx = 84 + k * 46
     const hot = k === 9 || k === 10
-    bars += `<rect x="${cx - 16}" y="${(base - h).toFixed(2)}" width="32" height="${h.toFixed(2)}" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.4}"/>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="358" font-size="9" fill="#65a30d" text-anchor="middle">${k}</text>`
+    bars += `<rect x="${cx - 16}" y="${(base - h).toFixed(2)}" width="32" height="${h.toFixed(2)}" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.4}"/>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="358" font-size="9" fill="#64748b" text-anchor="middle">${k}</text>`
   })
   return `<svg viewBox="0 0 720 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The coefficient profile of the expansion of 2 plus 5x to the thirteenth: fourteen bars, one per seat k from 0 to 13, with heights proportional to the coefficient magnitudes C of 13 choose k times 2 to the 13 minus k times 5 to the k, normalized so the greatest pair reaches the full bar height. The magnitudes run 8192, 266240, about 4 million, 36.6 million, 229 million, 1.03 billion, 3.43 billion, 8.58 billion, 16.09 billion, 22.34 billion, 22.34 billion, 15.23 billion, 6.35 billion, 1.22 billion. The two equal bars at seats k equals 9 and k equals 10 are highlighted in orange and tied by a dashed line at their common top height; the early seats k from 0 to 3 are slivers at this scale. The seat law k equals b times n plus 1 over a plus b equals 5 times 14 over 7 equals 10 prices the equal pair.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the coefficient profile of (2+5x)¹³ — heights normalized to the equal pair</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the seat law k = b(n+1)/(a+b) = 5·14/7 = 10 prices the equal pair at seats k = 9 and k = 10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">the seat law k = b(n+1)/(a+b) = 5·14/7 = 10 prices the equal pair at seats k = 9 and k = 10</text>
   ${bars}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="332" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">229M</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="314" y="323" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">1.03B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">3.43B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="239" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">8.58B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="155" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">16.1B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="498" y="108" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">22.3B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="108" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">22.3B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="165" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">15.2B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="264" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">6.35B</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="682" y="321" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">1.22B</text>
-  <line x1="474" y1="84" x2="568" y2="84" stroke="#ea580c" stroke-width="2" stroke-dasharray="6 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="521" y="66" font-size="10" font-weight="800" fill="#ea580c" text-anchor="middle">the equal pair — the tie at the top: C(13,9)·2⁴·5⁹ = C(13,10)·2³·5¹⁰</text>
-  <line x1="50" y1="340" x2="706" y2="340" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="376" font-size="9.5" fill="#0d9488" text-anchor="middle">seat k — the power of x in (2+5x)¹³</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="398" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">the seats k = 0..3 carry 8192, 266,240, 3.99M, 36.6M — slivers at this scale: the ×5-per-seat engine outruns the row-count engine</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="332" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">229M</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="314" y="323" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">1.03B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">3.43B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="239" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">8.58B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="155" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">16.1B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="498" y="108" font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">22.3B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="108" font-size="9" font-weight="800" fill="#1e293b" text-anchor="middle">22.3B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="165" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">15.2B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="264" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">6.35B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="682" y="321" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">1.22B</text>
+  <line x1="474" y1="84" x2="568" y2="84" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="521" y="66" font-size="10" font-weight="800" fill="#7c3aed" text-anchor="middle">the equal pair — the tie at the top: C(13,9)·2⁴·5⁹ = C(13,10)·2³·5¹⁰</text>
+  <line x1="50" y1="340" x2="706" y2="340" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="376" font-size="9.5" fill="#059669" text-anchor="middle">seat k — the power of x in (2+5x)¹³</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="398" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">the seats k = 0..3 carry 8192, 266,240, 3.99M, 36.6M — slivers at this scale: the ×5-per-seat engine outruns the row-count engine</text>
 </svg>`
 }
 
@@ -1862,25 +1862,25 @@ function signedBars75Svg(): string {
     const x = centers[i] - 27
     const pos = v > 0
     const y = pos ? 140 - h : 140
-    bars += `<rect x="${x}" y="${y.toFixed(2)}" width="54" height="${h.toFixed(2)}" fill="#fef3c7" stroke="${pos ? '#16a34a' : '#dc2626'}" stroke-width="1.6"/>`
+    bars += `<rect x="${x}" y="${y.toFixed(2)}" width="54" height="${h.toFixed(2)}" fill="#e2e8f0" stroke="${pos ? '#2563eb' : '#dc2626'}" stroke-width="1.6"/>`
     const ly = pos ? 140 - h - 6 : 140 + h + 14
-    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="${pos ? '#166534' : '#dc2626'}" text-anchor="middle">r = ${i} · ${pos ? '' : '−'}${Math.abs(v)}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="${ly.toFixed(1)}" font-size="10" font-weight="700" fill="${pos ? '#1e293b' : '#dc2626'}" text-anchor="middle">r = ${i} · ${pos ? '' : '−'}${Math.abs(v)}</text>`
   })
   const sums = ['1', '−15', '21', '5', '6']
   let strip = ''
   centers.forEach((c, i) => {
-    strip += `<rect x="${c - 32}" y="232" width="64" height="26" rx="5" fill="#fef3c7" stroke="#0d9488" stroke-width="1.8"/>`
-    strip += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="249" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">${sums[i]}</text>`
+    strip += `<rect x="${c - 32}" y="232" width="64" height="26" rx="5" fill="#e2e8f0" stroke="#059669" stroke-width="1.8"/>`
+    strip += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${c}" y="249" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">${sums[i]}</text>`
   })
   return `<svg viewBox="0 0 480 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The alternating sum of squared row-4 coefficients as signed bars: values 1, minus 16, 36, minus 16, 1 drawn at true-to-scale heights, positive bars pointing up with green strokes and negative bars pointing down with red strokes, labelled r equals 0 dot 1, r equals 1 dot minus 16, r equals 2 dot 36, r equals 3 dot minus 16, r equals 4 dot 1. Below the bars a teal strip of boxes annotates the running partial sums: 1, then minus 15, then 21, then 5, then 6 — the total closes on 6, which is plus one squared times C of 4 choose 2, the even-n alternating-squares law witnessed.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="18" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the alternating squares at n = 4: 1 − 16 + 36 − 16 + 1</text>
   ${bars}
   ${labels}
-  <line x1="44" y1="140" x2="436" y2="140" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="144" font-size="9" font-weight="700" fill="#65a30d">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="222" font-size="10" font-weight="800" fill="#0f766e" text-anchor="middle">running totals after each seat:</text>
+  <line x1="44" y1="140" x2="436" y2="140" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="144" font-size="9" font-weight="700" fill="#64748b">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="222" font-size="10" font-weight="800" fill="#334155" text-anchor="middle">running totals after each seat:</text>
   ${strip}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="284" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">the totals close on 6 = (−1)² · C(4,2) — the even-n law, witnessed</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="284" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">the totals close on 6 = (−1)² · C(4,2) — the even-n law, witnessed</text>
 </svg>`
 }
 
@@ -2324,36 +2324,36 @@ function linearTrio76Svg(): string {
   let grid = ''
   for (let g = 0.8; g <= 1.2001; g += 0.1) {
     const gy = py(g)
-    grid += `<line x1="80" y1="${gy.toFixed(1)}" x2="580" y2="${gy.toFixed(1)}" stroke="#5eead4" stroke-width="1"/>`
-    grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">${g.toFixed(1)}</text>`
+    grid += `<line x1="80" y1="${gy.toFixed(1)}" x2="580" y2="${gy.toFixed(1)}" stroke="#94a3b8" stroke-width="1"/>`
+    grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#334155" text-anchor="end">${g.toFixed(1)}</text>`
   }
   let ticks = ''
   for (const t of [-0.4, -0.2, 0, 0.2, 0.4]) {
     const tx = px(t)
     ticks += `<line x1="${tx.toFixed(1)}" y1="340" x2="${tx.toFixed(1)}" y2="346" stroke="#d97706" stroke-width="2"/>`
-    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="360" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">${t.toFixed(1)}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="360" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">${t.toFixed(1)}</text>`
   }
   return `<svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three curves over the window x from minus zero point four to zero point four, both axes at the same scale: the true curve y equals the square root of one plus x drawn solid green, the tangent line y equals one plus x over two drawn dashed orange, and the second-order curve y equals one plus x over two minus x squared over eight drawn dotted teal. All three pass through the point zero comma one. At the right edge the tangent sits about zero point zero one seven above the true curve, at the left edge about zero point zero two five above, while the second-order curve stays within zero point zero zero six of the true curve everywhere — the tangent is the first-order read and the parabola hugs the curve longer.">
   <title>the linearization trio near zero: y = √(1+x) and its two reads</title>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the linearization trio near zero: y = √(1+x) and its two reads</text>
   ${grid}
-  <rect x="80" y="40" width="500" height="300" fill="none" stroke="#16a34a" stroke-width="1.6"/>
-  <line x1="330" y1="40" x2="330" y2="340" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 4"/>
-  ${poly(trueY, '#16a34a', 1.8)}
-  ${poly(tanY, '#ea580c', 1.8, '9 6')}
-  ${poly(quadY, '#0d9488', 1.8, '2.5 4')}
-  ${dot(-0.4, trueY, '#16a34a')}${dot(0.4, trueY, '#16a34a')}
-  ${dot(-0.4, tanY, '#ea580c')}${dot(0.4, tanY, '#ea580c')}
-  ${dot(-0.4, quadY, '#0d9488')}${dot(0.4, quadY, '#0d9488')}
-  <rect x="96" y="56" width="270" height="76" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <line x1="108" y1="80" x2="144" y2="80" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="84" font-size="11.5" font-weight="700" fill="#166534">true curve y = √(1+x)</text>
-  <line x1="108" y1="104" x2="144" y2="104" stroke="#ea580c" stroke-width="2" stroke-dasharray="9 6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="108" font-size="11.5" font-weight="700" fill="#166534">tangent 1 + x/2 (first-order read)</text>
-  <line x1="108" y1="124" x2="144" y2="124" stroke="#0d9488" stroke-width="2" stroke-dasharray="2.5 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="128" font-size="11.5" font-weight="700" fill="#166534">second-order 1 + x/2 − x²/8</text>
+  <rect x="80" y="40" width="500" height="300" fill="none" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="330" y1="40" x2="330" y2="340" stroke="#2563eb" stroke-width="1.2" stroke-dasharray="4 4"/>
+  ${poly(trueY, '#2563eb', 1.8)}
+  ${poly(tanY, '#7c3aed', 1.8, '9 6')}
+  ${poly(quadY, '#059669', 1.8, '2.5 4')}
+  ${dot(-0.4, trueY, '#2563eb')}${dot(0.4, trueY, '#2563eb')}
+  ${dot(-0.4, tanY, '#7c3aed')}${dot(0.4, tanY, '#7c3aed')}
+  ${dot(-0.4, quadY, '#059669')}${dot(0.4, quadY, '#059669')}
+  <rect x="96" y="56" width="270" height="76" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <line x1="108" y1="80" x2="144" y2="80" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="84" font-size="11.5" font-weight="700" fill="#1e293b">true curve y = √(1+x)</text>
+  <line x1="108" y1="104" x2="144" y2="104" stroke="#7c3aed" stroke-width="2" stroke-dasharray="9 6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="108" font-size="11.5" font-weight="700" fill="#1e293b">tangent 1 + x/2 (first-order read)</text>
+  <line x1="108" y1="124" x2="144" y2="124" stroke="#059669" stroke-width="2" stroke-dasharray="2.5 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="128" font-size="11.5" font-weight="700" fill="#1e293b">second-order 1 + x/2 − x²/8</text>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="378" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the tangent drifts 0.017 and 0.025 by the edges; the second-order curve stays within 0.006</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="378" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">the tangent drifts 0.017 and 0.025 by the edges; the second-order curve stays within 0.006</text>
 </svg>`
 }
 
@@ -2387,8 +2387,8 @@ function errorLadder76Svg(): string {
   let grid = ''
   for (let e = -8; e <= -2; e++) {
     const gy = base - (e + 8) * dec
-    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="664" y2="${gy.toFixed(1)}" stroke="${e === -8 ? '#16a34a' : '#5eead4'}" stroke-width="${e === -8 ? 2 : 1.2}"/>`
-    grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">10${toSup(e)}</text>`
+    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="664" y2="${gy.toFixed(1)}" stroke="${e === -8 ? '#2563eb' : '#94a3b8'}" stroke-width="${e === -8 ? 2 : 1.2}"/>`
+    grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#334155" text-anchor="end">10${toSup(e)}</text>`
   }
   let bars = ''
   ;[0.01, 0.05, 0.1].forEach((x, i) => {
@@ -2398,19 +2398,19 @@ function errorLadder76Svg(): string {
     const hl = barH(el)
     const hq = barH(eq)
     bars += `<rect x="${cx - 58}" y="${(base - hl).toFixed(1)}" width="56" height="${hl.toFixed(1)}" rx="4" fill="#d97706"/>`
-    bars += `<rect x="${cx + 2}" y="${(base - hq).toFixed(1)}" width="56" height="${hq.toFixed(1)}" rx="4" fill="#ea580c"/>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx - 30}" y="${(base - hl - 8).toFixed(1)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${sci(el)}</text>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 30}" y="${(base - hq - 8).toFixed(1)}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${sci(eq)}</text>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="372" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">x = ${x}</text>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="390" font-size="11" font-weight="700" fill="#0d9488" text-anchor="middle">quadratic ${(el / eq).toFixed(0)}× smaller</text>`
+    bars += `<rect x="${cx + 2}" y="${(base - hq).toFixed(1)}" width="56" height="${hq.toFixed(1)}" rx="4" fill="#7c3aed"/>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx - 30}" y="${(base - hl - 8).toFixed(1)}" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">${sci(el)}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx + 30}" y="${(base - hq - 8).toFixed(1)}" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">${sci(eq)}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="372" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">x = ${x}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="390" font-size="11" font-weight="700" fill="#059669" text-anchor="middle">quadratic ${(el / eq).toFixed(0)}× smaller</text>`
   })
   return `<svg viewBox="0 0 720 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A grouped bar chart of the error ladder for the square root of one plus x: at each of x equals zero point zero one, zero point zero five and zero point one, an amber bar for the linear read's error and an orange bar for the quadratic read's error, bar heights on a logarithmic scale with one gridline per power of ten from ten to the minus eight at the baseline up to ten to the minus two. The labelled values: linear errors one point two four times ten to the minus five, three point zero five times ten to the minus four and one point one nine times ten to the minus three; quadratic errors six point two one times ten to the minus eight, seven point five eight times ten to the minus six and five point eight eight times ten to the minus five. The quadratic error is roughly two hundred, forty and twenty times smaller than the linear error at the three x values.">
   <title>the error ladder for √(1+x): linear error vs quadratic error, log-scale bars</title>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the error ladder for √(1+x): linear error vs quadratic error (log-scale bars)</text>
   <rect x="150" y="36" width="18" height="12" fill="#d97706"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="46" font-size="11.5" font-weight="700" fill="#166534">linear error |1 + x/2 − √(1+x)|</text>
-  <rect x="150" y="52" width="18" height="12" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="62" font-size="11.5" font-weight="700" fill="#166534">second-order error |1 + x/2 − x²/8 − √(1+x)|</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="46" font-size="11.5" font-weight="700" fill="#1e293b">linear error |1 + x/2 − √(1+x)|</text>
+  <rect x="150" y="52" width="18" height="12" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="62" font-size="11.5" font-weight="700" fill="#1e293b">second-order error |1 + x/2 − x²/8 − √(1+x)|</text>
   ${grid}
   ${bars}
 </svg>`
@@ -2431,31 +2431,31 @@ function partialFractionBands76Svg(): string {
     const b1 = 3 * Math.pow(3, i) // the amber band's n-th seat: 3·3ⁿ
     const b2 = -2 * Math.pow(2, i) // the red band's n-th seat: −2·2ⁿ
     const comb = Math.pow(3, i + 1) - Math.pow(2, i + 1) // 3ⁿ⁺¹ − 2ⁿ⁺¹
-    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="46" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">n = ${i}</text>`
-    cells += `<rect x="${colX(i)}" y="56" width="96" height="52" rx="7" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>`
-    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="88" font-size="15" font-weight="800" fill="#166534" text-anchor="middle">${b1}</text>`
-    cells += `<rect x="${colX(i)}" y="138" width="96" height="52" rx="7" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6"/>`
+    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="46" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">n = ${i}</text>`
+    cells += `<rect x="${colX(i)}" y="56" width="96" height="52" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>`
+    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="88" font-size="15" font-weight="800" fill="#1e293b" text-anchor="middle">${b1}</text>`
+    cells += `<rect x="${colX(i)}" y="138" width="96" height="52" rx="7" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>`
     cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="170" font-size="15" font-weight="800" fill="#dc2626" text-anchor="middle">${b2}</text>`
-    cells += `<rect x="${colX(i)}" y="222" width="96" height="56" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="256" font-size="16" font-weight="800" fill="#166534" text-anchor="middle">${comb}</text>`
+    cells += `<rect x="${colX(i)}" y="222" width="96" height="56" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx(i)}" y="256" font-size="16" font-weight="800" fill="#1e293b" text-anchor="middle">${comb}</text>`
   }
   return `<svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The partial-fraction split of one over one minus five x plus six x squared, shown as two stacked geometric-row bands meeting at one combined coefficient row. The amber band carries the values three, nine, twenty-seven, eighty-one and two hundred forty-three at n equals zero to four — the three times three to the n contributions of the three over one minus three x row; the red band carries minus two, minus four, minus eight, minus sixteen and minus thirty-two — the minus two times two to the n contributions of the minus two over one minus two x row. Column by column the bands sum into the combined row one, five, nineteen, sixty-five and two hundred eleven, which is three to the n plus one minus two to the n plus one. By n equals four the amber band has outrun the red band two hundred forty-three to thirty-two, so the combined row inherits three-to-the-n growth.">
   <title>the partial-fraction split: two geometric bands meet in one coefficient row</title>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the partial-fraction split: two bands meet in one coefficient row</text>
   ${cells}
-  <rect x="16" y="56" width="136" height="52" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="78" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">the 3·3ⁿ band</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="96" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">from 3(1−3x)⁻¹</text>
-  <rect x="16" y="138" width="136" height="52" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
+  <rect x="16" y="56" width="136" height="52" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="78" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">the 3·3ⁿ band</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="96" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">from 3(1−3x)⁻¹</text>
+  <rect x="16" y="138" width="136" height="52" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="134" font-size="20" font-weight="800" fill="#d97706" text-anchor="middle">+</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="160" font-size="12.5" font-weight="800" fill="#dc2626" text-anchor="middle">the −2·2ⁿ band</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="178" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">from −2(1−2x)⁻¹</text>
-  <rect x="16" y="222" width="136" height="56" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="178" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">from −2(1−2x)⁻¹</text>
+  <rect x="16" y="222" width="136" height="56" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="216" font-size="20" font-weight="800" fill="#d97706" text-anchor="middle">=</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="246" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">the combined row</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="264" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">3·3ⁿ − 2·2ⁿ</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="302" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">each column: 3·3ⁿ + (−2·2ⁿ) = 3·3ⁿ − 2·2ⁿ — the coefficient of xⁿ in (1−5x+6x²)⁻¹</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="322" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">the amber band outruns the red band 243 to 32 by n = 4 — the combined row inherits 3ⁿ growth</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="246" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">the combined row</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="264" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">3·3ⁿ − 2·2ⁿ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="302" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">each column: 3·3ⁿ + (−2·2ⁿ) = 3·3ⁿ − 2·2ⁿ — the coefficient of xⁿ in (1−5x+6x²)⁻¹</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="322" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">the amber band outruns the red band 243 to 32 by n = 4 — the combined row inherits 3ⁿ growth</text>
 </svg>`
 }
 
@@ -2475,17 +2475,17 @@ function partialSumWalk76Svg(): string {
   for (let v = -20; v <= 20; v += 5) {
     const gy = py(v)
     const zero = v === 0
-    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="656" y2="${gy.toFixed(1)}" stroke="${zero ? '#16a34a' : '#5eead4'}" stroke-width="${zero ? 1.8 : 1.2}"/>`
-    if (v % 10 === 0) grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">${v}</text>`
+    grid += `<line x1="84" y1="${gy.toFixed(1)}" x2="656" y2="${gy.toFixed(1)}" stroke="${zero ? '#2563eb' : '#94a3b8'}" stroke-width="${zero ? 1.8 : 1.2}"/>`
+    if (v % 10 === 0) grid += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="76" y="${(gy + 4).toFixed(1)}" font-size="11" font-weight="700" fill="#334155" text-anchor="end">${v}</text>`
   }
   let path = ''
   for (let k = 0; k <= 5; k++) path += `${kx(k)},${py(S[k]).toFixed(1)} `
   let dots = ''
-  for (let k = 0; k <= 5; k++) dots += `<circle cx="${kx(k)}" cy="${py(S[k]).toFixed(1)}" r="5.5" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
+  for (let k = 0; k <= 5; k++) dots += `<circle cx="${kx(k)}" cy="${py(S[k]).toFixed(1)}" r="5.5" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
   let ticks = ''
   for (let k = 0; k <= 5; k++) {
     ticks += `<line x1="${kx(k)}" y1="310" x2="${kx(k)}" y2="316" stroke="#d97706" stroke-width="2"/>`
-    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx(k)}" y="331" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${kx(k)}" y="331" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">${k}</text>`
   }
   const steps = [
     { t: '+1', x: 145, y: 157 },
@@ -2498,23 +2498,23 @@ function partialSumWalk76Svg(): string {
   return `<svg viewBox="0 0 680 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The partial-sum walk of one minus seven plus twenty-one minus thirty-five plus thirty-five, plotted as an oscillating path of five steps against the number of terms taken: the partial sums run zero, one, minus six, fifteen, minus twenty, fifteen, and the fifth step closes on fifteen, which equals C of six choose four — ringed orange at the end. The emphasized green zero line is the number line the partial sums live on; horizontal gridlines run every five units from minus twenty to twenty. The five step sizes are plus one, minus seven, plus twenty-one, minus thirty-five and plus thirty-five, the signed row of C of seven choose r.">
   <title>the partial-sum walk: 1 − 7 + 21 − 35 + 35 closing on 15 = C(6,4)</title>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the partial-sum walk: 1 − 7 + 21 − 35 + 35 closing on 15 = C(6,4)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="46" font-size="10.5" font-weight="700" fill="#0f766e">partial sum</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66" y="46" font-size="10.5" font-weight="700" fill="#334155">partial sum</text>
   ${grid}
-  <line x1="84" y1="310" x2="656" y2="310" stroke="#16a34a" stroke-width="2"/>
+  <line x1="84" y1="310" x2="656" y2="310" stroke="#2563eb" stroke-width="2"/>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="350" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">terms taken (k)</text>
-  <polyline points="${path.trim()}" fill="none" stroke="#ea580c" stroke-width="1.8" stroke-linejoin="round"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="350" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">terms taken (k)</text>
+  <polyline points="${path.trim()}" fill="none" stroke="#7c3aed" stroke-width="1.8" stroke-linejoin="round"/>
   ${dots}
   ${stepTxt}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="158" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="160" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="221" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">−6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="74" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">15</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="302" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">−20</text>
-  <circle cx="${kx(5)}" cy="${py(S[5]).toFixed(1)}" r="11" fill="none" stroke="#ea580c" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="44" font-size="11.5" font-weight="800" fill="#166534" text-anchor="end">15 = C(6,4)</text>
-  <line x1="641" y1="49" x2="641" y2="74" stroke="#ea580c" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="366" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">the five steps are the signed row +1 − 7 + 21 − 35 + 35 = C(7,0) − C(7,1) + C(7,2) − C(7,3) + C(7,4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="158" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="160" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="221" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">−6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="74" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">15</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="302" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">−20</text>
+  <circle cx="${kx(5)}" cy="${py(S[5]).toFixed(1)}" r="11" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="44" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="end">15 = C(6,4)</text>
+  <line x1="641" y1="49" x2="641" y2="74" stroke="#7c3aed" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="366" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">the five steps are the signed row +1 − 7 + 21 − 35 + 35 = C(7,0) − C(7,1) + C(7,2) − C(7,3) + C(7,4)</text>
 </svg>`
 }
 
@@ -2886,7 +2886,7 @@ function decisionMap7RSvg(): string {
   ]
     .map(
       (c) =>
-        `<rect x="28" y="${c.y - 23}" width="200" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.q}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`
+        `<rect x="28" y="${c.y - 23}" width="200" height="46" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${c.q}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#334155">${c.sub}</text>`
     )
     .join('')
   const theorems = [
@@ -2896,7 +2896,7 @@ function decisionMap7RSvg(): string {
   ]
     .map(
       (c) =>
-        `<rect x="300" y="${c.y - 23}" width="250" height="46" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.t}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`
+        `<rect x="300" y="${c.y - 23}" width="250" height="46" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${c.t}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#334155">${c.sub}</text>`
     )
     .join('')
   const engines = [
@@ -2907,7 +2907,7 @@ function decisionMap7RSvg(): string {
   ]
     .map(
       (c) =>
-        `<rect x="300" y="${c.y - 23}" width="380" height="46" rx="7" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.e}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`
+        `<rect x="300" y="${c.y - 23}" width="380" height="46" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="${c.y - 4}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${c.e}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#334155">${c.sub}</text>`
     )
     .join('')
   const arrows = [
@@ -2923,15 +2923,15 @@ function decisionMap7RSvg(): string {
     .join('')
   return `<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The decision map of the chapter: two questions asked in order. Question one, which index: a positive integral index routes to the positive-index theorem of lesson 7.2, n plus 1 terms, proved twice; any rational index routes to the any-index rows of lesson 7.3, valid only inside the window where the absolute value of x is less than 1; several letters route to the multinomial theorem of lesson 7.4, k letters with C of n plus k minus 1 choose k minus 1 terms. Question two, which object: a single term routes to 7.2, the general and the middle term; a coefficient routes to 7.5, substitution, Vandermonde, ratios and peaks; a sum or identity routes to 7.3, the rows and the validity window; an approximation routes to 7.6, linearization and partial fractions. A ground bar underneath reads: the row of Pascal's triangle — selection counts that induction certifies, lessons 7.1 and 7.2.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the decision map: which index, then which object</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">ask, in order</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the theorem, then the engine</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="128" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">ask, in order</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">the theorem, then the engine</text>
   ${questions}
   ${theorems}
   ${engines}
   ${arrows}
-  <rect x="28" y="444" width="704" height="44" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="462" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the ground: the row of Pascal\u2019s triangle — selection counts</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="478" font-size="9.5" text-anchor="middle" fill="#0f766e">selection counts that induction certifies for every n — 7.1 / 7.2</text>
+  <rect x="28" y="444" width="704" height="44" rx="7" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="462" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the ground: the row of Pascal\u2019s triangle — selection counts</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="478" font-size="9.5" text-anchor="middle" fill="#334155">selection counts that induction certifies for every n — 7.1 / 7.2</text>
 </svg>`
 }
 
@@ -2944,9 +2944,9 @@ function promiseCashings7RSvg(): string {
   // 7.6 honest errors; 7.4 the word census -> 7.5 the coefficient sums;
   // 7.2 conjugate powers -> 7.6 the conjugate-pair trick)
   const chip = (x: number, y: number, w: number, bold: string, sub: string) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="40" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 17}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">${bold}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 32}" font-size="9.5" text-anchor="middle" fill="#0f766e">${sub}</text>`
+    `<rect x="${x}" y="${y}" width="${w}" height="40" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 17}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">${bold}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 32}" font-size="9.5" text-anchor="middle" fill="#334155">${sub}</text>`
   const arrow = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l-9,-5 v10 z" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l-9,-5 v10 z" fill="#7c3aed"/>`
   const lanes = [
     { y: 58, px: 22, pw: 190, p: 'Bernoulli proved', ps: 'promised in 7.1', cx: 545, cw: 195, c: 'the error bound', cs: 'cashed in 7.6' },
     { y: 102, px: 140, pw: 190, p: 'Pascal\u2019s rule', ps: 'promised in 7.2', cx: 440, cw: 185, c: 'the row algebra', cs: 'cashed in 7.5' },
@@ -2966,16 +2966,16 @@ function promiseCashings7RSvg(): string {
   ]
     .map(
       (l, i) =>
-        `<rect x="${31 + i * 120}" y="292" width="108" height="60" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="312" font-size="11.5" font-weight="800" text-anchor="middle" fill="#166534">${l[0]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="328" font-size="9" text-anchor="middle" fill="#0f766e">${l[1]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="342" font-size="9" text-anchor="middle" fill="#0f766e">${l[2]}</text>`
+        `<rect x="${31 + i * 120}" y="292" width="108" height="60" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="312" font-size="11.5" font-weight="800" text-anchor="middle" fill="#1e293b">${l[0]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="328" font-size="9" text-anchor="middle" fill="#334155">${l[1]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="342" font-size="9" text-anchor="middle" fill="#334155">${l[2]}</text>`
     )
     .join('')
   return `<svg viewBox="0 0 780 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The promise-cashings of the chapter: five lanes, each running from the lesson that made an early promise to the lesson that cashed it. 7.1 proved Bernoulli's inequality, cashed by 7.6 as the approximation error bound. 7.2 proved Pascal's rule, cashed by 7.5 as the row algebra. 7.3 stated the convergence window, cashed by 7.6 as the honest error column. 7.4 built the word census, cashed by 7.5 as the coefficient sums. 7.2 priced the conjugate powers, cashed by 7.6 as the conjugate-pair integer trick. The six lesson boxes sit in teaching order beneath: 7.1 the domino principle, 7.2 the theorem proved, 7.3 any-index rows, 7.4 the multinomial theorem, 7.5 coefficients at work, 7.6 applications and approximations.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the promise-cashings: what 7.1–7.4 promised, 7.5–7.6 paid</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="42" font-size="10" text-anchor="middle" fill="#0f766e">each lane runs from the lesson that made the promise to the lesson that cashed it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="42" font-size="10" text-anchor="middle" fill="#334155">each lane runs from the lesson that made the promise to the lesson that cashed it</text>
   ${lanes}
   ${lessons}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="372" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the six storeys of the chapter, in teaching order — the promises ride forward, never backward</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="388" font-size="9.5" text-anchor="middle" fill="#0f766e">every promise made in 7.1 through 7.4 is paid by 7.5 or 7.6 — the chapter pays its own debts before it closes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="372" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the six storeys of the chapter, in teaching order — the promises ride forward, never backward</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="388" font-size="9.5" text-anchor="middle" fill="#334155">every promise made in 7.1 through 7.4 is paid by 7.5 or 7.6 — the chapter pays its own debts before it closes</text>
 </svg>`
 }
 
@@ -2988,11 +2988,11 @@ function partialSumWalk7RSvg(): string {
   const vs = [1, -6, 15, -20, 15]
   const yOf = (v: number) => 205 - (v + 20) * (160 / 35)
   const dots = vs
-    .map((v, i) => `<circle cx="${xs[i]}" cy="${yOf(v).toFixed(1)}" r="4.5" fill="#ea580c" stroke="#166534" stroke-width="1.6"/>`)
+    .map((v, i) => `<circle cx="${xs[i]}" cy="${yOf(v).toFixed(1)}" r="4.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1.6"/>`)
     .join('')
   // the landing seat r = 4 (value 15 again — the twin of the k = 2 visit) is
   // RINGED so the two 15-points are tellable apart: the path's final answer
-  const ring = `<circle cx="325" cy="${yOf(15).toFixed(1)}" r="10" fill="none" stroke="#ea580c" stroke-width="2"/>`
+  const ring = `<circle cx="325" cy="${yOf(15).toFixed(1)}" r="10" fill="none" stroke="#7c3aed" stroke-width="2"/>`
   const labels = [
     { x: 55, y: 97, t: '1' },
     { x: 122.5, y: 158, t: '-6' },
@@ -3000,25 +3000,25 @@ function partialSumWalk7RSvg(): string {
     { x: 273, y: 210, t: '-20' },
     { x: 352, y: 48, t: '15' },
   ]
-    .map((l) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${l.x}" y="${l.y}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">${l.t}</text>`)
+    .map((l) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${l.x}" y="${l.y}" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">${l.t}</text>`)
     .join('')
   const ticks = xs
-    .map((x, i) => `<line x1="${x}" y1="220" x2="${x}" y2="224" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="236" font-size="9" text-anchor="middle" fill="#0f766e">r = ${i}</text>`)
+    .map((x, i) => `<line x1="${x}" y1="220" x2="${x}" y2="224" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="236" font-size="9" text-anchor="middle" fill="#334155">r = ${i}</text>`)
     .join('')
   const walk = `M55,${yOf(1).toFixed(1)} L122.5,${yOf(-6).toFixed(1)} L190,${yOf(15).toFixed(1)} L257.5,${yOf(-20).toFixed(1)} L325,${yOf(15).toFixed(1)}`
   return `<svg viewBox="0 0 380 265" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The partial-sum walk of the alternating row of seven: the five running totals 1, minus 6, 15, minus 20 and 15 zigzag either side of the dashed zero line, swinging up to 15, down to minus 20, and landing finally — ringed — on 15, which equals C(6,4) — the cancellation law at k = 4.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="20" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the partial-sum walk of the alternating row of seven</text>
-  <line x1="45" y1="114" x2="355" y2="114" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="117" font-size="9" text-anchor="end" fill="#0d9488">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="38" font-size="9.5" font-weight="700" fill="#0d9488">the running sum</text>
-  <line x1="45" y1="35" x2="45" y2="220" stroke="#16a34a" stroke-width="1.5"/>
-  <line x1="45" y1="220" x2="355" y2="220" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="45" y1="114" x2="355" y2="114" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="117" font-size="9" text-anchor="end" fill="#059669">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="50" y="38" font-size="9.5" font-weight="700" fill="#059669">the running sum</text>
+  <line x1="45" y1="35" x2="45" y2="220" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="45" y1="220" x2="355" y2="220" stroke="#2563eb" stroke-width="1.5"/>
   <path d="${walk}" fill="none" stroke="#d97706" stroke-width="2"/>
   ${dots}
   ${ring}
   ${labels}
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">the landing — ringed: 15 = C(6,4) — the cancellation law at k = 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="252" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">the landing — ringed: 15 = C(6,4) — the cancellation law at k = 4</text>
 </svg>`
 }
 

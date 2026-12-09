@@ -39,32 +39,32 @@ function os71NameInodeSplitSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const dirRow = (y: number, name: string, num: string, hot: boolean): string =>
-    (hot ? `<rect x="32" y="${y - 13}" width="236" height="21" rx="4" fill="#ea580c" fill-opacity="0.10"/>` : ``) +
-    `<text x="40" y="${y}" fill="#166534" font-size="12">${name}</text>` +
-    `<text x="260" y="${y}" text-anchor="end" fill="#ea580c" font-size="12" font-weight="700">${num}</text>` +
-    `<line x1="36" y1="${y + 9}" x2="264" y2="${y + 9}" stroke="#fcd34d" stroke-width="1"/>`
+    (hot ? `<rect x="32" y="${y - 13}" width="236" height="21" rx="4" fill="#7c3aed" fill-opacity="0.10"/>` : ``) +
+    `<text x="40" y="${y}" fill="#1e293b" font-size="12">${name}</text>` +
+    `<text x="260" y="${y}" text-anchor="end" fill="#7c3aed" font-size="12" font-weight="700">${num}</text>` +
+    `<line x1="36" y1="${y + 9}" x2="264" y2="${y + 9}" stroke="#94a3b8" stroke-width="1"/>`
   const inodeRow = (y: number, label: string, value: string, hot: boolean): string =>
-    `<text x="398" y="${y}" fill="#0f766e" font-size="11" font-weight="700">${label}</text>` +
-    `<text x="622" y="${y}" text-anchor="end" fill="${hot ? '#ea580c' : '#166534'}" font-size="11"${hot ? ' font-weight="700"' : ''}>${value}</text>` +
-    `<line x1="394" y1="${y + 8}" x2="626" y2="${y + 8}" stroke="#fcd34d" stroke-width="1"/>`
+    `<text x="398" y="${y}" fill="#334155" font-size="11" font-weight="700">${label}</text>` +
+    `<text x="622" y="${y}" text-anchor="end" fill="${hot ? '#7c3aed' : '#1e293b'}" font-size="11"${hot ? ' font-weight="700"' : ''}>${value}</text>` +
+    `<line x1="394" y1="${y + 8}" x2="626" y2="${y + 8}" stroke="#94a3b8" stroke-width="1"/>`
   return `<svg viewBox="0 0 660 436" role="img" aria-label="The name-inode split: a directory table whose rows todo.txt and daybook.txt both carry inode number 41, with two arrows landing on one inode panel holding the type, location, size, protection, owner, time and date, link count 2, and the block pointers — everything except the name. The directory holds names and numbers only; the inode never knows its own name." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the name-inode split — where every fact of a file lives</text>
-<text x="330" y="42" text-anchor="middle" fill="#65a30d" font-size="12">the NAME lives in the directory · EVERYTHING ELSE lives in the inode</text>
-<rect x="24" y="60" width="252" height="258" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="150" y="82" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">the directory — a table of names</text>
-<text x="40" y="106" fill="#0f766e" font-size="11.5" font-weight="700">name</text>
-<text x="260" y="106" text-anchor="end" fill="#0f766e" font-size="11.5" font-weight="700">inode no.</text>
-<line x1="36" y1="112" x2="264" y2="112" stroke="#fcd34d" stroke-width="1"/>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the name-inode split — where every fact of a file lives</text>
+<text x="330" y="42" text-anchor="middle" fill="#64748b" font-size="12">the NAME lives in the directory · EVERYTHING ELSE lives in the inode</text>
+<rect x="24" y="60" width="252" height="258" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="150" y="82" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the directory — a table of names</text>
+<text x="40" y="106" fill="#334155" font-size="11.5" font-weight="700">name</text>
+<text x="260" y="106" text-anchor="end" fill="#334155" font-size="11.5" font-weight="700">inode no.</text>
+<line x1="36" y1="112" x2="264" y2="112" stroke="#94a3b8" stroke-width="1"/>
 ${dirRow(134, 'todo.txt', '41', true)}
 ${dirRow(162, 'daybook.txt', '41', true)}
 ${dirRow(190, 'kernel.bin', '7', false)}
 ${dirRow(218, 'photo.raw', '112', false)}
-<text x="40" y="246" fill="#65a30d" font-size="12">…</text>
-<text x="150" y="272" text-anchor="middle" fill="#65a30d" font-size="10.5">one row per name — the name column</text>
-<text x="150" y="290" text-anchor="middle" fill="#65a30d" font-size="10.5">is the only human-readable fact</text>
-<rect x="384" y="60" width="252" height="258" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="510" y="82" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">inode 41 — the file itself</text>
-<text x="510" y="102" text-anchor="middle" fill="#65a30d" font-size="11">EVERYTHING the file is — except its name</text>
+<text x="40" y="246" fill="#64748b" font-size="12">…</text>
+<text x="150" y="272" text-anchor="middle" fill="#64748b" font-size="10.5">one row per name — the name column</text>
+<text x="150" y="290" text-anchor="middle" fill="#64748b" font-size="10.5">is the only human-readable fact</text>
+<rect x="384" y="60" width="252" height="258" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="510" y="82" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">inode 41 — the file itself</text>
+<text x="510" y="102" text-anchor="middle" fill="#64748b" font-size="11">EVERYTHING the file is — except its name</text>
 ${inodeRow(128, 'type', 'regular file', false)}
 ${inodeRow(152, 'location', 'the blocks on the device', false)}
 ${inodeRow(176, 'size', 'current size in bytes', false)}
@@ -77,12 +77,12 @@ ${inodeRow(296, 'block pointers', '12 direct + 3 indirect', true)}
 <polygon points="380,167 369,163 371,172" fill="#d97706"/>
 <path d="M 268 158 C 318 158 330 170 376 182" fill="none" stroke="#d97706" stroke-width="1.8"/>
 <polygon points="380,183 369,179 371,188" fill="#d97706"/>
-<text x="330" y="214" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700" ${halo}>two names</text>
-<text x="330" y="230" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700" ${halo}>one number</text>
-<rect x="24" y="336" width="612" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="330" y="358" text-anchor="middle" fill="#166534" font-size="12">the directory holds names and numbers — the inode holds everything else</text>
-<text x="330" y="376" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700">the inode never knows its own name</text>
-<text x="330" y="412" text-anchor="middle" fill="#0f766e" font-size="11.5">the second row naming inode 41 is a hard link — the link census audits it later in this lesson</text>
+<text x="330" y="214" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700" ${halo}>two names</text>
+<text x="330" y="230" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700" ${halo}>one number</text>
+<rect x="24" y="336" width="612" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="330" y="358" text-anchor="middle" fill="#1e293b" font-size="12">the directory holds names and numbers — the inode holds everything else</text>
+<text x="330" y="376" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the inode never knows its own name</text>
+<text x="330" y="412" text-anchor="middle" fill="#334155" font-size="11.5">the second row naming inode 41 is a hard link — the link census audits it later in this lesson</text>
 </svg>`
 }
 
@@ -98,62 +98,62 @@ function os71ReachLadderSvg(): string {
   const arrow = (x1: number, x2: number, y: number): string =>
     `<line x1="${x1}" y1="${y}" x2="${x2 - 6}" y2="${y}" stroke="#d97706" stroke-width="1.5"/>` +
     `<polygon points="${x2},${y} ${x2 - 11},${y - 4} ${x2 - 9},${y + 5}" fill="#d97706"/>`
-  const inodeSlot = (y: number): string => cell(190, y, 18, 22, '#fef3c7', '#16a34a')
+  const inodeSlot = (y: number): string => cell(190, y, 18, 22, '#e2e8f0', '#2563eb')
   const indexBlock = (y: number, title: string): string =>
-    `<rect x="246" y="${y}" width="100" height="34" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<text x="296" y="${y + 15}" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700">${title}</text>` +
-    `<text x="296" y="${y + 28}" text-anchor="middle" fill="#65a30d" font-size="10">1,024 pointers</text>`
-  const sep = (y: number): string => `<line x1="24" y1="${y}" x2="636" y2="${y}" stroke="#fcd34d" stroke-width="1"/>`
+    `<rect x="246" y="${y}" width="100" height="34" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text x="296" y="${y + 15}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">${title}</text>` +
+    `<text x="296" y="${y + 28}" text-anchor="middle" fill="#64748b" font-size="10">1,024 pointers</text>`
+  const sep = (y: number): string => `<line x1="24" y1="${y}" x2="636" y2="${y}" stroke="#94a3b8" stroke-width="1"/>`
   const rungLabel = (y1: number, l1: string, l2: string): string =>
-    `<text x="24" y="${y1}" fill="#166534" font-size="12.5" font-weight="700">${l1}</text>` +
-    `<text x="24" y="${y1 + 16}" fill="#166534" font-size="12.5" font-weight="700">${l2}</text>`
+    `<text x="24" y="${y1}" fill="#1e293b" font-size="12.5" font-weight="700">${l1}</text>` +
+    `<text x="24" y="${y1 + 16}" fill="#1e293b" font-size="12.5" font-weight="700">${l2}</text>`
   return `<svg viewBox="0 0 660 474" role="img" aria-label="The inode reach ladder: with 4-KB blocks and 4-byte pointers, one block holds 1,024 pointers. The 12 direct pointers reach 48 KB; the single-indirect block adds 4 MB; the double-indirect rung adds 4 GB; the triple-indirect rung, squared once more, adds 4 TB — the ladder reads 48 KB plus 4 MB plus 4 GB plus 4 TB, and the indirect rungs cost extra reads exactly when a file grows past them." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the inode reach ladder — how far each rung of pointers reaches</text>
-<text x="330" y="42" text-anchor="middle" fill="#65a30d" font-size="12">4-KB blocks · 4-byte pointers · 4,096 ÷ 4 = 1,024 pointers per block</text>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the inode reach ladder — how far each rung of pointers reaches</text>
+<text x="330" y="42" text-anchor="middle" fill="#64748b" font-size="12">4-KB blocks · 4-byte pointers · 4,096 ÷ 4 = 1,024 pointers per block</text>
 ${sep(54)}
-<text x="24" y="90" fill="#166534" font-size="12.5" font-weight="700">the 12 direct</text>
-<text x="24" y="106" fill="#166534" font-size="12.5" font-weight="700">pointers</text>
-${cell(190, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(207, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(224, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(241, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(258, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(275, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(292, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(309, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(326, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(343, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(360, 72, 15, 22, '#fef3c7', '#16a34a')}${cell(377, 72, 15, 22, '#fef3c7', '#16a34a')}
-<text x="291" y="118" text-anchor="middle" fill="#65a30d" font-size="10.5">12 slots in the inode — no indirection</text>
-<text x="430" y="90" fill="#ea580c" font-size="12" font-weight="700">reach: 12 × 4,096 B</text>
-<text x="430" y="110" fill="#ea580c" font-size="13.5" font-weight="700">= 48 KB</text>
-<text x="430" y="128" fill="#0f766e" font-size="11">cumulative: 48 KB · ONE metadata read</text>
+<text x="24" y="90" fill="#1e293b" font-size="12.5" font-weight="700">the 12 direct</text>
+<text x="24" y="106" fill="#1e293b" font-size="12.5" font-weight="700">pointers</text>
+${cell(190, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(207, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(224, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(241, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(258, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(275, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(292, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(309, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(326, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(343, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(360, 72, 15, 22, '#e2e8f0', '#2563eb')}${cell(377, 72, 15, 22, '#e2e8f0', '#2563eb')}
+<text x="291" y="118" text-anchor="middle" fill="#64748b" font-size="10.5">12 slots in the inode — no indirection</text>
+<text x="430" y="90" fill="#7c3aed" font-size="12" font-weight="700">reach: 12 × 4,096 B</text>
+<text x="430" y="110" fill="#7c3aed" font-size="13.5" font-weight="700">= 48 KB</text>
+<text x="430" y="128" fill="#334155" font-size="11">cumulative: 48 KB · ONE metadata read</text>
 ${sep(148)}
 ${rungLabel(180, 'the single-indirect', 'pointer')}
 ${inodeSlot(166)}
 ${arrow(212, 244, 177)}
 ${indexBlock(160, 'indirect block')}
 ${arrow(350, 376, 177)}
-${cell(378, 166, 12, 22, '#fef3c7', '#16a34a')}${cell(394, 166, 12, 22, '#fef3c7', '#16a34a')}${cell(410, 166, 12, 22, '#fef3c7', '#16a34a')}
-<text x="428" y="182" fill="#65a30d" font-size="11">…</text>
-<text x="430" y="180" fill="#ea580c" font-size="12" font-weight="700">adds: 1,024 × 4,096 B</text>
-<text x="430" y="200" fill="#ea580c" font-size="13.5" font-weight="700">= 4 MB</text>
-<text x="430" y="218" fill="#0f766e" font-size="11">cumulative: 48 KB + 4 MB</text>
+${cell(378, 166, 12, 22, '#e2e8f0', '#2563eb')}${cell(394, 166, 12, 22, '#e2e8f0', '#2563eb')}${cell(410, 166, 12, 22, '#e2e8f0', '#2563eb')}
+<text x="428" y="182" fill="#64748b" font-size="11">…</text>
+<text x="430" y="180" fill="#7c3aed" font-size="12" font-weight="700">adds: 1,024 × 4,096 B</text>
+<text x="430" y="200" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 MB</text>
+<text x="430" y="218" fill="#334155" font-size="11">cumulative: 48 KB + 4 MB</text>
 ${sep(242)}
 ${rungLabel(274, 'the double-indirect', 'pointer')}
 ${inodeSlot(260)}
 ${arrow(212, 244, 271)}
 ${indexBlock(254, 'double block')}
 ${arrow(350, 376, 271)}
-${cell(378, 254, 12, 15, '#ffedd5', '#d97706')}${cell(394, 254, 12, 15, '#ffedd5', '#d97706')}${cell(410, 254, 12, 15, '#ffedd5', '#d97706')}
-${cell(378, 271, 12, 15, '#fef3c7', '#16a34a')}${cell(394, 271, 12, 15, '#fef3c7', '#16a34a')}${cell(410, 271, 12, 15, '#fef3c7', '#16a34a')}
-<text x="428" y="282" fill="#65a30d" font-size="11">…</text>
-<text x="430" y="274" fill="#ea580c" font-size="12" font-weight="700">adds: 1,024 × 1,024 × 4,096 B</text>
-<text x="430" y="294" fill="#ea580c" font-size="13.5" font-weight="700">= 4 GB</text>
-<text x="430" y="312" fill="#0f766e" font-size="11">cumulative: 48 KB + 4 MB + 4 GB</text>
+${cell(378, 254, 12, 15, '#e2e8f0', '#d97706')}${cell(394, 254, 12, 15, '#e2e8f0', '#d97706')}${cell(410, 254, 12, 15, '#e2e8f0', '#d97706')}
+${cell(378, 271, 12, 15, '#e2e8f0', '#2563eb')}${cell(394, 271, 12, 15, '#e2e8f0', '#2563eb')}${cell(410, 271, 12, 15, '#e2e8f0', '#2563eb')}
+<text x="428" y="282" fill="#64748b" font-size="11">…</text>
+<text x="430" y="274" fill="#7c3aed" font-size="12" font-weight="700">adds: 1,024 × 1,024 × 4,096 B</text>
+<text x="430" y="294" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 GB</text>
+<text x="430" y="312" fill="#334155" font-size="11">cumulative: 48 KB + 4 MB + 4 GB</text>
 ${sep(336)}
 ${rungLabel(368, 'the triple-indirect', 'pointer')}
 ${inodeSlot(354)}
 ${arrow(212, 244, 365)}
 ${indexBlock(348, 'triple block')}
-<line x1="352" y1="365" x2="384" y2="365" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="3,3"/>
-<text x="296" y="400" text-anchor="middle" fill="#65a30d" font-size="10.5">then 1,024 pointer blocks — then the data</text>
-<text x="430" y="368" fill="#ea580c" font-size="12" font-weight="700">adds: squared once more</text>
-<text x="430" y="388" fill="#ea580c" font-size="13.5" font-weight="700">= 4 TB</text>
-<text x="430" y="406" fill="#166534" font-size="11" font-weight="700">the ladder: 48 KB + 4 MB + 4 GB + 4 TB</text>
+<line x1="352" y1="365" x2="384" y2="365" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3,3"/>
+<text x="296" y="400" text-anchor="middle" fill="#64748b" font-size="10.5">then 1,024 pointer blocks — then the data</text>
+<text x="430" y="368" fill="#7c3aed" font-size="12" font-weight="700">adds: squared once more</text>
+<text x="430" y="388" fill="#7c3aed" font-size="13.5" font-weight="700">= 4 TB</text>
+<text x="430" y="406" fill="#1e293b" font-size="11" font-weight="700">the ladder: 48 KB + 4 MB + 4 GB + 4 TB</text>
 ${sep(424)}
-<text x="330" y="444" text-anchor="middle" fill="#166534" font-size="12" font-weight="700" ${halo}>the small-file honesty: most files are small — the 12 direct pointers cover them with ONE metadata read</text>
-<text x="330" y="462" text-anchor="middle" fill="#65a30d" font-size="11.5">the indirect rungs cost extra reads exactly when the file grows past them — the design prices the common case</text>
+<text x="330" y="444" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" ${halo}>the small-file honesty: most files are small — the 12 direct pointers cover them with ONE metadata read</text>
+<text x="330" y="462" text-anchor="middle" fill="#64748b" font-size="11.5">the indirect rungs cost extra reads exactly when the file grows past them — the design prices the common case</text>
 </svg>`
 }
 
@@ -320,38 +320,38 @@ function os71HardLinkPanelSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const dirPanel = (y: number, header: string, name: string): string =>
-    `<rect x="24" y="${y}" width="178" height="58" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>` +
-    `<text x="113" y="${y + 18}" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">${header}</text>` +
-    `<text x="38" y="${y + 42}" fill="#166534" font-size="11.5">${name}</text>` +
-    `<text x="188" y="${y + 42}" text-anchor="end" fill="#ea580c" font-size="11.5" font-weight="700">41</text>`
+    `<rect x="24" y="${y}" width="178" height="58" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="113" y="${y + 18}" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">${header}</text>` +
+    `<text x="38" y="${y + 42}" fill="#1e293b" font-size="11.5">${name}</text>` +
+    `<text x="188" y="${y + 42}" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="700">41</text>`
   const ledgerRow = (y: number, text: string, fill: string): string =>
     `<text x="460" y="${y}" fill="${fill}" font-size="11">${text}</text>`
   return `<svg viewBox="0 0 660 278" role="img" aria-label="The hard-link census: two directories each hold a row — share.txt pointing at inode 41 and report.txt also pointing at inode 41 — and the inode panel shows link count 2. The count ledger reads: create share.txt, count 1; link report.txt to it, count 1 to 2; rm share.txt, count 2 to 1, the file lives; rm report.txt, count 0, but an editor still holds it open, so the data lives until the last close. The data dies only when the count reaches zero AND no process holds the file open." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the hard-link census — one inode, two names, one count</text>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the hard-link census — one inode, two names, one count</text>
 ${dirPanel(48, 'directory /team', 'share.txt')}
 ${dirPanel(124, 'directory /final', 'report.txt')}
 <path d="M 206 84 C 226 84 234 96 246 100" fill="none" stroke="#d97706" stroke-width="1.6"/>
 <polygon points="250,101 239,97 241,106" fill="#d97706"/>
 <path d="M 206 160 C 226 160 234 148 246 142" fill="none" stroke="#d97706" stroke-width="1.6"/>
 <polygon points="250,141 239,137 241,146" fill="#d97706"/>
-<rect x="250" y="48" width="178" height="134" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="339" y="68" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">inode 41</text>
-<text x="262" y="90" fill="#0f766e" font-size="11">type: regular file</text>
-<text x="262" y="108" fill="#0f766e" font-size="11">size · timestamps · pointers</text>
-<text x="262" y="126" fill="#0f766e" font-size="11">protection · owner</text>
+<rect x="250" y="48" width="178" height="134" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="339" y="68" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">inode 41</text>
+<text x="262" y="90" fill="#334155" font-size="11">type: regular file</text>
+<text x="262" y="108" fill="#334155" font-size="11">size · timestamps · pointers</text>
+<text x="262" y="126" fill="#334155" font-size="11">protection · owner</text>
 <text x="339" y="152" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700" ${halo}>link count: 2</text>
-<text x="262" y="172" fill="#166534" font-size="10.5">one file — named twice</text>
-<rect x="448" y="48" width="188" height="134" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="542" y="68" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the count ledger</text>
-${ledgerRow(90, 'create share.txt → count 1', '#166534')}
-${ledgerRow(108, 'link report.txt → count 1 → 2', '#166534')}
-${ledgerRow(126, 'rm share.txt → 2 → 1 — lives', '#166534')}
-${ledgerRow(144, 'rm report.txt → 0', '#166534')}
-${ledgerRow(162, 'still open → lives to last close', '#ea580c')}
-<rect x="24" y="200" width="612" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+<text x="262" y="172" fill="#1e293b" font-size="10.5">one file — named twice</text>
+<rect x="448" y="48" width="188" height="134" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="542" y="68" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the count ledger</text>
+${ledgerRow(90, 'create share.txt → count 1', '#1e293b')}
+${ledgerRow(108, 'link report.txt → count 1 → 2', '#1e293b')}
+${ledgerRow(126, 'rm share.txt → 2 → 1 — lives', '#1e293b')}
+${ledgerRow(144, 'rm report.txt → 0', '#1e293b')}
+${ledgerRow(162, 'still open → lives to last close', '#7c3aed')}
+<rect x="24" y="200" width="612" height="64" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
 <text x="330" y="222" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">the data dies only when the count reaches zero AND no process holds the file open</text>
-<text x="330" y="240" text-anchor="middle" fill="#166534" font-size="11.5">a hard link is a second directory entry to the SAME inode — no copy is made</text>
-<text x="330" y="256" text-anchor="middle" fill="#65a30d" font-size="11">the symbolic link is a separate small file whose CONTENT is a path — delete the target and it dangles</text>
+<text x="330" y="240" text-anchor="middle" fill="#1e293b" font-size="11.5">a hard link is a second directory entry to the SAME inode — no copy is made</text>
+<text x="330" y="256" text-anchor="middle" fill="#64748b" font-size="11">the symbolic link is a separate small file whose CONTENT is a path — delete the target and it dangles</text>
 </svg>`
 }
 
@@ -366,37 +366,37 @@ function os71RenameWalkSvg(): string {
     `<line x1="${x1}" y1="${y}" x2="${x2 - 7}" y2="${y}" stroke="#d97706" stroke-width="1.6"/>` +
     `<polygon points="${x2},${y} ${x2 - 11},${y - 4} ${x2 - 9},${y + 5}" fill="#d97706"/>`
   return `<svg viewBox="0 0 660 310" role="img" aria-label="The rename walk: renaming todo.txt to daybook.txt edits one directory entry — the old name out, the new name in — while inode 41 is untouched: same inode number 41, same link count, same timestamps, same block pointers, and no data block moves. One directory block is written and zero data blocks are touched — the cheapest metadata operation in the book." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the rename walk — one directory edit, the inode untouched</text>
-<rect x="24" y="46" width="180" height="62" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="114" y="64" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">directory · before</text>
-<text x="38" y="88" fill="#166534" font-size="11.5">todo.txt</text>
-<text x="190" y="88" text-anchor="end" fill="#ea580c" font-size="11.5" font-weight="700">41</text>
-<text x="330" y="62" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700" ${halo}>the rename:</text>
-<text x="330" y="80" text-anchor="middle" fill="#65a30d" font-size="11.5">one entry rewritten —</text>
-<text x="330" y="96" text-anchor="middle" fill="#65a30d" font-size="11.5">the old name out, the new name in</text>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the rename walk — one directory edit, the inode untouched</text>
+<rect x="24" y="46" width="180" height="62" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="114" y="64" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">directory · before</text>
+<text x="38" y="88" fill="#1e293b" font-size="11.5">todo.txt</text>
+<text x="190" y="88" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="700">41</text>
+<text x="330" y="62" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700" ${halo}>the rename:</text>
+<text x="330" y="80" text-anchor="middle" fill="#64748b" font-size="11.5">one entry rewritten —</text>
+<text x="330" y="96" text-anchor="middle" fill="#64748b" font-size="11.5">the old name out, the new name in</text>
 ${arrow(208, 250, 77)}
 ${arrow(410, 452, 77)}
-<rect x="456" y="46" width="180" height="62" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="546" y="64" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700">directory · after</text>
-<text x="470" y="88" fill="#166534" font-size="11.5">daybook.txt</text>
-<text x="622" y="88" text-anchor="end" fill="#ea580c" font-size="11.5" font-weight="700">41</text>
-<line x1="330" y1="110" x2="330" y2="142" stroke="#ea580c" stroke-width="1.8"/>
-<polygon points="330,150 325,139 335,139" fill="#ea580c"/>
-<rect x="24" y="150" width="192" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="170" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">what was edited:</text>
-<text x="120" y="188" text-anchor="middle" fill="#65a30d" font-size="11.5">one directory entry —</text>
-<text x="120" y="204" text-anchor="middle" fill="#65a30d" font-size="11.5">nothing else</text>
-<rect x="232" y="150" width="196" height="124" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="330" y="170" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">inode 41 — untouched</text>
-<text x="330" y="192" text-anchor="middle" fill="#0f766e" font-size="11.5">same inode number: 41</text>
-<text x="330" y="210" text-anchor="middle" fill="#0f766e" font-size="11.5">same link count</text>
-<text x="330" y="228" text-anchor="middle" fill="#0f766e" font-size="11.5">same timestamps</text>
-<text x="330" y="246" text-anchor="middle" fill="#0f766e" font-size="11.5">same pointers · no data moves</text>
-<rect x="444" y="150" width="192" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="540" y="170" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">the bill:</text>
-<text x="540" y="188" text-anchor="middle" fill="#65a30d" font-size="11.5">one directory block written</text>
-<text x="540" y="204" text-anchor="middle" fill="#65a30d" font-size="11.5">zero data blocks touched</text>
-<text x="330" y="296" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">the cheapest metadata operation in the book — the file’s size never enters the price</text>
+<rect x="456" y="46" width="180" height="62" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="546" y="64" text-anchor="middle" fill="#334155" font-size="11" font-weight="700">directory · after</text>
+<text x="470" y="88" fill="#1e293b" font-size="11.5">daybook.txt</text>
+<text x="622" y="88" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="700">41</text>
+<line x1="330" y1="110" x2="330" y2="142" stroke="#7c3aed" stroke-width="1.8"/>
+<polygon points="330,150 325,139 335,139" fill="#7c3aed"/>
+<rect x="24" y="150" width="192" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="170" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">what was edited:</text>
+<text x="120" y="188" text-anchor="middle" fill="#64748b" font-size="11.5">one directory entry —</text>
+<text x="120" y="204" text-anchor="middle" fill="#64748b" font-size="11.5">nothing else</text>
+<rect x="232" y="150" width="196" height="124" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="330" y="170" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">inode 41 — untouched</text>
+<text x="330" y="192" text-anchor="middle" fill="#334155" font-size="11.5">same inode number: 41</text>
+<text x="330" y="210" text-anchor="middle" fill="#334155" font-size="11.5">same link count</text>
+<text x="330" y="228" text-anchor="middle" fill="#334155" font-size="11.5">same timestamps</text>
+<text x="330" y="246" text-anchor="middle" fill="#334155" font-size="11.5">same pointers · no data moves</text>
+<rect x="444" y="150" width="192" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="540" y="170" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">the bill:</text>
+<text x="540" y="188" text-anchor="middle" fill="#64748b" font-size="11.5">one directory block written</text>
+<text x="540" y="204" text-anchor="middle" fill="#64748b" font-size="11.5">zero data blocks touched</text>
+<text x="330" y="296" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">the cheapest metadata operation in the book — the file’s size never enters the price</text>
 </svg>`
 }
 
@@ -540,21 +540,21 @@ function os71LadderArithmeticSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const band = (y: number, left: string, right: string, touched: boolean): string =>
-    `<rect x="24" y="${y}" width="612" height="32" rx="4" fill="${touched ? '#ffedd5' : '#fef3c7'}" stroke="${touched ? '#ea580c' : '#5eead4'}" stroke-width="1.5"/>` +
-    `<text x="36" y="${y + 20}" fill="#166534" font-size="11.5" font-weight="700">${left}</text>` +
-    `<text x="624" y="${y + 20}" text-anchor="end" fill="${touched ? '#ea580c' : '#65a30d'}" font-size="11.5" font-weight="700">${right}</text>`
+    `<rect x="24" y="${y}" width="612" height="32" rx="4" fill="${touched ? '#e2e8f0' : '#e2e8f0'}" stroke="${touched ? '#7c3aed' : '#94a3b8'}" stroke-width="1.5"/>` +
+    `<text x="36" y="${y + 20}" fill="#1e293b" font-size="11.5" font-weight="700">${left}</text>` +
+    `<text x="624" y="${y + 20}" text-anchor="end" fill="${touched ? '#7c3aed' : '#64748b'}" font-size="11.5" font-weight="700">${right}</text>`
   return `<svg viewBox="0 0 660 332" role="img" aria-label="The 5-MB audit: a file of 5 MB is 5,242,880 bytes, or 1,280 blocks of 4,096 bytes. The 12 direct pointers take the first 12 blocks; the single-indirect rung takes the next 1,024; the cumulative 1,036 blocks equal 48 KB plus 4 MB, which is less than 5 MB, so the file must descend into the double-indirect rung, where its last 244 blocks sit. The triple rung is untouched. Reading a tail byte costs the double-indirect block plus one pointer block plus the data block — two extra reads past the inode." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the 5-MB audit — which rungs of the ladder a 5-MB file touches</text>
-<rect x="24" y="42" width="612" height="32" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="330" y="63" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">the file: 5 MB = 5,242,880 bytes = 1,280 blocks of 4,096 bytes</text>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the 5-MB audit — which rungs of the ladder a 5-MB file touches</text>
+<rect x="24" y="42" width="612" height="32" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="330" y="63" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">the file: 5 MB = 5,242,880 bytes = 1,280 blocks of 4,096 bytes</text>
 ${band(88, 'the 12 direct pointers · 48 KB', 'first 12 blocks — touched', true)}
 ${band(128, 'the single-indirect rung · adds 4 MB', 'next 1,024 blocks — touched', true)}
-<text x="330" y="176" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="700" ${halo}>12 + 1,024 = 1,036 blocks = 48 KB + 4 MB &lt; 5 MB — the file must descend</text>
+<text x="330" y="176" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="700" ${halo}>12 + 1,024 = 1,036 blocks = 48 KB + 4 MB &lt; 5 MB — the file must descend</text>
 ${band(186, 'the double-indirect rung · adds 4 GB', 'the last 244 blocks — touched', true)}
 ${band(226, 'the triple-indirect rung · adds 4 TB', 'untouched — 5 MB is far below', false)}
-<rect x="24" y="274" width="612" height="44" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="330" y="292" text-anchor="middle" fill="#166534" font-size="11">the tail byte: the double-indirect block + one pointer block + the data block — two extra reads past the inode</text>
-<text x="330" y="310" text-anchor="middle" fill="#65a30d" font-size="11">a 48-KB file never pays them — ONE metadata read, the small-file honesty</text>
+<rect x="24" y="274" width="612" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="330" y="292" text-anchor="middle" fill="#1e293b" font-size="11">the tail byte: the double-indirect block + one pointer block + the data block — two extra reads past the inode</text>
+<text x="330" y="310" text-anchor="middle" fill="#64748b" font-size="11">a 48-KB file never pays them — ONE metadata read, the small-file honesty</text>
 </svg>`
 }
 
@@ -848,10 +848,10 @@ function os72ThreeMethodsSvg(): string {
     return `<path d="M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}" fill="none" stroke="${color}" stroke-width="1.8"/>${head(x2, y2, dx / len, dy / len, color)}`
   }
   const dir = (x: number, y: number, line3: string): string =>
-    `<rect x="${x}" y="${y}" width="148" height="58" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="${x + 74}" y="${y + 16}" text-anchor="middle" fill="#0d9488" font-size="10.5">directory</text>
-<text x="${x + 74}" y="${y + 32}" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">ledger.dat</text>
-<text x="${x + 74}" y="${y + 48}" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="600">${line3}</text>`
+    `<rect x="${x}" y="${y}" width="148" height="58" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="${x + 74}" y="${y + 16}" text-anchor="middle" fill="#059669" font-size="10.5">directory</text>
+<text x="${x + 74}" y="${y + 32}" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">ledger.dat</text>
+<text x="${x + 74}" y="${y + 48}" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="600">${line3}</text>`
   // Band 1 — CONTIGUOUS: cells for blocks 18..29; the extent is 20–24.
   let run = ''
   for (let k = 0; k < 12; k++) {
@@ -859,8 +859,8 @@ function os72ThreeMethodsSvg(): string {
     const x = 216 + 42 * k
     const file = n >= 20 && n <= 24
     run += file
-      ? `<rect x="${x}" y="70" width="42" height="42" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/><text x="${x + 21}" y="96" text-anchor="middle" fill="#166534" font-size="12" font-weight="700" ${halo}>${n}</text>`
-      : `<rect x="${x}" y="70" width="42" height="42" fill="none" stroke="#16a34a" stroke-width="1"/><text x="${x + 21}" y="96" text-anchor="middle" fill="#0d9488" font-size="11">${n}</text>`
+      ? `<rect x="${x}" y="70" width="42" height="42" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/><text x="${x + 21}" y="96" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" ${halo}>${n}</text>`
+      : `<rect x="${x}" y="70" width="42" height="42" fill="none" stroke="#2563eb" stroke-width="1"/><text x="${x + 21}" y="96" text-anchor="middle" fill="#059669" font-size="11">${n}</text>`
   }
   // Band 2 — LINKED: cells for blocks 18..30; the chain is 20→21→22→25→30.
   let chain = ''
@@ -870,14 +870,14 @@ function os72ThreeMethodsSvg(): string {
     const n = 18 + k
     const x = 216 + 41 * k
     chain += inChain(n)
-      ? `<rect x="${x}" y="240" width="41" height="46" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/><text x="${x + 20.5}" y="258" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>${n}</text><text x="${x + 20.5}" y="277" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="600">${nextOf[n]}</text>`
-      : `<rect x="${x}" y="240" width="41" height="46" fill="none" stroke="#16a34a" stroke-width="1"/><text x="${x + 20.5}" y="266" text-anchor="middle" fill="#0d9488" font-size="10.5">${n}</text>`
+      ? `<rect x="${x}" y="240" width="41" height="46" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/><text x="${x + 20.5}" y="258" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>${n}</text><text x="${x + 20.5}" y="277" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="600">${nextOf[n]}</text>`
+      : `<rect x="${x}" y="240" width="41" height="46" fill="none" stroke="#2563eb" stroke-width="1"/><text x="${x + 20.5}" y="266" text-anchor="middle" fill="#059669" font-size="10.5">${n}</text>`
   }
   // Band 3 — INDEXED: the pointer array plus the scattered blocks it names.
   const idxRow = (y: number, text: string, hot: boolean): string =>
-    `<text x="232" y="${y}" fill="${hot ? '#ea580c' : '#166534'}" font-size="11.5"${hot ? ' font-weight="700"' : ''}>${text}</text>`
+    `<text x="232" y="${y}" fill="${hot ? '#7c3aed' : '#1e293b'}" font-size="11.5"${hot ? ' font-weight="700"' : ''}>${text}</text>`
   const chip = (y: number, label: string, hot: boolean): string =>
-    `<rect x="560" y="${y}" width="150" height="22" rx="4" fill="#fef3c7" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="635" y="${y + 15}" text-anchor="middle" fill="#166534" font-size="10.5"${hot ? ' font-weight="700"' : ''}>${label}</text>`
+    `<rect x="560" y="${y}" width="150" height="22" rx="4" fill="#e2e8f0" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="635" y="${y + 15}" text-anchor="middle" fill="#1e293b" font-size="10.5"${hot ? ' font-weight="700"' : ''}>${label}</text>`
   const hop = (y1: number, y2: number, hot: boolean): string => {
     const x1 = 382
     const y1a = y1
@@ -886,39 +886,39 @@ function os72ThreeMethodsSvg(): string {
     const dx = x2 - x1
     const dy = y2a - y1a
     const len = Math.hypot(dx, dy)
-    return `<line x1="${x1}" y1="${y1a}" x2="${x2 - (dx / len) * 6}" y2="${y2a - (dy / len) * 6}" stroke="${hot ? '#ea580c' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(x2, y2a, dx / len, dy / len, hot ? '#ea580c' : '#d97706')}`
+    return `<line x1="${x1}" y1="${y1a}" x2="${x2 - (dx / len) * 6}" y2="${y2a - (dy / len) * 6}" stroke="${hot ? '#7c3aed' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(x2, y2a, dx / len, dy / len, hot ? '#7c3aed' : '#d97706')}`
   }
   return `<svg viewBox="0 0 780 636" role="img" aria-label="Ledger.dat, a five-block file, drawn under three allocation methods. Contiguous: one unbroken run, blocks 20 through 24, directory entry start 20 and length 5; file block i lives at 20 plus i. Linked: the chain 20 to 21 to 22 to 25 to 30, each block carrying a next-pointer, hopping over the neighbour's blocks. Indexed: the index block holds the pointer array 20, 21, 22, 25 and 30; entry i names block i, and the directory points at the index block." ${font}>
-<text x="390" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">one file, priced three ways — where the map lives</text>
-<rect x="16" y="36" width="748" height="158" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="30" y="56" fill="#166534" font-size="12.5" font-weight="700">CONTIGUOUS — one run · the map is arithmetic</text>
+<text x="390" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">one file, priced three ways — where the map lives</text>
+<rect x="16" y="36" width="748" height="158" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="30" y="56" fill="#1e293b" font-size="12.5" font-weight="700">CONTIGUOUS — one run · the map is arithmetic</text>
 ${dir(30, 68, 'start 20 · length 5')}
 <line x1="180" y1="97" x2="206" y2="97" stroke="#d97706" stroke-width="2"/>
 ${run}
-<text x="390" y="136" text-anchor="middle" fill="#166534" font-size="11.5">the extent — blocks 20–24, one unbroken run · file block i lives at 20 + i: one addition, nothing on the disk consulted</text>
-<text x="390" y="156" text-anchor="middle" fill="#0f766e" font-size="11.5">sequential order = store order — neighbours are neighbours, and the disk arm barely moves</text>
+<text x="390" y="136" text-anchor="middle" fill="#1e293b" font-size="11.5">the extent — blocks 20–24, one unbroken run · file block i lives at 20 + i: one addition, nothing on the disk consulted</text>
+<text x="390" y="156" text-anchor="middle" fill="#334155" font-size="11.5">sequential order = store order — neighbours are neighbours, and the disk arm barely moves</text>
 <text x="390" y="176" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="600">price: the run must EXIST — external fragmentation, 6.1's disease back for files — and the size must be GUESSED at creation</text>
-<rect x="16" y="202" width="748" height="178" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="30" y="220" fill="#166534" font-size="12.5" font-weight="700">LINKED — the map distributed inside the data blocks</text>
+<rect x="16" y="202" width="748" height="178" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="30" y="220" fill="#1e293b" font-size="12.5" font-weight="700">LINKED — the map distributed inside the data blocks</text>
 ${dir(30, 238, 'first 20 · last 30')}
 <line x1="180" y1="267" x2="206" y2="267" stroke="#d97706" stroke-width="2"/>
 ${chain}
 ${arc(318, 290, 339, 304, 359, 290, '#d97706')}
 ${arc(359, 290, 380, 304, 400, 290, '#d97706')}
-${arc(400, 290, 462, 312, 523, 290, '#ea580c')}
-${arc(523, 290, 626, 312, 728, 290, '#ea580c')}
+${arc(400, 290, 462, 312, 523, 290, '#7c3aed')}
+${arc(523, 290, 626, 312, 728, 290, '#7c3aed')}
 <text x="626" y="326" text-anchor="middle" fill="#d97706" font-size="10">the chain hops over blocks it cannot use</text>
-<text x="390" y="344" text-anchor="middle" fill="#166534" font-size="11.5">file block 3 → the walk: read 20 (next 21), read 21 (next 22), read 22 (next 25), then read 25 itself — four reads, three of them pure map traffic</text>
-<text x="390" y="360" text-anchor="middle" fill="#0f766e" font-size="11.5">any free block serves — no run to find, no size to guess; growth is one link on the tail</text>
+<text x="390" y="344" text-anchor="middle" fill="#1e293b" font-size="11.5">file block 3 → the walk: read 20 (next 21), read 21 (next 22), read 22 (next 25), then read 25 itself — four reads, three of them pure map traffic</text>
+<text x="390" y="360" text-anchor="middle" fill="#334155" font-size="11.5">any free block serves — no run to find, no size to guess; growth is one link on the tail</text>
 <text x="390" y="376" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="600">price: random access walks · the pointer eats payload · one lost pointer orphans the tail</text>
-<rect x="16" y="388" width="748" height="232" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="30" y="406" fill="#166534" font-size="12.5" font-weight="700">INDEXED — the map concentrated in one index block</text>
+<rect x="16" y="388" width="748" height="232" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="30" y="406" fill="#1e293b" font-size="12.5" font-weight="700">INDEXED — the map concentrated in one index block</text>
 ${dir(30, 422, 'index block →')}
 <line x1="180" y1="451" x2="204" y2="451" stroke="#d97706" stroke-width="2"/>
 ${head(208, 451, 1, 0, '#d97706')}
-<rect x="210" y="404" width="168" height="130" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-<text x="294" y="422" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the index block</text>
-<line x1="222" y1="430" x2="366" y2="430" stroke="#fcd34d" stroke-width="1"/>
+<rect x="210" y="404" width="168" height="130" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="294" y="422" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the index block</text>
+<line x1="222" y1="430" x2="366" y2="430" stroke="#94a3b8" stroke-width="1"/>
 ${idxRow(448, '0 → 20', false)}
 ${idxRow(466, '1 → 21', false)}
 ${idxRow(484, '2 → 22', false)}
@@ -927,16 +927,16 @@ ${idxRow(520, '4 → 30', false)}
 ${chip(414, 'block 20', false)}
 ${chip(440, 'block 21', false)}
 ${chip(466, 'block 22', false)}
-<text x="635" y="497" text-anchor="middle" fill="#0d9488" font-size="9.5">23 · 24 — a neighbour's</text>
+<text x="635" y="497" text-anchor="middle" fill="#059669" font-size="9.5">23 · 24 — a neighbour's</text>
 ${chip(506, 'block 25', true)}
-<text x="635" y="545" text-anchor="middle" fill="#0d9488" font-size="9.5">26 – 29 — a neighbour's</text>
+<text x="635" y="545" text-anchor="middle" fill="#059669" font-size="9.5">26 – 29 — a neighbour's</text>
 ${chip(554, 'block 30', false)}
 ${hop(445, 425, false)}
 ${hop(463, 451, false)}
 ${hop(481, 477, false)}
 ${hop(499, 517, true)}
 ${hop(517, 565, false)}
-<text x="390" y="594" text-anchor="middle" fill="#166534" font-size="11.5">any free block serves · file block 3 → entry 3 reads 25 → read block 25 — two reads (one, with the index cached)</text>
+<text x="390" y="594" text-anchor="middle" fill="#1e293b" font-size="11.5">any free block serves · file block 3 → entry 3 reads 25 → read block 25 — two reads (one, with the index cached)</text>
 <text x="390" y="612" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="600">price: a whole index block per file — the small-file tax · large files chain or ladder the index: 6.2's page tables, one level up</text>
 </svg>`
 }
@@ -1105,50 +1105,50 @@ function os72FatChainSvg(): string {
     const dx = x2 - cx
     const dy = y2 - cy
     const len = Math.hypot(dx, dy)
-    return `<path d="M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}" fill="none" stroke="#ea580c" stroke-width="1.8"/>${head(x2, y2, dx / len, dy / len, '#ea580c')}`
+    return `<path d="M ${x1},${y1} Q ${cx},${cy} ${x2},${y2}" fill="none" stroke="#7c3aed" stroke-width="1.8"/>${head(x2, y2, dx / len, dy / len, '#7c3aed')}`
   }
   const row = (y: number, block: string, value: string, hot: boolean): string =>
-    `<text x="258" y="${y}" text-anchor="middle" fill="#0d9488" font-size="12" font-weight="600">${block}</text><text x="336" y="${y}" text-anchor="middle" fill="${hot ? '#ea580c' : '#166534'}" font-size="12.5" font-weight="700">${value}</text>`
+    `<text x="258" y="${y}" text-anchor="middle" fill="#059669" font-size="12" font-weight="600">${block}</text><text x="336" y="${y}" text-anchor="middle" fill="${hot ? '#7c3aed' : '#1e293b'}" font-size="12.5" font-weight="700">${value}</text>`
   const chip = (y: number, label: string, hot: boolean): string =>
-    `<rect x="520" y="${y}" width="210" height="28" rx="5" fill="#fef3c7" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="625" y="${y + 18}" text-anchor="middle" fill="#166534" font-size="11"${hot ? ' font-weight="700"' : ''}>${label}</text>`
+    `<rect x="520" y="${y}" width="210" height="28" rx="5" fill="#e2e8f0" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="625" y="${y + 18}" text-anchor="middle" fill="#1e293b" font-size="11"${hot ? ' font-weight="700"' : ''}>${label}</text>`
   const hop = (y1: number, y2: number, hot: boolean): string => {
     const x1 = 456
     const x2 = 514
     const dx = x2 - x1
     const dy = y2 - y1
     const len = Math.hypot(dx, dy)
-    return `<line x1="${x1}" y1="${y1}" x2="${x2 - (dx / len) * 6}" y2="${y2 - (dy / len) * 6}" stroke="${hot ? '#ea580c' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(x2, y2, dx / len, dy / len, hot ? '#ea580c' : '#d97706')}`
+    return `<line x1="${x1}" y1="${y1}" x2="${x2 - (dx / len) * 6}" y2="${y2 - (dy / len) * 6}" stroke="${hot ? '#7c3aed' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(x2, y2, dx / len, dy / len, hot ? '#7c3aed' : '#d97706')}`
   }
   return `<svg viewBox="0 0 780 438" role="img" aria-label="The FAT echo on our file. The directory holds start equals 20. The file-allocation table, one entry per block indexed by block number, carries the chain: entry 20 says 21, entry 21 says 22, entry 22 says 25, entry 25 says 30, and entry 30 holds the end-of-file mark. The data blocks carry pure payload, with no pointers inside them. Random access to file block 3 walks the cached table — 20, 21, 22, 25 — and then reads block 25 once. Zero-valued entries mark free blocks, so the table doubles as the free map." ${font}>
-<text x="390" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the FAT echo — the chain pulled out of the blocks into one table</text>
-<rect x="24" y="44" width="152" height="80" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="100" y="66" text-anchor="middle" fill="#0d9488" font-size="10.5">directory</text>
-<text x="100" y="84" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">ledger.dat</text>
-<text x="100" y="108" text-anchor="middle" fill="#ea580c" font-size="13" font-weight="700">start = 20</text>
+<text x="390" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the FAT echo — the chain pulled out of the blocks into one table</text>
+<rect x="24" y="44" width="152" height="80" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="100" y="66" text-anchor="middle" fill="#059669" font-size="10.5">directory</text>
+<text x="100" y="84" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">ledger.dat</text>
+<text x="100" y="108" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="700">start = 20</text>
 <line x1="180" y1="84" x2="210" y2="84" stroke="#d97706" stroke-width="2"/>
 ${head(214, 84, 1, 0, '#d97706')}
 <text x="197" y="76" text-anchor="middle" fill="#d97706" font-size="10">start</text>
-<rect x="220" y="44" width="232" height="284" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="336" y="64" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the FAT — one entry per block</text>
-<text x="258" y="82" text-anchor="middle" fill="#0d9488" font-size="10">block</text>
-<text x="336" y="82" text-anchor="middle" fill="#0d9488" font-size="10">entry · next block</text>
-<line x1="232" y1="88" x2="440" y2="88" stroke="#fcd34d" stroke-width="1"/>
+<rect x="220" y="44" width="232" height="284" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="336" y="64" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the FAT — one entry per block</text>
+<text x="258" y="82" text-anchor="middle" fill="#059669" font-size="10">block</text>
+<text x="336" y="82" text-anchor="middle" fill="#059669" font-size="10">entry · next block</text>
+<line x1="232" y1="88" x2="440" y2="88" stroke="#94a3b8" stroke-width="1"/>
 ${row(106, '20', '→ 21', false)}
 ${row(128, '21', '→ 22', false)}
 ${row(150, '22', '→ 25', true)}
-<text x="297" y="168" text-anchor="middle" fill="#5eead4" font-size="11">· · ·</text>
+<text x="297" y="168" text-anchor="middle" fill="#94a3b8" font-size="11">· · ·</text>
 ${row(188, '25', '→ 30', false)}
 ${row(210, '30', '→ –1 · end of file', true)}
-<text x="297" y="228" text-anchor="middle" fill="#5eead4" font-size="11">· · ·</text>
+<text x="297" y="228" text-anchor="middle" fill="#94a3b8" font-size="11">· · ·</text>
 ${arc(390, 102, 432, 113, 390, 124)}
 ${arc(390, 124, 432, 135, 390, 146)}
 ${arc(390, 146, 448, 163, 390, 184)}
 ${arc(390, 184, 432, 195, 390, 206)}
-<line x1="236" y1="246" x2="436" y2="246" stroke="#fcd34d" stroke-width="1"/>
-<text x="336" y="266" text-anchor="middle" fill="#166534" font-size="10.5">entry = the block that FOLLOWS in the chain</text>
-<text x="336" y="284" text-anchor="middle" fill="#0f766e" font-size="10.5">0 marks a free block · –1 marks end of file</text>
-<text x="336" y="308" text-anchor="middle" fill="#166534" font-size="10.5">one entry for EVERY block of the volume —</text>
-<text x="336" y="324" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700">so the 0-valued entries ARE the free map</text>
+<line x1="236" y1="246" x2="436" y2="246" stroke="#94a3b8" stroke-width="1"/>
+<text x="336" y="266" text-anchor="middle" fill="#1e293b" font-size="10.5">entry = the block that FOLLOWS in the chain</text>
+<text x="336" y="284" text-anchor="middle" fill="#334155" font-size="10.5">0 marks a free block · –1 marks end of file</text>
+<text x="336" y="308" text-anchor="middle" fill="#1e293b" font-size="10.5">one entry for EVERY block of the volume —</text>
+<text x="336" y="324" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700">so the 0-valued entries ARE the free map</text>
 ${chip(84, 'block 20 — pure payload', false)}
 ${chip(106, 'block 21 — pure payload', false)}
 ${chip(128, 'block 22 — pure payload', false)}
@@ -1159,11 +1159,11 @@ ${hop(124, 120, false)}
 ${hop(146, 142, true)}
 ${hop(184, 180, false)}
 ${hop(206, 202, false)}
-<text x="625" y="246" text-anchor="middle" fill="#0f766e" font-size="10.5">pure payload — the pointers</text>
-<text x="625" y="262" text-anchor="middle" fill="#0f766e" font-size="10.5">moved out of the blocks</text>
-<rect x="16" y="346" width="748" height="76" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="390" y="370" text-anchor="middle" fill="#166534" font-size="11.5">random access to file block 3: start 20 — the table says 21, 21 says 22, 22 says 25 — three lookups in the CACHED table, then ONE disk read: block 25</text>
-<text x="390" y="396" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="600">the chain did not die — it moved into memory · and the 0-valued entries ARE the free map: one table runs the whole volume</text>
+<text x="625" y="246" text-anchor="middle" fill="#334155" font-size="10.5">pure payload — the pointers</text>
+<text x="625" y="262" text-anchor="middle" fill="#334155" font-size="10.5">moved out of the blocks</text>
+<rect x="16" y="346" width="748" height="76" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="390" y="370" text-anchor="middle" fill="#1e293b" font-size="11.5">random access to file block 3: start 20 — the table says 21, 21 says 22, 22 says 25 — three lookups in the CACHED table, then ONE disk read: block 25</text>
+<text x="390" y="396" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="600">the chain did not die — it moved into memory · and the 0-valued entries ARE the free map: one table runs the whole volume</text>
 </svg>`
 }
 
@@ -1176,53 +1176,53 @@ function os72FreeMapLedgerSvg(): string {
   for (let k = 0; k < 16; k++) {
     const x = 22 + 44 * k
     strip += free(k)
-      ? `<rect x="${x}" y="48" width="44" height="48" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/><text x="${x + 22}" y="68" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>${k}</text><text x="${x + 22}" y="88" text-anchor="middle" fill="#65a30d" font-size="11" font-weight="700">1</text>`
-      : `<rect x="${x}" y="48" width="44" height="48" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/><text x="${x + 22}" y="68" text-anchor="middle" fill="#0d9488" font-size="11.5">${k}</text><text x="${x + 22}" y="88" text-anchor="middle" fill="#ea580c" font-size="11">0</text>`
+      ? `<rect x="${x}" y="48" width="44" height="48" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/><text x="${x + 22}" y="68" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>${k}</text><text x="${x + 22}" y="88" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">1</text>`
+      : `<rect x="${x}" y="48" width="44" height="48" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1"/><text x="${x + 22}" y="68" text-anchor="middle" fill="#059669" font-size="11.5">${k}</text><text x="${x + 22}" y="88" text-anchor="middle" fill="#7c3aed" font-size="11">0</text>`
   }
   const brace = (x1: number, x2: number, label: string, cx: number): string =>
-    `<line x1="${x1}" y1="106" x2="${x2}" y2="106" stroke="#16a34a" stroke-width="1.5"/><line x1="${x1}" y1="102" x2="${x1}" y2="106" stroke="#16a34a" stroke-width="1.5"/><line x1="${x2}" y1="102" x2="${x2}" y2="106" stroke="#16a34a" stroke-width="1.5"/><text x="${cx}" y="121" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">${label}</text>`
+    `<line x1="${x1}" y1="106" x2="${x2}" y2="106" stroke="#2563eb" stroke-width="1.5"/><line x1="${x1}" y1="102" x2="${x1}" y2="106" stroke="#2563eb" stroke-width="1.5"/><line x1="${x2}" y1="102" x2="${x2}" y2="106" stroke="#2563eb" stroke-width="1.5"/><text x="${cx}" y="121" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="600">${label}</text>`
   const mini = (y: number, placed: number[], refusedRun: boolean): string => {
     let s = ''
     for (let k = 0; k < 16; k++) {
       const x = 210 + 29 * k
       if (placed.includes(k)) {
-        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="#ea580c"/>`
+        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="#7c3aed"/>`
       } else if (refusedRun && k <= 3) {
         s += `<rect x="${x}" y="${y}" width="29" height="24" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="${x + 14.5}" y="${y + 16}" text-anchor="middle" fill="#dc2626" font-size="9.5">1</text>`
       } else if (free(k)) {
-        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="none" stroke="#16a34a" stroke-width="1.2"/><text x="${x + 14.5}" y="${y + 16}" text-anchor="middle" fill="#166534" font-size="9.5">1</text>`
+        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="none" stroke="#2563eb" stroke-width="1.2"/><text x="${x + 14.5}" y="${y + 16}" text-anchor="middle" fill="#1e293b" font-size="9.5">1</text>`
       } else {
-        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="none" stroke="#fcd34d" stroke-width="1"/><text x="${x + 14.5}" y="${y + 16}" text-anchor="middle" fill="#d97706" font-size="9.5">0</text>`
+        s += `<rect x="${x}" y="${y}" width="29" height="24" fill="none" stroke="#94a3b8" stroke-width="1"/><text x="${x + 14.5}" y="${y + 16}" text-anchor="middle" fill="#d97706" font-size="9.5">0</text>`
       }
     }
     return s
   }
   return `<svg viewBox="0 0 780 414" role="img" aria-label="The free-map ledger: a 16-block volume with free blocks 0 through 3, 7, 8, and 11 through 13 — nine free blocks in runs of 4, 2 and 3; blocks 4, 5, 6, 9, 10, 14 and 15 in use; the bit vector reads 1 1 1 1 0 0 0 1 1 0 0 1 1 1 0 0. A 3-block file first-fits at blocks 0, 1 and 2, with best fit preferring the exact run 11, 12, 13. A 4-block file fits at 0 through 3, the only run that long. A 5-block file is refused: the longest run is 4, though 9 of 16 blocks are free." ${font}>
-<text x="390" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the free-map ledger — a 16-block volume, 9 blocks free in three runs</text>
+<text x="390" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the free-map ledger — a 16-block volume, 9 blocks free in three runs</text>
 ${strip}
 ${brace(22, 198, 'run 0–3 · 4 free', 110)}
 ${brace(330, 418, 'run 7–8 · 2 free', 374)}
 ${brace(506, 638, 'run 11–13 · 3 free', 572)}
-<text x="390" y="143" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="600">the vector, read from block 0: 1 1 1 1 0 0 0 1 1 0 0 1 1 1 0 0 — 9 of 16 blocks free (56 percent)</text>
-<rect x="16" y="158" width="748" height="56" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="28" y="180" fill="#166534" font-size="11.5" font-weight="700">a 3-block file</text>
-<text x="28" y="196" fill="#0d9488" font-size="10.5">first fit</text>
+<text x="390" y="143" text-anchor="middle" fill="#334155" font-size="12" font-weight="600">the vector, read from block 0: 1 1 1 1 0 0 0 1 1 0 0 1 1 1 0 0 — 9 of 16 blocks free (56 percent)</text>
+<rect x="16" y="158" width="748" height="56" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="28" y="180" fill="#1e293b" font-size="11.5" font-weight="700">a 3-block file</text>
+<text x="28" y="196" fill="#059669" font-size="10.5">first fit</text>
 ${mini(168, [0, 1, 2], false)}
-<text x="684" y="186" fill="#ea580c" font-size="12" font-weight="700">→ 0, 1, 2</text>
+<text x="684" y="186" fill="#7c3aed" font-size="12" font-weight="700">→ 0, 1, 2</text>
 <text x="210" y="205" fill="#d97706" font-size="10">best fit would take the exact run — 11, 12, 13 — no fragment left behind</text>
-<rect x="16" y="222" width="748" height="56" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="28" y="244" fill="#166534" font-size="11.5" font-weight="700">a 4-block file</text>
-<text x="28" y="260" fill="#0d9488" font-size="10.5">first fit — the only 4-run</text>
+<rect x="16" y="222" width="748" height="56" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="28" y="244" fill="#1e293b" font-size="11.5" font-weight="700">a 4-block file</text>
+<text x="28" y="260" fill="#059669" font-size="10.5">first fit — the only 4-run</text>
 ${mini(232, [0, 1, 2, 3], false)}
-<text x="684" y="250" fill="#ea580c" font-size="12" font-weight="700">→ 0 – 3</text>
+<text x="684" y="250" fill="#7c3aed" font-size="12" font-weight="700">→ 0 – 3</text>
 <text x="210" y="269" fill="#d97706" font-size="10">run 0–3 is the only run of length at least 4 — no choice to make</text>
-<rect x="16" y="286" width="748" height="64" rx="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>
-<text x="28" y="308" fill="#166534" font-size="11.5" font-weight="700">a 5-block file</text>
-<text x="28" y="324" fill="#0d9488" font-size="10.5">first fit, best fit — every fit</text>
+<rect x="16" y="286" width="748" height="64" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="28" y="308" fill="#1e293b" font-size="11.5" font-weight="700">a 5-block file</text>
+<text x="28" y="324" fill="#059669" font-size="10.5">first fit, best fit — every fit</text>
 ${mini(298, [], true)}
 <text x="684" y="316" fill="#dc2626" font-size="12.5" font-weight="700">REFUSED</text>
 <text x="210" y="338" fill="#dc2626" font-size="10.5" font-weight="600">the longest run is 4 — no run reaches 5 — though 9 of 16 blocks (56 percent) are free</text>
-<rect x="16" y="358" width="748" height="40" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="16" y="358" width="748" height="40" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
 <text x="390" y="383" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">6.1's witness, one level up: the blocks are there — 9 free — the contiguity is not: a 5-block request dies against runs of 4, 2 and 3</text>
 </svg>`
 }
@@ -1393,33 +1393,33 @@ function os72DirectoryCompareSvg(): string {
   for (let i = 0; i < 6; i++) {
     const y = 76 + 26 * i
     const hot = names[i] === 'ledger.dat'
-    rows += `<rect x="52" y="${y}" width="302" height="24" fill="${hot ? '#ffedd5' : 'none'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1}"/><text x="62" y="${y + 16.5}" fill="#166534" font-size="11"${hot ? ' font-weight="700"' : ''}>${names[i]}</text><text x="340" y="${y + 16.5}" text-anchor="end" fill="#0d9488" font-size="10">→ inode</text>`
+    rows += `<rect x="52" y="${y}" width="302" height="24" fill="${hot ? '#e2e8f0' : 'none'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1}"/><text x="62" y="${y + 16.5}" fill="#1e293b" font-size="11"${hot ? ' font-weight="700"' : ''}>${names[i]}</text><text x="340" y="${y + 16.5}" text-anchor="end" fill="#059669" font-size="10">→ inode</text>`
   }
   let slots = ''
   for (let k = 0; k < 6; k++) {
     const x = 436 + 52 * k
     const cx = x + 20
     const hot = k === 4
-    slots += `<rect x="${x}" y="104" width="40" height="26" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="${cx}" y="121" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">${k}</text>`
+    slots += `<rect x="${x}" y="104" width="40" height="26" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="${cx}" y="121" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="600">${k}</text>`
   }
   const chip = (cx: number, y: number, label: string, hot: boolean): string =>
-    `<rect x="${cx - 44}" y="${y}" width="88" height="22" rx="4" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="${cx}" y="${y + 15}" text-anchor="middle" fill="#166534" font-size="10"${hot ? ' font-weight="700"' : ''}>${label}</text>`
+    `<rect x="${cx - 44}" y="${y}" width="88" height="22" rx="4" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/><text x="${cx}" y="${y + 15}" text-anchor="middle" fill="#1e293b" font-size="10"${hot ? ' font-weight="700"' : ''}>${label}</text>`
   const down = (cx: number, y1: number, y2: number, hot: boolean): string =>
-    `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2 - 5}" stroke="${hot ? '#ea580c' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(cx, y2, 0, 1, hot ? '#ea580c' : '#d97706')}`
+    `<line x1="${cx}" y1="${y1}" x2="${cx}" y2="${y2 - 5}" stroke="${hot ? '#7c3aed' : '#d97706'}" stroke-width="${hot ? 2 : 1.2}"/>${head(cx, y2, 0, 1, hot ? '#7c3aed' : '#d97706')}`
   return `<svg viewBox="0 0 780 410" role="img" aria-label="The directory census. Left: the linear list — six (name, inode) entries kept sorted, atlas.dat through notes.txt, with the lookup a front-to-back scan of O(n), improved to binary search once sorted. Right: the hash table — the name hashes to a slot which points at the entry, average O(1), with a collision on brief.md and notes.txt chained at one slot. Below both: the dentry cache, holding recent name-to-inode results in memory." ${font}>
-<text x="390" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the directory census — linear list against hash table, the dentry cache above both</text>
-<rect x="20" y="44" width="350" height="254" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="195" y="64" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the linear list — (name, inode) entries, kept sorted</text>
+<text x="390" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the directory census — linear list against hash table, the dentry cache above both</text>
+<rect x="20" y="44" width="350" height="254" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="195" y="64" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the linear list — (name, inode) entries, kept sorted</text>
 <line x1="36" y1="76" x2="36" y2="198" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4,3"/>
 ${head(36, 204, 0, 1, '#d97706')}
 <text x="44" y="90" fill="#d97706" font-size="9.5">the scan</text>
 ${rows}
 <text x="195" y="248" text-anchor="middle" fill="#d97706" font-size="10.5">lookup = a front-to-back scan, O(n) — on average half the entries</text>
-<text x="195" y="266" text-anchor="middle" fill="#166534" font-size="10.5">kept sorted → binary search, O(log n) — but inserts shuffle</text>
-<text x="195" y="284" text-anchor="middle" fill="#0f766e" font-size="10.5">deletion leaves holes — mark, thread, or compact</text>
-<rect x="410" y="44" width="350" height="254" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="585" y="64" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the hash table — the name hashes to a slot</text>
-<text x="585" y="88" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="600">h(ledger.dat) → slot 4 → the entry · average O(1)</text>
+<text x="195" y="266" text-anchor="middle" fill="#1e293b" font-size="10.5">kept sorted → binary search, O(log n) — but inserts shuffle</text>
+<text x="195" y="284" text-anchor="middle" fill="#334155" font-size="10.5">deletion leaves holes — mark, thread, or compact</text>
+<rect x="410" y="44" width="350" height="254" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="585" y="64" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the hash table — the name hashes to a slot</text>
+<text x="585" y="88" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="600">h(ledger.dat) → slot 4 → the entry · average O(1)</text>
 ${slots}
 ${down(456, 130, 148, false)}
 ${down(508, 130, 148, false)}
@@ -1433,16 +1433,16 @@ ${chip(612, 150, 'delta.csv', false)}
 ${chip(664, 150, 'ledger.dat', true)}
 ${chip(508, 176, 'notes.txt', false)}
 <text x="508" y="172" text-anchor="middle" fill="#d97706" font-size="9">↳ chained</text>
-<text x="716" y="166" text-anchor="middle" fill="#5eead4" font-size="12">·</text>
+<text x="716" y="166" text-anchor="middle" fill="#94a3b8" font-size="12">·</text>
 <text x="585" y="214" text-anchor="middle" fill="#d97706" font-size="10">a collision — two names, one slot: a short chain, told apart by name</text>
-<text x="585" y="248" text-anchor="middle" fill="#166534" font-size="10.5">average lookup O(1) · insertion and deletion straightforward</text>
-<text x="585" y="266" text-anchor="middle" fill="#0f766e" font-size="10.5">fixed size: grow the table → a new hash function → rehash all</text>
-<text x="585" y="284" text-anchor="middle" fill="#0d9488" font-size="10.5">chained overflow: the slots grow chains instead of rebuilding</text>
-<rect x="20" y="310" width="740" height="84" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="390" y="330" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">the dentry cache — the performance layer above EITHER table</text>
-<text x="390" y="350" text-anchor="middle" fill="#0f766e" font-size="11">name → inode results from recent lookups, held in memory — the second reference to a name costs no search at all</text>
-<text x="390" y="368" text-anchor="middle" fill="#166534" font-size="11">every path walk consults a directory per component — cache what is used repeatedly: 6.2’s TLB arithmetic, one level up</text>
-<text x="390" y="386" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="600">hit → served from memory · miss → the table underneath pays the search</text>
+<text x="585" y="248" text-anchor="middle" fill="#1e293b" font-size="10.5">average lookup O(1) · insertion and deletion straightforward</text>
+<text x="585" y="266" text-anchor="middle" fill="#334155" font-size="10.5">fixed size: grow the table → a new hash function → rehash all</text>
+<text x="585" y="284" text-anchor="middle" fill="#059669" font-size="10.5">chained overflow: the slots grow chains instead of rebuilding</text>
+<rect x="20" y="310" width="740" height="84" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="390" y="330" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">the dentry cache — the performance layer above EITHER table</text>
+<text x="390" y="350" text-anchor="middle" fill="#334155" font-size="11">name → inode results from recent lookups, held in memory — the second reference to a name costs no search at all</text>
+<text x="390" y="368" text-anchor="middle" fill="#1e293b" font-size="11">every path walk consults a directory per component — cache what is used repeatedly: 6.2’s TLB arithmetic, one level up</text>
+<text x="390" y="386" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="600">hit → served from memory · miss → the table underneath pays the search</text>
 </svg>`
 }
 
@@ -1467,47 +1467,47 @@ function os72DagWitnessSvg(): string {
   const box = (x: number, y: number, w: number, h: number, fill: string, stroke: string, sw: string): string =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
   return `<svg viewBox="0 0 780 456" role="img" aria-label="The DAG witness. The root directory branches to team and audit; both directories hold an entry named ledger.dat, and both entries point at ONE shared inode with link count 2 — one size, one set of block pointers, claiming blocks 20, 21, 22, 25 and 30 once. The link-count guard: deleting one entry takes the count 2 to 1 and the file stays alive; deleting the last entry takes it 1 to 0 and only then do the blocks return to the free map. Hard links to directories are forbidden, because an upward link would close a cycle; a symbolic link is a separate small file holding a path — safe, but it dangles when the target dies." ${font}>
-<text x="390" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the DAG witness — two paths, one inode, the link-count guard</text>
-${box(330, 44, 120, 32, '#fef3c7', '#16a34a', '1.5')}
-<text x="390" y="64" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">the root /</text>
+<text x="390" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the DAG witness — two paths, one inode, the link-count guard</text>
+${box(330, 44, 120, 32, '#e2e8f0', '#2563eb', '1.5')}
+<text x="390" y="64" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">the root /</text>
 ${arrow(350, 78, 240, 102, '#d97706')}
 ${arrow(430, 78, 540, 102, '#d97706')}
-${box(150, 106, 130, 30, '#fef3c7', '#16a34a', '1.5')}
-<text x="215" y="125" text-anchor="middle" fill="#166534" font-size="12" font-weight="600">team /</text>
-${box(500, 106, 130, 30, '#fef3c7', '#16a34a', '1.5')}
-<text x="565" y="125" text-anchor="middle" fill="#166534" font-size="12" font-weight="600">audit /</text>
+${box(150, 106, 130, 30, '#e2e8f0', '#2563eb', '1.5')}
+<text x="215" y="125" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">team /</text>
+${box(500, 106, 130, 30, '#e2e8f0', '#2563eb', '1.5')}
+<text x="565" y="125" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="600">audit /</text>
 ${arrow(200, 138, 180, 160, '#d97706')}
 ${arrow(580, 138, 600, 160, '#d97706')}
-${box(118, 162, 130, 30, '#ffedd5', '#ea580c', '1.8')}
-<text x="183" y="181" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">ledger.dat</text>
-${box(532, 162, 130, 30, '#ffedd5', '#ea580c', '1.8')}
-<text x="597" y="181" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">ledger.dat</text>
-<text x="390" y="182" text-anchor="middle" fill="#0d9488" font-size="11">two directory ENTRIES — two names, one file</text>
-${arrow(195, 194, 325, 220, '#ea580c')}
-${arrow(585, 194, 455, 220, '#ea580c')}
-${box(310, 216, 160, 58, '#ffedd5', '#ea580c', '2')}
-<text x="390" y="236" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">the ONE shared inode</text>
-<text x="390" y="254" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700">link count = 2</text>
-<text x="390" y="270" text-anchor="middle" fill="#0d9488" font-size="10">size · timestamps · the block pointers</text>
-${arrow(390, 276, 390, 296, '#16a34a')}
-${box(290, 300, 200, 30, '#fef3c7', '#16a34a', '1.5')}
-<text x="390" y="319" text-anchor="middle" fill="#166534" font-size="11" font-weight="600">blocks 20, 21, 22, 25, 30</text>
-<text x="390" y="350" text-anchor="middle" fill="#0d9488" font-size="10.5">one set of blocks — claimed once, seen from two doors</text>
-<rect x="16" y="300" width="256" height="118" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="144" y="318" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">why directories may not be hard-linked</text>
-<text x="28" y="338" fill="#0d9488" font-size="9.5">a link pointing upward closes a cycle —</text>
-<text x="28" y="354" fill="#0d9488" font-size="9.5">an unmarked traversal never terminates</text>
+${box(118, 162, 130, 30, '#e2e8f0', '#7c3aed', '1.8')}
+<text x="183" y="181" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">ledger.dat</text>
+${box(532, 162, 130, 30, '#e2e8f0', '#7c3aed', '1.8')}
+<text x="597" y="181" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">ledger.dat</text>
+<text x="390" y="182" text-anchor="middle" fill="#059669" font-size="11">two directory ENTRIES — two names, one file</text>
+${arrow(195, 194, 325, 220, '#7c3aed')}
+${arrow(585, 194, 455, 220, '#7c3aed')}
+${box(310, 216, 160, 58, '#e2e8f0', '#7c3aed', '2')}
+<text x="390" y="236" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">the ONE shared inode</text>
+<text x="390" y="254" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">link count = 2</text>
+<text x="390" y="270" text-anchor="middle" fill="#059669" font-size="10">size · timestamps · the block pointers</text>
+${arrow(390, 276, 390, 296, '#2563eb')}
+${box(290, 300, 200, 30, '#e2e8f0', '#2563eb', '1.5')}
+<text x="390" y="319" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="600">blocks 20, 21, 22, 25, 30</text>
+<text x="390" y="350" text-anchor="middle" fill="#059669" font-size="10.5">one set of blocks — claimed once, seen from two doors</text>
+<rect x="16" y="300" width="256" height="118" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="144" y="318" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">why directories may not be hard-linked</text>
+<text x="28" y="338" fill="#059669" font-size="9.5">a link pointing upward closes a cycle —</text>
+<text x="28" y="354" fill="#059669" font-size="9.5">an unmarked traversal never terminates</text>
 <text x="28" y="374" fill="#dc2626" font-size="9.5" font-weight="700">hard links to directories: FORBIDDEN</text>
 <text x="28" y="392" fill="#dc2626" font-size="9.5">the DAG stays acyclic by decree</text>
-<text x="28" y="408" fill="#0f766e" font-size="9.5">a symlink holds a PATH — but dangles</text>
-<rect x="508" y="300" width="256" height="118" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="636" y="318" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the link-count guard</text>
-<text x="520" y="338" fill="#166534" font-size="10">link the second name: count 1 → 2</text>
-<text x="520" y="356" fill="#0f766e" font-size="10">rm one entry: 2 → 1 · the file ALIVE</text>
+<text x="28" y="408" fill="#334155" font-size="9.5">a symlink holds a PATH — but dangles</text>
+<rect x="508" y="300" width="256" height="118" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="636" y="318" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the link-count guard</text>
+<text x="520" y="338" fill="#1e293b" font-size="10">link the second name: count 1 → 2</text>
+<text x="520" y="356" fill="#334155" font-size="10">rm one entry: 2 → 1 · the file ALIVE</text>
 <text x="520" y="376" fill="#dc2626" font-size="10" font-weight="700">rm the last entry: 1 → 0 · blocks FREED</text>
-<text x="520" y="396" fill="#ea580c" font-size="10" font-weight="600">freed at ZERO — never before</text>
-<text x="520" y="412" fill="#0d9488" font-size="9.5">zero is the only door to the free map</text>
-<text x="390" y="442" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="600">sharing is not copying — one edit through either path is visible through the other: one inode, one truth</text>
+<text x="520" y="396" fill="#7c3aed" font-size="10" font-weight="600">freed at ZERO — never before</text>
+<text x="520" y="412" fill="#059669" font-size="9.5">zero is the only door to the free map</text>
+<text x="390" y="442" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="600">sharing is not copying — one edit through either path is visible through the other: one inode, one truth</text>
 </svg>`
 }
 
@@ -1759,28 +1759,28 @@ function os73IoStackSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   const levels = [
-    { y: 40, n: 1, name: 'application', detail: 'write(fd, buf, 4096) — the call', fill: '#fef3c7' },
-    { y: 110, n: 2, name: 'system-call layer', detail: 'checks parameters, traps to kernel mode', fill: '#ffedd5' },
-    { y: 180, n: 3, name: 'page cache', detail: 'the write lands here first — dirty', fill: '#fef3c7' },
-    { y: 250, n: 4, name: 'block / device drivers', detail: 'the per-device queue — order decided here', fill: '#ffedd5' },
-    { y: 320, n: 5, name: 'device controller', detail: 'status · control · data-in · data-out', fill: '#fef3c7' },
-    { y: 390, n: 6, name: 'device', detail: 'platters · cylinders · the arm', fill: '#ffedd5' },
+    { y: 40, n: 1, name: 'application', detail: 'write(fd, buf, 4096) — the call', fill: '#e2e8f0' },
+    { y: 110, n: 2, name: 'system-call layer', detail: 'checks parameters, traps to kernel mode', fill: '#e2e8f0' },
+    { y: 180, n: 3, name: 'page cache', detail: 'the write lands here first — dirty', fill: '#e2e8f0' },
+    { y: 250, n: 4, name: 'block / device drivers', detail: 'the per-device queue — order decided here', fill: '#e2e8f0' },
+    { y: 320, n: 5, name: 'device controller', detail: 'status · control · data-in · data-out', fill: '#e2e8f0' },
+    { y: 390, n: 6, name: 'device', detail: 'platters · cylinders · the arm', fill: '#e2e8f0' },
   ]
   const boxes = levels
     .map(
       (l) =>
-        `<rect x="90" y="${l.y}" width="310" height="52" rx="8" fill="${l.fill}" stroke="#16a34a" stroke-width="1.5"/>` +
-        `<circle cx="112" cy="${l.y + 26}" r="10" fill="#16a34a"/>` +
+        `<rect x="90" y="${l.y}" width="310" height="52" rx="8" fill="${l.fill}" stroke="#2563eb" stroke-width="1.5"/>` +
+        `<circle cx="112" cy="${l.y + 26}" r="10" fill="#2563eb"/>` +
         `<text x="112" y="${l.y + 30}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${l.n}</text>` +
-        `<text x="255" y="${l.y + 22}" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">${l.name}</text>` +
-        `<text x="255" y="${l.y + 40}" text-anchor="middle" fill="#65a30d" font-size="11">${l.detail}</text>`
+        `<text x="255" y="${l.y + 22}" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">${l.name}</text>` +
+        `<text x="255" y="${l.y + 40}" text-anchor="middle" fill="#64748b" font-size="11">${l.detail}</text>`
     )
     .join('')
   const downs = [0, 1, 2, 3, 4]
     .map((i) => {
       const y1 = levels[i].y + 52
       const y2 = levels[i + 1].y
-      return `<line x1="160" y1="${y1 + 4}" x2="160" y2="${y2 - 11}" stroke="#0d9488" stroke-width="2"/>` + head(160, y2 - 4, 0, 1, '#0d9488')
+      return `<line x1="160" y1="${y1 + 4}" x2="160" y2="${y2 - 11}" stroke="#059669" stroke-width="2"/>` + head(160, y2 - 4, 0, 1, '#059669')
     })
     .join('')
   const ups = [1, 2, 3]
@@ -1791,23 +1791,23 @@ function os73IoStackSvg(): string {
     })
     .join('')
   return `<svg viewBox="0 0 660 480" role="img" aria-label="The I/O stack as a ladder: an application write descends through the system-call layer, the page cache, and the block and device drivers to the device controller and the device itself; the completion interrupt climbs back up in amber, and a dashed DMA bypass carries the block between memory and the controller without the CPU — one interrupt at the end." ${font}>
-<text x="330" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the I/O stack — a write’s six-floor ladder, and the bypass around the CPU</text>
-<line x1="78" y1="40" x2="78" y2="92" stroke="#5eead4" stroke-width="1" stroke-dasharray="3,4"/>
-<line x1="78" y1="110" x2="78" y2="302" stroke="#5eead4" stroke-width="1" stroke-dasharray="3,4"/>
-<line x1="78" y1="320" x2="78" y2="442" stroke="#5eead4" stroke-width="1" stroke-dasharray="3,4"/>
-<text x="24" y="70" fill="#0f766e" font-size="10.5">user</text>
-<text x="24" y="210" fill="#0f766e" font-size="10.5">kernel</text>
-<text x="24" y="388" fill="#0f766e" font-size="10.5">hardware</text>
+<text x="330" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the I/O stack — a write’s six-floor ladder, and the bypass around the CPU</text>
+<line x1="78" y1="40" x2="78" y2="92" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,4"/>
+<line x1="78" y1="110" x2="78" y2="302" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,4"/>
+<line x1="78" y1="320" x2="78" y2="442" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,4"/>
+<text x="24" y="70" fill="#334155" font-size="10.5">user</text>
+<text x="24" y="210" fill="#334155" font-size="10.5">kernel</text>
+<text x="24" y="388" fill="#334155" font-size="10.5">hardware</text>
 ${boxes}
 ${downs}
 ${ups}
-<polyline points="400,206 560,206 560,346 424,346" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(416, 346, -1, 0, '#ea580c')}
-<text x="416" y="248" fill="#ea580c" font-size="11">DMA — the controller</text>
-<text x="416" y="264" fill="#ea580c" font-size="11">moves the block itself;</text>
-<text x="416" y="280" fill="#ea580c" font-size="11">the CPU is freed —</text>
-<text x="416" y="296" fill="#ea580c" font-size="11">one interrupt at the end</text>
-<text x="330" y="468" text-anchor="middle" fill="#0f766e" font-size="10.5">teal = the request’s way down · amber = the completion interrupt · orange dashed = the DMA bypass</text>
+<polyline points="400,206 560,206 560,346 424,346" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(416, 346, -1, 0, '#7c3aed')}
+<text x="416" y="248" fill="#7c3aed" font-size="11">DMA — the controller</text>
+<text x="416" y="264" fill="#7c3aed" font-size="11">moves the block itself;</text>
+<text x="416" y="280" fill="#7c3aed" font-size="11">the CPU is freed —</text>
+<text x="416" y="296" fill="#7c3aed" font-size="11">one interrupt at the end</text>
+<text x="330" y="468" text-anchor="middle" fill="#334155" font-size="10.5">teal = the request’s way down · amber = the completion interrupt · orange dashed = the DMA bypass</text>
 </svg>`
 }
 
@@ -1967,44 +1967,44 @@ function os73WriteBackPanelSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   const box = (x: number, y: number, w: number, fill: string) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="32" rx="6" fill="${fill}" stroke="#16a34a" stroke-width="1.5"/>`
+    `<rect x="${x}" y="${y}" width="${w}" height="32" rx="6" fill="${fill}" stroke="#2563eb" stroke-width="1.5"/>`
   const label = (x: number, y: number, t: string) =>
-    `<text x="${x}" y="${y}" text-anchor="middle" fill="#166534" font-size="11">${t}</text>`
+    `<text x="${x}" y="${y}" text-anchor="middle" fill="#1e293b" font-size="11">${t}</text>`
   return `<svg viewBox="0 0 680 300" role="img" aria-label="Two panels contrast write-through and write-back for one write call: write-through passes through the page cache to the platter and returns only after the disk confirms; write-back marks the page dirty, returns immediately, and a lazy flush reaches the platter later — the gap between return and flush is the crash window that lesson 7.4’s journal closes." ${font}>
-<text x="340" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">one write, two policies — the moment of return is the whole difference</text>
-<rect x="16" y="36" width="316" height="226" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="174" y="56" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">write-through — safe, slow</text>
-${box(94, 70, 160, '#ffedd5')}
+<text x="340" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">one write, two policies — the moment of return is the whole difference</text>
+<rect x="16" y="36" width="316" height="226" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="174" y="56" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">write-through — safe, slow</text>
+${box(94, 70, 160, '#e2e8f0')}
 ${label(174, 90, 'the write() call')}
-${box(94, 118, 160, '#ffedd5')}
+${box(94, 118, 160, '#e2e8f0')}
 ${label(174, 138, 'page cache — passes through')}
-${box(94, 166, 160, '#ffedd5')}
+${box(94, 166, 160, '#e2e8f0')}
 ${label(174, 186, 'the platter — confirmed')}
-<line x1="174" y1="104" x2="174" y2="112" stroke="#ea580c" stroke-width="2"/>
-${head(174, 114, 0, 1, '#ea580c')}
-<line x1="174" y1="152" x2="174" y2="160" stroke="#ea580c" stroke-width="2"/>
-${head(174, 162, 0, 1, '#ea580c')}
-<polyline points="258,182 292,182 292,86 264,86" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>
-${head(258, 86, -1, 0, '#0d9488')}
-<text x="174" y="232" text-anchor="middle" fill="#65a30d" font-size="10.5">the call returns only after the platter confirms</text>
-<text x="174" y="246" text-anchor="middle" fill="#65a30d" font-size="10.5">— every write pays the chasm, every time</text>
-<rect x="348" y="36" width="316" height="226" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="506" y="56" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">write-back — lazy, fast, honest risk</text>
-${box(426, 70, 160, '#fef3c7')}
+<line x1="174" y1="104" x2="174" y2="112" stroke="#7c3aed" stroke-width="2"/>
+${head(174, 114, 0, 1, '#7c3aed')}
+<line x1="174" y1="152" x2="174" y2="160" stroke="#7c3aed" stroke-width="2"/>
+${head(174, 162, 0, 1, '#7c3aed')}
+<polyline points="258,182 292,182 292,86 264,86" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+${head(258, 86, -1, 0, '#059669')}
+<text x="174" y="232" text-anchor="middle" fill="#64748b" font-size="10.5">the call returns only after the platter confirms</text>
+<text x="174" y="246" text-anchor="middle" fill="#64748b" font-size="10.5">— every write pays the chasm, every time</text>
+<rect x="348" y="36" width="316" height="226" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="506" y="56" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">write-back — lazy, fast, honest risk</text>
+${box(426, 70, 160, '#e2e8f0')}
 ${label(506, 90, 'the write() call')}
-${box(426, 118, 160, '#fef3c7')}
+${box(426, 118, 160, '#e2e8f0')}
 ${label(506, 138, 'page cache — marked dirty')}
-<circle cx="586" cy="118" r="9" fill="#ea580c"/>
+<circle cx="586" cy="118" r="9" fill="#7c3aed"/>
 <text x="586" y="122" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">D</text>
-${box(426, 166, 150, '#fef3c7')}
+${box(426, 166, 150, '#e2e8f0')}
 ${label(501, 186, 'the platter — eventually')}
-<line x1="506" y1="104" x2="506" y2="112" stroke="#ea580c" stroke-width="2"/>
-${head(506, 114, 0, 1, '#ea580c')}
+<line x1="506" y1="104" x2="506" y2="112" stroke="#7c3aed" stroke-width="2"/>
+${head(506, 114, 0, 1, '#7c3aed')}
 <line x1="506" y1="152" x2="506" y2="160" stroke="#d97706" stroke-width="2" stroke-dasharray="4,3"/>
 ${head(506, 162, 0, 1, '#d97706')}
 <text x="432" y="161" fill="#d97706" font-size="9">lazy flush</text>
-<polyline points="422,134 398,134 398,86 414,86" fill="none" stroke="#0d9488" stroke-width="2" stroke-dasharray="5,4"/>
-${head(420, 86, 1, 0, '#0d9488')}
+<polyline points="422,134 398,134 398,86 414,86" fill="none" stroke="#059669" stroke-width="2" stroke-dasharray="5,4"/>
+${head(420, 86, 1, 0, '#059669')}
 <line x1="636" y1="138" x2="636" y2="180" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4,3"/>
 ${head(636, 136, 0, -1, '#dc2626')}
 ${head(636, 182, 0, 1, '#dc2626')}
@@ -2012,7 +2012,7 @@ ${head(636, 182, 0, 1, '#dc2626')}
 <text x="628" y="170" text-anchor="end" fill="#dc2626" font-size="10.5" font-weight="700">window</text>
 <text x="506" y="232" text-anchor="middle" fill="#dc2626" font-size="10.5">a crash inside the window loses the dirty write</text>
 <text x="506" y="246" text-anchor="middle" fill="#dc2626" font-size="10.5">— lesson 7.4’s journal closes it</text>
-<text x="340" y="282" text-anchor="middle" fill="#0f766e" font-size="10">solid orange = the write descends · dashed teal = the call returns · dashed amber = the lazy flush · red = the crash window</text>
+<text x="340" y="282" text-anchor="middle" fill="#334155" font-size="10">solid orange = the write descends · dashed teal = the call returns · dashed amber = the lazy flush · red = the crash window</text>
 </svg>`
 }
 
@@ -2022,45 +2022,45 @@ function os73StarvationWitnessSvg(): string {
   const cyls = [0, 9, 12, 34, 40, 58, 78, 90, 99]
   const reqs = [9, 12, 34, 58, 78]
   const ticks = cyls
-    .map((c) => `<line x1="${cx(c).toFixed(1)}" y1="47" x2="${cx(c).toFixed(1)}" y2="57" stroke="#0f766e" stroke-width="1.2"/>`)
+    .map((c) => `<line x1="${cx(c).toFixed(1)}" y1="47" x2="${cx(c).toFixed(1)}" y2="57" stroke="#334155" stroke-width="1.2"/>`)
     .join('')
   const dots = reqs.map((c) => `<circle cx="${cx(c).toFixed(1)}" cy="52" r="3.5" fill="#d97706"/>`).join('')
   const nums = cyls
-    .map((c) => `<text x="${cx(c).toFixed(1)}" y="70" text-anchor="middle" fill="#0f766e" font-size="10">${c}</text>`)
+    .map((c) => `<text x="${cx(c).toFixed(1)}" y="70" text-anchor="middle" fill="#334155" font-size="10">${c}</text>`)
     .join('')
   const rows = [
-    ['1', 'cylinder 34', '6', '56 away', '#166534'],
-    ['2', 'cylinder 12', '22', '78 away', '#166534'],
+    ['1', 'cylinder 34', '6', '56 away', '#1e293b'],
+    ['2', 'cylinder 12', '22', '78 away', '#1e293b'],
     ['3', 'cylinder 9', '3', '81 away — the peak', '#dc2626'],
-    ['4', 'cylinder 58', '49', '32 away', '#166534'],
-    ['5', 'cylinder 78', '20', '12 away', '#166534'],
-    ['6', 'cylinder 90', '12', 'served — the queue is empty', '#16a34a'],
+    ['4', 'cylinder 58', '49', '32 away', '#1e293b'],
+    ['5', 'cylinder 78', '20', '12 away', '#1e293b'],
+    ['6', 'cylinder 90', '12', 'served — the queue is empty', '#2563eb'],
   ]
   const seps = [106, 130, 156, 182, 208, 234, 260]
-    .map((y) => `<line x1="70" y1="${y}" x2="610" y2="${y}" stroke="#fcd34d" stroke-width="1"/>`)
+    .map((y) => `<line x1="70" y1="${y}" x2="610" y2="${y}" stroke="#94a3b8" stroke-width="1"/>`)
     .join('')
   const table = rows
     .map(
       (r, i) =>
-        `<text x="90" y="${124 + 26 * i}" fill="#166534" font-size="11">${r[0]}</text>` +
-        `<text x="170" y="${124 + 26 * i}" fill="#166534" font-size="11">${r[1]}</text>` +
+        `<text x="90" y="${124 + 26 * i}" fill="#1e293b" font-size="11">${r[0]}</text>` +
+        `<text x="170" y="${124 + 26 * i}" fill="#1e293b" font-size="11">${r[1]}</text>` +
         `<text x="330" y="${124 + 26 * i}" fill="#d97706" font-size="11" font-weight="700">${r[2]}</text>` +
-        `<text x="430" y="${124 + 26 * i}" fill="${r[4]}" font-size="11"${r[4] === '#166534' ? '' : ' font-weight="700"'}>${r[3]}</text>`
+        `<text x="430" y="${124 + 26 * i}" fill="${r[4]}" font-size="11"${r[4] === '#1e293b' ? '' : ' font-weight="700"'}>${r[3]}</text>`
     )
     .join('')
   return `<svg viewBox="0 0 680 308" role="img" aria-label="The starvation witness: on the pinned queue with head at 40, SSTF’s greedy picks are 34, 12, 9, 58, 78 and finally 90 — although 90 arrived fourth of six. Its distance from the head grows from 50 to 56, 78 and 81 cylinders before shrinking to 32 and 12; under a sustained stream of nearer requests it would never be served." ${font}>
-<text x="340" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the starvation witness — request 90 arrived fourth; SSTF serves it sixth</text>
-<line x1="60" y1="52" x2="615" y2="52" stroke="#0f766e" stroke-width="1.5"/>
+<text x="340" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the starvation witness — request 90 arrived fourth; SSTF serves it sixth</text>
+<line x1="60" y1="52" x2="615" y2="52" stroke="#334155" stroke-width="1.5"/>
 ${ticks}
 ${dots}
 <circle cx="${cx(90).toFixed(1)}" cy="52" r="4.5" fill="#dc2626"/>
-<polygon points="284,46.5 289.5,52 284,57.5 278.5,52" fill="#0d9488"/>
+<polygon points="284,46.5 289.5,52 284,57.5 278.5,52" fill="#059669"/>
 ${nums}
 <text x="${cx(90).toFixed(1)}" y="38" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">90 — arrived 4th</text>
-<text x="90" y="98" fill="#166534" font-size="11" font-weight="700">pick</text>
-<text x="170" y="98" fill="#166534" font-size="11" font-weight="700">chosen (nearest)</text>
-<text x="330" y="98" fill="#166534" font-size="11" font-weight="700">walked</text>
-<text x="430" y="98" fill="#166534" font-size="11" font-weight="700">where 90 sits now</text>
+<text x="90" y="98" fill="#1e293b" font-size="11" font-weight="700">pick</text>
+<text x="170" y="98" fill="#1e293b" font-size="11" font-weight="700">chosen (nearest)</text>
+<text x="330" y="98" fill="#1e293b" font-size="11" font-weight="700">walked</text>
+<text x="430" y="98" fill="#1e293b" font-size="11" font-weight="700">where 90 sits now</text>
 ${seps}
 ${table}
 <text x="340" y="284" text-anchor="middle" fill="#dc2626" font-size="10.5">90 starts 50 cylinders away and drifts out to 81 while nearer requests keep winning the greed</text>
@@ -2074,22 +2074,22 @@ function os73FourSchedulersSvg(): string {
   const X = (c: number) => 70 + 5.4 * c
   const gridC = [9, 12, 34, 58, 78, 90]
   const grid = gridC
-    .map((c) => `<line x1="${X(c).toFixed(1)}" y1="90" x2="${X(c).toFixed(1)}" y2="528" stroke="#5eead4" stroke-width="0.75" stroke-dasharray="1,6"/>`)
+    .map((c) => `<line x1="${X(c).toFixed(1)}" y1="90" x2="${X(c).toFixed(1)}" y2="528" stroke="#94a3b8" stroke-width="0.75" stroke-dasharray="1,6"/>`)
     .join('')
   const rulerC = [0, 9, 12, 34, 40, 58, 78, 90, 99]
   const ticks = rulerC
-    .map((c) => `<line x1="${X(c).toFixed(1)}" y1="44" x2="${X(c).toFixed(1)}" y2="52" stroke="#0f766e" stroke-width="1.2"/>`)
+    .map((c) => `<line x1="${X(c).toFixed(1)}" y1="44" x2="${X(c).toFixed(1)}" y2="52" stroke="#334155" stroke-width="1.2"/>`)
     .join('')
   const nums = rulerC
-    .map((c) => `<text x="${X(c).toFixed(1)}" y="64" text-anchor="middle" fill="#0f766e" font-size="10">${c}</text>`)
+    .map((c) => `<text x="${X(c).toFixed(1)}" y="64" text-anchor="middle" fill="#334155" font-size="10">${c}</text>`)
     .join('')
   const dots = [9, 12, 34, 58, 78, 90]
     .map((c) => `<circle cx="${X(c).toFixed(1)}" cy="48" r="3.5" fill="#d97706"/>`)
     .join('')
   const seps = [96, 204, 312, 420]
-    .map((y) => `<line x1="36" y1="${y}" x2="644" y2="${y}" stroke="#fcd34d" stroke-width="1" stroke-dasharray="2,4"/>`)
+    .map((y) => `<line x1="36" y1="${y}" x2="644" y2="${y}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="2,4"/>`)
     .join('')
-  const diamond = (y: number) => `<polygon points="286,${y - 5} 291,${y} 286,${y + 5} 281,${y}" fill="#0d9488"/>`
+  const diamond = (y: number) => `<polygon points="286,${y - 5} 291,${y} 286,${y + 5} 281,${y}" fill="#059669"/>`
   const badge = (x: number, y: number, n: number, fill: string) =>
     `<circle cx="${x.toFixed(1)}" cy="${y}" r="7.5" fill="${fill}"/>` +
     `<text x="${x.toFixed(1)}" y="${y + 3.5}" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">${n}</text>`
@@ -2108,38 +2108,38 @@ function os73FourSchedulersSvg(): string {
       .join('')
     return (
       diamond(Y(0)) + start + body + badges +
-      `<line x1="70" y1="${top + 103}" x2="605" y2="${top + 103}" stroke="#5eead4" stroke-width="1" stroke-dasharray="3,4"/>`
+      `<line x1="70" y1="${top + 103}" x2="605" y2="${top + 103}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,4"/>`
     )
   }
   const lanes = [
-    { top: 100, color: '#ea580c', seq: [40, 12, 78, 9, 90, 34, 58], title: 'FCFS — the arrival order: 12 · 78 · 9 · 90 · 34 · 58', total: 'total 324' },
+    { top: 100, color: '#7c3aed', seq: [40, 12, 78, 9, 90, 34, 58], title: 'FCFS — the arrival order: 12 · 78 · 9 · 90 · 34 · 58', total: 'total 324' },
     { top: 208, color: '#d97706', seq: [40, 34, 12, 9, 58, 78, 90], title: 'SSTF — greed picks the nearest: 34 · 12 · 9 · 58 · 78 · 90', total: 'total 112' },
-    { top: 316, color: '#16a34a', seq: [40, 58, 78, 90, 34, 12, 9], title: 'SCAN (up) — the elevator: up 58 · 78 · 90, down 34 · 12 · 9', total: 'total 131' },
-    { top: 424, color: '#0d9488', seq: [40, 58, 78, 90, 9, 12, 34], title: 'C-SCAN — one-way: up 58 · 78 · 90, wrap to 0, up 9 · 12 · 34', total: 'total 84 charged' },
+    { top: 316, color: '#2563eb', seq: [40, 58, 78, 90, 34, 12, 9], title: 'SCAN (up) — the elevator: up 58 · 78 · 90, down 34 · 12 · 9', total: 'total 131' },
+    { top: 424, color: '#059669', seq: [40, 58, 78, 90, 9, 12, 34], title: 'C-SCAN — one-way: up 58 · 78 · 90, wrap to 0, up 9 · 12 · 34', total: 'total 84 charged' },
   ]
   const laneArt = lanes
     .map(
       (l) =>
-        `<text x="70" y="${l.top + 16}" fill="#166534" font-size="11">${l.title}</text>` +
+        `<text x="70" y="${l.top + 16}" fill="#1e293b" font-size="11">${l.title}</text>` +
         `<text x="604" y="${l.top + 16}" text-anchor="end" fill="${l.color}" font-size="12.5" font-weight="700">${l.total}</text>` +
         walk(l.top, l.seq, l.color, l === lanes[3])
     )
     .join('')
   return `<svg viewBox="0 0 680 548" role="img" aria-label="Four disk-scheduling walks on one cylinder axis from 0 to 99: head starts at cylinder 40 with requests 12, 78, 9, 90, 34 and 58. FCFS follows arrival order for 324 cylinders; SSTF picks 34, 12, 9, 58, 78, 90 for 112; SCAN sweeps up through 58, 78, 90 then down through 34, 12, 9 for 131; C-SCAN sweeps up to 90, wraps to 0, and rises through 9, 12, 34 for 84 charged cylinders." ${font}>
-<text x="340" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">one queue, four walks — head at 40 · requests arrive 12, 78, 9, 90, 34, 58</text>
-<line x1="70" y1="48" x2="605" y2="48" stroke="#0f766e" stroke-width="1.5"/>
+<text x="340" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">one queue, four walks — head at 40 · requests arrive 12, 78, 9, 90, 34, 58</text>
+<line x1="70" y1="48" x2="605" y2="48" stroke="#334155" stroke-width="1.5"/>
 ${ticks}
 ${dots}
-<polygon points="286,42.5 291.5,48 286,53.5 280.5,48" fill="#0d9488"/>
+<polygon points="286,42.5 291.5,48 286,53.5 280.5,48" fill="#059669"/>
 ${nums}
-<text x="286" y="36" text-anchor="middle" fill="#0d9488" font-size="10" font-weight="700">head at 40</text>
-<text x="340" y="80" text-anchor="middle" fill="#0f766e" font-size="10">amber dots = the six pending requests · teal diamond = the head starts at cylinder 40</text>
+<text x="286" y="36" text-anchor="middle" fill="#059669" font-size="10" font-weight="700">head at 40</text>
+<text x="340" y="80" text-anchor="middle" fill="#334155" font-size="10">amber dots = the six pending requests · teal diamond = the head starts at cylinder 40</text>
 ${seps}
 ${grid}
 ${laneArt}
-<text x="568" y="377" fill="#16a34a" font-size="9.5" ${halo}>the turn at 90 —</text>
-<text x="568" y="389" fill="#16a34a" font-size="9.5" ${halo}>no request above it</text>
-<text x="330" y="472" text-anchor="middle" fill="#0d9488" font-size="9.5" ${halo}>wrap to 0 — the return services nobody</text>
+<text x="568" y="377" fill="#2563eb" font-size="9.5" ${halo}>the turn at 90 —</text>
+<text x="568" y="389" fill="#2563eb" font-size="9.5" ${halo}>no request above it</text>
+<text x="330" y="472" text-anchor="middle" fill="#059669" font-size="9.5" ${halo}>wrap to 0 — the return services nobody</text>
 </svg>`
 }
 
@@ -2373,12 +2373,12 @@ function os73LatencyChasmSvg(): string {
     ['100 s', 340],
   ]
   const ruler =
-    `<line x1="120" y1="40" x2="120" y2="340" stroke="#0f766e" stroke-width="1.5"/>` +
+    `<line x1="120" y1="40" x2="120" y2="340" stroke="#334155" stroke-width="1.5"/>` +
     decades
       .map(
         (d) =>
-          `<line x1="114" y1="${d[1]}" x2="126" y2="${d[1]}" stroke="#0f766e" stroke-width="1.2"/>` +
-          `<text x="108" y="${Number(d[1]) + 3}" text-anchor="end" fill="#0f766e" font-size="9.5">${d[0]}</text>`
+          `<line x1="114" y1="${d[1]}" x2="126" y2="${d[1]}" stroke="#334155" stroke-width="1.2"/>` +
+          `<text x="108" y="${Number(d[1]) + 3}" text-anchor="end" fill="#334155" font-size="9.5">${d[0]}</text>`
       )
       .join('')
   const tiers = [
@@ -2390,30 +2390,30 @@ function os73LatencyChasmSvg(): string {
   const tierArt = tiers
     .map(
       (t) =>
-        `<line x1="120" y1="${t.y}" x2="148" y2="${t.y}" stroke="#16a34a" stroke-width="2"/>` +
-        `<text x="156" y="${t.y - 1}" fill="#166534" font-size="12" font-weight="700">${t.name}</text>` +
-        `<text x="156" y="${t.y + 13}" fill="#65a30d" font-size="10">${t.note}</text>`
+        `<line x1="120" y1="${t.y}" x2="148" y2="${t.y}" stroke="#2563eb" stroke-width="2"/>` +
+        `<text x="156" y="${t.y - 1}" fill="#1e293b" font-size="12" font-weight="700">${t.name}</text>` +
+        `<text x="156" y="${t.y + 13}" fill="#64748b" font-size="10">${t.note}</text>`
     )
     .join('')
   const bracket = (y1: number, y2: number) =>
-    `<line x1="470" y1="${y1}" x2="470" y2="${y2}" stroke="#ea580c" stroke-width="1.5"/>` +
-    head(470, y1 - 2, 0, -1, '#ea580c') +
-    head(470, y2 + 2, 0, 1, '#ea580c')
+    `<line x1="470" y1="${y1}" x2="470" y2="${y2}" stroke="#7c3aed" stroke-width="1.5"/>` +
+    head(470, y1 - 2, 0, -1, '#7c3aed') +
+    head(470, y2 + 2, 0, 1, '#7c3aed')
   return `<svg viewBox="0 0 680 384" role="img" aria-label="A logarithmic ladder of access latency: L2 cache at 8 nanoseconds, main memory at 60 nanoseconds, hard-disk access at 15 milliseconds, and tape at 60 seconds. The memory-to-disk step alone is a factor of 250,000 — at human scale, if one memory access took a second, one disk access would take about 2.9 days; disk to tape is another factor of 4,000." ${font}>
-<text x="340" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the latency chasm — a logarithmic ladder of one machine’s speeds</text>
+<text x="340" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the latency chasm — a logarithmic ladder of one machine’s speeds</text>
 ${ruler}
 ${tierArt}
 ${bracket(72, 84)}
-<text x="480" y="81" fill="#ea580c" font-size="11" font-weight="700">×7.5</text>
+<text x="480" y="81" fill="#7c3aed" font-size="11" font-weight="700">×7.5</text>
 ${bracket(96, 228)}
-<text x="480" y="150" fill="#ea580c" font-size="13" font-weight="700">×250,000</text>
-<text x="480" y="166" fill="#65a30d" font-size="10">memory to disk</text>
-<text x="480" y="182" fill="#65a30d" font-size="9.5">human scale: if memory took 1 s,</text>
-<text x="480" y="196" fill="#65a30d" font-size="9.5">one disk access takes about 2.9 days</text>
+<text x="480" y="150" fill="#7c3aed" font-size="13" font-weight="700">×250,000</text>
+<text x="480" y="166" fill="#64748b" font-size="10">memory to disk</text>
+<text x="480" y="182" fill="#64748b" font-size="9.5">human scale: if memory took 1 s,</text>
+<text x="480" y="196" fill="#64748b" font-size="9.5">one disk access takes about 2.9 days</text>
 ${bracket(244, 326)}
-<text x="480" y="278" fill="#ea580c" font-size="13" font-weight="700">×4,000</text>
-<text x="480" y="294" fill="#65a30d" font-size="10">disk to tape</text>
-<text x="340" y="370" text-anchor="middle" fill="#0d9488" font-size="11">the page cache exists because the chasm does — a cache hit never crosses it</text>
+<text x="480" y="278" fill="#7c3aed" font-size="13" font-weight="700">×4,000</text>
+<text x="480" y="294" fill="#64748b" font-size="10">disk to tape</text>
+<text x="340" y="370" text-anchor="middle" fill="#059669" font-size="11">the page cache exists because the chasm does — a cache hit never crosses it</text>
 </svg>`
 }
 
@@ -2665,50 +2665,50 @@ function os74CrashWindowSvg(): string {
   const bolt = (cx: number): string =>
     `<polygon points="${cx - 7},176 ${cx - 1},176 ${cx - 5},194 ${cx - 1},194 ${cx - 6},214 ${cx + 5},196 ${cx + 1},196 ${cx + 7},176" fill="#dc2626"/>`
   const chip = (x: number, w: number, label: string, dead: boolean): string =>
-    `<rect x="${x}" y="182" width="${w}" height="24" rx="5" fill="#ffedd5" stroke="${dead ? '#dc2626' : '#16a34a'}" stroke-width="1.4"${dead ? ' stroke-dasharray="4,3"' : ''}/>` +
-    `<text x="${x + w / 2}" y="198" text-anchor="middle" fill="${dead ? '#dc2626' : '#166534'}" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
+    `<rect x="${x}" y="182" width="${w}" height="24" rx="5" fill="#e2e8f0" stroke="${dead ? '#dc2626' : '#2563eb'}" stroke-width="1.4"${dead ? ' stroke-dasharray="4,3"' : ''}/>` +
+    `<text x="${x + w / 2}" y="198" text-anchor="middle" fill="${dead ? '#dc2626' : '#1e293b'}" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
   const flowRow = (x1: number, x2: number, cx: number): string =>
-    `<line x1="${x1}" y1="194" x2="${x1 + 14}" y2="194" stroke="#0d9488" stroke-width="1.6"/>` +
-    head(x1 + 22, 194, 1, 0, '#0d9488') +
+    `<line x1="${x1}" y1="194" x2="${x1 + 14}" y2="194" stroke="#059669" stroke-width="1.6"/>` +
+    head(x1 + 22, 194, 1, 0, '#059669') +
     bolt(cx) +
-    `<line x1="${x2 - 22}" y1="194" x2="${x2 - 8}" y2="194" stroke="#0d9488" stroke-width="1.6"/>` +
-    head(x2, 194, 1, 0, '#0d9488')
+    `<line x1="${x2 - 22}" y1="194" x2="${x2 - 8}" y2="194" stroke="#059669" stroke-width="1.6"/>` +
+    head(x2, 194, 1, 0, '#059669')
   const detail = (x: number, y: number, txt: string, color: string, bold: boolean): string =>
     `<text x="${x}" y="${y}" fill="${color}" font-size="10.6"${bold ? ' font-weight="700"' : ''} ${halo}>${txt}</text>`
   return `<svg viewBox="0 0 680 432" role="img" aria-label="The crash window for one append: the payload write puts data C into block 30, and the bookkeeping write updates the inode size from 4100 to 4600 plus the free-map bit — two separate disk writes with no atomicity between them. Under order A, data first, a crash between the writes leaves the orphaned block: the bytes are on the platter but the size still reads 4100, so the block is paid for and invisible, and the free-map bit may say used while nothing reaches it — space leaked. Under order B, metadata first, a crash leaves the file claiming garbage: the size says 500 more bytes exist at offsets 4100 through 4599, but block 30 still holds its old stale bytes, so readers get lies. The reorder is the whole problem: order only chooses which lie." ${font}>
-<text x="340" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the crash window — one append, two writes, and the lightning between them</text>
-<rect x="24" y="40" width="306" height="62" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="40" y="62" fill="#166534" font-size="12.5" font-weight="700">write 1 — the payload</text>
-<text x="40" y="82" fill="#65a30d" font-size="11">block 30 ← data C · the record’s bytes</text>
-<rect x="350" y="40" width="306" height="62" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-<text x="366" y="62" fill="#166534" font-size="12.5" font-weight="700">write 2 — the bookkeeping</text>
-<text x="366" y="82" fill="#65a30d" font-size="11">inode.size ← 4100 → 4600 · the free-map bit</text>
-<text x="340" y="122" text-anchor="middle" fill="#0f766e" font-size="11.5" ${halo}>one logical append = two separate disk writes — the disk sells no all-or-nothing pair</text>
-<rect x="24" y="140" width="306" height="248" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>
-<text x="177" y="164" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">order A — data first</text>
+<text x="340" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the crash window — one append, two writes, and the lightning between them</text>
+<rect x="24" y="40" width="306" height="62" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="40" y="62" fill="#1e293b" font-size="12.5" font-weight="700">write 1 — the payload</text>
+<text x="40" y="82" fill="#64748b" font-size="11">block 30 ← data C · the record’s bytes</text>
+<rect x="350" y="40" width="306" height="62" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="366" y="62" fill="#1e293b" font-size="12.5" font-weight="700">write 2 — the bookkeeping</text>
+<text x="366" y="82" fill="#64748b" font-size="11">inode.size ← 4100 → 4600 · the free-map bit</text>
+<text x="340" y="122" text-anchor="middle" fill="#334155" font-size="11.5" ${halo}>one logical append = two separate disk writes — the disk sells no all-or-nothing pair</text>
+<rect x="24" y="140" width="306" height="248" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="177" y="164" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">order A — data first</text>
 ${chip(40, 80, 'payload ✓', false)}
 ${flowRow(124, 190, 155)}
 ${chip(190, 92, 'size ✗ lost', true)}
 <text x="177" y="226" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="600" ${halo}>the crash lands between the two writes</text>
 <text x="177" y="254" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700" ${halo}>outcome (i) — the orphaned block</text>
-${detail(40, 278, 'block 30 holds C, the size still reads 4100', '#166534', false)}
-${detail(40, 296, 'paid for, invisible — no path reaches it', '#65a30d', false)}
-${detail(40, 314, 'the free-map bit may say used: space leaked', '#65a30d', false)}
-<rect x="40" y="334" width="274" height="26" rx="5" fill="#ffedd5" stroke="#0d9488" stroke-width="1.2"/>
-<text x="177" y="351" text-anchor="middle" fill="#0f766e" font-size="10.2" font-weight="600" ${halo}>the lesser lie — wasted space, not falsehood</text>
-<rect x="350" y="140" width="306" height="248" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
-<text x="503" y="164" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">order B — metadata first</text>
+${detail(40, 278, 'block 30 holds C, the size still reads 4100', '#1e293b', false)}
+${detail(40, 296, 'paid for, invisible — no path reaches it', '#64748b', false)}
+${detail(40, 314, 'the free-map bit may say used: space leaked', '#64748b', false)}
+<rect x="40" y="334" width="274" height="26" rx="5" fill="#e2e8f0" stroke="#059669" stroke-width="1.2"/>
+<text x="177" y="351" text-anchor="middle" fill="#334155" font-size="10.2" font-weight="600" ${halo}>the lesser lie — wasted space, not falsehood</text>
+<rect x="350" y="140" width="306" height="248" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="503" y="164" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">order B — metadata first</text>
 ${chip(366, 92, 'size 4600 ✓', false)}
 ${flowRow(462, 524, 489)}
 ${chip(524, 80, 'payload ✗', true)}
 <text x="503" y="226" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="600" ${halo}>the crash lands between the two writes</text>
 <text x="503" y="254" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700" ${halo}>outcome (ii) — the file claims garbage</text>
-${detail(366, 278, 'the size says 500 more bytes — 4100..4599', '#166534', false)}
-${detail(366, 296, 'block 30 still holds its old, stale bytes', '#65a30d', false)}
-${detail(366, 314, 'readers get lies with the system’s blessing', '#65a30d', false)}
-<rect x="366" y="334" width="274" height="26" rx="5" fill="#fef3c7" stroke="#dc2626" stroke-width="1.2"/>
+${detail(366, 278, 'the size says 500 more bytes — 4100..4599', '#1e293b', false)}
+${detail(366, 296, 'block 30 still holds its old, stale bytes', '#64748b', false)}
+${detail(366, 314, 'readers get lies with the system’s blessing', '#64748b', false)}
+<rect x="366" y="334" width="274" height="26" rx="5" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.2"/>
 <text x="503" y="351" text-anchor="middle" fill="#dc2626" font-size="10.2" font-weight="600" ${halo}>the worse lie — falsehood, served as content</text>
-<text x="340" y="414" text-anchor="middle" fill="#0d9488" font-size="11.5" ${halo}>the reorder is the whole problem — order only chooses which lie</text>
+<text x="340" y="414" text-anchor="middle" fill="#059669" font-size="11.5" ${halo}>the reorder is the whole problem — order only chooses which lie</text>
 </svg>`
 }
 
@@ -2735,26 +2735,26 @@ function os74JournalLedgerSvg(): string {
     op2: string,
     committed: boolean,
   ): string => {
-    const stroke = committed ? '#16a34a' : '#dc2626'
+    const stroke = committed ? '#2563eb' : '#dc2626'
     const badge = `<rect x="${x + 10}" y="82" width="44" height="20" rx="10" fill="${stroke}"/>` +
       `<text x="${x + 32}" y="96" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="700">${name}</text>`
-    const ops = `<text x="${x + 10}" y="124" fill="#166534" font-size="11.5" font-weight="600" ${halo}>${op1}</text>` +
-      `<text x="${x + 10}" y="142" fill="#166534" font-size="11.5" font-weight="600" ${halo}>${op2}</text>`
+    const ops = `<text x="${x + 10}" y="124" fill="#1e293b" font-size="11.5" font-weight="600" ${halo}>${op1}</text>` +
+      `<text x="${x + 10}" y="142" fill="#1e293b" font-size="11.5" font-weight="600" ${halo}>${op2}</text>`
     const status = committed
-      ? `<rect x="${x + 10}" y="152" width="170" height="20" rx="10" fill="#16a34a"/>` +
+      ? `<rect x="${x + 10}" y="152" width="170" height="20" rx="10" fill="#2563eb"/>` +
         `<text x="${x + 95}" y="166" text-anchor="middle" fill="#ffffff" font-size="9.5" font-weight="700">COMMITTED</text>`
       : `<rect x="${x + 10}" y="152" width="170" height="20" rx="10" fill="none" stroke="#dc2626" stroke-width="1.2" stroke-dasharray="4,3"/>` +
         `<text x="${x + 95}" y="166" text-anchor="middle" fill="#dc2626" font-size="9.5" font-weight="700">no commit record</text>`
-    return `<rect x="${x}" y="72" width="190" height="118" rx="8" fill="#ffedd5" stroke="${stroke}" stroke-width="1.5"${committed ? '' : ' stroke-dasharray="5,4"'}/>` +
+    return `<rect x="${x}" y="72" width="190" height="118" rx="8" fill="#e2e8f0" stroke="${stroke}" stroke-width="1.5"${committed ? '' : ' stroke-dasharray="5,4"'}/>` +
       badge + ops + status
   }
   const verdictChip = (x: number, label: string, ok: boolean): string =>
-    `<rect x="${x}" y="322" width="190" height="22" rx="6" fill="#fef3c7" stroke="${ok ? '#16a34a' : '#dc2626'}" stroke-width="1.4"${ok ? '' : ' stroke-dasharray="4,3"'}/>` +
-    `<text x="${x + 95}" y="337" text-anchor="middle" fill="${ok ? '#166534' : '#dc2626'}" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
+    `<rect x="${x}" y="322" width="190" height="22" rx="6" fill="#e2e8f0" stroke="${ok ? '#2563eb' : '#dc2626'}" stroke-width="1.4"${ok ? '' : ' stroke-dasharray="4,3"'}/>` +
+    `<text x="${x + 95}" y="337" text-anchor="middle" fill="${ok ? '#1e293b' : '#dc2626'}" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
   return `<svg viewBox="0 0 680 470" role="img" aria-label="The write-ahead journal as the crash left it: three transactions in the log area. tx1 records inode.size set to 4100 and block 25 set to data A, and carries a commit record. tx2 records free_map.clear of 26 and block 26 set to data B, and carries a commit record. tx3 records inode.size set to 4600 and block 30 set to data C, but has no commit record — the crash landed after tx2’s commit record and before tx3’s. On reboot the replay re-applies tx1 and tx2 — the applied list in order is (1) inode.size set to 4100, (1) block 25 set to A, (2) free_map.clear of 26, (2) block 26 set to B — and ignores tx3: block 30 is never written and the size stays 4100, so C is never promised." ${font}>
-<text x="340" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the journal — the write-ahead ledger as the crash left it</text>
-<rect x="24" y="40" width="632" height="222" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="340" y="60" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" ${halo}>the log area — every change recorded BEFORE the structures are touched</text>
+<text x="340" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the journal — the write-ahead ledger as the crash left it</text>
+<rect x="24" y="40" width="632" height="222" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="340" y="60" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" ${halo}>the log area — every change recorded BEFORE the structures are touched</text>
 ${txCard(44, 'tx1', 'op 1 · inode.size ← 4100', 'op 2 · block 25 ← data A', true)}
 ${txCard(251, 'tx2', 'op 1 · free_map.clear(26)', 'op 2 · block 26 ← data B', true)}
 ${txCard(458, 'tx3', 'op 1 · inode.size ← 4600', 'op 2 · block 30 ← data C', false)}
@@ -2763,15 +2763,15 @@ ${txCard(458, 'tx3', 'op 1 · inode.size ← 4600', 'op 2 · block 30 ← data C
 <line x1="139" y1="266" x2="139" y2="278" stroke="#d97706" stroke-width="1.6"/>${head(139, 286, 0, 1, '#d97706')}
 <line x1="346" y1="266" x2="346" y2="278" stroke="#d97706" stroke-width="1.6"/>${head(346, 286, 0, 1, '#d97706')}
 <line x1="553" y1="266" x2="553" y2="278" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="4,3"/>
-<rect x="24" y="290" width="632" height="140" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="340" y="310" text-anchor="middle" fill="#166534" font-size="12" font-weight="700" ${halo}>the reboot replay — re-apply the committed, ignore the rest</text>
+<rect x="24" y="290" width="632" height="140" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="340" y="310" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" ${halo}>the reboot replay — re-apply the committed, ignore the rest</text>
 ${verdictChip(44, 'tx1 — re-applied ✓', true)}
 ${verdictChip(251, 'tx2 — re-applied ✓', true)}
 ${verdictChip(458, 'tx3 — ignored ✗', false)}
-<text x="340" y="364" text-anchor="middle" fill="#65a30d" font-size="11" font-weight="600" ${halo}>applied in log order: (1) inode.size ← 4100 · (1) block 25 ← data A</text>
-<text x="340" y="382" text-anchor="middle" fill="#65a30d" font-size="11" font-weight="600" ${halo}>(2) free_map.clear(26) · (2) block 26 ← data B — and tx3 skipped, never promised</text>
-<text x="340" y="404" text-anchor="middle" fill="#ea580c" font-size="11.5" font-weight="700" ${halo}>final state: size 4100 · A durable in block 25 · B durable in block 26 · C never promised</text>
-<text x="340" y="452" text-anchor="middle" fill="#0f766e" font-size="11" ${halo}>the commit record is the promise — no record, no promise</text>
+<text x="340" y="364" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600" ${halo}>applied in log order: (1) inode.size ← 4100 · (1) block 25 ← data A</text>
+<text x="340" y="382" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600" ${halo}>(2) free_map.clear(26) · (2) block 26 ← data B — and tx3 skipped, never promised</text>
+<text x="340" y="404" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="700" ${halo}>final state: size 4100 · A durable in block 25 · B durable in block 26 · C never promised</text>
+<text x="340" y="452" text-anchor="middle" fill="#334155" font-size="11" ${halo}>the commit record is the promise — no record, no promise</text>
 </svg>`
 }
 
@@ -3135,32 +3135,32 @@ function os74IdempotentReplaySvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const opRow = (x: number, y: number, txt: string): string =>
-    `<text x="${x}" y="${y}" fill="#65a30d" font-size="10.5" font-weight="600" ${halo}>${txt}</text>`
+    `<text x="${x}" y="${y}" fill="#64748b" font-size="10.5" font-weight="600" ${halo}>${txt}</text>`
   const stateBox = (x: number): string =>
-    `<rect x="${x}" y="160" width="256" height="68" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<text x="${x + 128}" y="180" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>size 4100 · block 25 = A</text>` +
-    `<text x="${x + 128}" y="198" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>bit 26 cleared · block 26 = B</text>` +
+    `<rect x="${x}" y="160" width="256" height="68" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text x="${x + 128}" y="180" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>size 4100 · block 25 = A</text>` +
+    `<text x="${x + 128}" y="198" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>bit 26 cleared · block 26 = B</text>` +
     `<text x="${x + 128}" y="216" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="600" ${halo}>tx3 still ignored — C never promised</text>`
   return `<svg viewBox="0 0 660 380" role="img" aria-label="Idempotence: the journal replay run twice lands the same state. Pass one re-applies, in log order, (1) inode.size set to 4100, (1) block 25 set to data A, (2) free_map.clear of 26, (2) block 26 set to data B, leaving size 4100, block 25 equal to A, bit 26 cleared, block 26 equal to B, with tx3 still ignored. Pass two — after a second crash during recovery itself — re-applies the same four absolute writes over their own results: setting 4100 over a field already reading 4100 writes 4100; the state is indistinguishable. The law: a journal of absolute writes is safe to replay any number of times; a journal of deltas, size plus-equals 500, replayed twice on the 4100 file would print 5100 — 500 bytes of fiction." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">idempotence — the replay run twice lands the same state</text>
-<rect x="24" y="44" width="288" height="246" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="168" y="64" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">pass 1 — after the first replay</text>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">idempotence — the replay run twice lands the same state</text>
+<rect x="24" y="44" width="288" height="246" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="168" y="64" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">pass 1 — after the first replay</text>
 ${opRow(40, 90, 're-apply (1) inode.size ← 4100')}
 ${opRow(40, 108, 're-apply (1) block 25 ← data A')}
 ${opRow(40, 126, 're-apply (2) free_map.clear(26)')}
 ${opRow(40, 144, 're-apply (2) block 26 ← data B')}
 ${stateBox(40)}
-<text x="330" y="168" text-anchor="middle" fill="#0d9488" font-size="26" font-weight="700">=</text>
-<text x="330" y="190" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="600">same state</text>
-<rect x="348" y="44" width="288" height="246" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="492" y="64" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">pass 2 — crash again, replay again</text>
+<text x="330" y="168" text-anchor="middle" fill="#059669" font-size="26" font-weight="700">=</text>
+<text x="330" y="190" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600">same state</text>
+<rect x="348" y="44" width="288" height="246" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="492" y="64" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">pass 2 — crash again, replay again</text>
 ${opRow(364, 90, '(1) inode.size ← 4100 — already 4100')}
 ${opRow(364, 108, '(1) block 25 ← A — already A')}
 ${opRow(364, 126, '(2) clear bit 26 — already clear')}
 ${opRow(364, 144, '(2) block 26 ← B — already B')}
 ${stateBox(364)}
-<rect x="24" y="310" width="612" height="54" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-<text x="330" y="332" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>the law: absolute writes — size ← 4100 twice is still 4100</text>
+<rect x="24" y="310" width="612" height="54" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="330" y="332" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>the law: absolute writes — size ← 4100 twice is still 4100</text>
 <text x="330" y="350" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="600" ${halo}>a delta journal (size += 500) replayed twice on the 4100 file prints 5100 — 500 bytes of fiction</text>
 </svg>`
 }
@@ -3182,33 +3182,33 @@ function os74JournalModesSvg(): string {
     return `<polygon points="${x},${y} ${bx + px * W},${by + py * W} ${bx - px * W},${by - py * W}" fill="${color}"/>`
   }
   const box = (x: number, y: number, w: number, h: number, label: string, color: string): string =>
-    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#fef3c7" stroke="${color}" stroke-width="1.4"/>` +
-    `<text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="#e2e8f0" stroke="${color}" stroke-width="1.4"/>` +
+    `<text x="${x + w / 2}" y="${y + h / 2 + 4}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700" ${halo}>${label}</text>`
   const logBox = (x: number): string =>
-    `<rect x="${x}" y="132" width="84" height="52" rx="6" fill="#ea580c"/>` +
+    `<rect x="${x}" y="132" width="84" height="52" rx="6" fill="#7c3aed"/>` +
     `<text x="${x + 42}" y="154" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">the log</text>` +
     `<text x="${x + 42}" y="170" text-anchor="middle" fill="#ffffff" font-size="9.5">sequential</text>`
   return `<svg viewBox="0 0 660 396" role="img" aria-label="The two journal modes. The metadata journal, ext4’s default: the data bytes go straight to the platter, written once, ordered to flush before the metadata commit; only the bookkeeping rides the log, and is checkpointed to the real structures later — fast, at the price of a payload that may lag. The full-data journal, the original ext3 mode: both the data bytes and the metadata ride the log, and both are checkpointed to the real structures later — the strongest guarantee, a committed append’s bytes themselves durable, at the price of writing every payload byte twice: once into the log, once at checkpoint." ${font}>
-<text x="330" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the two journal modes — what rides the log</text>
-<rect x="24" y="44" width="300" height="300" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="174" y="66" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">the metadata journal</text>
-<text x="174" y="84" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">ext4’s default</text>
-${box(40, 100, 120, 34, 'the data bytes', '#16a34a')}
+<text x="330" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the two journal modes — what rides the log</text>
+<rect x="24" y="44" width="300" height="300" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="174" y="66" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the metadata journal</text>
+<text x="174" y="84" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700">ext4’s default</text>
+${box(40, 100, 120, 34, 'the data bytes', '#2563eb')}
 ${box(40, 180, 120, 34, 'the metadata', '#d97706')}
 ${logBox(224)}
-<polyline points="160,117 196,117 196,246" fill="none" stroke="#16a34a" stroke-width="1.6"/>${head(196, 252, 0, 1, '#16a34a')}
-<text x="202" y="212" fill="#16a34a" font-size="9.5" font-weight="600" ${halo}>direct — written once</text>
+<polyline points="160,117 196,117 196,246" fill="none" stroke="#2563eb" stroke-width="1.6"/>${head(196, 252, 0, 1, '#2563eb')}
+<text x="202" y="212" fill="#2563eb" font-size="9.5" font-weight="600" ${halo}>direct — written once</text>
 <line x1="168" y1="206" x2="216" y2="190" stroke="#d97706" stroke-width="1.6"/>${head(224, 186, 1, -0.4, '#d97706')}
 <text x="196" y="178" text-anchor="middle" fill="#d97706" font-size="9.5" font-weight="600" ${halo}>journaled</text>
 <line x1="266" y1="188" x2="266" y2="244" stroke="#d97706" stroke-width="1.6"/>${head(266, 250, 0, 1, '#d97706')}
 <text x="272" y="222" fill="#d97706" font-size="9.5" font-weight="600" ${halo}>checkpoint</text>
-${box(64, 252, 216, 34, 'the real structures on the platter', '#0d9488')}
-<text x="174" y="308" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>price: data written once — the fast default</text>
-<text x="174" y="326" text-anchor="middle" fill="#65a30d" font-size="10" ${halo}>the payload flushes before the metadata commit</text>
-<rect x="336" y="44" width="300" height="300" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-<text x="486" y="66" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">the full-data journal</text>
-<text x="486" y="84" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">the original ext3 mode</text>
-${box(352, 100, 120, 34, 'the data bytes', '#16a34a')}
+${box(64, 252, 216, 34, 'the real structures on the platter', '#059669')}
+<text x="174" y="308" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>price: data written once — the fast default</text>
+<text x="174" y="326" text-anchor="middle" fill="#64748b" font-size="10" ${halo}>the payload flushes before the metadata commit</text>
+<rect x="336" y="44" width="300" height="300" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="486" y="66" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the full-data journal</text>
+<text x="486" y="84" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700">the original ext3 mode</text>
+${box(352, 100, 120, 34, 'the data bytes', '#2563eb')}
 ${box(352, 180, 120, 34, 'the metadata', '#d97706')}
 ${logBox(536)}
 <line x1="472" y1="117" x2="528" y2="146" stroke="#d97706" stroke-width="1.6"/>${head(536, 150, 1, -0.35, '#d97706')}
@@ -3217,10 +3217,10 @@ ${logBox(536)}
 <text x="496" y="214" text-anchor="middle" fill="#d97706" font-size="9.5" font-weight="600" ${halo}>journaled</text>
 <line x1="578" y1="188" x2="578" y2="244" stroke="#d97706" stroke-width="1.6"/>${head(578, 250, 0, 1, '#d97706')}
 <text x="584" y="222" fill="#d97706" font-size="9.5" font-weight="600" ${halo}>checkpoint</text>
-${box(376, 252, 216, 34, 'the real structures on the platter', '#0d9488')}
-<text x="486" y="308" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>price: every payload byte written twice</text>
-<text x="486" y="326" text-anchor="middle" fill="#65a30d" font-size="10" ${halo}>into the log first, then the true home at checkpoint</text>
-<text x="330" y="380" text-anchor="middle" fill="#0f766e" font-size="11" ${halo}>both keep the books crash-consistent; they differ in whether the payload rides the log too</text>
+${box(376, 252, 216, 34, 'the real structures on the platter', '#059669')}
+<text x="486" y="308" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>price: every payload byte written twice</text>
+<text x="486" y="326" text-anchor="middle" fill="#64748b" font-size="10" ${halo}>into the log first, then the true home at checkpoint</text>
+<text x="330" y="380" text-anchor="middle" fill="#334155" font-size="11" ${halo}>both keep the books crash-consistent; they differ in whether the payload rides the log too</text>
 </svg>`
 }
 
@@ -3242,34 +3242,34 @@ function os74TimeLedgerSvg(): string {
   const cells: string[] = []
   for (let r = 0; r < 4; r++) {
     for (let c = 0; c < 7; c++) {
-      cells.push(`<rect x="${60 + c * 30}" y="${82 + r * 24}" width="24" height="18" fill="none" stroke="#5eead4" stroke-width="1"/>`)
+      cells.push(`<rect x="${60 + c * 30}" y="${82 + r * 24}" width="24" height="18" fill="none" stroke="#94a3b8" stroke-width="1"/>`)
     }
   }
   return `<svg viewBox="0 0 660 360" role="img" aria-label="The recovery time ledger. The fsck cure: on boot, walk the whole disk — every inode, every directory entry, every block of the free map — a sweeping pass across the entire volume grid that takes minutes on big disks and hours on terabyte-scale volumes, and it pays on every crash, whatever the damage; its cost scales with the volume, and it audits the books, not the payloads, so content lies pass it. The journal cure: read the small reserved log, check the commit flags, re-apply at most the un-checkpointed committed operations — seconds of work; its cost scales with the crash’s unfinished work, not with the disk. The walk bills the volume; the replay bills only the crash." ${font}>
-<text x="330" y="20" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the recovery ledger — the whole-volume walk vs the log replay</text>
-<rect x="24" y="44" width="300" height="270" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-<text x="174" y="66" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">the fsck cure — walk everything</text>
+<text x="330" y="20" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the recovery ledger — the whole-volume walk vs the log replay</text>
+<rect x="24" y="44" width="300" height="270" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="174" y="66" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">the fsck cure — walk everything</text>
 ${cells.join('')}
 <path d="M 62 91 H 258 V 109 H 62 V 127 H 258 V 145 H 62 V 163 H 250" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6,4"/>${head(258, 163, 1, 0, '#d97706')}
-<text x="174" y="192" text-anchor="middle" fill="#65a30d" font-size="10" font-weight="600" ${halo}>read every inode, every block, every map bit</text>
+<text x="174" y="192" text-anchor="middle" fill="#64748b" font-size="10" font-weight="600" ${halo}>read every inode, every block, every map bit</text>
 <text x="174" y="216" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700" ${halo}>minutes on big disks — hours on terabytes</text>
 <text x="174" y="236" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="600" ${halo}>charged on EVERY crash, however small the damage</text>
-<text x="174" y="260" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>cost scales with the VOLUME</text>
-<text x="174" y="284" text-anchor="middle" fill="#65a30d" font-size="10" ${halo}>and it audits the books — content lies pass it</text>
-<rect x="336" y="44" width="300" height="270" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="486" y="66" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">the journal cure — read the ledger</text>
-<rect x="356" y="88" width="240" height="26" rx="4" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/>
-<text x="476" y="105" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700" ${halo}>the log — a small reserved area</text>
-<line x1="406" y1="118" x2="406" y2="140" stroke="#ea580c" stroke-width="1.6"/>${head(406, 148, 0, 1, '#ea580c')}
-<line x1="476" y1="118" x2="476" y2="140" stroke="#ea580c" stroke-width="1.6"/>${head(476, 148, 0, 1, '#ea580c')}
-<line x1="546" y1="118" x2="546" y2="140" stroke="#ea580c" stroke-width="1.6"/>${head(546, 148, 0, 1, '#ea580c')}
-<rect x="356" y="152" width="240" height="30" rx="4" fill="none" stroke="#0d9488" stroke-width="1.4"/>
-<text x="476" y="171" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>the real structures — the committed few</text>
-<text x="486" y="212" text-anchor="middle" fill="#65a30d" font-size="10.5" font-weight="600" ${halo}>scan the small log, re-apply the committed</text>
-<text x="486" y="236" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>seconds, not minutes — sized by the crash</text>
-<text x="486" y="260" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>cost scales with the UNFINISHED WORK</text>
-<text x="486" y="284" text-anchor="middle" fill="#65a30d" font-size="10" ${halo}>the log is the only thing it must read</text>
-<text x="330" y="340" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="600" ${halo}>the walk bills the volume; the replay bills only the crash — the asymmetry is why the journal won</text>
+<text x="174" y="260" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>cost scales with the VOLUME</text>
+<text x="174" y="284" text-anchor="middle" fill="#64748b" font-size="10" ${halo}>and it audits the books — content lies pass it</text>
+<rect x="336" y="44" width="300" height="270" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="486" y="66" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">the journal cure — read the ledger</text>
+<rect x="356" y="88" width="240" height="26" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="476" y="105" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700" ${halo}>the log — a small reserved area</text>
+<line x1="406" y1="118" x2="406" y2="140" stroke="#7c3aed" stroke-width="1.6"/>${head(406, 148, 0, 1, '#7c3aed')}
+<line x1="476" y1="118" x2="476" y2="140" stroke="#7c3aed" stroke-width="1.6"/>${head(476, 148, 0, 1, '#7c3aed')}
+<line x1="546" y1="118" x2="546" y2="140" stroke="#7c3aed" stroke-width="1.6"/>${head(546, 148, 0, 1, '#7c3aed')}
+<rect x="356" y="152" width="240" height="30" rx="4" fill="none" stroke="#059669" stroke-width="1.4"/>
+<text x="476" y="171" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>the real structures — the committed few</text>
+<text x="486" y="212" text-anchor="middle" fill="#64748b" font-size="10.5" font-weight="600" ${halo}>scan the small log, re-apply the committed</text>
+<text x="486" y="236" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>seconds, not minutes — sized by the crash</text>
+<text x="486" y="260" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>cost scales with the UNFINISHED WORK</text>
+<text x="486" y="284" text-anchor="middle" fill="#64748b" font-size="10" ${halo}>the log is the only thing it must read</text>
+<text x="330" y="340" text-anchor="middle" fill="#334155" font-size="11" font-weight="600" ${halo}>the walk bills the volume; the replay bills only the crash — the asymmetry is why the journal won</text>
 </svg>`
 }
 
@@ -3559,7 +3559,7 @@ function os7RUnitMapSvg(): string {
     lines
       .map(
         (ln, i) =>
-          `<text x="${cx}" y="${196 + i * 14}" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700" ${halo}>${ln}</text>`,
+          `<text x="${cx}" y="${196 + i * 14}" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700" ${halo}>${ln}</text>`,
       )
       .join('')
   const island = (
@@ -3571,40 +3571,40 @@ function os7RUnitMapSvg(): string {
     stamp: string,
   ): string => {
     const t2 = titles.length - 1
-    let s = `<rect x="${x}" y="92" width="${w}" height="210" rx="10" fill="${fill}" stroke="#16a34a" stroke-width="1.5"/>`
+    let s = `<rect x="${x}" y="92" width="${w}" height="210" rx="10" fill="${fill}" stroke="#2563eb" stroke-width="1.5"/>`
     titles.forEach((t, i) => {
-      s += `<text x="${x + w / 2}" y="${112 + i * 14}" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>${t}</text>`
+      s += `<text x="${x + w / 2}" y="${112 + i * 14}" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>${t}</text>`
     })
-    s += `<line x1="${x + 10}" y1="${126 + t2 * 8}" x2="${x + w - 10}" y2="${126 + t2 * 8}" stroke="#fcd34d" stroke-width="1"/>`
+    s += `<line x1="${x + 10}" y1="${126 + t2 * 8}" x2="${x + w - 10}" y2="${126 + t2 * 8}" stroke="#94a3b8" stroke-width="1"/>`
     lines.forEach((ln, i) => {
       if (ln !== '')
-        s += `<text x="${x + w / 2}" y="${152 + t2 * 8 + i * 17}" text-anchor="middle" fill="#166534" font-size="9.8" ${halo}>${ln}</text>`
+        s += `<text x="${x + w / 2}" y="${152 + t2 * 8 + i * 17}" text-anchor="middle" fill="#1e293b" font-size="9.8" ${halo}>${ln}</text>`
     })
-    s += `<line x1="${x + 10}" y1="${264 + t2 * 8}" x2="${x + w - 10}" y2="${264 + t2 * 8}" stroke="#fcd34d" stroke-width="1"/>`
-    s += `<text x="${x + w / 2}" y="${284 + t2 * 8}" text-anchor="middle" fill="#ea580c" font-size="10" font-weight="700" ${halo}>${stamp}</text>`
+    s += `<line x1="${x + 10}" y1="${264 + t2 * 8}" x2="${x + w - 10}" y2="${264 + t2 * 8}" stroke="#94a3b8" stroke-width="1"/>`
+    s += `<text x="${x + w / 2}" y="${284 + t2 * 8}" text-anchor="middle" fill="#7c3aed" font-size="10" font-weight="700" ${halo}>${stamp}</text>`
     return s
   }
   return `<svg viewBox="0 0 1460 368" role="img" aria-label="The unit map as one chain: chapter 6's backing-store promise enters at the left — the store 6.3 named and never opened; station 7.1 the inode census holds the name-inode split and the reach ladder 48 KB plus 4 MB plus 4 GB with the 5-MB file touching the double rung; station 7.2 the allocation census holds the three methods priced, the FAT echo, and the 16-block bitmap with 9 free blocks and the 5-block refusal; station 7.3 the write path holds the page cache, write-through versus write-back, and the queue at head 40 with requests 12, 78, 9, 90, 34, 58 priced FCFS 324, SSTF 112, SCAN 131, C-SCAN 84; station 7.4 the durability ledger holds the crash window, the replay with tx1 and tx2 applied and tx3 ignored, the three-step discipline and the flush barrier; chapter 8, the Linux Practice Pole, waits at the right. The bridges read: the store comes due, the pointers need targets, arranged now move it, write-back opens the window, the craft on real ground." ${font}>
-  <text x="730" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the unit map — four stations, five bridges, one chain</text>
-  <text x="730" y="44" text-anchor="middle" fill="#65a30d" font-size="11">from chapter 6’s unopened backing store to chapter 8’s practice pole — every number is the engine-verified census</text>
-  ${island(12, 138, '#fef3c7', ['ch. 6 · the promise'], ['the backing store 6.3', 'named, never opened —', 'every page it fetched,', 'every page it wrote back', 'lives on THIS ground:', 'files, the durable unit', ''], 'the store comes due')}
+  <text x="730" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the unit map — four stations, five bridges, one chain</text>
+  <text x="730" y="44" text-anchor="middle" fill="#64748b" font-size="11">from chapter 6’s unopened backing store to chapter 8’s practice pole — every number is the engine-verified census</text>
+  ${island(12, 138, '#e2e8f0', ['ch. 6 · the promise'], ['the backing store 6.3', 'named, never opened —', 'every page it fetched,', 'every page it wrote back', 'lives on THIS ground:', 'files, the durable unit', ''], 'the store comes due')}
   ${gapArrow(150, 214)}
   ${bridge(182, ['the store', 'comes due'])}
-  ${island(214, 210, '#fef3c7', ['7.1 · the inode census'], ['the name-inode split —', 'the NAME lives in the', 'directory, EVERYTHING', 'ELSE in the inode', 'the ladder: 48 KB + 4 MB', '+ 4 GB · the 5-MB file', 'touches the double rung'], 'the inode never knows its name')}
+  ${island(214, 210, '#e2e8f0', ['7.1 · the inode census'], ['the name-inode split —', 'the NAME lives in the', 'directory, EVERYTHING', 'ELSE in the inode', 'the ladder: 48 KB + 4 MB', '+ 4 GB · the 5-MB file', 'touches the double rung'], 'the inode never knows its name')}
   ${gapArrow(424, 488)}
   ${bridge(456, ['the pointers', 'need targets'])}
-  ${island(488, 210, '#fef3c7', ['7.2 · the allocation census'], ['the three methods priced —', 'contiguous · linked · indexed', 'the FAT echo: the chain', 'pulled into one table', 'the bitmap: 16 blocks,', '9 free · runs 0-3, 7-8,', '11-13 · the refusal'], '9 free — and the 5-block refusal')}
+  ${island(488, 210, '#e2e8f0', ['7.2 · the allocation census'], ['the three methods priced —', 'contiguous · linked · indexed', 'the FAT echo: the chain', 'pulled into one table', 'the bitmap: 16 blocks,', '9 free · runs 0-3, 7-8,', '11-13 · the refusal'], '9 free — and the 5-block refusal')}
   ${gapArrow(698, 762)}
   ${bridge(730, ['arranged —', 'now move it'])}
-  ${island(762, 210, '#fef3c7', ['7.3 · the write path'], ['the page cache — a write', 'lands dirty · write-through', 'pushes, write-back waits', 'the queue: head 40 ·', 'requests 12, 78, 9, 90,', '34, 58 → FCFS 324 · SSTF', '112 · SCAN 131 · C-SCAN 84'], 'SSD honesty: no arm, no seeks')}
+  ${island(762, 210, '#e2e8f0', ['7.3 · the write path'], ['the page cache — a write', 'lands dirty · write-through', 'pushes, write-back waits', 'the queue: head 40 ·', 'requests 12, 78, 9, 90,', '34, 58 → FCFS 324 · SSTF', '112 · SCAN 131 · C-SCAN 84'], 'SSD honesty: no arm, no seeks')}
   ${gapArrow(972, 1036)}
   ${bridge(1004, ['write-back', 'opens the', 'window'])}
-  ${island(1036, 210, '#fef3c7', ['7.4 · the durability ledger'], ['the crash window — data', 'and metadata disagree', 'the replay: tx1, tx2', 'applied · tx3 ignored', '· idempotent · the three-', 'step discipline · the', 'flush barrier'], 'the flush — the only barrier')}
+  ${island(1036, 210, '#e2e8f0', ['7.4 · the durability ledger'], ['the crash window — data', 'and metadata disagree', 'the replay: tx1, tx2', 'applied · tx3 ignored', '· idempotent · the three-', 'step discipline · the', 'flush barrier'], 'the flush — the only barrier')}
   ${gapArrow(1246, 1310)}
   ${bridge(1278, ['the craft on', 'real ground'])}
-  ${island(1310, 138, '#ffedd5', ['ch. 8 · the Linux', 'Practice Pole'], ['the real ext4 craft', 'on this ground —', 'extents · the journal', 'in production · procfs,', 'sysctl — every choice', 'this unit priced, shipped', ''], 'walk it for real')}
-  <text x="730" y="332" text-anchor="middle" fill="#0f766e" font-size="11" font-style="italic">read left to right: the store comes due, the bytes are named and keyed, placed and priced, walked and scheduled, made durable — one unit, four flagships</text>
-  <text x="730" y="352" text-anchor="middle" fill="#65a30d" font-size="10.5">every number on every island is the engine-verified census — recite it cold, rebuild it from nothing</text>
+  ${island(1310, 138, '#e2e8f0', ['ch. 8 · the Linux', 'Practice Pole'], ['the real ext4 craft', 'on this ground —', 'extents · the journal', 'in production · procfs,', 'sysctl — every choice', 'this unit priced, shipped', ''], 'walk it for real')}
+  <text x="730" y="332" text-anchor="middle" fill="#334155" font-size="11" font-style="italic">read left to right: the store comes due, the bytes are named and keyed, placed and priced, walked and scheduled, made durable — one unit, four flagships</text>
+  <text x="730" y="352" text-anchor="middle" fill="#64748b" font-size="10.5">every number on every island is the engine-verified census — recite it cold, rebuild it from nothing</text>
 </svg>`
 }
 
@@ -3627,40 +3627,40 @@ function os7RBloodlinesSvg(): string {
   const link = (col: number, y: number, stroke: string): string =>
     `<line x1="${colX[col] + 180}" y1="${y + 54}" x2="${colX[col + 1]}" y2="${y + 54}" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="3 3"/>`
   const rows = [
-    { y: 96, label: 'METADATA', sub: 'the facts, their keys', ink: '#166534', stroke: '#16a34a', fill: '#fef3c7' },
-    { y: 216, label: 'LAYOUT', sub: 'where the bytes live', ink: '#0f766e', stroke: '#0d9488', fill: '#ffedd5' },
-    { y: 336, label: 'DURABILITY', sub: 'what survives the crash', ink: '#166534', stroke: '#d97706', fill: '#fef3c7' },
+    { y: 96, label: 'METADATA', sub: 'the facts, their keys', ink: '#1e293b', stroke: '#2563eb', fill: '#e2e8f0' },
+    { y: 216, label: 'LAYOUT', sub: 'where the bytes live', ink: '#334155', stroke: '#059669', fill: '#e2e8f0' },
+    { y: 336, label: 'DURABILITY', sub: 'what survives the crash', ink: '#1e293b', stroke: '#d97706', fill: '#e2e8f0' },
   ]
   let grid = ''
   rows.forEach((r) => {
     grid += `<text x="75" y="${r.y + 50}" text-anchor="middle" fill="${r.ink}" font-size="11" font-weight="700" ${halo}>${r.label}</text>`
-    grid += `<text x="75" y="${r.y + 66}" text-anchor="middle" fill="#65a30d" font-size="9.5" ${halo}>${r.sub}</text>`
+    grid += `<text x="75" y="${r.y + 66}" text-anchor="middle" fill="#64748b" font-size="9.5" ${halo}>${r.sub}</text>`
     for (let c = 0; c < 3; c++) grid += link(c, r.y, r.stroke)
   })
   return `<svg viewBox="0 0 940 500" role="img" aria-label="The three bloodlines as a grid: four seat columns crossed by three rows. The METADATA row runs the attribute census and the name-inode split, the directory with its linear list and hash table plus the dentry cache and the DAG, the metadata-as-pages fact that size and free map ride the same cache and queue, and the journal guarding that pair idempotently. The LAYOUT row runs the pointer ladder 12 direct plus 3 indirect reaching 48 KB, 4 MB and 4 GB, the three methods priced plus the FAT echo and the bitmap with its 9-free refusal, the queue ordering the arm’s tour with totals 324, 112, 131 and 84, and the checkpoint landing the log’s order into the real structures. The DURABILITY row runs the file as the durable unit, the link count guarding deletion, write-through against write-back opening the crash window, and fsck’s minutes cured by the journal’s replay with the flush as the only true barrier." ${font}>
-  <text x="470" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the three bloodlines — three lines across four seats</text>
-  <text x="470" y="44" text-anchor="middle" fill="#65a30d" font-size="11">METADATA carries the facts and their keys · LAYOUT carries placement · DURABILITY carries survival</text>
+  <text x="470" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the three bloodlines — three lines across four seats</text>
+  <text x="470" y="44" text-anchor="middle" fill="#64748b" font-size="11">METADATA carries the facts and their keys · LAYOUT carries placement · DURABILITY carries survival</text>
   ${heads
     .map(
       (h, i) =>
-        `<text x="${colCx[i]}" y="80" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>${h}</text>`,
+        `<text x="${colCx[i]}" y="80" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>${h}</text>`,
     )
     .join('')}
   ${grid}
-  ${chip(0, 96, '#fef3c7', '#16a34a', '#166534', ['the attribute census —', 'name · identifier · type ·', 'location · size · protection', 'owner · time/date; the inode', 'number is the metadata key'])}
-  ${chip(1, 96, '#fef3c7', '#16a34a', '#166534', ['the directory: a table of', '(name, inode) pairs — the', 'linear list vs the hash', 'table, the dentry cache', 'above, hard links → the DAG'])}
-  ${chip(2, 96, '#fef3c7', '#16a34a', '#166534', ['metadata is pages too —', 'the size and the free map', 'ride the same cache and', 'queue (the crash pair,', 'named before 7.4)'])}
-  ${chip(3, 96, '#fef3c7', '#16a34a', '#166534', ['the journal keeps the', 'pair honest: tx1, tx2', 'applied, tx3 ignored —', 'metadata restored', 'idempotently across crashes'])}
-  ${chip(0, 216, '#ffedd5', '#0d9488', '#0f766e', ['the pointer ladder —', '12 direct + 3 indirect,', 'reaching 48 KB + 4 MB', '+ 4 GB: the inode’s own', 'map of the file’s blocks'])}
-  ${chip(1, 216, '#ffedd5', '#0d9488', '#0f766e', ['the methods priced:', 'contiguous · linked ·', 'indexed + the FAT echo', '+ the bitmap: 9 free in', 'three runs — the refusal'])}
-  ${chip(2, 216, '#ffedd5', '#0d9488', '#0f766e', ['the queue orders the', 'arm’s tour of the layout', '— 324 / 112 / 131 / 84', 'on the pinned queue; the', 'cache decides what crosses'])}
-  ${chip(3, 216, '#ffedd5', '#0d9488', '#0f766e', ['the checkpoint lands the', 'log’s order into the real', 'structures — the disk’s', 'final layout, made', 'honest by the replay'])}
-  ${chip(0, 336, '#fef3c7', '#d97706', '#166534', ['the file IS the durable', 'unit — data outlives the', 'process that wrote it;', 'the census records what', 'must outlive'])}
-  ${chip(1, 336, '#fef3c7', '#d97706', '#166534', ['the link count guards', 'deletion — the data dies', 'only at count zero, with', 'no process holding the', 'file open'])}
-  ${chip(2, 336, '#fef3c7', '#d97706', '#166534', ['write-through pays now,', 'write-back pays later —', 'between return and flush', 'yawns the crash window', '7.4 must answer'])}
-  ${chip(3, 336, '#fef3c7', '#d97706', '#166534', ['fsck’s whole-disk minutes', 'cured by the journal’s', 'one-pass replay; the FTL', 'reorders internally —', 'the flush, only the flush'])}
-  <text x="470" y="472" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>trace any one line across the four columns — every fact files on exactly one bloodline</text>
-  <text x="470" y="490" text-anchor="middle" fill="#65a30d" font-size="10.5">the numbers on every chip are the census you must recite cold</text>
+  ${chip(0, 96, '#e2e8f0', '#2563eb', '#1e293b', ['the attribute census —', 'name · identifier · type ·', 'location · size · protection', 'owner · time/date; the inode', 'number is the metadata key'])}
+  ${chip(1, 96, '#e2e8f0', '#2563eb', '#1e293b', ['the directory: a table of', '(name, inode) pairs — the', 'linear list vs the hash', 'table, the dentry cache', 'above, hard links → the DAG'])}
+  ${chip(2, 96, '#e2e8f0', '#2563eb', '#1e293b', ['metadata is pages too —', 'the size and the free map', 'ride the same cache and', 'queue (the crash pair,', 'named before 7.4)'])}
+  ${chip(3, 96, '#e2e8f0', '#2563eb', '#1e293b', ['the journal keeps the', 'pair honest: tx1, tx2', 'applied, tx3 ignored —', 'metadata restored', 'idempotently across crashes'])}
+  ${chip(0, 216, '#e2e8f0', '#059669', '#334155', ['the pointer ladder —', '12 direct + 3 indirect,', 'reaching 48 KB + 4 MB', '+ 4 GB: the inode’s own', 'map of the file’s blocks'])}
+  ${chip(1, 216, '#e2e8f0', '#059669', '#334155', ['the methods priced:', 'contiguous · linked ·', 'indexed + the FAT echo', '+ the bitmap: 9 free in', 'three runs — the refusal'])}
+  ${chip(2, 216, '#e2e8f0', '#059669', '#334155', ['the queue orders the', 'arm’s tour of the layout', '— 324 / 112 / 131 / 84', 'on the pinned queue; the', 'cache decides what crosses'])}
+  ${chip(3, 216, '#e2e8f0', '#059669', '#334155', ['the checkpoint lands the', 'log’s order into the real', 'structures — the disk’s', 'final layout, made', 'honest by the replay'])}
+  ${chip(0, 336, '#e2e8f0', '#d97706', '#1e293b', ['the file IS the durable', 'unit — data outlives the', 'process that wrote it;', 'the census records what', 'must outlive'])}
+  ${chip(1, 336, '#e2e8f0', '#d97706', '#1e293b', ['the link count guards', 'deletion — the data dies', 'only at count zero, with', 'no process holding the', 'file open'])}
+  ${chip(2, 336, '#e2e8f0', '#d97706', '#1e293b', ['write-through pays now,', 'write-back pays later —', 'between return and flush', 'yawns the crash window', '7.4 must answer'])}
+  ${chip(3, 336, '#e2e8f0', '#d97706', '#1e293b', ['fsck’s whole-disk minutes', 'cured by the journal’s', 'one-pass replay; the FTL', 'reorders internally —', 'the flush, only the flush'])}
+  <text x="470" y="472" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>trace any one line across the four columns — every fact files on exactly one bloodline</text>
+  <text x="470" y="490" text-anchor="middle" fill="#64748b" font-size="10.5">the numbers on every chip are the census you must recite cold</text>
 </svg>`
 }
 
@@ -3893,17 +3893,17 @@ function os7RTradesQuadrantSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const card = (x: number, y: number, title: string, tag: string, deal: string[], bill: string[]): string => {
-    let s = `<rect x="${x}" y="${y}" width="408" height="252" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${x + 16}" y="${y + 26}" fill="#166534" font-size="12.5" font-weight="700" ${halo}>${title}</text>`
-    s += `<text x="${x + 392}" y="${y + 26}" text-anchor="end" fill="#0f766e" font-size="10.5" ${halo}>${tag}</text>`
-    s += `<rect x="${x + 12}" y="${y + 40}" width="188" height="198" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text x="${x + 106}" y="${y + 60}" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>you get</text>`
-    s += `<rect x="${x + 208}" y="${y + 40}" width="188" height="198" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>`
-    s += `<text x="${x + 302}" y="${y + 60}" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700" ${halo}>you pay</text>`
+    let s = `<rect x="${x}" y="${y}" width="408" height="252" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${x + 16}" y="${y + 26}" fill="#1e293b" font-size="12.5" font-weight="700" ${halo}>${title}</text>`
+    s += `<text x="${x + 392}" y="${y + 26}" text-anchor="end" fill="#334155" font-size="10.5" ${halo}>${tag}</text>`
+    s += `<rect x="${x + 12}" y="${y + 40}" width="188" height="198" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text x="${x + 106}" y="${y + 60}" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>you get</text>`
+    s += `<rect x="${x + 208}" y="${y + 40}" width="188" height="198" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>`
+    s += `<text x="${x + 302}" y="${y + 60}" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700" ${halo}>you pay</text>`
     const put = (cx: number, arr: string[]): void => {
       arr.forEach((ln, i) => {
         if (ln !== '')
-          s += `<text x="${cx}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#166534" font-size="9.8" ${halo}>${ln}</text>`
+          s += `<text x="${cx}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#1e293b" font-size="9.8" ${halo}>${ln}</text>`
       })
     }
     put(x + 106, deal)
@@ -3911,8 +3911,8 @@ function os7RTradesQuadrantSvg(): string {
     return s
   }
   return `<svg viewBox="0 0 880 636" role="img" aria-label="The honest trades recap as four cards, each with a deal panel and a bill panel. The random-access trade, seat 7.2: you get file block i at start plus i, one addition with nothing on the disk consulted, and neighbours that are neighbours; you pay because the run must exist — external fragmentation, 6.1's disease back for files — and the size must be guessed, the 5-block refusal the witness. The small-file index tax, seats 7.1 and 7.2: you get any free block serving and arithmetic on the index block; you pay a whole index block per file, chaining for large files — 6.2's echo — hedged by the 12 direct pointers covering 48 KB in one read. The laziness trade, seats 7.3 and 7.4: you get a write that returns in microseconds with the flusher batching one sweep; you pay the crash window between return and flush. The journal trade, seat 7.4: you get the replay restoring honesty in one pass, tx1 and tx2 applied, tx3 ignored; you pay because the metadata journal narrows but does not close, the full-data journal pays in throughput, and the flush taxes every commit." ${font}>
-  <text x="440" y="26" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the honest trades recap — what each seat paid, and what it bought</text>
-  <text x="440" y="46" text-anchor="middle" fill="#65a30d" font-size="11">four trades, none of them free — recite the deal beside the bill, on the pinned witnesses</text>
+  <text x="440" y="26" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the honest trades recap — what each seat paid, and what it bought</text>
+  <text x="440" y="46" text-anchor="middle" fill="#64748b" font-size="11">four trades, none of them free — recite the deal beside the bill, on the pinned witnesses</text>
   ${card(20, 70, 'THE RANDOM-ACCESS TRADE', 'seat 7.2 · 6.1’s echo', [
     'file block i at start + i —',
     'one addition, nothing',
@@ -3989,7 +3989,7 @@ function os7RTradesQuadrantSvg(): string {
     'throughput; and the flush',
     'taxes every commit',
   ])}
-  <text x="440" y="618" text-anchor="middle" fill="#0f766e" font-size="10.5">recite the deal and the bill in one breath — a trade remembered half-wise is a distractor’s habitat</text>
+  <text x="440" y="618" text-anchor="middle" fill="#334155" font-size="10.5">recite the deal and the bill in one breath — a trade remembered half-wise is a distractor’s habitat</text>
 </svg>`
 }
 
@@ -4045,26 +4045,26 @@ function os7RWeekPlanSvg(): string {
   let rows = ''
   days.forEach((d, i) => {
     const y = 82 + i * 46
-    rows += `<rect x="16" y="${y}" width="64" height="34" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>`
-    rows += `<text x="48" y="${y + 22}" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">${d.n}</text>`
-    rows += `<text x="96" y="${y + 14}" fill="#166534" font-size="10.5">${d.a}</text>`
-    rows += `<text x="96" y="${y + 30}" fill="#166534" font-size="10.5">${d.b}</text>`
+    rows += `<rect x="16" y="${y}" width="64" height="34" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`
+    rows += `<text x="48" y="${y + 22}" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">${d.n}</text>`
+    rows += `<text x="96" y="${y + 14}" fill="#1e293b" font-size="10.5">${d.a}</text>`
+    rows += `<text x="96" y="${y + 30}" fill="#1e293b" font-size="10.5">${d.b}</text>`
     if (d.keeper) {
-      rows += `<rect x="744" y="${y + 5}" width="92" height="24" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-      rows += `<text x="790" y="${y + 21}" text-anchor="middle" fill="#166534" font-size="9.5" font-weight="700">KEEPER</text>`
+      rows += `<rect x="744" y="${y + 5}" width="92" height="24" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+      rows += `<text x="790" y="${y + 21}" text-anchor="middle" fill="#1e293b" font-size="9.5" font-weight="700">KEEPER</text>`
     } else {
-      rows += `<rect x="744" y="${y + 5}" width="92" height="24" rx="12" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>`
+      rows += `<rect x="744" y="${y + 5}" width="92" height="24" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
       rows += `<text x="790" y="${y + 21}" text-anchor="middle" fill="#d97706" font-size="9" font-weight="700">FORGETTABLE</text>`
     }
   })
   return `<svg viewBox="0 0 860 434" role="img" aria-label="The drill week as seven day rows. Day 1, a keeper: re-derive the reach ladder 48 KB plus 4 MB plus 4 GB, place the 5-MB file on the double rung, walk the hard-link count. Day 2, a keeper: the bitmap walk — 16 blocks, 9 free, runs 0-3, 7-8 and 11-13, the 3-block first fit, the 4-block fit, the 5-block refusal. Day 3, a forgettable: the eight attribute names, the FAT heritage, the dentry cache, NTFS, the LOOK refinement. Day 4, a keeper: the queue priced cold at head 40 — FCFS 324, SSTF 112, SCAN 131, C-SCAN 84 — with the service orders re-derived, never memorised. Day 5, a forgettable: read-ahead, the DMA bypass, the four controller registers, the six stack levels. Day 6, a keeper: the journal replay — tx1 and tx2 applied, tx3 ignored, the idempotence proof, the three-step discipline, the modes, the flush. Day 7, a keeper: the whole ten-question ladder again, cold." ${font}>
-  <text x="430" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the drill week — keepers re-derived, forgettables only re-named</text>
-  <text x="430" y="44" text-anchor="middle" fill="#65a30d" font-size="11">the scheduler step orders are forgettable — the totals are keepers; the walk is re-derived, never memorised</text>
-  <text x="48" y="72" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700">day</text>
-  <text x="96" y="72" fill="#0f766e" font-size="10.5" font-weight="700">the drill</text>
-  <text x="790" y="72" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700">the type</text>
+  <text x="430" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the drill week — keepers re-derived, forgettables only re-named</text>
+  <text x="430" y="44" text-anchor="middle" fill="#64748b" font-size="11">the scheduler step orders are forgettable — the totals are keepers; the walk is re-derived, never memorised</text>
+  <text x="48" y="72" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">day</text>
+  <text x="96" y="72" fill="#334155" font-size="10.5" font-weight="700">the drill</text>
+  <text x="790" y="72" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700">the type</text>
   ${rows}
-  <text x="430" y="420" text-anchor="middle" fill="#65a30d" font-size="10.5">keepers are re-derived from nothing; forgettables are re-named once, then looked up freely — every keeper returns at least twice</text>
+  <text x="430" y="420" text-anchor="middle" fill="#64748b" font-size="10.5">keepers are re-derived from nothing; forgettables are re-named once, then looked up freely — every keeper returns at least twice</text>
 </svg>`
 }
 
@@ -4170,17 +4170,17 @@ function os7RSelfTestLedgerSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const band = (y: number, h: number, label: string, sub: string): string =>
-    `<rect x="8" y="${y}" width="934" height="${h}" rx="10" fill="#ffedd5" stroke="#fcd34d" stroke-width="1.2"/>` +
-    `<text x="22" y="${y + 24}" fill="#0f766e" font-size="11" font-weight="700" ${halo}>${label}</text>` +
-    `<text x="22" y="${y + 40}" fill="#65a30d" font-size="9.5" ${halo}>${sub}</text>`
+    `<rect x="8" y="${y}" width="934" height="${h}" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>` +
+    `<text x="22" y="${y + 24}" fill="#334155" font-size="11" font-weight="700" ${halo}>${label}</text>` +
+    `<text x="22" y="${y + 40}" fill="#64748b" font-size="9.5" ${halo}>${sub}</text>`
   const row = (y: number, seat: string, q: string, bar: string): string =>
-    `<rect x="140" y="${y}" width="794" height="32" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>` +
-    `<text x="152" y="${y + 21}" fill="#ea580c" font-size="10" font-weight="700">${seat}</text>` +
-    `<text x="212" y="${y + 21}" fill="#166534" font-size="10.3">${q}</text>` +
+    `<rect x="140" y="${y}" width="794" height="32" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>` +
+    `<text x="152" y="${y + 21}" fill="#7c3aed" font-size="10" font-weight="700">${seat}</text>` +
+    `<text x="212" y="${y + 21}" fill="#1e293b" font-size="10.3">${q}</text>` +
     `<text x="924" y="${y + 21}" text-anchor="end" fill="#d97706" font-size="10" font-weight="700">${bar}</text>`
   return `<svg viewBox="0 0 950 582" role="img" aria-label="The self-test ledger: ten questions on three rungs, each tagged to its seat, with the bar on the right. The L1 recall rung: the attribute census and the name-inode split; the three methods priced; the write-path census; the journaling three-step. The L2 combine rung: compute the reach of a 5-MB file; walk the bitmap; price the queue at head 40 cold; walk the journal replay. The L3 synthesize rung: design for a workload census of small files and streaming giants; the durability pipeline with the trade defended. Along the bottom, the answers' census priced: 48 KB plus 4 MB plus 4 GB; 16 blocks, 9 free, the 5-block refusal; 324, 112, 131, 84; tx1 and tx2 applied, tx3 ignored." ${font}>
-  <text x="475" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the self-test ledger — ten questions, three rungs, one bar</text>
-  <text x="475" y="44" text-anchor="middle" fill="#65a30d" font-size="11">write your answers before you read a single key — a failure is an address, not a grade</text>
+  <text x="475" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the self-test ledger — ten questions, three rungs, one bar</text>
+  <text x="475" y="44" text-anchor="middle" fill="#64748b" font-size="11">write your answers before you read a single key — a failure is an address, not a grade</text>
   ${band(64, 160, 'L1 · RECALL', 'verbatim, or not at all')}
   ${row(72, '[7.1]', 'The attribute census and the name-inode split — which single fact lives in the directory, and what does a rename edit?', 'verbatim')}
   ${row(110, '[7.2]', 'The three methods priced from nothing — contiguous, linked, indexed: each deal, each bill — then the FAT echo.', 'verbatim')}
@@ -4194,8 +4194,8 @@ function os7RSelfTestLedgerSvg(): string {
   ${band(416, 118, 'L3 · SYNTHESIZE', 'defended in sentences')}
   ${row(424, '[7.1+7.2]', 'Design for a census — ten thousand small files and the streaming giants: pointers, method, directory.', 'defended')}
   ${row(462, '[7.3+7.4]', 'The durability pipeline — write policy, journal mode, flush placement — priced, and the trade defended.', 'defended')}
-  <rect x="8" y="546" width="934" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
-  <text x="475" y="563" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="700">the answers’ census, priced: 48 KB + 4 MB + 4 GB · 16 blocks, 9 free, the 5-block refusal · 324 / 112 / 131 / 84 · tx1, tx2 applied — tx3 ignored</text>
+  <rect x="8" y="546" width="934" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="475" y="563" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="700">the answers’ census, priced: 48 KB + 4 MB + 4 GB · 16 blocks, 9 free, the 5-block refusal · 324 / 112 / 131 / 84 · tx1, tx2 applied — tx3 ignored</text>
 </svg>`
 }
 
@@ -4205,31 +4205,31 @@ function os7RReachWitnessSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const rung = (y: number, name: string, adds: string, cum: string, cumHot: boolean): string =>
-    `<text x="24" y="${y}" fill="#166534" font-size="11" font-weight="700">${name}</text>` +
-    `<text x="200" y="${y}" fill="#65a30d" font-size="10">${adds}</text>` +
-    `<text x="745" y="${y}" text-anchor="end" fill="${cumHot ? '#ea580c' : '#0f766e'}" font-size="10"${cumHot ? ' font-weight="700"' : ''}>${cum}</text>` +
-    `<line x1="24" y1="${y + 10}" x2="736" y2="${y + 10}" stroke="#fcd34d" stroke-width="1"/>`
+    `<text x="24" y="${y}" fill="#1e293b" font-size="11" font-weight="700">${name}</text>` +
+    `<text x="200" y="${y}" fill="#64748b" font-size="10">${adds}</text>` +
+    `<text x="745" y="${y}" text-anchor="end" fill="${cumHot ? '#7c3aed' : '#334155'}" font-size="10"${cumHot ? ' font-weight="700"' : ''}>${cum}</text>` +
+    `<line x1="24" y1="${y + 10}" x2="736" y2="${y + 10}" stroke="#94a3b8" stroke-width="1"/>`
   return `<svg viewBox="0 0 760 424" role="img" aria-label="The 5-MB reach witness priced in bytes. The ladder: the 12 direct pointers add 12 times 4,096 bytes, which is 49,152 bytes or 48 KB, cumulative 49,152; the single-indirect rung adds 1,024 times 4,096, which is 4,194,304 bytes or 4 MB, cumulative 4,243,456 bytes; the double-indirect rung adds 1,024 times 1,024 times 4,096 bytes, which is 4 GB, cumulative 4,299,210,752 bytes; the triple-indirect adds squared once more. Below, both bars on one linear scale: the direct plus single rungs reach 4,243,456 bytes; the file is 5 MB, which is 5,242,880 bytes — 999,424 bytes beyond the single rung, served by the double rung; the triple never stirs." ${font}>
-  <text x="380" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the 5-MB witness — pricing the ladder’s rungs in bytes</text>
-  <text x="380" y="42" text-anchor="middle" fill="#65a30d" font-size="11">4-KB blocks · 4-byte pointers · 4,096 ÷ 4 = 1,024 pointers per block</text>
+  <text x="380" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the 5-MB witness — pricing the ladder’s rungs in bytes</text>
+  <text x="380" y="42" text-anchor="middle" fill="#64748b" font-size="11">4-KB blocks · 4-byte pointers · 4,096 ÷ 4 = 1,024 pointers per block</text>
   ${rung(70, 'the 12 direct', 'adds 12 × 4,096 = 49,152 B (48 KB)', 'cumulative 49,152 B', false)}
   ${rung(96, 'the single-indirect', 'adds 1,024 × 4,096 = 4,194,304 B (4 MB)', 'cumulative 4,243,456 B', true)}
   ${rung(122, 'the double-indirect', 'adds 1,024 × 1,024 × 4,096 B (4 GB)', 'cumulative 4,299,210,752 B', false)}
   ${rung(148, 'the triple-indirect', 'adds squared once more (4 TB)', '— beyond this file’s needs', false)}
-  <rect x="12" y="172" width="736" height="218" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-  <text x="380" y="194" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700">the 5-MB file against the ladder — linear bars, one byte scale</text>
-  <rect x="175" y="206" width="446" height="26" rx="3" fill="#ea580c"/>
+  <rect x="12" y="172" width="736" height="218" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="194" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700">the 5-MB file against the ladder — linear bars, one byte scale</text>
+  <rect x="175" y="206" width="446" height="26" rx="3" fill="#7c3aed"/>
   <text x="398" y="223" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">direct + single rungs: 4,243,456 B</text>
-  <rect x="175" y="252" width="551" height="26" rx="3" fill="#16a34a"/>
+  <rect x="175" y="252" width="551" height="26" rx="3" fill="#2563eb"/>
   <text x="450" y="269" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">the file: 5 MB = 5,242,880 B</text>
-  <line x1="621" y1="282" x2="621" y2="292" stroke="#ea580c" stroke-width="1.5"/>
-  <line x1="621" y1="290" x2="726" y2="290" stroke="#ea580c" stroke-width="1.5"/>
-  <line x1="726" y1="282" x2="726" y2="292" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="673" y="310" text-anchor="middle" fill="#ea580c" font-size="9.5" font-weight="700">999,424 B beyond</text>
-  <text x="673" y="324" text-anchor="middle" fill="#ea580c" font-size="9.5" font-weight="700">the single rung</text>
-  <rect x="24" y="344" width="712" height="32" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
-  <text x="380" y="364" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">the 5-MB file touches direct + single + DOUBLE — the triple never stirs</text>
-  <text x="380" y="412" text-anchor="middle" fill="#0f766e" font-size="10.5">the ladder reads 48 KB + 4 MB + 4 GB — most files never leave the direct rung: the design prices the common case</text>
+  <line x1="621" y1="282" x2="621" y2="292" stroke="#7c3aed" stroke-width="1.5"/>
+  <line x1="621" y1="290" x2="726" y2="290" stroke="#7c3aed" stroke-width="1.5"/>
+  <line x1="726" y1="282" x2="726" y2="292" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="673" y="310" text-anchor="middle" fill="#7c3aed" font-size="9.5" font-weight="700">999,424 B beyond</text>
+  <text x="673" y="324" text-anchor="middle" fill="#7c3aed" font-size="9.5" font-weight="700">the single rung</text>
+  <rect x="24" y="344" width="712" height="32" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="380" y="364" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700">the 5-MB file touches direct + single + DOUBLE — the triple never stirs</text>
+  <text x="380" y="412" text-anchor="middle" fill="#334155" font-size="10.5">the ladder reads 48 KB + 4 MB + 4 GB — most files never leave the direct rung: the design prices the common case</text>
 </svg>`
 }
 
@@ -4240,24 +4240,24 @@ function os7RFreshBitmapSvg(): string {
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const free = (k: number): boolean => k <= 3 || (k >= 7 && k <= 8) || (k >= 11 && k <= 13)
   const panel = (py: number, header: string, stamp: string, stampColor: string, placed: number[], note: string): string => {
-    let s = `<rect x="12" y="${py}" width="776" height="118" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>`
-    s += `<text x="24" y="${py + 22}" fill="#166534" font-size="11.5" font-weight="700">${header}</text>`
+    let s = `<rect x="12" y="${py}" width="776" height="118" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>`
+    s += `<text x="24" y="${py + 22}" fill="#1e293b" font-size="11.5" font-weight="700">${header}</text>`
     s += `<text x="764" y="${py + 22}" text-anchor="end" fill="${stampColor}" font-size="11" font-weight="700">${stamp}</text>`
     for (let k = 0; k < 16; k++) {
       const x = 24 + 36 * k
       const isPlaced = placed.includes(k)
       if (isPlaced) {
-        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="#ea580c" stroke="#ea580c" stroke-width="1.5"/>`
+        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.5"/>`
         s += `<text x="${x + 17}" y="${py + 55}" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">${k}</text>`
       } else if (free(k)) {
-        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/>`
-        s += `<text x="${x + 17}" y="${py + 55}" text-anchor="middle" fill="#166534" font-size="11">${k}</text>`
+        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>`
+        s += `<text x="${x + 17}" y="${py + 55}" text-anchor="middle" fill="#1e293b" font-size="11">${k}</text>`
       } else {
-        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="none" stroke="#0d9488" stroke-width="1"/>`
-        s += `<text x="${x + 17}" y="${py + 55}" text-anchor="middle" fill="#0d9488" font-size="11">${k}</text>`
+        s += `<rect x="${x}" y="${py + 34}" width="34" height="32" rx="3" fill="none" stroke="#059669" stroke-width="1"/>`
+        s += `<text x="${x + 17}" y="${py + 55}" text-anchor="middle" fill="#059669" font-size="11">${k}</text>`
       }
     }
-    s += `<text x="24" y="${py + 104}" fill="#65a30d" font-size="10">${note}</text>`
+    s += `<text x="24" y="${py + 104}" fill="#64748b" font-size="10">${note}</text>`
     return s
   }
   const bracket = (py: number, x1: number, x2: number, label: string, cx: number): string =>
@@ -4266,15 +4266,15 @@ function os7RFreshBitmapSvg(): string {
     `<line x1="${x2}" y1="${py + 74}" x2="${x2}" y2="${py + 82}" stroke="#d97706" stroke-width="1.2"/>` +
     `<text x="${cx}" y="${py + 94}" text-anchor="middle" fill="#d97706" font-size="9.5" font-weight="700">${label}</text>`
   return `<svg viewBox="0 0 800 470" role="img" aria-label="The free-map walk: the 16-block bitmap with 9 free blocks in runs 0-3, 7-8 and 11-13, against three arrivals. Arrival 1, a 3-block file: first fit scans from block 0 and lands at 0, 1 and 2, with 11, 12, 13 the engine’s alternative. Arrival 2, a 4-block file: the run 0-3 is the only run of four, so the file fits at 0, 1, 2 and 3. Arrival 3, a 5-block file: refused — the brackets mark the runs of 4, 2 and 3, the longest is 4, and 9 free blocks cannot host a run of five: fragmentation at the free-map level." ${font}>
-  <text x="400" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the free-map walk — three arrivals against the 16-block bitmap</text>
-  <text x="400" y="42" text-anchor="middle" fill="#65a30d" font-size="11">16 blocks · 9 free · the runs 0-3 (4), 7-8 (2), 11-13 (3) — free cells amber-panelled, used cells teal-outlined, placements orange</text>
-  ${panel(64, 'arrival 1 — a 3-block file, first fit', 'fits at 0, 1, 2', '#ea580c', [0, 1, 2], 'first fit scans from block 0 and lands at 0, 1, 2 — the engine’s alternative: 11, 12, 13, the only other 3-run')}
-  ${panel(192, 'arrival 2 — a 4-block file', 'fits at 0, 1, 2, 3', '#ea580c', [0, 1, 2, 3], 'the run 0-3 is the only run of four free — the 4-block file lands there and nowhere else')}
+  <text x="400" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the free-map walk — three arrivals against the 16-block bitmap</text>
+  <text x="400" y="42" text-anchor="middle" fill="#64748b" font-size="11">16 blocks · 9 free · the runs 0-3 (4), 7-8 (2), 11-13 (3) — free cells amber-panelled, used cells teal-outlined, placements orange</text>
+  ${panel(64, 'arrival 1 — a 3-block file, first fit', 'fits at 0, 1, 2', '#7c3aed', [0, 1, 2], 'first fit scans from block 0 and lands at 0, 1, 2 — the engine’s alternative: 11, 12, 13, the only other 3-run')}
+  ${panel(192, 'arrival 2 — a 4-block file', 'fits at 0, 1, 2, 3', '#7c3aed', [0, 1, 2, 3], 'the run 0-3 is the only run of four free — the 4-block file lands there and nowhere else')}
   ${panel(320, 'arrival 3 — a 5-block file', 'REFUSED', '#dc2626', [], '9 free blocks — and no run of five: the longest run is 4 · fragmentation at the free-map level, 6.1’s disease one level down')}
   ${bracket(320, 24, 166, 'run of 4', 95)}
   ${bracket(320, 276, 346, '2', 311)}
   ${bracket(320, 420, 526, 'run of 3', 473)}
-  <text x="400" y="462" text-anchor="middle" fill="#0f766e" font-size="10.5">the three arrivals against the same fresh bitmap — the third meets 6.1’s disease at the free-map level</text>
+  <text x="400" y="462" text-anchor="middle" fill="#334155" font-size="10.5">the three arrivals against the same fresh bitmap — the third meets 6.1’s disease at the free-map level</text>
 </svg>`
 }
 
@@ -4292,36 +4292,36 @@ function os7RSchedulerSpreadSvg(): string {
     total: string,
     wrap: boolean,
   ): string => {
-    let s = `<text x="20" y="${y + 30}" fill="#166534" font-size="12" font-weight="700">${name}</text>`
-    s += `<text x="20" y="${y + 46}" fill="#65a30d" font-size="9.5">${sub}</text>`
-    s += `<rect x="132" y="${y + 18}" width="46" height="28" rx="6" fill="#0d9488"/>`
+    let s = `<text x="20" y="${y + 30}" fill="#1e293b" font-size="12" font-weight="700">${name}</text>`
+    s += `<text x="20" y="${y + 46}" fill="#64748b" font-size="9.5">${sub}</text>`
+    s += `<rect x="132" y="${y + 18}" width="46" height="28" rx="6" fill="#059669"/>`
     s += `<text x="155" y="${y + 37}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">40</text>`
     s += `<text x="203" y="${y + 37}" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">→</text>`
-    s += `<text x="203" y="${y + 58}" text-anchor="middle" fill="#0f766e" font-size="9.5">${legs[0]}</text>`
+    s += `<text x="203" y="${y + 58}" text-anchor="middle" fill="#334155" font-size="9.5">${legs[0]}</text>`
     for (let i = 0; i < stops.length; i++) {
       const x = 228 + 76 * i
       s += wrap && stops[i] === '0 · wrap'
-        ? `<rect x="${x}" y="${y + 18}" width="52" height="28" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>`
-        : `<rect x="${x}" y="${y + 18}" width="52" height="28" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>`
-      s += `<text x="${x + 26}" y="${y + 37}" text-anchor="middle" fill="#166534" font-size="${wrap && stops[i] === '0 · wrap' ? 9.5 : 11}" font-weight="700">${stops[i]}</text>`
+        ? `<rect x="${x}" y="${y + 18}" width="52" height="28" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4,3"/>`
+        : `<rect x="${x}" y="${y + 18}" width="52" height="28" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>`
+      s += `<text x="${x + 26}" y="${y + 37}" text-anchor="middle" fill="#1e293b" font-size="${wrap && stops[i] === '0 · wrap' ? 9.5 : 11}" font-weight="700">${stops[i]}</text>`
       if (i < stops.length - 1) {
         const gx = 292 + 76 * i
         s += `<text x="${gx}" y="${y + 37}" text-anchor="middle" fill="#d97706" font-size="10" font-weight="700">→</text>`
-        s += `<text x="${gx}" y="${y + 58}" text-anchor="middle" fill="#0f766e" font-size="9.5">${legs[i + 1]}</text>`
+        s += `<text x="${gx}" y="${y + 58}" text-anchor="middle" fill="#334155" font-size="9.5">${legs[i + 1]}</text>`
       }
     }
-    s += `<text x="834" y="${y + 37}" text-anchor="end" fill="#ea580c" font-size="17" font-weight="700">${total}</text>`
-    s += `<text x="834" y="${y + 53}" text-anchor="end" fill="#65a30d" font-size="9">cylinders</text>`
+    s += `<text x="834" y="${y + 37}" text-anchor="end" fill="#7c3aed" font-size="17" font-weight="700">${total}</text>`
+    s += `<text x="834" y="${y + 53}" text-anchor="end" fill="#64748b" font-size="9">cylinders</text>`
     return s
   }
   return `<svg viewBox="0 0 850 522" role="img" aria-label="The four scheduler walks on one queue: head at 40, requests 12, 78, 9, 90, 34, 58. FCFS services the arrival order 12, 78, 9, 90, 34, 58 with legs 28, 66, 69, 81, 56 and 24, total 324 cylinders. SSTF services the greedy order 34, 12, 9, 58, 78, 90 with legs 6, 22, 3, 49, 20 and 12, total 112. SCAN sweeps up through 58, 78 to 90 with legs 18, 20 and 12, then down through 34, 12, 9 with legs 56, 22 and 3, total 131. C-SCAN serves one way only — 58, 78, 90, then the uncharged wrap to 0, then 9, 12, 34 — with charged legs 18, 20, 12, 9, 3 and 22, total 84." ${font}>
-  <text x="425" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">one queue, four policies — the walks and the totals</text>
-  <text x="425" y="42" text-anchor="middle" fill="#65a30d" font-size="11">head at 40 · requests 12, 78, 9, 90, 34, 58 · the leg under every hop, the totals at the right</text>
+  <text x="425" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">one queue, four policies — the walks and the totals</text>
+  <text x="425" y="42" text-anchor="middle" fill="#64748b" font-size="11">head at 40 · requests 12, 78, 9, 90, 34, 58 · the leg under every hop, the totals at the right</text>
   ${lane(76, 'FCFS', 'the arrival order', ['12', '78', '9', '90', '34', '58'], ['28', '66', '69', '81', '56', '24'], '324', false)}
   ${lane(186, 'SSTF', 'closest-first greed', ['34', '12', '9', '58', '78', '90'], ['6', '22', '3', '49', '20', '12'], '112', false)}
   ${lane(296, 'SCAN', 'the elevator', ['58', '78', '90', '34', '12', '9'], ['18', '20', '12', '56', '22', '3'], '131', false)}
   ${lane(406, 'C-SCAN', 'one way, wrap free', ['58', '78', '90', '0 · wrap', '9', '12', '34'], ['18', '20', '12', 'free', '9', '3', '22'], '84', true)}
-  <text x="425" y="506" text-anchor="middle" fill="#0f766e" font-size="10.5">the spread prices the policies — SSTF 112, SCAN 131, FCFS 324; C-SCAN 84 with the wrap uncharged</text>
+  <text x="425" y="506" text-anchor="middle" fill="#334155" font-size="10.5">the spread prices the policies — SSTF 112, SCAN 131, FCFS 324; C-SCAN 84 with the wrap uncharged</text>
 </svg>`
 }
 

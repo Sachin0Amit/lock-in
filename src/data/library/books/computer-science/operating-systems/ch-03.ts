@@ -43,7 +43,7 @@ function os31BurstCycleSvg(): string {
   const bars = segs
     .map(([x0, x1, k]) => {
       const cpu = k === 'cpu'
-      const c = cpu ? '#16a34a' : '#ea580c'
+      const c = cpu ? '#2563eb' : '#7c3aed'
       const dash = cpu ? '' : ' stroke-dasharray="5 3"'
       return `<rect x="${x0}" y="${barY}" width="${x1 - x0}" height="${barH}" rx="3" fill="${c}" fill-opacity="${cpu ? 0.16 : 0.12}" stroke="${c}" stroke-width="1.5"${dash}/>`
     })
@@ -52,43 +52,43 @@ function os31BurstCycleSvg(): string {
   const histBars = histHeights
     .map(
       (h, i) =>
-        `<rect x="${592 + i * 26}" y="${214 - h}" width="20" height="${h}" fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.2"/>`
+        `<rect x="${592 + i * 26}" y="${214 - h}" width="20" height="${h}" fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.2"/>`
     )
     .join('')
   return `<svg viewBox="0 0 780 264" role="img" aria-label="The CPU-I/O burst cycle: a process timeline alternating CPU bursts and I/O waits, ending in an exit request, with an inset histogram showing that CPU-burst durations follow an exponential curve in which short bursts dominate." font-family="ui-sans-serif, system-ui, sans-serif">
   <defs>
     <marker id="bc-arwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
-    <marker id="bc-arwG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker>
+    <marker id="bc-arwG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
   </defs>
-  <text x="390" y="24" text-anchor="middle" font-size="13" fill="#166534">one process, from arrival to exit — the burst cycle</text>
+  <text x="390" y="24" text-anchor="middle" font-size="13" fill="#1e293b">one process, from arrival to exit — the burst cycle</text>
   ${bars}
   <circle cx="58" cy="95" r="4" fill="#d97706"/>
-  <text x="99" y="70" text-anchor="middle" font-size="12" fill="#166534">CPU burst</text>
-  <text x="179" y="70" text-anchor="middle" font-size="12" fill="#ea580c">I/O burst</text>
+  <text x="99" y="70" text-anchor="middle" font-size="12" fill="#1e293b">CPU burst</text>
+  <text x="179" y="70" text-anchor="middle" font-size="12" fill="#7c3aed">I/O burst</text>
   <path d="M 218 58 L 218 52 L 382 52 L 382 58" fill="none" stroke="#d97706" stroke-width="1.5"/>
-  <text x="300" y="46" text-anchor="middle" font-size="12" fill="#0d9488">the cycle repeats</text>
-  <text x="421" y="70" text-anchor="middle" font-size="12" fill="#166534">final CPU burst</text>
+  <text x="300" y="46" text-anchor="middle" font-size="12" fill="#059669">the cycle repeats</text>
+  <text x="421" y="70" text-anchor="middle" font-size="12" fill="#1e293b">final CPU burst</text>
   <line x1="466" y1="95" x2="512" y2="95" stroke="#d97706" stroke-width="1.8" marker-end="url(#bc-arwA)"/>
   <text x="497" y="118" text-anchor="middle" font-size="12" fill="#d97706">exit request</text>
-  <text x="99" y="128" text-anchor="middle" font-size="12" fill="#0f766e">on the core</text>
-  <text x="179" y="128" text-anchor="middle" font-size="12" fill="#0d9488">device wait</text>
+  <text x="99" y="128" text-anchor="middle" font-size="12" fill="#334155">on the core</text>
+  <text x="179" y="128" text-anchor="middle" font-size="12" fill="#059669">device wait</text>
   <line x1="50" y1="150" x2="528" y2="150" stroke="#d97706" stroke-width="1.5" marker-end="url(#bc-arwA)"/>
-  <text x="540" y="154" font-size="12" fill="#65a30d">time</text>
+  <text x="540" y="154" font-size="12" fill="#64748b">time</text>
   <text x="58" y="172" text-anchor="middle" font-size="12" fill="#d97706">arrival</text>
-  <text x="60" y="196" font-size="12.5" fill="#166534">execution is a CYCLE: CPU burst → I/O burst → CPU burst → …</text>
-  <text x="60" y="218" font-size="12.5" fill="#0f766e">the final CPU burst ends in a request to terminate</text>
-  <text x="60" y="240" font-size="12.5" fill="#0d9488">I/O-bound: many very short bursts · CPU-bound: a few long ones</text>
-  <rect x="556" y="40" width="210" height="216" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-  <text x="661" y="62" text-anchor="middle" font-size="12.5" fill="#166534">CPU-burst durations</text>
-  <line x1="582" y1="140" x2="744" y2="140" stroke="#5eead4" stroke-width="1" stroke-opacity="0.6"/>
-  <line x1="582" y1="172" x2="744" y2="172" stroke="#5eead4" stroke-width="1" stroke-opacity="0.6"/>
+  <text x="60" y="196" font-size="12.5" fill="#1e293b">execution is a CYCLE: CPU burst → I/O burst → CPU burst → …</text>
+  <text x="60" y="218" font-size="12.5" fill="#334155">the final CPU burst ends in a request to terminate</text>
+  <text x="60" y="240" font-size="12.5" fill="#059669">I/O-bound: many very short bursts · CPU-bound: a few long ones</text>
+  <rect x="556" y="40" width="210" height="216" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="661" y="62" text-anchor="middle" font-size="12.5" fill="#1e293b">CPU-burst durations</text>
+  <line x1="582" y1="140" x2="744" y2="140" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.6"/>
+  <line x1="582" y1="172" x2="744" y2="172" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.6"/>
   ${histBars}
-  <line x1="582" y1="214" x2="744" y2="214" stroke="#16a34a" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
-  <line x1="582" y1="214" x2="582" y2="96" stroke="#16a34a" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
-  <path d="M 592 112 C 612 116, 622 142, 646 166 C 664 184, 700 200, 738 207" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <text x="572" y="155" transform="rotate(-90 572 155)" text-anchor="middle" font-size="12" fill="#0d9488">frequency</text>
-  <text x="663" y="232" text-anchor="middle" font-size="12" fill="#0d9488">burst duration</text>
-  <text x="661" y="249" text-anchor="middle" font-size="12" fill="#ea580c">short bursts dominate</text>
+  <line x1="582" y1="214" x2="744" y2="214" stroke="#2563eb" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
+  <line x1="582" y1="214" x2="582" y2="96" stroke="#2563eb" stroke-width="1.5" marker-end="url(#bc-arwG)"/>
+  <path d="M 592 112 C 612 116, 622 142, 646 166 C 664 184, 700 200, 738 207" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="572" y="155" transform="rotate(-90 572 155)" text-anchor="middle" font-size="12" fill="#059669">frequency</text>
+  <text x="663" y="232" text-anchor="middle" font-size="12" fill="#059669">burst duration</text>
+  <text x="661" y="249" text-anchor="middle" font-size="12" fill="#7c3aed">short bursts dominate</text>
 </svg>`
 }
 
@@ -110,25 +110,25 @@ function os31CriteriaPanelSvg(): string {
         })
         .join('')
       const tipX = (cx + (c.max ? 32.8 : -32.8)).toFixed(1)
-      return `<rect x="${c.x}" y="44" width="144" height="190" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-  <text x="${cx}" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">${c.name}</text>
-  <path d="M ${cx - 44} 150 A 44 44 0 0 1 ${cx + 44} 150" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${cx - 44}" y1="150" x2="${cx + 44}" y2="150" stroke="#16a34a" stroke-width="1" stroke-opacity="0.5"/>
+      return `<rect x="${c.x}" y="44" width="144" height="190" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="${cx}" y="68" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">${c.name}</text>
+  <path d="M ${cx - 44} 150 A 44 44 0 0 1 ${cx + 44} 150" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${cx - 44}" y1="150" x2="${cx + 44}" y2="150" stroke="#2563eb" stroke-width="1" stroke-opacity="0.5"/>
   ${ticks}
-  <line x1="${cx}" y1="150" x2="${tipX}" y2="127" stroke="#ea580c" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="${cx}" cy="150" r="3.5" fill="#ea580c"/>
-  <text x="${cx}" y="172" text-anchor="middle" font-size="12" fill="#0f766e">${c.sub1}</text>
-  <text x="${cx}" y="188" text-anchor="middle" font-size="12" fill="#0f766e">${c.sub2}</text>
-  <rect x="${c.x + 14}" y="198" width="116" height="26" rx="13" fill="#ffedd5" stroke="${c.max ? '#ea580c' : '#0f766e'}" stroke-width="1.5"/>
-  <text x="${cx}" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="${c.max ? '#ea580c' : '#0f766e'}">${c.max ? '▲ maximize' : '▼ minimize'}</text>`
+  <line x1="${cx}" y1="150" x2="${tipX}" y2="127" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="150" r="3.5" fill="#7c3aed"/>
+  <text x="${cx}" y="172" text-anchor="middle" font-size="12" fill="#334155">${c.sub1}</text>
+  <text x="${cx}" y="188" text-anchor="middle" font-size="12" fill="#334155">${c.sub2}</text>
+  <rect x="${c.x + 14}" y="198" width="116" height="26" rx="13" fill="#e2e8f0" stroke="${c.max ? '#7c3aed' : '#334155'}" stroke-width="1.5"/>
+  <text x="${cx}" y="215" text-anchor="middle" font-size="12" font-weight="bold" fill="${c.max ? '#7c3aed' : '#334155'}">${c.max ? '▲ maximize' : '▼ minimize'}</text>`
     })
     .join('')
   return `<svg viewBox="0 0 800 316" role="img" aria-label="The criteria panel: five gauge cards for CPU utilization, throughput, turnaround time, waiting time and response time, each with its honest sub-definition and its optimization direction, plus a footnote band carrying the variance honesty for interactive systems." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#166534">the panel of judges — five criteria, two directions</text>
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#1e293b">the panel of judges — five criteria, two directions</text>
   ${body}
-  <rect x="16" y="252" width="768" height="56" rx="10" fill="#ffedd5" stroke="#fcd34d" stroke-width="1.5"/>
-  <text x="400" y="274" text-anchor="middle" font-size="12.5" fill="#166534">The variance honesty: for interactive systems, a low <tspan fill="#dc2626">VARIANCE</tspan> in response time</text>
-  <text x="400" y="294" text-anchor="middle" font-size="12.5" fill="#166534">beats a lower average — predictable beats occasionally-fast.</text>
+  <rect x="16" y="252" width="768" height="56" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="400" y="274" text-anchor="middle" font-size="12.5" fill="#1e293b">The variance honesty: for interactive systems, a low <tspan fill="#dc2626">VARIANCE</tspan> in response time</text>
+  <text x="400" y="294" text-anchor="middle" font-size="12.5" fill="#1e293b">beats a lower average — predictable beats occasionally-fast.</text>
 </svg>`
 }
 
@@ -368,51 +368,51 @@ function os31TurnaroundSvg(): string {
   const X = (t: number) => 90 + t * 22.4
   const segs: Array<[number, number, string, string, string]> = [
     [0, 3, '#d97706', '0.22', 'wait 3'],
-    [3, 7, '#16a34a', '0.16', 'CPU 4'],
-    [7, 12, '#0d9488', '0.15', 'I/O 5'],
+    [3, 7, '#2563eb', '0.16', 'CPU 4'],
+    [7, 12, '#059669', '0.15', 'I/O 5'],
     [12, 19, '#d97706', '0.22', 'wait 7'],
-    [19, 25, '#16a34a', '0.16', 'CPU 6'],
+    [19, 25, '#2563eb', '0.16', 'CPU 6'],
   ]
   const bars = segs
     .map(([t0, t1, c, op, label]) => {
       const cx = ((X(t0) + X(t1)) / 2).toFixed(1)
       return `<rect x="${X(t0).toFixed(1)}" y="104" width="${((t1 - t0) * 22.4).toFixed(1)}" height="40" rx="3" fill="${c}" fill-opacity="${op}" stroke="${c}" stroke-width="1.5"/>
-  <text x="${cx}" y="96" text-anchor="middle" font-size="12" fill="${c === '#d97706' ? '#d97706' : c === '#16a34a' ? '#166534' : '#0f766e'}">${label}</text>`
+  <text x="${cx}" y="96" text-anchor="middle" font-size="12" fill="${c === '#d97706' ? '#d97706' : c === '#2563eb' ? '#1e293b' : '#334155'}">${label}</text>`
     })
     .join('')
   const ticks = [0, 3, 7, 12, 19, 25]
     .map(
       (t) =>
         `<line x1="${X(t).toFixed(1)}" y1="150" x2="${X(t).toFixed(1)}" y2="156" stroke="#d97706" stroke-width="1.2"/>
-  <text x="${X(t).toFixed(1)}" y="170" text-anchor="middle" font-size="12" fill="#65a30d">${t}</text>`
+  <text x="${X(t).toFixed(1)}" y="170" text-anchor="middle" font-size="12" fill="#64748b">${t}</text>`
     )
     .join('')
   return `<svg viewBox="0 0 800 252" role="img" aria-label="One process's turnaround ledger: a 25 millisecond timeline coloured amber for ready-queue waiting, green for CPU execution and teal for I/O, with the three sums and the 25 millisecond total shown below." font-family="ui-sans-serif, system-ui, sans-serif">
   <defs>
     <marker id="ta-arwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
   </defs>
-  <text x="400" y="24" text-anchor="middle" font-size="13" fill="#166534">one process's ledger — turnaround decomposed</text>
+  <text x="400" y="24" text-anchor="middle" font-size="13" fill="#1e293b">one process's ledger — turnaround decomposed</text>
   <rect x="60" y="38" width="14" height="12" fill="#d97706" fill-opacity="0.22" stroke="#d97706" stroke-width="1.2"/>
-  <text x="80" y="48" font-size="12" fill="#166534">waiting in ready queue (movable)</text>
-  <rect x="300" y="38" width="14" height="12" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="320" y="48" font-size="12" fill="#166534">executing on CPU</text>
-  <rect x="452" y="38" width="14" height="12" fill="#0d9488" fill-opacity="0.15" stroke="#0d9488" stroke-width="1.2"/>
-  <text x="472" y="48" font-size="12" fill="#166534">doing I/O</text>
+  <text x="80" y="48" font-size="12" fill="#1e293b">waiting in ready queue (movable)</text>
+  <rect x="300" y="38" width="14" height="12" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="320" y="48" font-size="12" fill="#1e293b">executing on CPU</text>
+  <rect x="452" y="38" width="14" height="12" fill="#059669" fill-opacity="0.15" stroke="#059669" stroke-width="1.2"/>
+  <text x="472" y="48" font-size="12" fill="#1e293b">doing I/O</text>
   ${bars}
   <circle cx="86" cy="124" r="4" fill="#d97706"/>
-  <text x="78" y="128" text-anchor="end" font-size="12" fill="#166534">submit</text>
-  <text x="664" y="120" font-size="12" fill="#166534">done at 25</text>
+  <text x="78" y="128" text-anchor="end" font-size="12" fill="#1e293b">submit</text>
+  <text x="664" y="120" font-size="12" fill="#1e293b">done at 25</text>
   ${ticks}
   <line x1="80" y1="150" x2="700" y2="150" stroke="#d97706" stroke-width="1.5" marker-end="url(#ta-arwA)"/>
-  <text x="706" y="146" font-size="12" fill="#65a30d">time (ms)</text>
-  <rect x="90" y="186" width="170" height="26" rx="13" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="175" y="203" text-anchor="middle" font-size="12" fill="#166534">waiting = 3 + 7 = 10</text>
-  <rect x="276" y="186" width="182" height="26" rx="13" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="367" y="203" text-anchor="middle" font-size="12" fill="#166534">executing = 4 + 6 = 10</text>
-  <rect x="474" y="186" width="90" height="26" rx="13" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="519" y="203" text-anchor="middle" font-size="12" fill="#166534">I/O = 5</text>
-  <rect x="580" y="186" width="190" height="26" rx="13" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="675" y="203" text-anchor="middle" font-size="12" font-weight="bold" fill="#ea580c">turnaround = 25 ms</text>
+  <text x="706" y="146" font-size="12" fill="#64748b">time (ms)</text>
+  <rect x="90" y="186" width="170" height="26" rx="13" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+  <text x="175" y="203" text-anchor="middle" font-size="12" fill="#1e293b">waiting = 3 + 7 = 10</text>
+  <rect x="276" y="186" width="182" height="26" rx="13" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="367" y="203" text-anchor="middle" font-size="12" fill="#1e293b">executing = 4 + 6 = 10</text>
+  <rect x="474" y="186" width="90" height="26" rx="13" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="519" y="203" text-anchor="middle" font-size="12" fill="#1e293b">I/O = 5</text>
+  <rect x="580" y="186" width="190" height="26" rx="13" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="675" y="203" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">turnaround = 25 ms</text>
   <text x="90" y="236" font-size="12.5" fill="#dc2626">the scheduler moves ONLY the two amber periods — 10 ms of a 25 ms life</text>
 </svg>`
 }
@@ -420,34 +420,34 @@ function os31TurnaroundSvg(): string {
 function os31PreemptCensusSvg(): string {
   return `<svg viewBox="0 0 800 352" role="img" aria-label="The preempt census drawn on the process state model: ready, running, waiting and exit nodes, with the dispatch edge and four numbered circumstances — running to waiting and exit force a decision, while running to ready by interrupt and waiting to ready by completion offer a genuine choice acted on only by preemptive schedulers." font-family="ui-sans-serif, system-ui, sans-serif">
   <defs>
-    <marker id="pc-arwG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker>
-    <marker id="pc-arwO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/></marker>
-    <marker id="pc-arwT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#0d9488"/></marker>
+    <marker id="pc-arwG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker>
+    <marker id="pc-arwO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/></marker>
+    <marker id="pc-arwT" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#059669"/></marker>
   </defs>
-  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#166534">when may the scheduler act? — the four circumstances</text>
-  <circle cx="170" cy="130" r="34" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="170" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">ready</text>
-  <circle cx="450" cy="130" r="34" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="450" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">running</text>
-  <circle cx="300" cy="290" r="34" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="300" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">waiting</text>
-  <rect x="624" y="104" width="92" height="52" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="670" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#ea580c">exit</text>
-  <line x1="206" y1="130" x2="412" y2="130" stroke="#16a34a" stroke-width="2" marker-end="url(#pc-arwG)"/>
-  <text x="309" y="122" text-anchor="middle" font-size="12" fill="#16a34a">dispatch</text>
-  <text x="309" y="146" text-anchor="middle" font-size="12" fill="#0d9488">the edge ch.2 drew</text>
-  <path d="M 416 112 C 380 74, 220 74, 184 112" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#pc-arwO)"/>
-  <text x="300" y="66" text-anchor="middle" font-size="12" fill="#ea580c">② interrupt — timer</text>
-  <line x1="430" y1="160" x2="326" y2="262" stroke="#0d9488" stroke-width="1.8" marker-end="url(#pc-arwT)"/>
-  <text x="430" y="196" font-size="12" fill="#0f766e">① I/O request</text>
-  <line x1="274" y1="262" x2="196" y2="164" stroke="#ea580c" stroke-width="1.8" marker-end="url(#pc-arwO)"/>
-  <text x="160" y="222" text-anchor="middle" font-size="12" fill="#ea580c">③ I/O completes</text>
-  <line x1="486" y1="130" x2="618" y2="130" stroke="#16a34a" stroke-width="2" marker-end="url(#pc-arwG)"/>
-  <text x="552" y="122" text-anchor="middle" font-size="12" fill="#16a34a">④ terminate</text>
-  <rect x="60" y="310" width="330" height="30" rx="15" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="225" y="330" text-anchor="middle" font-size="12" fill="#166534">① running→waiting · ④ exit — decision FORCED</text>
-  <rect x="410" y="310" width="360" height="30" rx="15" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="590" y="330" text-anchor="middle" font-size="12" fill="#166534">② interrupt · ③ I/O done — choice, only if PREEMPTIVE</text>
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#1e293b">when may the scheduler act? — the four circumstances</text>
+  <circle cx="170" cy="130" r="34" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text x="170" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">ready</text>
+  <circle cx="450" cy="130" r="34" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text x="450" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">running</text>
+  <circle cx="300" cy="290" r="34" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text x="300" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">waiting</text>
+  <rect x="624" y="104" width="92" height="52" rx="12" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+  <text x="670" y="135" text-anchor="middle" font-size="13" font-weight="bold" fill="#7c3aed">exit</text>
+  <line x1="206" y1="130" x2="412" y2="130" stroke="#2563eb" stroke-width="2" marker-end="url(#pc-arwG)"/>
+  <text x="309" y="122" text-anchor="middle" font-size="12" fill="#2563eb">dispatch</text>
+  <text x="309" y="146" text-anchor="middle" font-size="12" fill="#059669">the edge ch.2 drew</text>
+  <path d="M 416 112 C 380 74, 220 74, 184 112" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#pc-arwO)"/>
+  <text x="300" y="66" text-anchor="middle" font-size="12" fill="#7c3aed">② interrupt — timer</text>
+  <line x1="430" y1="160" x2="326" y2="262" stroke="#059669" stroke-width="1.8" marker-end="url(#pc-arwT)"/>
+  <text x="430" y="196" font-size="12" fill="#334155">① I/O request</text>
+  <line x1="274" y1="262" x2="196" y2="164" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#pc-arwO)"/>
+  <text x="160" y="222" text-anchor="middle" font-size="12" fill="#7c3aed">③ I/O completes</text>
+  <line x1="486" y1="130" x2="618" y2="130" stroke="#2563eb" stroke-width="2" marker-end="url(#pc-arwG)"/>
+  <text x="552" y="122" text-anchor="middle" font-size="12" fill="#2563eb">④ terminate</text>
+  <rect x="60" y="310" width="330" height="30" rx="15" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="225" y="330" text-anchor="middle" font-size="12" fill="#1e293b">① running→waiting · ④ exit — decision FORCED</text>
+  <rect x="410" y="310" width="360" height="30" rx="15" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="590" y="330" text-anchor="middle" font-size="12" fill="#1e293b">② interrupt · ③ I/O done — choice, only if PREEMPTIVE</text>
 </svg>`
 }
 
@@ -626,29 +626,29 @@ function os31DispatcherWalkSvg(): string {
   <defs>
     <marker id="dw-arwA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker>
   </defs>
-  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#166534">the dispatcher's walk — giving the core to the chosen process</text>
-  <rect x="70" y="64" width="210" height="32" rx="4" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="175" y="56" text-anchor="middle" font-size="12" fill="#166534">P0 executing — user mode</text>
-  <rect x="520" y="64" width="210" height="32" rx="4" fill="#16a34a" fill-opacity="0.16" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="625" y="56" text-anchor="middle" font-size="12" fill="#166534">P1 executing — user mode</text>
-  <line x1="290" y1="40" x2="290" y2="240" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <line x1="510" y1="40" x2="510" y2="240" stroke="#fcd34d" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <text x="400" y="50" text-anchor="middle" font-size="12" fill="#0d9488">kernel mode</text>
-  <text x="400" y="80" text-anchor="middle" font-size="12" fill="#166534">save state into PCB0</text>
-  <rect x="330" y="88" width="140" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="400" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">PCB0</text>
-  <rect x="320" y="128" width="160" height="48" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="400" y="148" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#ea580c">dispatch latency</text>
-  <text x="400" y="166" text-anchor="middle" font-size="12" fill="#ea580c">pure overhead</text>
-  <text x="400" y="194" text-anchor="middle" font-size="12" fill="#166534">restore state from PCB1</text>
-  <rect x="330" y="202" width="140" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text x="400" y="220" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">PCB1</text>
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#1e293b">the dispatcher's walk — giving the core to the chosen process</text>
+  <rect x="70" y="64" width="210" height="32" rx="4" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="175" y="56" text-anchor="middle" font-size="12" fill="#1e293b">P0 executing — user mode</text>
+  <rect x="520" y="64" width="210" height="32" rx="4" fill="#2563eb" fill-opacity="0.16" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="625" y="56" text-anchor="middle" font-size="12" fill="#1e293b">P1 executing — user mode</text>
+  <line x1="290" y1="40" x2="290" y2="240" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <line x1="510" y1="40" x2="510" y2="240" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="400" y="50" text-anchor="middle" font-size="12" fill="#059669">kernel mode</text>
+  <text x="400" y="80" text-anchor="middle" font-size="12" fill="#1e293b">save state into PCB0</text>
+  <rect x="330" y="88" width="140" height="28" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="106" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">PCB0</text>
+  <rect x="320" y="128" width="160" height="48" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="400" y="148" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#7c3aed">dispatch latency</text>
+  <text x="400" y="166" text-anchor="middle" font-size="12" fill="#7c3aed">pure overhead</text>
+  <text x="400" y="194" text-anchor="middle" font-size="12" fill="#1e293b">restore state from PCB1</text>
+  <rect x="330" y="202" width="140" height="28" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+  <text x="400" y="220" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">PCB1</text>
   <line x1="284" y1="80" x2="324" y2="80" stroke="#d97706" stroke-width="1.8" marker-end="url(#dw-arwA)"/>
   <line x1="400" y1="116" x2="400" y2="126" stroke="#d97706" stroke-width="1.8" marker-end="url(#dw-arwA)"/>
   <line x1="400" y1="176" x2="400" y2="188" stroke="#d97706" stroke-width="1.8" marker-end="url(#dw-arwA)"/>
   <path d="M 472 216 C 500 196, 508 140, 516 102" fill="none" stroke="#d97706" stroke-width="1.8" marker-end="url(#dw-arwA)"/>
-  <text x="400" y="258" text-anchor="middle" font-size="12" fill="#166534">the dispatcher's duties: ① switch context ② switch to user mode ③ jump to the saved spot</text>
-  <text x="400" y="278" text-anchor="middle" font-size="12" fill="#0d9488">1.2's mode transitions are paid here — during the band, no user instruction runs</text>
+  <text x="400" y="258" text-anchor="middle" font-size="12" fill="#1e293b">the dispatcher's duties: ① switch context ② switch to user mode ③ jump to the saved spot</text>
+  <text x="400" y="278" text-anchor="middle" font-size="12" fill="#059669">1.2's mode transitions are paid here — during the band, no user instruction runs</text>
 </svg>`
 }
 
@@ -983,42 +983,42 @@ function os32GanttLadderSvg(): string {
     '<svg viewBox="0 0 880 504" role="img" aria-label="Gantt ladder for the workload A 20 ms, B 4 ms, C 6 ms, all arriving at 0. FCFS bars A 0-20, B 20-24, C 24-30 with average wait 14.67 ms. SJF bars B 0-4, C 4-10, A 10-30 with average wait 4.67 ms. Round robin with quantum 5 ms bars A 0-5, B 5-9, C 9-14, A 14-19, C 19-20, A 20-25, A 25-30 with average wait 9.67 ms. Shaded strips mark each process waiting time.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">One workload, three walks — the Gantt ladder</text>'
+    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">One workload, three walks — the Gantt ladder</text>'
   s +=
-    '<text x="170" y="44" font-size="12" fill="#0d9488">flagship workload: A = 20 ms · B = 4 ms · C = 6 ms · all arrive at 0 · one millisecond = 20 px</text>'
+    '<text x="170" y="44" font-size="12" fill="#059669">flagship workload: A = 20 ms · B = 4 ms · C = 6 ms · all arrive at 0 · one millisecond = 20 px</text>'
   for (const p of panels) {
-    s += `<text x="10" y="${p.barY - 6}" font-size="12" font-weight="bold" fill="#0f766e">${p.label}</text>`
+    s += `<text x="10" y="${p.barY - 6}" font-size="12" font-weight="bold" fill="#334155">${p.label}</text>`
     for (const seg of p.segs) {
       const t0 = seg[0]
       const t1 = seg[1]
       const nm = seg[2]
-      s += `<rect x="${X(t0)}" y="${p.barY}" width="${(t1 - t0) * 20}" height="26" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-      s += `<text x="${X((t0 + t1) / 2)}" y="${p.barY + 18}" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${nm}</text>`
+      s += `<rect x="${X(t0)}" y="${p.barY}" width="${(t1 - t0) * 20}" height="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+      s += `<text x="${X((t0 + t1) / 2)}" y="${p.barY + 18}" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${nm}</text>`
     }
     for (const t of p.ticks) {
       s += `<line x1="${X(t)}" y1="${p.barY + 26}" x2="${X(t)}" y2="${p.barY + 32}" stroke="#d97706" stroke-width="1"/>`
-      s += `<text x="${X(t)}" y="${p.barY + 44}" text-anchor="middle" font-size="11" fill="#65a30d">${t}</text>`
+      s += `<text x="${X(t)}" y="${p.barY + 44}" text-anchor="middle" font-size="11" fill="#64748b">${t}</text>`
     }
     p.waits.forEach((iv: [number, number][], i: number) => {
       const sy = p.barY + 50 + i * 16
-      s += `<text x="162" y="${sy + 10}" text-anchor="end" font-size="11" font-weight="bold" fill="#0f766e">${names[i]}</text>`
+      s += `<text x="162" y="${sy + 10}" text-anchor="end" font-size="11" font-weight="bold" fill="#334155">${names[i]}</text>`
       for (const gap of iv) {
-        s += `<rect x="${X(gap[0])}" y="${sy}" width="${(gap[1] - gap[0]) * 20}" height="13" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>`
+        s += `<rect x="${X(gap[0])}" y="${sy}" width="${(gap[1] - gap[0]) * 20}" height="13" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1"/>`
       }
-      s += `<text x="778" y="${sy + 10}" font-size="11" font-weight="bold" fill="#ea580c">${p.totals[i]}</text>`
+      s += `<text x="778" y="${sy + 10}" font-size="11" font-weight="bold" fill="#7c3aed">${p.totals[i]}</text>`
     })
-    s += `<text x="770" y="${p.barY + 102}" text-anchor="end" font-size="12" font-weight="bold" fill="#ea580c">${p.avg}</text>`
+    s += `<text x="770" y="${p.barY + 102}" text-anchor="end" font-size="12" font-weight="bold" fill="#7c3aed">${p.avg}</text>`
   }
-  s += '<line x1="10" y1="202" x2="870" y2="202" stroke="#fcd34d" stroke-width="1"/>'
-  s += '<line x1="10" y1="344" x2="870" y2="344" stroke="#fcd34d" stroke-width="1"/>'
+  s += '<line x1="10" y1="202" x2="870" y2="202" stroke="#94a3b8" stroke-width="1"/>'
+  s += '<line x1="10" y1="344" x2="870" y2="344" stroke="#94a3b8" stroke-width="1"/>'
   s +=
-    '<rect x="170" y="482" width="16" height="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
+    '<rect x="170" y="482" width="16" height="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
   s +=
-    '<text x="192" y="491" font-size="11" fill="#166534">running bar — the Gantt chart</text>'
+    '<text x="192" y="491" font-size="11" fill="#1e293b">running bar — the Gantt chart</text>'
   s +=
-    '<rect x="370" y="482" width="16" height="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>'
+    '<rect x="370" y="482" width="16" height="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1"/>'
   s +=
-    '<text x="392" y="491" font-size="11" fill="#166534">waiting strip — the ready-queue gaps</text>'
+    '<text x="392" y="491" font-size="11" fill="#1e293b">waiting strip — the ready-queue gaps</text>'
   s += '</g></svg>'
   return s
 }
@@ -1029,25 +1029,25 @@ function os32ConvoyPanelSvg(): string {
     '<svg viewBox="0 0 880 392" role="img" aria-label="The convoy effect: the workload A 20 ms, B 4 ms, C 6 ms in arrival order A, B, C gives average wait 14.67 ms; reordered B, C, A gives average wait 4.67 ms — a cut by a factor of 22/7, about 3.1.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The convoy effect — the same three jobs, two arrival orders</text>'
+    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The convoy effect — the same three jobs, two arrival orders</text>'
   s +=
-    '<text x="170" y="44" font-size="12" fill="#0d9488">flagship workload: A = 20 ms · B = 4 ms · C = 6 ms · all arrive at 0</text>'
+    '<text x="170" y="44" font-size="12" fill="#059669">flagship workload: A = 20 ms · B = 4 ms · C = 6 ms · all arrive at 0</text>'
   s +=
     '<text x="10" y="74" font-size="12" font-weight="bold" fill="#dc2626">order A, B, C — the big job first</text>'
   const top: [number, number, string][] = [[0, 20, 'A'], [20, 24, 'B'], [24, 30, 'C']]
   for (const seg of top) {
-    s += `<rect x="${X(seg[0])}" y="80" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
+    s += `<rect x="${X(seg[0])}" y="80" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="99" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
   }
   const t1: [number, number][] = [[0, 170], [20, 570], [24, 650], [30, 770]]
   for (const tk of t1) {
     s += `<line x1="${tk[1]}" y1="108" x2="${tk[1]}" y2="114" stroke="#d97706" stroke-width="1"/>`
-    s += `<text x="${tk[1]}" y="127" text-anchor="middle" font-size="11" fill="#65a30d">${tk[0]}</text>`
+    s += `<text x="${tk[1]}" y="127" text-anchor="middle" font-size="11" fill="#64748b">${tk[0]}</text>`
   }
   s +=
     '<text x="170" y="146" font-size="11.5" fill="#dc2626">A waits 0 ms · B waits 20 ms · C waits 24 ms</text>'
   s +=
-    '<rect x="170" y="158" width="270" height="30" rx="4" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>'
+    '<rect x="170" y="158" width="270" height="30" rx="4" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>'
   s +=
     '<text x="305" y="178" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#dc2626">average wait 44/3 ≈ 14.67 ms</text>'
   s += '<line x1="305" y1="192" x2="305" y2="214" stroke="#d97706" stroke-width="2"/>'
@@ -1055,25 +1055,25 @@ function os32ConvoyPanelSvg(): string {
   s +=
     '<text x="322" y="210" font-size="11" fill="#d97706">same three jobs · one reorder</text>'
   s +=
-    '<text x="10" y="248" font-size="12" font-weight="bold" fill="#0f766e">order B, C, A — the shorts go first</text>'
+    '<text x="10" y="248" font-size="12" font-weight="bold" fill="#334155">order B, C, A — the shorts go first</text>'
   const bot: [number, number, string][] = [[0, 4, 'B'], [4, 10, 'C'], [10, 30, 'A']]
   for (const seg of bot) {
-    s += `<rect x="${X(seg[0])}" y="254" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
+    s += `<rect x="${X(seg[0])}" y="254" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="273" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
   }
   const t2: [number, number][] = [[0, 170], [4, 250], [10, 370], [30, 770]]
   for (const tk of t2) {
     s += `<line x1="${tk[1]}" y1="282" x2="${tk[1]}" y2="288" stroke="#d97706" stroke-width="1"/>`
-    s += `<text x="${tk[1]}" y="301" text-anchor="middle" font-size="11" fill="#65a30d">${tk[0]}</text>`
+    s += `<text x="${tk[1]}" y="301" text-anchor="middle" font-size="11" fill="#64748b">${tk[0]}</text>`
   }
   s +=
-    '<text x="170" y="320" font-size="11.5" fill="#0f766e">B waits 0 ms · C waits 4 ms · A waits 10 ms</text>'
+    '<text x="170" y="320" font-size="11.5" fill="#334155">B waits 0 ms · C waits 4 ms · A waits 10 ms</text>'
   s +=
-    '<rect x="170" y="330" width="270" height="30" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
+    '<rect x="170" y="330" width="270" height="30" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
   s +=
-    '<text x="305" y="350" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">average wait 14/3 ≈ 4.67 ms</text>'
+    '<text x="305" y="350" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">average wait 14/3 ≈ 4.67 ms</text>'
   s +=
-    '<text x="170" y="382" font-size="12.5" fill="#166534">the convoy effect: one reorder, no faster hardware — the average wait cut by 22/7 ≈ 3.1 times</text>'
+    '<text x="170" y="382" font-size="12.5" fill="#1e293b">the convoy effect: one reorder, no faster hardware — the average wait cut by 22/7 ≈ 3.1 times</text>'
   s += '</g></svg>'
   return s
 }
@@ -1365,47 +1365,47 @@ function os32SrtfWalkSvg(): string {
     '<svg viewBox="0 0 880 270" role="img" aria-label="The preemption witness: A of 20 ms arrives at 0 and starts; B of 4 ms arrives at t equals 3 when A has 17 ms remaining. The remaining-time rule hands the CPU to B at t equals 3: B runs 3 to 7, A resumes 7 to 24. A waits 4 ms, B waits 0, and the pair average wait falls from 8.5 ms to 2 ms.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The preemption witness — the t = 3 switch</text>'
+    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The preemption witness — the t = 3 switch</text>'
   s +=
-    '<text x="170" y="44" font-size="12" fill="#0d9488">A = 20 ms arrives at 0 and starts · B = 4 ms arrives at t = 3</text>'
+    '<text x="170" y="44" font-size="12" fill="#059669">A = 20 ms arrives at 0 and starts · B = 4 ms arrives at t = 3</text>'
   s += `<text x="230" y="60" text-anchor="middle" font-size="11" font-weight="bold" fill="#d97706">t = 3 · B arrives needing 4 ms</text>`
   s += `<line x1="230" y1="64" x2="230" y2="140" stroke="#d97706" stroke-width="1.5" stroke-dasharray="4 3"/>`
   s +=
-    '<text x="162" y="92" text-anchor="end" font-size="12" font-weight="bold" fill="#0f766e">A</text>'
-  s += `<rect x="${X(0)}" y="72" width="${X(3) - X(0)}" height="30" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<rect x="${X(3)}" y="72" width="${X(7) - X(3)}" height="30" fill="#ffedd5" stroke="#ea580c" stroke-width="1"/>`
-  s += `<text x="${X(5)}" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#ea580c" stroke="#ffffff" stroke-width="3" paint-order="stroke">A waits 4 ms</text>`
-  s += `<rect x="${X(7)}" y="72" width="${X(24) - X(7)}" height="30" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="${X(1.5)}" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">A</text>`
-  s += `<text x="${X(15.5)}" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">A</text>`
+    '<text x="162" y="92" text-anchor="end" font-size="12" font-weight="bold" fill="#334155">A</text>'
+  s += `<rect x="${X(0)}" y="72" width="${X(3) - X(0)}" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<rect x="${X(3)}" y="72" width="${X(7) - X(3)}" height="30" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1"/>`
+  s += `<text x="${X(5)}" y="92" text-anchor="middle" font-size="10" font-weight="bold" fill="#7c3aed" stroke="#ffffff" stroke-width="3" paint-order="stroke">A waits 4 ms</text>`
+  s += `<rect x="${X(7)}" y="72" width="${X(24) - X(7)}" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="${X(1.5)}" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">A</text>`
+  s += `<text x="${X(15.5)}" y="92" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">A</text>`
   s +=
-    '<text x="656" y="92" font-size="11" fill="#0f766e">A done at t = 24</text>'
+    '<text x="656" y="92" font-size="11" fill="#334155">A done at t = 24</text>'
   s +=
-    '<text x="162" y="128" text-anchor="end" font-size="12" font-weight="bold" fill="#0f766e">B</text>'
+    '<text x="162" y="128" text-anchor="end" font-size="12" font-weight="bold" fill="#334155">B</text>'
   s +=
-    '<line x1="172" y1="126" x2="224" y2="126" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="3 3"/>'
+    '<line x1="172" y1="126" x2="224" y2="126" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 3"/>'
   s +=
-    '<text x="197" y="120" text-anchor="middle" font-size="10" fill="#0f766e">arrives at 3</text>'
-  s += `<rect x="${X(3)}" y="108" width="${X(7) - X(3)}" height="30" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="${X(5)}" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">B</text>`
+    '<text x="197" y="120" text-anchor="middle" font-size="10" fill="#334155">arrives at 3</text>'
+  s += `<rect x="${X(3)}" y="108" width="${X(7) - X(3)}" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="${X(5)}" y="128" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">B</text>`
   s +=
-    '<text x="318" y="128" font-size="11" fill="#0f766e">B done at t = 7</text>'
+    '<text x="318" y="128" font-size="11" fill="#334155">B done at t = 7</text>'
   s +=
-    '<rect x="170" y="156" width="430" height="56" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>'
+    '<rect x="170" y="156" width="430" height="56" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>'
   s +=
-    '<text x="184" y="178" font-size="12" font-weight="bold" fill="#166534">the SRTF rule — run the least REMAINING time</text>'
+    '<text x="184" y="178" font-size="12" font-weight="bold" fill="#1e293b">the SRTF rule — run the least REMAINING time</text>'
   s +=
-    '<text x="184" y="200" font-size="12" fill="#ea580c">A has 17 ms left · B needs 4 ms → 4 &lt; 17 → B preempts</text>'
+    '<text x="184" y="200" font-size="12" fill="#7c3aed">A has 17 ms left · B needs 4 ms → 4 &lt; 17 → B preempts</text>'
   s +=
-    '<rect x="620" y="156" width="250" height="56" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>'
+    '<rect x="620" y="156" width="250" height="56" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>'
   s +=
-    '<text x="634" y="178" font-size="12" fill="#166534">A waits 4 ms · B waits 0 ms</text>'
+    '<text x="634" y="178" font-size="12" fill="#1e293b">A waits 4 ms · B waits 0 ms</text>'
   s +=
-    '<text x="634" y="200" font-size="12" font-weight="bold" fill="#ea580c">average wait 8.5 → 2 ms</text>'
+    '<text x="634" y="200" font-size="12" font-weight="bold" fill="#7c3aed">average wait 8.5 → 2 ms</text>'
   s +=
-    '<text x="170" y="238" font-size="12" fill="#166534">non-preemptive SJF would run A to its end: B would wait 17 ms — the switch at t = 3 is the whole difference</text>'
+    '<text x="170" y="238" font-size="12" fill="#1e293b">non-preemptive SJF would run A to its end: B would wait 17 ms — the switch at t = 3 is the whole difference</text>'
   s +=
-    '<text x="170" y="258" font-size="12" fill="#0d9488">read it as priority: B\u2019s remaining time outranks A\u2019s at t = 3 — the next section generalizes this switch</text>'
+    '<text x="170" y="258" font-size="12" fill="#059669">read it as priority: B\u2019s remaining time outranks A\u2019s at t = 3 — the next section generalizes this switch</text>'
   s += '</g></svg>'
   return s
 }
@@ -1416,76 +1416,76 @@ function os32AgingTableSvg(): string {
     '<svg viewBox="0 0 880 356" role="img" aria-label="The priority trio P1, P2, P3 with bursts 8, 5 and 9 ms runs in priority order P1 0 to 8, P2 8 to 13, P3 13 to 22, with waits 0, 8 and 13 ms and average 7 ms. Below, the starvation scenario: an endless 4-point high-priority stream against a ready P3, and the aging table — one earned point per 10 ms waited lifts P3 to 5 points at 50 ms of waiting, past the stream, so starvation ends.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">Starvation and the aging cure — the climb is relentless</text>'
+    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">Starvation and the aging cure — the climb is relentless</text>'
   s +=
-    '<text x="10" y="52" font-size="12" font-weight="bold" fill="#0f766e">the trio in priority order</text>'
+    '<text x="10" y="52" font-size="12" font-weight="bold" fill="#334155">the trio in priority order</text>'
   const segs: [number, number, string][] = [[0, 8, 'P1'], [8, 13, 'P2'], [13, 22, 'P3']]
   for (const seg of segs) {
-    s += `<rect x="${X(seg[0])}" y="58" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
+    s += `<rect x="${X(seg[0])}" y="58" width="${(seg[1] - seg[0]) * 20}" height="28" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="77" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
   }
   const ticks: [number, number][] = [[0, 170], [8, 330], [13, 430], [22, 610]]
   for (const tk of ticks) {
     s += `<line x1="${tk[1]}" y1="86" x2="${tk[1]}" y2="92" stroke="#d97706" stroke-width="1"/>`
-    s += `<text x="${tk[1]}" y="104" text-anchor="middle" font-size="11" fill="#65a30d">${tk[0]}</text>`
+    s += `<text x="${tk[1]}" y="104" text-anchor="middle" font-size="11" fill="#64748b">${tk[0]}</text>`
   }
   s +=
-    '<text x="626" y="70" font-size="11" fill="#0d9488">bursts 8, 5, 9 ms</text>'
+    '<text x="626" y="70" font-size="11" fill="#059669">bursts 8, 5, 9 ms</text>'
   s +=
-    '<text x="626" y="86" font-size="11" fill="#0d9488">importance, not length, orders them</text>'
+    '<text x="626" y="86" font-size="11" fill="#059669">importance, not length, orders them</text>'
   s +=
-    '<text x="170" y="122" font-size="11" fill="#166534">waits: P1 0 ms · P2 8 ms · P3 13 ms — average 7 ms</text>'
+    '<text x="170" y="122" font-size="11" fill="#1e293b">waits: P1 0 ms · P2 8 ms · P3 13 ms — average 7 ms</text>'
   s +=
-    '<line x1="10" y1="136" x2="870" y2="136" stroke="#fcd34d" stroke-width="1"/>'
+    '<line x1="10" y1="136" x2="870" y2="136" stroke="#94a3b8" stroke-width="1"/>'
   s +=
     '<text x="10" y="160" font-size="12" font-weight="bold" fill="#dc2626">the starvation risk</text>'
   for (let i = 0; i < 6; i++) {
     const bx = 170 + i * 56
-    s += `<rect x="${bx}" y="168" width="48" height="20" fill="#fef3c7" stroke="#dc2626" stroke-width="1"/>`
-    s += `<text x="${bx + 24}" y="182" text-anchor="middle" font-size="11" fill="#166534">HP</text>`
+    s += `<rect x="${bx}" y="168" width="48" height="20" fill="#e2e8f0" stroke="#dc2626" stroke-width="1"/>`
+    s += `<text x="${bx + 24}" y="182" text-anchor="middle" font-size="11" fill="#1e293b">HP</text>`
   }
   s +=
     '<text x="512" y="182" font-size="11" fill="#dc2626">… the stream never ends</text>'
   s +=
-    '<rect x="170" y="196" width="110" height="22" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>'
+    '<rect x="170" y="196" width="110" height="22" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>'
   s +=
-    '<text x="225" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#166534">P3 (low)</text>'
+    '<text x="225" y="211" text-anchor="middle" font-size="12" font-weight="bold" fill="#1e293b">P3 (low)</text>'
   s +=
     '<text x="292" y="211" font-size="11" fill="#dc2626">ready at 0 — never picked while the stream lasts</text>'
   s +=
-    '<text x="10" y="240" font-size="12" font-weight="bold" fill="#0f766e">the cure — aging</text>'
+    '<text x="10" y="240" font-size="12" font-weight="bold" fill="#334155">the cure — aging</text>'
   s +=
-    '<text x="170" y="240" font-size="12" fill="#166534">+1 priority point per 10 ms waited (the stream\u2019s class sits at 4 points in this instance)</text>'
+    '<text x="170" y="240" font-size="12" fill="#1e293b">+1 priority point per 10 ms waited (the stream\u2019s class sits at 4 points in this instance)</text>'
   const colX = [280, 361, 442, 523, 604, 685]
   const colW = 81
   s +=
-    '<rect x="170" y="252" width="596" height="22" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>'
+    '<rect x="170" y="252" width="596" height="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>'
   s +=
-    '<rect x="170" y="274" width="596" height="26" fill="none" stroke="#fcd34d" stroke-width="1"/>'
-  s += '<line x1="170" y1="274" x2="766" y2="274" stroke="#fcd34d" stroke-width="1"/>'
+    '<rect x="170" y="274" width="596" height="26" fill="none" stroke="#94a3b8" stroke-width="1"/>'
+  s += '<line x1="170" y1="274" x2="766" y2="274" stroke="#94a3b8" stroke-width="1"/>'
   for (const cx of colX) {
-    s += `<line x1="${cx}" y1="252" x2="${cx}" y2="300" stroke="#fcd34d" stroke-width="1"/>`
+    s += `<line x1="${cx}" y1="252" x2="${cx}" y2="300" stroke="#94a3b8" stroke-width="1"/>`
   }
   s +=
-    '<text x="225" y="267" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">waited</text>'
+    '<text x="225" y="267" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">waited</text>'
   const waited = ['0 ms', '10 ms', '20 ms', '30 ms', '40 ms', '50 ms']
   waited.forEach((w, i) => {
-    s += `<text x="${colX[i] + colW / 2}" y="267" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">${w}</text>`
+    s += `<text x="${colX[i] + colW / 2}" y="267" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">${w}</text>`
   })
   s +=
-    '<text x="225" y="292" text-anchor="middle" font-size="11" fill="#166534">earned points</text>'
+    '<text x="225" y="292" text-anchor="middle" font-size="11" fill="#1e293b">earned points</text>'
   const pts = ['0', '+1', '+2', '+3', '+4', '+5']
   pts.forEach((p, i) => {
     const last = i === 5
     if (last) {
-      s += `<rect x="${colX[i]}" y="274" width="${colW}" height="26" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>`
+      s += `<rect x="${colX[i]}" y="274" width="${colW}" height="26" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`
     }
-    s += `<text x="${colX[i] + colW / 2}" y="292" text-anchor="middle" font-size="12.5" font-weight="${last ? 'bold' : 'normal'}" fill="${last ? '#ea580c' : '#166534'}">${p}</text>`
+    s += `<text x="${colX[i] + colW / 2}" y="292" text-anchor="middle" font-size="12.5" font-weight="${last ? 'bold' : 'normal'}" fill="${last ? '#7c3aed' : '#1e293b'}">${p}</text>`
   })
   s +=
-    '<text x="170" y="322" font-size="12" font-weight="bold" fill="#ea580c">at 50 ms waited: 5 &gt; 4 — P3 outranks every newcomer and finally runs</text>'
+    '<text x="170" y="322" font-size="12" font-weight="bold" fill="#7c3aed">at 50 ms waited: 5 &gt; 4 — P3 outranks every newcomer and finally runs</text>'
   s +=
-    '<text x="170" y="344" font-size="12.5" fill="#166534">starvation is a policy bug — under a climb this linear, it has a deadline</text>'
+    '<text x="170" y="344" font-size="12.5" fill="#1e293b">starvation is a policy bug — under a climb this linear, it has a deadline</text>'
   s += '</g></svg>'
   return s
 }
@@ -1681,27 +1681,27 @@ function os32QuantumTradeSvg(): string {
     '<svg viewBox="0 0 880 312" role="img" aria-label="The quantum trade. A far-too-small quantum saws the workload into slivers separated by switch overhead. The honest middle, q equals 5 ms, is the seven-bar round-robin walk with first responses 0, 5 and 9 ms. A far-too-large quantum, q equals 60 ms, never interrupts a burst and reproduces the FCFS schedule exactly. The rule of thumb: 80 percent of CPU bursts should be shorter than the quantum.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The quantum trade — two ways a time slice fails</text>'
+    '<text x="440" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The quantum trade — two ways a time slice fails</text>'
   s +=
-    '<text x="170" y="44" font-size="12" fill="#0d9488">the flagship workload under round robin: A = 20 ms · B = 4 ms · C = 6 ms</text>'
+    '<text x="170" y="44" font-size="12" fill="#059669">the flagship workload under round robin: A = 20 ms · B = 4 ms · C = 6 ms</text>'
   s +=
     '<text x="10" y="74" font-size="12" font-weight="bold" fill="#dc2626">q far too small</text>'
   for (let i = 0; i < 16; i++) {
     const bx = 170 + i * 24
-    s += `<rect x="${bx}" y="80" width="18" height="24" fill="#fef3c7" stroke="#16a34a" stroke-width="1"/>`
+    s += `<rect x="${bx}" y="80" width="18" height="24" fill="#e2e8f0" stroke="#2563eb" stroke-width="1"/>`
     if (i < 15) {
-      s += `<rect x="${bx + 18}" y="80" width="6" height="24" fill="#ea580c"/>`
+      s += `<rect x="${bx + 18}" y="80" width="6" height="24" fill="#7c3aed"/>`
     }
     if (i < 6) {
       const nm = ['A', 'B', 'C', 'A', 'B', 'C'][i]
-      s += `<text x="${bx + 9}" y="97" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${nm}</text>`
+      s += `<text x="${bx + 9}" y="97" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${nm}</text>`
     }
   }
   s += '<text x="558" y="97" font-size="14" fill="#dc2626">…</text>'
   s +=
     '<line x1="170" y1="104" x2="170" y2="110" stroke="#d97706" stroke-width="1"/>'
   s +=
-    '<text x="170" y="122" text-anchor="middle" font-size="10" fill="#65a30d">0</text>'
+    '<text x="170" y="122" text-anchor="middle" font-size="10" fill="#64748b">0</text>'
   s +=
     '<text x="184" y="122" font-size="10" fill="#dc2626">schematic — the switch cost is drawn visible</text>'
   s +=
@@ -1711,37 +1711,37 @@ function os32QuantumTradeSvg(): string {
   s +=
     '<text x="580" y="116" font-size="11" fill="#dc2626">the CPU spends its life switching</text>'
   s +=
-    '<text x="10" y="142" font-size="12" font-weight="bold" fill="#0f766e">q in the honest middle (q = 5 ms)</text>'
+    '<text x="10" y="142" font-size="12" font-weight="bold" fill="#334155">q in the honest middle (q = 5 ms)</text>'
   const mid: [number, number, string][] = [
     [0, 5, 'A'], [5, 9, 'B'], [9, 14, 'C'], [14, 19, 'A'],
     [19, 20, 'C'], [20, 25, 'A'], [25, 30, 'A'],
   ]
   for (const seg of mid) {
-    s += `<rect x="${X(seg[0])}" y="148" width="${X(seg[1]) - X(seg[0])}" height="24" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="165" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
+    s += `<rect x="${X(seg[0])}" y="148" width="${X(seg[1]) - X(seg[0])}" height="24" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="165" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
   }
   const midTicks = [0, 5, 9, 14, 20, 25, 30]
   for (const t of midTicks) {
     s += `<line x1="${X(t)}" y1="172" x2="${X(t)}" y2="178" stroke="#d97706" stroke-width="1"/>`
-    s += `<text x="${X(t)}" y="190" text-anchor="middle" font-size="10" fill="#65a30d">${t}</text>`
+    s += `<text x="${X(t)}" y="190" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`
   }
   s +=
-    '<text x="580" y="156" font-size="11" fill="#166534">the RR-5 walk of section 6 —</text>'
+    '<text x="580" y="156" font-size="11" fill="#1e293b">the RR-5 walk of section 6 —</text>'
   s +=
-    '<text x="580" y="170" font-size="11" fill="#166534">every job answered inside one</text>'
+    '<text x="580" y="170" font-size="11" fill="#1e293b">every job answered inside one</text>'
   s +=
-    '<text x="580" y="184" font-size="11" fill="#166534">round: first responses 0, 5, 9 ms</text>'
+    '<text x="580" y="184" font-size="11" fill="#1e293b">round: first responses 0, 5, 9 ms</text>'
   s +=
     '<text x="10" y="210" font-size="12" font-weight="bold" fill="#dc2626">q far too large (q = 60 ms)</text>'
   const big: [number, number, string][] = [[0, 20, 'A'], [20, 24, 'B'], [24, 30, 'C']]
   for (const seg of big) {
-    s += `<rect x="${X(seg[0])}" y="216" width="${X(seg[1]) - X(seg[0])}" height="24" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="233" text-anchor="middle" font-size="10" font-weight="bold" fill="#166534" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
+    s += `<rect x="${X(seg[0])}" y="216" width="${X(seg[1]) - X(seg[0])}" height="24" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${X((seg[0] + seg[1]) / 2)}" y="233" text-anchor="middle" font-size="10" font-weight="bold" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke">${seg[2]}</text>`
   }
   const bigTicks = [0, 20, 24, 30]
   for (const t of bigTicks) {
     s += `<line x1="${X(t)}" y1="240" x2="${X(t)}" y2="246" stroke="#d97706" stroke-width="1"/>`
-    s += `<text x="${X(t)}" y="258" text-anchor="middle" font-size="10" fill="#65a30d">${t}</text>`
+    s += `<text x="${X(t)}" y="258" text-anchor="middle" font-size="10" fill="#64748b">${t}</text>`
   }
   s +=
     '<text x="580" y="224" font-size="11" fill="#dc2626">the timer never fires mid-burst —</text>'
@@ -1750,9 +1750,9 @@ function os32QuantumTradeSvg(): string {
   s +=
     '<text x="580" y="252" font-size="11" fill="#dc2626">the convoy returns</text>'
   s +=
-    '<rect x="170" y="272" width="600" height="32" rx="4" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>'
+    '<rect x="170" y="272" width="600" height="32" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>'
   s +=
-    '<text x="470" y="293" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#166534">the rule of thumb: 80 percent of CPU bursts should be shorter than the quantum</text>'
+    '<text x="470" y="293" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#1e293b">the rule of thumb: 80 percent of CPU bursts should be shorter than the quantum</text>'
   s += '</g></svg>'
   return s
 }
@@ -2006,18 +2006,18 @@ export const blocks32c: Block[] = [
 
 function os33FeedbackLadderSvg(): string {
   const queue = (y: number, name: string, algo: string): string =>
-    `<rect x="90" y="${y}" width="380" height="74" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>` +
-    `<text x="104" y="${y + 32}" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${name}</text>` +
-    `<text x="104" y="${y + 52}" font-size="12.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${algo}</text>`
+    `<rect x="90" y="${y}" width="380" height="74" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>` +
+    `<text x="104" y="${y + 32}" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${name}</text>` +
+    `<text x="104" y="${y + 52}" font-size="12.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${algo}</text>`
   const cellS = (y: number): string =>
-    `<rect x="260" y="${y + 23}" width="40" height="28" rx="6" fill="#ffedd5" stroke="#0f766e" stroke-width="1.6"/>` +
-    `<text x="280" y="${y + 42}" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">S</text>`
+    `<rect x="260" y="${y + 23}" width="40" height="28" rx="6" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>` +
+    `<text x="280" y="${y + 42}" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">S</text>`
   const cellAnon = (y: number): string =>
-    `<rect x="316" y="${y + 23}" width="40" height="28" rx="6" fill="none" stroke="#16a34a" stroke-width="1.2"/>` +
-    `<circle cx="328" cy="${y + 37}" r="2" fill="#5eead4"/><circle cx="336" cy="${y + 37}" r="2" fill="#5eead4"/><circle cx="344" cy="${y + 37}" r="2" fill="#5eead4"/>`
+    `<rect x="316" y="${y + 23}" width="40" height="28" rx="6" fill="none" stroke="#2563eb" stroke-width="1.2"/>` +
+    `<circle cx="328" cy="${y + 37}" r="2" fill="#94a3b8"/><circle cx="336" cy="${y + 37}" r="2" fill="#94a3b8"/><circle cx="344" cy="${y + 37}" r="2" fill="#94a3b8"/>`
   const cellL = (y: number): string =>
-    `<rect x="372" y="${y + 23}" width="40" height="28" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>` +
-    `<text x="392" y="${y + 42}" text-anchor="middle" font-size="13" font-weight="700" fill="#ea580c">L</text>`
+    `<rect x="372" y="${y + 23}" width="40" height="28" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>` +
+    `<text x="392" y="${y + 42}" text-anchor="middle" font-size="13" font-weight="700" fill="#7c3aed">L</text>`
   return `<svg viewBox="0 0 780 372" role="img" aria-label="Multilevel feedback ladder with three queues: Q0 round-robin with a 5 ms quantum, Q1 round-robin with a 10 ms quantum, Q2 FCFS. The long 20 ms job L sinks down the right-hand demotion channel as it exhausts quanta; the starved 4 ms interactive job S ages up the left-hand promotion channel, one rung per 30 ms of waiting. New jobs enter Q0, and the highest non-empty queue dispatches to the CPU." font-family="ui-sans-serif, system-ui, sans-serif">
   ${queue(42, 'Q0', 'RR · quantum 5 ms')}
   ${queue(158, 'Q1', 'RR · quantum 10 ms')}
@@ -2025,50 +2025,50 @@ function os33FeedbackLadderSvg(): string {
   ${cellS(42)}${cellAnon(42)}${cellL(42)}
   ${cellS(158)}${cellAnon(158)}${cellL(158)}
   ${cellS(274)}${cellAnon(274)}${cellL(274)}
-  <line x1="240" y1="12" x2="240" y2="30" stroke="#65a30d" stroke-width="2"/>
-  <polygon points="240,40 234,28 246,28" fill="#65a30d"/>
-  <text x="252" y="22" font-size="12" fill="#65a30d">new jobs enter Q0</text>
-  <line x1="280" y1="156" x2="280" y2="132" stroke="#0f766e" stroke-width="2"/>
-  <polygon points="280,120 274,132 286,132" fill="#0f766e"/>
-  <line x1="392" y1="120" x2="392" y2="146" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="392,158 386,146 398,146" fill="#ea580c"/>
-  <text x="110" y="141" font-size="12" fill="#0f766e">ages 30 ms more — up to Q0</text>
-  <text x="404" y="141" font-size="12" fill="#ea580c">quantum 5 expired — demote</text>
-  <line x1="280" y1="272" x2="280" y2="248" stroke="#0f766e" stroke-width="2"/>
-  <polygon points="280,236 274,248 286,248" fill="#0f766e"/>
-  <line x1="392" y1="236" x2="392" y2="260" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="392,270 386,258 398,258" fill="#ea580c"/>
-  <text x="110" y="257" font-size="12" fill="#0f766e">ages 30 ms — up to Q1</text>
-  <text x="404" y="257" font-size="12" fill="#ea580c">quantum 10 expired — demote</text>
+  <line x1="240" y1="12" x2="240" y2="30" stroke="#64748b" stroke-width="2"/>
+  <polygon points="240,40 234,28 246,28" fill="#64748b"/>
+  <text x="252" y="22" font-size="12" fill="#64748b">new jobs enter Q0</text>
+  <line x1="280" y1="156" x2="280" y2="132" stroke="#334155" stroke-width="2"/>
+  <polygon points="280,120 274,132 286,132" fill="#334155"/>
+  <line x1="392" y1="120" x2="392" y2="146" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="392,158 386,146 398,146" fill="#7c3aed"/>
+  <text x="110" y="141" font-size="12" fill="#334155">ages 30 ms more — up to Q0</text>
+  <text x="404" y="141" font-size="12" fill="#7c3aed">quantum 5 expired — demote</text>
+  <line x1="280" y1="272" x2="280" y2="248" stroke="#334155" stroke-width="2"/>
+  <polygon points="280,236 274,248 286,248" fill="#334155"/>
+  <line x1="392" y1="236" x2="392" y2="260" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="392,270 386,258 398,258" fill="#7c3aed"/>
+  <text x="110" y="257" font-size="12" fill="#334155">ages 30 ms — up to Q1</text>
+  <text x="404" y="257" font-size="12" fill="#7c3aed">quantum 10 expired — demote</text>
   <line x1="470" y1="190" x2="580" y2="190" stroke="#d97706" stroke-width="2"/>
   <polygon points="590,190 578,184 578,196" fill="#d97706"/>
   <text x="526" y="180" text-anchor="middle" font-size="12" fill="#d97706">dispatch</text>
-  <rect x="592" y="156" width="174" height="70" rx="14" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="679" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">CPU</text>
-  <text x="679" y="202" text-anchor="middle" font-size="12" fill="#65a30d">the highest non-empty</text>
-  <text x="679" y="218" text-anchor="middle" font-size="12" fill="#65a30d">queue dispatches</text>
+  <rect x="592" y="156" width="174" height="70" rx="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text x="679" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">CPU</text>
+  <text x="679" y="202" text-anchor="middle" font-size="12" fill="#64748b">the highest non-empty</text>
+  <text x="679" y="218" text-anchor="middle" font-size="12" fill="#64748b">queue dispatches</text>
 </svg>`
 }
 
 function os33CfsTreeSvg(): string {
   const black = (x: number, y: number, v: string, name: string): string =>
-    `<circle cx="${x}" cy="${y}" r="26" fill="#166534" stroke="#166534" stroke-width="1.5"/>` +
+    `<circle cx="${x}" cy="${y}" r="26" fill="#1e293b" stroke="#1e293b" stroke-width="1.5"/>` +
     `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${v}</text>` +
-    `<text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" fill="#65a30d">${name}</text>`
+    `<text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" fill="#64748b">${name}</text>`
   const red = (x: number, y: number, v: string, name: string): string =>
-    `<circle cx="${x}" cy="${y}" r="26" fill="#fef3c7" stroke="#dc2626" stroke-width="2"/>` +
-    `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">${v}</text>` +
-    `<text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" fill="#65a30d">${name}</text>`
+    `<circle cx="${x}" cy="${y}" r="26" fill="#e2e8f0" stroke="#dc2626" stroke-width="2"/>` +
+    `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">${v}</text>` +
+    `<text x="${x}" y="${y + 44}" text-anchor="middle" font-size="12" fill="#64748b">${name}</text>`
   const edge = (x1: number, y1: number, x2: number, y2: number): string =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#16a34a" stroke-width="1.5"/>`
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2563eb" stroke-width="1.5"/>`
   return `<svg viewBox="0 0 760 400" role="img" aria-label="Red-black tree of six runnable tasks keyed by vruntime 4, 6, 10, 15, 20 and 30 in accounted milliseconds. The leftmost task, vruntime 4, is ringed in orange as the next to run. A legend marks black nodes, red nodes and the pick. Beneath the tree, a min_vruntime axis advances monotonically to the right and never retreats." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="380" y="20" text-anchor="middle" font-size="12.5" fill="#0d9488">ordered by vruntime — in-order: 4 · 6 · 10 · 15 · 20 · 30</text>
-  <circle cx="572" cy="30" r="6" fill="#166534"/>
-  <text x="584" y="34" font-size="12" fill="#0d9488">black node</text>
-  <circle cx="572" cy="48" r="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="584" y="52" font-size="12" fill="#0d9488">red node</text>
-  <circle cx="572" cy="66" r="6" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <text x="584" y="70" font-size="12" fill="#0d9488">leftmost = the pick</text>
+  <text x="380" y="20" text-anchor="middle" font-size="12.5" fill="#059669">ordered by vruntime — in-order: 4 · 6 · 10 · 15 · 20 · 30</text>
+  <circle cx="572" cy="30" r="6" fill="#1e293b"/>
+  <text x="584" y="34" font-size="12" fill="#059669">black node</text>
+  <circle cx="572" cy="48" r="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="584" y="52" font-size="12" fill="#059669">red node</text>
+  <circle cx="572" cy="66" r="6" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text x="584" y="70" font-size="12" fill="#059669">leftmost = the pick</text>
   ${edge(390, 64, 225, 152)}
   ${edge(390, 64, 555, 152)}
   ${edge(225, 152, 140, 240)}
@@ -2080,16 +2080,16 @@ function os33CfsTreeSvg(): string {
   ${black(140, 240, '4', 'T1')}
   ${black(310, 240, '10', 'T3')}
   ${red(640, 240, '30', 'T6')}
-  <circle cx="140" cy="240" r="32" fill="none" stroke="#ea580c" stroke-width="2.5"/>
-  <line x1="170" y1="260" x2="235" y2="293" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="246,298 232,292 236,306" fill="#ea580c"/>
-  <rect x="250" y="300" width="310" height="36" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="405" y="323" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c">the pick — smallest vruntime runs next</text>
+  <circle cx="140" cy="240" r="32" fill="none" stroke="#7c3aed" stroke-width="2.5"/>
+  <line x1="170" y1="260" x2="235" y2="293" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="246,298 232,292 236,306" fill="#7c3aed"/>
+  <rect x="250" y="300" width="310" height="36" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="405" y="323" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">the pick — smallest vruntime runs next</text>
   <text x="60" y="354" font-size="12" fill="#d97706">min_vruntime — the monotone floor: it tracks the system’s progress and never retreats</text>
   <line x1="60" y1="368" x2="692" y2="368" stroke="#d97706" stroke-width="2"/>
   <polygon points="700,368 688,362 688,374" fill="#d97706"/>
-  <circle cx="140" cy="368" r="4" fill="#ea580c"/>
-  <text x="152" y="386" font-size="12" fill="#0f766e">the floor sits with the leftmost task</text>
+  <circle cx="140" cy="368" r="4" fill="#7c3aed"/>
+  <text x="152" y="386" font-size="12" fill="#334155">the floor sits with the leftmost task</text>
 </svg>`
 }
 
@@ -2238,62 +2238,62 @@ export const blocks33a: Block[] = [
 
 function os33VruntimeWalkSvg(): string {
   return `<svg viewBox="0 0 720 400" role="img" aria-label="The vruntime walk: T2 starts at vruntime 6 ms, runs first, and climbs for 14 ms of accounted time while T1 waits flat at vruntime 20 ms. The lines meet at t equal to 14 ms at vruntime 20, then the two tasks alternate in 5 ms slices and climb together. A dashed vertical marks the catch-up point; a gap arrow marks the initial 14 ms difference." font-family="ui-sans-serif, system-ui, sans-serif">
-  <text x="70" y="28" font-size="12.5" font-weight="700" fill="#0d9488">vruntime (accounted ms)</text>
-  <line x1="330" y1="42" x2="360" y2="42" stroke="#0f766e" stroke-width="3"/>
-  <text x="368" y="46" font-size="12" fill="#0f766e">T2 — runs while behind</text>
+  <text x="70" y="28" font-size="12.5" font-weight="700" fill="#059669">vruntime (accounted ms)</text>
+  <line x1="330" y1="42" x2="360" y2="42" stroke="#334155" stroke-width="3"/>
+  <text x="368" y="46" font-size="12" fill="#334155">T2 — runs while behind</text>
   <line x1="525" y1="42" x2="555" y2="42" stroke="#d97706" stroke-width="3"/>
   <text x="563" y="46" font-size="12" fill="#d97706">T1 — flat while waiting</text>
-  <line x1="426" y1="81" x2="426" y2="350" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <line x1="60" y1="350" x2="700" y2="350" stroke="#0d9488" stroke-width="2"/>
-  <polygon points="706,350 694,344 694,356" fill="#0d9488"/>
-  <line x1="60" y1="350" x2="60" y2="66" stroke="#0d9488" stroke-width="2"/>
-  <polygon points="60,60 54,72 66,72" fill="#0d9488"/>
-  <text x="70" y="368" text-anchor="middle" font-size="12" fill="#0d9488">0</text>
-  <text x="197" y="368" text-anchor="middle" font-size="12" fill="#0d9488">5</text>
-  <text x="324" y="368" text-anchor="middle" font-size="12" fill="#0d9488">10</text>
-  <text x="451" y="368" text-anchor="middle" font-size="12" fill="#0d9488">15</text>
-  <text x="578" y="368" text-anchor="middle" font-size="12" fill="#0d9488">20</text>
-  <text x="52" y="289" text-anchor="end" font-size="12" fill="#0d9488">6</text>
-  <text x="52" y="139" text-anchor="end" font-size="12" fill="#0d9488">20</text>
-  <text x="52" y="85" text-anchor="end" font-size="12" fill="#0d9488">25</text>
-  <text x="640" y="382" text-anchor="middle" font-size="12" fill="#0d9488">time (ms)</text>
+  <line x1="426" y1="81" x2="426" y2="350" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <line x1="60" y1="350" x2="700" y2="350" stroke="#059669" stroke-width="2"/>
+  <polygon points="706,350 694,344 694,356" fill="#059669"/>
+  <line x1="60" y1="350" x2="60" y2="66" stroke="#059669" stroke-width="2"/>
+  <polygon points="60,60 54,72 66,72" fill="#059669"/>
+  <text x="70" y="368" text-anchor="middle" font-size="12" fill="#059669">0</text>
+  <text x="197" y="368" text-anchor="middle" font-size="12" fill="#059669">5</text>
+  <text x="324" y="368" text-anchor="middle" font-size="12" fill="#059669">10</text>
+  <text x="451" y="368" text-anchor="middle" font-size="12" fill="#059669">15</text>
+  <text x="578" y="368" text-anchor="middle" font-size="12" fill="#059669">20</text>
+  <text x="52" y="289" text-anchor="end" font-size="12" fill="#059669">6</text>
+  <text x="52" y="139" text-anchor="end" font-size="12" fill="#059669">20</text>
+  <text x="52" y="85" text-anchor="end" font-size="12" fill="#059669">25</text>
+  <text x="640" y="382" text-anchor="middle" font-size="12" fill="#059669">time (ms)</text>
   <line x1="120" y1="264" x2="120" y2="141" stroke="#d97706" stroke-width="1.5"/>
   <polygon points="120,135 114,147 126,147" fill="#d97706"/>
   <polygon points="120,264 114,252 126,252" fill="#d97706"/>
   <text x="135" y="180" font-size="12" fill="#d97706">the gap: 14 ms of accounted time</text>
-  <polyline points="70,285 426,135 553,135 680,81" fill="none" stroke="#0f766e" stroke-width="2.5"/>
+  <polyline points="70,285 426,135 553,135 680,81" fill="none" stroke="#334155" stroke-width="2.5"/>
   <polyline points="70,135 426,135 553,81 680,81" fill="none" stroke="#d97706" stroke-width="2.5"/>
-  <circle cx="70" cy="285" r="4.5" fill="#ea580c"/>
-  <circle cx="426" cy="135" r="4.5" fill="#ea580c"/>
-  <circle cx="553" cy="135" r="4.5" fill="#ea580c"/>
-  <text x="432" y="165" font-size="12" fill="#65a30d">caught up at t = 14 ms</text>
-  <text x="432" y="185" font-size="12" fill="#65a30d">then they alternate — 5 ms slices each</text>
+  <circle cx="70" cy="285" r="4.5" fill="#7c3aed"/>
+  <circle cx="426" cy="135" r="4.5" fill="#7c3aed"/>
+  <circle cx="553" cy="135" r="4.5" fill="#7c3aed"/>
+  <text x="432" y="165" font-size="12" fill="#64748b">caught up at t = 14 ms</text>
+  <text x="432" y="185" font-size="12" fill="#64748b">then they alternate — 5 ms slices each</text>
 </svg>`
 }
 
 function os33NiceRaceSvg(): string {
   return `<svg viewBox="0 0 720 330" role="img" aria-label="The nice-weight race in one 10 ms window: the weight-1277 task at nice minus 1 takes about 5.55 ms and the weight-1024 task at nice 0 takes about 4.45 ms — the 55.5 to 44.5 split. The share arithmetic 1277 over 2301 is shown, with the note that the heavier task's vruntime clock ticks at 1024 over 1277, about 0.80 times the wall rate." font-family="ui-sans-serif, system-ui, sans-serif">
-  <rect x="80" y="34" width="260" height="56" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="96" y="58" font-size="13" font-weight="700" fill="#166534">T_hi — one step nicer (nice −1)</text>
-  <text x="96" y="78" font-size="12.5" fill="#ea580c">weight 1277</text>
-  <rect x="380" y="34" width="260" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
-  <text x="396" y="58" font-size="13" font-weight="700" fill="#166534">T_0 — the default (nice 0)</text>
-  <text x="396" y="78" font-size="12.5" fill="#0f766e">weight 1024</text>
-  <text x="246" y="138" text-anchor="middle" font-size="12.5" fill="#ea580c">≈ 55.5 percent of the CPU</text>
-  <text x="546" y="138" text-anchor="middle" font-size="12.5" fill="#0f766e">≈ 44.5 percent</text>
-  <rect x="80" y="150" width="333" height="46" fill="#ea580c"/>
-  <rect x="413" y="150" width="267" height="46" fill="#0f766e"/>
+  <rect x="80" y="34" width="260" height="56" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="96" y="58" font-size="13" font-weight="700" fill="#1e293b">T_hi — one step nicer (nice −1)</text>
+  <text x="96" y="78" font-size="12.5" fill="#7c3aed">weight 1277</text>
+  <rect x="380" y="34" width="260" height="56" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+  <text x="396" y="58" font-size="13" font-weight="700" fill="#1e293b">T_0 — the default (nice 0)</text>
+  <text x="396" y="78" font-size="12.5" fill="#334155">weight 1024</text>
+  <text x="246" y="138" text-anchor="middle" font-size="12.5" fill="#7c3aed">≈ 55.5 percent of the CPU</text>
+  <text x="546" y="138" text-anchor="middle" font-size="12.5" fill="#334155">≈ 44.5 percent</text>
+  <rect x="80" y="150" width="333" height="46" fill="#7c3aed"/>
+  <rect x="413" y="150" width="267" height="46" fill="#334155"/>
   <text x="246" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">≈ 5.55 ms</text>
   <text x="546" y="179" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">≈ 4.45 ms</text>
-  <line x1="80" y1="198" x2="80" y2="206" stroke="#0d9488" stroke-width="1.5"/>
-  <line x1="380" y1="198" x2="380" y2="206" stroke="#0d9488" stroke-width="1.5"/>
-  <line x1="680" y1="198" x2="680" y2="206" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="80" y="222" text-anchor="middle" font-size="12" fill="#0d9488">0</text>
-  <text x="380" y="222" text-anchor="middle" font-size="12" fill="#0d9488">5</text>
-  <text x="680" y="222" text-anchor="middle" font-size="12" fill="#0d9488">10 ms</text>
-  <text x="80" y="258" font-size="13" fill="#166534">the split: 1277 / 2301 ≈ 0.555 and 1024 / 2301 ≈ 0.445 of every window</text>
-  <text x="80" y="284" font-size="12" fill="#0f766e">why: T_hi’s vruntime clock runs at 1024 / 1277 ≈ 0.80× the wall rate — it lingers left,</text>
-  <text x="80" y="302" font-size="12" fill="#0f766e">so the leftmost rule keeps picking it, and the shares settle at 55.5 / 44.5</text>
+  <line x1="80" y1="198" x2="80" y2="206" stroke="#059669" stroke-width="1.5"/>
+  <line x1="380" y1="198" x2="380" y2="206" stroke="#059669" stroke-width="1.5"/>
+  <line x1="680" y1="198" x2="680" y2="206" stroke="#059669" stroke-width="1.5"/>
+  <text x="80" y="222" text-anchor="middle" font-size="12" fill="#059669">0</text>
+  <text x="380" y="222" text-anchor="middle" font-size="12" fill="#059669">5</text>
+  <text x="680" y="222" text-anchor="middle" font-size="12" fill="#059669">10 ms</text>
+  <text x="80" y="258" font-size="13" fill="#1e293b">the split: 1277 / 2301 ≈ 0.555 and 1024 / 2301 ≈ 0.445 of every window</text>
+  <text x="80" y="284" font-size="12" fill="#334155">why: T_hi’s vruntime clock runs at 1024 / 1277 ≈ 0.80× the wall rate — it lingers left,</text>
+  <text x="80" y="302" font-size="12" fill="#334155">so the leftmost rule keeps picking it, and the shares settle at 55.5 / 44.5</text>
 </svg>`
 }
 
@@ -2451,21 +2451,21 @@ export const blocks33b: Block[] = [
 
 function os33QueuePanelSvg(): string {
   const band = (x: number, y: number, name: string, sub: string, cells: string): string =>
-    `<rect x="${x}" y="${y}" width="300" height="50" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>` +
-    `<text x="${x + 12}" y="${y + 22}" font-size="12.5" font-weight="700" fill="#166534">${name}</text>` +
-    `<text x="${x + 12}" y="${y + 40}" font-size="12" fill="#65a30d">${sub}</text>` +
+    `<rect x="${x}" y="${y}" width="300" height="50" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>` +
+    `<text x="${x + 12}" y="${y + 22}" font-size="12.5" font-weight="700" fill="#1e293b">${name}</text>` +
+    `<text x="${x + 12}" y="${y + 40}" font-size="12" fill="#64748b">${sub}</text>` +
     cells
   const cell = (x: number, y: number): string =>
-    `<rect x="${x}" y="${y}" width="38" height="26" rx="5" fill="none" stroke="#16a34a" stroke-width="1.2"/>` +
-    `<circle cx="${x + 12}" cy="${y + 13}" r="2" fill="#5eead4"/><circle cx="${x + 19}" cy="${y + 13}" r="2" fill="#5eead4"/><circle cx="${x + 26}" cy="${y + 13}" r="2" fill="#5eead4"/>`
+    `<rect x="${x}" y="${y}" width="38" height="26" rx="5" fill="none" stroke="#2563eb" stroke-width="1.2"/>` +
+    `<circle cx="${x + 12}" cy="${y + 13}" r="2" fill="#94a3b8"/><circle cx="${x + 19}" cy="${y + 13}" r="2" fill="#94a3b8"/><circle cx="${x + 26}" cy="${y + 13}" r="2" fill="#94a3b8"/>`
   return `<svg viewBox="0 0 760 360" role="img" aria-label="Two ways to schedule among the queues. Left panel, fixed absolute priority: the foreground RR queue always preempts and feeds the CPU; the background FCFS queue dispatches only when the foreground is empty, so under a busy foreground it starves. Right panel, time slicing: every window reserves 80 percent for the foreground and 20 percent for the background, so the background keeps a guaranteed slice." font-family="ui-sans-serif, system-ui, sans-serif">
-  <line x1="380" y1="22" x2="380" y2="344" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="6 5"/>
-  <text x="200" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">A — fixed absolute priority</text>
-  <text x="560" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">B — time slicing between the queues</text>
+  <line x1="380" y1="22" x2="380" y2="344" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="200" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">A — fixed absolute priority</text>
+  <text x="560" y="34" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">B — time slicing between the queues</text>
   ${band(50, 58, 'foreground — RR', 'interactive work', cell(250, 70) + cell(296, 70))}
   ${band(50, 262, 'background — FCFS', 'batch renders', cell(250, 274) + `<rect x="296" y="274" width="38" height="26" rx="5" fill="none" stroke="#dc2626" stroke-width="1.8"/><text x="315" y="292" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">!</text>`)}
-  <rect x="165" y="152" width="120" height="50" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text x="225" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">CPU</text>
+  <rect x="165" y="152" width="120" height="50" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text x="225" y="182" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">CPU</text>
   <line x1="200" y1="108" x2="200" y2="142" stroke="#d97706" stroke-width="2"/>
   <polygon points="200,150 194,138 206,138" fill="#d97706"/>
   <line x1="225" y1="262" x2="225" y2="212" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 4"/>
@@ -2474,16 +2474,16 @@ function os33QueuePanelSvg(): string {
   <text x="62" y="330" font-size="12" fill="#dc2626">an unbroken foreground starves the background</text>
   ${band(410, 58, 'foreground — RR', 'interactive work', cell(610, 70) + cell(656, 70))}
   ${band(410, 262, 'background — FCFS', 'batch renders', cell(610, 274) + cell(656, 274))}
-  <rect x="410" y="152" width="200" height="46" fill="#ea580c"/>
-  <rect x="610" y="152" width="100" height="46" fill="#0f766e"/>
+  <rect x="410" y="152" width="200" height="46" fill="#7c3aed"/>
+  <rect x="610" y="152" width="100" height="46" fill="#334155"/>
   <text x="510" y="180" text-anchor="middle" font-size="13.5" font-weight="700" fill="#ffffff">80 percent</text>
   <text x="660" y="180" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">20 percent</text>
   <line x1="510" y1="108" x2="510" y2="146" stroke="#d97706" stroke-width="2"/>
   <polygon points="510,152 504,140 516,140" fill="#d97706"/>
   <line x1="660" y1="262" x2="660" y2="208" stroke="#d97706" stroke-width="2"/>
   <polygon points="660,202 654,214 666,214" fill="#d97706"/>
-  <text x="560" y="220" text-anchor="middle" font-size="12" fill="#0d9488">every window splits 80 / 20</text>
-  <text x="410" y="336" font-size="12" fill="#0f766e">the guarantee: the background keeps its 20 percent — no starvation</text>
+  <text x="560" y="220" text-anchor="middle" font-size="12" fill="#059669">every window splits 80 / 20</text>
+  <text x="410" y="336" font-size="12" fill="#334155">the guarantee: the background keeps its 20 percent — no starvation</text>
 </svg>`
 }
 
@@ -2720,20 +2720,20 @@ function os3RUnitMapSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   p.push(`<svg viewBox="0 0 960 600" role="img" aria-label="The unit map: chapter 2's ready queue feeds the criteria panel of seat 3.1, the panel prices the algorithm census of seat 3.2, the mixed-workload problem drives the two roads of seat 3.3, and the bought preemption opens chapter 4's race problem. Each arrow label names the bridge it carries.">`)
   p.push(`<g font-family="ui-sans-serif, system-ui, sans-serif">`)
-  p.push(`<text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">The unit map — three seats, six bridges</text>`)
-  p.push(`<text x="480" y="50" text-anchor="middle" font-size="12" fill="#0d9488">one honest chain: from chapter 2's ready queue to chapter 4's race problem</text>`)
+  p.push(`<text x="480" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The unit map — three seats, six bridges</text>`)
+  p.push(`<text x="480" y="50" text-anchor="middle" font-size="12" fill="#059669">one honest chain: from chapter 2's ready queue to chapter 4's race problem</text>`)
   // chapter 2 node
-  p.push(`<rect x="24" y="250" width="150" height="88" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="99" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">CH. 2</text>`)
-  p.push(`<text x="99" y="294" text-anchor="middle" font-size="12" fill="#166534">the ready queue</text>`)
+  p.push(`<rect x="24" y="250" width="150" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="99" y="276" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">CH. 2</text>`)
+  p.push(`<text x="99" y="294" text-anchor="middle" font-size="12" fill="#1e293b">the ready queue</text>`)
   p.push(`<text x="99" y="312" text-anchor="middle" font-size="12" fill="#d97706">the dispatch edge</text>`)
-  p.push(`<text x="100" y="364" text-anchor="middle" font-size="12" fill="#0d9488">1.2's mode transitions</text>`)
-  p.push(`<text x="100" y="382" text-anchor="middle" font-size="12" fill="#0d9488">pay the dispatch latency</text>`)
+  p.push(`<text x="100" y="364" text-anchor="middle" font-size="12" fill="#059669">1.2's mode transitions</text>`)
+  p.push(`<text x="100" y="382" text-anchor="middle" font-size="12" fill="#059669">pay the dispatch latency</text>`)
   // island 3.1
-  p.push(`<rect x="250" y="70" width="250" height="200" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="375" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">SEAT 3.1</text>`)
-  p.push(`<text x="375" y="113" text-anchor="middle" font-size="12" fill="#0f766e">the criteria panel</text>`)
-  p.push(`<line x1="262" y1="123" x2="488" y2="123" stroke="#fcd34d" stroke-width="1"/>`)
+  p.push(`<rect x="250" y="70" width="250" height="200" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="375" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SEAT 3.1</text>`)
+  p.push(`<text x="375" y="113" text-anchor="middle" font-size="12" fill="#334155">the criteria panel</text>`)
+  p.push(`<line x1="262" y1="123" x2="488" y2="123" stroke="#94a3b8" stroke-width="1"/>`)
   const rows31: { body: string, tail: string }[] = [
     { body: "utilization · ", tail: "MAX" },
     { body: "throughput · ", tail: "MAX" },
@@ -2742,55 +2742,55 @@ function os3RUnitMapSvg(): string {
     { body: "response · ", tail: "MIN" },
   ]
   rows31.forEach((r, i) => {
-    p.push(`<text x="375" y="${145 + i * 24}" text-anchor="middle" font-size="12" fill="#166534">${r.body}<tspan fill="#ea580c" font-weight="700">${r.tail}</tspan></text>`)
+    p.push(`<text x="375" y="${145 + i * 24}" text-anchor="middle" font-size="12" fill="#1e293b">${r.body}<tspan fill="#7c3aed" font-weight="700">${r.tail}</tspan></text>`)
   })
-  p.push(`<text x="375" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">the lever: waiting time only</text>`)
+  p.push(`<text x="375" y="259" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">the lever: waiting time only</text>`)
   // island 3.2
-  p.push(`<rect x="580" y="70" width="250" height="200" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="705" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">SEAT 3.2</text>`)
-  p.push(`<text x="705" y="113" text-anchor="middle" font-size="12" fill="#0f766e">the algorithm census · avg wait</text>`)
-  p.push(`<line x1="592" y1="123" x2="818" y2="123" stroke="#fcd34d" stroke-width="1"/>`)
+  p.push(`<rect x="580" y="70" width="250" height="200" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="705" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SEAT 3.2</text>`)
+  p.push(`<text x="705" y="113" text-anchor="middle" font-size="12" fill="#334155">the algorithm census · avg wait</text>`)
+  p.push(`<line x1="592" y1="123" x2="818" y2="123" stroke="#94a3b8" stroke-width="1"/>`)
   const rows32: { name: string, value: string }[] = [
     { name: "FCFS — ", value: "14.67" },
     { name: "SJF — ", value: "4.67" },
     { name: "RR-5 — ", value: "9.67" },
   ]
   rows32.forEach((r, i) => {
-    p.push(`<text x="705" y="${145 + i * 24}" text-anchor="middle" font-size="12" fill="#166534">${r.name}<tspan fill="#ea580c" font-weight="700">${r.value}</tspan> ms</text>`)
+    p.push(`<text x="705" y="${145 + i * 24}" text-anchor="middle" font-size="12" fill="#1e293b">${r.name}<tspan fill="#7c3aed" font-weight="700">${r.value}</tspan> ms</text>`)
   })
-  p.push(`<text x="705" y="217" text-anchor="middle" font-size="12" fill="#0f766e">the convoy · the SRTF cut</text>`)
-  p.push(`<text x="705" y="236" text-anchor="middle" font-size="12" fill="#0f766e">aging: +1 per 10 ms</text>`)
-  p.push(`<text x="705" y="255" text-anchor="middle" font-size="12" fill="#0f766e">the quantum trade: 80 percent</text>`)
+  p.push(`<text x="705" y="217" text-anchor="middle" font-size="12" fill="#334155">the convoy · the SRTF cut</text>`)
+  p.push(`<text x="705" y="236" text-anchor="middle" font-size="12" fill="#334155">aging: +1 per 10 ms</text>`)
+  p.push(`<text x="705" y="255" text-anchor="middle" font-size="12" fill="#334155">the quantum trade: 80 percent</text>`)
   // island 3.3
-  p.push(`<rect x="380" y="400" width="270" height="170" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="515" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">SEAT 3.3</text>`)
-  p.push(`<text x="515" y="443" text-anchor="middle" font-size="12" fill="#0f766e">the two roads</text>`)
-  p.push(`<line x1="392" y1="453" x2="638" y2="453" stroke="#fcd34d" stroke-width="1"/>`)
-  p.push(`<text x="515" y="475" text-anchor="middle" font-size="12" fill="#166534">the feedback ladder — aging</text>`)
-  p.push(`<text x="515" y="495" text-anchor="middle" font-size="12" fill="#166534">CFS — vruntime, the leftmost pick</text>`)
-  p.push(`<text x="515" y="525" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">two cures for starvation</text>`)
+  p.push(`<rect x="380" y="400" width="270" height="170" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="515" y="426" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">SEAT 3.3</text>`)
+  p.push(`<text x="515" y="443" text-anchor="middle" font-size="12" fill="#334155">the two roads</text>`)
+  p.push(`<line x1="392" y1="453" x2="638" y2="453" stroke="#94a3b8" stroke-width="1"/>`)
+  p.push(`<text x="515" y="475" text-anchor="middle" font-size="12" fill="#1e293b">the feedback ladder — aging</text>`)
+  p.push(`<text x="515" y="495" text-anchor="middle" font-size="12" fill="#1e293b">CFS — vruntime, the leftmost pick</text>`)
+  p.push(`<text x="515" y="525" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">two cures for starvation</text>`)
   // chapter 4 node
-  p.push(`<rect x="790" y="402" width="150" height="96" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="865" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#0f766e">CH. 4</text>`)
-  p.push(`<text x="865" y="448" text-anchor="middle" font-size="12" fill="#166534">the race problem</text>`)
-  p.push(`<text x="865" y="466" text-anchor="middle" font-size="12" fill="#166534">the buffer, guarded</text>`)
+  p.push(`<rect x="790" y="402" width="150" height="96" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="865" y="428" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">CH. 4</text>`)
+  p.push(`<text x="865" y="448" text-anchor="middle" font-size="12" fill="#1e293b">the race problem</text>`)
+  p.push(`<text x="865" y="466" text-anchor="middle" font-size="12" fill="#1e293b">the buffer, guarded</text>`)
   // edge 1: ch2 -> 3.1
   p.push(`<line x1="174" y1="285" x2="242" y2="186" stroke="#d97706" stroke-width="1.5"/>`)
-  p.push(`<polygon points="248,177 245.8,187.6 238.9,182.8" fill="#ea580c"/>`)
+  p.push(`<polygon points="248,177 245.8,187.6 238.9,182.8" fill="#7c3aed"/>`)
   p.push(`<text x="192" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>the dispatch edge</text>`)
   // edge 2: 3.1 -> 3.2
   p.push(`<line x1="500" y1="170" x2="568" y2="170" stroke="#d97706" stroke-width="1.5"/>`)
-  p.push(`<polygon points="578,170 568,165.8 568,174.2" fill="#ea580c"/>`)
+  p.push(`<polygon points="578,170 568,165.8 568,174.2" fill="#7c3aed"/>`)
   p.push(`<text x="539" y="156" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>pricing</text>`)
   p.push(`<text x="539" y="190" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>the panel</text>`)
   // edge 3: 3.2 -> 3.3
   p.push(`<line x1="700" y1="270" x2="605" y2="383" stroke="#d97706" stroke-width="1.5"/>`)
-  p.push(`<polygon points="598,391 601.3,380.7 607.7,386.1" fill="#ea580c"/>`)
+  p.push(`<polygon points="598,391 601.3,380.7 607.7,386.1" fill="#7c3aed"/>`)
   p.push(`<text x="565" y="322" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>the mixed-workload</text>`)
   p.push(`<text x="565" y="342" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>problem</text>`)
   // edge 4: 3.3 -> ch4
   p.push(`<line x1="650" y1="478" x2="776" y2="469" stroke="#d97706" stroke-width="1.5"/>`)
-  p.push(`<polygon points="786,468 776.3,472.9 775.7,464.5" fill="#ea580c"/>`)
+  p.push(`<polygon points="786,468 776.3,472.9 775.7,464.5" fill="#7c3aed"/>`)
   p.push(`<text x="720" y="440" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>the bought preemption</text>`)
   p.push(`<text x="718" y="505" text-anchor="middle" font-size="12" font-weight="700" fill="#d97706" ${halo}>meets the races</text>`)
   p.push(`</g>`)
@@ -2803,16 +2803,16 @@ function os3RTradesLedgerSvg(): string {
     {
       name: "FCFS", sub: "first come, first served",
       buys: ["a queue anyone can implement —", "no estimates, no timers,", "no tuning knobs to mis-set"],
-      costs: ["the convoy: the short jobs wait", "for the big one to leave the CPU", "(<tspan fill=\"#ea580c\">14.67</tspan> → <tspan fill=\"#ea580c\">4.67</tspan> ms reordered)"],
+      costs: ["the convoy: the short jobs wait", "for the big one to leave the CPU", "(<tspan fill=\"#7c3aed\">14.67</tspan> → <tspan fill=\"#7c3aed\">4.67</tspan> ms reordered)"],
     },
     {
       name: "SJF", sub: "shortest job first",
-      buys: ["provably the least average wait", "when all arrive together", "(<tspan fill=\"#ea580c\">4.67</tspan> ms on the flagship)"],
+      buys: ["provably the least average wait", "when all arrive together", "(<tspan fill=\"#7c3aed\">4.67</tspan> ms on the flagship)"],
       costs: ["clairvoyance: it must know every", "burst length in advance — and the", "future does not hand those out"],
     },
     {
       name: "RR", sub: "round robin, quantum q",
-      buys: ["a first response for every task,", "early, on a clock", "(RR-5: <tspan fill=\"#ea580c\">9.67</tspan> ms average wait)"],
+      buys: ["a first response for every task,", "early, on a clock", "(RR-5: <tspan fill=\"#7c3aed\">9.67</tspan> ms average wait)"],
       costs: ["switch overhead on every slice,", "and the long job stretched", "to the back of the strip"],
     },
     {
@@ -2829,39 +2829,39 @@ function os3RTradesLedgerSvg(): string {
   const p: string[] = []
   p.push(`<svg viewBox="0 0 940 470" role="img" aria-label="The trades ledger: five rows — FCFS, SJF, round robin, multilevel feedback, and CFS — each showing in green what the road buys and in red what it costs.">`)
   p.push(`<g font-family="ui-sans-serif, system-ui, sans-serif">`)
-  p.push(`<text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">The trades ledger — five roads, five purchases, five bills</text>`)
-  p.push(`<text x="470" y="46" text-anchor="middle" font-size="12" fill="#0d9488">what each scheduling road buys on the left, and the bill it runs up on the right</text>`)
-  p.push(`<rect x="55" y="56" width="830" height="34" fill="#fef3c7"/>`)
+  p.push(`<text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The trades ledger — five roads, five purchases, five bills</text>`)
+  p.push(`<text x="470" y="46" text-anchor="middle" font-size="12" fill="#059669">what each scheduling road buys on the left, and the bill it runs up on the right</text>`)
+  p.push(`<rect x="55" y="56" width="830" height="34" fill="#e2e8f0"/>`)
   rows.forEach((_, i) => {
     const y0 = 90 + i * 64
     if (i % 2 === 0) {
-      p.push(`<rect x="55" y="${y0}" width="830" height="64" fill="#fef3c7"/>`)
+      p.push(`<rect x="55" y="${y0}" width="830" height="64" fill="#e2e8f0"/>`)
     } else {
-      p.push(`<rect x="55" y="${y0}" width="830" height="64" fill="#ffedd5"/>`)
+      p.push(`<rect x="55" y="${y0}" width="830" height="64" fill="#e2e8f0"/>`)
     }
   })
   for (let i = 1; i < 5; i++) {
-    p.push(`<line x1="55" y1="${90 + i * 64}" x2="885" y2="${90 + i * 64}" stroke="#fcd34d" stroke-width="1"/>`)
+    p.push(`<line x1="55" y1="${90 + i * 64}" x2="885" y2="${90 + i * 64}" stroke="#94a3b8" stroke-width="1"/>`)
   }
-  p.push(`<line x1="215" y1="56" x2="215" y2="410" stroke="#fcd34d" stroke-width="1"/>`)
-  p.push(`<line x1="545" y1="56" x2="545" y2="410" stroke="#fcd34d" stroke-width="1"/>`)
-  p.push(`<line x1="55" y1="90" x2="885" y2="90" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<rect x="55" y="56" width="830" height="354" fill="none" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="135" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">THE ROAD</text>`)
-  p.push(`<text x="380" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#16a34a">WHAT IT BUYS</text>`)
+  p.push(`<line x1="215" y1="56" x2="215" y2="410" stroke="#94a3b8" stroke-width="1"/>`)
+  p.push(`<line x1="545" y1="56" x2="545" y2="410" stroke="#94a3b8" stroke-width="1"/>`)
+  p.push(`<line x1="55" y1="90" x2="885" y2="90" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<rect x="55" y="56" width="830" height="354" fill="none" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="135" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">THE ROAD</text>`)
+  p.push(`<text x="380" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#2563eb">WHAT IT BUYS</text>`)
   p.push(`<text x="715" y="78" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">WHAT IT COSTS</text>`)
   rows.forEach((r, i) => {
     const y0 = 90 + i * 64
-    p.push(`<text x="135" y="${y0 + 26}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">${r.name}</text>`)
-    p.push(`<text x="135" y="${y0 + 46}" text-anchor="middle" font-size="12" fill="#0f766e">${r.sub}</text>`)
+    p.push(`<text x="135" y="${y0 + 26}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${r.name}</text>`)
+    p.push(`<text x="135" y="${y0 + 46}" text-anchor="middle" font-size="12" fill="#334155">${r.sub}</text>`)
     r.buys.forEach((b, k) => {
-      p.push(`<text x="227" y="${y0 + 22 + k * 16}" font-size="12" fill="#0f766e">${b}</text>`)
+      p.push(`<text x="227" y="${y0 + 22 + k * 16}" font-size="12" fill="#334155">${b}</text>`)
     })
     r.costs.forEach((c, k) => {
       p.push(`<text x="557" y="${y0 + 22 + k * 16}" font-size="12" fill="#dc2626">${c}</text>`)
     })
   })
-  p.push(`<text x="470" y="442" text-anchor="middle" font-size="12" fill="#0d9488">no road wins on all five judges — the panel, not the podium, decides</text>`)
+  p.push(`<text x="470" y="442" text-anchor="middle" font-size="12" fill="#059669">no road wins on all five judges — the panel, not the podium, decides</text>`)
   p.push(`</g>`)
   p.push(`</svg>`)
   return p.join("")
@@ -2945,29 +2945,29 @@ function os3RSelfTestGanttSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   p.push(`<svg viewBox="0 0 940 396" role="img" aria-label="Two stacked Gantt strips pricing the workload D 12, E 2, F 6 milliseconds in the order D E F. FCFS: D runs 0 to 12, E 12 to 14, F 14 to 20, with waits 0, 12 and 14. RR-4: D 0 to 4, E 4 to 6, F 6 to 10, D 10 to 14, F 14 to 16, D 16 to 20, with waits 8, 4 and 10.">`)
   p.push(`<g font-family="ui-sans-serif, system-ui, sans-serif">`)
-  p.push(`<text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">The self-test's workload, priced twice</text>`)
-  p.push(`<text x="470" y="46" text-anchor="middle" font-size="12" fill="#0d9488">D 12 ms, E 2 ms, F 6 ms — available at 0, in the order D, E, F — the same twenty milliseconds, shared two ways</text>`)
+  p.push(`<text x="470" y="28" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The self-test's workload, priced twice</text>`)
+  p.push(`<text x="470" y="46" text-anchor="middle" font-size="12" fill="#059669">D 12 ms, E 2 ms, F 6 ms — available at 0, in the order D, E, F — the same twenty milliseconds, shared two ways</text>`)
   // faint gridlines
   for (let t = 0; t <= 20; t += 2) {
-    p.push(`<line x1="${px(t)}" y1="88" x2="${px(t)}" y2="278" stroke="#5eead4" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 5"/>`)
+    p.push(`<line x1="${px(t)}" y1="88" x2="${px(t)}" y2="278" stroke="#94a3b8" stroke-opacity="0.4" stroke-width="1" stroke-dasharray="3 5"/>`)
   }
   const bar = (from: number, to: number, y: number, color: string, label: string) => {
     p.push(`<rect x="${px(from)}" y="${y}" width="${38 * (to - from)}" height="44" fill="${color}" fill-opacity="0.14" stroke="${color}" stroke-width="1.5"/>`)
-    p.push(`<text x="${(px(from) + px(to)) / 2}" y="${y + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>${label}</text>`)
+    p.push(`<text x="${(px(from) + px(to)) / 2}" y="${y + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>${label}</text>`)
   }
   // lane 1 — FCFS
-  p.push(`<text x="70" y="78" font-size="12" fill="#166534"><tspan font-weight="700">FCFS</tspan> — waits 0, 12, 14 — average 26/3 ≈ 8.67 ms</text>`)
-  bar(0, 12, 88, "#16a34a", "D · 12 ms")
-  bar(12, 14, 88, "#ea580c", "E · 2 ms")
-  bar(14, 20, 88, "#0d9488", "F · 6 ms")
+  p.push(`<text x="70" y="78" font-size="12" fill="#1e293b"><tspan font-weight="700">FCFS</tspan> — waits 0, 12, 14 — average 26/3 ≈ 8.67 ms</text>`)
+  bar(0, 12, 88, "#2563eb", "D · 12 ms")
+  bar(12, 14, 88, "#7c3aed", "E · 2 ms")
+  bar(14, 20, 88, "#059669", "F · 6 ms")
   // lane 2 — RR-4
-  p.push(`<text x="70" y="224" font-size="12" fill="#166534"><tspan font-weight="700">RR-4</tspan> — waits 8, 4, 10 — average 22/3 ≈ 7.33 ms</text>`)
-  bar(0, 4, 234, "#16a34a", "D · 4 ms")
-  bar(4, 6, 234, "#ea580c", "E · 2 ms")
-  bar(6, 10, 234, "#0d9488", "F · 4 ms")
-  bar(10, 14, 234, "#16a34a", "D · 4 ms")
-  bar(14, 16, 234, "#0d9488", "F · 2 ms")
-  bar(16, 20, 234, "#16a34a", "D · 4 ms")
+  p.push(`<text x="70" y="224" font-size="12" fill="#1e293b"><tspan font-weight="700">RR-4</tspan> — waits 8, 4, 10 — average 22/3 ≈ 7.33 ms</text>`)
+  bar(0, 4, 234, "#2563eb", "D · 4 ms")
+  bar(4, 6, 234, "#7c3aed", "E · 2 ms")
+  bar(6, 10, 234, "#059669", "F · 4 ms")
+  bar(10, 14, 234, "#2563eb", "D · 4 ms")
+  bar(14, 16, 234, "#059669", "F · 2 ms")
+  bar(16, 20, 234, "#2563eb", "D · 4 ms")
   // time axes
   for (let t = 0; t <= 20; t += 2) {
     p.push(`<line x1="${px(t)}" y1="132" x2="${px(t)}" y2="140" stroke="#d97706" stroke-width="1.5"/>`)
@@ -2976,10 +2976,10 @@ function os3RSelfTestGanttSvg(): string {
     p.push(`<text x="${px(t)}" y="302" text-anchor="middle" font-size="12" fill="#d97706">${t}</text>`)
   }
   // mid annotation
-  p.push(`<text x="470" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">E's first answer: 12 under FCFS → 4 under RR-4</text>`)
+  p.push(`<text x="470" y="192" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">E's first answer: 12 under FCFS → 4 under RR-4</text>`)
   // bottom notes
-  p.push(`<text x="470" y="340" text-anchor="middle" font-size="12" fill="#0f766e">turnarounds — FCFS: 12, 14, 20 (average 46/3 ≈ 15.33 ms) · RR-4: 20, 6, 16 (average 42/3 = 14 ms)</text>`)
-  p.push(`<text x="470" y="364" text-anchor="middle" font-size="12" fill="#0d9488">same makespan, 20 ms — but D's completion stretches 12 → 20 while E's falls 14 → 6</text>`)
+  p.push(`<text x="470" y="340" text-anchor="middle" font-size="12" fill="#334155">turnarounds — FCFS: 12, 14, 20 (average 46/3 ≈ 15.33 ms) · RR-4: 20, 6, 16 (average 42/3 = 14 ms)</text>`)
+  p.push(`<text x="470" y="364" text-anchor="middle" font-size="12" fill="#059669">same makespan, 20 ms — but D's completion stretches 12 → 20 while E's falls 14 → 6</text>`)
   p.push(`</g>`)
   p.push(`</svg>`)
   return p.join("")
@@ -3070,12 +3070,12 @@ function os3RWeekPlanSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   p.push(`<svg viewBox="0 0 960 474" role="img" aria-label="A one-week drill calendar with a legend of keepers and forgettables. Day 1, a keeper: the flagship workload A 20, B 4, C 6 priced cold, with average waits of 14.67, 4.67 and 9.67 milliseconds under FCFS, SJF and RR-5. Day 2, a keeper: the self-test workload D 12, E 2, F 6 priced on both roads. Day 3, a keeper: the SRTF cut from 8.5 to 2 milliseconds and the aging rule of one point per 10 milliseconds. Day 4, a forgettable: flash the dates, Linux 2.6.23, October 2007, EEVDF from kernel 6.6. Day 5, a forgettable: flash the weights, 1024 at nice 0, roughly 1.25 per step, 1277 against 1024 for the 55.5 to 44.5 split. Day 6, a keeper: the leftmost pick, vruntime, the red-black tree, O(log n). Day 7, a keeper: the full ten-rung ladder, cold and timed.">`)
   p.push(`<g font-family="ui-sans-serif, system-ui, sans-serif">`)
-  p.push(`<text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">The one-week drill calendar</text>`)
-  p.push(`<text x="480" y="45" text-anchor="middle" font-size="12" fill="#0d9488">keepers rebuilt cold · forgettables flashed with the why on the back — seven days, then the exam register</text>`)
-  p.push(`<rect x="260" y="60" width="14" height="14" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`)
-  p.push(`<text x="280" y="72" font-size="12" fill="#166534">KEEPER — re-derive it cold</text>`)
-  p.push(`<rect x="540" y="60" width="14" height="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>`)
-  p.push(`<text x="560" y="72" font-size="12" fill="#166534">FORGETTABLE — flashcard it</text>`)
+  p.push(`<text x="480" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The one-week drill calendar</text>`)
+  p.push(`<text x="480" y="45" text-anchor="middle" font-size="12" fill="#059669">keepers rebuilt cold · forgettables flashed with the why on the back — seven days, then the exam register</text>`)
+  p.push(`<rect x="260" y="60" width="14" height="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  p.push(`<text x="280" y="72" font-size="12" fill="#1e293b">KEEPER — re-derive it cold</text>`)
+  p.push(`<rect x="540" y="60" width="14" height="14" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>`)
+  p.push(`<text x="560" y="72" font-size="12" fill="#1e293b">FORGETTABLE — flashcard it</text>`)
   const days: { d: string; text: string; keeper: boolean }[] = [
     { d: "Day 1", text: "The flagship cold: A 20 · B 4 · C 6 — average waits 44/3 ≈ 14.67 · 14/3 ≈ 4.67 · 29/3 ≈ 9.67 ms", keeper: true },
     { d: "Day 2", text: "The self-test workload cold: D 12 · E 2 · F 6 — both roads, waits and turnarounds off the strip", keeper: true },
@@ -3087,17 +3087,17 @@ function os3RWeekPlanSvg(): string {
   ]
   days.forEach((day, i) => {
     const y = 96 + i * 46
-    const tint = day.keeper ? "#fef3c7" : "#ffedd5"
-    const edge = day.keeper ? "#16a34a" : "#ea580c"
-    if (i > 0) p.push(`<line x1="24" y1="${y - 4}" x2="936" y2="${y - 4}" stroke="#fcd34d" stroke-width="1"/>`)
+    const tint = day.keeper ? "#e2e8f0" : "#e2e8f0"
+    const edge = day.keeper ? "#2563eb" : "#7c3aed"
+    if (i > 0) p.push(`<line x1="24" y1="${y - 4}" x2="936" y2="${y - 4}" stroke="#94a3b8" stroke-width="1"/>`)
     p.push(`<rect x="24" y="${y + 6}" width="64" height="30" rx="6" fill="${tint}" stroke="${edge}" stroke-width="1.5"/>`)
-    p.push(`<text x="56" y="${y + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>${day.d}</text>`)
-    p.push(`<text x="104" y="${y + 26}" font-size="12" fill="#166534">${day.text}</text>`)
+    p.push(`<text x="56" y="${y + 26}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>${day.d}</text>`)
+    p.push(`<text x="104" y="${y + 26}" font-size="12" fill="#1e293b">${day.text}</text>`)
     p.push(`<rect x="828" y="${y + 11}" width="108" height="20" rx="10" fill="${tint}" stroke="${edge}" stroke-width="1.5"/>`)
-    p.push(`<text x="882" y="${y + 25}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>${day.keeper ? "KEEPER" : "FORGETTABLE"}</text>`)
+    p.push(`<text x="882" y="${y + 25}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>${day.keeper ? "KEEPER" : "FORGETTABLE"}</text>`)
   })
-  p.push(`<text x="480" y="440" text-anchor="middle" font-size="12" fill="#0f766e">keepers — the Gantt arithmetic · the aging cure · the leftmost pick: rebuilt on fresh numbers, never re-read</text>`)
-  p.push(`<text x="480" y="460" text-anchor="middle" font-size="12" fill="#0d9488">forgettables — the CFS release numbers · the weight 1024: flashed at widening gaps, the why printed on the back</text>`)
+  p.push(`<text x="480" y="440" text-anchor="middle" font-size="12" fill="#334155">keepers — the Gantt arithmetic · the aging cure · the leftmost pick: rebuilt on fresh numbers, never re-read</text>`)
+  p.push(`<text x="480" y="460" text-anchor="middle" font-size="12" fill="#059669">forgettables — the CFS release numbers · the weight 1024: flashed at widening gaps, the why printed on the back</text>`)
   p.push(`</g>`)
   p.push(`</svg>`)
   return p.join("")

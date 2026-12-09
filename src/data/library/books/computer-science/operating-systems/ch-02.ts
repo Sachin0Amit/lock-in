@@ -34,33 +34,33 @@ function os21StateDiagramSvg(): string {
   return `<svg viewBox="0 0 800 404" role="img" aria-label="The five-state process diagram: new, ready, running, waiting and terminated as circles, with running highlighted by an accent ring, and six labelled transition arrows — admitted, scheduler dispatch, interrupt, exit, I/O or event wait, and I/O or event completion — plus a note panel stating the single-core law." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os21arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#0d9488" font-weight="600" ${F}>THE FIVE-STATE PROCESS DIAGRAM</text>
+  <text x="400" y="26" text-anchor="middle" font-size="13" fill="#059669" font-weight="600" ${F}>THE FIVE-STATE PROCESS DIAGRAM</text>
 
-  <circle cx="110" cy="150" r="52" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="110" y="155" text-anchor="middle" font-size="14" fill="#166534" font-weight="600" ${halo} ${F}>new</text>
+  <circle cx="110" cy="150" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="110" y="155" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>new</text>
 
-  <circle cx="330" cy="150" r="52" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="330" y="155" text-anchor="middle" font-size="14" fill="#166534" font-weight="600" ${halo} ${F}>ready</text>
+  <circle cx="330" cy="150" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="330" y="155" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>ready</text>
 
-  <circle cx="450" cy="330" r="52" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="450" y="335" text-anchor="middle" font-size="14" fill="#166534" font-weight="600" ${halo} ${F}>waiting</text>
+  <circle cx="450" cy="330" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="450" y="335" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${halo} ${F}>waiting</text>
 
-  <circle cx="700" cy="320" r="52" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="700" y="325" text-anchor="middle" font-size="13" fill="#166534" font-weight="600" ${halo} ${F}>terminated</text>
+  <circle cx="700" cy="320" r="52" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="700" y="325" text-anchor="middle" font-size="13" fill="#1e293b" font-weight="600" ${halo} ${F}>terminated</text>
 
-  <circle cx="570" cy="150" r="59" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <circle cx="570" cy="150" r="52" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="570" y="155" text-anchor="middle" font-size="14" fill="#ea580c" font-weight="600" ${halo} ${F}>running</text>
+  <circle cx="570" cy="150" r="59" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="570" cy="150" r="52" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+  <text x="570" y="155" text-anchor="middle" font-size="14" fill="#7c3aed" font-weight="600" ${halo} ${F}>running</text>
 
-  <line x1="162" y1="150" x2="276" y2="150" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
-  <line x1="382" y1="150" x2="506" y2="150" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
-  <path d="M 525.5 105.5 Q 450 42 367.5 112.5" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
-  <line x1="607.1" y1="198.5" x2="664" y2="276" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
-  <line x1="536.2" y1="200.8" x2="477" y2="284" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
-  <line x1="420.6" y1="285.9" x2="361" y2="195.5" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="162" y1="150" x2="276" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="382" y1="150" x2="506" y2="150" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <path d="M 525.5 105.5 Q 450 42 367.5 112.5" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="607.1" y1="198.5" x2="664" y2="276" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="536.2" y1="200.8" x2="477" y2="284" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
+  <line x1="420.6" y1="285.9" x2="361" y2="195.5" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21arrow)"/>
 
   <text x="217" y="136" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>admitted</text>
   <text x="447" y="126" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>scheduler dispatch</text>
@@ -71,11 +71,11 @@ function os21StateDiagramSvg(): string {
   <text x="295" y="240" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>I/O or event</text>
   <text x="295" y="256" text-anchor="middle" font-size="12" fill="#d97706" ${halo} ${F}>completion</text>
 
-  <rect x="36" y="278" width="292" height="106" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="52" y="300" font-size="12" fill="#166534" ${F}><tspan fill="#ea580c" font-weight="600">The single-core law:</tspan> at any instant,</text>
-  <text x="52" y="318" font-size="12" fill="#166534" ${F}>only ONE process is running on a</text>
-  <text x="52" y="336" font-size="12" fill="#166534" ${F}>processor core; many processes may</text>
-  <text x="52" y="354" font-size="12" fill="#166534" ${F}>be ready and waiting.</text>
+  <rect x="36" y="278" width="292" height="106" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="52" y="300" font-size="12" fill="#1e293b" ${F}><tspan fill="#7c3aed" font-weight="600">The single-core law:</tspan> at any instant,</text>
+  <text x="52" y="318" font-size="12" fill="#1e293b" ${F}>only ONE process is running on a</text>
+  <text x="52" y="336" font-size="12" fill="#1e293b" ${F}>processor core; many processes may</text>
+  <text x="52" y="354" font-size="12" fill="#1e293b" ${F}>be ready and waiting.</text>
 </svg>`
 }
 
@@ -95,12 +95,12 @@ function os21PcbPanelSvg(): string {
     .map(([name, gloss], i) => {
       const y = 106 + i * 51
       const mid = y + 22.5
-      const bar = i === 2 || i === 3 ? `<rect x="48" y="${y}" width="6" height="45" fill="#ea580c"/>` : ''
-      return `${bar}<rect x="48" y="${y}" width="432" height="45" rx="8" fill="#ffedd5" stroke="#fcd34d" stroke-width="1.1"/>
-    <circle cx="70" cy="${mid}" r="11" fill="#16a34a"/>
+      const bar = i === 2 || i === 3 ? `<rect x="48" y="${y}" width="6" height="45" fill="#7c3aed"/>` : ''
+      return `${bar}<rect x="48" y="${y}" width="432" height="45" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.1"/>
+    <circle cx="70" cy="${mid}" r="11" fill="#2563eb"/>
     <text x="70" y="${mid + 4}" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600" ${F}>${i + 1}</text>
-    <text x="90" y="${mid - 3}" font-size="13" fill="#166534" font-weight="600" ${F}>${name}</text>
-    <text x="90" y="${mid + 14}" font-size="12" fill="#65a30d" ${F}>${gloss}</text>`
+    <text x="90" y="${mid - 3}" font-size="13" fill="#1e293b" font-weight="600" ${F}>${name}</text>
+    <text x="90" y="${mid + 14}" font-size="12" fill="#64748b" ${F}>${gloss}</text>`
     })
     .join('\n')
   const saveNote = [
@@ -113,7 +113,7 @@ function os21PcbPanelSvg(): string {
     'that save/restore is what a',
     'context switch reads.',
   ]
-    .map((line, i) => `<text x="526" y="${98 + i * 16.5}" font-size="12" fill="#166534" ${F}>${line}</text>`)
+    .map((line, i) => `<text x="526" y="${98 + i * 16.5}" font-size="12" fill="#1e293b" ${F}>${line}</text>`)
     .join('\n')
   const costNote = [
     'a context switch is pure',
@@ -125,22 +125,22 @@ function os21PcbPanelSvg(): string {
     'count, and special load/store-',
     'all-register instructions.',
   ]
-    .map((line, i) => `<text x="526" y="${308 + i * 16}" font-size="12" fill="#166534" ${F}>${line}</text>`)
+    .map((line, i) => `<text x="526" y="${308 + i * 16}" font-size="12" fill="#1e293b" ${F}>${line}</text>`)
     .join('\n')
   return `<svg viewBox="0 0 760 562" role="img" aria-label="The process control block as a stacked card of eight fields — process state, process number, program counter, CPU registers, CPU-scheduling information, memory-management information, accounting information, I/O status information — with an accent bar marking the program counter and CPU registers, and two side panels carrying the register-save note and the switch-cost honesty." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="26" text-anchor="middle" font-size="13" fill="#0d9488" font-weight="600" ${F}>THE PROCESS CONTROL BLOCK — EIGHT FIELDS</text>
-  <rect x="36" y="48" width="456" height="502" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="264" y="74" text-anchor="middle" font-size="14" fill="#166534" font-weight="600" ${F}>process control block (PCB)</text>
-  <line x1="52" y1="90" x2="476" y2="90" stroke="#fcd34d" stroke-width="1.2"/>
+  <text x="380" y="26" text-anchor="middle" font-size="13" fill="#059669" font-weight="600" ${F}>THE PROCESS CONTROL BLOCK — EIGHT FIELDS</text>
+  <rect x="36" y="48" width="456" height="502" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="264" y="74" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${F}>process control block (PCB)</text>
+  <line x1="52" y1="90" x2="476" y2="90" stroke="#94a3b8" stroke-width="1.2"/>
   ${rows}
-  <text x="264" y="524" text-anchor="middle" font-size="12" font-style="italic" fill="#0d9488" ${F}>“the repository for all the data needed</text>
-  <text x="264" y="540" text-anchor="middle" font-size="12" font-style="italic" fill="#0d9488" ${F}>to start, or restart, a process”</text>
+  <text x="264" y="524" text-anchor="middle" font-size="12" font-style="italic" fill="#059669" ${F}>“the repository for all the data needed</text>
+  <text x="264" y="540" text-anchor="middle" font-size="12" font-style="italic" fill="#059669" ${F}>to start, or restart, a process”</text>
 
-  <rect x="512" y="48" width="228" height="196" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="626" y="74" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="600" ${F}>the register-save note</text>
+  <rect x="512" y="48" width="228" height="196" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="626" y="74" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="600" ${F}>the register-save note</text>
   ${saveNote}
 
-  <rect x="512" y="264" width="228" height="176" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="512" y="264" width="228" height="176" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   <text x="626" y="288" text-anchor="middle" font-size="12.5" fill="#d97706" font-weight="600" ${F}>the switch-cost honesty</text>
   ${costNote}
 
@@ -309,7 +309,7 @@ export const blocks21a: Block[] = [
 function os21TraceWalkSvg(twice = false): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
-  const accent = 'stroke="#ea580c" stroke-width="2" marker-end="url(#os21tw)"'
+  const accent = 'stroke="#7c3aed" stroke-width="2" marker-end="url(#os21tw)"'
   const faint = 'stroke="#d97706" stroke-width="1.2" opacity="0.35"'
   const base = `
   <line x1="133" y1="102" x2="258" y2="102" ${faint}/>
@@ -332,7 +332,7 @@ function os21TraceWalkSvg(twice = false): string {
   <line x1="512.1" y1="134.1" x2="449" y2="195" ${accent}/>
   <line x1="392.8" y1="196.4" x2="330" y2="132" ${accent}/>`
   const badge = (n: number, x: number, y: number) =>
-    `<circle cx="${x}" cy="${y}" r="11" fill="#ea580c"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600" ${F}>${n}</text>`
+    `<circle cx="${x}" cy="${y}" r="11" fill="#7c3aed"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="12" fill="#ffffff" font-weight="600" ${F}>${n}</text>`
   const badgesA = [
     badge(1, 198, 86), badge(2, 380, 86), badge(4, 422, 86), badge(7, 464, 86),
     badge(3, 420, 46), badge(5, 490, 176), badge(6, 349, 174), badge(8, 631, 157),
@@ -345,9 +345,9 @@ function os21TraceWalkSvg(twice = false): string {
     ? 'THE TWICE-WAITING TRACE — NINE EVENTS'
     : 'THE FLAGSHIP TRACE — EIGHT EVENTS ON THE DIAGRAM'
   const legend = twice
-    ? `<text x="400" y="306" text-anchor="middle" font-size="12" fill="#166534" ${F}>1 admitted · 2 dispatch · 3 I/O wait (open) · 4 completion · 5 dispatch</text>
-  <text x="400" y="326" text-anchor="middle" font-size="12" fill="#166534" ${F}>6 I/O wait (read) · 7 completion · 8 dispatch · 9 exit</text>`
-    : `<text x="400" y="312" text-anchor="middle" font-size="12" fill="#166534" ${F}>1 admitted · 2 dispatch · 3 interrupt · 4 dispatch · 5 I/O wait · 6 completion · 7 dispatch · 8 exit</text>`
+    ? `<text x="400" y="306" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>1 admitted · 2 dispatch · 3 I/O wait (open) · 4 completion · 5 dispatch</text>
+  <text x="400" y="326" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>6 I/O wait (read) · 7 completion · 8 dispatch · 9 exit</text>`
+    : `<text x="400" y="312" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>1 admitted · 2 dispatch · 3 interrupt · 4 dispatch · 5 I/O wait · 6 completion · 7 dispatch · 8 exit</text>`
   const vb = twice ? '0 0 800 348' : '0 0 800 334'
   const aria = twice
     ? 'The twice-waiting trace on the five-state diagram: nine numbered events — admitted, dispatched, an I/O wait to open a file, completion, dispatched, a second I/O wait to read from the disk, completion, dispatched again, exit — with the waiting state visited twice at events 3 and 6.'
@@ -355,25 +355,25 @@ function os21TraceWalkSvg(twice = false): string {
   return `<svg viewBox="${vb}" role="img" aria-label="${aria}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os21tw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="400" y="22" text-anchor="middle" font-size="12.5" fill="#0d9488" font-weight="600" ${F}>${title}</text>
+  <text x="400" y="22" text-anchor="middle" font-size="12.5" fill="#059669" font-weight="600" ${F}>${title}</text>
   ${base}
   ${twice ? walkedB : walkedA}
-  <circle cx="95" cy="102" r="38" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="95" y="107" text-anchor="middle" font-size="13" fill="#166534" font-weight="600" ${halo} ${F}>new</text>
-  <circle cx="300" cy="102" r="38" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="300" y="107" text-anchor="middle" font-size="13" fill="#166534" font-weight="600" ${halo} ${F}>ready</text>
-  <circle cx="545" cy="102" r="44" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
-  <circle cx="545" cy="102" r="38" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="545" y="107" text-anchor="middle" font-size="13" fill="#ea580c" font-weight="600" ${halo} ${F}>running</text>
-  <circle cx="420" cy="224" r="38" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="420" y="229" text-anchor="middle" font-size="13" fill="#166534" font-weight="600" ${halo} ${F}>waiting</text>
-  <circle cx="690" cy="232" r="38" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="690" y="237" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="600" ${halo} ${F}>terminated</text>
+  <circle cx="95" cy="102" r="38" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="95" y="107" text-anchor="middle" font-size="13" fill="#1e293b" font-weight="600" ${halo} ${F}>new</text>
+  <circle cx="300" cy="102" r="38" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="300" y="107" text-anchor="middle" font-size="13" fill="#1e293b" font-weight="600" ${halo} ${F}>ready</text>
+  <circle cx="545" cy="102" r="44" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="545" cy="102" r="38" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="545" y="107" text-anchor="middle" font-size="13" fill="#7c3aed" font-weight="600" ${halo} ${F}>running</text>
+  <circle cx="420" cy="224" r="38" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="420" y="229" text-anchor="middle" font-size="13" fill="#1e293b" font-weight="600" ${halo} ${F}>waiting</text>
+  <circle cx="690" cy="232" r="38" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="690" y="237" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="600" ${halo} ${F}>terminated</text>
   ${twice ? badgesB : badgesA}
-  <line x1="60" y1="288" x2="740" y2="288" stroke="#fcd34d" stroke-width="1.2"/>
+  <line x1="60" y1="288" x2="740" y2="288" stroke="#94a3b8" stroke-width="1.2"/>
   ${legend}
 </svg>`
 }
@@ -381,48 +381,48 @@ function os21TraceWalkSvg(twice = false): string {
 function os21QueueViewSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const box = (x: number, y: number, name: string, state: string) => `
-  <rect x="${x}" y="${y}" width="90" height="46" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="${x + 45}" y="${y + 19}" text-anchor="middle" font-size="13.5" fill="#166534" font-weight="600" ${F}>${name}</text>
-  <text x="${x + 45}" y="${y + 36}" text-anchor="middle" font-size="12" fill="#65a30d" ${F}>${state}</text>`
+  <rect x="${x}" y="${y}" width="90" height="46" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="${x + 45}" y="${y + 19}" text-anchor="middle" font-size="13.5" fill="#1e293b" font-weight="600" ${F}>${name}</text>
+  <text x="${x + 45}" y="${y + 36}" text-anchor="middle" font-size="12" fill="#64748b" ${F}>${state}</text>`
   return `<svg viewBox="0 0 780 352" role="img" aria-label="The queue view: a ready queue as a linked list of four PCBs — tail P7, P5, P3, head P2 — feeding a CPU core that runs P1 and therefore belongs to no queue; a disk device queue holding the two waiting PCBs P6 and P4; and a legend of the three queue events — dispatch, I/O or event wait, I/O or event completion." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os21qv" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="40" y="26" font-size="13" fill="#0d9488" font-weight="600" ${F}>THE QUEUE VIEW — PCBs linked into queues</text>
-  <text x="70" y="56" font-size="12.5" fill="#0f766e" font-weight="600" ${F}>ready queue — a linked list of PCBs</text>
+  <text x="40" y="26" font-size="13" fill="#059669" font-weight="600" ${F}>THE QUEUE VIEW — PCBs linked into queues</text>
+  <text x="70" y="56" font-size="12.5" fill="#334155" font-weight="600" ${F}>ready queue — a linked list of PCBs</text>
   ${box(70, 64, 'P7', 'ready')}
   ${box(190, 64, 'P5', 'ready')}
   ${box(310, 64, 'P3', 'ready')}
   ${box(430, 64, 'P2', 'ready')}
-  <line x1="430" y1="87" x2="404" y2="87" stroke="#ea580c" stroke-width="1.6" marker-end="url(#os21qv)"/>
-  <line x1="310" y1="87" x2="284" y2="87" stroke="#ea580c" stroke-width="1.6" marker-end="url(#os21qv)"/>
-  <line x1="190" y1="87" x2="164" y2="87" stroke="#ea580c" stroke-width="1.6" marker-end="url(#os21qv)"/>
+  <line x1="430" y1="87" x2="404" y2="87" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#os21qv)"/>
+  <line x1="310" y1="87" x2="284" y2="87" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#os21qv)"/>
+  <line x1="190" y1="87" x2="164" y2="87" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#os21qv)"/>
   <text x="115" y="126" text-anchor="middle" font-size="12" fill="#d97706" ${F}>tail</text>
   <text x="475" y="126" text-anchor="middle" font-size="12" fill="#d97706" ${F}>head</text>
-  <rect x="610" y="62" width="130" height="50" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text x="675" y="82" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="600" ${F}>CPU core</text>
-  <text x="675" y="100" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="600" ${F}>running: P1</text>
-  <line x1="520" y1="87" x2="606" y2="87" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21qv)"/>
+  <rect x="610" y="62" width="130" height="50" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+  <text x="675" y="82" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="600" ${F}>CPU core</text>
+  <text x="675" y="100" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="600" ${F}>running: P1</text>
+  <line x1="520" y1="87" x2="606" y2="87" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21qv)"/>
   <text x="565" y="76" text-anchor="middle" font-size="12" fill="#d97706" ${F}>dispatch</text>
 
-  <text x="150" y="200" font-size="12.5" fill="#0f766e" font-weight="600" ${F}>device queue — the disk’s wait queue</text>
+  <text x="150" y="200" font-size="12.5" fill="#334155" font-weight="600" ${F}>device queue — the disk’s wait queue</text>
   ${box(190, 208, 'P6', 'waiting')}
   ${box(330, 208, 'P4', 'waiting')}
-  <line x1="330" y1="231" x2="284" y2="231" stroke="#ea580c" stroke-width="1.6" marker-end="url(#os21qv)"/>
+  <line x1="330" y1="231" x2="284" y2="231" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#os21qv)"/>
   <text x="235" y="270" text-anchor="middle" font-size="12" fill="#d97706" ${F}>tail</text>
   <text x="375" y="270" text-anchor="middle" font-size="12" fill="#d97706" ${F}>head</text>
-  <rect x="600" y="206" width="130" height="50" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="665" y="226" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="600" ${F}>disk device</text>
-  <text x="665" y="244" text-anchor="middle" font-size="12" fill="#65a30d" ${F}>devices run slower</text>
-  <line x1="420" y1="231" x2="596" y2="231" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os21qv)"/>
+  <rect x="600" y="206" width="130" height="50" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="665" y="226" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="600" ${F}>disk device</text>
+  <text x="665" y="244" text-anchor="middle" font-size="12" fill="#64748b" ${F}>devices run slower</text>
+  <line x1="420" y1="231" x2="596" y2="231" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os21qv)"/>
   <text x="508" y="222" text-anchor="middle" font-size="12" fill="#d97706" ${F}>serves</text>
 
-  <rect x="40" y="288" width="700" height="56" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="390" y="306" text-anchor="middle" font-size="12" fill="#166534" ${F}>on dispatch — the head PCB leaves the ready queue; the running process belongs to no queue</text>
-  <text x="390" y="322" text-anchor="middle" font-size="12" fill="#166534" ${F}>on an I/O or event wait — the PCB is linked into the tail of that device’s queue</text>
-  <text x="390" y="338" text-anchor="middle" font-size="12" fill="#166534" ${F}>on I/O or event completion — the PCB is re-linked into the tail of the ready queue</text>
+  <rect x="40" y="288" width="700" height="56" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="390" y="306" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>on dispatch — the head PCB leaves the ready queue; the running process belongs to no queue</text>
+  <text x="390" y="322" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>on an I/O or event wait — the PCB is linked into the tail of that device’s queue</text>
+  <text x="390" y="338" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>on I/O or event completion — the PCB is re-linked into the tail of the ready queue</text>
 </svg>`
 }
 
@@ -570,15 +570,15 @@ function os21ProcWindowSvg(): string {
     name: string,
     root: boolean,
   ) => `
-  <rect x="${x}" y="${y}" width="${w}" height="44" rx="8" fill="#ffedd5" stroke="${root ? '#ea580c' : '#fcd34d'}" stroke-width="${root ? 1.8 : 1.2}"/>
-  <text x="${x + 14}" y="${y + 27}" font-size="13.5" fill="#166534" font-weight="600" ${F}>${pid}/</text>
-  <text x="${x + 46}" y="${y + 27}" font-size="12.5" fill="#0f766e" ${F}>${name}</text>`
+  <rect x="${x}" y="${y}" width="${w}" height="44" rx="8" fill="#e2e8f0" stroke="${root ? '#7c3aed' : '#94a3b8'}" stroke-width="${root ? 1.8 : 1.2}"/>
+  <text x="${x + 14}" y="${y + 27}" font-size="13.5" fill="#1e293b" font-weight="600" ${F}>${pid}/</text>
+  <text x="${x + 46}" y="${y + 27}" font-size="12.5" fill="#334155" ${F}>${name}</text>`
   return `<svg viewBox="0 0 760 400" role="img" aria-label="The /proc window on a Linux system: a panel of process directories named by pid — 1 for systemd the initial process at the tree’s root, 8415 logind, 8416 bash, 9204 vim, drawn as a parent chain — beside a card showing that reading a directory reports the command the task is running, its pid, and its current state, and a card naming task_struct as the process control block on Linux." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="26" text-anchor="middle" font-size="13" fill="#0d9488" font-weight="600" ${F}>THE /proc WINDOW — ONE DIRECTORY PER PROCESS</text>
+  <text x="380" y="26" text-anchor="middle" font-size="13" fill="#059669" font-weight="600" ${F}>THE /proc WINDOW — ONE DIRECTORY PER PROCESS</text>
 
-  <rect x="36" y="48" width="330" height="340" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="201" y="74" text-anchor="middle" font-size="14" fill="#166534" font-weight="600" ${F}>/proc</text>
-  <text x="201" y="92" text-anchor="middle" font-size="12" fill="#65a30d" ${F}>each process is a directory named by its pid</text>
+  <rect x="36" y="48" width="330" height="340" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="201" y="74" text-anchor="middle" font-size="14" fill="#1e293b" font-weight="600" ${F}>/proc</text>
+  <text x="201" y="92" text-anchor="middle" font-size="12" fill="#64748b" ${F}>each process is a directory named by its pid</text>
   ${dirCard(66, 104, 270, '1', 'systemd — the initial process', true)}
   ${dirCard(96, 156, 240, '8415', 'logind', false)}
   ${dirCard(126, 208, 210, '8416', 'bash', false)}
@@ -587,23 +587,23 @@ function os21ProcWindowSvg(): string {
   <path d="M 106 200 L 106 230 L 124 230" fill="none" stroke="#d97706" stroke-width="1.2"/>
   <path d="M 136 252 L 136 282 L 154 282" fill="none" stroke="#d97706" stroke-width="1.2"/>
   <text transform="rotate(-90 58 214)" x="58" y="214" text-anchor="middle" font-size="12" fill="#d97706" ${F}>parent links</text>
-  <text x="201" y="334" text-anchor="middle" font-size="12" fill="#65a30d" ${F}>… a directory for every pid</text>
+  <text x="201" y="334" text-anchor="middle" font-size="12" fill="#64748b" ${F}>… a directory for every pid</text>
 
-  <rect x="400" y="48" width="324" height="176" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-  <text x="562" y="74" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="600" ${F}>reading one directory — /proc/9204</text>
-  <text x="562" y="98" text-anchor="middle" font-size="12" fill="#166534" ${F}>a read through the window reports:</text>
-  <text x="562" y="116" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600" ${F}>the command the task is running — vim</text>
-  <text x="562" y="134" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600" ${F}>the value of the task’s pid — 9204</text>
-  <text x="562" y="152" text-anchor="middle" font-size="12" fill="#ea580c" font-weight="600" ${F}>the current state of the task</text>
-  <text x="562" y="178" text-anchor="middle" font-size="12" fill="#0f766e" ${F}>all three live in the task_struct</text>
+  <rect x="400" y="48" width="324" height="176" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+  <text x="562" y="74" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="600" ${F}>reading one directory — /proc/9204</text>
+  <text x="562" y="98" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>a read through the window reports:</text>
+  <text x="562" y="116" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600" ${F}>the command the task is running — vim</text>
+  <text x="562" y="134" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600" ${F}>the value of the task’s pid — 9204</text>
+  <text x="562" y="152" text-anchor="middle" font-size="12" fill="#7c3aed" font-weight="600" ${F}>the current state of the task</text>
+  <text x="562" y="178" text-anchor="middle" font-size="12" fill="#334155" ${F}>all three live in the task_struct</text>
 
-  <rect x="400" y="244" width="324" height="144" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="562" y="270" text-anchor="middle" font-size="12.5" fill="#166534" font-weight="600" ${F}>task_struct — the PCB on Linux</text>
-  <text x="562" y="292" text-anchor="middle" font-size="12" fill="#166534" ${F}>the C structure that represents each process;</text>
-  <text x="562" y="310" text-anchor="middle" font-size="12" fill="#166534" ${F}>defined in the kernel’s include/linux/sched.h;</text>
-  <text x="562" y="328" text-anchor="middle" font-size="12" fill="#166534" ${F}>all active processes form a doubly linked</text>
-  <text x="562" y="346" text-anchor="middle" font-size="12" fill="#166534" ${F}>list of task_struct, and the kernel’s pointer</text>
-  <text x="562" y="364" text-anchor="middle" font-size="12" fill="#166534" ${F}>current names the process executing now</text>
+  <rect x="400" y="244" width="324" height="144" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="562" y="270" text-anchor="middle" font-size="12.5" fill="#1e293b" font-weight="600" ${F}>task_struct — the PCB on Linux</text>
+  <text x="562" y="292" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>the C structure that represents each process;</text>
+  <text x="562" y="310" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>defined in the kernel’s include/linux/sched.h;</text>
+  <text x="562" y="328" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>all active processes form a doubly linked</text>
+  <text x="562" y="346" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>list of task_struct, and the kernel’s pointer</text>
+  <text x="562" y="364" text-anchor="middle" font-size="12" fill="#1e293b" ${F}>current names the process executing now</text>
 </svg>`
 }
 
@@ -898,9 +898,9 @@ export const blocks21c: Block[] = [
 
 // ---------------------------------------------------------------------------
 // SVG builders for lesson 2.2 (part a): THE FORK MOMENT, THE FOLD TIMELINE
-// Vivid warm palette only: structure #16a34a, primary text #166534, mid #65a30d,
-// captions #0d9488, teal #0f766e, connectors #d97706, accent #ea580c, warning
-// #dc2626, fills #fef3c7 / #ffedd5, separators #fcd34d, grids #5eead4.
+// Vivid warm palette only: structure #2563eb, primary text #1e293b, mid #64748b,
+// captions #059669, teal #334155, connectors #d97706, accent #7c3aed, warning
+// #dc2626, fills #e2e8f0 / #e2e8f0, separators #94a3b8, grids #94a3b8.
 // ---------------------------------------------------------------------------
 
 function os22ForkMomentSvg(): string {
@@ -911,15 +911,15 @@ function os22ForkMomentSvg(): string {
   const rightHead = (x: number, y: number, c: string) =>
     `<path d="M ${x} ${y} L ${x - 9} ${y - 4.5} L ${x - 9} ${y + 4.5} Z" fill="${c}"/>`
   const frame = [
-    `<line x1="60" y1="40" x2="712" y2="40" stroke="#16a34a" stroke-width="1.5"/>`,
-    rightHead(712, 40, '#16a34a'),
-    `<text x="720" y="44" ${font} font-size="12" fill="#65a30d">time</text>`,
-    `<line x1="70" y1="${parentY}" x2="720" y2="${parentY}" stroke="#16a34a" stroke-width="2"/>`,
-    rightHead(720, parentY, '#16a34a'),
-    `<text x="70" y="82" ${font} font-size="13" font-weight="bold" fill="#166534">PARENT — bash, pid 8416</text>`,
-    `<line x1="${seamX + 12}" y1="${childY}" x2="720" y2="${childY}" stroke="#16a34a" stroke-width="2"/>`,
-    rightHead(720, childY, '#16a34a'),
-    `<text x="${seamX + 12}" y="${childY + 26}" ${font} font-size="13" font-weight="bold" fill="#166534">CHILD — pid 9298 (the copy)</text>`,
+    `<line x1="60" y1="40" x2="712" y2="40" stroke="#2563eb" stroke-width="1.5"/>`,
+    rightHead(712, 40, '#2563eb'),
+    `<text x="720" y="44" ${font} font-size="12" fill="#64748b">time</text>`,
+    `<line x1="70" y1="${parentY}" x2="720" y2="${parentY}" stroke="#2563eb" stroke-width="2"/>`,
+    rightHead(720, parentY, '#2563eb'),
+    `<text x="70" y="82" ${font} font-size="13" font-weight="bold" fill="#1e293b">PARENT — bash, pid 8416</text>`,
+    `<line x1="${seamX + 12}" y1="${childY}" x2="720" y2="${childY}" stroke="#2563eb" stroke-width="2"/>`,
+    rightHead(720, childY, '#2563eb'),
+    `<text x="${seamX + 12}" y="${childY + 26}" ${font} font-size="13" font-weight="bold" fill="#1e293b">CHILD — pid 9298 (the copy)</text>`,
     `<line x1="${seamX}" y1="56" x2="${seamX}" y2="300" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5 4"/>`,
     `<text x="${seamX}" y="322" text-anchor="middle" ${font} font-size="12" font-weight="bold" fill="#d97706">the fork seam — one call, two returns</text>`,
   ].join('')
@@ -929,9 +929,9 @@ function os22ForkMomentSvg(): string {
   ]
     .map(
       (b) =>
-        `<rect x="${b.x}" y="128" width="175" height="44" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>` +
-        `<text x="${b.x + 87}" y="146" text-anchor="middle" ${font} font-size="12" font-weight="bold" fill="#166534">${b.top}</text>` +
-        `<text x="${b.x + 87}" y="163" text-anchor="middle" ${font} font-size="11" fill="#0d9488">${b.sub}</text>`,
+        `<rect x="${b.x}" y="128" width="175" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>` +
+        `<text x="${b.x + 87}" y="146" text-anchor="middle" ${font} font-size="12" font-weight="bold" fill="#1e293b">${b.top}</text>` +
+        `<text x="${b.x + 87}" y="163" text-anchor="middle" ${font} font-size="11" fill="#059669">${b.sub}</text>`,
     )
     .join('')
   const copyArrow =
@@ -944,14 +944,14 @@ function os22ForkMomentSvg(): string {
   ]
     .map(
       (t) =>
-        `<rect x="300" y="${t.y}" width="232" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>` +
-        `<text x="416" y="${t.y + 17}" text-anchor="middle" ${font} font-size="11.5" fill="#166534">${t.text}</text>`,
+        `<rect x="300" y="${t.y}" width="232" height="26" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>` +
+        `<text x="416" y="${t.y + 17}" text-anchor="middle" ${font} font-size="11.5" fill="#1e293b">${t.text}</text>`,
     )
     .join('')
   const err =
-    `<rect x="70" y="262" width="200" height="30" rx="5" fill="#ffedd5" stroke="#dc2626" stroke-width="1.2"/>` +
+    `<rect x="70" y="262" width="200" height="30" rx="5" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.2"/>` +
     `<text x="170" y="281" text-anchor="middle" ${font} font-size="11.5" fill="#dc2626">−1 on error — no child exists</text>`
-  const note = `<text x="285" y="262" ${font} font-size="12" fill="#0f766e">both continue at the SAME next instruction</text>`
+  const note = `<text x="285" y="262" ${font} font-size="12" fill="#334155">both continue at the SAME next instruction</text>`
   return `<svg viewBox="0 0 780 350" role="img" aria-label="The fork moment: the parent bash, pid 8416, runs along its lane; at the fork seam the child, pid 9298, begins as a copy of the parent’s address space. The parent’s fork call returns 9298, the child’s pid; the child’s call returns 0; on error the call returns −1 and no child exists. Both lanes continue at the same next instruction.">${frame}${boxes}${copyArrow}${tags}${err}${note}</svg>`
 }
 
@@ -968,32 +968,32 @@ function os22FoldTimelineSvg(): string {
   const upHead = (x: number, y: number, c: string) =>
     `<path d="M ${x} ${y} L ${x - 4.5} ${y + 9} L ${x + 4.5} ${y + 9} Z" fill="${c}"/>`
   const lanes = [
-    `<line x1="60" y1="40" x2="740" y2="40" stroke="#16a34a" stroke-width="1.5"/>`,
-    rightHead(740, 40, '#16a34a'),
-    `<text x="748" y="44" ${font} font-size="12" fill="#65a30d">time</text>`,
+    `<line x1="60" y1="40" x2="740" y2="40" stroke="#2563eb" stroke-width="1.5"/>`,
+    rightHead(740, 40, '#2563eb'),
+    `<text x="748" y="44" ${font} font-size="12" fill="#64748b">time</text>`,
     // parent lane: solid, then dashed while waiting, then solid again
-    `<line x1="60" y1="${parentY}" x2="340" y2="${parentY}" stroke="#16a34a" stroke-width="2"/>`,
+    `<line x1="60" y1="${parentY}" x2="340" y2="${parentY}" stroke="#2563eb" stroke-width="2"/>`,
     `<line x1="340" y1="${parentY}" x2="600" y2="${parentY}" stroke="#d97706" stroke-width="1.6" stroke-dasharray="6 4"/>`,
-    `<line x1="600" y1="${parentY}" x2="740" y2="${parentY}" stroke="#16a34a" stroke-width="2"/>`,
-    rightHead(740, parentY, '#16a34a'),
-    `<text x="60" y="100" ${font} font-size="13" font-weight="bold" fill="#166534">PARENT — bash, pid 8416</text>`,
+    `<line x1="600" y1="${parentY}" x2="740" y2="${parentY}" stroke="#2563eb" stroke-width="2"/>`,
+    rightHead(740, parentY, '#2563eb'),
+    `<text x="60" y="100" ${font} font-size="13" font-weight="bold" fill="#1e293b">PARENT — bash, pid 8416</text>`,
     `<text x="352" y="100" ${font} font-size="11.5" fill="#d97706">off the ready queue — waiting</text>`,
-    `<text x="612" y="100" ${font} font-size="11.5" fill="#166534">resumes from wait()</text>`,
+    `<text x="612" y="100" ${font} font-size="11.5" fill="#1e293b">resumes from wait()</text>`,
     // kernel strip
-    `<rect x="60" y="${stripTop}" width="680" height="48" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>`,
-    `<text x="76" y="240" ${font} font-size="12" font-weight="bold" fill="#0f766e">KERNEL</text>`,
+    `<rect x="60" y="${stripTop}" width="680" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>`,
+    `<text x="76" y="240" ${font} font-size="12" font-weight="bold" fill="#334155">KERNEL</text>`,
     // child lane
-    `<line x1="130" y1="${childY}" x2="575" y2="${childY}" stroke="#16a34a" stroke-width="2"/>`,
+    `<line x1="130" y1="${childY}" x2="575" y2="${childY}" stroke="#2563eb" stroke-width="2"/>`,
     `<line x1="575" y1="292" x2="575" y2="308" stroke="#dc2626" stroke-width="2.2"/>`,
     `<text x="588" y="305" ${font} font-size="11.5" fill="#dc2626">terminated</text>`,
-    `<text x="142" y="284" ${font} font-size="12" font-weight="bold" fill="#166534">pid 9298 — the copy</text>`,
-    `<text x="272" y="284" ${font} font-size="11.5" fill="#ea580c">the overlay — /bin/ls replaces the copy</text>`,
-    `<path d="M 260 292 l 8 8 l -8 8 l -8 -8 z" fill="#ea580c"/>`,
-    `<rect x="330" y="316" width="210" height="24" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>`,
-    `<text x="435" y="332" text-anchor="middle" ${font} font-size="11.5" fill="#166534">ls prints the directory listing</text>`,
+    `<text x="142" y="284" ${font} font-size="12" font-weight="bold" fill="#1e293b">pid 9298 — the copy</text>`,
+    `<text x="272" y="284" ${font} font-size="11.5" fill="#7c3aed">the overlay — /bin/ls replaces the copy</text>`,
+    `<path d="M 260 292 l 8 8 l -8 8 l -8 -8 z" fill="#7c3aed"/>`,
+    `<rect x="330" y="316" width="210" height="24" rx="5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>`,
+    `<text x="435" y="332" text-anchor="middle" ${font} font-size="11.5" fill="#1e293b">ls prints the directory listing</text>`,
     // parent's completion print
-    `<rect x="610" y="130" width="150" height="24" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>`,
-    `<text x="685" y="146" text-anchor="middle" ${font} font-size="11" fill="#166534">prints “listing complete”</text>`,
+    `<rect x="610" y="130" width="150" height="24" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>`,
+    `<text x="685" y="146" text-anchor="middle" ${font} font-size="11" fill="#1e293b">prints “listing complete”</text>`,
   ].join('')
   // doorway ticks: user mode -> kernel -> back
   const ticks = [
@@ -1016,8 +1016,8 @@ function os22FoldTimelineSvg(): string {
     upHead(560, stripBot, '#d97706'),
     `<text x="568" y="270" ${font} font-size="11" fill="#d97706">exit()</text>`,
     // the wait returns: kernel wakes the parent
-    `<line x1="600" y1="192" x2="600" y2="126" stroke="#16a34a" stroke-width="1.6"/>`,
-    upHead(600, parentY, '#16a34a'),
+    `<line x1="600" y1="192" x2="600" y2="126" stroke="#2563eb" stroke-width="1.6"/>`,
+    upHead(600, parentY, '#2563eb'),
   ].join('')
   const stripLabels = [
     { x: 130, y: 214, t: 'fork(): copy + create' },
@@ -1028,14 +1028,14 @@ function os22FoldTimelineSvg(): string {
   ]
     .map(
       (l) =>
-        `<text x="${l.x}" y="${l.y}" text-anchor="middle" ${font} font-size="10.5" fill="#166534">${l.t}</text>`,
+        `<text x="${l.x}" y="${l.y}" text-anchor="middle" ${font} font-size="10.5" fill="#1e293b">${l.t}</text>`,
     )
     .join('')
   const legend =
     `<line x1="60" y1="384" x2="60" y2="404" stroke="#d97706" stroke-width="1.6"/>` +
-    `<text x="74" y="398" ${font} font-size="11.5" fill="#0d9488">a doorway tick: user mode → kernel → back</text>` +
+    `<text x="74" y="398" ${font} font-size="11.5" fill="#059669">a doorway tick: user mode → kernel → back</text>` +
     `<line x1="340" y1="394" x2="376" y2="394" stroke="#d97706" stroke-width="1.6" stroke-dasharray="5 4"/>` +
-    `<text x="384" y="398" ${font} font-size="11.5" fill="#0d9488">the parent waits — off the ready queue</text>`
+    `<text x="384" y="398" ${font} font-size="11.5" fill="#059669">the parent waits — off the ready queue</text>`
   return `<svg viewBox="0 0 800 440" role="img" aria-label="Two-lane fold timeline: the parent bash forks — the kernel copies the address space and creates the child; the child overlays itself with /bin/ls via execlp and never returns from the call; the parent calls wait and leaves the ready queue; ls prints the listing through the inherited open files; the child exits and its status is stored; the parent resumes from the wait call and prints its completion line. Amber ticks mark doorway crossings — user mode to kernel and back.">${lanes}${ticks}${stripLabels}${legend}</svg>`
 }
 
@@ -1188,9 +1188,9 @@ export const blocks22a: Block[] = [
 
 // ---------------------------------------------------------------------------
 // SVG builders for lesson 2.2 (part b): THE FORK TREE, THE WAIT-COLLAPSED CHAIN
-// Vivid warm palette only (blue/indigo forbidden): structure #16a34a, primary
-// text #166534, mid #65a30d, captions #0d9488, teal #0f766e, connectors #d97706,
-// accent #ea580c, warning #dc2626, fills #fef3c7 / #ffedd5, separators #fcd34d.
+// Vivid warm palette only (blue/indigo forbidden): structure #2563eb, primary
+// text #1e293b, mid #64748b, captions #059669, teal #334155, connectors #d97706,
+// accent #7c3aed, warning #dc2626, fills #e2e8f0 / #e2e8f0, separators #94a3b8.
 // ---------------------------------------------------------------------------
 
 function os22ForkTreeSvg(): string {
@@ -1229,8 +1229,8 @@ function os22ForkTreeSvg(): string {
   const circles = nodes
     .map(
       (n) =>
-        `<circle cx="${n.x}" cy="${n.y}" r="13" fill="${n.root ? '#ffedd5' : '#fef3c7'}" stroke="${n.root ? '#ea580c' : '#16a34a'}" stroke-width="${n.root ? 1.8 : 1.5}"/>` +
-        (n.root ? `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" ${font} font-size="11" font-weight="bold" fill="#166534">P</text>` : ''),
+        `<circle cx="${n.x}" cy="${n.y}" r="13" fill="${n.root ? '#e2e8f0' : '#e2e8f0'}" stroke="${n.root ? '#7c3aed' : '#2563eb'}" stroke-width="${n.root ? 1.8 : 1.5}"/>` +
+        (n.root ? `<text x="${n.x}" y="${n.y + 4}" text-anchor="middle" ${font} font-size="11" font-weight="bold" fill="#1e293b">P</text>` : ''),
     )
     .join('')
   const depthLabels = [
@@ -1240,7 +1240,7 @@ function os22ForkTreeSvg(): string {
     { y: 276, t: 'depth 3 · 4' },
     { y: 346, t: 'depth 4 · 1' },
   ]
-    .map((l) => `<text x="24" y="${l.y}" ${font} font-size="12" fill="#166534">${l.t}</text>`)
+    .map((l) => `<text x="24" y="${l.y}" ${font} font-size="12" fill="#1e293b">${l.t}</text>`)
     .join('')
   const census = [
     { x: 60, t: 'start · 1' }, { x: 230, t: 'fork 1 · 2' }, { x: 400, t: 'fork 2 · 4' }, { x: 570, t: 'fork 3 · 8' }, { x: 740, t: 'fork 4 · 16' },
@@ -1248,8 +1248,8 @@ function os22ForkTreeSvg(): string {
   const censusBoxes = census
     .map(
       (b, i) =>
-        `<rect x="${b.x}" y="396" width="100" height="34" rx="6" fill="${i === 4 ? '#ffedd5' : '#fef3c7'}" stroke="${i === 4 ? '#ea580c' : '#16a34a'}" stroke-width="${i === 4 ? 1.6 : 1.3}"/>` +
-        `<text x="${b.x + 50}" y="417" text-anchor="middle" ${font} font-size="12.5" fill="#166534">${b.t}</text>`,
+        `<rect x="${b.x}" y="396" width="100" height="34" rx="6" fill="${i === 4 ? '#e2e8f0' : '#e2e8f0'}" stroke="${i === 4 ? '#7c3aed' : '#2563eb'}" stroke-width="${i === 4 ? 1.6 : 1.3}"/>` +
+        `<text x="${b.x + 50}" y="417" text-anchor="middle" ${font} font-size="12.5" fill="#1e293b">${b.t}</text>`,
     )
     .join('')
   const doublings = [0, 1, 2, 3]
@@ -1264,11 +1264,11 @@ function os22ForkTreeSvg(): string {
     })
     .join('')
   const header =
-    `<text x="24" y="30" ${font} font-size="13" font-weight="bold" fill="#166534">four plain forks: the tree of the 16</text>` +
-    `<text x="876" y="30" text-anchor="end" ${font} font-size="12.5" fill="#0f766e">16 nodes = 2⁴ processes</text>` +
-    `<text x="876" y="50" text-anchor="end" ${font} font-size="12.5" fill="#0f766e">15 edges = 15 children (2⁴ − 1)</text>` +
-    `<text x="24" y="386" ${font} font-size="11.5" fill="#0d9488">the census by round:</text>` +
-    `<text x="24" y="458" ${font} font-size="12" fill="#166534">the counting method: count the EDGES — each edge is one fork actually executed, one child</text>`
+    `<text x="24" y="30" ${font} font-size="13" font-weight="bold" fill="#1e293b">four plain forks: the tree of the 16</text>` +
+    `<text x="876" y="30" text-anchor="end" ${font} font-size="12.5" fill="#334155">16 nodes = 2⁴ processes</text>` +
+    `<text x="876" y="50" text-anchor="end" ${font} font-size="12.5" fill="#334155">15 edges = 15 children (2⁴ − 1)</text>` +
+    `<text x="24" y="386" ${font} font-size="11.5" fill="#059669">the census by round:</text>` +
+    `<text x="24" y="458" ${font} font-size="12" fill="#1e293b">the counting method: count the EDGES — each edge is one fork actually executed, one child</text>`
   return `<svg viewBox="0 0 900 470" role="img" aria-label="The process tree of four plain fork calls: the parent P at the root; the five depths hold 1, 4, 6, 4 and 1 processes — sixteen nodes in all, joined by fifteen edges, one edge per child, which is 2⁴ minus 1. Below, the census by round: 1, 2, 4, 8, 16 — the population doubles after each fork.">${header}${depthLabels}${edges}${circles}${censusBoxes}${doublings}</svg>`
 }
 
@@ -1286,21 +1286,21 @@ function os22WaitChainSvg(): string {
   const upHead = (x: number, y: number, c: string) =>
     `<path d="M ${x} ${y} L ${x - 4.5} ${y + 9} L ${x + 4.5} ${y + 9} Z" fill="${c}"/>`
   const axis =
-    `<line x1="60" y1="30" x2="840" y2="30" stroke="#16a34a" stroke-width="1.5"/>` +
-    rightHead(840, 30, '#16a34a') +
-    `<text x="846" y="34" ${font} font-size="12" fill="#65a30d">time</text>`
+    `<line x1="60" y1="30" x2="840" y2="30" stroke="#2563eb" stroke-width="1.5"/>` +
+    rightHead(840, 30, '#2563eb') +
+    `<text x="846" y="34" ${font} font-size="12" fill="#64748b">time</text>`
   const parentLane =
-    `<line x1="60" y1="${laneY}" x2="840" y2="${laneY}" stroke="#16a34a" stroke-width="2"/>` +
-    rightHead(840, laneY, '#16a34a') +
-    `<text x="60" y="80" ${font} font-size="13" font-weight="bold" fill="#166534">PARENT — the only process that forks</text>` +
-    `<rect x="640" y="56" width="200" height="26" rx="5" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>` +
-    `<text x="740" y="73" text-anchor="middle" ${font} font-size="12" fill="#166534">5 processes in all (n + 1)</text>`
+    `<line x1="60" y1="${laneY}" x2="840" y2="${laneY}" stroke="#2563eb" stroke-width="2"/>` +
+    rightHead(840, laneY, '#2563eb') +
+    `<text x="60" y="80" ${font} font-size="13" font-weight="bold" fill="#1e293b">PARENT — the only process that forks</text>` +
+    `<rect x="640" y="56" width="200" height="26" rx="5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.3"/>` +
+    `<text x="740" y="73" text-anchor="middle" ${font} font-size="12" fill="#1e293b">5 processes in all (n + 1)</text>`
   const childBoxes = kids
     .map(
       (k) =>
-        `<rect x="${k.x}" y="${boxTop}" width="150" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>` +
-        `<text x="${k.x + 75}" y="222" text-anchor="middle" ${font} font-size="12.5" font-weight="bold" fill="#166534">${k.name}</text>` +
-        `<text x="${k.x + 75}" y="240" text-anchor="middle" ${font} font-size="10.5" fill="#0d9488">fork → run → exit()</text>`,
+        `<rect x="${k.x}" y="${boxTop}" width="150" height="56" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>` +
+        `<text x="${k.x + 75}" y="222" text-anchor="middle" ${font} font-size="12.5" font-weight="bold" fill="#1e293b">${k.name}</text>` +
+        `<text x="${k.x + 75}" y="240" text-anchor="middle" ${font} font-size="10.5" fill="#059669">fork → run → exit()</text>`,
     )
     .join('')
   const arrows = kids
@@ -1309,9 +1309,9 @@ function os22WaitChainSvg(): string {
       const ex = k.x + 120
       return (
         // fork: parent lane down into the child
-        `<line x1="${fx}" y1="104" x2="${fx}" y2="192" stroke="#ea580c" stroke-width="1.7"/>` +
-        downHead(fx, boxTop, '#ea580c') +
-        `<text x="${fx + 8}" y="148" ${font} font-size="11" fill="#ea580c">fork()</text>` +
+        `<line x1="${fx}" y1="104" x2="${fx}" y2="192" stroke="#7c3aed" stroke-width="1.7"/>` +
+        downHead(fx, boxTop, '#7c3aed') +
+        `<text x="${fx + 8}" y="148" ${font} font-size="11" fill="#7c3aed">fork()</text>` +
         // exit: child back up to the parent's wait
         `<line x1="${ex}" y1="196" x2="${ex}" y2="106" stroke="#d97706" stroke-width="1.7"/>` +
         upHead(ex, laneY, '#d97706') +
@@ -1332,8 +1332,8 @@ function os22WaitChainSvg(): string {
     })
     .join('')
   const notes = [
-    `<text x="60" y="300" ${font} font-size="12" fill="#0f766e">at most two processes alive at any instant — the parent and its current child</text>`,
-    `<text x="60" y="320" ${font} font-size="12" fill="#166534">the census collapses to n + 1 = 5 — the chain never doubles</text>`,
+    `<text x="60" y="300" ${font} font-size="12" fill="#334155">at most two processes alive at any instant — the parent and its current child</text>`,
+    `<text x="60" y="320" ${font} font-size="12" fill="#1e293b">the census collapses to n + 1 = 5 — the chain never doubles</text>`,
     `<text x="60" y="340" ${font} font-size="12" fill="#dc2626">the same four forks without the waits: 16 processes (2⁴)</text>`,
   ].join('')
   return `<svg viewBox="0 0 900 358" role="img" aria-label="The wait-collapsed chain: the parent forks one child at a time — fork, run, exit — with a wait between every two forks, so the population never doubles and the census is n plus 1, which is 5 processes for four forks, with at most two alive at any instant; without the waits, the same four forks would create 16 processes.">${axis}${parentLane}${windows}${childBoxes}${arrows}${notes}</svg>`
@@ -1550,9 +1550,9 @@ export const blocks22b: Block[] = [
 
 // ---------------------------------------------------------------------------
 // SVG builder for lesson 2.2 (part c): THE /BIN/LS WALK PANEL
-// Vivid warm palette only (blue/indigo forbidden): structure #16a34a, primary
-// text #166534, mid #65a30d, captions #0d9488, teal #0f766e, connectors #d97706,
-// accent #ea580c, warning #dc2626, fills #fef3c7 / #ffedd5, separators #fcd34d.
+// Vivid warm palette only (blue/indigo forbidden): structure #2563eb, primary
+// text #1e293b, mid #64748b, captions #059669, teal #334155, connectors #d97706,
+// accent #7c3aed, warning #dc2626, fills #e2e8f0 / #e2e8f0, separators #94a3b8.
 // ---------------------------------------------------------------------------
 
 function os22LsWalkSvg(): string {
@@ -1580,16 +1580,16 @@ function os22LsWalkSvg(): string {
       n: '7', t: 'the parent resumes', d: 'wait() returns the child’s pid; bash prints the completion line and carries on', who: 'parent', door: false,
     },
   ]
-  const rail = `<line x1="55" y1="82" x2="55" y2="388" stroke="#fcd34d" stroke-width="1.6"/>`
+  const rail = `<line x1="55" y1="82" x2="55" y2="388" stroke="#94a3b8" stroke-width="1.6"/>`
   const rows = steps
     .map((s, i) => {
       const y = 70 + i * 55
       return (
-        `<circle cx="55" cy="${y}" r="12" fill="#ea580c"/>` +
+        `<circle cx="55" cy="${y}" r="12" fill="#7c3aed"/>` +
         `<text x="55" y="${y + 4}" text-anchor="middle" ${font} font-size="12" font-weight="bold" fill="#ffffff">${s.n}</text>` +
-        `<text x="82" y="${y}" ${font} font-size="13" font-weight="bold" fill="#166534">${s.t}</text>` +
-        `<text x="82" y="${y + 18}" ${font} font-size="11.5" fill="#0f766e">${s.d}</text>` +
-        `<text x="726" y="${y}" text-anchor="end" ${font} font-size="10.5" fill="#0d9488">${s.who}</text>` +
+        `<text x="82" y="${y}" ${font} font-size="13" font-weight="bold" fill="#1e293b">${s.t}</text>` +
+        `<text x="82" y="${y + 18}" ${font} font-size="11.5" fill="#334155">${s.d}</text>` +
+        `<text x="726" y="${y}" text-anchor="end" ${font} font-size="10.5" fill="#059669">${s.who}</text>` +
         (s.door
           ? `<rect x="738" y="${y - 10}" width="26" height="20" rx="3" fill="none" stroke="#d97706" stroke-width="1.4"/>` +
             `<circle cx="757" cy="${y}" r="1.8" fill="#d97706"/>`
@@ -1598,10 +1598,10 @@ function os22LsWalkSvg(): string {
     })
     .join('')
   const header =
-    `<text x="30" y="32" ${font} font-size="13.5" font-weight="bold" fill="#166534">the fold, walked syscall by syscall</text>` +
+    `<text x="30" y="32" ${font} font-size="13.5" font-weight="bold" fill="#1e293b">the fold, walked syscall by syscall</text>` +
     `<rect x="470" y="16" width="24" height="18" rx="3" fill="none" stroke="#d97706" stroke-width="1.3"/>` +
     `<circle cx="488" cy="25" r="1.6" fill="#d97706"/>` +
-    `<text x="502" y="30" ${font} font-size="11" fill="#0d9488">a doorway crossing: user mode → kernel → back</text>`
+    `<text x="502" y="30" ${font} font-size="11" fill="#059669">a doorway crossing: user mode → kernel → back</text>`
   return `<svg viewBox="0 0 820 442" role="img" aria-label="The ls fold walked step by step: bash forks; the return codes part the ways — 0 in the child, the child’s pid in the parent; the child execs /bin/ls and does not return; the parent waits off the ready queue; ls prints the listing through the inherited open files; the child exits and is briefly a zombie; the parent resumes from wait. Door glyphs mark the four doorway crossings: fork, exec, wait, exit.">${header}${rail}${rows}</svg>`
 }
 
@@ -1849,7 +1849,7 @@ function os23ThreadAnatomySvg(): string {
   ]
   const sharedRects = sharedBoxes
     .map(
-      (b) => `<rect x="40" y="${b.y}" width="200" height="58" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`,
+      (b) => `<rect x="40" y="${b.y}" width="200" height="58" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`,
     )
     .join('')
   const sharedTexts = sharedBoxes
@@ -1857,7 +1857,7 @@ function os23ThreadAnatomySvg(): string {
       b.lines
         .map(
           (t, i) =>
-            `<text x="140" y="${b.y + 33 + i * 18}" text-anchor="middle" font-size="12.5" fill="#166534">${t}</text>`,
+            `<text x="140" y="${b.y + 33 + i * 18}" text-anchor="middle" font-size="12.5" fill="#1e293b">${t}</text>`,
         )
         .join(''),
     )
@@ -1871,7 +1871,7 @@ function os23ThreadAnatomySvg(): string {
   const laneTitles = lanes
     .map(
       (l) =>
-        `<text x="302" y="${l.y + 20}" font-size="13" font-weight="bold" fill="#166534">${l.title}</text>`,
+        `<text x="302" y="${l.y + 20}" font-size="13" font-weight="bold" fill="#1e293b">${l.title}</text>`,
     )
     .join('')
   const laneChips = lanes
@@ -1879,7 +1879,7 @@ function os23ThreadAnatomySvg(): string {
       chips
         .map(
           (c) =>
-            `<rect x="${c.x}" y="${l.y + 32}" width="${c.w}" height="30" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/><text x="${c.x + c.w / 2}" y="${l.y + 52}" text-anchor="middle" font-size="12" fill="#166534">${c.label}</text>`,
+            `<rect x="${c.x}" y="${l.y + 32}" width="${c.w}" height="30" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/><text x="${c.x + c.w / 2}" y="${l.y + 52}" text-anchor="middle" font-size="12" fill="#1e293b">${c.label}</text>`,
         )
         .join(''),
     )
@@ -1892,10 +1892,10 @@ function os23ThreadAnatomySvg(): string {
     .join('')
   return `<svg viewBox="0 0 780 468" role="img" aria-label="Thread anatomy: one process address space in which the code section, data section, heap, open files and signals are drawn once and shared, while three threads each own a private stack, registers, program counter, stack pointer and thread id.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="390" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">One address space, three threads — what is drawn once, what is drawn per lane</text>
-    <rect x="16" y="38" width="748" height="398" rx="10" fill="#fef3c7" fill-opacity="0.18" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="28" y="58" font-size="12.5" fill="#0f766e">the process — ONE address space</text>
-    <text x="140" y="78" text-anchor="middle" font-size="12" fill="#0d9488">shared — drawn once</text>
+    <text x="390" y="24" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">One address space, three threads — what is drawn once, what is drawn per lane</text>
+    <rect x="16" y="38" width="748" height="398" rx="10" fill="#e2e8f0" fill-opacity="0.18" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="28" y="58" font-size="12.5" fill="#334155">the process — ONE address space</text>
+    <text x="140" y="78" text-anchor="middle" font-size="12" fill="#059669">shared — drawn once</text>
     ${sharedRects}
     ${sharedTexts}
     ${laneRects}
@@ -1903,10 +1903,10 @@ function os23ThreadAnatomySvg(): string {
     ${laneChips}
     ${connectors}
     <text x="264" y="226" text-anchor="middle" font-size="11.5" fill="#d97706">shares</text>
-    <rect x="40" y="440" width="14" height="14" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="60" y="451" font-size="12" fill="#166534">shared — drawn once for the whole process</text>
-    <rect x="350" y="440" width="14" height="14" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-    <text x="370" y="451" font-size="12" fill="#166534">owned — one private copy per thread</text>
+    <rect x="40" y="440" width="14" height="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="60" y="451" font-size="12" fill="#1e293b">shared — drawn once for the whole process</text>
+    <rect x="350" y="440" width="14" height="14" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="370" y="451" font-size="12" fill="#1e293b">owned — one private copy per thread</text>
   </g>
 </svg>`
 }
@@ -1916,9 +1916,9 @@ function os23InterleavingSvg(): string {
   const step = 67
   const w = 59
   const lanes = [
-    { key: 'U', y: 72, fill: '#fef3c7', stroke: '#16a34a' },
-    { key: 'F', y: 122, fill: '#ffedd5', stroke: '#ea580c' },
-    { key: 'R', y: 172, fill: '#fef3c7', stroke: '#0f766e' },
+    { key: 'U', y: 72, fill: '#e2e8f0', stroke: '#2563eb' },
+    { key: 'F', y: 122, fill: '#e2e8f0', stroke: '#7c3aed' },
+    { key: 'R', y: 172, fill: '#e2e8f0', stroke: '#334155' },
   ]
   const plan: { c: number; k: string }[] = [
     { c: 1, k: 'U' },
@@ -1935,7 +1935,7 @@ function os23InterleavingSvg(): string {
   const trackRects = lanes
     .map(
       (l) =>
-        `<rect x="${x0}" y="${l.y}" width="678" height="34" fill="none" stroke="#5eead4" stroke-width="1"/>`,
+        `<rect x="${x0}" y="${l.y}" width="678" height="34" fill="none" stroke="#94a3b8" stroke-width="1"/>`,
     )
     .join('')
   const laneLabels = [
@@ -1945,37 +1945,37 @@ function os23InterleavingSvg(): string {
   ]
     .map(
       (l) =>
-        `<text x="54" y="${l.y}" text-anchor="end" font-size="12.5" fill="#166534">${l.name}</text>`,
+        `<text x="54" y="${l.y}" text-anchor="end" font-size="12.5" fill="#1e293b">${l.name}</text>`,
     )
     .join('')
   const sliceRects = plan
     .map((p) => {
       const l = lanes.find((t) => t.key === p.k)!
       const x = x0 + (p.c - 1) * step
-      return `<rect x="${x}" y="${l.y}" width="${w}" height="34" fill="${l.fill}" stroke="${l.stroke}" stroke-width="1.6"/><text x="${x + w / 2}" y="${l.y + 21}" text-anchor="middle" font-size="12" fill="#166534">${p.k}</text>`
+      return `<rect x="${x}" y="${l.y}" width="${w}" height="34" fill="${l.fill}" stroke="${l.stroke}" stroke-width="1.6"/><text x="${x + w / 2}" y="${l.y + 21}" text-anchor="middle" font-size="12" fill="#1e293b">${p.k}</text>`
     })
     .join('')
   const colNums = plan
     .map(
       (p) =>
-        `<text x="${x0 + (p.c - 1) * step + w / 2}" y="222" text-anchor="middle" font-size="12" fill="#0d9488">${p.c}</text>`,
+        `<text x="${x0 + (p.c - 1) * step + w / 2}" y="222" text-anchor="middle" font-size="12" fill="#059669">${p.c}</text>`,
     )
     .join('')
   const blockX = x0 + 5 * step - 4
   const replyX = x0 + 8 * step - 4
   const legend = [
-    { x: 440, fill: '#fef3c7', stroke: '#16a34a', label: 'U = UI' },
-    { x: 556, fill: '#ffedd5', stroke: '#ea580c', label: 'F = fetch' },
-    { x: 646, fill: '#fef3c7', stroke: '#0f766e', label: 'R = render' },
+    { x: 440, fill: '#e2e8f0', stroke: '#2563eb', label: 'U = UI' },
+    { x: 556, fill: '#e2e8f0', stroke: '#7c3aed', label: 'F = fetch' },
+    { x: 646, fill: '#e2e8f0', stroke: '#334155', label: 'R = render' },
   ]
     .map(
       (k) =>
-        `<rect x="${k.x}" y="32" width="14" height="14" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/><text x="${k.x + 20}" y="44" font-size="12" fill="#166534">${k.label}</text>`,
+        `<rect x="${k.x}" y="32" width="14" height="14" fill="${k.fill}" stroke="${k.stroke}" stroke-width="1.5"/><text x="${k.x + 20}" y="44" font-size="12" fill="#1e293b">${k.label}</text>`,
     )
     .join('')
   return `<svg viewBox="0 0 780 280" role="img" aria-label="Interleaving ladder: on a single core, ten numbered time slices alternate among three browser threads — UI, fetch, and render; the fetch thread blocks on the network after slice five so the core switches to UI, the reply arrives before slice nine so fetch returns, and exactly one thread executes at any instant.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The interleaving ladder — one core, three browser threads</text>
+    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The interleaving ladder — one core, three browser threads</text>
     ${legend}
     ${trackRects}
     ${laneLabels}
@@ -1985,8 +1985,8 @@ function os23InterleavingSvg(): string {
     <text x="${blockX}" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">fetch blocks → core switches to UI</text>
     <line x1="${replyX}" y1="64" x2="${replyX}" y2="214" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 4"/>
     <text x="${replyX}" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">reply arrives → fetch returns</text>
-    <rect x="60" y="234" width="684" height="30" rx="8" fill="#fef3c7" fill-opacity="0.35" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="402" y="254" text-anchor="middle" font-size="12.5" fill="#0f766e">the ONE core — at every instant exactly one of the three threads executes</text>
+    <rect x="60" y="234" width="684" height="30" rx="8" fill="#e2e8f0" fill-opacity="0.35" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="402" y="254" text-anchor="middle" font-size="12.5" fill="#334155">the ONE core — at every instant exactly one of the three threads executes</text>
   </g>
 </svg>`
 }
@@ -2150,10 +2150,10 @@ function os23MulticorePanelSvg(): string {
     { name: 'core 3', y: 202 },
   ]
   const style: Record<string, { fill: string; stroke: string }> = {
-    U: { fill: '#fef3c7', stroke: '#16a34a' },
-    F: { fill: '#ffedd5', stroke: '#ea580c' },
-    R: { fill: '#fef3c7', stroke: '#0f766e' },
-    os: { fill: '#fef3c7', stroke: '#d97706' },
+    U: { fill: '#e2e8f0', stroke: '#2563eb' },
+    F: { fill: '#e2e8f0', stroke: '#7c3aed' },
+    R: { fill: '#e2e8f0', stroke: '#334155' },
+    os: { fill: '#e2e8f0', stroke: '#d97706' },
   }
   const panel: { core: number; cols: number[]; k: string }[] = [
     { core: 0, cols: [1, 2, 3, 5, 6, 8, 10], k: 'U' },
@@ -2164,7 +2164,7 @@ function os23MulticorePanelSvg(): string {
   const coreLabels = cores
     .map(
       (c) =>
-        `<text x="54" y="${c.y + 21}" text-anchor="end" font-size="12.5" fill="#166534">${c.name}</text><rect x="${x0}" y="${c.y}" width="678" height="34" fill="none" stroke="#5eead4" stroke-width="1"/>`,
+        `<text x="54" y="${c.y + 21}" text-anchor="end" font-size="12.5" fill="#1e293b">${c.name}</text><rect x="${x0}" y="${c.y}" width="678" height="34" fill="none" stroke="#94a3b8" stroke-width="1"/>`,
     )
     .join('')
   const sliceRects = panel
@@ -2173,7 +2173,7 @@ function os23MulticorePanelSvg(): string {
         .map((c) => {
           const s = style[p.k]
           const x = x0 + (c - 1) * step
-          return `<rect x="${x}" y="${cores[p.core].y}" width="${w}" height="34" fill="${s.fill}" stroke="${s.stroke}" stroke-width="1.6"/><text x="${x + w / 2}" y="${cores[p.core].y + 21}" text-anchor="middle" font-size="12" fill="#166534">${p.k}</text>`
+          return `<rect x="${x}" y="${cores[p.core].y}" width="${w}" height="34" fill="${s.fill}" stroke="${s.stroke}" stroke-width="1.6"/><text x="${x + w / 2}" y="${cores[p.core].y + 21}" text-anchor="middle" font-size="12" fill="#1e293b">${p.k}</text>`
         })
         .join(''),
     )
@@ -2181,7 +2181,7 @@ function os23MulticorePanelSvg(): string {
   const colNums = Array.from({ length: 10 }, (_, i) => i + 1)
     .map(
       (c) =>
-        `<text x="${x0 + (c - 1) * step + w / 2}" y="252" text-anchor="middle" font-size="12" fill="#0d9488">${c}</text>`,
+        `<text x="${x0 + (c - 1) * step + w / 2}" y="252" text-anchor="middle" font-size="12" fill="#059669">${c}</text>`,
     )
     .join('')
   const legend = [
@@ -2192,23 +2192,23 @@ function os23MulticorePanelSvg(): string {
   ]
     .map(
       (l) =>
-        `<rect x="${l.x}" y="32" width="14" height="14" fill="${style[l.k].fill}" stroke="${style[l.k].stroke}" stroke-width="1.5"/><text x="${l.x + 20}" y="44" font-size="12" fill="#166534">${l.label}</text>`,
+        `<rect x="${l.x}" y="32" width="14" height="14" fill="${style[l.k].fill}" stroke="${style[l.k].stroke}" stroke-width="1.5"/><text x="${l.x + 20}" y="44" font-size="12" fill="#1e293b">${l.label}</text>`,
     )
     .join('')
   const instantX = x0 + 2 * step - 4
   return `<svg viewBox="0 0 780 292" role="img" aria-label="Multicore panel: four core timelines. The UI thread runs on core 0, the fetch thread on core 1 where it is blocked on the network through the middle columns until the reply arrives, the render thread on core 2, and other processes on core 3. A highlighted instant shows three browser threads executing simultaneously.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The same three threads on four cores — truly parallel</text>
+    <text x="390" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The same three threads on four cores — truly parallel</text>
     ${legend}
-    <rect x="${instantX - 4}" y="54" width="${w + 8}" height="190" fill="#5eead4" fill-opacity="0.18"/>
+    <rect x="${instantX - 4}" y="54" width="${w + 8}" height="190" fill="#94a3b8" fill-opacity="0.18"/>
     ${coreLabels}
     ${sliceRects}
     <rect x="399" y="108" width="197" height="38" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="4 3"/>
     <text x="497" y="124" text-anchor="middle" font-size="12" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">fetch blocked</text>
     <text x="497" y="140" text-anchor="middle" font-size="12" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">on the network</text>
     ${colNums}
-    <text x="${instantX + w / 2}" y="272" text-anchor="middle" font-size="12" fill="#0f766e">one instant — three browser threads executing at the same time</text>
-    <text x="740" y="272" text-anchor="end" font-size="12" fill="#0d9488">time →</text>
+    <text x="${instantX + w / 2}" y="272" text-anchor="middle" font-size="12" fill="#334155">one instant — three browser threads executing at the same time</text>
+    <text x="740" y="272" text-anchor="end" font-size="12" fill="#059669">time →</text>
   </g>
 </svg>`
 }
@@ -2221,28 +2221,28 @@ function os23SwitchCostSvg(): string {
   const bar2Y = 166
   return `<svg viewBox="0 0 760 296" role="img" aria-label="Switch cost comparison: a thread switch saves and reloads the private kit while the address space stays mapped with no page-table swap; a process switch pays the same register work and then swaps the page tables to a whole new address space.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">What a switch pays — thread switch vs process switch</text>
-    <text x="70" y="72" font-size="13" font-weight="bold" fill="#0f766e">a thread switch (two threads, same process)</text>
-    <rect x="${segA.x}" y="${bar1Y}" width="${segA.w}" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="${segA.x + segA.w / 2}" y="${bar1Y + 26}" text-anchor="middle" font-size="11.5" fill="#166534">save registers · PC · SP</text>
-    <rect x="${segB.x}" y="${bar1Y}" width="${segB.w}" height="44" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-    <text x="${segB.x + segB.w / 2}" y="${bar1Y + 26}" text-anchor="middle" font-size="11.5" fill="#166534">reload the next thread’s registers</text>
-    <text x="512" y="${bar1Y + 22}" font-size="11.5" fill="#0f766e">address space unchanged</text>
-    <text x="512" y="${bar1Y + 38}" font-size="11.5" fill="#0f766e">— no page-table swap</text>
-    <line x1="${segA.x + segA.w + 2}" y1="${bar1Y}" x2="${segA.x + segA.w + 2}" y2="${bar2Y + 44}" stroke="#fcd34d" stroke-width="1" stroke-dasharray="4 4"/>
-    <line x1="${segB.x + segB.w + 2}" y1="${bar1Y}" x2="${segB.x + segB.w + 2}" y2="${bar2Y + 44}" stroke="#fcd34d" stroke-width="1" stroke-dasharray="4 4"/>
-    <text x="281" y="148" text-anchor="middle" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">same register work</text>
+    <text x="380" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">What a switch pays — thread switch vs process switch</text>
+    <text x="70" y="72" font-size="13" font-weight="bold" fill="#334155">a thread switch (two threads, same process)</text>
+    <rect x="${segA.x}" y="${bar1Y}" width="${segA.w}" height="44" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="${segA.x + segA.w / 2}" y="${bar1Y + 26}" text-anchor="middle" font-size="11.5" fill="#1e293b">save registers · PC · SP</text>
+    <rect x="${segB.x}" y="${bar1Y}" width="${segB.w}" height="44" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <text x="${segB.x + segB.w / 2}" y="${bar1Y + 26}" text-anchor="middle" font-size="11.5" fill="#1e293b">reload the next thread’s registers</text>
+    <text x="512" y="${bar1Y + 22}" font-size="11.5" fill="#334155">address space unchanged</text>
+    <text x="512" y="${bar1Y + 38}" font-size="11.5" fill="#334155">— no page-table swap</text>
+    <line x1="${segA.x + segA.w + 2}" y1="${bar1Y}" x2="${segA.x + segA.w + 2}" y2="${bar2Y + 44}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+    <line x1="${segB.x + segB.w + 2}" y1="${bar1Y}" x2="${segB.x + segB.w + 2}" y2="${bar2Y + 44}" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="281" y="148" text-anchor="middle" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">same register work</text>
     <text x="70" y="158" font-size="13" font-weight="bold" fill="#dc2626">a process switch (two processes)</text>
-    <rect x="${segA.x}" y="${bar2Y}" width="${segA.w}" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="${segA.x + segA.w / 2}" y="${bar2Y + 26}" text-anchor="middle" font-size="11.5" fill="#166534">save registers · PC · SP</text>
-    <rect x="${segB.x}" y="${bar2Y}" width="${segB.w}" height="44" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-    <text x="${segB.x + segB.w / 2}" y="${bar2Y + 26}" text-anchor="middle" font-size="11.5" fill="#166534">reload the next process’s registers</text>
-    <rect x="${segC.x}" y="${bar2Y}" width="${segC.w}" height="44" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
+    <rect x="${segA.x}" y="${bar2Y}" width="${segA.w}" height="44" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="${segA.x + segA.w / 2}" y="${bar2Y + 26}" text-anchor="middle" font-size="11.5" fill="#1e293b">save registers · PC · SP</text>
+    <rect x="${segB.x}" y="${bar2Y}" width="${segB.w}" height="44" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <text x="${segB.x + segB.w / 2}" y="${bar2Y + 26}" text-anchor="middle" font-size="11.5" fill="#1e293b">reload the next process’s registers</text>
+    <rect x="${segC.x}" y="${bar2Y}" width="${segC.w}" height="44" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
     <text x="${segC.x + segC.w / 2}" y="${bar2Y + 18}" text-anchor="middle" font-size="11.5" fill="#dc2626">swap the page tables</text>
     <text x="${segC.x + segC.w / 2}" y="${bar2Y + 34}" text-anchor="middle" font-size="11.5" fill="#dc2626">— a whole new address space</text>
     <text x="${segC.x + segC.w / 2}" y="232" text-anchor="middle" font-size="12" fill="#dc2626">↑ the extra block is the whole story</text>
-    <text x="380" y="258" text-anchor="middle" font-size="12" fill="#65a30d">not to scale — a census of what is paid, not a timing chart</text>
-    <text x="380" y="276" text-anchor="middle" font-size="12" fill="#0d9488">gauging the real overhead empirically is notoriously difficult</text>
+    <text x="380" y="258" text-anchor="middle" font-size="12" fill="#64748b">not to scale — a census of what is paid, not a timing chart</text>
+    <text x="380" y="276" text-anchor="middle" font-size="12" fill="#059669">gauging the real overhead empirically is notoriously difficult</text>
   </g>
 </svg>`
 }
@@ -2435,33 +2435,33 @@ function os23OwnShareAuditSvg(): string {
   const ownChips = ownItems
     .map(
       (t, i) =>
-        `<rect x="60" y="${136 + i * 36}" width="250" height="30" fill="#fef3c7" stroke="#ea580c" stroke-width="1.2"/><text x="185" y="${156 + i * 36}" text-anchor="middle" font-size="12.5" fill="#166534">${t}</text>`,
+        `<rect x="60" y="${136 + i * 36}" width="250" height="30" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/><text x="185" y="${156 + i * 36}" text-anchor="middle" font-size="12.5" fill="#1e293b">${t}</text>`,
     )
     .join('')
   const shareChips = shareItems
     .map(
       (t, i) =>
-        `<rect x="410" y="${136 + i * 36}" width="250" height="30" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/><text x="535" y="${156 + i * 36}" text-anchor="middle" font-size="12.5" fill="#166534">${t}</text>`,
+        `<rect x="410" y="${136 + i * 36}" width="250" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/><text x="535" y="${156 + i * 36}" text-anchor="middle" font-size="12.5" fill="#1e293b">${t}</text>`,
     )
     .join('')
   return `<svg viewBox="0 0 720 388" role="img" aria-label="Own versus share audit: a thread owns its stack, registers, program counter, stack pointer and thread id; all threads of the process share the code section, data section, heap, open files and signals; the share column has no walls.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#166534">The auditor’s census — own column vs share column</text>
-    <rect x="170" y="38" width="380" height="34" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="360" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">one process — one address space</text>
+    <text x="360" y="22" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e293b">The auditor’s census — own column vs share column</text>
+    <rect x="170" y="38" width="380" height="34" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="360" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">one process — one address space</text>
     <line x1="300" y1="74" x2="185" y2="98" stroke="#d97706" stroke-width="1.2"/>
     <polygon points="185,100 195,92 197,102" fill="#d97706"/>
     <line x1="420" y1="74" x2="535" y2="98" stroke="#d97706" stroke-width="1.2"/>
     <polygon points="535,100 525,92 523,102" fill="#d97706"/>
-    <rect x="30" y="100" width="310" height="224" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-    <text x="185" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">OWNED — one per thread</text>
+    <rect x="30" y="100" width="310" height="224" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="185" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">OWNED — one per thread</text>
     ${ownChips}
-    <rect x="380" y="100" width="310" height="224" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-    <text x="535" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">SHARED — drawn once</text>
+    <rect x="380" y="100" width="310" height="224" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="535" y="122" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">SHARED — drawn once</text>
     ${shareChips}
-    <line x1="360" y1="100" x2="360" y2="324" stroke="#fcd34d" stroke-width="2"/>
+    <line x1="360" y1="100" x2="360" y2="324" stroke="#94a3b8" stroke-width="2"/>
     <text x="360" y="344" text-anchor="middle" font-size="12" fill="#dc2626">the share column has no walls</text>
-    <text x="360" y="368" text-anchor="middle" font-size="12.5" fill="#0f766e">the share column is the thread’s whole point — and its whole danger (chapter 4)</text>
+    <text x="360" y="368" text-anchor="middle" font-size="12.5" fill="#334155">the share column is the thread’s whole point — and its whole danger (chapter 4)</text>
   </g>
 </svg>`
 }
@@ -2811,24 +2811,24 @@ export function os24ModelCensusSvg(): string {
   out +=
     '<defs><marker id="m24model" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d97706"/></marker></defs>'
   for (const p of panels) {
-    out += `<text x="${p.x + 116}" y="22" text-anchor="middle" ${font} font-size="14" font-weight="600" fill="#0f766e">${p.title}</text>`
-    out += `<rect x="${p.x}" y="32" width="232" height="80" rx="6" fill="#fef3c7" fill-opacity="0.4" stroke="#fcd34d" stroke-width="1"/>`
-    out += `<text x="${p.x + 10}" y="50" ${font} font-size="12" fill="#0d9488">user space</text>`
-    out += `<rect x="${p.x}" y="168" width="232" height="80" rx="6" fill="#ffedd5" fill-opacity="0.4" stroke="#fcd34d" stroke-width="1"/>`
-    out += `<text x="${p.x + 10}" y="186" ${font} font-size="12" fill="#0d9488">kernel space</text>`
+    out += `<text x="${p.x + 116}" y="22" text-anchor="middle" ${font} font-size="14" font-weight="600" fill="#334155">${p.title}</text>`
+    out += `<rect x="${p.x}" y="32" width="232" height="80" rx="6" fill="#e2e8f0" fill-opacity="0.4" stroke="#94a3b8" stroke-width="1"/>`
+    out += `<text x="${p.x + 10}" y="50" ${font} font-size="12" fill="#059669">user space</text>`
+    out += `<rect x="${p.x}" y="168" width="232" height="80" rx="6" fill="#e2e8f0" fill-opacity="0.4" stroke="#94a3b8" stroke-width="1"/>`
+    out += `<text x="${p.x + 10}" y="186" ${font} font-size="12" fill="#059669">kernel space</text>`
     for (const u of p.users) {
-      out += `<rect x="${u.cx - userW / 2}" y="78" width="${userW}" height="24" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-      out += `<text x="${u.cx}" y="94" text-anchor="middle" ${font} font-size="12" fill="#166534">${u.label}</text>`
+      out += `<rect x="${u.cx - userW / 2}" y="78" width="${userW}" height="24" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+      out += `<text x="${u.cx}" y="94" text-anchor="middle" ${font} font-size="12" fill="#1e293b">${u.label}</text>`
     }
     for (const k of p.kernels) {
-      out += `<rect x="${k.cx - kernelW / 2}" y="210" width="${kernelW}" height="24" rx="4" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>`
-      out += `<text x="${k.cx}" y="226" text-anchor="middle" ${font} font-size="12" fill="#166534">${k.label}</text>`
+      out += `<rect x="${k.cx - kernelW / 2}" y="210" width="${kernelW}" height="24" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+      out += `<text x="${k.cx}" y="226" text-anchor="middle" ${font} font-size="12" fill="#1e293b">${k.label}</text>`
     }
     for (const a of p.arrows) {
       out += `<line x1="${a[0]}" y1="${a[1]}" x2="${a[2]}" y2="${a[3]}" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24model)"/>`
     }
-    out += `<text x="${p.x + 116}" y="272" text-anchor="middle" ${font} font-size="12" fill="${p.danger ? '#dc2626' : '#166534'}">${p.note1}</text>`
-    out += `<text x="${p.x + 116}" y="288" text-anchor="middle" ${font} font-size="12" fill="#0f766e">${p.note2}</text>`
+    out += `<text x="${p.x + 116}" y="272" text-anchor="middle" ${font} font-size="12" fill="${p.danger ? '#dc2626' : '#1e293b'}">${p.note1}</text>`
+    out += `<text x="${p.x + 116}" y="288" text-anchor="middle" ${font} font-size="12" fill="#334155">${p.note2}</text>`
   }
   out += '</svg>'
   return out
@@ -2839,52 +2839,52 @@ export function os24IpcCensusSvg(): string {
   const slotX = [41, 119, 197, 275]
   let slots = ''
   for (let i = 0; i < 4; i++) {
-    slots += `<rect x="${slotX[i]}" y="140" width="64" height="44" rx="4" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>`
-    slots += `<text x="${slotX[i] + 32}" y="166" text-anchor="middle" ${font} font-size="12" fill="#166534">slot ${i}</text>`
+    slots += `<rect x="${slotX[i]}" y="140" width="64" height="44" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    slots += `<text x="${slotX[i] + 32}" y="166" text-anchor="middle" ${font} font-size="12" fill="#1e293b">slot ${i}</text>`
   }
   const chipY = [156, 182, 208]
   let chips = ''
   for (let i = 0; i < 3; i++) {
-    chips += `<rect x="542" y="${chipY[i]}" width="56" height="20" rx="3" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>`
-    chips += `<text x="570" y="${chipY[i] + 14}" text-anchor="middle" ${font} font-size="12" fill="#166534">m${i}</text>`
+    chips += `<rect x="542" y="${chipY[i]}" width="56" height="20" rx="3" fill="#e2e8f0" stroke="#d97706" stroke-width="1"/>`
+    chips += `<text x="570" y="${chipY[i] + 14}" text-anchor="middle" ${font} font-size="12" fill="#1e293b">m${i}</text>`
   }
   return `<svg viewBox="0 0 760 312" role="img" aria-label="The IPC census: a producer and a consumer share a bounded ring of four slots, with the producer walking slots 0, 1, 2, 3 and wrapping back to 0; beside it, two processes exchange messages indirectly through a shared mailbox holding three queued messages.">
   <defs>
     <marker id="m24ipcA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d97706"/></marker>
-    <marker id="m24ipcO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
+    <marker id="m24ipcO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7c3aed"/></marker>
   </defs>
-  <text x="190" y="22" text-anchor="middle" ${font} font-size="13" font-weight="600" fill="#0f766e">shared memory — the bounded ring</text>
-  <rect x="24" y="44" width="110" height="30" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="79" y="63" text-anchor="middle" ${font} font-size="12" fill="#166534">producer</text>
-  <rect x="246" y="44" width="110" height="30" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="301" y="63" text-anchor="middle" ${font} font-size="12" fill="#166534">consumer</text>
+  <text x="190" y="22" text-anchor="middle" ${font} font-size="13" font-weight="600" fill="#334155">shared memory — the bounded ring</text>
+  <rect x="24" y="44" width="110" height="30" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="79" y="63" text-anchor="middle" ${font} font-size="12" fill="#1e293b">producer</text>
+  <rect x="246" y="44" width="110" height="30" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="301" y="63" text-anchor="middle" ${font} font-size="12" fill="#1e293b">consumer</text>
   <line x1="79" y1="74" x2="73" y2="136" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24ipcA)"/>
-  <text x="95" y="106" ${font} font-size="12" fill="#0d9488">writes at in</text>
-  <line x1="307" y1="136" x2="301" y2="74" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <text x="283" y="106" text-anchor="end" ${font} font-size="12" fill="#0d9488">reads at out</text>
+  <text x="95" y="106" ${font} font-size="12" fill="#059669">writes at in</text>
+  <line x1="307" y1="136" x2="301" y2="74" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <text x="283" y="106" text-anchor="end" ${font} font-size="12" fill="#059669">reads at out</text>
   ${slots}
-  <line x1="106" y1="162" x2="117" y2="162" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <line x1="184" y1="162" x2="195" y2="162" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <line x1="262" y1="162" x2="273" y2="162" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <path d="M 307 184 L 307 206 Q 307 214 299 214 L 81 214 Q 73 214 73 206 L 73 186" fill="none" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <text x="190" y="232" text-anchor="middle" ${font} font-size="12" fill="#ea580c">wrap: (3 + 1) mod 4 = 0</text>
-  <text x="190" y="258" text-anchor="middle" ${font} font-size="12" fill="#0d9488">empty: in == out · full: (in + 1) mod 4 == out</text>
-  <text x="190" y="278" text-anchor="middle" ${font} font-size="12" fill="#0d9488">the classic ring holds at most 3 items</text>
-  <text x="570" y="22" text-anchor="middle" ${font} font-size="13" font-weight="600" fill="#0f766e">message passing — mailboxes</text>
-  <rect x="400" y="56" width="104" height="32" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="452" y="76" text-anchor="middle" ${font} font-size="12" fill="#166534">process A</text>
-  <rect x="636" y="56" width="104" height="32" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="688" y="76" text-anchor="middle" ${font} font-size="12" fill="#166534">process B</text>
-  <rect x="530" y="128" width="80" height="124" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="570" y="146" text-anchor="middle" ${font} font-size="12" fill="#166534">mailbox A</text>
+  <line x1="106" y1="162" x2="117" y2="162" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <line x1="184" y1="162" x2="195" y2="162" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <line x1="262" y1="162" x2="273" y2="162" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <path d="M 307 184 L 307 206 Q 307 214 299 214 L 81 214 Q 73 214 73 206 L 73 186" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <text x="190" y="232" text-anchor="middle" ${font} font-size="12" fill="#7c3aed">wrap: (3 + 1) mod 4 = 0</text>
+  <text x="190" y="258" text-anchor="middle" ${font} font-size="12" fill="#059669">empty: in == out · full: (in + 1) mod 4 == out</text>
+  <text x="190" y="278" text-anchor="middle" ${font} font-size="12" fill="#059669">the classic ring holds at most 3 items</text>
+  <text x="570" y="22" text-anchor="middle" ${font} font-size="13" font-weight="600" fill="#334155">message passing — mailboxes</text>
+  <rect x="400" y="56" width="104" height="32" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="452" y="76" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process A</text>
+  <rect x="636" y="56" width="104" height="32" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="688" y="76" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process B</text>
+  <rect x="530" y="128" width="80" height="124" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="570" y="146" text-anchor="middle" ${font} font-size="12" fill="#1e293b">mailbox A</text>
   ${chips}
   <path d="M452,88 L452,112 L560,112 L560,127" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24ipcA)"/>
-  <text x="506" y="104" text-anchor="middle" ${font} font-size="12" fill="#0d9488">send(A, message)</text>
-  <path d="M580,128 L580,100 L688,100 L688,90" fill="none" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
-  <text x="640" y="122" text-anchor="middle" ${font} font-size="12" fill="#0d9488">receive(A, message)</text>
-  <text x="570" y="278" text-anchor="middle" ${font} font-size="12" fill="#0d9488">a link exists only if both share the mailbox</text>
-  <text x="570" y="298" text-anchor="middle" ${font} font-size="12" fill="#0d9488">direct variant: send(P, message) names the peer</text>
-  <text x="570" y="258" text-anchor="middle" ${font} font-size="12" fill="#0d9488">buffering: zero · bounded · unbounded</text>
+  <text x="506" y="104" text-anchor="middle" ${font} font-size="12" fill="#059669">send(A, message)</text>
+  <path d="M580,128 L580,100 L688,100 L688,90" fill="none" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24ipcO)"/>
+  <text x="640" y="122" text-anchor="middle" ${font} font-size="12" fill="#059669">receive(A, message)</text>
+  <text x="570" y="278" text-anchor="middle" ${font} font-size="12" fill="#059669">a link exists only if both share the mailbox</text>
+  <text x="570" y="298" text-anchor="middle" ${font} font-size="12" fill="#059669">direct variant: send(P, message) names the peer</text>
+  <text x="570" y="258" text-anchor="middle" ${font} font-size="12" fill="#059669">buffering: zero · bounded · unbounded</text>
 </svg>`
 }
 
@@ -3053,28 +3053,28 @@ export function os24SummationSplitSvg(): string {
   <defs>
     <marker id="m24sum" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d97706"/></marker>
   </defs>
-  <rect x="180" y="14" width="200" height="36" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="280" y="37" text-anchor="middle" ${font} font-size="13" fill="#166534">the task: sum 1 .. 5 (split 3 + 2)</text>
+  <rect x="180" y="14" width="200" height="36" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="280" y="37" text-anchor="middle" ${font} font-size="13" fill="#1e293b">the task: sum 1 .. 5 (split 3 + 2)</text>
   <line x1="238" y1="50" x2="158" y2="106" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24sum)"/>
   <line x1="322" y1="50" x2="402" y2="106" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24sum)"/>
-  <text x="146" y="74" text-anchor="end" ${font} font-size="12" fill="#0d9488">pthread_create</text>
-  <text x="414" y="74" ${font} font-size="12" fill="#0d9488">pthread_create</text>
-  <rect x="60" y="108" width="190" height="76" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="155" y="130" text-anchor="middle" ${font} font-size="12" fill="#166534">worker A — sums 1 .. 3</text>
-  <text x="155" y="152" text-anchor="middle" ${font} font-size="13" fill="#166534">1 + 2 + 3 = <tspan fill="#ea580c" font-weight="600">6</tspan></text>
-  <text x="155" y="170" text-anchor="middle" ${font} font-size="12" fill="#0d9488">the partial sum</text>
-  <rect x="310" y="108" width="190" height="76" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="405" y="130" text-anchor="middle" ${font} font-size="12" fill="#166534">worker B — sums 4 .. 5</text>
-  <text x="405" y="152" text-anchor="middle" ${font} font-size="13" fill="#166534">4 + 5 = <tspan fill="#ea580c" font-weight="600">9</tspan></text>
-  <text x="405" y="170" text-anchor="middle" ${font} font-size="12" fill="#0d9488">the partial sum</text>
+  <text x="146" y="74" text-anchor="end" ${font} font-size="12" fill="#059669">pthread_create</text>
+  <text x="414" y="74" ${font} font-size="12" fill="#059669">pthread_create</text>
+  <rect x="60" y="108" width="190" height="76" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="155" y="130" text-anchor="middle" ${font} font-size="12" fill="#1e293b">worker A — sums 1 .. 3</text>
+  <text x="155" y="152" text-anchor="middle" ${font} font-size="13" fill="#1e293b">1 + 2 + 3 = <tspan fill="#7c3aed" font-weight="600">6</tspan></text>
+  <text x="155" y="170" text-anchor="middle" ${font} font-size="12" fill="#059669">the partial sum</text>
+  <rect x="310" y="108" width="190" height="76" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="405" y="130" text-anchor="middle" ${font} font-size="12" fill="#1e293b">worker B — sums 4 .. 5</text>
+  <text x="405" y="152" text-anchor="middle" ${font} font-size="13" fill="#1e293b">4 + 5 = <tspan fill="#7c3aed" font-weight="600">9</tspan></text>
+  <text x="405" y="170" text-anchor="middle" ${font} font-size="12" fill="#059669">the partial sum</text>
   <line x1="155" y1="184" x2="235" y2="234" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24sum)"/>
   <line x1="405" y1="184" x2="325" y2="234" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24sum)"/>
-  <text x="146" y="216" text-anchor="end" ${font} font-size="12" fill="#0d9488">pthread_join</text>
-  <text x="414" y="216" ${font} font-size="12" fill="#0d9488">pthread_join</text>
-  <rect x="155" y="236" width="250" height="52" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="280" y="258" text-anchor="middle" ${font} font-size="12" fill="#166534">the parent joins both workers</text>
-  <text x="280" y="280" text-anchor="middle" ${font} font-size="14" fill="#166534">6 + 9 = <tspan fill="#ea580c" font-weight="600">15</tspan></text>
-  <text x="280" y="312" text-anchor="middle" ${font} font-size="12" fill="#0d9488">synchronous strategy — the parent waits for both joins</text>
+  <text x="146" y="216" text-anchor="end" ${font} font-size="12" fill="#059669">pthread_join</text>
+  <text x="414" y="216" ${font} font-size="12" fill="#059669">pthread_join</text>
+  <rect x="155" y="236" width="250" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="280" y="258" text-anchor="middle" ${font} font-size="12" fill="#1e293b">the parent joins both workers</text>
+  <text x="280" y="280" text-anchor="middle" ${font} font-size="14" fill="#1e293b">6 + 9 = <tspan fill="#7c3aed" font-weight="600">15</tspan></text>
+  <text x="280" y="312" text-anchor="middle" ${font} font-size="12" fill="#059669">synchronous strategy — the parent waits for both joins</text>
 </svg>`
 }
 
@@ -3084,28 +3084,28 @@ export function os24LibraryStackSvg(): string {
   <defs>
     <marker id="m24lib" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#d97706"/></marker>
   </defs>
-  <rect x="120" y="16" width="400" height="38" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="39" text-anchor="middle" ${font} font-size="12" fill="#166534">a Java program — Thread objects · Runnable tasks</text>
+  <rect x="120" y="16" width="400" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="39" text-anchor="middle" ${font} font-size="12" fill="#1e293b">a Java program — Thread objects · Runnable tasks</text>
   <line x1="320" y1="54" x2="320" y2="72" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
-  <rect x="120" y="74" width="400" height="38" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="97" text-anchor="middle" ${font} font-size="12" fill="#166534">the JVM — hides the host beneath</text>
+  <rect x="120" y="74" width="400" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="97" text-anchor="middle" ${font} font-size="12" fill="#1e293b">the JVM — hides the host beneath</text>
   <line x1="240" y1="112" x2="216" y2="130" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
   <line x1="400" y1="112" x2="424" y2="130" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
-  <rect x="120" y="132" width="192" height="44" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="216" y="152" text-anchor="middle" ${font} font-size="12" fill="#166534">Linux · macOS · UNIX</text>
-  <text x="216" y="170" text-anchor="middle" ${font} font-size="12" fill="#0f766e">→ Pthreads</text>
-  <rect x="328" y="132" width="192" height="44" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="424" y="152" text-anchor="middle" ${font} font-size="12" fill="#166534">Windows</text>
-  <text x="424" y="170" text-anchor="middle" ${font} font-size="12" fill="#0f766e">→ the Windows API</text>
+  <rect x="120" y="132" width="192" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="216" y="152" text-anchor="middle" ${font} font-size="12" fill="#1e293b">Linux · macOS · UNIX</text>
+  <text x="216" y="170" text-anchor="middle" ${font} font-size="12" fill="#334155">→ Pthreads</text>
+  <rect x="328" y="132" width="192" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="424" y="152" text-anchor="middle" ${font} font-size="12" fill="#1e293b">Windows</text>
+  <text x="424" y="170" text-anchor="middle" ${font} font-size="12" fill="#334155">→ the Windows API</text>
   <line x1="216" y1="176" x2="240" y2="194" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
   <line x1="424" y1="176" x2="400" y2="194" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
-  <rect x="120" y="196" width="400" height="38" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="219" text-anchor="middle" ${font} font-size="12" fill="#166534">kernel threads — one per user thread (one-to-one)</text>
+  <rect x="120" y="196" width="400" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="219" text-anchor="middle" ${font} font-size="12" fill="#1e293b">kernel threads — one per user thread (one-to-one)</text>
   <line x1="320" y1="234" x2="320" y2="252" stroke="#d97706" stroke-width="1.5" marker-end="url(#m24lib)"/>
-  <rect x="120" y="254" width="400" height="38" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="277" text-anchor="middle" ${font} font-size="12" fill="#166534">the host kernel — scheduling and services</text>
-  <text x="320" y="308" text-anchor="middle" ${font} font-size="12" fill="#0d9488">Pthreads is the IEEE 1003.1c specification — the host supplies the implementation</text>
-  <text x="320" y="326" text-anchor="middle" ${font} font-size="12" fill="#0d9488">the Windows API is kernel-level — its calls cross into the kernel</text>
+  <rect x="120" y="254" width="400" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="277" text-anchor="middle" ${font} font-size="12" fill="#1e293b">the host kernel — scheduling and services</text>
+  <text x="320" y="308" text-anchor="middle" ${font} font-size="12" fill="#059669">Pthreads is the IEEE 1003.1c specification — the host supplies the implementation</text>
+  <text x="320" y="326" text-anchor="middle" ${font} font-size="12" fill="#059669">the Windows API is kernel-level — its calls cross into the kernel</text>
 </svg>`
 }
 
@@ -3238,33 +3238,33 @@ export function os24PipeDuplexSvg(): string {
   const font = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   return `<svg viewBox="0 0 640 274" role="img" aria-label="The two-pipe duplex panel: above, a single ordinary pipe carries data only from process A's write end fd[1] to process B's read end fd[0], with no reply path; below, two pipes — one from A to B, one from B to A — carry the full bidirectional conversation.">
   <defs>
-    <marker id="m24dupO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#ea580c"/></marker>
+    <marker id="m24dupO" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#7c3aed"/></marker>
     <marker id="m24dupR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#dc2626"/></marker>
   </defs>
-  <text x="320" y="30" text-anchor="middle" ${font} font-size="12" fill="#0d9488">one ordinary pipe — unidirectional (half-duplex)</text>
-  <rect x="24" y="36" width="104" height="36" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="76" y="58" text-anchor="middle" ${font} font-size="12" fill="#166534">process A</text>
-  <rect x="512" y="36" width="104" height="36" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="564" y="58" text-anchor="middle" ${font} font-size="12" fill="#166534">process B</text>
-  <rect x="128" y="44" width="384" height="20" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <line x1="136" y1="54" x2="496" y2="54" stroke="#ea580c" stroke-width="1.5" marker-end="url(#m24dupO)"/>
-  <text x="146" y="78" ${font} font-size="12" fill="#0f766e">write end fd[1]</text>
-  <text x="494" y="78" text-anchor="end" ${font} font-size="12" fill="#0f766e">read end fd[0]</text>
+  <text x="320" y="30" text-anchor="middle" ${font} font-size="12" fill="#059669">one ordinary pipe — unidirectional (half-duplex)</text>
+  <rect x="24" y="36" width="104" height="36" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="58" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process A</text>
+  <rect x="512" y="36" width="104" height="36" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="564" y="58" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process B</text>
+  <rect x="128" y="44" width="384" height="20" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <line x1="136" y1="54" x2="496" y2="54" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#m24dupO)"/>
+  <text x="146" y="78" ${font} font-size="12" fill="#334155">write end fd[1]</text>
+  <text x="494" y="78" text-anchor="end" ${font} font-size="12" fill="#334155">read end fd[0]</text>
   <line x1="556" y1="96" x2="84" y2="96" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 5" marker-end="url(#m24dupR)"/>
   <text x="320" y="114" text-anchor="middle" ${font} font-size="12" fill="#dc2626">no reply path — the pipe carries one direction only</text>
-  <line x1="24" y1="132" x2="616" y2="132" stroke="#fcd34d" stroke-width="1"/>
-  <rect x="24" y="160" width="104" height="36" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="76" y="182" text-anchor="middle" ${font} font-size="12" fill="#166534">process A</text>
-  <rect x="512" y="160" width="104" height="36" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="564" y="182" text-anchor="middle" ${font} font-size="12" fill="#166534">process B</text>
-  <rect x="128" y="150" width="384" height="20" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="164" text-anchor="middle" ${font} font-size="12" fill="#166534">pipe 1 · A → B · fd[1] to fd[0]</text>
-  <path d="M504,155 L512,160 L504,165 z" fill="#ea580c"/>
-  <rect x="128" y="186" width="384" height="20" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="320" y="200" text-anchor="middle" ${font} font-size="12" fill="#166534">pipe 2 · B → A · fd[1] to fd[0]</text>
-  <path d="M136,191 L128,196 L136,201 z" fill="#ea580c"/>
-  <text x="320" y="240" text-anchor="middle" ${font} font-size="12" fill="#0d9488">two pipes — one per direction — carry the full conversation</text>
-  <text x="320" y="260" text-anchor="middle" ${font} font-size="12" fill="#0d9488">each side closes the end it does not use</text>
+  <line x1="24" y1="132" x2="616" y2="132" stroke="#94a3b8" stroke-width="1"/>
+  <rect x="24" y="160" width="104" height="36" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="76" y="182" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process A</text>
+  <rect x="512" y="160" width="104" height="36" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="564" y="182" text-anchor="middle" ${font} font-size="12" fill="#1e293b">process B</text>
+  <rect x="128" y="150" width="384" height="20" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="164" text-anchor="middle" ${font} font-size="12" fill="#1e293b">pipe 1 · A → B · fd[1] to fd[0]</text>
+  <path d="M504,155 L512,160 L504,165 z" fill="#7c3aed"/>
+  <rect x="128" y="186" width="384" height="20" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="320" y="200" text-anchor="middle" ${font} font-size="12" fill="#1e293b">pipe 2 · B → A · fd[1] to fd[0]</text>
+  <path d="M136,191 L128,196 L136,201 z" fill="#7c3aed"/>
+  <text x="320" y="240" text-anchor="middle" ${font} font-size="12" fill="#059669">two pipes — one per direction — carry the full conversation</text>
+  <text x="320" y="260" text-anchor="middle" ${font} font-size="12" fill="#059669">each side closes the end it does not use</text>
 </svg>`
 }
 
@@ -3574,41 +3574,41 @@ function os2RUnitMapSvg(): string {
   return `<svg viewBox="0 0 880 500" role="img" aria-label="The Unit 2 concept map: chapter 1 section 1.2 system-call doorway leads to seat 2.2 fork and exec; the process tree carries a PCB at every node (seat 2.1); fork's copy price motivates the sharing of seat 2.3's threads; the libraries of seat 2.4 herd those threads; and chapter 4 ahead will guard the shared buffer. The chain runs in conceptual order, not lesson order.">
 <defs><marker id="os2rMapArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker></defs>
 <g ${fam}>
-<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">UNIT 2 · ONE HONEST CHAIN — FOUR SEATS, FIVE BRIDGES</text>
-<rect x="25" y="60" width="180" height="140" rx="12" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-<text x="115" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">CH.1 · §1.2</text>
-<text x="115" y="116" text-anchor="middle" font-size="12" fill="#0f766e">the system-call doorway</text>
-<text x="115" y="140" text-anchor="middle" font-size="11" fill="#65a30d">creation enters here</text>
-<rect x="305" y="60" width="210" height="140" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<text x="410" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2.2 · FORK &amp; EXEC</text>
-<text x="410" y="112" text-anchor="middle" font-size="12" fill="#0f766e">returns: 0 · child pid · −1</text>
-<text x="410" y="134" text-anchor="middle" font-size="12" fill="#0f766e">execlp("/bin/ls") overlays</text>
-<text x="410" y="156" text-anchor="middle" font-size="12" fill="#ea580c">n forks → 2ⁿ processes</text>
-<text x="410" y="178" text-anchor="middle" font-size="11" fill="#65a30d">waits collapse it to n + 1</text>
-<rect x="615" y="60" width="210" height="140" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<text x="720" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2.1 · THE PROCESS</text>
-<text x="720" y="112" text-anchor="middle" font-size="12" fill="#0f766e">5 states · 6 transitions</text>
-<text x="720" y="134" text-anchor="middle" font-size="12" fill="#0f766e">8-field PCB · task_struct</text>
-<text x="720" y="156" text-anchor="middle" font-size="11" fill="#65a30d">one running per core</text>
-<text x="720" y="178" text-anchor="middle" font-size="11" fill="#65a30d">systemd at the root</text>
-<rect x="615" y="330" width="210" height="140" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<text x="720" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2.3 · THREADS</text>
-<text x="720" y="382" text-anchor="middle" font-size="12" fill="#0f766e">owns: stack · regs · PC · SP</text>
-<text x="720" y="404" text-anchor="middle" font-size="12" fill="#0f766e">shares: code · data · heap,</text>
-<text x="720" y="426" text-anchor="middle" font-size="12" fill="#0f766e">open files · signals</text>
-<text x="720" y="448" text-anchor="middle" font-size="11" fill="#65a30d">lightweight · one address space</text>
-<rect x="305" y="330" width="210" height="140" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<text x="410" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">2.4 · LIBRARIES &amp; IPC</text>
-<text x="410" y="382" text-anchor="middle" font-size="12" fill="#0f766e">3 libraries · 3 models</text>
-<text x="410" y="404" text-anchor="middle" font-size="12" fill="#0f766e">Pthreads · Windows · Java</text>
-<text x="410" y="426" text-anchor="middle" font-size="12" fill="#0f766e">pools · OpenMP · GCD</text>
-<text x="410" y="448" text-anchor="middle" font-size="11" fill="#65a30d">4-slot ring · half-duplex pipes</text>
-<rect x="25" y="330" width="180" height="140" rx="12" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-<text x="115" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">CH.4 · AHEAD</text>
-<text x="115" y="382" text-anchor="middle" font-size="12" fill="#0f766e">synchronization</text>
-<text x="115" y="404" text-anchor="middle" font-size="12" fill="#0f766e">guards the shared buffer</text>
-<text x="115" y="426" text-anchor="middle" font-size="11" fill="#65a30d">the rendezvous: named,</text>
-<text x="115" y="448" text-anchor="middle" font-size="11" fill="#65a30d">not solved</text>
+<text x="440" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">UNIT 2 · ONE HONEST CHAIN — FOUR SEATS, FIVE BRIDGES</text>
+<rect x="25" y="60" width="180" height="140" rx="12" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+<text x="115" y="92" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">CH.1 · §1.2</text>
+<text x="115" y="116" text-anchor="middle" font-size="12" fill="#334155">the system-call doorway</text>
+<text x="115" y="140" text-anchor="middle" font-size="11" fill="#64748b">creation enters here</text>
+<rect x="305" y="60" width="210" height="140" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<text x="410" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2.2 · FORK &amp; EXEC</text>
+<text x="410" y="112" text-anchor="middle" font-size="12" fill="#334155">returns: 0 · child pid · −1</text>
+<text x="410" y="134" text-anchor="middle" font-size="12" fill="#334155">execlp("/bin/ls") overlays</text>
+<text x="410" y="156" text-anchor="middle" font-size="12" fill="#7c3aed">n forks → 2ⁿ processes</text>
+<text x="410" y="178" text-anchor="middle" font-size="11" fill="#64748b">waits collapse it to n + 1</text>
+<rect x="615" y="60" width="210" height="140" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<text x="720" y="88" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2.1 · THE PROCESS</text>
+<text x="720" y="112" text-anchor="middle" font-size="12" fill="#334155">5 states · 6 transitions</text>
+<text x="720" y="134" text-anchor="middle" font-size="12" fill="#334155">8-field PCB · task_struct</text>
+<text x="720" y="156" text-anchor="middle" font-size="11" fill="#64748b">one running per core</text>
+<text x="720" y="178" text-anchor="middle" font-size="11" fill="#64748b">systemd at the root</text>
+<rect x="615" y="330" width="210" height="140" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<text x="720" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2.3 · THREADS</text>
+<text x="720" y="382" text-anchor="middle" font-size="12" fill="#334155">owns: stack · regs · PC · SP</text>
+<text x="720" y="404" text-anchor="middle" font-size="12" fill="#334155">shares: code · data · heap,</text>
+<text x="720" y="426" text-anchor="middle" font-size="12" fill="#334155">open files · signals</text>
+<text x="720" y="448" text-anchor="middle" font-size="11" fill="#64748b">lightweight · one address space</text>
+<rect x="305" y="330" width="210" height="140" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<text x="410" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">2.4 · LIBRARIES &amp; IPC</text>
+<text x="410" y="382" text-anchor="middle" font-size="12" fill="#334155">3 libraries · 3 models</text>
+<text x="410" y="404" text-anchor="middle" font-size="12" fill="#334155">Pthreads · Windows · Java</text>
+<text x="410" y="426" text-anchor="middle" font-size="12" fill="#334155">pools · OpenMP · GCD</text>
+<text x="410" y="448" text-anchor="middle" font-size="11" fill="#64748b">4-slot ring · half-duplex pipes</text>
+<rect x="25" y="330" width="180" height="140" rx="12" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+<text x="115" y="358" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">CH.4 · AHEAD</text>
+<text x="115" y="382" text-anchor="middle" font-size="12" fill="#334155">synchronization</text>
+<text x="115" y="404" text-anchor="middle" font-size="12" fill="#334155">guards the shared buffer</text>
+<text x="115" y="426" text-anchor="middle" font-size="11" fill="#64748b">the rendezvous: named,</text>
+<text x="115" y="448" text-anchor="middle" font-size="11" fill="#64748b">not solved</text>
 <line x1="209" y1="130" x2="297" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#os2rMapArrow)"/>
 <line x1="519" y1="130" x2="607" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#os2rMapArrow)"/>
 <line x1="720" y1="204" x2="720" y2="326" stroke="#d97706" stroke-width="2" marker-end="url(#os2rMapArrow)"/>
@@ -3624,9 +3624,9 @@ function os2RUnitMapSvg(): string {
 <text x="565" y="420" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706" ${halo}>the threads</text>
 <text x="255" y="384" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706" ${halo}>the shared buffer</text>
 <text x="255" y="420" text-anchor="middle" font-size="11" font-weight="600" fill="#d97706" ${halo}>needs a guard</text>
-<text x="300" y="252" text-anchor="middle" font-size="11" fill="#0d9488">the chain runs in conceptual order,</text>
-<text x="300" y="274" text-anchor="middle" font-size="11" fill="#0d9488">not lesson order — it closes a ring:</text>
-<text x="300" y="296" text-anchor="middle" font-size="11" fill="#0d9488">enter at the doorway, exit at the guard</text>
+<text x="300" y="252" text-anchor="middle" font-size="11" fill="#059669">the chain runs in conceptual order,</text>
+<text x="300" y="274" text-anchor="middle" font-size="11" fill="#059669">not lesson order — it closes a ring:</text>
+<text x="300" y="296" text-anchor="middle" font-size="11" fill="#059669">enter at the doorway, exit at the guard</text>
 </g>
 </svg>`
 }
@@ -3635,47 +3635,47 @@ function os2RTradesLedgerSvg(): string {
   const fam = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   return `<svg viewBox="0 0 880 440" role="img" aria-label="The honest trades ledger, four rows: fork gains simplicity and pays the copy price; the one-to-one model gains parallelism and pays the kernel-thread cost; shared memory gains speed and pays the unsynchronised danger; message passing gains safety walls and pays the copies.">
 <g ${fam}>
-<text x="440" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE HONEST TRADES LEDGER — WHAT UNIT 2 GAINS, WHAT IT PAYS</text>
-<rect x="20" y="48" width="840" height="330" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<rect x="32" y="58" width="816" height="28" fill="#ffedd5"/>
-<text x="95" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">MECHANISM</text>
-<text x="340" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">WHAT YOU GAIN</text>
-<text x="685" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">WHAT YOU PAY</text>
-<line x1="170" y1="90" x2="170" y2="376" stroke="#fcd34d" stroke-width="1"/>
-<line x1="510" y1="90" x2="510" y2="376" stroke="#fcd34d" stroke-width="1"/>
-<line x1="32" y1="156" x2="848" y2="156" stroke="#fcd34d" stroke-width="1"/>
-<line x1="32" y1="230" x2="848" y2="230" stroke="#fcd34d" stroke-width="1"/>
-<line x1="32" y1="304" x2="848" y2="304" stroke="#fcd34d" stroke-width="1"/>
-<text x="95" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">fork()</text>
-<text x="95" y="136" text-anchor="middle" font-size="10.5" fill="#65a30d">seat 2.2</text>
-<text x="340" y="108" text-anchor="middle" font-size="12" fill="#166534">one call, a full copy —</text>
-<text x="340" y="130" text-anchor="middle" font-size="12" fill="#166534">both continue after it</text>
-<text x="685" y="101" text-anchor="middle" font-size="12" fill="#ea580c">the copy price: the whole</text>
-<text x="685" y="123" text-anchor="middle" font-size="12" fill="#ea580c">address space is copied,</text>
-<text x="685" y="145" text-anchor="middle" font-size="12" fill="#ea580c">then replaced by exec()</text>
-<text x="95" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">one-to-one</text>
-<text x="95" y="210" text-anchor="middle" font-size="10.5" fill="#65a30d">seat 2.4</text>
-<text x="340" y="182" text-anchor="middle" font-size="12" fill="#166534">true parallelism — every</text>
-<text x="340" y="204" text-anchor="middle" font-size="12" fill="#166534">user thread a kernel thread</text>
-<text x="685" y="175" text-anchor="middle" font-size="12" fill="#ea580c">the kernel-thread cost —</text>
-<text x="685" y="197" text-anchor="middle" font-size="12" fill="#ea580c">every user thread pays</text>
-<text x="685" y="219" text-anchor="middle" font-size="12" fill="#ea580c">kernel creation</text>
-<text x="95" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">shared memory</text>
-<text x="95" y="284" text-anchor="middle" font-size="10.5" fill="#65a30d">seats 2.4 → ch.4</text>
-<text x="340" y="256" text-anchor="middle" font-size="12" fill="#166534">speed — no kernel copies</text>
-<text x="340" y="278" text-anchor="middle" font-size="12" fill="#166534">on the data path</text>
+<text x="440" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE HONEST TRADES LEDGER — WHAT UNIT 2 GAINS, WHAT IT PAYS</text>
+<rect x="20" y="48" width="840" height="330" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<rect x="32" y="58" width="816" height="28" fill="#e2e8f0"/>
+<text x="95" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">MECHANISM</text>
+<text x="340" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">WHAT YOU GAIN</text>
+<text x="685" y="77" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">WHAT YOU PAY</text>
+<line x1="170" y1="90" x2="170" y2="376" stroke="#94a3b8" stroke-width="1"/>
+<line x1="510" y1="90" x2="510" y2="376" stroke="#94a3b8" stroke-width="1"/>
+<line x1="32" y1="156" x2="848" y2="156" stroke="#94a3b8" stroke-width="1"/>
+<line x1="32" y1="230" x2="848" y2="230" stroke="#94a3b8" stroke-width="1"/>
+<line x1="32" y1="304" x2="848" y2="304" stroke="#94a3b8" stroke-width="1"/>
+<text x="95" y="112" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">fork()</text>
+<text x="95" y="136" text-anchor="middle" font-size="10.5" fill="#64748b">seat 2.2</text>
+<text x="340" y="108" text-anchor="middle" font-size="12" fill="#1e293b">one call, a full copy —</text>
+<text x="340" y="130" text-anchor="middle" font-size="12" fill="#1e293b">both continue after it</text>
+<text x="685" y="101" text-anchor="middle" font-size="12" fill="#7c3aed">the copy price: the whole</text>
+<text x="685" y="123" text-anchor="middle" font-size="12" fill="#7c3aed">address space is copied,</text>
+<text x="685" y="145" text-anchor="middle" font-size="12" fill="#7c3aed">then replaced by exec()</text>
+<text x="95" y="186" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">one-to-one</text>
+<text x="95" y="210" text-anchor="middle" font-size="10.5" fill="#64748b">seat 2.4</text>
+<text x="340" y="182" text-anchor="middle" font-size="12" fill="#1e293b">true parallelism — every</text>
+<text x="340" y="204" text-anchor="middle" font-size="12" fill="#1e293b">user thread a kernel thread</text>
+<text x="685" y="175" text-anchor="middle" font-size="12" fill="#7c3aed">the kernel-thread cost —</text>
+<text x="685" y="197" text-anchor="middle" font-size="12" fill="#7c3aed">every user thread pays</text>
+<text x="685" y="219" text-anchor="middle" font-size="12" fill="#7c3aed">kernel creation</text>
+<text x="95" y="260" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">shared memory</text>
+<text x="95" y="284" text-anchor="middle" font-size="10.5" fill="#64748b">seats 2.4 → ch.4</text>
+<text x="340" y="256" text-anchor="middle" font-size="12" fill="#1e293b">speed — no kernel copies</text>
+<text x="340" y="278" text-anchor="middle" font-size="12" fill="#1e293b">on the data path</text>
 <text x="685" y="249" text-anchor="middle" font-size="12" fill="#dc2626">unsynchronised danger —</text>
 <text x="685" y="271" text-anchor="middle" font-size="12" fill="#dc2626">two writers race on one</text>
 <text x="685" y="293" text-anchor="middle" font-size="12" fill="#dc2626">datum; ch.4 owns the guard</text>
-<text x="95" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">message passing</text>
-<text x="95" y="358" text-anchor="middle" font-size="10.5" fill="#65a30d">seat 2.4</text>
-<text x="340" y="330" text-anchor="middle" font-size="12" fill="#166534">safety walls — the kernel</text>
-<text x="340" y="352" text-anchor="middle" font-size="12" fill="#166534">brokers every send</text>
-<text x="685" y="323" text-anchor="middle" font-size="12" fill="#ea580c">the copies — every message</text>
-<text x="685" y="345" text-anchor="middle" font-size="12" fill="#ea580c">crosses a boundary and</text>
-<text x="685" y="367" text-anchor="middle" font-size="12" fill="#ea580c">is copied</text>
-<text x="440" y="404" text-anchor="middle" font-size="11.5" fill="#0d9488">no entry is free — every mechanism in this unit charges one of these four prices</text>
-<text x="440" y="424" text-anchor="middle" font-size="11.5" fill="#65a30d">section 4 reopens each line — this ledger is the summary, not the argument</text>
+<text x="95" y="334" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">message passing</text>
+<text x="95" y="358" text-anchor="middle" font-size="10.5" fill="#64748b">seat 2.4</text>
+<text x="340" y="330" text-anchor="middle" font-size="12" fill="#1e293b">safety walls — the kernel</text>
+<text x="340" y="352" text-anchor="middle" font-size="12" fill="#1e293b">brokers every send</text>
+<text x="685" y="323" text-anchor="middle" font-size="12" fill="#7c3aed">the copies — every message</text>
+<text x="685" y="345" text-anchor="middle" font-size="12" fill="#7c3aed">crosses a boundary and</text>
+<text x="685" y="367" text-anchor="middle" font-size="12" fill="#7c3aed">is copied</text>
+<text x="440" y="404" text-anchor="middle" font-size="11.5" fill="#059669">no entry is free — every mechanism in this unit charges one of these four prices</text>
+<text x="440" y="424" text-anchor="middle" font-size="11.5" fill="#64748b">section 4 reopens each line — this ledger is the summary, not the argument</text>
 </g>
 </svg>`
 }
@@ -3758,49 +3758,49 @@ function os2RSelfTestSvg(): string {
   return `<svg viewBox="0 0 880 460" role="img" aria-label="The self-test grading panel: a three-rung ladder — L1 recall for questions 1 to 4, L2 combine for questions 5 to 7, L3 synthesize for questions 8 to 10 — beside a score strip out of ten with verdicts from 0 to 5 revisit the seats, 6 to 7 drill the forgettables, 8 to 9 strong, 10 unit closed; the honesty rules beneath.">
 <defs><marker id="os2rLadderArrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker></defs>
 <g ${fam}>
-<text x="440" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE SELF-TEST GRADING PANEL — 10 QUESTIONS · 3 RUNGS · HONEST KEYS</text>
+<text x="440" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE SELF-TEST GRADING PANEL — 10 QUESTIONS · 3 RUNGS · HONEST KEYS</text>
 <line x1="48" y1="404" x2="48" y2="200" stroke="#d97706" stroke-width="2" marker-end="url(#os2rLadderArrow)"/>
-<rect x="70" y="188" width="320" height="64" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
-<text x="230" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">L3 · SYNTHESIZE · Q8–Q10</text>
-<text x="230" y="236" text-anchor="middle" font-size="11" fill="#0f766e">plan threads · choose designs · draft the week</text>
-<rect x="70" y="264" width="320" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-<text x="230" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">L2 · COMBINE · Q5–Q7</text>
-<text x="230" y="312" text-anchor="middle" font-size="11" fill="#0f766e">fork counts · a two-wait state trace · the ring</text>
-<rect x="70" y="340" width="320" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-<text x="230" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">L1 · RECALL · Q1–Q4</text>
-<text x="230" y="388" text-anchor="middle" font-size="11" fill="#0f766e">the five states · fork’s returns · the libraries</text>
-<text x="230" y="432" text-anchor="middle" font-size="11" fill="#0d9488">the ladder climbs: recall → combine → synthesize</text>
-<text x="650" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">GRADE YOURSELF OUT OF 10</text>
+<rect x="70" y="188" width="320" height="64" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="230" y="212" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">L3 · SYNTHESIZE · Q8–Q10</text>
+<text x="230" y="236" text-anchor="middle" font-size="11" fill="#334155">plan threads · choose designs · draft the week</text>
+<rect x="70" y="264" width="320" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+<text x="230" y="288" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">L2 · COMBINE · Q5–Q7</text>
+<text x="230" y="312" text-anchor="middle" font-size="11" fill="#334155">fork counts · a two-wait state trace · the ring</text>
+<rect x="70" y="340" width="320" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+<text x="230" y="364" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">L1 · RECALL · Q1–Q4</text>
+<text x="230" y="388" text-anchor="middle" font-size="11" fill="#334155">the five states · fork’s returns · the libraries</text>
+<text x="230" y="432" text-anchor="middle" font-size="11" fill="#059669">the ladder climbs: recall → combine → synthesize</text>
+<text x="650" y="62" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">GRADE YOURSELF OUT OF 10</text>
 <rect x="470" y="78" width="190" height="26" fill="#dc2626" fill-opacity="0.15" stroke="#dc2626" stroke-width="1.2"/>
-<rect x="660" y="78" width="76" height="26" fill="#ea580c" fill-opacity="0.15" stroke="#ea580c" stroke-width="1.2"/>
+<rect x="660" y="78" width="76" height="26" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.2"/>
 <rect x="736" y="78" width="76" height="26" fill="#d97706" fill-opacity="0.15" stroke="#d97706" stroke-width="1.2"/>
-<rect x="812" y="78" width="38" height="26" fill="#16a34a" fill-opacity="0.15" stroke="#16a34a" stroke-width="1.2"/>
-<line x1="470" y1="104" x2="470" y2="112" stroke="#0d9488" stroke-width="1"/>
-<line x1="546" y1="104" x2="546" y2="112" stroke="#0d9488" stroke-width="1"/>
-<line x1="622" y1="104" x2="622" y2="112" stroke="#0d9488" stroke-width="1"/>
-<line x1="698" y1="104" x2="698" y2="112" stroke="#0d9488" stroke-width="1"/>
-<line x1="774" y1="104" x2="774" y2="112" stroke="#0d9488" stroke-width="1"/>
-<line x1="850" y1="104" x2="850" y2="112" stroke="#0d9488" stroke-width="1"/>
-<text x="470" y="126" text-anchor="middle" font-size="11" fill="#0f766e">0</text>
-<text x="546" y="126" text-anchor="middle" font-size="11" fill="#0f766e">2</text>
-<text x="622" y="126" text-anchor="middle" font-size="11" fill="#0f766e">4</text>
-<text x="698" y="126" text-anchor="middle" font-size="11" fill="#0f766e">6</text>
-<text x="774" y="126" text-anchor="middle" font-size="11" fill="#0f766e">8</text>
-<text x="850" y="126" text-anchor="middle" font-size="11" fill="#0f766e">10</text>
+<rect x="812" y="78" width="38" height="26" fill="#2563eb" fill-opacity="0.15" stroke="#2563eb" stroke-width="1.2"/>
+<line x1="470" y1="104" x2="470" y2="112" stroke="#059669" stroke-width="1"/>
+<line x1="546" y1="104" x2="546" y2="112" stroke="#059669" stroke-width="1"/>
+<line x1="622" y1="104" x2="622" y2="112" stroke="#059669" stroke-width="1"/>
+<line x1="698" y1="104" x2="698" y2="112" stroke="#059669" stroke-width="1"/>
+<line x1="774" y1="104" x2="774" y2="112" stroke="#059669" stroke-width="1"/>
+<line x1="850" y1="104" x2="850" y2="112" stroke="#059669" stroke-width="1"/>
+<text x="470" y="126" text-anchor="middle" font-size="11" fill="#334155">0</text>
+<text x="546" y="126" text-anchor="middle" font-size="11" fill="#334155">2</text>
+<text x="622" y="126" text-anchor="middle" font-size="11" fill="#334155">4</text>
+<text x="698" y="126" text-anchor="middle" font-size="11" fill="#334155">6</text>
+<text x="774" y="126" text-anchor="middle" font-size="11" fill="#334155">8</text>
+<text x="850" y="126" text-anchor="middle" font-size="11" fill="#334155">10</text>
 <rect x="470" y="143" width="10" height="10" rx="2" fill="#dc2626" fill-opacity="0.8"/>
 <text x="488" y="152" font-size="11.5" fill="#dc2626">0–5 · revisit — return to the seats your misses name</text>
-<rect x="470" y="171" width="10" height="10" rx="2" fill="#ea580c" fill-opacity="0.8"/>
-<text x="488" y="180" font-size="11.5" fill="#ea580c">6–7 · pass with gaps — drill the forgettables (§6)</text>
+<rect x="470" y="171" width="10" height="10" rx="2" fill="#7c3aed" fill-opacity="0.8"/>
+<text x="488" y="180" font-size="11.5" fill="#7c3aed">6–7 · pass with gaps — drill the forgettables (§6)</text>
 <rect x="470" y="199" width="10" height="10" rx="2" fill="#d97706" fill-opacity="0.8"/>
 <text x="488" y="208" font-size="11.5" fill="#d97706">8–9 · strong — the one-week drill holds it</text>
-<rect x="470" y="227" width="10" height="10" rx="2" fill="#16a34a" fill-opacity="0.8"/>
-<text x="488" y="236" font-size="11.5" fill="#16a34a">10 · unit closed — walk to ch.3’s door</text>
-<rect x="450" y="280" width="400" height="132" rx="10" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.4"/>
-<text x="650" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e">THE HONESTY RULES</text>
-<text x="650" y="328" text-anchor="middle" font-size="11" fill="#166534">a rung scores only when its census is complete</text>
-<text x="650" y="350" text-anchor="middle" font-size="11" fill="#166534">half-recalled states are wrong states</text>
-<text x="650" y="372" text-anchor="middle" font-size="11" fill="#166534">log every miss against its seat: 2.1 · 2.2 · 2.3 · 2.4</text>
-<text x="650" y="394" text-anchor="middle" font-size="11" fill="#166534">the reader grades — the book keeps the keys</text>
+<rect x="470" y="227" width="10" height="10" rx="2" fill="#2563eb" fill-opacity="0.8"/>
+<text x="488" y="236" font-size="11.5" fill="#2563eb">10 · unit closed — walk to ch.3’s door</text>
+<rect x="450" y="280" width="400" height="132" rx="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4"/>
+<text x="650" y="304" text-anchor="middle" font-size="12" font-weight="700" fill="#334155">THE HONESTY RULES</text>
+<text x="650" y="328" text-anchor="middle" font-size="11" fill="#1e293b">a rung scores only when its census is complete</text>
+<text x="650" y="350" text-anchor="middle" font-size="11" fill="#1e293b">half-recalled states are wrong states</text>
+<text x="650" y="372" text-anchor="middle" font-size="11" fill="#1e293b">log every miss against its seat: 2.1 · 2.2 · 2.3 · 2.4</text>
+<text x="650" y="394" text-anchor="middle" font-size="11" fill="#1e293b">the reader grades — the book keeps the keys</text>
 </g>
 </svg>`
 }
@@ -3842,39 +3842,39 @@ export const blocks2Rb: Block[] = [
 function os2RWeekPlanSvg(): string {
   const fam = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const card = (x: number, y: number, tag: string, tagColor: string, day: string, name: string, lines: string[]): string => {
-    const body = lines.map((l, i) => `<text x="${x + 18}" y="${y + 84 + i * 20}" font-size="11" fill="#0f766e">${l}</text>`).join('\n')
-    return `<rect x="${x}" y="${y}" width="205" height="140" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    const body = lines.map((l, i) => `<text x="${x + 18}" y="${y + 84 + i * 20}" font-size="11" fill="#334155">${l}</text>`).join('\n')
+    return `<rect x="${x}" y="${y}" width="205" height="140" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
 <rect x="${x}" y="${y + 10}" width="6" height="120" rx="3" fill="${tagColor}" fill-opacity="0.75"/>
-<text x="${x + 18}" y="${y + 27}" font-size="12.5" font-weight="700" fill="#166534">${day}</text>
+<text x="${x + 18}" y="${y + 27}" font-size="12.5" font-weight="700" fill="#1e293b">${day}</text>
 <text x="${x + 193}" y="${y + 27}" text-anchor="end" font-size="10.5" font-weight="700" fill="${tagColor}">${tag}</text>
-<line x1="${x + 14}" y1="${y + 38}" x2="${x + 191}" y2="${y + 38}" stroke="#fcd34d" stroke-width="1"/>
-<text x="${x + 18}" y="${y + 62}" font-size="12" font-weight="700" fill="#166534">${name}</text>
+<line x1="${x + 14}" y1="${y + 38}" x2="${x + 191}" y2="${y + 38}" stroke="#94a3b8" stroke-width="1"/>
+<text x="${x + 18}" y="${y + 62}" font-size="12" font-weight="700" fill="#1e293b">${name}</text>
 ${body}`
   }
   return `<svg viewBox="0 0 900 430" role="img" aria-label="The one-week drill calendar: day one the state census, day two fork arithmetic, day three the library census and IEEE 1003.1c, day four the own and share census, day five the models and the four-slot ring, day six the self-test re-run, day seven the doorstep to chapters 3 and 4, with a legend splitting keepers from forgettables.">
 <g ${fam}>
-<text x="450" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE ONE-WEEK DRILL CALENDAR — SEVEN DAYS AGAINST THE UNIT’S CENSUSES</text>
-${card(22, 52, 'KEEPER', '#16a34a', 'DAY 1 · MON', 'the state census', ['draw the five states', 'name the six transitions', 'say the single-core law'])}
-${card(239, 52, 'KEEPER', '#16a34a', 'DAY 2 · TUE', 'the fork arithmetic', ['3 forks → 2³ = 8 (7 children)', '4 forks → 16 (15 children)', 'a wait between: n + 1'])}
-${card(456, 52, 'FORGETTABLE', '#ea580c', 'DAY 3 · WED', 'the library census', ['Pthreads · Windows · Java', 'IEEE 1003.1c — a spec,', 'Java rides the host library'])}
-${card(673, 52, 'KEEPER', '#16a34a', 'DAY 4 · THU', 'the own/share census', ['owns: stack · regs · PC · SP', 'shares: code · data · heap,', 'files · signals · 4 benefits'])}
-${card(22, 208, 'FORGETTABLE', '#ea580c', 'DAY 5 · FRI', 'models &amp; the ring', ['many-to-one · one-to-one', 'many-to-many', 'ring 0→1→2→3→0 · count 0…4'])}
+<text x="450" y="30" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE ONE-WEEK DRILL CALENDAR — SEVEN DAYS AGAINST THE UNIT’S CENSUSES</text>
+${card(22, 52, 'KEEPER', '#2563eb', 'DAY 1 · MON', 'the state census', ['draw the five states', 'name the six transitions', 'say the single-core law'])}
+${card(239, 52, 'KEEPER', '#2563eb', 'DAY 2 · TUE', 'the fork arithmetic', ['3 forks → 2³ = 8 (7 children)', '4 forks → 16 (15 children)', 'a wait between: n + 1'])}
+${card(456, 52, 'FORGETTABLE', '#7c3aed', 'DAY 3 · WED', 'the library census', ['Pthreads · Windows · Java', 'IEEE 1003.1c — a spec,', 'Java rides the host library'])}
+${card(673, 52, 'KEEPER', '#2563eb', 'DAY 4 · THU', 'the own/share census', ['owns: stack · regs · PC · SP', 'shares: code · data · heap,', 'files · signals · 4 benefits'])}
+${card(22, 208, 'FORGETTABLE', '#7c3aed', 'DAY 5 · FRI', 'models &amp; the ring', ['many-to-one · one-to-one', 'many-to-many', 'ring 0→1→2→3→0 · count 0…4'])}
 ${card(239, 208, 'RE-RUN', '#d97706', 'DAY 6 · SAT', 'the self-test, again', ['all ten, closed book', 'grade against the panel', 'log the misses by seat'])}
-${card(456, 208, 'DOORSTEP', '#0d9488', 'DAY 7 · SUN', 'the doorstep', ['ch.3 takes the ready queue', 'ch.4 guards the buffer', 'the GATE register: fork counts'])}
-<rect x="673" y="208" width="205" height="140" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="691" y="235" font-size="12.5" font-weight="700" fill="#166534">THE SPLIT</text>
-<text x="866" y="235" text-anchor="end" font-size="10.5" font-weight="700" fill="#65a30d">§6</text>
-<line x1="687" y1="246" x2="864" y2="246" stroke="#fcd34d" stroke-width="1"/>
-<rect x="691" y="257" width="10" height="10" rx="2" fill="#16a34a" fill-opacity="0.8"/>
-<text x="707" y="266" font-size="11" fill="#166534">keeper — load-bearing census</text>
-<rect x="691" y="279" width="10" height="10" rx="2" fill="#ea580c" fill-opacity="0.8"/>
-<text x="707" y="288" font-size="11" fill="#166534">forgettable — names, numbers</text>
+${card(456, 208, 'DOORSTEP', '#059669', 'DAY 7 · SUN', 'the doorstep', ['ch.3 takes the ready queue', 'ch.4 guards the buffer', 'the GATE register: fork counts'])}
+<rect x="673" y="208" width="205" height="140" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="691" y="235" font-size="12.5" font-weight="700" fill="#1e293b">THE SPLIT</text>
+<text x="866" y="235" text-anchor="end" font-size="10.5" font-weight="700" fill="#64748b">§6</text>
+<line x1="687" y1="246" x2="864" y2="246" stroke="#94a3b8" stroke-width="1"/>
+<rect x="691" y="257" width="10" height="10" rx="2" fill="#2563eb" fill-opacity="0.8"/>
+<text x="707" y="266" font-size="11" fill="#1e293b">keeper — load-bearing census</text>
+<rect x="691" y="279" width="10" height="10" rx="2" fill="#7c3aed" fill-opacity="0.8"/>
+<text x="707" y="288" font-size="11" fill="#1e293b">forgettable — names, numbers</text>
 <rect x="691" y="301" width="10" height="10" rx="2" fill="#d97706" fill-opacity="0.8"/>
-<text x="707" y="310" font-size="11" fill="#166534">re-run — grade honestly</text>
-<rect x="691" y="323" width="10" height="10" rx="2" fill="#0d9488" fill-opacity="0.8"/>
-<text x="707" y="332" font-size="11" fill="#166534">doorstep — the handoff ahead</text>
-<text x="450" y="386" text-anchor="middle" font-size="11.5" fill="#0d9488">pass mark: a day is done only when its census is complete — every name exact, every count right</text>
-<text x="450" y="408" text-anchor="middle" font-size="11.5" fill="#65a30d">day 6 is the honest gate — 10 of 10 closes the unit</text>
+<text x="707" y="310" font-size="11" fill="#1e293b">re-run — grade honestly</text>
+<rect x="691" y="323" width="10" height="10" rx="2" fill="#059669" fill-opacity="0.8"/>
+<text x="707" y="332" font-size="11" fill="#1e293b">doorstep — the handoff ahead</text>
+<text x="450" y="386" text-anchor="middle" font-size="11.5" fill="#059669">pass mark: a day is done only when its census is complete — every name exact, every count right</text>
+<text x="450" y="408" text-anchor="middle" font-size="11.5" fill="#64748b">day 6 is the honest gate — 10 of 10 closes the unit</text>
 </g>
 </svg>`
 }

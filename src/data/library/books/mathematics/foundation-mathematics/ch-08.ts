@@ -3190,17 +3190,17 @@ export const chapter08: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the parallelogram and the rhombus — two borrowed fills</text>
   <polygon points="80,270 360,270 410,150 130,150" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
   <rect x="80" y="150" width="280" height="120" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
-  <polygon points="360,150 410,150 360,270" fill="#f59e0b" opacity="0.2" stroke="#f59e0b" stroke-width="1.4"/>
-  <polygon points="80,150 130,150 80,270" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <path d="M 410 135 Q 265 85 100 135" fill="none" stroke="#f59e0b" stroke-width="1.3"/>
-  <polygon points="100,135 109,131 109,139" fill="#f59e0b"/>
+  <polygon points="360,150 410,150 360,270" fill="#d97706" opacity="0.2" stroke="#d97706" stroke-width="1.4"/>
+  <polygon points="80,150 130,150 80,270" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 410 135 Q 265 85 100 135" fill="none" stroke="#d97706" stroke-width="1.3"/>
+  <polygon points="100,135 109,131 109,139" fill="#d97706"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="292" font-size="12" fill="currentColor" text-anchor="middle">base b</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="215" font-size="12" fill="currentColor" text-anchor="end">height h</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="310" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">(a) the shear</text>
   <polygon points="460,200 560,140 660,200 560,260" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
   <line x1="460" y1="200" x2="660" y2="200" stroke="currentColor" stroke-width="1.4"/>
   <line x1="560" y1="140" x2="560" y2="260" stroke="currentColor" stroke-width="1.4"/>
-  <polygon points="560,200 660,200 560,260" fill="#f59e0b" opacity="0.15"/>
+  <polygon points="560,200 660,200 560,260" fill="#d97706" opacity="0.15"/>
   <path d="M 568 200 L 568 208 L 560 208" fill="none" stroke="currentColor" stroke-width="1"/>
   <circle cx="560" cy="200" r="2.5" fill="currentColor"/>
   <line x1="460" y1="205" x2="460" y2="301" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>

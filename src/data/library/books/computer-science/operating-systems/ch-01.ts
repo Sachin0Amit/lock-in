@@ -38,9 +38,9 @@ import type { Block, Chapter, Lesson } from '../../../types'
    (palette law: vivid warm hexes only; no blue/indigo anywhere)
    ===================================================================== */
 const os11aC = {
-  green: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626',
-  panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4',
+  green: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626',
+  panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8',
   white: '#ffffff',
 }
 const os11aFont = 'ui-sans-serif, system-ui, sans-serif'
@@ -171,9 +171,9 @@ export const blocks11a: Block[] = [
    (self-contained: palette law, thin-line law, warm hexes only)
    ===================================================================== */
 const os11bC = {
-  green: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626',
-  panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4',
+  green: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626',
+  panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8',
   white: '#ffffff',
 }
 const os11bFont = 'ui-sans-serif, system-ui, sans-serif'
@@ -300,9 +300,9 @@ export const blocks11b: Block[] = [
    (self-contained: palette law, thin-line law, warm hexes only)
    ===================================================================== */
 const os11cC = {
-  green: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626',
-  panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4',
+  green: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626',
+  panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8',
   white: '#ffffff',
 }
 const os11cFont = 'ui-sans-serif, system-ui, sans-serif'
@@ -615,17 +615,17 @@ export const blocks11c: Block[] = [
 // SVG kit for this part: the mode-transition diagram (Figure kit file a).
 // House palette: the vivid warm figure law (no blue, no indigo).
 // ---------------------------------------------------------------------------
-const os12aInk = '#166534'
-const os12aMid = '#65a30d'
-const os12aTeal = '#0d9488'
-const os12aTealInk = '#0f766e'
+const os12aInk = '#1e293b'
+const os12aMid = '#64748b'
+const os12aTeal = '#059669'
+const os12aTealInk = '#334155'
 const os12aAmber = '#d97706'
-const os12aOrange = '#ea580c'
+const os12aOrange = '#7c3aed'
 const os12aRed = '#dc2626'
-const os12aGreen = '#16a34a'
-const os12aPanel = '#fef3c7'
-const os12aPanel2 = '#ffedd5'
-const os12aSep = '#fcd34d'
+const os12aGreen = '#2563eb'
+const os12aPanel = '#e2e8f0'
+const os12aPanel2 = '#e2e8f0'
+const os12aSep = '#94a3b8'
 const os12aWhite = '#ffffff'
 const os12aFont = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -773,17 +773,17 @@ export const blocks12a: Block[] = [
 // SVG kit for this part: the six-category honeycomb and the write() walk.
 // House palette: the vivid warm figure law (no blue, no indigo).
 // ---------------------------------------------------------------------------
-const os12bInk = '#166534'
-const os12bMid = '#65a30d'
-const os12bTeal = '#0d9488'
-const os12bTealInk = '#0f766e'
+const os12bInk = '#1e293b'
+const os12bMid = '#64748b'
+const os12bTeal = '#059669'
+const os12bTealInk = '#334155'
 const os12bAmber = '#d97706'
-const os12bOrange = '#ea580c'
+const os12bOrange = '#7c3aed'
 const os12bRed = '#dc2626'
-const os12bGreen = '#16a34a'
-const os12bPanel = '#fef3c7'
-const os12bPanel2 = '#ffedd5'
-const os12bSep = '#fcd34d'
+const os12bGreen = '#2563eb'
+const os12bPanel = '#e2e8f0'
+const os12bPanel2 = '#e2e8f0'
+const os12bSep = '#94a3b8'
 const os12bWhite = '#ffffff'
 const os12bFont = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -1045,18 +1045,18 @@ export const blocks12b: Block[] = [
 // anatomy, the ioctl category-placement strip, the mode-bit timeline.
 // House palette: the vivid warm figure law (no blue, no indigo).
 // ---------------------------------------------------------------------------
-const os12cInk = '#166534'
-const os12cMid = '#65a30d'
-const os12cTeal = '#0d9488'
-const os12cTealInk = '#0f766e'
+const os12cInk = '#1e293b'
+const os12cMid = '#64748b'
+const os12cTeal = '#059669'
+const os12cTealInk = '#334155'
 const os12cAmber = '#d97706'
-const os12cOrange = '#ea580c'
+const os12cOrange = '#7c3aed'
 const os12cRed = '#dc2626'
-const os12cGreen = '#16a34a'
-const os12cPanel = '#fef3c7'
-const os12cPanel2 = '#ffedd5'
-const os12cSep = '#fcd34d'
-const os12cFaint = '#5eead4'
+const os12cGreen = '#2563eb'
+const os12cPanel = '#e2e8f0'
+const os12cPanel2 = '#e2e8f0'
+const os12cSep = '#94a3b8'
+const os12cFaint = '#94a3b8'
 const os12cWhite = '#ffffff'
 const os12cFont = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -1170,14 +1170,14 @@ function os12ModeBitTimelineSvg(): string {
   p.push(os12cLine(64, 160, 648, 160, os12cFaint, 1, '3 4'))
   p.push(os12cTxt(56, 104, '1', 13, os12cAmber, 'middle', '700'))
   p.push(os12cTxt(56, 164, '0', 13, os12cAmber, 'middle', '700'))
-  p.push('<polyline points="70,100 190,100 190,160 330,160 330,100 450,100 450,160 640,160" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>')
+  p.push('<polyline points="70,100 190,100 190,160 330,160 330,100 450,100 450,160 640,160" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>')
   p.push('<circle cx="640" cy="160" r="4.5" fill="#dc2626"/>')
   p.push(os12cTxt(130, 92, 'user code', 12, os12cInk))
   p.push(os12cTxt(260, 182, 'sys_write runs', 12, os12cInk))
   p.push(os12cTxt(390, 92, 'user code resumes', 12, os12cInk))
   p.push(os12cTxt(545, 182, 'exit_group · no return', 12, os12cInk))
   p.push(os12cLine(50, 200, 700, 200, os12cMid, 1.6))
-  p.push('<polygon points="708,200 698,195.5 698,204.5" fill="#65a30d"/>')
+  p.push('<polygon points="708,200 698,195.5 698,204.5" fill="#64748b"/>')
   p.push(os12cTxt(700, 222, 'time', 12, os12cMid, 'end'))
   p.push(os12cLine(190, 168, 190, 200, os12cAmber, 1.2))
   p.push(os12cLine(330, 168, 330, 200, os12cAmber, 1.2))
@@ -1390,36 +1390,36 @@ export const blocks12c: Block[] = [
  * Seat 1.3 — The Structures Census (os-the-structures-census).
  * Section A: self-contained SVG builders (prefix os13…) + the FIRST third
  * of the lesson blocks (opening + the monolithic structure).
- * Palette law: structure strokes #16a34a · primary ink #166534 · mid text
- * #65a30d · captions/light strokes #0d9488 · teal text #0f766e · connectors
- * #d97706 · accent #ea580c · warning #dc2626 · panel fills #fef3c7/#ffedd5 ·
- * separators #fcd34d · faint dots #5eead4 · white only inside filled shapes.
+ * Palette law: structure strokes #2563eb · primary ink #1e293b · mid text
+ * #64748b · captions/light strokes #059669 · teal text #334155 · connectors
+ * #d97706 · accent #7c3aed · warning #dc2626 · panel fills #e2e8f0/#e2e8f0 ·
+ * separators #94a3b8 · faint dots #94a3b8 · white only inside filled shapes.
  */
 
 /* Figure 1 — THE's six-level ladder (Dijkstra 1968, EWD196). */
 export function os13LadderSvg(): string {
   const band = (y: number, fill: string, stroke: string, sw: number, main: string, sub: string): string =>
     `<rect x="100" y="${y}" width="410" height="56" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>` +
-    `<text x="305" y="${y + 23}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${main}</text>` +
-    `<text x="305" y="${y + 42}" text-anchor="middle" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${sub}</text>`
+    `<text x="305" y="${y + 23}" text-anchor="middle" font-size="13.5" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${main}</text>` +
+    `<text x="305" y="${y + 42}" text-anchor="middle" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${sub}</text>`
   return `<svg viewBox="0 0 620 484" role="img" aria-label="THE multiprogramming system, Dijkstra 1968: six levels stacked above the hardware, from level 0 processor allocation at the bottom to level 5 the system operator at the top, with side rails noting that each level uses only the levels below and offers services upward.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="310" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">THE multiprogramming system · Dijkstra 1968 (EWD196)</text>
-    ${band(32, '#fef3c7', '#16a34a', 1.5, 'level 5 · the system operator', 'the human at the top — the machine&#8217;s most privileged caller')}
-    ${band(96, '#ffedd5', '#16a34a', 1.5, 'level 4 · user programs', 'user jobs — ALGOL programs among them — execute here')}
-    ${band(160, '#fef3c7', '#16a34a', 1.5, 'level 3 · I/O and buffering', 'drivers and buffers below; abstract devices offered above')}
-    ${band(224, '#ffedd5', '#16a34a', 1.5, 'level 2 · operator-console communication', 'orderly streams between the machine and the console')}
-    ${band(288, '#fef3c7', '#16a34a', 1.5, 'level 1 · memory management', 'allocation and protection, with the drum as backing store')}
-    ${band(352, '#ffedd5', '#ea580c', 2, 'level 0 · processor allocation', 'the multiprogramming nucleus — the CPU switch itself')}
-    <rect x="100" y="416" width="410" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <text x="305" y="437" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">hardware</text>
-    <text x="305" y="456" text-anchor="middle" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the machine beneath — DLD built the gates, COA maps it</text>
+    <text x="310" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">THE multiprogramming system · Dijkstra 1968 (EWD196)</text>
+    ${band(32, '#e2e8f0', '#2563eb', 1.5, 'level 5 · the system operator', 'the human at the top — the machine&#8217;s most privileged caller')}
+    ${band(96, '#e2e8f0', '#2563eb', 1.5, 'level 4 · user programs', 'user jobs — ALGOL programs among them — execute here')}
+    ${band(160, '#e2e8f0', '#2563eb', 1.5, 'level 3 · I/O and buffering', 'drivers and buffers below; abstract devices offered above')}
+    ${band(224, '#e2e8f0', '#2563eb', 1.5, 'level 2 · operator-console communication', 'orderly streams between the machine and the console')}
+    ${band(288, '#e2e8f0', '#2563eb', 1.5, 'level 1 · memory management', 'allocation and protection, with the drum as backing store')}
+    ${band(352, '#e2e8f0', '#7c3aed', 2, 'level 0 · processor allocation', 'the multiprogramming nucleus — the CPU switch itself')}
+    <rect x="100" y="416" width="410" height="52" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <text x="305" y="437" text-anchor="middle" font-size="13" font-weight="600" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">hardware</text>
+    <text x="305" y="456" text-anchor="middle" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the machine beneath — DLD built the gates, COA maps it</text>
     <line x1="66" y1="100" x2="66" y2="428" stroke="#d97706" stroke-width="1.5"/>
     <polygon points="60,428 72,428 66,442" fill="#d97706"/>
-    <text transform="rotate(-90 34 265)" x="34" y="265" text-anchor="middle" font-size="11.5" fill="#0f766e">each level uses only the levels below it</text>
+    <text transform="rotate(-90 34 265)" x="34" y="265" text-anchor="middle" font-size="11.5" fill="#334155">each level uses only the levels below it</text>
     <line x1="560" y1="430" x2="560" y2="102" stroke="#d97706" stroke-width="1.5"/>
     <polygon points="554,102 566,102 560,88" fill="#d97706"/>
-    <text transform="rotate(90 590 265)" x="590" y="265" text-anchor="middle" font-size="11.5" fill="#0f766e">each level offers services to the levels above</text>
+    <text transform="rotate(90 590 265)" x="590" y="265" text-anchor="middle" font-size="11.5" fill="#334155">each level offers services to the levels above</text>
   </g>
 </svg>`
 }
@@ -1428,60 +1428,60 @@ export function os13LadderSvg(): string {
 export function os13MirrorSvg(): string {
   return `<svg viewBox="0 0 640 360" role="img" aria-label="Mirror panel comparing structures: a monolithic kernel holds the file system, CPU scheduler, memory manager and device drivers in one kernel-space address space, entered by a single trap from user applications; a microkernel keeps only IPC, scheduling and basic memory inside, while file, driver and network servers run in user space and every service travels as messages that cross the boundary twice.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="164" y="24" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1" fill="#0f766e">MONOLITHIC</text>
+    <text x="164" y="24" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1" fill="#334155">MONOLITHIC</text>
     <rect x="28" y="40" width="272" height="64" rx="5" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 4"/>
-    <text x="36" y="54" font-size="10.5" fill="#0f766e">user space</text>
-    <rect x="40" y="58" width="116" height="34" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-    <text x="98" y="79" text-anchor="middle" font-size="11.5" fill="#166534">application</text>
-    <rect x="172" y="58" width="116" height="34" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-    <text x="230" y="79" text-anchor="middle" font-size="11.5" fill="#166534">application</text>
+    <text x="36" y="54" font-size="10.5" fill="#334155">user space</text>
+    <rect x="40" y="58" width="116" height="34" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="98" y="79" text-anchor="middle" font-size="11.5" fill="#1e293b">application</text>
+    <rect x="172" y="58" width="116" height="34" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="230" y="79" text-anchor="middle" font-size="11.5" fill="#1e293b">application</text>
     <line x1="28" y1="118" x2="300" y2="118" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
-    <rect x="28" y="130" width="272" height="170" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>
-    <text x="164" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">kernel space — one address space</text>
-    <rect x="40" y="154" width="120" height="30" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-    <text x="100" y="173" text-anchor="middle" font-size="11" fill="#166534">file system</text>
-    <rect x="172" y="154" width="120" height="30" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-    <text x="232" y="173" text-anchor="middle" font-size="11" fill="#166534">CPU scheduler</text>
-    <rect x="40" y="192" width="120" height="30" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-    <text x="100" y="211" text-anchor="middle" font-size="11" fill="#166534">memory manager</text>
-    <rect x="172" y="192" width="120" height="30" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-    <text x="232" y="211" text-anchor="middle" font-size="11" fill="#166534">device drivers</text>
-    <text x="164" y="238" text-anchor="middle" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">one trap — then plain function calls</text>
+    <rect x="28" y="130" width="272" height="170" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="164" y="146" text-anchor="middle" font-size="10.5" fill="#334155">kernel space — one address space</text>
+    <rect x="40" y="154" width="120" height="30" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="100" y="173" text-anchor="middle" font-size="11" fill="#1e293b">file system</text>
+    <rect x="172" y="154" width="120" height="30" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="232" y="173" text-anchor="middle" font-size="11" fill="#1e293b">CPU scheduler</text>
+    <rect x="40" y="192" width="120" height="30" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="100" y="211" text-anchor="middle" font-size="11" fill="#1e293b">memory manager</text>
+    <rect x="172" y="192" width="120" height="30" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+    <text x="232" y="211" text-anchor="middle" font-size="11" fill="#1e293b">device drivers</text>
+    <text x="164" y="238" text-anchor="middle" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">one trap — then plain function calls</text>
     <text x="164" y="256" text-anchor="middle" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">a buggy driver can kill the whole machine</text>
-    <text x="164" y="274" text-anchor="middle" font-size="10.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">≈ 40,000,000 lines in Linux</text>
-    <text x="164" y="289" text-anchor="middle" font-size="10.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">(39,819,522 at end-2024)</text>
-    <line x1="98" y1="96" x2="98" y2="122" stroke="#ea580c" stroke-width="1.8"/>
-    <polygon points="92,122 104,122 98,130" fill="#ea580c"/>
-    <text x="90" y="110" text-anchor="end" font-size="10.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">one trap</text>
-    <rect x="28" y="318" width="272" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-    <text x="164" y="337" text-anchor="middle" font-size="11.5" fill="#0f766e">hardware</text>
+    <text x="164" y="274" text-anchor="middle" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">≈ 40,000,000 lines in Linux</text>
+    <text x="164" y="289" text-anchor="middle" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">(39,819,522 at end-2024)</text>
+    <line x1="98" y1="96" x2="98" y2="122" stroke="#7c3aed" stroke-width="1.8"/>
+    <polygon points="92,122 104,122 98,130" fill="#7c3aed"/>
+    <text x="90" y="110" text-anchor="end" font-size="10.5" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">one trap</text>
+    <rect x="28" y="318" width="272" height="30" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+    <text x="164" y="337" text-anchor="middle" font-size="11.5" fill="#334155">hardware</text>
     <line x1="164" y1="300" x2="164" y2="310" stroke="#d97706" stroke-width="1.5"/>
     <polygon points="158,310 170,310 164,318" fill="#d97706"/>
-    <text x="476" y="24" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1" fill="#0f766e">MICROKERNEL</text>
+    <text x="476" y="24" text-anchor="middle" font-size="13" font-weight="600" letter-spacing="1" fill="#334155">MICROKERNEL</text>
     <rect x="340" y="40" width="272" height="144" rx="5" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="5 4"/>
-    <text x="604" y="54" text-anchor="end" font-size="10.5" fill="#0f766e">user space</text>
-    <rect x="352" y="58" width="116" height="34" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.3"/>
-    <text x="410" y="79" text-anchor="middle" font-size="11.5" fill="#166534">driver server</text>
-    <rect x="352" y="112" width="116" height="34" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.3"/>
-    <text x="410" y="133" text-anchor="middle" font-size="11.5" fill="#166534">file server</text>
-    <rect x="484" y="78" width="116" height="34" rx="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-    <text x="542" y="99" text-anchor="middle" font-size="11.5" fill="#166534">application</text>
+    <text x="604" y="54" text-anchor="end" font-size="10.5" fill="#334155">user space</text>
+    <rect x="352" y="58" width="116" height="34" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="410" y="79" text-anchor="middle" font-size="11.5" fill="#1e293b">driver server</text>
+    <rect x="352" y="112" width="116" height="34" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="410" y="133" text-anchor="middle" font-size="11.5" fill="#1e293b">file server</text>
+    <rect x="484" y="78" width="116" height="34" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+    <text x="542" y="99" text-anchor="middle" font-size="11.5" fill="#1e293b">application</text>
     <line x1="340" y1="196" x2="612" y2="196" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
-    <rect x="340" y="208" width="272" height="84" rx="5" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>
-    <text x="476" y="224" text-anchor="middle" font-size="10.5" fill="#0f766e">kernel space — the microkernel</text>
-    <text x="476" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">IPC · scheduling · basic memory</text>
-    <text x="476" y="270" text-anchor="middle" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">nothing else lives here</text>
-    <line x1="410" y1="204" x2="410" y2="156" stroke="#ea580c" stroke-width="1.8"/>
-    <polygon points="404,156 416,156 410,147" fill="#ea580c"/>
-    <text x="396" y="172" text-anchor="end" font-size="11" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">message</text>
-    <line x1="542" y1="116" x2="542" y2="200" stroke="#ea580c" stroke-width="1.8"/>
-    <polygon points="536,200 548,200 542,208" fill="#ea580c"/>
-    <text x="556" y="172" text-anchor="start" font-size="11" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">message</text>
-    <rect x="340" y="318" width="272" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-    <text x="476" y="337" text-anchor="middle" font-size="11.5" fill="#0f766e">hardware</text>
+    <rect x="340" y="208" width="272" height="84" rx="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="476" y="224" text-anchor="middle" font-size="10.5" fill="#334155">kernel space — the microkernel</text>
+    <text x="476" y="250" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">IPC · scheduling · basic memory</text>
+    <text x="476" y="270" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">nothing else lives here</text>
+    <line x1="410" y1="204" x2="410" y2="156" stroke="#7c3aed" stroke-width="1.8"/>
+    <polygon points="404,156 416,156 410,147" fill="#7c3aed"/>
+    <text x="396" y="172" text-anchor="end" font-size="11" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">message</text>
+    <line x1="542" y1="116" x2="542" y2="200" stroke="#7c3aed" stroke-width="1.8"/>
+    <polygon points="536,200 548,200 542,208" fill="#7c3aed"/>
+    <text x="556" y="172" text-anchor="start" font-size="11" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">message</text>
+    <rect x="340" y="318" width="272" height="30" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+    <text x="476" y="337" text-anchor="middle" font-size="11.5" fill="#334155">hardware</text>
     <line x1="360" y1="294" x2="360" y2="310" stroke="#d97706" stroke-width="1.5"/>
     <polygon points="354,310 366,310 360,318" fill="#d97706"/>
-    <text x="486" y="306" text-anchor="middle" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">messages: copies + context switches per hop</text>
+    <text x="486" y="306" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">messages: copies + context switches per hop</text>
   </g>
 </svg>`
 }
@@ -1490,35 +1490,35 @@ export function os13MirrorSvg(): string {
 export function os13CensusMapSvg(): string {
   const marker = (cx: number, boxY: number, w: number, fill: string, name: string, tag: string): string => {
     const x = cx - w / 2
-    return `<rect x="${x}" y="${boxY}" width="${w}" height="34" rx="5" fill="${fill}" stroke="#16a34a" stroke-width="1.4"/>` +
-      `<text x="${cx}" y="${boxY + 14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${name}</text>` +
-      `<text x="${cx}" y="${boxY + 27}" text-anchor="middle" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${tag}</text>`
+    return `<rect x="${x}" y="${boxY}" width="${w}" height="34" rx="5" fill="${fill}" stroke="#2563eb" stroke-width="1.4"/>` +
+      `<text x="${cx}" y="${boxY + 14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${name}</text>` +
+      `<text x="${cx}" y="${boxY + 27}" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${tag}</text>`
   }
   const stem = (cx: number, fromY: number): string =>
     `<line x1="${cx}" y1="${fromY}" x2="${cx}" y2="153" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 3"/>` +
-    `<circle cx="${cx}" cy="160" r="5" fill="#ea580c"/>`
+    `<circle cx="${cx}" cy="160" r="5" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 640 280" role="img" aria-label="The structures census as a spectrum of kernel-side footprint: Linux far left as a monolithic system with loadable modules, THE left of center as the layered system, Windows NT and macOS mid-spectrum as hybrids, and QNX far right as the microkernel; performance pulls systems left, reliability pushes them right.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="320" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">the structures census — kernel-side footprint from left to right</text>
-    ${marker(120, 44, 124, '#fef3c7', 'Linux', 'monolithic · modules')}
-    ${marker(340, 44, 104, '#fef3c7', 'Windows NT', 'hybrid')}
-    ${marker(545, 44, 92, '#fef3c7', 'QNX', 'microkernel')}
-    ${marker(215, 92, 128, '#ffedd5', 'THE · 1968', 'layered · six levels')}
-    ${marker(420, 92, 136, '#ffedd5', 'macOS · XNU', 'hybrid · Mach inside')}
+    <text x="320" y="20" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">the structures census — kernel-side footprint from left to right</text>
+    ${marker(120, 44, 124, '#e2e8f0', 'Linux', 'monolithic · modules')}
+    ${marker(340, 44, 104, '#e2e8f0', 'Windows NT', 'hybrid')}
+    ${marker(545, 44, 92, '#e2e8f0', 'QNX', 'microkernel')}
+    ${marker(215, 92, 128, '#e2e8f0', 'THE · 1968', 'layered · six levels')}
+    ${marker(420, 92, 136, '#e2e8f0', 'macOS · XNU', 'hybrid · Mach inside')}
     ${stem(120, 78)}
     ${stem(340, 78)}
     ${stem(545, 78)}
     ${stem(215, 126)}
     ${stem(420, 126)}
-    <line x1="68" y1="160" x2="572" y2="160" stroke="#16a34a" stroke-width="2"/>
-    <polygon points="68,155 54,160 68,165" fill="#16a34a"/>
-    <polygon points="572,155 586,160 572,165" fill="#16a34a"/>
-    <text x="68" y="184" text-anchor="start" font-size="11.5" fill="#0f766e">everything in the kernel</text>
-    <text x="572" y="184" text-anchor="end" font-size="11.5" fill="#0f766e">minimum kernel</text>
-    <text x="68" y="202" text-anchor="start" font-size="10.5" fill="#65a30d">the monolithic pole — one address space</text>
-    <text x="572" y="202" text-anchor="end" font-size="10.5" fill="#65a30d">the microkernel pole — servers in user space</text>
-    <text x="320" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">performance pulls left · reliability pushes right</text>
-    <text x="320" y="252" text-anchor="middle" font-size="11" fill="#65a30d">every shipped system is a settlement between the poles</text>
+    <line x1="68" y1="160" x2="572" y2="160" stroke="#2563eb" stroke-width="2"/>
+    <polygon points="68,155 54,160 68,165" fill="#2563eb"/>
+    <polygon points="572,155 586,160 572,165" fill="#2563eb"/>
+    <text x="68" y="184" text-anchor="start" font-size="11.5" fill="#334155">everything in the kernel</text>
+    <text x="572" y="184" text-anchor="end" font-size="11.5" fill="#334155">minimum kernel</text>
+    <text x="68" y="202" text-anchor="start" font-size="10.5" fill="#64748b">the monolithic pole — one address space</text>
+    <text x="572" y="202" text-anchor="end" font-size="10.5" fill="#64748b">the microkernel pole — servers in user space</text>
+    <text x="320" y="232" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">performance pulls left · reliability pushes right</text>
+    <text x="320" y="252" text-anchor="middle" font-size="11" fill="#64748b">every shipped system is a settlement between the poles</text>
   </g>
 </svg>`
 }
@@ -1527,14 +1527,14 @@ export function os13CensusMapSvg(): string {
 export function os13LevelStripSvg(): string {
   const cell = (x: number, cx: number, fill: string, stroke: string, sw: number, lv: string, d1: string, d2: string): string =>
     `<rect x="${x}" y="96" width="92" height="52" rx="5" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>` +
-    `<text x="${cx}" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${lv}</text>` +
-    `<text x="${cx}" y="129" text-anchor="middle" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${d1}</text>` +
-    `<text x="${cx}" y="143" text-anchor="middle" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${d2}</text>`
+    `<text x="${cx}" y="112" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${lv}</text>` +
+    `<text x="${cx}" y="129" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${d1}</text>` +
+    `<text x="${cx}" y="143" text-anchor="middle" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${d2}</text>`
   const tag = (cx: number, y: number, label: string): string =>
-    `<text x="${cx}" y="${y}" text-anchor="middle" font-size="11" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${label}</text>`
+    `<text x="${cx}" y="${y}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${label}</text>`
   const arrow = (cx: number, fromY: number): string =>
-    `<line x1="${cx}" y1="${fromY}" x2="${cx}" y2="90" stroke="#ea580c" stroke-width="1.4"/>` +
-    `<polygon points="${cx - 6},90 ${cx + 6},90 ${cx},97" fill="#ea580c"/>`
+    `<line x1="${cx}" y1="${fromY}" x2="${cx}" y2="90" stroke="#7c3aed" stroke-width="1.4"/>` +
+    `<polygon points="${cx - 6},90 ${cx + 6},90 ${cx},97" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 640 200" role="img" aria-label="A placement strip for THE: six level cells from level 0 processor allocation to level 5 the system operator, with five duties mapped above them — page fault service to level 1, console read to level 2, disk buffering to level 3, an ALGOL program to level 4, and an operator command to level 5.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
     ${tag(173, 44, 'page fault service')}
@@ -1547,13 +1547,13 @@ export function os13LevelStripSvg(): string {
     ${arrow(565, 50)}
     ${arrow(271, 78)}
     ${arrow(467, 78)}
-    ${cell(29, 75, '#fef3c7', '#ea580c', 1.8, 'level 0', 'processor', 'allocation')}
-    ${cell(127, 173, '#ffedd5', '#16a34a', 1.4, 'level 1', 'memory', 'management')}
-    ${cell(225, 271, '#fef3c7', '#16a34a', 1.4, 'level 2', 'operator-console', 'communication')}
-    ${cell(323, 369, '#ffedd5', '#16a34a', 1.4, 'level 3', 'I/O and', 'buffering')}
-    ${cell(421, 467, '#fef3c7', '#16a34a', 1.4, 'level 4', 'user', 'programs')}
-    ${cell(519, 565, '#ffedd5', '#16a34a', 1.4, 'level 5', 'the system', 'operator')}
-    <text x="320" y="176" text-anchor="middle" font-size="11" fill="#0f766e">each duty rides at the level that owns its resources — the level law</text>
+    ${cell(29, 75, '#e2e8f0', '#7c3aed', 1.8, 'level 0', 'processor', 'allocation')}
+    ${cell(127, 173, '#e2e8f0', '#2563eb', 1.4, 'level 1', 'memory', 'management')}
+    ${cell(225, 271, '#e2e8f0', '#2563eb', 1.4, 'level 2', 'operator-console', 'communication')}
+    ${cell(323, 369, '#e2e8f0', '#2563eb', 1.4, 'level 3', 'I/O and', 'buffering')}
+    ${cell(421, 467, '#e2e8f0', '#2563eb', 1.4, 'level 4', 'user', 'programs')}
+    ${cell(519, 565, '#e2e8f0', '#2563eb', 1.4, 'level 5', 'the system', 'operator')}
+    <text x="320" y="176" text-anchor="middle" font-size="11" fill="#334155">each duty rides at the level that owns its resources — the level law</text>
   </g>
 </svg>`
 }
@@ -1561,27 +1561,27 @@ export function os13LevelStripSvg(): string {
 /* Solution figure — the LKM lifecycle strip. */
 export function os13LkmStripSvg(): string {
   const box = (x: number, cx: number, fill: string, title: string, l1: string, l2: string, l3: string): string =>
-    `<rect x="${x}" y="60" width="112" height="88" rx="6" fill="${fill}" stroke="#16a34a" stroke-width="1.4"/>` +
-    `<text x="${cx}" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${title}</text>` +
-    `<text x="${cx}" y="104" text-anchor="middle" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l1}</text>` +
-    `<text x="${cx}" y="118" text-anchor="middle" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l2}</text>` +
-    `<text x="${cx}" y="132" text-anchor="middle" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l3}</text>`
+    `<rect x="${x}" y="60" width="112" height="88" rx="6" fill="${fill}" stroke="#2563eb" stroke-width="1.4"/>` +
+    `<text x="${cx}" y="84" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${title}</text>` +
+    `<text x="${cx}" y="104" text-anchor="middle" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l1}</text>` +
+    `<text x="${cx}" y="118" text-anchor="middle" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l2}</text>` +
+    `<text x="${cx}" y="132" text-anchor="middle" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${l3}</text>`
   const hop = (fromX: number, toX: number): string =>
-    `<line x1="${fromX}" y1="104" x2="${toX - 6}" y2="104" stroke="#ea580c" stroke-width="1.6"/>` +
-    `<polygon points="${toX - 6},99 ${toX - 6},109 ${toX},104" fill="#ea580c"/>`
+    `<line x1="${fromX}" y1="104" x2="${toX - 6}" y2="104" stroke="#7c3aed" stroke-width="1.6"/>` +
+    `<polygon points="${toX - 6},99 ${toX - 6},109 ${toX},104" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 660 196" role="img" aria-label="The loadable kernel module lifecycle as five stages: a need arises when new hardware lacks a driver, modprobe resolves the module dependencies, insmod links the object code into the running kernel, lsmod lists the loaded modules, and the module can later be unloaded without a reboot.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="330" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">the loadable-kernel-module lifecycle — Linux at run time</text>
-    ${box(18, 74, '#ffedd5', 'the need', 'new hardware,', 'no driver yet', 'in the kernel')}
-    ${box(146, 202, '#fef3c7', 'modprobe', 'resolves the', 'module&#8217;s', 'dependencies')}
-    ${box(274, 330, '#fef3c7', 'insmod', 'links object', 'code into the', 'running kernel')}
-    ${box(402, 458, '#fef3c7', 'lsmod', 'lists every', 'module now', 'loaded')}
-    ${box(530, 586, '#ffedd5', 'unload', 'module leaves', 'kernel space —', 'no reboot')}
+    <text x="330" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">the loadable-kernel-module lifecycle — Linux at run time</text>
+    ${box(18, 74, '#e2e8f0', 'the need', 'new hardware,', 'no driver yet', 'in the kernel')}
+    ${box(146, 202, '#e2e8f0', 'modprobe', 'resolves the', 'module&#8217;s', 'dependencies')}
+    ${box(274, 330, '#e2e8f0', 'insmod', 'links object', 'code into the', 'running kernel')}
+    ${box(402, 458, '#e2e8f0', 'lsmod', 'lists every', 'module now', 'loaded')}
+    ${box(530, 586, '#e2e8f0', 'unload', 'module leaves', 'kernel space —', 'no reboot')}
     ${hop(130, 146)}
     ${hop(258, 274)}
     ${hop(386, 402)}
     ${hop(514, 530)}
-    <text x="330" y="180" text-anchor="middle" font-size="11.5" fill="#0f766e">no kernel rebuild · no reboot · monolithic speed once loaded</text>
+    <text x="330" y="180" text-anchor="middle" font-size="11.5" fill="#334155">no kernel rebuild · no reboot · monolithic speed once loaded</text>
   </g>
 </svg>`
 }
@@ -2172,8 +2172,8 @@ export const blocks13c: Block[] = [
 
 /* ------------------------------------------------------------------ */
 /* SVG builders — seat 1.4, A Linux Boots: the Live Tour               */
-/* Palette law: #16a34a #166534 #65a30d #0d9488 #0f766e #d97706       */
-/* #ea580c #dc2626, fills #fef3c7 #ffedd5, #fcd34d #5eead4,           */
+/* Palette law: #2563eb #1e293b #64748b #059669 #334155 #d97706       */
+/* #7c3aed #dc2626, fills #e2e8f0 #e2e8f0, #94a3b8 #94a3b8,           */
 /* #ffffff only inside filled bars.                                    */
 /* ------------------------------------------------------------------ */
 
@@ -2181,55 +2181,55 @@ export function os14LadderSvg(): string {
   return `<svg viewBox="0 0 740 632" role="img" aria-label="The six-stage Linux boot ladder: from firmware at the bottom through the bootloader, kernel startup, initramfs, init and PID 1, to login at the top, with each stage's blind spot on the left and each hand-off arrow on the right.">
   <defs>
     <marker id="os14arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="370" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">The six-stage boot ladder</text>
-    <text x="235" y="54" text-anchor="end" font-size="11" font-style="italic" fill="#0f766e">what this stage does not know yet</text>
+    <text x="370" y="34" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">The six-stage boot ladder</text>
+    <text x="235" y="54" text-anchor="end" font-size="11" font-style="italic" fill="#334155">what this stage does not know yet</text>
 
-    <rect x="250" y="64" width="240" height="66" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 6 · Login</text>
-    <text x="370" y="114" text-anchor="middle" font-size="11" fill="#0f766e">getty or a display manager logs you in</text>
+    <rect x="250" y="64" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="92" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 6 · Login</text>
+    <text x="370" y="114" text-anchor="middle" font-size="11" fill="#334155">getty or a display manager logs you in</text>
 
-    <rect x="250" y="156" width="240" height="66" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="184" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 5 · init (PID 1)</text>
-    <text x="370" y="206" text-anchor="middle" font-size="11" fill="#0f766e">systemd walks the unit dependency graph</text>
+    <rect x="250" y="156" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="184" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 5 · init (PID 1)</text>
+    <text x="370" y="206" text-anchor="middle" font-size="11" fill="#334155">systemd walks the unit dependency graph</text>
 
-    <rect x="250" y="248" width="240" height="66" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="276" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 4 · initramfs</text>
-    <text x="370" y="298" text-anchor="middle" font-size="11" fill="#0f766e">early user space loads root drivers</text>
+    <rect x="250" y="248" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="276" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 4 · initramfs</text>
+    <text x="370" y="298" text-anchor="middle" font-size="11" fill="#334155">early user space loads root drivers</text>
 
-    <rect x="250" y="340" width="240" height="66" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 3 · Kernel startup</text>
-    <text x="370" y="390" text-anchor="middle" font-size="11" fill="#0f766e">vmlinuz decompresses itself, probes</text>
+    <rect x="250" y="340" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="368" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 3 · Kernel startup</text>
+    <text x="370" y="390" text-anchor="middle" font-size="11" fill="#334155">vmlinuz decompresses itself, probes</text>
 
-    <rect x="250" y="432" width="240" height="66" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="460" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 2 · Bootloader</text>
-    <text x="370" y="482" text-anchor="middle" font-size="11" fill="#0f766e">GRUB2 finds the kernel on /boot</text>
+    <rect x="250" y="432" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="460" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 2 · Bootloader</text>
+    <text x="370" y="482" text-anchor="middle" font-size="11" fill="#334155">GRUB2 finds the kernel on /boot</text>
 
-    <rect x="250" y="524" width="240" height="66" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="552" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">Stage 1 · Firmware</text>
-    <text x="370" y="574" text-anchor="middle" font-size="11" fill="#0f766e">BIOS or UEFI — the first code</text>
+    <rect x="250" y="524" width="240" height="66" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="552" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">Stage 1 · Firmware</text>
+    <text x="370" y="574" text-anchor="middle" font-size="11" fill="#334155">BIOS or UEFI — the first code</text>
 
-    <text x="238" y="93" text-anchor="end" font-size="11" fill="#0f766e">nothing left to load —</text>
-    <text x="238" y="109" text-anchor="end" font-size="11" fill="#0f766e">the session starts here</text>
-    <text x="238" y="185" text-anchor="end" font-size="11" fill="#0f766e">no user yet — the machine</text>
-    <text x="238" y="201" text-anchor="end" font-size="11" fill="#0f766e">is still being built</text>
-    <text x="238" y="277" text-anchor="end" font-size="11" fill="#0f766e">a borrowed root — not</text>
-    <text x="238" y="293" text-anchor="end" font-size="11" fill="#0f766e">yet THE real root</text>
-    <text x="238" y="369" text-anchor="end" font-size="11" fill="#0f766e">its root-disk driver may</text>
-    <text x="238" y="385" text-anchor="end" font-size="11" fill="#0f766e">live on the root itself</text>
-    <text x="238" y="461" text-anchor="end" font-size="11" fill="#0f766e">no kernel drivers — it</text>
-    <text x="238" y="477" text-anchor="end" font-size="11" fill="#0f766e">borrows firmware access</text>
-    <text x="238" y="553" text-anchor="end" font-size="11" fill="#0f766e">no filesystem, no files,</text>
-    <text x="238" y="569" text-anchor="end" font-size="11" fill="#0f766e">no kernel — run sector 0</text>
+    <text x="238" y="93" text-anchor="end" font-size="11" fill="#334155">nothing left to load —</text>
+    <text x="238" y="109" text-anchor="end" font-size="11" fill="#334155">the session starts here</text>
+    <text x="238" y="185" text-anchor="end" font-size="11" fill="#334155">no user yet — the machine</text>
+    <text x="238" y="201" text-anchor="end" font-size="11" fill="#334155">is still being built</text>
+    <text x="238" y="277" text-anchor="end" font-size="11" fill="#334155">a borrowed root — not</text>
+    <text x="238" y="293" text-anchor="end" font-size="11" fill="#334155">yet THE real root</text>
+    <text x="238" y="369" text-anchor="end" font-size="11" fill="#334155">its root-disk driver may</text>
+    <text x="238" y="385" text-anchor="end" font-size="11" fill="#334155">live on the root itself</text>
+    <text x="238" y="461" text-anchor="end" font-size="11" fill="#334155">no kernel drivers — it</text>
+    <text x="238" y="477" text-anchor="end" font-size="11" fill="#334155">borrows firmware access</text>
+    <text x="238" y="553" text-anchor="end" font-size="11" fill="#334155">no filesystem, no files,</text>
+    <text x="238" y="569" text-anchor="end" font-size="11" fill="#334155">no kernel — run sector 0</text>
 
-    <path d="M 490 557 L 512 557 L 512 465 L 498 465" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrA)"/>
-    <path d="M 490 465 L 512 465 L 512 373 L 498 373" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrA)"/>
-    <path d="M 490 373 L 512 373 L 512 281 L 498 281" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrA)"/>
-    <path d="M 490 281 L 512 281 L 512 189 L 498 189" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrA)"/>
-    <path d="M 490 189 L 512 189 L 512 97 L 498 97" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrA)"/>
+    <path d="M 490 557 L 512 557 L 512 465 L 498 465" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrA)"/>
+    <path d="M 490 465 L 512 465 L 512 373 L 498 373" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrA)"/>
+    <path d="M 490 373 L 512 373 L 512 281 L 498 281" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrA)"/>
+    <path d="M 490 281 L 512 281 L 512 189 L 498 189" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrA)"/>
+    <path d="M 490 189 L 512 189 L 512 97 L 498 97" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrA)"/>
 
     <text x="524" y="509" font-size="11" fill="#d97706">runs the loader's first piece —</text>
     <text x="524" y="525" font-size="11" fill="#d97706">sector 0, or a .efi program</text>
@@ -2251,53 +2251,53 @@ export function os14TwoRoadsSvg(): string {
   return `<svg viewBox="0 0 740 396" role="img" aria-label="Two roads to the same door: the BIOS road through the MBR, whose 512-byte sector splits into 446 bootstrap bytes, 64 bytes of partition table and a 2-byte signature, and the UEFI road through the GPT with 128 entries and a FAT32 EFI System Partition holding dot-efi loaders; both roads end at the same door where GRUB loads vmlinuz.">
   <defs>
     <marker id="os14arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="370" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">Two roads to the same door: BIOS → MBR, UEFI → GPT</text>
+    <text x="370" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Two roads to the same door: BIOS → MBR, UEFI → GPT</text>
 
-    <text x="190" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">ROAD A — BIOS + MBR</text>
-    <text x="550" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">ROAD B — UEFI + GPT</text>
+    <text x="190" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">ROAD A — BIOS + MBR</text>
+    <text x="550" y="58" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">ROAD B — UEFI + GPT</text>
 
-    <rect x="40" y="74" width="300" height="42" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-    <text x="190" y="94" text-anchor="middle" font-size="11.5" fill="#166534">BIOS — the 1980s PC firmware</text>
-    <text x="190" y="110" text-anchor="middle" font-size="10.5" fill="#0f766e">reaches disks through legacy services</text>
+    <rect x="40" y="74" width="300" height="42" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="190" y="94" text-anchor="middle" font-size="11.5" fill="#1e293b">BIOS — the 1980s PC firmware</text>
+    <text x="190" y="110" text-anchor="middle" font-size="10.5" fill="#334155">reaches disks through legacy services</text>
 
-    <rect x="400" y="74" width="300" height="42" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-    <text x="550" y="94" text-anchor="middle" font-size="11.5" fill="#166534">UEFI — a small firmware OS</text>
-    <text x="550" y="110" text-anchor="middle" font-size="10.5" fill="#0f766e">navigates filesystems by itself</text>
+    <rect x="400" y="74" width="300" height="42" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="550" y="94" text-anchor="middle" font-size="11.5" fill="#1e293b">UEFI — a small firmware OS</text>
+    <text x="550" y="110" text-anchor="middle" font-size="10.5" fill="#334155">navigates filesystems by itself</text>
 
-    <path d="M 190 116 L 190 138" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrB)"/>
-    <path d="M 550 116 L 550 138" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrB)"/>
+    <path d="M 190 116 L 190 138" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrB)"/>
+    <path d="M 550 116 L 550 138" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrB)"/>
 
-    <rect x="40" y="142" width="300" height="126" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="190" y="160" text-anchor="middle" font-size="11" fill="#166534">BIOS reads sector 0 — the MBR</text>
-    <rect x="54" y="170" width="216" height="26" fill="#16a34a"/>
+    <rect x="40" y="142" width="300" height="126" rx="6" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <text x="190" y="160" text-anchor="middle" font-size="11" fill="#1e293b">BIOS reads sector 0 — the MBR</text>
+    <rect x="54" y="170" width="216" height="26" fill="#2563eb"/>
     <rect x="270" y="170" width="42" height="26" fill="#d97706"/>
-    <rect x="312" y="170" width="14" height="26" fill="#ea580c"/>
+    <rect x="312" y="170" width="14" height="26" fill="#7c3aed"/>
     <text x="162" y="188" text-anchor="middle" font-size="11" fill="#ffffff">446</text>
     <text x="291" y="188" text-anchor="middle" font-size="11" fill="#ffffff">64</text>
     <text x="319" y="188" text-anchor="middle" font-size="10.5" fill="#ffffff">2</text>
-    <text x="54" y="212" font-size="10.5" fill="#166534">446 B — bootstrap code (boot.img)</text>
-    <text x="54" y="226" font-size="10.5" fill="#166534">64 B — partition table: 4 × 16 B</text>
-    <text x="54" y="240" font-size="10.5" fill="#166534">2 B — signature 0x55AA</text>
-    <text x="54" y="258" font-size="11.5" font-weight="600" fill="#ea580c">446 + 64 + 2 = 512 bytes</text>
+    <text x="54" y="212" font-size="10.5" fill="#1e293b">446 B — bootstrap code (boot.img)</text>
+    <text x="54" y="226" font-size="10.5" fill="#1e293b">64 B — partition table: 4 × 16 B</text>
+    <text x="54" y="240" font-size="10.5" fill="#1e293b">2 B — signature 0x55AA</text>
+    <text x="54" y="258" font-size="11.5" font-weight="600" fill="#7c3aed">446 + 64 + 2 = 512 bytes</text>
 
-    <rect x="400" y="142" width="300" height="126" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="550" y="160" text-anchor="middle" font-size="11" fill="#166534">UEFI boots a .efi program from the ESP</text>
-    <text x="550" y="179" text-anchor="middle" font-size="10.5" fill="#0f766e">the ESP is a FAT32 filesystem (grubx64.efi)</text>
-    <text x="550" y="198" text-anchor="middle" font-size="11" fill="#166534">disk format GPT — 128 partition entries</text>
-    <text x="550" y="214" text-anchor="middle" font-size="10.5" fill="#0f766e">entries of 128 bytes sit in LBA 2…33</text>
-    <text x="550" y="231" text-anchor="middle" font-size="10.5" fill="#0f766e">a protective MBR at LBA 0 calms old tools</text>
-    <text x="550" y="248" text-anchor="middle" font-size="10.5" fill="#65a30d">Secure Boot checks signatures first</text>
+    <rect x="400" y="142" width="300" height="126" rx="6" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <text x="550" y="160" text-anchor="middle" font-size="11" fill="#1e293b">UEFI boots a .efi program from the ESP</text>
+    <text x="550" y="179" text-anchor="middle" font-size="10.5" fill="#334155">the ESP is a FAT32 filesystem (grubx64.efi)</text>
+    <text x="550" y="198" text-anchor="middle" font-size="11" fill="#1e293b">disk format GPT — 128 partition entries</text>
+    <text x="550" y="214" text-anchor="middle" font-size="10.5" fill="#334155">entries of 128 bytes sit in LBA 2…33</text>
+    <text x="550" y="231" text-anchor="middle" font-size="10.5" fill="#334155">a protective MBR at LBA 0 calms old tools</text>
+    <text x="550" y="248" text-anchor="middle" font-size="10.5" fill="#64748b">Secure Boot checks signatures first</text>
 
-    <path d="M 190 268 L 190 282 L 300 282 L 300 296" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrB)"/>
-    <path d="M 550 268 L 550 282 L 440 282 L 440 296" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrB)"/>
+    <path d="M 190 268 L 190 282 L 300 282 L 300 296" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrB)"/>
+    <path d="M 550 268 L 550 282 L 440 282 L 440 296" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrB)"/>
 
-    <rect x="200" y="296" width="340" height="58" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="370" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#166534">the same door</text>
-    <text x="370" y="338" text-anchor="middle" font-size="11" fill="#0f766e">GRUB loads vmlinuz and jumps — from either road</text>
+    <rect x="200" y="296" width="340" height="58" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="370" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#1e293b">the same door</text>
+    <text x="370" y="338" text-anchor="middle" font-size="11" fill="#334155">GRUB loads vmlinuz and jumps — from either road</text>
 
     <text x="370" y="384" text-anchor="middle" font-size="11" fill="#d97706">efibootmgr lists boot entries — no EFI variables, no UEFI: you are on the BIOS road</text>
   </g>
@@ -2308,37 +2308,37 @@ export function os14PivotSvg(): string {
   return `<svg viewBox="0 0 740 344" role="img" aria-label="The pivot moment in two panels: before, the initramfs is mounted as the root and its init loads RAID, LVM, NVMe and filesystem drivers to reach the real root named by root=UUID; after the pivot_root call, the real root is mounted read-only first, systemd becomes the true PID 1, and the initramfs contents are freed to save memory.">
   <defs>
     <marker id="os14arrC" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="370" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">The pivot moment: a borrowed root hands / to the real root</text>
+    <text x="370" y="28" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">The pivot moment: a borrowed root hands / to the real root</text>
 
-    <rect x="16" y="48" width="304" height="252" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="168" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">before — stage 4 runs on the initramfs</text>
-    <rect x="36" y="80" width="264" height="60" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="168" y="103" text-anchor="middle" font-size="11.5" fill="#166534">mounted at /: the initramfs</text>
-    <text x="168" y="123" text-anchor="middle" font-size="10.5" fill="#0f766e">a compressed cpio archive in RAM</text>
-    <text x="168" y="158" text-anchor="middle" font-size="10.5" fill="#65a30d">its /init is PID 1 — for now</text>
-    <path d="M 52 168 L 52 204" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrC)"/>
-    <text x="178" y="190" text-anchor="middle" font-size="10.5" fill="#166534">loads RAID · LVM · NVMe · fs modules</text>
-    <rect x="36" y="210" width="264" height="62" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>
-    <text x="168" y="234" text-anchor="middle" font-size="11" fill="#166534">the real root: root=UUID=…</text>
-    <text x="168" y="254" text-anchor="middle" font-size="10.5" fill="#0f766e">on disk — not yet reachable</text>
+    <rect x="16" y="48" width="304" height="252" rx="6" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <text x="168" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">before — stage 4 runs on the initramfs</text>
+    <rect x="36" y="80" width="264" height="60" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="168" y="103" text-anchor="middle" font-size="11.5" fill="#1e293b">mounted at /: the initramfs</text>
+    <text x="168" y="123" text-anchor="middle" font-size="10.5" fill="#334155">a compressed cpio archive in RAM</text>
+    <text x="168" y="158" text-anchor="middle" font-size="10.5" fill="#64748b">its /init is PID 1 — for now</text>
+    <path d="M 52 168 L 52 204" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrC)"/>
+    <text x="178" y="190" text-anchor="middle" font-size="10.5" fill="#1e293b">loads RAID · LVM · NVMe · fs modules</text>
+    <rect x="36" y="210" width="264" height="62" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+    <text x="168" y="234" text-anchor="middle" font-size="11" fill="#1e293b">the real root: root=UUID=…</text>
+    <text x="168" y="254" text-anchor="middle" font-size="10.5" fill="#334155">on disk — not yet reachable</text>
 
-    <rect x="420" y="48" width="304" height="252" rx="6" fill="none" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="572" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#166534">after — the real root takes over</text>
-    <rect x="440" y="80" width="264" height="60" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="572" y="103" text-anchor="middle" font-size="11.5" fill="#166534">the real root is now /</text>
-    <text x="572" y="123" text-anchor="middle" font-size="10.5" fill="#0f766e">mounted read-only first (ro)</text>
-    <text x="572" y="158" text-anchor="middle" font-size="10.5" fill="#65a30d">fsck checks it, then remounts read-write</text>
-    <text x="572" y="182" text-anchor="middle" font-size="11" fill="#166534">the real init execs — systemd as PID 1</text>
-    <rect x="440" y="210" width="264" height="62" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
-    <text x="572" y="234" text-anchor="middle" font-size="11" fill="#166534">the initramfs: pivoted away</text>
-    <text x="572" y="254" text-anchor="middle" font-size="10.5" fill="#0f766e">contents freed to save memory</text>
+    <rect x="420" y="48" width="304" height="252" rx="6" fill="none" stroke="#059669" stroke-width="1.5"/>
+    <text x="572" y="68" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b">after — the real root takes over</text>
+    <rect x="440" y="80" width="264" height="60" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="572" y="103" text-anchor="middle" font-size="11.5" fill="#1e293b">the real root is now /</text>
+    <text x="572" y="123" text-anchor="middle" font-size="10.5" fill="#334155">mounted read-only first (ro)</text>
+    <text x="572" y="158" text-anchor="middle" font-size="10.5" fill="#64748b">fsck checks it, then remounts read-write</text>
+    <text x="572" y="182" text-anchor="middle" font-size="11" fill="#1e293b">the real init execs — systemd as PID 1</text>
+    <rect x="440" y="210" width="264" height="62" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="572" y="234" text-anchor="middle" font-size="11" fill="#1e293b">the initramfs: pivoted away</text>
+    <text x="572" y="254" text-anchor="middle" font-size="10.5" fill="#334155">contents freed to save memory</text>
 
-    <text x="370" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c">pivot_root</text>
-    <path d="M 330 150 L 410 150" fill="none" stroke="#ea580c" stroke-width="2.5" marker-end="url(#os14arrC)"/>
+    <text x="370" y="138" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">pivot_root</text>
+    <path d="M 330 150 L 410 150" fill="none" stroke="#7c3aed" stroke-width="2.5" marker-end="url(#os14arrC)"/>
 
     <text x="370" y="330" text-anchor="middle" font-size="11" fill="#d97706">the kernel never mounts a modular machine's real root directly — the detour is the price</text>
   </g>
@@ -2348,32 +2348,32 @@ export function os14PivotSvg(): string {
 export function os14LogAnatomySvg(): string {
   return `<svg viewBox="0 0 740 300" role="img" aria-label="Anatomy of two boot-log lines: the kernel command line BOOT_IMAGE=/boot/vmlinuz-4.15.0-112-generic root=UUID=17f12d53-… ro quiet splash with its fields labelled, and the systemd line systemd[1]: Detected architecture x86-64 with its fields labelled.">
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="370" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">Two boot-log lines, taken apart</text>
+    <text x="370" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">Two boot-log lines, taken apart</text>
 
-    <rect x="30" y="52" width="680" height="32" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="44" y="72" font-size="11" fill="#166534">Command line: BOOT_IMAGE=/boot/vmlinuz-4.15.0-112-generic root=UUID=17f12d53-… ro quiet splash</text>
+    <rect x="30" y="52" width="680" height="32" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="44" y="72" font-size="11" fill="#1e293b">Command line: BOOT_IMAGE=/boot/vmlinuz-4.15.0-112-generic root=UUID=17f12d53-… ro quiet splash</text>
 
-    <path d="M 250 84 L 250 98" stroke="#0d9488" stroke-width="1.5"/>
-    <path d="M 425 84 L 425 98" stroke="#0d9488" stroke-width="1.5"/>
-    <path d="M 560 84 L 560 98" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="250" y="112" text-anchor="middle" font-size="10.5" fill="#166534">BOOT_IMAGE — GRUB's file</text>
-    <text x="425" y="112" text-anchor="middle" font-size="10.5" fill="#166534">root=UUID — the real root</text>
-    <text x="585" y="112" text-anchor="middle" font-size="10.5" fill="#166534">ro · quiet · splash</text>
-    <text x="250" y="134" text-anchor="middle" font-size="10.5" fill="#65a30d">the kernel image path</text>
-    <text x="425" y="134" text-anchor="middle" font-size="10.5" fill="#65a30d">UUIDs never shuffle; /dev names can</text>
-    <text x="600" y="134" text-anchor="middle" font-size="10.5" fill="#65a30d">read-only until fsck passes</text>
+    <path d="M 250 84 L 250 98" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 425 84 L 425 98" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 560 84 L 560 98" stroke="#059669" stroke-width="1.5"/>
+    <text x="250" y="112" text-anchor="middle" font-size="10.5" fill="#1e293b">BOOT_IMAGE — GRUB's file</text>
+    <text x="425" y="112" text-anchor="middle" font-size="10.5" fill="#1e293b">root=UUID — the real root</text>
+    <text x="585" y="112" text-anchor="middle" font-size="10.5" fill="#1e293b">ro · quiet · splash</text>
+    <text x="250" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">the kernel image path</text>
+    <text x="425" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">UUIDs never shuffle; /dev names can</text>
+    <text x="600" y="134" text-anchor="middle" font-size="10.5" fill="#64748b">read-only until fsck passes</text>
 
-    <rect x="30" y="168" width="680" height="32" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-    <text x="44" y="188" font-size="11" fill="#166534">systemd[1]: Detected architecture x86-64.</text>
+    <rect x="30" y="168" width="680" height="32" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <text x="44" y="188" font-size="11" fill="#1e293b">systemd[1]: Detected architecture x86-64.</text>
 
-    <path d="M 68 200 L 68 212" stroke="#0d9488" stroke-width="1.5"/>
-    <path d="M 108 200 L 108 212" stroke="#0d9488" stroke-width="1.5"/>
-    <path d="M 240 200 L 240 212" stroke="#0d9488" stroke-width="1.5"/>
-    <text x="68" y="228" text-anchor="middle" font-size="10.5" fill="#166534">systemd speaks</text>
-    <text x="160" y="228" text-anchor="middle" font-size="10.5" fill="#166534">[1] — PID 1</text>
-    <text x="400" y="228" text-anchor="middle" font-size="10.5" fill="#166534">user space builds itself</text>
-    <text x="155" y="250" text-anchor="middle" font-size="10.5" fill="#65a30d">every orphan is re-parented to it</text>
-    <text x="400" y="250" text-anchor="middle" font-size="10.5" fill="#65a30d">this is init — systemd on this machine</text>
+    <path d="M 68 200 L 68 212" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 108 200 L 108 212" stroke="#059669" stroke-width="1.5"/>
+    <path d="M 240 200 L 240 212" stroke="#059669" stroke-width="1.5"/>
+    <text x="68" y="228" text-anchor="middle" font-size="10.5" fill="#1e293b">systemd speaks</text>
+    <text x="160" y="228" text-anchor="middle" font-size="10.5" fill="#1e293b">[1] — PID 1</text>
+    <text x="400" y="228" text-anchor="middle" font-size="10.5" fill="#1e293b">user space builds itself</text>
+    <text x="155" y="250" text-anchor="middle" font-size="10.5" fill="#64748b">every orphan is re-parented to it</text>
+    <text x="400" y="250" text-anchor="middle" font-size="10.5" fill="#64748b">this is init — systemd on this machine</text>
 
     <text x="370" y="284" text-anchor="middle" font-size="11" fill="#d97706">read the tour yourself: journalctl -b (this boot) · dmesg (the live kernel ring buffer)</text>
   </g>
@@ -2384,73 +2384,73 @@ export function os14StageStripSvg(): string {
   return `<svg viewBox="0 0 780 232" role="img" aria-label="The six boot stages in order as a horizontal strip: firmware, bootloader, kernel startup, initramfs, init and PID 1, then login; arrows show each stage loading only the next.">
   <defs>
     <marker id="os14arrD" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
   <g font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">The order, settled: what runs before what</text>
-    <text x="25" y="50" font-size="10.5" fill="#65a30d">time flows →</text>
+    <text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">The order, settled: what runs before what</text>
+    <text x="25" y="50" font-size="10.5" fill="#64748b">time flows →</text>
 
     <g>
-      <rect x="25" y="62" width="110" height="120" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-      <rect x="25" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="25" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="25" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="80" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 1</text>
-      <text x="80" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">firmware</text>
-      <text x="80" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">BIOS or UEFI runs</text>
-      <text x="80" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">the first boot code</text>
-      <text x="80" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">(sector 0 or .efi)</text>
+      <text x="80" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">firmware</text>
+      <text x="80" y="118" text-anchor="middle" font-size="10.5" fill="#334155">BIOS or UEFI runs</text>
+      <text x="80" y="132" text-anchor="middle" font-size="10.5" fill="#334155">the first boot code</text>
+      <text x="80" y="146" text-anchor="middle" font-size="10.5" fill="#334155">(sector 0 or .efi)</text>
     </g>
     <g>
-      <rect x="149" y="62" width="110" height="120" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-      <rect x="149" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="149" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="149" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="204" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 2</text>
-      <text x="204" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">bootloader</text>
-      <text x="204" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">GRUB2 finds /boot,</text>
-      <text x="204" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">loads vmlinuz +</text>
-      <text x="204" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">initramfs, jumps</text>
+      <text x="204" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">bootloader</text>
+      <text x="204" y="118" text-anchor="middle" font-size="10.5" fill="#334155">GRUB2 finds /boot,</text>
+      <text x="204" y="132" text-anchor="middle" font-size="10.5" fill="#334155">loads vmlinuz +</text>
+      <text x="204" y="146" text-anchor="middle" font-size="10.5" fill="#334155">initramfs, jumps</text>
     </g>
     <g>
-      <rect x="273" y="62" width="110" height="120" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-      <rect x="273" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="273" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="273" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="328" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 3</text>
-      <text x="328" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">kernel startup</text>
-      <text x="328" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">self-decompresses,</text>
-      <text x="328" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">initializes,</text>
-      <text x="328" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">probes devices</text>
+      <text x="328" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">kernel startup</text>
+      <text x="328" y="118" text-anchor="middle" font-size="10.5" fill="#334155">self-decompresses,</text>
+      <text x="328" y="132" text-anchor="middle" font-size="10.5" fill="#334155">initializes,</text>
+      <text x="328" y="146" text-anchor="middle" font-size="10.5" fill="#334155">probes devices</text>
     </g>
     <g>
-      <rect x="397" y="62" width="110" height="120" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-      <rect x="397" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="397" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="397" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="452" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 4</text>
-      <text x="452" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">initramfs</text>
-      <text x="452" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">the initramfs is</text>
-      <text x="452" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">first root; loads</text>
-      <text x="452" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">drivers, pivot_root</text>
+      <text x="452" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">initramfs</text>
+      <text x="452" y="118" text-anchor="middle" font-size="10.5" fill="#334155">the initramfs is</text>
+      <text x="452" y="132" text-anchor="middle" font-size="10.5" fill="#334155">first root; loads</text>
+      <text x="452" y="146" text-anchor="middle" font-size="10.5" fill="#334155">drivers, pivot_root</text>
     </g>
     <g>
-      <rect x="521" y="62" width="110" height="120" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-      <rect x="521" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="521" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="521" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="576" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 5</text>
-      <text x="576" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">init · PID 1</text>
-      <text x="576" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">systemd walks the</text>
-      <text x="576" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">unit dependency</text>
-      <text x="576" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">graph to the target</text>
+      <text x="576" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">init · PID 1</text>
+      <text x="576" y="118" text-anchor="middle" font-size="10.5" fill="#334155">systemd walks the</text>
+      <text x="576" y="132" text-anchor="middle" font-size="10.5" fill="#334155">unit dependency</text>
+      <text x="576" y="146" text-anchor="middle" font-size="10.5" fill="#334155">graph to the target</text>
     </g>
     <g>
-      <rect x="645" y="62" width="110" height="120" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-      <rect x="645" y="62" width="110" height="20" rx="6" fill="#16a34a"/>
+      <rect x="645" y="62" width="110" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+      <rect x="645" y="62" width="110" height="20" rx="6" fill="#2563eb"/>
       <text x="700" y="76" text-anchor="middle" font-size="10.5" fill="#ffffff">stage 6</text>
-      <text x="700" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#166534">login</text>
-      <text x="700" y="118" text-anchor="middle" font-size="10.5" fill="#0f766e">getty or a display</text>
-      <text x="700" y="132" text-anchor="middle" font-size="10.5" fill="#0f766e">manager starts the</text>
-      <text x="700" y="146" text-anchor="middle" font-size="10.5" fill="#0f766e">login session</text>
+      <text x="700" y="100" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">login</text>
+      <text x="700" y="118" text-anchor="middle" font-size="10.5" fill="#334155">getty or a display</text>
+      <text x="700" y="132" text-anchor="middle" font-size="10.5" fill="#334155">manager starts the</text>
+      <text x="700" y="146" text-anchor="middle" font-size="10.5" fill="#334155">login session</text>
     </g>
 
-    <path d="M 137 122 L 145 122" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrD)"/>
-    <path d="M 261 122 L 269 122" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrD)"/>
-    <path d="M 385 122 L 393 122" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrD)"/>
-    <path d="M 509 122 L 517 122" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrD)"/>
-    <path d="M 633 122 L 641 122" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os14arrD)"/>
+    <path d="M 137 122 L 145 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrD)"/>
+    <path d="M 261 122 L 269 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrD)"/>
+    <path d="M 385 122 L 393 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrD)"/>
+    <path d="M 509 122 L 517 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrD)"/>
+    <path d="M 633 122 L 641 122" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os14arrD)"/>
 
     <text x="390" y="210" text-anchor="middle" font-size="11" fill="#d97706">each stage is only smart enough to load the next — nothing skips ahead</text>
   </g>
@@ -2850,8 +2850,8 @@ export const blocks14c: Block[] = [
 /* ------------------------------------------------------------------ */
 
 function os1RCensusBarSvg(): string {
-  const ink = '#166534', lime = '#65a30d', teal = '#0f766e', tealLine = '#0d9488',
-    green = '#16a34a', orange = '#ea580c'
+  const ink = '#1e293b', lime = '#64748b', teal = '#334155', tealLine = '#059669',
+    green = '#2563eb', orange = '#7c3aed'
   const halo = `stroke="#ffffff" stroke-width="3" paint-order="stroke"`
   const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 11, anchor = 'middle'): string =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
@@ -2870,7 +2870,7 @@ function os1RCensusBarSvg(): string {
   rows.forEach((r, i) => {
     const y = 42 + i * 38
     p.push(T(200, y + 17, r.label, ink, '600', 11, 'end'))
-    const fill = i % 2 === 0 ? '#fef3c7' : '#ffedd5'
+    const fill = i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'
     for (let k = 0; k < r.n; k++) {
       const x = 212 + k * 39
       p.push(`<rect x="${x}" y="${y}" width="36" height="26" rx="4" fill="${fill}" stroke="${green}" stroke-width="1"/>`)
@@ -3026,8 +3026,8 @@ export const blocks1Ra: Block[] = [
 /* ------------------------------------------------------------------ */
 
 function os1RConceptMapSvg(): string {
-  const ink = '#166534', lime = '#65a30d', teal = '#0f766e', tealLine = '#0d9488',
-    green = '#16a34a', amber = '#d97706', orange = '#ea580c'
+  const ink = '#1e293b', lime = '#64748b', teal = '#334155', tealLine = '#059669',
+    green = '#2563eb', amber = '#d97706', orange = '#7c3aed'
   const halo = `stroke="#ffffff" stroke-width="3" paint-order="stroke"`
   const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 11, anchor = 'middle'): string =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
@@ -3045,11 +3045,11 @@ function os1RConceptMapSvg(): string {
   // banner
   p.push(T(500, 26, 'UNIT 1 · WHAT AN OPERATING SYSTEM IS', teal, '700', 12))
   // supply row
-  p.push(box(50, 40, 280, 60, '#ffedd5', amber, 1.5, 6))
+  p.push(box(50, 40, 280, 60, '#e2e8f0', amber, 1.5, 6))
   p.push(T(190, 62, 'computer-fundamentals ch.5', teal, '600', 11))
   p.push(T(190, 78, 'system software = operating system +', ink, 'normal', 10.5))
   p.push(T(190, 91, 'utilities + device drivers', ink, 'normal', 10.5))
-  p.push(box(640, 40, 310, 60, '#ffedd5', amber, 1.5, 6))
+  p.push(box(640, 40, 310, 60, '#e2e8f0', amber, 1.5, 6))
   p.push(T(795, 62, 'COA · DLD — the shelf\'s machine seats', teal, '600', 11))
   p.push(T(795, 78, 'COA owns the processor, memory, buses', ink, 'normal', 10.5))
   p.push(T(795, 91, 'DLD built the gates beneath', ink, 'normal', 10.5))
@@ -3064,7 +3064,7 @@ function os1RConceptMapSvg(): string {
   ]
   seats.forEach((s) => {
     const c = s.x + 105
-    p.push(box(s.x, 150, 210, 80, '#fef3c7', green, 2, 8))
+    p.push(box(s.x, 150, 210, 80, '#e2e8f0', green, 2, 8))
     p.push(T(c, 172, s.tag, amber, '600', 10))
     p.push(T(c, 190, s.name, ink, '700', 13))
     p.push(T(c, 207, s.l1, ink, 'normal', 11))
@@ -3081,7 +3081,7 @@ function os1RConceptMapSvg(): string {
     { y: 388, a: 'the exclusive machine', b: 'cashed in ch.2 + ch.3 · the shared CPU' },
   ]
   pills.forEach((pl) => {
-    p.push(box(30, pl.y, 210, 36, '#ffedd5', amber, 1.5, 17))
+    p.push(box(30, pl.y, 210, 36, '#e2e8f0', amber, 1.5, 17))
     p.push(T(135, pl.y + 14, pl.a, ink, '600', 11.5))
     p.push(T(135, pl.y + 28, pl.b, teal, 'normal', 9.5))
   })
@@ -3099,7 +3099,7 @@ function os1RConceptMapSvg(): string {
   ]
   chs.forEach((c) => {
     const m = c.x + c.w / 2
-    p.push(box(c.x, 540, c.w, 80, '#fef3c7', tealLine, 2, 8))
+    p.push(box(c.x, 540, c.w, 80, '#e2e8f0', tealLine, 2, 8))
     p.push(T(m, 562, c.tag, tealLine, '600', 10))
     p.push(T(m, 580, c.name, ink, '700', 12.5))
     p.push(T(m, 597, c.l1, lime, 'normal', 10))
@@ -3205,7 +3205,7 @@ export const blocks1Rb: Block[] = [
 
 /** L1 solution figure: the six syscall categories with all 13 pinned numbers filed. */
 function os1RCategoryGridSvg(): string {
-  const ink = '#166534', lime = '#65a30d', teal = '#0f766e', tealLine = '#0d9488', green = '#16a34a', orange = '#ea580c'
+  const ink = '#1e293b', lime = '#64748b', teal = '#334155', tealLine = '#059669', green = '#2563eb', orange = '#7c3aed'
   const halo = `stroke="#ffffff" stroke-width="3" paint-order="stroke"`
   const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 10.5, anchor = 'middle'): string =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
@@ -3234,7 +3234,7 @@ function os1RCategoryGridSvg(): string {
   cells.forEach((c, i) => {
     const x = 16 + (i % 3) * 250
     const y = 40 + Math.floor(i / 3) * 134
-    const fill = (i + Math.floor(i / 3)) % 2 === 0 ? '#fef3c7' : '#ffedd5'
+    const fill = (i + Math.floor(i / 3)) % 2 === 0 ? '#e2e8f0' : '#e2e8f0'
     p.push(`<rect x="${x}" y="${y}" width="236" height="120" rx="7" fill="${fill}" stroke="${green}" stroke-width="1.5"/>`)
     const m = x + 118
     p.push(T(m, y + 24, c.title, ink, '700', 11.5))
@@ -3247,7 +3247,7 @@ function os1RCategoryGridSvg(): string {
 
 /** L1 solution figure: the six boot stages in relay order. */
 function os1RBootLadderSvg(): string {
-  const ink = '#166534', lime = '#65a30d', teal = '#0f766e', tealLine = '#0d9488', green = '#16a34a', orange = '#ea580c'
+  const ink = '#1e293b', lime = '#64748b', teal = '#334155', tealLine = '#059669', green = '#2563eb', orange = '#7c3aed'
   const halo = `stroke="#ffffff" stroke-width="3" paint-order="stroke"`
   const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 10.5, anchor = 'middle'): string =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
@@ -3263,7 +3263,7 @@ function os1RBootLadderSvg(): string {
   ]
   stages.forEach((s, i) => {
     const x = 16 + i * 162
-    const fill = i % 2 === 0 ? '#fef3c7' : '#ffedd5'
+    const fill = i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'
     p.push(`<rect x="${x}" y="40" width="138" height="78" rx="7" fill="${fill}" stroke="${green}" stroke-width="1.8"/>`)
     p.push(`<circle cx="${x + 20}" cy="60" r="11" fill="${orange}"/>`)
     p.push(T(x + 20, 64, String(i + 1), '#ffffff', '700', 11))
@@ -3283,7 +3283,7 @@ function os1RBootLadderSvg(): string {
 
 /** L2 solution figure: the mode-transition strip for write(1, "hello\n", 6). */
 function os1RModeStripSvg(): string {
-  const ink = '#166534', lime = '#65a30d', teal = '#0f766e', tealLine = '#0d9488', green = '#16a34a', amber = '#d97706', orange = '#ea580c'
+  const ink = '#1e293b', lime = '#64748b', teal = '#334155', tealLine = '#059669', green = '#2563eb', amber = '#d97706', orange = '#7c3aed'
   const halo = `stroke="#ffffff" stroke-width="3" paint-order="stroke"`
   const T = (x: number, y: number, body: string, fill: string, weight = 'normal', size = 10.5, anchor = 'middle'): string =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" fill="${fill}" ${halo}>${body}</text>`
@@ -3292,7 +3292,7 @@ function os1RModeStripSvg(): string {
   const p: string[] = []
   p.push(T(16, 24, 'write(1, "hello\\n", 6) through the trap', teal, '700', 12.5, 'start'))
   // user band
-  p.push(`<rect x="16" y="40" width="768" height="60" rx="6" fill="#ffedd5" stroke="${amber}" stroke-width="1.5"/>`)
+  p.push(`<rect x="16" y="40" width="768" height="60" rx="6" fill="#e2e8f0" stroke="${amber}" stroke-width="1.5"/>`)
   p.push(T(28, 62, 'USER MODE · mode bit = 1', ink, '700', 11.5, 'start'))
   p.push(badge(250, 62, 1))
   p.push(T(270, 66, 'hello calls write(1, "hello\\n", 6)', ink, '600', 10.5, 'start'))
@@ -3304,7 +3304,7 @@ function os1RModeStripSvg(): string {
   p.push(T(432, 126, 'the trap — number 1 in a register', orange, '600', 10.5, 'start'))
   p.push(T(432, 142, 'hardware flips the bit 1 → 0', ink, 'normal', 10.5, 'start'))
   // kernel band
-  p.push(`<rect x="16" y="160" width="768" height="60" rx="6" fill="#fef3c7" stroke="${green}" stroke-width="1.5"/>`)
+  p.push(`<rect x="16" y="160" width="768" height="60" rx="6" fill="#e2e8f0" stroke="${green}" stroke-width="1.5"/>`)
   p.push(T(28, 182, 'KERNEL MODE · mode bit = 0', ink, '700', 11.5, 'start'))
   p.push(badge(250, 178, 3))
   p.push(T(270, 182, 'dispatch — the table\'s entry 1 runs sys_write', ink, '600', 10.5, 'start'))

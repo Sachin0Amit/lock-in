@@ -54,7 +54,7 @@ const lesson1: Lesson = {
     {
       kind: 'figure',
       caption: 'A coastline and the map that replaces it. The dark jagged line is the territory: every inlet and headland. The green line is the model: four segments that keep the three headlands a ship must round. The map is useful because it leaves the inlets out.',
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" role="img" aria-label="A diagram comparing a jagged coastline with a simplified map line. The dark jagged line is the actual coastline, with every inlet and headland. The green line is a simplified map of four straight segments that keeps three headlands. Labels name the coastline as the territory and the green line as the model, and a note states what the map keeps and what it drops."> <text x="360" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">A map is a model of a coast</text> <path d="M 30 210 L 50 195 L 70 225 L 90 200 L 110 235 L 130 205 L 150 230 L 170 198 L 190 222 L 210 195 L 230 232 L 250 205 L 270 238 L 290 208 L 310 235 L 330 200 L 350 228 L 370 202 L 390 232 L 410 198 L 430 226 L 450 206 L 470 236 L 490 203 L 510 228 L 530 200 L 550 234 L 570 208 L 590 238 L 610 205 L 630 230 L 650 202 L 670 232 L 690 210 L 690 330 L 30 330 Z" fill="#fef3c7" stroke="none"/> <path d="M 30 210 L 50 195 L 70 225 L 90 200 L 110 235 L 130 205 L 150 230 L 170 198 L 190 222 L 210 195 L 230 232 L 250 205 L 270 238 L 290 208 L 310 235 L 330 200 L 350 228 L 370 202 L 390 232 L 410 198 L 430 226 L 450 206 L 470 236 L 490 203 L 510 228 L 530 200 L 550 234 L 570 208 L 590 238 L 610 205 L 630 230 L 650 202 L 670 232 L 690 210" fill="none" stroke="#1c1917" stroke-width="1.8" stroke-linejoin="round"/> <polyline points="30,210 230,215 430,205 690,215" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linejoin="round"/> <circle cx="230" cy="215" r="4.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/> <circle cx="430" cy="205" r="4.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/> <text x="60" y="150" font-size="12.5" font-weight="700" fill="#1c1917">the actual coastline — the territory</text> <text x="60" y="172" font-size="12.5" font-weight="700" fill="#166534">the simplified map line — the model</text> <text x="660" y="150" font-size="11.5" fill="#0f766e">sea</text> <text x="660" y="320" font-size="11.5" fill="#0f766e">land</text> <text x="360" y="356" font-size="12" text-anchor="middle" fill="#0f766e">Kept: the three headlands a ship must round. Dropped: every inlet, rock and tide mark.</text> </svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="100%" role="img" aria-label="A diagram comparing a jagged coastline with a simplified map line. The dark jagged line is the actual coastline, with every inlet and headland. The green line is a simplified map of four straight segments that keeps three headlands. Labels name the coastline as the territory and the green line as the model, and a note states what the map keeps and what it drops."> <text x="360" y="26" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">A map is a model of a coast</text> <path d="M 30 210 L 50 195 L 70 225 L 90 200 L 110 235 L 130 205 L 150 230 L 170 198 L 190 222 L 210 195 L 230 232 L 250 205 L 270 238 L 290 208 L 310 235 L 330 200 L 350 228 L 370 202 L 390 232 L 410 198 L 430 226 L 450 206 L 470 236 L 490 203 L 510 228 L 530 200 L 550 234 L 570 208 L 590 238 L 610 205 L 630 230 L 650 202 L 670 232 L 690 210 L 690 330 L 30 330 Z" fill="#e2e8f0" stroke="none"/> <path d="M 30 210 L 50 195 L 70 225 L 90 200 L 110 235 L 130 205 L 150 230 L 170 198 L 190 222 L 210 195 L 230 232 L 250 205 L 270 238 L 290 208 L 310 235 L 330 200 L 350 228 L 370 202 L 390 232 L 410 198 L 430 226 L 450 206 L 470 236 L 490 203 L 510 228 L 530 200 L 550 234 L 570 208 L 590 238 L 610 205 L 630 230 L 650 202 L 670 232 L 690 210" fill="none" stroke="#1e293b" stroke-width="1.8" stroke-linejoin="round"/> <polyline points="30,210 230,215 430,205 690,215" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/> <circle cx="230" cy="215" r="4.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/> <circle cx="430" cy="205" r="4.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/> <text x="60" y="150" font-size="12.5" font-weight="700" fill="#1e293b">the actual coastline — the territory</text> <text x="60" y="172" font-size="12.5" font-weight="700" fill="#1e293b">the simplified map line — the model</text> <text x="660" y="150" font-size="11.5" fill="#334155">sea</text> <text x="660" y="320" font-size="11.5" fill="#334155">land</text> <text x="360" y="356" font-size="12" text-anchor="middle" fill="#334155">Kept: the three headlands a ship must round. Dropped: every inlet, rock and tide mark.</text> </svg>',
     },
     {
       kind: 'para',
@@ -208,7 +208,7 @@ const lesson1: Lesson = {
     {
       kind: 'figure',
       caption: 'The model-building cycle. Each box is a stage; the short arrows show the order, and the long return arrow shows that a revised model is tested again. The test feeds the revision, and the revision sends the modeler back to the facts.',
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" role="img" aria-label="A flow diagram of the model-building cycle with five boxes labelled observe, abstract, predict, test and revise, joined by arrows in order, and a long return arrow from revise back to observe."> <defs><marker id="arw21" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker></defs> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">The model-building cycle</text> <rect x="20" y="96" width="112" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/> <text x="76" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">Observe</text> <text x="76" y="142" font-size="10.8" text-anchor="middle" fill="#0f766e">collect the facts</text> <text x="76" y="156" font-size="10.8" text-anchor="middle" fill="#0f766e">and the data</text> <rect x="162" y="96" width="112" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/> <text x="218" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">Abstract</text> <text x="218" y="142" font-size="10.8" text-anchor="middle" fill="#0f766e">simplify: keep one</text> <text x="218" y="156" font-size="10.8" text-anchor="middle" fill="#0f766e">relationship</text> <rect x="304" y="96" width="112" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/> <text x="360" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">Predict</text> <text x="360" y="142" font-size="10.8" text-anchor="middle" fill="#0f766e">derive what follows</text> <text x="360" y="156" font-size="10.8" text-anchor="middle" fill="#0f766e">from the assumptions</text> <rect x="446" y="96" width="112" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/> <text x="502" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">Test</text> <text x="502" y="142" font-size="10.8" text-anchor="middle" fill="#0f766e">compare the prediction</text> <text x="502" y="156" font-size="10.8" text-anchor="middle" fill="#0f766e">with the evidence</text> <rect x="588" y="96" width="112" height="68" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/> <text x="644" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">Revise</text> <text x="644" y="142" font-size="10.8" text-anchor="middle" fill="#0f766e">change an assumption</text> <text x="644" y="156" font-size="10.8" text-anchor="middle" fill="#0f766e">and test again</text> <line x1="132" y1="130" x2="156" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="274" y1="130" x2="298" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="416" y1="130" x2="440" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="558" y1="130" x2="582" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <path d="M 644 164 L 644 250 L 76 250 L 76 172" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <text x="360" y="274" font-size="11.8" text-anchor="middle" fill="#0f766e">the cycle begins again with a revised model</text> <text x="360" y="330" font-size="12" text-anchor="middle" fill="#0f766e">Each turn of the cycle narrows the gap between the model and the evidence.</text> </svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="100%" role="img" aria-label="A flow diagram of the model-building cycle with five boxes labelled observe, abstract, predict, test and revise, joined by arrows in order, and a long return arrow from revise back to observe."> <defs><marker id="arw21" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker></defs> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">The model-building cycle</text> <rect x="20" y="96" width="112" height="68" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/> <text x="76" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Observe</text> <text x="76" y="142" font-size="10.8" text-anchor="middle" fill="#334155">collect the facts</text> <text x="76" y="156" font-size="10.8" text-anchor="middle" fill="#334155">and the data</text> <rect x="162" y="96" width="112" height="68" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/> <text x="218" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Abstract</text> <text x="218" y="142" font-size="10.8" text-anchor="middle" fill="#334155">simplify: keep one</text> <text x="218" y="156" font-size="10.8" text-anchor="middle" fill="#334155">relationship</text> <rect x="304" y="96" width="112" height="68" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/> <text x="360" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Predict</text> <text x="360" y="142" font-size="10.8" text-anchor="middle" fill="#334155">derive what follows</text> <text x="360" y="156" font-size="10.8" text-anchor="middle" fill="#334155">from the assumptions</text> <rect x="446" y="96" width="112" height="68" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/> <text x="502" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Test</text> <text x="502" y="142" font-size="10.8" text-anchor="middle" fill="#334155">compare the prediction</text> <text x="502" y="156" font-size="10.8" text-anchor="middle" fill="#334155">with the evidence</text> <rect x="588" y="96" width="112" height="68" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/> <text x="644" y="124" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">Revise</text> <text x="644" y="142" font-size="10.8" text-anchor="middle" fill="#334155">change an assumption</text> <text x="644" y="156" font-size="10.8" text-anchor="middle" fill="#334155">and test again</text> <line x1="132" y1="130" x2="156" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="274" y1="130" x2="298" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="416" y1="130" x2="440" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <line x1="558" y1="130" x2="582" y2="130" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <path d="M 644 164 L 644 250 L 76 250 L 76 172" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#arw21)"/> <text x="360" y="274" font-size="11.8" text-anchor="middle" fill="#334155">the cycle begins again with a revised model</text> <text x="360" y="330" font-size="12" text-anchor="middle" fill="#334155">Each turn of the cycle narrows the gap between the model and the evidence.</text> </svg>',
     },
     {
       kind: 'para',
@@ -547,7 +547,7 @@ const lesson2: Lesson = {
     {
       kind: 'figure',
       caption: 'A production possibility frontier for wheat and cloth. Point A, at 36 million tonnes of wheat and 24 million metres of cloth, lies on the frontier: it is attainable and efficient. Point B, at 24 million tonnes and 16 million metres, is attainable but wasteful, because more wheat could be had with the same cloth. Point C, at 44 million tonnes and 30 million metres, lies beyond the frontier and cannot be reached at present.',
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="100%" role="img" aria-label="A production possibility frontier for wheat and cloth. The curve bows outward from 60 million tonnes of wheat on the vertical axis to 40 million metres of cloth on the horizontal axis. Point A lies on the frontier, point B inside it and point C outside it."> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">A production possibility frontier</text> <path d="M 90 400 L 90 60 L 118 63.5 L 146 68.5 L 174 74.9 L 202 82.7 L 230 91.9 L 258 102.5 L 286 114.5 L 314 128 L 342 142.9 L 370 159.2 L 398 176.9 L 426 196 L 454 216.5 L 482 238.5 L 510 261.9 L 538 286.7 L 566 312.9 L 594 340.5 L 622 369.5 L 650 400 Z" fill="#fef3c7" fill-opacity="0.6" stroke="none"/> <line x1="202" y1="60" x2="202" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="314" y1="60" x2="314" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="426" y1="60" x2="426" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="538" y1="60" x2="538" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="116.7" x2="650" y2="116.7" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="173.3" x2="650" y2="173.3" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="230" x2="650" y2="230" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="286.7" x2="650" y2="286.7" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="343.3" x2="650" y2="343.3" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="400" x2="650" y2="400" stroke="#1c1917" stroke-width="1.6"/> <line x1="90" y1="400" x2="90" y2="60" stroke="#1c1917" stroke-width="1.6"/> <polyline points="90,60 118,63.5 146,68.5 174,74.9 202,82.7 230,91.9 258,102.5 286,114.5 314,128 342,142.9 370,159.2 398,176.9 426,196 454,216.5 482,238.5 510,261.9 538,286.7 566,312.9 594,340.5 622,369.5 650,400" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linejoin="round"/> <text x="104" y="50" font-size="12.5" font-weight="700" fill="#166534">PPF</text> <text x="130" y="386" font-size="11.5" fill="#0f766e">attainable region</text> <circle cx="426" cy="196" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/> <text x="426" y="180" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">A</text> <text x="440" y="190" font-size="11.5" fill="#166534">on the frontier: efficient</text> <circle cx="314" cy="264" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <text x="302" y="258" font-size="13" font-weight="700" text-anchor="end" fill="#ea580c">B</text> <text x="328" y="256" font-size="11.5" fill="#ea580c">inside: attainable</text> <text x="328" y="272" font-size="11.5" fill="#ea580c">but wasteful</text> <circle cx="510" cy="150.7" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.2"/> <text x="498" y="146" font-size="13" font-weight="700" text-anchor="end" fill="#dc2626">C</text> <text x="510" y="130" font-size="11.5" text-anchor="middle" fill="#dc2626">outside: unattainable at present</text> <text x="90" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">0</text> <text x="202" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">8</text> <text x="314" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">16</text> <text x="426" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">24</text> <text x="538" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">32</text> <text x="650" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">40</text> <text x="80" y="404" font-size="11.5" text-anchor="end" fill="#1c1917">0</text> <text x="80" y="347.3" font-size="11.5" text-anchor="end" fill="#1c1917">10</text> <text x="80" y="290.7" font-size="11.5" text-anchor="end" fill="#1c1917">20</text> <text x="80" y="234" font-size="11.5" text-anchor="end" fill="#1c1917">30</text> <text x="80" y="177.3" font-size="11.5" text-anchor="end" fill="#1c1917">40</text> <text x="80" y="120.7" font-size="11.5" text-anchor="end" fill="#1c1917">50</text> <text x="80" y="64" font-size="11.5" text-anchor="end" fill="#1c1917">60</text> <text x="360" y="448" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">Cloth (million metres)</text> <text x="30" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534" transform="rotate(-90 30 230)">Wheat (million tonnes)</text> </svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="100%" role="img" aria-label="A production possibility frontier for wheat and cloth. The curve bows outward from 60 million tonnes of wheat on the vertical axis to 40 million metres of cloth on the horizontal axis. Point A lies on the frontier, point B inside it and point C outside it."> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">A production possibility frontier</text> <path d="M 90 400 L 90 60 L 118 63.5 L 146 68.5 L 174 74.9 L 202 82.7 L 230 91.9 L 258 102.5 L 286 114.5 L 314 128 L 342 142.9 L 370 159.2 L 398 176.9 L 426 196 L 454 216.5 L 482 238.5 L 510 261.9 L 538 286.7 L 566 312.9 L 594 340.5 L 622 369.5 L 650 400 Z" fill="#e2e8f0" fill-opacity="0.6" stroke="none"/> <line x1="202" y1="60" x2="202" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="314" y1="60" x2="314" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="426" y1="60" x2="426" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="538" y1="60" x2="538" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="116.7" x2="650" y2="116.7" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="173.3" x2="650" y2="173.3" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="230" x2="650" y2="230" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="286.7" x2="650" y2="286.7" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="343.3" x2="650" y2="343.3" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="400" x2="650" y2="400" stroke="#1e293b" stroke-width="1.6"/> <line x1="90" y1="400" x2="90" y2="60" stroke="#1e293b" stroke-width="1.6"/> <polyline points="90,60 118,63.5 146,68.5 174,74.9 202,82.7 230,91.9 258,102.5 286,114.5 314,128 342,142.9 370,159.2 398,176.9 426,196 454,216.5 482,238.5 510,261.9 538,286.7 566,312.9 594,340.5 622,369.5 650,400" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/> <text x="104" y="50" font-size="12.5" font-weight="700" fill="#1e293b">PPF</text> <text x="130" y="386" font-size="11.5" fill="#334155">attainable region</text> <circle cx="426" cy="196" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/> <text x="426" y="180" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">A</text> <text x="440" y="190" font-size="11.5" fill="#1e293b">on the frontier: efficient</text> <circle cx="314" cy="264" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <text x="302" y="258" font-size="13" font-weight="700" text-anchor="end" fill="#7c3aed">B</text> <text x="328" y="256" font-size="11.5" fill="#7c3aed">inside: attainable</text> <text x="328" y="272" font-size="11.5" fill="#7c3aed">but wasteful</text> <circle cx="510" cy="150.7" r="5" fill="#dc2626" stroke="#dc2626" stroke-width="1.2"/> <text x="498" y="146" font-size="13" font-weight="700" text-anchor="end" fill="#dc2626">C</text> <text x="510" y="130" font-size="11.5" text-anchor="middle" fill="#dc2626">outside: unattainable at present</text> <text x="90" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">0</text> <text x="202" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">8</text> <text x="314" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">16</text> <text x="426" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">24</text> <text x="538" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">32</text> <text x="650" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">40</text> <text x="80" y="404" font-size="11.5" text-anchor="end" fill="#1e293b">0</text> <text x="80" y="347.3" font-size="11.5" text-anchor="end" fill="#1e293b">10</text> <text x="80" y="290.7" font-size="11.5" text-anchor="end" fill="#1e293b">20</text> <text x="80" y="234" font-size="11.5" text-anchor="end" fill="#1e293b">30</text> <text x="80" y="177.3" font-size="11.5" text-anchor="end" fill="#1e293b">40</text> <text x="80" y="120.7" font-size="11.5" text-anchor="end" fill="#1e293b">50</text> <text x="80" y="64" font-size="11.5" text-anchor="end" fill="#1e293b">60</text> <text x="360" y="448" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">Cloth (million metres)</text> <text x="30" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b" transform="rotate(-90 30 230)">Wheat (million tonnes)</text> </svg>',
     },
     {
       kind: 'para',
@@ -737,7 +737,7 @@ const lesson2: Lesson = {
     {
       kind: 'figure',
       caption: 'Growth shifts the frontier outward. The inner curve is the original frontier, with intercepts of 60 million tonnes of wheat and 40 million metres of cloth. The outer curve is the frontier after an assumed 25 per cent rise in resources: 75 million tonnes at one intercept and 50 million metres at the other. The arrow marks the move from the old point (36, 24) to the new point (45, 30), which yields more of both goods from the same technology.',
-      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="100%" role="img" aria-label="Two production possibility frontiers. The inner curve is the original frontier, with intercepts of 60 million tonnes of wheat and 40 million metres of cloth. The outer curve is the frontier after an assumed 25 per cent rise in resources, with intercepts of 75 million tonnes and 50 million metres. An arrow marks the outward shift."> <defs><marker id="arw22" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker></defs> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#166534">Growth shifts the frontier outward</text> <line x1="202" y1="60" x2="202" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="314" y1="60" x2="314" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="426" y1="60" x2="426" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="538" y1="60" x2="538" y2="400" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="128" x2="650" y2="128" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="196" x2="650" y2="196" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="264" x2="650" y2="264" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="332" x2="650" y2="332" stroke="#5eead4" stroke-width="1.2"/> <line x1="90" y1="400" x2="650" y2="400" stroke="#1c1917" stroke-width="1.6"/> <line x1="90" y1="400" x2="90" y2="60" stroke="#1c1917" stroke-width="1.6"/> <polyline points="90,128 134.8,134.8 179.6,146.1 224.4,162.3 269.2,182.4 314,207.3 358.8,236.8 403.6,270.8 448.4,309.3 493.2,352.4 538,400" fill="none" stroke="#16a34a" stroke-width="2.4" stroke-linejoin="round"/> <polyline points="90,60 146,68.5 202,82.7 258,102.5 314,128 370,159.2 426,196 482,238.6 538,286.7 594,340.5 650,400" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linejoin="round"/> <text x="98" y="54" font-size="12" font-weight="700" fill="#166534">New frontier</text> <text x="98" y="114" font-size="12" font-weight="700" fill="#0f766e">Old frontier</text> <circle cx="358.8" cy="236.8" r="4.5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <circle cx="426" cy="196" r="4.5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <line x1="358.8" y1="236.8" x2="420" y2="200" stroke="#d97706" stroke-width="2.2" marker-end="url(#arw22)"/> <text x="390" y="232" font-size="11.5" font-weight="700" text-anchor="middle" fill="#d97706">growth</text> <text x="350" y="256" font-size="11" text-anchor="end" fill="#1c1917">(36, 24)</text> <text x="430" y="186" font-size="11" fill="#1c1917">(45, 30)</text> <text x="90" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">0</text> <text x="202" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">10</text> <text x="314" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">20</text> <text x="426" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">30</text> <text x="538" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">40</text> <text x="650" y="420" font-size="11.5" text-anchor="middle" fill="#1c1917">50</text> <text x="80" y="404" font-size="11.5" text-anchor="end" fill="#1c1917">0</text> <text x="80" y="336" font-size="11.5" text-anchor="end" fill="#1c1917">15</text> <text x="80" y="268" font-size="11.5" text-anchor="end" fill="#1c1917">30</text> <text x="80" y="200" font-size="11.5" text-anchor="end" fill="#1c1917">45</text> <text x="80" y="132" font-size="11.5" text-anchor="end" fill="#1c1917">60</text> <text x="80" y="64" font-size="11.5" text-anchor="end" fill="#1c1917">75</text> <text x="360" y="448" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">Cloth (million metres)</text> <text x="30" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534" transform="rotate(-90 30 230)">Wheat (million tonnes)</text> </svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" width="100%" role="img" aria-label="Two production possibility frontiers. The inner curve is the original frontier, with intercepts of 60 million tonnes of wheat and 40 million metres of cloth. The outer curve is the frontier after an assumed 25 per cent rise in resources, with intercepts of 75 million tonnes and 50 million metres. An arrow marks the outward shift."> <defs><marker id="arw22" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 z" fill="#d97706"/></marker></defs> <text x="360" y="28" font-size="14" font-weight="700" text-anchor="middle" fill="#1e293b">Growth shifts the frontier outward</text> <line x1="202" y1="60" x2="202" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="314" y1="60" x2="314" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="426" y1="60" x2="426" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="538" y1="60" x2="538" y2="400" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="128" x2="650" y2="128" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="196" x2="650" y2="196" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="264" x2="650" y2="264" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="332" x2="650" y2="332" stroke="#94a3b8" stroke-width="1.2"/> <line x1="90" y1="400" x2="650" y2="400" stroke="#1e293b" stroke-width="1.6"/> <line x1="90" y1="400" x2="90" y2="60" stroke="#1e293b" stroke-width="1.6"/> <polyline points="90,128 134.8,134.8 179.6,146.1 224.4,162.3 269.2,182.4 314,207.3 358.8,236.8 403.6,270.8 448.4,309.3 493.2,352.4 538,400" fill="none" stroke="#2563eb" stroke-width="2.4" stroke-linejoin="round"/> <polyline points="90,60 146,68.5 202,82.7 258,102.5 314,128 370,159.2 426,196 482,238.6 538,286.7 594,340.5 650,400" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/> <text x="98" y="54" font-size="12" font-weight="700" fill="#1e293b">New frontier</text> <text x="98" y="114" font-size="12" font-weight="700" fill="#334155">Old frontier</text> <circle cx="358.8" cy="236.8" r="4.5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <circle cx="426" cy="196" r="4.5" fill="#d97706" stroke="#d97706" stroke-width="1.2"/> <line x1="358.8" y1="236.8" x2="420" y2="200" stroke="#d97706" stroke-width="2.2" marker-end="url(#arw22)"/> <text x="390" y="232" font-size="11.5" font-weight="700" text-anchor="middle" fill="#d97706">growth</text> <text x="350" y="256" font-size="11" text-anchor="end" fill="#1e293b">(36, 24)</text> <text x="430" y="186" font-size="11" fill="#1e293b">(45, 30)</text> <text x="90" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">0</text> <text x="202" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">10</text> <text x="314" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">20</text> <text x="426" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">30</text> <text x="538" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">40</text> <text x="650" y="420" font-size="11.5" text-anchor="middle" fill="#1e293b">50</text> <text x="80" y="404" font-size="11.5" text-anchor="end" fill="#1e293b">0</text> <text x="80" y="336" font-size="11.5" text-anchor="end" fill="#1e293b">15</text> <text x="80" y="268" font-size="11.5" text-anchor="end" fill="#1e293b">30</text> <text x="80" y="200" font-size="11.5" text-anchor="end" fill="#1e293b">45</text> <text x="80" y="132" font-size="11.5" text-anchor="end" fill="#1e293b">60</text> <text x="80" y="64" font-size="11.5" text-anchor="end" fill="#1e293b">75</text> <text x="360" y="448" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">Cloth (million metres)</text> <text x="30" y="230" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b" transform="rotate(-90 30 230)">Wheat (million tonnes)</text> </svg>',
     },
     {
       kind: 'para',
@@ -1118,32 +1118,32 @@ const lesson3: Lesson = {
       caption: 'Marginal benefit slopes down and marginal cost slopes up, so they cross once, here at six units where both equal ₹50. Every unit to the left of the crossing adds a positive net gain, collected in the shaded triangle; every unit to the right would subtract from the total. The optimum sits at the crossing, not at the endpoint of either curve.',
       svg: `<svg viewBox="0 0 640 440" role="img" aria-label="Diagram of marginal benefit falling and marginal cost rising with quantity. The curves cross at six units where both equal fifty rupees, and the net gain between the curves is shaded." width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="640" height="440" fill="#ffffff"/>
-  <line x1="70" y1="285" x2="570" y2="285" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="70" y1="200" x2="570" y2="200" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="70" y1="115" x2="570" y2="115" stroke="#5eead4" stroke-width="1.2"/>
-  <polygon points="70,36.8 370,200 70,363.2" fill="#fef3c7"/>
-  <line x1="70" y1="370" x2="585" y2="370" stroke="#1c1917" stroke-width="1.6"/>
-  <line x1="70" y1="370" x2="70" y2="30" stroke="#1c1917" stroke-width="1.6"/>
+  <line x1="70" y1="285" x2="570" y2="285" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="70" y1="200" x2="570" y2="200" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="70" y1="115" x2="570" y2="115" stroke="#94a3b8" stroke-width="1.2"/>
+  <polygon points="70,36.8 370,200 70,363.2" fill="#e2e8f0"/>
+  <line x1="70" y1="370" x2="585" y2="370" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="70" y1="370" x2="70" y2="30" stroke="#1e293b" stroke-width="1.6"/>
   <line x1="370" y1="200" x2="370" y2="370" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
   <line x1="70" y1="200" x2="370" y2="200" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <line x1="70" y1="36.8" x2="520" y2="281.6" stroke="#16a34a" stroke-width="2.4"/>
-  <line x1="70" y1="363.2" x2="520" y2="118.4" stroke="#ea580c" stroke-width="2.4"/>
+  <line x1="70" y1="36.8" x2="520" y2="281.6" stroke="#2563eb" stroke-width="2.4"/>
+  <line x1="70" y1="363.2" x2="520" y2="118.4" stroke="#7c3aed" stroke-width="2.4"/>
   <circle cx="370" cy="200" r="4.5" fill="#dc2626"/>
-  <text x="62" y="374" text-anchor="end" font-size="11" fill="#1c1917">0</text>
-  <text x="62" y="289" text-anchor="end" font-size="11" fill="#1c1917">25</text>
-  <text x="62" y="204" text-anchor="end" font-size="11" fill="#1c1917">50</text>
-  <text x="62" y="119" text-anchor="end" font-size="11" fill="#1c1917">75</text>
-  <text x="22" y="200" transform="rotate(-90 22 200)" text-anchor="middle" font-size="12" fill="#166534">Value per unit (₹)</text>
-  <text x="170" y="388" text-anchor="middle" font-size="11" fill="#1c1917">2</text>
-  <text x="270" y="388" text-anchor="middle" font-size="11" fill="#1c1917">4</text>
+  <text x="62" y="374" text-anchor="end" font-size="11" fill="#1e293b">0</text>
+  <text x="62" y="289" text-anchor="end" font-size="11" fill="#1e293b">25</text>
+  <text x="62" y="204" text-anchor="end" font-size="11" fill="#1e293b">50</text>
+  <text x="62" y="119" text-anchor="end" font-size="11" fill="#1e293b">75</text>
+  <text x="22" y="200" transform="rotate(-90 22 200)" text-anchor="middle" font-size="12" fill="#1e293b">Value per unit (₹)</text>
+  <text x="170" y="388" text-anchor="middle" font-size="11" fill="#1e293b">2</text>
+  <text x="270" y="388" text-anchor="middle" font-size="11" fill="#1e293b">4</text>
   <text x="370" y="388" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#dc2626">q* = 6</text>
-  <text x="470" y="388" text-anchor="middle" font-size="11" fill="#1c1917">8</text>
-  <text x="570" y="388" text-anchor="middle" font-size="11" fill="#1c1917">10</text>
-  <text x="325" y="414" text-anchor="middle" font-size="12" fill="#166534">Quantity of the activity (units)</text>
-  <text x="528" y="291" font-size="13" font-weight="bold" fill="#166534">MB</text>
-  <text x="528" y="123" font-size="13" font-weight="bold" fill="#ea580c">MC</text>
+  <text x="470" y="388" text-anchor="middle" font-size="11" fill="#1e293b">8</text>
+  <text x="570" y="388" text-anchor="middle" font-size="11" fill="#1e293b">10</text>
+  <text x="325" y="414" text-anchor="middle" font-size="12" fill="#1e293b">Quantity of the activity (units)</text>
+  <text x="528" y="291" font-size="13" font-weight="bold" fill="#1e293b">MB</text>
+  <text x="528" y="123" font-size="13" font-weight="bold" fill="#7c3aed">MC</text>
   <text x="370" y="178" text-anchor="middle" font-size="12" font-weight="bold" fill="#dc2626">MB = MC</text>
-  <text x="150" y="240" text-anchor="middle" font-size="12" fill="#166534">net gain</text>
+  <text x="150" y="240" text-anchor="middle" font-size="12" fill="#1e293b">net gain</text>
 </svg>`,
     },
     {
@@ -1199,63 +1199,63 @@ const lesson3: Lesson = {
       caption: 'A marginal schedule in numbers. The shaded row marks the optimum: unit six is the last unit whose marginal benefit (₹50) is at least its marginal cost (₹50). Units one to five add net gains of ₹80, ₹64, ₹48, ₹32 and ₹16; unit six adds nothing; units seven and eight would take away ₹16 and ₹32.',
       svg: `<svg viewBox="0 0 700 430" role="img" aria-label="Table of a marginal schedule giving, for each of eight units, the marginal benefit, the marginal cost and the net gain, with the sixth unit highlighted as the optimum." width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="tbArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ea580c"/></marker>
+    <marker id="tbArr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
   </defs>
   <rect x="0" y="0" width="700" height="430" fill="#ffffff"/>
-  <rect x="60" y="30" width="500" height="40" fill="#166534"/>
-  <rect x="60" y="270" width="500" height="40" fill="#fef3c7"/>
-  <line x1="180" y1="30" x2="180" y2="390" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="300" y1="30" x2="300" y2="390" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="420" y1="30" x2="420" y2="390" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="70" x2="560" y2="70" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="110" x2="560" y2="110" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="150" x2="560" y2="150" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="190" x2="560" y2="190" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="230" x2="560" y2="230" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="270" x2="560" y2="270" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="310" x2="560" y2="310" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="350" x2="560" y2="350" stroke="#5eead4" stroke-width="1.2"/>
-  <rect x="60" y="30" width="500" height="360" fill="none" stroke="#166534" stroke-width="1.6"/>
+  <rect x="60" y="30" width="500" height="40" fill="#1e293b"/>
+  <rect x="60" y="270" width="500" height="40" fill="#e2e8f0"/>
+  <line x1="180" y1="30" x2="180" y2="390" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="300" y1="30" x2="300" y2="390" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="420" y1="30" x2="420" y2="390" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="70" x2="560" y2="70" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="110" x2="560" y2="110" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="150" x2="560" y2="150" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="190" x2="560" y2="190" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="230" x2="560" y2="230" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="270" x2="560" y2="270" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="310" x2="560" y2="310" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="350" x2="560" y2="350" stroke="#94a3b8" stroke-width="1.2"/>
+  <rect x="60" y="30" width="500" height="360" fill="none" stroke="#1e293b" stroke-width="1.6"/>
   <text x="120" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Unit q</text>
   <text x="240" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">MB (₹)</text>
   <text x="360" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">MC (₹)</text>
   <text x="490" y="55" text-anchor="middle" font-size="12" font-weight="bold" fill="#ffffff">Net gain (₹)</text>
-  <text x="120" y="95" text-anchor="middle" font-size="13" fill="#1c1917">1</text>
-  <text x="240" y="95" text-anchor="middle" font-size="13" fill="#1c1917">90</text>
-  <text x="360" y="95" text-anchor="middle" font-size="13" fill="#1c1917">10</text>
-  <text x="490" y="95" text-anchor="middle" font-size="13" fill="#1c1917">80</text>
-  <text x="120" y="135" text-anchor="middle" font-size="13" fill="#1c1917">2</text>
-  <text x="240" y="135" text-anchor="middle" font-size="13" fill="#1c1917">82</text>
-  <text x="360" y="135" text-anchor="middle" font-size="13" fill="#1c1917">18</text>
-  <text x="490" y="135" text-anchor="middle" font-size="13" fill="#1c1917">64</text>
-  <text x="120" y="175" text-anchor="middle" font-size="13" fill="#1c1917">3</text>
-  <text x="240" y="175" text-anchor="middle" font-size="13" fill="#1c1917">74</text>
-  <text x="360" y="175" text-anchor="middle" font-size="13" fill="#1c1917">26</text>
-  <text x="490" y="175" text-anchor="middle" font-size="13" fill="#1c1917">48</text>
-  <text x="120" y="215" text-anchor="middle" font-size="13" fill="#1c1917">4</text>
-  <text x="240" y="215" text-anchor="middle" font-size="13" fill="#1c1917">66</text>
-  <text x="360" y="215" text-anchor="middle" font-size="13" fill="#1c1917">34</text>
-  <text x="490" y="215" text-anchor="middle" font-size="13" fill="#1c1917">32</text>
-  <text x="120" y="255" text-anchor="middle" font-size="13" fill="#1c1917">5</text>
-  <text x="240" y="255" text-anchor="middle" font-size="13" fill="#1c1917">58</text>
-  <text x="360" y="255" text-anchor="middle" font-size="13" fill="#1c1917">42</text>
-  <text x="490" y="255" text-anchor="middle" font-size="13" fill="#1c1917">16</text>
-  <text x="120" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">6</text>
-  <text x="240" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">50</text>
-  <text x="360" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">50</text>
-  <text x="490" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">0</text>
-  <text x="120" y="335" text-anchor="middle" font-size="13" fill="#1c1917">7</text>
-  <text x="240" y="335" text-anchor="middle" font-size="13" fill="#1c1917">42</text>
-  <text x="360" y="335" text-anchor="middle" font-size="13" fill="#1c1917">58</text>
-  <text x="490" y="335" text-anchor="middle" font-size="13" fill="#1c1917">−16</text>
-  <text x="120" y="375" text-anchor="middle" font-size="13" fill="#1c1917">8</text>
-  <text x="240" y="375" text-anchor="middle" font-size="13" fill="#1c1917">34</text>
-  <text x="360" y="375" text-anchor="middle" font-size="13" fill="#1c1917">66</text>
-  <text x="490" y="375" text-anchor="middle" font-size="13" fill="#1c1917">−32</text>
-  <line x1="620" y1="290" x2="566" y2="290" stroke="#ea580c" stroke-width="1.6" marker-end="url(#tbArr)"/>
-  <text x="628" y="284" font-size="11.5" font-weight="bold" fill="#ea580c">optimum</text>
-  <text x="628" y="300" font-size="11" fill="#ea580c">MB = MC</text>
-  <text x="60" y="412" font-size="11" fill="#65a30d">Net gain = MB − MC; the optimum is the last unit whose MB is at least its MC.</text>
+  <text x="120" y="95" text-anchor="middle" font-size="13" fill="#1e293b">1</text>
+  <text x="240" y="95" text-anchor="middle" font-size="13" fill="#1e293b">90</text>
+  <text x="360" y="95" text-anchor="middle" font-size="13" fill="#1e293b">10</text>
+  <text x="490" y="95" text-anchor="middle" font-size="13" fill="#1e293b">80</text>
+  <text x="120" y="135" text-anchor="middle" font-size="13" fill="#1e293b">2</text>
+  <text x="240" y="135" text-anchor="middle" font-size="13" fill="#1e293b">82</text>
+  <text x="360" y="135" text-anchor="middle" font-size="13" fill="#1e293b">18</text>
+  <text x="490" y="135" text-anchor="middle" font-size="13" fill="#1e293b">64</text>
+  <text x="120" y="175" text-anchor="middle" font-size="13" fill="#1e293b">3</text>
+  <text x="240" y="175" text-anchor="middle" font-size="13" fill="#1e293b">74</text>
+  <text x="360" y="175" text-anchor="middle" font-size="13" fill="#1e293b">26</text>
+  <text x="490" y="175" text-anchor="middle" font-size="13" fill="#1e293b">48</text>
+  <text x="120" y="215" text-anchor="middle" font-size="13" fill="#1e293b">4</text>
+  <text x="240" y="215" text-anchor="middle" font-size="13" fill="#1e293b">66</text>
+  <text x="360" y="215" text-anchor="middle" font-size="13" fill="#1e293b">34</text>
+  <text x="490" y="215" text-anchor="middle" font-size="13" fill="#1e293b">32</text>
+  <text x="120" y="255" text-anchor="middle" font-size="13" fill="#1e293b">5</text>
+  <text x="240" y="255" text-anchor="middle" font-size="13" fill="#1e293b">58</text>
+  <text x="360" y="255" text-anchor="middle" font-size="13" fill="#1e293b">42</text>
+  <text x="490" y="255" text-anchor="middle" font-size="13" fill="#1e293b">16</text>
+  <text x="120" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">6</text>
+  <text x="240" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">50</text>
+  <text x="360" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">50</text>
+  <text x="490" y="295" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">0</text>
+  <text x="120" y="335" text-anchor="middle" font-size="13" fill="#1e293b">7</text>
+  <text x="240" y="335" text-anchor="middle" font-size="13" fill="#1e293b">42</text>
+  <text x="360" y="335" text-anchor="middle" font-size="13" fill="#1e293b">58</text>
+  <text x="490" y="335" text-anchor="middle" font-size="13" fill="#1e293b">−16</text>
+  <text x="120" y="375" text-anchor="middle" font-size="13" fill="#1e293b">8</text>
+  <text x="240" y="375" text-anchor="middle" font-size="13" fill="#1e293b">34</text>
+  <text x="360" y="375" text-anchor="middle" font-size="13" fill="#1e293b">66</text>
+  <text x="490" y="375" text-anchor="middle" font-size="13" fill="#1e293b">−32</text>
+  <line x1="620" y1="290" x2="566" y2="290" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#tbArr)"/>
+  <text x="628" y="284" font-size="11.5" font-weight="bold" fill="#7c3aed">optimum</text>
+  <text x="628" y="300" font-size="11" fill="#7c3aed">MB = MC</text>
+  <text x="60" y="412" font-size="11" fill="#64748b">Net gain = MB − MC; the optimum is the last unit whose MB is at least its MC.</text>
 </svg>`,
     },
     {
@@ -1318,30 +1318,30 @@ const lesson3: Lesson = {
       caption: 'Average cost and marginal cost from the schedule. The marginal curve meets the average curve at the lowest value of the average (₹28, at units three and four): while the marginal lies below the average, the average falls; once the marginal climbs above it, the average rises.',
       svg: `<svg viewBox="0 0 560 380" role="img" aria-label="Chart of average cost falling from fifty rupees to twenty-eight over the first four units while marginal cost rises from ten to thirty-eight, the two meeting at twenty-eight, the lowest average." width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
   <rect x="0" y="0" width="560" height="380" fill="#ffffff"/>
-  <line x1="60" y1="228" x2="510" y2="228" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="136" x2="510" y2="136" stroke="#5eead4" stroke-width="1.2"/>
-  <line x1="60" y1="320" x2="510" y2="320" stroke="#1c1917" stroke-width="1.6"/>
-  <line x1="60" y1="320" x2="60" y2="40" stroke="#1c1917" stroke-width="1.6"/>
-  <polyline points="90,90 166,172.8 242,191.2 318,191.2 394,182" fill="none" stroke="#16a34a" stroke-width="2.4"/>
-  <polyline points="90,274 166,255.6 242,228 318,191.2 394,145.2" fill="none" stroke="#ea580c" stroke-width="2.4"/>
+  <line x1="60" y1="228" x2="510" y2="228" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="136" x2="510" y2="136" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="60" y1="320" x2="510" y2="320" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="60" y1="320" x2="60" y2="40" stroke="#1e293b" stroke-width="1.6"/>
+  <polyline points="90,90 166,172.8 242,191.2 318,191.2 394,182" fill="none" stroke="#2563eb" stroke-width="2.4"/>
+  <polyline points="90,274 166,255.6 242,228 318,191.2 394,145.2" fill="none" stroke="#7c3aed" stroke-width="2.4"/>
   <circle cx="318" cy="191.2" r="4.5" fill="#dc2626"/>
-  <text x="52" y="232" text-anchor="end" font-size="11" fill="#1c1917">20</text>
-  <text x="52" y="140" text-anchor="end" font-size="11" fill="#1c1917">40</text>
-  <text x="52" y="324" text-anchor="end" font-size="11" fill="#1c1917">0</text>
-  <text x="90" y="338" text-anchor="middle" font-size="11" fill="#1c1917">1</text>
-  <text x="166" y="338" text-anchor="middle" font-size="11" fill="#1c1917">2</text>
-  <text x="242" y="338" text-anchor="middle" font-size="11" fill="#1c1917">3</text>
-  <text x="318" y="338" text-anchor="middle" font-size="11" fill="#1c1917">4</text>
-  <text x="394" y="338" text-anchor="middle" font-size="11" fill="#1c1917">5</text>
-  <text x="285" y="362" text-anchor="middle" font-size="12" fill="#166534">Units produced (q)</text>
-  <text x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle" font-size="12" fill="#166534">Cost (₹ per unit)</text>
-  <text x="90" y="78" text-anchor="middle" font-size="10.5" fill="#166534">50</text>
-  <text x="242" y="179" text-anchor="middle" font-size="10.5" fill="#166534">28</text>
-  <text x="90" y="290" text-anchor="middle" font-size="10.5" fill="#ea580c">10</text>
-  <text x="394" y="133" text-anchor="middle" font-size="10.5" fill="#ea580c">38</text>
+  <text x="52" y="232" text-anchor="end" font-size="11" fill="#1e293b">20</text>
+  <text x="52" y="140" text-anchor="end" font-size="11" fill="#1e293b">40</text>
+  <text x="52" y="324" text-anchor="end" font-size="11" fill="#1e293b">0</text>
+  <text x="90" y="338" text-anchor="middle" font-size="11" fill="#1e293b">1</text>
+  <text x="166" y="338" text-anchor="middle" font-size="11" fill="#1e293b">2</text>
+  <text x="242" y="338" text-anchor="middle" font-size="11" fill="#1e293b">3</text>
+  <text x="318" y="338" text-anchor="middle" font-size="11" fill="#1e293b">4</text>
+  <text x="394" y="338" text-anchor="middle" font-size="11" fill="#1e293b">5</text>
+  <text x="285" y="362" text-anchor="middle" font-size="12" fill="#1e293b">Units produced (q)</text>
+  <text x="20" y="180" transform="rotate(-90 20 180)" text-anchor="middle" font-size="12" fill="#1e293b">Cost (₹ per unit)</text>
+  <text x="90" y="78" text-anchor="middle" font-size="10.5" fill="#1e293b">50</text>
+  <text x="242" y="179" text-anchor="middle" font-size="10.5" fill="#1e293b">28</text>
+  <text x="90" y="290" text-anchor="middle" font-size="10.5" fill="#7c3aed">10</text>
+  <text x="394" y="133" text-anchor="middle" font-size="10.5" fill="#7c3aed">38</text>
   <text x="318" y="168" text-anchor="middle" font-size="11" font-weight="bold" fill="#dc2626">lowest AC</text>
-  <text x="404" y="186" font-size="13" font-weight="bold" fill="#166534">AC</text>
-  <text x="404" y="148" font-size="13" font-weight="bold" fill="#ea580c">MC</text>
+  <text x="404" y="186" font-size="13" font-weight="bold" fill="#1e293b">AC</text>
+  <text x="404" y="148" font-size="13" font-weight="bold" fill="#7c3aed">MC</text>
 </svg>`,
     },
     {
@@ -1726,34 +1726,34 @@ const lesson4: Lesson = {
       caption: 'The circular flow of income. Households and firms are linked through the factor market (top) and the goods market (bottom). Green arrows carry the real flows — factor services and goods; orange arrows carry the money flows — factor payments and consumption expenditure. Every real arrow is paired with a money arrow moving the opposite way.',
       svg: `<svg viewBox="0 0 760 600" role="img" aria-label="Circular flow diagram: households and firms connected through the factor market above and the goods market below, with green arrows for real flows and orange arrows for money flows running in opposite directions." width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="cf1g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="cf1g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
     <marker id="cf1o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
   </defs>
   <rect x="0" y="0" width="760" height="600" fill="#ffffff"/>
-  <rect x="40" y="250" width="200" height="110" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-  <rect x="520" y="250" width="200" height="110" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-  <path d="M 180 250 V 134 H 580 V 250" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf1g)"/>
+  <rect x="40" y="250" width="200" height="110" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="520" y="250" width="200" height="110" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 180 250 V 134 H 580 V 250" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf1g)"/>
   <path d="M 640 250 V 104 H 120 V 250" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf1o)"/>
-  <path d="M 580 360 V 500 H 180 V 360" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf1g)"/>
+  <path d="M 580 360 V 500 H 180 V 360" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf1g)"/>
   <path d="M 120 360 V 528 H 640 V 360" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf1o)"/>
-  <rect x="290" y="36" width="180" height="120" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <rect x="290" y="444" width="180" height="120" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-  <text x="380" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Market for Factors</text>
-  <text x="380" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">of Production</text>
-  <text x="380" y="468" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">Market for Goods</text>
-  <text x="380" y="486" text-anchor="middle" font-size="13" font-weight="bold" fill="#166534">and Services</text>
-  <text x="140" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Households</text>
-  <text x="140" y="312" text-anchor="middle" font-size="11.5" fill="#1c1917">own the factors</text>
-  <text x="140" y="330" text-anchor="middle" font-size="11.5" fill="#1c1917">of production</text>
-  <text x="620" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Firms</text>
-  <text x="620" y="312" text-anchor="middle" font-size="11.5" fill="#1c1917">produce goods and</text>
-  <text x="620" y="330" text-anchor="middle" font-size="11.5" fill="#1c1917">services</text>
+  <rect x="290" y="36" width="180" height="120" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+  <rect x="290" y="444" width="180" height="120" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+  <text x="380" y="66" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Market for Factors</text>
+  <text x="380" y="86" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">of Production</text>
+  <text x="380" y="468" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">Market for Goods</text>
+  <text x="380" y="486" text-anchor="middle" font-size="13" font-weight="bold" fill="#1e293b">and Services</text>
+  <text x="140" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Households</text>
+  <text x="140" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">own the factors</text>
+  <text x="140" y="330" text-anchor="middle" font-size="11.5" fill="#1e293b">of production</text>
+  <text x="620" y="288" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Firms</text>
+  <text x="620" y="312" text-anchor="middle" font-size="11.5" fill="#1e293b">produce goods and</text>
+  <text x="620" y="330" text-anchor="middle" font-size="11.5" fill="#1e293b">services</text>
   <text x="200" y="94" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">Factor payments</text>
-  <text x="230" y="126" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">Factor services</text>
-  <text x="205" y="518" text-anchor="middle" font-size="11" font-weight="bold" fill="#166534">Goods and services</text>
+  <text x="230" y="126" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">Factor services</text>
+  <text x="205" y="518" text-anchor="middle" font-size="11" font-weight="bold" fill="#1e293b">Goods and services</text>
   <text x="600" y="556" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">Consumption expenditure</text>
-  <line x1="650" y1="54" x2="674" y2="54" stroke="#16a34a" stroke-width="2.4"/>
-  <text x="680" y="58" font-size="11" fill="#166534">Real flow</text>
+  <line x1="650" y1="54" x2="674" y2="54" stroke="#2563eb" stroke-width="2.4"/>
+  <text x="680" y="58" font-size="11" fill="#1e293b">Real flow</text>
   <line x1="650" y1="82" x2="674" y2="82" stroke="#d97706" stroke-width="2.4"/>
   <text x="680" y="86" font-size="11" fill="#d97706">Money flow</text>
 </svg>`,
@@ -1889,45 +1889,45 @@ const lesson4: Lesson = {
       caption: 'The circular flow with the government and the foreign sector added. The government collects taxes from households and firms (orange arrows at the top) and sends back transfers and public spending; the foreign sector receives exports and delivers imports (green arrows at the bottom). The two market boxes of the earlier figure are omitted here only to keep the picture readable — every one of these flows still passes through a market.',
       svg: `<svg viewBox="0 0 760 640" role="img" aria-label="Circular flow diagram extended: the government sits at the top, collecting taxes from households and firms and paying transfers and public spending, while the foreign sector sits at the bottom, receiving exports and delivering imports." width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <marker id="cf2g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#16a34a"/></marker>
+    <marker id="cf2g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
     <marker id="cf2o" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7.5" markerHeight="7.5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d97706"/></marker>
   </defs>
   <rect x="0" y="0" width="760" height="640" fill="#ffffff"/>
-  <rect x="40" y="260" width="200" height="110" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-  <rect x="520" y="260" width="200" height="110" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
-  <path d="M 180 260 V 200 H 620 V 260" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf2g)"/>
+  <rect x="40" y="260" width="200" height="110" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <rect x="520" y="260" width="200" height="110" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+  <path d="M 180 260 V 200 H 620 V 260" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf2g)"/>
   <path d="M 660 260 V 172 H 100 V 260" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
-  <path d="M 620 370 V 460 H 180 V 370" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf2g)"/>
+  <path d="M 620 370 V 460 H 180 V 370" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf2g)"/>
   <path d="M 100 370 V 488 H 660 V 370" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
   <path d="M 70 260 V 64 H 280" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
   <path d="M 280 104 H 50 V 260" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
   <path d="M 480 64 H 690 V 260" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
   <path d="M 710 260 V 104 H 480" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#cf2o)"/>
-  <path d="M 690 370 V 560 H 480" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf2g)"/>
-  <path d="M 480 580 H 710 V 370" fill="none" stroke="#16a34a" stroke-width="2.4" marker-end="url(#cf2g)"/>
-  <rect x="280" y="30" width="200" height="90" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>
-  <rect x="280" y="524" width="200" height="80" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>
-  <text x="380" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Government</text>
-  <text x="380" y="86" text-anchor="middle" font-size="11.5" fill="#1c1917">taxes, transfers and</text>
-  <text x="380" y="104" text-anchor="middle" font-size="11.5" fill="#1c1917">public spending</text>
-  <text x="380" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Foreign sector</text>
-  <text x="380" y="580" text-anchor="middle" font-size="11.5" fill="#1c1917">exports and imports</text>
-  <text x="140" y="298" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Households</text>
-  <text x="140" y="322" text-anchor="middle" font-size="11.5" fill="#1c1917">own the factors</text>
-  <text x="140" y="340" text-anchor="middle" font-size="11.5" fill="#1c1917">of production</text>
-  <text x="620" y="298" text-anchor="middle" font-size="16" font-weight="bold" fill="#166534">Firms</text>
-  <text x="620" y="322" text-anchor="middle" font-size="11.5" fill="#1c1917">produce goods and</text>
-  <text x="620" y="340" text-anchor="middle" font-size="11.5" fill="#1c1917">services</text>
-  <text x="380" y="192" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">factor services</text>
+  <path d="M 690 370 V 560 H 480" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf2g)"/>
+  <path d="M 480 580 H 710 V 370" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#cf2g)"/>
+  <rect x="280" y="30" width="200" height="90" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+  <rect x="280" y="524" width="200" height="80" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+  <text x="380" y="62" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Government</text>
+  <text x="380" y="86" text-anchor="middle" font-size="11.5" fill="#1e293b">taxes, transfers and</text>
+  <text x="380" y="104" text-anchor="middle" font-size="11.5" fill="#1e293b">public spending</text>
+  <text x="380" y="556" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Foreign sector</text>
+  <text x="380" y="580" text-anchor="middle" font-size="11.5" fill="#1e293b">exports and imports</text>
+  <text x="140" y="298" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Households</text>
+  <text x="140" y="322" text-anchor="middle" font-size="11.5" fill="#1e293b">own the factors</text>
+  <text x="140" y="340" text-anchor="middle" font-size="11.5" fill="#1e293b">of production</text>
+  <text x="620" y="298" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e293b">Firms</text>
+  <text x="620" y="322" text-anchor="middle" font-size="11.5" fill="#1e293b">produce goods and</text>
+  <text x="620" y="340" text-anchor="middle" font-size="11.5" fill="#1e293b">services</text>
+  <text x="380" y="192" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">factor services</text>
   <text x="380" y="164" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">factor payments</text>
-  <text x="380" y="480" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">goods and services</text>
+  <text x="380" y="480" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">goods and services</text>
   <text x="380" y="508" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">consumption expenditure</text>
   <text x="150" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">taxes</text>
   <text x="150" y="96" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">transfers</text>
   <text x="585" y="56" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">government spending</text>
   <text x="595" y="96" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#d97706">taxes</text>
-  <text x="585" y="552" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">exports</text>
-  <text x="595" y="596" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#166534">imports</text>
+  <text x="585" y="552" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">exports</text>
+  <text x="595" y="596" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1e293b">imports</text>
 </svg>`,
     },
     {

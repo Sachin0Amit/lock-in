@@ -40,19 +40,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the slicing-and-revolution chapter)                  */
 /* ------------------------------------------------------------------ */
 const c101 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#16a34a', // mid violet — axes, shapes, structure
-  teal: '#0f766e', // slices, water levels, secondary structure
-  amber: '#b45309', // sums, swept paths, key values
-  orange: '#c2410c', // ticks, highlights, off-axis cuts
-  red: '#b91c1c', // centres, right angles, warnings
-  green: '#15803d', // verdicts, equal-volume stamps
-  panel: '#ffedd5', // violet tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#5eead4', // faint arcs, dashed sweeps
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#2563eb', // mid violet — axes, shapes, structure
+  teal: '#334155', // slices, water levels, secondary structure
+  amber: '#d97706', // sums, swept paths, key values
+  orange: '#7c3aed', // ticks, highlights, off-axis cuts
+  red: '#dc2626', // centres, right angles, warnings
+  green: '#2563eb', // verdicts, equal-volume stamps
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint arcs, dashed sweeps
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f101 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -1405,19 +1405,19 @@ export const lessonGeo101: Lesson = {
 /* hue-shifted to the prisms-and-cylinders chapter)                    */
 /* ------------------------------------------------------------------ */
 const c102 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#0f766e', // mid teal — axes, shapes, structure
-  teal: '#0e7490', // captions, secondary structure, slice shading
-  amber: '#b45309', // sums, push arrows, key values
-  orange: '#c2410c', // ticks, highlights, diagonals
-  red: '#b91c1c', // right angles, warnings, the impossible ✗
-  green: '#15803d', // verdicts, equal-volume stamps
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#99f6e4', // light separators (bar fills)
-  faint: '#5eead4', // faint arcs, dashed copies
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#334155', // mid teal — axes, shapes, structure
+  teal: '#059669', // captions, secondary structure, slice shading
+  amber: '#d97706', // sums, push arrows, key values
+  orange: '#7c3aed', // ticks, highlights, diagonals
+  red: '#dc2626', // right angles, warnings, the impossible ✗
+  green: '#2563eb', // verdicts, equal-volume stamps
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#94a3b8', // faint arcs, dashed copies
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f102 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -2761,19 +2761,19 @@ export const lessonGeo102: Lesson = {
 /* hue-shifted to the pointed-solid chapter; seat C of RUN 141)        */
 /* ------------------------------------------------------------------ */
 const c103 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#b45309', // mid amber — axes, shapes, structure
-  teal: '#0f766e', // captions, water, secondary structure
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#d97706', // mid amber — axes, shapes, structure
+  teal: '#334155', // captions, water, secondary structure
   amber: '#d97706', // heights, connectors, key values
-  orange: '#ea580c', // slants, ticks, witness values
-  red: '#b91c1c', // centres, right angles, the flagged
-  green: '#15803d', // verdicts, agreements
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // violet tinted fill
-  sep: '#fde68a', // light separators
-  faint: '#fbbf24', // faint arcs, grids
+  orange: '#7c3aed', // slants, ticks, witness values
+  red: '#dc2626', // centres, right angles, the flagged
+  green: '#2563eb', // verdicts, agreements
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators
+  faint: '#d97706', // faint arcs, grids
   white: '#ffffff',
-  paper: '#fffbeb',
+  paper: '#e2e8f0',
 }
 const f103 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -4195,19 +4195,19 @@ export const lessonGeo103: Lesson = {
 /* hue-shifted to the sphere-and-combinations chapter)                 */
 /* ------------------------------------------------------------------ */
 const c104 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#be123c', // mid rose — axes, shapes, structure
-  teal: '#0f766e', // captions, secondary structure, water lines
-  amber: '#b45309', // sums, motion arrows, connectors
-  orange: '#c2410c', // ticks, highlights, key values
-  red: '#b91c1c', // centres, hidden-face deaths, the impossible ✗
-  green: '#15803d', // verdicts, EXACT flags, the honest yes
-  panel: '#ffe4e6', // rose tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#fecdd3', // light separators (bar fills, water)
-  faint: '#fb7185', // faint arcs, grids
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#dc2626', // mid rose — axes, shapes, structure
+  teal: '#334155', // captions, secondary structure, water lines
+  amber: '#d97706', // sums, motion arrows, connectors
+  orange: '#7c3aed', // ticks, highlights, key values
+  red: '#dc2626', // centres, hidden-face deaths, the impossible ✗
+  green: '#2563eb', // verdicts, EXACT flags, the honest yes
+  panel: '#e2e8f0', // rose tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills, water)
+  faint: '#e2e8f0', // faint arcs, grids
   white: '#ffffff',
-  paper: '#fff1f2',
+  paper: '#e2e8f0',
 } // mid rose — axes, shapes, structure
 const f104 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -5488,19 +5488,19 @@ export const lessonGeo104: Lesson = {
 /* hue-shifted to the solid-angle close of the solids chapter)         */
 /* ------------------------------------------------------------------ */
 const c105 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#0d9488', // mid blue — axes, angles, structure
-  teal: '#0f766e', // captions, secondary structure, sibling units
-  amber: '#b45309', // sums, motion arrows, connectors
-  orange: '#c2410c', // ticks, highlights, key values
-  red: '#b91c1c', // centres, right angles, the trap ✗
-  green: '#15803d', // verdicts, EXACT flags, the honest yes
-  panel: '#fef3c7', // blue tinted fill
-  panel2: '#ffedd5', // violet tinted fill
-  sep: '#fcd34d', // light separators (bar fills, arcs)
-  faint: '#fcd34d', // faint arcs, grids
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#059669', // mid blue — axes, angles, structure
+  teal: '#334155', // captions, secondary structure, sibling units
+  amber: '#d97706', // sums, motion arrows, connectors
+  orange: '#7c3aed', // ticks, highlights, key values
+  red: '#dc2626', // centres, right angles, the trap ✗
+  green: '#2563eb', // verdicts, EXACT flags, the honest yes
+  panel: '#e2e8f0', // blue tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills, arcs)
+  faint: '#94a3b8', // faint arcs, grids
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 } // mid blue — axes, angles, structure
 const f105 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

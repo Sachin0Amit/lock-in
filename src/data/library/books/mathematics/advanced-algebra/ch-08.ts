@@ -40,15 +40,15 @@ function censusDiagram81Svg(): string {
   const rowY = [86, 148, 210, 272, 334]
   rows.forEach((row, ri) => {
     const y = rowY[ri]
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="${y - 2}" font-size="12" font-weight="700" fill="#166534">${row.name}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="${y + 13}" font-size="9.5" font-weight="700" fill="#65a30d">degree ${row.degree}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="${y - 2}" font-size="12" font-weight="700" fill="#1e293b">${row.name}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="${y + 13}" font-size="9.5" font-weight="700" fill="#64748b">degree ${row.degree}</text>`
     const dx = 196 + ri * 6
     row.dots.forEach((d, di) => {
       const x = dx + di * 46
       if (d.real) {
-        body += `<circle cx="${x}" cy="${y}" r="13" fill="#16a34a" stroke="#166534" stroke-width="1.4"/><text x="${x}" y="${y + 4}" font-size="${d.label.length > 3 ? 8 : 10.5}" font-weight="800" fill="#ffffff" text-anchor="middle">${d.label}</text>`
+        body += `<circle cx="${x}" cy="${y}" r="13" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/><text x="${x}" y="${y + 4}" font-size="${d.label.length > 3 ? 8 : 10.5}" font-weight="800" fill="#ffffff" text-anchor="middle">${d.label}</text>`
       } else {
-        body += `<circle cx="${x}" cy="${y}" r="13" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4}" font-size="${d.label.length > 3 ? 8 : 10.5}" font-weight="800" fill="#ea580c" text-anchor="middle">${d.label}</text>`
+        body += `<circle cx="${x}" cy="${y}" r="13" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 4}" font-size="${d.label.length > 3 ? 8 : 10.5}" font-weight="800" fill="#7c3aed" text-anchor="middle">${d.label}</text>`
       }
     })
     row.pairs.forEach(([a, b]) => {
@@ -57,20 +57,20 @@ function censusDiagram81Svg(): string {
       const mid = (xa + xb) / 2
       body += `<path d="M ${xa} ${y - 15} Q ${mid} ${y - 36} ${xb} ${y - 15}" fill="none" stroke="#d97706" stroke-width="1.7" stroke-dasharray="4 3"/>`
     })
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="${y + 4}" font-size="11" font-weight="700" fill="#65a30d">${row.census}</text>`
-    body += `<rect x="566" y="${y - 12}" width="138" height="24" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="${y + 4}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">${row.parity} ✓</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="424" y="${y + 4}" font-size="11" font-weight="700" fill="#64748b">${row.census}</text>`
+    body += `<rect x="566" y="${y - 12}" width="138" height="24" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="${y + 4}" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">${row.parity} ✓</text>`
   })
   return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The root census at degrees three, four and five: five rows, one per polynomial. Real roots are green filled dots and non-real roots are orange ringed dots, each conjugate pair joined by a dashed arc. Row one, x cubed minus x squared plus x minus one, degree three: one real root 1 and the pair i and minus i — one real plus two non-real equals three, and the parity badge reads one congruent three mod two, both odd. Row two, x to the fourth minus one: the real roots 1 and minus one plus the pair i and minus i — two real plus two non-real equals four, both even. Row three, x to the fourth plus three x squared plus two: the two pairs plus and minus i and plus and minus i root two — zero real plus four non-real equals four, both even. Row four, x to the fifth plus x plus one, degree five: the single real root approximately minus point seven five plus two unnamed conjugate pairs z, z bar and w, w bar — one real plus four non-real equals five, both odd. Row five, x cubed minus six x squared plus eleven x minus six: the real roots 1, 2, 3 — three real, three total, both odd. The footer states that non-real roots ride in conjugate pairs, so the real count always carries the degree's parity, odd degree forces at least one real root, and even degree may miss the real line entirely.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the root census: how many real, how many non-real, how many in all</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="52" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">equation</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="52" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the root roster — arcs join conjugate pairs</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486" y="52" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the census</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="52" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">parity: real ≡ degree</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="52" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">equation</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="52" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the root roster — arcs join conjugate pairs</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486" y="52" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the census</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="52" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">parity: real ≡ degree</text>
   ${body}
-  <line x1="24" y1="368" x2="696" y2="368" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="394" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">the parity link: non-real roots ride in conjugate pairs — so the real count (with multiplicity) always carries the degree’s parity</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">odd degree ⇒ at least one real root; even degree may miss the real line entirely (row three: 0 real)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="440" font-size="10.5" font-weight="700" fill="#0d9488" text-anchor="middle">x⁵+x+1: the single real root ≈ −0.7549, engine-located by bisection; its four non-real roots form two conjugate pairs z, z̄ and w, w̄</text>
+  <line x1="24" y1="368" x2="696" y2="368" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="394" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">the parity link: non-real roots ride in conjugate pairs — so the real count (with multiplicity) always carries the degree’s parity</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">odd degree ⇒ at least one real root; even degree may miss the real line entirely (row three: 0 real)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="440" font-size="10.5" font-weight="700" fill="#059669" text-anchor="middle">x⁵+x+1: the single real root ≈ −0.7549, engine-located by bisection; its four non-real roots form two conjugate pairs z, z̄ and w, w̄</text>
 </svg>`
 }
 
@@ -84,39 +84,39 @@ function conjugateMirror81Svg(): string {
   let grid = ''
   for (let gx = -1; gx <= 4; gx++) for (let gy = -1; gy <= 1; gy++) {
     if (gx === 0 && gy === 0) continue
-    grid += `<circle cx="${OX + gx * U}" cy="${OY - gy * U}" r="1.6" fill="#5eead4"/>`
+    grid += `<circle cx="${OX + gx * U}" cy="${OY - gy * U}" r="1.6" fill="#94a3b8"/>`
   }
-  const tick = (k: number) => `<line x1="${OX + k * U}" y1="${OY - 5}" x2="${OX + k * U}" y2="${OY + 5}" stroke="#0f766e" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + k * U}" y="${OY + 20}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+  const tick = (k: number) => `<line x1="${OX + k * U}" y1="${OY - 5}" x2="${OX + k * U}" y2="${OY + 5}" stroke="#334155" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + k * U}" y="${OY + 20}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
   return `<svg viewBox="0 0 720 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The conjugate mirror in the complex plane. The real axis is drawn as a thick teal mirror line, the imaginary axis as a green vertical line, with a faint teal lattice grid. The polynomial x cubed minus x squared plus x minus one owns the green root set 1, i and minus i: i sits one unit up and its mirror minus i one unit down, joined by a dashed green reflection line through the real axis, while the root 1 sits ON the mirror itself, labelled self-conjugate — a real number is its own conjugate. The quadratic x squared minus four x plus five owns the amber pair 2 plus i and 2 minus i, likewise mirrored across the real axis and joined by a dashed amber line. Orange reflection arcs sweep each non-real root onto its mirror image. The caption states that non-real roots of a real-coefficient equation arrive as mirror pairs z and z bar, while real roots sit on the mirror and are their own conjugates.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the conjugate mirror: non-real roots reflect across the real axis</text>
   ${grid}
-  <line x1="${OX}" y1="54" x2="${OX}" y2="306" stroke="#16a34a" stroke-width="2"/>
-  <path d="M ${OX} 54 l -5 10 h 10 z" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="52" font-size="11" font-weight="700" fill="#166534">Im</text>
-  <line x1="140" y1="${OY}" x2="664" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M 664 ${OY} l -10 -5 v 10 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${OY - 10}" font-size="11" font-weight="700" fill="#0f766e">Re</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${OY + 44}" font-size="10.5" font-weight="800" fill="#0f766e" text-anchor="middle">the real axis — the conjugate mirror</text>
+  <line x1="${OX}" y1="54" x2="${OX}" y2="306" stroke="#2563eb" stroke-width="2"/>
+  <path d="M ${OX} 54 l -5 10 h 10 z" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="52" font-size="11" font-weight="700" fill="#1e293b">Im</text>
+  <line x1="140" y1="${OY}" x2="664" y2="${OY}" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 664 ${OY} l -10 -5 v 10 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${OY - 10}" font-size="11" font-weight="700" fill="#334155">Re</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="${OY + 44}" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">the real axis — the conjugate mirror</text>
   ${[-1, 3, 4].map(tick).join('')}
-  ${[0, 2].map((k) => `<line x1="${OX + k * U}" y1="${OY - 5}" x2="${OX + k * U}" y2="${OY + 5}" stroke="#0f766e" stroke-width="1.6"/>`).join('')}
-  <line x1="${OX}" y1="${OY - U + 7}" x2="${OX}" y2="${OY + U - 7}" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="5 4"/>
-  <circle cx="${OX}" cy="${OY - U}" r="7" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${OY - U - 4}" font-size="12" font-weight="800" fill="#166534">i</text>
-  <circle cx="${OX}" cy="${OY + U}" r="7" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${OY + U + 12}" font-size="12" font-weight="800" fill="#166534">−i</text>
-  <path d="M ${OX - 10} ${OY - U + 8} Q ${OX - 34} ${OY} ${OX - 10} ${OY + U - 8}" fill="none" stroke="#ea580c" stroke-width="1.9"/>
-  <circle cx="${OX + U}" cy="${OY}" r="7" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + U}" y="${OY - 14}" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + U}" y="${OY + 62}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">on the mirror: self-conjugate</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="70" font-size="11.5" font-weight="800" fill="#166534" text-anchor="end">x³−x²+x−1 owns {1, i, −i}</text>
+  ${[0, 2].map((k) => `<line x1="${OX + k * U}" y1="${OY - 5}" x2="${OX + k * U}" y2="${OY + 5}" stroke="#334155" stroke-width="1.6"/>`).join('')}
+  <line x1="${OX}" y1="${OY - U + 7}" x2="${OX}" y2="${OY + U - 7}" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <circle cx="${OX}" cy="${OY - U}" r="7" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${OY - U - 4}" font-size="12" font-weight="800" fill="#1e293b">i</text>
+  <circle cx="${OX}" cy="${OY + U}" r="7" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 12}" y="${OY + U + 12}" font-size="12" font-weight="800" fill="#1e293b">−i</text>
+  <path d="M ${OX - 10} ${OY - U + 8} Q ${OX - 34} ${OY} ${OX - 10} ${OY + U - 8}" fill="none" stroke="#7c3aed" stroke-width="1.9"/>
+  <circle cx="${OX + U}" cy="${OY}" r="7" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + U}" y="${OY - 14}" font-size="12" font-weight="800" fill="#1e293b" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + U}" y="${OY + 62}" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">on the mirror: self-conjugate</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="70" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="end">x³−x²+x−1 owns {1, i, −i}</text>
   <line x1="${OX + 2 * U}" y1="${OY - U + 7}" x2="${OX + 2 * U}" y2="${OY + U - 7}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>
-  <circle cx="${OX + 2 * U}" cy="${OY - U}" r="7" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
+  <circle cx="${OX + 2 * U}" cy="${OY - U}" r="7" fill="#d97706" stroke="#1e293b" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 2 * U + 12}" y="${OY - U - 4}" font-size="12" font-weight="800" fill="#d97706">2+i</text>
-  <circle cx="${OX + 2 * U}" cy="${OY + U}" r="7" fill="#d97706" stroke="#166534" stroke-width="1.4"/>
+  <circle cx="${OX + 2 * U}" cy="${OY + U}" r="7" fill="#d97706" stroke="#1e293b" stroke-width="1.4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 2 * U + 12}" y="${OY + U + 12}" font-size="12" font-weight="800" fill="#d97706">2−i</text>
-  <path d="M ${OX + 2 * U - 10} ${OY - U + 8} Q ${OX + 2 * U - 34} ${OY} ${OX + 2 * U - 10} ${OY + U - 8}" fill="none" stroke="#ea580c" stroke-width="1.9"/>
+  <path d="M ${OX + 2 * U - 10} ${OY - U + 8} Q ${OX + 2 * U - 34} ${OY} ${OX + 2 * U - 10} ${OY + U - 8}" fill="none" stroke="#7c3aed" stroke-width="1.9"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="556" y="70" font-size="11.5" font-weight="800" fill="#d97706" text-anchor="middle">x²−4x+5 owns the pair 2 ± i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">non-real roots of a real-coefficient equation arrive as mirror pairs z and z̄; real roots sit ON the mirror — their own conjugates</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="336" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">non-real roots of a real-coefficient equation arrive as mirror pairs z and z̄; real roots sit ON the mirror — their own conjugates</text>
 </svg>`
 }
 
@@ -128,27 +128,27 @@ function multiplicityLadder81Svg(): string {
   const stack = (x: number, n: number) => {
     let s = ''
     for (let k = 0; k < n; k++) {
-      s += `<circle cx="${x}" cy="${lineY - 18 - k * 24}" r="11" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
+      s += `<circle cx="${x}" cy="${lineY - 18 - k * 24}" r="11" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
     }
     return s
   }
   return `<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The multiplicity ladder for the polynomial x minus one squared, times x minus two cubed. A number line runs from 0 to 3 with ticks at 0, 1, 2 and 3. Above the tick 1 stands a stack of two amber circles labelled times two; above the tick 2 stands a stack of three amber circles labelled times three. A dashed amber bracket joins the two stacks with the sum label two plus three equals five equals degree. The caption reads: the census counts the root 1 twice and the root 2 three times, giving the five-root multiset 1, 1, 2, 2, 2 — the degree is spent by the multiplicities.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the multiplicity ladder: (x−1)²(x−2)³ owns five roots</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="48" font-size="12.5" font-weight="800" fill="#ea580c" text-anchor="middle">2 + 3 = 5 = degree</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="48" font-size="12.5" font-weight="800" fill="#7c3aed" text-anchor="middle">2 + 3 = 5 = degree</text>
   <line x1="220" y1="58" x2="340" y2="58" stroke="#d97706" stroke-width="1.7"/>
   <line x1="220" y1="58" x2="220" y2="134" stroke="#d97706" stroke-width="1.7"/>
   <line x1="340" y1="58" x2="340" y2="110" stroke="#d97706" stroke-width="1.7"/>
   ${stack(220, 2)}
   ${stack(340, 3)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="156" font-size="12.5" font-weight="800" fill="#166534">×2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="146" font-size="12.5" font-weight="800" fill="#166534">×3</text>
-  <line x1="60" y1="${lineY}" x2="580" y2="${lineY}" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M 580 ${lineY} l -10 -5 v 10 z" fill="#0d9488"/>
-  ${[0, 1, 2, 3].map((k) => `<line x1="${100 + k * 120}" y1="${lineY - 6}" x2="${100 + k * 120}" y2="${lineY + 6}" stroke="#0f766e" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${100 + k * 120}" y="${lineY + 24}" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k}</text>`).join('')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="${lineY + 46}" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">the root 1: twice</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="${lineY + 46}" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">the root 2: three times</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="274" font-size="12" font-weight="800" fill="#65a30d" text-anchor="middle">the census: 2 + 3 = 5 — the root multiset {1, 1, 2, 2, 2}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="302" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">degree = multiplicity sum: the factor (x−1)² donates two copies of the root 1, the factor (x−2)³ three copies of the root 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="156" font-size="12.5" font-weight="800" fill="#1e293b">×2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="146" font-size="12.5" font-weight="800" fill="#1e293b">×3</text>
+  <line x1="60" y1="${lineY}" x2="580" y2="${lineY}" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 580 ${lineY} l -10 -5 v 10 z" fill="#059669"/>
+  ${[0, 1, 2, 3].map((k) => `<line x1="${100 + k * 120}" y1="${lineY - 6}" x2="${100 + k * 120}" y2="${lineY + 6}" stroke="#334155" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${100 + k * 120}" y="${lineY + 24}" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">${k}</text>`).join('')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="${lineY + 46}" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">the root 1: twice</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="${lineY + 46}" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">the root 2: three times</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="274" font-size="12" font-weight="800" fill="#64748b" text-anchor="middle">the census: 2 + 3 = 5 — the root multiset {1, 1, 2, 2, 2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="302" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">degree = multiplicity sum: the factor (x−1)² donates two copies of the root 1, the factor (x−2)³ three copies of the root 2</text>
 </svg>`
 }
 
@@ -178,22 +178,22 @@ function singleCrossing81Svg(): string {
   const crossX = px(-0.6823)
   return `<svg viewBox="0 0 790 390" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The curve y equals x cubed plus x plus one, plotted from the polynomial itself on axes running from x equals minus two to one point five and y equals minus six to six. The curve climbs strictly — x cubed and x each increase with x, so their sum plus one takes each real value exactly once — and it crosses the x-axis exactly one time, at approximately minus point six eight, marked by an orange dot with the label minus point six eight two three on the axis row. Two amber dots mark the sign-change bracket: the point at x equals minus one has y equal to minus one, below the axis, and the point at x equals zero has y equal to one, above it, so the crossing is trapped between minus one and zero and the bisection engine pins it at minus point six eight two three.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the single crossing of y = x³+x+1 — strictly increasing, so it crosses once</text>
-  <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#0d9488" stroke-width="2"/>
-  <path d="M ${PX1} ${py(0)} l -10 -5 v 10 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX1 - 14}" y="${py(0) - 10}" font-size="11" font-weight="700" fill="#0f766e">x</text>
-  <line x1="${px(0)}" y1="${PY1}" x2="${px(0)}" y2="${PY0}" stroke="#16a34a" stroke-width="2"/>
-  <path d="M ${px(0)} ${PY1} l -5 10 h 10 z" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 10}" y="${PY1 + 10}" font-size="11" font-weight="700" fill="#166534">y</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="84" font-size="12" font-weight="800" fill="#166534">y = x³+x+1</text>
-  <path d="${path}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <circle cx="${px(-1)}" cy="${py(-1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
+  <line x1="${PX0}" y1="${py(0)}" x2="${PX1}" y2="${py(0)}" stroke="#059669" stroke-width="2"/>
+  <path d="M ${PX1} ${py(0)} l -10 -5 v 10 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PX1 - 14}" y="${py(0) - 10}" font-size="11" font-weight="700" fill="#334155">x</text>
+  <line x1="${px(0)}" y1="${PY1}" x2="${px(0)}" y2="${PY0}" stroke="#2563eb" stroke-width="2"/>
+  <path d="M ${px(0)} ${PY1} l -5 10 h 10 z" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 10}" y="${PY1 + 10}" font-size="11" font-weight="700" fill="#1e293b">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="84" font-size="12" font-weight="800" fill="#1e293b">y = x³+x+1</text>
+  <path d="${path}" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="${px(-1)}" cy="${py(-1)}" r="5.5" fill="#d97706" stroke="#1e293b" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="235" font-size="10.5" font-weight="800" fill="#d97706">f(−1) = −1 &lt; 0</text>
-  <circle cx="${px(0)}" cy="${py(1)}" r="5.5" fill="#d97706" stroke="#166534" stroke-width="1.3"/>
+  <circle cx="${px(0)}" cy="${py(1)}" r="5.5" fill="#d97706" stroke="#1e293b" stroke-width="1.3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) + 12}" y="${py(1) - 8}" font-size="10.5" font-weight="800" fill="#d97706">f(0) = 1 &gt; 0</text>
-  <circle cx="${crossX}" cy="${py(0)}" r="6.5" fill="#ea580c" stroke="#166534" stroke-width="1.5"/>
-  ${[-2, -1, 0, 1].map((k) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 18}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`).join('')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${py(0) + 18}" font-size="11" font-weight="800" fill="#ea580c" text-anchor="start">≈ −0.6823</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="378" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">x³ + x climbs at every step, so the curve meets the axis exactly once — the odd-degree corollary guarantees the crossing, monotonicity makes it unique</text>
+  <circle cx="${crossX}" cy="${py(0)}" r="6.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1.5"/>
+  ${[-2, -1, 0, 1].map((k) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(k)}" y="${py(0) + 18}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`).join('')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="${py(0) + 18}" font-size="11" font-weight="800" fill="#7c3aed" text-anchor="start">≈ −0.6823</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="378" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">x³ + x climbs at every step, so the curve meets the axis exactly once — the odd-degree corollary guarantees the crossing, monotonicity makes it unique</text>
 </svg>`
 }
 
@@ -209,37 +209,37 @@ function rootHunt81Svg(): string {
   let ticks = ''
   ks.forEach((k, i) => {
     const x = pxk(k)
-    const col = vals[i] < 0 ? '#dc2626' : vals[i] > 0 ? '#166534' : '#ea580c'
+    const col = vals[i] < 0 ? '#dc2626' : vals[i] > 0 ? '#1e293b' : '#7c3aed'
     // geometry first, labels after: the haloed value labels then sit ON TOP of
     // the root rings instead of being struck through by them
-    ticks += `<line x1="${x}" y1="144" x2="${x}" y2="156" stroke="#0f766e" stroke-width="1.8"/>`
+    ticks += `<line x1="${x}" y1="144" x2="${x}" y2="156" stroke="#334155" stroke-width="1.8"/>`
     if (rootAt.has(k)) {
-      ticks += `<circle cx="${x}" cy="150" r="7.5" fill="#ea580c" stroke="#166534" stroke-width="1.6"/><circle cx="${x}" cy="150" r="12.5" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
+      ticks += `<circle cx="${x}" cy="150" r="7.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1.6"/><circle cx="${x}" cy="150" r="12.5" fill="none" stroke="#7c3aed" stroke-width="1.6"/>`
     } else {
-      ticks += `<circle cx="${x}" cy="150" r="4" fill="#166534"/>`
+      ticks += `<circle cx="${x}" cy="150" r="4" fill="#1e293b"/>`
     }
-    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="172" font-size="11" font-weight="700" fill="#0f766e" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
+    ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="172" font-size="11" font-weight="700" fill="#334155" text-anchor="middle">${k < 0 ? '−' + Math.abs(k) : k}</text>`
     ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="100" font-size="11.5" font-weight="800" fill="${col}" text-anchor="middle">${vals[i] === -30 ? '−30' : vals[i]}</text>`
     if (rootAt.has(k)) {
-      ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="198" font-size="10.5" font-weight="800" fill="#ea580c" text-anchor="middle">root ${k < 0 ? '−' + Math.abs(k) : k}</text>`
+      ticks += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="198" font-size="10.5" font-weight="800" fill="#7c3aed" text-anchor="middle">root ${k < 0 ? '−' + Math.abs(k) : k}</text>`
     }
   })
   return `<svg viewBox="0 0 720 286" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The root hunt for x cubed minus seven x plus six on a number line from minus four to three. Above each integer tick the engine printed the sampled value: minus thirty at minus four, zero at minus three, twelve at minus two, twelve at minus one, six at zero, zero at one, zero at two, and twelve at three — negative values in red, positive in green, zeros in orange. Sign bands above the line show minus to the left of minus three, plus between minus three and one, minus between one and two, plus after two. The three roots minus three, one and two are orange dots ringed on the line. The caption: the sign flips at minus three, at one and at two — three flips, three crossings, the full degree-three census.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="38" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the root hunt: sign changes of x³ − 7x + 6 pin the roots −3, 1 and 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="62" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the engine sampled f at every integer from −4 to 3 — three sign flips mark the three roots</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="62" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the engine sampled f at every integer from −4 to 3 — three sign flips mark the three roots</text>
   <rect x="90" y="126" width="${pxk(-3) - 90}" height="8" fill="#dc2626" fill-opacity="0.6" rx="3"/>
-  <rect x="${pxk(-3)}" y="126" width="${pxk(1) - pxk(-3)}" height="8" fill="#16a34a" fill-opacity="0.6" rx="3"/>
+  <rect x="${pxk(-3)}" y="126" width="${pxk(1) - pxk(-3)}" height="8" fill="#2563eb" fill-opacity="0.6" rx="3"/>
   <rect x="${pxk(1)}" y="126" width="${pxk(2) - pxk(1)}" height="8" fill="#dc2626" fill-opacity="0.6" rx="3"/>
-  <rect x="${pxk(2)}" y="126" width="${pxk(3) - pxk(2)}" height="8" fill="#16a34a" fill-opacity="0.6" rx="3"/>
+  <rect x="${pxk(2)}" y="126" width="${pxk(3) - pxk(2)}" height="8" fill="#2563eb" fill-opacity="0.6" rx="3"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(90 + pxk(-3)) / 2}" y="120" font-size="13" font-weight="800" fill="#dc2626" text-anchor="middle">−</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(-3) + pxk(1)) / 2}" y="120" font-size="13" font-weight="800" fill="#16a34a" text-anchor="middle">+</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(-3) + pxk(1)) / 2}" y="120" font-size="13" font-weight="800" fill="#2563eb" text-anchor="middle">+</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(1) + pxk(2)) / 2}" y="120" font-size="13" font-weight="800" fill="#dc2626" text-anchor="middle">−</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(2) + pxk(3)) / 2}" y="120" font-size="13" font-weight="800" fill="#16a34a" text-anchor="middle">+</text>
-  <line x1="60" y1="150" x2="664" y2="150" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M 664 150 l -10 -5 v 10 z" fill="#0d9488"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(pxk(2) + pxk(3)) / 2}" y="120" font-size="13" font-weight="800" fill="#2563eb" text-anchor="middle">+</text>
+  <line x1="60" y1="150" x2="664" y2="150" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 664 150 l -10 -5 v 10 z" fill="#059669"/>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">sign flips: − → + at −3, + → − at 1, − → + at 2 — every flip is a crossing, and the three crossings ARE the roots</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="258" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the census closes: 3 real roots {−3, 1, 2}, 0 non-real — the degree-3 budget fully spent</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">sign flips: − → + at −3, + → − at 1, − → + at 2 — every flip is a crossing, and the three crossings ARE the roots</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="258" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the census closes: 3 real roots {−3, 1, 2}, 0 non-real — the degree-3 budget fully spent</text>
 </svg>`
 }
 
@@ -601,9 +601,9 @@ function figureASignStrip82(): string {
   const seats = ['x³ seat', 'x² — skipped', 'x seat', 'constant']
   let s = ''
   chips.forEach((ch, i) => {
-    s += `<rect x="${ch.x}" y="52" width="96" height="36" rx="6" fill="#fef3c7" stroke="${ch.skip ? '#5eead4' : '#16a34a'}" stroke-width="1.6"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 48}" y="76" font-size="15" font-weight="700" text-anchor="middle" fill="#166534">${ch.v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 48}" y="102" font-size="9.5" text-anchor="middle" fill="${ch.skip ? '#0d9488' : '#65a30d'}">${seats[i]}</text>`
+    s += `<rect x="${ch.x}" y="52" width="96" height="36" rx="6" fill="#e2e8f0" stroke="${ch.skip ? '#94a3b8' : '#2563eb'}" stroke-width="1.6"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 48}" y="76" font-size="15" font-weight="700" text-anchor="middle" fill="#1e293b">${ch.v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 48}" y="102" font-size="9.5" text-anchor="middle" fill="${ch.skip ? '#059669' : '#64748b'}">${seats[i]}</text>`
   })
   const signChips: { x: number; v: string }[] = [
     { x: 156, v: '+' },
@@ -612,20 +612,20 @@ function figureASignStrip82(): string {
   ]
   signChips.forEach((sc) => {
     const neg = sc.v === '−'
-    s += `<rect x="${sc.x}" y="124" width="64" height="30" rx="15" fill="${neg ? '#ffedd5' : '#fef3c7'}" stroke="${neg ? '#ea580c' : '#16a34a'}" stroke-width="1.6"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 32}" y="144" font-size="15" font-weight="700" text-anchor="middle" fill="${neg ? '#ea580c' : '#166534'}">${sc.v}</text>`
+    s += `<rect x="${sc.x}" y="124" width="64" height="30" rx="15" fill="${neg ? '#e2e8f0' : '#e2e8f0'}" stroke="${neg ? '#7c3aed' : '#2563eb'}" stroke-width="1.6"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 32}" y="144" font-size="15" font-weight="700" text-anchor="middle" fill="${neg ? '#7c3aed' : '#1e293b'}">${sc.v}</text>`
   })
-  s += arrow82(222, 139, 392, 139, '#ea580c')
-  s += arrow82(462, 139, 512, 139, '#ea580c')
+  s += arrow82(222, 139, 392, 139, '#7c3aed')
+  s += arrow82(462, 139, 512, 139, '#7c3aed')
   return `<svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sign strip of x cubed minus 7x plus 6: four coefficient chips 1, 0, minus 7, 6 in descending powers, the zero of the x-squared seat skipped, the sign row plus, minus, plus with two flip arrows marked, and the census box: V equals 2, so the positive roots number 2 or 0. Only sign changes count, never the sizes of the coefficients.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the sign strip: x³ - 7x + 6 read from its coefficient signs</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="307" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">flip 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="487" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">flip 2</text>
-  <rect x="140" y="176" width="456" height="68" rx="8" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368" y="200" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">V = 2 — two flips</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368" y="222" font-size="11.5" text-anchor="middle" fill="#166534">positive roots: 2 or 0 (the deficit V - p is even)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="288" font-size="11" text-anchor="middle" fill="#0d9488">the zero coefficient of x² is skipped: only sign CHANGES count — never the sizes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="307" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="487" y="128" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 2</text>
+  <rect x="140" y="176" width="456" height="68" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368" y="200" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">V = 2 — two flips</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368" y="222" font-size="11.5" text-anchor="middle" fill="#1e293b">positive roots: 2 or 0 (the deficit V - p is even)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="288" font-size="11" text-anchor="middle" fill="#059669">the zero coefficient of x² is skipped: only sign CHANGES count — never the sizes</text>
 </svg>`
 }
 
@@ -637,13 +637,13 @@ function figureBMirror82(): string {
     vals.forEach((sc, i) => {
       const x = 250 + i * 110
       const neg = sc.v === '−'
-      t += `<rect x="${x}" y="${yTop}" width="64" height="30" rx="15" fill="${neg ? '#ffedd5' : '#fef3c7'}" stroke="${neg ? '#ea580c' : '#16a34a'}" stroke-width="1.6"/>`
-      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="${yTop + 20}" font-size="15" font-weight="700" text-anchor="middle" fill="${neg ? '#ea580c' : '#166534'}">${sc.v}</text>`
+      t += `<rect x="${x}" y="${yTop}" width="64" height="30" rx="15" fill="${neg ? '#e2e8f0' : '#e2e8f0'}" stroke="${neg ? '#7c3aed' : '#2563eb'}" stroke-width="1.6"/>`
+      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 32}" y="${yTop + 20}" font-size="15" font-weight="700" text-anchor="middle" fill="${neg ? '#7c3aed' : '#1e293b'}">${sc.v}</text>`
     })
     const yMid = yTop + 15
     flips.forEach((i) => {
-      t += arrow82(250 + i * 110 + 66, yMid, 250 + (i + 1) * 110 - 2, yMid, '#ea580c')
-      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${250 + i * 110 + 87}" y="${yTop - 6}" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">flip</text>`
+      t += arrow82(250 + i * 110 + 66, yMid, 250 + (i + 1) * 110 - 2, yMid, '#7c3aed')
+      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${250 + i * 110 + 87}" y="${yTop - 6}" font-size="10" font-weight="700" text-anchor="middle" fill="#7c3aed">flip</text>`
     })
     return t
   }
@@ -651,17 +651,17 @@ function figureBMirror82(): string {
   const row2 = strip(210, [{ v: '−' }, { v: '+' }, { v: '+' }], [0])
   return `<svg viewBox="0 0 700 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mirror read on x cubed minus 7x plus 6: the strip of f of x with signs plus, minus, plus and two flips, V equals 2, and under the mirror rule the strip of f of minus x, which is minus x cubed plus 7x plus 6, with signs minus, plus, plus and one flip, V equals 1. The mirror prices the negative roots at exactly one; the actual roots 1, 2 and minus 3 confirm the census of 2 positive, 1 negative, 0 non-real.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the mirror read: f(x) and f(-x) side by side at x³ - 7x + 6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="58" font-size="12.5" font-weight="700" fill="#166534">f(x) = x³ - 7x + 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="58" font-size="12.5" font-weight="700" fill="#1e293b">f(x) = x³ - 7x + 6</text>
   ${row1}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="124" font-size="11.5" text-anchor="middle" fill="#166534">V(f) = 2 — the positive roots number 2 or 0</text>
-  <line x1="40" y1="142" x2="660" y2="142" stroke="#fcd34d" stroke-width="1.6" stroke-dasharray="7 5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="160" font-size="11" text-anchor="middle" fill="#0d9488">the mirror step: replace x by -x (never negate the polynomial)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="196" font-size="12.5" font-weight="700" fill="#166534">f(-x) = -x³ + 7x + 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="124" font-size="11.5" text-anchor="middle" fill="#1e293b">V(f) = 2 — the positive roots number 2 or 0</text>
+  <line x1="40" y1="142" x2="660" y2="142" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="7 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="160" font-size="11" text-anchor="middle" fill="#059669">the mirror step: replace x by -x (never negate the polynomial)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="196" font-size="12.5" font-weight="700" fill="#1e293b">f(-x) = -x³ + 7x + 6</text>
   ${row2}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="262" font-size="11.5" text-anchor="middle" fill="#166534">V(f(-x)) = 1 — the negative roots number exactly 1</text>
-  <rect x="130" y="286" width="440" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="308" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">the actual roots: 1, 2, -3</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="330" font-size="11" text-anchor="middle" fill="#166534">census (2 positive, 1 negative, 0 non-real) — deficits 0 and 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="262" font-size="11.5" text-anchor="middle" fill="#1e293b">V(f(-x)) = 1 — the negative roots number exactly 1</text>
+  <rect x="130" y="286" width="440" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="308" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">the actual roots: 1, 2, -3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="330" font-size="11" text-anchor="middle" fill="#1e293b">census (2 positive, 1 negative, 0 non-real) — deficits 0 and 0</text>
 </svg>`
 }
 
@@ -669,32 +669,32 @@ function figureCCensusMap82(): string {
   // Figure C — the census decision diagram: three reads -> the census
   // table -> the worked row (x^3 - 7x + 6: (2,1,0) / (0,1,2))
   const box = (x: number, lines: { t: string; bold?: boolean; color?: string }[]): string => {
-    let t = `<rect x="${x}" y="44" width="210" height="66" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
+    let t = `<rect x="${x}" y="44" width="210" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
     lines.forEach((l, i) => {
-      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 105}" y="${66 + i * 17}" font-size="${l.bold ? 11 : 10.5}" font-weight="${l.bold ? '700' : '400'}" text-anchor="middle" fill="${l.color ?? '#166534'}">${l.t}</text>`
+      t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 105}" y="${66 + i * 17}" font-size="${l.bold ? 11 : 10.5}" font-weight="${l.bold ? '700' : '400'}" text-anchor="middle" fill="${l.color ?? '#1e293b'}">${l.t}</text>`
     })
     return t
   }
   return `<svg viewBox="0 0 700 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The census craft as a decision diagram: three input boxes — read one, lesson 8.1, degree n gives n roots in total with the non-real in conjugate pairs; read two, V of f, the positive roots are one of V, V minus 2, V minus 4 and so on; read three, V of f of minus x, the negative roots from its own stepped list. Arrows run into the census table box: every row p, q, c with p from read two, q from read three, and p plus q plus 2c equals n — parity polices every row. The worked row is x cubed minus 7x plus 6: the possible censuses (2, 1, 0) and (0, 1, 2), and the actual roots 1, 2, minus 3 pick (2, 1, 0). The rule prices the census without solving: it never counts exactly, and it never locates.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the census craft: three reads, one table</text>
-  ${box(20, [{ t: 'read 1 (lesson 8.1):', bold: true }, { t: 'degree n: n roots in total,', color: '#65a30d' }, { t: 'non-real in conjugate pairs', color: '#65a30d' }])}
-  ${box(250, [{ t: 'read 2: V(f)', bold: true }, { t: 'positive roots: one of', color: '#65a30d' }, { t: 'V, V-2, V-4, ...', color: '#65a30d' }])}
-  ${box(480, [{ t: 'read 3: V(f(-x))', bold: true }, { t: 'negative roots: one of', color: '#65a30d' }, { t: 'its own stepped list', color: '#65a30d' }])}
+  ${box(20, [{ t: 'read 1 (lesson 8.1):', bold: true }, { t: 'degree n: n roots in total,', color: '#64748b' }, { t: 'non-real in conjugate pairs', color: '#64748b' }])}
+  ${box(250, [{ t: 'read 2: V(f)', bold: true }, { t: 'positive roots: one of', color: '#64748b' }, { t: 'V, V-2, V-4, ...', color: '#64748b' }])}
+  ${box(480, [{ t: 'read 3: V(f(-x))', bold: true }, { t: 'negative roots: one of', color: '#64748b' }, { t: 'its own stepped list', color: '#64748b' }])}
   ${arrow82(125, 110, 268, 136)}
   ${arrow82(355, 110, 350, 136)}
   ${arrow82(585, 110, 432, 136)}
-  <rect x="130" y="140" width="440" height="86" rx="8" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="162" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">THE CENSUS TABLE</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="182" font-size="10.5" text-anchor="middle" fill="#166534">every row (p, q, c) with p from read 2,</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="198" font-size="10.5" text-anchor="middle" fill="#166534">q from read 3, and p + q + 2c = n —</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="214" font-size="10.5" text-anchor="middle" fill="#166534">parity polices every row</text>
+  <rect x="130" y="140" width="440" height="86" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="162" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">THE CENSUS TABLE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="182" font-size="10.5" text-anchor="middle" fill="#1e293b">every row (p, q, c) with p from read 2,</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="198" font-size="10.5" text-anchor="middle" fill="#1e293b">q from read 3, and p + q + 2c = n —</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="214" font-size="10.5" text-anchor="middle" fill="#1e293b">parity polices every row</text>
   ${arrow82(350, 228, 350, 250)}
-  <rect x="130" y="252" width="440" height="92" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="274" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">worked row: x³ - 7x + 6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="294" font-size="10.5" text-anchor="middle" fill="#166534">V(f) = 2 and V(f(-x)) = 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="312" font-size="10.5" text-anchor="middle" fill="#166534">possible censuses: (2, 1, 0) and (0, 1, 2)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="332" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the actual roots 1, 2, -3 pick (2, 1, 0)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="420" font-size="10.5" text-anchor="middle" fill="#0d9488">the rule prices the census without solving: it never counts exactly, and it never locates</text>
+  <rect x="130" y="252" width="440" height="92" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="274" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">worked row: x³ - 7x + 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="294" font-size="10.5" text-anchor="middle" fill="#1e293b">V(f) = 2 and V(f(-x)) = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="312" font-size="10.5" text-anchor="middle" fill="#1e293b">possible censuses: (2, 1, 0) and (0, 1, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="332" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">the actual roots 1, 2, -3 pick (2, 1, 0)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="420" font-size="10.5" text-anchor="middle" fill="#059669">the rule prices the census without solving: it never counts exactly, and it never locates</text>
 </svg>`
 }
 
@@ -710,9 +710,9 @@ function solfigStripL2_1_82(): string {
   const seats = ['x³', 'x² - skipped', 'x', 'const']
   let s = ''
   chips.forEach((ch, i) => {
-    s += `<rect x="${ch.x}" y="44" width="84" height="32" rx="5" fill="#fef3c7" stroke="${ch.skip ? '#5eead4' : '#16a34a'}" stroke-width="1.5"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="64" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">${ch.v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="90" font-size="9" text-anchor="middle" fill="${ch.skip ? '#0d9488' : '#65a30d'}">${seats[i]}</text>`
+    s += `<rect x="${ch.x}" y="44" width="84" height="32" rx="5" fill="#e2e8f0" stroke="${ch.skip ? '#94a3b8' : '#2563eb'}" stroke-width="1.5"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="64" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">${ch.v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="90" font-size="9" text-anchor="middle" fill="${ch.skip ? '#059669' : '#64748b'}">${seats[i]}</text>`
   })
   const signs = [
     { x: 106, v: '+' },
@@ -721,24 +721,24 @@ function solfigStripL2_1_82(): string {
   ]
   signs.forEach((sc) => {
     const neg = sc.v === '−'
-    s += `<rect x="${sc.x}" y="104" width="52" height="26" rx="13" fill="${neg ? '#ffedd5' : '#fef3c7'}" stroke="${neg ? '#ea580c' : '#16a34a'}" stroke-width="1.5"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 26}" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="${neg ? '#ea580c' : '#166534'}">${sc.v}</text>`
+    s += `<rect x="${sc.x}" y="104" width="52" height="26" rx="13" fill="${neg ? '#e2e8f0' : '#e2e8f0'}" stroke="${neg ? '#7c3aed' : '#2563eb'}" stroke-width="1.5"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 26}" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="${neg ? '#7c3aed' : '#1e293b'}">${sc.v}</text>`
   })
-  s += arrow82(160, 117, 302, 117, '#ea580c')
-  s += arrow82(360, 117, 402, 117, '#ea580c')
+  s += arrow82(160, 117, 302, 117, '#7c3aed')
+  s += arrow82(360, 117, 402, 117, '#7c3aed')
   return `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sign strip and census ladder of x cubed minus 7x plus 6: coefficient chips 1, 0, minus 7, 6 with the zero skipped; the sign row plus, minus, plus with two flips, V equals 2; the census ladder below — the positive roots number 2 or 0, forking into the censuses (2, 1, 0), the actual roots 1, 2, minus 3, and (0, 1, 2), ruled out because f of 1 equals 0. The factorisation (x minus 1)(x minus 2)(x plus 3) picks p equals 2.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the sign strip and census ladder of x³ - 7x + 6</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="231" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">flip 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="381" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">flip 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="121" font-size="14" font-weight="700" text-anchor="middle" fill="#ea580c">V = 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="164" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">V = 2: the positive roots number 2 or 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="231" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="381" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="121" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed">V = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="164" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">V = 2: the positive roots number 2 or 0</text>
   ${arrow82(320, 170, 320, 186, '#d97706')}
-  <rect x="90" y="190" width="460" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="209" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">census (2, 1, 0) — the actual roots 1, 2, -3</text>
-  <rect x="90" y="228" width="460" height="30" rx="6" fill="#ffedd5" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="5 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="247" font-size="11" text-anchor="middle" fill="#166534">census (0, 1, 2) — ruled out: f(1) = 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="278" font-size="10.5" text-anchor="middle" fill="#0d9488">the census ladder: V = 2 allows p = 2 or p = 0; the factorisation (x-1)(x-2)(x+3) picks p = 2</text>
+  <rect x="90" y="190" width="460" height="30" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="209" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">census (2, 1, 0) — the actual roots 1, 2, -3</text>
+  <rect x="90" y="228" width="460" height="30" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="247" font-size="11" text-anchor="middle" fill="#1e293b">census (0, 1, 2) — ruled out: f(1) = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="278" font-size="10.5" text-anchor="middle" fill="#059669">the census ladder: V = 2 allows p = 2 or p = 0; the factorisation (x-1)(x-2)(x+3) picks p = 2</text>
 </svg>`
 }
 
@@ -754,9 +754,9 @@ function solfigMultL4_1_82(): string {
   const seats = ['x³', 'x² - skipped', 'x', 'const']
   let s = ''
   chips.forEach((ch, i) => {
-    s += `<rect x="${ch.x}" y="44" width="84" height="32" rx="5" fill="#fef3c7" stroke="${ch.skip ? '#5eead4' : '#16a34a'}" stroke-width="1.5"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="64" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">${ch.v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="90" font-size="9" text-anchor="middle" fill="${ch.skip ? '#0d9488' : '#65a30d'}">${seats[i]}</text>`
+    s += `<rect x="${ch.x}" y="44" width="84" height="32" rx="5" fill="#e2e8f0" stroke="${ch.skip ? '#94a3b8' : '#2563eb'}" stroke-width="1.5"${ch.skip ? ' stroke-dasharray="4 3"' : ''}/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="64" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">${ch.v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ch.x + 42}" y="90" font-size="9" text-anchor="middle" fill="${ch.skip ? '#059669' : '#64748b'}">${seats[i]}</text>`
   })
   const signs = [
     { x: 106, v: '+' },
@@ -765,24 +765,24 @@ function solfigMultL4_1_82(): string {
   ]
   signs.forEach((sc) => {
     const neg = sc.v === '−'
-    s += `<rect x="${sc.x}" y="104" width="52" height="26" rx="13" fill="${neg ? '#ffedd5' : '#fef3c7'}" stroke="${neg ? '#ea580c' : '#16a34a'}" stroke-width="1.5"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 26}" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="${neg ? '#ea580c' : '#166534'}">${sc.v}</text>`
+    s += `<rect x="${sc.x}" y="104" width="52" height="26" rx="13" fill="${neg ? '#e2e8f0' : '#e2e8f0'}" stroke="${neg ? '#7c3aed' : '#2563eb'}" stroke-width="1.5"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${sc.x + 26}" y="122" font-size="13" font-weight="700" text-anchor="middle" fill="${neg ? '#7c3aed' : '#1e293b'}">${sc.v}</text>`
   })
-  s += arrow82(160, 117, 302, 117, '#ea580c')
-  s += arrow82(360, 117, 402, 117, '#ea580c')
+  s += arrow82(160, 117, 302, 117, '#7c3aed')
+  s += arrow82(360, 117, 402, 117, '#7c3aed')
   return `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The multiplicity ladder of x cubed minus 3x plus 2: coefficient chips 1, 0, minus 3, 2 with the zero skipped; the sign row plus, minus, plus with two flips, V equals 2, so the positive roots number 2 or 0. The factorisation (x minus 1) squared times (x plus 2) makes the root 1 a DOUBLE root that fills two positive seats: census (2, 1, 0), deficits 0 and 0. The trap box: counting DISTINCT roots gives p equals 1, a false odd deficit — the rule counts root seats with multiplicity.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="22" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the multiplicity ladder of x³ - 3x + 2</text>
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="231" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">flip 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="381" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#ea580c">flip 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="121" font-size="14" font-weight="700" text-anchor="middle" fill="#ea580c">V = 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="158" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">factorised: (x - 1)²(x + 2) — the root 1 is DOUBLE</text>
-  <rect x="90" y="174" width="460" height="44" rx="6" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="192" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">census (2, 1, 0) — deficits 0 and 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="210" font-size="10.5" text-anchor="middle" fill="#166534">the double root 1 fills two positive seats</text>
-  <rect x="90" y="228" width="460" height="30" rx="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="231" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="381" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#7c3aed">flip 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="121" font-size="14" font-weight="700" text-anchor="middle" fill="#7c3aed">V = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="158" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">factorised: (x - 1)²(x + 2) — the root 1 is DOUBLE</text>
+  <rect x="90" y="174" width="460" height="44" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="192" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">census (2, 1, 0) — deficits 0 and 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="210" font-size="10.5" text-anchor="middle" fill="#1e293b">the double root 1 fills two positive seats</text>
+  <rect x="90" y="228" width="460" height="30" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="247" font-size="10.5" text-anchor="middle" fill="#dc2626">the trap: counting DISTINCT roots gives p = 1 — a false odd deficit</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="280" font-size="10.5" text-anchor="middle" fill="#0d9488">the rule counts multiplicity: census rows count root SEATS, not distinct roots</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="280" font-size="10.5" text-anchor="middle" fill="#059669">the rule counts multiplicity: census rows count root SEATS, not distinct roots</text>
 </svg>`
 }
 
@@ -1129,36 +1129,36 @@ function vieteStaircase83Svg(): string {
     { x: 470, label: 'γ' },
   ]
   const bands = [
-    { y: 180, pow: 'x³', sig: '+ 1', mid: 'the leading rung — monic', read: 'a ≠ 0', fill: '#ffedd5' },
-    { y: 232, pow: 'x²', sig: '− σ₁', mid: 'σ₁ = α + β + γ', read: 'σ₁ = −b/a', fill: '#fef3c7' },
-    { y: 284, pow: 'x¹', sig: '+ σ₂', mid: 'σ₂ = αβ + βγ + γα', read: 'σ₂ = +c/a', fill: '#fef3c7' },
-    { y: 336, pow: 'x⁰', sig: '− σ₃', mid: 'σ₃ = αβγ', read: 'σ₃ = −d/a', fill: '#fef3c7' },
+    { y: 180, pow: 'x³', sig: '+ 1', mid: 'the leading rung — monic', read: 'a ≠ 0', fill: '#e2e8f0' },
+    { y: 232, pow: 'x²', sig: '− σ₁', mid: 'σ₁ = α + β + γ', read: 'σ₁ = −b/a', fill: '#e2e8f0' },
+    { y: 284, pow: 'x¹', sig: '+ σ₂', mid: 'σ₂ = αβ + βγ + γα', read: 'σ₂ = +c/a', fill: '#e2e8f0' },
+    { y: 336, pow: 'x⁰', sig: '− σ₃', mid: 'σ₃ = αβγ', read: 'σ₃ = −d/a', fill: '#e2e8f0' },
   ]
   let out = ''
   for (const ch of chips) {
-    out += `<circle cx="${ch.x}" cy="${chipY}" r="17" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>` +
+    out += `<circle cx="${ch.x}" cy="${chipY}" r="17" fill="#2563eb" stroke="#1e293b" stroke-width="1.6"/>` +
       `<text x="${ch.x}" y="${chipY + 4.5}" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">${ch.label}</text>`
   }
   bands.forEach((b) => {
-    out += `<rect x="96" y="${b.y}" width="528" height="40" rx="6" fill="${b.fill}" stroke="#16a34a" stroke-width="1.6"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="${b.y + 25}" font-size="11.5" font-weight="700" fill="#166534" text-anchor="start">${b.pow}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${b.y + 25}" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="start">${b.sig}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${b.y + 25}" font-size="10.5" font-weight="700" fill="#65a30d" text-anchor="middle">${b.mid}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="${b.y + 25}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="end">${b.read}</text>`
+    out += `<rect x="96" y="${b.y}" width="528" height="40" rx="6" fill="${b.fill}" stroke="#2563eb" stroke-width="1.6"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="${b.y + 25}" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="start">${b.pow}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="${b.y + 25}" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="start">${b.sig}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${b.y + 25}" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">${b.mid}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="${b.y + 25}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="end">${b.read}</text>`
   })
   const signs = ['+', '−', '+', '−']
   bands.forEach((b, i) => {
-    out += `<circle cx="72" cy="${b.y + 20}" r="11" fill="${i % 2 === 0 ? '#16a34a' : '#dc2626'}" stroke="#fffdf5" stroke-width="1.5"/>` +
+    out += `<circle cx="72" cy="${b.y + 20}" r="11" fill="${i % 2 === 0 ? '#2563eb' : '#dc2626'}" stroke="#ffffff" stroke-width="1.5"/>` +
       `<text x="72" y="${b.y + 24}" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle">${signs[i]}</text>`
   })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Viete staircase for the cubic: three green root chips alpha, beta and gamma at the top, and below them four rung bands for the expanded monic cubic x cubed minus sigma-one x squared plus sigma-two x minus sigma-three. Rung one: the coefficient of x cubed is plus one, the monic leading rung. Rung two: the coefficient of x squared is minus sigma-one where sigma-one is alpha plus beta plus gamma, the Viete read minus b over a. Rung three: the coefficient of x is plus sigma-two where sigma-two is alpha beta plus beta gamma plus gamma alpha, the read plus c over a. Rung four: the constant is minus sigma-three where sigma-three is alpha beta gamma, the read minus d over a. Red and green sign chips on the left alternate plus, minus, plus, minus — the alternating sign law. A caption notes the chapter 2 case n equals 2 reads x squared minus S x plus P.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the Viète staircase: expanding (x − α)(x − β)(x − γ)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#65a30d">(x − α)(x − β)(x − γ) = x³ − σ₁x² + σ₂x − σ₃</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="58" font-size="12" font-weight="700" text-anchor="middle" fill="#64748b">(x − α)(x − β)(x − γ) = x³ − σ₁x² + σ₂x − σ₃</text>
   ${out}
   ${chips.map((ch) => `<line x1="${ch.x}" y1="122" x2="${ch.x}" y2="167" stroke="#d97706" stroke-width="1.8" stroke-dasharray="5 4"/>` + `<path d="M ${ch.x - 5} 165 l 5 9 l 5 -9 z" fill="#d97706"/>`).join('')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="400" font-size="11" font-weight="700" text-anchor="middle" fill="#dc2626">the signs alternate: (−1)ᵏ — rung 2 flips, rung 3 flips back, rung 4 flips again</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="428" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">ch.2 cross-reference: at n = 2 the same expansion is x² − (α + β)x + αβ — lesson 2.3's S and P</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="452" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">choose the roots k at a time: one at a time for σ₁, two at a time for σ₂, all three for σ₃</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="428" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">ch.2 cross-reference: at n = 2 the same expansion is x² − (α + β)x + αβ — lesson 2.3's S and P</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="452" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">choose the roots k at a time: one at a time for σ₁, two at a time for σ₂, all three for σ₃</text>
 </svg>`
 }
 
@@ -1172,42 +1172,42 @@ function complexReads83Svg(): string {
   const ox = 190
   const oy = 175
   const unit = 56
-  const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#16a34a" stroke="#fffdf5" stroke-width="1.8"/>`
+  const dot = (x: number, y: number) => `<circle cx="${x}" cy="${y}" r="7.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.8"/>`
   const r2 = { x: ox + 2 * unit, y: oy }
   const rP = { x: ox + unit, y: oy - unit }
   const rM = { x: ox + unit, y: oy + unit }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reads without solving, on the complex plane: the cubic x cubed minus 4 x squared plus 6 x minus 4 has one real root at 2 on the real axis and a conjugate pair at 1 plus i and 1 minus i, joined by a dashed amber mirror line. The real axis runs horizontally with ticks at 1 and 2; the imaginary axis runs vertically. A right-hand census panel lists sigma-one equals 4, sigma-two equals 6, sigma-three equals 4 and the power sum p two equals sigma-one squared minus two sigma-two equals 4. The caption: one real root, one conjugate pair, and every read priced without solving.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the reads without solving: x³ − 4x² + 6x − 4 = 0</text>
-  <line x1="40" y1="${oy}" x2="438" y2="${oy}" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 438 ${oy} l -12 -6 v 12 z" fill="#0d9488"/>
-  <line x1="${ox}" y1="34" x2="${ox}" y2="316" stroke="#0d9488" stroke-width="2"/>
-  <path d="M ${ox} 34 l -6 12 h 12 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="426" y="196" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">Re</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="206" y="44" font-size="11" font-weight="700" fill="#0f766e">Im</text>
+  <line x1="40" y1="${oy}" x2="438" y2="${oy}" stroke="#059669" stroke-width="2"/>
+  <path d="M 438 ${oy} l -12 -6 v 12 z" fill="#059669"/>
+  <line x1="${ox}" y1="34" x2="${ox}" y2="316" stroke="#059669" stroke-width="2"/>
+  <path d="M ${ox} 34 l -6 12 h 12 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="426" y="196" font-size="11" font-weight="700" fill="#334155" text-anchor="end">Re</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="206" y="44" font-size="11" font-weight="700" fill="#334155">Im</text>
   <line x1="${ox + unit}" y1="163" x2="${ox + unit}" y2="187" stroke="#d97706" stroke-width="1.8"/>
   <line x1="${r2.x}" y1="163" x2="${r2.x}" y2="187" stroke="#d97706" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ox + unit}" y="204" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2.x}" y="204" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ox + unit}" y="204" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2.x}" y="204" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">2</text>
   <line x1="${rP.x}" y1="${rP.y}" x2="${rM.x}" y2="${rM.y}" stroke="#d97706" stroke-width="2" stroke-dasharray="6 4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="246" y="99" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle">conjugate pair</text>
   ${dot(rP.x, rP.y)}
   ${dot(rM.x, rM.y)}
   ${dot(r2.x, r2.y)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rP.x + 16}" y="${rP.y - 6}" font-size="11" font-weight="700" fill="#166534">1 + i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rM.x + 16}" y="${rM.y + 16}" font-size="11" font-weight="700" fill="#166534">1 − i</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2.x}" y="${r2.y - 16}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">2</text>
-  <rect x="470" y="84" width="212" height="186" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the σ census</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="132" font-size="10.5" font-weight="700" fill="#65a30d">σ₁ = α + β + γ</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="132" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="158" font-size="10.5" font-weight="700" fill="#65a30d">σ₂ = αβ + βγ + γα</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="158" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="184" font-size="10.5" font-weight="700" fill="#65a30d">σ₃ = αβγ</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="184" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="210" font-size="10.5" font-weight="700" fill="#65a30d">p₂ = σ₁² − 2σ₂</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="210" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="end">4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="246" font-size="10" font-weight="700" fill="#0f766e">one real root + a conjugate pair</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">the roots are not nice — and every symmetric read is still priced from the coefficients alone</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rP.x + 16}" y="${rP.y - 6}" font-size="11" font-weight="700" fill="#1e293b">1 + i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${rM.x + 16}" y="${rM.y + 16}" font-size="11" font-weight="700" fill="#1e293b">1 − i</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${r2.x}" y="${r2.y - 16}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">2</text>
+  <rect x="470" y="84" width="212" height="186" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">the σ census</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="132" font-size="10.5" font-weight="700" fill="#64748b">σ₁ = α + β + γ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="132" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="end">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="158" font-size="10.5" font-weight="700" fill="#64748b">σ₂ = αβ + βγ + γα</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="158" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="end">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="184" font-size="10.5" font-weight="700" fill="#64748b">σ₃ = αβγ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="184" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="end">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="210" font-size="10.5" font-weight="700" fill="#64748b">p₂ = σ₁² − 2σ₂</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="210" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="end">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="246" font-size="10" font-weight="700" fill="#334155">one real root + a conjugate pair</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="332" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">the roots are not nice — and every symmetric read is still priced from the coefficients alone</text>
 </svg>`
 }
 
@@ -1223,7 +1223,7 @@ function gpRoots83Svg(): string {
   const chips = [1, 2, 4]
   let out = ''
   for (const v of chips) {
-    out += `<circle cx="${xOf(v)}" cy="${lineY}" r="12" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>` +
+    out += `<circle cx="${xOf(v)}" cy="${lineY}" r="12" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>` +
       `<text x="${xOf(v)}" y="${lineY + 4}" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">${v}</text>`
   }
   for (let v = 0; v <= 5; v++) {
@@ -1232,25 +1232,25 @@ function gpRoots83Svg(): string {
     out += `<line x1="${xOf(v)}" y1="${lineY - 7}" x2="${xOf(v)}" y2="${lineY + 7}" stroke="#d97706" stroke-width="2"/>`
   }
   for (let v = 0; v <= 5; v++) {
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(v)}" y="${lineY + 28}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${v}</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(v)}" y="${lineY + 28}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">${v}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The geometric-progression root picture: on a number line from 0 to 5, three green root chips at 1, 2 and 4, each neighbour joined above by an amber arc labelled times 2 — the common ratio. The census panel below lists sigma-one equals 1 plus 2 plus 4 equals 7, sigma-three equals 1 times 2 times 4 equals 8, and sigma-two equals 2 plus 4 plus 8 equals 14, which equals sigma-one times the middle root 2 — the G.P. structure law. The formed cubic is x cubed minus 7 x squared plus 14 x minus 8.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">roots in geometric progression: {1, 2, 4} — the σ census</text>
-  <line x1="60" y1="${lineY}" x2="652" y2="${lineY}" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 652 ${lineY} l -12 -6 v 12 z" fill="#0d9488"/>
-  <path d="M 60 ${lineY} l 12 -6 v 12 z" fill="#0d9488"/>
+  <line x1="60" y1="${lineY}" x2="652" y2="${lineY}" stroke="#059669" stroke-width="2"/>
+  <path d="M 652 ${lineY} l -12 -6 v 12 z" fill="#059669"/>
+  <path d="M 60 ${lineY} l 12 -6 v 12 z" fill="#059669"/>
   ${out}
-  <path d="M ${xOf(1) + 10} 136 Q ${xOf(1.5)} 96 ${xOf(2) - 10} 136" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <path d="M ${xOf(2) - 14} 138 l 12 -6 l -4 10 z" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(1.5)}" y="98" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">× 2</text>
-  <path d="M ${xOf(2) + 10} 136 Q ${xOf(3)} 76 ${xOf(4) - 10} 136" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <path d="M ${xOf(4) - 14} 138 l 12 -6 l -4 10 z" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(3)}" y="78" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">× 2</text>
-  <rect x="100" y="196" width="520" height="88" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="220" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">σ₁ = 1 + 2 + 4 = 7 &#160;&#160; σ₃ = 1 · 2 · 4 = 8</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">σ₂ = 2 + 4 + 8 = 14 = σ₁ × (the middle root 2)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="268" font-size="12" font-weight="700" text-anchor="middle" fill="#ea580c">formed cubic: x³ − 7x² + 14x − 8</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="302" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">the G.P. structure law: σ₂ = σ₁ · (middle root) — engine-swept on four progressions</text>
+  <path d="M ${xOf(1) + 10} 136 Q ${xOf(1.5)} 96 ${xOf(2) - 10} 136" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M ${xOf(2) - 14} 138 l 12 -6 l -4 10 z" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(1.5)}" y="98" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">× 2</text>
+  <path d="M ${xOf(2) + 10} 136 Q ${xOf(3)} 76 ${xOf(4) - 10} 136" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M ${xOf(4) - 14} 138 l 12 -6 l -4 10 z" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(3)}" y="78" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">× 2</text>
+  <rect x="100" y="196" width="520" height="88" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="220" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">σ₁ = 1 + 2 + 4 = 7 &#160;&#160; σ₃ = 1 · 2 · 4 = 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">σ₂ = 2 + 4 + 8 = 14 = σ₁ × (the middle root 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="268" font-size="12" font-weight="700" text-anchor="middle" fill="#7c3aed">formed cubic: x³ − 7x² + 14x − 8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="302" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">the G.P. structure law: σ₂ = σ₁ · (middle root) — engine-swept on four progressions</text>
 </svg>`
 }
 
@@ -1268,28 +1268,28 @@ function sigmaChips83Svg(): string {
   ]
   let out = ''
   for (const ch of chips) {
-    out += `<circle cx="${ch.x}" cy="64" r="13" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>` +
+    out += `<circle cx="${ch.x}" cy="64" r="13" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>` +
       `<text x="${ch.x}" y="68.5" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">${ch.label}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The sigma ladder of the root multiset 1, 2, 3, 4: four green root chips in a row, bracketed below by an amber rule, then four rung lines — sigma-one is 1 plus 2 plus 3 plus 4 equals 10; sigma-two is the six pairwise products 2, 3, 4, 6, 8 and 12 summing to 35; sigma-three is the four triple products 6, 8, 12 and 24 summing to 50; sigma-four is the product 24. The Newton reads follow: p two equals sigma-one squared minus two sigma-two equals 100 minus 70 equals 30, and p three equals sigma-one cubed minus three sigma-one sigma-two plus three sigma-three equals 1000 minus 1050 plus 150 equals 100.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the σ ladder of {1, 2, 3, 4} — and the Newton reads</text>
   ${out}
   <line x1="176" y1="86" x2="459" y2="86" stroke="#d97706" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="112" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">four chips — the rungs choose them 1, 2, 3 and 4 at a time</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="144" font-size="11" font-weight="700" fill="#166534">σ₁ = 1 + 2 + 3 + 4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="144" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">10</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="174" font-size="11" font-weight="700" fill="#166534">σ₂ = 2 + 3 + 4 + 6 + 8 + 12 (six pairs)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="174" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">35</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="204" font-size="11" font-weight="700" fill="#166534">σ₃ = 6 + 8 + 12 + 24 (four triples)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="204" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">50</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="234" font-size="11" font-weight="700" fill="#166534">σ₄ = 1 · 2 · 3 · 4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="234" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">24</text>
-  <line x1="60" y1="250" x2="580" y2="250" stroke="#fcd34d" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="278" font-size="11" font-weight="700" fill="#166534">p₂ = σ₁² − 2σ₂ = 100 − 70</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="278" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">30</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="308" font-size="11" font-weight="700" fill="#166534">p₃ = σ₁³ − 3σ₁σ₂ + 3σ₃ = 1000 − 1050 + 150</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="308" font-size="12" font-weight="700" fill="#ea580c" text-anchor="end">100</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">four chips, four rungs — the reads price the power sums without solving anything</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="112" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">four chips — the rungs choose them 1, 2, 3 and 4 at a time</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="144" font-size="11" font-weight="700" fill="#1e293b">σ₁ = 1 + 2 + 3 + 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="144" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="174" font-size="11" font-weight="700" fill="#1e293b">σ₂ = 2 + 3 + 4 + 6 + 8 + 12 (six pairs)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="174" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">35</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="204" font-size="11" font-weight="700" fill="#1e293b">σ₃ = 6 + 8 + 12 + 24 (four triples)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="204" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">50</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="234" font-size="11" font-weight="700" fill="#1e293b">σ₄ = 1 · 2 · 3 · 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="234" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">24</text>
+  <line x1="60" y1="250" x2="580" y2="250" stroke="#94a3b8" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="278" font-size="11" font-weight="700" fill="#1e293b">p₂ = σ₁² − 2σ₂ = 100 − 70</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="278" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">30</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="308" font-size="11" font-weight="700" fill="#1e293b">p₃ = σ₁³ − 3σ₁σ₂ + 3σ₃ = 1000 − 1050 + 150</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="308" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="end">100</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">four chips, four rungs — the reads price the power sums without solving anything</text>
 </svg>`
 }
 
@@ -1306,7 +1306,7 @@ function shiftedRoots83Svg(): string {
   for (let v = 0; v <= 5; v++) {
     // tick numerals below the line; the tick LINES are drawn only where no
     // chip sits (the green chips below mark 1..4, the amber chips above)
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(v)}" y="${lineY + 22}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${v}</text>`
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xOf(v)}" y="${lineY + 22}" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">${v}</text>`
     if (v === 0 || v === 5) {
       out += `<line x1="${xOf(v)}" y1="${lineY - 6}" x2="${xOf(v)}" y2="${lineY + 6}" stroke="#d97706" stroke-width="2"/>`
     }
@@ -1315,25 +1315,25 @@ function shiftedRoots83Svg(): string {
   for (const [a, b] of arrows) {
     // each arrow leaves the green chip's top-right edge and lands just
     // below the shifted amber chip — never through a chip label
-    out += `<line x1="${xOf(a) + 8}" y1="206" x2="${xOf(b) - 10}" y2="158" stroke="#ea580c" stroke-width="2"/>` +
-      `<path d="M ${xOf(b) - 10} 158 l -12 4 l 8 8 z" fill="#ea580c"/>`
+    out += `<line x1="${xOf(a) + 8}" y1="206" x2="${xOf(b) - 10}" y2="158" stroke="#7c3aed" stroke-width="2"/>` +
+      `<path d="M ${xOf(b) - 10} 158 l -12 4 l 8 8 z" fill="#7c3aed"/>`
   }
   for (let v = 1; v <= 4; v++) {
-    out += `<circle cx="${xOf(v)}" cy="212" r="9.5" fill="#16a34a" stroke="#166534" stroke-width="1.3"/>` +
+    out += `<circle cx="${xOf(v)}" cy="212" r="9.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.3"/>` +
       `<text x="${xOf(v)}" y="215.5" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">${v}</text>` +
-      `<circle cx="${xOf(v + 1)}" cy="146" r="9.5" fill="#ea580c" stroke="#166534" stroke-width="1.3"/>` +
+      `<circle cx="${xOf(v + 1)}" cy="146" r="9.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1.3"/>` +
       `<text x="${xOf(v + 1)}" y="149.5" font-size="8.5" font-weight="700" fill="#ffffff" text-anchor="middle">${v + 1}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The shifted-root picture: a number line from 0 to 5 with the original root chips 1, 2, 3 and 4 below the line in green, each joined by an orange arrow up and to the right to the shifted chips 2, 3, 4 and 5 above the line in orange — every root of P moves to itself plus one. The band below states the reciprocal read: the sum of 1 over the quantity 1 plus r equals sigma-three of Q over sigma-four of Q, which is 154 over 120, which is 77 over 60, where Q is the shifted polynomial.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the shifted polynomial Q(y) = P(y − 1): every root slides right by 1</text>
-  <line x1="70" y1="${lineY}" x2="612" y2="${lineY}" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 612 ${lineY} l -12 -6 v 12 z" fill="#0d9488"/>
+  <line x1="70" y1="${lineY}" x2="612" y2="${lineY}" stroke="#059669" stroke-width="2"/>
+  <path d="M 612 ${lineY} l -12 -6 v 12 z" fill="#059669"/>
   ${out}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="150" font-size="10" font-weight="700" fill="#ea580c">Q: roots + 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="216" font-size="10" font-weight="700" fill="#166534">P: roots</text>
-  <rect x="90" y="232" width="460" height="42" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="258" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">Σ 1/(1 + r) = σ₃(Q)/σ₄(Q) = 154/120 = 77/60</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="288" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">shift the roots, read the reciprocal sum off the new staircase — the 8.5 transformation cashed early</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="150" font-size="10" font-weight="700" fill="#7c3aed">Q: roots + 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="216" font-size="10" font-weight="700" fill="#1e293b">P: roots</text>
+  <rect x="90" y="232" width="460" height="42" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="258" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">Σ 1/(1 + r) = σ₃(Q)/σ₄(Q) = 154/120 = 77/60</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="288" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">shift the roots, read the reciprocal sum off the new staircase — the 8.5 transformation cashed early</text>
 </svg>`
 }
 
@@ -1702,15 +1702,15 @@ function threeCases84Svg(): string {
     const px = (x: number) => left + ((x - p.x0) / (p.x1 - p.x0)) * panelW
     const py = (y: number) => plotBot - ((y - p.y0) / (p.y1 - p.y0)) * (plotBot - plotTop)
     // frame + axis
-    body += `<rect x="${left}" y="${plotTop - 12}" width="${panelW}" height="${plotBot - plotTop + 24}" rx="7" fill="#fffdf5" stroke="#16a34a" stroke-width="1.4"/>`
-    body += `<line x1="${left + 6}" y1="${py(0)}" x2="${left + panelW - 6}" y2="${py(0)}" stroke="#0d9488" stroke-width="1.6"/>`
+    body += `<rect x="${left}" y="${plotTop - 12}" width="${panelW}" height="${plotBot - plotTop + 24}" rx="7" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>`
+    body += `<line x1="${left + 6}" y1="${py(0)}" x2="${left + panelW - 6}" y2="${py(0)}" stroke="#059669" stroke-width="1.6"/>`
     // integer ticks (labels collected and painted AFTER the root markers so
     // the haloed digits clear the double-root ring)
     let tickLbls = ''
     for (let t = Math.ceil(p.x0); t <= Math.floor(p.x1); t++) {
       if (Math.abs(t) < 1e-9) continue
-      body += `<line x1="${px(t)}" y1="${py(0) - 4}" x2="${px(t)}" y2="${py(0) + 4}" stroke="#0d9488" stroke-width="1.1"/>`
-      tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${py(0) + 15}" font-size="8.5" fill="#65a30d" text-anchor="middle">${t}</text>`
+      body += `<line x1="${px(t)}" y1="${py(0) - 4}" x2="${px(t)}" y2="${py(0) + 4}" stroke="#059669" stroke-width="1.1"/>`
+      tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${py(0) + 15}" font-size="8.5" fill="#64748b" text-anchor="middle">${t}</text>`
     }
     // the sampled curve — the x-domain is inset 8% per side so the curve's
     // endpoints sit visibly INSIDE the frame (no edge-truncation reads)
@@ -1726,20 +1726,20 @@ function threeCases84Svg(): string {
     p.roots.forEach((rt) => {
       const rx = px(rt.x)
       if (rt.double) {
-        body += `<circle cx="${rx}" cy="${py(0)}" r="7.5" fill="none" stroke="#ea580c" stroke-width="2"/>`
-        body += `<circle cx="${rx}" cy="${py(0)}" r="3" fill="#ea580c"/>`
+        body += `<circle cx="${rx}" cy="${py(0)}" r="7.5" fill="none" stroke="#7c3aed" stroke-width="2"/>`
+        body += `<circle cx="${rx}" cy="${py(0)}" r="3" fill="#7c3aed"/>`
       } else {
-        body += `<circle cx="${rx}" cy="${py(0)}" r="4.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
+        body += `<circle cx="${rx}" cy="${py(0)}" r="4.6" fill="#7c3aed" stroke="#1e293b" stroke-width="1.2"/>`
       }
     })
     body += tickLbls
     // labels
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 32}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">${p.title}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 19}" font-size="10" font-weight="700" fill="#65a30d" text-anchor="middle">${p.sub}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 22}" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">${p.delta}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 38}" font-size="9.5" fill="#0d9488" text-anchor="middle">${p.note}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 32}" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">${p.title}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotTop - 19}" font-size="10" font-weight="700" fill="#64748b" text-anchor="middle">${p.sub}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 22}" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">${p.delta}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 38}" font-size="9.5" fill="#059669" text-anchor="middle">${p.note}</text>`
     const rl = p.roots.map((rt) => rt.label).join(' · ')
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 53}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${rl}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${plotBot + 53}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">${rl}</text>`
   })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels showing the three discriminant cases of the depressed cubic as actual sampled curves. Panel one, the cubic x cubed plus three x plus one with Delta equals minus 135 less than zero: a monotone curve crossing the horizontal axis once at the root minus 0.32. Panel two, x cubed minus three x plus two with Delta equal to zero: the curve touches the axis at the double root 1 and crosses at the simple root minus 2, the local minimum sitting exactly on the axis. Panel three, x cubed minus seven x plus 6 with Delta equals 400 greater than zero: a hump above and a dip below the axis, crossing at the three roots minus 3, 1 and 2. Every curve is generated by evaluating its polynomial at forty-eight sample points.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="16" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the three faces of x³ + px + q — the sign of Delta = −4p³ − 27q² sorts them</text>
@@ -1755,25 +1755,25 @@ function ferrariWalk84Svg(): string {
   // stations carry the arithmetic that pins it.
   const W = 720
   const boxes = [
-    { y: 44, h: 52, fill: '#fef3c7', stroke: '#16a34a', lines: ['the depressed quartic: x⁴ − 25x² + 60x − 36 = 0', 'p = −25, q = 60, r = −36 (no cube term: already depressed)'] },
-    { y: 124, h: 52, fill: '#fef3c7', stroke: '#16a34a', lines: ['Ferrari’s resolvent cubic in M = m²:', 'M³ − 50M² + 769M − 3600 = 0'] },
-    { y: 204, h: 52, fill: '#ffedd5', stroke: '#d97706', lines: ['hunt a rational root: M = 9 works —', '729 − 4050 + 6921 − 3600 = 0, so m = 3'] },
-    { y: 284, h: 52, fill: '#ffedd5', stroke: '#d97706', lines: ['k − n = q/m = 20 and k + n = p + m² = −16,', 'so k = 2, n = −18 (check: nk = −36 = r)'] },
-    { y: 364, h: 52, fill: '#fef3c7', stroke: '#16a34a', lines: ['the split into two quadratics:', '(x² + 3x − 18)(x² − 3x + 2) = 0'] },
-    { y: 444, h: 52, fill: '#ffedd5', stroke: '#d97706', lines: ['x² + 3x − 18 = 0 gives −6 and 3;', 'x² − 3x + 2 = 0 gives 1 and 2'] },
+    { y: 44, h: 52, fill: '#e2e8f0', stroke: '#2563eb', lines: ['the depressed quartic: x⁴ − 25x² + 60x − 36 = 0', 'p = −25, q = 60, r = −36 (no cube term: already depressed)'] },
+    { y: 124, h: 52, fill: '#e2e8f0', stroke: '#2563eb', lines: ['Ferrari’s resolvent cubic in M = m²:', 'M³ − 50M² + 769M − 3600 = 0'] },
+    { y: 204, h: 52, fill: '#e2e8f0', stroke: '#d97706', lines: ['hunt a rational root: M = 9 works —', '729 − 4050 + 6921 − 3600 = 0, so m = 3'] },
+    { y: 284, h: 52, fill: '#e2e8f0', stroke: '#d97706', lines: ['k − n = q/m = 20 and k + n = p + m² = −16,', 'so k = 2, n = −18 (check: nk = −36 = r)'] },
+    { y: 364, h: 52, fill: '#e2e8f0', stroke: '#2563eb', lines: ['the split into two quadratics:', '(x² + 3x − 18)(x² − 3x + 2) = 0'] },
+    { y: 444, h: 52, fill: '#e2e8f0', stroke: '#d97706', lines: ['x² + 3x − 18 = 0 gives −6 and 3;', 'x² − 3x + 2 = 0 gives 1 and 2'] },
   ]
   let body = ''
   boxes.forEach((b) => {
     body += `<rect x="90" y="${b.y}" width="540" height="${b.h}" rx="8" fill="${b.fill}" stroke="${b.stroke}" stroke-width="1.8"/>`
     b.lines.forEach((ln, j) => {
-      body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${b.y + b.h / 2 - (b.lines.length - 1) * 10 + j * 20 + 4}" font-size="${j === 0 ? '11.5' : '11.5'}" font-weight="${j === 0 ? '800' : '700'}" fill="#166534" text-anchor="middle">${ln}</text>`
+      body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${b.y + b.h / 2 - (b.lines.length - 1) * 10 + j * 20 + 4}" font-size="${j === 0 ? '11.5' : '11.5'}" font-weight="${j === 0 ? '800' : '700'}" fill="#1e293b" text-anchor="middle">${ln}</text>`
     })
   })
   for (let i = 0; i < boxes.length - 1; i++) {
     const y0 = boxes[i].y + boxes[i].h
     const y1 = boxes[i + 1].y
-    body += `<line x1="360" y1="${y0 + 2}" x2="360" y2="${y1 - 4}" stroke="#16a34a" stroke-width="2"/>`
-    body += `<path d="M 360 ${y1 - 4} L 355.4 ${y1 - 12} L 364.6 ${y1 - 12} Z" fill="#16a34a"/>`
+    body += `<line x1="360" y1="${y0 + 2}" x2="360" y2="${y1 - 4}" stroke="#2563eb" stroke-width="2"/>`
+    body += `<path d="M 360 ${y1 - 4} L 355.4 ${y1 - 12} L 364.6 ${y1 - 12} Z" fill="#2563eb"/>`
   }
   return `<svg viewBox="0 0 ${W} 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical flow diagram of Ferrari's method on the quartic x to the fourth minus 25 x squared plus 60 x minus 36. Six stations connected by green arrows. Station one: the depressed quartic with p equals minus 25, q equals 60, r equals minus 36. Station two: the resolvent cubic in M equals m squared, M cubed minus 50 M squared plus 769 M minus 3600 equals zero. Station three: the rational root M equals 9, since 729 minus 4050 plus 6921 minus 3600 equals zero, giving m equals 3. Station four: k minus n equals q over m equals 20 and k plus n equals p plus m squared equals minus 16, so k equals 2 and n equals minus 18, with the check n times k equals minus 36 equals r. Station five: the split into the two quadratics x squared plus 3 x minus 18 and x squared minus 3 x plus 2. Station six: the roots minus 6 and 3 from the first quadratic, 1 and 2 from the second.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the Ferrari walk on x⁴ − 25x² + 60x − 36 — depress to resolvent to split to roots</text>
@@ -1794,63 +1794,63 @@ function bombelli84Svg(): string {
   // rings, dashed pairings) so their halos clear the marks they sit on
   let tickLbls = ''
   // axes
-  body += `<line x1="${px(-0.6)}" y1="${OY}" x2="${px(5.9)}" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>`
-  body += `<line x1="${OX}" y1="${py(12)}" x2="${OX}" y2="${py(-12)}" stroke="#0d9488" stroke-width="1.8"/>`
+  body += `<line x1="${px(-0.6)}" y1="${OY}" x2="${px(5.9)}" y2="${OY}" stroke="#059669" stroke-width="1.8"/>`
+  body += `<line x1="${OX}" y1="${py(12)}" x2="${OX}" y2="${py(-12)}" stroke="#059669" stroke-width="1.8"/>`
   for (const t of [1, 2, 3, 4, 5]) {
-    body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#0d9488" stroke-width="1.2"/>`
-    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${t}</text>`
+    body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#059669" stroke-width="1.2"/>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#64748b" text-anchor="middle">${t}</text>`
   }
   for (const t of [5, 10, -5, -10]) {
-    body += `<line x1="${OX - 4}" y1="${py(t)}" x2="${OX + 4}" y2="${py(t)}" stroke="#0d9488" stroke-width="1.2"/>`
-    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 9}" y="${py(t) + 3.5}" font-size="9.5" fill="#65a30d" text-anchor="end">${String(t).replace('-', '−')}</text>`
+    body += `<line x1="${OX - 4}" y1="${py(t)}" x2="${OX + 4}" y2="${py(t)}" stroke="#059669" stroke-width="1.2"/>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 9}" y="${py(t) + 3.5}" font-size="9.5" fill="#64748b" text-anchor="end">${String(t).replace('-', '−')}</text>`
   }
   // the cubing arrows u -> u³ and v -> v³
-  body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(2)}" y2="${py(11)}" stroke="#ea580c" stroke-width="2"/>`
-  body += `<path d="M ${px(2)} ${py(11)} L ${px(2) - 5} ${py(11) + 9} L ${px(2) + 5} ${py(11) + 9} Z" fill="#ea580c"/>`
-  body += `<line x1="${px(2)}" y1="${py(-1)}" x2="${px(2)}" y2="${py(-11)}" stroke="#ea580c" stroke-width="2"/>`
-  body += `<path d="M ${px(2)} ${py(-11)} L ${px(2) - 5} ${py(-11) - 9} L ${px(2) + 5} ${py(-11) - 9} Z" fill="#ea580c"/>`
+  body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(2)}" y2="${py(11)}" stroke="#7c3aed" stroke-width="2"/>`
+  body += `<path d="M ${px(2)} ${py(11)} L ${px(2) - 5} ${py(11) + 9} L ${px(2) + 5} ${py(11) + 9} Z" fill="#7c3aed"/>`
+  body += `<line x1="${px(2)}" y1="${py(-1)}" x2="${px(2)}" y2="${py(-11)}" stroke="#7c3aed" stroke-width="2"/>`
+  body += `<path d="M ${px(2)} ${py(-11)} L ${px(2) - 5} ${py(-11) - 9} L ${px(2) + 5} ${py(-11) - 9} Z" fill="#7c3aed"/>`
   // points
-  body += `<circle cx="${px(2)}" cy="${py(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-  body += `<circle cx="${px(2)}" cy="${py(-1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-  body += `<circle cx="${px(2)}" cy="${py(11)}" r="5.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
-  body += `<circle cx="${px(2)}" cy="${py(-11)}" r="5.6" fill="#ea580c" stroke="#166534" stroke-width="1.2"/>`
+  body += `<circle cx="${px(2)}" cy="${py(1)}" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+  body += `<circle cx="${px(2)}" cy="${py(-1)}" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+  body += `<circle cx="${px(2)}" cy="${py(11)}" r="5.6" fill="#7c3aed" stroke="#1e293b" stroke-width="1.2"/>`
+  body += `<circle cx="${px(2)}" cy="${py(-11)}" r="5.6" fill="#7c3aed" stroke="#1e293b" stroke-width="1.2"/>`
   // the sum x = 4 on the real axis, ringed
-  body += `<circle cx="${px(4)}" cy="${OY}" r="8.5" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
-  body += `<circle cx="${px(4)}" cy="${OY}" r="3.4" fill="#ea580c"/>`
+  body += `<circle cx="${px(4)}" cy="${OY}" r="8.5" fill="none" stroke="#7c3aed" stroke-width="1.8"/>`
+  body += `<circle cx="${px(4)}" cy="${OY}" r="3.4" fill="#7c3aed"/>`
   // dashed conjugate bracket u,v -> sum
-  body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(4) - 10}" y2="${OY - 6}" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 4"/>`
-  body += `<line x1="${px(2)}" y1="${py(-1)}" x2="${px(4) - 10}" y2="${OY + 6}" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 4"/>`
+  body += `<line x1="${px(2)}" y1="${py(1)}" x2="${px(4) - 10}" y2="${OY - 6}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>`
+  body += `<line x1="${px(2)}" y1="${py(-1)}" x2="${px(4) - 10}" y2="${OY + 6}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>`
   // labels near points
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(1) - 7}" font-size="11" font-weight="800" fill="#166534">u = 2 + i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(-1) + 14}" font-size="11" font-weight="800" fill="#166534">v = 2 − i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(11) + 4}" font-size="11" font-weight="800" fill="#ea580c">u³ = 2 + 11i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(-11) + 4}" font-size="11" font-weight="800" fill="#ea580c">v³ = 2 − 11i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4) + 14}" y="${OY - 18}" font-size="11.5" font-weight="800" fill="#ea580c">x = u + v = 4</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(1) - 7}" font-size="11" font-weight="800" fill="#1e293b">u = 2 + i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(-1) + 14}" font-size="11" font-weight="800" fill="#1e293b">v = 2 − i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(11) + 4}" font-size="11" font-weight="800" fill="#7c3aed">u³ = 2 + 11i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 10}" y="${py(-11) + 4}" font-size="11" font-weight="800" fill="#7c3aed">v³ = 2 − 11i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4) + 14}" y="${OY - 18}" font-size="11.5" font-weight="800" fill="#7c3aed">x = u + v = 4</text>`
   // annotations (right column) — every line kept under the 720 wall
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="64" font-size="11.5" font-weight="800" fill="#166534">the miracle, checked by expansion:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="84" font-size="11" font-weight="700" fill="#65a30d">(2 + i)³ = 8 + 12i + 6i² + i³</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="103" font-size="11" font-weight="700" fill="#65a30d">= 2 + 11i  exactly</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="130" font-size="11" font-weight="700" fill="#65a30d">so Cardan demands u³ = 2 + 11i — and</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="149" font-size="11" font-weight="700" fill="#65a30d">Bombelli simply NAMES its cube root:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="168" font-size="11" font-weight="700" fill="#65a30d">u = 2 + i, v = 2 − i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="196" font-size="11" font-weight="700" fill="#0f766e">moduli (De Moivre, ch. 3):</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="215" font-size="11" font-weight="700" fill="#0f766e">|2 + i| = sqrt(5), and (sqrt(5))³ =</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="234" font-size="11" font-weight="700" fill="#0f766e">5·sqrt(5) = |2 + 11i| — cubes multiply</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="253" font-size="11" font-weight="700" fill="#0f766e">moduli and triple the argument</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="281" font-size="11.5" font-weight="800" fill="#166534">the conjugate sum lands on the axis:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="301" font-size="11" font-weight="700" fill="#65a30d">u + v = (2 + i) + (2 − i) = 4 — the</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="320" font-size="11" font-weight="700" fill="#65a30d">real root of x³ − 15x − 4 = 0</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="339" font-size="11" font-weight="700" fill="#65a30d">(its Delta = 13068 > 0: the casus)</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="366" font-size="11" font-weight="700" fill="#0f766e">the other roots: −2 ± sqrt(3), from the</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="385" font-size="11" font-weight="700" fill="#0f766e">leftover quadratic x² + 4x + 1 = 0</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="413" font-size="11.5" font-weight="800" fill="#166534">Complex numbers entered algebra as</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="432" font-size="11.5" font-weight="800" fill="#166534">the price of REAL answers — 1572.</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="64" font-size="11.5" font-weight="800" fill="#1e293b">the miracle, checked by expansion:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="84" font-size="11" font-weight="700" fill="#64748b">(2 + i)³ = 8 + 12i + 6i² + i³</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="103" font-size="11" font-weight="700" fill="#64748b">= 2 + 11i  exactly</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="130" font-size="11" font-weight="700" fill="#64748b">so Cardan demands u³ = 2 + 11i — and</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="149" font-size="11" font-weight="700" fill="#64748b">Bombelli simply NAMES its cube root:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="168" font-size="11" font-weight="700" fill="#64748b">u = 2 + i, v = 2 − i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="196" font-size="11" font-weight="700" fill="#334155">moduli (De Moivre, ch. 3):</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="215" font-size="11" font-weight="700" fill="#334155">|2 + i| = sqrt(5), and (sqrt(5))³ =</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="234" font-size="11" font-weight="700" fill="#334155">5·sqrt(5) = |2 + 11i| — cubes multiply</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="253" font-size="11" font-weight="700" fill="#334155">moduli and triple the argument</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="281" font-size="11.5" font-weight="800" fill="#1e293b">the conjugate sum lands on the axis:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="301" font-size="11" font-weight="700" fill="#64748b">u + v = (2 + i) + (2 − i) = 4 — the</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="320" font-size="11" font-weight="700" fill="#64748b">real root of x³ − 15x − 4 = 0</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="339" font-size="11" font-weight="700" fill="#64748b">(its Delta = 13068 > 0: the casus)</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="366" font-size="11" font-weight="700" fill="#334155">the other roots: −2 ± sqrt(3), from the</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="385" font-size="11" font-weight="700" fill="#334155">leftover quadratic x² + 4x + 1 = 0</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="413" font-size="11.5" font-weight="800" fill="#1e293b">Complex numbers entered algebra as</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="432" font-size="11.5" font-weight="800" fill="#1e293b">the price of REAL answers — 1572.</text>`
   body += tickLbls
   return `<svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Bombelli miracle on the complex plane at equal scale. The green points u equals 2 plus i and v equals 2 minus i sit one unit above and below the real axis at real part 2; two orange arrows cube them straight up and straight down to the orange points u cubed equals 2 plus 11 i and v cubed equals 2 minus 11 i. The check by expansion: 2 plus i cubed equals 8 plus 12 i plus 6 i squared plus i cubed equals 2 plus 11 i exactly. The conjugate pair sums to the ringed orange point x equals 4 on the real axis, the real root of x cubed minus 15 x minus 4. Annotations note the De Moivre modulus check: the modulus of 2 plus i is sqrt 5, and sqrt 5 cubed is 5 times sqrt 5, the modulus of 2 plus 11 i; and that the other two roots are minus 2 plus or minus sqrt 3.">
   ${body}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">Bombelli’s 1572 miracle on x³ − 15x − 4: cube roots of complex numbers, real answers</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 8}" y="490" font-size="9.5" font-weight="700" fill="#0d9488">imaginary axis</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-0.6) + 6}" y="${OY - 10}" font-size="10" font-weight="700" fill="#0d9488" text-anchor="start">real axis</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 8}" y="490" font-size="9.5" font-weight="700" fill="#059669">imaginary axis</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-0.6) + 6}" y="${OY - 10}" font-size="10" font-weight="700" fill="#059669" text-anchor="start">real axis</text>
 </svg>`
 }
 
@@ -1878,11 +1878,11 @@ function casusPlane84Svg(): string {
   // their halos clear the sum rings they sit under
   let tickLbls = ''
   // axes
-  body += `<line x1="${px(-3.6)}" y1="${OY}" x2="${px(2.9)}" y2="${OY}" stroke="#0d9488" stroke-width="1.8"/>`
-  body += `<line x1="${OX}" y1="${py(2.1)}" x2="${OX}" y2="${py(-2.1)}" stroke="#0d9488" stroke-width="1.8"/>`
+  body += `<line x1="${px(-3.6)}" y1="${OY}" x2="${px(2.9)}" y2="${OY}" stroke="#059669" stroke-width="1.8"/>`
+  body += `<line x1="${OX}" y1="${py(2.1)}" x2="${OX}" y2="${py(-2.1)}" stroke="#059669" stroke-width="1.8"/>`
   for (const t of [-3, -2, -1, 1, 2]) {
-    body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#0d9488" stroke-width="1.2"/>`
-    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#65a30d" text-anchor="middle">${String(t).replace('-', '−')}</text>`
+    body += `<line x1="${px(t)}" y1="${OY - 4}" x2="${px(t)}" y2="${OY + 4}" stroke="#059669" stroke-width="1.2"/>`
+    tickLbls += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="${OY + 16}" font-size="9.5" fill="#64748b" text-anchor="middle">${String(t).replace('-', '−')}</text>`
   }
   // the three conjugate pairs + their sums
   const pairs: { u: [number, number]; sum: number; labels: [string, string] }[] = [
@@ -1893,41 +1893,41 @@ function casusPlane84Svg(): string {
   pairs.forEach(({ u, sum, labels }) => {
     const v: [number, number] = [u[0], -u[1]]
     // dashed pairing lines to the sum
-    body += `<line x1="${px(u[0])}" y1="${py(u[1])}" x2="${px(sum) - 8}" y2="${OY - 7}" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 4"/>`
-    body += `<line x1="${px(v[0])}" y1="${py(v[1])}" x2="${px(sum) - 8}" y2="${OY + 7}" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4 4"/>`
+    body += `<line x1="${px(u[0])}" y1="${py(u[1])}" x2="${px(sum) - 8}" y2="${OY - 7}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>`
+    body += `<line x1="${px(v[0])}" y1="${py(v[1])}" x2="${px(sum) - 8}" y2="${OY + 7}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>`
     // points
-    body += `<circle cx="${px(u[0])}" cy="${py(u[1])}" r="5.2" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-    body += `<circle cx="${px(v[0])}" cy="${py(v[1])}" r="5.2" fill="#d97706" stroke="#166534" stroke-width="1.2"/>`
+    body += `<circle cx="${px(u[0])}" cy="${py(u[1])}" r="5.2" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+    body += `<circle cx="${px(v[0])}" cy="${py(v[1])}" r="5.2" fill="#d97706" stroke="#1e293b" stroke-width="1.2"/>`
     // labels
     const above = u[1] >= 0
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(u[0]) + 9}" y="${py(u[1]) + (above ? -7 : 13)}" font-size="10.5" font-weight="800" fill="#166534">${labels[0]}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(v[0]) + 9}" y="${py(v[1]) + (above ? 15 : -7)}" font-size="10.5" font-weight="800" fill="#65a30d">${labels[1]}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(u[0]) + 9}" y="${py(u[1]) + (above ? -7 : 13)}" font-size="10.5" font-weight="800" fill="#1e293b">${labels[0]}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(v[0]) + 9}" y="${py(v[1]) + (above ? 15 : -7)}" font-size="10.5" font-weight="800" fill="#64748b">${labels[1]}</text>`
     // the sum, ringed on the real axis
-    body += `<circle cx="${px(sum)}" cy="${OY}" r="8" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
-    body += `<circle cx="${px(sum)}" cy="${OY}" r="3.2" fill="#ea580c"/>`
+    body += `<circle cx="${px(sum)}" cy="${OY}" r="8" fill="none" stroke="#7c3aed" stroke-width="1.8"/>`
+    body += `<circle cx="${px(sum)}" cy="${OY}" r="3.2" fill="#7c3aed"/>`
   })
   body += tickLbls
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 12}" y="${OY - 12}" font-size="11" font-weight="800" fill="#ea580c">u₀ + v₀ = 2</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-3) - 10}" y="${OY - 12}" font-size="11" font-weight="800" fill="#ea580c" text-anchor="end">u₁ + v₁ = −3</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 11}" y="${OY + 36}" font-size="11" font-weight="800" fill="#ea580c">u₂ + v₂ = 1</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2) + 12}" y="${OY - 12}" font-size="11" font-weight="800" fill="#7c3aed">u₀ + v₀ = 2</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-3) - 10}" y="${OY - 12}" font-size="11" font-weight="800" fill="#7c3aed" text-anchor="end">u₁ + v₁ = −3</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) + 11}" y="${OY + 36}" font-size="11" font-weight="800" fill="#7c3aed">u₂ + v₂ = 1</text>`
   // left annotation column
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="70" font-size="11.5" font-weight="800" fill="#166534">the casus, drawn:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="92" font-size="10.5" font-weight="700" fill="#65a30d">u³ = −3 + (10/sqrt(27))i — the green</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="110" font-size="10.5" font-weight="700" fill="#65a30d">triple is its three cube roots (the</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="128" font-size="10.5" font-weight="700" fill="#65a30d">v-triple, amber, is the conjugate:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="146" font-size="10.5" font-weight="700" fill="#65a30d">cube roots of −3 − (10/sqrt(27))i)</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="174" font-size="10.5" font-weight="700" fill="#0f766e">pairing law: 3uv = −p = 7, so only</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="192" font-size="10.5" font-weight="700" fill="#0f766e">uv = 7/3 REAL is legal — the conjugate</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="210" font-size="10.5" font-weight="700" fill="#0f766e">pairing u·v̄ = |u|² = 7/3 survives;</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="228" font-size="10.5" font-weight="700" fill="#0f766e">every sum x = u + v lands on the</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="246" font-size="10.5" font-weight="700" fill="#0f766e">real axis — three REAL roots</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="276" font-size="10.5" font-weight="700" fill="#166534">exact (engine-pinned):</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="296" font-size="10.5" font-weight="700" fill="#65a30d">u₀ = 1 + (2/sqrt(3))i,</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="314" font-size="10.5" font-weight="700" fill="#65a30d">u₁ = −3/2 + (1/(2·sqrt(3)))i,</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="332" font-size="10.5" font-weight="700" fill="#65a30d">u₂ = 1/2 − (5/(2·sqrt(3)))i</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="356" font-size="10.5" font-weight="700" fill="#0f766e">the green triple is closed under omega:</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="374" font-size="10.5" font-weight="700" fill="#0f766e">u₁ = omega·u₀ and u₂ = omega²·u₀ —</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="392" font-size="10.5" font-weight="700" fill="#0f766e">chapter 3’s De Moivre arithmetic cashed</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="70" font-size="11.5" font-weight="800" fill="#1e293b">the casus, drawn:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="92" font-size="10.5" font-weight="700" fill="#64748b">u³ = −3 + (10/sqrt(27))i — the green</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="110" font-size="10.5" font-weight="700" fill="#64748b">triple is its three cube roots (the</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="128" font-size="10.5" font-weight="700" fill="#64748b">v-triple, amber, is the conjugate:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="146" font-size="10.5" font-weight="700" fill="#64748b">cube roots of −3 − (10/sqrt(27))i)</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="174" font-size="10.5" font-weight="700" fill="#334155">pairing law: 3uv = −p = 7, so only</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="192" font-size="10.5" font-weight="700" fill="#334155">uv = 7/3 REAL is legal — the conjugate</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="210" font-size="10.5" font-weight="700" fill="#334155">pairing u·v̄ = |u|² = 7/3 survives;</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="228" font-size="10.5" font-weight="700" fill="#334155">every sum x = u + v lands on the</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="246" font-size="10.5" font-weight="700" fill="#334155">real axis — three REAL roots</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="276" font-size="10.5" font-weight="700" fill="#1e293b">exact (engine-pinned):</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="296" font-size="10.5" font-weight="700" fill="#64748b">u₀ = 1 + (2/sqrt(3))i,</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="314" font-size="10.5" font-weight="700" fill="#64748b">u₁ = −3/2 + (1/(2·sqrt(3)))i,</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="332" font-size="10.5" font-weight="700" fill="#64748b">u₂ = 1/2 − (5/(2·sqrt(3)))i</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="356" font-size="10.5" font-weight="700" fill="#334155">the green triple is closed under omega:</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="374" font-size="10.5" font-weight="700" fill="#334155">u₁ = omega·u₀ and u₂ = omega²·u₀ —</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="392" font-size="10.5" font-weight="700" fill="#334155">chapter 3’s De Moivre arithmetic cashed</text>`
   return `<svg viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The casus irreducibilis for the cubic x cubed minus 7 x plus 6 drawn on the complex plane at equal scale. The green triple of points are the three cube roots of minus 3 plus the quantity 10 over the square root of 27 times i, at coordinates 1 plus 1.155 i, minus 1.5 plus 0.289 i, and 0.5 minus 1.443 i; the amber triple is the conjugate, the cube roots of minus 3 minus the same imaginary part. The pairing law 3 u v equals minus p equals 7 admits only the conjugate pairings with u v equal to 7 over 3 real, and each pairing is drawn with dashed teal lines summing onto a ringed orange point on the real axis: the three sums land at 2, at minus 3, and at 1 — the three real roots. The exact forms are annotated: u zero equals 1 plus 2 over the square root of 3 times i, u one equals minus three halves plus 1 over twice the square root of 3 times i, u two equals one half minus 5 over twice the square root of 3 times i; the green triple is closed under multiplication by omega, chapter 3's cube root of unity.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">x³ − 7x + 6: the three omega-combination sums land on the real axis at 2, −3, 1</text>
   ${body}
@@ -1944,37 +1944,37 @@ function cardanLine84Svg(): string {
   // the number line
   const nlY = 78
   const map = (v: number) => 70 + ((v + 2.1) / 3.4) * 580
-  body += `<line x1="64" y1="${nlY}" x2="668" y2="${nlY}" stroke="#0d9488" stroke-width="1.8"/>`
+  body += `<line x1="64" y1="${nlY}" x2="668" y2="${nlY}" stroke="#059669" stroke-width="1.8"/>`
   for (const t of [-2, -1, 0, 1]) {
-    body += `<line x1="${map(t)}" y1="${nlY - 5}" x2="${map(t)}" y2="${nlY + 5}" stroke="#0d9488" stroke-width="1.3"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(t)}" y="${nlY + 19}" font-size="10" fill="#65a30d" text-anchor="middle">${String(t).replace('-', '−')}</text>`
+    body += `<line x1="${map(t)}" y1="${nlY - 5}" x2="${map(t)}" y2="${nlY + 5}" stroke="#059669" stroke-width="1.3"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(t)}" y="${nlY + 19}" font-size="10" fill="#64748b" text-anchor="middle">${String(t).replace('-', '−')}</text>`
   }
-  body += `<circle cx="${map(0.6180)}" cy="${nlY}" r="5.4" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-  body += `<circle cx="${map(-1.6180)}" cy="${nlY}" r="5.4" fill="#d97706" stroke="#166534" stroke-width="1.2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(0.6180)}" y="${nlY - 40}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">u³ = (−1 + sqrt(5))/2 = 0.6180</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(-1.6180)}" y="${nlY - 40}" font-size="11" font-weight="800" fill="#65a30d" text-anchor="middle">v³ = (−1 − sqrt(5))/2 = −1.6180</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(0.6180)}" y="${nlY - 26}" font-size="10.5" fill="#0d9488" text-anchor="middle">root of t² + t − 1 = 0</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(-1.6180)}" y="${nlY - 26}" font-size="10.5" fill="#0d9488" text-anchor="middle">root of t² + t − 1 = 0</text>`
+  body += `<circle cx="${map(0.6180)}" cy="${nlY}" r="5.4" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+  body += `<circle cx="${map(-1.6180)}" cy="${nlY}" r="5.4" fill="#d97706" stroke="#1e293b" stroke-width="1.2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(0.6180)}" y="${nlY - 40}" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">u³ = (−1 + sqrt(5))/2 = 0.6180</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(-1.6180)}" y="${nlY - 40}" font-size="11" font-weight="800" fill="#64748b" text-anchor="middle">v³ = (−1 − sqrt(5))/2 = −1.6180</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(0.6180)}" y="${nlY - 26}" font-size="10.5" fill="#059669" text-anchor="middle">root of t² + t − 1 = 0</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${map(-1.6180)}" y="${nlY - 26}" font-size="10.5" fill="#059669" text-anchor="middle">root of t² + t − 1 = 0</text>`
   // arrows down into the cube-root machine boxes
-  body += `<line x1="${map(0.6180)}" y1="${nlY + 8}" x2="500" y2="148" stroke="#16a34a" stroke-width="2"/>`
-  body += `<path d="M 500 148 L 495.6 139.5 L 504.4 139.5 Z" fill="#16a34a"/>`
+  body += `<line x1="${map(0.6180)}" y1="${nlY + 8}" x2="500" y2="148" stroke="#2563eb" stroke-width="2"/>`
+  body += `<path d="M 500 148 L 495.6 139.5 L 504.4 139.5 Z" fill="#2563eb"/>`
   body += `<line x1="${map(-1.6180)}" y1="${nlY + 8}" x2="220" y2="148" stroke="#d97706" stroke-width="2"/>`
   body += `<path d="M 220 148 L 215.6 139.5 L 224.4 139.5 Z" fill="#d97706"/>`
-  body += `<rect x="330" y="152" width="240" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="173" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">the cube-root machine</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="192" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">u = cbrt(0.6180) = 0.8518</text>`
-  body += `<rect x="100" y="152" width="240" height="52" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="173" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">the cube-root machine</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="192" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">v = cbrt(−1.6180) = −1.1739</text>`
+  body += `<rect x="330" y="152" width="240" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="173" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">the cube-root machine</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="192" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">u = cbrt(0.6180) = 0.8518</text>`
+  body += `<rect x="100" y="152" width="240" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="173" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">the cube-root machine</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="192" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">v = cbrt(−1.6180) = −1.1739</text>`
   // the audited sum
-  body += `<line x1="450" y1="204" x2="410" y2="248" stroke="#16a34a" stroke-width="2"/>`
-  body += `<path d="M 410 248 L 406.5 239 L 413.5 240 Z" fill="#16a34a"/>`
+  body += `<line x1="450" y1="204" x2="410" y2="248" stroke="#2563eb" stroke-width="2"/>`
+  body += `<path d="M 410 248 L 406.5 239 L 413.5 240 Z" fill="#2563eb"/>`
   body += `<line x1="220" y1="204" x2="260" y2="248" stroke="#d97706" stroke-width="2"/>`
   body += `<path d="M 260 248 L 256.5 240 L 263.5 239 Z" fill="#d97706"/>`
-  body += `<rect x="150" y="252" width="420" height="80" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="276" font-size="12.5" font-weight="800" fill="#ea580c" text-anchor="middle">x = u + v = 0.8518 − 1.1739 = −0.3222</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="298" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">audit: f(−0.3222) = (−0.3222)³ + 3(−0.3222) + 1 ≈ −0.00005</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="318" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the engine’s bisection pins the same root to four decimal places</text>`
+  body += `<rect x="150" y="252" width="420" height="80" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="276" font-size="12.5" font-weight="800" fill="#7c3aed" text-anchor="middle">x = u + v = 0.8518 − 1.1739 = −0.3222</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="298" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">audit: f(−0.3222) = (−0.3222)³ + 3(−0.3222) + 1 ≈ −0.00005</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="318" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the engine’s bisection pins the same root to four decimal places</text>`
   return `<svg viewBox="0 0 ${W} 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Cardan walk for the cubic x cubed plus 3 x plus 1 as a vertical flow. A number line carries the two roots of the quadratic t squared plus t minus 1: u cubed equals the quantity minus 1 plus the square root of 5 over 2, which is 0.6180, and v cubed equals minus 1.6180, the golden-ratio family. Arrows drop each into a cube-root machine box: the cube root of 0.6180 is 0.8518, and the cube root of minus 1.6180 is minus 1.1739. A final orange box takes the sum: x equals u plus v equals 0.8518 minus 1.1739 equals minus 0.3222, with the numeric audit that f of minus 0.3222 is approximately minus 0.00005, and the note that the engine's bisection pins the same root to four decimal places.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">x³ + 3x + 1: the quadratic’s roots, the cube-root machine, the audited sum</text>
   ${body}
@@ -2346,17 +2346,17 @@ function threeMovesSvg85(): string {
   const lane = (yTop: number, spanMax: number, srcs: [number, string][], tgts: [number, string][], col: string, label: string, ticks: [number, string][]) => {
     const X = (v: number) => 70 + (v / spanMax) * 580
     let s = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="${yTop - 24}" font-size="12.5" font-weight="800" fill="${col}">${label}</text>`
-    s += `<line x1="70" y1="${yTop}" x2="650" y2="${yTop}" stroke="#0d9488" stroke-width="2"/>`
-    for (const [v, t] of srcs) s += chip(X(v), yTop, '#16a34a', t)
+    s += `<line x1="70" y1="${yTop}" x2="650" y2="${yTop}" stroke="#059669" stroke-width="2"/>`
+    for (const [v, t] of srcs) s += chip(X(v), yTop, '#2563eb', t)
     for (const [v, t] of ticks) {
       // a source chip sitting on this tick hides the tick line entirely (the
       // filled circle covers it), so only the value label is drawn there;
       // everywhere else the tick line + label follow the chips, keeping the
       // haloed labels on top of the chip edges
-      if (!srcs.some(([sv]) => sv === v)) s += `<line x1="${X(v).toFixed(1)}" y1="${yTop - 5}" x2="${X(v).toFixed(1)}" y2="${yTop + 5}" stroke="#0d9488" stroke-width="1.5"/>`
-      s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v).toFixed(1)}" y="${yTop - 11}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${t}</text>`
+      if (!srcs.some(([sv]) => sv === v)) s += `<line x1="${X(v).toFixed(1)}" y1="${yTop - 5}" x2="${X(v).toFixed(1)}" y2="${yTop + 5}" stroke="#059669" stroke-width="1.5"/>`
+      s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v).toFixed(1)}" y="${yTop - 11}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">${t}</text>`
     }
-    s += `<line x1="70" y1="${yTop + 52}" x2="650" y2="${yTop + 52}" stroke="#5eead4" stroke-width="2"/>`
+    s += `<line x1="70" y1="${yTop + 52}" x2="650" y2="${yTop + 52}" stroke="#94a3b8" stroke-width="2"/>`
     for (const [v, t] of tgts) s += chip(X(v), yTop + 52, col, t, t.length > 2 ? 8.5 : 10)
     for (let i = 0; i < srcs.length; i++) {
       const [sv] = srcs[i]
@@ -2368,9 +2368,9 @@ function threeMovesSvg85(): string {
   return `<svg viewBox="0 0 720 396" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three number-line lanes showing the root set 1, 2, 3 under the three transformations. Lane one: shifting each root by 2 lands the chips on 3, 4, 5. Lane two: scaling each root by 3 lands the chips on 3, 6, 9. Lane three: inverting each root lands the chips on 1, one half and one third — the three laws of the lesson in one picture.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13.5" font-weight="800" text-anchor="middle" fill="currentColor">the three moves: one root set {1, 2, 3}, three destinies</text>
   ${lane(92, 10, [[1, '1'], [2, '2'], [3, '3']], [[3, '3'], [4, '4'], [5, '5']], '#d97706', 'move 1 - SHIFT each root by +2', [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']])}
-  ${lane(196, 10, [[1, '1'], [2, '2'], [3, '3']], [[3, '3'], [6, '6'], [9, '9']], '#0d9488', 'move 2 - SCALE each root by 3', [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']])}
-  ${lane(300, 3.3, [[1, '1'], [2, '2'], [3, '3']], [[1, '1'], [0.5, '1/2'], [1 / 3, '1/3']], '#ea580c', 'move 3 - INVERT each root r to 1/r', [[0, '0'], [1, '1'], [2, '2'], [3, '3']])}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="384" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the three laws: increase by h -> P(x-h) = 0; scale by k -> kⁿ P(x/k) = 0; invert -> xⁿ P(1/x) = 0</text>
+  ${lane(196, 10, [[1, '1'], [2, '2'], [3, '3']], [[3, '3'], [6, '6'], [9, '9']], '#059669', 'move 2 - SCALE each root by 3', [[0, '0'], [2, '2'], [4, '4'], [6, '6'], [8, '8'], [10, '10']])}
+  ${lane(300, 3.3, [[1, '1'], [2, '2'], [3, '3']], [[1, '1'], [0.5, '1/2'], [1 / 3, '1/3']], '#7c3aed', 'move 3 - INVERT each root r to 1/r', [[0, '0'], [1, '1'], [2, '2'], [3, '3']])}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="384" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">the three laws: increase by h -> P(x-h) = 0; scale by k -> kⁿ P(x/k) = 0; invert -> xⁿ P(1/x) = 0</text>
 </svg>`
 }
 
@@ -2406,20 +2406,20 @@ function diminishedCubicSvg85(): string {
   const tm0 = XP(0)
   return `<svg viewBox="0 0 720 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two cubic curves on one set of axes. The green curve y = x cubed minus 6 x squared plus 11 x minus 6 crosses the axis at 1, 2 and 3. The teal curve y = x cubed minus x, the same cubic with its roots diminished by 2, crosses at minus 1, 0 and 1: the whole curve has slid left by 2, and the x squared term has vanished — the Cardan depression of lesson 8.4 seen as a transformation.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="800" text-anchor="middle" fill="currentColor">the diminished cubic: the whole curve slides left by 2</text>
-  <line x1="60" y1="190" x2="660" y2="190" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="271" y1="40" x2="271" y2="290" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(P, 0.4, 4.4)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(Q, -2.05, 2.2)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="70" font-size="10.5" font-weight="700" fill="#0d9488">y = x³-x: the depressed cousin</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="38" font-size="10.5" font-weight="700" fill="#166534" text-anchor="end">y = x³-6x²+11x-6</text>
-  ${chip(g1, 170, '#16a34a', '1')}${chip(g2, 170, '#16a34a', '2')}${chip(g3, 170, '#16a34a', '3')}
-  ${chip(tm1, 206, '#0d9488', '-1')}${chip(tm0, 206, '#0d9488', '0')}${chip(g1, 206, '#0d9488', '1')}
+  <line x1="60" y1="190" x2="660" y2="190" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="271" y1="40" x2="271" y2="290" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="${pts(P, 0.4, 4.4)}" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="${pts(Q, -2.05, 2.2)}" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="70" font-size="10.5" font-weight="700" fill="#059669">y = x³-x: the depressed cousin</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="38" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="end">y = x³-6x²+11x-6</text>
+  ${chip(g1, 170, '#2563eb', '1')}${chip(g2, 170, '#2563eb', '2')}${chip(g3, 170, '#2563eb', '3')}
+  ${chip(tm1, 206, '#059669', '-1')}${chip(tm0, 206, '#059669', '0')}${chip(g1, 206, '#059669', '1')}
   ${arrow(g1 - 8, 240, tm1 + 10, 240, '#d97706')}
   ${arrow(g2 - 8, 252, tm0 + 10, 252, '#d97706')}
   ${arrow(g3 - 8, 264, g1 + 10, 264, '#d97706')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="292" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">each root slides LEFT by 2: 1 to -1, 2 to 0, 3 to 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the x² term dies in the slide: x³-6x²+11x-6 diminished by 2 is x³-x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="338" font-size="10.5" text-anchor="middle" fill="#0d9488">the 8.4 Cardan depression, seen at last as what it always was — a transformation</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">the x² term dies in the slide: x³-6x²+11x-6 diminished by 2 is x³-x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="338" font-size="10.5" text-anchor="middle" fill="#059669">the 8.4 Cardan depression, seen at last as what it always was — a transformation</text>
 </svg>`
 }
 
@@ -2430,40 +2430,40 @@ function lossExtraneousMirrorSvg85(): string {
       ? `<circle cx="${cx}" cy="${cy}" r="9" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 3"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 3.4}" font-size="8.5" font-weight="800" fill="#dc2626" text-anchor="middle">${txt}</text>`
       : `<circle cx="${cx}" cy="${cy}" r="9" fill="${fill}"/><text x="${cx}" y="${cy + 3.4}" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle">${txt}</text>`
   const miniLine = (cx: number, cy: number, halfW: number) =>
-    `<line x1="${cx - halfW}" y1="${cy}" x2="${cx + halfW}" y2="${cy}" stroke="#0d9488" stroke-width="2"/>`
+    `<line x1="${cx - halfW}" y1="${cy}" x2="${cx + halfW}" y2="${cy}" stroke="#059669" stroke-width="2"/>`
   const LX = (v: number) => 186 + v * 44
   const RX = (v: number) => 534 + v * 44
   return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two side-by-side panels. Left panel, the loss side: cancelling the common factor x minus 1 from x squared times x minus 1 equals 6 times x minus 1 leaves x squared equals 6, whose roots miss the true root 1 — the solution set shrank. Right panel, the gain side: squaring the square root of x plus 2 equals x gives x squared minus x minus 2 equals zero with roots 2 and minus 1, but minus 1 fails the original equation — the solution set grew by an impostor. Cancellation only removes roots; squaring only adds them.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13.5" font-weight="800" text-anchor="middle" fill="currentColor">the honesty mirror: cancelling DROPS a root; squaring INVENTS one</text>
-  <rect x="18" y="40" width="336" height="316" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="62" font-size="12" font-weight="800" text-anchor="middle" fill="#166534">the loss side: x²(x-1) = 6(x-1)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="92" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">x²(x-1) = 6(x-1)</text>
+  <rect x="18" y="40" width="336" height="316" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="62" font-size="12" font-weight="800" text-anchor="middle" fill="#1e293b">the loss side: x²(x-1) = 6(x-1)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="92" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">x²(x-1) = 6(x-1)</text>
   <ellipse cx="222" cy="88" rx="27" ry="14" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
   <line x1="249" y1="82" x2="272" y2="74" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276" y="76" font-size="10" font-weight="800" fill="#dc2626">cancelled</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="120" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">the honest solve: (x-1)(x²-6) = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="120" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">the honest solve: (x-1)(x²-6) = 0</text>
   ${miniLine(186, 165, 138)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">the true solution set {1, ±√6}</text>
-  ${chip(LX(-Math.sqrt(6)), 165, '#16a34a', '-√6')}${chip(LX(1), 165, '#16a34a', '1')}${chip(LX(Math.sqrt(6)), 165, '#16a34a', '√6')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">the true solution set {1, ±√6}</text>
+  ${chip(LX(-Math.sqrt(6)), 165, '#2563eb', '-√6')}${chip(LX(1), 165, '#2563eb', '1')}${chip(LX(Math.sqrt(6)), 165, '#2563eb', '√6')}
   ${miniLine(186, 225, 138)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="210" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">after cancelling: x² = 6</text>
-  ${chip(LX(-Math.sqrt(6)), 225, '#16a34a', '-√6')}${chip(LX(1), 225, '#16a34a', '1', true)}${chip(LX(Math.sqrt(6)), 225, '#16a34a', '√6')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="210" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">after cancelling: x² = 6</text>
+  ${chip(LX(-Math.sqrt(6)), 225, '#2563eb', '-√6')}${chip(LX(1), 225, '#2563eb', '1', true)}${chip(LX(Math.sqrt(6)), 225, '#2563eb', '√6')}
   <line x1="246" y1="252" x2="236" y2="234" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="292" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">the cancelled read loses the root 1 — a HOLE where a root was</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="314" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">S(cancelled) sits inside S(original)</text>
-  <rect x="366" y="40" width="336" height="316" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="62" font-size="12" font-weight="800" text-anchor="middle" fill="#166534">the gain side: √(x+2) = x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">original: √(x+2) = x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="106" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">squared: x²-x-2 = 0, roots {2, -1}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="314" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">S(cancelled) sits inside S(original)</text>
+  <rect x="366" y="40" width="336" height="316" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="62" font-size="12" font-weight="800" text-anchor="middle" fill="#1e293b">the gain side: √(x+2) = x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="84" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">original: √(x+2) = x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="106" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">squared: x²-x-2 = 0, roots {2, -1}</text>
   ${miniLine(534, 165, 138)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">the squared equation's candidates {2, -1}</text>
-  ${chip(RX(-1), 165, '#dc2626', '-1')}${chip(RX(2), 165, '#16a34a', '2')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="150" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">the squared equation's candidates {2, -1}</text>
+  ${chip(RX(-1), 165, '#dc2626', '-1')}${chip(RX(2), 165, '#2563eb', '2')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="204" font-size="10" font-weight="800" text-anchor="middle" fill="#dc2626">the impostor -1: √1 = 1, not -1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="224" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">the survivor 2: √4 = 2 — holds</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="262" font-size="12.5" font-weight="800" text-anchor="middle" fill="#166534">solution set {2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="224" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">the survivor 2: √4 = 2 — holds</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="262" font-size="12.5" font-weight="800" text-anchor="middle" fill="#1e293b">solution set {2}</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="292" font-size="10.5" font-weight="800" text-anchor="middle" fill="#dc2626">the squared read gains the root -1 — an IMPOSTOR in the set</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="314" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">S(original) sits inside S(squared)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">cancellation is a one-way door DOWN; squaring is a one-way door UP — the audit column restores equivalence</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="534" y="314" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">S(original) sits inside S(squared)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">cancellation is a one-way door DOWN; squaring is a one-way door UP — the audit column restores equivalence</text>
 </svg>`
 }
 
@@ -2494,23 +2494,23 @@ function shiftSolutionSvg85(): string {
   }
   return `<svg viewBox="0 0 700 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line with chips at 1, 2 and 3, and arrows carrying each chip right by 2 onto new chips at 3, 4 and 5. Below, the cubic P and its shifted cousin P of x minus 2 are sketched: the second curve is the first translated right by 2, crossing the axis at 3, 4 and 5 — the roots increased by 2.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor">the shift by +2: chips 1, 2, 3 ride right onto 3, 4, 5</text>
-  <line x1="60" y1="58" x2="640" y2="58" stroke="#0d9488" stroke-width="2"/>
-  ${[0, 1, 2, 3, 4, 5, 6].map((v) => `${[1, 2, 3].includes(v) ? '' : `<line x1="${XP(v).toFixed(1)}" y1="53" x2="${XP(v).toFixed(1)}" y2="63" stroke="#0d9488" stroke-width="1.5"/>`}<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${XP(v).toFixed(1)}" y="44" font-size="9.5" font-weight="700" fill="#166534" text-anchor="middle">${v}</text>`).join('')}
-  ${chip(XP(1), 58, '#16a34a', '1')}${chip(XP(2), 58, '#16a34a', '2')}${chip(XP(3), 58, '#16a34a', '3')}
+  <line x1="60" y1="58" x2="640" y2="58" stroke="#059669" stroke-width="2"/>
+  ${[0, 1, 2, 3, 4, 5, 6].map((v) => `${[1, 2, 3].includes(v) ? '' : `<line x1="${XP(v).toFixed(1)}" y1="53" x2="${XP(v).toFixed(1)}" y2="63" stroke="#059669" stroke-width="1.5"/>`}<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${XP(v).toFixed(1)}" y="44" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="middle">${v}</text>`).join('')}
+  ${chip(XP(1), 58, '#2563eb', '1')}${chip(XP(2), 58, '#2563eb', '2')}${chip(XP(3), 58, '#2563eb', '3')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="72" y="88" font-size="11" font-weight="800" fill="#d97706">each root +2</text>
-  <line x1="60" y1="108" x2="640" y2="108" stroke="#5eead4" stroke-width="2"/>
+  <line x1="60" y1="108" x2="640" y2="108" stroke="#94a3b8" stroke-width="2"/>
   ${chip(XP(3), 108, '#d97706', '3')}${chip(XP(4), 108, '#d97706', '4')}${chip(XP(5), 108, '#d97706', '5')}
   ${arrow(XP(1), 70, XP(3), 96, '#d97706')}
   ${arrow(XP(2), 70, XP(4), 96, '#d97706')}
   ${arrow(XP(3), 70, XP(5), 96, '#d97706')}
-  <line x1="60" y1="245" x2="640" y2="245" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(P, 0.55, 4.15)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(S, 2.55, 6.15)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="158" font-size="10" font-weight="700" fill="#166534">y = P(x)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="132" font-size="10" font-weight="700" fill="#0d9488" text-anchor="end">y = P(x-2)</text>
-  ${chip(XP(1), 234, '#16a34a', '1')}${chip(XP(2), 234, '#16a34a', '2')}${chip(XP(3), 234, '#16a34a', '3')}
-  ${chip(XP(3), 256, '#0d9488', '3')}${chip(XP(4), 256, '#0d9488', '4')}${chip(XP(5), 256, '#0d9488', '5')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="300" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">roots 1, 2, 3 slide right by 2 onto 3, 4, 5 — P(x-2) = x³-12x²+47x-60</text>
+  <line x1="60" y1="245" x2="640" y2="245" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="${pts(P, 0.55, 4.15)}" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="${pts(S, 2.55, 6.15)}" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="158" font-size="10" font-weight="700" fill="#1e293b">y = P(x)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="132" font-size="10" font-weight="700" fill="#059669" text-anchor="end">y = P(x-2)</text>
+  ${chip(XP(1), 234, '#2563eb', '1')}${chip(XP(2), 234, '#2563eb', '2')}${chip(XP(3), 234, '#2563eb', '3')}
+  ${chip(XP(3), 256, '#059669', '3')}${chip(XP(4), 256, '#059669', '4')}${chip(XP(5), 256, '#059669', '5')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="300" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">roots 1, 2, 3 slide right by 2 onto 3, 4, 5 — P(x-2) = x³-12x²+47x-60</text>
 </svg>`
 }
 
@@ -2535,16 +2535,16 @@ function extraneousAuditSolutionSvg85(): string {
   const y0 = YP(0)
   return `<svg viewBox="0 0 700 348" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The extraneous-root audit drawn as a graph. The teal square-root curve y equals the square root of x plus 2 meets the amber line y equals x at the single point 2 comma 2 — the true root, ringed in green. The green parabola y equals x squared minus x minus 2, which is the squared equation, crosses the x-axis at minus 1 and 2: the minus 1 crossing is flagged red as an impostor, because at x equals minus 1 the square root gives 1, not minus 1. The solution set is 2 alone.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="12.5" font-weight="800" text-anchor="middle" fill="currentColor">the audit: one true root, one impostor</text>
-  <line x1="60" y1="${y0.toFixed(1)}" x2="640" y2="${y0.toFixed(1)}" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="${XP(0).toFixed(1)}" y1="56" x2="${XP(0).toFixed(1)}" y2="276" stroke="#16a34a" stroke-width="1.8"/>
-  <polyline points="${pts(SQ, -2, 3.2)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <line x1="60" y1="${y0.toFixed(1)}" x2="640" y2="${y0.toFixed(1)}" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="${XP(0).toFixed(1)}" y1="56" x2="${XP(0).toFixed(1)}" y2="276" stroke="#2563eb" stroke-width="1.8"/>
+  <polyline points="${pts(SQ, -2, 3.2)}" fill="none" stroke="#059669" stroke-width="1.8"/>
   <polyline points="${pts((x) => x, -2.2, 2.9)}" fill="none" stroke="#d97706" stroke-width="2"/>
-  <polyline points="${pts(PARA, -1.75, 2.75)}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="108" font-size="9.5" font-weight="700" fill="#0d9488">y = √(x+2)</text>
+  <polyline points="${pts(PARA, -1.75, 2.75)}" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="108" font-size="9.5" font-weight="700" fill="#059669">y = √(x+2)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="102" font-size="9.5" font-weight="700" fill="#d97706">y = x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="62" font-size="9.5" font-weight="700" fill="#166534">y = x²-x-2</text>
-  <circle cx="${t2.toFixed(1)}" cy="${YP(2).toFixed(1)}" r="11" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="526" y="132" font-size="9.5" font-weight="800" fill="#166534">true root (2, 2)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="62" font-size="9.5" font-weight="700" fill="#1e293b">y = x²-x-2</text>
+  <circle cx="${t2.toFixed(1)}" cy="${YP(2).toFixed(1)}" r="11" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="526" y="132" font-size="9.5" font-weight="800" fill="#1e293b">true root (2, 2)</text>
   <circle cx="${tm1.toFixed(1)}" cy="${y0.toFixed(1)}" r="8" fill="#dc2626"/>
   <text x="${tm1.toFixed(1)}" y="${(y0 + 3.4).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">-1</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tm1.toFixed(1)}" y="86" font-size="10" font-weight="800" fill="#dc2626" text-anchor="middle">the impostor -1</text>
@@ -2553,9 +2553,9 @@ function extraneousAuditSolutionSvg85(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="152" font-size="9" font-weight="800" fill="#dc2626">√1 = 1</text>
   <circle cx="${t2.toFixed(1)}" cy="${y0.toFixed(1)}" r="8" fill="#d97706"/>
   <text x="${t2.toFixed(1)}" y="${(y0 + 3.4).toFixed(1)}" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="196" font-size="9.5" font-weight="700" fill="#166534">2 holds: √4 = 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="310" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the audit column: candidates {2, -1}; the original equation keeps only 2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="334" font-size="12" font-weight="800" text-anchor="middle" fill="#166534">solution set {2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="196" font-size="9.5" font-weight="700" fill="#1e293b">2 holds: √4 = 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="310" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the audit column: candidates {2, -1}; the original equation keeps only 2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="334" font-size="12" font-weight="800" text-anchor="middle" fill="#1e293b">solution set {2}</text>
 </svg>`
 }
 
@@ -2872,11 +2872,11 @@ function palindromeMirror86Svg(): string {
   // chip, the two pairing brackets (a4 = a0, a3 = a1), then the divide-by-x^2
   // box producing the t-row for THE witness x^4+7x^3+14x^2+7x+1.
   const chips: { v: string; p: string; fill: string; stroke: string }[] = [
-    { v: '1', p: 'x⁴', fill: '#ffedd5', stroke: '#ea580c' },
-    { v: '7', p: 'x³', fill: '#fef3c7', stroke: '#d97706' },
-    { v: '14', p: 'x²', fill: '#5eead4', stroke: '#0d9488' },
-    { v: '7', p: 'x', fill: '#fef3c7', stroke: '#d97706' },
-    { v: '1', p: '1', fill: '#ffedd5', stroke: '#ea580c' },
+    { v: '1', p: 'x⁴', fill: '#e2e8f0', stroke: '#7c3aed' },
+    { v: '7', p: 'x³', fill: '#e2e8f0', stroke: '#d97706' },
+    { v: '14', p: 'x²', fill: '#94a3b8', stroke: '#059669' },
+    { v: '7', p: 'x', fill: '#e2e8f0', stroke: '#d97706' },
+    { v: '1', p: '1', fill: '#e2e8f0', stroke: '#7c3aed' },
   ]
   const W = 720
   const cw = 88
@@ -2886,8 +2886,8 @@ function palindromeMirror86Svg(): string {
   chips.forEach((ch, i) => {
     const x = x0 + i * (cw + gap)
     s += `<rect x="${x}" y="44" width="${cw}" height="52" rx="8" fill="${ch.fill}" stroke="${ch.stroke}" stroke-width="2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="78" font-size="21" font-weight="800" fill="#166534" text-anchor="middle">${ch.v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="112" font-size="11.5" font-weight="700" fill="#65a30d" text-anchor="middle">${ch.p}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="78" font-size="21" font-weight="800" fill="#1e293b" text-anchor="middle">${ch.v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="112" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">${ch.p}</text>`
   })
   const c1 = x0 + cw / 2
   const c2 = x0 + (cw + gap) + cw / 2
@@ -2898,12 +2898,12 @@ function palindromeMirror86Svg(): string {
   ${s}
   <path d="M ${c2} 126 L ${c2} 132 L ${c4} 132 L ${c4} 126" fill="none" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="150" font-size="11.5" font-weight="700" fill="#d97706" text-anchor="middle">a3 = a1 — the inner pair</text>
-  <path d="M ${c1} 162 L ${c1} 168 L ${c5} 168 L ${c5} 162" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11.5" font-weight="700" fill="#ea580c" text-anchor="middle">a4 = a0 — the outer pair</text>
-  <rect x="80" y="206" width="560" height="70" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="234" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">divide by x²:  (x² + 1/x²) + 7(x + 1/x) + 14 = 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="260" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">t = x + 1/x,  x² + 1/x² = t² - 2   gives   t² + 7t + 12 = 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="304" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">degree 4 in x becomes degree 2 in t — the palindrome halves the work</text>
+  <path d="M ${c1} 162 L ${c1} 168 L ${c5} 168 L ${c5} 162" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11.5" font-weight="700" fill="#7c3aed" text-anchor="middle">a4 = a0 — the outer pair</text>
+  <rect x="80" y="206" width="560" height="70" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="234" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">divide by x²:  (x² + 1/x²) + 7(x + 1/x) + 14 = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="260" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">t = x + 1/x,  x² + 1/x² = t² - 2   gives   t² + 7t + 12 = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="304" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">degree 4 in x becomes degree 2 in t — the palindrome halves the work</text>
 </svg>`
 }
 
@@ -2918,38 +2918,38 @@ function reciprocalPairs86Svg(): string {
   const xA2 = map(-0.2679)
   const xB1 = map(-2.6180)
   const xB2 = map(-0.3820)
-  const line = `<line x1="70" y1="${y}" x2="650" y2="${y}" stroke="#0d9488" stroke-width="2"/>`
+  const line = `<line x1="70" y1="${y}" x2="650" y2="${y}" stroke="#059669" stroke-width="2"/>`
   let ticks = ''
   for (const t of [-4, -3, -2, -1, 0]) {
     const x = map(t)
-    ticks += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="#0d9488" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 24}" font-size="11.5" font-weight="700" fill="#65a30d" text-anchor="middle">${t}</text>`
+    ticks += `<line x1="${x}" y1="${y - 6}" x2="${x}" y2="${y + 6}" stroke="#059669" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y + 24}" font-size="11.5" font-weight="700" fill="#64748b" text-anchor="middle">${t}</text>`
   }
   let dotS = ''
   for (const d of [xA1, xB1, xB2, xA2]) {
-    dotS += `<circle cx="${d}" cy="${y}" r="6.5" fill="${d === xA1 || d === xA2 ? '#ea580c' : '#d97706'}" stroke="#166534" stroke-width="1.6"/>`
+    dotS += `<circle cx="${d}" cy="${y}" r="6.5" fill="${d === xA1 || d === xA2 ? '#7c3aed' : '#d97706'}" stroke="#1e293b" stroke-width="1.6"/>`
   }
-  const arcA = `<path d="M ${xA1} 202 Q 353 290 ${xA2} 202" fill="none" stroke="#ea580c" stroke-width="2"/>`
+  const arcA = `<path d="M ${xA1} 202 Q 353 290 ${xA2} 202" fill="none" stroke="#7c3aed" stroke-width="2"/>`
   const arcB = `<path d="M ${xB1} 202 Q 419 222 ${xB2} 202" fill="none" stroke="#d97706" stroke-width="2"/>`
   let links = ''
   for (const d of [xA1, xB1, xB2, xA2]) {
-    links += `<line x1="${d}" y1="178" x2="${d}" y2="200" stroke="${d === xA1 || d === xA2 ? '#ea580c' : '#d97706'}" stroke-width="1.6" stroke-dasharray="3 3"/>`
+    links += `<line x1="${d}" y1="178" x2="${d}" y2="200" stroke="${d === xA1 || d === xA2 ? '#7c3aed' : '#d97706'}" stroke-width="1.6" stroke-dasharray="3 3"/>`
   }
   return `<svg viewBox="0 0 ${W} 310" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The number line from minus four to zero carrying the four real roots of x to the fourth plus 7 x cubed plus 14 x squared plus 7 x plus 1: minus 3.7321, minus 2.6180, minus 0.3820 and minus 0.2679. Dashed connectors drop from each dot to the arcs below, where an orange arc joins the outer pair minus 3.7321 and minus 0.2679, and an amber arc joins the inner pair minus 2.6180 and minus 0.3820. Two legend chips state the products: the outer pair multiplies to exactly 1, and so does the inner pair — the roots come in reciprocal pairs, and the product of all four is 1, matching the constant term over the leading coefficient.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the four real roots of the witness: two reciprocal pairs</text>
   ${line}
   ${ticks}
   ${dotS}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xA1}" y="158" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">-3.732</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xB1}" y="158" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">-2.618</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xB2 - 16}" y="144" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">-0.382</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xA2 + 22}" y="148" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">-0.268</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xA1}" y="158" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">-3.732</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xB1}" y="158" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">-2.618</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xB2 - 16}" y="144" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">-0.382</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${xA2 + 22}" y="148" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">-0.268</text>
   ${links}
   ${arcB}
   ${arcA}
-  <rect x="42" y="256" width="300" height="30" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="275" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">outer pair: (-3.7321) x (-0.2679) = 1</text>
-  <rect x="378" y="256" width="300" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="275" font-size="11.5" font-weight="700" fill="#166534" text-anchor="middle">inner pair: (-2.6180) x (-0.3820) = 1</text>
+  <rect x="42" y="256" width="300" height="30" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192" y="275" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">outer pair: (-3.7321) x (-0.2679) = 1</text>
+  <rect x="378" y="256" width="300" height="30" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="275" font-size="11.5" font-weight="700" fill="#1e293b" text-anchor="middle">inner pair: (-2.6180) x (-0.3820) = 1</text>
 </svg>`
 }
 
@@ -2961,30 +2961,30 @@ function tLadder86Svg(): string {
   const base = 280
   const scale = 4.6
   const cols = [
-    { cx: 90, v: 3, fill: '#16a34a', l1: 't', l2: '= x + 1/x' },
-    { cx: 220, v: 7, fill: '#65a30d', l1: 'x² + 1/x²', l2: '= t² - 2' },
+    { cx: 90, v: 3, fill: '#2563eb', l1: 't', l2: '= x + 1/x' },
+    { cx: 220, v: 7, fill: '#64748b', l1: 'x² + 1/x²', l2: '= t² - 2' },
     { cx: 350, v: 18, fill: '#d97706', l1: 'x³ + 1/x³', l2: '= t³ - 3t' },
-    { cx: 480, v: 47, fill: '#ea580c', l1: 'x⁴ + 1/x⁴', l2: '= t⁴ - 4t² + 2' },
+    { cx: 480, v: 47, fill: '#7c3aed', l1: 'x⁴ + 1/x⁴', l2: '= t⁴ - 4t² + 2' },
   ]
   let grid = ''
   for (const g of [10, 20, 30, 40]) {
     const gy = base - g * scale
-    grid += `<line x1="56" y1="${gy}" x2="522" y2="${gy}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="${gy + 3.5}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="end">${g}</text>`
+    grid += `<line x1="56" y1="${gy}" x2="522" y2="${gy}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="${gy + 3.5}" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="end">${g}</text>`
   }
-  grid += `<line x1="56" y1="${base}" x2="522" y2="${base}" stroke="#0d9488" stroke-width="2"/>`
+  grid += `<line x1="56" y1="${base}" x2="522" y2="${base}" stroke="#059669" stroke-width="2"/>`
   let s = ''
   for (const col of cols) {
     const h = col.v * scale
-    s += `<rect x="${col.cx - 36}" y="${base - h}" width="72" height="${h}" rx="6" fill="${col.fill}" fill-opacity="0.92" stroke="#166534" stroke-width="1.6"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base - h - 10}" font-size="14" font-weight="800" fill="#166534" text-anchor="middle">${col.v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base + 22}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">${col.l1}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base + 38}" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">${col.l2}</text>`
+    s += `<rect x="${col.cx - 36}" y="${base - h}" width="72" height="${h}" rx="6" fill="${col.fill}" fill-opacity="0.92" stroke="#1e293b" stroke-width="1.6"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base - h - 10}" font-size="14" font-weight="800" fill="#1e293b" text-anchor="middle">${col.v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base + 22}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">${col.l1}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${col.cx}" y="${base + 38}" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">${col.l2}</text>`
   }
   return `<svg viewBox="0 0 ${W} 356" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The t-ladder drawn as a staircase of four bars at the pinned value t equals 3: t itself is 3, x squared plus 1 over x squared equals t squared minus 2 which is 7, x cubed plus 1 over x cubed equals t cubed minus 3 t which is 18, and x to the fourth plus 1 over x to the fourth equals t to the fourth minus 4 t squared plus 2 which is 47. Bar heights are drawn proportional to these values on a common scale with dashed gridlines every 10 units.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the t-ladder at t = 3: each rung climbs</text>
   ${grid}
   ${s}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="${base + 64}" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">every x-power pair is a polynomial in t — the ladder the sextic and the reads ride</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="${base + 64}" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">every x-power pair is a polynomial in t — the ladder the sextic and the reads ride</text>
 </svg>`
 }
 
@@ -3000,24 +3000,24 @@ function mirrorStrip86Svg(): string {
   const x0 = 60
   vals.forEach((v, i) => {
     const x = x0 + i * (cw + gap)
-    chips += `<rect x="${x}" y="46" width="${cw}" height="36" rx="7" fill="${i === 2 ? '#5eead4' : i % 2 === 0 ? '#ffedd5' : '#fef3c7'}" stroke="${i === 2 ? '#0d9488' : i % 2 === 0 ? '#ea580c' : '#d97706'}" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="70" font-size="16" font-weight="800" fill="#166534" text-anchor="middle">${v}</text>`
+    chips += `<rect x="${x}" y="46" width="${cw}" height="36" rx="7" fill="${i === 2 ? '#94a3b8' : i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="${i === 2 ? '#059669' : i % 2 === 0 ? '#7c3aed' : '#d97706'}" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + cw / 2}" y="70" font-size="16" font-weight="800" fill="#1e293b" text-anchor="middle">${v}</text>`
   })
   const chipEnd = x0 + 5 * cw + 4 * gap
   return `<svg viewBox="0 0 ${W} 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The solution walk for x to the fourth plus 7 x cubed plus 14 x squared plus 7 x plus 1: the palindromic strip of chips 1, 7, 14, 7, 1, an arrow labelled divide by x squared, the quadratic t squared plus 7 t plus 12 equals 0 factored as t plus 3 times t plus 4 with t equal to minus 3 or minus 4, then two boxes: t equals minus 3 gives x squared plus 3 x plus 1 with roots minus 0.382 and minus 2.618 whose product is 1; t equals minus 4 gives x squared plus 4 x plus 1 with roots minus 0.268 and minus 3.732 whose product is 1. Four roots in two reciprocal pairs.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">from the mirror row to the two reciprocal pairs</text>
   ${chips}
-  <line x1="${chipEnd + 10}" y1="64" x2="${chipEnd + 60}" y2="64" stroke="#ea580c" stroke-width="2"/><path d="M ${chipEnd + 60} 64 l -9 -5 v 10 z" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipEnd + 118}" y="68" font-size="11.5" font-weight="700" fill="#ea580c">divide by x²</text>
-  <rect x="40" y="102" width="620" height="46" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="124" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">t² + 7t + 12 = 0 = (t + 3)(t + 4)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="141" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">t = -3  or  t = -4</text>
-  <rect x="40" y="168" width="300" height="52" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="188" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">t = -3:  x² + 3x + 1 = 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="206" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">roots -0.382, -2.618 — product 1</text>
-  <rect x="360" y="168" width="300" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="188" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">t = -4:  x² + 4x + 1 = 0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="206" font-size="11" font-weight="700" fill="#65a30d" text-anchor="middle">roots -0.268, -3.732 — product 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="240" font-size="11.5" font-weight="700" fill="#0d9488" text-anchor="middle">each t returns two roots x with r times 1/r = 1 — four roots, two pairs</text>
+  <line x1="${chipEnd + 10}" y1="64" x2="${chipEnd + 60}" y2="64" stroke="#7c3aed" stroke-width="2"/><path d="M ${chipEnd + 60} 64 l -9 -5 v 10 z" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${chipEnd + 118}" y="68" font-size="11.5" font-weight="700" fill="#7c3aed">divide by x²</text>
+  <rect x="40" y="102" width="620" height="46" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="124" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">t² + 7t + 12 = 0 = (t + 3)(t + 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="141" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">t = -3  or  t = -4</text>
+  <rect x="40" y="168" width="300" height="52" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="188" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">t = -3:  x² + 3x + 1 = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="206" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">roots -0.382, -2.618 — product 1</text>
+  <rect x="360" y="168" width="300" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="188" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">t = -4:  x² + 4x + 1 = 0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="206" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">roots -0.268, -3.732 — product 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="240" font-size="11.5" font-weight="700" fill="#059669" text-anchor="middle">each t returns two roots x with r times 1/r = 1 — four roots, two pairs</text>
 </svg>`
 }
 
@@ -3026,20 +3026,20 @@ function tripleCollapse86Svg(): string {
   // the triple t = 2, the return quadratic, and the six-fold verdict x = 1.
   const W = 660
   const arrow = (x1: number, y1: number, x2: number, y2: number) =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ea580c" stroke-width="2"/><path d="M ${x2} ${y2} l -9 -5 v 10 z" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#7c3aed" stroke-width="2"/><path d="M ${x2} ${y2} l -9 -5 v 10 z" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 ${W} 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The triple collapse of the sextic walk: the cubic in t, t cubed minus 6 t squared plus 12 t minus 8 equals 0, factored as t minus 2 cubed, so t equals 2 is a triple root; t equals 2 means x plus 1 over x equals 2, which returns the quadratic x squared minus 2 x plus 1, factored as x minus 1 squared, so x equals 1 — counted with multiplicity the original degree six gives x equals 1 six times, matching the sextic being x minus 1 to the sixth.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the triple collapse: t³ - 6t² + 12t - 8 = (t - 2)³</text>
-  <rect x="30" y="46" width="280" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="73" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">t³ - 6t² + 12t - 8 = 0</text>
-  <line x1="316" y1="68" x2="346" y2="68" stroke="#ea580c" stroke-width="2"/><path d="M 346 68 l -9 -5 v 10 z" fill="#ea580c"/>
-  <rect x="352" y="46" width="278" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="491" y="73" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">(t - 2)³ = 0</text>
+  <rect x="30" y="46" width="280" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="73" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">t³ - 6t² + 12t - 8 = 0</text>
+  <line x1="316" y1="68" x2="346" y2="68" stroke="#7c3aed" stroke-width="2"/><path d="M 346 68 l -9 -5 v 10 z" fill="#7c3aed"/>
+  <rect x="352" y="46" width="278" height="44" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="491" y="73" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">(t - 2)³ = 0</text>
   ${arrow(330, 96, 330, 116)}
-  <rect x="180" y="122" width="300" height="40" rx="8" fill="#fef3c7" stroke="#65a30d" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="147" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">t = 2, three times — the triple root</text>
+  <rect x="180" y="122" width="300" height="40" rx="8" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="147" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">t = 2, three times — the triple root</text>
   ${arrow(330, 166, 330, 186)}
-  <rect x="150" y="192" width="360" height="40" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="211" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">x + 1/x = 2  gives  x² - 2x + 1 = (x - 1)²</text>
+  <rect x="150" y="192" width="360" height="40" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="211" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">x + 1/x = 2  gives  x² - 2x + 1 = (x - 1)²</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="250" font-size="12" font-weight="800" fill="#dc2626" text-anchor="middle">x = 1, six-fold — the sextic is (x - 1)⁶</text>
 </svg>`
 }
@@ -3393,7 +3393,7 @@ function decisionMap8RSvg(): string {
   ]
     .map(
       (c) =>
-        `<rect x="28" y="${c.y - 26}" width="252" height="50" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.q}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`
+        `<rect x="28" y="${c.y - 26}" width="252" height="50" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${c.q}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#334155">${c.sub}</text>`
     )
     .join('')
   const engines = [
@@ -3406,7 +3406,7 @@ function decisionMap8RSvg(): string {
   ]
     .map(
       (c) =>
-        `<rect x="404" y="${c.y - 26}" width="252" height="50" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${c.e}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#0f766e">${c.sub}</text>`
+        `<rect x="404" y="${c.y - 26}" width="252" height="50" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="${c.y - 6}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${c.e}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="${c.y + 13}" font-size="9.5" text-anchor="middle" fill="#334155">${c.sub}</text>`
     )
     .join('')
   const arrows = [
@@ -3417,18 +3417,18 @@ function decisionMap8RSvg(): string {
     { d: 'M280,328 Q342,328 404,328', y: 328 },
     { d: 'M280,388 Q342,388 404,388', y: 388 },
   ]
-    .map((a) => `<path d="${a.d}" fill="none" stroke="#d97706" stroke-width="1.8"/><path d="M404,${a.y} l-9,-5 v10 z" fill="#ea580c"/>`)
+    .map((a) => `<path d="${a.d}" fill="none" stroke="#d97706" stroke-width="1.8"/><path d="M404,${a.y} l-9,-5 v10 z" fill="#7c3aed"/>`)
     .join('')
   return `<svg viewBox="0 0 760 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The decision map of the chapter: six questions asked in order, each routing to the engine that owns it. How many roots routes to the census of lesson 8.1 - n roots over the complex numbers, multiplicity counted. What kind are they routes to Descartes lens of lesson 8.2 - variations bound the positive roots with an even deficit. What do the coefficients know routes to the staircase of lesson 8.3 - the symmetric functions sigma one, sigma two, sigma three. Solve it exactly routes to Cardan and Ferrari of lesson 8.4 - Delta, the resolvent, the split. Move the roots routes to the craft of lesson 8.5 - roots plus h, times k, inverted. Spot the symmetry routes to the palindrome of lesson 8.6 - the substitution t equals x plus one over x, two x per t. A ground bar underneath reads: the factor theorem of chapter 2 plus the fundamental theorem - every engine stands on them.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the decision map: which question, which engine</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">ask, in order</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the engine that owns the answer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">ask, in order</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="50" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">the engine that owns the answer</text>
   ${questions}
   ${engines}
   ${arrows}
-  <rect x="28" y="444" width="628" height="44" rx="7" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="342" y="462" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the ground: the factor theorem (chapter 2) + the fundamental theorem</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="342" y="478" font-size="9.5" text-anchor="middle" fill="#0f766e">every engine stands on them - name the question first, reach for the engine second</text>
+  <rect x="28" y="444" width="628" height="44" rx="7" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="342" y="462" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the ground: the factor theorem (chapter 2) + the fundamental theorem</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="342" y="478" font-size="9.5" text-anchor="middle" fill="#334155">every engine stands on them - name the question first, reach for the engine second</text>
 </svg>`
 }
 
@@ -3440,11 +3440,11 @@ function promiseCashings8RSvg(): string {
   // of 8.5 cashes BACKWARD into 8.4's depression - one engine, two
   // costumes.
   const chip = (x: number, y: number, w: number, bold: string, sub: string) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="40" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 17}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">${bold}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 32}" font-size="9.5" text-anchor="middle" fill="#0f766e">${sub}</text>`
+    `<rect x="${x}" y="${y}" width="${w}" height="40" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 17}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">${bold}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 32}" font-size="9.5" text-anchor="middle" fill="#334155">${sub}</text>`
   const arrowR = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l-9,-5 v10 z" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l-9,-5 v10 z" fill="#7c3aed"/>`
   const arrowL = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2 + 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l9,-5 v10 z" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="${y}" x2="${x2 + 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/><path d="M${x2},${y} l9,-5 v10 z" fill="#7c3aed"/>`
   const lanes =
     chip(22, 58, 190, 'conjugate pairs', 'promised in 8.1') + arrowR(212, 520, 78) + chip(520, 58, 200, 'real/non-real censuses', 'cashed in 8.2') +
     chip(60, 102, 190, 'multiplicity', 'promised in 8.1') + arrowR(250, 500, 122) + chip(500, 102, 210, 'the staircase', 'cashed in 8.3') +
@@ -3461,16 +3461,16 @@ function promiseCashings8RSvg(): string {
   ]
     .map(
       (l, i) =>
-        `<rect x="${31 + i * 120}" y="292" width="108" height="60" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="312" font-size="11.5" font-weight="800" text-anchor="middle" fill="#166534">${l[0]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="328" font-size="9" text-anchor="middle" fill="#0f766e">${l[1]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="342" font-size="9" text-anchor="middle" fill="#0f766e">${l[2]}</text>`
+        `<rect x="${31 + i * 120}" y="292" width="108" height="60" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="312" font-size="11.5" font-weight="800" text-anchor="middle" fill="#1e293b">${l[0]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="328" font-size="9" text-anchor="middle" fill="#334155">${l[1]}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${85 + i * 120}" y="342" font-size="9" text-anchor="middle" fill="#334155">${l[2]}</text>`
     )
     .join('')
   return `<svg viewBox="0 0 780 415" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The promise-cashings of the chapter: five lanes, each running from the lesson that made an early promise to the lesson that cashed it. The conjugate pairs of 8.1 are cashed by 8.2 as the real and non-real censuses. The multiplicity of 8.1 is cashed by 8.3 as the Viete staircase, degree as the sigma-counted root total. The symmetric reads of 8.3 are cashed by 8.4 as the Cardan audits, the sigma-verified solutions. The shift law of 8.5 is cashed backward by 8.4 as the depression - one engine, two costumes, the fourth lane running right to left. The inversion law of 8.5 is cashed by 8.6 as the palindromic symmetry. The six lesson boxes sit in teaching order beneath: 8.1 the census, 8.2 the lens, 8.3 the staircase, 8.4 the solve, 8.5 the craft, 8.6 the symmetry. A sixth cashing - the parity of 8.2 - is paid by this review's own census bench.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the promise-cashings: what 8.1-8.5 promised, the later storeys paid</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="42" font-size="10" text-anchor="middle" fill="#0f766e">each lane runs from the lesson that made the promise to the lesson that cashed it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="42" font-size="10" text-anchor="middle" fill="#334155">each lane runs from the lesson that made the promise to the lesson that cashed it</text>
   ${lanes}
   ${lessons}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="372" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the six storeys of the chapter, in teaching order - one lane runs backward on purpose</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="388" font-size="9.5" text-anchor="middle" fill="#0f766e">the shift law of 8.5 cashes the depression of 8.4 - one engine, two costumes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="372" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the six storeys of the chapter, in teaching order - one lane runs backward on purpose</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="388" font-size="9.5" text-anchor="middle" fill="#334155">the shift law of 8.5 cashes the depression of 8.4 - one engine, two costumes</text>
 </svg>`
 }
 
@@ -3483,21 +3483,21 @@ function ferrariWalk8RSvg(): string {
   const sup = (n: string) => `<tspan dy="-5" font-size="8.5" font-weight="700">${n}</tspan><tspan dy="5" font-size="10.5"> </tspan>`
   return `<svg viewBox="0 0 720 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Ferrari walk on the quartic x to the fourth minus 25 x squared plus 60 x minus 36: four stations. Station one, the already-depressed quartic - no cube term to remove. Station two, the resolvent M cubed minus 50 M squared plus 769 M minus 3600 equals zero, whose rational root M equals 9 gives m equals 3. Station three, the split into the two quadratics x squared plus 3 x minus 18 and x squared minus 3 x plus 2, whose product re-expands to the quartic. Station four, the four roots 1, 2, 3 and minus 6, all verified by substitution.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the Ferrari walk: four stations, four roots</text>
-  <rect x="70" y="44" width="580" height="44" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="63" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">station 1 - the quartic, already depressed (no x<tspan dy="-5" font-size="8.5">3</tspan><tspan dy="5"> </tspan>term)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="80" font-size="10.5" text-anchor="middle" fill="#65a30d">x${sup('4')} - 25x${sup('2')} + 60x - 36 = 0</text>
-  <path d="M360,88 L360,106" stroke="#d97706" stroke-width="1.8"/><path d="M360,112 l-5,-9 h10 z" fill="#ea580c"/>
-  <rect x="70" y="116" width="580" height="44" rx="7" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="135" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">station 2 - the resolvent, rational root M = 9, so m = 3</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="152" font-size="10.5" text-anchor="middle" fill="#65a30d">M${sup('3')} - 50M${sup('2')} + 769M - 3600 = 0 at M = 9: 729 - 4050 + 6921 - 3600 = 0</text>
-  <path d="M360,160 L360,178" stroke="#d97706" stroke-width="1.8"/><path d="M360,184 l-5,-9 h10 z" fill="#ea580c"/>
-  <rect x="70" y="188" width="580" height="44" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">station 3 - the split: two quadratics, product = the quartic</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="224" font-size="10.5" text-anchor="middle" fill="#65a30d">(x${sup('2')} + 3x - 18)(x${sup('2')} - 3x + 2) re-expands to x${sup('4')} - 25x${sup('2')} + 60x - 36</text>
-  <path d="M360,232 L360,250" stroke="#d97706" stroke-width="1.8"/><path d="M360,256 l-5,-9 h10 z" fill="#ea580c"/>
-  <rect x="70" y="260" width="580" height="44" rx="7" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="279" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">station 4 - the four roots, each verified by substitution</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ea580c">roots {1, 2, 3, -6} - x${sup('2')} + 3x - 18 gives 3 and -6; x${sup('2')} - 3x + 2 gives 1 and 2</text>
+  <rect x="70" y="44" width="580" height="44" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="63" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">station 1 - the quartic, already depressed (no x<tspan dy="-5" font-size="8.5">3</tspan><tspan dy="5"> </tspan>term)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="80" font-size="10.5" text-anchor="middle" fill="#64748b">x${sup('4')} - 25x${sup('2')} + 60x - 36 = 0</text>
+  <path d="M360,88 L360,106" stroke="#d97706" stroke-width="1.8"/><path d="M360,112 l-5,-9 h10 z" fill="#7c3aed"/>
+  <rect x="70" y="116" width="580" height="44" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="135" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">station 2 - the resolvent, rational root M = 9, so m = 3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="152" font-size="10.5" text-anchor="middle" fill="#64748b">M${sup('3')} - 50M${sup('2')} + 769M - 3600 = 0 at M = 9: 729 - 4050 + 6921 - 3600 = 0</text>
+  <path d="M360,160 L360,178" stroke="#d97706" stroke-width="1.8"/><path d="M360,184 l-5,-9 h10 z" fill="#7c3aed"/>
+  <rect x="70" y="188" width="580" height="44" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">station 3 - the split: two quadratics, product = the quartic</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="224" font-size="10.5" text-anchor="middle" fill="#64748b">(x${sup('2')} + 3x - 18)(x${sup('2')} - 3x + 2) re-expands to x${sup('4')} - 25x${sup('2')} + 60x - 36</text>
+  <path d="M360,232 L360,250" stroke="#d97706" stroke-width="1.8"/><path d="M360,256 l-5,-9 h10 z" fill="#7c3aed"/>
+  <rect x="70" y="260" width="580" height="44" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="279" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">station 4 - the four roots, each verified by substitution</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="296" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7c3aed">roots {1, 2, 3, -6} - x${sup('2')} + 3x - 18 gives 3 and -6; x${sup('2')} - 3x + 2 gives 1 and 2</text>
 </svg>`
 }
 

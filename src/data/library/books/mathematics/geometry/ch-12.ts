@@ -41,19 +41,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* family, hue-shifted for the synthesis chapter's first lesson)       */
 /* ------------------------------------------------------------------ */
 const c121 = {
-  ink: '#41117a', // primary text — deep craft violet
-  mid: '#7a2fd0', // mid violet — structure, triangles, ladders
-  teal: '#0f766e', // computed witnesses, secondary structure, chords
-  amber: '#a16207', // key angles, pinned values, highlights
-  orange: '#c2410c', // auxiliary constructions, dashed guides
-  red: '#be123c', // right angles, meeting points, warnings
-  green: '#047857', // verdicts, the move that lands, midlines
-  panel: '#f1eaff', // violet tinted fill
-  panel2: '#fdf3d8', // amber tinted fill
-  sep: '#e6d9fb', // light separators, box fills
-  faint: '#c9b4ef', // faint arcs, dashed guides, ghost circles
+  ink: '#7c3aed', // primary text — deep craft violet
+  mid: '#7c3aed', // mid violet — structure, triangles, ladders
+  teal: '#334155', // computed witnesses, secondary structure, chords
+  amber: '#d97706', // key angles, pinned values, highlights
+  orange: '#7c3aed', // auxiliary constructions, dashed guides
+  red: '#dc2626', // right angles, meeting points, warnings
+  green: '#059669', // verdicts, the move that lands, midlines
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators, box fills
+  faint: '#e2e8f0', // faint arcs, dashed guides, ghost circles
   white: '#ffffff',
-  paper: '#faf7ff',
+  paper: '#e2e8f0',
 }
 const f121 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -1993,19 +1993,19 @@ export const lessonGeo121: Lesson = {
 /* hue-shifted to the synthesis-and-theorem-map chapter)               */
 /* ------------------------------------------------------------------ */
 const c122 = {
-  ink: '#134e4a', // primary text — deep teal ink
-  mid: '#0f766e', // mid teal — node rings, structure, bundles
-  teal: '#0891b2', // cross-chapter arrows, computed witnesses
-  amber: '#b45309', // within-chapter chips, highlights, pinned values
-  orange: '#c2410c', // the landmark arcs, cross-book edges
-  red: '#b91c1c', // stuck points, warnings
-  green: '#15803d', // verdicts, protocol stamps
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#99f6e4', // light separators, box fills
-  faint: '#5eead4', // faint arcs, dashed guides
+  ink: '#059669', // primary text — deep slate ink
+  mid: '#334155', // mid teal — node rings, structure, bundles
+  teal: '#059669', // cross-chapter arrows, computed witnesses
+  amber: '#d97706', // within-chapter chips, highlights, pinned values
+  orange: '#7c3aed', // the landmark arcs, cross-book edges
+  red: '#dc2626', // stuck points, warnings
+  green: '#2563eb', // verdicts, protocol stamps
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators, box fills
+  faint: '#94a3b8', // faint arcs, dashed guides
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f122 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -3294,19 +3294,19 @@ export const lessonGeo122: Lesson = {
 /* hue-shifted to the synthesis-and-doorstep chapter: the amber door)  */
 /* ------------------------------------------------------------------ */
 const c123 = {
-  ink: '#7c2d12', // primary text — deep burnt-amber ink
-  mid: '#b45309', // amber 700 — addressed lines, primary structure
-  teal: '#0e7490', // computed witnesses, secondary structure (the complement)
+  ink: '#7c3aed', // primary text — deep burnt-amber ink
+  mid: '#d97706', // amber 700 — addressed lines, primary structure
+  teal: '#059669', // computed witnesses, secondary structure (the complement)
   amber: '#d97706', // key angles, pinned values, highlights
-  orange: '#ea580c', // dashed guides, leaning lines, lifted vertices, ticks
-  red: '#b91c1c', // right angles, warnings, contrast witnesses
-  green: '#15803d', // verdicts, memberships, stamps
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ecfeff', // cyan tinted fill (contrast fill)
-  sep: '#fde68a', // light grid lines, separators
-  faint: '#fcd34d', // faint arcs, dashed guides
+  orange: '#7c3aed', // dashed guides, leaning lines, lifted vertices, ticks
+  red: '#dc2626', // right angles, warnings, contrast witnesses
+  green: '#2563eb', // verdicts, memberships, stamps
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // cyan tinted fill (contrast fill)
+  sep: '#e2e8f0', // light grid lines, separators
+  faint: '#94a3b8', // faint arcs, dashed guides
   white: '#ffffff',
-  paper: '#fffbeb',
+  paper: '#e2e8f0',
 }
 const f123 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 

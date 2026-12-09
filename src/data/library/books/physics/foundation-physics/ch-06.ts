@@ -46,7 +46,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const cS = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cS = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6SSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -93,7 +93,7 @@ export const lessonPf601: Lesson = {
       pf6STxt(170, 82, 'F', 12, cS.red, 'start', '700'),
       pf6SLine(98, 182, 158, 182, cS.mid, 2, '5 4'),
       pf6SLine(158, 182, 158, 78, cS.mid, 2, '5 4'),
-      `<path d="M 132 182 A 34 34 0 0 0 115 152.6" fill="none" stroke="#0f766e" stroke-width="2"/>`,
+      `<path d="M 132 182 A 34 34 0 0 0 115 152.6" fill="none" stroke="#334155" stroke-width="2"/>`,
       pf6STxt(166, 172, 'θ = 60°', 10.5, cS.tealInk, 'start'),
       pf6STxt(128, 203, 'F cos θ', 10.5, cS.mid, 'middle', '700'),
       pf6STxt(190, 128, 'F sin θ', 10.5, cS.mid, 'middle', '700'),
@@ -289,7 +289,7 @@ export const lessonPf601: Lesson = {
           pf6STxt(240, 194, 's = 5 m', 10.5, cS.tealInk),
           pf6SArrow(104, 122, 148, 46, cS.red, 3),
           pf6STxt(162, 48, 'F = 10 N', 11, cS.red, 'start', '700'),
-          `<path d="M 130 122 A 26 26 0 0 0 117 99.4" fill="none" stroke="#0f766e" stroke-width="2"/>`,
+          `<path d="M 130 122 A 26 26 0 0 0 117 99.4" fill="none" stroke="#334155" stroke-width="2"/>`,
           pf6STxt(138, 108, '60°', 10, cS.tealInk, 'start'),
           pf6SBox(270, 96, 170, 40, cS.panel, cS.sep, 7),
           pf6STxt(355, 113, 'W = 10 × 5 × cos 60°', 10.5, cS.ink),
@@ -379,7 +379,7 @@ export const lessonPf601: Lesson = {
 /* lesson 6.1 — from docs/research/pf-ch06-wip/part-pf602.ts */
 /* ================================================================== */
 
-const cT = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cT = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6TSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -781,7 +781,7 @@ export const lessonPf602: Lesson = {
 /* lesson 6.2 — from docs/research/pf-ch06-wip/part-pf603.ts */
 /* ================================================================== */
 
-const cU = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cU = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fU = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6USvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1134,7 +1134,7 @@ export const lessonPf603: Lesson = {
 /* lesson 6.3 — from docs/research/pf-ch06-wip/part-pf604.ts */
 /* ================================================================== */
 
-const cV = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cV = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fV = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6VSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1499,7 +1499,7 @@ export const lessonPf604: Lesson = {
 /* lesson 6.4 — from docs/research/pf-ch06-wip/part-pf605.ts */
 /* ================================================================== */
 
-const cW = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cW = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fW = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6WSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1873,7 +1873,7 @@ export const lessonPf605: Lesson = {
 /* lesson 6.5 — from docs/research/pf-ch06-wip/part-pf606.ts */
 /* ================================================================== */
 
-const cX = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cX = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fX = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf6XSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`

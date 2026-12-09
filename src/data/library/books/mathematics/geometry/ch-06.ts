@@ -38,19 +38,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* c51's teal family hue-shifted to the quadrilateral family)          */
 /* ------------------------------------------------------------------ */
 const c61 = {
-  ink: '#14532d', // primary text — deep emerald ink
-  mid: '#15803d', // mid green — axes, primary structure strokes
-  teal: '#0f766e', // teal — captions, light strokes, secondary structure
+  ink: '#1e293b', // primary text — deep emerald ink
+  mid: '#2563eb', // mid green — axes, primary structure strokes
+  teal: '#334155', // teal — captions, light strokes, secondary structure
   amber: '#d97706', // connectors, diagonals, motion arrows
-  orange: '#ea580c', // accent — highlights, key values
+  orange: '#7c3aed', // accent — highlights, key values
   red: '#dc2626', // refusal / centres / marked points
-  green: '#16a34a', // verdict strokes — polygons, green light
-  panel: '#dcfce7', // emerald tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#bbf7d0', // light separators (bar fills)
-  faint: '#86efac', // faint dots, grids
+  green: '#2563eb', // verdict strokes — polygons, green light
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint dots, grids
   white: '#ffffff',
-  paper: '#f0fdf4',
+  paper: '#e2e8f0',
 }
 const f61 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1420,19 +1420,19 @@ export const lessonGeo01: Lesson = {
 /* hue-shifted one step off c51's teal and c52's emerald)              */
 /* ------------------------------------------------------------------ */
 const c62 = {
-  ink: '#166534', // primary text — deep indigo ink
-  mid: '#0d9488', // mid text — indigo
-  teal: '#0e7490', // structure strokes — cyan-teal
+  ink: '#1e293b', // primary text — deep indigo ink
+  mid: '#059669', // mid text — indigo
+  teal: '#059669', // structure strokes — cyan-teal
   amber: '#d97706', // connectors, ticks, hop arrows
-  orange: '#ea580c', // accent — key values, images, verdicts
+  orange: '#7c3aed', // accent — key values, images, verdicts
   red: '#dc2626', // refusal / wrong-turn / collision
-  green: '#16a34a', // mirrors, parallels, structure strokes
-  panel: '#fef3c7', // indigo tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // mirrors, parallels, structure strokes
+  panel: '#e2e8f0', // indigo tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f62 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2613,19 +2613,19 @@ export const lessonGeo02: Lesson = {
 /* hue-shifted to the rose polygon family, rose ink)                   */
 /* ------------------------------------------------------------------ */
 const c63 = {
-  ink: '#881337', // primary text — deep rose ink
-  mid: '#be123c', // mid text — rose
-  teal: '#0f766e', // captions, light strokes, secondary structure
+  ink: '#dc2626', // primary text — deep rose ink
+  mid: '#dc2626', // mid text — rose
+  teal: '#334155', // captions, light strokes, secondary structure
   amber: '#d97706', // angle marks, connectors, ticks
-  orange: '#ea580c', // accent — highlights, key values
+  orange: '#7c3aed', // accent — highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // surviving structure strokes
-  panel: '#ffe4e6', // rose tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fecdd3', // light separators
-  faint: '#fda4af', // faint candidate lines, grids
+  green: '#2563eb', // surviving structure strokes
+  panel: '#e2e8f0', // rose tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators
+  faint: '#e2e8f0', // faint candidate lines, grids
   white: '#ffffff',
-  paper: '#fff1f2',
+  paper: '#e2e8f0',
 }
 const f63 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

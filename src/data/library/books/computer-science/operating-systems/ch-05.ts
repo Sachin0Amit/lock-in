@@ -49,38 +49,38 @@ function os51WitnessRingSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 640 428" role="img" aria-label="The deadlock witness: process P1 holds resource R1 and waits for R2; process P2 holds R2 and waits for R1; the requested edges cross and close a ring — both wait forever." ${font}>
-<text x="320" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the witness — two processes, two dedicated resources</text>
-<circle cx="180" cy="110" r="46" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="180" y="115" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">P1</text>
-<circle cx="460" cy="110" r="46" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="460" y="115" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">P2</text>
-<rect x="132" y="280" width="96" height="56" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="180" y="304" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">R1</text>
-<circle cx="180" cy="318" r="4" fill="#16a34a"/>
-<rect x="412" y="280" width="96" height="56" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="460" y="304" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">R2</text>
-<circle cx="460" cy="318" r="4" fill="#16a34a"/>
-<line x1="180" y1="278" x2="180" y2="164" stroke="#0d9488" stroke-width="2"/>
-${head(180, 160, 0, -1, '#0d9488')}
-<line x1="460" y1="278" x2="460" y2="164" stroke="#0d9488" stroke-width="2"/>
-${head(460, 160, 0, -1, '#0d9488')}
-<line x1="216" y1="139" x2="403" y2="293" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(411, 299, 0.773, 0.633, '#ea580c')}
-<line x1="424" y1="139" x2="237" y2="293" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(229, 299, -0.773, 0.633, '#ea580c')}
+<text x="320" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the witness — two processes, two dedicated resources</text>
+<circle cx="180" cy="110" r="46" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="115" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">P1</text>
+<circle cx="460" cy="110" r="46" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="460" y="115" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">P2</text>
+<rect x="132" y="280" width="96" height="56" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="180" y="304" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R1</text>
+<circle cx="180" cy="318" r="4" fill="#2563eb"/>
+<rect x="412" y="280" width="96" height="56" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="460" y="304" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R2</text>
+<circle cx="460" cy="318" r="4" fill="#2563eb"/>
+<line x1="180" y1="278" x2="180" y2="164" stroke="#059669" stroke-width="2"/>
+${head(180, 160, 0, -1, '#059669')}
+<line x1="460" y1="278" x2="460" y2="164" stroke="#059669" stroke-width="2"/>
+${head(460, 160, 0, -1, '#059669')}
+<line x1="216" y1="139" x2="403" y2="293" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(411, 299, 0.773, 0.633, '#7c3aed')}
+<line x1="424" y1="139" x2="237" y2="293" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(229, 299, -0.773, 0.633, '#7c3aed')}
 <text x="320" y="196" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700" ${halo}>the waits cross —</text>
 <text x="320" y="216" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700" ${halo}>the ring closes</text>
-<text x="18" y="194" fill="#166534" font-size="12">P1 holds R1,</text>
-<text x="18" y="212" fill="#166534" font-size="12">waits for R2</text>
-<text x="622" y="194" text-anchor="end" fill="#166534" font-size="12">P2 holds R2,</text>
-<text x="622" y="212" text-anchor="end" fill="#166534" font-size="12">waits for R1</text>
+<text x="18" y="194" fill="#1e293b" font-size="12">P1 holds R1,</text>
+<text x="18" y="212" fill="#1e293b" font-size="12">waits for R2</text>
+<text x="622" y="194" text-anchor="end" fill="#1e293b" font-size="12">P2 holds R2,</text>
+<text x="622" y="212" text-anchor="end" fill="#1e293b" font-size="12">waits for R1</text>
 <text x="320" y="380" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">both wait forever — the set {P1, P2} is deadlocked</text>
-<line x1="20" y1="402" x2="42" y2="402" stroke="#0d9488" stroke-width="2"/>
-${head(47, 402, 1, 0, '#0d9488')}
-<text x="52" y="406" fill="#166534" font-size="12">granted — the holder keeps it</text>
-<line x1="260" y1="402" x2="282" y2="402" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(287, 402, 1, 0, '#ea580c')}
-<text x="294" y="406" fill="#166534" font-size="12">requested — the waiter blocks</text>
+<line x1="20" y1="402" x2="42" y2="402" stroke="#059669" stroke-width="2"/>
+${head(47, 402, 1, 0, '#059669')}
+<text x="52" y="406" fill="#1e293b" font-size="12">granted — the holder keeps it</text>
+<line x1="260" y1="402" x2="282" y2="402" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(287, 402, 1, 0, '#7c3aed')}
+<text x="294" y="406" fill="#1e293b" font-size="12">requested — the waiter blocks</text>
 </svg>`
 }
 
@@ -240,48 +240,48 @@ export const blocks51a: Block[] = [
 function os51FourConditionsSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const panel = (x: number, y: number, fill: string): string =>
-    `<rect x="${x}" y="${y}" width="300" height="182" rx="8" fill="${fill}" stroke="#16a34a" stroke-width="1.5"/>`
+    `<rect x="${x}" y="${y}" width="300" height="182" rx="8" fill="${fill}" stroke="#2563eb" stroke-width="1.5"/>`
   const badge = (x: number, y: number, n: number): string =>
-    `<circle cx="${x}" cy="${y}" r="14" fill="#16a34a"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">${n}</text>`
+    `<circle cx="${x}" cy="${y}" r="14" fill="#2563eb"/><text x="${x}" y="${y + 5}" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">${n}</text>`
   const line = (x: number, y: number, text: string, fill: string, bold = false): string =>
     `<text x="${x}" y="${y}" fill="${fill}" font-size="12"${bold ? ' font-weight="700"' : ''}>${text}</text>`
   return `<svg viewBox="0 0 660 464" role="img" aria-label="The four-condition ledger: four panels — mutual exclusion, hold and wait, no preemption, circular wait — each naming what the witness needed and the counterfactual escape that breaks it." ${font}>
-<text x="330" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the four-condition ledger — each panel breaks one wall of the freezer</text>
-${panel(20, 42, '#fef3c7')}
+<text x="330" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the four-condition ledger — each panel breaks one wall of the freezer</text>
+${panel(20, 42, '#e2e8f0')}
 ${badge(45, 66, 1)}
-<text x="68" y="71" fill="#166534" font-size="14" font-weight="700">Mutual exclusion</text>
-${line(36, 102, 'needs: R1 held in nonsharable mode —', '#166534')}
-${line(36, 120, 'one holder at a time', '#166534')}
+<text x="68" y="71" fill="#1e293b" font-size="14" font-weight="700">Mutual exclusion</text>
+${line(36, 102, 'needs: R1 held in nonsharable mode —', '#1e293b')}
+${line(36, 120, 'one holder at a time', '#1e293b')}
 ${line(36, 144, 'escape: make R1 shareable — a read-only', '#d97706')}
 ${line(36, 162, 'dataset; both hold it, neither waits', '#d97706')}
-${line(36, 188, '→ the deadlock cannot form', '#ea580c', true)}
-${panel(340, 42, '#ffedd5')}
+${line(36, 188, '→ the deadlock cannot form', '#7c3aed', true)}
+${panel(340, 42, '#e2e8f0')}
 ${badge(365, 66, 2)}
-<text x="388" y="71" fill="#166534" font-size="14" font-weight="700">Hold and wait</text>
-${line(356, 102, 'needs: P1 holds R1 while waiting', '#166534')}
-${line(356, 120, 'for R2 held by another process', '#166534')}
+<text x="388" y="71" fill="#1e293b" font-size="14" font-weight="700">Hold and wait</text>
+${line(356, 102, 'needs: P1 holds R1 while waiting', '#1e293b')}
+${line(356, 120, 'for R2 held by another process', '#1e293b')}
 ${line(356, 144, 'escape: request R1 and R2 together', '#d97706')}
 ${line(356, 162, 'in one atomic, all-or-nothing ask', '#d97706')}
-${line(356, 188, '→ a waiter holds nothing — cannot form', '#ea580c', true)}
-${panel(20, 252, '#ffedd5')}
+${line(356, 188, '→ a waiter holds nothing — cannot form', '#7c3aed', true)}
+${panel(20, 252, '#e2e8f0')}
 ${badge(45, 276, 3)}
-<text x="68" y="281" fill="#166534" font-size="14" font-weight="700">No preemption</text>
-${line(36, 312, 'needs: R1 and R2 released only', '#166534')}
-${line(36, 330, 'voluntarily, by their blocked holders', '#166534')}
+<text x="68" y="281" fill="#1e293b" font-size="14" font-weight="700">No preemption</text>
+${line(36, 312, 'needs: R1 and R2 released only', '#1e293b')}
+${line(36, 330, 'voluntarily, by their blocked holders', '#1e293b')}
 ${line(36, 354, 'escape: let the kernel revoke R2', '#d97706')}
 ${line(36, 372, 'from P2 — a channel, or the CPU itself', '#d97706')}
-${line(36, 398, '→ P1 proceeds — the deadlock dissolves', '#ea580c', true)}
-${panel(340, 252, '#fef3c7')}
+${line(36, 398, '→ P1 proceeds — the deadlock dissolves', '#7c3aed', true)}
+${panel(340, 252, '#e2e8f0')}
 ${badge(365, 276, 4)}
-<text x="388" y="281" fill="#166534" font-size="14" font-weight="700">Circular wait</text>
-${line(356, 312, 'needs: the waits close the ring —', '#166534')}
-${line(356, 330, 'P1 waits on P2, P2 waits on P1', '#166534')}
+<text x="388" y="281" fill="#1e293b" font-size="14" font-weight="700">Circular wait</text>
+${line(356, 312, 'needs: the waits close the ring —', '#1e293b')}
+${line(356, 330, 'P1 waits on P2, P2 waits on P1', '#1e293b')}
 ${line(356, 354, 'escape: total order R1 before R2;', '#d97706')}
 ${line(356, 372, 'every acquirer requests upward', '#d97706')}
-${line(356, 398, '→ no wait points down — no closed chain', '#ea580c', true)}
-<line x1="330" y1="60" x2="330" y2="434" stroke="#fcd34d" stroke-width="1"/>
-<line x1="36" y1="238" x2="624" y2="238" stroke="#fcd34d" stroke-width="1"/>
-<text x="330" y="454" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">break ANY one and the deadlock cannot form — all four must hold simultaneously</text>
+${line(356, 398, '→ no wait points down — no closed chain', '#7c3aed', true)}
+<line x1="330" y1="60" x2="330" y2="434" stroke="#94a3b8" stroke-width="1"/>
+<line x1="36" y1="238" x2="624" y2="238" stroke="#94a3b8" stroke-width="1"/>
+<text x="330" y="454" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">break ANY one and the deadlock cannot form — all four must hold simultaneously</text>
 </svg>`
 }
 
@@ -421,27 +421,27 @@ function os51LockLadderSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 620 420" role="img" aria-label="The lock ladder: thread 1 acquires lock A then blocks on lock B; thread 2 acquires lock B then blocks on lock A — the blocked requests cross, and both threads wait forever." ${font}>
-<text x="310" y="26" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the lock ladder — two threads, two locks, opposite orders</text>
-<rect x="140" y="56" width="120" height="52" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="200" y="80" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">lock A</text>
-<text x="200" y="98" text-anchor="middle" fill="#65a30d" font-size="12">held by T1</text>
-<rect x="360" y="56" width="120" height="52" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="420" y="80" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">lock B</text>
-<text x="420" y="98" text-anchor="middle" fill="#65a30d" font-size="12">held by T2</text>
-<rect x="40" y="170" width="230" height="180" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="155" y="196" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">thread 1 — worker 1</text>
-<text x="155" y="230" text-anchor="middle" fill="#166534" font-size="12">1. acquire(lock A) — granted</text>
+<text x="310" y="26" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the lock ladder — two threads, two locks, opposite orders</text>
+<rect x="140" y="56" width="120" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="200" y="80" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">lock A</text>
+<text x="200" y="98" text-anchor="middle" fill="#64748b" font-size="12">held by T1</text>
+<rect x="360" y="56" width="120" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="420" y="80" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">lock B</text>
+<text x="420" y="98" text-anchor="middle" fill="#64748b" font-size="12">held by T2</text>
+<rect x="40" y="170" width="230" height="180" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="155" y="196" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">thread 1 — worker 1</text>
+<text x="155" y="230" text-anchor="middle" fill="#1e293b" font-size="12">1. acquire(lock A) — granted</text>
 <text x="155" y="254" text-anchor="middle" fill="#dc2626" font-size="12">2. acquire(lock B) — blocks</text>
-<text x="155" y="288" text-anchor="middle" fill="#65a30d" font-size="12">order: A, then B</text>
-<rect x="350" y="170" width="230" height="180" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="465" y="196" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">thread 2 — worker 2</text>
-<text x="465" y="230" text-anchor="middle" fill="#166534" font-size="12">1. acquire(lock B) — granted</text>
+<text x="155" y="288" text-anchor="middle" fill="#64748b" font-size="12">order: A, then B</text>
+<rect x="350" y="170" width="230" height="180" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="465" y="196" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">thread 2 — worker 2</text>
+<text x="465" y="230" text-anchor="middle" fill="#1e293b" font-size="12">1. acquire(lock B) — granted</text>
 <text x="465" y="254" text-anchor="middle" fill="#dc2626" font-size="12">2. acquire(lock A) — blocks</text>
-<text x="465" y="288" text-anchor="middle" fill="#65a30d" font-size="12">order: B, then A</text>
-<line x1="240" y1="168" x2="370" y2="112" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(376, 109, 0.917, -0.399, '#ea580c')}
-<line x1="380" y1="168" x2="250" y2="112" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(244, 109, -0.917, -0.399, '#ea580c')}
+<text x="465" y="288" text-anchor="middle" fill="#64748b" font-size="12">order: B, then A</text>
+<line x1="240" y1="168" x2="370" y2="112" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(376, 109, 0.917, -0.399, '#7c3aed')}
+<line x1="380" y1="168" x2="250" y2="112" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(244, 109, -0.917, -0.399, '#7c3aed')}
 <text x="310" y="150" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700" ${halo}>the waits cross</text>
 <text x="310" y="386" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">each holds one lock and waits for the other\u2019s — both block forever</text>
 </svg>`
@@ -462,32 +462,32 @@ function os51OrderStaircaseSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 600 424" role="img" aria-label="The total-order staircase: resource classes R1, R2 and R3 stack in a column, class 1 at the bottom; a thread holding R2 may wait upward for R3, but a holder of R3 may never wait downward for R2 — the closed chain cannot form." ${font}>
-<text x="300" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the total-order staircase — every acquirer climbs upward</text>
-<rect x="60" y="320" width="120" height="50" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="344" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">R1</text>
-<text x="120" y="362" text-anchor="middle" fill="#65a30d" font-size="12">class 1</text>
-<rect x="60" y="200" width="120" height="50" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="224" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">R2</text>
-<text x="120" y="242" text-anchor="middle" fill="#65a30d" font-size="12">class 2</text>
-<rect x="60" y="80" width="120" height="50" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="104" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">R3</text>
-<text x="120" y="122" text-anchor="middle" fill="#65a30d" font-size="12">class 3</text>
+<text x="300" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the total-order staircase — every acquirer climbs upward</text>
+<rect x="60" y="320" width="120" height="50" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="344" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R1</text>
+<text x="120" y="362" text-anchor="middle" fill="#64748b" font-size="12">class 1</text>
+<rect x="60" y="200" width="120" height="50" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="224" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R2</text>
+<text x="120" y="242" text-anchor="middle" fill="#64748b" font-size="12">class 2</text>
+<rect x="60" y="80" width="120" height="50" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="104" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">R3</text>
+<text x="120" y="122" text-anchor="middle" fill="#64748b" font-size="12">class 3</text>
 <line x1="40" y1="105" x2="40" y2="238" stroke="#dc2626" stroke-width="2" stroke-dasharray="6,4"/>
 ${head(40, 246, 0, 1, '#dc2626')}
 <line x1="30" y1="180" x2="52" y2="162" stroke="#dc2626" stroke-width="2"/>
 <text x="40" y="152" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">forbidden</text>
 <text x="60" y="72" text-anchor="middle" fill="#dc2626" font-size="12">holder of R3</text>
 <text x="40" y="268" text-anchor="middle" fill="#dc2626" font-size="12">wants R2</text>
-<circle cx="250" cy="225" r="14" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="250" y="229" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">T2</text>
-<text x="250" y="256" text-anchor="middle" fill="#166534" font-size="12">holds R2</text>
-<line x1="238" y1="216" x2="188" y2="122" stroke="#ea580c" stroke-width="2"/>
-${head(182, 112, -0.48, -0.878, '#ea580c')}
-<text x="240" y="168" fill="#0f766e" font-size="12">waits for R3 — allowed</text>
-<text x="486" y="160" text-anchor="middle" fill="#166534" font-size="12.5">no wait points down —</text>
-<text x="486" y="180" text-anchor="middle" fill="#166534" font-size="12.5">no chain can loop back —</text>
+<circle cx="250" cy="225" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="250" y="229" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">T2</text>
+<text x="250" y="256" text-anchor="middle" fill="#1e293b" font-size="12">holds R2</text>
+<line x1="238" y1="216" x2="188" y2="122" stroke="#7c3aed" stroke-width="2"/>
+${head(182, 112, -0.48, -0.878, '#7c3aed')}
+<text x="240" y="168" fill="#334155" font-size="12">waits for R3 — allowed</text>
+<text x="486" y="160" text-anchor="middle" fill="#1e293b" font-size="12.5">no wait points down —</text>
+<text x="486" y="180" text-anchor="middle" fill="#1e293b" font-size="12.5">no chain can loop back —</text>
 <text x="486" y="200" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">the ring cannot close</text>
-<text x="300" y="406" text-anchor="middle" fill="#166534" font-size="12.5">the total order: request class 1, then class 2, then class 3 — never downward</text>
+<text x="300" y="406" text-anchor="middle" fill="#1e293b" font-size="12.5">the total order: request class 1, then class 2, then class 3 — never downward</text>
 </svg>`
 }
 
@@ -506,50 +506,50 @@ function os51StarvationPanelSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 640 380" role="img" aria-label="Starvation versus deadlock: on the left, a printer queue where the low-priority job J waits indefinitely while others keep being served — waiting without a cycle; on the right, the frozen witness ring where P1 and P2 each hold one resource and wait for the other's — a closed cycle in which no member can proceed." ${font}>
-<text x="320" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">starvation is a queue; deadlock is a ring</text>
-<rect x="20" y="44" width="292" height="262" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="166" y="70" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">starvation — waiting without a cycle</text>
-<rect x="126" y="88" width="80" height="38" rx="6" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="166" y="111" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">printer</text>
-<line x1="140" y1="128" x2="86" y2="146" stroke="#ea580c" stroke-width="2"/>
-${head(80, 149, -0.906, 0.423, '#ea580c')}
-<circle cx="64" cy="168" r="14" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="64" y="172" text-anchor="middle" fill="#166534" font-size="12">j</text>
-<circle cx="106" cy="168" r="14" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="106" y="172" text-anchor="middle" fill="#166534" font-size="12">k</text>
-<circle cx="148" cy="168" r="14" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="148" y="172" text-anchor="middle" fill="#166534" font-size="12">L</text>
-<circle cx="190" cy="168" r="14" fill="#ffedd5" stroke="#dc2626" stroke-width="2"/>
+<text x="320" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">starvation is a queue; deadlock is a ring</text>
+<rect x="20" y="44" width="292" height="262" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="166" y="70" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">starvation — waiting without a cycle</text>
+<rect x="126" y="88" width="80" height="38" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="166" y="111" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">printer</text>
+<line x1="140" y1="128" x2="86" y2="146" stroke="#7c3aed" stroke-width="2"/>
+${head(80, 149, -0.906, 0.423, '#7c3aed')}
+<circle cx="64" cy="168" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="64" y="172" text-anchor="middle" fill="#1e293b" font-size="12">j</text>
+<circle cx="106" cy="168" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="106" y="172" text-anchor="middle" fill="#1e293b" font-size="12">k</text>
+<circle cx="148" cy="168" r="14" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="148" y="172" text-anchor="middle" fill="#1e293b" font-size="12">L</text>
+<circle cx="190" cy="168" r="14" fill="#e2e8f0" stroke="#dc2626" stroke-width="2"/>
 <text x="190" y="172" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">J</text>
-<line x1="78" y1="168" x2="92" y2="168" stroke="#fcd34d" stroke-width="2"/>
-<line x1="120" y1="168" x2="134" y2="168" stroke="#fcd34d" stroke-width="2"/>
-<line x1="162" y1="168" x2="176" y2="168" stroke="#fcd34d" stroke-width="2"/>
+<line x1="78" y1="168" x2="92" y2="168" stroke="#94a3b8" stroke-width="2"/>
+<line x1="120" y1="168" x2="134" y2="168" stroke="#94a3b8" stroke-width="2"/>
+<line x1="162" y1="168" x2="176" y2="168" stroke="#94a3b8" stroke-width="2"/>
 <text x="166" y="210" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">J waits indefinitely</text>
-<text x="166" y="232" text-anchor="middle" fill="#65a30d" font-size="12">the printer never stops;</text>
-<text x="166" y="250" text-anchor="middle" fill="#65a30d" font-size="12">only J never gets a turn</text>
-<text x="166" y="278" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">waiting WITHOUT a cycle</text>
-<rect x="328" y="44" width="292" height="262" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="474" y="70" text-anchor="middle" fill="#166534" font-size="13" font-weight="700">deadlock — a frozen set</text>
-<rect x="384" y="92" width="56" height="32" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="412" y="112" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">R1</text>
-<rect x="508" y="92" width="56" height="32" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="536" y="112" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">R2</text>
-<circle cx="412" cy="200" r="17" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="412" y="205" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">P1</text>
-<circle cx="536" cy="200" r="17" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="536" y="205" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">P2</text>
-<line x1="412" y1="126" x2="412" y2="178" stroke="#0d9488" stroke-width="2"/>
-${head(412, 182, 0, -1, '#0d9488')}
-<line x1="536" y1="126" x2="536" y2="178" stroke="#0d9488" stroke-width="2"/>
-${head(536, 182, 0, -1, '#0d9488')}
-<line x1="426" y1="190" x2="514" y2="134" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/>
-${head(520, 129, 0.858, -0.513, '#ea580c')}
-<line x1="522" y1="190" x2="434" y2="134" stroke="#ea580c" stroke-width="2" stroke-dasharray="5,4"/>
-${head(428, 129, -0.858, -0.513, '#ea580c')}
+<text x="166" y="232" text-anchor="middle" fill="#64748b" font-size="12">the printer never stops;</text>
+<text x="166" y="250" text-anchor="middle" fill="#64748b" font-size="12">only J never gets a turn</text>
+<text x="166" y="278" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">waiting WITHOUT a cycle</text>
+<rect x="328" y="44" width="292" height="262" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="474" y="70" text-anchor="middle" fill="#1e293b" font-size="13" font-weight="700">deadlock — a frozen set</text>
+<rect x="384" y="92" width="56" height="32" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="412" y="112" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">R1</text>
+<rect x="508" y="92" width="56" height="32" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="536" y="112" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">R2</text>
+<circle cx="412" cy="200" r="17" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="412" y="205" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">P1</text>
+<circle cx="536" cy="200" r="17" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="536" y="205" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">P2</text>
+<line x1="412" y1="126" x2="412" y2="178" stroke="#059669" stroke-width="2"/>
+${head(412, 182, 0, -1, '#059669')}
+<line x1="536" y1="126" x2="536" y2="178" stroke="#059669" stroke-width="2"/>
+${head(536, 182, 0, -1, '#059669')}
+<line x1="426" y1="190" x2="514" y2="134" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4"/>
+${head(520, 129, 0.858, -0.513, '#7c3aed')}
+<line x1="522" y1="190" x2="434" y2="134" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5,4"/>
+${head(428, 129, -0.858, -0.513, '#7c3aed')}
 <text x="474" y="163" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700" ${halo}>frozen</text>
-<text x="474" y="244" text-anchor="middle" fill="#166534" font-size="12">every member waits forever —</text>
-<text x="474" y="262" text-anchor="middle" fill="#166534" font-size="12">no member can ever proceed</text>
-<text x="474" y="284" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">the wait is a closed ring</text>
+<text x="474" y="244" text-anchor="middle" fill="#1e293b" font-size="12">every member waits forever —</text>
+<text x="474" y="262" text-anchor="middle" fill="#1e293b" font-size="12">no member can ever proceed</text>
+<text x="474" y="284" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">the wait is a closed ring</text>
 <text x="320" y="344" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">a deadlocked set starves — a starving process need not be deadlocked</text>
 </svg>`
 }
@@ -814,55 +814,55 @@ export const blocks51c: Block[] = [
 function os52RagGrammarSvg(): string {
   return `<svg viewBox="0 0 780 460" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The grammar of the resource-allocation graph: processes are circles, resources are rectangles with one dot per instance, request edges run from process to resource, assignment edges run from resource to process; below, the pinned two-cycle graph assigns R1 to P1 and R2 to P2 while P1 requests R2 and P2 requests R1, closing a ring." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52g-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52g-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52g-asg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker>
 </defs>
-<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the grammar of the picture</text>
-<circle cx="105" cy="60" r="17" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="105" y="64.5" text-anchor="middle" font-size="12" fill="#166534">P</text>
-<text x="105" y="92" text-anchor="middle" font-size="12" fill="#0d9488">process = circle</text>
-<rect x="267" y="44" width="66" height="34" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the grammar of the picture</text>
+<circle cx="105" cy="60" r="17" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="105" y="64.5" text-anchor="middle" font-size="12" fill="#1e293b">P</text>
+<text x="105" y="92" text-anchor="middle" font-size="12" fill="#059669">process = circle</text>
+<rect x="267" y="44" width="66" height="34" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="284" cy="61" r="4" fill="#d97706"/>
 <circle cx="302" cy="61" r="4" fill="#d97706"/>
-<text x="322" y="65.5" text-anchor="middle" font-size="12" fill="#166534">R</text>
-<text x="300" y="92" text-anchor="middle" font-size="12" fill="#0d9488">resource = rectangle</text>
-<text x="300" y="106" text-anchor="middle" font-size="12" fill="#0d9488">one dot per instance</text>
-<circle cx="450" cy="60" r="13" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="450" y="64" text-anchor="middle" font-size="12" fill="#166534">P</text>
-<rect x="508" y="48" width="40" height="26" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
+<text x="322" y="65.5" text-anchor="middle" font-size="12" fill="#1e293b">R</text>
+<text x="300" y="92" text-anchor="middle" font-size="12" fill="#059669">resource = rectangle</text>
+<text x="300" y="106" text-anchor="middle" font-size="12" fill="#059669">one dot per instance</text>
+<circle cx="450" cy="60" r="13" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="450" y="64" text-anchor="middle" font-size="12" fill="#1e293b">P</text>
+<rect x="508" y="48" width="40" height="26" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
 <circle cx="527" cy="61" r="3.5" fill="#d97706"/>
-<line x1="465" y1="60" x2="504" y2="60" stroke="#ea580c" stroke-width="2" marker-end="url(#os52g-req)"/>
-<text x="487" y="92" text-anchor="middle" font-size="12" fill="#0d9488">request edge</text>
-<text x="487" y="106" text-anchor="middle" font-size="12" fill="#0d9488">process → resource</text>
-<rect x="640" y="48" width="40" height="26" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
+<line x1="465" y1="60" x2="504" y2="60" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52g-req)"/>
+<text x="487" y="92" text-anchor="middle" font-size="12" fill="#059669">request edge</text>
+<text x="487" y="106" text-anchor="middle" font-size="12" fill="#059669">process → resource</text>
+<rect x="640" y="48" width="40" height="26" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
 <circle cx="660" cy="61" r="3.5" fill="#d97706"/>
-<circle cx="725" cy="60" r="13" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="725" y="64" text-anchor="middle" font-size="12" fill="#166534">P</text>
+<circle cx="725" cy="60" r="13" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="725" y="64" text-anchor="middle" font-size="12" fill="#1e293b">P</text>
 <line x1="684" y1="60" x2="706" y2="60" stroke="#d97706" stroke-width="2" marker-end="url(#os52g-asg)"/>
-<text x="690" y="92" text-anchor="middle" font-size="12" fill="#0d9488">assignment edge</text>
-<text x="690" y="106" text-anchor="middle" font-size="12" fill="#0d9488">resource → process</text>
-<line x1="30" y1="118" x2="750" y2="118" stroke="#fcd34d" stroke-width="1"/>
-<rect x="356" y="164" width="68" height="42" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="690" y="92" text-anchor="middle" font-size="12" fill="#059669">assignment edge</text>
+<text x="690" y="106" text-anchor="middle" font-size="12" fill="#059669">resource → process</text>
+<line x1="30" y1="118" x2="750" y2="118" stroke="#94a3b8" stroke-width="1"/>
+<rect x="356" y="164" width="68" height="42" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="376" cy="185" r="4.5" fill="#d97706"/>
-<text x="401" y="190" text-anchor="middle" font-size="13" fill="#166534">R1</text>
-<circle cx="165" cy="300" r="30" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="165" y="305" text-anchor="middle" font-size="14" fill="#166534">P1</text>
-<rect x="356" y="399" width="68" height="42" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="401" y="190" text-anchor="middle" font-size="13" fill="#1e293b">R1</text>
+<circle cx="165" cy="300" r="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="165" y="305" text-anchor="middle" font-size="14" fill="#1e293b">P1</text>
+<rect x="356" y="399" width="68" height="42" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="376" cy="420" r="4.5" fill="#d97706"/>
-<text x="401" y="425" text-anchor="middle" font-size="13" fill="#166534">R2</text>
-<circle cx="615" cy="300" r="30" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="615" y="305" text-anchor="middle" font-size="14" fill="#166534">P2</text>
+<text x="401" y="425" text-anchor="middle" font-size="13" fill="#1e293b">R2</text>
+<circle cx="615" cy="300" r="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="615" y="305" text-anchor="middle" font-size="14" fill="#1e293b">P2</text>
 <line x1="352" y1="204" x2="195" y2="288" stroke="#d97706" stroke-width="2" marker-end="url(#os52g-asg)"/>
-<line x1="192" y1="314" x2="350" y2="404" stroke="#ea580c" stroke-width="2" marker-end="url(#os52g-req)"/>
+<line x1="192" y1="314" x2="350" y2="404" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52g-req)"/>
 <line x1="428" y1="404" x2="584" y2="318" stroke="#d97706" stroke-width="2" marker-end="url(#os52g-asg)"/>
-<line x1="584" y1="288" x2="432" y2="206" stroke="#ea580c" stroke-width="2" marker-end="url(#os52g-req)"/>
-<text x="258" y="230" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
-<text x="258" y="372" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
-<text x="522" y="370" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
-<text x="522" y="230" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
-<text x="390" y="284" text-anchor="middle" font-size="12.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">read the ring clockwise:</text>
-<text x="390" y="304" text-anchor="middle" font-size="13" font-weight="600" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">R1 → P1 → R2 → P2 → R1</text>
-<text x="390" y="326" text-anchor="middle" font-size="12.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">each wants what the other holds</text>
+<line x1="584" y1="288" x2="432" y2="206" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52g-req)"/>
+<text x="258" y="230" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
+<text x="258" y="372" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
+<text x="522" y="370" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
+<text x="522" y="230" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
+<text x="390" y="284" text-anchor="middle" font-size="12.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">read the ring clockwise:</text>
+<text x="390" y="304" text-anchor="middle" font-size="13" font-weight="600" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">R1 → P1 → R2 → P2 → R1</text>
+<text x="390" y="326" text-anchor="middle" font-size="12.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">each wants what the other holds</text>
 <text x="390" y="350" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">one dot each — the ring is a deadlock</text>
 </svg>`
 }
@@ -870,48 +870,48 @@ function os52RagGrammarSvg(): string {
 function os52TwoCyclePairSvg(): string {
   return `<svg viewBox="0 0 780 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two resource-allocation graphs compared: on the left each resource has one instance and the two-process ring is a deadlock; on the right one resource R has two instances, both held, each process requesting another — the same two-cycle shape in the wait-for read, yet a released instance can break it, so the cycle alone is not a verdict." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52p-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52p-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52p-asg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker>
 </defs>
-<text x="200" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">I · one instance each</text>
-<text x="575" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">II · two instances of R</text>
-<line x1="312" y1="18" x2="334" y2="18" stroke="#ea580c" stroke-width="2" marker-end="url(#os52p-req)"/>
-<text x="342" y="22" font-size="12" fill="#0f766e">request</text>
+<text x="200" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">I · one instance each</text>
+<text x="575" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">II · two instances of R</text>
+<line x1="312" y1="18" x2="334" y2="18" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52p-req)"/>
+<text x="342" y="22" font-size="12" fill="#334155">request</text>
 <line x1="312" y1="36" x2="334" y2="36" stroke="#d97706" stroke-width="2" marker-end="url(#os52p-asg)"/>
-<text x="342" y="40" font-size="12" fill="#0f766e">assign</text>
-<line x1="390" y1="14" x2="390" y2="416" stroke="#fcd34d" stroke-width="1"/>
-<rect x="170" y="48" width="60" height="36" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="342" y="40" font-size="12" fill="#334155">assign</text>
+<line x1="390" y1="14" x2="390" y2="416" stroke="#94a3b8" stroke-width="1"/>
+<rect x="170" y="48" width="60" height="36" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="184" cy="66" r="4" fill="#d97706"/>
-<text x="209" y="71" text-anchor="middle" font-size="12.5" fill="#166534">R1</text>
-<circle cx="92" cy="196" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="92" y="200" text-anchor="middle" font-size="13" fill="#166534">P1</text>
-<rect x="170" y="308" width="60" height="36" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="209" y="71" text-anchor="middle" font-size="12.5" fill="#1e293b">R1</text>
+<circle cx="92" cy="196" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="92" y="200" text-anchor="middle" font-size="13" fill="#1e293b">P1</text>
+<rect x="170" y="308" width="60" height="36" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="184" cy="326" r="4" fill="#d97706"/>
-<text x="209" y="331" text-anchor="middle" font-size="12.5" fill="#166534">R2</text>
-<circle cx="308" cy="196" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="308" y="200" text-anchor="middle" font-size="13" fill="#166534">P2</text>
+<text x="209" y="331" text-anchor="middle" font-size="12.5" fill="#1e293b">R2</text>
+<circle cx="308" cy="196" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="308" y="200" text-anchor="middle" font-size="13" fill="#1e293b">P2</text>
 <line x1="166" y1="84" x2="109" y2="175" stroke="#d97706" stroke-width="2" marker-end="url(#os52p-asg)"/>
-<line x1="110" y1="218" x2="166" y2="312" stroke="#ea580c" stroke-width="2" marker-end="url(#os52p-req)"/>
+<line x1="110" y1="218" x2="166" y2="312" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52p-req)"/>
 <line x1="234" y1="312" x2="290" y2="217" stroke="#d97706" stroke-width="2" marker-end="url(#os52p-asg)"/>
-<line x1="290" y1="178" x2="234" y2="84" stroke="#ea580c" stroke-width="2" marker-end="url(#os52p-req)"/>
-<text x="200" y="176" text-anchor="middle" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait-for: P1 → P2 → P1</text>
+<line x1="290" y1="178" x2="234" y2="84" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52p-req)"/>
+<text x="200" y="176" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait-for: P1 → P2 → P1</text>
 <text x="200" y="198" text-anchor="middle" font-size="13" font-weight="600" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">DEADLOCK</text>
 <text x="200" y="220" text-anchor="middle" font-size="12" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">no release can ever occur</text>
 <text x="200" y="408" text-anchor="middle" font-size="12" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">one instance each — the cycle IS the verdict</text>
-<rect x="537" y="68" width="76" height="40" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<rect x="537" y="68" width="76" height="40" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="553" cy="88" r="4" fill="#d97706"/>
 <circle cx="571" cy="88" r="4" fill="#d97706"/>
-<text x="597" y="93" text-anchor="middle" font-size="12.5" fill="#166534">R</text>
-<circle cx="475" cy="250" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="475" y="254" text-anchor="middle" font-size="13" fill="#166534">P1</text>
-<circle cx="675" cy="250" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="675" y="254" text-anchor="middle" font-size="13" fill="#166534">P2</text>
+<text x="597" y="93" text-anchor="middle" font-size="12.5" fill="#1e293b">R</text>
+<circle cx="475" cy="250" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="475" y="254" text-anchor="middle" font-size="13" fill="#1e293b">P1</text>
+<circle cx="675" cy="250" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="675" y="254" text-anchor="middle" font-size="13" fill="#1e293b">P2</text>
 <line x1="546" y1="112" x2="490" y2="226" stroke="#d97706" stroke-width="2" marker-end="url(#os52p-asg)"/>
-<line x1="499" y1="228" x2="556" y2="112" stroke="#ea580c" stroke-width="2" marker-end="url(#os52p-req)"/>
+<line x1="499" y1="228" x2="556" y2="112" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52p-req)"/>
 <line x1="604" y1="112" x2="660" y2="226" stroke="#d97706" stroke-width="2" marker-end="url(#os52p-asg)"/>
-<line x1="651" y1="228" x2="594" y2="112" stroke="#ea580c" stroke-width="2" marker-end="url(#os52p-req)"/>
-<text x="575" y="300" text-anchor="middle" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait-for: P1 → P2 → P1</text>
-<text x="575" y="320" text-anchor="middle" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the same 2-cycle shape</text>
+<line x1="651" y1="228" x2="594" y2="112" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52p-req)"/>
+<text x="575" y="300" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait-for: P1 → P2 → P1</text>
+<text x="575" y="320" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the same 2-cycle shape</text>
 <text x="575" y="348" text-anchor="middle" font-size="12" font-weight="600" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">not necessarily a deadlock</text>
 <text x="575" y="408" text-anchor="middle" font-size="12" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">two instances — a release can break the ring</text>
 </svg>`
@@ -1112,75 +1112,75 @@ export const blocks52a: Block[] = [
 function os52WaitForProjectionSvg(): string {
   return `<svg viewBox="0 0 780 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three steps of the projection: first the resource-allocation graph with single-instance resources R1 and R2; second, the resource nodes are deleted and each request edge is re-pointed at the holder of the resource it names; third, the wait-for graph shows only P1 and P2 with the two-cycle P1 to P2 and P2 to P1." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52w-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52w-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52w-asg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker>
 </defs>
-<text x="110" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">1 · the RAG</text>
-<text x="330" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">2 · delete, then re-route</text>
-<text x="570" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#0f766e">3 · the wait-for graph</text>
-<line x1="688" y1="18" x2="708" y2="18" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<text x="714" y="22" font-size="12" fill="#0f766e">request</text>
+<text x="110" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">1 · the RAG</text>
+<text x="330" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">2 · delete, then re-route</text>
+<text x="570" y="24" text-anchor="middle" font-size="12.5" font-weight="600" fill="#334155">3 · the wait-for graph</text>
+<line x1="688" y1="18" x2="708" y2="18" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<text x="714" y="22" font-size="12" fill="#334155">request</text>
 <line x1="688" y1="33" x2="708" y2="33" stroke="#d97706" stroke-width="2" marker-end="url(#os52w-asg)"/>
-<text x="714" y="37" font-size="12" fill="#0f766e">assign</text>
-<line x1="225" y1="40" x2="225" y2="310" stroke="#fcd34d" stroke-width="1" stroke-dasharray="4 4"/>
-<line x1="470" y1="40" x2="470" y2="310" stroke="#fcd34d" stroke-width="1" stroke-dasharray="4 4"/>
-<rect x="82" y="56" width="56" height="34" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="714" y="37" font-size="12" fill="#334155">assign</text>
+<line x1="225" y1="40" x2="225" y2="310" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="470" y1="40" x2="470" y2="310" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<rect x="82" y="56" width="56" height="34" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="94" cy="73" r="3.5" fill="#d97706"/>
-<text x="117" y="78" text-anchor="middle" font-size="12" fill="#166534">R1</text>
-<circle cx="53" cy="175" r="22" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="53" y="179.5" text-anchor="middle" font-size="12.5" fill="#166534">P1</text>
-<rect x="82" y="246" width="56" height="34" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="117" y="78" text-anchor="middle" font-size="12" fill="#1e293b">R1</text>
+<circle cx="53" cy="175" r="22" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="53" y="179.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P1</text>
+<rect x="82" y="246" width="56" height="34" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="94" cy="263" r="3.5" fill="#d97706"/>
-<text x="117" y="268" text-anchor="middle" font-size="12" fill="#166534">R2</text>
-<circle cx="167" cy="175" r="22" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="167" y="179.5" text-anchor="middle" font-size="12.5" fill="#166534">P2</text>
+<text x="117" y="268" text-anchor="middle" font-size="12" fill="#1e293b">R2</text>
+<circle cx="167" cy="175" r="22" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="167" y="179.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P2</text>
 <line x1="86" y1="92" x2="65" y2="154" stroke="#d97706" stroke-width="2" marker-end="url(#os52w-asg)"/>
-<line x1="66" y1="197" x2="84" y2="242" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
+<line x1="66" y1="197" x2="84" y2="242" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
 <line x1="134" y1="242" x2="152" y2="198" stroke="#d97706" stroke-width="2" marker-end="url(#os52w-asg)"/>
-<line x1="154" y1="154" x2="136" y2="92" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<text x="110" y="306" text-anchor="middle" font-size="12" fill="#0d9488">one instance each</text>
-<rect x="302" y="56" width="56" height="34" rx="3" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="5 4"/>
-<circle cx="314" cy="73" r="3.5" fill="#5eead4"/>
-<text x="337" y="78" text-anchor="middle" font-size="12" fill="#5eead4">R1</text>
-<rect x="302" y="246" width="56" height="34" rx="3" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="5 4"/>
-<circle cx="314" cy="263" r="3.5" fill="#5eead4"/>
-<text x="337" y="268" text-anchor="middle" font-size="12" fill="#5eead4">R2</text>
-<circle cx="280" cy="175" r="22" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="280" y="179.5" text-anchor="middle" font-size="12.5" fill="#166534">P1</text>
-<circle cx="380" cy="175" r="22" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="380" y="179.5" text-anchor="middle" font-size="12.5" fill="#166534">P2</text>
-<path d="M 296,191 C 302,272 358,272 364,191" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<path d="M 364,159 C 358,60 302,60 296,159" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<text x="330" y="300" text-anchor="middle" font-size="12" fill="#0d9488">resource nodes dropped</text>
-<text x="330" y="316" text-anchor="middle" font-size="12" fill="#0d9488">requests re-pointed at holders</text>
-<circle cx="545" cy="165" r="24" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="545" y="169.5" text-anchor="middle" font-size="12.5" fill="#166534">P1</text>
-<circle cx="640" cy="165" r="24" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="640" y="169.5" text-anchor="middle" font-size="12.5" fill="#166534">P2</text>
-<path d="M 561,146 C 575,104 610,104 624,146" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<path d="M 624,184 C 610,226 575,226 561,184" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#os52w-req)"/>
-<text x="593" y="96" text-anchor="middle" font-size="12" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">P1 waits for P2</text>
-<text x="593" y="242" text-anchor="middle" font-size="12" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 waits for P1</text>
-<text x="592.5" y="169.5" text-anchor="middle" font-size="12" font-weight="600" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">2-cycle</text>
-<text x="570" y="306" text-anchor="middle" font-size="12" fill="#0d9488">cycle check runs here</text>
+<line x1="154" y1="154" x2="136" y2="92" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<text x="110" y="306" text-anchor="middle" font-size="12" fill="#059669">one instance each</text>
+<rect x="302" y="56" width="56" height="34" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="314" cy="73" r="3.5" fill="#94a3b8"/>
+<text x="337" y="78" text-anchor="middle" font-size="12" fill="#94a3b8">R1</text>
+<rect x="302" y="246" width="56" height="34" rx="3" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="314" cy="263" r="3.5" fill="#94a3b8"/>
+<text x="337" y="268" text-anchor="middle" font-size="12" fill="#94a3b8">R2</text>
+<circle cx="280" cy="175" r="22" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="280" y="179.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P1</text>
+<circle cx="380" cy="175" r="22" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="380" y="179.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P2</text>
+<path d="M 296,191 C 302,272 358,272 364,191" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<path d="M 364,159 C 358,60 302,60 296,159" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<text x="330" y="300" text-anchor="middle" font-size="12" fill="#059669">resource nodes dropped</text>
+<text x="330" y="316" text-anchor="middle" font-size="12" fill="#059669">requests re-pointed at holders</text>
+<circle cx="545" cy="165" r="24" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="545" y="169.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P1</text>
+<circle cx="640" cy="165" r="24" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="640" y="169.5" text-anchor="middle" font-size="12.5" fill="#1e293b">P2</text>
+<path d="M 561,146 C 575,104 610,104 624,146" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<path d="M 624,184 C 610,226 575,226 561,184" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52w-req)"/>
+<text x="593" y="96" text-anchor="middle" font-size="12" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">P1 waits for P2</text>
+<text x="593" y="242" text-anchor="middle" font-size="12" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 waits for P1</text>
+<text x="592.5" y="169.5" text-anchor="middle" font-size="12" font-weight="600" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">2-cycle</text>
+<text x="570" y="306" text-anchor="middle" font-size="12" fill="#059669">cycle check runs here</text>
 </svg>`
 }
 
 function os52DfsWalkSvg(): string {
   return `<svg viewBox="0 0 780 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Depth-first cycle detection on a wait-for graph: a ring P1 to P2 to P3 back to P1, with P4 off to the side waiting for nobody; the walk marks P1, P2, P3 in visit order and the closing edge returns to the marked P1, finding the cycle, while P4 stands outside every ring — hungry, not deadlocked." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52d-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52d-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52d-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker>
 </defs>
-<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the depth-first walk on the wait-for ring</text>
-<circle cx="250" cy="100" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="250" y="105" text-anchor="middle" font-size="13" fill="#166534">P1</text>
-<circle cx="450" cy="100" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="450" y="105" text-anchor="middle" font-size="13" fill="#166534">P2</text>
-<circle cx="350" cy="244" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="350" y="249" text-anchor="middle" font-size="13" fill="#166534">P3</text>
-<line x1="278" y1="100" x2="420" y2="100" stroke="#ea580c" stroke-width="2" marker-end="url(#os52d-w)"/>
-<line x1="434" y1="122" x2="367" y2="221" stroke="#ea580c" stroke-width="2" marker-end="url(#os52d-w)"/>
+<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the depth-first walk on the wait-for ring</text>
+<circle cx="250" cy="100" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="105" text-anchor="middle" font-size="13" fill="#1e293b">P1</text>
+<circle cx="450" cy="100" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="450" y="105" text-anchor="middle" font-size="13" fill="#1e293b">P2</text>
+<circle cx="350" cy="244" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="350" y="249" text-anchor="middle" font-size="13" fill="#1e293b">P3</text>
+<line x1="278" y1="100" x2="420" y2="100" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52d-w)"/>
+<line x1="434" y1="122" x2="367" y2="221" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52d-w)"/>
 <line x1="336" y1="222" x2="268" y2="123" stroke="#dc2626" stroke-width="2" marker-end="url(#os52d-c)"/>
 <circle cx="212" cy="66" r="10" fill="#d97706"/>
 <text x="212" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">1</text>
@@ -1189,13 +1189,13 @@ function os52DfsWalkSvg(): string {
 <circle cx="394" cy="262" r="10" fill="#d97706"/>
 <text x="394" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">3</text>
 <text x="350" y="170" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">P1 → P2 → P3 → P1</text>
-<text x="350" y="192" text-anchor="middle" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the ring closes — cycle</text>
-<circle cx="640" cy="244" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="640" y="249" text-anchor="middle" font-size="13" fill="#166534">P4</text>
-<text x="640" y="294" text-anchor="middle" font-size="12" fill="#0d9488">waits for nobody</text>
-<line x1="60" y1="322" x2="720" y2="322" stroke="#fcd34d" stroke-width="1"/>
-<text x="390" y="344" text-anchor="middle" font-size="12" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">walk from P1: mark P1, then P2, then P3 — the closing edge finds P1 marked: cycle</text>
-<text x="390" y="362" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">P4 never joins the ring — it waits for nobody: hungry, not deadlocked</text>
+<text x="350" y="192" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the ring closes — cycle</text>
+<circle cx="640" cy="244" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="640" y="249" text-anchor="middle" font-size="13" fill="#1e293b">P4</text>
+<text x="640" y="294" text-anchor="middle" font-size="12" fill="#059669">waits for nobody</text>
+<line x1="60" y1="322" x2="720" y2="322" stroke="#94a3b8" stroke-width="1"/>
+<text x="390" y="344" text-anchor="middle" font-size="12" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">walk from P1: mark P1, then P2, then P3 — the closing edge finds P1 marked: cycle</text>
+<text x="390" y="362" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">P4 never joins the ring — it waits for nobody: hungry, not deadlocked</text>
 </svg>`
 }
 
@@ -1350,18 +1350,18 @@ export const blocks52b: Block[] = [
 function os52DfsWalkSolutionSvg(): string {
   return `<svg viewBox="0 0 780 374" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Depth-first cycle detection on a wait-for graph: a ring P1 to P2 to P3 back to P1, with P4 off to the side waiting for nobody; the walk marks P1, P2, P3 in visit order and the closing edge returns to the marked P1, finding the cycle, while P4 stands outside every ring — hungry, not deadlocked." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52d-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52d-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52d-c" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker>
 </defs>
-<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the depth-first walk on the wait-for ring</text>
-<circle cx="250" cy="100" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="250" y="105" text-anchor="middle" font-size="13" fill="#166534">P1</text>
-<circle cx="450" cy="100" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="450" y="105" text-anchor="middle" font-size="13" fill="#166534">P2</text>
-<circle cx="350" cy="244" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="350" y="249" text-anchor="middle" font-size="13" fill="#166534">P3</text>
-<line x1="278" y1="100" x2="420" y2="100" stroke="#ea580c" stroke-width="2" marker-end="url(#os52d-w)"/>
-<line x1="434" y1="122" x2="367" y2="221" stroke="#ea580c" stroke-width="2" marker-end="url(#os52d-w)"/>
+<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the depth-first walk on the wait-for ring</text>
+<circle cx="250" cy="100" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="250" y="105" text-anchor="middle" font-size="13" fill="#1e293b">P1</text>
+<circle cx="450" cy="100" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="450" y="105" text-anchor="middle" font-size="13" fill="#1e293b">P2</text>
+<circle cx="350" cy="244" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="350" y="249" text-anchor="middle" font-size="13" fill="#1e293b">P3</text>
+<line x1="278" y1="100" x2="420" y2="100" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52d-w)"/>
+<line x1="434" y1="122" x2="367" y2="221" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52d-w)"/>
 <line x1="336" y1="222" x2="268" y2="123" stroke="#dc2626" stroke-width="2" marker-end="url(#os52d-c)"/>
 <circle cx="212" cy="66" r="10" fill="#d97706"/>
 <text x="212" y="70" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">1</text>
@@ -1370,55 +1370,55 @@ function os52DfsWalkSolutionSvg(): string {
 <circle cx="394" cy="262" r="10" fill="#d97706"/>
 <text x="394" y="266" text-anchor="middle" font-size="12" font-weight="600" fill="#ffffff">3</text>
 <text x="350" y="170" text-anchor="middle" font-size="12.5" font-weight="600" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">P1 → P2 → P3 → P1</text>
-<text x="350" y="192" text-anchor="middle" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the ring closes — cycle</text>
-<circle cx="640" cy="244" r="26" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="640" y="249" text-anchor="middle" font-size="13" fill="#166534">P4</text>
-<text x="640" y="294" text-anchor="middle" font-size="12" fill="#0d9488">waits for nobody</text>
-<line x1="60" y1="322" x2="720" y2="322" stroke="#fcd34d" stroke-width="1"/>
-<text x="390" y="344" text-anchor="middle" font-size="12" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">walk from P1: mark P1, then P2, then P3 — the closing edge finds P1 marked: cycle</text>
-<text x="390" y="362" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">P4 never joins the ring — it waits for nobody: hungry, not deadlocked</text>
+<text x="350" y="192" text-anchor="middle" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the ring closes — cycle</text>
+<circle cx="640" cy="244" r="26" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="640" y="249" text-anchor="middle" font-size="13" fill="#1e293b">P4</text>
+<text x="640" y="294" text-anchor="middle" font-size="12" fill="#059669">waits for nobody</text>
+<line x1="60" y1="322" x2="720" y2="322" stroke="#94a3b8" stroke-width="1"/>
+<text x="390" y="344" text-anchor="middle" font-size="12" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">walk from P1: mark P1, then P2, then P3 — the closing edge finds P1 marked: cycle</text>
+<text x="390" y="362" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">P4 never joins the ring — it waits for nobody: hungry, not deadlocked</text>
 </svg>`
 }
 
 function os52ReadingPanelSvg(): string {
   return `<svg viewBox="0 0 780 392" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Reading exercise graph: P1 and P2 close a two-cycle over the single-instance resources R1 and R2, while P3 holds one instance of the two-instance resource R3 and requests another as the second instance sits free; the panel asks which processes are deadlocked." font-family="ui-sans-serif, system-ui, sans-serif">
 <defs>
-<marker id="os52r-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#ea580c"/></marker>
+<marker id="os52r-req" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#7c3aed"/></marker>
 <marker id="os52r-asg" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#d97706"/></marker>
 </defs>
-<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">a mixed graph — read it before you judge</text>
-<rect x="158" y="61" width="64" height="38" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">a mixed graph — read it before you judge</text>
+<rect x="158" y="61" width="64" height="38" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="174" cy="80" r="4" fill="#d97706"/>
-<text x="202" y="85" text-anchor="middle" font-size="12.5" fill="#166534">R1</text>
-<circle cx="115" cy="200" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="115" y="204.5" text-anchor="middle" font-size="13" fill="#166534">P1</text>
-<rect x="158" y="301" width="64" height="38" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<text x="202" y="85" text-anchor="middle" font-size="12.5" fill="#1e293b">R1</text>
+<circle cx="115" cy="200" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="115" y="204.5" text-anchor="middle" font-size="13" fill="#1e293b">P1</text>
+<rect x="158" y="301" width="64" height="38" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="174" cy="320" r="4" fill="#d97706"/>
-<text x="202" y="325" text-anchor="middle" font-size="12.5" fill="#166534">R2</text>
-<circle cx="290" cy="200" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="290" y="204.5" text-anchor="middle" font-size="13" fill="#166534">P2</text>
+<text x="202" y="325" text-anchor="middle" font-size="12.5" fill="#1e293b">R2</text>
+<circle cx="290" cy="200" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="290" y="204.5" text-anchor="middle" font-size="13" fill="#1e293b">P2</text>
 <line x1="166" y1="103" x2="131" y2="176" stroke="#d97706" stroke-width="2" marker-end="url(#os52r-asg)"/>
-<line x1="131" y1="224" x2="165" y2="297" stroke="#ea580c" stroke-width="2" marker-end="url(#os52r-req)"/>
+<line x1="131" y1="224" x2="165" y2="297" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52r-req)"/>
 <line x1="215" y1="297" x2="270" y2="224" stroke="#d97706" stroke-width="2" marker-end="url(#os52r-asg)"/>
-<line x1="270" y1="176" x2="215" y2="103" stroke="#ea580c" stroke-width="2" marker-end="url(#os52r-req)"/>
-<text x="114" y="130" text-anchor="end" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
-<text x="116" y="272" text-anchor="end" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
-<text x="284" y="272" text-anchor="start" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
-<text x="282" y="130" text-anchor="start" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
+<line x1="270" y1="176" x2="215" y2="103" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52r-req)"/>
+<text x="114" y="130" text-anchor="end" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
+<text x="116" y="272" text-anchor="end" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
+<text x="284" y="272" text-anchor="start" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">assign</text>
+<text x="282" y="130" text-anchor="start" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">request</text>
 <text x="548" y="44" text-anchor="middle" font-size="12" font-weight="600" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the free instance</text>
-<text x="548" y="60" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">no assignment edge leaves it</text>
+<text x="548" y="60" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">no assignment edge leaves it</text>
 <line x1="548" y1="66" x2="548" y2="80" stroke="#d97706" stroke-width="1.5" stroke-dasharray="3 2"/>
-<rect x="502" y="69" width="76" height="42" rx="3" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
+<rect x="502" y="69" width="76" height="42" rx="3" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
 <circle cx="520" cy="90" r="4" fill="#d97706"/>
 <circle cx="548" cy="90" r="4" fill="#d97706"/>
-<text x="569" y="95" text-anchor="middle" font-size="12.5" fill="#166534">R3</text>
-<circle cx="540" cy="250" r="25" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="540" y="254.5" text-anchor="middle" font-size="13" fill="#166534">P3</text>
+<text x="569" y="95" text-anchor="middle" font-size="12.5" fill="#1e293b">R3</text>
+<circle cx="540" cy="250" r="25" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="540" y="254.5" text-anchor="middle" font-size="13" fill="#1e293b">P3</text>
 <line x1="521" y1="115" x2="536" y2="222" stroke="#d97706" stroke-width="2" marker-end="url(#os52r-asg)"/>
-<line x1="545" y1="224" x2="548" y2="115" stroke="#ea580c" stroke-width="2" marker-end="url(#os52r-req)"/>
-<text x="540" y="294" text-anchor="middle" font-size="12" fill="#0d9488">holds one instance · requests another</text>
-<line x1="60" y1="352" x2="720" y2="352" stroke="#fcd34d" stroke-width="1"/>
-<text x="390" y="374" text-anchor="middle" font-size="12" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">one dot per instance · a dot with an assignment edge is held · a dot with no edge is free</text>
+<line x1="545" y1="224" x2="548" y2="115" stroke="#7c3aed" stroke-width="2" marker-end="url(#os52r-req)"/>
+<text x="540" y="294" text-anchor="middle" font-size="12" fill="#059669">holds one instance · requests another</text>
+<line x1="60" y1="352" x2="720" y2="352" stroke="#94a3b8" stroke-width="1"/>
+<text x="390" y="374" text-anchor="middle" font-size="12" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">one dot per instance · a dot with an assignment edge is held · a dot with no edge is free</text>
 </svg>`
 }
 
@@ -1639,9 +1639,9 @@ function os53LedgerDeskSvg(): string {
   const need: number[][] = [[2, 2, 1], [2, 0, 3], [5, 1, 2], [2, 1, 1], [3, 2, 2]]
   const cols = [69, 123, 177]
   const panels = [
-    { x: 33, title: 'ALLOCATION — held now', data: alloc, fill: '#fef3c7', ink: '#0f766e', bold: false },
-    { x: 257, title: 'MAXIMUM CLAIM — promised', data: max, fill: '#ffedd5', ink: '#0f766e', bold: false },
-    { x: 481, title: 'NEED — still askable', data: need, fill: '#fef3c7', ink: '#ea580c', bold: true },
+    { x: 33, title: 'ALLOCATION — held now', data: alloc, fill: '#e2e8f0', ink: '#334155', bold: false },
+    { x: 257, title: 'MAXIMUM CLAIM — promised', data: max, fill: '#e2e8f0', ink: '#334155', bold: false },
+    { x: 481, title: 'NEED — still askable', data: need, fill: '#e2e8f0', ink: '#7c3aed', bold: true },
   ]
   let body = ''
   for (const p of panels) {
@@ -1649,44 +1649,44 @@ function os53LedgerDeskSvg(): string {
     for (let i = 0; i < 5; i++) {
       const y = 136 + i * 18
       if (i > 0) {
-        rows += `<line x1="${p.x + 10}" y1="${y - 9}" x2="${p.x + 196}" y2="${y - 9}" stroke="#fcd34d" stroke-width="1"/>`
+        rows += `<line x1="${p.x + 10}" y1="${y - 9}" x2="${p.x + 196}" y2="${y - 9}" stroke="#94a3b8" stroke-width="1"/>`
       }
-      rows += `<text x="${p.x + 25}" y="${y}" font-size="12" fill="#166534" text-anchor="middle" ${halo}>P${i}</text>`
+      rows += `<text x="${p.x + 25}" y="${y}" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>P${i}</text>`
       for (let j = 0; j < 3; j++) {
         rows += `<text x="${p.x + cols[j]}" y="${y}" font-size="12.5" ${p.bold ? 'font-weight="600"' : ''} fill="${p.ink}" text-anchor="middle" ${halo}>${p.data[i][j]}</text>`
       }
     }
     body += `
-    <rect x="${p.x}" y="72" width="206" height="150" rx="10" fill="${p.fill}" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="${p.x + 103}" y="90" font-size="12.5" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>${p.title}</text>
-    <line x1="${p.x + 10}" y1="100" x2="${p.x + 196}" y2="100" stroke="#fcd34d" stroke-width="1"/>
-    <text x="${p.x + 25}" y="114" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>P</text>
-    <text x="${p.x + 69}" y="114" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>A</text>
-    <text x="${p.x + 123}" y="114" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>B</text>
-    <text x="${p.x + 177}" y="114" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>C</text>
-    <line x1="${p.x + 10}" y1="122" x2="${p.x + 196}" y2="122" stroke="#fcd34d" stroke-width="1"/>
+    <rect x="${p.x}" y="72" width="206" height="150" rx="10" fill="${p.fill}" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="${p.x + 103}" y="90" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>${p.title}</text>
+    <line x1="${p.x + 10}" y1="100" x2="${p.x + 196}" y2="100" stroke="#94a3b8" stroke-width="1"/>
+    <text x="${p.x + 25}" y="114" font-size="12" fill="#334155" text-anchor="middle" ${halo}>P</text>
+    <text x="${p.x + 69}" y="114" font-size="12" fill="#334155" text-anchor="middle" ${halo}>A</text>
+    <text x="${p.x + 123}" y="114" font-size="12" fill="#334155" text-anchor="middle" ${halo}>B</text>
+    <text x="${p.x + 177}" y="114" font-size="12" fill="#334155" text-anchor="middle" ${halo}>C</text>
+    <line x1="${p.x + 10}" y1="122" x2="${p.x + 196}" y2="122" stroke="#94a3b8" stroke-width="1"/>
     ${rows}`
   }
   const chip = (x: number, w: number, label: string, vec: string, ink: string, stroke: string) => `
-    <rect x="${x}" y="306" width="${w}" height="34" rx="7" fill="#fef3c7" stroke="${stroke}" stroke-width="${stroke === '#ea580c' ? 1.8 : 1.2}"/>
-    <text x="${x + w / 2}" y="320" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>${label}</text>
+    <rect x="${x}" y="306" width="${w}" height="34" rx="7" fill="#e2e8f0" stroke="${stroke}" stroke-width="${stroke === '#7c3aed' ? 1.8 : 1.2}"/>
+    <text x="${x + w / 2}" y="320" font-size="12" fill="#334155" text-anchor="middle" ${halo}>${label}</text>
     <text x="${x + w / 2}" y="336" font-size="13.5" font-weight="bold" fill="${ink}" text-anchor="middle" ${halo}>${vec}</text>`
   return `<svg viewBox="0 0 720 400" role="img" aria-label="The banker's ledger: allocation, maximum claim and need tables for processes P0 through P4 over resource classes A, B and C, plus the vault computing available (4,1,2) as the total (9,4,7) minus the (5,3,5) held." font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="30" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>THE BANKER'S LEDGER — five processes, three resource classes</text>
-    <text x="360" y="50" font-size="12.5" fill="#0d9488" text-anchor="middle" ${halo}>the pool: A = 9 · B = 4 · C = 7 — every table answers to it</text>
+    <text x="360" y="30" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>THE BANKER'S LEDGER — five processes, three resource classes</text>
+    <text x="360" y="50" font-size="12.5" fill="#059669" text-anchor="middle" ${halo}>the pool: A = 9 · B = 4 · C = 7 — every table answers to it</text>
     ${body}
-    <text x="360" y="248" font-size="12.5" font-weight="bold" fill="#65a30d" text-anchor="middle" ${halo}>NEED = MAXIMUM CLAIM − ALLOCATION — computed row by row</text>
+    <text x="360" y="248" font-size="12.5" font-weight="bold" fill="#64748b" text-anchor="middle" ${halo}>NEED = MAXIMUM CLAIM − ALLOCATION — computed row by row</text>
     <line x1="216" y1="256" x2="504" y2="256" stroke="#d97706" stroke-width="1.2"/>
-    <rect x="33" y="266" width="654" height="88" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="50" y="290" font-size="12.5" font-weight="bold" fill="#166534" ${halo}>THE VAULT — what the banker may lend right now</text>
-    ${chip(56, 142, 'total', '(9,4,7)', '#166534', '#16a34a')}
-    <text x="212" y="329" font-size="15" font-weight="bold" fill="#65a30d" text-anchor="middle" ${halo}>−</text>
-    ${chip(228, 158, 'Σ allocation', '(5,3,5)', '#166534', '#16a34a')}
-    <text x="399" y="329" font-size="15" font-weight="bold" fill="#65a30d" text-anchor="middle" ${halo}>=</text>
-    ${chip(412, 158, 'available', '(4,1,2)', '#ea580c', '#ea580c')}
-    <text x="634" y="322" font-size="12" fill="#0d9488" text-anchor="middle" ${halo}>the banker lends</text>
-    <text x="634" y="338" font-size="12" fill="#0d9488" text-anchor="middle" ${halo}>only from here</text>
-    <text x="360" y="380" font-size="12" fill="#0d9488" text-anchor="middle" ${halo}>declared in advance — the claim is a promise; the need table is the unspent part of it</text>
+    <rect x="33" y="266" width="654" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="50" y="290" font-size="12.5" font-weight="bold" fill="#1e293b" ${halo}>THE VAULT — what the banker may lend right now</text>
+    ${chip(56, 142, 'total', '(9,4,7)', '#1e293b', '#2563eb')}
+    <text x="212" y="329" font-size="15" font-weight="bold" fill="#64748b" text-anchor="middle" ${halo}>−</text>
+    ${chip(228, 158, 'Σ allocation', '(5,3,5)', '#1e293b', '#2563eb')}
+    <text x="399" y="329" font-size="15" font-weight="bold" fill="#64748b" text-anchor="middle" ${halo}>=</text>
+    ${chip(412, 158, 'available', '(4,1,2)', '#7c3aed', '#7c3aed')}
+    <text x="634" y="322" font-size="12" fill="#059669" text-anchor="middle" ${halo}>the banker lends</text>
+    <text x="634" y="338" font-size="12" fill="#059669" text-anchor="middle" ${halo}>only from here</text>
+    <text x="360" y="380" font-size="12" fill="#059669" text-anchor="middle" ${halo}>declared in advance — the claim is a promise; the need table is the unspent part of it</text>
   </svg>`
 }
 
@@ -1717,23 +1717,23 @@ function os53WorkWalkSvg(): string {
     const last = i === 5
     const first = i === 0
     body += `
-    <rect x="${x(i)}" y="${y(i)}" width="88" height="44" rx="8" fill="${last ? '#ffedd5' : first ? '#ffedd5' : '#fef3c7'}" stroke="${last ? '#ea580c' : '#16a34a'}" stroke-width="${last ? 2 : 1.5}"/>
-    <text x="${cx}" y="${y(i) + 17}" font-size="12" font-weight="bold" fill="#0f766e" text-anchor="middle" ${halo}>${s.tag}</text>
-    <text x="${cx}" y="${y(i) + 35}" font-size="13.5" font-weight="bold" fill="${last ? '#ea580c' : '#166534'}" text-anchor="middle" ${halo}>${s.work}</text>`
+    <rect x="${x(i)}" y="${y(i)}" width="88" height="44" rx="8" fill="${last ? '#e2e8f0' : first ? '#e2e8f0' : '#e2e8f0'}" stroke="${last ? '#7c3aed' : '#2563eb'}" stroke-width="${last ? 2 : 1.5}"/>
+    <text x="${cx}" y="${y(i) + 17}" font-size="12" font-weight="bold" fill="#334155" text-anchor="middle" ${halo}>${s.tag}</text>
+    <text x="${cx}" y="${y(i) + 35}" font-size="13.5" font-weight="bold" fill="${last ? '#7c3aed' : '#1e293b'}" text-anchor="middle" ${halo}>${s.work}</text>`
     if (s.need) {
       body += `
-    <text x="${cx}" y="${y(i) - 24}" font-size="12" fill="#65a30d" text-anchor="middle" ${halo}>${s.need}</text>
+    <text x="${cx}" y="${y(i) - 24}" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>${s.need}</text>
     <text x="${cx}" y="${y(i) - 10}" font-size="12" fill="#d97706" text-anchor="middle" ${halo}>${s.gives}</text>`
     }
     if (i > 0) body += arrow(x(i - 1) + 90, y(i - 1) + 28, x(i) - 2, y(i) + 28)
   }
   return `<svg viewBox="0 0 720 400" role="img" aria-label="The safety walk as a rising stair: Work starts at the vault (4,1,2); P3 is the only process whose need fits; after each process finishes and returns its allocation the work vector grows to (4,2,3), (5,2,4), (7,3,4), (8,4,6) and finally (9,4,7), the system totals." font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="30" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>THE SAFETY WALK — Work grows from the vault to the whole system</text>
-    <text x="360" y="50" font-size="12.5" fill="#0d9488" text-anchor="middle" ${halo}>P3 must open — then the index-order stair P3 → P0 → P1 → P2 → P4 finishes everyone</text>
-    <text x="84" y="298" font-size="12" fill="#65a30d" text-anchor="middle" ${halo}>the vault</text>
+    <text x="360" y="30" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>THE SAFETY WALK — Work grows from the vault to the whole system</text>
+    <text x="360" y="50" font-size="12.5" fill="#059669" text-anchor="middle" ${halo}>P3 must open — then the index-order stair P3 → P0 → P1 → P2 → P4 finishes everyone</text>
+    <text x="84" y="298" font-size="12" fill="#64748b" text-anchor="middle" ${halo}>the vault</text>
     ${body}
-    <text x="644" y="192" font-size="12" font-weight="bold" fill="#ea580c" text-anchor="middle" ${halo}>equals the totals</text>
-    <text x="360" y="384" font-size="12" fill="#166534" text-anchor="middle" ${halo}>only P3's need fits the vault — so all 18 safe sequences open with P3</text>
+    <text x="644" y="192" font-size="12" font-weight="bold" fill="#7c3aed" text-anchor="middle" ${halo}>equals the totals</text>
+    <text x="360" y="384" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>only P3's need fits the vault — so all 18 safe sequences open with P3</text>
   </svg>`
 }
 
@@ -1853,51 +1853,51 @@ export const blocks53a: Block[] = [
 function os53UnsafeWitnessSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const box = (y: number, h: number, stroke: string, sw: number) =>
-    `<rect x="24" y="${y}" width="332" height="${h}" rx="8" fill="#fef3c7" stroke="${stroke}" stroke-width="${sw}"/>`
+    `<rect x="24" y="${y}" width="332" height="${h}" rx="8" fill="#e2e8f0" stroke="${stroke}" stroke-width="${sw}"/>`
   const badge = (y: number) =>
-    `<rect x="288" y="${y + 6}" width="48" height="18" rx="4" fill="#16a34a"/><text x="312" y="${y + 19}" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">PASS</text>`
+    `<rect x="288" y="${y + 6}" width="48" height="18" rx="4" fill="#2563eb"/><text x="312" y="${y + 19}" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">PASS</text>`
   return `<svg viewBox="0 0 720 424" role="img" aria-label="The unsafe witness: P0 requests (2,1,1); the request passes the claim check against need (2,2,1) and the shelf check against the vault (4,1,2), but the pretend-grant drains the last B, the vault falls to (2,0,1), no need row fits, zero safe sequences exist, so the banker rolls the grant back and P0 waits." font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="28" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>THE UNSAFE WITNESS — P0 requests (2,1,1) and must wait</text>
-    <text x="360" y="48" font-size="12.5" fill="#0d9488" text-anchor="middle" ${halo}>both pre-checks pass — the grant is affordable — yet safety is not affordability</text>
-    ${box(64, 58, '#16a34a', 1.5)}
-    <text x="36" y="86" font-size="12.5" font-weight="bold" fill="#166534" ${halo}>CHECK 1 · (2,1,1) ≤ Need P0 (2,2,1)</text>
-    <text x="36" y="106" font-size="12" fill="#0f766e" ${halo}>PASS — P0 stays inside its declared claim</text>
+    <text x="360" y="28" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>THE UNSAFE WITNESS — P0 requests (2,1,1) and must wait</text>
+    <text x="360" y="48" font-size="12.5" fill="#059669" text-anchor="middle" ${halo}>both pre-checks pass — the grant is affordable — yet safety is not affordability</text>
+    ${box(64, 58, '#2563eb', 1.5)}
+    <text x="36" y="86" font-size="12.5" font-weight="bold" fill="#1e293b" ${halo}>CHECK 1 · (2,1,1) ≤ Need P0 (2,2,1)</text>
+    <text x="36" y="106" font-size="12" fill="#334155" ${halo}>PASS — P0 stays inside its declared claim</text>
     ${badge(64)}
-    ${box(130, 58, '#16a34a', 1.5)}
-    <text x="36" y="152" font-size="12.5" font-weight="bold" fill="#166534" ${halo}>CHECK 2 · (2,1,1) ≤ Available (4,1,2)</text>
-    <text x="36" y="172" font-size="12" fill="#0f766e" ${halo}>PASS — the shelf holds the units</text>
+    ${box(130, 58, '#2563eb', 1.5)}
+    <text x="36" y="152" font-size="12.5" font-weight="bold" fill="#1e293b" ${halo}>CHECK 2 · (2,1,1) ≤ Available (4,1,2)</text>
+    <text x="36" y="172" font-size="12" fill="#334155" ${halo}>PASS — the shelf holds the units</text>
     ${badge(130)}
-    ${box(196, 138, '#ea580c', 1.8)}
-    <text x="36" y="218" font-size="12.5" font-weight="bold" fill="#166534" ${halo}>CHECK 3 · pretend-grant, then walk the state</text>
-    <text x="36" y="238" font-size="12" fill="#0f766e" ${halo}>Available (4,1,2) − (2,1,1) = (2,0,1)</text>
-    <text x="36" y="258" font-size="12" fill="#166534" ${halo}>P0 (0,1,0) <tspan fill="#dc2626">✗ no B</tspan> · P3 (2,1,1) <tspan fill="#dc2626">✗ no B</tspan></text>
-    <text x="36" y="276" font-size="12" fill="#166534" ${halo}>P2 (5,1,2) <tspan fill="#dc2626">✗ no A</tspan> · P4 (3,2,2) <tspan fill="#dc2626">✗ no A, no B</tspan></text>
-    <text x="36" y="294" font-size="12" fill="#166534" ${halo}>P1 (2,0,3) <tspan fill="#dc2626">✗ no C</tspan> — the only row wanting no B</text>
+    ${box(196, 138, '#7c3aed', 1.8)}
+    <text x="36" y="218" font-size="12.5" font-weight="bold" fill="#1e293b" ${halo}>CHECK 3 · pretend-grant, then walk the state</text>
+    <text x="36" y="238" font-size="12" fill="#334155" ${halo}>Available (4,1,2) − (2,1,1) = (2,0,1)</text>
+    <text x="36" y="258" font-size="12" fill="#1e293b" ${halo}>P0 (0,1,0) <tspan fill="#dc2626">✗ no B</tspan> · P3 (2,1,1) <tspan fill="#dc2626">✗ no B</tspan></text>
+    <text x="36" y="276" font-size="12" fill="#1e293b" ${halo}>P2 (5,1,2) <tspan fill="#dc2626">✗ no A</tspan> · P4 (3,2,2) <tspan fill="#dc2626">✗ no A, no B</tspan></text>
+    <text x="36" y="294" font-size="12" fill="#1e293b" ${halo}>P1 (2,0,3) <tspan fill="#dc2626">✗ no C</tspan> — the only row wanting no B</text>
     <text x="36" y="322" font-size="12.5" font-weight="bold" fill="#dc2626" ${halo}>no need row fits (2,0,1) — zero safe sequences</text>
-    <rect x="380" y="64" width="316" height="190" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="538" y="88" font-size="12.5" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>THE LAST B</text>
-    <text x="538" y="106" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>4 exist · 3 allocated · 1 free</text>
+    <rect x="380" y="64" width="316" height="190" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="538" y="88" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>THE LAST B</text>
+    <text x="538" y="106" font-size="12" fill="#334155" text-anchor="middle" ${halo}>4 exist · 3 allocated · 1 free</text>
     <rect x="466" y="118" width="30" height="30" fill="#d97706"/>
     <rect x="504" y="118" width="30" height="30" fill="#d97706"/>
     <rect x="542" y="118" width="30" height="30" fill="#d97706"/>
-    <rect x="580" y="118" width="30" height="30" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+    <rect x="580" y="118" width="30" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
     <line x1="583" y1="121" x2="607" y2="145" stroke="#dc2626" stroke-width="2"/>
     <line x1="607" y1="121" x2="583" y2="145" stroke="#dc2626" stroke-width="2"/>
     <text x="481" y="162" font-size="12" fill="#d97706" text-anchor="middle" ${halo}>held</text>
     <text x="519" y="162" font-size="12" fill="#d97706" text-anchor="middle" ${halo}>held</text>
     <text x="557" y="162" font-size="12" fill="#d97706" text-anchor="middle" ${halo}>held</text>
-    <text x="595" y="162" font-size="12" font-weight="bold" fill="#16a34a" text-anchor="middle" ${halo}>free</text>
+    <text x="595" y="162" font-size="12" font-weight="bold" fill="#2563eb" text-anchor="middle" ${halo}>free</text>
     <text x="538" y="182" font-size="12" fill="#dc2626" text-anchor="middle" ${halo}>the request takes the last free B → 0 remain</text>
-    <text x="538" y="202" font-size="12" fill="#166534" text-anchor="middle" ${halo}>B = 0, yet P0, P2, P3, P4 still want a B</text>
-    <text x="538" y="220" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>P1 wants no B — but 3 C where 1 remains</text>
-    <rect x="380" y="266" width="316" height="58" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="2"/>
+    <text x="538" y="202" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>B = 0, yet P0, P2, P3, P4 still want a B</text>
+    <text x="538" y="220" font-size="12" fill="#334155" text-anchor="middle" ${halo}>P1 wants no B — but 3 C where 1 remains</text>
+    <rect x="380" y="266" width="316" height="58" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="2"/>
     <text x="538" y="290" font-size="15" font-weight="bold" fill="#dc2626" text-anchor="middle" ${halo}>UNSAFE</text>
-    <text x="538" y="310" font-size="12" fill="#166534" text-anchor="middle" ${halo}>the grant is refused; the tables roll back</text>
+    <text x="538" y="310" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>the grant is refused; the tables roll back</text>
     <line x1="538" y1="326" x2="538" y2="340" stroke="#d97706" stroke-width="1.8"/>
     <polygon points="538,346 534,338 542,338" fill="#d97706"/>
-    <rect x="24" y="348" width="672" height="60" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-    <text x="360" y="370" font-size="12.5" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>ROLLBACK — Available (4,1,2), Allocation P0 (1,0,1), Need P0 (2,2,1): all restored</text>
-    <text x="360" y="390" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>the refusal costs nothing — the state is exactly the one it started in; P0 waits</text>
+    <rect x="24" y="348" width="672" height="60" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <text x="360" y="370" font-size="12.5" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>ROLLBACK — Available (4,1,2), Allocation P0 (1,0,1), Need P0 (2,2,1): all restored</text>
+    <text x="360" y="390" font-size="12" fill="#334155" text-anchor="middle" ${halo}>the refusal costs nothing — the state is exactly the one it started in; P0 waits</text>
   </svg>`
 }
 
@@ -1953,64 +1953,64 @@ function os53PreventionQuadrantSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const panels = [
     {
-      x: 24, y: 64, fill: '#fef3c7', title: 'BREAK MUTUAL EXCLUSION — share it',
+      x: 24, y: 64, fill: '#e2e8f0', title: 'BREAK MUTUAL EXCLUSION — share it',
       cure: ['cure: read-only data, shared datasets —', 'many holders at once, nobody waits'],
       price: ['price: sharability is the resource\u2019s', 'property — a mutex, a printer, one writer'],
-      chip: 'LIMITED BY THE RESOURCE', chipFill: '#ea580c', chipW: 176,
+      chip: 'LIMITED BY THE RESOURCE', chipFill: '#7c3aed', chipW: 176,
     },
     {
-      x: 376, y: 64, fill: '#ffedd5', title: 'BREAK HOLD-AND-WAIT — one atomic ask',
+      x: 376, y: 64, fill: '#e2e8f0', title: 'BREAK HOLD-AND-WAIT — one atomic ask',
       cure: ['cure: request every unit before you run,', 'or ask only while holding nothing'],
       price: ['price: units sit allocated but unused;', 'popular wants can starve a process'],
-      chip: 'IDLE UNITS · STARVATION', chipFill: '#ea580c', chipW: 176,
+      chip: 'IDLE UNITS · STARVATION', chipFill: '#7c3aed', chipW: 176,
     },
     {
-      x: 24, y: 252, fill: '#ffedd5', title: 'BREAK NO-PREEMPTION — repossess',
+      x: 24, y: 252, fill: '#e2e8f0', title: 'BREAK NO-PREEMPTION — repossess',
       cure: ['cure: a waiter loses its holdings — or a', 'waiting holder is preempted first'],
       price: ['price: only preemptible state — CPU,', 'memory, transactions; never locks'],
-      chip: 'PREEMPTIBLE STATE ONLY', chipFill: '#ea580c', chipW: 184,
+      chip: 'PREEMPTIBLE STATE ONLY', chipFill: '#7c3aed', chipW: 184,
     },
     {
-      x: 376, y: 252, fill: '#fef3c7', title: 'BREAK CIRCULAR WAIT — the staircase',
+      x: 376, y: 252, fill: '#e2e8f0', title: 'BREAK CIRCULAR WAIT — the staircase',
       cure: ['cure: one total order on resource types;', 'everyone acquires upward, releases to fall'],
       price: ['price: global discipline — every process', 'must obey; dynamic asks must re-sort'],
-      chip: 'THE AFFORDABLE ONE', chipFill: '#16a34a', chipW: 160,
+      chip: 'THE AFFORDABLE ONE', chipFill: '#2563eb', chipW: 160,
     },
   ]
   let body = ''
   for (const p of panels) {
     body += `
-    <rect x="${p.x}" y="${p.y}" width="336" height="172" rx="10" fill="${p.fill}" stroke="#16a34a" stroke-width="1.5"/>
-    <text x="${p.x + 16}" y="${p.y + 24}" font-size="12.5" font-weight="bold" fill="#166534" ${halo}>${p.title}</text>
-    <text x="${p.x + 16}" y="${p.y + 48}" font-size="12" fill="#0f766e" ${halo}>${p.cure[0]}</text>
-    <text x="${p.x + 16}" y="${p.y + 65}" font-size="12" fill="#0f766e" ${halo}>${p.cure[1]}</text>
+    <rect x="${p.x}" y="${p.y}" width="336" height="172" rx="10" fill="${p.fill}" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="${p.x + 16}" y="${p.y + 24}" font-size="12.5" font-weight="bold" fill="#1e293b" ${halo}>${p.title}</text>
+    <text x="${p.x + 16}" y="${p.y + 48}" font-size="12" fill="#334155" ${halo}>${p.cure[0]}</text>
+    <text x="${p.x + 16}" y="${p.y + 65}" font-size="12" fill="#334155" ${halo}>${p.cure[1]}</text>
     <text x="${p.x + 16}" y="${p.y + 89}" font-size="12" fill="#d97706" ${halo}>${p.price[0]}</text>
     <text x="${p.x + 16}" y="${p.y + 106}" font-size="12" fill="#d97706" ${halo}>${p.price[1]}</text>
     <rect x="${p.x + 16}" y="${p.y + 124}" width="${p.chipW}" height="24" rx="12" fill="${p.chipFill}"/>
     <text x="${p.x + 16 + p.chipW / 2}" y="${p.y + 140}" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">${p.chip}</text>`
   }
   return `<svg viewBox="0 0 720 470" role="img" aria-label="The four prevention doors as a price quadrant: breaking mutual exclusion is limited by the resource itself; breaking hold and wait with the all-or-nothing request costs idle units and starvation; breaking no preemption fits only preemptible state such as CPU, memory and transactions; breaking circular wait with the total-order staircase is the affordable one, costing only discipline." font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="30" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>PREVENTION, PRICED — four doors, four bills</text>
-    <text x="360" y="50" font-size="12.5" fill="#0d9488" text-anchor="middle" ${halo}>break any one of 5.1\u2019s four conditions and the deadlock cannot form — the question is the bill</text>
+    <text x="360" y="30" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>PREVENTION, PRICED — four doors, four bills</text>
+    <text x="360" y="50" font-size="12.5" fill="#059669" text-anchor="middle" ${halo}>break any one of 5.1\u2019s four conditions and the deadlock cannot form — the question is the bill</text>
     ${body}
-    <text x="360" y="452" font-size="12" fill="#0d9488" text-anchor="middle" ${halo}>the staircase is 5.1\u2019s pthread cure generalised — both threads climb A before B, and the loop cannot close</text>
+    <text x="360" y="452" font-size="12" fill="#059669" text-anchor="middle" ${halo}>the staircase is 5.1\u2019s pthread cure generalised — both threads climb A before B, and the loop cannot close</text>
   </svg>`
 }
 
 function os53StateSpaceSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   return `<svg viewBox="0 0 720 424" role="img" aria-label="The state map: a safe region inside a larger unsafe region, with a deadlock core at the rim of the unsafe region. Our ledger sits safe with available (4,1,2); the refused pretend state (2,0,1) sits unsafe but not deadlocked, with a rollback arrow showing the banker refusing to leave the safe region." font-family="ui-sans-serif, system-ui, sans-serif">
-    <text x="360" y="28" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>THE STATE MAP — safe inside, unsafe around it, deadlock at the rim</text>
-    <text x="360" y="48" font-size="12.5" fill="#0d9488" text-anchor="middle" ${halo}>where our ledger lives, where the pretend state sat — and why unsafe is not deadlock</text>
-    <rect x="50" y="68" width="620" height="310" rx="22" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
-    <text x="70" y="96" font-size="13.5" font-weight="bold" fill="#ea580c" ${halo}>UNSAFE — no safe sequence exists; the processes hold the wheel</text>
-    <rect x="80" y="120" width="280" height="200" rx="16" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-    <text x="100" y="148" font-size="15" font-weight="bold" fill="#166534" ${halo}>SAFE</text>
-    <text x="100" y="170" font-size="12" fill="#0f766e" ${halo}>a safe sequence exists —</text>
-    <text x="100" y="187" font-size="12" fill="#0f766e" ${halo}>the OS holds the wheel</text>
-    <circle cx="112" cy="224" r="5" fill="#16a34a"/>
-    <text x="124" y="228" font-size="12" fill="#166534" ${halo}>our ledger: Available (4,1,2)</text>
-    <text x="124" y="245" font-size="12" fill="#0f766e" ${halo}>the walk ends at (9,4,7)</text>
+    <text x="360" y="28" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>THE STATE MAP — safe inside, unsafe around it, deadlock at the rim</text>
+    <text x="360" y="48" font-size="12.5" fill="#059669" text-anchor="middle" ${halo}>where our ledger lives, where the pretend state sat — and why unsafe is not deadlock</text>
+    <rect x="50" y="68" width="620" height="310" rx="22" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
+    <text x="70" y="96" font-size="13.5" font-weight="bold" fill="#7c3aed" ${halo}>UNSAFE — no safe sequence exists; the processes hold the wheel</text>
+    <rect x="80" y="120" width="280" height="200" rx="16" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+    <text x="100" y="148" font-size="15" font-weight="bold" fill="#1e293b" ${halo}>SAFE</text>
+    <text x="100" y="170" font-size="12" fill="#334155" ${halo}>a safe sequence exists —</text>
+    <text x="100" y="187" font-size="12" fill="#334155" ${halo}>the OS holds the wheel</text>
+    <circle cx="112" cy="224" r="5" fill="#2563eb"/>
+    <text x="124" y="228" font-size="12" fill="#1e293b" ${halo}>our ledger: Available (4,1,2)</text>
+    <text x="124" y="245" font-size="12" fill="#334155" ${halo}>the walk ends at (9,4,7)</text>
     <rect x="470" y="150" width="160" height="110" rx="14" fill="#dc2626" fill-opacity="0.12" stroke="#dc2626" stroke-width="2"/>
     <text x="550" y="186" font-size="14" font-weight="bold" fill="#dc2626" text-anchor="middle" ${halo}>DEADLOCK</text>
     <text x="550" y="206" font-size="12" fill="#dc2626" text-anchor="middle" ${halo}>a frozen set</text>
@@ -2020,10 +2020,10 @@ function os53StateSpaceSvg(): string {
     <text x="415" y="222" font-size="12" font-weight="bold" fill="#d97706" text-anchor="middle" ${halo}>rolled back</text>
     <circle cx="420" cy="302" r="6" fill="#dc2626"/>
     <text x="420" y="334" font-size="12" font-weight="bold" fill="#dc2626" text-anchor="middle" ${halo}>the pretend state: (2,0,1)</text>
-    <text x="420" y="351" font-size="12" fill="#166534" text-anchor="middle" ${halo}>unsafe — yet not deadlocked</text>
-    <text x="240" y="356" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle" ${halo}>unsafe ≠ deadlock</text>
-    <text x="240" y="373" font-size="12" fill="#0f766e" text-anchor="middle" ${halo}>the ring may still deadlock — it has not yet</text>
-    <text x="360" y="404" font-size="12" fill="#0d9488" text-anchor="middle" ${halo}>the banker\u2019s rule: grant only what keeps the state inside the safe region</text>
+    <text x="420" y="351" font-size="12" fill="#1e293b" text-anchor="middle" ${halo}>unsafe — yet not deadlocked</text>
+    <text x="240" y="356" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle" ${halo}>unsafe ≠ deadlock</text>
+    <text x="240" y="373" font-size="12" fill="#334155" text-anchor="middle" ${halo}>the ring may still deadlock — it has not yet</text>
+    <text x="360" y="404" font-size="12" fill="#059669" text-anchor="middle" ${halo}>the banker\u2019s rule: grant only what keeps the state inside the safe region</text>
   </svg>`
 }
 
@@ -2220,48 +2220,48 @@ function os54WaitForRingSvg(): string {
 <defs>
 <marker id="os54wf-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker>
 </defs>
-<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the single-instance detector — the ring of 5.2, repriced as a check</text>
+<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the single-instance detector — the ring of 5.2, repriced as a check</text>
 <rect x="78" y="66" width="222" height="204" rx="14" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,5"/>
 <text x="189" y="58" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dc2626">frozen — deadlocked {P1, P2, P3}</text>
-<circle cx="120" cy="130" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<circle cx="255" cy="105" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<circle cx="185" cy="235" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="120" y="134.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P1</text>
-<text x="255" y="109.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P2</text>
-<text x="185" y="239.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P3</text>
+<circle cx="120" cy="130" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="255" cy="105" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="185" cy="235" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="120" y="134.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P1</text>
+<text x="255" y="109.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P2</text>
+<text x="185" y="239.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P3</text>
 <line x1="146" y1="125" x2="229" y2="110" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow)"/>
 <line x1="242.5" y1="128" x2="197.5" y2="212" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow)"/>
 <line x1="171.5" y1="213" x2="134" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow)"/>
-<text x="187" y="99" text-anchor="middle" font-size="11" fill="#0d9488">waits for</text>
-<text x="252" y="174" font-size="11" fill="#0d9488">waits for</text>
-<text x="100" y="187" text-anchor="end" font-size="11" fill="#0d9488">waits for</text>
-<text x="189" y="296" text-anchor="middle" font-size="11.5" fill="#166534">rings convict: {P1, P2, P3} is the frozen set</text>
-<text x="170" y="330" text-anchor="middle" font-size="11.5" fill="#0f766e">the sweep is 5.2's depth-first walk</text>
-<text x="170" y="347" text-anchor="middle" font-size="11.5" fill="#0f766e">mark, recurse, unmark — circles only</text>
-<text x="170" y="370" text-anchor="middle" font-size="11.5" fill="#0d9488">each arrow — the waiter points at the</text>
-<text x="170" y="387" text-anchor="middle" font-size="11.5" fill="#0d9488">holder it waits on — rectangles are gone</text>
-<circle cx="348" cy="332" r="20" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-<text x="348" y="336.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P4</text>
-<text x="348" y="372" text-anchor="middle" font-size="11.5" fill="#0d9488">waits for nobody —</text>
-<text x="348" y="389" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16a34a">merely hungry, on no ring</text>
-<text x="588" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">when does the detector run?</text>
-<rect x="420" y="76" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="98" font-size="12.5" font-weight="600" fill="#166534" ${halo}>1 · on every unsatisfied request</text>
-<text x="436" y="118" font-size="11.5" fill="#0f766e" ${halo}>a refused ask adds an edge, a granted or</text>
-<text x="436" y="135" font-size="11.5" fill="#0f766e" ${halo}>ended wait deletes one — the picture stays</text>
-<text x="436" y="152" font-size="11.5" fill="#0f766e" ${halo}>current, and the cycle sweep runs at once</text>
-<rect x="420" y="182" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="204" font-size="12.5" font-weight="600" fill="#166534" ${halo}>2 · on a timer</text>
-<text x="436" y="224" font-size="11.5" fill="#0f766e" ${halo}>cheap and steady — but between ticks lies</text>
-<text x="436" y="241" font-size="11.5" fill="#0f766e" ${halo}>the damage window: waits pile up behind</text>
-<text x="436" y="258" font-size="11.5" fill="#0f766e" ${halo}>the ring, and late detection costs more</text>
-<rect x="420" y="288" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="310" font-size="12.5" font-weight="600" fill="#166534" ${halo}>3 · when CPU utilization sags</text>
-<text x="436" y="330" font-size="11.5" fill="#0f766e" ${halo}>frozen processes do no work — idling</text>
-<text x="436" y="347" font-size="11.5" fill="#0f766e" ${halo}>processors are the disease's shadow on</text>
-<text x="436" y="364" font-size="11.5" fill="#0f766e" ${halo}>the meters; the symptom summons the walk</text>
-<rect x="420" y="394" width="336" height="34" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-<text x="588" y="415" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534" ${halo}>in this world, the cycle IS the verdict</text>
+<text x="187" y="99" text-anchor="middle" font-size="11" fill="#059669">waits for</text>
+<text x="252" y="174" font-size="11" fill="#059669">waits for</text>
+<text x="100" y="187" text-anchor="end" font-size="11" fill="#059669">waits for</text>
+<text x="189" y="296" text-anchor="middle" font-size="11.5" fill="#1e293b">rings convict: {P1, P2, P3} is the frozen set</text>
+<text x="170" y="330" text-anchor="middle" font-size="11.5" fill="#334155">the sweep is 5.2's depth-first walk</text>
+<text x="170" y="347" text-anchor="middle" font-size="11.5" fill="#334155">mark, recurse, unmark — circles only</text>
+<text x="170" y="370" text-anchor="middle" font-size="11.5" fill="#059669">each arrow — the waiter points at the</text>
+<text x="170" y="387" text-anchor="middle" font-size="11.5" fill="#059669">holder it waits on — rectangles are gone</text>
+<circle cx="348" cy="332" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="348" y="336.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P4</text>
+<text x="348" y="372" text-anchor="middle" font-size="11.5" fill="#059669">waits for nobody —</text>
+<text x="348" y="389" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">merely hungry, on no ring</text>
+<text x="588" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">when does the detector run?</text>
+<rect x="420" y="76" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="98" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>1 · on every unsatisfied request</text>
+<text x="436" y="118" font-size="11.5" fill="#334155" ${halo}>a refused ask adds an edge, a granted or</text>
+<text x="436" y="135" font-size="11.5" fill="#334155" ${halo}>ended wait deletes one — the picture stays</text>
+<text x="436" y="152" font-size="11.5" fill="#334155" ${halo}>current, and the cycle sweep runs at once</text>
+<rect x="420" y="182" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="204" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>2 · on a timer</text>
+<text x="436" y="224" font-size="11.5" fill="#334155" ${halo}>cheap and steady — but between ticks lies</text>
+<text x="436" y="241" font-size="11.5" fill="#334155" ${halo}>the damage window: waits pile up behind</text>
+<text x="436" y="258" font-size="11.5" fill="#334155" ${halo}>the ring, and late detection costs more</text>
+<rect x="420" y="288" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="310" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>3 · when CPU utilization sags</text>
+<text x="436" y="330" font-size="11.5" fill="#334155" ${halo}>frozen processes do no work — idling</text>
+<text x="436" y="347" font-size="11.5" fill="#334155" ${halo}>processors are the disease's shadow on</text>
+<text x="436" y="364" font-size="11.5" fill="#334155" ${halo}>the meters; the symptom summons the walk</text>
+<rect x="420" y="394" width="336" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+<text x="588" y="415" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" ${halo}>in this world, the cycle IS the verdict</text>
 </svg>`
 }
 
@@ -2321,40 +2321,40 @@ export const blocks54a: Block[] = [
 function os54DetectionPairSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   return `<svg viewBox="0 0 780 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The twin walks side by side. Left, the safety walk of 5.3: it reads the Need column, claim minus allocation, asks whether everyone could still finish, tests a pretend-grant state, and answers safe or unsafe with a safe sequence. Right, the detection walk of 5.4: it reads the Request column, asks whether anyone can finish as they stand, tests the real snapshot, and answers with the deadlocked set. Both share one spine: Work starts at Available, a fitting row finishes, its Allocation joins Work, and the Finish flags record the freed." font-family="ui-sans-serif, system-ui, sans-serif">
-<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="600" fill="#0f766e">the twin walks — one arithmetic, two tenses</text>
-<rect x="24" y="44" width="352" height="352" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
-<rect x="404" y="44" width="352" height="352" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
+<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="600" fill="#334155">the twin walks — one arithmetic, two tenses</text>
+<rect x="24" y="44" width="352" height="352" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
+<rect x="404" y="44" width="352" height="352" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
 <text x="200" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706" ${halo}>5.3 · THE SAFETY WALK — avoidance</text>
-<text x="580" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo}>5.4 · THE DETECTION WALK — detection</text>
-<text x="40" y="100" font-size="11.5" font-weight="600" fill="#0d9488">reads:</text>
-<text x="40" y="118" font-size="12.5" font-weight="600" fill="#166534">NEED = MAX − ALLOCATION</text>
-<text x="40" y="135" font-size="11.5" fill="#0f766e">the promise — what each process MAY still ask</text>
-<text x="40" y="164" font-size="11.5" font-weight="600" fill="#0d9488">asks:</text>
-<text x="40" y="182" font-size="12.5" font-weight="600" fill="#166534">could everyone still finish?</text>
-<text x="40" y="199" font-size="11.5" fill="#0f766e">grants are rehearsed — the future is audited</text>
-<text x="40" y="228" font-size="11.5" font-weight="600" fill="#0d9488">tests:</text>
-<text x="40" y="246" font-size="12.5" font-weight="600" fill="#166534">a pretend-grant state</text>
-<text x="40" y="263" font-size="11.5" fill="#0f766e">one hypothetical grant ahead of the real one</text>
-<text x="40" y="292" font-size="11.5" font-weight="600" fill="#0d9488">verdict:</text>
-<text x="40" y="310" font-size="12.5" font-weight="600" fill="#166534">safe / unsafe — grant or refuse</text>
-<text x="40" y="327" font-size="11.5" fill="#0f766e">output: a safe sequence, or none</text>
+<text x="580" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo}>5.4 · THE DETECTION WALK — detection</text>
+<text x="40" y="100" font-size="11.5" font-weight="600" fill="#059669">reads:</text>
+<text x="40" y="118" font-size="12.5" font-weight="600" fill="#1e293b">NEED = MAX − ALLOCATION</text>
+<text x="40" y="135" font-size="11.5" fill="#334155">the promise — what each process MAY still ask</text>
+<text x="40" y="164" font-size="11.5" font-weight="600" fill="#059669">asks:</text>
+<text x="40" y="182" font-size="12.5" font-weight="600" fill="#1e293b">could everyone still finish?</text>
+<text x="40" y="199" font-size="11.5" fill="#334155">grants are rehearsed — the future is audited</text>
+<text x="40" y="228" font-size="11.5" font-weight="600" fill="#059669">tests:</text>
+<text x="40" y="246" font-size="12.5" font-weight="600" fill="#1e293b">a pretend-grant state</text>
+<text x="40" y="263" font-size="11.5" fill="#334155">one hypothetical grant ahead of the real one</text>
+<text x="40" y="292" font-size="11.5" font-weight="600" fill="#059669">verdict:</text>
+<text x="40" y="310" font-size="12.5" font-weight="600" fill="#1e293b">safe / unsafe — grant or refuse</text>
+<text x="40" y="327" font-size="11.5" fill="#334155">output: a safe sequence, or none</text>
 <text x="200" y="380" text-anchor="middle" font-size="11.5" font-weight="600" fill="#d97706">runs BEFORE every grant — a doorman</text>
-<text x="420" y="100" font-size="11.5" font-weight="600" fill="#0d9488">reads:</text>
-<text x="420" y="118" font-size="12.5" font-weight="600" fill="#166534">REQUEST — asked for right now</text>
-<text x="420" y="135" font-size="11.5" fill="#0f766e">the present — what each process IS asking</text>
-<text x="420" y="164" font-size="11.5" font-weight="600" fill="#0d9488">asks:</text>
-<text x="420" y="182" font-size="12.5" font-weight="600" fill="#166534">can anyone finish as they stand?</text>
-<text x="420" y="199" font-size="11.5" fill="#0f766e">no rehearsal — the snapshot is audited as is</text>
-<text x="420" y="228" font-size="11.5" font-weight="600" fill="#0d9488">tests:</text>
-<text x="420" y="246" font-size="12.5" font-weight="600" fill="#166534">the real, current state</text>
-<text x="420" y="263" font-size="11.5" fill="#0f766e">nothing is pretend — the waits already exist</text>
-<text x="420" y="292" font-size="11.5" font-weight="600" fill="#0d9488">verdict:</text>
-<text x="420" y="310" font-size="12.5" font-weight="600" fill="#166534">Finish flags — a set of names</text>
-<text x="420" y="327" font-size="11.5" fill="#0f766e">output: the deadlocked set, or none</text>
-<text x="580" y="380" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ea580c">runs AFTER the freeze may have formed — an auditor</text>
-<rect x="24" y="408" width="732" height="44" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="390" y="426" text-anchor="middle" font-size="12" font-weight="600" fill="#166534" ${halo}>the shared spine: Work starts at Available · a fitting row finishes · its Allocation joins Work</text>
-<text x="390" y="444" text-anchor="middle" font-size="11.5" fill="#0f766e" ${halo}>Finish flags the freed — all true: no deadlock · some false: the false ones are the deadlocked set</text>
+<text x="420" y="100" font-size="11.5" font-weight="600" fill="#059669">reads:</text>
+<text x="420" y="118" font-size="12.5" font-weight="600" fill="#1e293b">REQUEST — asked for right now</text>
+<text x="420" y="135" font-size="11.5" fill="#334155">the present — what each process IS asking</text>
+<text x="420" y="164" font-size="11.5" font-weight="600" fill="#059669">asks:</text>
+<text x="420" y="182" font-size="12.5" font-weight="600" fill="#1e293b">can anyone finish as they stand?</text>
+<text x="420" y="199" font-size="11.5" fill="#334155">no rehearsal — the snapshot is audited as is</text>
+<text x="420" y="228" font-size="11.5" font-weight="600" fill="#059669">tests:</text>
+<text x="420" y="246" font-size="12.5" font-weight="600" fill="#1e293b">the real, current state</text>
+<text x="420" y="263" font-size="11.5" fill="#334155">nothing is pretend — the waits already exist</text>
+<text x="420" y="292" font-size="11.5" font-weight="600" fill="#059669">verdict:</text>
+<text x="420" y="310" font-size="12.5" font-weight="600" fill="#1e293b">Finish flags — a set of names</text>
+<text x="420" y="327" font-size="11.5" fill="#334155">output: the deadlocked set, or none</text>
+<text x="580" y="380" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c3aed">runs AFTER the freeze may have formed — an auditor</text>
+<rect x="24" y="408" width="732" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="390" y="426" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" ${halo}>the shared spine: Work starts at Available · a fitting row finishes · its Allocation joins Work</text>
+<text x="390" y="444" text-anchor="middle" font-size="11.5" fill="#334155" ${halo}>Finish flags the freed — all true: no deadlock · some false: the false ones are the deadlocked set</text>
 </svg>`
 }
 
@@ -2377,46 +2377,46 @@ function os54FinishGridSvg(): string {
   let left = ''
   for (let i = 0; i < 5; i++) {
     const y = 100 + i * 19
-    if (i > 0) left += `<line x1="32" y1="${y - 13}" x2="362" y2="${y - 13}" stroke="#fcd34d" stroke-width="1"/>`
-    left += `<text x="48" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">${healthy[i][0]}</text>`
-    left += `<text x="116" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${healthy[i][1]}</text>`
-    left += `<text x="182" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16a34a">${healthy[i][2]}</text>`
-    left += `<text x="284" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ea580c">${healthy[i][3]}</text>`
+    if (i > 0) left += `<line x1="32" y1="${y - 13}" x2="362" y2="${y - 13}" stroke="#94a3b8" stroke-width="1"/>`
+    left += `<text x="48" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">${healthy[i][0]}</text>`
+    left += `<text x="116" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${healthy[i][1]}</text>`
+    left += `<text x="182" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">${healthy[i][2]}</text>`
+    left += `<text x="284" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c3aed">${healthy[i][3]}</text>`
   }
   let right = ''
   for (let i = 0; i < 5; i++) {
     const y = 100 + i * 19
-    if (i > 0) right += `<line x1="418" y1="${y - 13}" x2="748" y2="${y - 13}" stroke="#fcd34d" stroke-width="1"/>`
-    right += `<text x="434" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">${frozen[i][0]}</text>`
-    right += `<text x="506" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${frozen[i][1]}</text>`
-    right += `<text x="600" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${frozen[i][2]}</text>`
-    right += `<text x="724" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${i === 0 ? '#16a34a' : '#dc2626'}">${frozen[i][3]}</text>`
+    if (i > 0) right += `<line x1="418" y1="${y - 13}" x2="748" y2="${y - 13}" stroke="#94a3b8" stroke-width="1"/>`
+    right += `<text x="434" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">${frozen[i][0]}</text>`
+    right += `<text x="506" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${frozen[i][1]}</text>`
+    right += `<text x="600" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${frozen[i][2]}</text>`
+    right += `<text x="724" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${i === 0 ? '#2563eb' : '#dc2626'}">${frozen[i][3]}</text>`
   }
   return `<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two Finish grids on the same allocation table. Left, with the healthy requests: admissions P0, P2, P3, P4, P1 climb Work from (0,0,0) to the totals (4,4,3) and every Finish flag is true — no deadlock. Right, with P2's request raised to (0,1,1): only P0 finishes, Work rests at (1,0,0), and P1, P2, P3, P4 are refused on the B and C columns — the deadlocked set." font-family="ui-sans-serif, system-ui, sans-serif">
-<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the Finish grids — same tables, two futures</text>
-<text x="197" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">HEALTHY — all five finish</text>
+<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the Finish grids — same tables, two futures</text>
+<text x="197" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">HEALTHY — all five finish</text>
 <text x="563" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">DEADLOCK — four stay false</text>
-<rect x="24" y="60" width="346" height="140" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<rect x="410" y="60" width="346" height="140" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
-<text x="48" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">P</text>
-<text x="116" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">request</text>
-<text x="182" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">order</text>
-<text x="284" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">Work after</text>
-<line x1="32" y1="87" x2="362" y2="87" stroke="#fcd34d" stroke-width="1"/>
+<rect x="24" y="60" width="346" height="140" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="410" y="60" width="346" height="140" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
+<text x="48" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">P</text>
+<text x="116" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">request</text>
+<text x="182" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">order</text>
+<text x="284" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Work after</text>
+<line x1="32" y1="87" x2="362" y2="87" stroke="#94a3b8" stroke-width="1"/>
 ${left}
-<text x="434" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">P</text>
-<text x="506" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">request</text>
-<text x="600" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">refused by (1,0,0)</text>
-<text x="726" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">Finish</text>
-<line x1="418" y1="87" x2="748" y2="87" stroke="#fcd34d" stroke-width="1"/>
+<text x="434" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">P</text>
+<text x="506" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">request</text>
+<text x="600" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">refused by (1,0,0)</text>
+<text x="726" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Finish</text>
+<line x1="418" y1="87" x2="748" y2="87" stroke="#94a3b8" stroke-width="1"/>
 ${right}
-<text x="197" y="216" text-anchor="middle" font-size="11" fill="#166534">Work: (0,0,0) → (1,0,0) → (3,0,1) → (4,1,1) → (4,2,2) → (4,4,3)</text>
-<text x="197" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">every Finish true — no deadlock</text>
-<text x="563" y="216" text-anchor="middle" font-size="11" fill="#166534">Finish false: {P1, P2, P3, P4} — the deadlocked set</text>
+<text x="197" y="216" text-anchor="middle" font-size="11" fill="#1e293b">Work: (0,0,0) → (1,0,0) → (3,0,1) → (4,1,1) → (4,2,2) → (4,4,3)</text>
+<text x="197" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">every Finish true — no deadlock</text>
+<text x="563" y="216" text-anchor="middle" font-size="11" fill="#1e293b">Finish false: {P1, P2, P3, P4} — the deadlocked set</text>
 <text x="563" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">the walk stalls at Work (1,0,0)</text>
-<rect x="24" y="252" width="732" height="58" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="390" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#166534" ${halo}>the only change: P2's request (0,0,0) → (0,1,1) — one B and one C</text>
-<text x="390" y="294" text-anchor="middle" font-size="11.5" fill="#0f766e" ${halo}>the healthy walk had a second spark — P2's zero row; the frozen walk loses it, and Work never grows past (1,0,0)</text>
+<rect x="24" y="252" width="732" height="58" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" ${halo}>the only change: P2's request (0,0,0) → (0,1,1) — one B and one C</text>
+<text x="390" y="294" text-anchor="middle" font-size="11.5" fill="#334155" ${halo}>the healthy walk had a second spark — P2's zero row; the frozen walk loses it, and Work never grows past (1,0,0)</text>
 </svg>`
 }
 
@@ -2521,62 +2521,62 @@ function os54VictimLedgerSvg(): string {
   for (let i = 0; i < factors.length; i++) {
     const y = 92 + i * 30
     rows += `<circle cx="40" cy="${y - 4}" r="2.5" fill="#d97706"/>`
-    rows += `<text x="48" y="${y}" font-size="12" font-weight="600" fill="#166534" ${halo}>${factors[i][0]}</text>`
-    rows += `<text x="60" y="${y + 14.5}" font-size="11" fill="#0f766e" ${halo}>${factors[i][1]}</text>`
+    rows += `<text x="48" y="${y}" font-size="12" font-weight="600" fill="#1e293b" ${halo}>${factors[i][0]}</text>`
+    rows += `<text x="60" y="${y + 14.5}" font-size="11" fill="#334155" ${halo}>${factors[i][1]}</text>`
   }
   return `<svg viewBox="0 0 780 416" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The victim's ledger. Left: the selection cost factors — priority, age and time invested, work remaining, resources held and still needed, rollbacks already suffered as the starvation guard, and interactive versus batch. Right: the pinned deadlock priced twice — aborting P0 returns only an A unit and the rerun convicts the same four processes; aborting P1 returns two B and the C, and every survivor finishes." font-family="ui-sans-serif, system-ui, sans-serif">
-<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the victim's ledger — pick from the convicted set</text>
-<rect x="24" y="46" width="372" height="286" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="210" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>what the selection cost weighs</text>
+<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the victim's ledger — pick from the convicted set</text>
+<rect x="24" y="46" width="372" height="286" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="210" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>what the selection cost weighs</text>
 ${rows}
 <text x="210" y="316" text-anchor="middle" font-size="11" font-style="italic" fill="#d97706" ${halo}>no universal formula — a weighting the designer fixes</text>
-<rect x="420" y="46" width="336" height="286" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-<text x="588" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>the pinned deadlock, priced twice</text>
-<rect x="436" y="84" width="304" height="108" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="420" y="46" width="336" height="286" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="588" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>the pinned deadlock, priced twice</text>
+<rect x="436" y="84" width="304" height="108" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
 <text x="444" y="104" font-size="12" font-weight="700" fill="#dc2626" ${halo}>abort P0 — the outsider</text>
 <rect x="652" y="90" width="80" height="18" rx="4" fill="#dc2626"/>
 <text x="692" y="103" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">STILL FROZEN</text>
-<text x="444" y="122" font-size="11.5" fill="#166534" ${halo}>P0 is not in the deadlocked set —</text>
-<text x="444" y="138" font-size="11.5" fill="#166534" ${halo}>the walk already finished it. Its (1,0,0)</text>
-<text x="444" y="154" font-size="11.5" fill="#166534" ${halo}>returns one A — and no stuck process</text>
-<text x="444" y="170" font-size="11.5" fill="#166534" ${halo}>is refused on A: the rerun convicts</text>
-<text x="444" y="186" font-size="11.5" fill="#166534" ${halo}>{P1, P2, P3, P4} all over again.</text>
-<rect x="436" y="204" width="304" height="108" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-<text x="444" y="224" font-size="12" font-weight="700" fill="#16a34a" ${halo}>abort P1 — a convicted holder</text>
-<rect x="664" y="210" width="64" height="18" rx="4" fill="#16a34a"/>
+<text x="444" y="122" font-size="11.5" fill="#1e293b" ${halo}>P0 is not in the deadlocked set —</text>
+<text x="444" y="138" font-size="11.5" fill="#1e293b" ${halo}>the walk already finished it. Its (1,0,0)</text>
+<text x="444" y="154" font-size="11.5" fill="#1e293b" ${halo}>returns one A — and no stuck process</text>
+<text x="444" y="170" font-size="11.5" fill="#1e293b" ${halo}>is refused on A: the rerun convicts</text>
+<text x="444" y="186" font-size="11.5" fill="#1e293b" ${halo}>{P1, P2, P3, P4} all over again.</text>
+<rect x="436" y="204" width="304" height="108" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+<text x="444" y="224" font-size="12" font-weight="700" fill="#2563eb" ${halo}>abort P1 — a convicted holder</text>
+<rect x="664" y="210" width="64" height="18" rx="4" fill="#2563eb"/>
 <text x="696" y="223" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">THAWS</text>
-<text x="444" y="242" font-size="11.5" fill="#166534" ${halo}>Its (0,2,1) returns two B and the one C —</text>
-<text x="444" y="258" font-size="11.5" fill="#166534" ${halo}>the units the frozen set starves for.</text>
-<text x="444" y="274" font-size="11.5" fill="#166534" ${halo}>Rerun: P0 → (1,2,1) → P2 → (3,2,2) →</text>
-<text x="444" y="290" font-size="11.5" fill="#166534" ${halo}>P3 → (4,3,2) → P4 → (4,4,3): all finish.</text>
-<rect x="24" y="348" width="732" height="52" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-<text x="390" y="370" text-anchor="middle" font-size="12" font-weight="600" fill="#166534" ${halo}>after every abort, the detector runs again — one victim may free the wrong units</text>
-<text x="390" y="390" text-anchor="middle" font-size="11.5" fill="#0f766e" ${halo}>and the ledger never spends the healthy: killing a finisher buys nothing at all</text>
+<text x="444" y="242" font-size="11.5" fill="#1e293b" ${halo}>Its (0,2,1) returns two B and the one C —</text>
+<text x="444" y="258" font-size="11.5" fill="#1e293b" ${halo}>the units the frozen set starves for.</text>
+<text x="444" y="274" font-size="11.5" fill="#1e293b" ${halo}>Rerun: P0 → (1,2,1) → P2 → (3,2,2) →</text>
+<text x="444" y="290" font-size="11.5" fill="#1e293b" ${halo}>P3 → (4,3,2) → P4 → (4,4,3): all finish.</text>
+<rect x="24" y="348" width="732" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="390" y="370" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" ${halo}>after every abort, the detector runs again — one victim may free the wrong units</text>
+<text x="390" y="390" text-anchor="middle" font-size="11.5" fill="#334155" ${halo}>and the ledger never spends the healthy: killing a finisher buys nothing at all</text>
 </svg>`
 }
 
 function os54CostLadderSvg(): string {
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const bars = [
-    { y: 124, fill: '#ffedd5', stroke: '#dc2626', title: '4 · abort every deadlocked process at once', sub: 'bill: all their work in one stroke — maximal loss, one pass, no reruns' },
-    { y: 200, fill: '#fef3c7', stroke: '#ea580c', title: '3 · abort one victim at a time until the walk comes clean', sub: 'bill: each victim\u2019s whole run, plus a detector rerun after every abort' },
-    { y: 276, fill: '#fef3c7', stroke: '#0d9488', title: '2 · preempt a resource and roll its holder back to a checkpoint', sub: 'bill: the work since the checkpoint, plus save and restore overhead — preemptible state only' },
-    { y: 352, fill: '#fef3c7', stroke: '#16a34a', title: '1 · ignore it — the ostrich already owns the bottom rung', sub: 'bill: nothing now · risk: the freeze stands until a human notices' },
+    { y: 124, fill: '#e2e8f0', stroke: '#dc2626', title: '4 · abort every deadlocked process at once', sub: 'bill: all their work in one stroke — maximal loss, one pass, no reruns' },
+    { y: 200, fill: '#e2e8f0', stroke: '#7c3aed', title: '3 · abort one victim at a time until the walk comes clean', sub: 'bill: each victim\u2019s whole run, plus a detector rerun after every abort' },
+    { y: 276, fill: '#e2e8f0', stroke: '#059669', title: '2 · preempt a resource and roll its holder back to a checkpoint', sub: 'bill: the work since the checkpoint, plus save and restore overhead — preemptible state only' },
+    { y: 352, fill: '#e2e8f0', stroke: '#2563eb', title: '1 · ignore it — the ostrich already owns the bottom rung', sub: 'bill: nothing now · risk: the freeze stands until a human notices' },
   ]
   let body = ''
   for (const b of bars) {
     body += `<rect x="96" y="${b.y}" width="632" height="64" rx="8" fill="${b.fill}" stroke="${b.stroke}" stroke-width="1.8"/>`
-    body += `<text x="112" y="${b.y + 24}" font-size="12.5" font-weight="600" fill="#166534" ${halo}>${b.title}</text>`
-    body += `<text x="112" y="${b.y + 42}" font-size="11.5" fill="#0f766e" ${halo}>${b.sub}</text>`
+    body += `<text x="112" y="${b.y + 24}" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>${b.title}</text>`
+    body += `<text x="112" y="${b.y + 42}" font-size="11.5" fill="#334155" ${halo}>${b.sub}</text>`
   }
   return `<svg viewBox="0 0 780 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The recovery ladder, priced from the bottom up: rung one, ignore it — the ostrich, bill nothing, risk the freeze stands; rung two, preempt a resource and roll the holder back to a checkpoint — bill the work since the checkpoint plus save and restore overhead, preemptible state only; rung three, abort one victim at a time — bill each victim's whole run plus a detector rerun per abort; rung four, abort every deadlocked process — bill all their work in one stroke." font-family="ui-sans-serif, system-ui, sans-serif">
-<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the recovery ladder — every rung is a bill</text>
+<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the recovery ladder — every rung is a bill</text>
 <line x1="72" y1="430" x2="72" y2="68" stroke="#d97706" stroke-width="1.8"/>
 <polygon points="72,60 67,72 77,72" fill="#d97706"/>
 <text x="84" y="58" font-size="11.5" font-weight="600" fill="#d97706">the bill grows</text>
 <text x="412" y="106" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626" ${halo}>no rung is cheap — the ladder only prices the damage</text>
 ${body}
-<text x="390" y="444" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>the same victim must not be chosen forever — the ledger counts rollbacks so no process starves</text>
+<text x="390" y="444" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>the same victim must not be chosen forever — the ledger counts rollbacks so no process starves</text>
 </svg>`
 }
 
@@ -2586,48 +2586,48 @@ function os54RingSolutionSvg(): string {
 <defs>
 <marker id="os54wf-arrow2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 Z" fill="#dc2626"/></marker>
 </defs>
-<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the single-instance detector — the ring of 5.2, repriced as a check</text>
+<text x="390" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the single-instance detector — the ring of 5.2, repriced as a check</text>
 <rect x="78" y="66" width="222" height="204" rx="14" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6,5"/>
 <text x="189" y="58" text-anchor="middle" font-size="11.5" font-weight="600" fill="#dc2626">frozen — deadlocked {P1, P2, P3}</text>
-<circle cx="120" cy="130" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<circle cx="255" cy="105" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<circle cx="185" cy="235" r="20" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-<text x="120" y="134.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P1</text>
-<text x="255" y="109.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P2</text>
-<text x="185" y="239.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P3</text>
+<circle cx="120" cy="130" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="255" cy="105" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="185" cy="235" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="120" y="134.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P1</text>
+<text x="255" y="109.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P2</text>
+<text x="185" y="239.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P3</text>
 <line x1="146" y1="125" x2="229" y2="110" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow2)"/>
 <line x1="242.5" y1="128" x2="197.5" y2="212" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow2)"/>
 <line x1="171.5" y1="213" x2="134" y2="152" stroke="#dc2626" stroke-width="2" marker-end="url(#os54wf-arrow2)"/>
-<text x="187" y="99" text-anchor="middle" font-size="11" fill="#0d9488">waits for</text>
-<text x="252" y="174" font-size="11" fill="#0d9488">waits for</text>
-<text x="100" y="187" text-anchor="end" font-size="11" fill="#0d9488">waits for</text>
-<text x="189" y="296" text-anchor="middle" font-size="11.5" fill="#166534">rings convict: {P1, P2, P3} is the frozen set</text>
-<text x="170" y="330" text-anchor="middle" font-size="11.5" fill="#0f766e">the sweep is 5.2's depth-first walk</text>
-<text x="170" y="347" text-anchor="middle" font-size="11.5" fill="#0f766e">mark, recurse, unmark — circles only</text>
-<text x="170" y="370" text-anchor="middle" font-size="11.5" fill="#0d9488">each arrow — the waiter points at the</text>
-<text x="170" y="387" text-anchor="middle" font-size="11.5" fill="#0d9488">holder it waits on — rectangles are gone</text>
-<circle cx="348" cy="332" r="20" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-<text x="348" y="336.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#166534" ${halo}>P4</text>
-<text x="348" y="372" text-anchor="middle" font-size="11.5" fill="#0d9488">waits for nobody —</text>
-<text x="348" y="389" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16a34a">merely hungry, on no ring</text>
-<text x="588" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">when does the detector run?</text>
-<rect x="420" y="76" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="98" font-size="12.5" font-weight="600" fill="#166534" ${halo}>1 · on every unsatisfied request</text>
-<text x="436" y="118" font-size="11.5" fill="#0f766e" ${halo}>a refused ask adds an edge, a granted or</text>
-<text x="436" y="135" font-size="11.5" fill="#0f766e" ${halo}>ended wait deletes one — the picture stays</text>
-<text x="436" y="152" font-size="11.5" fill="#0f766e" ${halo}>current, and the cycle sweep runs at once</text>
-<rect x="420" y="182" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="204" font-size="12.5" font-weight="600" fill="#166534" ${halo}>2 · on a timer</text>
-<text x="436" y="224" font-size="11.5" fill="#0f766e" ${halo}>cheap and steady — but between ticks lies</text>
-<text x="436" y="241" font-size="11.5" fill="#0f766e" ${halo}>the damage window: waits pile up behind</text>
-<text x="436" y="258" font-size="11.5" fill="#0f766e" ${halo}>the ring, and late detection costs more</text>
-<rect x="420" y="288" width="336" height="94" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="436" y="310" font-size="12.5" font-weight="600" fill="#166534" ${halo}>3 · when CPU utilization sags</text>
-<text x="436" y="330" font-size="11.5" fill="#0f766e" ${halo}>frozen processes do no work — idling</text>
-<text x="436" y="347" font-size="11.5" fill="#0f766e" ${halo}>processors are the disease's shadow on</text>
-<text x="436" y="364" font-size="11.5" fill="#0f766e" ${halo}>the meters; the symptom summons the walk</text>
-<rect x="420" y="394" width="336" height="34" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-<text x="588" y="415" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534" ${halo}>in this world, the cycle IS the verdict</text>
+<text x="187" y="99" text-anchor="middle" font-size="11" fill="#059669">waits for</text>
+<text x="252" y="174" font-size="11" fill="#059669">waits for</text>
+<text x="100" y="187" text-anchor="end" font-size="11" fill="#059669">waits for</text>
+<text x="189" y="296" text-anchor="middle" font-size="11.5" fill="#1e293b">rings convict: {P1, P2, P3} is the frozen set</text>
+<text x="170" y="330" text-anchor="middle" font-size="11.5" fill="#334155">the sweep is 5.2's depth-first walk</text>
+<text x="170" y="347" text-anchor="middle" font-size="11.5" fill="#334155">mark, recurse, unmark — circles only</text>
+<text x="170" y="370" text-anchor="middle" font-size="11.5" fill="#059669">each arrow — the waiter points at the</text>
+<text x="170" y="387" text-anchor="middle" font-size="11.5" fill="#059669">holder it waits on — rectangles are gone</text>
+<circle cx="348" cy="332" r="20" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+<text x="348" y="336.5" text-anchor="middle" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>P4</text>
+<text x="348" y="372" text-anchor="middle" font-size="11.5" fill="#059669">waits for nobody —</text>
+<text x="348" y="389" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">merely hungry, on no ring</text>
+<text x="588" y="56" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">when does the detector run?</text>
+<rect x="420" y="76" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="98" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>1 · on every unsatisfied request</text>
+<text x="436" y="118" font-size="11.5" fill="#334155" ${halo}>a refused ask adds an edge, a granted or</text>
+<text x="436" y="135" font-size="11.5" fill="#334155" ${halo}>ended wait deletes one — the picture stays</text>
+<text x="436" y="152" font-size="11.5" fill="#334155" ${halo}>current, and the cycle sweep runs at once</text>
+<rect x="420" y="182" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="204" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>2 · on a timer</text>
+<text x="436" y="224" font-size="11.5" fill="#334155" ${halo}>cheap and steady — but between ticks lies</text>
+<text x="436" y="241" font-size="11.5" fill="#334155" ${halo}>the damage window: waits pile up behind</text>
+<text x="436" y="258" font-size="11.5" fill="#334155" ${halo}>the ring, and late detection costs more</text>
+<rect x="420" y="288" width="336" height="94" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="436" y="310" font-size="12.5" font-weight="600" fill="#1e293b" ${halo}>3 · when CPU utilization sags</text>
+<text x="436" y="330" font-size="11.5" fill="#334155" ${halo}>frozen processes do no work — idling</text>
+<text x="436" y="347" font-size="11.5" fill="#334155" ${halo}>processors are the disease's shadow on</text>
+<text x="436" y="364" font-size="11.5" fill="#334155" ${halo}>the meters; the symptom summons the walk</text>
+<rect x="420" y="394" width="336" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+<text x="588" y="415" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" ${halo}>in this world, the cycle IS the verdict</text>
 </svg>`
 }
 
@@ -2650,46 +2650,46 @@ function os54FinishGridSolutionSvg(): string {
   let left = ''
   for (let i = 0; i < 5; i++) {
     const y = 100 + i * 19
-    if (i > 0) left += `<line x1="32" y1="${y - 13}" x2="362" y2="${y - 13}" stroke="#fcd34d" stroke-width="1"/>`
-    left += `<text x="48" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">${healthy[i][0]}</text>`
-    left += `<text x="116" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${healthy[i][1]}</text>`
-    left += `<text x="182" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#16a34a">${healthy[i][2]}</text>`
-    left += `<text x="284" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ea580c">${healthy[i][3]}</text>`
+    if (i > 0) left += `<line x1="32" y1="${y - 13}" x2="362" y2="${y - 13}" stroke="#94a3b8" stroke-width="1"/>`
+    left += `<text x="48" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">${healthy[i][0]}</text>`
+    left += `<text x="116" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${healthy[i][1]}</text>`
+    left += `<text x="182" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#2563eb">${healthy[i][2]}</text>`
+    left += `<text x="284" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#7c3aed">${healthy[i][3]}</text>`
   }
   let right = ''
   for (let i = 0; i < 5; i++) {
     const y = 100 + i * 19
-    if (i > 0) right += `<line x1="418" y1="${y - 13}" x2="748" y2="${y - 13}" stroke="#fcd34d" stroke-width="1"/>`
-    right += `<text x="434" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534">${frozen[i][0]}</text>`
-    right += `<text x="506" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${frozen[i][1]}</text>`
-    right += `<text x="600" y="${y}" text-anchor="middle" font-size="11.5" fill="#166534">${frozen[i][2]}</text>`
-    right += `<text x="724" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${i === 0 ? '#16a34a' : '#dc2626'}">${frozen[i][3]}</text>`
+    if (i > 0) right += `<line x1="418" y1="${y - 13}" x2="748" y2="${y - 13}" stroke="#94a3b8" stroke-width="1"/>`
+    right += `<text x="434" y="${y}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b">${frozen[i][0]}</text>`
+    right += `<text x="506" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${frozen[i][1]}</text>`
+    right += `<text x="600" y="${y}" text-anchor="middle" font-size="11.5" fill="#1e293b">${frozen[i][2]}</text>`
+    right += `<text x="724" y="${y}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${i === 0 ? '#2563eb' : '#dc2626'}">${frozen[i][3]}</text>`
   }
   return `<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two Finish grids on the same allocation table. Left, with the healthy requests: admissions P0, P2, P3, P4, P1 climb Work from (0,0,0) to the totals (4,4,3) and every Finish flag is true — no deadlock. Right, with P2's request raised to (0,1,1): only P0 finishes, Work rests at (1,0,0), and P1, P2, P3, P4 are refused on the B and C columns — the deadlocked set." font-family="ui-sans-serif, system-ui, sans-serif">
-<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0f766e">the Finish grids — same tables, two futures</text>
-<text x="197" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#16a34a">HEALTHY — all five finish</text>
+<text x="390" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#334155">the Finish grids — same tables, two futures</text>
+<text x="197" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#2563eb">HEALTHY — all five finish</text>
 <text x="563" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626">DEADLOCK — four stay false</text>
-<rect x="24" y="60" width="346" height="140" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<rect x="410" y="60" width="346" height="140" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
-<text x="48" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">P</text>
-<text x="116" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">request</text>
-<text x="182" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">order</text>
-<text x="284" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">Work after</text>
-<line x1="32" y1="87" x2="362" y2="87" stroke="#fcd34d" stroke-width="1"/>
+<rect x="24" y="60" width="346" height="140" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="410" y="60" width="346" height="140" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
+<text x="48" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">P</text>
+<text x="116" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">request</text>
+<text x="182" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">order</text>
+<text x="284" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Work after</text>
+<line x1="32" y1="87" x2="362" y2="87" stroke="#94a3b8" stroke-width="1"/>
 ${left}
-<text x="434" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">P</text>
-<text x="506" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">request</text>
-<text x="600" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">refused by (1,0,0)</text>
-<text x="726" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#0f766e">Finish</text>
-<line x1="418" y1="87" x2="748" y2="87" stroke="#fcd34d" stroke-width="1"/>
+<text x="434" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">P</text>
+<text x="506" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">request</text>
+<text x="600" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">refused by (1,0,0)</text>
+<text x="726" y="78" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Finish</text>
+<line x1="418" y1="87" x2="748" y2="87" stroke="#94a3b8" stroke-width="1"/>
 ${right}
-<text x="197" y="216" text-anchor="middle" font-size="11" fill="#166534">Work: (0,0,0) → (1,0,0) → (3,0,1) → (4,1,1) → (4,2,2) → (4,4,3)</text>
-<text x="197" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#16a34a">every Finish true — no deadlock</text>
-<text x="563" y="216" text-anchor="middle" font-size="11" fill="#166534">Finish false: {P1, P2, P3, P4} — the deadlocked set</text>
+<text x="197" y="216" text-anchor="middle" font-size="11" fill="#1e293b">Work: (0,0,0) → (1,0,0) → (3,0,1) → (4,1,1) → (4,2,2) → (4,4,3)</text>
+<text x="197" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#2563eb">every Finish true — no deadlock</text>
+<text x="563" y="216" text-anchor="middle" font-size="11" fill="#1e293b">Finish false: {P1, P2, P3, P4} — the deadlocked set</text>
 <text x="563" y="234" text-anchor="middle" font-size="12" font-weight="600" fill="#dc2626">the walk stalls at Work (1,0,0)</text>
-<rect x="24" y="252" width="732" height="58" rx="8" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="390" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#166534" ${halo}>the only change: P2's request (0,0,0) → (0,1,1) — one B and one C</text>
-<text x="390" y="294" text-anchor="middle" font-size="11.5" fill="#0f766e" ${halo}>the healthy walk had a second spark — P2's zero row; the frozen walk loses it, and Work never grows past (1,0,0)</text>
+<rect x="24" y="252" width="732" height="58" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="274" text-anchor="middle" font-size="12" font-weight="600" fill="#1e293b" ${halo}>the only change: P2's request (0,0,0) → (0,1,1) — one B and one C</text>
+<text x="390" y="294" text-anchor="middle" font-size="11.5" fill="#334155" ${halo}>the healthy walk had a second spark — P2's zero row; the frozen walk loses it, and Work never grows past (1,0,0)</text>
 </svg>`
 }
 
@@ -2941,27 +2941,27 @@ function os5RUnitMapSvg(): string {
   }
   const boxes = [
     {
-      x: 24, fill: '#ffedd5', stroke: '#0d9488', title: 'CH. 4 · THE HANDOFF',
+      x: 24, fill: '#e2e8f0', stroke: '#059669', title: 'CH. 4 · THE HANDOFF',
       lines: ['the two-lock cycle, named', 'in one sentence: P0 holds', 'S0 and wants S1; P1 holds S1', 'and wants S0 — plus a table', 'of frozen diners, each with', 'one chopstick and a stare'],
     },
     {
-      x: 288, fill: '#fef3c7', stroke: '#16a34a', title: '5.1 · THE ANATOMY',
+      x: 288, fill: '#e2e8f0', stroke: '#2563eb', title: '5.1 · THE ANATOMY',
       lines: ['the four conditions,', 'derived from the witness', '— not memorized; each', 'with its counterfactual', 'escape; starvation is a', 'queue, deadlock a ring'],
     },
     {
-      x: 552, fill: '#fef3c7', stroke: '#16a34a', title: '5.2 · THE PICTURE',
+      x: 552, fill: '#e2e8f0', stroke: '#2563eb', title: '5.2 · THE PICTURE',
       lines: ['the RAG: circles,', 'rectangles, one dot per', 'instance, two arrows;', 'one dot — the cycle IS', 'the verdict; many dots —', 'necessary, not sufficient'],
     },
     {
-      x: 816, fill: '#fef3c7', stroke: '#16a34a', title: '5.3 · THE CURES, PRICED',
+      x: 816, fill: '#e2e8f0', stroke: '#2563eb', title: '5.3 · THE CURES, PRICED',
       lines: ['four doors, four bills;', 'the Banker on our ledger:', 'totals (9,4,7), vault', '(4,1,2); P3 the only', 'opening; Work climbs to', '(9,4,7); P0\u2019s ask refused'],
     },
     {
-      x: 1080, fill: '#fef3c7', stroke: '#16a34a', title: '5.4 · THE CONFESSION',
+      x: 1080, fill: '#e2e8f0', stroke: '#2563eb', title: '5.4 · THE CONFESSION',
       lines: ['the wait-for census: a', '3-cycle, hungry P4', 'outside; the matrix walk', 'healthy to (4,4,3) vs', 'stuck at (1,0,0) — the', 'set {P1,P2,P3,P4} frozen'],
     },
     {
-      x: 1344, fill: '#ffedd5', stroke: '#0d9488', title: 'CH. 6 · MEMORY MGMT',
+      x: 1344, fill: '#e2e8f0', stroke: '#059669', title: 'CH. 6 · MEMORY MGMT',
       lines: ['the resource classes', 'return as customers:', 'pages that can be saved,', 'revoked and restored —', 'the great preemptible', 'resource, at the door'],
     },
   ]
@@ -2970,11 +2970,11 @@ function os5RUnitMapSvg(): string {
     const cx = b.x + 110
     let lines = ''
     for (let i = 0; i < b.lines.length; i++) {
-      lines += `\n<text x="${b.x + 14}" y="${154 + i * 22}" font-size="11.5" fill="#166534">${b.lines[i]}</text>`
+      lines += `\n<text x="${b.x + 14}" y="${154 + i * 22}" font-size="11.5" fill="#1e293b">${b.lines[i]}</text>`
     }
     body += `
 <rect x="${b.x}" y="96" width="220" height="210" rx="10" fill="${b.fill}" stroke="${b.stroke}" stroke-width="1.6"/>
-<text x="${cx}" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${b.title}</text>${lines}`
+<text x="${cx}" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${b.title}</text>${lines}`
   }
   let bridges = ''
   for (let i = 0; i < 5; i++) {
@@ -2988,14 +2988,14 @@ ${head(x2, 201, 1, 0, '#d97706')}
 <text x="${mid}" y="178.5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${i + 1}</text>`
   }
   return `<svg viewBox="0 0 1600 404" role="img" aria-label="The Deadlocks unit as one chain: chapter 4 hands off the named two-lock cycle to lesson 5.1, the anatomy of four conditions; the fourth condition, drawn as a ring, carries 5.1 to 5.2, the resource-allocation graph; the counterfactuals, repriced as prevention doors, carry 5.2 to 5.3, the Banker\u2019s ledger with totals (9,4,7) and vault (4,1,2); the refused premium carries 5.3 to 5.4, detection and recovery with the frozen set; and the resource classes return as chapter 6\u2019s customers." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="120" cy="80" r="2"/><circle cx="480" cy="72" r="2"/><circle cx="900" cy="82" r="2"/><circle cx="1290" cy="70" r="2"/><circle cx="1520" cy="86" r="2"/>
     <circle cx="80" cy="330" r="2"/><circle cx="640" cy="338" r="2"/><circle cx="1050" cy="326" r="2"/><circle cx="1430" cy="336" r="2"/><circle cx="290" cy="332" r="2"/>
   </g>
-  <text x="800" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>THE DEADLOCKS UNIT AS ONE CHAIN — four seats, four engine-verified flagships</text>
-  <text x="800" y="66" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the bridges carry the fact the next seat could not have worked without</text>${body}${bridges}
-  <text x="800" y="348" text-anchor="middle" font-size="12.5" fill="#166534" ${halo}>① the ghost, named in one sentence · ② the fourth condition, drawn as a ring · ③ the counterfactuals, repriced as doors</text>
-  <text x="800" y="372" text-anchor="middle" font-size="12.5" fill="#166534" ${halo}>④ the confession — let it happen, find it, pay for it · ⑤ the resource classes return as customers</text>
+  <text x="800" y="42" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>THE DEADLOCKS UNIT AS ONE CHAIN — four seats, four engine-verified flagships</text>
+  <text x="800" y="66" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the bridges carry the fact the next seat could not have worked without</text>${body}${bridges}
+  <text x="800" y="348" text-anchor="middle" font-size="12.5" fill="#1e293b" ${halo}>① the ghost, named in one sentence · ② the fourth condition, drawn as a ring · ③ the counterfactuals, repriced as doors</text>
+  <text x="800" y="372" text-anchor="middle" font-size="12.5" fill="#1e293b" ${halo}>④ the confession — let it happen, find it, pay for it · ⑤ the resource classes return as customers</text>
 </svg>`
 }
 
@@ -3103,7 +3103,7 @@ function os5RBloodlinesSvg(): string {
   }
   const lanes = [
     {
-      y: 68, fill: '#fef3c7', name: ['THE', 'CONDITION', 'LINE'],
+      y: 68, fill: '#e2e8f0', name: ['THE', 'CONDITION', 'LINE'],
       cells: [
         ['the four conditions,', 'read off the witness —', 'each with its escape'],
         ['the fourth condition', 'drawn: the circular wait', 'becomes a visible ring'],
@@ -3112,7 +3112,7 @@ function os5RBloodlinesSvg(): string {
       ],
     },
     {
-      y: 206, fill: '#ffedd5', name: ['THE', 'STATE', 'LINE'],
+      y: 206, fill: '#e2e8f0', name: ['THE', 'STATE', 'LINE'],
       cells: [
         ['the snapshot: two tables —', 'who holds what,', 'who wants what'],
         ['the verdicts: one dot', 'decides; many dots only', 'warn — then project'],
@@ -3121,7 +3121,7 @@ function os5RBloodlinesSvg(): string {
       ],
     },
     {
-      y: 344, fill: '#fef3c7', name: ['THE', 'COST', 'LINE'],
+      y: 344, fill: '#e2e8f0', name: ['THE', 'COST', 'LINE'],
       cells: [
         ['the two resource axes', 'are the price list of', 'every cure on the floor'],
         ['the picture is free —', 'bookkeeping the kernel', 'already keeps'],
@@ -3135,22 +3135,22 @@ function os5RBloodlinesSvg(): string {
   const colHeads = ['5.1 · ANATOMY', '5.2 · PICTURE', '5.3 · PRICES', '5.4 · CONFESSION']
   let headers = ''
   for (let i = 0; i < 4; i++) {
-    headers += `\n<text x="${colX[i] + 100}" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488" ${halo}>${colHeads[i]}</text>`
+    headers += `\n<text x="${colX[i] + 100}" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" ${halo}>${colHeads[i]}</text>`
   }
   let body = ''
   for (const lane of lanes) {
     const c = lane.y + 59
     body += `
-<text x="85" y="${c - 14}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[0]}</text>
-<text x="85" y="${c + 3}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[1]}</text>
-<text x="85" y="${c + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[2]}</text>`
+<text x="85" y="${c - 14}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[0]}</text>
+<text x="85" y="${c + 3}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[1]}</text>
+<text x="85" y="${c + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[2]}</text>`
     for (let i = 0; i < 4; i++) {
       const cx = colX[i] + 100
       body += `
-<rect x="${colX[i]}" y="${lane.y}" width="${colW}" height="118" rx="8" fill="${lane.fill}" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="${lane.y + 44}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][0]}</text>
-<text x="${cx}" y="${lane.y + 63}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][1]}</text>
-<text x="${cx}" y="${lane.y + 82}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][2]}</text>`
+<rect x="${colX[i]}" y="${lane.y}" width="${colW}" height="118" rx="8" fill="${lane.fill}" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="${lane.y + 44}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][0]}</text>
+<text x="${cx}" y="${lane.y + 63}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][1]}</text>
+<text x="${cx}" y="${lane.y + 82}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][2]}</text>`
       if (i < 3) {
         body += `
 <line x1="${colX[i] + 202}" y1="${c}" x2="${colX[i] + 212}" y2="${c}" stroke="#d97706" stroke-width="1.5"/>
@@ -3159,9 +3159,9 @@ ${head(colX[i] + 222, c, 1, 0, '#d97706')}`
     }
   }
   return `<svg viewBox="0 0 1080 500" role="img" aria-label="The three bloodlines of the Deadlocks unit traced across the four seats: the condition line runs from the derived conditions through the drawn ring to the priced doors and the walls detection leaves intact; the state line runs from the kernel\u2019s two tables through the graph verdicts to the Banker\u2019s walk with Work climbing from (4,1,2) to (9,4,7) and the detection walk healthy to (4,4,3) or stuck at (1,0,0); the cost line runs from the resource axes\u2019 price list through the doors\u2019 bills and the banker\u2019s premium to recovery\u2019s census." ${font}>
-  <text x="540" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE THREE BLOODLINES — the condition line · the state line · the cost line</text>
-  <line x1="156" y1="44" x2="156" y2="470" stroke="#fcd34d" stroke-width="1"/>${headers}${body}
-  <text x="540" y="486" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>read each lane left to right — each seat inherits one question from the seat before it</text>
+  <text x="540" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE THREE BLOODLINES — the condition line · the state line · the cost line</text>
+  <line x1="156" y1="44" x2="156" y2="470" stroke="#94a3b8" stroke-width="1"/>${headers}${body}
+  <text x="540" y="486" text-anchor="middle" font-size="12" fill="#059669" ${halo}>read each lane left to right — each seat inherits one question from the seat before it</text>
 </svg>`
 }
 
@@ -3269,25 +3269,25 @@ function os5RCostLadderSvg(): string {
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const cols = [
     {
-      x: 22, fill: '#fef3c7', head: 'THE OSTRICH',
+      x: 22, fill: '#e2e8f0', head: 'THE OSTRICH',
       buys: ['zero standing cost —', 'the system runs untouched'],
       bills: ['the rare freeze rots', 'until a human reboots;', 'discipline is delegated'],
       chip: ['shipped by most kernels', '— Linux and Windows'],
     },
     {
-      x: 209, fill: '#ffedd5', head: 'PREVENTION',
+      x: 209, fill: '#e2e8f0', head: 'PREVENTION',
       buys: ['the deadlock cannot', 'form — one wall broken'],
       bills: ['idle units + starvation;', 'preemptible state only;', 'global discipline'],
       chip: ['the staircase is the', 'affordable door'],
     },
     {
-      x: 396, fill: '#fef3c7', head: 'AVOIDANCE',
+      x: 396, fill: '#e2e8f0', head: 'AVOIDANCE',
       buys: ['never exits the safe', 'region — the wheel stays'],
       bills: ['the claim fiction; a walk', 'per grant (m × n²);', 'affordable asks refused'],
       chip: ['the claim fiction keeps', 'it out of the kernels'],
     },
     {
-      x: 583, fill: '#ffedd5', head: 'DETECT + RECOVER',
+      x: 583, fill: '#e2e8f0', head: 'DETECT + RECOVER',
       buys: ['the freeze is found,', 'named, and paid for'],
       bills: ['a walk on the request', 'tables; victims by cost;', 'total rollback; the guard'],
       chip: ['the databases\u2019 family —', 'declared lock intents'],
@@ -3297,25 +3297,25 @@ function os5RCostLadderSvg(): string {
   for (const c of cols) {
     const cx = c.x + 90
     body += `
-<rect x="${c.x}" y="64" width="180" height="262" rx="10" fill="${c.fill}" stroke="#16a34a" stroke-width="1.5"/>
-<rect x="${c.x + 8}" y="72" width="164" height="26" rx="6" fill="#16a34a"/>
+<rect x="${c.x}" y="64" width="180" height="262" rx="10" fill="${c.fill}" stroke="#2563eb" stroke-width="1.5"/>
+<rect x="${c.x + 8}" y="72" width="164" height="26" rx="6" fill="#2563eb"/>
 <text x="${cx}" y="90" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${c.head}</text>
-<text x="${c.x + 12}" y="118" font-size="10.5" font-weight="700" fill="#0f766e" ${halo}>BUYS</text>
-<text x="${c.x + 12}" y="136" font-size="11" fill="#0f766e" ${halo}>${c.buys[0]}</text>
-<text x="${c.x + 12}" y="154" font-size="11" fill="#0f766e" ${halo}>${c.buys[1]}</text>
+<text x="${c.x + 12}" y="118" font-size="10.5" font-weight="700" fill="#334155" ${halo}>BUYS</text>
+<text x="${c.x + 12}" y="136" font-size="11" fill="#334155" ${halo}>${c.buys[0]}</text>
+<text x="${c.x + 12}" y="154" font-size="11" fill="#334155" ${halo}>${c.buys[1]}</text>
 <text x="${c.x + 12}" y="184" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>BILLS</text>
-<text x="${c.x + 12}" y="202" font-size="11" fill="#166534" ${halo}>${c.bills[0]}</text>
-<text x="${c.x + 12}" y="220" font-size="11" fill="#166534" ${halo}>${c.bills[1]}</text>
-<text x="${c.x + 12}" y="238" font-size="11" fill="#166534" ${halo}>${c.bills[2]}</text>
-<rect x="${c.x + 10}" y="254" width="160" height="50" rx="8" fill="#fcd34d" fill-opacity="0.45" stroke="#ea580c" stroke-width="1.2"/>
-<text x="${cx}" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo}>${c.chip[0]}</text>
-<text x="${cx}" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo}>${c.chip[1]}</text>`
+<text x="${c.x + 12}" y="202" font-size="11" fill="#1e293b" ${halo}>${c.bills[0]}</text>
+<text x="${c.x + 12}" y="220" font-size="11" fill="#1e293b" ${halo}>${c.bills[1]}</text>
+<text x="${c.x + 12}" y="238" font-size="11" fill="#1e293b" ${halo}>${c.bills[2]}</text>
+<rect x="${c.x + 10}" y="254" width="160" height="50" rx="8" fill="#94a3b8" fill-opacity="0.45" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="${cx}" y="274" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo}>${c.chip[0]}</text>
+<text x="${cx}" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo}>${c.chip[1]}</text>`
   }
   return `<svg viewBox="0 0 780 392" role="img" aria-label="The honest price ladder: four postures as columns. The ostrich buys zero standing cost and pays with the rare freeze that rots until a human reboots — shipped by most kernels, Linux and Windows included. Prevention buys a deadlock that cannot form and pays idle units, starvation, preemptible state only, and global discipline — the staircase is the affordable door. Avoidance buys never leaving the safe region and pays the claim fiction, a safety walk per grant, and refused-but-affordable requests. Detection and recovery buy a freeze that is found and named, and pay the walk, victims by cost, total rollback, and the wait-count guard — the databases\u2019 family." ${font}>
-  <text x="390" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>THE HONEST PRICE LADDER — four postures, four bills</text>
-  <text x="390" y="48" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the ostrich\u2019s arithmetic: the event is rare, the cures charge rent every day</text>${body}
-  <text x="390" y="352" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>prevention and avoidance buy the same guarantee — never deadlocked — in different currencies;</text>
-  <text x="390" y="372" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>detection buys honesty, and the ostrich buys nothing — until the month it pays everything</text>
+  <text x="390" y="28" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>THE HONEST PRICE LADDER — four postures, four bills</text>
+  <text x="390" y="48" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the ostrich\u2019s arithmetic: the event is rare, the cures charge rent every day</text>${body}
+  <text x="390" y="352" text-anchor="middle" font-size="12" fill="#059669" ${halo}>prevention and avoidance buy the same guarantee — never deadlocked — in different currencies;</text>
+  <text x="390" y="372" text-anchor="middle" font-size="12" fill="#059669" ${halo}>detection buys honesty, and the ostrich buys nothing — until the month it pays everything</text>
 </svg>`
 }
 
@@ -3323,36 +3323,36 @@ function os5RSelfTestLedgerSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const chip = (x: number, y: number, w: number, t: string): string =>
-    `<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-<text x="${x + w / 2}" y="${y + 15}" font-size="10.5" fill="#166534" text-anchor="middle" ${halo}>${t}</text>`
+    `<rect x="${x}" y="${y}" width="${w}" height="22" rx="11" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+<text x="${x + w / 2}" y="${y + 15}" font-size="10.5" fill="#1e293b" text-anchor="middle" ${halo}>${t}</text>`
   return `<svg viewBox="0 0 760 420" role="img" aria-label="The self-test ladder\u2019s grading design: a three-rung ladder of ten questions — four L1 recall questions on the four conditions, the graph verdicts, the banker\u2019s tables and the recovery census; four L2 combine questions on the two-instance counterexample, the safety walk from (4,1,2) to (9,4,7), the refused request (2,1,1), and the detection walk; two L3 synthesize questions assigning cure families — with the honest bar on the right: own the L1 answers verbatim, walk every L2 question cold, defend one L3 in full sentences; anything less names the seat to restudy." ${font}>
   <defs>
     <marker id="o5RstArr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
       <path d="M 0 1 L 9 5 L 0 9 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="46" font-size="13" font-weight="700" fill="#166534" text-anchor="middle" ${halo}>THE SELF-TEST LADDER · 10 QUESTIONS · 3 RUNGS</text>
-  <rect x="140" y="90" width="420" height="90" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="160" y="112" font-size="12" font-weight="700" fill="#166534" ${halo}>L3 · SYNTHESIZE — 2 questions</text>
+  <text x="380" y="46" font-size="13" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>THE SELF-TEST LADDER · 10 QUESTIONS · 3 RUNGS</text>
+  <rect x="140" y="90" width="420" height="90" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="160" y="112" font-size="12" font-weight="700" fill="#1e293b" ${halo}>L3 · SYNTHESIZE — 2 questions</text>
   ${chip(154, 126, 195, '9 · controller vs file server')}
   ${chip(358, 126, 195, '10 · the database vs the kernel')}
-  <rect x="90" y="190" width="470" height="90" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="110" y="212" font-size="12" font-weight="700" fill="#166534" ${halo}>L2 · COMBINE — 4 questions</text>
+  <rect x="90" y="190" width="470" height="90" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="110" y="212" font-size="12" font-weight="700" fill="#1e293b" ${halo}>L2 · COMBINE — 4 questions</text>
   ${chip(104, 226, 215, '5 · the two-instance counterexample')}
   ${chip(330, 226, 215, '6 · the walk: (4,1,2) → (9,4,7)')}
   ${chip(104, 252, 215, '7 · P0\u2019s (2,1,1) — refused')}
   ${chip(330, 252, 215, '8 · the detection walk, twice')}
-  <rect x="40" y="290" width="520" height="90" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="60" y="312" font-size="12" font-weight="700" fill="#166534" ${halo}>L1 · RECALL — 4 questions</text>
+  <rect x="40" y="290" width="520" height="90" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="60" y="312" font-size="12" font-weight="700" fill="#1e293b" ${halo}>L1 · RECALL — 4 questions</text>
   ${chip(54, 326, 242, '1 · the four conditions + escapes')}
   ${chip(314, 326, 242, '2 · the grammar, the two verdicts')}
   ${chip(54, 352, 242, '3 · the banker\u2019s four tables')}
   ${chip(314, 352, 242, '4 · the recovery census')}
   <path d="M 20 375 L 20 285 L 70 285 L 70 185 L 120 185 L 120 135 L 130 135" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#o5RstArr)"/>
   <text x="24" y="397" font-size="10.5" fill="#d97706" ${halo}>the climb</text>
-  <rect x="580" y="90" width="160" height="290" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text x="660" y="116" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle" ${halo}>THE HONEST BAR</text>
-  <g font-size="10.5" fill="#166534" text-anchor="middle" ${halo}>
+  <rect x="580" y="90" width="160" height="290" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text x="660" y="116" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle" ${halo}>THE HONEST BAR</text>
+  <g font-size="10.5" fill="#1e293b" text-anchor="middle" ${halo}>
     <text x="660" y="142">own all four L1</text>
     <text x="660" y="158">answers verbatim</text>
     <text x="660" y="192">walk every L2</text>
@@ -3364,7 +3364,7 @@ function os5RSelfTestLedgerSvg(): string {
     <text x="660" y="342">then return on</text>
     <text x="660" y="358">the drill week</text>
   </g>
-  <g stroke="#fcd34d" stroke-width="1">
+  <g stroke="#94a3b8" stroke-width="1">
     <line x1="600" y1="170" x2="720" y2="170"/>
     <line x1="600" y1="220" x2="720" y2="220"/>
     <line x1="600" y1="270" x2="720" y2="270"/>
@@ -3390,30 +3390,30 @@ function os5RWeekPlanSvg(): string {
     const x = 18 + i * 104
     const cx = x + 49
     const d = days[i]
-    const fill = d.keeper ? '#fef3c7' : '#ffedd5'
-    const chipStroke = d.keeper ? '#0f766e' : '#d97706'
+    const fill = d.keeper ? '#e2e8f0' : '#e2e8f0'
+    const chipStroke = d.keeper ? '#334155' : '#d97706'
     const chipText = d.keeper ? 'KEEPER' : 'FORGETTABLE'
     body += `
-  <rect x="${x}" y="70" width="98" height="210" rx="10" fill="${fill}" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${cx}" y="92" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" ${halo}>${d.title}</text>
-  <g font-size="10" fill="#0f766e" text-anchor="middle" ${halo}>
+  <rect x="${x}" y="70" width="98" height="210" rx="10" fill="${fill}" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="${cx}" y="92" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>${d.title}</text>
+  <g font-size="10" fill="#334155" text-anchor="middle" ${halo}>
     <text x="${cx}" y="118">${d.lines[0]}</text>
     <text x="${cx}" y="134">${d.lines[1]}</text>
     <text x="${cx}" y="150">${d.lines[2]}</text>
     <text x="${cx}" y="166">${d.lines[3]}</text>
     <text x="${cx}" y="182">${d.lines[4]}</text>
   </g>
-  <rect x="${x + 12}" y="240" width="74" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
+  <rect x="${x + 12}" y="240" width="74" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
   <text x="${cx}" y="254" font-size="10" font-weight="700" fill="${chipStroke}" text-anchor="middle" ${halo}>${chipText}</text>`
   }
   return `<svg viewBox="0 0 770 360" role="img" aria-label="The one-week drill calendar: day 1 re-derive the four conditions with their escapes; day 2 the two cycle verdicts and the wait-for projection; day 3 name the banker\u2019s tables and the claim-edge vocabulary; day 4 the ledger cold — vault (4,1,2), P3 opens alone, Work climbs to (9,4,7), P0 waits; day 5 the recovery vocabulary; day 6 the detection walk — healthy (4,4,3), stuck (1,0,0), the frozen set; day 7 the full ten-question ladder again — keepers re-derived, forgettables only re-named." ${font}>
-  <text x="385" y="44" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
-  <rect x="60" y="312" width="90" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.2"/>
-  <text x="105" y="326" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" ${halo}>KEEPER</text>
-  <text x="162" y="326" font-size="10.5" fill="#166534" ${halo}>re-derive it cold, from nothing</text>
-  <rect x="400" y="312" width="110" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#d97706" stroke-width="1.2"/>
+  <text x="385" y="44" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
+  <rect x="60" y="312" width="90" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#334155" stroke-width="1.2"/>
+  <text x="105" y="326" font-size="10" font-weight="700" fill="#334155" text-anchor="middle" ${halo}>KEEPER</text>
+  <text x="162" y="326" font-size="10.5" fill="#1e293b" ${halo}>re-derive it cold, from nothing</text>
+  <rect x="400" y="312" width="110" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#d97706" stroke-width="1.2"/>
   <text x="455" y="326" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle" ${halo}>FORGETTABLE</text>
-  <text x="522" y="326" font-size="10.5" fill="#166534" ${halo}>drill the name once, then look it up freely</text>
+  <text x="522" y="326" font-size="10.5" fill="#1e293b" ${halo}>drill the name once, then look it up freely</text>
 </svg>`
 }
 

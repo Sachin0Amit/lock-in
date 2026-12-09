@@ -38,20 +38,20 @@ import type { Chapter, Lesson } from '../../../types'
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c11 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes — boxes, axes, node circles
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, unpicked borders
+  green: '#2563eb', // structure strokes — boxes, axes, node circles
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

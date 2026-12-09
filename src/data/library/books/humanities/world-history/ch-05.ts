@@ -36,7 +36,7 @@ import type { Chapter, Lesson, Block } from '../../../types'
  * Solo relaunch after two empty waves. Staged saves: helpers + figure functions
  * first, then the body sections, then quiz + exercises + the lesson export. */
 
-const c51 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c51 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f51 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh5ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -581,7 +581,7 @@ export const lessonWh501: Lesson = {
 /* part-wh502 — seat 5.2 'The Columbian Exchange' (HSS RUN 8, task 8-2)
  * Staged saves: helpers + figures first, then body sections, quiz, exercises. */
 
-const c52 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c52 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f52 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh5BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -1054,7 +1054,7 @@ export const lessonWh502: Lesson = {
 /* part-wh503 — seat 5.3 'The Atlantic System Begins' (HSS RUN 8, task 8-3)
  * Staged saves: helpers + figures first, then body sections, quiz, exercises. */
 
-const c53 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c53 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f53 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh5CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -1529,7 +1529,7 @@ export const lessonWh503: Lesson = {
  * helpers + figure functions first, then the body sections, then terms +
  * formula + quiz + exercises + the lesson export. */
 
-const c54 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c54 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f54 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh5DSvg = (w: number, h: number, label: string, body: string | string[]): string =>

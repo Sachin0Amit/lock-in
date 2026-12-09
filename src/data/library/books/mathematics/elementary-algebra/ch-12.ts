@@ -60,25 +60,25 @@ function scaleFreeBarsSvg(): string {
   ]
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="The same ratio 3 to 4 drawn as bars at three scales, each row reading the same ratio">'
-  s += '<rect x="0" y="0" width="720" height="340" fill="#fffdf5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#166534">The same ratio 3 : 4 at three scales</text>'
+  s += '<rect x="0" y="0" width="720" height="340" fill="#ffffff"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">The same ratio 3 : 4 at three scales</text>'
   for (const r of rows) {
     // left scale label
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="${r.y + 20}" text-anchor="end" font-family="serif" font-size="13" fill="#0f766e">k = ${r.k}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="${r.y + 20}" text-anchor="end" font-family="serif" font-size="13" fill="#334155">k = ${r.k}</text>`
     // antecedent bar (a = 3k)
-    s += `<rect x="92" y="${r.y}" width="${r.aw}" height="30" fill="#ffedd5" stroke="#16a34a" stroke-width="1.6"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${92 + r.aw / 2}" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#166534">a = ${r.av}</text>`
+    s += `<rect x="92" y="${r.y}" width="${r.aw}" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${92 + r.aw / 2}" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#1e293b">a = ${r.av}</text>`
     // consequent bar (b = 4k)
-    s += `<rect x="${92 + r.aw}" y="${r.y}" width="${r.bw}" height="30" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${92 + r.aw + r.bw / 2}" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#166534">b = ${r.bv}</text>`
+    s += `<rect x="${92 + r.aw}" y="${r.y}" width="${r.bw}" height="30" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${92 + r.aw + r.bw / 2}" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#1e293b">b = ${r.bv}</text>`
     // the ratio chip
-    s += `<rect x="630" y="${r.y + 1}" width="76" height="28" fill="none" stroke="#5eead4" stroke-width="1.4"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#0f766e">3 : 4</text>`
+    s += `<rect x="630" y="${r.y + 1}" width="76" height="28" fill="none" stroke="#94a3b8" stroke-width="1.4"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="${r.y + 20}" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#334155">3 : 4</text>`
   }
   // the invariance rule, printed as a computed identity
-  s += '<line x1="92" y1="238" x2="617" y2="238" stroke="#fcd34d" stroke-width="1.2"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="264" text-anchor="middle" font-family="serif" font-size="14" fill="#166534">every row reads the same ratio — 3k / 4k = 3 / 4 for each k</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" text-anchor="middle" font-family="serif" font-size="13" fill="#0f766e">multiplying both terms by the same k changes the bars, never the ratio</text>'
+  s += '<line x1="92" y1="238" x2="617" y2="238" stroke="#94a3b8" stroke-width="1.2"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="264" text-anchor="middle" font-family="serif" font-size="14" fill="#1e293b">every row reads the same ratio — 3k / 4k = 3 / 4 for each k</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" text-anchor="middle" font-family="serif" font-size="13" fill="#334155">multiplying both terms by the same k changes the bars, never the ratio</text>'
   s += '</svg>'
   return s
 }
@@ -89,9 +89,9 @@ function theoremMachineSvg(): string {
   // dividendo (476,300,218,46); amber arrows from centre-box edge to satellite edge.
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="The five named moves that a proportion a to b equals c to d licenses: invertendo, alternendo, componendo, dividendo, and componendo and dividendo">'
-  s += '<rect x="0" y="0" width="720" height="360" fill="#fffdf5"/>'
+  s += '<rect x="0" y="0" width="720" height="360" fill="#ffffff"/>'
   s += '<defs><marker id="arrowAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/></marker></defs>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#166534">The five named moves of one proportion</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">The five named moves of one proportion</text>'
   // arrows first (under the boxes)
   s += '<line x1="330" y1="150" x2="150" y2="106" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>'
   s += '<line x1="390" y1="150" x2="570" y2="106" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>'
@@ -99,15 +99,15 @@ function theoremMachineSvg(): string {
   s += '<line x1="330" y1="210" x2="150" y2="296" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>'
   s += '<line x1="390" y1="210" x2="570" y2="296" stroke="#d97706" stroke-width="1.8" marker-end="url(#arrowAmber)"/>'
   // centre box
-  s += '<rect x="285" y="150" width="150" height="60" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="177" text-anchor="middle" font-family="serif" font-size="17" font-weight="bold" fill="#166534">a : b = c : d</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="198" text-anchor="middle" font-family="serif" font-size="11" fill="#0f766e">one fraction equality</text>'
+  s += '<rect x="285" y="150" width="150" height="60" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="177" text-anchor="middle" font-family="serif" font-size="17" font-weight="bold" fill="#1e293b">a : b = c : d</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="198" text-anchor="middle" font-family="serif" font-size="11" fill="#334155">one fraction equality</text>'
   // satellites
   const box = (x: number, y: number, w: number, name: string, move: string, nameSize = 13): string => {
     let t = ''
-    t += `<rect x="${x}" y="${y}" width="${w}" height="46" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>`
-    t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-family="serif" font-size="${nameSize}" font-weight="bold" fill="#166534">${name}</text>`
-    t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${move}</text>`
+    t += `<rect x="${x}" y="${y}" width="${w}" height="46" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>`
+    t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-family="serif" font-size="${nameSize}" font-weight="bold" fill="#1e293b">${name}</text>`
+    t += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-family="serif" font-size="12" fill="#334155">${move}</text>`
     return t
   }
   s += box(26, 56, 218, 'invertendo', 'b : a = d : c')
@@ -133,39 +133,39 @@ function directVariationLineSvg(): string {
   const chips = ['14 / 2 = 7', '28 / 4 = 7', '42 / 6 = 7']
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="Direct variation y = 7x drawn as a straight line through the origin, three marked points each reading the ratio y over x equal to 7, with a dashed impostor line y = 7x + 3 that misses the origin">'
-  s += '<rect x="0" y="0" width="720" height="340" fill="#fffdf5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#166534">Direct variation: every point reads the same ratio</text>'
+  s += '<rect x="0" y="0" width="720" height="340" fill="#ffffff"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">Direct variation: every point reads the same ratio</text>'
   // axes with arrowheads
-  s += '<defs><marker id="axisGreen12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>'
-  s += '<line x1="70" y1="300" x2="700" y2="300" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
-  s += '<line x1="90" y1="306" x2="90" y2="40" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
+  s += '<defs><marker id="axisGreen12" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker></defs>'
+  s += '<line x1="70" y1="300" x2="700" y2="300" stroke="#2563eb" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
+  s += '<line x1="90" y1="306" x2="90" y2="40" stroke="#2563eb" stroke-width="1.6" marker-end="url(#axisGreen12)"/>'
   // x ticks 0,2,4,6,8,10 -> px 90,206,322,438,554,670
-  s += '<circle cx="90" cy="300" r="3.5" fill="#16a34a"/>'
+  s += '<circle cx="90" cy="300" r="3.5" fill="#2563eb"/>'
   for (const [t, px] of [[0, 90], [2, 206], [4, 322], [6, 438], [8, 554], [10, 670]] as [number, number][]) {
-    s += `<line x1="${px}" y1="300" x2="${px}" y2="306" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="314" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
+    s += `<line x1="${px}" y1="300" x2="${px}" y2="306" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="314" text-anchor="middle" font-family="serif" font-size="12" fill="#334155">${t}</text>`
   }
   // y ticks 0,14,28,42,56,70 -> py 300,250,199,149,98,48
   for (const [t, py] of [[0, 300], [14, 250], [28, 199], [42, 149], [56, 98], [70, 48]] as [number, number][]) {
-    s += `<line x1="84" y1="${py}" x2="90" y2="${py}" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="${py + 4}" text-anchor="end" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
+    s += `<line x1="84" y1="${py}" x2="90" y2="${py}" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="${py + 4}" text-anchor="end" font-family="serif" font-size="12" fill="#334155">${t}</text>`
   }
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="698" y="322" text-anchor="end" font-family="serif" font-size="13" font-style="italic" fill="#166534">x</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="98" y="40" text-anchor="start" font-family="serif" font-size="13" font-style="italic" fill="#166534">y</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="698" y="322" text-anchor="end" font-family="serif" font-size="13" font-style="italic" fill="#1e293b">x</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="98" y="40" text-anchor="start" font-family="serif" font-size="13" font-style="italic" fill="#1e293b">y</text>'
   // the trap line FIRST (under the green line): y = 7x + 3, red dashed
   s += '<line x1="90" y1="289" x2="670" y2="37" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>'
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="30" text-anchor="end" font-family="serif" font-size="13" fill="#dc2626">y = 7x + 3</text>'
-  // the variation line y = 7x, vivid green
-  s += '<line x1="90" y1="300" x2="670" y2="48" stroke="#16a34a" stroke-width="2"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="44" text-anchor="end" font-family="serif" font-size="13" font-weight="bold" fill="#166534">y = 7x</text>'
+  // the variation line y = 7x, blue
+  s += '<line x1="90" y1="300" x2="670" y2="48" stroke="#2563eb" stroke-width="2"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="44" text-anchor="end" font-family="serif" font-size="13" font-weight="bold" fill="#1e293b">y = 7x</text>'
   // guide dashes + dots + ratio chips
   for (let i = 0; i < pts.length; i++) {
     const [px, py] = pts[i]
     s += `<line x1="${px}" y1="${py}" x2="${px}" y2="300" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 3"/>`
     s += `<line x1="${px}" y1="${py}" x2="90" y2="${py}" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 3"/>`
-    s += `<circle cx="${px}" cy="${py}" r="4.5" fill="#ea580c" stroke="#166534" stroke-width="1"/>`
-    s += `<rect x="480" y="${py - 12}" width="118" height="24" fill="#fffdf5" stroke="#5eead4" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539" y="${py + 5}" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#0f766e">${chips[i]}</text>`
+    s += `<circle cx="${px}" cy="${py}" r="4.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1"/>`
+    s += `<rect x="480" y="${py - 12}" width="118" height="24" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="539" y="${py + 5}" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#334155">${chips[i]}</text>`
   }
   // the origin fingerprint note
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="332" text-anchor="start" font-family="serif" font-size="12" fill="#dc2626">y = 7x + 3 misses the origin — the ratio y/x is not constant there (17 / 2 = 8.5, not 7)</text>'
@@ -187,41 +187,41 @@ function constantProductSvg(): string {
   }
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="Inverse variation xy = 48 drawn as a rectangular hyperbola, with two rectangles under the curve of equal area 48 and four marked points trading factors of 48">'
-  s += '<rect x="0" y="0" width="720" height="360" fill="#fffdf5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#166534">Inverse variation: one constant product, two traded factors</text>'
-  s += '<defs><marker id="axisGreen12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/></marker></defs>'
-  s += '<line x1="70" y1="310" x2="712" y2="310" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12b)"/>'
-  s += '<line x1="80" y1="316" x2="80" y2="40" stroke="#16a34a" stroke-width="1.6" marker-end="url(#axisGreen12b)"/>'
+  s += '<rect x="0" y="0" width="720" height="360" fill="#ffffff"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">Inverse variation: one constant product, two traded factors</text>'
+  s += '<defs><marker id="axisGreen12b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/></marker></defs>'
+  s += '<line x1="70" y1="310" x2="712" y2="310" stroke="#2563eb" stroke-width="1.6" marker-end="url(#axisGreen12b)"/>'
+  s += '<line x1="80" y1="316" x2="80" y2="40" stroke="#2563eb" stroke-width="1.6" marker-end="url(#axisGreen12b)"/>'
   // x ticks 0,4,8,12 -> px 80,260,440,620
   for (const [t, px] of [[0, 80], [4, 260], [8, 440], [12, 620]] as [number, number][]) {
-    s += `<line x1="${px}" y1="310" x2="${px}" y2="316" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="330" text-anchor="middle" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
+    s += `<line x1="${px}" y1="310" x2="${px}" y2="316" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="330" text-anchor="middle" font-family="serif" font-size="12" fill="#334155">${t}</text>`
   }
   // y ticks 16,32,48 -> py 222,134,46 (the 0 label is dropped: it straddles the
   // x-axis line at the layer-1 audit, and the origin is already marked by the
   // x-axis 0 below)
   for (const [t, py] of [[16, 222], [32, 134], [48, 46]] as [number, number][]) {
-    s += `<line x1="74" y1="${py}" x2="80" y2="${py}" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="${py + 4}" text-anchor="end" font-family="serif" font-size="12" fill="#0f766e">${t}</text>`
+    s += `<line x1="74" y1="${py}" x2="80" y2="${py}" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="${py + 4}" text-anchor="end" font-family="serif" font-size="12" fill="#334155">${t}</text>`
   }
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="710" y="332" text-anchor="end" font-family="serif" font-size="13" font-style="italic" fill="#166534">x</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="40" text-anchor="start" font-family="serif" font-size="13" font-style="italic" fill="#166534">y</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="710" y="332" text-anchor="end" font-family="serif" font-size="13" font-style="italic" fill="#1e293b">x</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="40" text-anchor="start" font-family="serif" font-size="13" font-style="italic" fill="#1e293b">y</text>'
   // the two product rectangles: (6,8) filled amber, (4,12) dashed teal
-  s += '<rect x="80" y="266" width="270" height="44" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>'
-  s += '<rect x="80" y="244" width="180" height="66" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6 4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="301" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#166534">6 × 8 = 48</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="240" text-anchor="start" font-family="serif" font-size="13" font-weight="bold" fill="#0f766e">4 × 12 = 48</text>'
+  s += '<rect x="80" y="266" width="270" height="44" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>'
+  s += '<rect x="80" y="244" width="180" height="66" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="6 4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="301" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#1e293b">6 × 8 = 48</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="240" text-anchor="start" font-family="serif" font-size="13" font-weight="bold" fill="#334155">4 × 12 = 48</text>'
   // the curve itself
-  s += `<polyline points="${curve.trim()}" fill="none" stroke="#16a34a" stroke-width="2"/>`
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="62" text-anchor="start" font-family="serif" font-size="13" font-weight="bold" fill="#166534">y = 48 / x</text>'
+  s += `<polyline points="${curve.trim()}" fill="none" stroke="#2563eb" stroke-width="2"/>`
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="62" text-anchor="start" font-family="serif" font-size="13" font-weight="bold" fill="#1e293b">y = 48 / x</text>'
   // the four trading points
   const dots: [number, number][] = [P(4, 12), P(6, 8), P(8, 6), P(12, 4)]
-  for (const [px, py] of dots) s += `<circle cx="${px}" cy="${py}" r="4.5" fill="#ea580c" stroke="#166534" stroke-width="1"/>`
+  for (const [px, py] of dots) s += `<circle cx="${px}" cy="${py}" r="4.5" fill="#7c3aed" stroke="#1e293b" stroke-width="1"/>`
   // the (8,6) product chip, clear of the curve
-  s += '<rect x="452" y="254" width="84" height="17" fill="#fffdf5" stroke="#5eead4" stroke-width="1.2"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="494" y="266" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#0f766e">8 · 6 = 48</text>'
+  s += '<rect x="452" y="254" width="84" height="17" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="494" y="266" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#334155">8 · 6 = 48</text>'
   // the (12,4) note below its dot
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="306" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#0f766e">12 · 4 = 48</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="306" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#334155">12 · 4 = 48</text>'
   s += '</svg>'
   return s
 }
@@ -236,29 +236,29 @@ function meanProportionalAreaSvg(): string {
   // both pixel areas exactly 25,600; "=" between; chips + footnote pinned.
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" role="img" aria-label="The mean proportional drawn as equal areas: a 4 by 25 rectangle and a 10 by 10 square, both of area exactly 100, so 10 squared equals 4 times 25">'
-  s += '<rect x="0" y="0" width="720" height="360" fill="#fffdf5"/>'
+  s += '<rect x="0" y="0" width="720" height="360" fill="#ffffff"/>'
   // the rectangle of the extremes (4 tall × 25 wide, 16 px/unit)
-  s += '<rect x="80" y="80" width="400" height="64" fill="#fef3c7" fill-opacity="0.6" stroke="#d97706" stroke-width="2"/>'
+  s += '<rect x="80" y="80" width="400" height="64" fill="#e2e8f0" fill-opacity="0.6" stroke="#d97706" stroke-width="2"/>'
   // the square on the mean (10 × 10)
-  s += '<rect x="540" y="80" width="160" height="160" fill="#ffedd5" fill-opacity="0.75" stroke="#ea580c" stroke-width="2"/>'
+  s += '<rect x="540" y="80" width="160" height="160" fill="#e2e8f0" fill-opacity="0.75" stroke="#7c3aed" stroke-width="2"/>'
   // the equals sign between the shapes
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="126" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="#166534">=</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="126" text-anchor="middle" font-family="serif" font-size="34" font-weight="bold" fill="#1e293b">=</text>'
   // dimension labels
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="118" text-anchor="end" font-family="serif" font-size="15" font-weight="bold" fill="#166534">4</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="162" text-anchor="middle" font-family="serif" font-size="15" font-weight="bold" fill="#166534">25</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="522" y="167" text-anchor="end" font-family="serif" font-size="15" font-weight="bold" fill="#166534">10</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="260" text-anchor="middle" font-family="serif" font-size="15" font-weight="bold" fill="#166534">10</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="118" text-anchor="end" font-family="serif" font-size="15" font-weight="bold" fill="#1e293b">4</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="162" text-anchor="middle" font-family="serif" font-size="15" font-weight="bold" fill="#1e293b">25</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="522" y="167" text-anchor="end" font-family="serif" font-size="15" font-weight="bold" fill="#1e293b">10</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="260" text-anchor="middle" font-family="serif" font-size="15" font-weight="bold" fill="#1e293b">10</text>'
   // the equal-area chips
-  s += '<rect x="210" y="190" width="140" height="22" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="205" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">4 × 25 = 100</text>'
-  s += '<rect x="540" y="272" width="140" height="22" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="287" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">10 × 10 = 100</text>'
+  s += '<rect x="210" y="190" width="140" height="22" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="205" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">4 × 25 = 100</text>'
+  s += '<rect x="540" y="272" width="140" height="22" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="287" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">10 × 10 = 100</text>'
   // the ladder reminder chip (left, below the rectangle band)
-  s += '<rect x="80" y="246" width="300" height="22" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="261" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">4 : 10 = 10 : 25 — both reduce to 2 : 5</text>'
+  s += '<rect x="80" y="246" width="300" height="22" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="261" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">4 : 10 = 10 : 25 — both reduce to 2 : 5</text>'
   // footnote band
-  s += '<rect x="120" y="320" width="480" height="22" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="335" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">the square on the mean equals the rectangle under the extremes — 10² = 4 × 25 = 100</text>'
+  s += '<rect x="120" y="320" width="480" height="22" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="335" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">the square on the mean equals the rectangle under the extremes — 10² = 4 × 25 = 100</text>'
   s += '</svg>'
   return s
 }
@@ -270,7 +270,7 @@ function insertedLadderBarsSvg(): string {
   // above bar 1 → bar 4; footnote band y 336..358.
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" role="img" aria-label="The continued-proportion ladder 8, 12, 18, 27 drawn as growing bars: every rung climbs by the common ratio 3 over 2, with two mean proportionals inserted between 8 and 27">'
-  s += '<rect x="0" y="0" width="720" height="380" fill="#fffdf5"/>'
+  s += '<rect x="0" y="0" width="720" height="380" fill="#ffffff"/>'
   // the triplicate bracket above the bars
   s += '<line x1="90" y1="46" x2="495" y2="46" stroke="#dc2626" stroke-width="1.6"/>'
   s += '<line x1="90" y1="46" x2="90" y2="58" stroke="#dc2626" stroke-width="1.6"/>'
@@ -278,17 +278,17 @@ function insertedLadderBarsSvg(): string {
   s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="292" y="34" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#dc2626">8 : 27 = 2³ : 3³ — the triplicate face</text>'
   // the four bars
   const bars: [number, number, number, string, string, string][] = [
-    [90, 70, 120, '8', 'a', '#fef3c7'],
-    [90, 140, 180, '12', 'b', '#ffedd5'],
-    [90, 210, 270, '18', 'c', '#fef3c7'],
-    [90, 280, 405, '27', 'd', '#ffedd5'],
+    [90, 70, 120, '8', 'a', '#e2e8f0'],
+    [90, 140, 180, '12', 'b', '#e2e8f0'],
+    [90, 210, 270, '18', 'c', '#e2e8f0'],
+    [90, 280, 405, '27', 'd', '#e2e8f0'],
   ]
-  const strokes = ['#d97706', '#ea580c', '#d97706', '#ea580c']
+  const strokes = ['#d97706', '#7c3aed', '#d97706', '#7c3aed']
   for (let i = 0; i < bars.length; i++) {
     const [x, y, w, v, letter, fill] = bars[i]
     s += `<rect x="${x}" y="${y}" width="${w}" height="40" fill="${fill}" fill-opacity="0.7" stroke="${strokes[i]}" stroke-width="2"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 14}" y="${y + 26}" font-family="serif" font-size="16" font-weight="bold" fill="#166534">${v}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x - 10}" y="${y + 25}" text-anchor="end" font-family="serif" font-size="14" font-style="italic" fill="#0f766e">${letter}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 14}" y="${y + 26}" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">${v}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x - 10}" y="${y + 25}" text-anchor="end" font-family="serif" font-size="14" font-style="italic" fill="#334155">${letter}</text>`
   }
   // the ratio chips in the right column
   const chips: [number, string][] = [
@@ -297,12 +297,12 @@ function insertedLadderBarsSvg(): string {
     [289, '27 / 18 = 3 / 2'],
   ]
   for (const [y, label] of chips) {
-    s += `<rect x="520" y="${y}" width="160" height="22" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="${y + 15}" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">${label}</text>`
+    s += `<rect x="520" y="${y}" width="160" height="22" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="${y + 15}" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">${label}</text>`
   }
   // footnote band
-  s += '<rect x="90" y="336" width="560" height="22" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="351" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">two mean proportionals inserted between 8 and 27 — every rung climbs by 3/2, and 12² = 8 · 18, 18² = 12 · 27</text>'
+  s += '<rect x="90" y="336" width="560" height="22" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="351" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">two mean proportionals inserted between 8 and 27 — every rung climbs by 3/2, and 12² = 8 · 18, 18² = 12 · 27</text>'
   s += '</svg>'
   return s
 }
@@ -316,8 +316,8 @@ function chapterMachineSvg(): string {
   // y 148, title band y 40, footnote band y 250..272. Canvas 720×300.
   let s = ''
   s += '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" role="img" aria-label="The chapter as one machine: ratio as fraction, the cross-products licence, the named theorems, the ladder family, and variation as the algebra of the constant k">'
-  s += '<rect x="0" y="0" width="720" height="300" fill="#fffdf5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#166534">RATIO, PROPORTION AND VARIATION — the chapter as one machine</text>'
+  s += '<rect x="0" y="0" width="720" height="300" fill="#ffffff"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" text-anchor="middle" font-family="serif" font-size="16" font-weight="bold" fill="#1e293b">RATIO, PROPORTION AND VARIATION — the chapter as one machine</text>'
   const boxes: [number, string, string, string][] = [
     [20, '12.1 · the ratio', 'a : b = a/b', 'scale-free, unit-locked'],
     [200, '12.1 · the licence', 'ad = bc', 'one cross-product, both ways'],
@@ -325,10 +325,10 @@ function chapterMachineSvg(): string {
     [560, '12.2 · variation', 'A = kB', 'the algebra of constants'],
   ]
   for (const [x, head, formula, foot] of boxes) {
-    s += `<rect x="${x}" y="112" width="160" height="56" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 80}" y="130" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#166534">${head}</text>`
+    s += `<rect x="${x}" y="112" width="160" height="56" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 80}" y="130" text-anchor="middle" font-family="serif" font-size="12" font-weight="bold" fill="#1e293b">${head}</text>`
     s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 80}" y="148" text-anchor="middle" font-family="serif" font-size="13" font-weight="bold" fill="#dc2626">${formula}</text>`
-    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 80}" y="162" text-anchor="middle" font-family="serif" font-size="10" fill="#0f766e">${foot}</text>`
+    s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 80}" y="162" text-anchor="middle" font-family="serif" font-size="10" fill="#334155">${foot}</text>`
   }
   // arrows between the boxes
   for (const x of [180, 360, 540]) {
@@ -336,11 +336,11 @@ function chapterMachineSvg(): string {
   }
   s += '<defs><marker id="arrowRev" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#d97706"/></marker></defs>'
   // the two toolkits as full-width stacked rails (texts sized to fit)
-  s += '<rect x="20" y="192" width="680" height="22" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">the five named moves — invertendo · alternendo · componendo · dividendo · C&amp;D</text>'
-  s += '<rect x="20" y="222" width="680" height="22" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="237" text-anchor="middle" font-family="serif" font-size="12" fill="#166534">the four faces — direct · inverse (xy = k) · joint · combined (AC/B = k)</text>'
-  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="268" text-anchor="middle" font-family="serif" font-size="12" font-style="italic" fill="#0f766e">hands its speed craft to Quantitative Aptitude ch. 4; hands its sequences face to Advanced Algebra ch. 5</text>'
+  s += '<rect x="20" y="192" width="680" height="22" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">the five named moves — invertendo · alternendo · componendo · dividendo · C&amp;D</text>'
+  s += '<rect x="20" y="222" width="680" height="22" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="237" text-anchor="middle" font-family="serif" font-size="12" fill="#1e293b">the four faces — direct · inverse (xy = k) · joint · combined (AC/B = k)</text>'
+  s += '<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="268" text-anchor="middle" font-family="serif" font-size="12" font-style="italic" fill="#334155">hands its speed craft to Quantitative Aptitude ch. 4; hands its sequences face to Advanced Algebra ch. 5</text>'
   s += '</svg>'
   return s
 }

@@ -66,53 +66,53 @@ function trichotomyDoorsSvg(): string {
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two numbers on the line open exactly one of three doors: a is left of b, equal to b, or right of b">'
   )
   // title band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">two numbers, three doors — exactly one opens, every time</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">two numbers, three doors — exactly one opens, every time</text>')
   // ---- panel 1: a < b (2 left of 5) ----
-  parts.push('<rect x="30" y="84" width="208" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="106" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">DOOR 1 · a &lt; b</text>')
+  parts.push('<rect x="30" y="84" width="208" height="180" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="106" font-size="12" fill="#334155" text-anchor="middle" font-weight="700">DOOR 1 · a &lt; b</text>')
   // the line and the two points
   parts.push('<line x1="50" y1="190" x2="218" y2="190" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<circle cx="92" cy="190" r="5" fill="#16a34a"/>')
-  parts.push('<circle cx="176" cy="190" r="5" fill="#ea580c"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="212" font-size="11" fill="#166534" text-anchor="middle">2</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="212" font-size="11" fill="#166534" text-anchor="middle">5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="146" font-size="10.5" fill="#65a30d" text-anchor="middle">2 sits LEFT of 5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="164" font-size="10.5" fill="#65a30d" text-anchor="middle">b − a = 3 &gt; 0</text>')
+  parts.push('<circle cx="92" cy="190" r="5" fill="#2563eb"/>')
+  parts.push('<circle cx="176" cy="190" r="5" fill="#7c3aed"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="212" font-size="11" fill="#1e293b" text-anchor="middle">2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="176" y="212" font-size="11" fill="#1e293b" text-anchor="middle">5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">2 sits LEFT of 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="164" font-size="10.5" fill="#64748b" text-anchor="middle">b − a = 3 &gt; 0</text>')
   // arrow from a to b
-  parts.push('<line x1="99" y1="190" x2="169" y2="190" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 3"/>')
-  parts.push('<path d="M 166 186 L 175 190 L 166 194" fill="none" stroke="#ea580c" stroke-width="1.2"/>')
+  parts.push('<line x1="99" y1="190" x2="169" y2="190" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3"/>')
+  parts.push('<path d="M 166 186 L 175 190 L 166 194" fill="none" stroke="#7c3aed" stroke-width="1.2"/>')
   // ---- panel 2: a = b (3 = 3) ----
-  parts.push('<rect x="256" y="84" width="208" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="106" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">DOOR 2 · a = b</text>')
+  parts.push('<rect x="256" y="84" width="208" height="180" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="106" font-size="12" fill="#334155" text-anchor="middle" font-weight="700">DOOR 2 · a = b</text>')
   parts.push('<line x1="276" y1="190" x2="444" y2="190" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<circle cx="360" cy="190" r="5" fill="#16a34a"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="212" font-size="11" fill="#166534" text-anchor="middle">3</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="146" font-size="10.5" fill="#65a30d" text-anchor="middle">the same slot</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="164" font-size="10.5" fill="#65a30d" text-anchor="middle">b − a = 0</text>')
+  parts.push('<circle cx="360" cy="190" r="5" fill="#2563eb"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="212" font-size="11" fill="#1e293b" text-anchor="middle">3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">the same slot</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="164" font-size="10.5" fill="#64748b" text-anchor="middle">b − a = 0</text>')
   // ---- panel 3: a > b (5 right of 2) ----
-  parts.push('<rect x="482" y="84" width="208" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="106" font-size="12" fill="#0f766e" text-anchor="middle" font-weight="700">DOOR 3 · a &gt; b</text>')
+  parts.push('<rect x="482" y="84" width="208" height="180" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="106" font-size="12" fill="#334155" text-anchor="middle" font-weight="700">DOOR 3 · a &gt; b</text>')
   parts.push('<line x1="502" y1="190" x2="670" y2="190" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<circle cx="544" cy="190" r="5" fill="#ea580c"/>')
-  parts.push('<circle cx="628" cy="190" r="5" fill="#16a34a"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="212" font-size="11" fill="#166534" text-anchor="middle">5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="212" font-size="11" fill="#166534" text-anchor="middle">2</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="146" font-size="10.5" fill="#65a30d" text-anchor="middle">5 sits RIGHT of 2</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="164" font-size="10.5" fill="#65a30d" text-anchor="middle">b − a = −3 &lt; 0</text>')
+  parts.push('<circle cx="544" cy="190" r="5" fill="#7c3aed"/>')
+  parts.push('<circle cx="628" cy="190" r="5" fill="#2563eb"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="212" font-size="11" fill="#1e293b" text-anchor="middle">5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="628" y="212" font-size="11" fill="#1e293b" text-anchor="middle">2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="146" font-size="10.5" fill="#64748b" text-anchor="middle">5 sits RIGHT of 2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="164" font-size="10.5" fill="#64748b" text-anchor="middle">b − a = −3 &lt; 0</text>')
   // arrow from a to b (right to left now)
-  parts.push('<line x1="621" y1="190" x2="551" y2="190" stroke="#ea580c" stroke-width="1.2" stroke-dasharray="4 3"/>')
-  parts.push('<path d="M 554 186 L 545 190 L 554 194" fill="none" stroke="#ea580c" stroke-width="1.2"/>')
+  parts.push('<line x1="621" y1="190" x2="551" y2="190" stroke="#7c3aed" stroke-width="1.2" stroke-dasharray="4 3"/>')
+  parts.push('<path d="M 554 186 L 545 190 L 554 194" fill="none" stroke="#7c3aed" stroke-width="1.2"/>')
   // ---- verdict chips ----
-  parts.push('<rect x="30" y="276" width="208" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="293" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">78 of every 169 pairs land here</text>')
-  parts.push('<rect x="256" y="276" width="208" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="293" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">13 of every 169 pairs land here</text>')
-  parts.push('<rect x="482" y="276" width="208" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="293" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">78 of every 169 pairs land here</text>')
+  parts.push('<rect x="30" y="276" width="208" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="293" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">78 of every 169 pairs land here</text>')
+  parts.push('<rect x="256" y="276" width="208" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="293" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">13 of every 169 pairs land here</text>')
+  parts.push('<rect x="482" y="276" width="208" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586" y="293" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">78 of every 169 pairs land here</text>')
   // caption band
-  parts.push('<rect x="30" y="314" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11" fill="#166534" text-anchor="middle">the verifier swept every pair on [−6, 6]: 78 + 13 + 78 = 169 — the doors exhaust the line and never overlap</text>')
+  parts.push('<rect x="30" y="314" width="660" height="24" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11" fill="#1e293b" text-anchor="middle">the verifier swept every pair on [−6, 6]: 78 + 13 + 78 = 169 — the doors exhaust the line and never overlap</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -131,8 +131,8 @@ function solutionShapesSvg(): string {
     '<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five solution sets on five copies of the line: the equation keeps one point, the strict inequalities keep open rays, the slack inequalities keep closed rays">'
   )
   // title band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">the census grows up — from one point to whole rays of the line</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">the census grows up — from one point to whole rays of the line</text>')
   const rows: [string, string][] = [
     ['x = 4', 'the equation: a single point'],
     ['x &lt; 4', 'open ray left — hollow boundary'],
@@ -142,34 +142,34 @@ function solutionShapesSvg(): string {
   ]
   rows.forEach(([label, sub], i) => {
     const y = 84 + i * 54
-    parts.push(`<rect x="30" y="${y}" width="130" height="40" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="${y + 18}" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${label}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="${y + 33}" font-size="8.5" fill="#0f766e" text-anchor="middle">${sub}</text>`)
+    parts.push(`<rect x="30" y="${y}" width="130" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="${y + 18}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${label}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="${y + 33}" font-size="8.5" fill="#334155" text-anchor="middle">${sub}</text>`)
     // the line for this row
     const ly = y + 20
     parts.push(`<line x1="170" y1="${ly}" x2="670" y2="${ly}" stroke="#d97706" stroke-width="1.3"/>`)
     // tick marks at 0 and 4 (4 sits at x = 510 on a 170..670 map of −9..9)
     parts.push(`<line x1="420" y1="${ly - 4}" x2="420" y2="${ly + 4}" stroke="#d97706" stroke-width="1.2"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="${ly + 16}" font-size="8.5" fill="#65a30d" text-anchor="middle">0</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="${ly + 16}" font-size="8.5" fill="#64748b" text-anchor="middle">0</text>`)
   })
   // row 1: the point 4 (filled dot only)
-  parts.push('<circle cx="510" cy="104" r="5.5" fill="#ea580c"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="94" font-size="9.5" fill="#ea580c" text-anchor="middle">only 4 itself</text>')
+  parts.push('<circle cx="510" cy="104" r="5.5" fill="#7c3aed"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="94" font-size="9.5" fill="#7c3aed" text-anchor="middle">only 4 itself</text>')
   // row 2: x < 4 — open dot at 510, ray left
-  parts.push('<line x1="180" y1="158" x2="504" y2="158" stroke="#16a34a" stroke-width="1.8"/>')
-  parts.push('<circle cx="510" cy="158" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/>')
+  parts.push('<line x1="180" y1="158" x2="504" y2="158" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<circle cx="510" cy="158" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>')
   // row 3: x ≤ 4 — filled dot at 510, ray left
-  parts.push('<line x1="180" y1="212" x2="506" y2="212" stroke="#16a34a" stroke-width="1.8"/>')
-  parts.push('<circle cx="510" cy="212" r="5.5" fill="#ea580c"/>')
+  parts.push('<line x1="180" y1="212" x2="506" y2="212" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<circle cx="510" cy="212" r="5.5" fill="#7c3aed"/>')
   // row 4: x > 4 — open dot at 510, ray right
-  parts.push('<line x1="516" y1="266" x2="662" y2="266" stroke="#16a34a" stroke-width="1.8"/>')
-  parts.push('<circle cx="510" cy="266" r="5" fill="#fffdf5" stroke="#ea580c" stroke-width="2"/>')
+  parts.push('<line x1="516" y1="266" x2="662" y2="266" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<circle cx="510" cy="266" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2"/>')
   // row 5: x ≥ 4 — filled dot at 510, ray right
-  parts.push('<line x1="514" y1="320" x2="662" y2="320" stroke="#16a34a" stroke-width="1.8"/>')
-  parts.push('<circle cx="510" cy="320" r="5.5" fill="#ea580c"/>')
+  parts.push('<line x1="514" y1="320" x2="662" y2="320" stroke="#2563eb" stroke-width="1.8"/>')
+  parts.push('<circle cx="510" cy="320" r="5.5" fill="#7c3aed"/>')
   // caption band
-  parts.push('<rect x="30" y="348" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="364" font-size="11" fill="#166534" text-anchor="middle">on the census window [−12, 12] the five keep 1 · 16 · 17 · 8 · 9 integers — each closed ray beats its open ray by exactly the boundary</text>')
+  parts.push('<rect x="30" y="348" width="660" height="24" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="364" font-size="11" fill="#1e293b" text-anchor="middle">on the census window [−12, 12] the five keep 1 · 16 · 17 · 8 · 9 integers — each closed ray beats its open ray by exactly the boundary</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -188,34 +188,34 @@ function flipMirrorSvg(): string {
     '<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Multiplying by −1 reflects the number line about zero: 2 left of 5 becomes −2 right of −5">'
   )
   // title band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">the flip, seen — ×(−1) reflects the line about zero</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">the flip, seen — ×(−1) reflects the line about zero</text>')
   // top panel: 2 < 5
-  parts.push('<rect x="30" y="84" width="660" height="84" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="104" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">BEFORE · 2 &lt; 5 — two sits LEFT of five, gap 5 − 2 = 3</text>')
+  parts.push('<rect x="30" y="84" width="660" height="84" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="104" font-size="11" fill="#334155" text-anchor="middle" font-weight="700">BEFORE · 2 &lt; 5 — two sits LEFT of five, gap 5 − 2 = 3</text>')
   parts.push('<line x1="60" y1="148" x2="660" y2="148" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<circle cx="400" cy="148" r="5.5" fill="#16a34a"/>')
-  parts.push('<circle cx="544" cy="148" r="5.5" fill="#ea580c"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="166" font-size="11" fill="#166534" text-anchor="middle">2</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="166" font-size="11" fill="#166534" text-anchor="middle">5</text>')
-  parts.push('<line x1="304" y1="140" x2="304" y2="156" stroke="#65a30d" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="130" font-size="9" fill="#65a30d" text-anchor="middle">0</text>')
+  parts.push('<circle cx="400" cy="148" r="5.5" fill="#2563eb"/>')
+  parts.push('<circle cx="544" cy="148" r="5.5" fill="#7c3aed"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="166" font-size="11" fill="#1e293b" text-anchor="middle">2</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="544" y="166" font-size="11" fill="#1e293b" text-anchor="middle">5</text>')
+  parts.push('<line x1="304" y1="140" x2="304" y2="156" stroke="#64748b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="130" font-size="9" fill="#64748b" text-anchor="middle">0</text>')
   // mirror ribbon
-  parts.push('<rect x="30" y="180" width="660" height="36" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="203" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">multiply every number by −1 — the mirror in the origin</text>')
+  parts.push('<rect x="30" y="180" width="660" height="36" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="203" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">multiply every number by −1 — the mirror in the origin</text>')
   // bottom panel: −2 > −5
-  parts.push('<rect x="30" y="228" width="660" height="84" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="248" font-size="11" fill="#0f766e" text-anchor="middle" font-weight="700">AFTER · −2 &gt; −5 — now −2 sits RIGHT of −5, same gap 3</text>')
+  parts.push('<rect x="30" y="228" width="660" height="84" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="248" font-size="11" fill="#334155" text-anchor="middle" font-weight="700">AFTER · −2 &gt; −5 — now −2 sits RIGHT of −5, same gap 3</text>')
   parts.push('<line x1="60" y1="292" x2="660" y2="292" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<circle cx="64" cy="292" r="5.5" fill="#ea580c"/>')
-  parts.push('<circle cx="208" cy="292" r="5.5" fill="#16a34a"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="310" font-size="11" fill="#166534" text-anchor="middle">−5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="208" y="310" font-size="11" fill="#166534" text-anchor="middle">−2</text>')
-  parts.push('<line x1="304" y1="284" x2="304" y2="300" stroke="#65a30d" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="274" font-size="9" fill="#65a30d" text-anchor="middle">0</text>')
+  parts.push('<circle cx="64" cy="292" r="5.5" fill="#7c3aed"/>')
+  parts.push('<circle cx="208" cy="292" r="5.5" fill="#2563eb"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="310" font-size="11" fill="#1e293b" text-anchor="middle">−5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="208" y="310" font-size="11" fill="#1e293b" text-anchor="middle">−2</text>')
+  parts.push('<line x1="304" y1="284" x2="304" y2="300" stroke="#64748b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="274" font-size="9" fill="#64748b" text-anchor="middle">0</text>')
   // caption band
-  parts.push('<rect x="30" y="324" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="11" fill="#166534" text-anchor="middle">the gap survives: (−2) − (−5) = 3 — same distance, reversed direction · the verifier priced 2,028 exact reversals</text>')
+  parts.push('<rect x="30" y="324" width="660" height="24" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="11" fill="#1e293b" text-anchor="middle">the gap survives: (−2) − (−5) = 3 — same distance, reversed direction · the verifier priced 2,028 exact reversals</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -234,8 +234,8 @@ function pipelineSvg(): string {
   parts.push(
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The solving pipeline: five stations, with the flip hiding inside the isolate station">'
   )
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">the 5.2 pipeline, re-run with a compass — one station hides a trap</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="46" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">the 5.2 pipeline, re-run with a compass — one station hides a trap</text>')
   const stations: [string, string][] = [
     ['1 CLEAR', 'strike fractions/decimals'],
     ['2 EXPAND', 'multiply out brackets'],
@@ -246,27 +246,27 @@ function pipelineSvg(): string {
   stations.forEach(([title, sub], i) => {
     const x = 40 + i * 130
     const isIsolate = i === 3
-    parts.push(`<rect x="${x}" y="110" width="122" height="70" rx="8" fill="${isIsolate ? '#ffedd5' : 'none'}" stroke="${isIsolate ? '#ea580c' : '#16a34a'}" stroke-width="${isIsolate ? 1.8 : 1.5}"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="138" font-size="12" fill="#166534" text-anchor="middle" font-weight="700">${title}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="156" font-size="9.5" fill="#0d9488" text-anchor="middle">${sub}</text>`)
-    if (isIsolate) parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="172" font-size="9.5" fill="#ea580c" text-anchor="middle" font-weight="700">÷ negative → FLIP</text>`)
+    parts.push(`<rect x="${x}" y="110" width="122" height="70" rx="8" fill="${isIsolate ? '#e2e8f0' : 'none'}" stroke="${isIsolate ? '#7c3aed' : '#2563eb'}" stroke-width="${isIsolate ? 1.8 : 1.5}"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="138" font-size="12" fill="#1e293b" text-anchor="middle" font-weight="700">${title}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="156" font-size="9.5" fill="#059669" text-anchor="middle">${sub}</text>`)
+    if (isIsolate) parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 61}" y="172" font-size="9.5" fill="#7c3aed" text-anchor="middle" font-weight="700">÷ negative → FLIP</text>`)
   })
   for (let i = 0; i < 4; i++) {
     const x1 = 40 + i * 130 + 122
-    parts.push(`<path d="M ${x1 + 2} 145 L ${x1 + 6} 145" stroke="#65a30d" stroke-width="1.5"/>`)
+    parts.push(`<path d="M ${x1 + 2} 145 L ${x1 + 6} 145" stroke="#64748b" stroke-width="1.5"/>`)
   }
   // the running example band
-  parts.push('<rect x="30" y="220" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<rect x="45" y="227" width="200" height="30" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="246" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">7 − 3x ≥ −2</text>')
-  parts.push('<rect x="255" y="227" width="195" height="30" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="246" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">−3x ≥ −9 → FLIP</text>')
-  parts.push('<rect x="460" y="227" width="215" height="30" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="567" y="246" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">x ≤ 3 · check 3 / 0 / 4</text>')
+  parts.push('<rect x="30" y="220" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="45" y="227" width="200" height="30" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="246" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">7 − 3x ≥ −2</text>')
+  parts.push('<rect x="255" y="227" width="195" height="30" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="246" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">−3x ≥ −9 → FLIP</text>')
+  parts.push('<rect x="460" y="227" width="215" height="30" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="567" y="246" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">x ≤ 3 · check 3 / 0 / 4</text>')
   // the check band
-  parts.push('<rect x="30" y="284" width="660" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<rect x="140" y="291" width="440" height="26" rx="6" fill="none" stroke="#0d9488" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">habit — three-point check: boundary −2 ≥ −2 ✓ · inside 7 ≥ −2 ✓ · outside −5 ≥ −2 ✗</text>')
+  parts.push('<rect x="30" y="284" width="660" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<rect x="140" y="291" width="440" height="26" rx="6" fill="none" stroke="#059669" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">habit — three-point check: boundary −2 ≥ −2 ✓ · inside 7 ≥ −2 ✓ · outside −5 ≥ −2 ✗</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -286,9 +286,9 @@ function intervalShapesSvg(): string {
     '<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four interval shapes between the boundaries −3 and 5, with their window censuses 9, 8, 8 and 7">'
   )
   // title band
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">one pair of boundaries (−3 and 5), four interval shapes</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="56" font-size="11" fill="#65a30d" text-anchor="middle">a closed end keeps its boundary point — an open end refuses it</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">one pair of boundaries (−3 and 5), four interval shapes</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="56" font-size="11" fill="#64748b" text-anchor="middle">a closed end keeps its boundary point — an open end refuses it</text>')
   const rows = [
     { y: 84, label: '−3 ≤ x ≤ 5', ends: 'CLOSED · CLOSED', left: true, right: true, census: '9 window integers' },
     { y: 138, label: '−3 ≤ x &lt; 5', ends: 'CLOSED · HOLLOW', left: true, right: false, census: '8 window integers' },
@@ -297,32 +297,32 @@ function intervalShapesSvg(): string {
   ]
   for (const r of rows) {
     const cy = r.y + 20
-    parts.push(`<rect x="30" y="${r.y}" width="150" height="40" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="${r.y + 17}" font-size="12.5" fill="#166534" text-anchor="middle" font-weight="700">${r.label}</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="${r.y + 32}" font-size="9" fill="#0f766e" text-anchor="middle">${r.ends}</text>`)
+    parts.push(`<rect x="30" y="${r.y}" width="150" height="40" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="${r.y + 17}" font-size="12.5" fill="#1e293b" text-anchor="middle" font-weight="700">${r.label}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="105" y="${r.y + 32}" font-size="9" fill="#334155" text-anchor="middle">${r.ends}</text>`)
     parts.push(`<line x1="205" y1="${cy}" x2="545" y2="${cy}" stroke="#d97706" stroke-width="1.4"/>`)
     for (const tx of [205, 232.5, 315, 342.5, 370, 397.5, 425, 452.5, 507.5, 535]) {
-      parts.push(`<line x1="${tx}" y1="${cy - 3}" x2="${tx}" y2="${cy + 3}" stroke="#5eead4" stroke-width="1"/>`)
+      parts.push(`<line x1="${tx}" y1="${cy - 3}" x2="${tx}" y2="${cy + 3}" stroke="#94a3b8" stroke-width="1"/>`)
     }
-    parts.push(`<rect x="260" y="${cy - 9}" width="220" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>`)
+    parts.push(`<rect x="260" y="${cy - 9}" width="220" height="18" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>`)
     parts.push(
       r.left
-        ? `<circle cx="260" cy="${cy}" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-        : `<circle cx="260" cy="${cy}" r="5.5" fill="#fffdf5" stroke="#16a34a" stroke-width="1.6"/>`
+        ? `<circle cx="260" cy="${cy}" r="5.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+        : `<circle cx="260" cy="${cy}" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>`
     )
     parts.push(
       r.right
-        ? `<circle cx="480" cy="${cy}" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
-        : `<circle cx="480" cy="${cy}" r="5.5" fill="#fffdf5" stroke="#16a34a" stroke-width="1.6"/>`
+        ? `<circle cx="480" cy="${cy}" r="5.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
+        : `<circle cx="480" cy="${cy}" r="5.5" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>`
     )
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="${cy - 15}" font-size="10" fill="#166534" text-anchor="middle">−3</text>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="${cy - 15}" font-size="10" fill="#166534" text-anchor="middle">5</text>`)
-    parts.push(`<rect x="560" y="${r.y}" width="130" height="40" rx="8" fill="none" stroke="#0d9488" stroke-width="1.2"/>`)
-    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="${r.y + 24}" font-size="11.5" fill="#0f766e" text-anchor="middle" font-weight="700">${r.census}</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="${cy - 15}" font-size="10" fill="#1e293b" text-anchor="middle">−3</text>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="${cy - 15}" font-size="10" fill="#1e293b" text-anchor="middle">5</text>`)
+    parts.push(`<rect x="560" y="${r.y}" width="130" height="40" rx="8" fill="none" stroke="#059669" stroke-width="1.2"/>`)
+    parts.push(`<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="${r.y + 24}" font-size="11.5" fill="#334155" text-anchor="middle" font-weight="700">${r.census}</text>`)
   }
   // caption band
-  parts.push('<rect x="30" y="348" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="364" font-size="11" fill="#166534" text-anchor="middle">the census law: each closed end adds exactly its boundary point — 7 → 8 → 8 → 9 on [−12, 12]</text>')
+  parts.push('<rect x="30" y="348" width="660" height="24" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="364" font-size="11" fill="#1e293b" text-anchor="middle">the census law: each closed end adds exactly its boundary point — 7 → 8 → 8 → 9 on [−12, 12]</text>')
   parts.push('</svg>')
   return parts.join('')
 }
@@ -340,41 +340,41 @@ function andOrPanelsSvg(): string {
   parts.push(
     '<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The AND of two rays closes the band −3 ≤ x ≤ 5 keeping 9 window integers; the OR of the negated rays keeps the 16 outside — 9 + 16 = 25">'
   )
-  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="15" fill="#166534" text-anchor="middle" font-weight="700">two ways to join two rays — AND closes a band, OR keeps the wings</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="56" font-size="11" fill="#65a30d" text-anchor="middle">the same two boundaries −3 and 5, joined twice — the two answers split the window exactly</text>')
+  parts.push('<rect x="30" y="18" width="660" height="44" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="15" fill="#1e293b" text-anchor="middle" font-weight="700">two ways to join two rays — AND closes a band, OR keeps the wings</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="56" font-size="11" fill="#64748b" text-anchor="middle">the same two boundaries −3 and 5, joined twice — the two answers split the window exactly</text>')
   // ---- AND panel ----
-  parts.push('<rect x="30" y="84" width="320" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="106" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">AND — both gates must open</text>')
+  parts.push('<rect x="30" y="84" width="320" height="180" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="106" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="700">AND — both gates must open</text>')
   parts.push('<line x1="55" y1="200" x2="325" y2="200" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<rect x="110" y="191" width="152" height="18" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>')
-  parts.push('<circle cx="110" cy="200" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>')
-  parts.push('<circle cx="262" cy="200" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="181" font-size="10" fill="#166534" text-anchor="middle">−3</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="181" font-size="10" fill="#166534" text-anchor="middle">5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="148" font-size="11" fill="#65a30d" text-anchor="middle">x ≥ −3 AND x ≤ 5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="232" font-size="11" fill="#0f766e" text-anchor="middle">the band −3 ≤ x ≤ 5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="250" font-size="11" fill="#0f766e" text-anchor="middle">keeps 9 of the 25 window integers</text>')
-  parts.push('<rect x="30" y="276" width="320" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="293" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">AND is stingy: the band, the point, or nothing</text>')
+  parts.push('<rect x="110" y="191" width="152" height="18" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>')
+  parts.push('<circle cx="110" cy="200" r="5.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>')
+  parts.push('<circle cx="262" cy="200" r="5.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="181" font-size="10" fill="#1e293b" text-anchor="middle">−3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="262" y="181" font-size="10" fill="#1e293b" text-anchor="middle">5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="148" font-size="11" fill="#64748b" text-anchor="middle">x ≥ −3 AND x ≤ 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="232" font-size="11" fill="#334155" text-anchor="middle">the band −3 ≤ x ≤ 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="250" font-size="11" fill="#334155" text-anchor="middle">keeps 9 of the 25 window integers</text>')
+  parts.push('<rect x="30" y="276" width="320" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="293" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">AND is stingy: the band, the point, or nothing</text>')
   // ---- OR panel ----
-  parts.push('<rect x="370" y="84" width="320" height="180" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="106" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="700">OR — either gate opens</text>')
+  parts.push('<rect x="370" y="84" width="320" height="180" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="106" font-size="12.5" fill="#334155" text-anchor="middle" font-weight="700">OR — either gate opens</text>')
   parts.push('<line x1="395" y1="200" x2="665" y2="200" stroke="#d97706" stroke-width="1.4"/>')
-  parts.push('<line x1="395" y1="200" x2="443" y2="200" stroke="#ea580c" stroke-width="1.8"/>')
-  parts.push('<circle cx="450" cy="200" r="5.5" fill="#fffdf5" stroke="#ea580c" stroke-width="1.6"/>')
-  parts.push('<line x1="609" y1="200" x2="665" y2="200" stroke="#ea580c" stroke-width="1.8"/>')
-  parts.push('<circle cx="602" cy="200" r="5.5" fill="#fffdf5" stroke="#ea580c" stroke-width="1.6"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="181" font-size="10" fill="#166534" text-anchor="middle">−3</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="602" y="181" font-size="10" fill="#166534" text-anchor="middle">5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="148" font-size="11" fill="#65a30d" text-anchor="middle">x &lt; −3 OR x &gt; 5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="232" font-size="11" fill="#0f766e" text-anchor="middle">the wings hold 16 integers; the gap −3..5</text>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="250" font-size="11" fill="#0f766e" text-anchor="middle">holds 9 — the band&#8217;s complement</text>')
-  parts.push('<rect x="370" y="276" width="320" height="26" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="293" font-size="10.5" fill="#166534" text-anchor="middle" font-weight="700">OR is generous: 9 + 16 = 25 — nothing counted twice</text>')
+  parts.push('<line x1="395" y1="200" x2="443" y2="200" stroke="#7c3aed" stroke-width="1.8"/>')
+  parts.push('<circle cx="450" cy="200" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>')
+  parts.push('<line x1="609" y1="200" x2="665" y2="200" stroke="#7c3aed" stroke-width="1.8"/>')
+  parts.push('<circle cx="602" cy="200" r="5.5" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="181" font-size="10" fill="#1e293b" text-anchor="middle">−3</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="602" y="181" font-size="10" fill="#1e293b" text-anchor="middle">5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="148" font-size="11" fill="#64748b" text-anchor="middle">x &lt; −3 OR x &gt; 5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="232" font-size="11" fill="#334155" text-anchor="middle">the wings hold 16 integers; the gap −3..5</text>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="250" font-size="11" fill="#334155" text-anchor="middle">holds 9 — the band&#8217;s complement</text>')
+  parts.push('<rect x="370" y="276" width="320" height="26" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="293" font-size="10.5" fill="#1e293b" text-anchor="middle" font-weight="700">OR is generous: 9 + 16 = 25 — nothing counted twice</text>')
   // caption band
-  parts.push('<rect x="30" y="314" width="660" height="24" rx="6" fill="none" stroke="#16a34a" stroke-width="1"/>')
-  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11" fill="#166534" text-anchor="middle">De Morgan in censuses: NOT the band IS the wings — the verifier priced the 9 + 16 split pointwise over the window</text>')
+  parts.push('<rect x="30" y="314" width="660" height="24" rx="6" fill="none" stroke="#2563eb" stroke-width="1"/>')
+  parts.push('<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="11" fill="#1e293b" text-anchor="middle">De Morgan in censuses: NOT the band IS the wings — the verifier priced the 9 + 16 split pointwise over the window</text>')
   parts.push('</svg>')
   return parts.join('')
 }

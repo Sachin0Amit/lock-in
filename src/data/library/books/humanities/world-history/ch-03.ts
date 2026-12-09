@@ -38,7 +38,7 @@ import type { Chapter, Lesson } from '../../../types'
 /* ================================================================== */
 /* lesson 3.1 — from docs/research/wh-ch03-wip/part-wh301.ts            */
 /* ================================================================== */
-const c31 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c31 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f31 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh3ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -488,7 +488,7 @@ export const lessonWh301: Lesson = {
 /* ================================================================== */
 /* lesson 3.2 — from docs/research/wh-ch03-wip/part-wh302.ts            */
 /* ================================================================== */
-const c32 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c32 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f32 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh3BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -947,7 +947,7 @@ export const lessonWh302: Lesson = {
 /* ================================================================== */
 /* lesson 3.3 — from docs/research/wh-ch03-wip/part-wh303.ts            */
 /* ================================================================== */
-const c33 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c33 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f33 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh3CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -1402,7 +1402,7 @@ export const lessonWh303: Lesson = {
 /* ================================================================== */
 /* lesson 3.4 — from docs/research/wh-ch03-wip/part-wh304.ts            */
 /* ================================================================== */
-const c34 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c34 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f34 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh3DSvg = (w: number, h: number, label: string, body: string | string[]): string =>

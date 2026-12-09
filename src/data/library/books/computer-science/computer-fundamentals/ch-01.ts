@@ -31,9 +31,9 @@ function iposCycleSvg(): string {
   // one concrete everyday example (the cooking run) riding each stage.
   const CX = 360, CY = 238, R = 146, NODE_R = 54, H = 470
   const stages = [
-    { name: 'INPUT', deg: -90, fill: '#16a34a', ex1: 'reading the', ex2: 'recipe' },
-    { name: 'PROCESSING', deg: 0, fill: '#0d9488', ex1: 'cooking the', ex2: 'dish' },
-    { name: 'OUTPUT', deg: 90, fill: '#ea580c', ex1: 'plating it', ex2: 'up' },
+    { name: 'INPUT', deg: -90, fill: '#2563eb', ex1: 'reading the', ex2: 'recipe' },
+    { name: 'PROCESSING', deg: 0, fill: '#059669', ex1: 'cooking the', ex2: 'dish' },
+    { name: 'OUTPUT', deg: 90, fill: '#7c3aed', ex1: 'plating it', ex2: 'up' },
     { name: 'STORAGE', deg: 180, fill: '#d97706', ex1: 'leftovers in', ex2: 'the fridge' },
   ]
   const pt = (deg: number): [number, number] => {
@@ -53,13 +53,13 @@ function iposCycleSvg(): string {
     const a1 = s.deg + TRIM, a2 = s.deg + 90 - TRIM
     const p1 = pt(a1), p2 = pt(a2)
     const t2 = (a2 * Math.PI) / 180
-    arcs += `<path d="M ${p1[0]} ${p1[1]} A ${R} ${R} 0 0 1 ${p2[0]} ${p2[1]}" fill="none" stroke="#ea580c" stroke-width="2"/>`
-    arcs += tri(p2, [-Math.sin(t2), Math.cos(t2)], '#ea580c')
+    arcs += `<path d="M ${p1[0]} ${p1[1]} A ${R} ${R} 0 0 1 ${p2[0]} ${p2[1]}" fill="none" stroke="#7c3aed" stroke-width="2"/>`
+    arcs += tri(p2, [-Math.sin(t2), Math.cos(t2)], '#7c3aed')
   })
   let nodes = ''
   stages.forEach((s) => {
     const [nx, ny] = pt(s.deg)
-    nodes += `<circle cx="${nx}" cy="${ny}" r="${NODE_R}" fill="${s.fill}" stroke="#166534" stroke-width="1.6"/>`
+    nodes += `<circle cx="${nx}" cy="${ny}" r="${NODE_R}" fill="${s.fill}" stroke="#1e293b" stroke-width="1.6"/>`
     nodes += `<text x="${nx}" y="${+(ny - 10).toFixed(1)}" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">${s.name}</text>`
     nodes += `<text x="${nx}" y="${+(ny + 8).toFixed(1)}" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">${s.ex1}</text>`
     nodes += `<text x="${nx}" y="${+(ny + 21).toFixed(1)}" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">${s.ex2}</text>`
@@ -70,11 +70,11 @@ function iposCycleSvg(): string {
   ${nodes}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY - 16}" font-size="10.5" font-weight="700" text-anchor="middle" fill="currentColor">the information</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY - 2}" font-size="10.5" font-weight="700" text-anchor="middle" fill="currentColor">processing cycle</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 16}" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">I → P → O → S</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 34}" font-size="9" font-weight="700" text-anchor="middle" fill="#65a30d">the same four beats,</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 46}" font-size="9" font-weight="700" text-anchor="middle" fill="#65a30d">every run</text>
-  <line x1="24" y1="446" x2="696" y2="446" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="462" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">input puts data in · processing makes meaning · output hands it out · storage keeps it for later</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 16}" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">I → P → O → S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 34}" font-size="9" font-weight="700" text-anchor="middle" fill="#64748b">the same four beats,</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 46}" font-size="9" font-weight="700" text-anchor="middle" fill="#64748b">every run</text>
+  <line x1="24" y1="446" x2="696" y2="446" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="462" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">input puts data in · processing makes meaning · output hands it out · storage keeps it for later</text>
 </svg>`
 }
 
@@ -108,38 +108,38 @@ function vonNeumannSvg(): string {
     return s
   }
   let buses = ''
-  buses += busLine(BUS_X[0], '#16a34a', 1.8, true, 'address bus', '#166534')
-  buses += busLine(BUS_X[1], '#ea580c', 2, false, 'data bus', '#ea580c')
+  buses += busLine(BUS_X[0], '#2563eb', 1.8, true, 'address bus', '#1e293b')
+  buses += busLine(BUS_X[1], '#7c3aed', 2, false, 'data bus', '#7c3aed')
   buses += busLine(BUS_X[2], '#d97706', 1.8, true, 'control bus', '#d97706')
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The von Neumann machine as a block diagram. A dashed green CPU boundary at the centre holds two boxes: the control unit above and the arithmetic and logic unit below. The input unit box sits on the left with an orange arrow labelled data in pointing into the CPU; the output unit box sits on the right with an orange arrow labelled results out from the CPU. Primary memory sits below, joined to the CPU by three vertical bus channels: the green address bus with a downward arrow, the orange data bus with arrows both ways, and the amber control bus with a downward arrow. The footer quotes von Neumann's First Draft of a Report on the EDVAC of 1945 naming the five parts: central arithmetic, central control, memory, input and output.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the von Neumann machine: five units joined by three buses</text>
-  <rect x="${CPU_X0}" y="${CPU_Y0}" width="${CPU_X1 - CPU_X0}" height="${CPU_Y1 - CPU_Y0}" rx="10" fill="none" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="7 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="74" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">CPU — the central processing unit</text>
-  <rect x="${CU_X0}" y="${CU_Y0}" width="${CU_X1 - CU_X0}" height="${CU_Y1 - CU_Y0}" rx="6" fill="#0d9488"/>
+  <rect x="${CPU_X0}" y="${CPU_Y0}" width="${CPU_X1 - CPU_X0}" height="${CPU_Y1 - CPU_Y0}" rx="10" fill="none" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="74" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">CPU — the central processing unit</text>
+  <rect x="${CU_X0}" y="${CU_Y0}" width="${CU_X1 - CU_X0}" height="${CU_Y1 - CU_Y0}" rx="6" fill="#059669"/>
   <text x="360" y="106" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ffffff">CONTROL UNIT</text>
   <text x="360" y="122" font-size="9" font-weight="600" text-anchor="middle" fill="#ffffff">fetch · decode · direct</text>
-  <rect x="${ALU_X0}" y="${ALU_Y0}" width="${ALU_X1 - ALU_X0}" height="${ALU_Y1 - ALU_Y0}" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="176" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">ALU</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="196" font-size="9.5" font-weight="700" text-anchor="middle" fill="#65a30d">arithmetic and logic unit</text>
-  <rect x="${IN_X0}" y="${IO_Y0}" width="${IN_X1 - IN_X0}" height="${IO_Y1 - IO_Y0}" rx="7" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">INPUT UNIT</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="186" font-size="9" font-weight="600" text-anchor="middle" fill="#65a30d">keyboard · mouse · sensors</text>
-  <rect x="${OUT_X0}" y="${IO_Y0}" width="${OUT_X1 - OUT_X0}" height="${IO_Y1 - IO_Y0}" rx="7" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">OUTPUT UNIT</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="186" font-size="9" font-weight="600" text-anchor="middle" fill="#65a30d">screen · printer · speakers</text>
-  <line x1="${IN_X1 + 4}" y1="${ARROW_Y}" x2="${CPU_X0 - 8}" y2="${ARROW_Y}" stroke="#ea580c" stroke-width="2"/>
-  ${tri(CPU_X0 - 2, ARROW_Y, 1, 0, '#ea580c')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(IN_X1 + CPU_X0) / 2}" y="${ARROW_Y - 12}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#65a30d">data in</text>
-  <line x1="${CPU_X1 + 4}" y1="${ARROW_Y}" x2="${OUT_X0 - 8}" y2="${ARROW_Y}" stroke="#ea580c" stroke-width="2"/>
-  ${tri(OUT_X0 - 2, ARROW_Y, 1, 0, '#ea580c')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(CPU_X1 + OUT_X0) / 2}" y="${ARROW_Y - 12}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#65a30d">results out</text>
+  <rect x="${ALU_X0}" y="${ALU_Y0}" width="${ALU_X1 - ALU_X0}" height="${ALU_Y1 - ALU_Y0}" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="176" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">ALU</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="196" font-size="9.5" font-weight="700" text-anchor="middle" fill="#64748b">arithmetic and logic unit</text>
+  <rect x="${IN_X0}" y="${IO_Y0}" width="${IN_X1 - IN_X0}" height="${IO_Y1 - IO_Y0}" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">INPUT UNIT</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="186" font-size="9" font-weight="600" text-anchor="middle" fill="#64748b">keyboard · mouse · sensors</text>
+  <rect x="${OUT_X0}" y="${IO_Y0}" width="${OUT_X1 - OUT_X0}" height="${IO_Y1 - IO_Y0}" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="168" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">OUTPUT UNIT</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="186" font-size="9" font-weight="600" text-anchor="middle" fill="#64748b">screen · printer · speakers</text>
+  <line x1="${IN_X1 + 4}" y1="${ARROW_Y}" x2="${CPU_X0 - 8}" y2="${ARROW_Y}" stroke="#7c3aed" stroke-width="2"/>
+  ${tri(CPU_X0 - 2, ARROW_Y, 1, 0, '#7c3aed')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(IN_X1 + CPU_X0) / 2}" y="${ARROW_Y - 12}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#64748b">data in</text>
+  <line x1="${CPU_X1 + 4}" y1="${ARROW_Y}" x2="${OUT_X0 - 8}" y2="${ARROW_Y}" stroke="#7c3aed" stroke-width="2"/>
+  ${tri(OUT_X0 - 2, ARROW_Y, 1, 0, '#7c3aed')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(CPU_X1 + OUT_X0) / 2}" y="${ARROW_Y - 12}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#64748b">results out</text>
   ${buses}
-  <rect x="${MEM_X0}" y="${MEM_Y0}" width="${MEM_X1 - MEM_X0}" height="${MEM_Y1 - MEM_Y0}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">PRIMARY MEMORY</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="362" font-size="9.5" font-weight="600" text-anchor="middle" fill="#65a30d">the stored program and its data live here</text>
-  <line x1="24" y1="400" x2="696" y2="400" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">von Neumann, ‘First Draft of a Report on the EDVAC’ (1945): five parts</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="432" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">central arithmetic (the ALU) · central control (the control unit) · memory · input · output</text>
+  <rect x="${MEM_X0}" y="${MEM_Y0}" width="${MEM_X1 - MEM_X0}" height="${MEM_Y1 - MEM_Y0}" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">PRIMARY MEMORY</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="362" font-size="9.5" font-weight="600" text-anchor="middle" fill="#64748b">the stored program and its data live here</text>
+  <line x1="24" y1="400" x2="696" y2="400" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">von Neumann, ‘First Draft of a Report on the EDVAC’ (1945): five parts</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="432" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">central arithmetic (the ALU) · central control (the control unit) · memory · input · output</text>
 </svg>`
 }
 
@@ -150,9 +150,9 @@ function fetchDecodeExecuteSvg(): string {
   // values 100/101/102 of the traced tiny program riding the panel.
   const CX = 232, CY = 204, R = 120, NODE_R = 46, H = 412
   const nodes = [
-    { name: 'FETCH', deg: 90, fill: '#16a34a', l1: 'instruction ←', l2: 'memory[PC]' },
-    { name: 'DECODE', deg: 210, fill: '#0d9488', l1: 'which', l2: 'operation?' },
-    { name: 'EXECUTE', deg: 330, fill: '#ea580c', l1: 'ALU, memory,', l2: 'input–output' },
+    { name: 'FETCH', deg: 90, fill: '#2563eb', l1: 'instruction ←', l2: 'memory[PC]' },
+    { name: 'DECODE', deg: 210, fill: '#059669', l1: 'which', l2: 'operation?' },
+    { name: 'EXECUTE', deg: 330, fill: '#7c3aed', l1: 'ALU, memory,', l2: 'input–output' },
   ]
   const pt = (deg: number): [number, number] => {
     const t = (deg * Math.PI) / 180
@@ -171,22 +171,22 @@ function fetchDecodeExecuteSvg(): string {
     const a1 = n.deg + TRIM, a2 = n.deg + 120 - TRIM
     const p1 = pt(a1), p2 = pt(a2)
     const t2 = (a2 * Math.PI) / 180
-    arcs += `<path d="M ${p1[0]} ${p1[1]} A ${R} ${R} 0 0 1 ${p2[0]} ${p2[1]}" fill="none" stroke="#ea580c" stroke-width="2"/>`
-    arcs += tri(p2, [-Math.sin(t2), Math.cos(t2)], '#ea580c')
+    arcs += `<path d="M ${p1[0]} ${p1[1]} A ${R} ${R} 0 0 1 ${p2[0]} ${p2[1]}" fill="none" stroke="#7c3aed" stroke-width="2"/>`
+    arcs += tri(p2, [-Math.sin(t2), Math.cos(t2)], '#7c3aed')
   })
   let nodeMarks = ''
   nodes.forEach((n) => {
     const [nx, ny] = pt(n.deg)
-    nodeMarks += `<circle cx="${nx}" cy="${ny}" r="${NODE_R}" fill="${n.fill}" stroke="#166534" stroke-width="1.6"/>`
+    nodeMarks += `<circle cx="${nx}" cy="${ny}" r="${NODE_R}" fill="${n.fill}" stroke="#1e293b" stroke-width="1.6"/>`
     nodeMarks += `<text x="${nx}" y="${+(ny - 8).toFixed(1)}" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">${n.name}</text>`
     nodeMarks += `<text x="${nx}" y="${+(ny + 10).toFixed(1)}" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">${n.l1}</text>`
     nodeMarks += `<text x="${nx}" y="${+(ny + 23).toFixed(1)}" font-size="9.5" font-weight="600" fill="#ffffff" text-anchor="middle">${n.l2}</text>`
   })
   const pcRows = ['PC = 100 → LOAD', 'PC = 101 → ADD', 'PC = 102 → STORE', 'each lap: PC ← PC + 1', 'lap 3 ends: PC = 103']
   const pcPanelY = 84, pcPanelH = 168
-  let pcText = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the program counter — the moving pointer</text>`
+  let pcText = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="106" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">the program counter — the moving pointer</text>`
   pcRows.forEach((row, i) => {
-    pcText += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${132 + i * 22}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${row}</text>`
+    pcText += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="${132 + i * 22}" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">${row}</text>`
   })
   const fetchPt = pt(90)
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The fetch–decode–execute cycle as a clockwise loop of three circular nodes. FETCH sits at the bottom, labelled instruction left-arrow memory of PC; DECODE sits upper-left, labelled which operation; EXECUTE sits upper-right, labelled ALU, memory, input–output. Orange arrows join the loop. The centre reads the machine cycle, one lap equals one instruction. A cream panel on the right lists the program counter as the moving pointer: PC = 100 to LOAD, PC = 101 to ADD, PC = 102 to STORE, each lap PC left-arrow PC plus one, lap 3 ends at PC = 103 — with a curved orange arrow from the panel into FETCH saying the PC names the address, FETCH reads it. The footer states that the loop never ends on its own, and a halt instruction ends the program like any other.">
@@ -194,16 +194,16 @@ function fetchDecodeExecuteSvg(): string {
   ${arcs}
   ${nodeMarks}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY - 4}" font-size="11" font-weight="700" text-anchor="middle" fill="currentColor">the machine cycle</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 14}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">one lap =</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 27}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#0f766e">one instruction</text>
-  <rect x="460" y="${pcPanelY}" width="240" height="${pcPanelH}" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 14}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">one lap =</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CX}" y="${CY + 27}" font-size="9.5" font-weight="700" text-anchor="middle" fill="#334155">one instruction</text>
+  <rect x="460" y="${pcPanelY}" width="240" height="${pcPanelH}" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
   ${pcText}
-  <path d="M 490 252 Q 440 330 ${fetchPt[0] + NODE_R} ${fetchPt[1]}" fill="none" stroke="#ea580c" stroke-width="2"/>
-  ${tri([fetchPt[0] + NODE_R, fetchPt[1]], [-1, 0], '#ea580c')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="356" font-size="9.5" font-weight="700" text-anchor="middle" fill="#65a30d">the PC names the address; FETCH reads it</text>
-  <line x1="24" y1="376" x2="696" y2="376" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="392" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">the loop never ends on its own — nothing inside it says stop</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">a HALT instruction ends the program — fetched and executed like any other</text>
+  <path d="M 490 252 Q 440 330 ${fetchPt[0] + NODE_R} ${fetchPt[1]}" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  ${tri([fetchPt[0] + NODE_R, fetchPt[1]], [-1, 0], '#7c3aed')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="402" y="356" font-size="9.5" font-weight="700" text-anchor="middle" fill="#64748b">the PC names the address; FETCH reads it</text>
+  <line x1="24" y1="376" x2="696" y2="376" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="392" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">the loop never ends on its own — nothing inside it says stop</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="408" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">a HALT instruction ends the program — fetched and executed like any other</text>
 </svg>`
 }
 
@@ -225,21 +225,21 @@ function addressLadderSvg(): string {
   rows.forEach((row, k) => {
     const y = Y0 + k * STEP
     const w = (row.n - 7) * BAR_UNIT
-    const fill = row.hot ? '#ffedd5' : '#fef3c7'
-    const stroke = row.hot ? '#ea580c' : '#16a34a'
+    const fill = row.hot ? '#e2e8f0' : '#e2e8f0'
+    const stroke = row.hot ? '#7c3aed' : '#2563eb'
     const sw = row.hot ? 2 : 1.4
-    const valueColor = row.hot ? '#ea580c' : '#166534'
+    const valueColor = row.hot ? '#7c3aed' : '#1e293b'
     const valueWeight = row.hot ? '800' : '700'
     const valueSize = row.hot ? 10.5 : 10
     bars += `<rect x="${X0}" y="${y}" width="${w}" height="${BAR_H}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${y + 14}" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">n = ${row.n}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="${y + 14}" font-size="10" font-weight="700" fill="#334155" text-anchor="end">n = ${row.n}</text>`
     bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + w + 8}" y="${y + 14}" font-size="${valueSize}" font-weight="${valueWeight}" fill="${valueColor}">${row.v}</text>`
   })
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The doubling ladder of address space: nine bars, one per address-line count from eight to sixteen, each bar one step wider than the last because every added address line doubles the reach. The values run 256, 512, 1,024, 2,048, 4,096, 8,192, 16,384, 32,768 and 65,536. The twelve-line rung is highlighted in orange as 4,096 locations — 4 KB exactly, this solution's answer. The footer notes that one more line means twice the space, so climbing from eight to sixteen lines multiplies the reach by 2 to the 8, that is by 256.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the doubling ladder: every added address line doubles the reach</text>
   ${bars}
-  <line x1="24" y1="288" x2="696" y2="288" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="302" font-size="10" font-weight="700" text-anchor="middle" fill="#65a30d">one more line, twice the space: climbing from 8 to 16 lines multiplies the reach by 2⁸ = 256</text>
+  <line x1="24" y1="288" x2="696" y2="288" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="302" font-size="10" font-weight="700" text-anchor="middle" fill="#64748b">one more line, twice the space: climbing from 8 to 16 lines multiplies the reach by 2⁸ = 256</text>
 </svg>`
 }
 
@@ -249,33 +249,33 @@ function iposTraceStripSvg(): string {
   // saved — orange arrows carrying the run left to right.
   const PW = 150, GAP = 26, X0 = 21, PY0 = 60, HEAD_H = 28, BODY_H = 108, H = 250
   const panels = [
-    { name: 'INPUT', fill: '#16a34a', lines: ['the marks typed in:', '62 · 48 · 91 · 77 · 54', '(data, no meaning yet)'] },
-    { name: 'PROCESSING', fill: '#0d9488', lines: ['sum 62+48+91+77+54', '= 332; ÷ 5 → 66.4', 'highest 91 · count 5'] },
-    { name: 'OUTPUT', fill: '#ea580c', lines: ['the summary shown:', 'average 66.4', 'highest 91 · count 5'] },
+    { name: 'INPUT', fill: '#2563eb', lines: ['the marks typed in:', '62 · 48 · 91 · 77 · 54', '(data, no meaning yet)'] },
+    { name: 'PROCESSING', fill: '#059669', lines: ['sum 62+48+91+77+54', '= 332; ÷ 5 → 66.4', 'highest 91 · count 5'] },
+    { name: 'OUTPUT', fill: '#7c3aed', lines: ['the summary shown:', 'average 66.4', 'highest 91 · count 5'] },
     { name: 'STORAGE', fill: '#d97706', lines: ['the class file saved', 'kept as the input', 'of next term’s run'] },
   ]
   let body = ''
   panels.forEach((p, i) => {
     const x = X0 + i * (PW + GAP)
     const midY = PY0 + HEAD_H + BODY_H / 2
-    body += `<rect x="${x}" y="${PY0}" width="${PW}" height="${HEAD_H + BODY_H}" rx="8" fill="#fef3c7" stroke="${p.fill}" stroke-width="1.8"/>`
+    body += `<rect x="${x}" y="${PY0}" width="${PW}" height="${HEAD_H + BODY_H}" rx="8" fill="#e2e8f0" stroke="${p.fill}" stroke-width="1.8"/>`
     body += `<rect x="${x}" y="${PY0}" width="${PW}" height="${HEAD_H}" rx="8" fill="${p.fill}"/>`
     body += `<rect x="${x}" y="${PY0 + HEAD_H - 6}" width="${PW}" height="6" fill="${p.fill}"/>`
     body += `<text x="${x + PW / 2}" y="${PY0 + 14}" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">${p.name}</text>`
     p.lines.forEach((ln, j) => {
-      body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + PW / 2}" y="${PY0 + HEAD_H + 26 + j * 18}" font-size="9.5" font-weight="600" fill="#166534" text-anchor="middle">${ln}</text>`
+      body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + PW / 2}" y="${PY0 + HEAD_H + 26 + j * 18}" font-size="9.5" font-weight="600" fill="#1e293b" text-anchor="middle">${ln}</text>`
     })
     if (i < panels.length - 1) {
       const ax0 = x + PW + 3, ax1 = x + PW + GAP - 3
-      body += `<line x1="${ax0}" y1="${midY}" x2="${ax1 - 7}" y2="${midY}" stroke="#ea580c" stroke-width="2"/>`
-      body += `<path d="M ${ax1} ${midY} L ${ax1 - 8} ${midY - 5} L ${ax1 - 8} ${midY + 5} Z" fill="#ea580c"/>`
+      body += `<line x1="${ax0}" y1="${midY}" x2="${ax1 - 7}" y2="${midY}" stroke="#7c3aed" stroke-width="2"/>`
+      body += `<path d="M ${ax1} ${midY} L ${ax1 - 8} ${midY - 5} L ${ax1 - 8} ${midY + 5} Z" fill="#7c3aed"/>`
     }
   })
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One mark-list run riding the four stages of the information processing cycle as a left-to-right strip of four panels joined by orange arrows. INPUT: the marks typed in, 62, 48, 91, 77, 54 — data with no meaning yet. PROCESSING: the sum 62 plus 48 plus 91 plus 77 plus 54 equals 332, divided by 5 gives 66.4, with highest 91 and count 5. OUTPUT: the summary shown — average 66.4, highest 91, count 5. STORAGE: the class file saved, kept as the input of next term's run. The footer reads data in, meaning out, kept for later.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">one mark-list run riding the four stages</text>
   ${body}
-  <line x1="24" y1="228" x2="696" y2="228" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="10" font-weight="700" text-anchor="middle" fill="#0f766e">data in → meaning out → kept for later: the same run of Illustration 1, stage by stage</text>
+  <line x1="24" y1="228" x2="696" y2="228" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="10" font-weight="700" text-anchor="middle" fill="#334155">data in → meaning out → kept for later: the same run of Illustration 1, stage by stage</text>
 </svg>`
 }
 
@@ -287,24 +287,24 @@ function wordOnBusSvg(): string {
   let cells = ''
   for (let i = 0; i < CELLS; i++) {
     const x = X0 + i * CELL_W
-    cells += `<rect x="${x}" y="${Y0}" width="${CELL_W}" height="${CELL_H}" fill="${i % 2 === 0 ? '#fef3c7' : '#ffedd5'}" stroke="#16a34a" stroke-width="1.4"/>`
-    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + CELL_W / 2}" y="${Y0 + 21}" font-size="9" font-weight="700" fill="#166534" text-anchor="middle">byte ${i}</text>`
+    cells += `<rect x="${x}" y="${Y0}" width="${CELL_W}" height="${CELL_H}" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="#2563eb" stroke-width="1.4"/>`
+    cells += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + CELL_W / 2}" y="${Y0 + 21}" font-size="9" font-weight="700" fill="#1e293b" text-anchor="middle">byte ${i}</text>`
   }
   const wordX0 = X0, wordX1 = X0 + CELLS * CELL_W
   const bufMid = BUF_X0 + BUF_W / 2
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The word on the bus: above, one 64-bit word drawn as eight byte cells, byte zero through byte seven, riding the bus together with the bracket label the word — 64 bits moved in one move. Below, a long teal-stroked bar labelled the 1 KB buffer equals 1,024 bytes, with an orange arrow from the word down to the buffer's first slot. The footer computes the census: 1,024 bytes divided by 8 bytes per word equals 128 words — the buffer fills exactly.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the word on the bus: how many words fill the 1 KB buffer</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">one word = 8 bytes = 64 bits riding together</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="40" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">one word = 8 bytes = 64 bits riding together</text>
   ${cells}
   <line x1="${wordX0}" y1="${Y0 + CELL_H + 10}" x2="${wordX1}" y2="${Y0 + CELL_H + 10}" stroke="#d97706" stroke-width="1.7"/>
   <line x1="${wordX0}" y1="${Y0 + CELL_H + 10}" x2="${wordX0}" y2="${Y0 + CELL_H + 2}" stroke="#d97706" stroke-width="1.7"/>
   <line x1="${wordX1}" y1="${Y0 + CELL_H + 10}" x2="${wordX1}" y2="${Y0 + CELL_H + 2}" stroke="#d97706" stroke-width="1.7"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${Y0 + CELL_H + 26}" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">the word — 64 bits moved in one move</text>
-  <line x1="360" y1="${Y0 + CELL_H + 34}" x2="360" y2="${BUF_Y0 - 6}" stroke="#ea580c" stroke-width="2"/>
-  <path d="M 360 ${BUF_Y0} L 354 ${BUF_Y0 - 9} L 366 ${BUF_Y0 - 9} Z" fill="#ea580c"/>
-  <rect x="${BUF_X0}" y="${BUF_Y0}" width="${BUF_W}" height="${BUF_H}" rx="7" fill="#fef3c7" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bufMid}" y="${BUF_Y0 + 21}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">the 1 KB buffer = 1,024 bytes — the first of 128 words marked</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">1,024 bytes ÷ 8 bytes per word = 128 words — the buffer fills exactly</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${Y0 + CELL_H + 26}" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">the word — 64 bits moved in one move</text>
+  <line x1="360" y1="${Y0 + CELL_H + 34}" x2="360" y2="${BUF_Y0 - 6}" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 360 ${BUF_Y0} L 354 ${BUF_Y0 - 9} L 366 ${BUF_Y0 - 9} Z" fill="#7c3aed"/>
+  <rect x="${BUF_X0}" y="${BUF_Y0}" width="${BUF_W}" height="${BUF_H}" rx="7" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bufMid}" y="${BUF_Y0 + 21}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">the 1 KB buffer = 1,024 bytes — the first of 128 words marked</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">1,024 bytes ÷ 8 bytes per word = 128 words — the buffer fills exactly</text>
 </svg>`
 }
 
@@ -323,21 +323,21 @@ function clockLadderSvg(): string {
   rows.forEach((row, i) => {
     const y = Y0 + i * STEP
     const w = Math.round(SCALE * Math.sqrt(row.t))
-    const fill = row.hot ? '#ffedd5' : '#fef3c7'
-    const stroke = row.hot ? '#ea580c' : '#16a34a'
+    const fill = row.hot ? '#e2e8f0' : '#e2e8f0'
+    const stroke = row.hot ? '#7c3aed' : '#2563eb'
     const sw = row.hot ? 2 : 1.4
-    const vColor = row.hot ? '#ea580c' : '#166534'
+    const vColor = row.hot ? '#7c3aed' : '#1e293b'
     const vWeight = row.hot ? '800' : '700'
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="${y + 12}" font-size="11" font-weight="700" fill="#166534">${row.f}</text>`
-    if (row.sub) bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="${y + 26}" font-size="9" font-weight="600" fill="#65a30d">${row.sub}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="${y + 12}" font-size="11" font-weight="700" fill="#1e293b">${row.f}</text>`
+    if (row.sub) bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="36" y="${y + 26}" font-size="9" font-weight="600" fill="#64748b">${row.sub}</text>`
     bars += `<rect x="${X0}" y="${y}" width="${w}" height="${BAR_H}" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`
     bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0 + w + 8}" y="${y + 12}" font-size="10.5" font-weight="${vWeight}" fill="${vColor}">${row.v}</text>`
   })
   return `<svg viewBox="0 0 720 ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The cycle-time ladder: four rungs, one per clock rate, with bar widths on a square-root scale so the nanosecond rungs stay visible. At 4.77 MHz, the IBM PC 5150's 8088 of 12 August 1981, the cycle time is about 209.6 nanoseconds, the longest bar. At 1 GHz, one nanosecond. At 2 GHz, highlighted in orange as this solution's answer, half a nanosecond. At 3 GHz, about 0.333 nanoseconds. The footer states that the law itself is linear — double the clock rate, halve the cycle time.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the cycle-time ladder: T = 1/f at four clock rates</text>
   ${bars}
-  <line x1="24" y1="230" x2="696" y2="230" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="9.5" font-weight="700" text-anchor="middle" fill="#65a30d">bar widths on a square-root scale — otherwise the nanosecond bars would vanish; the law is linear: double f, halve T</text>
+  <line x1="24" y1="230" x2="696" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="244" font-size="9.5" font-weight="700" text-anchor="middle" fill="#64748b">bar widths on a square-root scale — otherwise the nanosecond bars would vanish; the law is linear: double f, halve T</text>
 </svg>`
 }
 
@@ -766,7 +766,7 @@ function tradeOffTriangleSvg(): string {
   let dots = ''
   fam.forEach((f) => {
     const p = pt(f.w)
-    dots += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>`
+    dots += `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="5.5" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>`
     let lx = 0, ly = 0, anchor = 'start', line = ''
     if (f.dir === 'r') {
       lx = p.x + 14; ly = p.y + 5; anchor = 'start'
@@ -781,22 +781,22 @@ function tradeOffTriangleSvg(): string {
       lx = p.x; ly = p.y + 20; anchor = 'middle'
       line = `<line x1="${p.x.toFixed(1)}" y1="${(p.y + 6).toFixed(1)}" x2="${p.x.toFixed(1)}" y2="${(p.y + 14).toFixed(1)}" stroke="#d97706" stroke-width="1.2"/>`
     }
-    dots += line + `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="11" font-weight="700" fill="#166534" stroke="#fffdf5" stroke-width="3" paint-order="stroke" text-anchor="${anchor}">${f.name}</text>`
+    dots += line + `<text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="11" font-weight="700" fill="#1e293b" stroke="#ffffff" stroke-width="3" paint-order="stroke" text-anchor="${anchor}">${f.name}</text>`
   })
   const vertex = (p: { x: number; y: number }, label: string, dy: number) =>
-    `<circle cx="${p.x}" cy="${p.y}" r="7" fill="#0d9488" stroke="#0f766e" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x}" y="${p.y + dy}" font-size="12" font-weight="800" fill="#0f766e" text-anchor="middle">${label}</text>`
+    `<circle cx="${p.x}" cy="${p.y}" r="7" fill="#059669" stroke="#334155" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x}" y="${p.y + dy}" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">${label}</text>`
   return `<svg viewBox="0 0 720 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The trade-off triangle of the hardware census. A large green triangle has three teal vertex markers: raw performance at the top, untethered portability at the lower left, and frugal watts at the lower right. Twelve family dots sit at engine-computed positions inside the triangle. Climbing toward the performance vertex: the supercomputer highest, then mainframe, workstation, server, desktop tower and the all-in-one. Balanced near the middle: the games console between families. Along the left slope toward portability: the laptop, then the tablet, then the smartphone hugging the pocket corner between portability and frugal watts. Near the frugal corner: the embedded microcontroller, the frugalest family. The single-board computer sits between portability and frugality at the bottom. Each dot is joined by a short amber leader line to its label. The footer states that every family is a compromise on this triangle: a machine that maximises one prize gives up the others, and the laptop carries the smallest spread — the most balanced compromise.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the trade-off triangle: every family is a compromise</text>
-  <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#16a34a" stroke-width="2"/>
-  <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#16a34a" stroke-width="2"/>
+  <line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${A.x}" y1="${A.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2"/>
+  <line x1="${B.x}" y1="${B.y}" x2="${C.x}" y2="${C.y}" stroke="#2563eb" stroke-width="2"/>
   ${vertex(A, 'raw performance', -22)}
   ${vertex(B, 'untethered portability', 24)}
   ${vertex(C, 'frugal watts', 24)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="258" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">performance vs portability</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="258" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">performance vs frugality</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="258" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">performance vs portability</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="258" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">performance vs frugality</text>
   ${dots}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="456" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">engine-computed compromise coordinates — a qualitative map: bands, not promises</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="456" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">engine-computed compromise coordinates — a qualitative map: bands, not promises</text>
 </svg>`
 }
 
@@ -837,14 +837,14 @@ function generationsTimelineSvg(): string {
     row.forEach((idx) => {
       const m = machines[idx]
       const cx = x(m.year)
-      labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${rowNameY[r]}" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">${m.name}</text>`
-      labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${rowNameY[r] + 12}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">${m.year}</text>`
+      labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${rowNameY[r]}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="middle">${m.name}</text>`
+      labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${rowNameY[r] + 12}" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">${m.year}</text>`
       labels += `<line x1="${cx.toFixed(1)}" y1="${rowNameY[r] + 16}" x2="${cx.toFixed(1)}" y2="152" stroke="#d97706" stroke-width="1.2"/>`
     })
   })
   let guides = ''
   machines.forEach((m) => {
-    guides += `<line x1="${x(m.year).toFixed(1)}" y1="164" x2="${x(m.year).toFixed(1)}" y2="294" stroke="#5eead4" stroke-width="1" stroke-dasharray="1 4"/>`
+    guides += `<line x1="${x(m.year).toFixed(1)}" y1="164" x2="${x(m.year).toFixed(1)}" y2="294" stroke="#94a3b8" stroke-width="1" stroke-dasharray="1 4"/>`
   })
   const edges = [1946, 1956, 1964, 1971]
   const bandY = 168, bandH = 32
@@ -852,7 +852,7 @@ function generationsTimelineSvg(): string {
   edges.forEach((e, i) => {
     const bx0 = x(e)
     const bx1 = i === 3 ? 690 : x(edges[i + 1])
-    bands += `<rect x="${bx0.toFixed(1)}" y="${bandY}" width="${(bx1 - bx0).toFixed(1)}" height="${bandH}" fill="${i % 2 === 0 ? '#fef3c7' : '#ffedd5'}" stroke="#d97706" stroke-width="1.5"/>`
+    bands += `<rect x="${bx0.toFixed(1)}" y="${bandY}" width="${(bx1 - bx0).toFixed(1)}" height="${bandH}" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="#d97706" stroke-width="1.5"/>`
   })
   const captions: { text: string; cx: number; y: number }[] = [
     { text: '1st · tubes 1946–1956', cx: (x(1946) + x(1956)) / 2, y: 216 },
@@ -862,16 +862,16 @@ function generationsTimelineSvg(): string {
   ]
   let caps = ''
   captions.forEach((cap) => {
-    caps += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cap.cx.toFixed(1)}" y="${cap.y}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${cap.text}</text>`
+    caps += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cap.cx.toFixed(1)}" y="${cap.y}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${cap.text}</text>`
   })
   let ticks = ''
   for (let yr = 1950; yr <= 2010; yr += 10) {
     const tx = x(yr)
-    ticks += `<line x1="${tx.toFixed(1)}" y1="295" x2="${tx.toFixed(1)}" y2="305" stroke="#0f766e" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="322" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">${yr}</text>`
+    ticks += `<line x1="${tx.toFixed(1)}" y1="295" x2="${tx.toFixed(1)}" y2="305" stroke="#334155" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="322" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">${yr}</text>`
   }
   let dots = ''
   machines.forEach((m) => {
-    dots += `<circle cx="${x(m.year).toFixed(1)}" cy="158" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>`
+    dots += `<circle cx="${x(m.year).toFixed(1)}" cy="158" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>`
   })
   return `<svg viewBox="0 0 720 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-generation ladder from 1946 to the present, drawn as timeline bands with eleven pinned machines at engine-computed positions. The Intel 4004 was released on 15 November 1971 with 2,300 transistors, 4 bits, priced at $60; the Apple II went on sale on 10 June 1977, its 6502 running at 1.023 MHz with 4 KB of RAM, priced at $1,298; the IBM PC 5150 debuted on 12 August 1981, its Intel 8088 running at 4.77 MHz with 16 KB of RAM, priced at $1,565; the Raspberry Pi Model B launched on 29 February 2012 priced at $35. In the first band, vacuum tubes 1946 to 1956, sit ENIAC of 1946 and UNIVAC I of 1951, with the transistor of December 1947 invented inside that band. The integrated circuit of 12 September 1958 sits inside the second band, transistors 1956 to 1964. IBM System/360, announced 7 April 1964, sits exactly on the third door, integrated circuits 1964 to 1971. The Intel 4004 sits exactly on the fourth door, microprocessors from 1971 onward, where the Altair of the January 1975 Popular Electronics cover, the Apple II, the IBM PC 5150, the iPhone of 2007 and the Raspberry Pi of 2012 all ride. Below, a dashed band with fuzzy edges marks the so-called fifth generation — a label, not a crisp switch. The footer states that the band edges are teaching conventions and the fifth is a label with fuzzy edges.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the five generations: a census of the machine eras, 1946 to the present</text>
@@ -880,13 +880,13 @@ function generationsTimelineSvg(): string {
   ${labels}
   ${dots}
   ${caps}
-  <rect x="480" y="248" width="226" height="26" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
+  <rect x="480" y="248" width="226" height="26" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 4"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="593" y="260" font-size="9.2" font-weight="700" fill="#dc2626" text-anchor="middle">the "fifth generation": AI / ULSI</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="271" font-size="9.2" font-weight="700" fill="#dc2626" text-anchor="middle">a label with fuzzy edges — not a crisp switch</text>
-  <line x1="50" y1="300" x2="705" y2="300" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M 705 300 l -10 -5 v 10 z" fill="#0d9488"/>
+  <line x1="50" y1="300" x2="705" y2="300" stroke="#059669" stroke-width="1.8"/>
+  <path d="M 705 300 l -10 -5 v 10 z" fill="#059669"/>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the ladder is a teaching census: band edges are conventions, and the "fifth" is a label with fuzzy edges</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the ladder is a teaching census: band edges are conventions, and the "fifth" is a label with fuzzy edges</text>
 </svg>`
 }
 
@@ -910,10 +910,10 @@ function powerPerformanceSvg(): string {
   let pinnedBands = ''
   pinned.forEach((b, i) => {
     const yHi = y(b.hi), yLo = y(b.lo)
-    pinnedBands += `<rect x="${b.x - bandW / 2}" y="${yHi.toFixed(1)}" width="${bandW}" height="${(yLo - yHi).toFixed(1)}" fill="${i % 2 === 0 ? '#fef3c7' : '#ffedd5'}" stroke="#d97706" stroke-width="1.5"/>`
-    pinnedBands += `<circle cx="${b.x}" cy="${y(Math.sqrt(b.lo * b.hi)).toFixed(1)}" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>`
+    pinnedBands += `<rect x="${b.x - bandW / 2}" y="${yHi.toFixed(1)}" width="${bandW}" height="${(yLo - yHi).toFixed(1)}" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="#d97706" stroke-width="1.5"/>`
+    pinnedBands += `<circle cx="${b.x}" cy="${y(Math.sqrt(b.lo * b.hi)).toFixed(1)}" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>`
     const labX = i === 0 ? b.x + bandW / 2 + 6 : b.x - bandW / 2 - 6
-    pinnedBands += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labX}" y="${(y(Math.sqrt(b.lo * b.hi)) + 3.5).toFixed(1)}" font-size="9.5" font-weight="700" fill="#166534" text-anchor="${i === 0 ? 'start' : 'end'}">${b.label}</text>`
+    pinnedBands += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${labX}" y="${(y(Math.sqrt(b.lo * b.hi)) + 3.5).toFixed(1)}" font-size="9.5" font-weight="700" fill="#1e293b" text-anchor="${i === 0 ? 'start' : 'end'}">${b.label}</text>`
   })
   const openTops = [78, 72, 66]
   const openNames = ['server', 'mainframe', 'supercomputer']
@@ -921,9 +921,9 @@ function powerPerformanceSvg(): string {
   openTops.forEach((top, i) => {
     const cx = px[4 + i]
     const yAnchor = y(65)
-    openBands += `<rect x="${cx - bandW / 2}" y="${top}" width="${bandW}" height="${(yAnchor - top).toFixed(1)}" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>`
-    openBands += `<path d="M ${cx - 8} ${top + 10} L ${cx} ${top - 4} L ${cx + 8} ${top + 10}" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
-    openBands += `<circle cx="${cx}" cy="${yAnchor.toFixed(1)}" r="4.5" fill="#ea580c"/>`
+    openBands += `<rect x="${cx - bandW / 2}" y="${top}" width="${bandW}" height="${(yAnchor - top).toFixed(1)}" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>`
+    openBands += `<path d="M ${cx - 8} ${top + 10} L ${cx} ${top - 4} L ${cx + 8} ${top + 10}" fill="none" stroke="#7c3aed" stroke-width="1.8"/>`
+    openBands += `<circle cx="${cx}" cy="${yAnchor.toFixed(1)}" r="4.5" fill="#7c3aed"/>`
   })
   const decades: { w: number; label: string }[] = [
     { w: 0.001, label: '1 mW' }, { w: 0.01, label: '10 mW' }, { w: 0.1, label: '100 mW' },
@@ -931,27 +931,27 @@ function powerPerformanceSvg(): string {
   ]
   let axis = ''
   decades.forEach((d) => {
-    axis += `<line x1="100" y1="${y(d.w).toFixed(1)}" x2="110" y2="${y(d.w).toFixed(1)}" stroke="#0f766e" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="${(y(d.w) + 3.5).toFixed(1)}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="end">${d.label}</text>`
+    axis += `<line x1="100" y1="${y(d.w).toFixed(1)}" x2="110" y2="${y(d.w).toFixed(1)}" stroke="#334155" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="${(y(d.w) + 3.5).toFixed(1)}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="end">${d.label}</text>`
   })
   const famLabels = [...pinned.map((b) => b.name), ...openNames]
   let xlabels = ''
   famLabels.forEach((name, i) => {
-    xlabels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px[i]}" y="408" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${name}</text>`
+    xlabels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px[i]}" y="408" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">${name}</text>`
   })
   return `<svg viewBox="0 0 720 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The power and performance census plotted with power on a logarithmic axis from one milliwatt to one thousand watts. Four honest ballpark bands are drawn with their pinned edges: an embedded microcontroller from thousandths of a watt up to about one watt; a smartphone system on a chip from three to eight watts; a laptop from fifteen to forty-five watts; a desktop processor from sixty-five to one hundred twenty-five watts. Each carries a green dot at its log-midpoint. Server, mainframe and supercomputer are drawn as open-ended dashed orange bands anchored at the desktop band's floor of sixty-five watts and pointing upward with arrows, because their installed power varies wildly with configuration and no exact figure is claimed. The horizontal axis is raw performance rising to the right, an ordinal ranking rather than a measurement. The footer states these are honest ballparks, bands and not promises.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the power–performance census: honest ballpark bands on a log scale</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="42" font-size="9.2" font-weight="700" fill="#ea580c" text-anchor="middle">from the pinned desktop band upward — estimates vary</text>
-  <line x1="104" y1="48" x2="104" y2="390" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 104 48 l -5 10 h 10 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="210" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" transform="rotate(-90 58 210)">watts drawn (log scale)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="585" y="42" font-size="9.2" font-weight="700" fill="#7c3aed" text-anchor="middle">from the pinned desktop band upward — estimates vary</text>
+  <line x1="104" y1="48" x2="104" y2="390" stroke="#059669" stroke-width="2"/>
+  <path d="M 104 48 l -5 10 h 10 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="58" y="210" font-size="10" font-weight="700" fill="#334155" text-anchor="middle" transform="rotate(-90 58 210)">watts drawn (log scale)</text>
   ${axis}
   ${pinnedBands}
   ${openBands}
-  <line x1="104" y1="390" x2="706" y2="390" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 706 390 l -10 -5 v 10 z" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="378" font-size="10" font-weight="700" fill="#0f766e" text-anchor="end">raw performance →</text>
+  <line x1="104" y1="390" x2="706" y2="390" stroke="#059669" stroke-width="2"/>
+  <path d="M 706 390 l -10 -5 v 10 z" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="378" font-size="10" font-weight="700" fill="#334155" text-anchor="end">raw performance →</text>
   ${xlabels}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="432" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">honest ballparks — bands, not promises; server, mainframe and supercomputer are drawn open-ended (estimates vary)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="432" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">honest ballparks — bands, not promises; server, mainframe and supercomputer are drawn open-ended (estimates vary)</text>
 </svg>`
 }
 
@@ -976,19 +976,19 @@ function generationsStripSvg(): string {
   let bands = ''
   edges.forEach((e, i) => {
     const bx0 = sx(e), bx1 = i === 3 ? 700 : sx(edges[i + 1])
-    bands += `<rect x="${bx0.toFixed(1)}" y="64" width="${(bx1 - bx0).toFixed(1)}" height="32" fill="${i % 2 === 0 ? '#fef3c7' : '#ffedd5'}" stroke="#d97706" stroke-width="1.5"/>`
+    bands += `<rect x="${bx0.toFixed(1)}" y="64" width="${(bx1 - bx0).toFixed(1)}" height="32" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="#d97706" stroke-width="1.5"/>`
   })
   let dots = ''
   machines.forEach((m) => {
     const cx = sx(m.year)
-    dots += `<circle cx="${cx.toFixed(1)}" cy="64" r="5" fill="#16a34a" stroke="#166534" stroke-width="1.4"/>`
+    dots += `<circle cx="${cx.toFixed(1)}" cy="64" r="5" fill="#2563eb" stroke="#1e293b" stroke-width="1.4"/>`
   })
   let labels = ''
   machines.forEach((m) => {
     const cx = sx(m.year)
     const ny = m.row === 0 ? 30 : 48
-    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${ny}" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">${m.name}</text>`
-    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${ny + 11}" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">${m.year}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${ny}" font-size="10" font-weight="700" fill="#1e293b" text-anchor="middle">${m.name}</text>`
+    labels += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx.toFixed(1)}" y="${ny + 11}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">${m.year}</text>`
     labels += `<line x1="${cx.toFixed(1)}" y1="${ny + 18}" x2="${cx.toFixed(1)}" y2="${m.row === 0 ? 57 : 68}" stroke="#d97706" stroke-width="1.2"/>`
   })
   const caps: { text: string; cx: number; y: number }[] = [
@@ -999,7 +999,7 @@ function generationsStripSvg(): string {
   ]
   let capText = ''
   caps.forEach((cap) => {
-    capText += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cap.cx.toFixed(1)}" y="${cap.y}" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${cap.text}</text>`
+    capText += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cap.cx.toFixed(1)}" y="${cap.y}" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${cap.text}</text>`
   })
   return `<svg viewBox="0 0 720 168" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five-generation ladder strip for the matching drill: four solid bands — vacuum tubes 1946 to 1956, transistors 1956 to 1964, integrated circuits 1964 to 1971, microprocessors from 1971 onward — with five pinned machines placed at computed positions. ENIAC of 1946 and UNIVAC I of 1951 sit inside the first tube band; IBM System/360 of 1964 sits exactly at the third door; the Intel 4004 of 1971 sits exactly at the fourth door; the Altair 8800 of 1975 rides inside the microprocessor band. A note states that the honest fifth generation is a label with fuzzy edges and no crisp band is drawn for it.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="16" font-size="11.5" font-weight="700" text-anchor="middle" fill="currentColor">the five-generation ladder: where each pinned machine sits</text>
@@ -1024,15 +1024,15 @@ function mooreStaircaseSvg(): string {
     const bx = startX + i * (barW + gap)
     const h = k * unit
     const isLast = k === 20
-    bars += `<rect x="${bx}" y="${(base - Math.max(h, 3)).toFixed(1)}" width="${barW}" height="${Math.max(h, 3).toFixed(1)}" fill="${isLast ? '#ffedd5' : '#fef3c7'}" stroke="${isLast ? '#ea580c' : '#d97706'}" stroke-width="1.4"/>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="${(base - Math.max(h, 3) - 6).toFixed(1)}" font-size="9.2" font-weight="700" fill="${isLast ? '#ea580c' : '#166534'}" text-anchor="middle">${Math.pow(2, k).toLocaleString('en-US')}</text>`
-    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="268" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">2${supDigits(k)}</text>`
+    bars += `<rect x="${bx}" y="${(base - Math.max(h, 3)).toFixed(1)}" width="${barW}" height="${Math.max(h, 3).toFixed(1)}" fill="${isLast ? '#e2e8f0' : '#e2e8f0'}" stroke="${isLast ? '#7c3aed' : '#d97706'}" stroke-width="1.4"/>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="${(base - Math.max(h, 3) - 6).toFixed(1)}" font-size="9.2" font-weight="700" fill="${isLast ? '#7c3aed' : '#1e293b'}" text-anchor="middle">${Math.pow(2, k).toLocaleString('en-US')}</text>`
+    bars += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + barW / 2}" y="268" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">2${supDigits(k)}</text>`
   })
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Moore staircase: eleven bars, one for each even k from zero to twenty, with bar height proportional to k because the ladder is drawn on a logarithmic height scale. The bar values climb 1, 4, 16, 64, 256, 1,024, 4,096, 16,384, 65,536, 262,144 and 1,048,576, the last bar highlighted in orange as the arrival point. The footer states twenty doublings from 1971 to 2011 multiply the 4004's 2,300 transistors by 1,048,576, landing at 2,411,724,800, about 2.4 billion.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the Moore staircase: 2ᵏ for k = 0, 2, 4 … 20 — one bar per doubling step</text>
   ${bars}
-  <line x1="50" y1="252" x2="670" y2="252" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">twenty doublings, 1971 → 2011: 2,300 × 1,048,576 = 2,411,724,800 ≈ 2.4 billion</text>
+  <line x1="50" y1="252" x2="670" y2="252" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="290" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">twenty doublings, 1971 → 2011: 2,300 × 1,048,576 = 2,411,724,800 ≈ 2.4 billion</text>
 </svg>`
 }
 
@@ -1044,22 +1044,22 @@ function batteryStripSvg(): string {
   const hx = (h: number) => x0 + h * hPx
   let ticks = ''
   for (let h = 0; h <= 8; h++) {
-    ticks += `<line x1="${hx(h)}" y1="176" x2="${hx(h)}" y2="182" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${hx(h)}" y="196" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">${h}h</text>`
+    ticks += `<line x1="${hx(h)}" y1="176" x2="${hx(h)}" y2="182" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${hx(h)}" y="196" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">${h}h</text>`
   }
   return `<svg viewBox="0 0 720 236" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The battery strip for a 40 watt-hour pack. A rounded tile at the top states the pack as 5 watts times 8 hours equals 40 watt-hours. Below, two horizontal time bars on an hour axis from zero to eight: the first bar, spanning the full eight hours, is labelled draw 5 watts, the pack runs the full 8 hours; the second bar, spanning only five hours, is labelled draw 8 watts, the same pack empties in 5 hours. The footer states battery life equals capacity divided by draw: 40 watt-hours over 5 watts gives 8 hours, and 40 watt-hours over 8 watts gives 5 hours — a lighter draw buys a longer day.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="18" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">the battery strip: one 40 Wh pack, two draws</text>
-  <rect x="170" y="34" width="380" height="28" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="53" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">the pack: 5 W × 8 h = 40 Wh</text>
-  <rect x="${x0}" y="88" width="${hx(8) - x0}" height="28" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="${hx(8)}" y1="88" x2="${hx(8)}" y2="116" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="107" font-size="10" font-weight="700" fill="#166534" text-anchor="start">draw 5 W → the pack runs the full 8 h</text>
-  <rect x="${x0}" y="128" width="${hx(5) - x0}" height="28" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
-  <line x1="${hx(5)}" y1="128" x2="${hx(5)}" y2="156" stroke="#ea580c" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="147" font-size="10" font-weight="700" fill="#166534" text-anchor="start">draw 8 W → the same pack empties in 5 h</text>
-  <line x1="110" y1="176" x2="690" y2="176" stroke="#0d9488" stroke-width="2"/>
-  <path d="M 690 176 l -10 -5 v 10 z" fill="#0d9488"/>
+  <rect x="170" y="34" width="380" height="28" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="53" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">the pack: 5 W × 8 h = 40 Wh</text>
+  <rect x="${x0}" y="88" width="${hx(8) - x0}" height="28" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="${hx(8)}" y1="88" x2="${hx(8)}" y2="116" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="107" font-size="10" font-weight="700" fill="#1e293b" text-anchor="start">draw 5 W → the pack runs the full 8 h</text>
+  <rect x="${x0}" y="128" width="${hx(5) - x0}" height="28" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="${hx(5)}" y1="128" x2="${hx(5)}" y2="156" stroke="#7c3aed" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="126" y="147" font-size="10" font-weight="700" fill="#1e293b" text-anchor="start">draw 8 W → the same pack empties in 5 h</text>
+  <line x1="110" y1="176" x2="690" y2="176" stroke="#059669" stroke-width="2"/>
+  <path d="M 690 176 l -10 -5 v 10 z" fill="#059669"/>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">battery life ≈ capacity ÷ draw: 40 Wh ÷ 5 W = 8 h, and 40 Wh ÷ 8 W = 5 h — a lighter draw buys a longer day</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">battery life ≈ capacity ÷ draw: 40 Wh ÷ 5 W = 8 h, and 40 Wh ÷ 8 W = 5 h — a lighter draw buys a longer day</text>
 </svg>`
 }
 
@@ -1907,14 +1907,14 @@ function softwareFamilyTreeSvg(): string {
   }
   let body = ''
   // the root box + its split connector
-  body += `<rect x="${ROOT_CX - 110}" y="${ROOT_Y}" width="220" height="${ROOT_H}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ROOT_CX}" y="${ROOT_Y + 18}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">SOFTWARE</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ROOT_CX}" y="${ROOT_Y + 33}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">the invisible half of the machine</text>`
+  body += `<rect x="${ROOT_CX - 110}" y="${ROOT_Y}" width="220" height="${ROOT_H}" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ROOT_CX}" y="${ROOT_Y + 18}" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">SOFTWARE</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ROOT_CX}" y="${ROOT_Y + 33}" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">the invisible half of the machine</text>`
   body += `<path d="M ${ROOT_CX} ${ROOT_Y + ROOT_H} V 80" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   body += `<path d="M ${FAM_L_CX} 80 H ${FAM_R_CX}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   for (const fx of [FAM_L_CX, FAM_R_CX]) {
     body += `<path d="M ${fx} 80 V ${FAM_Y - 6}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
-    body += `<path d="M ${fx} ${FAM_Y - 6} l -4.5 7 h 9 z" fill="#ea580c"/>`
+    body += `<path d="M ${fx} ${FAM_Y - 6} l -4.5 7 h 9 z" fill="#7c3aed"/>`
   }
   // the two family boxes
   const fam = (cx: number, name: string, desc: string, stroke: string, ink: string, mid: string, fill: string) => {
@@ -1923,25 +1923,25 @@ function softwareFamilyTreeSvg(): string {
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${FAM_Y + 19}" font-size="12" font-weight="800" fill="${ink}" text-anchor="middle">${name}</text>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${FAM_Y + 35}" font-size="9.5" font-weight="700" fill="${mid}" text-anchor="middle">${desc}</text>`
   }
-  body += fam(FAM_L_CX, 'SYSTEM SOFTWARE', 'manages the machine itself', '#16a34a', '#166534', '#65a30d', '#fef3c7')
-  body += fam(FAM_R_CX, 'APPLICATION SOFTWARE', 'does the user’s work', '#0d9488', '#0f766e', '#0f766e', '#ffedd5')
+  body += fam(FAM_L_CX, 'SYSTEM SOFTWARE', 'manages the machine itself', '#2563eb', '#1e293b', '#64748b', '#e2e8f0')
+  body += fam(FAM_R_CX, 'APPLICATION SOFTWARE', 'does the user’s work', '#059669', '#334155', '#334155', '#e2e8f0')
   // the left spine + system leaves
   body += `<path d="M ${FAM_L_CX} ${FAM_Y + FAM_H} V ${sysLeafYs[0] - LEAF_H / 2}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   for (let k = 1; k < sysLeafYs.length; k++) {
     body += `<path d="M ${FAM_L_CX} ${sysLeafYs[k - 1] + LEAF_H / 2} V ${sysLeafYs[k] - LEAF_H / 2}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   }
-  sysLeaves.forEach((l, i) => { body += leaf(FAM_L_CX, sysLeafYs[i], l.name, l.desc, '#16a34a', '#166534', '#65a30d', '#fef3c7') })
+  sysLeaves.forEach((l, i) => { body += leaf(FAM_L_CX, sysLeafYs[i], l.name, l.desc, '#2563eb', '#1e293b', '#64748b', '#e2e8f0') })
   // the right spine + application leaves
   body += `<path d="M ${FAM_R_CX} ${FAM_Y + FAM_H} V ${appLeafYs[0] - LEAF_H / 2}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   for (let k = 1; k < appLeafYs.length; k++) {
     body += `<path d="M ${FAM_R_CX} ${appLeafYs[k - 1] + LEAF_H / 2} V ${appLeafYs[k] - LEAF_H / 2}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
   }
-  appLeaves.forEach((l, i) => { body += leaf(FAM_R_CX, appLeafYs[i], l.name, l.desc, '#0d9488', '#0f766e', '#0f766e', '#ffedd5') })
+  appLeaves.forEach((l, i) => { body += leaf(FAM_R_CX, appLeafYs[i], l.name, l.desc, '#059669', '#334155', '#334155', '#e2e8f0') })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two great families of software drawn as one tree. At the root sits software, the invisible half of the machine. The left branch is system software, which manages the machine itself: the operating system as the manager of the whole machine, utility programs as the maintenance crew, and device drivers as one translator per device family. The right branch is application software, which does the user's work: the word processor for writing, the browser for reading the web, the game for play, and the media editor for photo, audio and video work. A footer states that every program you will ever meet sits somewhere on this tree, and the only question is which half.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the two great families: every program sits somewhere on this tree</text>
   ${body}
-  <line x1="24" y1="378" x2="696" y2="378" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="398" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">every program you will ever meet sits somewhere on this tree — the only question is which half</text>
+  <line x1="24" y1="378" x2="696" y2="378" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="398" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">every program you will ever meet sits somewhere on this tree — the only question is which half</text>
 </svg>`
 }
 
@@ -1961,30 +1961,30 @@ function osAsManagerSvg(): string {
     `<path d="M ${x} ${y1} V ${y2 - 8}" fill="none" stroke="${color}" stroke-width="1.8"/>` +
     `<path d="M ${x} ${y2} l -4.5 -8 h 9 z" fill="${color}"/>`
   let body = ''
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="52" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the application layer — the user’s work, asking downward</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="52" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the application layer — the user’s work, asking downward</text>`
   apps.forEach((name, i) => {
     const cx = APP_CXS[i]
-    body += `<rect x="${cx - APP_W / 2}" y="${APP_Y}" width="${APP_W}" height="${BOX_H}" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${APP_Y + 24}" font-size="10.5" font-weight="700" fill="#166534" text-anchor="middle">${name}</text>`
+    body += `<rect x="${cx - APP_W / 2}" y="${APP_Y}" width="${APP_W}" height="${BOX_H}" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${APP_Y + 24}" font-size="10.5" font-weight="700" fill="#1e293b" text-anchor="middle">${name}</text>`
   })
   // every app asks the manager — never the hardware directly
-  for (const cx of APP_CXS) body += downArrow(cx, APP_Y + BOX_H, OS_Y, '#ea580c')
-  body += `<rect x="${OS_CX - OS_W / 2}" y="${OS_Y}" width="${OS_W}" height="${OS_H}" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OS_CX}" y="${OS_Y + 24}" font-size="12.5" font-weight="800" fill="#166534" text-anchor="middle">THE OPERATING SYSTEM</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OS_CX}" y="${OS_Y + 44}" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">processes · memory · files · devices · the interface</text>`
+  for (const cx of APP_CXS) body += downArrow(cx, APP_Y + BOX_H, OS_Y, '#7c3aed')
+  body += `<rect x="${OS_CX - OS_W / 2}" y="${OS_Y}" width="${OS_W}" height="${OS_H}" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OS_CX}" y="${OS_Y + 24}" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">THE OPERATING SYSTEM</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OS_CX}" y="${OS_Y + 44}" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">processes · memory · files · devices · the interface</text>`
   // the manager alone commands the hardware
-  for (const cx of HW_CXS) body += downArrow(cx, OS_Y + OS_H, HW_Y, '#ea580c')
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="400" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the hardware layer — the machine itself, lesson 1.1’s census</text>`
+  for (const cx of HW_CXS) body += downArrow(cx, OS_Y + OS_H, HW_Y, '#7c3aed')
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="400" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the hardware layer — the machine itself, lesson 1.1’s census</text>`
   hws.forEach((name, i) => {
     const cx = HW_CXS[i]
-    body += `<rect x="${cx - HW_W / 2}" y="${HW_Y}" width="${HW_W}" height="${BOX_H}" rx="9" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${HW_Y + 24}" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">${name}</text>`
+    body += `<rect x="${cx - HW_W / 2}" y="${HW_Y}" width="${HW_W}" height="${BOX_H}" rx="9" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${HW_Y + 24}" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">${name}</text>`
   })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The operating system as the manager. Above, four application programs — word processor, browser, game and media editor — form the application layer that does the user's work. In the middle, one wide box is the operating system, managing processes, memory, files, devices and the interface. Below, five hardware boxes — CPU, RAM, disk, screen and printer — form the hardware layer. Orange arrows run from every application down into the operating system, and from the operating system down to every hardware box: no program touches the hardware directly; every arrow passes through the one manager.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the operating system: one manager between the workers and the machine</text>
   ${body}
-  <line x1="24" y1="424" x2="696" y2="424" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="438" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">the manager owns the only honest path to the hardware — every program goes through it</text>
+  <line x1="24" y1="424" x2="696" y2="424" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="438" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">the manager owns the only honest path to the hardware — every program goes through it</text>
 </svg>`
 }
 
@@ -2007,27 +2007,27 @@ function bootSequenceStripSvg(): string {
   let body = ''
   stages.forEach((s, i) => {
     const cx = BOOT_CXS[i]
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="56" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">owner: ${s.owner}</text>`
-    body += `<circle cx="${cx}" cy="78" r="9" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="56" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">owner: ${s.owner}</text>`
+    body += `<circle cx="${cx}" cy="78" r="9" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
     body += `<text x="${cx}" y="81.5" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">${i + 1}</text>`
-    body += `<rect x="${cx - BOX_W / 2}" y="${BOX_Y}" width="${BOX_W}" height="${BOX_H}" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 24}" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">${s.name}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 40}" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">${s.sub}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + BOX_H + 22}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">${s.note}</text>`
+    body += `<rect x="${cx - BOX_W / 2}" y="${BOX_Y}" width="${BOX_W}" height="${BOX_H}" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 24}" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">${s.name}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 40}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">${s.sub}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + BOX_H + 22}" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">${s.note}</text>`
     if (i > 0) {
       const px = BOOT_CXS[i - 1], gap = cx - px
       body += `<path d="M ${px + BOX_W / 2 - 6} 78 H ${cx - BOX_W / 2 + 2}" fill="none" stroke="#d97706" stroke-width="1.7"/>`
-      body += `<path d="M ${cx - BOX_W / 2 + 7} 78 l -7 -4.5 v 9 z" fill="#ea580c"/>`
+      body += `<path d="M ${cx - BOX_W / 2 + 7} 78 l -7 -4.5 v 9 z" fill="#7c3aed"/>`
       void gap
     }
   })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The boot sequence as one strip of six stages. Stage one, power on, owned by you: the machine wakes when the button is pressed. Stage two, POST, owned by the firmware: the motherboard's own program checks RAM and ports before any disk is trusted. Stage three, the bootloader, still owned by the firmware: the loader is found on disk and run — the first disk program. Stage four, the kernel, owned by the loader: the kernel, the operating system's core, is carried into RAM. Stage five, drivers and services, owned by the kernel: the device drivers and background services are brought up and the machine is ready. Stage six, the login screen, owned by you again: the manager is fully up and asks who you are. A footer states that the firmware owns the first hops because it must run before any disk exists, and that each hop hands the machine to the next owner: firmware, then loader, then kernel, then you.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the boot sequence: from the button to the login screen, one owner at a time</text>
   ${body}
-  <line x1="24" y1="196" x2="696" y2="196" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="222" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">the firmware owns the first two hops — it must run before any disk exists, so it lives on the motherboard</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="246" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">each hop hands the machine to the next owner: firmware → loader → kernel → you</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="272" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">the kernel is the operating system’s core — from its hop onwards, the OS manages everything</text>
+  <line x1="24" y1="196" x2="696" y2="196" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="222" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">the firmware owns the first two hops — it must run before any disk exists, so it lives on the motherboard</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="246" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">each hop hands the machine to the next owner: firmware → loader → kernel → you</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="272" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">the kernel is the operating system’s core — from its hop onwards, the OS manages everything</text>
 </svg>`
 }
 
@@ -2049,7 +2049,7 @@ function solutionFamilyTreeSvg(): string {
     let s = ''
     items.forEach((t, i) => {
       const y = PANEL_Y + 56 + i * 26
-      s += `<circle cx="${x + 28}" cy="${y - 4}" r="8" fill="#16a34a" stroke="#166534" stroke-width="1.2"/>`
+      s += `<circle cx="${x + 28}" cy="${y - 4}" r="8" fill="#2563eb" stroke="#1e293b" stroke-width="1.2"/>`
       s += `<path d="M ${x + 24.5} ${y - 4} l 2.5 3 l 5 -6" fill="none" stroke="#ffffff" stroke-width="1.8"/>`
       s += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="${y}" font-size="10.5" font-weight="700" fill="${ink}">${t}</text>`
     })
@@ -2057,16 +2057,16 @@ function solutionFamilyTreeSvg(): string {
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The classification answer drawn as two panels. The left panel is system software and holds the disk cleanup tool, a utility, and the touchpad driver, a translator. The right panel is application software and holds the word processor and the browser, which serve the user's work. The footer states the honest test: does the program serve the user's work, or manage the machine itself?">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the two families for this classification: two panels, one honest test</text>
-  <rect x="${LX}" y="${PANEL_Y}" width="${PANEL_W}" height="${PANEL_H}" rx="12" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + PANEL_W / 2}" y="${PANEL_Y + 24}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">SYSTEM SOFTWARE</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + PANEL_W / 2}" y="${PANEL_Y + 38}" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">manages the machine itself</text>
-  ${rows(LX, left, '#166534')}
-  <rect x="${RX}" y="${PANEL_Y}" width="${PANEL_W}" height="${PANEL_H}" rx="12" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + PANEL_W / 2}" y="${PANEL_Y + 24}" font-size="11.5" font-weight="800" fill="#0f766e" text-anchor="middle">APPLICATION SOFTWARE</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + PANEL_W / 2}" y="${PANEL_Y + 38}" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">does the user’s work</text>
-  ${rows(RX, right, '#0f766e')}
-  <line x1="24" y1="230" x2="696" y2="230" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="248" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the test: does it serve the user’s work (right panel) or manage the machine itself (left panel)?</text>
+  <rect x="${LX}" y="${PANEL_Y}" width="${PANEL_W}" height="${PANEL_H}" rx="12" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + PANEL_W / 2}" y="${PANEL_Y + 24}" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">SYSTEM SOFTWARE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${LX + PANEL_W / 2}" y="${PANEL_Y + 38}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">manages the machine itself</text>
+  ${rows(LX, left, '#1e293b')}
+  <rect x="${RX}" y="${PANEL_Y}" width="${PANEL_W}" height="${PANEL_H}" rx="12" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + PANEL_W / 2}" y="${PANEL_Y + 24}" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">APPLICATION SOFTWARE</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${RX + PANEL_W / 2}" y="${PANEL_Y + 38}" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">does the user’s work</text>
+  ${rows(RX, right, '#334155')}
+  <line x1="24" y1="230" x2="696" y2="230" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="248" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">the test: does it serve the user’s work (right panel) or manage the machine itself (left panel)?</text>
 </svg>`
 }
 
@@ -2086,21 +2086,21 @@ function solutionBootStripSvg(): string {
   let body = ''
   stages.forEach((s, i) => {
     const cx = CXS[i]
-    body += `<rect x="${cx - BOX_W / 2}" y="${BOX_Y}" width="${BOX_W}" height="${BOX_H}" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 20}" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">${s.name}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 36}" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">${s.sub}</text>`
-    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + BOX_H + 24}" font-size="9.5" font-weight="700" fill="#0d9488" text-anchor="middle">${s.why}</text>`
+    body += `<rect x="${cx - BOX_W / 2}" y="${BOX_Y}" width="${BOX_W}" height="${BOX_H}" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 20}" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">${s.name}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + 36}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">${s.sub}</text>`
+    body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${BOX_Y + BOX_H + 24}" font-size="9.5" font-weight="700" fill="#059669" text-anchor="middle">${s.why}</text>`
     if (i > 0) {
       const px = CXS[i - 1]
       body += `<path d="M ${px + BOX_W / 2 - 4} ${BOX_Y + BOX_H / 2} H ${cx - BOX_W / 2 + 2}" fill="none" stroke="#d97706" stroke-width="1.8"/>`
-      body += `<path d="M ${cx - BOX_W / 2 + 8} ${BOX_Y + BOX_H / 2} l -8 -4.5 v 9 z" fill="#ea580c"/>`
+      body += `<path d="M ${cx - BOX_W / 2 + 8} ${BOX_Y + BOX_H / 2} l -8 -4.5 v 9 z" fill="#7c3aed"/>`
     }
   })
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The honest boot order as a four-hop strip. Hop one, firmware POST: the hardware is checked before any disk is read. Hop two, the bootloader: the loader runs — the first disk program. Hop three, the kernel: the operating system's core loads and the manager takes over. Hop four, the login screen: you arrive and the user session starts. A footer states that each hop must finish before the next can begin — no kernel without a loader, and no login without a kernel.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="20" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the honest boot order: four hops, each the loader of the next</text>
   ${body}
-  <line x1="24" y1="132" x2="696" y2="132" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="150" font-size="9.5" font-weight="700" fill="#0f766e" text-anchor="middle">each hop must finish before the next can begin — no kernel without a loader, no login without a kernel</text>
+  <line x1="24" y1="132" x2="696" y2="132" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="150" font-size="9.5" font-weight="700" fill="#334155" text-anchor="middle">each hop must finish before the next can begin — no kernel without a loader, no login without a kernel</text>
 </svg>`
 }
 
@@ -2113,21 +2113,21 @@ function driverTranslatorSvg(): string {
   const DRV_X = 300, DRV_W = 150, DRV_H = 56
   const HW_X = 560
   let body = ''
-  body += `<rect x="${PROG_X}" y="${PROG_Y}" width="${PROG_W}" height="${PROG_H}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PROG_X + PROG_W / 2}" y="${PROG_Y + 26}" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">the word processor</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PROG_X + PROG_W / 2}" y="${PROG_Y + 44}" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">one set of general print commands</text>`
-  body += `<rect x="${DRV_X}" y="56" width="${DRV_W}" height="${DRV_H}" rx="10" fill="#ffedd5" stroke="#0d9488" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DRV_X + DRV_W / 2}" y="80" font-size="11" font-weight="800" fill="#0f766e" text-anchor="middle">the printer driver</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DRV_X + DRV_W / 2}" y="96" font-size="9" font-weight="700" fill="#0f766e" text-anchor="middle">translates — updated here</text>`
-  body += `<rect x="${HW_X}" y="56" width="${DRV_W}" height="${DRV_H}" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${HW_X + DRV_W / 2}" y="80" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">the printer</text>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${HW_X + DRV_W / 2}" y="96" font-size="9" font-weight="700" fill="#65a30d" text-anchor="middle">its own dialect</text>`
+  body += `<rect x="${PROG_X}" y="${PROG_Y}" width="${PROG_W}" height="${PROG_H}" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PROG_X + PROG_W / 2}" y="${PROG_Y + 26}" font-size="11.5" font-weight="800" fill="#1e293b" text-anchor="middle">the word processor</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${PROG_X + PROG_W / 2}" y="${PROG_Y + 44}" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">one set of general print commands</text>`
+  body += `<rect x="${DRV_X}" y="56" width="${DRV_W}" height="${DRV_H}" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DRV_X + DRV_W / 2}" y="80" font-size="11" font-weight="800" fill="#334155" text-anchor="middle">the printer driver</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${DRV_X + DRV_W / 2}" y="96" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">translates — updated here</text>`
+  body += `<rect x="${HW_X}" y="56" width="${DRV_W}" height="${DRV_H}" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${HW_X + DRV_W / 2}" y="80" font-size="11" font-weight="800" fill="#1e293b" text-anchor="middle">the printer</text>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${HW_X + DRV_W / 2}" y="96" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">its own dialect</text>`
   // the elbow from the program to the driver, then the arrow driver → printer
-  body += `<path d="M ${PROG_X + PROG_W} 116 H 255 V 84 H ${DRV_X - 8}" fill="none" stroke="#ea580c" stroke-width="1.8"/>`
-  body += `<path d="M ${DRV_X} 84 l -8 -4.5 v 9 z" fill="#ea580c"/>`
-  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="46" font-size="9.5" font-weight="700" fill="#65a30d" text-anchor="middle">general commands, one language</text>`
+  body += `<path d="M ${PROG_X + PROG_W} 116 H 255 V 84 H ${DRV_X - 8}" fill="none" stroke="#7c3aed" stroke-width="1.8"/>`
+  body += `<path d="M ${DRV_X} 84 l -8 -4.5 v 9 z" fill="#7c3aed"/>`
+  body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="46" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">general commands, one language</text>`
   body += `<path d="M ${DRV_X + DRV_W} 84 H ${HW_X - 10}" fill="none" stroke="#d97706" stroke-width="1.8"/>`
-  body += `<path d="M ${HW_X} 84 l -8 -4.5 v 9 z" fill="#ea580c"/>`
+  body += `<path d="M ${HW_X} 84 l -8 -4.5 v 9 z" fill="#7c3aed"/>`
   body += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(DRV_X + DRV_W + HW_X) / 2}" y="74" font-size="9.5" font-weight="700" fill="#d97706" text-anchor="middle">translated into the dialect</text>`
   // the failed old path, shown dashed below: the mistranslation before the update
   body += `<path d="M ${DRV_X + DRV_W} 128 H ${HW_X - 10}" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>`
@@ -2136,8 +2136,8 @@ function driverTranslatorSvg(): string {
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The driver as translator in the printer story. On the left, the word processor holds one set of general print commands. In the middle, the printer driver translates — and this is the box the update repaired. On the right, the printer speaks its own dialect. A solid arrow carries general commands from the program to the driver, and a second arrow carries the translated commands into the printer's dialect. A dashed red arrow below shows the state before the update: the driver spoke the wrong dialect and the printer could not read the commands.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="22" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the driver as translator: the update repaired the middle box</text>
   ${body}
-  <line x1="24" y1="228" x2="696" y2="228" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="246" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle">the program never changed; the printer never changed — only the translation between them did</text>
+  <line x1="24" y1="228" x2="696" y2="228" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="246" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">the program never changed; the printer never changed — only the translation between them did</text>
 </svg>`
 }
 
@@ -2157,19 +2157,19 @@ function libraryWallSvg(): string {
   }
   const chip = (x: number, label: string) => {
     const cx = x + CH_W / 2
-    return `<rect x="${x}" y="${ROW_Y + 29}" width="${CH_W}" height="${CH_H}" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>` +
+    return `<rect x="${x}" y="${ROW_Y + 29}" width="${CH_W}" height="${CH_H}" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>` +
       `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${ROW_Y + 50}" font-size="12" font-weight="800" fill="#d97706" text-anchor="middle">${label}</text>`
   }
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The library-wall estimate as three blocks joined by two operator chips. The first block reads 40,000,000 lines of kernel code. A divide-by-50 chip converts it to the second block: 800,000 printed pages at fifty lines per page. A divide-by-500 chip converts that to the third block: 1,600 shelf volumes at five hundred pages per volume. A footer states the arithmetic exactly — forty million divided by fifty equals eight hundred thousand pages; eight hundred thousand divided by five hundred equals one thousand six hundred volumes — and labels it an honest estimate of scale, a wall of shelf volumes, never a claim about quality.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="24" font-size="12.5" font-weight="700" text-anchor="middle" fill="currentColor">the library wall: 40,000,000 lines priced as printed books</text>
-  ${block(B1_X, B1_W, '40,000,000', 'lines of kernel code', '#16a34a', '#fef3c7', '#166534', '#65a30d')}
+  ${block(B1_X, B1_W, '40,000,000', 'lines of kernel code', '#2563eb', '#e2e8f0', '#1e293b', '#64748b')}
   ${chip(CH1_X, '÷ 50')}
-  ${block(B2_X, B2_W, '800,000', 'printed pages at 50 lines each', '#0d9488', '#ffedd5', '#0f766e', '#0f766e')}
+  ${block(B2_X, B2_W, '800,000', 'printed pages at 50 lines each', '#059669', '#e2e8f0', '#334155', '#334155')}
   ${chip(CH2_X, '÷ 500')}
-  ${block(B3_X, B3_W, '1,600', 'shelf volumes at 500 pages each', '#16a34a', '#fef3c7', '#166534', '#65a30d')}
-  <line x1="24" y1="182" x2="696" y2="182" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="202" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">40,000,000 ÷ 50 = 800,000 pages; 800,000 ÷ 500 = 1,600 volumes — the inputs are the ballpark, the division is exact</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="222" font-size="10" font-weight="700" fill="#0d9488" text-anchor="middle">an honest estimate of scale — a wall of shelf volumes, never a claim about quality</text>
+  ${block(B3_X, B3_W, '1,600', 'shelf volumes at 500 pages each', '#2563eb', '#e2e8f0', '#1e293b', '#64748b')}
+  <line x1="24" y1="182" x2="696" y2="182" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="202" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">40,000,000 ÷ 50 = 800,000 pages; 800,000 ÷ 500 = 1,600 volumes — the inputs are the ballpark, the division is exact</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${W / 2}" y="222" font-size="10" font-weight="700" fill="#059669" text-anchor="middle">an honest estimate of scale — a wall of shelf volumes, never a claim about quality</text>
 </svg>`
 }
 
@@ -2597,8 +2597,8 @@ function wholeMachineMapSvg(): string {
   const CHIP_R = 10
   const chipI: [number, number] = [210, 218], chipP: [number, number] = [418, 187]
   const chipO: [number, number] = [510, 218], chipS: [number, number] = [696, 316]
-  const ARROW = '#ea580c', STRUCT = '#16a34a', INK = '#166534', TEAL = '#0d9488'
-  const TEALINK = '#0f766e', MID = '#65a30d', TICK = '#d97706'
+  const ARROW = '#7c3aed', STRUCT = '#2563eb', INK = '#1e293b', TEAL = '#059669'
+  const TEALINK = '#334155', MID = '#64748b', TICK = '#d97706'
   const tri = (tip: [number, number], dir: [number, number], fill: string, size = 9): string => {
     const len = Math.hypot(dir[0], dir[1]) || 1
     const ux = dir[0] / len, uy = dir[1] / len
@@ -2626,13 +2626,13 @@ function wholeMachineMapSvg(): string {
   return `<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The whole machine in one map, the chapter compressed into a single drawing. The information processing cycle is the spine, marked by four accent chips: I for input between the input unit and the CPU, P for processing riding the CPU top, O for output between the CPU and the output unit, S for storage on the right rail, with the loop closing as stored results return as input along the left rail. The five von Neumann units sit around the spine: the input unit at the left (keyboard, mouse, touchscreen, sensors), the CPU at the centre containing the control unit (fetch, decode, execute, directs every other unit) above and the arithmetic and logic unit (where 62 plus 48 happens) below, the output unit at the right (screen, printer, speakers), and primary memory below holding the stored program and its data. The three buses join every unit in one bar: address names where, data carries what, control commands when. The software half is layered above: the applications the user chooses riding on the operating system as manager, whose duties are process, memory, file and device management plus the user interface, with a dashed arrow showing that the OS arbitrates every lap. The census of eleven families and five generations waits outside the map.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the whole machine in one map — the cycle as the spine, five units around it</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" font-size="10" text-anchor="middle" fill="${TEALINK}">the software half above, the von Neumann units at the centre, storage below — the loop closing</text>
-  <rect x="${SWX0}" y="${APP_Y0}" width="${SWX1 - SWX0}" height="${APP_Y1 - APP_Y0}" rx="7" fill="#fef3c7" stroke="${TEAL}" stroke-width="1.8"/>
+  <rect x="${SWX0}" y="${APP_Y0}" width="${SWX1 - SWX0}" height="${APP_Y1 - APP_Y0}" rx="7" fill="#e2e8f0" stroke="${TEAL}" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="70" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">APPLICATIONS</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="84" font-size="9" text-anchor="middle" fill="${TEALINK}">the programs you choose</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="95" font-size="9" text-anchor="middle" fill="${TEALINK}">browser · editor · game</text>
   <line x1="250" y1="${APP_Y1}" x2="250" y2="${OS_Y0}" stroke="${TEAL}" stroke-width="1.4" stroke-dasharray="3 3"/>
   <line x1="470" y1="${APP_Y1}" x2="470" y2="${OS_Y0}" stroke="${TEAL}" stroke-width="1.4" stroke-dasharray="3 3"/>
-  <rect x="${SWX0}" y="${OS_Y0}" width="${SWX1 - SWX0}" height="${OS_Y1 - OS_Y0}" rx="7" fill="#ffedd5" stroke="${TEAL}" stroke-width="2"/>
+  <rect x="${SWX0}" y="${OS_Y0}" width="${SWX1 - SWX0}" height="${OS_Y1 - OS_Y0}" rx="7" fill="#e2e8f0" stroke="${TEAL}" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="122" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">the OS as MANAGER</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="136" font-size="9" text-anchor="middle" fill="${TEALINK}">process · memory · file · device management</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="148" font-size="9" text-anchor="middle" fill="${TEALINK}">plus the user interface — the UI</text>
@@ -2642,30 +2642,30 @@ function wholeMachineMapSvg(): string {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="90" font-size="9" text-anchor="middle" fill="${MID}">eleven families</text>
   <line x1="302" y1="${OS_Y1}" x2="302" y2="${CP_Y0 - 4}" stroke="${TEAL}" stroke-width="1.8" stroke-dasharray="5 4"/>` + tri([302, CP_Y0], [0, 1], TEAL) + `
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="312" y="172" font-size="9.5" font-weight="700" fill="${TEALINK}">the OS arbitrates every lap</text>
-  <rect x="${IN_X0}" y="${IN_Y0}" width="${IN_X1 - IN_X0}" height="${IN_Y1 - IN_Y0}" rx="8" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>
+  <rect x="${IN_X0}" y="${IN_Y0}" width="${IN_X1 - IN_X0}" height="${IN_Y1 - IN_Y0}" rx="8" fill="#e2e8f0" stroke="${STRUCT}" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="234" font-size="11.5" font-weight="800" text-anchor="middle" fill="${INK}">INPUT UNIT</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="250" font-size="9" text-anchor="middle" fill="${TEALINK}">keyboard · mouse</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="262" font-size="9" text-anchor="middle" fill="${TEALINK}">touchscreen · sensors</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="108" y="277" font-size="9" font-weight="700" text-anchor="middle" fill="${INK}">I — data crossing in</text>
-  <rect x="${CP_X0}" y="${CP_Y0}" width="${CP_X1 - CP_X0}" height="${CP_Y1 - CP_Y0}" rx="9" fill="#ffedd5" stroke="${STRUCT}" stroke-width="2"/>
+  <rect x="${CP_X0}" y="${CP_Y0}" width="${CP_X1 - CP_X0}" height="${CP_Y1 - CP_Y0}" rx="9" fill="#e2e8f0" stroke="${STRUCT}" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${CP_X0 + 10}" y="213" font-size="10" font-weight="800" fill="${INK}">the CPU</text>
-  <rect x="${CU_X0}" y="${CU_Y0}" width="${CU_X1 - CU_X0}" height="${CU_Y1 - CU_Y0}" rx="6" fill="#fef3c7" stroke="${TEAL}" stroke-width="1.8"/>
+  <rect x="${CU_X0}" y="${CU_Y0}" width="${CU_X1 - CU_X0}" height="${CU_Y1 - CU_Y0}" rx="6" fill="#e2e8f0" stroke="${TEAL}" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="236" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">CONTROL UNIT</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="252" font-size="9" text-anchor="middle" fill="${TEALINK}">fetch · decode · execute</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="264" font-size="9" text-anchor="middle" fill="${TEALINK}">directs every other unit</text>
-  <rect x="${AL_X0}" y="${AL_Y0}" width="${AL_X1 - AL_X0}" height="${AL_Y1 - AL_Y0}" rx="6" fill="#fef3c7" stroke="${TEAL}" stroke-width="1.8"/>
+  <rect x="${AL_X0}" y="${AL_Y0}" width="${AL_X1 - AL_X0}" height="${AL_Y1 - AL_Y0}" rx="6" fill="#e2e8f0" stroke="${TEAL}" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">the ALU</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="314" font-size="9" text-anchor="middle" fill="${TEALINK}">arithmetic and logic unit</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="326" font-size="9" text-anchor="middle" fill="${TEALINK}">where 62 + 48 happens</text>
-  <rect x="${OU_X0}" y="${OU_Y0}" width="${OU_X1 - OU_X0}" height="${OU_Y1 - OU_Y0}" rx="8" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>
+  <rect x="${OU_X0}" y="${OU_Y0}" width="${OU_X1 - OU_X0}" height="${OU_Y1 - OU_Y0}" rx="8" fill="#e2e8f0" stroke="${STRUCT}" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="234" font-size="11.5" font-weight="800" text-anchor="middle" fill="${INK}">OUTPUT UNIT</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="250" font-size="9" text-anchor="middle" fill="${TEALINK}">screen · printer</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="262" font-size="9" text-anchor="middle" fill="${TEALINK}">speakers</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612" y="277" font-size="9" font-weight="700" text-anchor="middle" fill="${INK}">O — meaning handed out</text>
-  <rect x="${BUS_X0}" y="${BUS_Y0}" width="${BUS_X1 - BUS_X0}" height="${BUS_Y1 - BUS_Y0}" rx="5" fill="#fcd34d" stroke="${TICK}" stroke-width="1.4"/>
+  <rect x="${BUS_X0}" y="${BUS_Y0}" width="${BUS_X1 - BUS_X0}" height="${BUS_Y1 - BUS_Y0}" rx="5" fill="#94a3b8" stroke="${TICK}" stroke-width="1.4"/>
   ${busConnectors}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="358.5" font-size="9" font-weight="700" text-anchor="middle" fill="${INK}">the three buses — address names where · data carries what · control commands when</text>
-  <rect x="${PM_X0}" y="${PM_Y0}" width="${PM_X1 - PM_X0}" height="${PM_Y1 - PM_Y0}" rx="8" fill="#fef3c7" stroke="${STRUCT}" stroke-width="2"/>
+  <rect x="${PM_X0}" y="${PM_Y0}" width="${PM_X1 - PM_X0}" height="${PM_Y1 - PM_Y0}" rx="8" fill="#e2e8f0" stroke="${STRUCT}" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="402" font-size="11" font-weight="800" text-anchor="middle" fill="${INK}">PRIMARY MEMORY</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="416" font-size="9" text-anchor="middle" fill="${TEALINK}">the stored program and its data live here</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="429" font-size="9" font-weight="700" text-anchor="middle" fill="${INK}">the S beat of the spine — the working desk</text>
@@ -2702,7 +2702,7 @@ function chapterTimelineSvg(): string {
     { name: 'Raspberry Pi', year: 2012, row: 0, anchor: 'middle' },
   ]
   const GAP_ANCHOR = 7
-  const INK = '#166534', MID = '#65a30d', TEAL = '#0d9488', TEALINK = '#0f766e', TICK = '#d97706'
+  const INK = '#1e293b', MID = '#64748b', TEAL = '#059669', TEALINK = '#334155', TICK = '#d97706'
   let labels = ''
   let stems = ''
   machines.forEach((m) => {
@@ -2714,7 +2714,7 @@ function chapterTimelineSvg(): string {
   })
   let dots = ''
   machines.forEach((m) => {
-    dots += `<circle cx="${+x(m.year).toFixed(1)}" cy="${AX}" r="4.5" fill="#16a34a" stroke="${INK}" stroke-width="1.2"/>`
+    dots += `<circle cx="${+x(m.year).toFixed(1)}" cy="${AX}" r="4.5" fill="#2563eb" stroke="${INK}" stroke-width="1.2"/>`
   })
   let decadeTicks = ''
   for (let yr = 1950; yr <= 2020; yr += 10) {
@@ -2727,7 +2727,7 @@ function chapterTimelineSvg(): string {
   edges.forEach((e, i) => {
     const bx0 = x(e)
     const bx1 = i === 3 ? X1 : x(edges[i + 1])
-    bands += `<rect x="${+bx0.toFixed(1)}" y="${bandY}" width="${+(bx1 - bx0).toFixed(1)}" height="${bandH}" fill="${i % 2 === 0 ? '#ffedd5' : '#fef3c7'}" stroke="${TICK}" stroke-width="1.5"/>`
+    bands += `<rect x="${+bx0.toFixed(1)}" y="${bandY}" width="${+(bx1 - bx0).toFixed(1)}" height="${bandH}" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="${TICK}" stroke-width="1.5"/>`
   })
   const genLabels = [
     { text: '1st · tubes 1946–1956', cx: +((x(1946) + x(1956)) / 2).toFixed(1), y: 300 },
@@ -2781,18 +2781,18 @@ function generationMatchStripSvg(): string {
   ]
   const BAND_Y0 = 100, BAND_Y1 = 140
   const bands = [
-    { x0: 25, x1: 240, fill: '#ffedd5', line1: '1st · vacuum tubes', line2: '1946–1956' },
-    { x0: 240, x1: 370, fill: '#fef3c7', line1: '2nd · transistors', line2: '1956–1964' },
-    { x0: 370, x1: 485, fill: '#ffedd5', line1: '3rd · ICs', line2: '1964–1971' },
-    { x0: 485, x1: 695, fill: '#fef3c7', line1: '4th · microprocessors', line2: '1971 →' },
+    { x0: 25, x1: 240, fill: '#e2e8f0', line1: '1st · vacuum tubes', line2: '1946–1956' },
+    { x0: 240, x1: 370, fill: '#e2e8f0', line1: '2nd · transistors', line2: '1956–1964' },
+    { x0: 370, x1: 485, fill: '#e2e8f0', line1: '3rd · ICs', line2: '1964–1971' },
+    { x0: 485, x1: 695, fill: '#e2e8f0', line1: '4th · microprocessors', line2: '1971 →' },
   ]
-  const INK = '#166534', TEALINK = '#0f766e', TICK = '#d97706'
+  const INK = '#1e293b', TEALINK = '#334155', TICK = '#d97706'
   let boxes = ''
   let elbows = ''
   entries.forEach((e, i) => {
     const bx0 = BOX_X0 + i * (BOX_W + BOX_GAP)
     const cx = bx0 + BOX_W / 2
-    boxes += `<rect x="${bx0}" y="${BOX_Y0}" width="${BOX_W}" height="${BOX_H}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
+    boxes += `<rect x="${bx0}" y="${BOX_Y0}" width="${BOX_W}" height="${BOX_H}" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
     boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="44" font-size="10" font-weight="800" text-anchor="middle" fill="${INK}">${e.name}</text>`
     boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="58" font-size="9" font-weight="700" text-anchor="middle" fill="${TEALINK}">${e.year}</text>`
     elbows += `<path d="M ${cx} ${BOX_Y0 + BOX_H} L ${cx} 80 L ${e.target} 80 L ${e.target} ${BAND_Y0 - 7}" fill="none" stroke="${TICK}" stroke-width="1.4"/>`
@@ -2828,12 +2828,12 @@ function programLifeStripSvg(): string {
     { title: 'the ALU', lines: ['the arithmetic happens:', 'sum 332, average 66.4', 'highest 91 by compare'] },
     { title: 'the OUTPUT UNIT', lines: ['the summary appears:', 'average 66.4', 'highest 91 — O'] },
   ]
-  const INK = '#166534', TEALINK = '#0f766e', TEAL = '#0d9488', ARROW = '#ea580c'
+  const INK = '#1e293b', TEALINK = '#334155', TEAL = '#059669', ARROW = '#7c3aed'
   let boxes = ''
   stages.forEach((s, i) => {
     const bx0 = BOX_X0 + i * (BOX_W + BOX_GAP)
     const cx = bx0 + BOX_W / 2
-    boxes += `<rect x="${bx0}" y="${BOX_Y0}" width="${BOX_W}" height="${BOX_H}" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>`
+    boxes += `<rect x="${bx0}" y="${BOX_Y0}" width="${BOX_W}" height="${BOX_H}" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>`
     boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="96" font-size="9.8" font-weight="800" text-anchor="middle" fill="${INK}">${s.title}</text>`
     s.lines.forEach((line, j) => {
       boxes += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${110 + j * 12}" font-size="9" text-anchor="middle" fill="${TEALINK}">${line}</text>`
@@ -2866,11 +2866,11 @@ function ladderStripSvg(): string {
   const W = 720, H = 140
   const BASE_Y = 112, BAR_W = 150, UNIT_H = 2.2
   const bars = [
-    { n: 12, reach: '4,096', cx: 150, fill: '#16a34a', stroke: '#166534', label: '12 address lines' },
-    { n: 16, reach: '65,536', cx: 360, fill: '#0d9488', stroke: '#0f766e', label: '16 address lines' },
-    { n: 24, reach: '16,777,216', cx: 570, fill: '#ea580c', stroke: '#166534', label: '24 address lines' },
+    { n: 12, reach: '4,096', cx: 150, fill: '#2563eb', stroke: '#1e293b', label: '12 address lines' },
+    { n: 16, reach: '65,536', cx: 360, fill: '#059669', stroke: '#334155', label: '16 address lines' },
+    { n: 24, reach: '16,777,216', cx: 570, fill: '#7c3aed', stroke: '#1e293b', label: '24 address lines' },
   ]
-  const INK = '#166534', TEALINK = '#0f766e'
+  const INK = '#1e293b', TEALINK = '#334155'
   let barsSvg = ''
   bars.forEach((b) => {
     const h = b.n * UNIT_H

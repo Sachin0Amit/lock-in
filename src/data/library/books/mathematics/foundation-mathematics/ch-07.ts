@@ -655,9 +655,9 @@ export const chapter07: Chapter = {
     <text x="250" y="46">the same 2500 steps</text>
     <text x="510" y="46">the same 2500 steps</text>
   </g>
-  <circle cx="120" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="120" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="380" cy="95" r="3" fill="currentColor"/>
-  <circle cx="640" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="640" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="14" fill="currentColor" text-anchor="middle">
     <text x="120" y="122">−2500</text>
     <text x="380" y="122">0</text>
@@ -699,7 +699,7 @@ export const chapter07: Chapter = {
                       caption:
                         'Strictly between −3 and 2: the endpoints wear open rings — excluded from the set; the four amber ticks $-2, -1, 0, 1$ under the amber band are the whole answer, zero among them.',
                       svg: `<svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus 3 to 2 where the two endpoints wear open rings and the four inner ticks minus 2, minus 1, 0 and 1 are filled amber under a highlight band">
-  <rect x="205" y="58" width="350" height="42" rx="8" fill="#fef3c7"/>
+  <rect x="205" y="58" width="350" height="42" rx="8" fill="#e2e8f0"/>
   <text x="380" y="48" font-size="12" fill="currentColor" text-anchor="middle">the four answers</text>
   <line x1="40" y1="86" x2="720" y2="86" stroke="currentColor" stroke-width="2"/>
   <polygon points="40,86 54,80 54,92" fill="currentColor"/>
@@ -716,7 +716,7 @@ export const chapter07: Chapter = {
     <circle cx="130" cy="86" r="6.5"/>
     <circle cx="630" cy="86" r="6.5"/>
   </g>
-  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+  <g fill="#d97706" stroke="currentColor" stroke-width="1">
     <circle cx="230" cy="86" r="5"/>
     <circle cx="330" cy="86" r="5"/>
     <circle cx="430" cy="86" r="5"/>
@@ -766,11 +766,11 @@ export const chapter07: Chapter = {
                         'Two rows, one law: the magnitudes 8, 5, 3, 1 shrink left to right, yet the numbers themselves rise $-8 < -5 < -3 < -1$ — among negatives the order runs against the magnitude, deepest out first.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magnitude bars 8, 5, 3 and 1 shrinking from top to bottom above a number line whose ticks read minus 8, minus 5, minus 3 and minus 1 in ascending order left to right">
   <text x="40" y="22" font-size="12" fill="currentColor" opacity="0.85">the magnitude of each (steps from zero)</text>
-  <g stroke="#f59e0b" stroke-width="1.2">
-    <rect x="140" y="28" width="160" height="16" fill="#ffedd5"/>
-    <rect x="140" y="54" width="100" height="16" fill="#ffedd5"/>
-    <rect x="140" y="80" width="60" height="16" fill="#ffedd5"/>
-    <rect x="140" y="106" width="20" height="16" fill="#ffedd5"/>
+  <g stroke="#d97706" stroke-width="1.2">
+    <rect x="140" y="28" width="160" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="54" width="100" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="80" width="60" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="106" width="20" height="16" fill="#e2e8f0"/>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="end">
     <text x="130" y="40">−8</text>
@@ -795,7 +795,7 @@ export const chapter07: Chapter = {
     <line x1="360" y1="182" x2="360" y2="198"/>
     <line x1="400" y1="182" x2="400" y2="198"/>
   </g>
-  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+  <g fill="#d97706" stroke="currentColor" stroke-width="1">
     <circle cx="80" cy="190" r="4.5"/>
     <circle cx="200" cy="190" r="4.5"/>
     <circle cx="280" cy="190" r="4.5"/>
@@ -901,8 +901,8 @@ export const chapter07: Chapter = {
     <line x1="672" y1="92" x2="672" y2="108"/>
   </g>
   <circle cx="80" cy="100" r="3" fill="currentColor"/>
-  <circle cx="376" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="672" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="376" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="672" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <line x1="672" y1="70" x2="384" y2="70"/>
     <polygon points="376,70 388,64 388,76" fill="currentColor" stroke="none"/>
@@ -964,8 +964,8 @@ export const chapter07: Chapter = {
     <text x="222" y="152">0</text>
     <text x="222" y="188">−3</text>
   </g>
-  <circle cx="240" cy="184" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="240" cy="40" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="240" cy="184" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="240" cy="40" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="254" y="36" font-size="12" fill="currentColor">shop, level 9</text>
   <text x="254" y="198" font-size="12" fill="currentColor">car park B3</text>
   <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
@@ -1550,8 +1550,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 208 85 C 240 45, 320 45, 352 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="360,95 348,88 348,100" fill="currentColor"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="360" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="360" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="280" y="36" font-size="12" fill="currentColor" text-anchor="middle">4 steps right</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="200" y="140">starts at −7</text>
@@ -1611,8 +1611,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 672 85 C 560 38, 320 38, 208 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="200,95 212,88 212,100" fill="currentColor"/>
-  <circle cx="680" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="680" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="440" y="30" font-size="12" fill="currentColor" text-anchor="middle">12 steps left: add −12</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="680" y="140">starts at 5</text>
@@ -1673,8 +1673,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 208 85 C 300 40, 440 40, 512 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="520,95 508,88 508,100" fill="currentColor"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="520" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="520" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="360" y="30" font-size="12" fill="currentColor" text-anchor="middle">8 steps right: the flip turned −(−8) into +8</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="200" y="140">starts at −20</text>
@@ -1713,15 +1713,15 @@ export const chapter07: Chapter = {
                       caption:
                         'The dive profile on one depth scale (0.6 px per metre): the boat sits at $-240$ m, the rise lifts it $85$ m up the axis to $-155$ m, and the dive takes it $130$ m back down past the start to $-285$ m — every station read straight off the axis.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical depth profile on one scale: the sea surface at zero metres, a submarine starting at minus 240 metres, rising 85 metres to minus 155 metres, then diving 130 metres to end at minus 285 metres">
-  <rect x="60" y="42" width="580" height="196" fill="#0f766e" opacity="0.08"/>
+  <rect x="60" y="42" width="580" height="196" fill="#334155" opacity="0.08"/>
   <line x1="60" y1="42" x2="640" y2="42" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="64" y="34" font-size="12" fill="currentColor">the surface — 0 m</text>
   <circle cx="200" cy="42" r="2.5" fill="currentColor"/>
   <line x1="200" y1="42" x2="200" y2="226" stroke="currentColor" stroke-width="2"/>
   <polygon points="200,240 194,226 206,226" fill="currentColor"/>
-  <circle cx="200" cy="135" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="186" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="213" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="135" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="186" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="213" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor" text-anchor="end">
     <text x="186" y="139">−155 m</text>
     <text x="186" y="190">−240 m</text>
@@ -1789,10 +1789,10 @@ export const chapter07: Chapter = {
   <polygon points="480,148 465.6,144.6 471,136.2" fill="currentColor"/>
   <line x1="480" y1="148" x2="626" y2="111" stroke="currentColor" stroke-width="2"/>
   <polygon points="640,108 627.6,116.3 625.2,106.5" fill="currentColor"/>
-  <circle cx="160" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="320" cy="44" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="480" cy="148" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="640" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="160" cy="108" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="320" cy="44" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="480" cy="148" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="640" cy="108" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor">
     <text x="146" y="112" text-anchor="end">−6°</text>
     <text x="320" y="30" text-anchor="middle">2°</text>
@@ -1861,7 +1861,7 @@ export const chapter07: Chapter = {
     <line x1="480" y1="87" x2="480" y2="103"/><line x1="520" y1="89" x2="520" y2="101"/>
     <line x1="560" y1="89" x2="560" y2="101"/>
   </g>
-  <line x1="320" y1="95" x2="480" y2="95" stroke="#f59e0b" stroke-width="10" opacity="0.3"/>
+  <line x1="320" y1="95" x2="480" y2="95" stroke="#d97706" stroke-width="10" opacity="0.3"/>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <line x1="360" y1="56" x2="480" y2="56"/>
     <line x1="360" y1="50" x2="360" y2="62"/>
@@ -1869,10 +1869,10 @@ export const chapter07: Chapter = {
   </g>
   <text x="420" y="46" font-size="12" fill="currentColor" text-anchor="middle">the four solutions — {−1, 0, 1, 2}</text>
   <circle cx="320" cy="95" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
-  <circle cx="360" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="400" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="440" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="480" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="360" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="400" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="440" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="480" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor" text-anchor="middle">
     <text x="160" y="118">−6</text><text x="200" y="118">−5</text><text x="240" y="118">−4</text>
     <text x="280" y="118">−3</text><text x="320" y="118">−2</text><text x="360" y="118">−1</text>

@@ -56,20 +56,20 @@ import type { Chapter, Lesson } from '../../../types'
 /* seat A palette + font (BOOK_FORMAT vivid table — warm hues only)    */
 /* ------------------------------------------------------------------ */
 const c1A = {
-  ink: '#166534',
-  mid: '#65a30d',
-  teal: '#0d9488',
-  tealInk: '#0f766e',
+  ink: '#1e293b',
+  mid: '#64748b',
+  teal: '#059669',
+  tealInk: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  green: '#16a34a',
-  panel: '#fef3c7',
-  panel2: '#ffedd5',
-  sep: '#fcd34d',
-  faint: '#5eead4',
+  green: '#2563eb',
+  panel: '#e2e8f0',
+  panel2: '#e2e8f0',
+  sep: '#94a3b8',
+  faint: '#94a3b8',
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f1A = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const r1A = (v: number): number => Math.round(v * 10) / 10
@@ -313,20 +313,20 @@ const pol1ASol3 = (o: { aria: string }): string => {
 /* seat B palette + font (BOOK_FORMAT vivid table — warm hues only)    */
 /* ------------------------------------------------------------------ */
 const c1B = {
-  ink: '#166534',
-  mid: '#65a30d',
-  teal: '#0d9488',
-  tealInk: '#0f766e',
+  ink: '#1e293b',
+  mid: '#64748b',
+  teal: '#059669',
+  tealInk: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  green: '#16a34a',
-  panel: '#fef3c7',
-  panel2: '#ffedd5',
-  sep: '#fcd34d',
-  faint: '#5eead4',
+  green: '#2563eb',
+  panel: '#e2e8f0',
+  panel2: '#e2e8f0',
+  sep: '#94a3b8',
+  faint: '#94a3b8',
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f1B = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const r1B = (v: number): number => Math.round(v * 10) / 10
@@ -570,20 +570,20 @@ const pol1BSol3 = (o: { aria: string }): string => {
 /* seat C palette + font (BOOK_FORMAT vivid table — warm hues only)    */
 /* ------------------------------------------------------------------ */
 const c1C = {
-  ink: '#166534',
-  mid: '#65a30d',
-  teal: '#0d9488',
-  tealInk: '#0f766e',
+  ink: '#1e293b',
+  mid: '#64748b',
+  teal: '#059669',
+  tealInk: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  green: '#16a34a',
-  panel: '#fef3c7',
-  panel2: '#ffedd5',
-  sep: '#fcd34d',
-  faint: '#5eead4',
+  green: '#2563eb',
+  panel: '#e2e8f0',
+  panel2: '#e2e8f0',
+  sep: '#94a3b8',
+  faint: '#94a3b8',
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f1C = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const r1C = (v: number): number => Math.round(v * 10) / 10
@@ -871,9 +871,9 @@ const pol1CFig5 = (o: { aria: string }): string => {
 
 
 const c1D = {
-  ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706',
-  orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5',
-  sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5',
+  ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706',
+  orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0',
+  sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff',
 }
 const f1D = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const r1D = (v: number): number => Math.round(v * 10) / 10
@@ -1105,9 +1105,9 @@ const pol1DFig5 = (o: { aria: string }): string => {
 
 
 const c1E = {
-  ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706',
-  orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5',
-  sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5',
+  ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706',
+  orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0',
+  sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff',
 }
 const f1E = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const r1E = (v: number): number => Math.round(v * 10) / 10

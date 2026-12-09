@@ -45,58 +45,58 @@ function os91RingLadderSvg(): string {
   const bandLabel = (x: number, y: number, t: string, fill: string, w: string) =>
     `<text x="${x}" y="${y}" font-size="10.5" font-weight="${w}" fill="${fill}" ${halo} ${F}>${t}</text>`
   return `<svg viewBox="0 0 760 600" role="img" aria-label="The ring ladder: four concentric rings — ring 0 the kernel at the center, filled green, holding the full privilege set; rings 1 and 2 dashed, defined but unused by mainstream systems; ring 3 the outer boundary, where user code runs. Two gate arrows cross from user code into ring 0 — the syscall gate and the trap or interrupt gate. Three side cards state the ring law (ring i is a subset of ring j for any j less than i, after Bell–LaPadula), the census (four rings defined, two used — kernel in ring 0, user code in ring 3), and the gates (the syscall instruction, traps and interrupts, each crossing landing on a predefined guarded path). The bottom band prices the gate arithmetic: a ring-3 process issuing 4 syscalls and taking 1 timer interrupt crosses 5 gates." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE RING LADDER — FOUR RINGS DEFINED, TWO USED</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE RING LADDER — FOUR RINGS DEFINED, TWO USED</text>
 
   <!-- the ladder: ring 0 the filled kernel disk; rings 1-2 dashed (defined, unused); ring 3 the user boundary -->
-  <circle cx="250" cy="290" r="200" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <circle cx="250" cy="290" r="148" fill="none" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <circle cx="250" cy="290" r="96" fill="none" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="5 4"/>
-  <circle cx="250" cy="290" r="44" fill="#16a34a"/>
+  <circle cx="250" cy="290" r="200" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="250" cy="290" r="148" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="250" cy="290" r="96" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <circle cx="250" cy="290" r="44" fill="#2563eb"/>
   <text x="250" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" ${F}>ring 0</text>
   <text x="250" y="301" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the kernel</text>
 
   <!-- band labels on the up-right diagonal -->
-  ${bandLabel(302, 244, '1 · defined — unused', '#0f766e', '400')}
-  ${bandLabel(339, 207, '2 · defined — unused', '#0f766e', '400')}
-  ${bandLabel(376, 171, '3 · user code', '#ea580c', '700')}
+  ${bandLabel(302, 244, '1 · defined — unused', '#334155', '400')}
+  ${bandLabel(339, 207, '2 · defined — unused', '#334155', '400')}
+  ${bandLabel(376, 171, '3 · user code', '#7c3aed', '700')}
 
   <!-- gate 1: the syscall instruction, from user code (ring 3) down into ring 0 -->
-  <line x1="250" y1="130" x2="250" y2="238" stroke="#ea580c" stroke-width="2"/>
-  <path d="M 250 247 L 244 235 L 256 235 Z" fill="#ea580c"/>
-  ${bandLabel(262, 140, 'the syscall gate', '#ea580c', '700')}
-  ${bandLabel(262, 158, 'from user code into the kernel', '#166534', '400')}
+  <line x1="250" y1="130" x2="250" y2="238" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 250 247 L 244 235 L 256 235 Z" fill="#7c3aed"/>
+  ${bandLabel(262, 140, 'the syscall gate', '#7c3aed', '700')}
+  ${bandLabel(262, 158, 'from user code into the kernel', '#1e293b', '400')}
 
   <!-- gate 2: the trap / interrupt gate, entering from the top-left of user code -->
-  <line x1="120" y1="168" x2="209" y2="250" stroke="#ea580c" stroke-width="2"/>
-  <path d="M 219 259 L 205 254 L 213 246 Z" fill="#ea580c"/>
-  ${bandLabel(30, 150, 'the trap / interrupt gate', '#ea580c', '700')}
+  <line x1="120" y1="168" x2="209" y2="250" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 219 259 L 205 254 L 213 246 Z" fill="#7c3aed"/>
+  ${bandLabel(30, 150, 'the trap / interrupt gate', '#7c3aed', '700')}
 
   <!-- side cards: the law, the census, the gates -->
-  <rect x="486" y="64" width="250" height="112" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="498" y="88" font-size="11.5" font-weight="700" fill="#166534" ${F}>THE RING LAW</text>
-  <text x="498" y="110" font-size="10" fill="#166534" ${F}>ring i provides a SUBSET of ring</text>
-  <text x="498" y="126" font-size="10" fill="#166534" ${F}>j’s functionality, for any j &lt; i —</text>
-  <text x="498" y="142" font-size="10" fill="#166534" ${F}>ring 0, the innermost, holds the</text>
-  <text x="498" y="158" font-size="10" fill="#166534" ${F}>full set (after Bell–LaPadula)</text>
+  <rect x="486" y="64" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="88" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE RING LAW</text>
+  <text x="498" y="110" font-size="10" fill="#1e293b" ${F}>ring i provides a SUBSET of ring</text>
+  <text x="498" y="126" font-size="10" fill="#1e293b" ${F}>j’s functionality, for any j &lt; i —</text>
+  <text x="498" y="142" font-size="10" fill="#1e293b" ${F}>ring 0, the innermost, holds the</text>
+  <text x="498" y="158" font-size="10" fill="#1e293b" ${F}>full set (after Bell–LaPadula)</text>
 
-  <rect x="486" y="192" width="250" height="112" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="498" y="216" font-size="11.5" font-weight="700" fill="#166534" ${F}>THE CENSUS</text>
-  <text x="498" y="238" font-size="10" fill="#166534" ${F}>x86 defines FOUR rings, 0–3;</text>
-  <text x="498" y="254" font-size="10" fill="#166534" ${F}>mainstream systems use TWO —</text>
-  <text x="498" y="270" font-size="10" fill="#166534" ${F}>kernel in ring 0 · user in ring 3;</text>
-  <text x="498" y="286" font-size="10" fill="#166534" ${F}>rings 1 and 2: defined, unpopulated</text>
+  <rect x="486" y="192" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="216" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE CENSUS</text>
+  <text x="498" y="238" font-size="10" fill="#1e293b" ${F}>x86 defines FOUR rings, 0–3;</text>
+  <text x="498" y="254" font-size="10" fill="#1e293b" ${F}>mainstream systems use TWO —</text>
+  <text x="498" y="270" font-size="10" fill="#1e293b" ${F}>kernel in ring 0 · user in ring 3;</text>
+  <text x="498" y="286" font-size="10" fill="#1e293b" ${F}>rings 1 and 2: defined, unpopulated</text>
 
-  <rect x="486" y="320" width="250" height="112" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="498" y="344" font-size="11.5" font-weight="700" fill="#166534" ${F}>THE GATES</text>
-  <text x="498" y="366" font-size="10" fill="#166534" ${F}>the syscall instruction, traps and</text>
-  <text x="498" y="382" font-size="10" fill="#166534" ${F}>interrupts — each crossing shifts</text>
-  <text x="498" y="398" font-size="10" fill="#166534" ${F}>execution into a PREDEFINED guarded</text>
-  <text x="498" y="414" font-size="10" fill="#166534" ${F}>path: arguments only, not addresses</text>
+  <rect x="486" y="320" width="250" height="112" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="498" y="344" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>THE GATES</text>
+  <text x="498" y="366" font-size="10" fill="#1e293b" ${F}>the syscall instruction, traps and</text>
+  <text x="498" y="382" font-size="10" fill="#1e293b" ${F}>interrupts — each crossing shifts</text>
+  <text x="498" y="398" font-size="10" fill="#1e293b" ${F}>execution into a PREDEFINED guarded</text>
+  <text x="498" y="414" font-size="10" fill="#1e293b" ${F}>path: arguments only, not addresses</text>
 
   <!-- the gate arithmetic -->
-  <rect x="24" y="506" width="712" height="78" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>OUR OWN GATE ARITHMETIC — a ring-3 process issues 4 syscalls and takes 1 timer interrupt</text>
-  <text x="380" y="558" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>4 syscall gates + 1 trap gate = 5 crossings — chapter 1’s mode-bit census, priced again</text>
+  <rect x="24" y="506" width="712" height="78" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="534" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>OUR OWN GATE ARITHMETIC — a ring-3 process issues 4 syscalls and takes 1 timer interrupt</text>
+  <text x="380" y="558" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>4 syscall gates + 1 trap gate = 5 crossings — chapter 1’s mode-bit census, priced again</text>
 </svg>`
 }
 
@@ -114,8 +114,8 @@ function os91AccessMatrixSvg(): string {
     .map((name, j) => {
       const x = 196 + j * 100
       const mark = name === 'rates.txt' || name === 'log stream'
-      return `<rect x="${x}" y="44" width="100" height="28" fill="#16a34a"/>
-  <text x="${x + 50}" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${name}</text>${mark ? `<line x1="${x + 35}" y1="72" x2="${x + 65}" y2="72" stroke="#ea580c" stroke-width="2"/>` : ''}`
+      return `<rect x="${x}" y="44" width="100" height="28" fill="#2563eb"/>
+  <text x="${x + 50}" y="62" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${name}</text>${mark ? `<line x1="${x + 35}" y1="72" x2="${x + 65}" y2="72" stroke="#7c3aed" stroke-width="2"/>` : ''}`
     })
     .join('\n  ')
   const bodyRows = rights
@@ -125,34 +125,34 @@ function os91AccessMatrixSvg(): string {
         .map((r, j) => {
           const x = 196 + j * 100
           if (r === null) {
-            return `<rect x="${x}" y="${y}" width="100" height="62" fill="none" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3 3"/>
-  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" fill="#5eead4" ${F}>—</text>`
+            return `<rect x="${x}" y="${y}" width="100" height="62" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" fill="#94a3b8" ${F}>—</text>`
           }
           const hot = i === 3 && j === 3
-          return `<rect x="${x}" y="${y}" width="100" height="62" rx="4" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.2}"/>
-  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" font-weight="${hot ? '700' : '400'}" fill="${hot ? '#ea580c' : '#166534'}" ${F}>${r}</text>`
+          return `<rect x="${x}" y="${y}" width="100" height="62" rx="4" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.2}"/>
+  <text x="${x + 50}" y="${y + 37}" text-anchor="middle" font-size="10.5" font-weight="${hot ? '700' : '400'}" fill="${hot ? '#7c3aed' : '#1e293b'}" ${F}>${r}</text>`
         })
         .join('\n  ')
-      return `<rect x="56" y="${y}" width="140" height="62" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="68" y="${y + 37}" font-size="10.5" font-weight="600" fill="#166534" ${F}>${domainNames[i]}</text>
+      return `<rect x="56" y="${y}" width="140" height="62" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="68" y="${y + 37}" font-size="10.5" font-weight="600" fill="#1e293b" ${F}>${domainNames[i]}</text>
   ${cells}`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 480" role="img" aria-label="The access-matrix roster: a 4 by 5 grid — rows the domains D1 build service, D2 billing service, D3 night auditor, D4 on-call engineer; columns the objects ledger.txt, rates.txt, invoice.txt, the tape drive, the log stream. Filled cells: D1 read ledger, write rates, append tape; D2 read ledger, read rates, write invoice; D3 read ledger, read rates, read invoice, append log; D4 read ledger, write rates, read plus append tape, append log. Fourteen cells are filled, six are dashed empty. The lower bands give the census — 20 cells, 14 non-empty, 6 empty, with D4 equal to D1 on ledger and rates and strictly wider on tape — and the two census questions: the rates.txt writers D1 and D4, the log-stream appenders D3 and D4." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE ACCESS-MATRIX ROSTER — 4 DOMAINS × 5 OBJECTS, 14 NON-EMPTY</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE ACCESS-MATRIX ROSTER — 4 DOMAINS × 5 OBJECTS, 14 NON-EMPTY</text>
 
-  <rect x="56" y="44" width="140" height="28" fill="#16a34a"/>
+  <rect x="56" y="44" width="140" height="28" fill="#2563eb"/>
   <text x="126" y="62" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ffffff" ${F}>domain ↓ · object →</text>
   ${headerCells}
   ${bodyRows}
 
-  <rect x="24" y="336" width="712" height="48" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${F}>THE CENSUS — 20 cells · 14 non-empty · 6 empty</text>
-  <text x="380" y="373" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>D4 = D1 on ledger.txt and rates.txt, and STRICTLY wider on the tape: D1 append only · D4 read + append</text>
+  <rect x="24" y="336" width="712" height="48" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="356" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>THE CENSUS — 20 cells · 14 non-empty · 6 empty</text>
+  <text x="380" y="373" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>D4 = D1 on ledger.txt and rates.txt, and STRICTLY wider on the tape: D1 append only · D4 read + append</text>
 
-  <rect x="24" y="392" width="712" height="56" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="414" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>THE TWO CENSUS QUESTIONS</text>
-  <text x="380" y="434" text-anchor="middle" font-size="10" fill="#166534" ${F}>who can WRITE rates.txt? — D1 and D4 (the writers census) · who can APPEND to the log stream? — D3 and D4 (the appenders census)</text>
+  <rect x="24" y="392" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="414" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>THE TWO CENSUS QUESTIONS</text>
+  <text x="380" y="434" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>who can WRITE rates.txt? — D1 and D4 (the writers census) · who can APPEND to the log stream? — D3 and D4 (the appenders census)</text>
 </svg>`
 }
 
@@ -355,35 +355,35 @@ function os91TwoReadingsSvg(): string {
   const acl = aclCards
     .map(([title, entries], i) => {
       const y = 76 + i * 66
-      return `<rect x="24" y="${y}" width="346" height="60" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="36" y="${y + 22}" font-size="10.5" font-weight="700" fill="#166534" font-family="ui-sans-serif, system-ui, sans-serif">${title}</text>
-  <text x="36" y="${y + 42}" font-size="10" fill="#166534" font-family="ui-sans-serif, system-ui, sans-serif">${entries}</text>`
+      return `<rect x="24" y="${y}" width="346" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="36" y="${y + 22}" font-size="10.5" font-weight="700" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif">${title}</text>
+  <text x="36" y="${y + 42}" font-size="10" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif">${entries}</text>`
     })
     .join('\n  ')
   const cap = capCards
     .map(([title, line1, line2], i) => {
       const y = 76 + i * 90
-      return `<rect x="390" y="${y}" width="346" height="84" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="402" y="${y + 22}" font-size="10.5" font-weight="700" fill="#166534" font-family="ui-sans-serif, system-ui, sans-serif">${title}</text>
-  <text x="402" y="${y + 44}" font-size="10" fill="#166534" font-family="ui-sans-serif, system-ui, sans-serif">${line1}</text>
-  <text x="402" y="${y + 62}" font-size="10" fill="#166534" font-family="ui-sans-serif, system-ui, sans-serif">${line2}</text>`
+      return `<rect x="390" y="${y}" width="346" height="84" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="402" y="${y + 22}" font-size="10.5" font-weight="700" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif">${title}</text>
+  <text x="402" y="${y + 44}" font-size="10" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif">${line1}</text>
+  <text x="402" y="${y + 62}" font-size="10" fill="#1e293b" font-family="ui-sans-serif, system-ui, sans-serif">${line2}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 530" role="img" aria-label="The two readings of the access matrix. Left, the column view — one access list per object: ledger.txt with 4 entries, rates.txt 4, invoice.txt 2, the tape drive 2, the log stream 2. Right, the row view — one capability list per domain: D1 3 entries, D2 3, D3 4, D4 4. The bottom band: both grand totals equal 14 — the same non-empty cells counted two ways; the ACL answers who may touch this object, the capability answers what may this process touch." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SAME MATRIX, TWO READINGS — COLUMN AND ROW</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SAME MATRIX, TWO READINGS — COLUMN AND ROW</text>
 
-  <text x="197" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>THE COLUMN VIEW — ACCESS LISTS</text>
-  <text x="197" y="64" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>one list per object, stored with the object</text>
-  <text x="563" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>THE ROW VIEW — CAPABILITY LISTS</text>
-  <text x="563" y="64" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>one list per domain, held by the domain</text>
+  <text x="197" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>THE COLUMN VIEW — ACCESS LISTS</text>
+  <text x="197" y="64" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>one list per object, stored with the object</text>
+  <text x="563" y="50" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>THE ROW VIEW — CAPABILITY LISTS</text>
+  <text x="563" y="64" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>one list per domain, held by the domain</text>
 
   ${acl}
   ${cap}
 
-  <rect x="24" y="446" width="712" height="68" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${F}>GRAND TOTAL 14 = GRAND TOTAL 14 — the same non-empty cells, counted two ways</text>
-  <text x="380" y="490" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>ACL 4 + 4 + 2 + 2 + 2 · capability 3 + 3 + 4 + 4 — one matrix, two readings</text>
-  <text x="380" y="506" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the ACL answers WHO MAY TOUCH THIS OBJECT · the capability answers WHAT MAY THIS PROCESS TOUCH</text>
+  <rect x="24" y="446" width="712" height="68" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="470" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${F}>GRAND TOTAL 14 = GRAND TOTAL 14 — the same non-empty cells, counted two ways</text>
+  <text x="380" y="490" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>ACL 4 + 4 + 2 + 2 + 2 · capability 3 + 3 + 4 + 4 — one matrix, two readings</text>
+  <text x="380" y="506" text-anchor="middle" font-size="10" fill="#334155" ${F}>the ACL answers WHO MAY TOUCH THIS OBJECT · the capability answers WHAT MAY THIS PROCESS TOUCH</text>
 </svg>`
 }
 
@@ -394,7 +394,7 @@ function os91PortalsSvg(): string {
   const headerCells = names
     .map((n, j) => {
       const x = 106 + j * 50
-      return `<rect x="${x}" y="76" width="50" height="24" fill="#16a34a"/>
+      return `<rect x="${x}" y="76" width="50" height="24" fill="#2563eb"/>
   <text x="${x + 25}" y="92" text-anchor="middle" font-size="9" font-weight="700" fill="#ffffff" ${F}>to ${n}</text>`
     })
     .join('\n  ')
@@ -405,14 +405,14 @@ function os91PortalsSvg(): string {
           const x = 106 + j * 50
           const y = 100 + i * 50
           if (i === 3 && j === 1) {
-            return `<rect x="${x}" y="${y}" width="50" height="50" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="${x + 25}" y="${y + 30}" text-anchor="middle" font-size="9" font-weight="700" fill="#ea580c" ${F}>transfer</text>`
+            return `<rect x="${x}" y="${y}" width="50" height="50" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="${x + 25}" y="${y + 30}" text-anchor="middle" font-size="9" font-weight="700" fill="#7c3aed" ${F}>transfer</text>`
           }
           if (i === 0 && j === 2) {
-            return `<rect x="${x}" y="${y}" width="50" height="50" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="${x + 25}" y="${y + 30}" text-anchor="middle" font-size="9" font-weight="700" fill="#166534" ${F}>switch</text>`
+            return `<rect x="${x}" y="${y}" width="50" height="50" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="${x + 25}" y="${y + 30}" text-anchor="middle" font-size="9" font-weight="700" fill="#1e293b" ${F}>switch</text>`
           }
-          return `<rect x="${x}" y="${y}" width="50" height="50" fill="none" stroke="#fcd34d" stroke-width="1" stroke-dasharray="3 3"/>`
+          return `<rect x="${x}" y="${y}" width="50" height="50" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 3"/>`
         })
         .join('\n  '),
     )
@@ -420,45 +420,45 @@ function os91PortalsSvg(): string {
   const rowLabels = names
     .map((n, i) => {
       const y = 100 + i * 50
-      return `<text x="102" y="${y + 30}" text-anchor="end" font-size="9.5" font-weight="600" fill="#166534" ${F}>${n} →</text>`
+      return `<text x="102" y="${y + 30}" text-anchor="end" font-size="9.5" font-weight="600" fill="#1e293b" ${F}>${n} →</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 432" role="img" aria-label="The copy-and-switch portals. Left: the extended access matrix with domains as objects — a 4 by 4 grid whose only populated cells are (D4, D2) holding transfer and (D1, D3) holding switch. Right: the walk — D4’s tape cell holds read plus append; the copy through the transfer portal fills D2’s empty tape cell with read plus append, growing the census from 14 to 15 filled cells while D4 keeps its own right; the switch portal rebinds a process’s capability list to another row at zero hardware crossings. The bottom band states the two rules." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE COPY-AND-SWITCH PORTALS — DOMAINS AS OBJECTS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE COPY-AND-SWITCH PORTALS — DOMAINS AS OBJECTS</text>
 
   <!-- left: the extended matrix, domains as objects -->
-  <text x="183" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${F}>DOMAINS AS OBJECTS</text>
+  <text x="183" y="62" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${F}>DOMAINS AS OBJECTS</text>
   ${headerCells}
   ${rowLabels}
   ${gridCells}
-  <text x="183" y="320" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the extended matrix — the domains as</text>
-  <text x="183" y="336" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>objects; only two portal cells populate</text>
-  <text x="183" y="354" text-anchor="middle" font-size="10" fill="#166534" ${F}>(D4, D2) = transfer · (D1, D3) = switch</text>
+  <text x="183" y="320" text-anchor="middle" font-size="10" fill="#334155" ${F}>the extended matrix — the domains as</text>
+  <text x="183" y="336" text-anchor="middle" font-size="10" fill="#334155" ${F}>objects; only two portal cells populate</text>
+  <text x="183" y="354" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>(D4, D2) = transfer · (D1, D3) = switch</text>
 
   <!-- right: the walk -->
-  <rect x="330" y="64" width="406" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="342" y="86" font-size="11" font-weight="700" fill="#166534" ${F}>D4’s tape cell — {read, append}</text>
-  <text x="342" y="104" font-size="9.5" fill="#65a30d" ${F}>the source of the copy — the strictly wider tape right</text>
+  <rect x="330" y="64" width="406" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="342" y="86" font-size="11" font-weight="700" fill="#1e293b" ${F}>D4’s tape cell — {read, append}</text>
+  <text x="342" y="104" font-size="9.5" fill="#64748b" ${F}>the source of the copy — the strictly wider tape right</text>
 
-  <line x1="620" y1="120" x2="620" y2="148" stroke="#ea580c" stroke-width="2"/>
-  <path d="M 620 156 L 614 144 L 626 144 Z" fill="#ea580c"/>
-  <text x="342" y="134" font-size="10" font-weight="700" fill="#ea580c" ${halo} ${F}>copy via the (D4, D2) transfer portal</text>
-  <text x="342" y="150" font-size="10" fill="#166534" ${halo} ${F}>same column (the tape) · new row (D2)</text>
+  <line x1="620" y1="120" x2="620" y2="148" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M 620 156 L 614 144 L 626 144 Z" fill="#7c3aed"/>
+  <text x="342" y="134" font-size="10" font-weight="700" fill="#7c3aed" ${halo} ${F}>copy via the (D4, D2) transfer portal</text>
+  <text x="342" y="150" font-size="10" fill="#1e293b" ${halo} ${F}>same column (the tape) · new row (D2)</text>
 
-  <rect x="330" y="156" width="406" height="58" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="342" y="178" font-size="11" font-weight="700" fill="#ea580c" ${F}>D2’s tape cell — empty until now — becomes {read, append}</text>
-  <text x="342" y="196" font-size="9.5" fill="#166534" ${F}>the census of 14 non-empty cells grows to 15</text>
-  <text x="342" y="210" font-size="9.5" fill="#0f766e" ${F}>a COPY: D4 keeps its right — a transfer would remove it</text>
+  <rect x="330" y="156" width="406" height="58" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="342" y="178" font-size="11" font-weight="700" fill="#7c3aed" ${F}>D2’s tape cell — empty until now — becomes {read, append}</text>
+  <text x="342" y="196" font-size="9.5" fill="#1e293b" ${F}>the census of 14 non-empty cells grows to 15</text>
+  <text x="342" y="210" font-size="9.5" fill="#334155" ${F}>a COPY: D4 keeps its right — a transfer would remove it</text>
 
-  <rect x="330" y="230" width="406" height="72" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="342" y="254" font-size="11" font-weight="700" fill="#166534" ${F}>the sibling portal — (D1, D3) says switch</text>
-  <text x="342" y="272" font-size="10.5" fill="#166534" ${F}>a switch REBINDS the process’s capability list to D3’s row</text>
-  <text x="342" y="290" font-size="10.5" font-weight="700" fill="#ea580c" ${F}>ZERO hardware crossings — no gate, no trap, no ring</text>
+  <rect x="330" y="230" width="406" height="72" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="342" y="254" font-size="11" font-weight="700" fill="#1e293b" ${F}>the sibling portal — (D1, D3) says switch</text>
+  <text x="342" y="272" font-size="10.5" fill="#1e293b" ${F}>a switch REBINDS the process’s capability list to D3’s row</text>
+  <text x="342" y="290" font-size="10.5" font-weight="700" fill="#7c3aed" ${F}>ZERO hardware crossings — no gate, no trap, no ring</text>
 
   <!-- the rules -->
-  <rect x="24" y="368" width="712" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${F}>THE RULES — copy(right, Di → Dj) only when the (Di, Dj) cell says TRANSFER</text>
-  <text x="380" y="408" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>switch(Di → Dj) only when the cell says SWITCH — a switch is a rebind: ZERO hardware crossings</text>
+  <rect x="24" y="368" width="712" height="52" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${F}>THE RULES — copy(right, Di → Dj) only when the (Di, Dj) cell says TRANSFER</text>
+  <text x="380" y="408" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>switch(Di → Dj) only when the cell says SWITCH — a switch is a rebind: ZERO hardware crossings</text>
 </svg>`
 }
 
@@ -610,68 +610,68 @@ function os91RevocationSvg(): string {
   const miniColumn = tapeCells
     .map(([label, hot], i) => {
       const y = 132 + i * 24
-      return `<rect x="36" y="${y}" width="132" height="24" rx="4" fill="${hot ? '#ffedd5' : 'none'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.6 : 1}"/>
-  <text x="42" y="${y + 16}" font-size="9.5" fill="${hot ? '#ea580c' : '#166534'}" ${F}>${label}</text>`
+      return `<rect x="36" y="${y}" width="132" height="24" rx="4" fill="${hot ? '#e2e8f0' : 'none'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.6 : 1}"/>
+  <text x="42" y="${y + 16}" font-size="9.5" fill="${hot ? '#7c3aed' : '#1e293b'}" ${F}>${label}</text>`
     })
     .join('\n  ')
   const holders = ['D1 — 3 entries · holds tape', 'D2 — 3 entries · a copy?', 'D3 — 4 entries', 'D4 — 4 entries · holds tape']
   const holderRows = holders
-    .map((t, i) => `<text x="280" y="${132 + i * 22}" font-size="10" fill="#166534" ${F}>${t}</text>`)
+    .map((t, i) => `<text x="280" y="${132 + i * 22}" font-size="10" fill="#1e293b" ${F}>${t}</text>`)
     .join('\n  ')
   return `<svg viewBox="0 0 760 450" role="img" aria-label="Revocation, the asymmetric bill. Card one, the ACL way: the tape column is stored with the object — D1 append, D4 read plus append — so revoking D4 is one edit in one place. Card two, the capability way: the holders are scattered — D1 with 3 entries, D2 with 3, D3 with 4, D4 with 4 — and rights may have been copied on, so the worst case chases through all 14 non-empty cells. Card three, with indirection: a capability points at an entry in a global table, which points at the object; deleting the one entry kills every capability through it. The bottom band: the ACL revokes in one edit; the capability chase falls from 14 cells to 1 entry with indirection." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>REVOCATION — THE ASYMMETRIC BILL OF THE TWO READINGS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>REVOCATION — THE ASYMMETRIC BILL OF THE TWO READINGS</text>
 
   <!-- card 1: the ACL way -->
-  <rect x="24" y="64" width="228" height="280" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="36" y="88" font-size="11" font-weight="700" fill="#166534" ${F}>THE ACL WAY</text>
-  <text x="36" y="104" font-size="9.5" fill="#0f766e" ${F}>edit the column — one place</text>
-  <text x="36" y="126" font-size="9.5" font-weight="700" fill="#166534" ${F}>tape drive — the stored ACL</text>
+  <rect x="24" y="64" width="228" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="36" y="88" font-size="11" font-weight="700" fill="#1e293b" ${F}>THE ACL WAY</text>
+  <text x="36" y="104" font-size="9.5" fill="#334155" ${F}>edit the column — one place</text>
+  <text x="36" y="126" font-size="9.5" font-weight="700" fill="#1e293b" ${F}>tape drive — the stored ACL</text>
   ${miniColumn}
   <line x1="40" y1="222" x2="164" y2="210" stroke="#dc2626" stroke-width="2"/>
-  <text x="176" y="222" font-size="10.5" font-weight="700" fill="#ea580c" ${F}>ONE edit</text>
-  <text x="36" y="254" font-size="10" fill="#166534" ${F}>the list is stored WITH the</text>
-  <text x="36" y="270" font-size="10" fill="#166534" ${F}>object — immediate, selective,</text>
-  <text x="36" y="286" font-size="10" fill="#166534" ${F}>partial or total, permanent</text>
-  <text x="36" y="302" font-size="10" fill="#166534" ${F}>or temporary: your choice.</text>
+  <text x="176" y="222" font-size="10.5" font-weight="700" fill="#7c3aed" ${F}>ONE edit</text>
+  <text x="36" y="254" font-size="10" fill="#1e293b" ${F}>the list is stored WITH the</text>
+  <text x="36" y="270" font-size="10" fill="#1e293b" ${F}>object — immediate, selective,</text>
+  <text x="36" y="286" font-size="10" fill="#1e293b" ${F}>partial or total, permanent</text>
+  <text x="36" y="302" font-size="10" fill="#1e293b" ${F}>or temporary: your choice.</text>
 
   <!-- card 2: the capability way -->
-  <rect x="268" y="64" width="228" height="280" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="280" y="88" font-size="11" font-weight="700" fill="#166534" ${F}>THE CAPABILITY WAY</text>
-  <text x="280" y="104" font-size="9.5" fill="#0f766e" ${F}>chase every holder</text>
+  <rect x="268" y="64" width="228" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="280" y="88" font-size="11" font-weight="700" fill="#1e293b" ${F}>THE CAPABILITY WAY</text>
+  <text x="280" y="104" font-size="9.5" fill="#334155" ${F}>chase every holder</text>
   ${holderRows}
-  <text x="280" y="226" font-size="9.5" fill="#166534" ${F}>the tokens are scattered — a right</text>
-  <text x="280" y="242" font-size="9.5" fill="#166534" ${F}>may have been copied on, so every</text>
-  <text x="280" y="258" font-size="9.5" fill="#166534" ${F}>holder must be FOUND first</text>
-  <rect x="280" y="272" width="204" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="382" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>worst case: ALL 14</text>
-  <text x="382" y="308" text-anchor="middle" font-size="10" fill="#166534" ${F}>non-empty cells of the roster</text>
+  <text x="280" y="226" font-size="9.5" fill="#1e293b" ${F}>the tokens are scattered — a right</text>
+  <text x="280" y="242" font-size="9.5" fill="#1e293b" ${F}>may have been copied on, so every</text>
+  <text x="280" y="258" font-size="9.5" fill="#1e293b" ${F}>holder must be FOUND first</text>
+  <rect x="280" y="272" width="204" height="44" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="382" y="292" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>worst case: ALL 14</text>
+  <text x="382" y="308" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>non-empty cells of the roster</text>
 
   <!-- card 3: with indirection -->
-  <rect x="512" y="64" width="224" height="280" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="524" y="88" font-size="11" font-weight="700" fill="#166534" ${F}>WITH INDIRECTION</text>
-  <text x="524" y="104" font-size="9.5" fill="#0f766e" ${F}>the cost falls to 1</text>
-  <rect x="530" y="124" width="116" height="24" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="588" y="140" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>a capability</text>
+  <rect x="512" y="64" width="224" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="524" y="88" font-size="11" font-weight="700" fill="#1e293b" ${F}>WITH INDIRECTION</text>
+  <text x="524" y="104" font-size="9.5" fill="#334155" ${F}>the cost falls to 1</text>
+  <rect x="530" y="124" width="116" height="24" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="588" y="140" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>a capability</text>
   <line x1="588" y1="148" x2="588" y2="172" stroke="#d97706" stroke-width="1.6"/>
   <path d="M 588 176 L 583 166 L 593 166 Z" fill="#d97706"/>
-  <text x="656" y="166" font-size="9" fill="#65a30d" ${F}>points at</text>
-  <rect x="530" y="176" width="116" height="24" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="588" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ea580c" ${F}>a table entry</text>
+  <text x="656" y="166" font-size="9" fill="#64748b" ${F}>points at</text>
+  <rect x="530" y="176" width="116" height="24" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="588" y="192" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed" ${F}>a table entry</text>
   <line x1="588" y1="200" x2="588" y2="224" stroke="#d97706" stroke-width="1.6"/>
   <path d="M 588 228 L 583 218 L 593 218 Z" fill="#d97706"/>
-  <text x="656" y="218" font-size="9" fill="#65a30d" ${F}>names</text>
-  <rect x="530" y="228" width="116" height="24" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="588" y="244" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>the object</text>
+  <text x="656" y="218" font-size="9" fill="#64748b" ${F}>names</text>
+  <rect x="530" y="228" width="116" height="24" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="588" y="244" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>the object</text>
   <line x1="532" y1="198" x2="644" y2="178" stroke="#dc2626" stroke-width="2"/>
-  <text x="524" y="276" font-size="9.5" fill="#166534" ${F}>delete the ONE entry — every</text>
-  <text x="524" y="292" font-size="9.5" fill="#166534" ${F}>capability pointing through it</text>
-  <text x="524" y="308" font-size="9.5" font-weight="700" fill="#ea580c" ${F}>dies at its next use</text>
-  <text x="524" y="330" font-size="9.5" fill="#0f766e" ${F}>back-pointers price it the same: 1</text>
+  <text x="524" y="276" font-size="9.5" fill="#1e293b" ${F}>delete the ONE entry — every</text>
+  <text x="524" y="292" font-size="9.5" fill="#1e293b" ${F}>capability pointing through it</text>
+  <text x="524" y="308" font-size="9.5" font-weight="700" fill="#7c3aed" ${F}>dies at its next use</text>
+  <text x="524" y="330" font-size="9.5" fill="#334155" ${F}>back-pointers price it the same: 1</text>
 
   <!-- the asymmetric bill -->
-  <rect x="24" y="358" width="712" height="66" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="382" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>THE ASYMMETRIC BILL — the ACL revokes in ONE edit; the capability chase, unaided, touches 14 cells</text>
-  <text x="380" y="404" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>with indirection through a capability table, the chase’s cost falls to 1 — the single entry every token points through</text>
+  <rect x="24" y="358" width="712" height="66" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="382" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>THE ASYMMETRIC BILL — the ACL revokes in ONE edit; the capability chase, unaided, touches 14 cells</text>
+  <text x="380" y="404" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>with indirection through a capability table, the chase’s cost falls to 1 — the single entry every token points through</text>
 </svg>`
 }
 
@@ -682,32 +682,32 @@ function os91GateWalkSvg(): string {
   const arrows = xs
     .map((x, i) => {
       const tag = i < 4 ? 'syscall' : 'timer trap'
-      return `<line x1="${x}" y1="104" x2="${x}" y2="300" stroke="#ea580c" stroke-width="1.8"/>
-  <path d="M ${x} 310 L ${x - 6} 297 L ${x + 6} 297 Z" fill="#ea580c"/>
-  <circle cx="${x}" cy="140" r="11" fill="#ea580c"/>
+      return `<line x1="${x}" y1="104" x2="${x}" y2="300" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M ${x} 310 L ${x - 6} 297 L ${x + 6} 297 Z" fill="#7c3aed"/>
+  <circle cx="${x}" cy="140" r="11" fill="#7c3aed"/>
   <text x="${x}" y="144" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${i + 1}</text>
-  <text x="${x}" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#ea580c" ${F}>${tag}</text>`
+  <text x="${x}" y="174" text-anchor="middle" font-size="10" font-weight="600" fill="#7c3aed" ${F}>${tag}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 430" role="img" aria-label="The ring-crossing walk for one ring-3 process. Top band: user mode, where the process runs. Bottom band: kernel mode, the predefined guarded path. Five gate arrows between them — gates 1 through 4 are the syscall instruction, gate 5 is the timer’s interrupt, a trap gate. The count: 4 plus 1 equals 5 crossings; every crossing lands on the predefined guarded path, and the caller picks arguments, never the destination." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE RING-CROSSING WALK — ONE RING-3 PROCESS, FIVE GATES</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE RING-CROSSING WALK — ONE RING-3 PROCESS, FIVE GATES</text>
 
-  <rect x="24" y="56" width="712" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${F}>RING 3 — USER MODE · the process runs</text>
-  <text x="380" y="91" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>no privileged instruction executes here — the outermost ring’s reach</text>
+  <rect x="24" y="56" width="712" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="74" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>RING 3 — USER MODE · the process runs</text>
+  <text x="380" y="91" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>no privileged instruction executes here — the outermost ring’s reach</text>
 
   ${arrows}
 
-  <text x="380" y="212" text-anchor="middle" font-size="10.5" fill="#0f766e" ${halo} ${F}>gates 1–4: the syscall instruction · gate 5: the timer’s interrupt — a trap gate</text>
-  <text x="380" y="234" text-anchor="middle" font-size="10" fill="#166534" ${halo} ${F}>the count the census pins: 4 + 1 = 5 — chapter 1’s mode-bit census, priced again</text>
+  <text x="380" y="212" text-anchor="middle" font-size="10.5" fill="#334155" ${halo} ${F}>gates 1–4: the syscall instruction · gate 5: the timer’s interrupt — a trap gate</text>
+  <text x="380" y="234" text-anchor="middle" font-size="10" fill="#1e293b" ${halo} ${F}>the count the census pins: 4 + 1 = 5 — chapter 1’s mode-bit census, priced again</text>
 
-  <rect x="24" y="312" width="712" height="44" rx="8" fill="#16a34a"/>
+  <rect x="24" y="312" width="712" height="44" rx="8" fill="#2563eb"/>
   <text x="380" y="330" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>RING 0 — KERNEL MODE · the predefined guarded path</text>
   <text x="380" y="347" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>every crossing lands here — the caller picks arguments, never the destination</text>
 
-  <rect x="24" y="370" width="712" height="48" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>THE GATE ARITHMETIC — 4 syscall gates + 1 trap gate = 5 crossings</text>
-  <text x="380" y="408" text-anchor="middle" font-size="10" fill="#166534" ${F}>every crossing lands on the predefined guarded path — arguments in, work done, control returned</text>
+  <rect x="24" y="370" width="712" height="48" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="390" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>THE GATE ARITHMETIC — 4 syscall gates + 1 trap gate = 5 crossings</text>
+  <text x="380" y="408" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>every crossing lands on the predefined guarded path — arguments in, work done, control returned</text>
 </svg>`
 }
 
@@ -1002,26 +1002,26 @@ function os92ViolationsSvg(): string {
   const rowSvg = rows
     .map(([n, name, gloss, verb], i) => {
       const y = 42 + i * 70
-      return `<rect x="28" y="${y}" width="704" height="62" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <circle cx="54" cy="${y + 31}" r="14" fill="#16a34a"/>
+      return `<rect x="28" y="${y}" width="704" height="62" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <circle cx="54" cy="${y + 31}" r="14" fill="#2563eb"/>
   <text x="54" y="${y + 36}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>${n}</text>
-  <text x="84" y="${y + 25}" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="84" y="${y + 46}" font-size="10" fill="#65a30d" ${F}>${gloss}</text>
-  <rect x="536" y="${y + 16}" width="176" height="30" rx="15" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="624" y="${y + 36}" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${F}>${verb}</text>`
+  <text x="84" y="${y + 25}" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="84" y="${y + 46}" font-size="10" fill="#64748b" ${F}>${gloss}</text>
+  <rect x="536" y="${y + 16}" width="176" height="30" rx="15" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="624" y="${y + 36}" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${F}>${verb}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 508" role="img" aria-label="The five violations census: five rows — breach of confidentiality is unauthorized READ, breach of integrity is unauthorized MODIFY, breach of availability is unauthorized DESTROY, theft of service is unauthorized USE, denial of service is BLOCKING legitimate use. Lower bands: threat is the potential for a violation, attack is the attempt to break security, and intruder, hacker and attacker are the honest synonyms; every defense in the lesson answers one of these five rows." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE FIVE VIOLATIONS — THE SECURITY PROBLEM’S CENSUS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE FIVE VIOLATIONS — THE SECURITY PROBLEM’S CENSUS</text>
 
   ${rowSvg}
 
-  <rect x="28" y="398" width="704" height="48" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="418" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THREAT = THE POTENTIAL · ATTACK = THE ATTEMPT</text>
-  <text x="380" y="436" text-anchor="middle" font-size="10" fill="#166534" ${F}>the threat is the discovered hole; the attack is the try — intruder · hacker · attacker: the honest synonyms</text>
+  <rect x="28" y="398" width="704" height="48" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="418" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THREAT = THE POTENTIAL · ATTACK = THE ATTEMPT</text>
+  <text x="380" y="436" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the threat is the discovered hole; the attack is the try — intruder · hacker · attacker: the honest synonyms</text>
 
-  <rect x="28" y="456" width="704" height="40" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="481" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>every defense in this census answers one of these five rows — read · modify · destroy · use · block</text>
+  <rect x="28" y="456" width="704" height="40" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="481" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>every defense in this census answers one of these five rows — read · modify · destroy · use · block</text>
 </svg>`
 }
 
@@ -1031,12 +1031,12 @@ function os92SmashSvg(): string {
   return `<svg viewBox="0 0 760 508" role="img" aria-label="The smash: the stack frame drawn as a column — a 64-byte buffer at offsets 0 through 63, the saved frame pointer 8 bytes above it at offsets 64 through 71, and the saved return address at offset 72 through 79. An 80-byte input enters the buffer; its last 16 bytes overflow it, covering exactly the saved frame pointer and the return address — the smash span 80. The ledger band states the arithmetic, and the defense band names the stack canary: a 64-bit canary means 2⁶⁴ = 18,446,744,073,709,551,616 blind guesses." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os92smA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SMASH — THE STACK FRAME AND THE 80-BYTE INPUT</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SMASH — THE STACK FRAME AND THE 80-BYTE INPUT</text>
 
-  <text x="40" y="52" text-anchor="end" font-size="9" fill="#0f766e" ${F}>offset</text>
+  <text x="40" y="52" text-anchor="end" font-size="9" fill="#334155" ${F}>offset</text>
   <line x1="44" y1="64" x2="70" y2="64" stroke="#d97706" stroke-width="1.2"/>
   <text x="40" y="67" text-anchor="end" font-size="9.5" font-weight="700" fill="#d97706" ${F}>80</text>
   <line x1="44" y1="122" x2="70" y2="122" stroke="#d97706" stroke-width="1.2"/>
@@ -1046,42 +1046,42 @@ function os92SmashSvg(): string {
   <line x1="44" y1="288" x2="70" y2="288" stroke="#d97706" stroke-width="1.2"/>
   <text x="40" y="291" text-anchor="end" font-size="9.5" font-weight="700" fill="#d97706" ${F}>0</text>
 
-  <rect x="70" y="64" width="230" height="54" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="185" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>saved return address</text>
-  <text x="185" y="104" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>offset 72 · 8 bytes</text>
+  <rect x="70" y="64" width="230" height="54" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="185" y="86" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>saved return address</text>
+  <text x="185" y="104" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>offset 72 · 8 bytes</text>
 
-  <rect x="70" y="122" width="230" height="54" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
-  <text x="185" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>saved frame pointer (FP)</text>
-  <text x="185" y="162" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>offset 64 · 8 bytes</text>
+  <rect x="70" y="122" width="230" height="54" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
+  <text x="185" y="144" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>saved frame pointer (FP)</text>
+  <text x="185" y="162" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>offset 64 · 8 bytes</text>
 
-  <rect x="70" y="180" width="230" height="108" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="185" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>the 64-byte buffer</text>
-  <text x="185" y="246" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>offsets 0–63 · the legal home</text>
+  <rect x="70" y="180" width="230" height="108" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="185" y="226" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>the 64-byte buffer</text>
+  <text x="185" y="246" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>offsets 0–63 · the legal home</text>
 
-  <rect x="322" y="64" width="190" height="112" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="322" y="64" width="190" height="112" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
   <text x="417" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE 16-BYTE OVERFLOW</text>
-  <text x="417" y="108" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>saved FP — offsets 64–71</text>
-  <text x="417" y="126" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>return address — 72–79</text>
-  <text x="417" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>the smash span: 80</text>
+  <text x="417" y="108" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>saved FP — offsets 64–71</text>
+  <text x="417" y="126" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>return address — 72–79</text>
+  <text x="417" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>the smash span: 80</text>
   <line x1="300" y1="120" x2="322" y2="120" stroke="#dc2626" stroke-width="1.4"/>
 
-  <text x="454" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo} ${F}>the 80-byte input</text>
-  <line x1="600" y1="234" x2="308" y2="234" stroke="#ea580c" stroke-width="2.2" marker-end="url(#os92smA)"/>
-  <text x="454" y="256" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>bytes 64–79 have nowhere legal to go</text>
+  <text x="454" y="216" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo} ${F}>the 80-byte input</text>
+  <line x1="600" y1="234" x2="308" y2="234" stroke="#7c3aed" stroke-width="2.2" marker-end="url(#os92smA)"/>
+  <text x="454" y="256" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>bytes 64–79 have nowhere legal to go</text>
 
-  <rect x="322" y="280" width="404" height="88" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="338" y="302" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>THE LEDGER</text>
-  <text x="338" y="320" font-size="10" fill="#166534" ${F}>80-byte input − 64-byte buffer = 16 bytes of overflow</text>
-  <text x="338" y="338" font-size="10" fill="#166534" ${F}>the 16 bytes = the saved FP (8) + the return address (8)</text>
-  <text x="338" y="356" font-size="10" fill="#166534" ${F}>the return address sits at offset 72 — 8 bytes above the saved FP</text>
+  <rect x="322" y="280" width="404" height="88" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="338" y="302" font-size="10.5" font-weight="700" fill="#334155" ${F}>THE LEDGER</text>
+  <text x="338" y="320" font-size="10" fill="#1e293b" ${F}>80-byte input − 64-byte buffer = 16 bytes of overflow</text>
+  <text x="338" y="338" font-size="10" fill="#1e293b" ${F}>the 16 bytes = the saved FP (8) + the return address (8)</text>
+  <text x="338" y="356" font-size="10" fill="#1e293b" ${F}>the return address sits at offset 72 — 8 bytes above the saved FP</text>
 
-  <rect x="28" y="386" width="704" height="52" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="408" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE DEFENSE — THE STACK CANARY</text>
-  <text x="380" y="428" text-anchor="middle" font-size="10" fill="#166534" ${F}>a random value checked on return — a 64-bit canary = 2⁶⁴ = 18,446,744,073,709,551,616 blind guesses</text>
+  <rect x="28" y="386" width="704" height="52" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="408" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE DEFENSE — THE STACK CANARY</text>
+  <text x="380" y="428" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>a random value checked on return — a 64-bit canary = 2⁶⁴ = 18,446,744,073,709,551,616 blind guesses</text>
 
-  <rect x="28" y="450" width="704" height="44" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>WHY IT IS CALLED A SMASH</text>
-  <text x="380" y="486" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>overwrite the return address and the function returns to the attacker’s code — the program counter itself</text>
+  <rect x="28" y="450" width="704" height="44" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="470" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>WHY IT IS CALLED A SMASH</text>
+  <text x="380" y="486" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>overwrite the return address and the function returns to the attacker’s code — the program counter itself</text>
 </svg>`
 }
 
@@ -1250,45 +1250,45 @@ function os92SaltSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   return `<svg viewBox="0 0 760 436" role="img" aria-label="The salt ledger: two accounts, asha and biru, both with the password turtle — but salt 1 and salt 2, so two different stored hashes. A band states that a 16-bit salt gives 65,536 variants per password. The trial ledger prices the dictionary attack: unsalted, 10,000 trials; salted, 1,966,080,000 trials — 10,000 words × 3 hashes × 65,536 salts; the multiplier 196,608 = 3 × 65,536. The bottom band notes the salt is stored in the clear beside the hash — its job is difference, not secrecy." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SALT LEDGER — SAME PASSWORD, TWO HASHES</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SALT LEDGER — SAME PASSWORD, TWO HASHES</text>
 
-  <rect x="40" y="44" width="330" height="110" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="60" y="70" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>asha — the first account</text>
-  <text x="60" y="92" font-size="10.5" fill="#65a30d" ${F}>password: turtle · salt 1</text>
-  <text x="60" y="114" font-size="10.5" fill="#0f766e" ${F}>stored hash: H(turtle, salt 1)</text>
+  <rect x="40" y="44" width="330" height="110" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="60" y="70" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>asha — the first account</text>
+  <text x="60" y="92" font-size="10.5" fill="#64748b" ${F}>password: turtle · salt 1</text>
+  <text x="60" y="114" font-size="10.5" fill="#334155" ${F}>stored hash: H(turtle, salt 1)</text>
 
-  <rect x="390" y="44" width="330" height="110" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="410" y="70" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>biru — the second account</text>
-  <text x="410" y="92" font-size="10.5" fill="#65a30d" ${F}>password: turtle · salt 2</text>
-  <text x="410" y="114" font-size="10.5" fill="#0f766e" ${F}>stored hash: H(turtle, salt 2)</text>
+  <rect x="390" y="44" width="330" height="110" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="410" y="70" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>biru — the second account</text>
+  <text x="410" y="92" font-size="10.5" fill="#64748b" ${F}>password: turtle · salt 2</text>
+  <text x="410" y="114" font-size="10.5" fill="#334155" ${F}>stored hash: H(turtle, salt 2)</text>
 
-  <text x="380" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>same password — two salts — two different stored hashes</text>
+  <text x="380" y="176" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>same password — two salts — two different stored hashes</text>
 
-  <rect x="28" y="192" width="704" height="54" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE 16-BIT SALT = 65,536 VARIANTS PER PASSWORD</text>
-  <text x="380" y="234" text-anchor="middle" font-size="10" fill="#166534" ${F}>the salt is stored in the clear beside the hash — its job is not secrecy but difference</text>
+  <rect x="28" y="192" width="704" height="54" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE 16-BIT SALT = 65,536 VARIANTS PER PASSWORD</text>
+  <text x="380" y="234" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the salt is stored in the clear beside the hash — its job is not secrecy but difference</text>
 
-  <rect x="28" y="262" width="220" height="100" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="138" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" ${F}>THE UNSALTED PRICE</text>
-  <text x="138" y="312" text-anchor="middle" font-size="16" font-weight="700" fill="#166534" ${F}>10,000</text>
-  <text x="138" y="332" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>trials — one sweep answers</text>
-  <text x="138" y="346" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>every stored copy</text>
+  <rect x="28" y="262" width="220" height="100" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="138" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" ${F}>THE UNSALTED PRICE</text>
+  <text x="138" y="312" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b" ${F}>10,000</text>
+  <text x="138" y="332" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>trials — one sweep answers</text>
+  <text x="138" y="346" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>every stored copy</text>
 
-  <rect x="270" y="262" width="220" height="100" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" ${F}>THE SALTED PRICE</text>
-  <text x="380" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#166534" ${F}>1,966,080,000</text>
-  <text x="380" y="332" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>trials — 10,000 words × 3 hashes</text>
-  <text x="380" y="346" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>× 65,536 salts each</text>
+  <rect x="270" y="262" width="220" height="100" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" ${F}>THE SALTED PRICE</text>
+  <text x="380" y="312" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b" ${F}>1,966,080,000</text>
+  <text x="380" y="332" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>trials — 10,000 words × 3 hashes</text>
+  <text x="380" y="346" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>× 65,536 salts each</text>
 
-  <rect x="512" y="262" width="220" height="100" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="622" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#0f766e" ${F}>THE MULTIPLIER</text>
-  <text x="622" y="312" text-anchor="middle" font-size="16" font-weight="700" fill="#ea580c" ${F}>196,608×</text>
-  <text x="622" y="332" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>3 × 65,536 — the salt turns</text>
-  <text x="622" y="346" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>one sweep into a campaign</text>
+  <rect x="512" y="262" width="220" height="100" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="622" y="286" text-anchor="middle" font-size="10" font-weight="700" fill="#334155" ${F}>THE MULTIPLIER</text>
+  <text x="622" y="312" text-anchor="middle" font-size="16" font-weight="700" fill="#7c3aed" ${F}>196,608×</text>
+  <text x="622" y="332" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>3 × 65,536 — the salt turns</text>
+  <text x="622" y="346" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>one sweep into a campaign</text>
 
-  <rect x="28" y="374" width="704" height="50" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="394" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>WHY THE SALT IS STORED IN THE CLEAR</text>
-  <text x="380" y="414" text-anchor="middle" font-size="10" fill="#166534" ${F}>the attacker must hash the whole dictionary per account, per salt, every time — the cheap precomputed table dies</text>
+  <rect x="28" y="374" width="704" height="50" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="394" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>WHY THE SALT IS STORED IN THE CLEAR</text>
+  <text x="380" y="414" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the attacker must hash the whole dictionary per account, per salt, every time — the cheap precomputed table dies</text>
 </svg>`
 }
 
@@ -1300,9 +1300,9 @@ function os92ShadowSvg(): string {
     .map((name, i) => {
       const x = 28 + i * 101
       const hot = i === 1
-      return `<rect x="${x}" y="64" width="95" height="54" rx="6" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="1.3"/>
+      return `<rect x="${x}" y="64" width="95" height="54" rx="6" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="1.3"/>
   <text x="${x + 47}" y="82" text-anchor="middle" font-size="9" font-weight="700" fill="#d97706" ${F}>${i + 1}</text>
-  <text x="${x + 47}" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>`
+  <text x="${x + 47}" y="104" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
     })
     .join('\n  ')
   const shadowFields = ['login', 'hash', 'lastchg', 'min', 'max', 'warn', 'inactive', 'expire', 'flag']
@@ -1310,29 +1310,29 @@ function os92ShadowSvg(): string {
     .map((name, i) => {
       const x = 28 + i * 78
       const hot = i === 1
-      return `<rect x="${x}" y="162" width="73" height="54" rx="6" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="1.3"/>
+      return `<rect x="${x}" y="162" width="73" height="54" rx="6" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="1.3"/>
   <text x="${x + 36}" y="180" text-anchor="middle" font-size="9" font-weight="700" fill="#d97706" ${F}>${i + 1}</text>
-  <text x="${x + 36}" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>`
+  <text x="${x + 36}" y="202" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 404" role="img" aria-label="The two account files: /etc/passwd with seven fields — name, password, uid, gid, gecos, home, shell — the password field highlighted as the pointer field; and /etc/shadow with nine fields — login, hash, lastchg, min, max, warn, inactive, expire, flag — the hash field highlighted. The conventions band reads the second passwd field: x means the hash lives in shadow, the asterisk means the login is disabled, and blank means no password is required — the red flag. The bottom band: shadow is root-readable only, and passwd, chfn, chsh run setuid root." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE TWO ACCOUNT FILES — SEVEN FIELDS, NINE FIELDS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE TWO ACCOUNT FILES — SEVEN FIELDS, NINE FIELDS</text>
 
-  <text x="380" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${F}>/etc/passwd — SEVEN fields · one line per user · world-readable</text>
+  <text x="380" y="52" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>/etc/passwd — SEVEN fields · one line per user · world-readable</text>
   ${passwdChips}
 
-  <text x="380" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${F}>/etc/shadow — NINE fields · root-readable only</text>
+  <text x="380" y="150" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>/etc/shadow — NINE fields · root-readable only</text>
   ${shadowChips}
 
-  <rect x="28" y="234" width="704" height="92" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>THE FIELD-2 CONVENTIONS — READ THE SECOND FIELD LIKE A LIGHT</text>
-  <text x="380" y="278" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>x → the hash lives in /etc/shadow — the standard, healthy mark</text>
-  <text x="380" y="296" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>* → the login is disabled — no password will ever match it</text>
+  <rect x="28" y="234" width="704" height="92" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE FIELD-2 CONVENTIONS — READ THE SECOND FIELD LIKE A LIGHT</text>
+  <text x="380" y="278" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>x → the hash lives in /etc/shadow — the standard, healthy mark</text>
+  <text x="380" y="296" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>* → the login is disabled — no password will ever match it</text>
   <text x="380" y="314" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626" ${F}>blank → NO password required — the red flag: never leave one</text>
 
-  <rect x="28" y="338" width="704" height="54" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="360" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>WHO MAY WRITE</text>
-  <text x="380" y="380" text-anchor="middle" font-size="10" fill="#166534" ${F}>the shadow file is root-readable only — passwd, chfn, chsh run setuid root to edit one entry, one field</text>
+  <rect x="28" y="338" width="704" height="54" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="360" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>WHO MAY WRITE</text>
+  <text x="380" y="380" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the shadow file is root-readable only — passwd, chfn, chsh run setuid root to edit one entry, one field</text>
 </svg>`
 }
 
@@ -1534,9 +1534,9 @@ function os92PamStackSvg(): string {
   const modSvg = mods
     .map(([line, name, verdict, fail], i) => {
       const y = 46 + i * 78
-      return `<rect x="30" y="${y}" width="350" height="58" rx="8" fill="${fail ? '#ffedd5' : '#fef3c7'}" stroke="${fail ? '#dc2626' : '#16a34a'}" stroke-width="${fail ? 1.8 : 1.4}"/>
-  <text x="46" y="${y + 24}" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="46" y="${y + 44}" font-size="9.5" font-weight="${fail ? 700 : 400}" fill="${fail ? '#dc2626' : '#65a30d'}" ${F}>${verdict}</text>
+      return `<rect x="30" y="${y}" width="350" height="58" rx="8" fill="${fail ? '#e2e8f0' : '#e2e8f0'}" stroke="${fail ? '#dc2626' : '#2563eb'}" stroke-width="${fail ? 1.8 : 1.4}"/>
+  <text x="46" y="${y + 24}" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="46" y="${y + 44}" font-size="9.5" font-weight="${fail ? 700 : 400}" fill="${fail ? '#dc2626' : '#64748b'}" ${F}>${verdict}</text>
   <text x="368" y="${y + 24}" text-anchor="end" font-size="9" font-weight="700" fill="#d97706" ${F}>${line}</text>${
         i < 3
           ? `
@@ -1551,29 +1551,29 @@ function os92PamStackSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE PAM STACK — FOUR MODULES, ONE VERDICT</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PAM STACK — FOUR MODULES, ONE VERDICT</text>
 
   ${modSvg}
 
-  <rect x="404" y="46" width="328" height="104" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="568" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${F}>THE CONTROL CENSUS</text>
-  <text x="568" y="90" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>required — a failure is recorded, the walk keeps counting</text>
-  <text x="568" y="106" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>requisite — a failure stops the count and aborts on the spot</text>
-  <text x="568" y="126" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>sufficient — a success stops the stack happy (not used here)</text>
+  <rect x="404" y="46" width="328" height="104" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="568" y="68" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>THE CONTROL CENSUS</text>
+  <text x="568" y="90" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>required — a failure is recorded, the walk keeps counting</text>
+  <text x="568" y="106" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>requisite — a failure stops the count and aborts on the spot</text>
+  <text x="568" y="126" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>sufficient — a success stops the stack happy (not used here)</text>
 
-  <rect x="404" y="166" width="328" height="100" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="568" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>THE WALK, LEDGERED</text>
-  <text x="568" y="210" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>all four modules execute — the requisite is last</text>
-  <text x="568" y="226" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>the three required modules accumulate their pass verdicts</text>
+  <rect x="404" y="166" width="328" height="100" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="568" y="188" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE WALK, LEDGERED</text>
+  <text x="568" y="210" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>all four modules execute — the requisite is last</text>
+  <text x="568" y="226" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>the three required modules accumulate their pass verdicts</text>
   <text x="568" y="246" text-anchor="middle" font-size="9.5" font-weight="700" fill="#dc2626" ${F}>the requisite failure aborts the login — the verdict is DENY</text>
 
-  <rect x="404" y="282" width="328" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="568" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>THE PASS CANNOT RESCUE THE FAIL</text>
-  <text x="568" y="322" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>three accumulated passes and one requisite failure — the failure wins</text>
+  <rect x="404" y="282" width="328" height="56" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="568" y="302" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>THE PASS CANNOT RESCUE THE FAIL</text>
+  <text x="568" y="322" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>three accumulated passes and one requisite failure — the failure wins</text>
 
-  <rect x="28" y="354" width="704" height="48" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>THE FUNCTION BEHIND THE WALK — auth: can this user log in?</text>
-  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#166534" ${F}>login hands the question to PAM · PAM walks the stack · PAM returns one verdict</text>
+  <rect x="28" y="354" width="704" height="48" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="376" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>THE FUNCTION BEHIND THE WALK — auth: can this user log in?</text>
+  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>login hands the question to PAM · PAM walks the stack · PAM returns one verdict</text>
 </svg>`
 }
 
@@ -1895,69 +1895,69 @@ function os93TypeLadderSvg(): string {
   const titleBands = colX
     .map(
       (x, i) =>
-        `<rect x="${x}" y="40" width="204" height="26" rx="6" fill="#16a34a"/>
+        `<rect x="${x}" y="40" width="204" height="26" rx="6" fill="#2563eb"/>
   <text x="${x + 102}" y="57" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${
           ['TYPE 0 — FIRMWARE PARTITION', 'TYPE 1 — BARE-METAL', 'TYPE 2 — HOSTED'][i]
         }</text>`
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 392" role="img" aria-label="The type ladder: three hypervisor types over one shared hardware band. Type 0, the firmware partition — guests one per partition on dedicated CPUs, memory and I/O; the hypervisor encoded in firmware and loaded at boot; the creation fails if the two vCPUs are not free; named witnesses IBM LPAR and Oracle LDOM. Type 1, bare-metal — the guests are whole operating systems; the hypervisor is a special-purpose OS on the metal whose processes are guest operating systems; named witnesses Xen, Hyper-V, KVM and vSphere ESXi. Type 2, hosted — the guest is a whole OS with its own virtual hardware; the VMM an ordinary application; the host OS runs it like any other process; named witnesses VirtualBox and VMware Workstation." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE TYPE LADDER — THREE PLACEMENTS OF THE MANAGER</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE TYPE LADDER — THREE PLACEMENTS OF THE MANAGER</text>
 
   ${titleBands}
 
-  <rect x="26" y="76" width="204" height="88" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="38" y="94" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the guests — one per partition</text>
-  <text x="38" y="110" font-size="10" fill="#0f766e" ${F}>on dedicated resources: CPUs,</text>
-  <text x="38" y="126" font-size="10" fill="#0f766e" ${F}>memory, I/O — carved at boot</text>
-  <text x="38" y="142" font-size="10" fill="#65a30d" ${F}>each is a native OS on its slice</text>
+  <rect x="26" y="76" width="204" height="88" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="38" y="94" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the guests — one per partition</text>
+  <text x="38" y="110" font-size="10" fill="#334155" ${F}>on dedicated resources: CPUs,</text>
+  <text x="38" y="126" font-size="10" fill="#334155" ${F}>memory, I/O — carved at boot</text>
+  <text x="38" y="142" font-size="10" fill="#64748b" ${F}>each is a native OS on its slice</text>
 
-  <rect x="26" y="172" width="204" height="108" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="38" y="192" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the hypervisor — encoded in</text>
-  <text x="38" y="208" font-size="10" fill="#0f766e" ${F}>firmware, loaded at boot;</text>
-  <text x="38" y="224" font-size="10" fill="#0f766e" ${F}>hardware does the partitioning</text>
+  <rect x="26" y="172" width="204" height="108" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="38" y="192" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the hypervisor — encoded in</text>
+  <text x="38" y="208" font-size="10" fill="#334155" ${F}>firmware, loaded at boot;</text>
+  <text x="38" y="224" font-size="10" fill="#334155" ${F}>hardware does the partitioning</text>
   <text x="38" y="250" font-size="10" font-weight="700" fill="#dc2626" ${F}>creation FAILS if the two</text>
   <text x="38" y="266" font-size="10" font-weight="700" fill="#dc2626" ${F}>vCPUs are not free</text>
 
-  <rect x="278" y="76" width="204" height="88" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="290" y="94" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the guests — whole operating</text>
-  <text x="290" y="110" font-size="10" fill="#0f766e" ${F}>systems, kernel and all, each</text>
-  <text x="290" y="126" font-size="10" fill="#0f766e" ${F}>believing it owns the machine</text>
-  <text x="290" y="142" font-size="10" fill="#65a30d" ${F}>multiple OSes on one box</text>
+  <rect x="278" y="76" width="204" height="88" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="290" y="94" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the guests — whole operating</text>
+  <text x="290" y="110" font-size="10" fill="#334155" ${F}>systems, kernel and all, each</text>
+  <text x="290" y="126" font-size="10" fill="#334155" ${F}>believing it owns the machine</text>
+  <text x="290" y="142" font-size="10" fill="#64748b" ${F}>multiple OSes on one box</text>
 
-  <rect x="278" y="172" width="204" height="108" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="290" y="192" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the hypervisor — a special-</text>
-  <text x="290" y="208" font-size="10" fill="#0f766e" ${F}>purpose OS on the metal; its</text>
-  <text x="290" y="224" font-size="10" fill="#0f766e" ${F}>processes are guest OSes —</text>
-  <text x="290" y="240" font-size="10" fill="#0f766e" ${F}>the data-center OS</text>
+  <rect x="278" y="172" width="204" height="108" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="290" y="192" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the hypervisor — a special-</text>
+  <text x="290" y="208" font-size="10" fill="#334155" ${F}>purpose OS on the metal; its</text>
+  <text x="290" y="224" font-size="10" fill="#334155" ${F}>processes are guest OSes —</text>
+  <text x="290" y="240" font-size="10" fill="#334155" ${F}>the data-center OS</text>
   <text x="290" y="266" font-size="10" font-weight="700" fill="#d97706" ${F}>the OS runs INSIDE the VMs</text>
 
-  <rect x="530" y="76" width="204" height="48" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="542" y="94" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the guest — a whole OS with</text>
-  <text x="542" y="110" font-size="10" fill="#0f766e" ${F}>its own virtual hardware</text>
+  <rect x="530" y="76" width="204" height="48" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="542" y="94" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the guest — a whole OS with</text>
+  <text x="542" y="110" font-size="10" fill="#334155" ${F}>its own virtual hardware</text>
 
-  <rect x="530" y="132" width="204" height="48" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="542" y="150" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the VMM — an ordinary</text>
-  <text x="542" y="166" font-size="10" fill="#0f766e" ${F}>application, with a window</text>
+  <rect x="530" y="132" width="204" height="48" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="542" y="150" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the VMM — an ordinary</text>
+  <text x="542" y="166" font-size="10" fill="#334155" ${F}>application, with a window</text>
 
-  <rect x="530" y="188" width="204" height="92" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="542" y="206" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the host OS — Linux, Windows,</text>
-  <text x="542" y="222" font-size="10" fill="#0f766e" ${F}>macOS: it runs the VMM like</text>
-  <text x="542" y="238" font-size="10" fill="#0f766e" ${F}>any other process — the host</text>
-  <text x="542" y="254" font-size="10" fill="#0f766e" ${F}>does not know what happens</text>
-  <text x="542" y="270" font-size="10" fill="#0f766e" ${F}>inside the VMM</text>
+  <rect x="530" y="188" width="204" height="92" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="542" y="206" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the host OS — Linux, Windows,</text>
+  <text x="542" y="222" font-size="10" fill="#334155" ${F}>macOS: it runs the VMM like</text>
+  <text x="542" y="238" font-size="10" fill="#334155" ${F}>any other process — the host</text>
+  <text x="542" y="254" font-size="10" fill="#334155" ${F}>does not know what happens</text>
+  <text x="542" y="270" font-size="10" fill="#334155" ${F}>inside the VMM</text>
 
-  <rect x="26" y="288" width="708" height="34" rx="6" fill="#16a34a"/>
+  <rect x="26" y="288" width="708" height="34" rx="6" fill="#2563eb"/>
   <text x="380" y="309" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" ${halo} ${F}>the hardware — CPU · memory · I/O</text>
 
-  <line x1="26" y1="336" x2="734" y2="336" stroke="#fcd34d" stroke-width="1.2"/>
+  <line x1="26" y1="336" x2="734" y2="336" stroke="#94a3b8" stroke-width="1.2"/>
 
   <text x="128" y="358" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${F}>IBM LPAR · Oracle LDOM</text>
-  <text x="128" y="376" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the firmware partition — dedicated</text>
+  <text x="128" y="376" text-anchor="middle" font-size="10" fill="#334155" ${F}>the firmware partition — dedicated</text>
   <text x="380" y="358" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" ${F}>Xen · Hyper-V · KVM · vSphere ESXi</text>
-  <text x="380" y="376" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the bare-metal hypervisor</text>
+  <text x="380" y="376" text-anchor="middle" font-size="10" fill="#334155" ${F}>the bare-metal hypervisor</text>
   <text x="632" y="358" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" ${F}>VirtualBox · VMware Workstation</text>
-  <text x="632" y="376" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the hosted application</text>
+  <text x="632" y="376" text-anchor="middle" font-size="10" fill="#334155" ${F}>the hosted application</text>
 </svg>`
 }
 
@@ -1972,31 +1972,31 @@ function os93BuildingBlocksSvg(): string {
     chips: [string, string][],
     danger: boolean
   ): string => {
-    const stroke = danger ? '#dc2626' : '#16a34a'
-    const fill = danger ? '#ffedd5' : '#fef3c7'
+    const stroke = danger ? '#dc2626' : '#2563eb'
+    const fill = danger ? '#e2e8f0' : '#e2e8f0'
     const chipBoxes = chips
       .map((c, i) => {
         const cx = 430 + i * 110
-        const cstroke = [danger ? '#dc2626' : '#d97706', '#16a34a', '#0d9488'][i]
-        return `<rect x="${cx}" y="${y + 38}" width="84" height="44" rx="7" fill="${danger ? '#fef3c7' : fill}" stroke="${cstroke}" stroke-width="1.4"/>
-  <text x="${cx + 42}" y="${y + 56}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534" ${halo} ${F}>${c[0]}</text>
-  <text x="${cx + 42}" y="${y + 71}" text-anchor="middle" font-size="9.5" fill="#0f766e" ${halo} ${F}>${c[1]}</text>`
+        const cstroke = [danger ? '#dc2626' : '#d97706', '#2563eb', '#059669'][i]
+        return `<rect x="${cx}" y="${y + 38}" width="84" height="44" rx="7" fill="${danger ? '#e2e8f0' : fill}" stroke="${cstroke}" stroke-width="1.4"/>
+  <text x="${cx + 42}" y="${y + 56}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${c[0]}</text>
+  <text x="${cx + 42}" y="${y + 71}" text-anchor="middle" font-size="9.5" fill="#334155" ${halo} ${F}>${c[1]}</text>`
       })
       .join('\n  ')
     const arrows = [0, 1]
       .map(i => {
         const x1 = 516 + i * 110
         const x2 = 536 + i * 110
-        return `<line x1="${x1}" y1="${y + 60}" x2="${x2}" y2="${y + 60}" stroke="${danger ? '#dc2626' : '#ea580c'}" stroke-width="1.8" marker-end="url(#os93b${danger ? 'R' : 'A'})"/>`
+        return `<line x1="${x1}" y1="${y + 60}" x2="${x2}" y2="${y + 60}" stroke="${danger ? '#dc2626' : '#7c3aed'}" stroke-width="1.8" marker-end="url(#os93b${danger ? 'R' : 'A'})"/>`
       })
       .join('\n  ')
     const textLines = lines
-      .map((l, i) => `<text x="80" y="${y + 44 + i * 16}" font-size="10" fill="#0f766e" ${halo} ${F}>${l}</text>`)
+      .map((l, i) => `<text x="80" y="${y + 44 + i * 16}" font-size="10" fill="#334155" ${halo} ${F}>${l}</text>`)
       .join('\n  ')
     return `<rect x="26" y="${y}" width="708" height="100" rx="10" fill="${fill}" stroke="${stroke}" stroke-width="${danger ? 1.5 : 1.3}"/>
-  <circle cx="52" cy="${y + 50}" r="15" fill="#ea580c"/>
+  <circle cx="52" cy="${y + 50}" r="15" fill="#7c3aed"/>
   <text x="52" y="${y + 54.5}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>${n}</text>
-  <text x="80" y="${y + 24}" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>${title}</text>
+  <text x="80" y="${y + 24}" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${title}</text>
   ${textLines}
   ${chipBoxes}
   ${arrows}
@@ -2005,13 +2005,13 @@ function os93BuildingBlocksSvg(): string {
   return `<svg viewBox="0 0 760 514" role="img" aria-label="The building blocks of virtualization in four bands. Band one, trap-and-emulate: the guest kernel tries privilege, the VMM traps and emulates it, control returns — fidelity kept. Band two, the x86 honesty: popf in user mode sets only some flags and raises no trap — the VMM never gains control. Band three, binary translation, the 1998 VMware answer: the VMM scans the guest code, rewrites the special instructions, caches the translations. Band four, hardware virtualization: Intel VT-x and AMD-V give root and nonroot modes — the guest runs in nonroot, a privileged try exits to root, the trap is real again. The footer runs the arc: trap-and-emulate, then binary translation, then the hardware making the traps real." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os93bA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
     <marker id="os93bR" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#dc2626"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE BUILDING BLOCKS — FROM THE CLASSIC TRAP TO THE REAL ONE</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE BUILDING BLOCKS — FROM THE CLASSIC TRAP TO THE REAL ONE</text>
 
   ${band(38, '1', 'TRAP-AND-EMULATE — the classic method', [
     'the guest runs in physical user mode; a privileged attempt',
@@ -2037,8 +2037,8 @@ function os93BuildingBlocksSvg(): string {
     'the VMM waits: the trap is real again, translation retires',
   ], [['guest runs in', 'nonroot mode'], ['privileged try', 'exits to root'], ['the VMM handles', 'it — real traps']], false)}
 
-  <rect x="26" y="470" width="708" height="36" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="380" y="493" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f766e" ${F}>trap-and-emulate (the classic) → binary translation (the x86 workaround, 1998) → Intel VT-x · AMD-V (the traps made real again)</text>
+  <rect x="26" y="470" width="708" height="36" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.4"/>
+  <text x="380" y="493" text-anchor="middle" font-size="10.5" font-weight="600" fill="#334155" ${F}>trap-and-emulate (the classic) → binary translation (the x86 workaround, 1998) → Intel VT-x · AMD-V (the traps made real again)</text>
 </svg>`
 }
 
@@ -2199,52 +2199,52 @@ function os93OvercommitSvg(): string {
   const guestBars = [0, 1, 2]
     .map(
       i =>
-        `<rect x="60" y="${104 + i * 48}" width="280" height="34" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
-  <text x="74" y="${125 + i * 48}" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>guest ${i + 1} — 8 GB configured</text>`
+        `<rect x="60" y="${104 + i * 48}" width="280" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="74" y="${125 + i * 48}" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>guest ${i + 1} — 8 GB configured</text>`
     )
     .join('\n  ')
   const dedupBlocks = [0, 1, 2]
     .map(
       i =>
-        `<rect x="${100 + i * 80}" y="288" width="70" height="30" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
-  <text x="${135 + i * 80}" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${F}>2 GB</text>`
+        `<rect x="${100 + i * 80}" y="288" width="70" height="30" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.3"/>
+  <text x="${135 + i * 80}" y="308" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${F}>2 GB</text>`
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 424" role="img" aria-label="The overcommit ledger. A green host bar of 16 GB physical memory. Below it three guest bars, each configured for 8 GB — 3 times 8 equals 24 GB promised, the overcommit ratio 24 divided by 16 equals 1.5, with the honest claim spelled out: not that 24 fits in 16, but that the guests will not touch all their pages at once. The dedup panel: the identical 25% of each guest’s 8 GB — 2 GB per guest — merges from three copies into one, saving 4 GB; the physical footprint falls from 24 GB to 20 GB, still over the 16 GB the host owns." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os93oA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE OVERCOMMIT LEDGER — 24 GB PROMISED ON A 16-GB HOST</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE OVERCOMMIT LEDGER — 24 GB PROMISED ON A 16-GB HOST</text>
 
-  <rect x="60" y="42" width="560" height="40" rx="6" fill="#16a34a"/>
+  <rect x="60" y="42" width="560" height="40" rx="6" fill="#2563eb"/>
   <text x="340" y="67" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${halo} ${F}>the host — 16 GB physical memory</text>
 
   ${guestBars}
 
-  <rect x="352" y="100" width="382" height="142" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="366" y="124" font-size="12" font-weight="700" fill="#ea580c" ${halo} ${F}>configured total: 3 × 8 GB = 24 GB</text>
-  <text x="366" y="146" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>the overcommit ratio: 24 / 16 = 1.5</text>
-  <text x="366" y="168" font-size="10" fill="#0f766e" ${F}>the claim is not that 24 fits in 16 —</text>
-  <text x="366" y="184" font-size="10" fill="#0f766e" ${F}>it is that the three guests will not touch</text>
-  <text x="366" y="200" font-size="10" fill="#0f766e" ${F}>all their pages at the same moment</text>
-  <text x="366" y="226" font-size="10" fill="#65a30d" ${F}>the honest lever behind cloud oversubscription</text>
+  <rect x="352" y="100" width="382" height="142" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="366" y="124" font-size="12" font-weight="700" fill="#7c3aed" ${halo} ${F}>configured total: 3 × 8 GB = 24 GB</text>
+  <text x="366" y="146" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>the overcommit ratio: 24 / 16 = 1.5</text>
+  <text x="366" y="168" font-size="10" fill="#334155" ${F}>the claim is not that 24 fits in 16 —</text>
+  <text x="366" y="184" font-size="10" fill="#334155" ${F}>it is that the three guests will not touch</text>
+  <text x="366" y="200" font-size="10" fill="#334155" ${F}>all their pages at the same moment</text>
+  <text x="366" y="226" font-size="10" fill="#64748b" ${F}>the honest lever behind cloud oversubscription</text>
 
-  <rect x="60" y="250" width="674" height="112" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="397" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE DEDUP LEDGER — KSM-STYLE PAGE SHARING</text>
+  <rect x="60" y="250" width="674" height="112" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="397" y="272" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE DEDUP LEDGER — KSM-STYLE PAGE SHARING</text>
   ${dedupBlocks}
-  <text x="230" y="340" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>the identical 25% of each guest’s 8 GB = 2 GB per guest</text>
-  <line x1="336" y1="303" x2="424" y2="303" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93oA)"/>
-  <text x="380" y="284" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534" ${halo} ${F}>3 copies → 1</text>
-  <rect x="424" y="288" width="70" height="30" rx="5" fill="#16a34a"/>
+  <text x="230" y="340" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>the identical 25% of each guest’s 8 GB = 2 GB per guest</text>
+  <line x1="336" y1="303" x2="424" y2="303" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93oA)"/>
+  <text x="380" y="284" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b" ${halo} ${F}>3 copies → 1</text>
+  <rect x="424" y="288" width="70" height="30" rx="5" fill="#2563eb"/>
   <text x="459" y="308" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" ${F}>one copy</text>
-  <text x="516" y="298" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>3 × 2 GB → 1 × 2 GB</text>
-  <text x="516" y="320" font-size="13" font-weight="700" fill="#ea580c" ${halo} ${F}>saves 4 GB</text>
+  <text x="516" y="298" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>3 × 2 GB → 1 × 2 GB</text>
+  <text x="516" y="320" font-size="13" font-weight="700" fill="#7c3aed" ${halo} ${F}>saves 4 GB</text>
 
-  <rect x="60" y="374" width="674" height="42" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="397" y="392" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the physical footprint falls 24 → 20 GB — still over the 16 GB the host owns</text>
-  <text x="397" y="410" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the ledger rides on idle pages — and on the VMM’s power to reclaim them when the bet sours</text>
+  <rect x="60" y="374" width="674" height="42" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.4"/>
+  <text x="397" y="392" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the physical footprint falls 24 → 20 GB — still over the 16 GB the host owns</text>
+  <text x="397" y="410" text-anchor="middle" font-size="10" fill="#334155" ${F}>the ledger rides on idle pages — and on the VMM’s power to reclaim them when the bet sours</text>
 </svg>`
 }
 
@@ -2261,9 +2261,9 @@ function os93LayerStackSvg(): string {
   const stack = layers
     .map(([name, note], i) => {
       const y = 90 + i * 50
-      return `<rect x="40" y="${y}" width="300" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="52" y="${y + 18}" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="52" y="${y + 34}" font-size="9.5" fill="#0f766e" ${F}>${note}</text>`
+      return `<rect x="40" y="${y}" width="300" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="52" y="${y + 18}" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="52" y="${y + 34}" font-size="9.5" fill="#334155" ${F}>${note}</text>`
     })
     .join('\n  ')
   const probes = layers
@@ -2271,8 +2271,8 @@ function os93LayerStackSvg(): string {
       const y = 96 + i * 50
       const hit = i === 2
       const skipped = i > 2
-      return `<rect x="380" y="${y}" width="334" height="32" rx="6" fill="${hit ? '#ffedd5' : '#fef3c7'}" stroke="${hit ? '#ea580c' : '#fcd34d'}" stroke-width="${hit ? 1.8 : 1.1}"${skipped ? ' stroke-dasharray="4 3"' : ''}/>
-  <text x="392" y="${y + 21}" font-size="${hit ? 10.5 : 10}" font-weight="${hit ? 700 : 400}" fill="${hit ? '#ea580c' : skipped ? '#65a30d' : '#0f766e'}" ${halo} ${F}>${probe}</text>`
+      return `<rect x="380" y="${y}" width="334" height="32" rx="6" fill="${hit ? '#e2e8f0' : '#e2e8f0'}" stroke="${hit ? '#7c3aed' : '#94a3b8'}" stroke-width="${hit ? 1.8 : 1.1}"${skipped ? ' stroke-dasharray="4 3"' : ''}/>
+  <text x="392" y="${y + 21}" font-size="${hit ? 10.5 : 10}" font-weight="${hit ? 700 : 400}" fill="${hit ? '#7c3aed' : skipped ? '#64748b' : '#334155'}" ${halo} ${F}>${probe}</text>`
     })
     .join('\n  ')
   const connectors = [0, 1, 2, 3, 4]
@@ -2287,24 +2287,24 @@ function os93LayerStackSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE LAYER STACK — A 5-LAYER IMAGE, FIRST MATCH WINS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE LAYER STACK — A 5-LAYER IMAGE, FIRST MATCH WINS</text>
 
-  <rect x="40" y="40" width="300" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6 3"/>
-  <text x="52" y="58" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>6 · the writable COW layer</text>
-  <text x="52" y="74" font-size="9.5" fill="#65a30d" ${F}>fresh — the container’s writes land here</text>
+  <rect x="40" y="40" width="300" height="44" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="6 3"/>
+  <text x="52" y="58" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>6 · the writable COW layer</text>
+  <text x="52" y="74" font-size="9.5" fill="#64748b" ${F}>fresh — the container’s writes land here</text>
 
   ${stack}
   ${connectors}
 
-  <rect x="380" y="40" width="334" height="44" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="392" y="58" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>THE READ — open python</text>
-  <text x="392" y="74" font-size="9.5" fill="#0f766e" ${F}>walks top-down; first match wins</text>
+  <rect x="380" y="40" width="334" height="44" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="392" y="58" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>THE READ — open python</text>
+  <text x="392" y="74" font-size="9.5" fill="#334155" ${F}>walks top-down; first match wins</text>
 
   ${probes}
 
-  <rect x="40" y="350" width="694" height="60" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="387" y="372" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>THE WRITE — copy-up: the file is copied into the fresh 6th writable layer (copy-on-write)</text>
-  <text x="387" y="392" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>later reads of that file stop at the top — first match again; the 5-layer image itself stays IMMUTABLE</text>
+  <rect x="40" y="350" width="694" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="387" y="372" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>THE WRITE — copy-up: the file is copied into the fresh 6th writable layer (copy-on-write)</text>
+  <text x="387" y="392" text-anchor="middle" font-size="10" fill="#334155" ${F}>later reads of that file stop at the top — first match again; the 5-layer image itself stays IMMUTABLE</text>
 </svg>`
 }
 
@@ -2496,8 +2496,8 @@ function os93ContainerFenceSvg(): string {
           .map((name, c) => {
             const x = 52 + c * 86
             const y = 120 + r * 28
-            return `<rect x="${x}" y="${y}" width="78" height="22" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="${x + 39}" y="${y + 15.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>`
+            return `<rect x="${x}" y="${y}" width="78" height="22" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="${x + 39}" y="${y + 15.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
           })
           .join('\n  ')
     )
@@ -2505,45 +2505,45 @@ function os93ContainerFenceSvg(): string {
   const cgChips = ['CPU', 'memory', 'I/O']
     .map((name, i) => {
       const y = 120 + i * 28
-      return `<rect x="560" y="${y}" width="140" height="22" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="630" y="${y + 15.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>`
+      return `<rect x="560" y="${y}" width="140" height="22" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="630" y="${y + 15.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 392" role="img" aria-label="The container fence: a fenced process in the center — a restricted runtime environment, not a machine; namespaces on the left, the isolated views: pid, net, mnt, uts, ipc, user; cgroups on the right, the resource ceilings: CPU, memory, I/O; the shared host kernel band beneath — one kernel, no guest kernel to boot; and the honesty band: the shared kernel makes the fence one kernel bug thick, weaker than a VM wall, with the root container danger and image sprawl as the interest on that speed." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os93fA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE CONTAINER FENCE — A PROCESS, FENCED TWO WAYS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE CONTAINER FENCE — A PROCESS, FENCED TWO WAYS</text>
 
-  <rect x="40" y="70" width="180" height="150" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.6"/>
-  <text x="130" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo} ${F}>NAMESPACES</text>
-  <text x="130" y="110" text-anchor="middle" font-size="9" fill="#65a30d" ${F}>the isolated views</text>
+  <rect x="40" y="70" width="180" height="150" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text x="130" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo} ${F}>NAMESPACES</text>
+  <text x="130" y="110" text-anchor="middle" font-size="9" fill="#64748b" ${F}>the isolated views</text>
   ${nsChips}
 
-  <rect x="250" y="70" width="260" height="150" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="380" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo} ${F}>the container</text>
-  <text x="380" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>a fenced PROCESS,</text>
-  <text x="380" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>not a machine</text>
-  <text x="380" y="160" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>its filesystem: the image layers</text>
-  <text x="380" y="178" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>mounted as its root</text>
+  <rect x="250" y="70" width="260" height="150" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="380" y="98" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo} ${F}>the container</text>
+  <text x="380" y="118" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>a fenced PROCESS,</text>
+  <text x="380" y="136" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>not a machine</text>
+  <text x="380" y="160" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>its filesystem: the image layers</text>
+  <text x="380" y="178" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>mounted as its root</text>
 
-  <rect x="540" y="70" width="180" height="150" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.6"/>
-  <text x="630" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo} ${F}>CGROUPS</text>
-  <text x="630" y="110" text-anchor="middle" font-size="9" fill="#65a30d" ${F}>the resource ceilings</text>
+  <rect x="540" y="70" width="180" height="150" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+  <text x="630" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo} ${F}>CGROUPS</text>
+  <text x="630" y="110" text-anchor="middle" font-size="9" fill="#64748b" ${F}>the resource ceilings</text>
   ${cgChips}
 
-  <line x1="220" y1="145" x2="246" y2="145" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93fA)"/>
-  <line x1="540" y1="145" x2="514" y2="145" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93fA)"/>
+  <line x1="220" y1="145" x2="246" y2="145" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93fA)"/>
+  <line x1="540" y1="145" x2="514" y2="145" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93fA)"/>
 
-  <rect x="40" y="244" width="680" height="60" rx="8" fill="#16a34a"/>
+  <rect x="40" y="244" width="680" height="60" rx="8" fill="#2563eb"/>
   <text x="380" y="268" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${halo} ${F}>the HOST KERNEL — one kernel, shared by every container on the machine</text>
   <text x="380" y="288" text-anchor="middle" font-size="10.5" fill="#ffffff" ${halo} ${F}>NO guest kernel to boot — the namespace + cgroup pair is the whole fence</text>
 
-  <rect x="40" y="316" width="680" height="64" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="40" y="316" width="680" height="64" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
   <text x="380" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE SHARED-KERNEL HONESTY — the fence is one kernel bug thick: isolation weaker than a VM’s wall</text>
-  <text x="380" y="360" text-anchor="middle" font-size="10" fill="#166534" ${F}>the root/privileged container danger and the image-sprawl cousin are the interest on that speed</text>
+  <text x="380" y="360" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the root/privileged container danger and the image-sprawl cousin are the interest on that speed</text>
 </svg>`
 }
 
@@ -2559,15 +2559,15 @@ function os93RoundTripSvg(): string {
   const laneBoxes = lanes
     .map(
       ([title, note], i) =>
-        `<rect x="210" y="${44 + i * 82}" width="360" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="390" y="${66 + i * 82}" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>${title}</text>
-  <text x="390" y="${84 + i * 82}" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${note}</text>`
+        `<rect x="210" y="${44 + i * 82}" width="360" height="56" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="390" y="${66 + i * 82}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>${title}</text>
+  <text x="390" y="${84 + i * 82}" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${note}</text>`
     )
     .join('\n  ')
   const fwdArrows = [0, 1, 2]
     .map(
       i =>
-        `<line x1="610" y1="${100 + i * 82}" x2="610" y2="${126 + i * 82}" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93rA)"/>`
+        `<line x1="610" y1="${100 + i * 82}" x2="610" y2="${126 + i * 82}" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93rA)"/>`
     )
     .join('\n  ')
   const retArrows = [0, 1, 2]
@@ -2577,18 +2577,18 @@ function os93RoundTripSvg(): string {
     )
     .join('\n  ')
   const badge = (x: number, y: number, n: string) =>
-    `<circle cx="${x}" cy="${y}" r="9" fill="#ea580c"/>
+    `<circle cx="${x}" cy="${y}" r="9" fill="#7c3aed"/>
   <text x="${x}" y="${y + 3.5}" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff" ${F}>${n}</text>`
   return `<svg viewBox="0 0 760 434" role="img" aria-label="The type-2 round trip: four lanes — the guest user program, the guest kernel, the VMM in host user mode, the host kernel. The request crosses down: trap 1 into the guest kernel, exit to the VMM, trap 2 into the host kernel — crossings 1 and 2. The reply climbs back — crossings 3 and 4. The ledger: 2 forward crossings times 2 directions equals 4; the type-1 world removes the host-kernel leg — one crossing fewer per call." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os93rA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
     <marker id="os93rB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE TYPE-2 ROUND TRIP — ONE SYSCALL, 4 MODE CROSSINGS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE TYPE-2 ROUND TRIP — ONE SYSCALL, 4 MODE CROSSINGS</text>
 
   ${laneBoxes}
   ${fwdArrows}
@@ -2599,9 +2599,9 @@ function os93RoundTripSvg(): string {
   ${badge(170, 277, '3')}
   ${badge(170, 113, '4')}
 
-  <text x="628" y="117" font-size="9.5" font-weight="700" fill="#166534" ${halo} ${F}>trap 1</text>
+  <text x="628" y="117" font-size="9.5" font-weight="700" fill="#1e293b" ${halo} ${F}>trap 1</text>
   <text x="628" y="199" font-size="9.5" fill="#d97706" ${halo} ${F}>exits to the VMM</text>
-  <text x="628" y="281" font-size="9.5" font-weight="700" fill="#166534" ${halo} ${F}>trap 2</text>
+  <text x="628" y="281" font-size="9.5" font-weight="700" fill="#1e293b" ${halo} ${F}>trap 2</text>
   <text x="152" y="281" text-anchor="end" font-size="9.5" fill="#d97706" ${halo} ${F}>the reply</text>
   <text x="152" y="117" text-anchor="end" font-size="9.5" fill="#d97706" ${halo} ${F}>paid again</text>
   <text x="95" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706" ${halo} ${F}>the reply</text>
@@ -2609,9 +2609,9 @@ function os93RoundTripSvg(): string {
   <text x="690" y="196" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706" ${halo} ${F}>the request</text>
   <text x="690" y="212" text-anchor="middle" font-size="9.5" fill="#d97706" ${halo} ${F}>crossings 1 and 2</text>
 
-  <rect x="40" y="364" width="680" height="54" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="388" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>2 forward crossings × 2 directions = 4 — the return pays the two traps again</text>
-  <text x="380" y="408" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>the type-1 world removes the host-kernel leg — one crossing fewer per call</text>
+  <rect x="40" y="364" width="680" height="54" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="388" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>2 forward crossings × 2 directions = 4 — the return pays the two traps again</text>
+  <text x="380" y="408" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>the type-1 world removes the host-kernel leg — one crossing fewer per call</text>
 </svg>`
 }
 
@@ -2629,39 +2629,39 @@ function os93LifecycleSvg(): string {
       ([head, l1, l2, l3], i) => {
         const x = 40 + i * 175
         const cx = x + 77.5
-        return `<rect x="${x}" y="60" width="155" height="88" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${cx}" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>${head}</text>
-  <text x="${cx}" y="101" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${l1}</text>
-  <text x="${cx}" y="115" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${l2}</text>
-  <text x="${cx}" y="129" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${l3}</text>`
+        return `<rect x="${x}" y="60" width="155" height="88" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="${cx}" y="82" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>${head}</text>
+  <text x="${cx}" y="101" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${l1}</text>
+  <text x="${cx}" y="115" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${l2}</text>
+  <text x="${cx}" y="129" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${l3}</text>`
       }
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 352" role="img" aria-label="The virtual machine life cycle: four stages in a row — create (the VMM is handed two vCPUs, memory, disk, one NIC with its address by DHCP), run (the guest boots its own kernel), clone (copy the image, new name and address), delete (free the used disk first, then remove the configuration — the VMM forgets it), with the loop-back showing the fleet growing by cloning. Beneath: the type-0 refusal band — resources are dedicated, the creation fails if the two vCPUs are not free and unallocated, other types multiplex — and the sprawl warning band: so many VMs that their use, history and state become hard to track." xmlns="http://www.w3.org/2000/svg">
   <defs>
     <marker id="os93pA" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
     <marker id="os93pB" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE VM LIFE CYCLE — AND ITS TWO WARNINGS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE VM LIFE CYCLE — AND ITS TWO WARNINGS</text>
 
   ${stageBoxes}
-  <line x1="195" y1="104" x2="215" y2="104" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93pA)"/>
-  <line x1="370" y1="104" x2="390" y2="104" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93pA)"/>
-  <line x1="545" y1="104" x2="565" y2="104" stroke="#ea580c" stroke-width="1.8" marker-end="url(#os93pA)"/>
+  <line x1="195" y1="104" x2="215" y2="104" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93pA)"/>
+  <line x1="370" y1="104" x2="390" y2="104" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93pA)"/>
+  <line x1="545" y1="104" x2="565" y2="104" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#os93pA)"/>
   <path d="M 642 148 L 642 176 L 118 176 L 118 152" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os93pB)"/>
   <text x="380" y="169" text-anchor="middle" font-size="9.5" fill="#d97706" ${F}>the fleet grows by cloning — and shrinks by deletion</text>
 
-  <rect x="40" y="200" width="680" height="62" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="40" y="200" width="680" height="62" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
   <text x="380" y="224" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE TYPE-0 REFUSAL — resources are dedicated: the creation FAILS if the two vCPUs are not free and unallocated</text>
-  <text x="380" y="244" text-anchor="middle" font-size="10" fill="#166534" ${F}>other types multiplex instead — vCPUs are scheduled onto physical CPUs, memory overcommitted</text>
+  <text x="380" y="244" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>other types multiplex instead — vCPUs are scheduled onto physical CPUs, memory overcommitted</text>
 
-  <rect x="40" y="272" width="680" height="62" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="40" y="272" width="680" height="62" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
   <text x="380" y="296" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo} ${F}>THE SPRAWL WARNING — so many VMs that their use, history and state become hard to track</text>
-  <text x="380" y="316" text-anchor="middle" font-size="10" fill="#166534" ${F}>what a click can build, a fleet can lose track of — deletion is a lifecycle stage, not an afterthought</text>
+  <text x="380" y="316" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>what a click can build, a fleet can lose track of — deletion is a lifecycle stage, not an afterthought</text>
 </svg>`
 }
 
@@ -2961,10 +2961,10 @@ function os9RCensusSvg(): string {
   let body = ''
   // left doorpost
   body += `
-<rect x="20" y="96" width="168" height="280" rx="10" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-<text x="104" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>CH. 8 · THE POLE</text>`
+<rect x="20" y="96" width="168" height="280" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+<text x="104" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>CH. 8 · THE POLE</text>`
   for (let i = 0; i < doorL.length; i++) {
-    body += `\n<text x="104" y="${146 + i * 17}" text-anchor="middle" font-size="10.5" fill="#166534">${doorL[i]}</text>`
+    body += `\n<text x="104" y="${146 + i * 17}" text-anchor="middle" font-size="10.5" fill="#1e293b">${doorL[i]}</text>`
   }
   // the three seat cards
   const cards = [
@@ -2975,18 +2975,18 @@ function os9RCensusSvg(): string {
   for (const c of cards) {
     const cx = c.x + 108
     body += `
-<rect x="${c.x}" y="96" width="216" height="280" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-<text x="${cx}" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${c.title}</text>`
+<rect x="${c.x}" y="96" width="216" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+<text x="${cx}" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${c.title}</text>`
     for (let i = 0; i < c.lines.length; i++) {
-      body += `\n<text x="${cx}" y="${146 + i * 18}" text-anchor="middle" font-size="10.5" fill="#166534">${c.lines[i]}</text>`
+      body += `\n<text x="${cx}" y="${146 + i * 18}" text-anchor="middle" font-size="10.5" fill="#1e293b">${c.lines[i]}</text>`
     }
   }
   // right doorpost
   body += `
-<rect x="904" y="96" width="196" height="280" rx="10" fill="#ffedd5" stroke="#0d9488" stroke-width="1.6"/>
-<text x="1002" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>CH. 10 · THE SYNTHESIS</text>`
+<rect x="904" y="96" width="196" height="280" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.6"/>
+<text x="1002" y="120" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>CH. 10 · THE SYNTHESIS</text>`
   for (let i = 0; i < doorR.length; i++) {
-    body += `\n<text x="1002" y="${146 + i * 17}" text-anchor="middle" font-size="10.5" fill="#166534">${doorR[i]}</text>`
+    body += `\n<text x="1002" y="${146 + i * 17}" text-anchor="middle" font-size="10.5" fill="#1e293b">${doorR[i]}</text>`
   }
   // the four amber arrows
   const arrows = [
@@ -2997,13 +2997,13 @@ function os9RCensusSvg(): string {
 <line x1="${a[0]}" y1="236" x2="${a[1] - 3}" y2="236" stroke="#d97706" stroke-width="1.8"/>${head(a[1], 236, 1, 0, '#d97706')}`
   }
   return `<svg viewBox="0 0 1120 460" role="img" aria-label="The unit census as one shelf: chapter 8’s practice pole at the left doorpost hands the boundary to seat 9.1, the access matrix — four domains by five objects, twenty cells with fourteen non-empty, ACL columns counting 4, 4, 2, 2 and 2 against capability rows counting 3, 3, 4 and 4, the same fourteen read two ways, the transfer of D4’s tape rights to D2, the switch as a rebind with zero crossings, and the gate walk of four syscalls plus one timer interrupt equal to five gates. Seat 9.2, the mechanisms: the smash arithmetic with the return address at offset 72 and the 80-byte span, the 64-bit canary charging 2 to the 64 blind guesses, the salt’s 65,536 variants, the 196,608-times dictionary multiplier, passwd’s seven fields, shadow’s nine, and the PAM stack of three required modules and one failing requisite. Seat 9.3, the manager managed: 24 GB configured on a 16-GB host at ratio 1.5, the 4-GB dedup saving, the four-crossing round trip, the five-layer image walk with the sixth copy-on-write layer, the namespace-plus-cgroup fence, and the type ladder 0, 1 and 2. Chapter 10’s synthesis stands at the right doorpost with the manager on one page, the craft census, and the Distributed Systems and Cloud Computing doorsteps." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="120" cy="80" r="2"/><circle cx="400" cy="74" r="2"/><circle cx="700" cy="82" r="2"/><circle cx="1010" cy="76" r="2"/>
     <circle cx="250" cy="398" r="2"/><circle cx="560" cy="404" r="2"/><circle cx="860" cy="398" r="2"/><circle cx="1090" cy="400" r="2"/>
   </g>
-  <text x="560" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE UNIT CENSUS — three seats, three engine-verified flagships</text>
-  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>every number below is pinned — quoted from the table, never paraphrased</text>${body}
-  <text x="560" y="430" text-anchor="middle" font-size="11.5" fill="#0d9488" ${halo}>the flagships are restated from the pin table — a review that paraphrases its numbers fails you in the examination hall</text>
+  <text x="560" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE UNIT CENSUS — three seats, three engine-verified flagships</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>every number below is pinned — quoted from the table, never paraphrased</text>${body}
+  <text x="560" y="430" text-anchor="middle" font-size="11.5" fill="#059669" ${halo}>the flagships are restated from the pin table — a review that paraphrases its numbers fails you in the examination hall</text>
 </svg>`
 }
 
@@ -3030,7 +3030,7 @@ function os9RConceptMapSvg(): string {
   }
   const lanes = [
     {
-      title: 'THE PROTECTION LINE · 9.1', y: 128, w: 172, step: 200, fill: '#fef3c7',
+      title: 'THE PROTECTION LINE · 9.1', y: 128, w: 172, step: 200, fill: '#e2e8f0',
       edges: ['identity in a ring', 'the pairs collect', 'the same 14 two ways', 'transfer and switch', 'the holder chased'],
       nodes: [
         { tag: 'ch.1’s mode bit', t: 'THE RING LADDER', l: ['rings 0-3; two used:', 'kernel 0 · user 3', 'the crossings are gates'] },
@@ -3042,7 +3042,7 @@ function os9RConceptMapSvg(): string {
       ],
     },
     {
-      title: 'THE SECURITY LINE · 9.2', y: 314, w: 210, step: 240, fill: '#ffedd5',
+      title: 'THE SECURITY LINE · 9.2', y: 314, w: 210, step: 240, fill: '#e2e8f0',
       edges: ['the threats cash them', 'the overflow geometry', 'the defense’s arithmetic', 'the stack guards login'],
       nodes: [
         { tag: '', t: 'THE FIVE VIOLATIONS', l: ['read · modify · destroy', 'use · block — five ways', 'threat: the potential'] },
@@ -3053,7 +3053,7 @@ function os9RConceptMapSvg(): string {
       ],
     },
     {
-      title: 'THE VIRTUALIZATION LINE · 9.3', y: 500, w: 210, step: 240, fill: '#fef3c7',
+      title: 'THE VIRTUALIZATION LINE · 9.3', y: 500, w: 210, step: 240, fill: '#e2e8f0',
       edges: ['the implementations', 'the guests overbook', 'the lighter fence', 'the image walk'],
       nodes: [
         { tag: 'ch.6’s page tables', t: 'TRAP-AND-EMULATE', l: ['the privileged trap,', 'the VMM emulates —', 'the guest’s shadow tables'] },
@@ -3069,7 +3069,7 @@ function os9RConceptMapSvg(): string {
     const nodeY = lane.y
     const cy = nodeY + 46
     body += `
-<text x="24" y="${nodeY - 24}" font-size="12" font-weight="700" fill="#0f766e" ${halo}>${lane.title}</text>`
+<text x="24" y="${nodeY - 24}" font-size="12" font-weight="700" fill="#334155" ${halo}>${lane.title}</text>`
     for (let i = 0; i < lane.nodes.length; i++) {
       const n = lane.nodes[i]
       const x = 24 + i * lane.step
@@ -3078,11 +3078,11 @@ function os9RConceptMapSvg(): string {
         body += `\n<text x="${cx}" y="${nodeY - 6}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>${n.tag}</text>`
       }
       body += `
-<rect x="${x}" y="${nodeY}" width="${lane.w}" height="92" rx="8" fill="${lane.fill}" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="${nodeY + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${n.t}</text>
-<text x="${cx}" y="${nodeY + 42}" text-anchor="middle" font-size="10.5" fill="#166534">${n.l[0]}</text>
-<text x="${cx}" y="${nodeY + 57}" text-anchor="middle" font-size="10.5" fill="#166534">${n.l[1]}</text>
-<text x="${cx}" y="${nodeY + 72}" text-anchor="middle" font-size="10.5" fill="#166534">${n.l[2]}</text>`
+<rect x="${x}" y="${nodeY}" width="${lane.w}" height="92" rx="8" fill="${lane.fill}" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="${nodeY + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${n.t}</text>
+<text x="${cx}" y="${nodeY + 42}" text-anchor="middle" font-size="10.5" fill="#1e293b">${n.l[0]}</text>
+<text x="${cx}" y="${nodeY + 57}" text-anchor="middle" font-size="10.5" fill="#1e293b">${n.l[1]}</text>
+<text x="${cx}" y="${nodeY + 72}" text-anchor="middle" font-size="10.5" fill="#1e293b">${n.l[2]}</text>`
       if (i < lane.nodes.length - 1) {
         const gx = x + lane.w
         body += `
@@ -3092,18 +3092,18 @@ function os9RConceptMapSvg(): string {
     }
   }
   return `<svg viewBox="0 0 1220 720" role="img" aria-label="The concept map of the unit as three walked lines. The protection line of seat 9.1: the ring ladder — four rings, two used, kernel ring 0 and user ring 3, crossings as gates — feeds the domain, the set of pairs an account may touch; the pairs collect into the matrix, four domains by five objects with twenty cells and fourteen filled; the matrix reads two ways, the ACL column and the capability row counting the same fourteen; the portals — copy needing transfer, switch needing switch, a rebind with zero gates — lead to revocation, worst case a scan of all fourteen, one edit with back-pointers. The security line of seat 9.2: the five violations — read, modify, destroy, use, block — cashed by the program threats, trojan, trap, spoofer, overflow, virus and worm; the smash geometry with the return address at offset 72, span 80 and the canary charging 2 to the 64 blind guesses; the salt with 65,536 variants and the 196,608-times multiplier; the PAM stack of three required modules and one requisite. The virtualization line of seat 9.3: trap-and-emulate with the guest’s shadow tables feeding the type ladder — 0 firmware, 1 bare metal, 2 hosted — the overcommit ledger of 24 GB on 16 GB at 1.5 with the 4-GB dedup saving and the four-crossing round trip, the container fence of namespaces and cgroups, and the layer walk ending at the 6th copy-on-write layer. The four bridges are tagged in amber: chapter 1’s mode bit feeds the ring ladder, chapter 2’s uid feeds the domain, chapter 6’s page tables feed the guest’s shadow tables, chapter 8’s /etc feeds the shadow file." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="72" r="2"/><circle cx="600" cy="66" r="2"/><circle cx="1000" cy="74" r="2"/><circle cx="1180" cy="70" r="2"/>
     <circle cx="120" cy="282" r="2"/><circle cx="700" cy="472" r="2"/><circle cx="1180" cy="620" r="2"/><circle cx="60" cy="658" r="2"/>
   </g>
-  <text x="610" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE CONCEPT MAP — three lines through the unit, every edge named</text>
-  <text x="610" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the four bridges from earlier chapters are tagged in amber on the nodes they feed</text>${body}
-  <line x1="24" y1="268" x2="1196" y2="268" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="24" y1="454" x2="1196" y2="454" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="24" y1="640" x2="1196" y2="640" stroke="#fcd34d" stroke-width="1"/>
-  <text x="610" y="664" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>THE FOUR BRIDGES · ch.1’s mode bit → the ring ladder · ch.2’s uid → the domain · ch.6’s page tables → the guest’s shadow tables · ch.8’s /etc → the shadow file</text>
-  <text x="610" y="686" text-anchor="middle" font-size="10.5" fill="#166534" ${halo}>THE BLOODLINES · mechanism vs policy — the matrix enforces, the policy fills it · least privilege — the minimum rights, the salt, the fence</text>
-  <text x="610" y="708" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the manager managed — the hypervisor runs the OS the way the OS runs the process: the chapter-1 arc, one level up</text>
+  <text x="610" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE CONCEPT MAP — three lines through the unit, every edge named</text>
+  <text x="610" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the four bridges from earlier chapters are tagged in amber on the nodes they feed</text>${body}
+  <line x1="24" y1="268" x2="1196" y2="268" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="24" y1="454" x2="1196" y2="454" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="24" y1="640" x2="1196" y2="640" stroke="#94a3b8" stroke-width="1"/>
+  <text x="610" y="664" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>THE FOUR BRIDGES · ch.1’s mode bit → the ring ladder · ch.2’s uid → the domain · ch.6’s page tables → the guest’s shadow tables · ch.8’s /etc → the shadow file</text>
+  <text x="610" y="686" text-anchor="middle" font-size="10.5" fill="#1e293b" ${halo}>THE BLOODLINES · mechanism vs policy — the matrix enforces, the policy fills it · least privilege — the minimum rights, the salt, the fence</text>
+  <text x="610" y="708" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the manager managed — the hypervisor runs the OS the way the OS runs the process: the chapter-1 arc, one level up</text>
 </svg>`
 }
 
@@ -3249,7 +3249,7 @@ function os9RTradesSvg(): string {
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const panels = [
     {
-      x: 24, y: 64, fill: '#fef3c7', inner: '#ffedd5', title: 'TRADE 1 · THE COLUMN vs THE ROW',
+      x: 24, y: 64, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 1 · THE COLUMN vs THE ROW',
       aLabel: 'THE ACL COLUMN',
       a: ['one edit revokes a right', 'the object’s door list —', 'cheap at the door'],
       bLabel: 'THE CAPABILITY ROW',
@@ -3257,7 +3257,7 @@ function os9RTradesSvg(): string {
       bill: 'the bill: cheap revocation against cheap delegation — the same 14 cells, read two ways',
     },
     {
-      x: 588, y: 64, fill: '#ffedd5', inner: '#fef3c7', title: 'TRADE 2 · THE CANARY vs THE OVERFLOW',
+      x: 588, y: 64, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 2 · THE CANARY vs THE OVERFLOW',
       aLabel: 'THE OVERFLOW',
       a: ['the saved return address', 'sits at offset 72 — an', '80-byte span smashes it'],
       bLabel: 'THE CANARY',
@@ -3265,7 +3265,7 @@ function os9RTradesSvg(): string {
       bill: 'the bill: the smash is cheap until the canary is random — a blind 2⁶⁴ guess',
     },
     {
-      x: 24, y: 344, fill: '#ffedd5', inner: '#fef3c7', title: 'TRADE 3 · THE VM vs THE CONTAINER',
+      x: 24, y: 344, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 3 · THE VM vs THE CONTAINER',
       aLabel: 'THE VM',
       a: ['a whole machine — its own', 'kernel boots; a VM is a', 'file, so migration moves it'],
       bLabel: 'THE CONTAINER',
@@ -3273,7 +3273,7 @@ function os9RTradesSvg(): string {
       bill: 'the bill: a machine’s isolation against a process’s boot speed — the shared kernel',
     },
     {
-      x: 588, y: 344, fill: '#fef3c7', inner: '#ffedd5', title: 'TRADE 4 · THE TYPE LADDER, PRICED',
+      x: 588, y: 344, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 4 · THE TYPE LADDER, PRICED',
       aLabel: 'TYPE 0 · FIRMWARE',
       a: ['dedicated resources —', 'creation fails unless', 'the vCPUs are free'],
       bLabel: 'TYPES 1 AND 2',
@@ -3287,28 +3287,28 @@ function os9RTradesSvg(): string {
     const aX = p.x + 24
     const bX = p.x + 268
     body += `
-<rect x="${p.x}" y="${p.y}" width="536" height="260" rx="10" fill="${p.fill}" stroke="#16a34a" stroke-width="1.6"/>
-<text x="${cx}" y="${p.y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" ${halo}>${p.title}</text>
+<rect x="${p.x}" y="${p.y}" width="536" height="260" rx="10" fill="${p.fill}" stroke="#2563eb" stroke-width="1.6"/>
+<text x="${cx}" y="${p.y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" ${halo}>${p.title}</text>
 <rect x="${aX}" y="${p.y + 44}" width="244" height="140" rx="8" fill="${p.inner}" stroke="#d97706" stroke-width="1.3"/>
-<text x="${aX + 122}" y="${p.y + 68}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>${p.aLabel}</text>
-<text x="${aX + 122}" y="${p.y + 92}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[0]}</text>
-<text x="${aX + 122}" y="${p.y + 108}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[1]}</text>
-<text x="${aX + 122}" y="${p.y + 124}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[2]}</text>
+<text x="${aX + 122}" y="${p.y + 68}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>${p.aLabel}</text>
+<text x="${aX + 122}" y="${p.y + 92}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[0]}</text>
+<text x="${aX + 122}" y="${p.y + 108}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[1]}</text>
+<text x="${aX + 122}" y="${p.y + 124}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[2]}</text>
 <rect x="${bX}" y="${p.y + 44}" width="244" height="140" rx="8" fill="${p.inner}" stroke="#d97706" stroke-width="1.3"/>
-<text x="${bX + 122}" y="${p.y + 68}" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>${p.bLabel}</text>
-<text x="${bX + 122}" y="${p.y + 92}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[0]}</text>
-<text x="${bX + 122}" y="${p.y + 108}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[1]}</text>
-<text x="${bX + 122}" y="${p.y + 124}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[2]}</text>
-<text x="${cx}" y="${p.y + 222}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>${p.bill}</text>`
+<text x="${bX + 122}" y="${p.y + 68}" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>${p.bLabel}</text>
+<text x="${bX + 122}" y="${p.y + 92}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[0]}</text>
+<text x="${bX + 122}" y="${p.y + 108}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[1]}</text>
+<text x="${bX + 122}" y="${p.y + 124}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[2]}</text>
+<text x="${cx}" y="${p.y + 222}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>${p.bill}</text>`
   }
   return `<svg viewBox="0 0 1152 648" role="img" aria-label="The four honest trades of the unit as four panels. Trade one, the ACL column against the capability row: one edit revokes a right at the object’s door list, while the capability row’s token is the right itself — delegation is a copy and revocation chases holders; the bill is cheap revocation against cheap delegation. Trade two, the canary against the overflow: the saved return address sits at offset 72 and an 80-byte span smashes it, while the canary is a random value checked on return — 2 to the 64 equals 18,446,744,073,709,551,616 blind tries; the bill is a cheap smash priced out by a random value. Trade three, the VM against the container: a whole machine with its own kernel, migratable because a VM is a file, against a fenced process sharing the host’s kernel with no guest kernel to boot; the bill is a machine’s isolation against a process’s boot speed. Trade four, the type ladder priced: dedicated firmware that fails creation unless the vCPUs are free, against bare metal owning the box and hosted convenience riding a host OS; the bill runs from dedicated isolation to hosted ease." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="300" cy="48" r="2"/><circle cx="860" cy="44" r="2"/><circle cx="1100" cy="50" r="2"/>
     <circle cx="120" cy="330" r="2"/><circle cx="700" cy="616" r="2"/><circle cx="1060" cy="610" r="2"/>
   </g>
-  <text x="576" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE HONEST TRADES — four prices restated, both sides of every bill</text>
-  <text x="576" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>never which design is better — always which bill each design pays</text>${body}
-  <text x="576" y="628" text-anchor="middle" font-size="11.5" fill="#0d9488" ${halo}>the ledger prices; it does not rank — every column buys something and pays something</text>
+  <text x="576" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE HONEST TRADES — four prices restated, both sides of every bill</text>
+  <text x="576" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>never which design is better — always which bill each design pays</text>${body}
+  <text x="576" y="628" text-anchor="middle" font-size="11.5" fill="#059669" ${halo}>the ledger prices; it does not rank — every column buys something and pays something</text>
 </svg>`
 }
 
@@ -3356,27 +3356,27 @@ function os9RWeekSvg(): string {
     const d = days[i]
     const x = 20 + i * 156
     const cx = x + 72
-    const chipStroke = i === 6 ? '#0d9488' : '#ea580c'
+    const chipStroke = i === 6 ? '#059669' : '#7c3aed'
     body += `
-<rect x="${x}" y="84" width="144" height="216" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${d.day}</text>
+<rect x="${x}" y="84" width="144" height="216" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="106" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${d.day}</text>
 <text x="${cx}" y="124" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" ${halo}>${d.focus}</text>
-<text x="${cx}" y="142" text-anchor="middle" font-size="10.5" fill="#166534">${d.lines[0]}</text>
-<text x="${cx}" y="158" text-anchor="middle" font-size="10.5" fill="#166534">${d.lines[1]}</text>
-<text x="${cx}" y="174" text-anchor="middle" font-size="10.5" fill="#166534">${d.lines[2]}</text>
-<text x="${cx}" y="190" text-anchor="middle" font-size="10.5" fill="#166534">${d.lines[3]}</text>
-<text x="${cx}" y="206" text-anchor="middle" font-size="10.5" fill="#166534">${d.lines[4]}</text>
-<rect x="${x + 22}" y="268" width="100" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
-<text x="${cx}" y="282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#166534">${d.chip}</text>`
+<text x="${cx}" y="142" text-anchor="middle" font-size="10.5" fill="#1e293b">${d.lines[0]}</text>
+<text x="${cx}" y="158" text-anchor="middle" font-size="10.5" fill="#1e293b">${d.lines[1]}</text>
+<text x="${cx}" y="174" text-anchor="middle" font-size="10.5" fill="#1e293b">${d.lines[2]}</text>
+<text x="${cx}" y="190" text-anchor="middle" font-size="10.5" fill="#1e293b">${d.lines[3]}</text>
+<text x="${cx}" y="206" text-anchor="middle" font-size="10.5" fill="#1e293b">${d.lines[4]}</text>
+<rect x="${x + 22}" y="268" width="100" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
+<text x="${cx}" y="282" text-anchor="middle" font-size="9.5" font-weight="700" fill="#1e293b">${d.chip}</text>`
   }
   return `<svg viewBox="0 0 1120 360" role="img" aria-label="The spaced-repetition week as seven day cards. Day 1, the matrix — the 4 by 5 roster redrawn cold, 14 of 20 filled, ACL columns 4,4,2,2,2 against rows 3,3,4,4, the readings aloud both ways — a keeper. Day 2, the threats and the smash — the five violations, the program threats, offset 72 and span 80, the canary’s 2 to the 64 — a keeper. Day 3, the salt and the shadow census — 65,536 variants, the 196,608-times bill, passwd 7 fields and shadow 9, root-readable only — a keeper. Day 4, the type ladder and the crossings — types 0, 1 and 2 priced, the popf honesty, the 4-crossing trip, why type 1 exists — a keeper. Day 5, the containers and the layer walk — namespaces plus cgroups, the 5-layer image, the 6th copy-on-write layer, no guest kernel boots — a keeper. Day 6, the mixed ladder — the six engines cold: matrix, salt, ledger, types, PAM, layers — a keeper. Day 7, rest and the census — the three flagships restated from memory, then rest; the proof of the week." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="180" cy="70" r="2"/><circle cx="520" cy="66" r="2"/><circle cx="860" cy="72" r="2"/><circle cx="1090" cy="64" r="2"/>
     <circle cx="90" cy="330" r="2"/><circle cx="640" cy="326" r="2"/><circle cx="1000" cy="332" r="2"/>
   </g>
-  <text x="560" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE SPACED-REPETITION WEEK — keepers re-derived, forgettables merely re-named</text>
-  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>every keeper returns at least twice; day 7 asks only for the census, from memory</text>${body}
-  <text x="560" y="336" text-anchor="middle" font-size="11.5" fill="#0d9488" ${halo}>the load alternates — no day is heavy, and the only thing day 7 asks is the census, from memory</text>
+  <text x="560" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE SPACED-REPETITION WEEK — keepers re-derived, forgettables merely re-named</text>
+  <text x="560" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>every keeper returns at least twice; day 7 asks only for the census, from memory</text>${body}
+  <text x="560" y="336" text-anchor="middle" font-size="11.5" fill="#059669" ${halo}>the load alternates — no day is heavy, and the only thing day 7 asks is the census, from memory</text>
 </svg>`
 }
 
@@ -3562,52 +3562,52 @@ function os9RCousinMatrixSvg(): string {
   // object headers
   for (let i = 0; i < 4; i++) {
     const cx = 208 + i * 170 + 83
-    body += `\n<text x="${cx}" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${objects[i]}</text>`
+    body += `\n<text x="${cx}" y="88" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${objects[i]}</text>`
   }
-  body += `\n<text x="124" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488" ${halo}>DOMAINS</text>`
-  body += `\n<text x="928" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488" ${halo}>ROWS</text>`
+  body += `\n<text x="124" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" ${halo}>DOMAINS</text>`
+  body += `\n<text x="928" y="88" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" ${halo}>ROWS</text>`
   // cells
   for (let r = 0; r < 3; r++) {
     const y = 104 + r * 72
     const cy = y + 36
     body += `
-<rect x="40" y="${y}" width="168" height="64" rx="8" fill="#ffedd5" stroke="#0d9488" stroke-width="1.3"/>
-<text x="124" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">${rows[r].label}</text>`
+<rect x="40" y="${y}" width="168" height="64" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.3"/>
+<text x="124" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${rows[r].label}</text>`
     for (let c = 0; c < 4; c++) {
       const x = 208 + c * 170
       const cx = x + 83
       const filled = rows[r].cells[c] !== '—'
-      const fill = filled ? '#fef3c7' : '#ffedd5'
-      const stroke = filled ? '#16a34a' : '#fcd34d'
-      const color = filled ? '#166534' : '#d97706'
+      const fill = filled ? '#e2e8f0' : '#e2e8f0'
+      const stroke = filled ? '#2563eb' : '#94a3b8'
+      const color = filled ? '#1e293b' : '#d97706'
       body += `
 <rect x="${x}" y="${y}" width="166" height="64" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="1.3"/>
 <text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11" fill="${color}">${rows[r].cells[c]}</text>`
     }
     body += `
-<rect x="892" y="${cy - 12}" width="72" height="24" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#ea580c" stroke-width="1.2"/>
-<text x="928" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">${rows[r].rowTotal}</text>`
+<rect x="892" y="${cy - 12}" width="72" height="24" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="928" y="${cy + 4}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${rows[r].rowTotal}</text>`
   }
   // ACL totals row
-  body += `\n<text x="124" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488" ${halo}>COLUMNS</text>`
+  body += `\n<text x="124" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669" ${halo}>COLUMNS</text>`
   for (let c = 0; c < 4; c++) {
     const x = 208 + c * 170
     body += `
-<rect x="${x}" y="324" width="166" height="24" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#ea580c" stroke-width="1.2"/>
-<text x="${x + 83}" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">${colTotals[c]}</text>`
+<rect x="${x}" y="324" width="166" height="24" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#7c3aed" stroke-width="1.2"/>
+<text x="${x + 83}" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">${colTotals[c]}</text>`
   }
   body += `
-<rect x="892" y="324" width="72" height="24" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
-<text x="928" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534">Σ = 8</text>`
+<rect x="892" y="324" width="72" height="24" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="928" y="340" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b">Σ = 8</text>`
   return `<svg viewBox="0 0 1000 448" role="img" aria-label="The cousin roster priced: a 3 by 4 matrix. Row E1, the payments daemon, holds read and write on ledger.db, read on rates.cfg, and append on the vault drive, with an empty spill-log cell. Row E2, the audit clerk, holds read on ledger.db and append on the spill log, with rates.cfg and the vault drive empty. Row E3, the night scanner, holds read on ledger.db, read and write on rates.cfg, and read and append on the spill log, with the vault drive empty. The row totals read 3, 2 and 3; the column totals read ledger.db 3, rates.cfg 2, vault drive 1 and spill log 2; the census is 12 cells with 8 non-empty — the same eight read two ways. The ladder’s questions answered off the panel: ledger.db’s writer is E1 alone, the spill log’s appenders are E2 and E3, and only E1 touches the vault drive." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="180" cy="72" r="2"/><circle cx="560" cy="66" r="2"/><circle cx="900" cy="74" r="2"/>
     <circle cx="90" cy="410" r="2"/><circle cx="640" cy="416" r="2"/><circle cx="960" cy="408" r="2"/>
   </g>
-  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE COUSIN ROSTER — a 3×4 matrix, our own, priced cold</text>
-  <text x="520" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the ladder’s matrix engine: 3 domains × 4 objects — 12 cells, 8 non-empty</text>${body}
-  <text x="520" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo}>the census: 12 cells · 8 non-empty — ACL columns 3 + 2 + 1 + 2 = 8 · capability rows 3 + 2 + 3 = 8, the same eight read two ways</text>
-  <text x="520" y="414" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>the ladder’s questions: ledger.db’s writer is E1 alone · the spill log’s appenders are E2 and E3 · only E1 touches the vault drive</text>
+  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE COUSIN ROSTER — a 3×4 matrix, our own, priced cold</text>
+  <text x="520" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the ladder’s matrix engine: 3 domains × 4 objects — 12 cells, 8 non-empty</text>${body}
+  <text x="520" y="392" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo}>the census: 12 cells · 8 non-empty — ACL columns 3 + 2 + 1 + 2 = 8 · capability rows 3 + 2 + 3 = 8, the same eight read two ways</text>
+  <text x="520" y="414" text-anchor="middle" font-size="11" fill="#059669" ${halo}>the ladder’s questions: ledger.db’s writer is E1 alone · the spill log’s appenders are E2 and E3 · only E1 touches the vault drive</text>
 </svg>`
 }
 
@@ -3625,10 +3625,10 @@ function os9RCousinLedgerSvg(): string {
   for (let i = 0; i < 4; i++) {
     const y = 92 + i * 54
     bars += `
-<rect x="24" y="${y}" width="400" height="44" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="34" y="${y + 27}" font-size="10.5" fill="#166534" ${halo}>guest ${String.fromCharCode(65 + i)} · 8 GB configured</text>
-<rect x="324" y="${y}" width="100" height="44" rx="6" fill="#fcd34d" fill-opacity="0.5" stroke="#ea580c" stroke-width="1.3"/>
-<text x="374" y="${y + 27}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>2 GB</text>`
+<rect x="24" y="${y}" width="400" height="44" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+<text x="34" y="${y + 27}" font-size="10.5" fill="#1e293b" ${halo}>guest ${String.fromCharCode(65 + i)} · 8 GB configured</text>
+<rect x="324" y="${y}" width="100" height="44" rx="6" fill="#94a3b8" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.3"/>
+<text x="374" y="${y + 27}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>2 GB</text>`
   }
   const ledger = [
     'configured: 4 guests × 8 GB = 32 GB',
@@ -3642,25 +3642,25 @@ function os9RCousinLedgerSvg(): string {
   ]
   let lines = ''
   for (let i = 0; i < ledger.length; i++) {
-    lines += `\n<text x="478" y="${150 + i * 30}" font-size="12" fill="#166534" ${halo}>${ledger[i]}</text>`
+    lines += `\n<text x="478" y="${150 + i * 30}" font-size="12" fill="#1e293b" ${halo}>${ledger[i]}</text>`
   }
   return `<svg viewBox="0 0 1040 480" role="img" aria-label="The cousin overcommit ledger: four guest bars of 8 GB configured each, every bar carrying a 2-GB amber slab marking the 25% that is identical across all four, stacked above a host bar of 24 GB physical with 8-GB and 16-GB ticks. The worked ledger at the right: configured 4 guests times 8 GB equals 32 GB; physical 24 GB, so the ratio is 32 over 24, which is 4 thirds; identical pages 25% of 8 GB is 2 GB each; shared down to one copy, 4 times 2 GB becomes one 2-GB copy; the dedup saving is 8 minus 2, which is 6 GB; the honest footprint is 32 minus 6, which is 26 GB — still 2 GB over the bar, the rest riding on pages the guests never touch at once." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="76" r="2"/><circle cx="600" cy="70" r="2"/><circle cx="1000" cy="78" r="2"/>
     <circle cx="60" cy="460" r="2"/><circle cx="520" cy="466" r="2"/><circle cx="980" cy="458" r="2"/>
   </g>
-  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE COUSIN LEDGER — 32 GB configured on a 24-GB host</text>
-  <text x="520" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the ladder’s overcommit engine: our own numbers, the same method as 9.3’s 24-on-16</text>${bars}
+  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE COUSIN LEDGER — 32 GB configured on a 24-GB host</text>
+  <text x="520" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the ladder’s overcommit engine: our own numbers, the same method as 9.3’s 24-on-16</text>${bars}
   <text x="24" y="312" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>the amber slab: the 25% of each guest that is identical across all four</text>
-  <rect x="24" y="336" width="400" height="44" rx="6" fill="#ffedd5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="224" y="363" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>the host: 24 GB physical</text>
+  <rect x="24" y="336" width="400" height="44" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="224" y="363" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>the host: 24 GB physical</text>
   <line x1="157.3" y1="338" x2="157.3" y2="378" stroke="#d97706" stroke-width="1.4"/>
   <line x1="290.7" y1="338" x2="290.7" y2="378" stroke="#d97706" stroke-width="1.4"/>
-  <text x="157" y="375" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>8 GB</text>
-  <text x="291" y="375" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>16 GB</text>
-  <rect x="458" y="92" width="558" height="332" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="737" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" ${halo}>THE LEDGER, WORKED</text>${lines}
-  <text x="520" y="452" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>dedup shrinks the bill; it does not close the gap — overcommit is a statistical bet, the honest lever behind cloud oversubscription</text>
+  <text x="157" y="375" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>8 GB</text>
+  <text x="291" y="375" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>16 GB</text>
+  <rect x="458" y="92" width="558" height="332" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="737" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" ${halo}>THE LEDGER, WORKED</text>${lines}
+  <text x="520" y="452" text-anchor="middle" font-size="11" fill="#059669" ${halo}>dedup shrinks the bill; it does not close the gap — overcommit is a statistical bet, the honest lever behind cloud oversubscription</text>
 </svg>`
 }
 
@@ -3699,49 +3699,49 @@ function os9RDoorstepSvg(): string {
     const c = chips[i]
     const x = 24 + i * 118
     const cx = x + 52
-    const fill = c.hot ? '#ffedd5' : '#fef3c7'
-    const stroke = c.hot ? '#ea580c' : '#16a34a'
+    const fill = c.hot ? '#e2e8f0' : '#e2e8f0'
+    const stroke = c.hot ? '#7c3aed' : '#2563eb'
     body += `
 <rect x="${x}" y="96" width="104" height="96" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${c.hot ? 1.8 : 1.4}"/>
-<text x="${cx}" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>${c.n}</text>
-<text x="${cx}" y="136" text-anchor="middle" font-size="10" fill="#166534">${c.l[0]}</text>
-<text x="${cx}" y="152" text-anchor="middle" font-size="10" fill="#166534">${c.l[1]}</text>`
+<text x="${cx}" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>${c.n}</text>
+<text x="${cx}" y="136" text-anchor="middle" font-size="10" fill="#1e293b">${c.l[0]}</text>
+<text x="${cx}" y="152" text-anchor="middle" font-size="10" fill="#1e293b">${c.l[1]}</text>`
   }
   return `<svg viewBox="0 0 1240 590" role="img" aria-label="The dependency route into chapter 10: nine chapter chips in a row — chapter 1 the dual-mode manager, chapter 2 processes, threads and uid, chapter 3 scheduling and the Gantt traces, chapter 4 synchronization and its tools, chapter 5 deadlock and the banker’s tables, chapter 6 memory, page tables and fault arithmetic, chapter 7 files and I/O with the inode, chapter 8 the Linux pole with /etc and /dev, and chapter 9 highlighted as this unit, the trust work — flowing into chapter 10’s tall door panel: the synthesis and the doorstep, holding the manager on one page from boot to file with the mechanisms beside it, and the craft census of Gantt traces, banker’s tables and fault arithmetic. The bridges the unit cashed are named beneath the chips: chapter 1’s mode bit to the ring ladder, chapter 2’s uid to the domain, chapter 6’s page tables to the guest’s shadow tables, chapter 8’s /etc to the shadow file. From the door, two paths lead to the doorsteps: Distributed Systems, which networks the managers — processors that share neither memory nor clock, joined by network — and Cloud Computing, which rents the managers at scale, with 9.3’s virtual machines handed over at the door. The case studies continue on the Drive." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="78" r="2"/><circle cx="620" cy="72" r="2"/><circle cx="1050" cy="80" r="2"/>
     <circle cx="120" cy="520" r="2"/><circle cx="700" cy="540" r="2"/><circle cx="1180" cy="520" r="2"/>
   </g>
-  <text x="620" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE DEPENDENCY ROUTE — chapters 1 through 9 into chapter 10’s door</text>
-  <text x="620" y="56" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>nine chapters of machinery, one door — and the two shelves the door opens onto</text>${body}
+  <text x="620" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE DEPENDENCY ROUTE — chapters 1 through 9 into chapter 10’s door</text>
+  <text x="620" y="56" text-anchor="middle" font-size="12" fill="#059669" ${halo}>nine chapters of machinery, one door — and the two shelves the door opens onto</text>${body}
   <line x1="1074" y1="144" x2="1086" y2="144" stroke="#d97706" stroke-width="1.8"/>${head(1088, 144, 1, 0, '#d97706')}
-  <rect x="1092" y="96" width="124" height="280" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="1154" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo}>CH. 10</text>
-  <text x="1154" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>THE SYNTHESIS</text>
-  <text x="1154" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>AND THE DOORSTEP</text>
-  <line x1="1104" y1="180" x2="1204" y2="180" stroke="#fcd34d" stroke-width="1"/>
-  <text x="1154" y="200" text-anchor="middle" font-size="9.5" fill="#166534">the manager on</text>
-  <text x="1154" y="215" text-anchor="middle" font-size="9.5" fill="#166534">one page — boot</text>
-  <text x="1154" y="230" text-anchor="middle" font-size="9.5" fill="#166534">to file, the</text>
-  <text x="1154" y="245" text-anchor="middle" font-size="9.5" fill="#166534">mechanisms beside</text>
-  <text x="1154" y="260" text-anchor="middle" font-size="9.5" fill="#166534">the craft census:</text>
-  <text x="1154" y="275" text-anchor="middle" font-size="9.5" fill="#166534">Gantt · banker’s</text>
-  <text x="1154" y="290" text-anchor="middle" font-size="9.5" fill="#166534">· fault arithmetic</text>
-  <text x="548" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>the bridges the unit cashed: ch.1’s mode bit → the ring ladder · ch.2’s uid → the domain · ch.6’s page tables → the guest’s shadow tables · ch.8’s /etc → the shadow file</text>
-  <text x="548" y="238" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the craft census at the door: Gantt traces (ch. 3) · banker’s tables (ch. 5) · fault arithmetic (ch. 6) — the book’s engines at gate-exam level</text>
+  <rect x="1092" y="96" width="124" height="280" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="1154" y="120" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>CH. 10</text>
+  <text x="1154" y="140" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>THE SYNTHESIS</text>
+  <text x="1154" y="156" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>AND THE DOORSTEP</text>
+  <line x1="1104" y1="180" x2="1204" y2="180" stroke="#94a3b8" stroke-width="1"/>
+  <text x="1154" y="200" text-anchor="middle" font-size="9.5" fill="#1e293b">the manager on</text>
+  <text x="1154" y="215" text-anchor="middle" font-size="9.5" fill="#1e293b">one page — boot</text>
+  <text x="1154" y="230" text-anchor="middle" font-size="9.5" fill="#1e293b">to file, the</text>
+  <text x="1154" y="245" text-anchor="middle" font-size="9.5" fill="#1e293b">mechanisms beside</text>
+  <text x="1154" y="260" text-anchor="middle" font-size="9.5" fill="#1e293b">the craft census:</text>
+  <text x="1154" y="275" text-anchor="middle" font-size="9.5" fill="#1e293b">Gantt · banker’s</text>
+  <text x="1154" y="290" text-anchor="middle" font-size="9.5" fill="#1e293b">· fault arithmetic</text>
+  <text x="548" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>the bridges the unit cashed: ch.1’s mode bit → the ring ladder · ch.2’s uid → the domain · ch.6’s page tables → the guest’s shadow tables · ch.8’s /etc → the shadow file</text>
+  <text x="548" y="238" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the craft census at the door: Gantt traces (ch. 3) · banker’s tables (ch. 5) · fault arithmetic (ch. 6) — the book’s engines at gate-exam level</text>
   <path d="M 1154 378 L 1154 400 L 340 400" fill="none" stroke="#d97706" stroke-width="1.8"/>
   <path d="M 1154 400 L 900 400" fill="none" stroke="#d97706" stroke-width="1.8"/>${head(340, 414, 0, 1, '#d97706')}${head(900, 414, 0, 1, '#d97706')}
-  <rect x="140" y="420" width="400" height="104" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="340" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>THE DOORSTEP · DISTRIBUTED SYSTEMS</text>
-  <text x="340" y="466" text-anchor="middle" font-size="10.5" fill="#166534">networks the managers —</text>
-  <text x="340" y="482" text-anchor="middle" font-size="10.5" fill="#166534">processors that share neither</text>
-  <text x="340" y="498" text-anchor="middle" font-size="10.5" fill="#166534">memory nor clock, joined by network</text>
-  <rect x="700" y="420" width="400" height="104" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="900" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>THE DOORSTEP · CLOUD COMPUTING</text>
-  <text x="900" y="466" text-anchor="middle" font-size="10.5" fill="#166534">rents the managers at scale —</text>
-  <text x="900" y="482" text-anchor="middle" font-size="10.5" fill="#166534">9.3’s virtual machines handed</text>
-  <text x="900" y="498" text-anchor="middle" font-size="10.5" fill="#166534">over at the door</text>
-  <text x="620" y="560" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>the case studies continue on the Drive — the book’s craft moves from the page to the terminal</text>
+  <rect x="140" y="420" width="400" height="104" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="340" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>THE DOORSTEP · DISTRIBUTED SYSTEMS</text>
+  <text x="340" y="466" text-anchor="middle" font-size="10.5" fill="#1e293b">networks the managers —</text>
+  <text x="340" y="482" text-anchor="middle" font-size="10.5" fill="#1e293b">processors that share neither</text>
+  <text x="340" y="498" text-anchor="middle" font-size="10.5" fill="#1e293b">memory nor clock, joined by network</text>
+  <rect x="700" y="420" width="400" height="104" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="900" y="444" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>THE DOORSTEP · CLOUD COMPUTING</text>
+  <text x="900" y="466" text-anchor="middle" font-size="10.5" fill="#1e293b">rents the managers at scale —</text>
+  <text x="900" y="482" text-anchor="middle" font-size="10.5" fill="#1e293b">9.3’s virtual machines handed</text>
+  <text x="900" y="498" text-anchor="middle" font-size="10.5" fill="#1e293b">over at the door</text>
+  <text x="620" y="560" text-anchor="middle" font-size="11" fill="#059669" ${halo}>the case studies continue on the Drive — the book’s craft moves from the page to the terminal</text>
 </svg>`
 }
 

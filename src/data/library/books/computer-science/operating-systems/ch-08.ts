@@ -47,10 +47,10 @@ function os81SingleTreeSvg(): string {
     .map(([name, line, note], i) => {
       const y = 136 + i * 74
       return `<line x1="30" y1="${y + 33}" x2="52" y2="${y + 33}" stroke="#d97706" stroke-width="1.4"/>
-  <rect x="52" y="${y}" width="316" height="66" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="66" y="${y + 20}" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="66" y="${y + 38}" font-size="10.5" fill="#0f766e" ${halo} ${F}>${line}</text>
-  <text x="66" y="${y + 54}" font-size="10" fill="#65a30d" ${F}>${note}</text>`
+  <rect x="52" y="${y}" width="316" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="66" y="${y + 20}" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="66" y="${y + 38}" font-size="10.5" fill="#334155" ${halo} ${F}>${line}</text>
+  <text x="66" y="${y + 54}" font-size="10" fill="#64748b" ${F}>${note}</text>`
     })
     .join('\n  ')
   const rightCol = dirs
@@ -58,32 +58,32 @@ function os81SingleTreeSvg(): string {
     .map(([name, line, note], i) => {
       const y = 136 + i * 74
       return `<line x1="730" y1="${y + 33}" x2="708" y2="${y + 33}" stroke="#d97706" stroke-width="1.4"/>
-  <rect x="392" y="${y}" width="316" height="66" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="406" y="${y + 20}" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="406" y="${y + 38}" font-size="10.5" fill="#0f766e" ${halo} ${F}>${line}</text>
-  <text x="406" y="${y + 54}" font-size="10" fill="#65a30d" ${F}>${note}</text>`
+  <rect x="392" y="${y}" width="316" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="406" y="${y + 20}" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="406" y="${y + 38}" font-size="10.5" fill="#334155" ${halo} ${F}>${line}</text>
+  <text x="406" y="${y + 54}" font-size="10" fill="#64748b" ${F}>${note}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 584" role="img" aria-label="The single tree: the root directory / at the top, with the eight FHS directories as two columns of branches — /bin the binaries, /etc the configuration, /home the users, /var the variable data, /usr the bulk, /tmp the scratch, /proc the live kernel view, /dev the devices. Two lower bands: mount grafts a filesystem into the tree at a mount point, never a new drive letter — the 8.4 contrast; and path resolution from the root down — /var/log/syslog equals the root, then var, then its log child, then the syslog file." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SINGLE TREE — ONE ROOT, THE FHS CENSUS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SINGLE TREE — ONE ROOT, THE FHS CENSUS</text>
 
-  <rect x="310" y="42" width="140" height="34" rx="8" fill="#16a34a"/>
+  <rect x="310" y="42" width="140" height="34" rx="8" fill="#2563eb"/>
   <text x="380" y="64" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>/ — the root</text>
-  <line x1="380" y1="76" x2="380" y2="102" stroke="#16a34a" stroke-width="1.6"/>
-  <line x1="30" y1="102" x2="730" y2="102" stroke="#16a34a" stroke-width="1.6"/>
+  <line x1="380" y1="76" x2="380" y2="102" stroke="#2563eb" stroke-width="1.6"/>
+  <line x1="30" y1="102" x2="730" y2="102" stroke="#2563eb" stroke-width="1.6"/>
   <line x1="30" y1="102" x2="30" y2="391" stroke="#d97706" stroke-width="1.4"/>
   <line x1="730" y1="102" x2="730" y2="391" stroke="#d97706" stroke-width="1.4"/>
 
   ${leftCol}
   ${rightCol}
 
-  <rect x="24" y="444" width="712" height="58" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="466" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>MOUNT GRAFTS A FILESYSTEM INTO THE TREE — at a mount point, as a subtree</text>
-  <text x="380" y="486" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>a new disk never appears as a new drive letter — one namespace for everything (the 8.4 contrast)</text>
+  <rect x="24" y="444" width="712" height="58" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="466" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>MOUNT GRAFTS A FILESYSTEM INTO THE TREE — at a mount point, as a subtree</text>
+  <text x="380" y="486" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>a new disk never appears as a new drive letter — one namespace for everything (the 8.4 contrast)</text>
 
-  <rect x="24" y="514" width="712" height="58" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="536" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo} ${F}>PATH RESOLUTION — /var/log/syslog = / → var → log → syslog</text>
-  <text x="380" y="556" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>resolved from the root down, one hop per name: the root, its var child, the log child, the syslog file</text>
+  <rect x="24" y="514" width="712" height="58" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="536" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo} ${F}>PATH RESOLUTION — /var/log/syslog = / → var → log → syslog</text>
+  <text x="380" y="556" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>resolved from the root down, one hop per name: the root, its var child, the log child, the syslog file</text>
 </svg>`
 }
 
@@ -94,9 +94,9 @@ function os81PathWalkSvg(): string {
   const dirBoxes = dirNames
     .map((name, i) => {
       const x = 126 + i * 104
-      return `<rect x="${x}" y="100" width="98" height="52" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
+      return `<rect x="${x}" y="100" width="98" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
   <text x="${x + 49}" y="119" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${F}>${i + 1}</text>
-  <text x="${x + 49}" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>`
+  <text x="${x + 49}" y="141" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>`
     })
     .join('\n  ')
   const walkCells = (y: number, marks: string[]) =>
@@ -106,41 +106,41 @@ function os81PathWalkSvg(): string {
         const hit = m.startsWith('*')
         const label = hit ? m.slice(1) : m
         if (hit) {
-          return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="${x + 49}" y="${y + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>${label}</text>
-  <text x="${x + 49}" y="${y + 37}" text-anchor="middle" font-size="10" font-weight="700" fill="#ea580c" ${F}>FIRST MATCH</text>`
+          return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="${x + 49}" y="${y + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>${label}</text>
+  <text x="${x + 49}" y="${y + 37}" text-anchor="middle" font-size="10" font-weight="700" fill="#7c3aed" ${F}>FIRST MATCH</text>`
         }
         const later = m === 'not reached'
-        return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.1"${later ? ' stroke-dasharray="4 3"' : ''}/>
-  <text x="${x + 49}" y="${y + 28}" text-anchor="middle" font-size="10" fill="${later ? '#0f766e' : '#65a30d'}" ${F}>${label}</text>`
+        return `<rect x="${x}" y="${y}" width="98" height="46" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.1"${later ? ' stroke-dasharray="4 3"' : ''}/>
+  <text x="${x + 49}" y="${y + 28}" text-anchor="middle" font-size="10" fill="${later ? '#334155' : '#64748b'}" ${F}>${label}</text>`
       })
       .join('\n  ')
   return `<svg viewBox="0 0 760 430" role="img" aria-label="The PATH walk: the ordered list PATH equals /usr/local/sbin, /usr/local/bin, /usr/sbin, /usr/bin, /sbin, /bin, drawn as six numbered directories searched left to right. Below, two resolution traces: ls misses in the first three directories and is found at /usr/bin — the first match; ifconfig is found one lane earlier at /usr/sbin; the later directories are never reached. A red band names the shadow attack: a fake ls planted in /usr/local/bin, searched second, runs instead of the real /usr/bin/ls — the first match wins. A teal band explains the local lanes: /usr/local holds the administrator’s own software, searched before the system’s." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE PATH WALK — THE ORDERED LIST, FIRST MATCH WINS</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PATH WALK — THE ORDERED LIST, FIRST MATCH WINS</text>
 
-  <rect x="36" y="36" width="688" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>PATH = /usr/local/sbin : /usr/local/bin : /usr/sbin : /usr/bin : /sbin : /bin</text>
-  <text x="380" y="70" text-anchor="middle" font-size="10" fill="#65a30d" ${F}>the ordered list — searched left to right, colon by colon</text>
+  <rect x="36" y="36" width="688" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="54" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>PATH = /usr/local/sbin : /usr/local/bin : /usr/sbin : /usr/bin : /sbin : /bin</text>
+  <text x="380" y="70" text-anchor="middle" font-size="10" fill="#64748b" ${F}>the ordered list — searched left to right, colon by colon</text>
 
   ${dirBoxes}
 
-  <rect x="26" y="168" width="92" height="46" rx="8" fill="#16a34a"/>
+  <rect x="26" y="168" width="92" height="46" rx="8" fill="#2563eb"/>
   <text x="72" y="189" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>ls</text>
   <text x="72" y="205" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the walk</text>
   ${walkCells(168, ['no ls', 'no ls', 'no ls', '*ls', 'not reached', 'not reached'])}
 
-  <rect x="26" y="226" width="92" height="46" rx="8" fill="#16a34a"/>
+  <rect x="26" y="226" width="92" height="46" rx="8" fill="#2563eb"/>
   <text x="72" y="247" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>ifconfig</text>
   <text x="72" y="263" text-anchor="middle" font-size="9.5" fill="#ffffff" ${F}>the walk</text>
   ${walkCells(226, ['no ifconfig', 'no ifconfig', '*ifconfig', 'not reached', 'not reached', 'not reached'])}
 
-  <rect x="36" y="290" width="688" height="64" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="36" y="290" width="688" height="64" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
   <text x="380" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE SHADOW ATTACK — a fake ls planted in /usr/local/bin (searched second) runs INSTEAD of /usr/bin/ls</text>
-  <text x="380" y="334" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the first match wins — order is the security; useradd, like ifconfig, resolves at /usr/sbin, the admin lane</text>
+  <text x="380" y="334" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the first match wins — order is the security; useradd, like ifconfig, resolves at /usr/sbin, the admin lane</text>
 
-  <rect x="36" y="366" width="688" height="48" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${F}>WHY THE LOCAL LANES COME FIRST</text>
-  <text x="380" y="402" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>/usr/local is where the administrator’s own software goes — searched before the system’s /usr/bin</text>
+  <rect x="36" y="366" width="688" height="48" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${F}>WHY THE LOCAL LANES COME FIRST</text>
+  <text x="380" y="402" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>/usr/local is where the administrator’s own software goes — searched before the system’s /usr/bin</text>
 </svg>`
 }
 
@@ -326,51 +326,51 @@ function os81DotDotWalkSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
     <marker id="os81dG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
     </marker>
   </defs>
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE DOT-DOT WALK — CLIMBING TOWARD THE ROOT</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE DOT-DOT WALK — CLIMBING TOWARD THE ROOT</text>
 
   <path d="M 680 96 Q 592 40 505 96" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81dA)"/>
-  <rect x="522" y="40" width="140" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="522" y="40" width="140" height="20" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
   <text x="592" y="54" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706" ${F}>.. once → /home/ash</text>
 
   <path d="M 505 96 Q 377 30 250 96" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81dA)"/>
-  <rect x="307" y="22" width="140" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="307" y="22" width="140" height="20" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
   <text x="377" y="36" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706" ${F}>.. twice → /home</text>
 
   <path d="M 250 96 Q 162 22 85 96" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81dA)"/>
-  <rect x="92" y="10" width="120" height="20" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
+  <rect x="92" y="10" width="120" height="20" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
   <text x="152" y="24" text-anchor="middle" font-size="9.5" font-weight="700" fill="#d97706" ${F}>.. thrice → /</text>
 
-  <rect x="40" y="96" width="90" height="44" rx="8" fill="#16a34a"/>
+  <rect x="40" y="96" width="90" height="44" rx="8" fill="#2563eb"/>
   <text x="85" y="123" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" ${F}>/</text>
-  <line x1="130" y1="118" x2="248" y2="118" stroke="#16a34a" stroke-width="1.6" marker-end="url(#os81dG)"/>
-  <rect x="250" y="96" width="110" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="305" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>home</text>
-  <line x1="360" y1="118" x2="448" y2="118" stroke="#16a34a" stroke-width="1.6" marker-end="url(#os81dG)"/>
-  <rect x="450" y="96" width="110" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="505" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>ash</text>
-  <line x1="560" y1="118" x2="628" y2="118" stroke="#16a34a" stroke-width="1.6" marker-end="url(#os81dG)"/>
-  <rect x="630" y="96" width="100" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="680" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>bin</text>
-  <text x="380" y="160" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the three-deep path: home · ash · bin — each box the child of the one to its left</text>
+  <line x1="130" y1="118" x2="248" y2="118" stroke="#2563eb" stroke-width="1.6" marker-end="url(#os81dG)"/>
+  <rect x="250" y="96" width="110" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="305" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>home</text>
+  <line x1="360" y1="118" x2="448" y2="118" stroke="#2563eb" stroke-width="1.6" marker-end="url(#os81dG)"/>
+  <rect x="450" y="96" width="110" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="505" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>ash</text>
+  <line x1="560" y1="118" x2="628" y2="118" stroke="#2563eb" stroke-width="1.6" marker-end="url(#os81dG)"/>
+  <rect x="630" y="96" width="100" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="680" y="123" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>bin</text>
+  <text x="380" y="160" text-anchor="middle" font-size="10" fill="#334155" ${F}>the three-deep path: home · ash · bin — each box the child of the one to its left</text>
 
-  <line x1="85" y1="140" x2="85" y2="152" stroke="#ea580c" stroke-width="1.4"/>
-  <rect x="25" y="152" width="120" height="22" rx="11" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="85" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ea580c" ${F}>.. again: stays /</text>
+  <line x1="85" y1="140" x2="85" y2="152" stroke="#7c3aed" stroke-width="1.4"/>
+  <rect x="25" y="152" width="120" height="22" rx="11" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="85" y="167" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed" ${F}>.. again: stays /</text>
 
-  <rect x="26" y="190" width="708" height="168" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>THE CLIMB, STEP BY STEP — from /home/ash/bin</text>
-  <text x="380" y="234" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>start: /home/ash/bin — three names deep (home · ash · bin)</text>
-  <text x="380" y="256" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>.. once → /home/ash (bin’s parent)</text>
-  <text x="380" y="278" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>.. twice → /home (ash’s parent)</text>
-  <text x="380" y="300" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>.. three times → / (home’s parent — the root)</text>
-  <text x="380" y="322" text-anchor="middle" font-size="10.5" font-weight="700" fill="#65a30d" ${F}>a fourth .. stays at / — the root is its own parent</text>
+  <rect x="26" y="190" width="708" height="168" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="212" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>THE CLIMB, STEP BY STEP — from /home/ash/bin</text>
+  <text x="380" y="234" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>start: /home/ash/bin — three names deep (home · ash · bin)</text>
+  <text x="380" y="256" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>.. once → /home/ash (bin’s parent)</text>
+  <text x="380" y="278" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>.. twice → /home (ash’s parent)</text>
+  <text x="380" y="300" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>.. three times → / (home’s parent — the root)</text>
+  <text x="380" y="322" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748b" ${F}>a fourth .. stays at / — the root is its own parent</text>
 
-  <rect x="26" y="370" width="708" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="388" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>THE RULE — .. at the root stays the root</text>
-  <text x="380" y="404" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the walk is total: every climb ends at / and rests there — no failure, no escape above the tree</text>
+  <rect x="26" y="370" width="708" height="44" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="388" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE RULE — .. at the root stays the root</text>
+  <text x="380" y="404" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the walk is total: every climb ends at / and rests there — no failure, no escape above the tree</text>
 </svg>`
 }
 
@@ -380,42 +380,42 @@ function os81PermissionsTrioSvg(): string {
   const cellX = [104, 150, 196, 250, 296, 342, 396, 442, 488]
   const modeRow = (y: number, digits: string, cells: string[], triplet: string, use: string) => {
     const cellSvg = cells
-      .map((ch, i) => `<rect x="${cellX[i]}" y="${y + 8}" width="42" height="40" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="${cellX[i] + 21}" y="${y + 34}" text-anchor="middle" font-size="13" font-weight="700" fill="${ch === '-' ? '#65a30d' : '#166534'}" ${halo} ${F}>${ch}</text>`)
+      .map((ch, i) => `<rect x="${cellX[i]}" y="${y + 8}" width="42" height="40" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="${cellX[i] + 21}" y="${y + 34}" text-anchor="middle" font-size="13" font-weight="700" fill="${ch === '-' ? '#64748b' : '#1e293b'}" ${halo} ${F}>${ch}</text>`)
       .join('\n  ')
-    return `<rect x="36" y="${y + 8}" width="56" height="40" rx="6" fill="#16a34a"/>
+    return `<rect x="36" y="${y + 8}" width="56" height="40" rx="6" fill="#2563eb"/>
   <text x="64" y="${y + 34}" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff" ${F}>${digits}</text>
   ${cellSvg}
-  <text x="640" y="${y + 26}" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>${triplet}</text>
-  <text x="640" y="${y + 44}" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>${use}</text>`
+  <text x="640" y="${y + 26}" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>${triplet}</text>
+  <text x="640" y="${y + 44}" text-anchor="middle" font-size="10" fill="#334155" ${F}>${use}</text>`
   }
   return `<svg viewBox="0 0 760 510" role="img" aria-label="The permissions trio: three class columns — user the owner, group, other everyone else — each with r, w, x slots priced 4, 2, 1. Three pinned modes expanded row by row: 755 equals rwx r-x r-x, for directories and programs; 644 equals rw- r-- r--, the everyday file; 700 equals rwx with dashes for group and other, the private directory. A price band gives 7 is 4+2+1, 6 is 4+2, 5 is 4+1, 4 is 4, 0 is 0; a walk band: on a 644 file the other class reads only, group reads only, the owner reads and writes; and a command band: chmod 644 sets all nine bits at once." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE PERMISSIONS TRIO — r = 4 · w = 2 · x = 1 PER CLASS</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PERMISSIONS TRIO — r = 4 · w = 2 · x = 1 PER CLASS</text>
 
-  <text x="64" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>the mode</text>
-  <text x="171" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>user — the owner</text>
-  <text x="317" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>group</text>
-  <text x="463" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>other — everyone</text>
-  <text x="640" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>read aloud</text>
+  <text x="64" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>the mode</text>
+  <text x="171" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>user — the owner</text>
+  <text x="317" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>group</text>
+  <text x="463" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>other — everyone</text>
+  <text x="640" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>read aloud</text>
 
   ${modeRow(60, '755', ['r', 'w', 'x', 'r', '-', 'x', 'r', '-', 'x'], 'rwxr-xr-x', 'directories and programs')}
   ${modeRow(132, '644', ['r', 'w', '-', 'r', '-', '-', 'r', '-', '-'], 'rw-r--r--', 'the everyday file')}
   ${modeRow(204, '700', ['r', 'w', 'x', '-', '-', '-', '-', '-', '-'], 'rwx------', 'the private directory')}
 
-  <rect x="36" y="276" width="688" height="72" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="36" y="276" width="688" height="72" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
   <text x="380" y="296" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${halo} ${F}>THE PRICE — one digit per class, classes left to right: user · group · other</text>
-  <text x="380" y="316" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>r = 4 · w = 2 · x = 1 → 7 = rwx (4+2+1) · 6 = rw- (4+2) · 5 = r-x (4+1) · 4 = r-- · 0 = ---</text>
-  <text x="380" y="334" text-anchor="middle" font-size="10" fill="#65a30d" ${F}>price each triplet, then read the three digits left to right — that is the whole octal mode</text>
+  <text x="380" y="316" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>r = 4 · w = 2 · x = 1 → 7 = rwx (4+2+1) · 6 = rw- (4+2) · 5 = r-x (4+1) · 4 = r-- · 0 = ---</text>
+  <text x="380" y="334" text-anchor="middle" font-size="10" fill="#64748b" ${F}>price each triplet, then read the three digits left to right — that is the whole octal mode</text>
 
-  <rect x="36" y="360" width="688" height="86" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo} ${F}>THE 644 WALK — who may do what to the everyday file</text>
-  <text x="380" y="400" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the other class holds r-- → READ ONLY — anyone may read the file, and nobody else may change a byte</text>
-  <text x="380" y="418" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the group class holds r-- → read only — the same deal as the world</text>
-  <text x="380" y="436" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the owner holds rw- → read AND write — the only class that may change the file</text>
+  <rect x="36" y="360" width="688" height="86" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="380" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo} ${F}>THE 644 WALK — who may do what to the everyday file</text>
+  <text x="380" y="400" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the other class holds r-- → READ ONLY — anyone may read the file, and nobody else may change a byte</text>
+  <text x="380" y="418" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the group class holds r-- → read only — the same deal as the world</text>
+  <text x="380" y="436" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the owner holds rw- → read AND write — the only class that may change the file</text>
 
-  <rect x="36" y="458" width="688" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="476" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>THE COMMAND — chmod 644 file: the absolute form sets all nine bits at once</text>
-  <text x="380" y="492" text-anchor="middle" font-size="10" fill="#166534" ${F}>chmod 755 for directories and programs · chmod 700 for the private directory — the three you will actually type</text>
+  <rect x="36" y="458" width="688" height="44" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="476" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE COMMAND — chmod 644 file: the absolute form sets all nine bits at once</text>
+  <text x="380" y="492" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>chmod 755 for directories and programs · chmod 700 for the private directory — the three you will actually type</text>
 </svg>`
 }
 
@@ -554,63 +554,63 @@ function os81ShellReplSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
     <marker id="os81rG" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#16a34a"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#2563eb"/>
     </marker>
     <marker id="os81rO" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
-      <path d="M 0 0 L 10 5 L 0 10 z" fill="#ea580c"/>
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#7c3aed"/>
     </marker>
   </defs>
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SHELL LEVER — THE REPL CYCLE</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SHELL LEVER — THE REPL CYCLE</text>
 
-  <path d="M 636 92 L 636 60 L 104 60 L 104 88" fill="none" stroke="#16a34a" stroke-width="1.4" marker-end="url(#os81rG)"/>
-  <text x="370" y="52" text-anchor="middle" font-size="10" fill="#0f766e" ${halo} ${F}>the prompt returns — the loop begins again</text>
+  <path d="M 636 92 L 636 60 L 104 60 L 104 88" fill="none" stroke="#2563eb" stroke-width="1.4" marker-end="url(#os81rG)"/>
+  <text x="370" y="52" text-anchor="middle" font-size="10" fill="#334155" ${halo} ${F}>the prompt returns — the loop begins again</text>
 
-  <rect x="56" y="92" width="96" height="54" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="104" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>read</text>
-  <text x="104" y="132" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>the line, as typed</text>
+  <rect x="56" y="92" width="96" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="104" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>read</text>
+  <text x="104" y="132" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>the line, as typed</text>
   <line x1="152" y1="119" x2="170" y2="119" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
-  <rect x="172" y="92" width="120" height="54" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="232" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>expand</text>
-  <text x="232" y="132" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>glob · variable · quote</text>
+  <rect x="172" y="92" width="120" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="232" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>expand</text>
+  <text x="232" y="132" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>glob · variable · quote</text>
   <line x1="292" y1="119" x2="310" y2="119" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
-  <rect x="312" y="92" width="132" height="54" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="378" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>resolve</text>
-  <text x="378" y="132" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>through PATH — first match</text>
+  <rect x="312" y="92" width="132" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="378" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>resolve</text>
+  <text x="378" y="132" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>through PATH — first match</text>
   <line x1="444" y1="119" x2="462" y2="119" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
-  <rect x="464" y="92" width="100" height="54" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="514" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>fork</text>
-  <text x="514" y="132" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>make the child</text>
+  <rect x="464" y="92" width="100" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="514" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>fork</text>
+  <text x="514" y="132" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>make the child</text>
   <line x1="564" y1="119" x2="582" y2="119" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
-  <rect x="584" y="92" width="104" height="54" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="636" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>wait</text>
-  <text x="636" y="132" text-anchor="middle" font-size="9.5" fill="#65a30d" ${F}>for the exit status</text>
+  <rect x="584" y="92" width="104" height="54" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="636" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>wait</text>
+  <text x="636" y="132" text-anchor="middle" font-size="9.5" fill="#64748b" ${F}>for the exit status</text>
 
-  <line x1="514" y1="146" x2="514" y2="206" stroke="#ea580c" stroke-width="1.6" marker-end="url(#os81rO)"/>
+  <line x1="514" y1="146" x2="514" y2="206" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#os81rO)"/>
 
-  <rect x="440" y="210" width="150" height="50" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="515" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo} ${F}>exec</text>
-  <text x="515" y="248" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>in the child — image replaced</text>
+  <rect x="440" y="210" width="150" height="50" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="515" y="230" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>exec</text>
+  <text x="515" y="248" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>in the child — image replaced</text>
   <line x1="590" y1="235" x2="606" y2="235" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
-  <rect x="610" y="210" width="130" height="50" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+  <rect x="610" y="210" width="130" height="50" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
   <text x="675" y="230" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${halo} ${F}>exit status</text>
-  <text x="675" y="248" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>the child’s last word</text>
+  <text x="675" y="248" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>the child’s last word</text>
   <line x1="675" y1="210" x2="675" y2="152" stroke="#d97706" stroke-width="1.6" marker-end="url(#os81rA)"/>
 
   <path d="M 378 146 C 420 186, 540 186, 596 150" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4" marker-end="url(#os81rA)"/>
   <text x="385" y="200" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" ${halo} ${F}>built-ins: run in the shell</text>
 
-  <rect x="36" y="286" width="688" height="56" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="380" y="306" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo} ${F}>THE CENSUS — read · expand (glob, variable, quote) · resolve through PATH · fork · exec in the child · wait</text>
-  <text x="380" y="326" text-anchor="middle" font-size="10" fill="#166534" ${F}>the pipeline character | of 8.3 wires one command’s stdout to the next’s stdin through the pipe</text>
+  <rect x="36" y="286" width="688" height="56" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="380" y="306" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo} ${F}>THE CENSUS — read · expand (glob, variable, quote) · resolve through PATH · fork · exec in the child · wait</text>
+  <text x="380" y="326" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the pipeline character | of 8.3 wires one command’s stdout to the next’s stdin through the pipe</text>
 
-  <rect x="36" y="352" width="688" height="46" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="380" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${halo} ${F}>THE SURVIVAL HONESTY — exec happens in the CHILD: the shell itself is never replaced</text>
-  <text x="380" y="388" text-anchor="middle" font-size="10" fill="#166534" ${F}>chapter 2’s fork and exec return as the lever’s load-bearing pair — fork makes the child, exec replaces it</text>
+  <rect x="36" y="352" width="688" height="46" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="380" y="370" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE SURVIVAL HONESTY — exec happens in the CHILD: the shell itself is never replaced</text>
+  <text x="380" y="388" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>chapter 2’s fork and exec return as the lever’s load-bearing pair — fork makes the child, exec replaces it</text>
 </svg>`
 }
 
@@ -907,53 +907,53 @@ function os82MountGraftSvg(): string {
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   return `<svg viewBox="0 0 720 330" role="img" aria-label="The mount graft: a standalone ext4 filesystem on the partition /dev/sdb1 is spliced into the single tree at the mount point /backup by the command mount /dev/sdb1 /backup. One tree, many filesystems — a path like /backup/docs/notes.txt then resolves root, backup, docs, notes, crossing filesystems without changing step." xmlns="http://www.w3.org/2000/svg">
   <g ${F}>
-  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">One tree, many filesystems — the mount graft</text>
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">One tree, many filesystems — the mount graft</text>
 
-  <rect x="16" y="44" width="200" height="232" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="116" y="68" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>the ext4 filesystem</text>
-  <text x="116" y="84" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>on the partition /dev/sdb1</text>
-  <text x="116" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>its own root</text>
-  <line x1="116" y1="116" x2="66" y2="152" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="116" y1="116" x2="116" y2="152" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="116" y1="116" x2="166" y2="152" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="66" y="170" text-anchor="middle" font-size="12" fill="#166534" ${halo}>docs/</text>
-  <text x="116" y="170" text-anchor="middle" font-size="12" fill="#166534" ${halo}>media/</text>
-  <text x="166" y="170" text-anchor="middle" font-size="12" fill="#166534" ${halo}>notes.txt</text>
-  <text x="116" y="252" text-anchor="middle" font-size="12" fill="#65a30d" ${halo}>no path from / reaches it yet</text>
+  <rect x="16" y="44" width="200" height="232" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="116" y="68" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>the ext4 filesystem</text>
+  <text x="116" y="84" text-anchor="middle" font-size="12" fill="#334155" ${halo}>on the partition /dev/sdb1</text>
+  <text x="116" y="110" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>its own root</text>
+  <line x1="116" y1="116" x2="66" y2="152" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="116" y1="116" x2="116" y2="152" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="116" y1="116" x2="166" y2="152" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="66" y="170" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>docs/</text>
+  <text x="116" y="170" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>media/</text>
+  <text x="166" y="170" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>notes.txt</text>
+  <text x="116" y="252" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>no path from / reaches it yet</text>
 
-  <text x="335" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c">the graft command</text>
-  <rect x="240" y="124" width="190" height="52" rx="6" fill="#fef3c7" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="335" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>mount</text>
-  <text x="335" y="164" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>/dev/sdb1 /backup</text>
-  <line x1="216" y1="150" x2="231" y2="150" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="240,150 231,146 231,154" fill="#ea580c"/>
-  <polyline points="335,176 335,204 584,204" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="590,204 582,200 582,208" fill="#ea580c"/>
+  <text x="335" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed">the graft command</text>
+  <rect x="240" y="124" width="190" height="52" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="335" y="146" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>mount</text>
+  <text x="335" y="164" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>/dev/sdb1 /backup</text>
+  <line x1="216" y1="150" x2="231" y2="150" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="240,150 231,146 231,154" fill="#7c3aed"/>
+  <polyline points="335,176 335,204 584,204" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="590,204 582,200 582,208" fill="#7c3aed"/>
 
-  <rect x="436" y="44" width="268" height="232" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="570" y="68" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>the single tree — one root</text>
-  <text x="570" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#166534" ${halo}>/</text>
-  <line x1="570" y1="114" x2="462" y2="132" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="570" y1="114" x2="510" y2="132" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="570" y1="114" x2="558" y2="132" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="570" y1="114" x2="606" y2="132" stroke="#16a34a" stroke-width="1.2"/>
-  <line x1="570" y1="114" x2="654" y2="132" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="462" y="146" text-anchor="middle" font-size="12" fill="#166534" ${halo}>bin</text>
-  <text x="510" y="146" text-anchor="middle" font-size="12" fill="#166534" ${halo}>etc</text>
-  <text x="558" y="146" text-anchor="middle" font-size="12" fill="#166534" ${halo}>home</text>
-  <text x="606" y="146" text-anchor="middle" font-size="12" fill="#166534" ${halo}>dev</text>
-  <text x="654" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo}>backup</text>
-  <line x1="654" y1="150" x2="654" y2="160" stroke="#ea580c" stroke-width="1.2"/>
-  <rect x="590" y="160" width="104" height="76" rx="4" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5,4"/>
-  <text x="642" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo}>grafted root</text>
-  <text x="642" y="196" text-anchor="middle" font-size="12" fill="#166534" ${halo}>docs/</text>
-  <text x="642" y="212" text-anchor="middle" font-size="12" fill="#166534" ${halo}>media/</text>
-  <text x="642" y="228" text-anchor="middle" font-size="12" fill="#166534" ${halo}>notes.txt</text>
-  <text x="570" y="254" text-anchor="middle" font-size="12" fill="#65a30d" ${halo}>backup was an ordinary directory —</text>
-  <text x="570" y="270" text-anchor="middle" font-size="12" fill="#65a30d" ${halo}>the door the graft was spliced into</text>
+  <rect x="436" y="44" width="268" height="232" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="570" y="68" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>the single tree — one root</text>
+  <text x="570" y="108" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b" ${halo}>/</text>
+  <line x1="570" y1="114" x2="462" y2="132" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="570" y1="114" x2="510" y2="132" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="570" y1="114" x2="558" y2="132" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="570" y1="114" x2="606" y2="132" stroke="#2563eb" stroke-width="1.2"/>
+  <line x1="570" y1="114" x2="654" y2="132" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="462" y="146" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>bin</text>
+  <text x="510" y="146" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>etc</text>
+  <text x="558" y="146" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>home</text>
+  <text x="606" y="146" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>dev</text>
+  <text x="654" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>backup</text>
+  <line x1="654" y1="150" x2="654" y2="160" stroke="#7c3aed" stroke-width="1.2"/>
+  <rect x="590" y="160" width="104" height="76" rx="4" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5,4"/>
+  <text x="642" y="178" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>grafted root</text>
+  <text x="642" y="196" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>docs/</text>
+  <text x="642" y="212" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>media/</text>
+  <text x="642" y="228" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>notes.txt</text>
+  <text x="570" y="254" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>backup was an ordinary directory —</text>
+  <text x="570" y="270" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>the door the graft was spliced into</text>
 
-  <text x="360" y="300" text-anchor="middle" font-size="12.5" fill="#0f766e">after the graft, a path like /backup/docs/notes.txt resolves from the root down —</text>
-  <text x="360" y="316" text-anchor="middle" font-size="12.5" fill="#166534">root → backup (the mount point) → docs → notes — crossing filesystems without changing step</text>
+  <text x="360" y="300" text-anchor="middle" font-size="12.5" fill="#334155">after the graft, a path like /backup/docs/notes.txt resolves from the root down —</text>
+  <text x="360" y="316" text-anchor="middle" font-size="12.5" fill="#1e293b">root → backup (the mount point) → docs → notes — crossing filesystems without changing step</text>
   </g>
 </svg>`
 }
@@ -962,24 +962,24 @@ function os82DeviceLedgerSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   const col = (x: number, name: string, sub: string, lsline: string, t1: string, t2: string, t3: string, t4: string): string =>
-    `<rect x="${x}" y="44" width="228" height="192" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="${x + 114}" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>${name}</text>
-  <text x="${x + 114}" y="86" text-anchor="middle" font-size="12" fill="#ea580c" ${halo}>${sub}</text>
-  <text x="${x + 114}" y="108" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>${lsline}</text>
-  <text x="${x + 114}" y="134" text-anchor="middle" font-size="12" fill="#166534" ${halo}>${t1}</text>
-  <text x="${x + 114}" y="152" text-anchor="middle" font-size="12" fill="#166534" ${halo}>${t2}</text>
-  <text x="${x + 114}" y="170" text-anchor="middle" font-size="12" fill="#166534" ${halo}>${t3}</text>
-  <text x="${x + 114}" y="188" text-anchor="middle" font-size="12" fill="#65a30d" ${halo}>${t4}</text>`
+    `<rect x="${x}" y="44" width="228" height="192" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="${x + 114}" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>${name}</text>
+  <text x="${x + 114}" y="86" text-anchor="middle" font-size="12" fill="#7c3aed" ${halo}>${sub}</text>
+  <text x="${x + 114}" y="108" text-anchor="middle" font-size="12" fill="#334155" ${halo}>${lsline}</text>
+  <text x="${x + 114}" y="134" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>${t1}</text>
+  <text x="${x + 114}" y="152" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>${t2}</text>
+  <text x="${x + 114}" y="170" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>${t3}</text>
+  <text x="${x + 114}" y="188" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>${t4}</text>`
   return `<svg viewBox="0 0 760 350" role="img" aria-label="The device ledger: three census columns — /dev/sda the block device (leading b, fixed chunks, random access, kernel-buffered, the whole first disk at 8, 0), /dev/tty the character stream (leading c, no size, no going back, the current process’s terminal), /dev/null the sink (1, 3, accepts everything, keeps nothing). The bottom band anatomizes the ls -l line brw-rw---- 1 root disk 8, 1 Sep 6 08:37 sda1: the letter b names the kind, 8 names the driver family, 1 names the instance — the comma where a size would be is the tell." xmlns="http://www.w3.org/2000/svg">
   <g ${F}>
-  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">The device ledger — three census columns, one tell</text>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">The device ledger — three census columns, one tell</text>
   ${col(16, '/dev/sda', 'block device — the leading b', 'brw-rw---- 1 root disk 8, 0', 'fixed-size chunks', 'random access to any block', 'kernel-buffered', 'the whole first disk (8, 0)')}
   ${col(266, '/dev/tty', 'character device — the leading c', 'crw-rw-rw- — a stream, no size', 'a stream of characters', 'no size — reads just read', 'cannot back up and re-read', 'the current process’s terminal')}
   ${col(516, '/dev/null', 'character device — the sink', 'crw-rw-rw- 1 root root 1, 3', 'accepts every byte', 'keeps nothing at all', 'the classic redirect target', 'write succeeds; data gone')}
-  <rect x="16" y="252" width="728" height="84" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="380" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo}>where a regular file shows its byte size, a device shows major, minor — the comma is the tell</text>
-  <text x="380" y="302" text-anchor="middle" font-size="13.5" fill="#166534" ${halo}>brw-rw---- 1 root disk 8, 1 Sep 6 08:37 sda1</text>
-  <text x="230" y="326" text-anchor="middle" font-size="12" fill="#ea580c" ${halo}>the letter b names the kind</text>
+  <rect x="16" y="252" width="728" height="84" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="380" y="274" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo}>where a regular file shows its byte size, a device shows major, minor — the comma is the tell</text>
+  <text x="380" y="302" text-anchor="middle" font-size="13.5" fill="#1e293b" ${halo}>brw-rw---- 1 root disk 8, 1 Sep 6 08:37 sda1</text>
+  <text x="230" y="326" text-anchor="middle" font-size="12" fill="#7c3aed" ${halo}>the letter b names the kind</text>
   <text x="424" y="326" text-anchor="middle" font-size="12" fill="#d97706" ${halo}>8 names the driver</text>
   <text x="580" y="326" text-anchor="middle" font-size="12" fill="#d97706" ${halo}>1 names the instance</text>
   </g>
@@ -1119,49 +1119,49 @@ function os82MajorMinorSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   const row = (y: number, node: string, minor: string, names: string): string =>
-    `<text x="93" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>${node}</text>
-  <text x="205" y="${y}" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>block</text>
-  <text x="300" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo}>8</text>
+    `<text x="93" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>${node}</text>
+  <text x="205" y="${y}" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>block</text>
+  <text x="300" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo}>8</text>
   <text x="380" y="${y}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706" ${halo}>${minor}</text>
-  <text x="552" y="${y}" text-anchor="middle" font-size="12.5" fill="#166534" ${halo}>${names}</text>`
+  <text x="552" y="${y}" text-anchor="middle" font-size="12.5" fill="#1e293b" ${halo}>${names}</text>`
   const hop = (x: number, l1: string, l2: string, stroke: string): string =>
-    `<rect x="${x}" y="244" width="156" height="40" rx="6" fill="#fef3c7" stroke="${stroke}" stroke-width="1.3"/>
-  <text x="${x + 78}" y="261" text-anchor="middle" font-size="12" fill="#166534" ${halo}>${l1}</text>
-  <text x="${x + 78}" y="277" text-anchor="middle" font-size="12" fill="#166534" ${halo}>${l2}</text>`
+    `<rect x="${x}" y="244" width="156" height="40" rx="6" fill="#e2e8f0" stroke="${stroke}" stroke-width="1.3"/>
+  <text x="${x + 78}" y="261" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>${l1}</text>
+  <text x="${x + 78}" y="277" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>${l2}</text>`
   return `<svg viewBox="0 0 720 340" role="img" aria-label="The sd family’s number table: sda block 8 0 the whole first disk; sda1 block 8 1 partition one of the first disk; sda2 block 8 2 partition two of the first disk. The major never moves — 8 is the one sd driver serving every node; the minor counts the instances. Below, the routing of a write to /dev/sda2: the node, then the kernel reads the major 8, then the sd driver takes the request, then the driver reads the minor 2 and serves partition two. Two numbers, two questions: who serves, which one." xmlns="http://www.w3.org/2000/svg">
   <g ${F}>
-  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">The sd family — one major, many minors</text>
-  <rect x="36" y="48" width="648" height="28" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>
-  <text x="93" y="67" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>node in /dev</text>
-  <text x="205" y="67" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>kind</text>
-  <text x="300" y="67" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>major</text>
-  <text x="380" y="67" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>minor</text>
-  <text x="552" y="67" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>what the minor names</text>
+  <text x="360" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">The sd family — one major, many minors</text>
+  <rect x="36" y="48" width="648" height="28" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>
+  <text x="93" y="67" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>node in /dev</text>
+  <text x="205" y="67" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>kind</text>
+  <text x="300" y="67" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>major</text>
+  <text x="380" y="67" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>minor</text>
+  <text x="552" y="67" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>what the minor names</text>
   ${row(95, 'sda', '0', 'the whole first disk')}
   ${row(125, 'sda1', '1', 'partition one of the first disk')}
   ${row(155, 'sda2', '2', 'partition two of the first disk')}
-  <rect x="36" y="48" width="648" height="118" fill="none" stroke="#fcd34d" stroke-width="1.2"/>
-  <line x1="150" y1="76" x2="150" y2="166" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="260" y1="76" x2="260" y2="166" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="340" y1="76" x2="340" y2="166" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="420" y1="76" x2="420" y2="166" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="36" y1="106" x2="684" y2="106" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="36" y1="136" x2="684" y2="136" stroke="#fcd34d" stroke-width="1"/>
-  <line x1="260" y1="174" x2="340" y2="174" stroke="#ea580c" stroke-width="2"/>
+  <rect x="36" y="48" width="648" height="118" fill="none" stroke="#94a3b8" stroke-width="1.2"/>
+  <line x1="150" y1="76" x2="150" y2="166" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="260" y1="76" x2="260" y2="166" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="340" y1="76" x2="340" y2="166" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="420" y1="76" x2="420" y2="166" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="36" y1="106" x2="684" y2="106" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="36" y1="136" x2="684" y2="136" stroke="#94a3b8" stroke-width="1"/>
+  <line x1="260" y1="174" x2="340" y2="174" stroke="#7c3aed" stroke-width="2"/>
   <line x1="340" y1="174" x2="420" y2="174" stroke="#d97706" stroke-width="2"/>
-  <text x="360" y="196" text-anchor="middle" font-size="12.5" fill="#ea580c" ${halo}>the major never moves — 8 is the one driver (the sd family) serving every node</text>
+  <text x="360" y="196" text-anchor="middle" font-size="12.5" fill="#7c3aed" ${halo}>the major never moves — 8 is the one driver (the sd family) serving every node</text>
   <text x="360" y="214" text-anchor="middle" font-size="12.5" fill="#d97706" ${halo}>the minor counts the family’s instances — 0, 1, 2: the disk, then its partitions</text>
-  ${hop(16, 'a write lands on', 'the node /dev/sda2', '#16a34a')}
+  ${hop(16, 'a write lands on', 'the node /dev/sda2', '#2563eb')}
   ${hop(196, 'the kernel reads', 'the major: 8', '#d97706')}
   ${hop(376, 'the sd driver', 'takes the request', '#d97706')}
-  ${hop(556, 'the driver reads', 'minor 2 — partition two', '#ea580c')}
-  <line x1="172" y1="264" x2="188" y2="264" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="196,264 188,260.5 188,267.5" fill="#ea580c"/>
-  <line x1="352" y1="264" x2="368" y2="264" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="376,264 368,260.5 368,267.5" fill="#ea580c"/>
-  <line x1="532" y1="264" x2="548" y2="264" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="556,264 548,260.5 548,267.5" fill="#ea580c"/>
-  <text x="360" y="314" text-anchor="middle" font-size="12.5" fill="#0f766e">two numbers, two questions — who serves (the major), which one (the minor)</text>
+  ${hop(556, 'the driver reads', 'minor 2 — partition two', '#7c3aed')}
+  <line x1="172" y1="264" x2="188" y2="264" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="196,264 188,260.5 188,267.5" fill="#7c3aed"/>
+  <line x1="352" y1="264" x2="368" y2="264" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="376,264 368,260.5 368,267.5" fill="#7c3aed"/>
+  <line x1="532" y1="264" x2="548" y2="264" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="556,264 548,260.5 548,267.5" fill="#7c3aed"/>
+  <text x="360" y="314" text-anchor="middle" font-size="12.5" fill="#334155">two numbers, two questions — who serves (the major), which one (the minor)</text>
   </g>
 </svg>`
 }
@@ -1171,39 +1171,39 @@ function os82UdevFlowSvg(): string {
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   return `<svg viewBox="0 0 760 320" role="img" aria-label="A hotplug arrival, from event to /dev entry: a USB flash drive is plugged in; the kernel emits a uevent (a captured one for the flash disk sde reads ACTION=change, DEVNAME=sde, MAJOR=8, MINOR=64, SUBSYSTEM=block — an arrival reads ACTION=add with the same field shapes); devtmpfs, kernel-side, makes the node at once in memory; udevd, user-side, loads the attributes, parses rules, sets permissions, links. /dev now shows the live entry sde (8, 64) plus the stable by-id symlink — a census of what the kernel actually sees, like /proc." xmlns="http://www.w3.org/2000/svg">
   <g ${F}>
-  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">A hotplug arrival — from event to /dev entry</text>
-  <rect x="16" y="52" width="150" height="88" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.3"/>
-  <text x="91" y="74" text-anchor="middle" font-size="12" fill="#166534" ${halo}>a USB flash drive</text>
-  <text x="91" y="90" text-anchor="middle" font-size="12" fill="#166534" ${halo}>is plugged in —</text>
-  <text x="91" y="106" text-anchor="middle" font-size="12" fill="#166534" ${halo}>hotplug: the kernel</text>
-  <text x="91" y="122" text-anchor="middle" font-size="12" fill="#166534" ${halo}>sees new hardware</text>
-  <line x1="166" y1="96" x2="190" y2="96" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="196,96 188,92.5 188,99.5" fill="#ea580c"/>
-  <rect x="196" y="52" width="180" height="88" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="286" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>the kernel emits a uevent</text>
-  <text x="286" y="92" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>ACTION=change</text>
-  <text x="286" y="106" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>DEVNAME=sde</text>
-  <text x="286" y="120" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>MAJOR=8 MINOR=64</text>
-  <text x="286" y="134" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>SUBSYSTEM=block</text>
-  <line x1="376" y1="96" x2="400" y2="96" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="406,96 398,92.5 398,99.5" fill="#ea580c"/>
-  <rect x="406" y="52" width="164" height="88" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="488" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>devtmpfs, kernel-side</text>
-  <text x="488" y="92" text-anchor="middle" font-size="12" fill="#166534" ${halo}>makes the node at once</text>
-  <text x="488" y="108" text-anchor="middle" font-size="12" fill="#166534" ${halo}>in memory — no waiting</text>
-  <text x="488" y="124" text-anchor="middle" font-size="12" fill="#65a30d" ${halo}>for user space</text>
-  <line x1="570" y1="96" x2="594" y2="96" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="600,96 592,92.5 592,99.5" fill="#ea580c"/>
-  <rect x="600" y="52" width="144" height="88" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.3"/>
-  <text x="672" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>udevd, user-side</text>
-  <text x="672" y="90" text-anchor="middle" font-size="12" fill="#166534" ${halo}>loads the attributes,</text>
-  <text x="672" y="106" text-anchor="middle" font-size="12" fill="#166534" ${halo}>parses rules, sets</text>
-  <text x="672" y="122" text-anchor="middle" font-size="12" fill="#166534" ${halo}>permissions, links</text>
-  <rect x="16" y="170" width="728" height="66" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="380" y="194" text-anchor="middle" font-size="12.5" fill="#166534" ${halo}>/dev now shows the live entry: sde (8, 64), plus the stable symlink /dev/disk/by-id/… → sde</text>
-  <text x="380" y="216" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>nothing pre-created this node — /dev is a census of what the kernel actually sees, like /proc</text>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">A hotplug arrival — from event to /dev entry</text>
+  <rect x="16" y="52" width="150" height="88" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.3"/>
+  <text x="91" y="74" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>a USB flash drive</text>
+  <text x="91" y="90" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>is plugged in —</text>
+  <text x="91" y="106" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>hotplug: the kernel</text>
+  <text x="91" y="122" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>sees new hardware</text>
+  <line x1="166" y1="96" x2="190" y2="96" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="196,96 188,92.5 188,99.5" fill="#7c3aed"/>
+  <rect x="196" y="52" width="180" height="88" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="286" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>the kernel emits a uevent</text>
+  <text x="286" y="92" text-anchor="middle" font-size="12" fill="#334155" ${halo}>ACTION=change</text>
+  <text x="286" y="106" text-anchor="middle" font-size="12" fill="#334155" ${halo}>DEVNAME=sde</text>
+  <text x="286" y="120" text-anchor="middle" font-size="12" fill="#334155" ${halo}>MAJOR=8 MINOR=64</text>
+  <text x="286" y="134" text-anchor="middle" font-size="12" fill="#334155" ${halo}>SUBSYSTEM=block</text>
+  <line x1="376" y1="96" x2="400" y2="96" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="406,96 398,92.5 398,99.5" fill="#7c3aed"/>
+  <rect x="406" y="52" width="164" height="88" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="488" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>devtmpfs, kernel-side</text>
+  <text x="488" y="92" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>makes the node at once</text>
+  <text x="488" y="108" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>in memory — no waiting</text>
+  <text x="488" y="124" text-anchor="middle" font-size="12" fill="#64748b" ${halo}>for user space</text>
+  <line x1="570" y1="96" x2="594" y2="96" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="600,96 592,92.5 592,99.5" fill="#7c3aed"/>
+  <rect x="600" y="52" width="144" height="88" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.3"/>
+  <text x="672" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>udevd, user-side</text>
+  <text x="672" y="90" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>loads the attributes,</text>
+  <text x="672" y="106" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>parses rules, sets</text>
+  <text x="672" y="122" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>permissions, links</text>
+  <rect x="16" y="170" width="728" height="66" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="380" y="194" text-anchor="middle" font-size="12.5" fill="#1e293b" ${halo}>/dev now shows the live entry: sde (8, 64), plus the stable symlink /dev/disk/by-id/… → sde</text>
+  <text x="380" y="216" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>nothing pre-created this node — /dev is a census of what the kernel actually sees, like /proc</text>
   <text x="380" y="254" text-anchor="middle" font-size="12.5" fill="#d97706">the /dev of old was a static pile — every device that might ever exist, pre-created by MAKEDEV</text>
-  <text x="380" y="274" text-anchor="middle" font-size="12.5" fill="#0f766e">the live tree tracks arrivals with hotplug events — and updates again when devices leave</text>
+  <text x="380" y="274" text-anchor="middle" font-size="12.5" fill="#334155">the live tree tracks arrivals with hotplug events — and updates again when devices leave</text>
   </g>
 </svg>`
 }
@@ -1442,42 +1442,42 @@ function os82DdPipelineSvg(): string {
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   const blocks = [260, 284, 308, 332]
     .map(
-      (x) => `<rect x="${x}" y="112" width="16" height="16" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
-  <text x="${x + 8}" y="124" text-anchor="middle" font-size="12" fill="#166534" ${halo}>0</text>`
+      (x) => `<rect x="${x}" y="112" width="16" height="16" fill="#e2e8f0" stroke="#d97706" stroke-width="1"/>
+  <text x="${x + 8}" y="124" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>0</text>`
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 320" role="img" aria-label="The dd pipeline: /dev/zero, a character device supplying an endless stream of zero bytes, feeds dd through if=; dd moves bs-sized blocks — bs=1k, 1,024 bytes each — and stops after count=4, so 4 times 1,024 is 4,096 bytes; the output goes through of= to the target. The benign target pad.dat, a new regular file, receives exactly 4,096 zero bytes. The crossed-out target is the destructive joke: of=/dev/sdz, the endless zero stream written raw onto a real disk — named and disarmed, never on a real disk." xmlns="http://www.w3.org/2000/svg">
   <g ${F}>
-  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#166534">dd — the byte mover that never asks</text>
-  <rect x="16" y="56" width="160" height="96" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="96" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>/dev/zero</text>
-  <text x="96" y="98" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>character device —</text>
-  <text x="96" y="114" text-anchor="middle" font-size="12" fill="#166534" ${halo}>an endless stream</text>
-  <text x="96" y="130" text-anchor="middle" font-size="12" fill="#166534" ${halo}>of zero bytes</text>
-  <line x1="176" y1="104" x2="200" y2="104" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="206,104 198,100.5 198,107.5" fill="#ea580c"/>
+  <text x="380" y="24" text-anchor="middle" font-size="14" font-weight="600" fill="#1e293b">dd — the byte mover that never asks</text>
+  <rect x="16" y="56" width="160" height="96" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="96" y="80" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>/dev/zero</text>
+  <text x="96" y="98" text-anchor="middle" font-size="12" fill="#334155" ${halo}>character device —</text>
+  <text x="96" y="114" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>an endless stream</text>
+  <text x="96" y="130" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>of zero bytes</text>
+  <line x1="176" y1="104" x2="200" y2="104" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="206,104 198,100.5 198,107.5" fill="#7c3aed"/>
   <text x="191" y="92" text-anchor="middle" font-size="12" fill="#d97706" ${halo}>if=</text>
-  <rect x="206" y="44" width="200" height="120" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="306" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>dd</text>
-  <text x="306" y="84" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>bs=1k — 1,024 bytes a block</text>
-  <text x="306" y="100" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>count=4 — stop after four</text>
+  <rect x="206" y="44" width="200" height="120" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="306" y="66" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>dd</text>
+  <text x="306" y="84" text-anchor="middle" font-size="12" fill="#334155" ${halo}>bs=1k — 1,024 bytes a block</text>
+  <text x="306" y="100" text-anchor="middle" font-size="12" fill="#334155" ${halo}>count=4 — stop after four</text>
   ${blocks}
-  <text x="306" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo}>4 × 1,024 = 4,096 bytes</text>
-  <line x1="406" y1="104" x2="430" y2="104" stroke="#ea580c" stroke-width="2"/>
-  <polygon points="436,104 428,100.5 428,107.5" fill="#ea580c"/>
+  <text x="306" y="146" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo}>4 × 1,024 = 4,096 bytes</text>
+  <line x1="406" y1="104" x2="430" y2="104" stroke="#7c3aed" stroke-width="2"/>
+  <polygon points="436,104 428,100.5 428,107.5" fill="#7c3aed"/>
   <text x="421" y="92" text-anchor="middle" font-size="12" fill="#d97706" ${halo}>of=</text>
-  <rect x="436" y="52" width="308" height="52" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="590" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>of=pad.dat — a new regular file</text>
-  <text x="590" y="92" text-anchor="middle" font-size="12" fill="#0f766e" ${halo}>exactly 4,096 zero bytes land — the honest use</text>
-  <rect x="436" y="124" width="308" height="64" rx="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="436" y="52" width="308" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="590" y="72" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>of=pad.dat — a new regular file</text>
+  <text x="590" y="92" text-anchor="middle" font-size="12" fill="#334155" ${halo}>exactly 4,096 zero bytes land — the honest use</text>
+  <rect x="436" y="124" width="308" height="64" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
   <text x="590" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#dc2626" ${halo}>of=/dev/sdz — the destructive joke</text>
-  <text x="590" y="162" text-anchor="middle" font-size="12" fill="#166534" ${halo}>the endless zero stream, raw onto a real disk</text>
+  <text x="590" y="162" text-anchor="middle" font-size="12" fill="#1e293b" ${halo}>the endless zero stream, raw onto a real disk</text>
   <text x="590" y="180" text-anchor="middle" font-size="12" fill="#dc2626" ${halo}>named and disarmed — never on a real disk</text>
   <line x1="444" y1="130" x2="736" y2="182" stroke="#dc2626" stroke-width="2" opacity="0.45"/>
-  <rect x="16" y="208" width="728" height="76" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="380" y="232" text-anchor="middle" font-size="12.5" fill="#166534" ${halo}>dd reads from if= and writes to of=, block after block, with no interpretation at all —</text>
-  <text x="380" y="254" text-anchor="middle" font-size="12.5" fill="#ea580c" ${halo}>the brake is count=, the target is whatever of= names — and the tool asks nothing</text>
-  <text x="380" y="276" text-anchor="middle" font-size="12.5" fill="#0f766e" ${halo}>skip= jumps blocks in the input — dd can lift a chunk from the middle of a device</text>
+  <rect x="16" y="208" width="728" height="76" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="380" y="232" text-anchor="middle" font-size="12.5" fill="#1e293b" ${halo}>dd reads from if= and writes to of=, block after block, with no interpretation at all —</text>
+  <text x="380" y="254" text-anchor="middle" font-size="12.5" fill="#7c3aed" ${halo}>the brake is count=, the target is whatever of= names — and the tool asks nothing</text>
+  <text x="380" y="276" text-anchor="middle" font-size="12.5" fill="#334155" ${halo}>skip= jumps blocks in the input — dd can lift a chunk from the middle of a device</text>
   </g>
 </svg>`
 }
@@ -1702,26 +1702,26 @@ function os83SignalLedgerSvg(): string {
     .map((c, i) => {
       const x = 24 + i * 146
       const cx = x + 68
-      const edge = c.red ? '#dc2626' : '#16a34a'
-      return `<rect x="${x}" y="44" width="136" height="200" rx="10" fill="#fef3c7" stroke="${edge}" stroke-width="1.6"/>
+      const edge = c.red ? '#dc2626' : '#2563eb'
+      return `<rect x="${x}" y="44" width="136" height="200" rx="10" fill="#e2e8f0" stroke="${edge}" stroke-width="1.6"/>
   <rect x="${cx - 26}" y="58" width="52" height="34" rx="8" fill="${edge}"/>
   <text x="${cx}" y="81" text-anchor="middle" font-size="16" font-weight="700" fill="#ffffff" ${F}>${c.n}</text>
-  <text x="${cx}" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>${c.name}</text>
-  <text x="${cx}" y="132" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${c.l1}</text>
-  <text x="${cx}" y="147" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${c.l2}</text>
-  <line x1="${x + 16}" y1="158" x2="${x + 120}" y2="158" stroke="#fcd34d" stroke-width="1"/>
+  <text x="${cx}" y="112" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${c.name}</text>
+  <text x="${cx}" y="132" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${c.l1}</text>
+  <text x="${cx}" y="147" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${c.l2}</text>
+  <line x1="${x + 16}" y1="158" x2="${x + 120}" y2="158" stroke="#94a3b8" stroke-width="1"/>
   <rect x="${cx - 52}" y="168" width="104" height="22" rx="11" fill="${edge}"/>
   <text x="${cx}" y="183" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>${c.tag}</text>
-  <text x="${cx}" y="206" text-anchor="middle" font-size="10" fill="#0f766e" ${halo} ${F}>${c.def}</text>`
+  <text x="${cx}" y="206" text-anchor="middle" font-size="10" fill="#334155" ${halo} ${F}>${c.def}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 366" role="img" aria-label="The signal ledger: five cards. 2 SIGINT, the Ctrl-C interrupt, the terminal’s ask, catchable, default terminate. 9 SIGKILL, the uncatchable kill, the operating system’s last word, uncatchable, no handler is consulted. 15 SIGTERM, the polite default of kill(1), catchable, default terminate. 18 SIGCONT, resume the stopped, catchable, default continue. 19 SIGSTOP, stop the running, uncatchable, default stop. A bottom strip: the keyboard kin — Ctrl-C sends 2, Ctrl-Z sends SIGTSTP the catchable cousin of 19; the terminal asks through the catchable cousins while the kernel’s own 9 and 19 never ask, they act; kill(1) with no number sends 15, the polite ask a process may catch, answer, and then exit." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE SIGNAL LEDGER — FIVE NUMBERS TO KNOW COLD</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE SIGNAL LEDGER — FIVE NUMBERS TO KNOW COLD</text>
   ${cardSvg}
-  <rect x="24" y="262" width="712" height="88" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="380" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>the keyboard kin — Ctrl-C sends 2; Ctrl-Z sends SIGTSTP, the catchable cousin of 19</text>
-  <text x="380" y="306" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the terminal ASKS through the catchable cousins; the kernel’s own 9 and 19 never ask — they act</text>
-  <text x="380" y="328" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>kill(1) with no number sends 15 — the polite ask a process may catch, answer, and then exit</text>
+  <rect x="24" y="262" width="712" height="88" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="380" y="284" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>the keyboard kin — Ctrl-C sends 2; Ctrl-Z sends SIGTSTP, the catchable cousin of 19</text>
+  <text x="380" y="306" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the terminal ASKS through the catchable cousins; the kernel’s own 9 and 19 never ask — they act</text>
+  <text x="380" y="328" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>kill(1) with no number sends 15 — the polite ask a process may catch, answer, and then exit</text>
 </svg>`
 }
 
@@ -1854,53 +1854,53 @@ function os83PipeSvg(): string {
     .map((i) => {
       const x = 232 + i * 38
       const filled = i < 5
-      return `<rect x="${x}" y="88" width="34" height="20" rx="3" ${filled ? 'fill="#16a34a" fill-opacity="0.18" stroke="#16a34a" stroke-width="1"' : 'fill="none" stroke="#5eead4" stroke-width="1"'}/>`
+      return `<rect x="${x}" y="88" width="34" height="20" rx="3" ${filled ? 'fill="#2563eb" fill-opacity="0.18" stroke="#2563eb" stroke-width="1"' : 'fill="none" stroke="#94a3b8" stroke-width="1"'}/>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 366" role="img" aria-label="The pipe: a writer process on the left — cat data.txt — sends its standard output through a write end into a kernel buffer drawn as a row of byte cells, five filled and three empty, labelled capacity about 64 kilobytes, bytes leave in the order they entered, a 4,096-byte file fits in a single write. The kernel buffer is anonymous — no filename. The buffer feeds a reader process on the right — grep -c word — through the read end. Below, two condition panels: read blocks when empty — the buffer is empty and the write end still open, the read sleeps in the kernel until bytes arrive, an empty pipe is a promise not an end; and write blocks when full — the reader is behind and the about-64-kilobyte buffer is full, the write sleeps until the reader drains bytes, blocking is flow control for free. A bottom strip: created before fork — both children inherit both ends; each closes the end it does not use — the wire behind every vertical bar the shell wires for you." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE PIPE — A ONE-WAY BYTE STREAM IN A KERNEL BUFFER</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PIPE — A ONE-WAY BYTE STREAM IN A KERNEL BUFFER</text>
 
-  <rect x="24" y="56" width="170" height="100" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="109" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>the writer</text>
-  <text x="109" y="97" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>cat data.txt</text>
-  <text x="109" y="115" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>stdout → the write end</text>
-  <text x="109" y="133" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>ends inherited through fork</text>
+  <rect x="24" y="56" width="170" height="100" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="109" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the writer</text>
+  <text x="109" y="97" text-anchor="middle" font-size="11" fill="#64748b" ${F}>cat data.txt</text>
+  <text x="109" y="115" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>stdout → the write end</text>
+  <text x="109" y="133" text-anchor="middle" font-size="10" fill="#334155" ${F}>ends inherited through fork</text>
 
-  <line x1="194" y1="106" x2="202" y2="106" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="202,101 202,111 210,106" fill="#ea580c"/>
+  <line x1="194" y1="106" x2="202" y2="106" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="202,101 202,111 210,106" fill="#7c3aed"/>
 
-  <rect x="218" y="56" width="330" height="100" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="383" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo} ${F}>the kernel buffer — anonymous, no filename</text>
+  <rect x="218" y="56" width="330" height="100" rx="12" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="383" y="78" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo} ${F}>the kernel buffer — anonymous, no filename</text>
   ${cells}
-  <text x="383" y="126" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>capacity ≈ 64 KB — bytes leave in the order they entered</text>
-  <text x="383" y="144" text-anchor="middle" font-size="10" fill="#65a30d" ${F}>a 4,096-byte file fits in a single write</text>
+  <text x="383" y="126" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>capacity ≈ 64 KB — bytes leave in the order they entered</text>
+  <text x="383" y="144" text-anchor="middle" font-size="10" fill="#64748b" ${F}>a 4,096-byte file fits in a single write</text>
 
-  <line x1="548" y1="106" x2="556" y2="106" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="556,101 556,111 564,106" fill="#ea580c"/>
+  <line x1="548" y1="106" x2="556" y2="106" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="556,101 556,111 564,106" fill="#7c3aed"/>
 
-  <rect x="566" y="56" width="170" height="100" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="651" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>the reader</text>
-  <text x="651" y="97" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>grep -c word</text>
-  <text x="651" y="115" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>stdin ← the read end</text>
-  <text x="651" y="133" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>drains at its own pace</text>
+  <rect x="566" y="56" width="170" height="100" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="651" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the reader</text>
+  <text x="651" y="97" text-anchor="middle" font-size="11" fill="#64748b" ${F}>grep -c word</text>
+  <text x="651" y="115" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>stdin ← the read end</text>
+  <text x="651" y="133" text-anchor="middle" font-size="10" fill="#334155" ${F}>drains at its own pace</text>
 
   <text x="380" y="176" text-anchor="middle" font-size="10.5" font-weight="600" fill="#d97706" ${halo} ${F}>one way only — writer → reader ✓ · reader → writer ✗ — there is no reverse channel</text>
 
-  <rect x="24" y="192" width="356" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="24" y="192" width="356" height="96" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   <text x="202" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${halo} ${F}>READ BLOCKS WHEN EMPTY</text>
-  <text x="202" y="234" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the buffer is empty and the write end is still open</text>
-  <text x="202" y="252" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the read sleeps in the kernel until bytes arrive</text>
-  <text x="202" y="270" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>an empty pipe is a promise, not an end</text>
+  <text x="202" y="234" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the buffer is empty and the write end is still open</text>
+  <text x="202" y="252" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the read sleeps in the kernel until bytes arrive</text>
+  <text x="202" y="270" text-anchor="middle" font-size="10" fill="#334155" ${F}>an empty pipe is a promise, not an end</text>
 
-  <rect x="380" y="192" width="356" height="96" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="380" y="192" width="356" height="96" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   <text x="558" y="214" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${halo} ${F}>WRITE BLOCKS WHEN FULL</text>
-  <text x="558" y="234" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the reader is behind and the ≈64-KB buffer is full</text>
-  <text x="558" y="252" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the write sleeps until the reader drains bytes</text>
-  <text x="558" y="270" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>blocking is flow control for free</text>
+  <text x="558" y="234" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the reader is behind and the ≈64-KB buffer is full</text>
+  <text x="558" y="252" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the write sleeps until the reader drains bytes</text>
+  <text x="558" y="270" text-anchor="middle" font-size="10" fill="#334155" ${F}>blocking is flow control for free</text>
 
-  <rect x="24" y="304" width="712" height="46" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="380" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo} ${F}>created before fork — both children inherit both ends; each closes the end it does not use</text>
-  <text x="380" y="342" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>the wire behind every | the shell wires for you</text>
+  <rect x="24" y="304" width="712" height="46" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="380" y="324" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo} ${F}>created before fork — both children inherit both ends; each closes the end it does not use</text>
+  <text x="380" y="342" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>the wire behind every | the shell wires for you</text>
 </svg>`
 }
 
@@ -2072,50 +2072,50 @@ function os83PipelineTraceSvg(): string {
       const x = 24 + i * 184
       const cx = x + 86
       const lines = s.ls
-        .map((l, j) => `<text x="${cx}" y="${166 + j * 14}" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>${l}</text>`)
+        .map((l, j) => `<text x="${cx}" y="${166 + j * 14}" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>${l}</text>`)
         .join('\n  ')
-      return `<rect x="${x}" y="132" width="172" height="84" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.3"/>
+      return `<rect x="${x}" y="132" width="172" height="84" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.3"/>
   <text x="${cx}" y="150" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo} ${F}>${s.t}</text>
   ${lines}`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 336" role="img" aria-label="The pipeline trace of cat data.txt piped to grep -c word. Top row: cat data.txt reads 4,096 bytes and sends stdout to the write end; the pipe carries 1 write of 4,096 bytes, which fits the about-64-kilobyte capacity; grep -c word counts 7 matching lines, reads stdin from the read end, prints 7 and exits 0. Four construction steps: the shell creates the pipe first so both ends live in the shell; forks and wires one child’s stdout to the write end and execs cat; forks again and wires the other child’s stdin to the read end and execs grep; then closes its own copies of both ends and waits. The exit status strip: cat exits 0 and grep exits 0 — the pipeline reports the LAST command’s status, 0; the first command’s fate never reaches the reported number. Priced: 1 pipe, 2 forks, 2 execs, 1 pipe write of 4,096 bytes, 7 matches printed, status 0." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE PIPELINE TRACE — cat data.txt | grep -c word</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE PIPELINE TRACE — cat data.txt | grep -c word</text>
 
-  <rect x="24" y="52" width="190" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="119" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>cat data.txt</text>
-  <text x="119" y="92" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>reads 4,096 bytes</text>
-  <text x="119" y="110" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>stdout → the write end</text>
+  <rect x="24" y="52" width="190" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="119" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>cat data.txt</text>
+  <text x="119" y="92" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>reads 4,096 bytes</text>
+  <text x="119" y="110" text-anchor="middle" font-size="10" fill="#334155" ${F}>stdout → the write end</text>
 
-  <line x1="214" y1="84" x2="224" y2="84" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="224,79 224,89 232,84" fill="#ea580c"/>
+  <line x1="214" y1="84" x2="224" y2="84" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="224,79 224,89 232,84" fill="#7c3aed"/>
 
-  <rect x="234" y="60" width="150" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="309" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>the pipe</text>
-  <text x="309" y="96" text-anchor="middle" font-size="10" fill="#166534" ${F}>1 write · 4,096 fits ≈ 64 KB</text>
+  <rect x="234" y="60" width="150" height="48" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="309" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>the pipe</text>
+  <text x="309" y="96" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>1 write · 4,096 fits ≈ 64 KB</text>
 
-  <line x1="384" y1="84" x2="394" y2="84" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="394,79 394,89 402,84" fill="#ea580c"/>
+  <line x1="384" y1="84" x2="394" y2="84" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="394,79 394,89 402,84" fill="#7c3aed"/>
 
-  <rect x="404" y="52" width="190" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text x="499" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>grep -c word</text>
-  <text x="499" y="92" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>counts 7 matching lines</text>
-  <text x="499" y="110" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>stdin ← the read end</text>
+  <rect x="404" y="52" width="190" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="499" y="74" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>grep -c word</text>
+  <text x="499" y="92" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>counts 7 matching lines</text>
+  <text x="499" y="110" text-anchor="middle" font-size="10" fill="#334155" ${F}>stdin ← the read end</text>
 
-  <line x1="594" y1="84" x2="604" y2="84" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="604,79 604,89 612,84" fill="#ea580c"/>
+  <line x1="594" y1="84" x2="604" y2="84" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="604,79 604,89 612,84" fill="#7c3aed"/>
 
-  <rect x="622" y="60" width="114" height="48" rx="8" fill="#16a34a"/>
+  <rect x="622" y="60" width="114" height="48" rx="8" fill="#2563eb"/>
   <text x="679" y="78" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>prints 7</text>
   <text x="679" y="96" text-anchor="middle" font-size="10.5" fill="#ffffff" ${F}>exits 0</text>
 
   ${stepSvg}
 
-  <rect x="24" y="236" width="712" height="56" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="380" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>the exit status: cat exits 0 · grep exits 0 — the pipeline reports the LAST command’s: 0</text>
+  <rect x="24" y="236" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="380" y="258" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the exit status: cat exits 0 · grep exits 0 — the pipeline reports the LAST command’s: 0</text>
   <text x="380" y="278" text-anchor="middle" font-size="10.5" fill="#dc2626" ${F}>the shell honesty: the first command’s fate never reaches the reported number — the last command speaks</text>
 
-  <text x="380" y="318" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>priced: 1 pipe · 2 forks · 2 execs · 1 pipe write of 4,096 bytes · 7 matches printed · status 0</text>
+  <text x="380" y="318" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>priced: 1 pipe · 2 forks · 2 execs · 1 pipe write of 4,096 bytes · 7 matches printed · status 0</text>
 </svg>`
 }
 
@@ -2134,20 +2134,20 @@ function os83DispositionTableSvg(): string {
       const y = 84 + i * 44
       const base = y + 27
       const mark = r.ok ? '✓' : '✗'
-      const markFill = r.ok ? '#16a34a' : '#dc2626'
-      return `<rect x="24" y="${y}" width="700" height="44" fill="${r.ok ? '#fef3c7' : '#ffedd5'}"/>
-  <text x="124" y="${base}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${r.ok ? '#166534' : '#dc2626'}" ${halo} ${F}>${r.sig}</text>
-  <text x="324" y="${base}" text-anchor="middle" font-size="11" fill="#166534" ${F}>${r.def}</text>
+      const markFill = r.ok ? '#2563eb' : '#dc2626'
+      return `<rect x="24" y="${y}" width="700" height="44" fill="${r.ok ? '#e2e8f0' : '#e2e8f0'}"/>
+  <text x="124" y="${base}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${r.ok ? '#1e293b' : '#dc2626'}" ${halo} ${F}>${r.sig}</text>
+  <text x="324" y="${base}" text-anchor="middle" font-size="11" fill="#1e293b" ${F}>${r.def}</text>
   <text x="474" y="${base}" text-anchor="middle" font-size="13" font-weight="700" fill="${markFill}" ${F}>${mark}</text>
   <text x="574" y="${base}" text-anchor="middle" font-size="13" font-weight="700" fill="${markFill}" ${F}>${mark}</text>
   <text x="674" y="${base}" text-anchor="middle" font-size="13" font-weight="700" fill="${markFill}" ${F}>${mark}</text>
-  <line x1="24" y1="${y}" x2="724" y2="${y}" stroke="#fcd34d" stroke-width="1"/>`
+  <line x1="24" y1="${y}" x2="724" y2="${y}" stroke="#94a3b8" stroke-width="1"/>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 384" role="img" aria-label="The disposition census as a matrix. Columns: signal, default action, catch, block, ignore. Rows: 2 SIGINT, default terminate, catch yes, block yes, ignore yes. 15 SIGTERM, default terminate, yes yes yes. 18 SIGCONT, default continue, yes yes yes. 9 SIGKILL, default terminate, catch no, block no, ignore no. 19 SIGSTOP, default stop, no no no. The two exception rows are tinted. Notes: the two exceptions, SIGKILL and SIGSTOP, take none of it — the default action is their only answer. Blocked is not ignored — a blocked signal waits, pending, behind the mask; an ignored one is discarded. Default actions across the census: terminate, core dump, stop, continue, ignore." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE DISPOSITION CENSUS — WHAT A PROCESS MAY ANSWER</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE DISPOSITION CENSUS — WHAT A PROCESS MAY ANSWER</text>
 
-  <rect x="24" y="52" width="700" height="32" fill="#16a34a"/>
+  <rect x="24" y="52" width="700" height="32" fill="#2563eb"/>
   <text x="124" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>signal</text>
   <text x="324" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>default action</text>
   <text x="474" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>catch</text>
@@ -2155,11 +2155,11 @@ function os83DispositionTableSvg(): string {
   <text x="674" y="73" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>ignore</text>
 
   ${rowSvg}
-  <line x1="24" y1="304" x2="724" y2="304" stroke="#fcd34d" stroke-width="1"/>
+  <line x1="24" y1="304" x2="724" y2="304" stroke="#94a3b8" stroke-width="1"/>
 
   <text x="380" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" ${halo} ${F}>the two exceptions — SIGKILL and SIGSTOP take none of it: the default is their only answer</text>
-  <text x="380" y="348" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>blocked ≠ ignored — a blocked signal waits, pending, behind the mask; an ignored one is discarded</text>
-  <text x="380" y="368" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>default actions across the census: terminate · core dump · stop · continue · ignore</text>
+  <text x="380" y="348" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>blocked ≠ ignored — a blocked signal waits, pending, behind the mask; an ignored one is discarded</text>
+  <text x="380" y="368" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>default actions across the census: terminate · core dump · stop · continue · ignore</text>
 </svg>`
 }
 
@@ -2170,11 +2170,11 @@ function os83FifoCompareSvg(): string {
     {
       x: 24,
       head: 'the pipe',
-      headFill: '#16a34a',
+      headFill: '#2563eb',
       lines: ['anonymous — no filename', 'one-way byte stream', 'lives in a kernel buffer', 'capacity ≈ 64 KB', 'read blocks when empty', 'write blocks when full', 'ends inherited through fork', 'wired by the shell’s |'],
       chip: 'the shell default',
-      chipEdge: '#ea580c',
-      chipInk: '#ea580c',
+      chipEdge: '#7c3aed',
+      chipInk: '#7c3aed',
       foot: 'reach: one fork family',
     },
     {
@@ -2183,18 +2183,18 @@ function os83FifoCompareSvg(): string {
       headFill: '#d97706',
       lines: ['a pipe with a filename', 'one-way byte stream', 'same kernel-buffer physics', 'created once, opened by path', 'unrelated processes meet', 'one opens to write, one to read', 'an entry that stores no disk bytes', '8.2’s device-file move, reused'],
       chip: 'the named meeting point',
-      chipEdge: '#16a34a',
-      chipInk: '#166534',
+      chipEdge: '#2563eb',
+      chipInk: '#1e293b',
       foot: 'reach: any process, by path',
     },
     {
       x: 512,
       head: 'the unix domain socket',
-      headFill: '#0d9488',
+      headFill: '#059669',
       lines: ['bidirectional — both ways', 'the local family of the socket API', 'the same calls as the network', 'a filesystem path as address', 'connection semantics', 'the client/server shape', 'two-way talk, in order', 'the heavyweight of the three'],
       chip: 'when both sides speak',
-      chipEdge: '#0f766e',
-      chipInk: '#0f766e',
+      chipEdge: '#334155',
+      chipInk: '#334155',
       foot: 'reach: any process, two ways',
     },
   ]
@@ -2202,23 +2202,23 @@ function os83FifoCompareSvg(): string {
     .map((p) => {
       const cx = p.x + 112
       const lines = p.lines
-        .map((l, j) => `<text x="${cx}" y="${100 + j * 16}" text-anchor="middle" font-size="10.5" fill="#166534" ${halo} ${F}>${l}</text>`)
+        .map((l, j) => `<text x="${cx}" y="${100 + j * 16}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${halo} ${F}>${l}</text>`)
         .join('\n  ')
-      return `<rect x="${p.x}" y="52" width="224" height="256" rx="10" fill="#fef3c7" stroke="${p.headFill === '#d97706' ? '#d97706' : p.headFill}" stroke-width="1.6"/>
+      return `<rect x="${p.x}" y="52" width="224" height="256" rx="10" fill="#e2e8f0" stroke="${p.headFill === '#d97706' ? '#d97706' : p.headFill}" stroke-width="1.6"/>
   <rect x="${p.x}" y="52" width="224" height="30" rx="10" fill="${p.headFill}"/>
   <text x="${cx}" y="72" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>${p.head}</text>
   ${lines}
-  <rect x="${p.x + 12}" y="228" width="200" height="24" rx="6" fill="#ffedd5" stroke="${p.chipEdge}" stroke-width="1.2"/>
+  <rect x="${p.x + 12}" y="228" width="200" height="24" rx="6" fill="#e2e8f0" stroke="${p.chipEdge}" stroke-width="1.2"/>
   <text x="${cx}" y="244" text-anchor="middle" font-size="10.5" font-weight="700" fill="${p.chipInk}" ${F}>${p.chip}</text>
-  <text x="${cx}" y="280" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${p.foot}</text>`
+  <text x="${cx}" y="280" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${p.foot}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 384" role="img" aria-label="The local IPC census as three contracts. The pipe: anonymous with no filename, one-way byte stream, lives in a kernel buffer, capacity about 64 kilobytes, read blocks when empty, write blocks when full, ends inherited through fork, wired by the shell’s vertical bar — the shell default, reach one fork family. The FIFO: a pipe with a filename, one-way byte stream, same kernel-buffer physics, created once and opened by path, unrelated processes meet, one opens to write and one to read, an entry that stores no disk bytes, 8.2’s device-file move reused — the named meeting point, reach any process by path. The unix domain socket: bidirectional both ways, the local family of the socket API, the same calls as the network, a filesystem path as address, connection semantics, the client/server shape, two-way talk in order, the heavyweight of the three — when both sides speak, reach any process two ways. Bottom: the choice walk — related and one-way, the pipe; unrelated and one-way, the FIFO; two directions or a client/server shape, the unix domain socket." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE LOCAL IPC CENSUS — THREE FAMILIES, THREE CONTRACTS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE LOCAL IPC CENSUS — THREE FAMILIES, THREE CONTRACTS</text>
   ${panelSvg}
-  <rect x="24" y="326" width="712" height="42" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="380" y="344" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>the choice walk: related and one-way → the pipe · unrelated and one-way → the FIFO</text>
-  <text x="380" y="360" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>two directions or a client/server shape → the unix domain socket</text>
+  <rect x="24" y="326" width="712" height="42" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="380" y="344" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the choice walk: related and one-way → the pipe · unrelated and one-way → the FIFO</text>
+  <text x="380" y="360" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>two directions or a client/server shape → the unix domain socket</text>
 </svg>`
 }
 
@@ -2475,67 +2475,67 @@ function os84WindowsLayersSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   return `<svg viewBox="0 0 760 540" role="img" aria-label="The Windows layers drawn as a stack. User mode holds applications, the environment subsystem — the Win32 personality — and system processes and services. A dashed red line marks the user to kernel boundary. Kernel mode holds the executive — the object, process, VM, I/O, and security reference monitor managers, plus the cache, configuration, plug-and-play, and power managers — then the kernel itself — scheduling, context switching, interrupt and exception dispatch — then device drivers, including the window manager and GDI, the GUI that moved into kernel mode since NT 4.0. Below sit the hardware abstraction layer, the HAL, with its extensions, and hardware. A side panel states the hybrid honesty: microkernel-inspired layering, a user-mode personality reached by message passing like Mach, but monolithic delivery, one kernel-mode image with the GUI inside it, against the Unix price of one monolithic kernel whose personality lives in userland." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE WINDOWS LAYERS — THE HYBRID STACK</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE WINDOWS LAYERS — THE HYBRID STACK</text>
 
-  <rect x="24" y="44" width="460" height="136" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="36" y="64" font-size="12" font-weight="700" fill="#ea580c" ${halo} ${F}>user mode</text>
-  <rect x="36" y="74" width="436" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="254" y="93" text-anchor="middle" font-size="12" fill="#166534" ${halo} ${F}>applications — the programs</text>
-  <rect x="36" y="110" width="436" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="254" y="129" text-anchor="middle" font-size="11.5" fill="#166534" ${halo} ${F}>the environment subsystem — the Win32 personality (user mode)</text>
-  <rect x="36" y="146" width="436" height="28" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-  <text x="254" y="164" text-anchor="middle" font-size="11" fill="#166534" ${halo} ${F}>system processes and services — sessions · csrss · services</text>
+  <rect x="24" y="44" width="460" height="136" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="36" y="64" font-size="12" font-weight="700" fill="#7c3aed" ${halo} ${F}>user mode</text>
+  <rect x="36" y="74" width="436" height="30" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="254" y="93" text-anchor="middle" font-size="12" fill="#1e293b" ${halo} ${F}>applications — the programs</text>
+  <rect x="36" y="110" width="436" height="30" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="254" y="129" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo} ${F}>the environment subsystem — the Win32 personality (user mode)</text>
+  <rect x="36" y="146" width="436" height="28" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="254" y="164" text-anchor="middle" font-size="11" fill="#1e293b" ${halo} ${F}>system processes and services — sessions · csrss · services</text>
 
   <line x1="24" y1="194" x2="484" y2="194" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 5"/>
   <text x="254" y="212" text-anchor="middle" font-size="11" font-weight="600" fill="#dc2626" ${halo} ${F}>the user / kernel boundary — the trap, the system call</text>
 
-  <rect x="24" y="222" width="460" height="196" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="36" y="242" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>kernel mode</text>
-  <rect x="36" y="252" width="436" height="58" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="254" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo} ${F}>the executive</text>
-  <text x="254" y="286" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>object · process · VM · I/O · security reference monitor</text>
-  <text x="254" y="301" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>(and the cache · configuration · plug-and-play · power managers)</text>
-  <rect x="36" y="318" width="436" height="40" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="254" y="334" text-anchor="middle" font-size="11.5" font-weight="600" fill="#166534" ${halo} ${F}>the kernel — scheduling · context switching</text>
-  <text x="254" y="350" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>interrupt and exception dispatch · the user/kernel switch</text>
-  <rect x="36" y="366" width="436" height="40" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="254" y="382" text-anchor="middle" font-size="11" fill="#166534" ${halo} ${F}>device drivers — I/O stacks · file systems · filters</text>
-  <text x="254" y="398" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>plus the window manager and GDI — the GUI, in the kernel since NT 4.0</text>
+  <rect x="24" y="222" width="460" height="196" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="36" y="242" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>kernel mode</text>
+  <rect x="36" y="252" width="436" height="58" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="254" y="270" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the executive</text>
+  <text x="254" y="286" text-anchor="middle" font-size="11" fill="#64748b" ${F}>object · process · VM · I/O · security reference monitor</text>
+  <text x="254" y="301" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>(and the cache · configuration · plug-and-play · power managers)</text>
+  <rect x="36" y="318" width="436" height="40" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="254" y="334" text-anchor="middle" font-size="11.5" font-weight="600" fill="#1e293b" ${halo} ${F}>the kernel — scheduling · context switching</text>
+  <text x="254" y="350" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>interrupt and exception dispatch · the user/kernel switch</text>
+  <rect x="36" y="366" width="436" height="40" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="254" y="382" text-anchor="middle" font-size="11" fill="#1e293b" ${halo} ${F}>device drivers — I/O stacks · file systems · filters</text>
+  <text x="254" y="398" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>plus the window manager and GDI — the GUI, in the kernel since NT 4.0</text>
 
-  <rect x="24" y="430" width="460" height="46" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
-  <text x="254" y="448" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>the hardware abstraction layer (HAL) — hides chipset differences</text>
-  <text x="254" y="464" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>one HAL on the AMD64 port today · HAL extensions for ARM SoCs</text>
+  <rect x="24" y="430" width="460" height="46" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text x="254" y="448" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>the hardware abstraction layer (HAL) — hides chipset differences</text>
+  <text x="254" y="464" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>one HAL on the AMD64 port today · HAL extensions for ARM SoCs</text>
 
-  <rect x="24" y="486" width="460" height="30" rx="6" fill="#16a34a"/>
+  <rect x="24" y="486" width="460" height="30" rx="6" fill="#2563eb"/>
   <text x="254" y="506" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff" ${F}>hardware — CPU · chipset · devices</text>
 
-  <rect x="500" y="44" width="236" height="472" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="618" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${F}>THE HYBRID HONESTY</text>
-  <text x="618" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${F}>microkernel-inspired —</text>
-  <text x="618" y="112" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the personality runs as a</text>
-  <text x="618" y="126" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>user-mode server; clients</text>
-  <text x="618" y="140" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>reach it by message passing</text>
-  <text x="618" y="154" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>(ALPC) — a client-server</text>
-  <text x="618" y="168" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>model like Mach</text>
-  <text x="618" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${F}>monolithic delivery —</text>
-  <text x="618" y="214" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the executive, kernel, and</text>
-  <text x="618" y="228" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>drivers load in kernel mode,</text>
-  <text x="618" y="242" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>one image; and since NT 4.0</text>
-  <text x="618" y="256" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>so do the window manager</text>
-  <text x="618" y="270" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>and GDI — the GUI inside</text>
-  <text x="618" y="284" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the kernel, bought for speed</text>
+  <rect x="500" y="44" width="236" height="472" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="618" y="68" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${F}>THE HYBRID HONESTY</text>
+  <text x="618" y="94" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>microkernel-inspired —</text>
+  <text x="618" y="112" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the personality runs as a</text>
+  <text x="618" y="126" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>user-mode server; clients</text>
+  <text x="618" y="140" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>reach it by message passing</text>
+  <text x="618" y="154" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>(ALPC) — a client-server</text>
+  <text x="618" y="168" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>model like Mach</text>
+  <text x="618" y="196" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>monolithic delivery —</text>
+  <text x="618" y="214" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the executive, kernel, and</text>
+  <text x="618" y="228" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>drivers load in kernel mode,</text>
+  <text x="618" y="242" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>one image; and since NT 4.0</text>
+  <text x="618" y="256" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>so do the window manager</text>
+  <text x="618" y="270" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>and GDI — the GUI inside</text>
+  <text x="618" y="284" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the kernel, bought for speed</text>
   <text x="618" y="312" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${F}>the Unix price —</text>
-  <text x="618" y="330" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>one monolithic kernel, one</text>
-  <text x="618" y="344" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>fault domain; the personality</text>
-  <text x="618" y="358" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>(glibc, the shell) lives in</text>
-  <text x="618" y="372" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>userland; graphics too</text>
-  <rect x="512" y="392" width="212" height="108" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="618" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>THE HONEST PRICE</text>
-  <text x="618" y="428" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>structure and portability,</text>
-  <text x="618" y="442" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>bought with one kernel-mode</text>
-  <text x="618" y="456" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>fault domain — the layers</text>
-  <text x="618" y="470" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>are real, the walls are not</text>
-  <text x="618" y="484" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the microkernel’s</text>
+  <text x="618" y="330" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>one monolithic kernel, one</text>
+  <text x="618" y="344" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>fault domain; the personality</text>
+  <text x="618" y="358" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>(glibc, the shell) lives in</text>
+  <text x="618" y="372" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>userland; graphics too</text>
+  <rect x="512" y="392" width="212" height="108" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="618" y="410" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>THE HONEST PRICE</text>
+  <text x="618" y="428" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>structure and portability,</text>
+  <text x="618" y="442" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>bought with one kernel-mode</text>
+  <text x="618" y="456" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>fault domain — the layers</text>
+  <text x="618" y="470" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>are real, the walls are not</text>
+  <text x="618" y="484" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the microkernel’s</text>
 </svg>`
 }
 
@@ -2554,9 +2554,9 @@ function os84RegistryTreeSvg(): string {
       const y = 118 + i * 58
       const cy = y + 22
       return `<line x1="44" y1="${cy}" x2="56" y2="${cy}" stroke="#d97706" stroke-width="1.4"/>
-  <rect x="56" y="${y}" width="280" height="44" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="196" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo} ${F}>${name}</text>
-  <text x="196" y="${y + 34}" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${line}</text>`
+  <rect x="56" y="${y}" width="280" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="196" y="${y + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${name}</text>
+  <text x="196" y="${y + 34}" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${line}</text>`
     })
     .join('\n  ')
   const etcLeaves = ['fstab — what mounts where', 'passwd — the account ledger', 'ssh/sshd_config — the daemon', '… one service, one text file']
@@ -2564,8 +2564,8 @@ function os84RegistryTreeSvg(): string {
       const y = 163 + i * 32
       const cy = y + 13
       return `<line x1="402" y1="${cy}" x2="412" y2="${cy}" stroke="#d97706" stroke-width="1.3"/>
-  <rect x="412" y="${y}" width="178" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
-  <text x="501" y="${y + 17}" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>${t}</text>`
+  <rect x="412" y="${y}" width="178" height="26" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="501" y="${y + 17}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>${t}</text>`
     })
     .join('\n  ')
   const homeLeaves = ['.bashrc', '.profile', '.config/…']
@@ -2573,52 +2573,52 @@ function os84RegistryTreeSvg(): string {
       const y = 163 + i * 32
       const cy = y + 13
       return `<line x1="592" y1="${cy}" x2="602" y2="${cy}" stroke="#d97706" stroke-width="1.3"/>
-  <rect x="602" y="${y}" width="124" height="26" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>
-  <text x="664" y="${y + 17}" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>${t}</text>`
+  <rect x="602" y="${y}" width="124" height="26" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="664" y="${y + 17}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>${t}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 560" role="img" aria-label="The registry tree against the Unix etc tree, side by side. Left: the registry — one tree, five roots under the configuration manager and its hives: HKEY_CLASSES_ROOT for file associations and COM registrations, HKEY_CURRENT_USER for the logged-on user’s preferences, HKEY_LOCAL_MACHINE for machine-wide settings, HKEY_USERS for the loaded profiles with HKEY_CURRENT_USER as its window, HKEY_CURRENT_CONFIG for the current hardware profile; keys nest like directories and hold typed values — UNICODE string, 32-bit integer, binary. Right: the Unix answer — scattered text files: /etc holding fstab, passwd, sshd_config, one service one text file, and /home/you dotfiles like .bashrc, .profile, .config. A price panel: centralised means typed values, change events, transactions, but opaque on disk and one corruption point; text means readable, greppable, diffable, but no schema and every reader parses." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE REGISTRY TREE — FIVE ROOTS, AGAINST /etc</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE REGISTRY TREE — FIVE ROOTS, AGAINST /etc</text>
 
-  <rect x="24" y="42" width="344" height="418" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="196" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${F}>the registry — one tree, five roots</text>
-  <rect x="76" y="74" width="240" height="26" rx="6" fill="#16a34a"/>
+  <rect x="24" y="42" width="344" height="418" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="196" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${F}>the registry — one tree, five roots</text>
+  <rect x="76" y="74" width="240" height="26" rx="6" fill="#2563eb"/>
   <text x="196" y="91" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>the configuration manager (hives)</text>
   <line x1="76" y1="87" x2="44" y2="87" stroke="#d97706" stroke-width="1.4"/>
   <line x1="44" y1="87" x2="44" y2="394" stroke="#d97706" stroke-width="1.4"/>
   ${rootBoxes}
-  <text x="196" y="414" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>keys nest like directories; each holds typed</text>
-  <text x="196" y="428" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>values — UNICODE string · 32-bit integer ·</text>
-  <text x="196" y="442" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>binary — in hive files on disk</text>
+  <text x="196" y="414" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>keys nest like directories; each holds typed</text>
+  <text x="196" y="428" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>values — UNICODE string · 32-bit integer ·</text>
+  <text x="196" y="442" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>binary — in hive files on disk</text>
 
-  <rect x="396" y="42" width="340" height="418" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="566" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${F}>the Unix answer — scattered text files</text>
-  <rect x="544" y="74" width="44" height="26" rx="6" fill="#16a34a"/>
+  <rect x="396" y="42" width="340" height="418" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="566" y="62" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${F}>the Unix answer — scattered text files</text>
+  <rect x="544" y="74" width="44" height="26" rx="6" fill="#2563eb"/>
   <text x="566" y="92" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff" ${F}>/</text>
   <line x1="566" y1="100" x2="566" y2="106" stroke="#d97706" stroke-width="1.4"/>
   <line x1="501" y1="106" x2="664" y2="106" stroke="#d97706" stroke-width="1.4"/>
   <line x1="501" y1="106" x2="501" y2="118" stroke="#d97706" stroke-width="1.4"/>
   <line x1="664" y1="106" x2="664" y2="118" stroke="#d97706" stroke-width="1.4"/>
-  <rect x="412" y="118" width="178" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="501" y="137" text-anchor="middle" font-size="10.5" fill="#166534" ${halo} ${F}>/etc — the machine’s config</text>
-  <rect x="602" y="118" width="124" height="30" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="664" y="137" text-anchor="middle" font-size="10.5" fill="#166534" ${halo} ${F}>/home/you — dotfiles</text>
+  <rect x="412" y="118" width="178" height="30" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="501" y="137" text-anchor="middle" font-size="10.5" fill="#1e293b" ${halo} ${F}>/etc — the machine’s config</text>
+  <rect x="602" y="118" width="124" height="30" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="664" y="137" text-anchor="middle" font-size="10.5" fill="#1e293b" ${halo} ${F}>/home/you — dotfiles</text>
   <line x1="412" y1="133" x2="402" y2="133" stroke="#d97706" stroke-width="1.3"/>
   <line x1="402" y1="133" x2="402" y2="272" stroke="#d97706" stroke-width="1.3"/>
   ${etcLeaves}
   <line x1="602" y1="133" x2="592" y2="133" stroke="#d97706" stroke-width="1.3"/>
   <line x1="592" y1="133" x2="592" y2="240" stroke="#d97706" stroke-width="1.3"/>
   ${homeLeaves}
-  <rect x="412" y="300" width="308" height="96" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>
+  <rect x="412" y="300" width="308" height="96" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
   <text x="566" y="318" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626" ${F}>THE PRICE, BOTH WAYS</text>
-  <text x="566" y="336" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>centralised: typed values, change events,</text>
-  <text x="566" y="350" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>transactions — opaque on disk, one corruption</text>
-  <text x="566" y="364" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>point; text: readable, greppable, diffable —</text>
-  <text x="566" y="378" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>no schema, every reader parses, no events</text>
+  <text x="566" y="336" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>centralised: typed values, change events,</text>
+  <text x="566" y="350" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>transactions — opaque on disk, one corruption</text>
+  <text x="566" y="364" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>point; text: readable, greppable, diffable —</text>
+  <text x="566" y="378" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>no schema, every reader parses, no events</text>
 
-  <rect x="24" y="478" width="712" height="56" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="500" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>THE TWO-POLE CONTRAST, DRAWN — one centralised, typed tree against scattered, readable text</text>
-  <text x="380" y="518" text-anchor="middle" font-size="11.5" fill="#166534" ${F}>both are choices with prices: the registry centralises and notifies; /etc stays transparent and toolable</text>
+  <rect x="24" y="478" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="500" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>THE TWO-POLE CONTRAST, DRAWN — one centralised, typed tree against scattered, readable text</text>
+  <text x="380" y="518" text-anchor="middle" font-size="11.5" fill="#1e293b" ${F}>both are choices with prices: the registry centralises and notifies; /etc stays transparent and toolable</text>
 </svg>`
 }
 
@@ -2838,9 +2838,9 @@ function os84MftRowSvg(): string {
       const topY = 90 + i * 30
       const textY = topY + 19
       const isNote = i === 7
-      const fill = isNote ? `<rect x="24" y="${topY}" width="240" height="30" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>` : ''
-      const sep = i === 0 || isNote ? '' : `<line x1="24" y1="${topY}" x2="264" y2="${topY}" stroke="#fcd34d" stroke-width="1"/>`
-      const color = i === 4 || i === 5 ? '#65a30d' : '#166534'
+      const fill = isNote ? `<rect x="24" y="${topY}" width="240" height="30" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>` : ''
+      const sep = i === 0 || isNote ? '' : `<line x1="24" y1="${topY}" x2="264" y2="${topY}" stroke="#94a3b8" stroke-width="1"/>`
+      const color = i === 4 || i === 5 ? '#64748b' : '#1e293b'
       return `${sep}
   ${fill}
   <text x="36" y="${textY}" font-size="10.5" fill="${color}" ${F}>${t}</text>`
@@ -2852,51 +2852,51 @@ function os84MftRowSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE MASTER FILE TABLE — ONE ROW PER FILE</text>
-  <text x="380" y="42" text-anchor="middle" font-size="11.5" fill="#0f766e" ${F}>the inode census’s cousin — even the metadata lives in files</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE MASTER FILE TABLE — ONE ROW PER FILE</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11.5" fill="#334155" ${F}>the inode census’s cousin — even the metadata lives in files</text>
 
-  <rect x="24" y="60" width="240" height="276" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <rect x="24" y="60" width="240" height="30" rx="8" fill="#16a34a"/>
+  <rect x="24" y="60" width="240" height="276" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="24" y="60" width="240" height="30" rx="8" fill="#2563eb"/>
   <text x="144" y="79" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>the master file table</text>
   ${tableRows}
 
-  <rect x="24" y="352" width="240" height="64" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="144" y="370" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>the file reference:</text>
-  <text x="144" y="386" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>64-bit = 48-bit record number</text>
-  <text x="144" y="402" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>+ 16-bit sequence number</text>
+  <rect x="24" y="352" width="240" height="64" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="144" y="370" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>the file reference:</text>
+  <text x="144" y="386" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>64-bit = 48-bit record number</text>
+  <text x="144" y="402" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>+ 16-bit sequence number</text>
 
   <path d="M 264 289 L 288 289 L 288 122 L 294 122" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os84mA)"/>
   <path d="M 264 319 L 278 319 L 278 292 L 294 292" fill="none" stroke="#d97706" stroke-width="1.6" marker-end="url(#os84mA)"/>
 
-  <rect x="300" y="60" width="436" height="124" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="518" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>bigvid.mkv — the data does NOT fit: a pointer row</text>
-  <rect x="312" y="92" width="90" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="357" y="113" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>header</text>
-  <rect x="410" y="92" width="104" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="462" y="113" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>standard info</text>
-  <rect x="522" y="92" width="90" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="567" y="113" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>file name</text>
-  <rect x="620" y="92" width="104" height="34" rx="5" fill="#16a34a"/>
+  <rect x="300" y="60" width="436" height="124" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="518" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>bigvid.mkv — the data does NOT fit: a pointer row</text>
+  <rect x="312" y="92" width="90" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="357" y="113" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>header</text>
+  <rect x="410" y="92" width="104" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="462" y="113" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>standard info</text>
+  <rect x="522" y="92" width="90" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="567" y="113" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>file name</text>
+  <rect x="620" y="92" width="104" height="34" rx="5" fill="#2563eb"/>
   <text x="672" y="113" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>DATA — pointer</text>
-  <text x="518" y="144" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>the record holds pointers to the extents (LCN runs) on the volume</text>
-  <text x="518" y="162" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>fragmented files grow overflow records the base row points to</text>
+  <text x="518" y="144" text-anchor="middle" font-size="11" fill="#64748b" ${F}>the record holds pointers to the extents (LCN runs) on the volume</text>
+  <text x="518" y="162" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>fragmented files grow overflow records the base row points to</text>
 
-  <rect x="300" y="228" width="436" height="124" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="518" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo} ${F}>note.txt — small file: the data RESIDES in the record</text>
-  <rect x="312" y="260" width="90" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="357" y="281" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>header</text>
-  <rect x="410" y="260" width="104" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="462" y="281" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>standard info</text>
-  <rect x="522" y="260" width="90" height="34" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  <text x="567" y="281" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>file name</text>
-  <rect x="620" y="260" width="104" height="34" rx="5" fill="#ea580c"/>
+  <rect x="300" y="228" width="436" height="124" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="518" y="248" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo} ${F}>note.txt — small file: the data RESIDES in the record</text>
+  <rect x="312" y="260" width="90" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="357" y="281" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>header</text>
+  <rect x="410" y="260" width="104" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="462" y="281" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>standard info</text>
+  <rect x="522" y="260" width="90" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="567" y="281" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>file name</text>
+  <rect x="620" y="260" width="104" height="34" rx="5" fill="#7c3aed"/>
   <text x="672" y="281" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>DATA — resident</text>
-  <text x="518" y="312" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>the bytes themselves fit inside the record — one row, one read</text>
-  <text x="518" y="330" text-anchor="middle" font-size="10.5" fill="#0f766e" ${F}>no extents to follow, no second seek to pay</text>
+  <text x="518" y="312" text-anchor="middle" font-size="11" fill="#64748b" ${F}>the bytes themselves fit inside the record — one row, one read</text>
+  <text x="518" y="330" text-anchor="middle" font-size="10.5" fill="#334155" ${F}>no extents to follow, no second seek to pay</text>
 
-  <rect x="300" y="368" width="436" height="48" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="518" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ${F}>THE SMALL-FILE WIN — when the data fits, the record holds it directly</text>
-  <text x="518" y="404" text-anchor="middle" font-size="11" fill="#166534" ${F}>the MFT row is the file’s storage — one read, no extents</text>
+  <rect x="300" y="368" width="436" height="48" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="518" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ${F}>THE SMALL-FILE WIN — when the data fits, the record holds it directly</text>
+  <text x="518" y="404" text-anchor="middle" font-size="11" fill="#1e293b" ${F}>the MFT row is the file’s storage — one read, no extents</text>
 </svg>`
 }
 
@@ -2937,30 +2937,30 @@ function os84TwoPoleLedgerSvg(): string {
     .map(([label, sub, unixL, winT, winL], i) => {
       const y = 78 + i * 82
       const mid = y + 37
-      return `<rect x="24" y="${y}" width="110" height="74" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.2"/>
-  <text x="79" y="${y + 30}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${F}>${label}</text>
-  <text x="79" y="${y + 48}" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>${sub}</text>
-  <rect x="138" y="${y}" width="290" height="74" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="283" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${F}>${unixL[0]}</text>
-  <text x="283" y="${y + 42}" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${unixL[1]}</text>
-  <text x="283" y="${y + 58}" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${unixL[2]}</text>
-  <rect x="436" y="${y}" width="300" height="74" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="586" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${F}>${winT}</text>
-  <text x="586" y="${y + 42}" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${winL[0]}</text>
-  <text x="586" y="${y + 58}" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>${winL[1]}</text>
+      return `<rect x="24" y="${y}" width="110" height="74" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+  <text x="79" y="${y + 30}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>${label}</text>
+  <text x="79" y="${y + 48}" text-anchor="middle" font-size="10" fill="#334155" ${F}>${sub}</text>
+  <rect x="138" y="${y}" width="290" height="74" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="283" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${F}>${unixL[0]}</text>
+  <text x="283" y="${y + 42}" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${unixL[1]}</text>
+  <text x="283" y="${y + 58}" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${unixL[2]}</text>
+  <rect x="436" y="${y}" width="300" height="74" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="586" y="${y + 22}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${F}>${winT}</text>
+  <text x="586" y="${y + 42}" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${winL[0]}</text>
+  <text x="586" y="${y + 58}" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>${winL[1]}</text>
   <line x1="428" y1="${mid}" x2="436" y2="${mid}" stroke="#d97706" stroke-width="1.4"/>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 470" role="img" aria-label="The two-pole ledger as a table with four rows. Naming: everything is a file, one verb set, against the object namespace — typed objects reached by handles, drive letters as symbolic links. Configuration: text configuration scattered through /etc against the registry — one tree, five roots, typed values in hives. The user seat: the terminal and the pipe, graphics in userland, against the graphical subsystem — the window manager and GDI in the kernel since NT 4.0, the Win32 API surface. Composition: the monolithic kernel against the hybrid — HAL, kernel, executive, user-mode subsystems, layered like a microkernel shipped as one kernel-mode image. The bottom band: neither column is a rebuttal — the same manager problems, two disciplined answers." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE TWO-POLE LEDGER — TWO DISCIPLINED ANSWERS</text>
-  <rect x="24" y="44" width="712" height="26" rx="6" fill="#0f766e"/>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE TWO-POLE LEDGER — TWO DISCIPLINED ANSWERS</text>
+  <rect x="24" y="44" width="712" height="26" rx="6" fill="#334155"/>
   <text x="79" y="61" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>the problem</text>
   <text x="283" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>THE UNIX POLE — lessons 8.1 to 8.3</text>
   <text x="586" y="61" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff" ${F}>THE WINDOWS POLE — this lesson</text>
   ${rowBlocks}
-  <rect x="24" y="414" width="712" height="44" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="432" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${F}>NEITHER COLUMN IS A REBUTTAL — the same manager problems, two disciplined answers</text>
-  <text x="380" y="448" text-anchor="middle" font-size="11" fill="#166534" ${F}>price both: what each centralises, what each leaves to tools, where each puts the fault domain</text>
+  <rect x="24" y="414" width="712" height="44" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="432" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${F}>NEITHER COLUMN IS A REBUTTAL — the same manager problems, two disciplined answers</text>
+  <text x="380" y="448" text-anchor="middle" font-size="11" fill="#1e293b" ${F}>price both: what each centralises, what each leaves to tools, where each puts the fault domain</text>
 </svg>`
 }
 
@@ -3148,8 +3148,8 @@ function os84JournalBridgeSvg(): string {
     labels
       .map((t, i) => {
         const x = xs + i * 70
-        return `<rect x="${x}" y="118" width="64" height="34" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.1"/>
-  <text x="${x + 32}" y="139" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>${t}</text>`
+        return `<rect x="${x}" y="118" width="64" height="34" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/>
+  <text x="${x + 32}" y="139" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>${t}</text>`
       })
       .join('\n  ')
   return `<svg viewBox="0 0 760 440" role="img" aria-label="The journal bridge: chapter 7’s durability ledger and NTFS’s log file, side by side. Left panel, the ext4 journal — the Unix cousin: cells for tx begin, redo plus undo, commit, checkpoint; the write-ahead promise, the record hits the journal before the change; crash, replay the journal, then mount; the checkpoint trims what replay needs. Right panel, NTFS’s log file — the third metadata file, record 2 of the MFT: cells for log record, alter MFT, commit, checkpoint; before a metadata structure changes, the record with redo and undo is written first; checkpoint usually every five seconds; bounded by a circular logging area and two restart copies. A double arrow between the panels marks the SAME write-ahead pattern. The recovery band: after a crash, at first access to the volume, the log is replayed — redo the committed transactions, undo the uncommitted, the metadata returns to a consistent state. The honesty band: the file-system structures are the guarantee, the user-file contents are not — chapter 7 never promised your document, only its ledger of it, and NTFS signs the same clause." xmlns="http://www.w3.org/2000/svg">
@@ -3158,40 +3158,40 @@ function os84JournalBridgeSvg(): string {
       <path d="M 0 0 L 10 5 L 0 10 z" fill="#d97706"/>
     </marker>
   </defs>
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE JOURNAL BRIDGE — ch.7’s LEDGER AND NTFS’s LOG</text>
-  <text x="380" y="42" text-anchor="middle" font-size="11.5" fill="#0f766e" ${F}>the durability design of lesson 7.4 returns in Windows clothes</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE JOURNAL BRIDGE — ch.7’s LEDGER AND NTFS’s LOG</text>
+  <text x="380" y="42" text-anchor="middle" font-size="11.5" fill="#334155" ${F}>the durability design of lesson 7.4 returns in Windows clothes</text>
 
-  <rect x="24" y="58" width="330" height="248" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text x="189" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${F}>ch.7’s durability ledger</text>
-  <text x="189" y="94" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>the ext4 journal — the Unix cousin</text>
-  <rect x="44" y="106" width="290" height="58" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="24" y="58" width="330" height="248" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="189" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${F}>ch.7’s durability ledger</text>
+  <text x="189" y="94" text-anchor="middle" font-size="11" fill="#64748b" ${F}>the ext4 journal — the Unix cousin</text>
+  <rect x="44" y="106" width="290" height="58" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   ${cells(56, ['tx begin', 'redo + undo', 'commit', 'checkpoint'])}
-  <text x="189" y="186" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the write-ahead promise: the record</text>
-  <text x="189" y="202" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>hits the journal BEFORE the change</text>
-  <text x="189" y="220" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>crash → replay the journal, then mount</text>
-  <text x="189" y="240" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>the checkpoint trims what replay needs</text>
+  <text x="189" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the write-ahead promise: the record</text>
+  <text x="189" y="202" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>hits the journal BEFORE the change</text>
+  <text x="189" y="220" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>crash → replay the journal, then mount</text>
+  <text x="189" y="240" text-anchor="middle" font-size="10" fill="#334155" ${F}>the checkpoint trims what replay needs</text>
 
-  <rect x="406" y="58" width="330" height="248" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="571" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${F}>NTFS’s log file</text>
-  <text x="571" y="94" text-anchor="middle" font-size="11" fill="#65a30d" ${F}>the third metadata file — record 2 of the MFT</text>
-  <rect x="426" y="106" width="290" height="58" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="406" y="58" width="330" height="248" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="571" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${F}>NTFS’s log file</text>
+  <text x="571" y="94" text-anchor="middle" font-size="11" fill="#64748b" ${F}>the third metadata file — record 2 of the MFT</text>
+  <rect x="426" y="106" width="290" height="58" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   ${cells(438, ['log record', 'alter MFT', 'commit', 'checkpoint'])}
-  <text x="571" y="186" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>before a metadata structure changes,</text>
-  <text x="571" y="202" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>the record (redo + undo) is written first</text>
-  <text x="571" y="220" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>checkpoint usually every five seconds</text>
-  <text x="571" y="240" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>bounded: a circular logging area, two restart copies</text>
+  <text x="571" y="186" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>before a metadata structure changes,</text>
+  <text x="571" y="202" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>the record (redo + undo) is written first</text>
+  <text x="571" y="220" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>checkpoint usually every five seconds</text>
+  <text x="571" y="240" text-anchor="middle" font-size="10" fill="#334155" ${F}>bounded: a circular logging area, two restart copies</text>
 
   <line x1="356" y1="182" x2="404" y2="182" stroke="#d97706" stroke-width="2" marker-start="url(#os84jA)" marker-end="url(#os84jA)"/>
   <text x="380" y="162" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706" ${halo} ${F}>the SAME</text>
   <text x="380" y="206" text-anchor="middle" font-size="10" fill="#d97706" ${halo} ${F}>pattern</text>
 
-  <rect x="24" y="322" width="712" height="50" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="24" y="322" width="712" height="50" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
   <text x="380" y="342" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" ${F}>AFTER A CRASH — at first access to the volume, the log is replayed:</text>
-  <text x="380" y="360" text-anchor="middle" font-size="11" fill="#166534" ${F}>redo the committed transactions, undo the uncommitted — the metadata returns to a consistent state</text>
+  <text x="380" y="360" text-anchor="middle" font-size="11" fill="#1e293b" ${F}>redo the committed transactions, undo the uncommitted — the metadata returns to a consistent state</text>
 
-  <rect x="24" y="384" width="712" height="44" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="402" text-anchor="middle" font-size="11" fill="#0f766e" ${F}>THE HONESTY, KEPT BY BOTH — the file-system structures are the guarantee; the user-file contents are not</text>
-  <text x="380" y="418" text-anchor="middle" font-size="11" fill="#166534" ${F}>ch.7 never promised your document, only its ledger of it — and NTFS signs the same clause</text>
+  <rect x="24" y="384" width="712" height="44" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="402" text-anchor="middle" font-size="11" fill="#334155" ${F}>THE HONESTY, KEPT BY BOTH — the file-system structures are the guarantee; the user-file contents are not</text>
+  <text x="380" y="418" text-anchor="middle" font-size="11" fill="#1e293b" ${F}>ch.7 never promised your document, only its ledger of it — and NTFS signs the same clause</text>
 </svg>`
 }
 
@@ -3471,35 +3471,35 @@ function os8RUnitMapSvg(): string {
   }
   const boxes = [
     {
-      x: 20, fill: '#ffedd5', stroke: '#0d9488', title: 'CH. 1 · THE BOOT TOUR',
+      x: 20, fill: '#e2e8f0', stroke: '#059669', title: 'CH. 1 · THE BOOT TOUR',
       lines: ['the tour ended at the', 'login prompt — a cursor', 'blinking at a shell;', 'the question it left:', 'what is the person at', 'the keyboard holding?'],
     },
     {
-      x: 260, fill: '#fef3c7', stroke: '#16a34a', title: '8.1 · THE SHELL LEVER',
+      x: 260, fill: '#e2e8f0', stroke: '#2563eb', title: '8.1 · THE SHELL LEVER',
       lines: ['the REPL: read, expand,', 'resolve through PATH,', 'fork, exec in the child,', 'wait for the status —', 'ch.2’s fork and exec', 'back wearing work clothes'],
     },
     {
-      x: 500, fill: '#fef3c7', stroke: '#16a34a', title: 'THE SINGLE TREE',
+      x: 500, fill: '#e2e8f0', stroke: '#2563eb', title: 'THE SINGLE TREE',
       lines: ['one root, no drive', 'letters; mount grafts', 'volumes in at mount', 'points; the census:', '/bin /etc /home /var', '/usr /tmp /proc /dev'],
     },
     {
-      x: 740, fill: '#fef3c7', stroke: '#16a34a', title: '8.2 · THE DEVICE FILES',
+      x: 740, fill: '#e2e8f0', stroke: '#2563eb', title: '8.2 · THE DEVICE FILES',
       lines: ['the census promise kept:', '/dev the devices; block', 'disks vs character streams;', 'major 8 the sd family,', 'the minor the instance;', 'dd, mount/fstab, udev'],
     },
     {
-      x: 980, fill: '#fef3c7', stroke: '#16a34a', title: '8.3 · THE SIGNALS',
+      x: 980, fill: '#e2e8f0', stroke: '#2563eb', title: '8.3 · THE SIGNALS',
       lines: ['2 SIGINT the catchable', 'Ctrl-C; 9 SIGKILL the', 'uncatchable; 15 SIGTERM', 'the polite default; 18/19', 'resume/stop; Ctrl-Z the', 'SIGTSTP cousin'],
     },
     {
-      x: 1220, fill: '#fef3c7', stroke: '#16a34a', title: 'THE PIPELINE',
+      x: 1220, fill: '#e2e8f0', stroke: '#2563eb', title: 'THE PIPELINE',
       lines: ['the shell creates the', 'pipe, forks the children,', 'wires stdout to stdin;', '4,096 bytes cross in', '1 write; 7 matches;', 'the LAST status reported'],
     },
     {
-      x: 1460, fill: '#fef3c7', stroke: '#16a34a', title: '8.4 · THE WINDOWS POLE',
+      x: 1460, fill: '#e2e8f0', stroke: '#2563eb', title: '8.4 · THE WINDOWS POLE',
       lines: ['the five registry roots', 'against /etc’s text files;', 'the MFT — the inode’s', 'cousin, the small-file', 'win; the two-pole ledger:', 'two disciplined answers'],
     },
     {
-      x: 1700, fill: '#ffedd5', stroke: '#0d9488', title: 'CH. 9 · AT THE DOOR',
+      x: 1700, fill: '#e2e8f0', stroke: '#059669', title: 'CH. 9 · AT THE DOOR',
       lines: ['Protection, Security and', 'Virtual Machines — the', 'trust boundary formalised;', 'the permission arithmetic', 'returns as the protection', 'matrix at the door'],
     },
   ]
@@ -3508,11 +3508,11 @@ function os8RUnitMapSvg(): string {
     const cx = b.x + 100
     let lines = ''
     for (let i = 0; i < b.lines.length; i++) {
-      lines += `\n<text x="${b.x + 14}" y="${152 + i * 22}" font-size="11" fill="#166534">${b.lines[i]}</text>`
+      lines += `\n<text x="${b.x + 14}" y="${152 + i * 22}" font-size="11" fill="#1e293b">${b.lines[i]}</text>`
     }
     body += `
 <rect x="${b.x}" y="96" width="200" height="214" rx="10" fill="${b.fill}" stroke="${b.stroke}" stroke-width="1.6"/>
-<text x="${cx}" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" ${halo}>${b.title}</text>${lines}`
+<text x="${cx}" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" ${halo}>${b.title}</text>${lines}`
   }
   let bridges = ''
   for (let i = 0; i < 7; i++) {
@@ -3526,15 +3526,15 @@ ${head(x2, 203, 1, 0, '#d97706')}
 <text x="${mid}" y="176.5" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${i + 1}</text>`
   }
   return `<svg viewBox="0 0 1920 404" role="img" aria-label="The Linux Practice Pole unit as one chain: chapter 1’s boot tour ends at the prompt and hands off to the shell lever; the PATH carries the lever to the single tree with the FHS census of eight directories; the /dev promise carries the tree to the device files; the terminal carries the devices to the signals, where Ctrl-C becomes signal 2; the fork carries the signals to the pipeline, where 4,096 bytes cross in 1 write and the LAST command’s status is reported; the ledger carries the pipeline to the Windows pole with its five registry roots and the MFT; and the boundary stands at chapter 9’s door — Protection, Security and Virtual Machines." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="140" cy="80" r="2"/><circle cx="470" cy="74" r="2"/><circle cx="900" cy="82" r="2"/><circle cx="1300" cy="72" r="2"/><circle cx="1650" cy="84" r="2"/><circle cx="1856" cy="76" r="2"/>
     <circle cx="90" cy="330" r="2"/><circle cx="620" cy="336" r="2"/><circle cx="1080" cy="326" r="2"/><circle cx="1500" cy="334" r="2"/><circle cx="360" cy="330" r="2"/><circle cx="1810" cy="328" r="2"/>
   </g>
-  <text x="960" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534" ${halo}>THE PRACTICE POLE AS ONE CHAIN — four seats, four engine-verified flagships</text>
-  <text x="960" y="64" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>the bridges carry the fact the next station could not have worked without</text>${body}${bridges}
-  <text x="960" y="336" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>① the prompt — the tour’s last screen becomes the lever’s first read · ② the PATH — bare names resolved on the tree, the first match wins</text>
-  <text x="960" y="358" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>③ the promise — /dev’s one-liner cashed: the file verbs meet drivers · ④ the terminal — the keystrokes become signals: 2, and the SIGTSTP cousin</text>
-  <text x="960" y="380" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>⑤ the fork — the machinery that runs one command wires two · ⑥ the ledger — piped tools priced against the registry pole · ⑦ the boundary — ch.9’s door</text>
+  <text x="960" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b" ${halo}>THE PRACTICE POLE AS ONE CHAIN — four seats, four engine-verified flagships</text>
+  <text x="960" y="64" text-anchor="middle" font-size="12" fill="#059669" ${halo}>the bridges carry the fact the next station could not have worked without</text>${body}${bridges}
+  <text x="960" y="336" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>① the prompt — the tour’s last screen becomes the lever’s first read · ② the PATH — bare names resolved on the tree, the first match wins</text>
+  <text x="960" y="358" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>③ the promise — /dev’s one-liner cashed: the file verbs meet drivers · ④ the terminal — the keystrokes become signals: 2, and the SIGTSTP cousin</text>
+  <text x="960" y="380" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>⑤ the fork — the machinery that runs one command wires two · ⑥ the ledger — piped tools priced against the registry pole · ⑦ the boundary — ch.9’s door</text>
 </svg>`
 }
 
@@ -3558,7 +3558,7 @@ function os8RBloodlinesSvg(): string {
   }
   const lanes = [
     {
-      y: 68, fill: '#fef3c7', name: ['THE', 'EVERYTHING-', 'IS-A-FILE LINE'],
+      y: 68, fill: '#e2e8f0', name: ['THE', 'EVERYTHING-', 'IS-A-FILE LINE'],
       cells: [
         ['the /proc one-liner: a', 'live kernel view shown', 'as files — read, not stored'],
         ['/dev: the file verbs', '— open, read, write, close —', 'routed to drivers'],
@@ -3567,7 +3567,7 @@ function os8RBloodlinesSvg(): string {
       ],
     },
     {
-      y: 206, fill: '#ffedd5', name: ['THE', 'RESOLUTION', 'LINE'],
+      y: 206, fill: '#e2e8f0', name: ['THE', 'RESOLUTION', 'LINE'],
       cells: [
         ['the PATH walk: a bare', 'name walked to /usr/bin', '— the first match wins'],
         ['the mount point: a volume', 'grafted into the one tree', '— never a second'],
@@ -3576,7 +3576,7 @@ function os8RBloodlinesSvg(): string {
       ],
     },
     {
-      y: 344, fill: '#fef3c7', name: ['THE', 'DISCIPLINE', 'LINE'],
+      y: 344, fill: '#e2e8f0', name: ['THE', 'DISCIPLINE', 'LINE'],
       cells: [
         ['the permission arithmetic:', 'r = 4, w = 2, x = 1 —', 'user, group, other'],
         ['the mode on the device:', 'brw-rw---- — root and', 'the disk group only'],
@@ -3590,22 +3590,22 @@ function os8RBloodlinesSvg(): string {
   const colHeads = ['8.1 · THE TREE', '8.2 · THE DEVICES', '8.3 · THE SIGNALS', '8.4 · THE POLE']
   let headers = ''
   for (let i = 0; i < 4; i++) {
-    headers += `\n<text x="${colX[i] + 100}" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#0d9488" ${halo}>${colHeads[i]}</text>`
+    headers += `\n<text x="${colX[i] + 100}" y="56" text-anchor="middle" font-size="12" font-weight="700" fill="#059669" ${halo}>${colHeads[i]}</text>`
   }
   let body = ''
   for (const lane of lanes) {
     const c = lane.y + 59
     body += `
-<text x="85" y="${c - 14}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[0]}</text>
-<text x="85" y="${c + 3}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[1]}</text>
-<text x="85" y="${c + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>${lane.name[2]}</text>`
+<text x="85" y="${c - 14}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[0]}</text>
+<text x="85" y="${c + 3}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[1]}</text>
+<text x="85" y="${c + 20}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>${lane.name[2]}</text>`
     for (let i = 0; i < 4; i++) {
       const cx = colX[i] + 100
       body += `
-<rect x="${colX[i]}" y="${lane.y}" width="${colW}" height="118" rx="8" fill="${lane.fill}" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="${lane.y + 44}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][0]}</text>
-<text x="${cx}" y="${lane.y + 63}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][1]}</text>
-<text x="${cx}" y="${lane.y + 82}" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>${lane.cells[i][2]}</text>`
+<rect x="${colX[i]}" y="${lane.y}" width="${colW}" height="118" rx="8" fill="${lane.fill}" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="${lane.y + 44}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][0]}</text>
+<text x="${cx}" y="${lane.y + 63}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][1]}</text>
+<text x="${cx}" y="${lane.y + 82}" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>${lane.cells[i][2]}</text>`
       if (i < 3) {
         body += `
 <line x1="${colX[i] + 202}" y1="${c}" x2="${colX[i] + 212}" y2="${c}" stroke="#d97706" stroke-width="1.5"/>
@@ -3614,9 +3614,9 @@ ${head(colX[i] + 222, c, 1, 0, '#d97706')}`
     }
   }
   return `<svg viewBox="0 0 1080 500" role="img" aria-label="The three bloodlines of the Linux Practice Pole unit traced across the four seats. The everything-is-a-file line runs from /proc’s live kernel view through /dev’s driver-routed leaves and the unix domain socket’s path-addressed rendezvous to the object namespace’s opposite bet. The resolution line runs from the PATH walk through the mount point and the FIFO’s filename to the registry path. The discipline line runs from the permission arithmetic through the device mode brw-rw dash dash and the disposition census to NTFS’s journal. Each lane is read left to right." ${font}>
-  <text x="540" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE THREE BLOODLINES — the file line · the resolution line · the discipline line</text>
-  <line x1="156" y1="44" x2="156" y2="470" stroke="#fcd34d" stroke-width="1"/>${headers}${body}
-  <text x="540" y="486" text-anchor="middle" font-size="12" fill="#0d9488" ${halo}>read each lane left to right — one design commitment, inherited and re-priced at every seat</text>
+  <text x="540" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE THREE BLOODLINES — the file line · the resolution line · the discipline line</text>
+  <line x1="156" y1="44" x2="156" y2="470" stroke="#94a3b8" stroke-width="1"/>${headers}${body}
+  <text x="540" y="486" text-anchor="middle" font-size="12" fill="#059669" ${halo}>read each lane left to right — one design commitment, inherited and re-priced at every seat</text>
 </svg>`
 }
 
@@ -3901,25 +3901,25 @@ function os8RTradesQuadrantSvg(): string {
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const panels = [
     {
-      x: 24, y: 56, fill: '#fef3c7', inner: '#ffedd5', title: 'TRADE 1 · THE TREE vs DRIVE LETTERS',
+      x: 24, y: 56, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 1 · THE TREE vs DRIVE LETTERS',
       aLabel: 'THE SINGLE TREE (8.1)', a: ['one root; mount grafts every', 'volume into the tree — every', 'tool reaches it by walking'],
       bLabel: 'DRIVE LETTERS (8.4)', b: ['each volume its own root', 'and letter — C:, D:, E:;', 'per-volume worlds'],
       price: 'the bill: composability against the letters that shift',
     },
     {
-      x: 392, y: 56, fill: '#ffedd5', inner: '#fef3c7', title: 'TRADE 2 · /etc TEXT vs THE REGISTRY',
+      x: 392, y: 56, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 2 · /etc TEXT vs THE REGISTRY',
       aLabel: '/ETC — THE TEXT (8.1)', a: ['scattered plain-text files;', 'edited with any editor —', 'diffable, greppable, copyable'],
       bLabel: 'THE REGISTRY (8.4)', b: ['one centralised, typed tree', 'of keys and values, read', 'through one API'],
       price: 'the bill: fleet-friendly text against one fragile store',
     },
     {
-      x: 24, y: 320, fill: '#ffedd5', inner: '#fef3c7', title: 'TRADE 3 · CATCHABLE vs UNCATCHABLE',
+      x: 24, y: 320, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 3 · CATCHABLE vs UNCATCHABLE',
       aLabel: 'THE POLITE ASK — 15 (8.3)', a: ['SIGTERM, the polite default', 'of kill(1) — catchable:', 'the handler is the cleanup'],
       bLabel: 'THE LAST WORD — 9 (8.3)', b: ['SIGKILL — none of the four', 'dispositions; the kernel', 'removes, nothing consulted'],
       price: 'the bill: negotiability against the kernel’s last word',
     },
     {
-      x: 392, y: 320, fill: '#fef3c7', inner: '#ffedd5', title: 'TRADE 4 · THE PIPE vs THE SOCKET',
+      x: 392, y: 320, fill: '#e2e8f0', inner: '#e2e8f0', title: 'TRADE 4 · THE PIPE vs THE SOCKET',
       aLabel: 'THE PIPE — KIN ONLY (8.3)', a: ['anonymous kernel buffer,', 'one-way, ~64 KB — wired', 'by the shell’s vertical bar'],
       bLabel: 'THE UNIX DOMAIN SOCKET', b: ['a path address in the tree,', 'bidirectional — both sides', 'may speak, in either order'],
       price: 'the bill: the monologue composes; the dialogue answers',
@@ -3929,23 +3929,23 @@ function os8RTradesQuadrantSvg(): string {
   for (const p of panels) {
     const cx = p.x + 172
     body += `
-<rect x="${p.x}" y="${p.y}" width="344" height="248" rx="10" fill="${p.fill}" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="${p.y + 24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${p.title}</text>
+<rect x="${p.x}" y="${p.y}" width="344" height="248" rx="10" fill="${p.fill}" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="${p.y + 24}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${p.title}</text>
 <rect x="${p.x + 12}" y="${p.y + 38}" width="320" height="84" rx="8" fill="${p.inner}" stroke="#d97706" stroke-width="1.2"/>
 <text x="${cx}" y="${p.y + 56}" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">${p.aLabel}</text>
-<text x="${cx}" y="${p.y + 72}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[0]}</text>
-<text x="${cx}" y="${p.y + 87}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[1]}</text>
-<text x="${cx}" y="${p.y + 102}" text-anchor="middle" font-size="10.5" fill="#166534">${p.a[2]}</text>
+<text x="${cx}" y="${p.y + 72}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[0]}</text>
+<text x="${cx}" y="${p.y + 87}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[1]}</text>
+<text x="${cx}" y="${p.y + 102}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.a[2]}</text>
 <rect x="${p.x + 12}" y="${p.y + 130}" width="320" height="84" rx="8" fill="${p.inner}" stroke="#d97706" stroke-width="1.2"/>
 <text x="${cx}" y="${p.y + 148}" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">${p.bLabel}</text>
-<text x="${cx}" y="${p.y + 164}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[0]}</text>
-<text x="${cx}" y="${p.y + 179}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[1]}</text>
-<text x="${cx}" y="${p.y + 194}" text-anchor="middle" font-size="10.5" fill="#166534">${p.b[2]}</text>
-<text x="${cx}" y="${p.y + 230}" text-anchor="middle" font-size="10" font-style="italic" fill="#ea580c">${p.price}</text>`
+<text x="${cx}" y="${p.y + 164}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[0]}</text>
+<text x="${cx}" y="${p.y + 179}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[1]}</text>
+<text x="${cx}" y="${p.y + 194}" text-anchor="middle" font-size="10.5" fill="#1e293b">${p.b[2]}</text>
+<text x="${cx}" y="${p.y + 230}" text-anchor="middle" font-size="10" font-style="italic" fill="#7c3aed">${p.price}</text>`
   }
   return `<svg viewBox="0 0 760 612" role="img" aria-label="The four honest trades of the unit as a quadrant of panels. Trade one, the single tree against drive letters: one root with mount grafts against per-volume roots and letters — the bill, composability against letters that shift. Trade two, /etc text against the registry: scattered diffable files against one centralised typed tree — the bill, fleet-friendly text against one fragile store. Trade three, catchable against uncatchable: SIGTERM 15 the catchable polite default of kill one against SIGKILL 9, which takes none of the four dispositions — the bill, negotiability against the kernel’s last word. Trade four, the pipe against the socket: anonymous one-way kin-only buffer against the path-addressed bidirectional channel — the bill, the monologue composes while the dialogue answers." ${font}>
-  <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE FOUR HONEST TRADES — both sides stated, every bill named</text>${body}
-  <text x="380" y="596" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>both columns buy something and pay something — the ledger prices, it does not rank</text>
+  <text x="380" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE FOUR HONEST TRADES — both sides stated, every bill named</text>${body}
+  <text x="380" y="596" text-anchor="middle" font-size="11" fill="#059669" ${halo}>both columns buy something and pay something — the ledger prices, it does not rank</text>
 </svg>`
 }
 
@@ -3971,25 +3971,25 @@ function os8RWeekPlanSvg(): string {
     const x = 18 + i * 104
     const cx = x + 49
     const d = days[i]
-    const fill = d.keeper ? '#fef3c7' : '#ffedd5'
-    const chipStroke = d.keeper ? '#0f766e' : '#d97706'
+    const fill = d.keeper ? '#e2e8f0' : '#e2e8f0'
+    const chipStroke = d.keeper ? '#334155' : '#d97706'
     const chipText = d.keeper ? 'KEEPER' : 'FORGETTABLE'
     body += `
-<rect x="${x}" y="64" width="98" height="216" rx="10" fill="${fill}" stroke="#16a34a" stroke-width="1.4"/>
-<text x="${cx}" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>${d.title}</text>
-<g font-size="10" fill="#0f766e" text-anchor="middle">
+<rect x="${x}" y="64" width="98" height="216" rx="10" fill="${fill}" stroke="#2563eb" stroke-width="1.4"/>
+<text x="${cx}" y="86" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>${d.title}</text>
+<g font-size="10" fill="#334155" text-anchor="middle">
   <text x="${cx}" y="112">${d.lines[0]}</text>
   <text x="${cx}" y="128">${d.lines[1]}</text>
   <text x="${cx}" y="144">${d.lines[2]}</text>
   <text x="${cx}" y="160">${d.lines[3]}</text>
   <text x="${cx}" y="176">${d.lines[4]}</text>
 </g>
-<rect x="${x + 12}" y="244" width="74" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
+<rect x="${x + 12}" y="244" width="74" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
 <text x="${cx}" y="258" text-anchor="middle" font-size="10" font-weight="700" fill="${chipStroke}">${chipText}</text>`
   }
   return `<svg viewBox="0 0 770 330" role="img" aria-label="The one-week drill calendar: day 1, the FHS eight one-liners both directions, then /var/log/syslog resolved aloud — a keeper. Day 2, the device ledger — block versus character, major 8 and the minors, dd, mount and fstab, the live udev — a keeper. Day 3, the exact numbers as names, once each: 8 for sd, 1 and 3 for null, 64 for the fifth disk — a forgettable. Day 4, the dispositions — default, catch, block, ignore, the two exceptions, 15 versus 9 on pid 4321 — a keeper. Day 5, recognition only: the fstab fields, the MFT record, the five HKEY roots re-said — a forgettable. Day 6, the trace cold — 4,096 bytes in 1 write, ~64 KB, 7 matches, the LAST status — then the two-pole ledger — a keeper. Day 7, the full twelve-question ladder again, no notes, graded against the same bar." ${font}>
-  <text x="385" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
-  <text x="385" y="310" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>every keeper returns at least twice · day 7 re-runs the ladder cold, graded against the same bar</text>
+  <text x="385" y="30" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
+  <text x="385" y="310" text-anchor="middle" font-size="11" fill="#059669" ${halo}>every keeper returns at least twice · day 7 re-runs the ladder cold, graded against the same bar</text>
 </svg>`
 }
 
@@ -4036,11 +4036,11 @@ function os8RSelfTestLedgerSvg(): string {
   for (const r of rungs) {
     let lines = ''
     for (let i = 0; i < r.lines.length; i++) {
-      lines += `\n<text x="259" y="${r.y + 42 + i * 15}" text-anchor="middle" font-size="10.5" fill="#166534">${r.lines[i]}</text>`
+      lines += `\n<text x="259" y="${r.y + 42 + i * 15}" text-anchor="middle" font-size="10.5" fill="#1e293b">${r.lines[i]}</text>`
     }
     body += `
-<rect x="24" y="${r.y}" width="470" height="100" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-<text x="259" y="${r.y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${r.title}</text>${lines}`
+<rect x="24" y="${r.y}" width="470" height="100" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+<text x="259" y="${r.y + 22}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${r.title}</text>${lines}`
   }
   const barLines = [
     'own every L1', 'verbatim — or it is', 'not owned;', 'walk every L2 cold,', 'every number named;',
@@ -4050,16 +4050,16 @@ function os8RSelfTestLedgerSvg(): string {
   let bar = ''
   for (let i = 0; i < barLines.length; i++) {
     if (barLines[i].trim().length > 0) {
-      bar += `\n<text x="626" y="${120 + i * 17}" text-anchor="middle" font-size="10.5" fill="#166534">${barLines[i]}</text>`
+      bar += `\n<text x="626" y="${120 + i * 17}" text-anchor="middle" font-size="10.5" fill="#1e293b">${barLines[i]}</text>`
     }
   }
   return `<svg viewBox="0 0 760 430" role="img" aria-label="The grading design of the twelve-question self-test ladder. Rung one, L1 recall, one question per seat: the FHS one-liners for 8.1, the device ledger with major 8 for 8.2, the signal numbers with the two exceptions for 8.3, the registry roots with the two-pole ledger for 8.4. Rung two, L2 combine: resolve the PATH cold with the shadow named, price the trio 755, 644 and 700, read the ls -l device row, walk the pipeline — 4,096 bytes, 1 write, 7 matches, the LAST status. Rung three, L3 synthesize: the workflow ported from drive letters to the single tree, the shutdown discipline of 15 before 9, the /etc answer to a registry task defended, and the bloodlines classified by line. The honest bar on the right: own every L1 verbatim, walk every L2 cold with every number named, defend one L3 in full sentences with the refused alternative priced — anything less is an address, the seat to restudy, not a grade." ${font}>
-  <text x="380" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE SELF-TEST LADDER · 12 QUESTIONS · 3 RUNGS</text>
-  <line x1="14" y1="390" x2="14" y2="88" stroke="#ea580c" stroke-width="1.8"/>
-  <polygon points="14,78 10,88 18,88" fill="#ea580c"/>${body}
-  <rect x="516" y="72" width="220" height="324" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-  <text x="626" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c" ${halo}>THE HONEST BAR</text>${bar}
-  <text x="380" y="416" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>the bar is set before the climb — and it does not move</text>
+  <text x="380" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE SELF-TEST LADDER · 12 QUESTIONS · 3 RUNGS</text>
+  <line x1="14" y1="390" x2="14" y2="88" stroke="#7c3aed" stroke-width="1.8"/>
+  <polygon points="14,78 10,88 18,88" fill="#7c3aed"/>${body}
+  <rect x="516" y="72" width="220" height="324" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+  <text x="626" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed" ${halo}>THE HONEST BAR</text>${bar}
+  <text x="380" y="416" text-anchor="middle" font-size="11" fill="#059669" ${halo}>the bar is set before the climb — and it does not move</text>
 </svg>`
 }
 

@@ -3538,7 +3538,7 @@ export function dld75JohnsonSvg(): string {
   s += `<text x="76" y="312" text-anchor="end" ${font} font-size="11.5" font-style="italic" fill="${muted}" ${halo}>state</text>`
   const words = ['0000', '1000', '1100', '1110', '1111', '0111', '0011', '0001', '0000', '1000', '1100', '1110', '1111', '0111', '0011', '0001', '0000']
   for (let k = 0; k < 17; k++) {
-    s += `<text x="${x0 + iw * k + iw / 2}" y="312" text-anchor="middle" ${font} font-size="10" font-weight="600" fill="#475569" ${halo}>${words[k]}</text>`
+    s += `<text x="${x0 + iw * k + iw / 2}" y="312" text-anchor="middle" ${font} font-size="10" font-weight="600" fill="#64748b" ${halo}>${words[k]}</text>`
   }
   s += `<text x="475" y="338" text-anchor="middle" ${font} font-size="10.5" font-style="italic" fill="${muted}" ${halo}>each Q rises one pulse after the one above it — every trace is high 4 of every 8 pulses</text>`
   s += `</svg>`
@@ -4009,9 +4009,9 @@ export function dld75FreqLadderSvg(): string {
   s += `<text x="110" y="310" text-anchor="end" ${font} font-size="11" font-style="italic" fill="${muted}" ${halo}>state</text>`
   const words = ['0000', '0001', '0010', '0011', '0100', '0101', '0110', '0111', '1000', '1001', '1010', '1011', '1100', '1101', '1110', '1111']
   for (let k = 0; k < 16; k++) {
-    s += `<text x="${gx(k) + iw / 2}" y="310" text-anchor="middle" ${font} font-size="8.5" font-weight="600" fill="#475569" ${halo}>${words[k]}</text>`
+    s += `<text x="${gx(k) + iw / 2}" y="310" text-anchor="middle" ${font} font-size="8.5" font-weight="600" fill="#64748b" ${halo}>${words[k]}</text>`
   }
-  s += `<text x="${gx(16) + 8}" y="310" text-anchor="middle" ${font} font-size="8.5" font-weight="600" fill="#475569" ${halo}>0000</text>`
+  s += `<text x="${gx(16) + 8}" y="310" text-anchor="middle" ${font} font-size="8.5" font-weight="600" fill="#64748b" ${halo}>0000</text>`
   // census notes
   s += `<text x="494" y="340" text-anchor="middle" ${font} font-size="10.5" font-style="italic" fill="${muted}" ${halo}>the toggle census over these 16 pulses: Q0 16, Q1 8, Q2 4, Q3 2 — each stage halves the one above</text>`
   s += `<text x="494" y="358" text-anchor="middle" ${font} font-size="10.5" font-style="italic" fill="${muted}" ${halo}>square-wave periods 2, 4, 8, 16 pulses — the outputs sit at f/2, f/4, f/8 and f/16 of the clock</text>`

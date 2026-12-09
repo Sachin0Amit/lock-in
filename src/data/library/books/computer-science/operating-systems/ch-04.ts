@@ -47,27 +47,27 @@ function os41InterleavingLedgerSvg(): string {
     { id: 'T5', op: 'producer: count = reg1', reg1: 'reg1 = 13', reg2: 'reg2 = 11', count: 'count = 13' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The lost-update witness: six machine steps T0 to T5 on a shared count of 12; both registers load 12, the consumer stores 11, the producer stores last and count ends at 13">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="24" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
-  s += `<text x="90" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">machine statement</text>`
-  s += `<text x="440" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer reg</text>`
-  s += `<text x="565" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer reg</text>`
-  s += `<text x="688" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">count</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="24" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
+  s += `<text x="90" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">machine statement</text>`
+  s += `<text x="440" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer reg</text>`
+  s += `<text x="565" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer reg</text>`
+  s += `<text x="688" y="28" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">count</text>`
   rows.forEach((r, i) => {
     const y = 52 + i * 34
     s += `<rect x="16" y="${y}" width="728" height="30" fill="#ffffff" opacity="${i % 2 === 0 ? '0.55' : '0.25'}"/>`
-    const stepColor = r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#ea580c' : '#16a34a'
+    const stepColor = r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#7c3aed' : '#2563eb'
     s += `<circle cx="30" cy="${y + 15}" r="11" fill="${stepColor}" opacity="0.18" stroke="${stepColor}" stroke-width="1.4"/>`
     s += `<text x="30" y="${y + 19}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${stepColor}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.id}</text>`
-    s += `<text x="90" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.op}</text>`
-    s += `<text x="430" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg1}</text>`
-    s += `<text x="556" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${r.id === 'T3' || r.id === 'T4' ? '#d97706' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg2}</text>`
-    s += `<text x="682" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${r.id === 'T4' || r.id === 'T5' ? '700' : '400'}" fill="${r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#ea580c' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.count}</text>`
+    s += `<text x="90" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.op}</text>`
+    s += `<text x="430" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg1}</text>`
+    s += `<text x="556" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="${r.id === 'T3' || r.id === 'T4' ? '#d97706' : '#64748b'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.reg2}</text>`
+    s += `<text x="682" y="${y + 19}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${r.id === 'T4' || r.id === 'T5' ? '700' : '400'}" fill="${r.id === 'T4' ? '#dc2626' : r.id === 'T5' ? '#7c3aed' : '#64748b'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.count}</text>`
   })
   const vy = 52 + 6 * 34 + 10
-  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="#ea580c" opacity="0.12"/>`
-  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
-  s += `<text x="${W / 2}" y="${vy + 27}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">count ends at 13 — the consumer's decrement (count should read 11) is lost</text>`
+  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="#7c3aed" opacity="0.12"/>`
+  s += `<rect x="16" y="${vy}" width="728" height="44" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.6"/>`
+  s += `<text x="${W / 2}" y="${vy + 27}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">count ends at 13 — the consumer's decrement (count should read 11) is lost</text>`
   s += `</svg>`
   return s
 }
@@ -113,22 +113,22 @@ function os41OutcomeHistogramSvg(): string {
   const W = 760, H = 340
   const bars = [
     { label: 'count = 11', sub: 'the increment lost', n: 9, color: '#d97706' },
-    { label: 'count = 12', sub: 'the CORRECT value', n: 2, color: '#16a34a' },
+    { label: 'count = 12', sub: 'the CORRECT value', n: 2, color: '#2563eb' },
     { label: 'count = 13', sub: 'the decrement lost', n: 9, color: '#d97706' },
   ]
   const scale = 150 / 9
   const x0 = 150, bw = 120, gap = 110
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Histogram of the 20 interleaving schedules: 9 schedules end at 11, only 2 preserve the correct value 12, and 9 end at 13">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the 20-schedule census: count starts at 12, count++ races count--</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the 20-schedule census: count starts at 12, count++ races count--</text>`
   // axes
-  s += `<line x1="110" y1="60" x2="110" y2="260" stroke="#65a30d" stroke-width="1.6"/>`
-  s += `<line x1="110" y1="260" x2="700" y2="260" stroke="#65a30d" stroke-width="1.6"/>`
+  s += `<line x1="110" y1="60" x2="110" y2="260" stroke="#64748b" stroke-width="1.6"/>`
+  s += `<line x1="110" y1="260" x2="700" y2="260" stroke="#64748b" stroke-width="1.6"/>`
   // y gridlines at 3, 6, 9
   ;[3, 6, 9].forEach((g) => {
     const gy = 260 - g * scale
-    s += `<line x1="106" y1="${gy}" x2="700" y2="${gy}" stroke="#5eead4" stroke-width="0.8" stroke-dasharray="3 4"/>`
-    s += `<text x="100" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${g}</text>`
+    s += `<line x1="106" y1="${gy}" x2="700" y2="${gy}" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3 4"/>`
+    s += `<text x="100" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${g}</text>`
   })
   bars.forEach((b, i) => {
     const x = x0 + i * (bw + gap)
@@ -137,11 +137,11 @@ function os41OutcomeHistogramSvg(): string {
     s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${b.color}" opacity="${b.n === 2 ? '0.9' : '0.45'}"/>`
     s += `<rect x="${x}" y="${y}" width="${bw}" height="${h}" rx="5" fill="none" stroke="${b.color}" stroke-width="1.6"/>`
     s += `<text x="${x + bw / 2}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${b.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.n}</text>`
-    s += `<text x="${x + bw / 2}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="${b.n === 2 ? '#166534' : '#ffffff'}">${b.n === 2 ? 'SAFE' : 'LOST DATA'}</text>`
-    s += `<text x="${x + bw / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.label}</text>`
-    s += `<text x="${x + bw / 2}" y="298" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
+    s += `<text x="${x + bw / 2}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="${b.n === 2 ? '#1e293b' : '#ffffff'}">${b.n === 2 ? 'SAFE' : 'LOST DATA'}</text>`
+    s += `<text x="${x + bw / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.label}</text>`
+    s += `<text x="${x + bw / 2}" y="298" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
   })
-  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">18 of 20 interleavings corrupt the count — the race is the NORM, not the exception</text>`
+  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">18 of 20 interleavings corrupt the count — the race is the NORM, not the exception</text>`
   s += `</svg>`
   return s
 }
@@ -150,29 +150,29 @@ function os41SerializedPanelSvg(): string {
   // The only two safe schedules: all-producer-then-all-consumer and its mirror.
   const W = 760, H = 248
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The only two schedules of the census that preserve the correct count: the producer's three steps run to completion before the consumer's begin, or the mirror image">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the only two schedules that land on 12</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the only two schedules that land on 12</text>`
   const lanes = [
-    { y: 56, name: 'P0 P1 P2 | C0 C1 C2', detail: 'producer finishes first (count = 13 → consumer sees 13, lands 12)', color: '#16a34a' },
-    { y: 148, name: 'C0 C1 C2 | P0 P1 P2', detail: 'consumer finishes first (count = 11 → producer sees 11, lands 12)', color: '#0d9488' },
+    { y: 56, name: 'P0 P1 P2 | C0 C1 C2', detail: 'producer finishes first (count = 13 → consumer sees 13, lands 12)', color: '#2563eb' },
+    { y: 148, name: 'C0 C1 C2 | P0 P1 P2', detail: 'consumer finishes first (count = 11 → producer sees 11, lands 12)', color: '#059669' },
   ]
   lanes.forEach((ln, li) => {
-    s += `<text x="24" y="${ln.y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">schedule ${li + 1}</text>`
+    s += `<text x="24" y="${ln.y + 22}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">schedule ${li + 1}</text>`
     s += `<rect x="140" y="${ln.y}" width="480" height="44" rx="8" fill="${ln.color}" opacity="0.10"/>`
     s += `<rect x="140" y="${ln.y}" width="480" height="44" rx="8" fill="none" stroke="${ln.color}" stroke-width="1.5"/>`
     ln.name.split(' | ').forEach((half, hi) => {
       const hx = 152 + hi * 236
       half.split(' ').forEach((st, si) => {
         const sx = hx + si * 28
-        s += `<rect x="${sx}" y="${ln.y + 10}" width="22" height="24" rx="4" fill="${hi === 0 ? '#ea580c' : '#0f766e'}" opacity="0.75"/>`
+        s += `<rect x="${sx}" y="${ln.y + 10}" width="22" height="24" rx="4" fill="${hi === 0 ? '#7c3aed' : '#334155'}" opacity="0.75"/>`
         s += `<text x="${sx + 11}" y="${ln.y + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" font-weight="700" fill="#ffffff">${st}</text>`
       })
     })
-    s += `<text x="${W / 2}" y="${ln.y + 62}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${ln.detail}</text>`
+    s += `<text x="${W / 2}" y="${ln.y + 62}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${ln.detail}</text>`
   })
   s += `<line x1="380" y1="40" x2="380" y2="188" stroke="#d97706" stroke-width="1.2" stroke-dasharray="4 4"/>`
   s += `<text x="640" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">statement boundary</text>`
-  s += `<text x="${W / 2}" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">both are FULLY SERIALIZED — correctness here is bought by giving up all overlap</text>`
+  s += `<text x="${W / 2}" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">both are FULLY SERIALIZED — correctness here is bought by giving up all overlap</text>`
   s += `</svg>`
   return s
 }
@@ -215,34 +215,34 @@ function os41DoubleLoadPanelSvg(): string {
   // Why the double load dooms the pair: both threads read 12 before either stores.
   const W = 760, H = 270
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The double-load panel: producer and consumer both read 12 into their registers before either stores, so the second store overwrites the first update no matter which lands last">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">why the double load dooms the pair</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">why the double load dooms the pair</text>`
   // memory cell at center-left
-  s += `<rect x="40" y="92" width="120" height="86" rx="8" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="40" y="92" width="120" height="86" rx="8" fill="#e2e8f0" opacity="0.5"/>`
   s += `<rect x="40" y="92" width="120" height="86" rx="8" fill="none" stroke="#d97706" stroke-width="1.6"/>`
-  s += `<text x="100" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">memory</text>`
-  s += `<text x="100" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">count = 12</text>`
+  s += `<text x="100" y="118" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">memory</text>`
+  s += `<text x="100" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">count = 12</text>`
   s += `<text x="100" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">true load unchanged</text>`
   // producer register
-  s += `<rect x="300" y="66" width="170" height="52" rx="8" fill="#16a34a" opacity="0.12"/>`
-  s += `<rect x="300" y="66" width="170" height="52" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="385" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer register reg1</text>`
-  s += `<text x="385" y="108" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">12 → 13</text>`
+  s += `<rect x="300" y="66" width="170" height="52" rx="8" fill="#2563eb" opacity="0.12"/>`
+  s += `<rect x="300" y="66" width="170" height="52" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="385" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">producer register reg1</text>`
+  s += `<text x="385" y="108" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">12 → 13</text>`
   // consumer register
-  s += `<rect x="300" y="152" width="170" height="52" rx="8" fill="#0d9488" opacity="0.12"/>`
-  s += `<rect x="300" y="152" width="170" height="52" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>`
-  s += `<text x="385" y="174" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer register reg2</text>`
-  s += `<text x="385" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">12 → 11</text>`
+  s += `<rect x="300" y="152" width="170" height="52" rx="8" fill="#059669" opacity="0.12"/>`
+  s += `<rect x="300" y="152" width="170" height="52" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>`
+  s += `<text x="385" y="174" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">consumer register reg2</text>`
+  s += `<text x="385" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">12 → 11</text>`
   // load arrows (both from the same 12)
-  s += `<line x1="160" y1="112" x2="292" y2="88" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr41c1)"/>`
-  s += `<text x="212" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">load 12</text>`
-  s += `<line x1="160" y1="158" x2="292" y2="182" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr41c2)"/>`
-  s += `<text x="212" y="192" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">load 12</text>`
+  s += `<line x1="160" y1="112" x2="292" y2="88" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr41c1)"/>`
+  s += `<text x="212" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">load 12</text>`
+  s += `<line x1="160" y1="158" x2="292" y2="182" stroke="#059669" stroke-width="1.6" marker-end="url(#arr41c2)"/>`
+  s += `<text x="212" y="192" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">load 12</text>`
   // store arrows crossing back
-  s += `<line x1="470" y1="92" x2="600" y2="120" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr41c1)"/>`
-  s += `<text x="500" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">store 13</text>`
-  s += `<line x1="470" y1="178" x2="600" y2="150" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr41c2)"/>`
-  s += `<text x="500" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">store 11</text>`
+  s += `<line x1="470" y1="92" x2="600" y2="120" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr41c1)"/>`
+  s += `<text x="500" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">store 13</text>`
+  s += `<line x1="470" y1="178" x2="600" y2="150" stroke="#059669" stroke-width="1.6" marker-end="url(#arr41c2)"/>`
+  s += `<text x="500" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">store 11</text>`
   // the doom box
   s += `<rect x="610" y="86" width="130" height="96" rx="8" fill="#dc2626" opacity="0.10"/>`
   s += `<rect x="610" y="86" width="130" height="96" rx="8" fill="none" stroke="#dc2626" stroke-width="1.6"/>`
@@ -251,8 +251,8 @@ function os41DoubleLoadPanelSvg(): string {
   s += `<text x="675" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">the later one</text>`
   s += `<text x="675" y="168" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">erases the first</text>`
   s += `<defs>`
-  s += `<marker id="arr41c1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>`
-  s += `<marker id="arr41c2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/></marker>`
+  s += `<marker id="arr41c1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>`
+  s += `<marker id="arr41c2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>`
   s += `</defs>`
   s += `</svg>`
   return s
@@ -266,16 +266,16 @@ function os41CriticalSectionMapSvg(): string {
     { name: 'process P1', y: 168 },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Two processes each walking the four-section structure: entry section, critical section, exit section, remainder section; the critical column is highlighted because at most one process may be inside">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four-section structure of a synchronized program</text>`
-  s += `<rect x="200" y="46" width="120" height="${H - 62}" rx="8" fill="#ea580c" opacity="0.10"/>`
-  s += `<rect x="200" y="46" width="120" height="${H - 62}" rx="8" fill="none" stroke="#ea580c" stroke-width="1.4" stroke-dasharray="5 4"/>`
-  s += `<text x="260" y="${H - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shared data lives here</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="30" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four-section structure of a synchronized program</text>`
+  s += `<rect x="200" y="46" width="120" height="${H - 62}" rx="8" fill="#7c3aed" opacity="0.10"/>`
+  s += `<rect x="200" y="46" width="120" height="${H - 62}" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.4" stroke-dasharray="5 4"/>`
+  s += `<text x="260" y="${H - 14}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shared data lives here</text>`
   procs.forEach((p) => {
-    s += `<text x="20" y="${p.y + 26}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${p.name}</text>`
+    s += `<text x="20" y="${p.y + 26}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${p.name}</text>`
     const xs = [110, 210, 340, 430]
     const wds = [92, 122, 82, 300]
-    const cols = ['#d97706', '#ea580c', '#d97706', '#65a30d']
+    const cols = ['#d97706', '#7c3aed', '#d97706', '#64748b']
     const labels = ['entry', 'CRITICAL', 'exit', 'remainder']
     cols.forEach((c, j) => {
       s += `<rect x="${xs[j]}" y="${p.y}" width="${wds[j]}" height="52" rx="6" fill="${c}" opacity="${j === 1 ? '0.85' : '0.14'}"/>`
@@ -283,8 +283,8 @@ function os41CriticalSectionMapSvg(): string {
       s += `<text x="${xs[j] + wds[j] / 2}" y="${p.y + 30}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="${j === 1 ? '12.5' : '12'}" font-weight="${j === 1 ? '800' : '600'}" fill="${j === 1 ? '#ffffff' : c}">${labels[j]}</text>`
     })
   })
-  s += `<text x="260" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">at most ONE</text>`
-  s += `<text x="260" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">process inside</text>`
+  s += `<text x="260" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">at most ONE</text>`
+  s += `<text x="260" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">process inside</text>`
   s += `</svg>`
   return s
 }
@@ -354,34 +354,34 @@ function os42TasWitnessSvg(): string {
   // Two threads on one lock; test_and_set returns the OLD value and sets true.
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The test-and-set witness: lock starts false, T0's call returns false and enters, T1's call returns true and spins, T0's release lets T1 enter">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the test_and_set witness: one lock, two threads, no overlap</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the test_and_set witness: one lock, two threads, no overlap</text>`
   // the lock cell
-  s += `<rect x="30" y="70" width="140" height="130" rx="8" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="30" y="70" width="140" height="130" rx="8" fill="#e2e8f0" opacity="0.5"/>`
   s += `<rect x="30" y="70" width="140" height="130" rx="8" fill="none" stroke="#d97706" stroke-width="1.6"/>`
-  s += `<text x="100" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">lock</text>`
-  s += `<text x="100" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">false → true</text>`
+  s += `<text x="100" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">lock</text>`
+  s += `<text x="100" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">false → true</text>`
   s += `<text x="100" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the atomic swap</text>`
   s += `<text x="100" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">returns the OLD value</text>`
   // timeline lanes
   const lanes = [
-    { name: 'T0', y: 62, color: '#16a34a', steps: ['tas → false', 'ENTERS the critical section', 'exit: lock = false'] },
-    { name: 'T1', y: 168, color: '#0d9488', steps: ['tas → true', 'SPINS (busy wait)', 'tas → false → enters'] },
+    { name: 'T0', y: 62, color: '#2563eb', steps: ['tas → false', 'ENTERS the critical section', 'exit: lock = false'] },
+    { name: 'T1', y: 168, color: '#059669', steps: ['tas → true', 'SPINS (busy wait)', 'tas → false → enters'] },
   ]
   lanes.forEach((ln) => {
     s += `<text x="30" y="${ln.y + 26}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="${ln.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${ln.name}</text>`
     ln.steps.forEach((st, si) => {
       const bx = 200 + si * 180
       const win = ln.name === 'T0' ? si === 1 : si === 2
-      s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="${win ? '#ea580c' : ln.color}" opacity="${win ? '0.16' : '0.10'}"/>`
-      s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="none" stroke="${win ? '#ea580c' : ln.color}" stroke-width="1.5"/>`
-      s += `<text x="${bx + 82}" y="${ln.y + 22}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="${win ? '800' : '600'}" fill="${win ? '#ea580c' : ln.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st}</text>`
-      s += `<text x="${bx + 82}" y="${ln.y + 40}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${win ? '#ea580c' : '#65a30d'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${win ? 'holds the lock' : (si === 2 ? 'after T0 exits' : 'atomic: no split')}</text>`
+      s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="${win ? '#7c3aed' : ln.color}" opacity="${win ? '0.16' : '0.10'}"/>`
+      s += `<rect x="${bx}" y="${ln.y}" width="164" height="52" rx="7" fill="none" stroke="${win ? '#7c3aed' : ln.color}" stroke-width="1.5"/>`
+      s += `<text x="${bx + 82}" y="${ln.y + 22}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="${win ? '800' : '600'}" fill="${win ? '#7c3aed' : ln.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st}</text>`
+      s += `<text x="${bx + 82}" y="${ln.y + 40}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="${win ? '#7c3aed' : '#64748b'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${win ? 'holds the lock' : (si === 2 ? 'after T0 exits' : 'atomic: no split')}</text>`
     })
   })
   s += `<line x1="380" y1="118" x2="380" y2="164" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>`
   s += `<text x="392" y="146" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the release T1 was spinning for</text>`
-  s += `<text x="${W / 2}" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">exactly ONE thread ever sees false per lock — the swap cannot be split</text>`
+  s += `<text x="${W / 2}" y="278" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">exactly ONE thread ever sees false per lock — the swap cannot be split</text>`
   s += `</svg>`
   return s
 }
@@ -416,16 +416,16 @@ function os42CasWitnessSvg(): string {
   // CAS(value, 5, 7) wins; CAS(value, 5, 9) loses. The returned original = verdict.
   const W = 760, H = 280
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The compare-and-swap witness: T0's CAS(value, 5, 7) matches and swaps to 7 returning 5; T1's CAS(value, 5, 9) finds 7, fails, returns 7 and leaves the value unchanged">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the compare_and_swap witness: the returned original is the verdict</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the compare_and_swap witness: the returned original is the verdict</text>`
   // the cell
-  s += `<rect x="40" y="86" width="150" height="110" rx="9" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="40" y="86" width="150" height="110" rx="9" fill="#e2e8f0" opacity="0.5"/>`
   s += `<rect x="40" y="86" width="150" height="110" rx="9" fill="none" stroke="#d97706" stroke-width="1.6"/>`
-  s += `<text x="115" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">value</text>`
-  s += `<text x="115" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 → 7 → 7</text>`
+  s += `<text x="115" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">value</text>`
+  s += `<text x="115" y="146" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="16" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 → 7 → 7</text>`
   s += `<text x="115" y="172" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">only T0\u2019s swap fires</text>`
   const calls = [
-    { y: 60, color: '#16a34a', call: 'T0: CAS(value, 5, 7)', res: 'returns 5 — original == expected → WIN; value becomes 7' },
+    { y: 60, color: '#2563eb', call: 'T0: CAS(value, 5, 7)', res: 'returns 5 — original == expected → WIN; value becomes 7' },
     { y: 156, color: '#dc2626', call: 'T1: CAS(value, 5, 9)', res: 'returns 7 — original != expected → LOSE; value stays 7' },
   ]
   calls.forEach((c) => {
@@ -435,7 +435,7 @@ function os42CasWitnessSvg(): string {
     s += `<text x="380" y="${c.y + 44}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">atomic read-compare-write</text>`
     s += `<text x="500" y="${c.y + 34}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="600" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${c.res}</text>`
   })
-  s += `<text x="${W / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">equal return = you moved the world; different = the world moved first — retry</text>`
+  s += `<text x="${W / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">equal return = you moved the world; different = the world moved first — retry</text>`
   s += `</svg>`
   return s
 }
@@ -453,20 +453,20 @@ function os42SemaphoreDialSvg(): string {
     { label: 'W2 signal', who: 'W2', val: 0, act: 'wakes W4 (FIFO)' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The counting-semaphore census: S starts at 2, four waiters drive the value to negative 2, and two signals wake the queue head FIFO — W3 then W4">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the S = 2 census: four waiters, FIFO wakeup</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the S = 2 census: four waiters, FIFO wakeup</text>`
   steps.forEach((st, i) => {
     const x = 20 + i * 106
     const neg = st.val < 0
     const wake = st.act.startsWith('wakes')
-    const col = wake ? '#0f766e' : neg ? '#dc2626' : '#16a34a'
+    const col = wake ? '#334155' : neg ? '#dc2626' : '#2563eb'
     s += `<rect x="${x}" y="56" width="96" height="64" rx="7" fill="${col}" opacity="0.10"/>`
     s += `<rect x="${x}" y="56" width="96" height="64" rx="7" fill="none" stroke="${col}" stroke-width="1.4"/>`
-    s += `<text x="${x + 48}" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
+    s += `<text x="${x + 48}" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
     s += `<text x="${x + 48}" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="800" fill="${col}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.val}</text>`
-    s += `<text x="${x + 48}" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.act}</text>`
+    s += `<text x="${x + 48}" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.act}</text>`
     if (i < steps.length - 1) {
-      s += `<line x1="${x + 98}" y1="88" x2="${x + 104}" y2="88" stroke="#65a30d" stroke-width="1.2" marker-end="url(#arr42a)"/>`
+      s += `<line x1="${x + 98}" y1="88" x2="${x + 104}" y2="88" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr42a)"/>`
     }
   })
   // the waiter queue
@@ -478,10 +478,10 @@ function os42SemaphoreDialSvg(): string {
     s += `<rect x="${wx}" y="228" width="60" height="38" rx="6" fill="none" stroke="#dc2626" stroke-width="1.3"/>`
     s += `<text x="${Number(wx) + 30}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">${w}</text>`
   })
-  s += `<text x="510" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the TWO waiters;</text>`
-  s += `<text x="510" y="268" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">nonnegative counts free permits</text>`
-  s += `<text x="${W / 2}" y="322" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">signals wake the HEAD of the queue — FIFO gives bounded waiting for free</text>`
-  s += `<defs><marker id="arr42a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#65a30d"/></marker></defs>`
+  s += `<text x="510" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the TWO waiters;</text>`
+  s += `<text x="510" y="268" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">nonnegative counts free permits</text>`
+  s += `<text x="${W / 2}" y="322" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">signals wake the HEAD of the queue — FIFO gives bounded waiting for free</text>`
+  s += `<defs><marker id="arr42a" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b"/></marker></defs>`
   s += `</svg>`
   return s
 }
@@ -523,16 +523,16 @@ function os42JWalkRingSvg(): string {
   // The bounded-waiting exit walk: a 3-slot ring, T0 releasing, T1 inheriting.
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The bounded-waiting exit walk on a ring of three threads: T0 releases and walks the waiting array from its successor, finds T1 waiting, clears its flag and hands it the key">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the exit walk: T0 releases, the ring is searched, T1 inherits</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the exit walk: T0 releases, the ring is searched, T1 inherits</text>`
   const cx = 380, cy = 158, r = 92
   const nodes = [
-    { label: 'T0', angle: -90, color: '#16a34a', tag: 'releasing' },
-    { label: 'T1', angle: 30, color: '#ea580c', tag: 'waiting[1] = true' },
-    { label: 'T2', angle: 150, color: '#0d9488', tag: 'waiting[2] = true' },
+    { label: 'T0', angle: -90, color: '#2563eb', tag: 'releasing' },
+    { label: 'T1', angle: 30, color: '#7c3aed', tag: 'waiting[1] = true' },
+    { label: 'T2', angle: 150, color: '#059669', tag: 'waiting[2] = true' },
   ]
   // ring
-  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#65a30d" stroke-width="1.6" stroke-dasharray="6 5"/>`
+  s += `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6 5"/>`
   nodes.forEach((n) => {
     const nx = cx + r * Math.cos((n.angle * Math.PI) / 180)
     const ny = cy + r * Math.sin((n.angle * Math.PI) / 180)
@@ -546,14 +546,14 @@ function os42JWalkRingSvg(): string {
   // the walk arrows
   const j1 = { x: cx + r * Math.cos((30 * Math.PI) / 180), y: cy + r * Math.sin((30 * Math.PI) / 180) }
   const t0 = { x: cx + r * Math.cos((-90 * Math.PI) / 180), y: cy + r * Math.sin((-90 * Math.PI) / 180) }
-  s += `<path d="M ${t0.x + 14} ${t0.y + 18} A ${r + 14} ${r + 14} 0 0 1 ${j1.x - 30} ${j1.y - 20}" fill="none" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr42c1)"/>`
-  s += `<text x="${cx + 118}" y="88" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">j = (0+1) % 3 = 1 →</text>`
-  s += `<text x="${cx + 118}" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">first waiter found</text>`
-  s += `<text x="${cx + 4}" y="${cy - r - 44}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">exit: lock = false</text>`
-  s += `<text x="${cx + 4}" y="${cy - r - 28}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">then the walk starts</text>`
-  s += `<text x="${cx + 4}" y="${cy + 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">waiting[1] = false — T1 wakes with the key</text>`
-  s += `<text x="${W / 2}" y="284" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">every waiter is reached within one full turn of the j-cycle — bounded waiting, signed</text>`
-  s += `<defs><marker id="arr42c1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>`
+  s += `<path d="M ${t0.x + 14} ${t0.y + 18} A ${r + 14} ${r + 14} 0 0 1 ${j1.x - 30} ${j1.y - 20}" fill="none" stroke="#7c3aed" stroke-width="1.8" marker-end="url(#arr42c1)"/>`
+  s += `<text x="${cx + 118}" y="88" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">j = (0+1) % 3 = 1 →</text>`
+  s += `<text x="${cx + 118}" y="104" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">first waiter found</text>`
+  s += `<text x="${cx + 4}" y="${cy - r - 44}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">exit: lock = false</text>`
+  s += `<text x="${cx + 4}" y="${cy - r - 28}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">then the walk starts</text>`
+  s += `<text x="${cx + 4}" y="${cy + 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">waiting[1] = false — T1 wakes with the key</text>`
+  s += `<text x="${W / 2}" y="284" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">every waiter is reached within one full turn of the j-cycle — bounded waiting, signed</text>`
+  s += `<defs><marker id="arr42c1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/></marker></defs>`
   s += `</svg>`
   return s
 }
@@ -562,10 +562,10 @@ function os42DeadlockCycleSvg(): string {
   // P0 holds A wants B; P1 holds B wants A — the wait-for cycle.
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The deadlock preview: P0 holds resource A and waits for B; P1 holds B and waits for A; the wait-for edges form a cycle nobody can break">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the deadlock preview: two locks, taken in opposite orders</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the deadlock preview: two locks, taken in opposite orders</text>`
   const px = [200, 560], py = [80, 80]
-  ;[['P0', '#16a34a'], ['P1', '#0d9488']].forEach((p, i) => {
+  ;[['P0', '#2563eb'], ['P1', '#059669']].forEach((p, i) => {
     s += `<rect x="${px[i] - 70}" y="${py[i]}" width="140" height="60" rx="8" fill="${p[1]}" opacity="0.12"/>`
     s += `<rect x="${px[i] - 70}" y="${py[i]}" width="140" height="60" rx="8" fill="none" stroke="${p[1]}" stroke-width="1.6"/>`
     s += `<text x="${px[i]}" y="${py[i] + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${p[1]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${p[0]}</text>`
@@ -573,25 +573,25 @@ function os42DeadlockCycleSvg(): string {
   })
   // resources
   const rx = [380], ry = [230]
-  ;(([['resource A', '#16a34a', 300], ['resource B', '#0d9488', 460]] as [string, string, number][])).forEach((r, i) => {
+  ;(([['resource A', '#2563eb', 300], ['resource B', '#059669', 460]] as [string, string, number][])).forEach((r, i) => {
     s += `<rect x="${r[2] - 62}" y="212" width="124" height="46" rx="8" fill="${r[1]}" opacity="0.12"/>`
     s += `<rect x="${r[2] - 62}" y="212" width="124" height="46" rx="8" fill="none" stroke="${r[1]}" stroke-width="1.6"/>`
     s += `<text x="${r[2]}" y="240" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="${r[1]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r[0]}</text>`
   })
   // hold edges (solid) and wait edges (dashed)
-  s += `<line x1="180" y1="140" x2="268" y2="212" stroke="#16a34a" stroke-width="1.7" marker-end="url(#arr42c2)"/>`
-  s += `<text x="180" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">holds A</text>`
+  s += `<line x1="180" y1="140" x2="268" y2="212" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr42c2)"/>`
+  s += `<text x="180" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">holds A</text>`
   s += `<line x1="220" y1="140" x2="418" y2="208" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr42c3)"/>`
   s += `<text x="268" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">waits for B</text>`
-  s += `<line x1="580" y1="140" x2="492" y2="212" stroke="#0d9488" stroke-width="1.7" marker-end="url(#arr42c4)"/>`
-  s += `<text x="520" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">holds B</text>`
+  s += `<line x1="580" y1="140" x2="492" y2="212" stroke="#059669" stroke-width="1.7" marker-end="url(#arr42c4)"/>`
+  s += `<text x="520" y="176" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">holds B</text>`
   s += `<line x1="540" y1="140" x2="342" y2="208" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="6 4" marker-end="url(#arr42c3)"/>`
   s += `<text x="452" y="186" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">waits for A</text>`
   s += `<text x="${W / 2}" y="284" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">the dashed edges close a cycle — each waits for a signal only the other can give</text>`
   s += `<defs>`
-  s += `<marker id="arr42c2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>`
+  s += `<marker id="arr42c2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>`
   s += `<marker id="arr42c3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker>`
-  s += `<marker id="arr42c4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/></marker>`
+  s += `<marker id="arr42c4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>`
   s += `</defs>`
   s += `</svg>`
   return s
@@ -602,13 +602,13 @@ function os42PathfinderLadderSvg(): string {
   // low (ASI/MET), medium tasks preempt the holder; inheritance fixes it.
   const W = 760, H = 330
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The Pathfinder priority inversion: the high-priority bus task waits on a mutex held by the low-priority meteorological task, which medium-priority tasks keep preempting; with priority inheritance the holder is boosted above the medium tasks and releases the lock">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the Pathfinder inversion, as a ladder</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the Pathfinder inversion, as a ladder</text>`
   // three priority tiers
   const tiers = [
     { name: 'HIGH — "bc dist" (the bus manager)', y: 52, color: '#dc2626', note: 'waits forever on the mutex' },
     { name: 'MEDIUM — the communications tasks', y: 122, color: '#d97706', note: 'keep the holder off the CPU' },
-    { name: 'LOW — "ASI/MET" (the meteorological thread)', y: 192, color: '#16a34a', note: 'holds the mutex it cannot run to release' },
+    { name: 'LOW — "ASI/MET" (the meteorological thread)', y: 192, color: '#2563eb', note: 'holds the mutex it cannot run to release' },
   ]
   tiers.forEach((tr) => {
     s += `<rect x="30" y="${tr.y}" width="400" height="46" rx="7" fill="${tr.color}" opacity="0.12"/>`
@@ -619,26 +619,26 @@ function os42PathfinderLadderSvg(): string {
   // the mutex edge from low to high
   s += `<line x1="330" y1="192" x2="330" y2="104" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arr42b1)"/>`
   s += `<text x="338" y="140" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">waits on the mutex</text>`
-  s += `<line x1="310" y1="104" x2="310" y2="188" stroke="#16a34a" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr42b2)"/>`
-  s += `<text x="196" y="158" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">held by</text>`
+  s += `<line x1="310" y1="104" x2="310" y2="188" stroke="#2563eb" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr42b2)"/>`
+  s += `<text x="196" y="158" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">held by</text>`
   // medium preemption arrows onto the low tier
   s += `<line x1="230" y1="168" x2="230" y2="188" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr42b3)"/>`
   s += `<text x="130" y="286" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">preempted by — the inversion: HIGH effectively waits on MEDIUM</text>`
   // the fix box
-  s += `<rect x="480" y="52" width="260" height="186" rx="9" fill="#16a34a" opacity="0.08"/>`
-  s += `<rect x="480" y="52" width="260" height="186" rx="9" fill="none" stroke="#16a34a" stroke-width="1.6"/>`
-  s += `<text x="610" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">the cure: PRIORITY INHERITANCE</text>`
-  s += `<text x="610" y="106" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">while it holds the lock, the LOW</text>`
-  s += `<text x="610" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">task inherits the waiter\u2019s HIGH</text>`
-  s += `<text x="610" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">priority — now above MEDIUM,</text>`
-  s += `<text x="610" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">it runs and releases; the resets</text>`
-  s += `<text x="610" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">stopped the day the flag flipped</text>`
-  s += `<text x="610" y="204" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">VxWorks mutexes take the flag at creation;</text>`
-  s += `<text x="610" y="220" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">Pathfinder\u2019s was FALSE — the uploaded patch set TRUE</text>`
-  s += `<text x="${W / 2}" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">1997: the theory (Sha-Rajkumar-Lehoczky 1990) was already on the shelf — the flag was just off</text>`
+  s += `<rect x="480" y="52" width="260" height="186" rx="9" fill="#2563eb" opacity="0.08"/>`
+  s += `<rect x="480" y="52" width="260" height="186" rx="9" fill="none" stroke="#2563eb" stroke-width="1.6"/>`
+  s += `<text x="610" y="80" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">the cure: PRIORITY INHERITANCE</text>`
+  s += `<text x="610" y="106" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">while it holds the lock, the LOW</text>`
+  s += `<text x="610" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">task inherits the waiter\u2019s HIGH</text>`
+  s += `<text x="610" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">priority — now above MEDIUM,</text>`
+  s += `<text x="610" y="160" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">it runs and releases; the resets</text>`
+  s += `<text x="610" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">stopped the day the flag flipped</text>`
+  s += `<text x="610" y="204" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">VxWorks mutexes take the flag at creation;</text>`
+  s += `<text x="610" y="220" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">Pathfinder\u2019s was FALSE — the uploaded patch set TRUE</text>`
+  s += `<text x="${W / 2}" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">1997: the theory (Sha-Rajkumar-Lehoczky 1990) was already on the shelf — the flag was just off</text>`
   s += `<defs>`
   s += `<marker id="arr42b1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#dc2626"/></marker>`
-  s += `<marker id="arr42b2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>`
+  s += `<marker id="arr42b2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>`
   s += `<marker id="arr42b3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/></marker>`
   s += `</defs>`
   s += `</svg>`
@@ -658,20 +658,20 @@ function os42SemaphoreDialSolSvg(): string {
     { label: 'W2 signal', who: 'W2', val: 0, act: 'wakes W4 (FIFO)' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The counting-semaphore census: S starts at 2, four waiters drive the value to negative 2, and two signals wake the queue head FIFO — W3 then W4">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the S = 2 census: four waiters, FIFO wakeup</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the S = 2 census: four waiters, FIFO wakeup</text>`
   steps.forEach((st, i) => {
     const x = 20 + i * 106
     const neg = st.val < 0
     const wake = st.act.startsWith('wakes')
-    const col = wake ? '#0f766e' : neg ? '#dc2626' : '#16a34a'
+    const col = wake ? '#334155' : neg ? '#dc2626' : '#2563eb'
     s += `<rect x="${x}" y="56" width="96" height="64" rx="7" fill="${col}" opacity="0.10"/>`
     s += `<rect x="${x}" y="56" width="96" height="64" rx="7" fill="none" stroke="${col}" stroke-width="1.4"/>`
-    s += `<text x="${x + 48}" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
+    s += `<text x="${x + 48}" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
     s += `<text x="${x + 48}" y="100" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="15" font-weight="800" fill="${col}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.val}</text>`
-    s += `<text x="${x + 48}" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.act}</text>`
+    s += `<text x="${x + 48}" y="178" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.act}</text>`
     if (i < steps.length - 1) {
-      s += `<line x1="${x + 98}" y1="88" x2="${x + 104}" y2="88" stroke="#65a30d" stroke-width="1.2" marker-end="url(#arr42as)"/>`
+      s += `<line x1="${x + 98}" y1="88" x2="${x + 104}" y2="88" stroke="#64748b" stroke-width="1.2" marker-end="url(#arr42as)"/>`
     }
   })
   // the waiter queue
@@ -683,10 +683,10 @@ function os42SemaphoreDialSolSvg(): string {
     s += `<rect x="${wx}" y="228" width="60" height="38" rx="6" fill="none" stroke="#dc2626" stroke-width="1.3"/>`
     s += `<text x="${Number(wx) + 30}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">${w}</text>`
   })
-  s += `<text x="510" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the TWO waiters;</text>`
-  s += `<text x="510" y="268" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">nonnegative counts free permits</text>`
-  s += `<text x="${W / 2}" y="322" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">signals wake the HEAD of the queue — FIFO gives bounded waiting for free</text>`
-  s += `<defs><marker id="arr42as" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#65a30d"/></marker></defs>`
+  s += `<text x="510" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the TWO waiters;</text>`
+  s += `<text x="510" y="268" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">nonnegative counts free permits</text>`
+  s += `<text x="${W / 2}" y="322" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">signals wake the HEAD of the queue — FIFO gives bounded waiting for free</text>`
+  s += `<defs><marker id="arr42as" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b"/></marker></defs>`
   s += `</svg>`
   return s
 }
@@ -759,8 +759,8 @@ function os43MonitorHouseSvg(): string {
   const W = 760, H = 400
   const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The monitor house: processes queue in the entrance queue, at most one is active inside the monitor body, suspended processes wait on condition queues, and the shared data is reachable only through the monitor's procedures">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor house: one active, all queued</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor house: one active, all queued</text>`
   // entrance queue (left, outside)
   s += `<rect x="24" y="70" width="150" height="270" rx="9" fill="#d97706" opacity="0.08"/>`
   s += `<rect x="24" y="70" width="150" height="270" rx="9" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>`
@@ -772,38 +772,38 @@ function os43MonitorHouseSvg(): string {
   })
   s += `<text x="99" y="272" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">admitted when free</text>`
   // monitor body
-  s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="#16a34a" opacity="0.07"/>`
-  s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="none" stroke="#16a34a" stroke-width="1.8"/>`
-  s += `<text x="400" y="96" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">the MONITOR — the ADT</text>`
+  s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="#2563eb" opacity="0.07"/>`
+  s += `<rect x="220" y="70" width="360" height="270" rx="10" fill="none" stroke="#2563eb" stroke-width="1.8"/>`
+  s += `<text x="400" y="96" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">the MONITOR — the ADT</text>`
   // the one-active slot
-  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="#ea580c" opacity="0.14"/>`
-  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="none" stroke="#ea580c" stroke-width="1.6"/>`
-  s += `<text x="310" y="138" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">ONE active</text>`
-  s += `<circle cx="310" cy="166" r="16" fill="#ea580c" opacity="0.5"/>`
+  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="#7c3aed" opacity="0.14"/>`
+  s += `<rect x="240" y="112" width="140" height="86" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.6"/>`
+  s += `<text x="310" y="138" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">ONE active</text>`
+  s += `<circle cx="310" cy="166" r="16" fill="#7c3aed" opacity="0.5"/>`
   s += `<text x="310" y="171" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ffffff">P1</text>`
-  s += `<text x="310" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the type’s law</text>`
+  s += `<text x="310" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the type’s law</text>`
   // condition queue
-  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="#0d9488" opacity="0.10"/>`
-  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="none" stroke="#0d9488" stroke-width="1.5"/>`
-  s += `<text x="484" y="134" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">condition queue x</text>`
-  s += `<text x="484" y="152" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.wait() suspended</text>`
-  s += `<rect x="444" y="160" width="80" height="30" rx="6" fill="#0d9488" opacity="0.16"/>`
-  s += `<text x="484" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2</text>`
-  s += `<text x="484" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">releases the monitor</text>`
+  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="#059669" opacity="0.10"/>`
+  s += `<rect x="414" y="112" width="140" height="86" rx="8" fill="none" stroke="#059669" stroke-width="1.5"/>`
+  s += `<text x="484" y="134" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">condition queue x</text>`
+  s += `<text x="484" y="152" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.wait() suspended</text>`
+  s += `<rect x="444" y="160" width="80" height="30" rx="6" fill="#059669" opacity="0.16"/>`
+  s += `<text x="484" y="180" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2</text>`
+  s += `<text x="484" y="216" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">releases the monitor</text>`
   // shared data
-  s += `<rect x="240" y="234" width="314" height="92" rx="8" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="240" y="234" width="314" height="92" rx="8" fill="#e2e8f0" opacity="0.5"/>`
   s += `<rect x="240" y="234" width="314" height="92" rx="8" fill="none" stroke="#d97706" stroke-width="1.5"/>`
-  s += `<text x="397" y="260" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shared data — via the procedures</text>`
-  s += `<text x="397" y="284" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">insert( ) · remove( ) · count( )</text>`
+  s += `<text x="397" y="260" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shared data — via the procedures</text>`
+  s += `<text x="397" y="284" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">insert( ) · remove( ) · count( )</text>`
   s += `<text x="397" y="310" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">entry/exit: compiler-generated</text>`
   // arrows
   s += `<line x1="174" y1="140" x2="214" y2="156" stroke="#d97706" stroke-width="1.6" marker-end="url(#arr43a1)"/>`
-  s += `<line x1="380" y1="160" x2="408" y2="160" stroke="#0d9488" stroke-width="1.6" marker-end="url(#arr43a2)"/>`
-  s += `<line x1="452" y1="198" x2="430" y2="230" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr43a2)"/>`
-  s += `<text x="${W / 2}" y="372" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.signal() moves ONE waiting process back toward the entrance queue</text>`
+  s += `<line x1="380" y1="160" x2="408" y2="160" stroke="#059669" stroke-width="1.6" marker-end="url(#arr43a2)"/>`
+  s += `<line x1="452" y1="198" x2="430" y2="230" stroke="#059669" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arr43a2)"/>`
+  s += `<text x="${W / 2}" y="372" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">x.signal() moves ONE waiting process back toward the entrance queue</text>`
   s += `<defs>`
   s += `<marker id="arr43a1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/></marker>`
-  s += `<marker id="arr43a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/></marker>`
+  s += `<marker id="arr43a2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>`
   s += `</defs>`
   s += `</svg>`
   return s
@@ -845,27 +845,27 @@ function os43WalkLedgerSvg(): string {
     { state: '6. P2 produces, exits', free: 0, who: 'buffer FULL again', note: 'final census: 0 free, 8 full' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The monitor walk ledger: an 8-slot buffer starts with 6 free, P1 fills all six and exits, P2 waits on the notFull condition queue, C1 consumes one and signals, P2 rechecks and produces, ending with the buffer full">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
-  s += `<text x="30" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">state</text>`
-  s += `<text x="200" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">free slots</text>`
-  s += `<text x="316" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">who acts</text>`
-  s += `<text x="548" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law at work</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
+  s += `<text x="30" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">state</text>`
+  s += `<text x="200" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">free slots</text>`
+  s += `<text x="316" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">who acts</text>`
+  s += `<text x="548" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law at work</text>`
   rows.forEach((r, i) => {
     const y = 66 + i * 42
     s += `<rect x="16" y="${y}" width="728" height="36" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
-    s += `<text x="30" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.state}</text>`
-    const fc = r.free === 0 ? '#dc2626' : '#16a34a'
+    s += `<text x="30" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.state}</text>`
+    const fc = r.free === 0 ? '#dc2626' : '#2563eb'
     s += `<g transform="translate(200 ${y + 6})">`
     for (let k = 0; k < 8; k++) {
       const filled = k < (8 - r.free)
-      s += `<rect x="${k * 13}" y="0" width="10" height="24" rx="2" fill="${filled ? fc : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
+      s += `<rect x="${k * 13}" y="0" width="10" height="24" rx="2" fill="${filled ? fc : '#94a3b8'}" opacity="${filled ? '0.55' : '0.5'}"/>`
     }
     s += `</g>`
-    s += `<text x="316" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#166534'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
-    s += `<text x="548" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
+    s += `<text x="316" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#1e293b'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
+    s += `<text x="548" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
   })
-  s += `<text x="${W / 2}" y="330" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
+  s += `<text x="${W / 2}" y="330" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
   s += `</svg>`
   return s
 }
@@ -874,23 +874,23 @@ function os43JavaEchoSvg(): string {
   const W = 760, H = 288
   const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Every Java object carries a monitor: the object's lock and wait set, with synchronized methods guarded by the lock and wait, notify and notifyAll as the condition operations">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the Java echo: every object already is a monitor</text>`
-  s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="#16a34a" opacity="0.08"/>`
-  s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="none" stroke="#16a34a" stroke-width="1.7"/>`
-  s += `<text x="210" y="88" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">a Java object</text>`
-  s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="#ea580c" opacity="0.12"/>`
-  s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="none" stroke="#ea580c" stroke-width="1.4"/>`
-  s += `<text x="210" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">its lock (the monitor\u2019s mutex)</text>`
-  s += `<text x="210" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">guarded by every synchronized method</text>`
-  s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="#0d9488" opacity="0.12"/>`
-  s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="none" stroke="#0d9488" stroke-width="1.4"/>`
-  s += `<text x="210" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">its wait set (the condition queue)</text>`
-  s += `<text x="210" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() parks here, notify() wakes one</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the Java echo: every object already is a monitor</text>`
+  s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="#2563eb" opacity="0.08"/>`
+  s += `<rect x="60" y="60" width="300" height="180" rx="10" fill="none" stroke="#2563eb" stroke-width="1.7"/>`
+  s += `<text x="210" y="88" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">a Java object</text>`
+  s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="#7c3aed" opacity="0.12"/>`
+  s += `<rect x="84" y="102" width="252" height="52" rx="7" fill="none" stroke="#7c3aed" stroke-width="1.4"/>`
+  s += `<text x="210" y="124" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">its lock (the monitor\u2019s mutex)</text>`
+  s += `<text x="210" y="142" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">guarded by every synchronized method</text>`
+  s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="#059669" opacity="0.12"/>`
+  s += `<rect x="84" y="166" width="252" height="52" rx="7" fill="none" stroke="#059669" stroke-width="1.4"/>`
+  s += `<text x="210" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">its wait set (the condition queue)</text>`
+  s += `<text x="210" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() parks here, notify() wakes one</text>`
   const calls = [
-    { y: 66, color: '#16a34a', name: 'synchronized', note: 'the compiler inserts the guard' },
-    { y: 138, color: '#0f766e', name: 'wait()', note: 'release the lock, park, recheck later' },
-    { y: 210, color: '#ea580c', name: 'notify() / notifyAll()', note: 'wake ONE / ALL parked threads' },
+    { y: 66, color: '#2563eb', name: 'synchronized', note: 'the compiler inserts the guard' },
+    { y: 138, color: '#334155', name: 'wait()', note: 'release the lock, park, recheck later' },
+    { y: 210, color: '#7c3aed', name: 'notify() / notifyAll()', note: 'wake ONE / ALL parked threads' },
   ]
   calls.forEach((c) => {
     s += `<rect x="430" y="${c.y}" width="300" height="56" rx="8" fill="${c.color}" opacity="0.10"/>`
@@ -898,7 +898,7 @@ function os43JavaEchoSvg(): string {
     s += `<text x="446" y="${c.y + 24}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${c.name}</text>`
     s += `<text x="446" y="${c.y + 42}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${c.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${c.note}</text>`
   })
-  s += `<text x="215" y="268" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">Java chose Mesa — the recheck is always</text>`
+  s += `<text x="215" y="268" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">Java chose Mesa — the recheck is always</text>`
   s += `</svg>`
   return s
 }
@@ -907,27 +907,27 @@ function os43DisciplinesPanelSvg(): string {
   const W = 760, H = 330
   const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The two signaling disciplines: signal-and-wait suspends the signaler until the resumed process leaves or waits again; signal-and-continue lets the signaler proceed and the resumed process rechecks in a while loop">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">two disciplines for one signal</text>`
-  s += `<text x="30" y="60" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-wait (Hoare)</text>`
-  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="#16a34a" opacity="0.07"/>`
-  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="none" stroke="#16a34a" stroke-width="1.3"/>`
-  ;(([['signaler runs', 44, 128, '#16a34a'], ['x.signal()', 190, 108, '#ea580c'], ['signaler SUSPENDS', 316, 148, '#dc2626'], ['resumed process runs', 482, 148, '#16a34a'], ['signaler resumes', 648, 76, '#16a34a']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">two disciplines for one signal</text>`
+  s += `<text x="30" y="60" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-wait (Hoare)</text>`
+  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="#2563eb" opacity="0.07"/>`
+  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="none" stroke="#2563eb" stroke-width="1.3"/>`
+  ;(([['signaler runs', 44, 128, '#2563eb'], ['x.signal()', 190, 108, '#7c3aed'], ['signaler SUSPENDS', 316, 148, '#dc2626'], ['resumed process runs', 482, 148, '#2563eb'], ['signaler resumes', 648, 76, '#2563eb']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
     s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
     s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
     s += `<text x="${x + w / 2}" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="150" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition HOLDS at the instant of resume — no recheck needed</text>`
-  s += `<text x="30" y="196" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0d9488" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-continue (Brinch Hansen / Mesa)</text>`
-  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="#0d9488" opacity="0.07"/>`
-  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="none" stroke="#0d9488" stroke-width="1.3"/>`
-  ;(([['signaler runs', 44, 128, '#0d9488'], ['x.signal()', 190, 108, '#ea580c'], ['signaler CONTINUES', 316, 148, '#16a34a'], ['resumed LATER', 482, 120, '#0d9488'], ['WHILE recheck', 620, 110, '#dc2626']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
+  s += `<text x="30" y="150" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition HOLDS at the instant of resume — no recheck needed</text>`
+  s += `<text x="30" y="196" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-continue (Brinch Hansen / Mesa)</text>`
+  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="#059669" opacity="0.07"/>`
+  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="none" stroke="#059669" stroke-width="1.3"/>`
+  ;(([['signaler runs', 44, 128, '#059669'], ['x.signal()', 190, 108, '#7c3aed'], ['signaler CONTINUES', 316, 148, '#2563eb'], ['resumed LATER', 482, 120, '#059669'], ['WHILE recheck', 620, 110, '#dc2626']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
     s += `<text x="${x + w / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="286" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
-  s += `<text x="${W / 2}" y="316" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
+  s += `<text x="30" y="286" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
+  s += `<text x="${W / 2}" y="316" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
   s += `</svg>`
   return s
 }
@@ -963,30 +963,30 @@ function os43ReleasePanelSvg(): string {
   const W = 760, H = 300
   const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Why wait must release the monitor: a producer that suspends while holding the monitor blocks the consumer from ever entering to free a slot — the deadlock cycle; releasing on wait opens the door">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">why wait() must release: the counterfactual</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">why wait() must release: the counterfactual</text>`
   s += `<rect x="40" y="60" width="330" height="180" rx="9" fill="#dc2626" opacity="0.07"/>`
   s += `<rect x="40" y="60" width="330" height="180" rx="9" fill="none" stroke="#dc2626" stroke-width="1.5"/>`
   s += `<text x="205" y="86" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() WITHOUT release (wrong)</text>`
-  s += `<rect x="70" y="100" width="120" height="52" rx="7" fill="#ea580c" opacity="0.2"/>`
-  s += `<text x="130" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 parked INSIDE</text>`
+  s += `<rect x="70" y="100" width="120" height="52" rx="7" fill="#7c3aed" opacity="0.2"/>`
+  s += `<text x="130" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 parked INSIDE</text>`
   s += `<rect x="220" y="100" width="120" height="52" rx="7" fill="#ffffff" opacity="0.3"/>`
   s += `<rect x="220" y="100" width="120" height="52" rx="7" fill="none" stroke="#dc2626" stroke-width="1.3" stroke-dasharray="5 4"/>`
   s += `<text x="280" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">C1 cannot enter</text>`
   s += `<text x="205" y="186" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 waits for a change only C1 can make;</text>`
   s += `<text x="205" y="204" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">C1 waits for the slot P2 holds — the cycle closes</text>`
   s += `<text x="205" y="224" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">the deadlock cycle, from one missing release</text>`
-  s += `<rect x="410" y="60" width="310" height="180" rx="9" fill="#16a34a" opacity="0.07"/>`
-  s += `<rect x="410" y="60" width="310" height="180" rx="9" fill="none" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="565" y="86" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() WITH release (the law)</text>`
-  s += `<rect x="430" y="100" width="132" height="52" rx="7" fill="#0d9488" opacity="0.16"/>`
-  s += `<text x="496" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 parked outside</text>`
-  s += `<rect x="580" y="100" width="120" height="52" rx="7" fill="#16a34a" opacity="0.14"/>`
-  s += `<text x="640" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">C1 enters freely</text>`
-  s += `<text x="565" y="186" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">the slot opens; C1 consumes, signals;</text>`
-  s += `<text x="565" y="204" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 is readmitted and rechecks</text>`
-  s += `<text x="565" y="224" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">exclusion guards running code</text>`
-  s += `<text x="${W / 2}" y="274" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">release-on-wait makes exclusion composable with waiting</text>`
+  s += `<rect x="410" y="60" width="310" height="180" rx="9" fill="#2563eb" opacity="0.07"/>`
+  s += `<rect x="410" y="60" width="310" height="180" rx="9" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="565" y="86" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">wait() WITH release (the law)</text>`
+  s += `<rect x="430" y="100" width="132" height="52" rx="7" fill="#059669" opacity="0.16"/>`
+  s += `<text x="496" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 parked outside</text>`
+  s += `<rect x="580" y="100" width="120" height="52" rx="7" fill="#2563eb" opacity="0.14"/>`
+  s += `<text x="640" y="130" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">C1 enters freely</text>`
+  s += `<text x="565" y="186" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">the slot opens; C1 consumes, signals;</text>`
+  s += `<text x="565" y="204" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">P2 is readmitted and rechecks</text>`
+  s += `<text x="565" y="224" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">exclusion guards running code</text>`
+  s += `<text x="${W / 2}" y="274" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">release-on-wait makes exclusion composable with waiting</text>`
   s += `</svg>`
   return s
 }
@@ -1003,27 +1003,27 @@ function os43WalkLedgerSolSvg(): string {
     { state: '6. P2 produces, exits', free: 0, who: 'buffer FULL again', note: 'final census: 0 free, 8 full' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The monitor walk ledger: an 8-slot buffer starts with 6 free, P1 fills all six and exits, P2 waits on the notFull condition queue, C1 consumes one and signals, P2 rechecks and produces, ending with the buffer full">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
-  s += `<text x="30" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">state</text>`
-  s += `<text x="200" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">free slots</text>`
-  s += `<text x="316" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">who acts</text>`
-  s += `<text x="548" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law at work</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the monitor walk: an 8-slot bounded buffer inside one monitor</text>`
+  s += `<text x="30" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">state</text>`
+  s += `<text x="200" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">free slots</text>`
+  s += `<text x="316" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">who acts</text>`
+  s += `<text x="548" y="56" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law at work</text>`
   rows.forEach((r, i) => {
     const y = 66 + i * 42
     s += `<rect x="16" y="${y}" width="728" height="36" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
-    s += `<text x="30" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.state}</text>`
-    const fc = r.free === 0 ? '#dc2626' : '#16a34a'
+    s += `<text x="30" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.state}</text>`
+    const fc = r.free === 0 ? '#dc2626' : '#2563eb'
     s += `<g transform="translate(200 ${y + 6})">`
     for (let k = 0; k < 8; k++) {
       const filled = k < (8 - r.free)
-      s += `<rect x="${k * 13}" y="0" width="10" height="24" rx="2" fill="${filled ? fc : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
+      s += `<rect x="${k * 13}" y="0" width="10" height="24" rx="2" fill="${filled ? fc : '#94a3b8'}" opacity="${filled ? '0.55' : '0.5'}"/>`
     }
     s += `</g>`
-    s += `<text x="316" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#166534'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
-    s += `<text x="548" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
+    s += `<text x="316" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="${i === 2 ? '#dc2626' : '#1e293b'}" font-weight="${i === 2 || i === 4 ? '700' : '400'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
+    s += `<text x="548" y="${y + 22}" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
   })
-  s += `<text x="${W / 2}" y="330" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
+  s += `<text x="${W / 2}" y="330" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the recheck in step 5 is the Mesa law — a signal is a hint, the while loop is the truth</text>`
   s += `</svg>`
   return s
 }
@@ -1032,27 +1032,27 @@ function os43DisciplinesPanelSolSvg(): string {
   const W = 760, H = 330
   const HALO = 'paint-order="stroke" stroke="#ffffff" stroke-width="3"'
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The two signaling disciplines: signal-and-wait suspends the signaler until the resumed process leaves or waits again; signal-and-continue lets the signaler proceed and the resumed process rechecks in a while loop">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">two disciplines for one signal</text>`
-  s += `<text x="30" y="60" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-wait (Hoare)</text>`
-  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="#16a34a" opacity="0.07"/>`
-  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="none" stroke="#16a34a" stroke-width="1.3"/>`
-  ;(([['signaler runs', 44, 128, '#16a34a'], ['x.signal()', 190, 108, '#ea580c'], ['signaler SUSPENDS', 316, 148, '#dc2626'], ['resumed process runs', 482, 148, '#16a34a'], ['signaler resumes', 648, 76, '#16a34a']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">two disciplines for one signal</text>`
+  s += `<text x="30" y="60" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-wait (Hoare)</text>`
+  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="#2563eb" opacity="0.07"/>`
+  s += `<rect x="30" y="72" width="700" height="86" rx="8" fill="none" stroke="#2563eb" stroke-width="1.3"/>`
+  ;(([['signaler runs', 44, 128, '#2563eb'], ['x.signal()', 190, 108, '#7c3aed'], ['signaler SUSPENDS', 316, 148, '#dc2626'], ['resumed process runs', 482, 148, '#2563eb'], ['signaler resumes', 648, 76, '#2563eb']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
     s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
     s += `<rect x="${x}" y="92" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
     s += `<text x="${x + w / 2}" y="116" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="150" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition HOLDS at the instant of resume — no recheck needed</text>`
-  s += `<text x="30" y="196" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#0d9488" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-continue (Brinch Hansen / Mesa)</text>`
-  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="#0d9488" opacity="0.07"/>`
-  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="none" stroke="#0d9488" stroke-width="1.3"/>`
-  ;(([['signaler runs', 44, 128, '#0d9488'], ['x.signal()', 190, 108, '#ea580c'], ['signaler CONTINUES', 316, 148, '#16a34a'], ['resumed LATER', 482, 120, '#0d9488'], ['WHILE recheck', 620, 110, '#dc2626']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
+  s += `<text x="30" y="150" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition HOLDS at the instant of resume — no recheck needed</text>`
+  s += `<text x="30" y="196" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3">signal-and-continue (Brinch Hansen / Mesa)</text>`
+  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="#059669" opacity="0.07"/>`
+  s += `<rect x="30" y="208" width="700" height="86" rx="8" fill="none" stroke="#059669" stroke-width="1.3"/>`
+  ;(([['signaler runs', 44, 128, '#059669'], ['x.signal()', 190, 108, '#7c3aed'], ['signaler CONTINUES', 316, 148, '#2563eb'], ['resumed LATER', 482, 120, '#059669'], ['WHILE recheck', 620, 110, '#dc2626']] as [string, number, number, string][])).forEach(([t, x, w, c], i) => {
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="${c}" opacity="0.14"/>`
     s += `<rect x="${x}" y="228" width="${w}" height="40" rx="6" fill="none" stroke="${c}" stroke-width="1.3"/>`
     s += `<text x="${x + w / 2}" y="252" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${t}</text>`
   })
-  s += `<text x="30" y="286" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
-  s += `<text x="${W / 2}" y="316" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
+  s += `<text x="30" y="286" ${HALO} font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">the condition may be CONSUMED between signal and resume — the while-loop recheck is the law</text>`
+  s += `<text x="${W / 2}" y="316" ${HALO} text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">Hoare is elegant and costly; Mesa is practical — and every real language chose Mesa</text>`
   s += `</svg>`
   return s
 }
@@ -1141,20 +1141,20 @@ function os44BufferDialPanelSvg(): string {
     { label: 'after C1..C3', triple: [6, 2, 1], items: 2, note: 'three removals; the accounting mirrors' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The bounded-buffer dial panel: the empty, full and mutex semaphore triple at the open state (8,0,1), after five placements (3,5,1), and after three consumptions (6,2,1) with the 8-slot buffer shown filled per state">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the bounded-buffer census: three semaphores own the answer</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the bounded-buffer census: three semaphores own the answer</text>`
   states.forEach((st, i) => {
     const x = 30 + i * 246
-    s += `<text x="${x + 100}" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
+    s += `<text x="${x + 100}" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.label}</text>`
     // the 8-slot buffer
     for (let k = 0; k < 8; k++) {
       const filled = k < st.items
-      s += `<rect x="${x + 8 + k * 24}" y="66" width="20" height="34" rx="3" fill="${filled ? '#16a34a' : '#5eead4'}" opacity="${filled ? '0.55' : '0.5'}"/>`
+      s += `<rect x="${x + 8 + k * 24}" y="66" width="20" height="34" rx="3" fill="${filled ? '#2563eb' : '#94a3b8'}" opacity="${filled ? '0.55' : '0.5'}"/>`
     }
-    s += `<text x="${x + 100}" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.items} item${st.items === 1 ? '' : 's'} in the buffer</text>`
+    s += `<text x="${x + 100}" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.items} item${st.items === 1 ? '' : 's'} in the buffer</text>`
     // the three dials
     const names = ['empty', 'full', 'mutex']
-    const cols = ['#0d9488', '#16a34a', '#d97706']
+    const cols = ['#059669', '#2563eb', '#d97706']
     names.forEach((n, j) => {
       const dx = x + 12 + j * 68
       const v = st.triple[j]
@@ -1164,14 +1164,14 @@ function os44BufferDialPanelSvg(): string {
       s += `<text x="${dx + 30}" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="${cols[j]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${n}</text>`
       s += `<text x="${dx + 30}" y="182" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${neg ? '#dc2626' : cols[j]}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
     })
-    s += `<text x="${x + 100}" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.note}</text>`
+    s += `<text x="${x + 100}" y="222" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.note}</text>`
   })
   // the law band
-  s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="#ea580c" opacity="0.10"/>`
-  s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="none" stroke="#ea580c" stroke-width="1.5"/>`
-  s += `<text x="380" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law the census teaches: mutex guards the BUFFER TOUCH only</text>`
-  s += `<text x="380" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty and full own the capacity accounting — wait on one, signal the other</text>`
-  s += `<text x="${W / 2}" y="312" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">final census (empty, full, mutex) = (6, 2, 1): 2 items in, 6 free permits, the guard closed</text>`
+  s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="#7c3aed" opacity="0.10"/>`
+  s += `<rect x="30" y="244" width="700" height="52" rx="8" fill="none" stroke="#7c3aed" stroke-width="1.5"/>`
+  s += `<text x="380" y="266" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the law the census teaches: mutex guards the BUFFER TOUCH only</text>`
+  s += `<text x="380" y="286" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty and full own the capacity accounting — wait on one, signal the other</text>`
+  s += `<text x="${W / 2}" y="312" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">final census (empty, full, mutex) = (6, 2, 1): 2 items in, 6 free permits, the guard closed</text>`
   s += `</svg>`
   return s
 }
@@ -1208,8 +1208,8 @@ function os44PhilosopherTableSvg(): string {
   // The five-cycle deadlock witness + the asymmetric cure beside it.
   const W = 760, H = 380
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The dining philosophers: on the left all five grab their left chopstick and the wait-for graph closes into a five-cycle — deadlock; on the right the asymmetric order lets even-numbered philosophers grab right first, breaking the cycle">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">five philosophers, five chopsticks, two fates</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">five philosophers, five chopsticks, two fates</text>`
   // LEFT: the deadlock table
   const cxL = 210, cyL = 200, r = 108
   s += `<text x="${cxL}" y="60" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">all grab LEFT → the five-cycle</text>`
@@ -1230,22 +1230,22 @@ function os44PhilosopherTableSvg(): string {
   s += `<text x="${cxL}" y="360" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">held by the left neighbor — the cycle closes</text>`
   // RIGHT: the asymmetric cure
   const cxR = 550, cyR = 200
-  s += `<text x="${cxR}" y="60" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">odd/even order → the cycle cannot close</text>`
-  s += `<circle cx="${cxR}" cy="${cyR}" r="${r}" fill="none" stroke="#16a34a" stroke-width="1.5"/>`
+  s += `<text x="${cxR}" y="60" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">odd/even order → the cycle cannot close</text>`
+  s += `<circle cx="${cxR}" cy="${cyR}" r="${r}" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
   for (let i = 0; i < 5; i++) {
     const ang = (-90 + i * 72) * Math.PI / 180
     const px = cxR + r * Math.cos(ang), py = cyR + r * Math.sin(ang)
     const even = i % 2 === 0
-    s += `<circle cx="${px}" cy="${py}" r="20" fill="${even ? '#0d9488' : '#16a34a'}" opacity="0.13"/>`
-    s += `<circle cx="${px}" cy="${py}" r="20" fill="none" stroke="${even ? '#0d9488' : '#16a34a'}" stroke-width="1.5"/>`
-    s += `<text x="${px}" y="${py + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="${even ? '#0f766e' : '#16a34a'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">P${i}</text>`
-    s += `<text x="${px}" y="${py + 38}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${even ? '#0f766e' : '#16a34a'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${even ? 'right first' : 'left first'}</text>`
+    s += `<circle cx="${px}" cy="${py}" r="20" fill="${even ? '#059669' : '#2563eb'}" opacity="0.13"/>`
+    s += `<circle cx="${px}" cy="${py}" r="20" fill="none" stroke="${even ? '#059669' : '#2563eb'}" stroke-width="1.5"/>`
+    s += `<text x="${px}" y="${py + 5}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="800" fill="${even ? '#334155' : '#2563eb'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">P${i}</text>`
+    s += `<text x="${px}" y="${py + 38}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${even ? '#334155' : '#2563eb'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${even ? 'right first' : 'left first'}</text>`
     const ang2 = (-90 + (i + 0.5) * 72) * Math.PI / 180
     const sx = cxR + (r - 34) * Math.cos(ang2), sy = cyR + (r - 34) * Math.sin(ang2)
-    s += `<rect x="${sx - 9}" y="${sy - 3}" width="18" height="6" rx="3" fill="${i === 0 ? '#ea580c' : '#d97706'}" opacity="0.75" transform="rotate(${(i + 0.5) * 72} ${sx} ${sy})"/>`
+    s += `<rect x="${sx - 9}" y="${sy - 3}" width="18" height="6" rx="3" fill="${i === 0 ? '#7c3aed' : '#d97706'}" opacity="0.75" transform="rotate(${(i + 0.5) * 72} ${sx} ${sy})"/>`
   }
-  s += `<text x="${cxR}" y="344" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">P0 and P2 grab in opposite senses around</text>`
-  s += `<text x="${cxR}" y="360" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">their shared chopstick — one of them always wins it</text>`
+  s += `<text x="${cxR}" y="344" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">P0 and P2 grab in opposite senses around</text>`
+  s += `<text x="${cxR}" y="360" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">their shared chopstick — one of them always wins it</text>`
   s += `</svg>`
   return s
 }
@@ -1265,23 +1265,23 @@ function os44TripleLedgerSvg(): string {
     { who: 'C3 consumes', e: 6, f: 2, m: 1, note: 'final census (6, 2, 1)' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The nine-step semaphore-triple ledger: empty walks 8 to 3 and back to 6, full walks 0 to 5 and back to 2, and mutex is 1 at every row boundary — the guard squeezed and released inside each step">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the (empty, full, mutex) ledger, step by step</text>`
-  s += `<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
-  s += `<text x="230" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty</text>`
-  s += `<text x="330" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">full</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the (empty, full, mutex) ledger, step by step</text>`
+  s += `<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
+  s += `<text x="230" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty</text>`
+  s += `<text x="330" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">full</text>`
   s += `<text x="430" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">mutex</text>`
-  s += `<text x="540" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">note</text>`
+  s += `<text x="540" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">note</text>`
   rows.forEach((r, i) => {
     const y = 70 + i * 34
     s += `<rect x="16" y="${y}" width="728" height="29" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
-    s += `<text x="40" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${i === 0 ? '700' : '500'}" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
-    s += `<text x="230" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.e}</text>`
-    s += `<text x="330" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.f}</text>`
+    s += `<text x="40" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${i === 0 ? '700' : '500'}" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
+    s += `<text x="230" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.e}</text>`
+    s += `<text x="330" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.f}</text>`
     s += `<text x="430" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="${r.m === 0 ? '#dc2626' : '#d97706'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.m}</text>`
-    s += `<text x="540" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
+    s += `<text x="540" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
   })
-  s += `<text x="${W / 2}" y="${70 + 9 * 34 + 30}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the invariant holds on every row: empty + full = 8, mutex = 1 at every boundary</text>`
+  s += `<text x="${W / 2}" y="${70 + 9 * 34 + 30}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the invariant holds on every row: empty + full = 8, mutex = 1 at every boundary</text>`
   s += `</svg>`
   return s
 }
@@ -1290,24 +1290,24 @@ function os44ReadersGateSvg(): string {
   // Reader counter + wrt gate; W1 queued; first-in/last-out edges highlighted.
   const W = 760, H = 340
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The readers-writers gate: three readers raise the shared readcount 0 to 3 and the first reader closes the wrt gate to writers; W1 waits at the gate; the last reader out signals wrt and W1 writes alone">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the readers-writers gate</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the readers-writers gate</text>`
   // readcount dial
-  s += `<rect x="40" y="58" width="180" height="120" rx="9" fill="#0d9488" opacity="0.08"/>`
-  s += `<rect x="40" y="58" width="180" height="120" rx="9" fill="none" stroke="#0d9488" stroke-width="1.5"/>`
-  s += `<text x="130" y="84" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">readcount (shared!)</text>`
+  s += `<rect x="40" y="58" width="180" height="120" rx="9" fill="#059669" opacity="0.08"/>`
+  s += `<rect x="40" y="58" width="180" height="120" rx="9" fill="none" stroke="#059669" stroke-width="1.5"/>`
+  s += `<text x="130" y="84" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">readcount (shared!)</text>`
   ;[0, 1, 2, 3].forEach((v, i) => {
-    s += `<circle cx="${70 + i * 40}" cy="118" r="14" fill="${i <= 3 && i > 0 ? '#0d9488' : '#5eead4'}" opacity="${i === 0 ? '0.4' : '0.55'}"/>`
-    s += `<text x="${70 + i * 40}" y="123" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="${i === 0 ? '#0f766e' : '#ffffff'}">${v}</text>`
+    s += `<circle cx="${70 + i * 40}" cy="118" r="14" fill="${i <= 3 && i > 0 ? '#059669' : '#94a3b8'}" opacity="${i === 0 ? '0.4' : '0.55'}"/>`
+    s += `<text x="${70 + i * 40}" y="123" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="${i === 0 ? '#334155' : '#ffffff'}">${v}</text>`
   })
-  s += `<text x="130" y="156" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">0 → 1 → 2 → 3 as R1, R2, R3 enter</text>`
+  s += `<text x="130" y="156" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">0 → 1 → 2 → 3 as R1, R2, R3 enter</text>`
   // wrt gate
-  s += `<rect x="280" y="58" width="170" height="120" rx="9" fill="#16a34a" opacity="0.08"/>`
-  s += `<rect x="280" y="58" width="170" height="120" rx="9" fill="none" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="365" y="84" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">wrt — the writer gate</text>`
-  s += `<text x="365" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">1 → 0 (R1 first-in)</text>`
-  s += `<text x="365" y="134" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">R2, R3 walk past on readcount &gt; 0</text>`
-  s += `<text x="365" y="156" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">0 → 1 (the LAST reader out)</text>`
+  s += `<rect x="280" y="58" width="170" height="120" rx="9" fill="#2563eb" opacity="0.08"/>`
+  s += `<rect x="280" y="58" width="170" height="120" rx="9" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="365" y="84" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">wrt — the writer gate</text>`
+  s += `<text x="365" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">1 → 0 (R1 first-in)</text>`
+  s += `<text x="365" y="134" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">R2, R3 walk past on readcount &gt; 0</text>`
+  s += `<text x="365" y="156" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">0 → 1 (the LAST reader out)</text>`
   // W1 waiting
   s += `<rect x="510" y="58" width="210" height="120" rx="9" fill="#dc2626" opacity="0.07"/>`
   s += `<rect x="510" y="58" width="210" height="120" rx="9" fill="none" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="5 4"/>`
@@ -1316,13 +1316,13 @@ function os44ReadersGateSvg(): string {
   s += `<text x="615" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">waits on wrt (= 0)</text>`
   s += `<text x="615" y="162" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">then writes ALONE, then exits</text>`
   // the race box
-  s += `<rect x="40" y="200" width="680" height="104" rx="9" fill="#ffedd5" opacity="0.5"/>`
+  s += `<rect x="40" y="200" width="680" height="104" rx="9" fill="#e2e8f0" opacity="0.5"/>`
   s += `<rect x="40" y="200" width="680" height="104" rx="9" fill="none" stroke="#d97706" stroke-width="1.5"/>`
-  s += `<text x="380" y="226" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the reader-count race: readcount is itself a shared variable</text>`
-  s += `<text x="380" y="250" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the first-in test (readcount++ == 1 → wait on wrt) and the last-out test (readcount-- == 0 → signal wrt)</text>`
-  s += `<text x="380" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">are read-modify-writes — they need their own mutex, or two readers can both see 0 and both miss the gate</text>`
+  s += `<text x="380" y="226" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the reader-count race: readcount is itself a shared variable</text>`
+  s += `<text x="380" y="250" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the first-in test (readcount++ == 1 → wait on wrt) and the last-out test (readcount-- == 0 → signal wrt)</text>`
+  s += `<text x="380" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">are read-modify-writes — they need their own mutex, or two readers can both see 0 and both miss the gate</text>`
   s += `<text x="380" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">the solution\u2019s own honesty: the guard needs guarding</text>`
-  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">census triple after W1 exits: (readcount, mutex, wrt) = (0, 1, 1) — quiet again</text>`
+  s += `<text x="${W / 2}" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">census triple after W1 exits: (readcount, mutex, wrt) = (0, 1, 1) — quiet again</text>`
   s += `</svg>`
   return s
 }
@@ -1357,23 +1357,23 @@ function os44WriterGateSvg(): string {
   // The writer-preference second gate.
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The writer-preference variant: an arriving writer takes the request gate first, blocking new readers behind it, so the reader inflow stops and the waiting writer is served">`
-  s += `<rect x="0" y="0" width="${W} ${H}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the writer-preference gate</text>`
+  s += `<rect x="0" y="0" width="${W} ${H}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the writer-preference gate</text>`
   // reader inflow
-  s += `<rect x="40" y="66" width="200" height="170" rx="9" fill="#0d9488" opacity="0.07"/>`
-  s += `<rect x="40" y="66" width="200" height="170" rx="9" fill="none" stroke="#0d9488" stroke-width="1.4"/>`
-  s += `<text x="140" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">reader inflow</text>`
+  s += `<rect x="40" y="66" width="200" height="170" rx="9" fill="#059669" opacity="0.07"/>`
+  s += `<rect x="40" y="66" width="200" height="170" rx="9" fill="none" stroke="#059669" stroke-width="1.4"/>`
+  s += `<text x="140" y="92" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">reader inflow</text>`
   ;['R4', 'R5', 'R6'].forEach((n, i) => {
-    s += `<rect x="80" y="${110 + i * 42}" width="120" height="34" rx="6" fill="#0d9488" opacity="0.14"/>`
-    s += `<text x="140" y="${131 + i * 42}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${n}</text>`
+    s += `<rect x="80" y="${110 + i * 42}" width="120" height="34" rx="6" fill="#059669" opacity="0.14"/>`
+    s += `<text x="140" y="${131 + i * 42}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${n}</text>`
   })
   // the second gate
-  s += `<rect x="290" y="96" width="150" height="110" rx="9" fill="#ea580c" opacity="0.12"/>`
-  s += `<rect x="290" y="96" width="150" height="110" rx="9" fill="none" stroke="#ea580c" stroke-width="1.7"/>`
-  s += `<text x="365" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the request gate</text>`
-  s += `<text x="365" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the WRITER takes it first</text>`
-  s += `<text x="365" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">new readers queue</text>`
-  s += `<text x="365" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">BEHIND the writer</text>`
+  s += `<rect x="290" y="96" width="150" height="110" rx="9" fill="#7c3aed" opacity="0.12"/>`
+  s += `<rect x="290" y="96" width="150" height="110" rx="9" fill="none" stroke="#7c3aed" stroke-width="1.7"/>`
+  s += `<text x="365" y="128" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the request gate</text>`
+  s += `<text x="365" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the WRITER takes it first</text>`
+  s += `<text x="365" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">new readers queue</text>`
+  s += `<text x="365" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">BEHIND the writer</text>`
   // writer
   s += `<rect x="510" y="96" width="210" height="110" rx="9" fill="#dc2626" opacity="0.07"/>`
   s += `<rect x="510" y="96" width="210" height="110" rx="9" fill="none" stroke="#dc2626" stroke-width="1.5"/>`
@@ -1381,9 +1381,9 @@ function os44WriterGateSvg(): string {
   s += `<text x="615" y="144" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">current readers drain</text>`
   s += `<text x="615" y="170" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">readcount reaches 0, wrt opens,</text>`
   s += `<text x="615" y="188" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">W1 writes alone, releases the gate</text>`
-  s += `<text x="${W / 2}" y="232" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the trade named honestly: writers no longer starve — readers now wait behind any writer stream</text>`
-  s += `<text x="${W / 2}" y="256" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">every real system picks a side: reader-priority for read-heavy caches, writer-priority for consistency-critical stores</text>`
-  s += `<text x="${W / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">the fully-fair designs queue both classes explicitly and serve in arrival order</text>`
+  s += `<text x="${W / 2}" y="232" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the trade named honestly: writers no longer starve — readers now wait behind any writer stream</text>`
+  s += `<text x="${W / 2}" y="256" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">every real system picks a side: reader-priority for read-heavy caches, writer-priority for consistency-critical stores</text>`
+  s += `<text x="${W / 2}" y="280" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">the fully-fair designs queue both classes explicitly and serve in arrival order</text>`
   s += `</svg>`
   return s
 }
@@ -1392,24 +1392,24 @@ function os44PigeonholePanelSvg(): string {
   // ≤4 seated: with 4 philosophers and 5 chopsticks, at least one pair completes.
   const W = 760, H = 260
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The pigeonhole cure: with at most four philosophers holding chopsticks and five chopsticks on the table, four left-grabs leave at least one chopstick free and its right-owner can complete the pair">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the cap at four: the pigeonhole arithmetic</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the cap at four: the pigeonhole arithmetic</text>`
   // chopstick row: 5 chopsticks, 4 held
-  s += `<text x="60" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">worst case: 4 seated, all grab left</text>`
+  s += `<text x="60" y="86" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">worst case: 4 seated, all grab left</text>`
   const sticks = [1, 1, 1, 1, 0]  // 4 held (by their left owner), 1 free
   sticks.forEach((h, i) => {
     const x = 60 + i * 90
-    s += `<rect x="${x}" y="100" width="66" height="30" rx="6" fill="${h ? '#d97706' : '#16a34a'}" opacity="${h ? '0.5' : '0.55'}"/>`
-    s += `<text x="${x + 33}" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${h ? '#ffffff' : '#16a34a'}">${h ? 'held' : 'FREE'}</text>`
+    s += `<rect x="${x}" y="100" width="66" height="30" rx="6" fill="${h ? '#d97706' : '#2563eb'}" opacity="${h ? '0.5' : '0.55'}"/>`
+    s += `<text x="${x + 33}" y="120" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" font-weight="700" fill="${h ? '#ffffff' : '#2563eb'}">${h ? 'held' : 'FREE'}</text>`
   })
-  s += `<text x="60" y="158" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">4 left-grabs among 5 chopsticks → at least one FREE chopstick (the pigeonhole)</text>`
+  s += `<text x="60" y="158" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">4 left-grabs among 5 chopsticks → at least one FREE chopstick (the pigeonhole)</text>`
   // the completion arrow
-  s += `<rect x="410" y="178" width="310" height="56" rx="8" fill="#16a34a" opacity="0.09"/>`
-  s += `<rect x="410" y="178" width="310" height="56" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>`
-  s += `<text x="565" y="200" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">the free chopstick is somebody\u2019s RIGHT</text>`
-  s += `<text x="565" y="220" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">— that philosopher\u2019s pair completes: they eat</text>`
-  s += `<text x="380" y="212" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">progress is now guaranteed</text>`
-  s += `<text x="${W / 2}" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">the deadlock\u2019s necessary state — every philosopher holding one and waiting — is unreachable at 4 seated</text>`
+  s += `<rect x="410" y="178" width="310" height="56" rx="8" fill="#2563eb" opacity="0.09"/>`
+  s += `<rect x="410" y="178" width="310" height="56" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>`
+  s += `<text x="565" y="200" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">the free chopstick is somebody\u2019s RIGHT</text>`
+  s += `<text x="565" y="220" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">— that philosopher\u2019s pair completes: they eat</text>`
+  s += `<text x="380" y="212" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">progress is now guaranteed</text>`
+  s += `<text x="${W / 2}" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the deadlock\u2019s necessary state — every philosopher holding one and waiting — is unreachable at 4 seated</text>`
   s += `</svg>`
   return s
 }
@@ -1429,23 +1429,23 @@ function os44TripleLedgerSolSvg(): string {
     { who: 'C3 consumes', e: 6, f: 2, m: 1, note: 'final census (6, 2, 1)' },
   ]
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The nine-step semaphore-triple ledger: empty walks 8 to 3 and back to 6, full walks 0 to 5 and back to 2, and mutex is 1 at every row boundary — the guard squeezed and released inside each step">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the (empty, full, mutex) ledger, step by step</text>`
-  s += `<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
-  s += `<text x="230" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty</text>`
-  s += `<text x="330" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">full</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the (empty, full, mutex) ledger, step by step</text>`
+  s += `<text x="40" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">step</text>`
+  s += `<text x="230" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">empty</text>`
+  s += `<text x="330" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">full</text>`
   s += `<text x="430" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#d97706" paint-order="stroke" stroke="#ffffff" stroke-width="3">mutex</text>`
-  s += `<text x="540" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">note</text>`
+  s += `<text x="540" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">note</text>`
   rows.forEach((r, i) => {
     const y = 70 + i * 34
     s += `<rect x="16" y="${y}" width="728" height="29" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
-    s += `<text x="40" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${i === 0 ? '700' : '500'}" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
-    s += `<text x="230" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.e}</text>`
-    s += `<text x="330" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.f}</text>`
+    s += `<text x="40" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="${i === 0 ? '700' : '500'}" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.who}</text>`
+    s += `<text x="230" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.e}</text>`
+    s += `<text x="330" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.f}</text>`
     s += `<text x="430" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="800" fill="${r.m === 0 ? '#dc2626' : '#d97706'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.m}</text>`
-    s += `<text x="540" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
+    s += `<text x="540" y="${y + 20}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.note}</text>`
   })
-  s += `<text x="${W / 2}" y="${70 + 9 * 34 + 30}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the invariant holds on every row: empty + full = 8, mutex = 1 at every boundary</text>`
+  s += `<text x="${W / 2}" y="${70 + 9 * 34 + 30}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the invariant holds on every row: empty + full = 8, mutex = 1 at every boundary</text>`
   s += `</svg>`
   return s
 }
@@ -1532,17 +1532,17 @@ function os4RUnitMapSvg(): string {
   // The unit concept map: race → requirements → tool ladder → classics → liveness → ch.5
   const W = 760, H = 400
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The unit concept map: the race condition flows to the three requirements, then the tool ladder of four altitudes, then the classic problems and the liveness preview, with bridges back to chapters 2 and 3 and forward to chapter 5">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the unit on one page</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the unit on one page</text>`
   const boxes = [
     { x: 40, y: 56, w: 200, h: 54, t: 'the race (4.1)', sub: '20 schedules, correct in 2', c: '#dc2626' },
-    { x: 280, y: 56, w: 200, h: 54, t: 'the three requirements (4.1)', sub: 'exclusion · progress · bound', c: '#ea580c' },
-    { x: 520, y: 56, w: 200, h: 54, t: 'the tool ladder (4.2-4.3)', sub: 'atoms → mutex/sem → monitor', c: '#16a34a' },
-    { x: 40, y: 170, w: 200, h: 54, t: 'the classics (4.4)', sub: 'buffer · readers · philosophers', c: '#0d9488' },
+    { x: 280, y: 56, w: 200, h: 54, t: 'the three requirements (4.1)', sub: 'exclusion · progress · bound', c: '#7c3aed' },
+    { x: 520, y: 56, w: 200, h: 54, t: 'the tool ladder (4.2-4.3)', sub: 'atoms → mutex/sem → monitor', c: '#2563eb' },
+    { x: 40, y: 170, w: 200, h: 54, t: 'the classics (4.4)', sub: 'buffer · readers · philosophers', c: '#059669' },
     { x: 280, y: 170, w: 200, h: 54, t: 'the liveness preview (4.2)', sub: 'deadlock · inversion', c: '#d97706' },
-    { x: 520, y: 170, w: 200, h: 54, t: 'ch.5 Deadlocks', sub: 'four conditions · Banker', c: '#166534' },
-    { x: 160, y: 284, w: 200, h: 54, t: 'ch.2 bridge', sub: 'the bounded buffer\u2019s count', c: '#65a30d' },
-    { x: 400, y: 284, w: 200, h: 54, t: 'ch.3 bridge', sub: 'the preemption that races', c: '#65a30d' },
+    { x: 520, y: 170, w: 200, h: 54, t: 'ch.5 Deadlocks', sub: 'four conditions · Banker', c: '#1e293b' },
+    { x: 160, y: 284, w: 200, h: 54, t: 'ch.2 bridge', sub: 'the bounded buffer\u2019s count', c: '#64748b' },
+    { x: 400, y: 284, w: 200, h: 54, t: 'ch.3 bridge', sub: 'the preemption that races', c: '#64748b' },
   ]
   boxes.forEach((b) => {
     s += `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="8" fill="${b.c}" opacity="0.10"/>`
@@ -1551,22 +1551,22 @@ function os4RUnitMapSvg(): string {
     s += `<text x="${b.x + b.w / 2}" y="${b.y + 40}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="${b.c}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
   })
   // edges
-  s += `<line x1="240" y1="83" x2="278" y2="83" stroke="#ea580c" stroke-width="1.6" marker-end="url(#arr4r1)"/>`
-  s += `<line x1="480" y1="83" x2="518" y2="83" stroke="#16a34a" stroke-width="1.6" marker-end="url(#arr4r2)"/>`
-  s += `<line x1="620" y1="110" x2="500" y2="168" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr4r3)"/>`
-  s += `<line x1="140" y1="110" x2="130" y2="168" stroke="#0d9488" stroke-width="1.5" marker-end="url(#arr4r3)"/>`
+  s += `<line x1="240" y1="83" x2="278" y2="83" stroke="#7c3aed" stroke-width="1.6" marker-end="url(#arr4r1)"/>`
+  s += `<line x1="480" y1="83" x2="518" y2="83" stroke="#2563eb" stroke-width="1.6" marker-end="url(#arr4r2)"/>`
+  s += `<line x1="620" y1="110" x2="500" y2="168" stroke="#059669" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#arr4r3)"/>`
+  s += `<line x1="140" y1="110" x2="130" y2="168" stroke="#059669" stroke-width="1.5" marker-end="url(#arr4r3)"/>`
   s += `<line x1="380" y1="110" x2="380" y2="168" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr4r4)"/>`
-  s += `<line x1="480" y1="197" x2="518" y2="197" stroke="#166534" stroke-width="1.6" marker-end="url(#arr4r5)"/>`
-  s += `<line x1="260" y1="284" x2="120" y2="226" stroke="#65a30d" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr4r6)"/>`
-  s += `<line x1="500" y1="284" x2="360" y2="226" stroke="#65a30d" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr4r6)"/>`
-  s += `<text x="${W / 2}" y="368" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the requirements are the fixed point — every tool and every classic orbits them</text>`
+  s += `<line x1="480" y1="197" x2="518" y2="197" stroke="#1e293b" stroke-width="1.6" marker-end="url(#arr4r5)"/>`
+  s += `<line x1="260" y1="284" x2="120" y2="226" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr4r6)"/>`
+  s += `<line x1="500" y1="284" x2="360" y2="226" stroke="#64748b" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#arr4r6)"/>`
+  s += `<text x="${W / 2}" y="368" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the requirements are the fixed point — every tool and every classic orbits them</text>`
   s += `<defs>`
-  s += `<marker id="arr4r1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker>`
-  s += `<marker id="arr4r2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>`
-  s += `<marker id="arr4r3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0d9488"/></marker>`
+  s += `<marker id="arr4r1" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/></marker>`
+  s += `<marker id="arr4r2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>`
+  s += `<marker id="arr4r3" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#059669"/></marker>`
   s += `<marker id="arr4r4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/></marker>`
-  s += `<marker id="arr4r5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#166534"/></marker>`
-  s += `<marker id="arr4r6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#65a30d"/></marker>`
+  s += `<marker id="arr4r5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#1e293b"/></marker>`
+  s += `<marker id="arr4r6" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#64748b"/></marker>`
   s += `</defs>`
   s += `</svg>`
   return s
@@ -1597,28 +1597,28 @@ function os4RToolLadderSvg(): string {
   // The four-tool ladder judged on the three requirements.
   const W = 760, H = 330
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The tool ladder recap: Peterson, the hardware atoms, the semaphores and mutexes, and the monitor, each judged on mutual exclusion, progress and bounded waiting">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four-tool census, judged on the same three clauses</text>`
-  s += `<text x="30" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the rung</text>`
-  s += `<text x="250" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">exclusion</text>`
-  s += `<text x="420" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">progress</text>`
-  s += `<text x="590" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">bounded waiting</text>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four-tool census, judged on the same three clauses</text>`
+  s += `<text x="30" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the rung</text>`
+  s += `<text x="250" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">exclusion</text>`
+  s += `<text x="420" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">progress</text>`
+  s += `<text x="590" y="58" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">bounded waiting</text>`
   const rows = [
     { name: 'Peterson (software)', c1: 'yes — turn + flags', c2: 'yes', c3: 'yes (two processes)', verdict: 'dies on weak memory models', color: '#d97706' },
-    { name: 'TAS / CAS atoms', c1: 'yes — the swap', c2: 'yes', c3: 'NO — needs the exit walk', verdict: 'indivisibility only', color: '#ea580c' },
-    { name: 'mutex / spinlock', c1: 'yes', c2: 'yes', c3: 'spin: luck · blocking: yes', verdict: 'the pairing is your job', color: '#16a34a' },
-    { name: 'semaphore', c1: 'yes', c2: 'yes', c3: 'yes — FIFO queue', verdict: 'the pairing is your job', color: '#0d9488' },
-    { name: 'monitor', c1: 'yes — the type\u2019s law', c2: 'yes — release-on-wait', c3: 'yes — entrance discipline', verdict: 'the pairing bugs die here', color: '#166534' },
+    { name: 'TAS / CAS atoms', c1: 'yes — the swap', c2: 'yes', c3: 'NO — needs the exit walk', verdict: 'indivisibility only', color: '#7c3aed' },
+    { name: 'mutex / spinlock', c1: 'yes', c2: 'yes', c3: 'spin: luck · blocking: yes', verdict: 'the pairing is your job', color: '#2563eb' },
+    { name: 'semaphore', c1: 'yes', c2: 'yes', c3: 'yes — FIFO queue', verdict: 'the pairing is your job', color: '#059669' },
+    { name: 'monitor', c1: 'yes — the type\u2019s law', c2: 'yes — release-on-wait', c3: 'yes — entrance discipline', verdict: 'the pairing bugs die here', color: '#1e293b' },
   ]
   rows.forEach((r, i) => {
     const y = 70 + i * 44
     s += `<rect x="16" y="${y}" width="728" height="38" fill="#ffffff" opacity="${i % 2 === 0 ? '0.5' : '0.2'}"/>`
     s += `<text x="30" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="${r.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.name}</text>`
-    s += `<text x="250" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c1}</text>`
-    s += `<text x="420" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c2}</text>`
-    s += `<text x="590" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c3}</text>`
+    s += `<text x="250" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c1}</text>`
+    s += `<text x="420" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c2}</text>`
+    s += `<text x="590" y="${y + 24}" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${r.c3}</text>`
   })
-  s += `<text x="${W / 2}" y="${70 + 5 * 44 + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">each rung signs the same contract — the monitor is the only one where the contract is structural</text>`
+  s += `<text x="${W / 2}" y="${70 + 5 * 44 + 26}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">each rung signs the same contract — the monitor is the only one where the contract is structural</text>`
   s += `</svg>`
   return s
 }
@@ -1627,48 +1627,48 @@ function os4RCensusBarsSvg(): string {
   // The four flagships side by side.
   const W = 760, H = 300
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The four flagship censuses side by side: the 12-counter race (9/2/9), the S=2 semaphore dial (2 to -2), the monitor walk (6 free to 0), and the bounded-buffer triple (6,2,1)">`
-  s += `<rect x="0" y="0" width="${W} ${H}".length ? "${W}" : "${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four flagships, side by side</text>`
+  s += `<rect x="0" y="0" width="${W} ${H}".length ? "${W}" : "${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the four flagships, side by side</text>`
   // panel 1: race histogram mini
   s += `<text x="115" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#dc2626" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.1 · the race census</text>`
   const mini = [[9, 11], [2, 12], [9, 13]]
   mini.forEach((m, i) => {
     const x = 50 + i * 44
     const h = m[0] * 9
-    s += `<rect x="${x}" y="${190 - h}" width="34" height="${h}" rx="3" fill="${m[1] === 12 ? '#16a34a' : '#d97706'}" opacity="${m[1] === 12 ? '0.85' : '0.4'}"/>`
-    s += `<text x="${x + 17}" y="${196 - h}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="${m[1] === 12 ? '#16a34a' : '#d97706'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${m[0]}</text>`
-    s += `<text x="${x + 17}" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${m[1]}</text>`
+    s += `<rect x="${x}" y="${190 - h}" width="34" height="${h}" rx="3" fill="${m[1] === 12 ? '#2563eb' : '#d97706'}" opacity="${m[1] === 12 ? '0.85' : '0.4'}"/>`
+    s += `<text x="${x + 17}" y="${196 - h}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" font-weight="700" fill="${m[1] === 12 ? '#2563eb' : '#d97706'}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${m[0]}</text>`
+    s += `<text x="${x + 17}" y="206" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10.5" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${m[1]}</text>`
   })
-  s += `<text x="115" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">20 schedules · correct in 2</text>`
-  s += `<text x="115" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">witness: P0 C0 P1 C1 C2 P2</text>`
+  s += `<text x="115" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">20 schedules · correct in 2</text>`
+  s += `<text x="115" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">witness: P0 C0 P1 C1 C2 P2</text>`
   // panel 2: semaphore dial mini
-  s += `<text x="335" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#16a34a" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.2 · the semaphore census</text>`
+  s += `<text x="335" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#2563eb" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.2 · the semaphore census</text>`
   const dial = [2, 1, 0, -1, -2, -1, 0]
   dial.forEach((v, i) => {
     const x = 260 + i * 22
-    const col = v < 0 ? '#dc2626' : '#16a34a'
+    const col = v < 0 ? '#dc2626' : '#2563eb'
     s += `<rect x="${x}" y="${140 - Math.abs(v) * 18}" width="16" height="${Math.max(Math.abs(v) * 18, 4)}" rx="3" fill="${col}" opacity="0.5"/>`
-    s += `<text x="${x + 8}" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
+    s += `<text x="${x + 8}" y="158" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
   })
-  s += `<text x="335" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">S = 2 · four waiters · FIFO wake</text>`
-  s += `<text x="335" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the queue</text>`
+  s += `<text x="335" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">S = 2 · four waiters · FIFO wake</text>`
+  s += `<text x="335" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">−2 counts the queue</text>`
   // panel 3: monitor walk mini
-  s += `<text x="560" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#0d9488" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.3 · the monitor walk</text>`
+  s += `<text x="560" y="56" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#059669" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.3 · the monitor walk</text>`
   const walk = [6, 0, 0, 1, 1, 0]
   walk.forEach((v, i) => {
     const x = 480 + i * 28
-    s += `<rect x="${x}" y="${176 - v * 18}" width="20" height="${Math.max(v * 18, 4)}" rx="3" fill="#0d9488" opacity="0.5"/>`
-    s += `<text x="${x + 10}" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
+    s += `<rect x="${x}" y="${176 - v * 18}" width="20" height="${Math.max(v * 18, 4)}" rx="3" fill="#059669" opacity="0.5"/>`
+    s += `<text x="${x + 10}" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="9" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
   })
-  s += `<text x="560" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">8 slots · free: 6→0→0→1→1→0</text>`
-  s += `<text x="560" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">release-on-wait · Mesa recheck</text>`
+  s += `<text x="560" y="230" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">8 slots · free: 6→0→0→1→1→0</text>`
+  s += `<text x="560" y="246" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">release-on-wait · Mesa recheck</text>`
   // panel 4: bounded buffer triple
-  s += `<text x="115" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the buffer census</text>`
-  s += `<text x="335" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the readers census</text>`
-  s += `<text x="560" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the five-cycle</text>`
-  s += `<text x="115" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">(8,0,1) → (3,5,1) → (6,2,1)</text>`
-  s += `<text x="335" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">(0,1,1) → (3,1,0) → (0,1,1)</text>`
-  s += `<text x="560" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 held · 5 waiting · three cures</text>`
+  s += `<text x="115" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the buffer census</text>`
+  s += `<text x="335" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the readers census</text>`
+  s += `<text x="560" y="270" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">4.4 · the five-cycle</text>`
+  s += `<text x="115" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">(8,0,1) → (3,5,1) → (6,2,1)</text>`
+  s += `<text x="335" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">(0,1,1) → (3,1,0) → (0,1,1)</text>`
+  s += `<text x="560" y="290" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="10" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 held · 5 waiting · three cures</text>`
   s += `</svg>`
   return s
 }
@@ -1678,19 +1678,19 @@ function os4RSelfTestPanelSvg(): string {
   const W = 760, H = 320
   const bars = [
     { label: 'count = 18', sub: 'T1\u2019s −2 store landed last', n: 9, color: '#d97706' },
-    { label: 'count = 24', sub: 'the CORRECT value', n: 2, color: '#16a34a' },
+    { label: 'count = 24', sub: 'the CORRECT value', n: 2, color: '#2563eb' },
     { label: 'count = 26', sub: 'T0\u2019s +6 store landed last', n: 9, color: '#d97706' },
   ]
   const scale = 150 / 9
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="The self-test outcome panel: count starts at 20, T0 adds 6 and T1 subtracts 2, and the 20 interleavings produce 18 nine times, the correct 24 twice, and 26 nine times">`
-  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#fef3c7" opacity="0.35"/>`
-  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">the self-test flagship: count = 20, T0 += 6 races T1 −= 2</text>`
-  s += `<line x1="120" y1="56" x2="120" y2="244" stroke="#65a30d" stroke-width="1.6"/>`
-  s += `<line x1="120" y1="244" x2="700" y2="244" stroke="#65a30d" stroke-width="1.6"/>`
+  s += `<rect x="0" y="0" width="${W}" height="${H}" fill="#e2e8f0" opacity="0.35"/>`
+  s += `<text x="${W / 2}" y="28" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">the self-test flagship: count = 20, T0 += 6 races T1 −= 2</text>`
+  s += `<line x1="120" y1="56" x2="120" y2="244" stroke="#64748b" stroke-width="1.6"/>`
+  s += `<line x1="120" y1="244" x2="700" y2="244" stroke="#64748b" stroke-width="1.6"/>`
   ;[3, 6, 9].forEach((g) => {
     const gy = 244 - g * scale
-    s += `<line x1="116" y1="${gy}" x2="700" y2="${gy}" stroke="#5eead4" stroke-width="0.8" stroke-dasharray="3 4"/>`
-    s += `<text x="110" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${g}</text>`
+    s += `<line x1="116" y1="${gy}" x2="700" y2="${gy}" stroke="#94a3b8" stroke-width="0.8" stroke-dasharray="3 4"/>`
+    s += `<text x="110" y="${gy + 4}" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${g}</text>`
   })
   bars.forEach((b, i) => {
     const x = 160 + i * 180
@@ -1699,11 +1699,11 @@ function os4RSelfTestPanelSvg(): string {
     s += `<rect x="${x}" y="${y}" width="120" height="${h}" rx="5" fill="${b.color}" opacity="${b.n === 2 ? '0.9' : '0.45'}"/>`
     s += `<rect x="${x}" y="${y}" width="120" height="${h}" rx="5" fill="none" stroke="${b.color}" stroke-width="1.6"/>`
     s += `<text x="${x + 60}" y="${y - 8}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="14" font-weight="800" fill="${b.color}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.n}</text>`
-    s += `<text x="${x + 60}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="${b.n === 2 ? '#166534' : '#ffffff'}">${b.n === 2 ? 'SAFE' : 'LOST DATA'}</text>`
-    s += `<text x="${x + 60}" y="264" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.label}</text>`
-    s += `<text x="${x + 60}" y="282" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#65a30d" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
+    s += `<text x="${x + 60}" y="${y + 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11.5" font-weight="700" fill="${b.n === 2 ? '#1e293b' : '#ffffff'}">${b.n === 2 ? 'SAFE' : 'LOST DATA'}</text>`
+    s += `<text x="${x + 60}" y="264" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.label}</text>`
+    s += `<text x="${x + 60}" y="282" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="11" fill="#64748b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${b.sub}</text>`
   })
-  s += `<text x="${W / 2}" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">the same census shape as 4.1\u2019s flagship, independently computed: 9 / 2 / 9</text>`
+  s += `<text x="${W / 2}" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">the same census shape as 4.1\u2019s flagship, independently computed: 9 / 2 / 9</text>`
   s += `</svg>`
   return s
 }

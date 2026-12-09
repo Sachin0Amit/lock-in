@@ -40,7 +40,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const cA = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cA = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fA = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -604,7 +604,7 @@ export const lessonPf301: Lesson = {
 /* lesson 3.1 — from docs/research/pf-ch03-wip/part-pf302.ts */
 /* ================================================================== */
 
-const cB = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cB = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fB = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1158,7 +1158,7 @@ export const lessonPf302: Lesson = {
 /* lesson 3.2 — from docs/research/pf-ch03-wip/part-pf303.ts */
 /* ================================================================== */
 
-const cC = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cC = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fC = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1222,9 +1222,9 @@ export const lessonPf303: Lesson = {
       pf3CTxt(66, 334, '0', 10, cC.ink, 'end'), pf3CTxt(66, 286, '2', 10, cC.ink, 'end'), pf3CTxt(66, 238, '4', 10, cC.ink, 'end'), pf3CTxt(66, 190, '6', 10, cC.ink, 'end'), pf3CTxt(66, 142, '8', 10, cC.ink, 'end'), pf3CTxt(66, 94, '10', 10, cC.ink, 'end'),
       pf3CTxt(40, 60, 'v (m/s)', 11, cC.ink, 'middle'),
       // shaded regions
-      `<polygon points="80,330 216,330 216,138" fill="#5eead4" opacity="0.45"/>`,
-      `<polygon points="216,138 420,138 420,330 216,330" fill="#fef3c7" opacity="0.7"/>`,
-      `<polygon points="420,138 556,330 420,330" fill="#ffedd5" opacity="0.8"/>`,
+      `<polygon points="80,330 216,330 216,138" fill="#94a3b8" opacity="0.45"/>`,
+      `<polygon points="216,138 420,138 420,330 216,330" fill="#e2e8f0" opacity="0.7"/>`,
+      `<polygon points="420,138 556,330 420,330" fill="#e2e8f0" opacity="0.8"/>`,
       // the profile
       pf3CLine(80, 330, 216, 138, cC.tealInk, 3), pf3CLine(216, 138, 420, 138, cC.tealInk, 3), pf3CLine(420, 138, 556, 330, cC.tealInk, 3),
       pf3CCircle(80, 330, 3.5, cC.tealInk), pf3CCircle(216, 138, 3.5, cC.tealInk), pf3CCircle(420, 138, 3.5, cC.tealInk), pf3CCircle(556, 330, 3.5, cC.tealInk),
@@ -1283,8 +1283,8 @@ export const lessonPf303: Lesson = {
       pf3CTxt(80, 86, '+19.6', 10, cC.ink, 'end'), pf3CTxt(80, 204, '0', 10, cC.ink, 'end'), pf3CTxt(80, 322, '-19.6', 10, cC.ink, 'end'),
       pf3CTxt(48, 60, 'v (m/s)', 11, cC.ink, 'middle'),
       // shaded signed regions
-      `<polygon points="100,82 330,200 100,200" fill="#5eead4" opacity="0.45"/>`,
-      `<polygon points="330,200 460,318 460,200" fill="#ffedd5" opacity="0.8"/>`,
+      `<polygon points="100,82 330,200 100,200" fill="#94a3b8" opacity="0.45"/>`,
+      `<polygon points="330,200 460,318 460,200" fill="#e2e8f0" opacity="0.8"/>`,
       // the v-t line
       pf3CLine(100, 82, 460, 318, cC.tealInk, 3),
       pf3CCircle(100, 82, 3.5, cC.tealInk), pf3CCircle(330, 200, 4.5, cC.red), pf3CCircle(460, 318, 3.5, cC.tealInk),
@@ -1360,8 +1360,8 @@ export const lessonPf303: Lesson = {
         { q: 'For the thrown ball of Figure 2 (launch +19.6 m/s, g = 9.8), state the displacement and the distance for the whole 4 s flight, and say where the graph shows the difference.', solution: ['Take the two triangle areas: 19.6 m above the axis, 19.6 m below.', 'Signed ledger: $+19.6 - 19.6 = 0$ m displacement.', 'Unsigned ledger: $19.6 + 19.6 = 39.2$ m distance.', 'The difference lives at the axis crossing at $t = 2$ s — the turn-around.', 'Check: $\\frac{1}{2} \\times 2 \\times 19.6 = 19.6$ m on both sides.'], answer: 'displacement 0 m, distance 39.2 m', figures: [{ caption: 'The two ledger triangles of the thrown ball, 19.6 m each on opposite sides of the axis.', svg: pf3CSvg(320, 200, 'Mini signed-area sketch: a small v-t line crossing zero with one shaded triangle above and one below, each labelled 19.6 m', [
           pf3CTxt(160, 24, 'Two ledgers, one line', 12, cC.tealInk, 'middle', '700'),
           pf3CLine(30, 110, 300, 110, cC.ink, 1.5), pf3CLine(40, 30, 40, 180, cC.ink, 1.5),
-          `<polygon points="40,40 170,110 40,110" fill="#5eead4" opacity="0.5"/>`,
-          `<polygon points="170,110 290,170 290,110" fill="#ffedd5" opacity="0.8"/>`,
+          `<polygon points="40,40 170,110 40,110" fill="#94a3b8" opacity="0.5"/>`,
+          `<polygon points="170,110 290,170 290,110" fill="#e2e8f0" opacity="0.8"/>`,
           pf3CLine(40, 40, 290, 170, cC.tealInk, 2.5),
           pf3CCircle(170, 110, 3.5, cC.red),
           pf3CTxt(95, 85, '+19.6 m', 10, cC.tealInk, 'middle', '700'),
@@ -1374,7 +1374,7 @@ export const lessonPf303: Lesson = {
         { q: 'A runner accelerates steadily from rest to 12 m/s in 6 s. From the v-t triangle, find the distance covered and the average speed.', solution: ['Split: one ramp, so one triangle.', 'Take the area: $\\frac{1}{2} \\times 6 \\times 12 = 36$ m.', 'So, average speed $= 36/6 = 6$ m/s — exactly half the final speed, as the triangle guarantees.', 'Check: the chord on the matching $x$-$t$ parabola would agree.'], answer: '36 m; average 6 m/s', figures: [{ caption: 'The ramp triangle: half of 6 s times 12 m/s gives 36 m.', svg: pf3CSvg(320, 200, 'Mini triangle sketch: v ramps from 0 to 12 in 6 seconds, shaded triangle labelled 36 m', [
           pf3CTxt(160, 24, 'One ramp, one triangle', 12, cC.tealInk, 'middle', '700'),
           pf3CLine(30, 160, 300, 160, cC.ink, 1.5), pf3CLine(40, 30, 40, 168, cC.ink, 1.5),
-          `<polygon points="40,160 250,40 250,160" fill="#5eead4" opacity="0.5"/>`,
+          `<polygon points="40,160 250,40 250,160" fill="#94a3b8" opacity="0.5"/>`,
           pf3CLine(40, 160, 250, 40, cC.tealInk, 2.5),
           pf3CTxt(150, 120, '36 m', 11, cC.tealInk, 'middle', '700'),
           pf3CTxt(262, 44, '12', 9.5, cC.ink, 'start'),
@@ -1399,7 +1399,7 @@ export const lessonPf303: Lesson = {
 /* lesson 3.3 — from docs/research/pf-ch03-wip/part-pf304.ts */
 /* ================================================================== */
 
-const cD = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cD = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fD = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3DSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -2005,7 +2005,7 @@ export const lessonPf304: Lesson = {
 /* ================================================================== */
 // seat 305 (task 1-e2) — lesson 3.5 Classic One-Dimensional Problems — staged build
 
-const cE = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cE = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fE = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3ESvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -2543,7 +2543,7 @@ export const lessonPf305: Lesson = {
 /* lesson 3.5 — from docs/research/pf-ch03-wip/part-pf306.ts */
 /* ================================================================== */
 
-const cF = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cF = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fF = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf3FSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`

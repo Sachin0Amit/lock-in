@@ -70,10 +70,10 @@ import type { Chapter, Lesson } from '../../../types'
 
 /* palette (vivid set; never blue/indigo) — SPEC_CORE */
 const c81 = {
-  struct: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', conn: '#d97706', accent: '#ea580c', warn: '#dc2626',
-  panelA: '#ffedd5', panelB: '#fef3c7', faint: '#5eead4', white: '#ffffff',
-  paper: '#fffdf5',
+  struct: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', conn: '#d97706', accent: '#7c3aed', warn: '#dc2626',
+  panelA: '#e2e8f0', panelB: '#e2e8f0', faint: '#94a3b8', white: '#ffffff',
+  paper: '#ffffff',
 }
 const f81 = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -1039,10 +1039,10 @@ export const lesson81: Lesson = {
 
 /* palette (vivid set; never blue/indigo) - SPEC_CORE */
 const c82 = {
-  struct: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', conn: '#d97706', accent: '#ea580c', warn: '#dc2626',
-  panelA: '#ffedd5', panelB: '#fef3c7', faint: '#5eead4', white: '#ffffff',
-  paper: '#fffdf5',
+  struct: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', conn: '#d97706', accent: '#7c3aed', warn: '#dc2626',
+  panelA: '#e2e8f0', panelB: '#e2e8f0', faint: '#94a3b8', white: '#ffffff',
+  paper: '#ffffff',
 }
 const f82 = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -1951,10 +1951,10 @@ export const lesson82: Lesson = {
 
 /* palette (vivid set; never blue/indigo) — SPEC_CORE */
 const c83 = {
-  struct: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', conn: '#d97706', accent: '#ea580c', warn: '#dc2626',
-  panelA: '#ffedd5', panelB: '#fef3c7', faint: '#5eead4', white: '#ffffff',
-  paper: '#fffdf5',
+  struct: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', conn: '#d97706', accent: '#7c3aed', warn: '#dc2626',
+  panelA: '#e2e8f0', panelB: '#e2e8f0', faint: '#94a3b8', white: '#ffffff',
+  paper: '#ffffff',
 }
 const f83 = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -2958,10 +2958,10 @@ export const lesson83: Lesson = {
 
 /* palette (vivid set; never blue/indigo) */
 const c8R = {
-  struct: '#16a34a', ink: '#166534', mid: '#65a30d', teal: '#0d9488',
-  tealInk: '#0f766e', conn: '#d97706', accent: '#ea580c', warn: '#dc2626',
-  panelA: '#ffedd5', panelB: '#fef3c7', faint: '#5eead4', white: '#ffffff',
-  paper: '#fffdf5',
+  struct: '#2563eb', ink: '#1e293b', mid: '#64748b', teal: '#059669',
+  tealInk: '#334155', conn: '#d97706', accent: '#7c3aed', warn: '#dc2626',
+  panelA: '#e2e8f0', panelB: '#e2e8f0', faint: '#94a3b8', white: '#ffffff',
+  paper: '#ffffff',
 }
 const f8R = 'ui-sans-serif, system-ui, sans-serif'
 

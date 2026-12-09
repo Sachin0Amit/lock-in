@@ -55,28 +55,28 @@ function os101LadderSvg(): string {
     .map((c, i) => {
       const y = 48 + i * 50
       const last = c.n === 10
-      return `<rect x="24" y="${y}" width="64" height="46" rx="6" fill="${last ? '#ea580c' : '#16a34a'}"/>
+      return `<rect x="24" y="${y}" width="64" height="46" rx="6" fill="${last ? '#7c3aed' : '#2563eb'}"/>
   <text x="56" y="${y + 28}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff" ${F}>ch.${c.n}</text>
-  <rect x="98" y="${y}" width="448" height="46" rx="6" fill="${last ? '#ffedd5' : '#fef3c7'}" stroke="${last ? '#ea580c' : '#16a34a'}" stroke-width="${last ? 1.8 : 1.2}"/>
-  <text x="112" y="${y + 19}" font-size="10" font-weight="600" fill="#0f766e" ${halo} ${F}>${c.title}</text>
-  <text x="112" y="${y + 37}" font-size="10.5" font-weight="600" fill="#166534" ${halo} ${F}>${c.mech}</text>
-  <rect x="558" y="${y}" width="178" height="46" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="98" y="${y}" width="448" height="46" rx="6" fill="${last ? '#e2e8f0' : '#e2e8f0'}" stroke="${last ? '#7c3aed' : '#2563eb'}" stroke-width="${last ? 1.8 : 1.2}"/>
+  <text x="112" y="${y + 19}" font-size="10" font-weight="600" fill="#334155" ${halo} ${F}>${c.title}</text>
+  <text x="112" y="${y + 37}" font-size="10.5" font-weight="600" fill="#1e293b" ${halo} ${F}>${c.mech}</text>
+  <rect x="558" y="${y}" width="178" height="46" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   <text x="647" y="${y + 18}" text-anchor="middle" font-size="8.5" font-weight="600" fill="#d97706" ${F}>arc station</text>
   <text x="647" y="${y + 36}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#d97706" ${F}>${c.station}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 660" role="img" aria-label="The one-page ladder: ten rungs, one per chapter, each with its flagship mechanism and its arc station. Chapter 1, What an Operating System Is — the mode bit and the trap census — at station boot. Chapter 2, Processes and Threads — fork, exec, wait and the PCB census — at station process. Chapter 3, CPU Scheduling — the Gantt trace and the criteria panel — at station schedule. Chapter 4, Synchronization — Peterson, semaphores and monitors — at station synchronize. Chapter 5, Deadlocks — the four conditions and the Banker walk — at station deadlock. Chapter 6, Memory Management — the page-table walk and the TLB arithmetic — at station memory. Chapter 7, File Systems and I/O — the inode reach ladder and the journal replay — at station file. Chapter 8, The Linux Practice Pole — the single tree and the permissions arithmetic — at station practice. Chapter 9, Protection, Security and Virtual Machines — the access matrix and the hypervisor ladder — at station guard. Chapter 10, The Synthesis and the Doorstep — the synthesis itself, highlighted — at station synthesis. The bottom band states the census: ten chapters, ten flagship mechanisms, ten arc stations." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE ONE-PAGE LADDER — TEN CHAPTERS, TEN FLAGSHIP MECHANISMS</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE ONE-PAGE LADDER — TEN CHAPTERS, TEN FLAGSHIP MECHANISMS</text>
 
   <!-- the spine the rungs hang on -->
-  <line x1="56" y1="48" x2="56" y2="544" stroke="#fcd34d" stroke-width="2"/>
+  <line x1="56" y1="48" x2="56" y2="544" stroke="#94a3b8" stroke-width="2"/>
   ${rows}
 
   <!-- the census band -->
-  <rect x="24" y="560" width="712" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="584" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE CENSUS — ten chapters · ten flagship mechanisms · ten arc stations</text>
-  <text x="380" y="606" text-anchor="middle" font-size="10" fill="#166534" ${F}>the order is the arc itself: boot → process → schedule → synchronize → deadlock →</text>
-  <text x="380" y="624" text-anchor="middle" font-size="10" fill="#166534" ${F}>memory → file → practice → guard → synthesis — ten stations, one machine, one page</text>
+  <rect x="24" y="560" width="712" height="76" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="584" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE CENSUS — ten chapters · ten flagship mechanisms · ten arc stations</text>
+  <text x="380" y="606" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the order is the arc itself: boot → process → schedule → synchronize → deadlock →</text>
+  <text x="380" y="624" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>memory → file → practice → guard → synthesis — ten stations, one machine, one page</text>
 </svg>`
 }
 
@@ -98,12 +98,12 @@ function os101ArcWalkSvg(): string {
   const box = (s: { n: number; name: string; ch: string; lines: string[] }, x: number, y: number) => {
     const last = s.n === 10
     const head = `${s.n} · ${s.name}`
-    return `<rect x="${x}" y="${y}" width="128" height="92" rx="8" fill="${last ? '#ffedd5' : '#fef3c7'}" stroke="${last ? '#ea580c' : '#16a34a'}" stroke-width="${last ? 1.8 : 1.2}"/>
-  <text x="${x + 10}" y="${y + 19}" font-size="11" font-weight="700" fill="${last ? '#ea580c' : '#0f766e'}" ${halo} ${F}>${head}</text>
+    return `<rect x="${x}" y="${y}" width="128" height="92" rx="8" fill="${last ? '#e2e8f0' : '#e2e8f0'}" stroke="${last ? '#7c3aed' : '#2563eb'}" stroke-width="${last ? 1.8 : 1.2}"/>
+  <text x="${x + 10}" y="${y + 19}" font-size="11" font-weight="700" fill="${last ? '#7c3aed' : '#334155'}" ${halo} ${F}>${head}</text>
   <text x="${x + 118}" y="${y + 19}" text-anchor="end" font-size="9" font-weight="600" fill="#d97706" ${F}>${s.ch}</text>
-  <text x="${x + 10}" y="${y + 40}" font-size="9" fill="#166534" ${halo} ${F}>${s.lines[0]}</text>
-  <text x="${x + 10}" y="${y + 54}" font-size="9" fill="#166534" ${halo} ${F}>${s.lines[1]}</text>
-  <text x="${x + 10}" y="${y + 68}" font-size="9" fill="#166534" ${halo} ${F}>${s.lines[2]}</text>`
+  <text x="${x + 10}" y="${y + 40}" font-size="9" fill="#1e293b" ${halo} ${F}>${s.lines[0]}</text>
+  <text x="${x + 10}" y="${y + 54}" font-size="9" fill="#1e293b" ${halo} ${F}>${s.lines[1]}</text>
+  <text x="${x + 10}" y="${y + 68}" font-size="9" fill="#1e293b" ${halo} ${F}>${s.lines[2]}</text>`
   }
   const topRow = stations.slice(0, 5).map((s, i) => box(s, 20 + i * 148, 80)).join('\n  ')
   const bottomRow = stations
@@ -123,11 +123,11 @@ function os101ArcWalkSvg(): string {
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 452" role="img" aria-label="The arc walk: one command — note add close the till — travels the ten pinned stations. Boot: firmware hands off, the kernel rises in kernel mode, the shell appears. Process: the shell forks a child, the child execs the note tool, a PCB is allocated. Schedule: the scheduler queues the child and the Gantt trace gains a segment. Synchronize: the child takes the ledger’s mutex before the append. Deadlock: lock ordering refuses the circular wait, the four conditions never close. Memory: demand paging pulls the tool’s pages in, the TLB shortens walks. File: the append reaches the inode, the journal takes the transaction first. Practice: the single tree resolves the path, the permission bits admit the operator. Guard: the process’s domain — uid plus open files — is its row of the matrix. Synthesis: the line lands on disk, the manager managed. The closing band prints the pinned arc: boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE ARC WALK — ONE COMMAND, TEN STATIONS, KEYSTROKE TO DISK</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE ARC WALK — ONE COMMAND, TEN STATIONS, KEYSTROKE TO DISK</text>
 
   <!-- the command being walked -->
-  <rect x="24" y="34" width="712" height="32" rx="8" fill="#fef3c7" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="380" y="55" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534" ${F}>the command: note add "close the till" — one line must travel from the keyboard to the ledger on disk</text>
+  <rect x="24" y="34" width="712" height="32" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.4"/>
+  <text x="380" y="55" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b" ${F}>the command: note add "close the till" — one line must travel from the keyboard to the ledger on disk</text>
 
   <!-- stations 1-5, left to right -->
   ${topRow}
@@ -143,10 +143,10 @@ function os101ArcWalkSvg(): string {
   ${bottomArrows}
 
   <!-- the pinned census -->
-  <rect x="24" y="360" width="712" height="76" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>TEN STATIONS, ONE ARC — THE PINNED CENSUS</text>
-  <text x="380" y="406" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis</text>
-  <text x="380" y="424" text-anchor="middle" font-size="10" fill="#166534" ${F}>from the machine’s first tap to the manager managed — one command crossed every station</text>
+  <rect x="24" y="360" width="712" height="76" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="384" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>TEN STATIONS, ONE ARC — THE PINNED CENSUS</text>
+  <text x="380" y="406" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis</text>
+  <text x="380" y="424" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>from the machine’s first tap to the manager managed — one command crossed every station</text>
 </svg>`
 }
 
@@ -287,23 +287,23 @@ function os101LinuxCaseSvg(): string {
   const rows = pairs
     .map((p, i) => {
       const y = 124 + i * 56
-      return `<rect x="24" y="${y}" width="310" height="52" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="36" y="${y + 21}" font-size="9.5" font-weight="600" fill="#0f766e" ${halo} ${F}>${p.tag}</text>
-  <text x="36" y="${y + 40}" font-size="10.5" font-weight="600" fill="#166534" ${halo} ${F}>${p.mech}</text>
+      return `<rect x="24" y="${y}" width="310" height="52" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="36" y="${y + 21}" font-size="9.5" font-weight="600" fill="#334155" ${halo} ${F}>${p.tag}</text>
+  <text x="36" y="${y + 40}" font-size="10.5" font-weight="600" fill="#1e293b" ${halo} ${F}>${p.mech}</text>
   <line x1="340" y1="${y + 26}" x2="418" y2="${y + 26}" stroke="#d97706" stroke-width="1.8"/>
   <path d="M 424 ${y + 26} L 412 ${y + 22} L 412 ${y + 30} Z" fill="#d97706"/>
-  <rect x="426" y="${y}" width="310" height="52" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="438" y="${y + 21}" font-size="10.5" font-weight="700" fill="#ea580c" ${halo} ${F}>${p.name}</text>
-  <text x="438" y="${y + 40}" font-size="9.5" fill="#166534" ${halo} ${F}>${p.detail}</text>`
+  <rect x="426" y="${y}" width="310" height="52" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="438" y="${y + 21}" font-size="10.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>${p.name}</text>
+  <text x="438" y="${y + 40}" font-size="9.5" fill="#1e293b" ${halo} ${F}>${p.detail}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 648" role="img" aria-label="The Linux case study. The 1991 census band: development began in 1991 — Linus Torvalds, a small, self-contained kernel for the 80386, the first true 32-bit Intel processor; the first release had NO networking and ran only on 80386-compatible machines. Below, the mapping — the book’s flagship mechanisms on the left, the living system’s names on the right: the mode bit as kernel mode vs user mode; the LKM census as the monolithic kernel plus loadable modules; the PCB as task_struct with fork, exec and clone; the criteria panel as CFS the fair scheduler; Peterson’s protocol as kernel spinlocks and semaphores with the preempt count; the page-table walk as vm_area_struct plus hardware page tables with copy-on-write; the reach ladder and journal replay as the VFS objects and the ext-family journal; the permission bits and access matrix as the protection mask with UID and GID; the hypervisor ladder as kernel virtualization support." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE LINUX CASE STUDY — THE BOOK’S MACHINERY, LINUX’S NAMES</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE LINUX CASE STUDY — THE BOOK’S MACHINERY, LINUX’S NAMES</text>
 
   <!-- the 1991 census band -->
-  <rect x="24" y="34" width="712" height="64" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="380" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo} ${F}>THE 1991 CENSUS — development began in 1991: Linus Torvalds, a small, self-contained kernel</text>
-  <text x="380" y="78" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>for the 80386 — the first true 32-bit Intel processor; the first release had NO networking, and ran only on 80386-compatible machines</text>
+  <rect x="24" y="34" width="712" height="64" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="380" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo} ${F}>THE 1991 CENSUS — development began in 1991: Linus Torvalds, a small, self-contained kernel</text>
+  <text x="380" y="78" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>for the 80386 — the first true 32-bit Intel processor; the first release had NO networking, and ran only on 80386-compatible machines</text>
 
   <!-- column headers -->
   <text x="179" y="114" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${F}>THE BOOK BUILT</text>
@@ -480,19 +480,19 @@ function os101EchoPanelSvg(): string {
     .map((c, i) => {
       const x = 24 + (i % 3) * 243
       const y = 48 + Math.floor(i / 3) * 108
-      return `<rect x="${x}" y="${y}" width="226" height="88" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="${x + 14}" y="${y + 26}" font-size="10" font-weight="600" fill="#166534" ${halo} ${F}>${c.book}</text>
+      return `<rect x="${x}" y="${y}" width="226" height="88" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="${x + 14}" y="${y + 26}" font-size="10" font-weight="600" fill="#1e293b" ${halo} ${F}>${c.book}</text>
   <line x1="${x + 14}" y1="${y + 44}" x2="${x + 40}" y2="${y + 44}" stroke="#d97706" stroke-width="1.8"/>
   <path d="M ${x + 46} ${y + 44} L ${x + 36} ${y + 40} L ${x + 36} ${y + 48} Z" fill="#d97706"/>
-  <text x="${x + 14}" y="${y + 70}" font-size="10.5" font-weight="700" fill="#ea580c" ${halo} ${F}>${c.echo}</text>`
+  <text x="${x + 14}" y="${y + 70}" font-size="10.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>${c.echo}</text>`
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 344" role="img" aria-label="The echo panel: six cards, each pairing one of the book’s mechanisms with the living system’s name for it — the mode bit of chapter 1 as kernel mode against user mode; the PCB census of chapter 2 as task_struct; the criteria panel of chapter 3 as CFS, the fair share; the journal replay of chapter 7 as the ext-family journal; the permissions arithmetic of chapter 8 as the protection mask; the hypervisor ladder of chapter 9 as kernel virtualization support. The bottom band states the synthesis honesty: every mechanism the book built is the living system’s machinery, under different names — the census is the payoff of the whole book." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE ECHO PANEL — THE BOOK’S MECHANISMS, THE LIVING SYSTEM’S NAMES</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE ECHO PANEL — THE BOOK’S MECHANISMS, THE LIVING SYSTEM’S NAMES</text>
   ${panel}
-  <rect x="24" y="262" width="712" height="64" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE SYNTHESIS HONESTY — every mechanism the book built is the living system’s machinery</text>
-  <text x="380" y="308" text-anchor="middle" font-size="10" fill="#166534" ${F}>under different names: the census is the payoff of the whole book — one page, one machine, one arc</text>
+  <rect x="24" y="262" width="712" height="64" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="286" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE SYNTHESIS HONESTY — every mechanism the book built is the living system’s machinery</text>
+  <text x="380" y="308" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>under different names: the census is the payoff of the whole book — one page, one machine, one arc</text>
 </svg>`
 }
 
@@ -513,10 +513,10 @@ function os101BootGuardSvg(): string {
   ]
   const chip = (r: { n: number; station: string; l1: string; l2: string }, x: number, y: number) => {
     const last = r.n === 10
-    return `<rect x="${x}" y="${y}" width="132" height="72" rx="8" fill="${last ? '#ffedd5' : '#fef3c7'}" stroke="${last ? '#ea580c' : '#16a34a'}" stroke-width="${last ? 1.8 : 1.2}"/>
-  <text x="${x + 8}" y="${y + 18}" font-size="10.5" font-weight="700" fill="${last ? '#ea580c' : '#0f766e'}" ${halo} ${F}>ch.${r.n} · ${r.station}</text>
-  <text x="${x + 8}" y="${y + 37}" font-size="9" fill="#166534" ${halo} ${F}>${r.l1}</text>
-  <text x="${x + 8}" y="${y + 51}" font-size="9" fill="#166534" ${halo} ${F}>${r.l2}</text>`
+    return `<rect x="${x}" y="${y}" width="132" height="72" rx="8" fill="${last ? '#e2e8f0' : '#e2e8f0'}" stroke="${last ? '#7c3aed' : '#2563eb'}" stroke-width="${last ? 1.8 : 1.2}"/>
+  <text x="${x + 8}" y="${y + 18}" font-size="10.5" font-weight="700" fill="${last ? '#7c3aed' : '#334155'}" ${halo} ${F}>ch.${r.n} · ${r.station}</text>
+  <text x="${x + 8}" y="${y + 37}" font-size="9" fill="#1e293b" ${halo} ${F}>${r.l1}</text>
+  <text x="${x + 8}" y="${y + 51}" font-size="9" fill="#1e293b" ${halo} ${F}>${r.l2}</text>`
   }
   const top = rungs.slice(0, 5).map((r, i) => chip(r, 20 + i * 147, 56)).join('\n  ')
   const bottom = rungs
@@ -536,15 +536,15 @@ function os101BootGuardSvg(): string {
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 316" role="img" aria-label="The boot-to-synthesis ladder cousin: ten chips in a snake — chapters 1 to 5 left to right on the top row, then the walk turns and chapters 6 to 10 run right to left on the bottom row. Chapter 1 boot — the mode bit and the trap census. Chapter 2 process — fork/exec/wait and the PCB census. Chapter 3 schedule — the Gantt trace and the criteria panel. Chapter 4 synchronize — Peterson/semaphores and monitors. Chapter 5 deadlock — the four conditions and the Banker walk. Chapter 6 memory — the page-table walk and the TLB arithmetic. Chapter 7 file — the inode reach ladder and the journal replay. Chapter 8 practice — the single tree and the permissions arithmetic. Chapter 9 guard — the access matrix and the hypervisor ladder. Chapter 10 synthesis — the synthesis itself, highlighted. The bottom band prints the order as the pinned arc." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE LADDER COUSIN — BOOT TO SYNTHESIS, TEN RUNGS</text>
+  <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE LADDER COUSIN — BOOT TO SYNTHESIS, TEN RUNGS</text>
   ${top}
   ${topArrows}
   <line x1="674" y1="128" x2="674" y2="166" stroke="#d97706" stroke-width="1.8"/>
   <path d="M 674 172 L 668 160 L 680 160 Z" fill="#d97706"/>
   ${bottom}
   ${bottomArrows}
-  <rect x="24" y="258" width="712" height="40" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="283" text-anchor="middle" font-size="9.5" font-weight="600" fill="#ea580c" ${halo} ${F}>THE ORDER IS THE ARC — boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis</text>
+  <rect x="24" y="258" width="712" height="40" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="283" text-anchor="middle" font-size="9.5" font-weight="600" fill="#7c3aed" ${halo} ${F}>THE ORDER IS THE ARC — boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis</text>
 </svg>`
 }
 
@@ -800,9 +800,9 @@ function os102GanttCousinSvg(): string {
       .map(
         (s, i) =>
           `<rect x="${X(s.from)}" y="${y}" width="${(s.to - s.from) * 14}" height="34" fill="${
-            i % 2 === 0 ? '#fef3c7' : '#ffedd5'
-          }" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${(X(s.from) + X(s.to)) / 2}" y="${y + 21}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#166534" ${halo} ${F}>${s.name} · ${bursts[s.name]}</text>`
+            i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'
+          }" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="${(X(s.from) + X(s.to)) / 2}" y="${y + 21}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1e293b" ${halo} ${F}>${s.name} · ${bursts[s.name]}</text>`
       )
       .join('\n  ')
   const ticks = (y: number, ts: number[]) =>
@@ -810,29 +810,29 @@ function os102GanttCousinSvg(): string {
       .map(
         (t) =>
           `<line x1="${X(t)}" y1="${y}" x2="${X(t)}" y2="${y + 5}" stroke="#d97706" stroke-width="1.4"/>
-  <text x="${X(t)}" y="${y + 17}" text-anchor="middle" font-size="9.5" fill="#0f766e" ${F}>${t}</text>`
+  <text x="${X(t)}" y="${y + 17}" text-anchor="middle" font-size="9.5" fill="#334155" ${F}>${t}</text>`
       )
       .join('\n  ')
   return `<svg viewBox="0 0 760 452" role="img" aria-label="The Gantt cousin: one workload — W burst 10, X burst 4, Y burst 16, Z burst 8, all arriving at 0 — priced under two orders. FCFS runs W, X, Y, Z: waits 0, 10, 14, 30, turnarounds 10, 14, 30, 38, average wait 13.5, average turnaround 23. SJF runs X, Z, W, Y: waits 0, 4, 12, 22, turnarounds 4, 12, 22, 38, average wait 9.5, average turnaround 19. The verdict band: SJF saves 16 wait-seconds, the average-wait gap 4.0." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE GANTT COUSIN — ONE WORKLOAD, TWO TRACES, THE VERDICT PRICED</text>
-  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the workload — W 10 · X 4 · Y 16 · Z 8 · every burst in seconds, all four processes arriving at 0</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE GANTT COUSIN — ONE WORKLOAD, TWO TRACES, THE VERDICT PRICED</text>
+  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the workload — W 10 · X 4 · Y 16 · Z 8 · every burst in seconds, all four processes arriving at 0</text>
 
-  <text x="24" y="74" font-size="11.5" font-weight="700" fill="#166534" ${F}>FCFS — first come, first served · order W, X, Y, Z</text>
+  <text x="24" y="74" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>FCFS — first come, first served · order W, X, Y, Z</text>
   ${trace(84, fcfs)}
   ${ticks(118, [0, 10, 14, 30, 38])}
-  <text x="406" y="160" text-anchor="middle" font-size="10" fill="#166534" ${F}>waits — W 0 · X 10 · Y 14 · Z 30 · total 54 · average 13.5</text>
-  <text x="406" y="178" text-anchor="middle" font-size="10" fill="#166534" ${F}>turnarounds — W 10 · X 14 · Y 30 · Z 38 · total 92 · average 23</text>
+  <text x="406" y="160" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>waits — W 0 · X 10 · Y 14 · Z 30 · total 54 · average 13.5</text>
+  <text x="406" y="178" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>turnarounds — W 10 · X 14 · Y 30 · Z 38 · total 92 · average 23</text>
 
-  <text x="24" y="212" font-size="11.5" font-weight="700" fill="#166534" ${F}>SJF — shortest job first · order X, Z, W, Y</text>
+  <text x="24" y="212" font-size="11.5" font-weight="700" fill="#1e293b" ${F}>SJF — shortest job first · order X, Z, W, Y</text>
   ${trace(222, sjf)}
   ${ticks(256, [0, 4, 12, 22, 38])}
-  <text x="406" y="298" text-anchor="middle" font-size="10" fill="#166534" ${F}>waits — X 0 · Z 4 · W 12 · Y 22 · total 38 · average 9.5</text>
-  <text x="406" y="316" text-anchor="middle" font-size="10" fill="#166534" ${F}>turnarounds — X 4 · Z 12 · W 22 · Y 38 · total 76 · average 19</text>
+  <text x="406" y="298" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>waits — X 0 · Z 4 · W 12 · Y 22 · total 38 · average 9.5</text>
+  <text x="406" y="316" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>turnarounds — X 4 · Z 12 · W 22 · Y 38 · total 76 · average 19</text>
 
-  <rect x="24" y="340" width="712" height="104" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="380" y="368" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${halo} ${F}>THE VERDICT — SJF SAVES 16 WAIT-SECONDS · THE AVG-WAIT GAP 4.0</text>
-  <text x="380" y="392" text-anchor="middle" font-size="10" fill="#166534" ${F}>total wait 54 → 38 · average wait 13.5 → 9.5 · average turnaround 23 → 19 — the same four bursts, reordered</text>
-  <text x="380" y="416" text-anchor="middle" font-size="10" fill="#0f766e" ${F}>16 wait-seconds saved across 4 jobs = 4.0 per job — chapter 3’s criteria panel, repriced cold</text>
+  <rect x="24" y="340" width="712" height="104" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="380" y="368" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>THE VERDICT — SJF SAVES 16 WAIT-SECONDS · THE AVG-WAIT GAP 4.0</text>
+  <text x="380" y="392" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>total wait 54 → 38 · average wait 13.5 → 9.5 · average turnaround 23 → 19 — the same four bursts, reordered</text>
+  <text x="380" y="416" text-anchor="middle" font-size="10" fill="#334155" ${F}>16 wait-seconds saved across 4 jobs = 4.0 per job — chapter 3’s criteria panel, repriced cold</text>
 </svg>`
 }
 
@@ -965,53 +965,53 @@ function os102BankerCousinSvg(): string {
   const tableRows = rows
     .map((r, i) => {
       const y = 86 + i * 36
-      return `<rect x="24" y="${y}" width="70" height="36" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="59" y="${y + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${F}>${r.p}</text>
-  <rect x="94" y="${y}" width="80" height="36" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="134" y="${y + 22}" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>${r.alloc}</text>
-  <rect x="174" y="${y}" width="80" height="36" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="214" y="${y + 22}" text-anchor="middle" font-size="10.5" fill="#166534" ${F}>${r.max}</text>
-  <rect x="254" y="${y}" width="82" height="36" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="295" y="${y + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c" ${F}>${r.need}</text>`
+      return `<rect x="24" y="${y}" width="70" height="36" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="59" y="${y + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${F}>${r.p}</text>
+  <rect x="94" y="${y}" width="80" height="36" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="134" y="${y + 22}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>${r.alloc}</text>
+  <rect x="174" y="${y}" width="80" height="36" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="214" y="${y + 22}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${F}>${r.max}</text>
+  <rect x="254" y="${y}" width="82" height="36" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="295" y="${y + 22}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed" ${F}>${r.need}</text>`
     })
     .join('\n  ')
-  const card = (y: number, title: string, fit: string, release: string) => `<rect x="360" y="${y}" width="376" height="60" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="372" y="${y + 22}" font-size="10.5" font-weight="700" fill="#166534" ${F}>${title}</text>
-  <text x="372" y="${y + 39}" font-size="10" fill="#166534" ${F}>${fit}</text>
-  <text x="372" y="${y + 54}" font-size="10" font-weight="700" fill="#ea580c" ${F}>${release}</text>`
-  const arrow = (y: number) => `<line x1="548" y1="${y}" x2="548" y2="${y + 8}" stroke="#ea580c" stroke-width="1.8"/>
-  <path d="M 548 ${y + 14} L 543 ${y + 5} L 553 ${y + 5} Z" fill="#ea580c"/>`
+  const card = (y: number, title: string, fit: string, release: string) => `<rect x="360" y="${y}" width="376" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="372" y="${y + 22}" font-size="10.5" font-weight="700" fill="#1e293b" ${F}>${title}</text>
+  <text x="372" y="${y + 39}" font-size="10" fill="#1e293b" ${F}>${fit}</text>
+  <text x="372" y="${y + 54}" font-size="10" font-weight="700" fill="#7c3aed" ${F}>${release}</text>`
+  const arrow = (y: number) => `<line x1="548" y1="${y}" x2="548" y2="${y + 8}" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M 548 ${y + 14} L 543 ${y + 5} L 553 ${y + 5} Z" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 760 454" role="img" aria-label="The Banker’s cousin. Left: the table — Alloc P1 (0,1), P2 (2,0), P3 (3,3); Max P1 (7,5), P2 (3,2), P3 (4,4); Need P1 (7,4), P2 (1,2), P3 (1,1); Available (3,3); the system total (3,3) plus (5,4) equals (8,7). Right: the three-step safety walk — P2 first, Available becomes (5,3); P3 next, Available (8,6); P1 last, Available (8,7), the system total — SAFE. The bottom band prices the unsafe cousin: Available (0,1) leaves no first candidate — the stuck state." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE BANKER’S COUSIN — THE TABLE, THE WALK, THE STUCK STATE</text>
-  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>3 processes · 2 resource types, R1 and R2 · every pair printed (R1, R2)</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE BANKER’S COUSIN — THE TABLE, THE WALK, THE STUCK STATE</text>
+  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>3 processes · 2 resource types, R1 and R2 · every pair printed (R1, R2)</text>
 
-  <rect x="24" y="58" width="312" height="28" fill="#16a34a"/>
+  <rect x="24" y="58" width="312" height="28" fill="#2563eb"/>
   <text x="59" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>process</text>
   <text x="134" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>Alloc</text>
   <text x="214" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>Max</text>
   <text x="295" y="76" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff" ${F}>Need</text>
   ${tableRows}
-  <rect x="24" y="194" width="312" height="36" rx="6" fill="#fef3c7" stroke="#0d9488" stroke-width="1.4"/>
-  <text x="180" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" ${F}>Available (3, 3) — the free pool</text>
+  <rect x="24" y="194" width="312" height="36" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.4"/>
+  <text x="180" y="216" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" ${F}>Available (3, 3) — the free pool</text>
 
-  <rect x="24" y="246" width="312" height="84" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="180" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${F}>NEED = MAX − ALLOC</text>
-  <text x="180" y="292" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>P1 (7,5) − (0,1) = (7,4)</text>
-  <text x="180" y="308" text-anchor="middle" font-size="9.5" fill="#166534" ${F}>P2 (3,2) − (2,0) = (1,2) · P3 (4,4) − (3,3) = (1,1)</text>
-  <text x="180" y="324" text-anchor="middle" font-size="9.5" font-weight="700" fill="#ea580c" ${F}>system total (3,3) + (5,4) = (8,7)</text>
+  <rect x="24" y="246" width="312" height="84" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="180" y="270" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${F}>NEED = MAX − ALLOC</text>
+  <text x="180" y="292" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>P1 (7,5) − (0,1) = (7,4)</text>
+  <text x="180" y="308" text-anchor="middle" font-size="9.5" fill="#1e293b" ${F}>P2 (3,2) − (2,0) = (1,2) · P3 (4,4) − (3,3) = (1,1)</text>
+  <text x="180" y="324" text-anchor="middle" font-size="9.5" font-weight="700" fill="#7c3aed" ${F}>system total (3,3) + (5,4) = (8,7)</text>
 
   ${card(58, 'STEP 1 — P2 finishes first', 'Need (1, 2) fits Available (3, 3)', 'release Alloc (2, 0) → Available (5, 3)')}
   ${arrow(120)}
   ${card(136, 'STEP 2 — P3 next', 'Need (1, 1) fits Available (5, 3)', 'release Alloc (3, 3) → Available (8, 6)')}
   ${arrow(198)}
   ${card(214, 'STEP 3 — P1 last', 'Need (7, 4) fits Available (8, 6)', 'release Alloc (0, 1) → Available (8, 7) = the total')}
-  <rect x="360" y="282" width="376" height="36" rx="8" fill="#16a34a"/>
+  <rect x="360" y="282" width="376" height="36" rx="8" fill="#2563eb"/>
   <text x="548" y="305" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff" ${F}>SAFE — the walk P2 → P3 → P1 completes</text>
 
-  <rect x="24" y="346" width="712" height="100" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.6"/>
+  <rect x="24" y="346" width="712" height="100" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.6"/>
   <text x="380" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" ${halo} ${F}>THE UNSAFE COUSIN — the same table, but Available (0, 1): NO first candidate</text>
-  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#166534" ${F}>P1 (7,4): 7 &gt; 0 — no · P2 (1,2): 1 &gt; 0 and 2 &gt; 1 — no · P3 (1,1): 1 &gt; 0 — no (R2 fits, R1 does not)</text>
-  <text x="380" y="416" text-anchor="middle" font-size="10" fill="#166534" ${F}>the stuck state — no process can run first; the avoidance verdict is to refuse the grant that lands here</text>
+  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>P1 (7,4): 7 &gt; 0 — no · P2 (1,2): 1 &gt; 0 and 2 &gt; 1 — no · P3 (1,1): 1 &gt; 0 — no (R2 fits, R1 does not)</text>
+  <text x="380" y="416" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the stuck state — no process can run first; the avoidance verdict is to refuse the grant that lands here</text>
 </svg>`
 }
 
@@ -1192,36 +1192,36 @@ function os102EatPanelSvg(): string {
   const F = 'font-family="ui-sans-serif, system-ui, sans-serif"'
   const halo = 'stroke="#ffffff" stroke-width="3" paint-order="stroke"'
   const box = (x: number, y: number, w: number, label: string, stroke: string) =>
-    `<rect x="${x}" y="${y}" width="${w}" height="32" rx="6" fill="#ffedd5" stroke="${stroke}" stroke-width="1.4"/>
-  <text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="10.5" fill="#166534" ${halo} ${F}>${label}</text>`
+    `<rect x="${x}" y="${y}" width="${w}" height="32" rx="6" fill="#e2e8f0" stroke="${stroke}" stroke-width="1.4"/>
+  <text x="${x + w / 2}" y="${y + 20}" text-anchor="middle" font-size="10.5" fill="#1e293b" ${halo} ${F}>${label}</text>`
   const link = (x1: number, x2: number, y: number) =>
-    `<line x1="${x1}" y1="${y}" x2="${x2 - 8}" y2="${y}" stroke="#ea580c" stroke-width="1.8"/>
-  <path d="M ${x2} ${y} L ${x2 - 10} ${y - 5} L ${x2 - 10} ${y + 5} Z" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="${y}" x2="${x2 - 8}" y2="${y}" stroke="#7c3aed" stroke-width="1.8"/>
+  <path d="M ${x2} ${y} L ${x2 - 10} ${y - 5} L ${x2 - 10} ${y + 5} Z" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 760 386" role="img" aria-label="The EAT panel. The hit path, probability 0.8: TLB lookup 20 ns plus one memory access 100 ns, equaling 120 ns. The miss path, probability 0.2: TLB lookup 20 ns, then the page-table fetch from memory 100 ns, then the data fetch 100 ns, equaling 220 ns. The verdict: EAT = 0.8 times 120 plus 0.2 times 220 = 96 plus 44 = 140 ns — 40 ns above the raw 100-ns access." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE EAT COUSIN — TWO PATHS, ONE WEIGHTED PRICE</text>
-  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>TLB lookup 20 ns · memory access 100 ns · hit rate 80%</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE EAT COUSIN — TWO PATHS, ONE WEIGHTED PRICE</text>
+  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>TLB lookup 20 ns · memory access 100 ns · hit rate 80%</text>
 
-  <rect x="24" y="58" width="712" height="104" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="40" y="80" font-size="11" font-weight="700" fill="#166534" ${F}>THE HIT PATH — probability 0.8</text>
-  ${box(40, 92, 150, 'TLB lookup · 20 ns', '#16a34a')}
+  <rect x="24" y="58" width="712" height="104" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="40" y="80" font-size="11" font-weight="700" fill="#1e293b" ${F}>THE HIT PATH — probability 0.8</text>
+  ${box(40, 92, 150, 'TLB lookup · 20 ns', '#2563eb')}
   ${link(192, 222, 108)}
-  ${box(224, 92, 170, 'memory access · 100 ns', '#16a34a')}
-  <text x="412" y="112" font-size="12" font-weight="700" fill="#ea580c" ${F}>= 120 ns</text>
-  <text x="40" y="150" font-size="9.5" fill="#0f766e" ${F}>one TLB consult + one memory fetch for the data — the translation was cached</text>
+  ${box(224, 92, 170, 'memory access · 100 ns', '#2563eb')}
+  <text x="412" y="112" font-size="12" font-weight="700" fill="#7c3aed" ${F}>= 120 ns</text>
+  <text x="40" y="150" font-size="9.5" fill="#334155" ${F}>one TLB consult + one memory fetch for the data — the translation was cached</text>
 
-  <rect x="24" y="174" width="712" height="122" rx="10" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>
-  <text x="40" y="196" font-size="11" font-weight="700" fill="#166534" ${F}>THE MISS PATH — probability 0.2</text>
+  <rect x="24" y="174" width="712" height="122" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="40" y="196" font-size="11" font-weight="700" fill="#1e293b" ${F}>THE MISS PATH — probability 0.2</text>
   ${box(40, 208, 150, 'TLB lookup · 20 ns', '#d97706')}
   ${link(192, 222, 224)}
   ${box(224, 208, 190, 'page-table fetch · 100 ns', '#d97706')}
   ${link(416, 446, 224)}
   ${box(450, 208, 170, 'the data fetch · 100 ns', '#d97706')}
-  <text x="636" y="228" font-size="12" font-weight="700" fill="#ea580c" ${F}>= 220 ns</text>
-  <text x="40" y="270" font-size="9.5" fill="#0f766e" ${F}>the TLB misses, so the page-table entry is fetched from memory BEFORE the data — two memory trips</text>
+  <text x="636" y="228" font-size="12" font-weight="700" fill="#7c3aed" ${F}>= 220 ns</text>
+  <text x="40" y="270" font-size="9.5" fill="#334155" ${F}>the TLB misses, so the page-table entry is fetched from memory BEFORE the data — two memory trips</text>
 
-  <rect x="24" y="310" width="712" height="68" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8"/>
-  <text x="380" y="338" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ea580c" ${halo} ${F}>EAT = 0.8 × 120 + 0.2 × 220 = 96 + 44 = 140 ns</text>
-  <text x="380" y="360" text-anchor="middle" font-size="10" fill="#166534" ${F}>the weighted price of translation at an 80% hit rate — 40 ns above the raw 100-ns access</text>
+  <rect x="24" y="310" width="712" height="68" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="380" y="338" text-anchor="middle" font-size="12.5" font-weight="700" fill="#7c3aed" ${halo} ${F}>EAT = 0.8 × 120 + 0.2 × 220 = 96 + 44 = 140 ns</text>
+  <text x="380" y="360" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the weighted price of translation at an 80% hit rate — 40 ns above the raw 100-ns access</text>
 </svg>`
 }
 
@@ -1246,25 +1246,25 @@ function os102ForkTreeSvg(): string {
       }
     }
   }
-  const nodes: string[] = [`<circle cx="${xs[0][0]}" cy="${levelY[0]}" r="8" fill="#16a34a"/>`]
+  const nodes: string[] = [`<circle cx="${xs[0][0]}" cy="${levelY[0]}" r="8" fill="#2563eb"/>`]
   for (let d = 1; d <= 3; d++)
     for (const x of xs[d])
-      nodes.push(`<circle cx="${x}" cy="${levelY[d]}" r="5" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>`)
+      nodes.push(`<circle cx="${x}" cy="${levelY[d]}" r="5" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>`)
   for (const x of xs[4])
-    nodes.push(`<circle cx="${x}" cy="${levelY[4]}" r="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.4"/>`)
+    nodes.push(`<circle cx="${x}" cy="${levelY[4]}" r="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>`)
   const labels = ['start — 1 process', 'after fork 1 — 2', 'after fork 2 — 4', 'after fork 3 — 8', 'after fork 4 — 16']
   const levelLabels = labels
-    .map((t, d) => `<text x="24" y="${levelY[d] + 3.5}" font-size="9.5" fill="#0f766e" font-weight="600" ${F}>${t}</text>`)
+    .map((t, d) => `<text x="24" y="${levelY[d] + 3.5}" font-size="9.5" fill="#334155" font-weight="600" ${F}>${t}</text>`)
     .join('\n  ')
   return `<svg viewBox="0 0 760 412" role="img" aria-label="The fork tree: one original process at the root; the count doubles per fork — after fork 1 there are 2 processes, after fork 2 there are 4, after fork 3 there are 8, after fork 4 there are 16 — so four forks leave 16 processes: 15 children plus the 1 original, every survivor having executed each remaining call." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE FORK TREE — FOUR FORKS, SIXTEEN PROCESSES</text>
-  <text x="450" y="46" text-anchor="middle" font-size="9.5" font-weight="600" fill="#166534" ${F}>the original</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE FORK TREE — FOUR FORKS, SIXTEEN PROCESSES</text>
+  <text x="450" y="46" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b" ${F}>the original</text>
   ${levelLabels}
   ${edges.join('\n  ')}
   ${nodes.join('\n  ')}
-  <rect x="24" y="348" width="712" height="56" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  <text x="380" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" ${F}>THE COUNT — 4 forks → 2⁴ = 16 processes: 15 children + the 1 original</text>
-  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#166534" ${F}>every surviving process executes each remaining fork — chapter 2’s PCB census, repriced cold</text>
+  <rect x="24" y="348" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="380" y="372" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" ${F}>THE COUNT — 4 forks → 2⁴ = 16 processes: 15 children + the 1 original</text>
+  <text x="380" y="394" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>every surviving process executes each remaining fork — chapter 2’s PCB census, repriced cold</text>
 </svg>`
 }
 
@@ -1278,21 +1278,21 @@ function os102StuckStateSvg(): string {
   ]
   const cards = rows
     .map(
-      (r, i) => `<rect x="24" y="${60 + i * 60}" width="712" height="52" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.3"/>
-  <rect x="36" y="${70 + i * 60}" width="46" height="32" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.2"/>
-  <text x="59" y="${91 + i * 60}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${F}>${r.p}</text>
-  <text x="100" y="${91 + i * 60}" font-size="10" fill="#166534" ${F}>${r.why}</text>
+      (r, i) => `<rect x="24" y="${60 + i * 60}" width="712" height="52" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.3"/>
+  <rect x="36" y="${70 + i * 60}" width="46" height="32" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="59" y="${91 + i * 60}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${F}>${r.p}</text>
+  <text x="100" y="${91 + i * 60}" font-size="10" fill="#1e293b" ${F}>${r.why}</text>
   <text x="724" y="${91 + i * 60}" text-anchor="end" font-size="10.5" font-weight="700" fill="#dc2626" ${F}>CANNOT finish</text>`
     )
     .join('\n  ')
   return `<svg viewBox="0 0 760 340" role="img" aria-label="The stuck state: with the same Needs P1 (7,4), P2 (1,2), P3 (1,1) but Available (0,1), every process fails the fit test — P1 fails both coordinates, P2 fails both, P3 fits R2 but fails R1 — so there is no first candidate and the safety walk halts before it starts; the verdict is unsafe, not yet deadlock." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE STUCK STATE — AVAILABLE (0, 1), NO FIRST CANDIDATE</text>
-  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#65a30d" ${F}>the same table — Need P1 (7,4) · P2 (1,2) · P3 (1,1) — but the free pool is (0, 1), not (3, 3)</text>
+  <text x="380" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE STUCK STATE — AVAILABLE (0, 1), NO FIRST CANDIDATE</text>
+  <text x="380" y="44" text-anchor="middle" font-size="10.5" fill="#64748b" ${F}>the same table — Need P1 (7,4) · P2 (1,2) · P3 (1,1) — but the free pool is (0, 1), not (3, 3)</text>
   ${cards}
-  <rect x="24" y="248" width="712" height="84" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="24" y="248" width="712" height="84" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
   <text x="380" y="276" text-anchor="middle" font-size="11.5" font-weight="700" fill="#dc2626" ${halo} ${F}>NO FIRST CANDIDATE — the safety walk halts before it starts</text>
-  <text x="380" y="298" text-anchor="middle" font-size="10" fill="#166534" ${F}>the fit test is a CONJUNCTION: a process needs BOTH coordinates to fit, and none of the three clears R1</text>
-  <text x="380" y="320" text-anchor="middle" font-size="10" fill="#166534" ${F}>unsafe is not yet deadlock — it means the state could deadlock; avoidance refuses the grant that lands here</text>
+  <text x="380" y="298" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>the fit test is a CONJUNCTION: a process needs BOTH coordinates to fit, and none of the three clears R1</text>
+  <text x="380" y="320" text-anchor="middle" font-size="10" fill="#1e293b" ${F}>unsafe is not yet deadlock — it means the state could deadlock; avoidance refuses the grant that lands here</text>
 </svg>`
 }
 
@@ -1561,24 +1561,24 @@ function os103DoorstepMapSvg(): string {
     return `<path d="M ${x} ${y} L ${bx + 4.5 * px} ${by + 4.5 * py} L ${bx - 4.5 * px} ${by - 4.5 * py} Z" fill="${fill}"/>`
   }
   return `<svg viewBox="0 0 760 624" role="img" aria-label="The doorstep map: on the left THIS NODE — one machine holding the kernel this book built plus its own CPU, memory, files and devices, all LOCAL; across a communication network (no shared memory, no shared clock) sit sites B, C and D, each running its own kernel, memory and clock — the rest and their resources are REMOTE. The middle row gives the node-configuration census: client-server (one node holds the resource, the client asks to use it), peer-to-peer (equal peers, each both serving and requesting), and hybrid (both patterns in one system). The lower bands state the definition census — loosely coupled nodes interconnected by a communication network — and the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them at scale, and the case studies continue on the Drive." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE DOORSTEP MAP — ONE MANAGER, MANY MACHINES</text>
+  <text x="380" y="26" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE DOORSTEP MAP — ONE MANAGER, MANY MACHINES</text>
 
   <!-- left: the one node, everything LOCAL -->
-  <rect x="24" y="52" width="252" height="204" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(150, 74, 'THIS NODE', 11, '#166534', '700')}
-  ${dtext(150, 90, 'the manager of one machine', 9.5, '#0f766e')}
-  <rect x="54" y="100" width="192" height="42" rx="6" fill="#16a34a"/>
+  <rect x="24" y="52" width="252" height="204" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(150, 74, 'THIS NODE', 11, '#1e293b', '700')}
+  ${dtext(150, 90, 'the manager of one machine', 9.5, '#334155')}
+  <rect x="54" y="100" width="192" height="42" rx="6" fill="#2563eb"/>
   ${wtext(150, 117, 'the kernel', 10.5, '700')}
   ${wtext(150, 132, 'the manager this book built', 9.5)}
-  <rect x="54" y="152" width="88" height="34" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(98, 173, 'its CPU', 9.5, '#166534')}
-  <rect x="150" y="152" width="88" height="34" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(194, 173, 'its memory', 9.5, '#166534')}
-  <rect x="54" y="194" width="88" height="34" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(98, 215, 'its files', 9.5, '#166534')}
-  <rect x="150" y="194" width="88" height="34" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(194, 215, 'its devices', 9.5, '#166534')}
-  ${dtext(150, 246, 'its own resources = LOCAL', 10.5, '#ea580c', '700')}
+  <rect x="54" y="152" width="88" height="34" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(98, 173, 'its CPU', 9.5, '#1e293b')}
+  <rect x="150" y="152" width="88" height="34" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(194, 173, 'its memory', 9.5, '#1e293b')}
+  <rect x="54" y="194" width="88" height="34" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(98, 215, 'its files', 9.5, '#1e293b')}
+  <rect x="150" y="194" width="88" height="34" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(194, 215, 'its devices', 9.5, '#1e293b')}
+  ${dtext(150, 246, 'its own resources = LOCAL', 10.5, '#7c3aed', '700')}
 
   <!-- middle: the communication network -->
   <line x1="276" y1="154" x2="316" y2="154" stroke="#d97706" stroke-width="1.6"/>
@@ -1587,102 +1587,102 @@ function os103DoorstepMapSvg(): string {
   <line x1="444" y1="154" x2="484" y2="154" stroke="#d97706" stroke-width="1.6"/>
   ${head(450, 154, -1, 0, '#d97706')}
   ${head(478, 154, 1, 0, '#d97706')}
-  <rect x="316" y="126" width="128" height="56" rx="28" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(380, 148, 'the communication', 10, '#166534')}
-  ${dtext(380, 164, 'network', 10, '#166534')}
-  ${dtext(380, 196, 'no shared memory,', 9.5, '#0f766e')}
-  ${dtext(380, 210, 'no shared clock', 9.5, '#0f766e')}
-  ${dtext(380, 224, 'messages do all the work', 9.5, '#0f766e')}
+  <rect x="316" y="126" width="128" height="56" rx="28" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(380, 148, 'the communication', 10, '#1e293b')}
+  ${dtext(380, 164, 'network', 10, '#1e293b')}
+  ${dtext(380, 196, 'no shared memory,', 9.5, '#334155')}
+  ${dtext(380, 210, 'no shared clock', 9.5, '#334155')}
+  ${dtext(380, 224, 'messages do all the work', 9.5, '#334155')}
 
   <!-- right: the many, everything REMOTE -->
-  <rect x="484" y="52" width="252" height="204" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(610, 74, 'THE MANY', 11, '#166534', '700')}
-  ${dtext(610, 90, 'sites B, C, D — the networked rest', 9.5, '#0f766e')}
-  <rect x="500" y="100" width="72" height="72" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(536, 116, 'site B', 10, '#166534', '700')}
-  <rect x="510" y="124" width="52" height="16" fill="#16a34a"/>
+  <rect x="484" y="52" width="252" height="204" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(610, 74, 'THE MANY', 11, '#1e293b', '700')}
+  ${dtext(610, 90, 'sites B, C, D — the networked rest', 9.5, '#334155')}
+  <rect x="500" y="100" width="72" height="72" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(536, 116, 'site B', 10, '#1e293b', '700')}
+  <rect x="510" y="124" width="52" height="16" fill="#2563eb"/>
   ${wtext(536, 136, 'kernel', 9.5)}
-  ${dtext(536, 156, 'resources', 9.5, '#0f766e')}
-  <rect x="578" y="100" width="72" height="72" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(614, 116, 'site C', 10, '#166534', '700')}
-  <rect x="588" y="124" width="52" height="16" fill="#16a34a"/>
+  ${dtext(536, 156, 'resources', 9.5, '#334155')}
+  <rect x="578" y="100" width="72" height="72" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(614, 116, 'site C', 10, '#1e293b', '700')}
+  <rect x="588" y="124" width="52" height="16" fill="#2563eb"/>
   ${wtext(614, 136, 'kernel', 9.5)}
-  ${dtext(614, 156, 'resources', 9.5, '#0f766e')}
-  <rect x="656" y="100" width="72" height="72" rx="6" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(692, 116, 'site D', 10, '#166534', '700')}
-  <rect x="666" y="124" width="52" height="16" fill="#16a34a"/>
+  ${dtext(614, 156, 'resources', 9.5, '#334155')}
+  <rect x="656" y="100" width="72" height="72" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(692, 116, 'site D', 10, '#1e293b', '700')}
+  <rect x="666" y="124" width="52" height="16" fill="#2563eb"/>
   ${wtext(692, 136, 'kernel', 9.5)}
-  ${dtext(692, 156, 'resources', 9.5, '#0f766e')}
-  ${dtext(610, 196, 'each runs its own kernel, its own', 9.5, '#0f766e')}
-  ${dtext(610, 210, 'memory, its own clock', 9.5, '#0f766e')}
-  ${dtext(610, 246, 'the rest + their resources = REMOTE', 10.5, '#ea580c', '700')}
+  ${dtext(692, 156, 'resources', 9.5, '#334155')}
+  ${dtext(610, 196, 'each runs its own kernel, its own', 9.5, '#334155')}
+  ${dtext(610, 210, 'memory, its own clock', 9.5, '#334155')}
+  ${dtext(610, 246, 'the rest + their resources = REMOTE', 10.5, '#7c3aed', '700')}
 
   <!-- the node-configuration census -->
-  ${dtext(380, 276, 'THE NODE-CONFIGURATION CENSUS', 11, '#0f766e', '700')}
+  ${dtext(380, 276, 'THE NODE-CONFIGURATION CENSUS', 11, '#334155', '700')}
 
-  <rect x="24" y="288" width="228" height="176" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(138, 310, 'CLIENT–SERVER', 11, '#166534', '700')}
-  <rect x="104" y="322" width="68" height="26" rx="5" fill="#16a34a"/>
+  <rect x="24" y="288" width="228" height="176" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(138, 310, 'CLIENT–SERVER', 11, '#1e293b', '700')}
+  <rect x="104" y="322" width="68" height="26" rx="5" fill="#2563eb"/>
   ${wtext(138, 339, 'server', 10)}
-  <rect x="48" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(82, 399, 'client', 10, '#166534')}
-  <rect x="160" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(194, 399, 'client', 10, '#166534')}
-  <line x1="82" y1="382" x2="118" y2="350" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(118, 350, 36, -32, '#ea580c')}
-  <line x1="194" y1="382" x2="158" y2="350" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(158, 350, -36, -32, '#ea580c')}
-  ${dtext(138, 424, 'one node holds the resource;', 9.5, '#166534')}
-  ${dtext(138, 438, 'the client asks to use it', 9.5, '#166534')}
+  <rect x="48" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(82, 399, 'client', 10, '#1e293b')}
+  <rect x="160" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(194, 399, 'client', 10, '#1e293b')}
+  <line x1="82" y1="382" x2="118" y2="350" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(118, 350, 36, -32, '#7c3aed')}
+  <line x1="194" y1="382" x2="158" y2="350" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(158, 350, -36, -32, '#7c3aed')}
+  ${dtext(138, 424, 'one node holds the resource;', 9.5, '#1e293b')}
+  ${dtext(138, 438, 'the client asks to use it', 9.5, '#1e293b')}
 
-  <rect x="268" y="288" width="228" height="176" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(382, 310, 'PEER-TO-PEER', 11, '#166534', '700')}
-  <rect x="348" y="322" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(382, 339, 'peer', 10, '#166534')}
-  <rect x="282" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(316, 399, 'peer', 10, '#166534')}
-  <rect x="414" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(448, 399, 'peer', 10, '#166534')}
-  <line x1="354" y1="348" x2="322" y2="378" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(322, 378, -32, 30, '#ea580c')}
-  ${head(354, 348, 32, -30, '#ea580c')}
-  <line x1="410" y1="348" x2="442" y2="378" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(442, 378, 32, 30, '#ea580c')}
-  ${head(410, 348, -32, -30, '#ea580c')}
-  <line x1="352" y1="395" x2="412" y2="395" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(352, 395, -1, 0, '#ea580c')}
-  ${head(412, 395, 1, 0, '#ea580c')}
-  ${dtext(382, 424, 'no server, no client — equal peers,', 9.5, '#166534')}
-  ${dtext(382, 438, 'each serves and each requests', 9.5, '#166534')}
+  <rect x="268" y="288" width="228" height="176" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(382, 310, 'PEER-TO-PEER', 11, '#1e293b', '700')}
+  <rect x="348" y="322" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(382, 339, 'peer', 10, '#1e293b')}
+  <rect x="282" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(316, 399, 'peer', 10, '#1e293b')}
+  <rect x="414" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(448, 399, 'peer', 10, '#1e293b')}
+  <line x1="354" y1="348" x2="322" y2="378" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(322, 378, -32, 30, '#7c3aed')}
+  ${head(354, 348, 32, -30, '#7c3aed')}
+  <line x1="410" y1="348" x2="442" y2="378" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(442, 378, 32, 30, '#7c3aed')}
+  ${head(410, 348, -32, -30, '#7c3aed')}
+  <line x1="352" y1="395" x2="412" y2="395" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(352, 395, -1, 0, '#7c3aed')}
+  ${head(412, 395, 1, 0, '#7c3aed')}
+  ${dtext(382, 424, 'no server, no client — equal peers,', 9.5, '#1e293b')}
+  ${dtext(382, 438, 'each serves and each requests', 9.5, '#1e293b')}
 
-  <rect x="512" y="288" width="228" height="176" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(626, 310, 'HYBRID', 11, '#166534', '700')}
-  <rect x="592" y="322" width="68" height="26" rx="5" fill="#16a34a"/>
+  <rect x="512" y="288" width="228" height="176" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(626, 310, 'HYBRID', 11, '#1e293b', '700')}
+  <rect x="592" y="322" width="68" height="26" rx="5" fill="#2563eb"/>
   ${wtext(626, 339, 'server', 10)}
-  <rect x="536" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(570, 399, 'peer', 10, '#166534')}
-  <rect x="648" y="382" width="68" height="26" rx="4" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(682, 399, 'peer', 10, '#166534')}
-  <line x1="570" y1="382" x2="606" y2="350" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(606, 350, 36, -32, '#ea580c')}
-  <line x1="682" y1="382" x2="646" y2="350" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(646, 350, -36, -32, '#ea580c')}
-  ${head(682, 382, 36, 32, '#ea580c')}
-  <line x1="606" y1="395" x2="646" y2="395" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(606, 395, -1, 0, '#ea580c')}
-  ${head(646, 395, 1, 0, '#ea580c')}
-  ${dtext(626, 424, 'both patterns in one system —', 9.5, '#166534')}
-  ${dtext(626, 438, 'the census’s third configuration', 9.5, '#166534')}
+  <rect x="536" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(570, 399, 'peer', 10, '#1e293b')}
+  <rect x="648" y="382" width="68" height="26" rx="4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(682, 399, 'peer', 10, '#1e293b')}
+  <line x1="570" y1="382" x2="606" y2="350" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(606, 350, 36, -32, '#7c3aed')}
+  <line x1="682" y1="382" x2="646" y2="350" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(646, 350, -36, -32, '#7c3aed')}
+  ${head(682, 382, 36, 32, '#7c3aed')}
+  <line x1="606" y1="395" x2="646" y2="395" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(606, 395, -1, 0, '#7c3aed')}
+  ${head(646, 395, 1, 0, '#7c3aed')}
+  ${dtext(626, 424, 'both patterns in one system —', 9.5, '#1e293b')}
+  ${dtext(626, 438, 'the census’s third configuration', 9.5, '#1e293b')}
 
   <!-- the definition census -->
-  <rect x="24" y="476" width="712" height="56" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(380, 500, 'THE DEFINITION CENSUS — LOOSELY COUPLED nodes on a communication network', 11, '#ea580c', '700')}
-  ${dtext(380, 520, 'from any node’s view: the rest are REMOTE · its own are LOCAL · nothing shared but the wire', 10, '#166534')}
+  <rect x="24" y="476" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(380, 500, 'THE DEFINITION CENSUS — LOOSELY COUPLED nodes on a communication network', 11, '#7c3aed', '700')}
+  ${dtext(380, 520, 'from any node’s view: the rest are REMOTE · its own are LOCAL · nothing shared but the wire', 10, '#1e293b')}
 
   <!-- the doorsteps -->
-  <rect x="24" y="544" width="712" height="60" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  ${dtext(380, 568, 'THE DOORSTEPS — Distributed Systems networks the managers · Cloud Computing rents them at scale', 10.5, '#0f766e', '700')}
-  ${dtext(380, 588, 'the case studies continue on the Drive — the manager you built is one node of a larger machine', 10, '#166534')}
+  <rect x="24" y="544" width="712" height="60" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  ${dtext(380, 568, 'THE DOORSTEPS — Distributed Systems networks the managers · Cloud Computing rents them at scale', 10.5, '#334155', '700')}
+  ${dtext(380, 588, 'the case studies continue on the Drive — the manager you built is one node of a larger machine', 10, '#1e293b')}
 </svg>`
 }
 
@@ -1890,72 +1890,72 @@ function os103MigrationSvg(): string {
     return `<path d="M ${x} ${y} L ${bx + 4.5 * px} ${by + 4.5 * py} L ${bx - 4.5 * px} ${by - 4.5 * py} Z" fill="${fill}"/>`
   }
   return `<svg viewBox="0 0 760 560" role="img" aria-label="The migration trio: site A — the user’s machine, running the manager this book built — on the left, and site B — where the big file lives, a peer with its own manager, memory and clock — on the right. Lane 1, data migration: the bytes themselves cross from B to A, whole file or portions on demand, with modified parts shipped back. Lane 2, computation migration: the request crosses from A to B — an RPC, or a message that spawns process Q beside the data — and small results cross back. Lane 3, process migration: the runner itself crosses, the whole process, PCB and all. The rule band: when transferring the data costs more than executing it remotely, move the computation, not the data. The driver band: the network OS makes the user drive the crossing (ssh, FTP/scp, Dropbox/Google Drive); the distributed OS drives it under the hood." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE MIGRATION TRIO — THREE WAYS WORK CROSSES THE WIRE</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE MIGRATION TRIO — THREE WAYS WORK CROSSES THE WIRE</text>
 
   <!-- site A -->
-  <rect x="24" y="52" width="200" height="340" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(124, 74, 'SITE A — the user’s machine', 10.5, '#166534', '700')}
-  <rect x="44" y="84" width="160" height="26" rx="5" fill="#16a34a"/>
+  <rect x="24" y="52" width="200" height="340" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(124, 74, 'SITE A — the user’s machine', 10.5, '#1e293b', '700')}
+  <rect x="44" y="84" width="160" height="26" rx="5" fill="#2563eb"/>
   ${wtext(124, 101, 'the manager at A', 10)}
-  <rect x="44" y="126" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(124, 143, 'the copy lands here —', 9.5, '#166534')}
-  ${dtext(124, 157, 'accesses turn local', 9.5, '#166534')}
-  <rect x="44" y="182" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(124, 199, 'process P at A', 9.5, '#166534', '700')}
-  ${dtext(124, 213, 'wants a summary', 9.5, '#166534')}
-  <rect x="44" y="250" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(124, 267, 'process P, packed', 9.5, '#166534', '700')}
-  ${dtext(124, 281, 'to move if it must', 9.5, '#166534')}
-  ${dtext(124, 318, 'the whole book, one manager:', 9.5, '#0f766e')}
-  ${dtext(124, 332, 'chapters 1–9 on one machine', 9.5, '#0f766e')}
+  <rect x="44" y="126" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(124, 143, 'the copy lands here —', 9.5, '#1e293b')}
+  ${dtext(124, 157, 'accesses turn local', 9.5, '#1e293b')}
+  <rect x="44" y="182" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(124, 199, 'process P at A', 9.5, '#1e293b', '700')}
+  ${dtext(124, 213, 'wants a summary', 9.5, '#1e293b')}
+  <rect x="44" y="250" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(124, 267, 'process P, packed', 9.5, '#1e293b', '700')}
+  ${dtext(124, 281, 'to move if it must', 9.5, '#1e293b')}
+  ${dtext(124, 318, 'the whole book, one manager:', 9.5, '#334155')}
+  ${dtext(124, 332, 'chapters 1–9 on one machine', 9.5, '#334155')}
 
   <!-- site B -->
-  <rect x="536" y="52" width="200" height="340" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(636, 74, 'SITE B — where the data lives', 10.5, '#166534', '700')}
-  <rect x="556" y="84" width="160" height="26" rx="5" fill="#16a34a"/>
+  <rect x="536" y="52" width="200" height="340" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(636, 74, 'SITE B — where the data lives', 10.5, '#1e293b', '700')}
+  <rect x="556" y="84" width="160" height="26" rx="5" fill="#2563eb"/>
   ${wtext(636, 101, 'the manager at B', 10)}
-  <rect x="556" y="126" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(636, 143, 'the big file lives here', 9.5, '#166534')}
-  ${dtext(636, 157, '(portions on demand)', 9.5, '#166534')}
-  <rect x="556" y="182" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(636, 199, 'process Q, spawned at B', 9.5, '#166534', '700')}
-  ${dtext(636, 213, 'runs beside the data', 9.5, '#166534')}
-  <rect x="556" y="250" width="160" height="40" rx="5" fill="#ffedd5" stroke="#d97706" stroke-width="1.2"/>
-  ${dtext(636, 267, 'B receives the whole', 9.5, '#166534')}
-  ${dtext(636, 281, 'process — PCB and all', 9.5, '#166534')}
-  ${dtext(636, 318, 'a peer with its own manager,', 9.5, '#0f766e')}
-  ${dtext(636, 332, 'memory and clock', 9.5, '#0f766e')}
+  <rect x="556" y="126" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(636, 143, 'the big file lives here', 9.5, '#1e293b')}
+  ${dtext(636, 157, '(portions on demand)', 9.5, '#1e293b')}
+  <rect x="556" y="182" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(636, 199, 'process Q, spawned at B', 9.5, '#1e293b', '700')}
+  ${dtext(636, 213, 'runs beside the data', 9.5, '#1e293b')}
+  <rect x="556" y="250" width="160" height="40" rx="5" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  ${dtext(636, 267, 'B receives the whole', 9.5, '#1e293b')}
+  ${dtext(636, 281, 'process — PCB and all', 9.5, '#1e293b')}
+  ${dtext(636, 318, 'a peer with its own manager,', 9.5, '#334155')}
+  ${dtext(636, 332, 'memory and clock', 9.5, '#334155')}
 
   <!-- lane 1: data migration -->
-  ${dtext(380, 134, '1 · DATA MIGRATION', 10.5, '#0f766e', '700')}
-  <line x1="532" y1="152" x2="232" y2="152" stroke="#ea580c" stroke-width="2"/>
-  ${head(232, 152, -1, 0, '#ea580c')}
-  ${dtext(380, 170, 'the bytes themselves cross', 9.5, '#166534')}
+  ${dtext(380, 134, '1 · DATA MIGRATION', 10.5, '#334155', '700')}
+  <line x1="532" y1="152" x2="232" y2="152" stroke="#7c3aed" stroke-width="2"/>
+  ${head(232, 152, -1, 0, '#7c3aed')}
+  ${dtext(380, 170, 'the bytes themselves cross', 9.5, '#1e293b')}
 
   <!-- lane 2: computation migration -->
-  ${dtext(380, 190, '2 · COMPUTATION MIGRATION', 10.5, '#0f766e', '700')}
-  <line x1="228" y1="206" x2="532" y2="206" stroke="#ea580c" stroke-width="2"/>
-  ${head(532, 206, 1, 0, '#ea580c')}
+  ${dtext(380, 190, '2 · COMPUTATION MIGRATION', 10.5, '#334155', '700')}
+  <line x1="228" y1="206" x2="532" y2="206" stroke="#7c3aed" stroke-width="2"/>
+  ${head(532, 206, 1, 0, '#7c3aed')}
   <line x1="532" y1="220" x2="228" y2="220" stroke="#d97706" stroke-width="1.3" stroke-dasharray="5 4"/>
   ${head(228, 220, -1, 0, '#d97706')}
-  ${dtext(380, 238, 'the request crosses; small results return', 9.5, '#166534')}
+  ${dtext(380, 238, 'the request crosses; small results return', 9.5, '#1e293b')}
 
   <!-- lane 3: process migration -->
-  ${dtext(380, 258, '3 · PROCESS MIGRATION', 10.5, '#0f766e', '700')}
-  <line x1="228" y1="276" x2="532" y2="276" stroke="#ea580c" stroke-width="2"/>
-  ${head(532, 276, 1, 0, '#ea580c')}
-  ${dtext(380, 294, 'the whole process crosses the wire', 9.5, '#166534')}
+  ${dtext(380, 258, '3 · PROCESS MIGRATION', 10.5, '#334155', '700')}
+  <line x1="228" y1="276" x2="532" y2="276" stroke="#7c3aed" stroke-width="2"/>
+  ${head(532, 276, 1, 0, '#7c3aed')}
+  ${dtext(380, 294, 'the whole process crosses the wire', 9.5, '#1e293b')}
 
   <!-- the transfer-time rule -->
-  <rect x="24" y="404" width="712" height="52" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  ${dtext(380, 426, 'THE RULE — when transferring the data costs more than executing it remotely,', 10.5, '#0f766e', '700')}
-  ${dtext(380, 444, 'move the computation, not the data — send the request, not the bytes', 10.5, '#166534')}
+  <rect x="24" y="404" width="712" height="52" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  ${dtext(380, 426, 'THE RULE — when transferring the data costs more than executing it remotely,', 10.5, '#334155', '700')}
+  ${dtext(380, 444, 'move the computation, not the data — send the request, not the bytes', 10.5, '#1e293b')}
 
   <!-- who drives the crossing -->
-  <rect x="24" y="468" width="712" height="64" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(380, 490, 'WHO DRIVES — network OS: the user drives the crossing (ssh · FTP/scp · Dropbox/Google Drive)', 10.5, '#ea580c', '700')}
-  ${dtext(380, 508, 'distributed OS: the system drives it — remote resources reached the same way as local ones', 10, '#166534')}
-  ${dtext(380, 524, 'the trio: data migration · computation migration · process migration — any combination', 10, '#166534')}
+  <rect x="24" y="468" width="712" height="64" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(380, 490, 'WHO DRIVES — network OS: the user drives the crossing (ssh · FTP/scp · Dropbox/Google Drive)', 10.5, '#7c3aed', '700')}
+  ${dtext(380, 508, 'distributed OS: the system drives it — remote resources reached the same way as local ones', 10, '#1e293b')}
+  ${dtext(380, 524, 'the trio: data migration · computation migration · process migration — any combination', 10, '#1e293b')}
 </svg>`
 }
 
@@ -1981,10 +1981,10 @@ function os103NinesLadderSvg(): string {
     .map((r, i) => {
       const y0 = 58 + i * 70
       const top = i < 3
-      return `<rect x="150" y="${y0}" width="${r.barW}" height="36" fill="${top ? '#fef3c7' : '#ffedd5'}" stroke="${top ? '#16a34a' : '#ea580c'}" stroke-width="${top ? 1.4 : 2}"/>
-  ${dtext(140, y0 + 22, r.pct, 11, '#166534', '700', 'end')}
-  ${dtext(162, y0 + 22, r.minutes, 11, '#166534', '700', 'start')}
-  ${dtext(150 + r.barW + 10, y0 + 22, r.human, 10.5, '#ea580c', '700', 'start')}`
+      return `<rect x="150" y="${y0}" width="${r.barW}" height="36" fill="${top ? '#e2e8f0' : '#e2e8f0'}" stroke="${top ? '#2563eb' : '#7c3aed'}" stroke-width="${top ? 1.4 : 2}"/>
+  ${dtext(140, y0 + 22, r.pct, 11, '#1e293b', '700', 'end')}
+  ${dtext(162, y0 + 22, r.minutes, 11, '#1e293b', '700', 'start')}
+  ${dtext(150 + r.barW + 10, y0 + 22, r.human, 10.5, '#7c3aed', '700', 'start')}`
     })
     .join('\n  ')
   const dividers = [0, 1, 2]
@@ -1998,17 +1998,17 @@ function os103NinesLadderSvg(): string {
     })
     .join('\n  ')
   return `<svg viewBox="0 0 760 438" role="img" aria-label="The five-nines ladder: four rungs priced against 525,600 minutes a year, bar length one decade per rung. Two nines, 99%: 5,256 minutes = 3.65 days down a year. Three nines, 99.9%: 525.6 minutes = 8.76 hours. Four nines, 99.99%: 52.56 minutes, under an hour. Five nines, 99.999%: 5.256 minutes, about five minutes — the highlighted top rung. Each ÷10 divider marks one decade, and the bracket spans the 1,000× difference from two nines to five. The lower band prices the arithmetic: a year holds 525,600 minutes (365 × 24 × 60); downtime = 525,600 × the leftover; each added nine divides the downtime by ten." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE FIVE-NINES LADDER — DOWNTIME PRICED AT 525,600 MINUTES A YEAR</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE FIVE-NINES LADDER — DOWNTIME PRICED AT 525,600 MINUTES A YEAR</text>
   ${bars}
   ${dividers}
-  <path d="M 712 58 L 724 58 L 724 304 L 712 304" fill="none" stroke="#ea580c" stroke-width="1.8"/>
-  ${dtext(700, 176, '1,000×', 12, '#ea580c', '700', 'end')}
-  ${dtext(700, 194, 'three decades', 9.5, '#166534', '400', 'end')}
-  ${dtext(380, 330, 'bar length = decades of downtime (logarithmic rungs — each rung one full decade lower)', 9.5, '#0f766e')}
-  <rect x="24" y="342" width="712" height="72" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(380, 366, 'THE ARITHMETIC — a year holds 525,600 minutes: 365 × 24 × 60', 11, '#ea580c', '700')}
-  ${dtext(380, 386, 'downtime = 525,600 × the leftover: 1% → 5,256 · 0.1% → 525.6 · 0.01% → 52.56 · 0.001% → 5.256', 10, '#166534')}
-  ${dtext(380, 404, 'each added nine divides the downtime by 10 — two nines to five: 10 × 10 × 10 = the 1,000× span', 10, '#166534')}
+  <path d="M 712 58 L 724 58 L 724 304 L 712 304" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  ${dtext(700, 176, '1,000×', 12, '#7c3aed', '700', 'end')}
+  ${dtext(700, 194, 'three decades', 9.5, '#1e293b', '400', 'end')}
+  ${dtext(380, 330, 'bar length = decades of downtime (logarithmic rungs — each rung one full decade lower)', 9.5, '#334155')}
+  <rect x="24" y="342" width="712" height="72" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(380, 366, 'THE ARITHMETIC — a year holds 525,600 minutes: 365 × 24 × 60', 11, '#7c3aed', '700')}
+  ${dtext(380, 386, 'downtime = 525,600 × the leftover: 1% → 5,256 · 0.1% → 525.6 · 0.01% → 52.56 · 0.001% → 5.256', 10, '#1e293b')}
+  ${dtext(380, 404, 'each added nine divides the downtime by 10 — two nines to five: 10 × 10 × 10 = the 1,000× span', 10, '#1e293b')}
 </svg>`
 }
 
@@ -2229,68 +2229,68 @@ function os103TransportPanelSvg(): string {
     return `<path d="M ${x} ${y} L ${bx + 4.5 * px} ${by + 4.5 * py} L ${bx - 4.5 * px} ${by - 4.5 * py} Z" fill="${fill}"/>`
   }
   return `<svg viewBox="0 0 760 468" role="img" aria-label="The transport panel, UDP against TCP. Left panel, UDP — connectionless and fire-and-forget: a request crosses from client to server, the server fires a stream of datagrams back, one is dropped and nobody retransmits it; no setup, no teardown, no ACK — loss and reordering land on the application; port numbers name the processes. Right panel, TCP — connection-oriented and reliable: the handshake opens state on both ends, sequence numbers ride every packet, each packet is acknowledged, a lost packet’s timer expires and it is resent — an in-order, uninterrupted byte stream, steadied by flow and congestion control. The band beneath states the census: UDP the fastest with no guarantees, TCP the slower price of the guarantees." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE TRANSPORT PANEL — UDP AGAINST TCP</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE TRANSPORT PANEL — UDP AGAINST TCP</text>
 
   <!-- UDP panel -->
-  <rect x="24" y="44" width="348" height="330" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  ${dtext(198, 66, 'UDP — CONNECTIONLESS · FIRE-AND-FORGET', 11, '#166534', '700')}
-  <line x1="90" y1="84" x2="90" y2="336" stroke="#0f766e" stroke-width="2"/>
-  <line x1="306" y1="84" x2="306" y2="336" stroke="#0f766e" stroke-width="2"/>
-  ${dtext(90, 354, 'client', 10, '#0f766e', '600')}
-  ${dtext(306, 354, 'server', 10, '#0f766e', '600')}
-  ${dtext(198, 99, 'the request', 9.5, '#166534')}
-  <line x1="94" y1="110" x2="302" y2="110" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(302, 110, 1, 0, '#ea580c')}
-  <line x1="302" y1="138" x2="94" y2="138" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(94, 138, -1, 0, '#ea580c')}
-  <line x1="302" y1="162" x2="94" y2="162" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(94, 162, -1, 0, '#ea580c')}
+  <rect x="24" y="44" width="348" height="330" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  ${dtext(198, 66, 'UDP — CONNECTIONLESS · FIRE-AND-FORGET', 11, '#1e293b', '700')}
+  <line x1="90" y1="84" x2="90" y2="336" stroke="#334155" stroke-width="2"/>
+  <line x1="306" y1="84" x2="306" y2="336" stroke="#334155" stroke-width="2"/>
+  ${dtext(90, 354, 'client', 10, '#334155', '600')}
+  ${dtext(306, 354, 'server', 10, '#334155', '600')}
+  ${dtext(198, 99, 'the request', 9.5, '#1e293b')}
+  <line x1="94" y1="110" x2="302" y2="110" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(302, 110, 1, 0, '#7c3aed')}
+  <line x1="302" y1="138" x2="94" y2="138" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(94, 138, -1, 0, '#7c3aed')}
+  <line x1="302" y1="162" x2="94" y2="162" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(94, 162, -1, 0, '#7c3aed')}
   <line x1="302" y1="190" x2="238" y2="190" stroke="#dc2626" stroke-width="1.6"/>
   <line x1="216" y1="182" x2="232" y2="198" stroke="#dc2626" stroke-width="2"/>
   <line x1="216" y1="198" x2="232" y2="182" stroke="#dc2626" stroke-width="2"/>
   ${dtext(198, 208, 'dropped — nobody retransmits', 9.5, '#dc2626', '700')}
-  <line x1="302" y1="218" x2="94" y2="218" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(94, 218, -1, 0, '#ea580c')}
-  ${dtext(198, 252, 'no setup · no teardown · no ACK', 9.5, '#166534')}
-  ${dtext(198, 268, 'the sender fires and forgets —', 9.5, '#166534')}
-  ${dtext(198, 284, 'loss + reordering land on the application', 9.5, '#166534')}
-  ${dtext(198, 304, 'port numbers name the processes', 9.5, '#0f766e')}
+  <line x1="302" y1="218" x2="94" y2="218" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(94, 218, -1, 0, '#7c3aed')}
+  ${dtext(198, 252, 'no setup · no teardown · no ACK', 9.5, '#1e293b')}
+  ${dtext(198, 268, 'the sender fires and forgets —', 9.5, '#1e293b')}
+  ${dtext(198, 284, 'loss + reordering land on the application', 9.5, '#1e293b')}
+  ${dtext(198, 304, 'port numbers name the processes', 9.5, '#334155')}
 
   <!-- TCP panel -->
-  <rect x="388" y="44" width="348" height="330" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(562, 66, 'TCP — CONNECTION-ORIENTED · RELIABLE', 11, '#166534', '700')}
-  <line x1="454" y1="84" x2="454" y2="336" stroke="#0f766e" stroke-width="2"/>
-  <line x1="670" y1="84" x2="670" y2="336" stroke="#0f766e" stroke-width="2"/>
-  ${dtext(454, 354, 'client', 10, '#0f766e', '600')}
-  ${dtext(670, 354, 'server', 10, '#0f766e', '600')}
-  ${dtext(562, 96, 'the handshake opens state on both ends', 9.5, '#166534')}
-  <line x1="458" y1="104" x2="666" y2="104" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
-  ${head(666, 104, 1, 0, '#0f766e')}
-  <line x1="666" y1="116" x2="458" y2="116" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="4 3"/>
-  ${head(458, 116, -1, 0, '#0f766e')}
-  ${dtext(562, 136, 'the request — sequence numbers ride', 9.5, '#166534')}
-  <line x1="458" y1="144" x2="666" y2="144" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(666, 144, 1, 0, '#ea580c')}
-  <line x1="666" y1="172" x2="458" y2="172" stroke="#ea580c" stroke-width="1.6"/>
-  ${head(458, 172, -1, 0, '#ea580c')}
+  <rect x="388" y="44" width="348" height="330" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(562, 66, 'TCP — CONNECTION-ORIENTED · RELIABLE', 11, '#1e293b', '700')}
+  <line x1="454" y1="84" x2="454" y2="336" stroke="#334155" stroke-width="2"/>
+  <line x1="670" y1="84" x2="670" y2="336" stroke="#334155" stroke-width="2"/>
+  ${dtext(454, 354, 'client', 10, '#334155', '600')}
+  ${dtext(670, 354, 'server', 10, '#334155', '600')}
+  ${dtext(562, 96, 'the handshake opens state on both ends', 9.5, '#1e293b')}
+  <line x1="458" y1="104" x2="666" y2="104" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+  ${head(666, 104, 1, 0, '#334155')}
+  <line x1="666" y1="116" x2="458" y2="116" stroke="#334155" stroke-width="1.4" stroke-dasharray="4 3"/>
+  ${head(458, 116, -1, 0, '#334155')}
+  ${dtext(562, 136, 'the request — sequence numbers ride', 9.5, '#1e293b')}
+  <line x1="458" y1="144" x2="666" y2="144" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(666, 144, 1, 0, '#7c3aed')}
+  <line x1="666" y1="172" x2="458" y2="172" stroke="#7c3aed" stroke-width="1.6"/>
+  ${head(458, 172, -1, 0, '#7c3aed')}
   <line x1="458" y1="186" x2="666" y2="186" stroke="#d97706" stroke-width="1.3"/>
   ${head(666, 186, 1, 0, '#d97706')}
-  ${dtext(562, 203, 'each packet is ACKed', 9.5, '#166534')}
+  ${dtext(562, 203, 'each packet is ACKed', 9.5, '#1e293b')}
   <line x1="666" y1="224" x2="604" y2="224" stroke="#dc2626" stroke-width="1.6"/>
   <line x1="580" y1="216" x2="596" y2="232" stroke="#dc2626" stroke-width="2"/>
   <line x1="580" y1="232" x2="596" y2="216" stroke="#dc2626" stroke-width="2"/>
   ${dtext(562, 242, 'no ACK — the timer expires', 9.5, '#dc2626', '700')}
-  <line x1="666" y1="258" x2="458" y2="258" stroke="#ea580c" stroke-width="2"/>
-  ${head(458, 258, -1, 0, '#ea580c')}
-  ${dtext(562, 276, 'the lost packet is resent', 9.5, '#166534')}
-  ${dtext(562, 298, 'ACKs · timers · sequence numbers', 9.5, '#166534')}
-  ${dtext(562, 314, 'an in-order, uninterrupted byte stream', 9.5, '#166534')}
-  ${dtext(562, 330, 'flow + congestion control steady it', 9.5, '#166534')}
+  <line x1="666" y1="258" x2="458" y2="258" stroke="#7c3aed" stroke-width="2"/>
+  ${head(458, 258, -1, 0, '#7c3aed')}
+  ${dtext(562, 276, 'the lost packet is resent', 9.5, '#1e293b')}
+  ${dtext(562, 298, 'ACKs · timers · sequence numbers', 9.5, '#1e293b')}
+  ${dtext(562, 314, 'an in-order, uninterrupted byte stream', 9.5, '#1e293b')}
+  ${dtext(562, 330, 'flow + congestion control steady it', 9.5, '#1e293b')}
 
   <!-- the census band -->
-  <rect x="24" y="388" width="712" height="56" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  ${dtext(380, 410, 'THE CENSUS — UDP: connectionless, fire-and-forget, no guarantees, and the fastest', 10.5, '#0f766e', '700')}
-  ${dtext(380, 430, 'TCP: connection-oriented, reliable, in-order byte stream — the slower price of the guarantees', 10.5, '#166534')}
+  <rect x="24" y="388" width="712" height="56" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  ${dtext(380, 410, 'THE CENSUS — UDP: connectionless, fire-and-forget, no guarantees, and the fastest', 10.5, '#334155', '700')}
+  ${dtext(380, 430, 'TCP: connection-oriented, reliable, in-order byte stream — the slower price of the guarantees', 10.5, '#1e293b')}
 </svg>`
 }
 
@@ -2309,33 +2309,33 @@ function os103DesignIssuesRingSvg(): string {
   const card = (x: number, y: number, title: string, lines: string[]) => {
     const cx = x + 95
     const body = lines
-      .map((l, i) => `<text x="${cx}" y="${y + 36 + i * 13}" text-anchor="middle" font-size="9.5" fill="#166534" ${halo} ${F}>${l}</text>`)
+      .map((l, i) => `<text x="${cx}" y="${y + 36 + i * 13}" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo} ${F}>${l}</text>`)
       .join('\n  ')
-    return `<rect x="${x}" y="${y}" width="190" height="84" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${cx}" y="${y + 20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo} ${F}>${title}</text>
+    return `<rect x="${x}" y="${y}" width="190" height="84" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="${cx}" y="${y + 20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo} ${F}>${title}</text>
   ${body}`
   }
   return `<svg viewBox="0 0 760 476" role="img" aria-label="The design-issue ring: five cards arranged in a cycle. Failure detection — heartbeat I-am-up beats; an Are-you-up? probe by another route; with no shared memory you learn THAT something failed, never WHICH. Reconfiguration — broadcast the failure, update routing tables, stop using the site, elect a new coordinator; a partition risks two coordinators. Recovery — the repaired site rejoins: notify all, then catch up on routing tables, down-lists, undelivered messages, transaction logs and mail. Transparency — the system should look like a conventional centralized one; the interface must not tell LOCAL from REMOTE. Scalability — adapt to increased load: degrade moderately, saturate later, grow without a redesign. Orange arrows walk a failure clockwise from detection through reconfiguration to recovery; the dashed arrow closes the cycle; the dashed teal link joins the two goals." xmlns="http://www.w3.org/2000/svg">
-  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#0d9488" ${F}>THE DESIGN-ISSUE RING — FIVE CARDS, ONE CYCLE</text>
+  <text x="380" y="24" text-anchor="middle" font-size="13" font-weight="600" fill="#059669" ${F}>THE DESIGN-ISSUE RING — FIVE CARDS, ONE CYCLE</text>
   ${card(285, 80, 'FAILURE DETECTION', ['heartbeat: I-am-up beats; an', 'Are-you-up? probe by another', 'route — with no shared memory', 'you learn THAT, never WHICH'])}
   ${card(437, 189, 'RECONFIGURATION', ['broadcast the failure · update', 'routing tables · stop using the', 'site · elect a new coordinator —', 'a partition risks TWO of them'])}
   ${card(437, 287, 'RECOVERY', ['the repaired site rejoins:', 'notify all, then catch up —', 'routing tables, down-lists,', 'undelivered messages, logs, mail'])}
   ${card(133, 287, 'TRANSPARENCY', ['the system should look like a', 'conventional centralized one —', 'the interface must not tell', 'LOCAL from REMOTE; users roam'])}
   ${card(133, 189, 'SCALABILITY', ['adapt to increased load —', 'degrade moderately, saturate', 'later; grow without a redesign;', 'spares are reliability too'])}
-  <line x1="448" y1="158" x2="492" y2="192" stroke="#ea580c" stroke-width="2"/>
-  ${head(492, 192, 44, 34, '#ea580c')}
-  ${dtext(505, 150, 'the failure walk', 9.5, '#ea580c', '700', 'start')}
-  <line x1="532" y1="274" x2="532" y2="284" stroke="#ea580c" stroke-width="2"/>
-  ${head(532, 288, 0, 1, '#ea580c')}
+  <line x1="448" y1="158" x2="492" y2="192" stroke="#7c3aed" stroke-width="2"/>
+  ${head(492, 192, 44, 34, '#7c3aed')}
+  ${dtext(505, 150, 'the failure walk', 9.5, '#7c3aed', '700', 'start')}
+  <line x1="532" y1="274" x2="532" y2="284" stroke="#7c3aed" stroke-width="2"/>
+  ${head(532, 288, 0, 1, '#7c3aed')}
   <path d="M 443 305 C 420 260 402 210 385 172" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="5 4"/>
   ${head(385, 172, -17, -38, '#d97706')}
-  <line x1="327" y1="329" x2="433" y2="329" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="5 4"/>
-  ${head(327, 329, -1, 0, '#0d9488')}
-  ${head(433, 329, 1, 0, '#0d9488')}
-  ${dtext(380, 348, 'the standing goals', 9.5, '#0f766e', '700')}
-  <rect x="24" y="392" width="712" height="60" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-  ${dtext(380, 416, 'THE CENSUS — FIVE design issues: failure detection · reconfiguration · recovery from failure', 10.5, '#ea580c', '700')}
-  ${dtext(380, 436, 'transparency · scalability — the first three walk a failure; the last two hold the whole system up', 10, '#166534')}
+  <line x1="327" y1="329" x2="433" y2="329" stroke="#059669" stroke-width="1.4" stroke-dasharray="5 4"/>
+  ${head(327, 329, -1, 0, '#059669')}
+  ${head(433, 329, 1, 0, '#059669')}
+  ${dtext(380, 348, 'the standing goals', 9.5, '#334155', '700')}
+  <rect x="24" y="392" width="712" height="60" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  ${dtext(380, 416, 'THE CENSUS — FIVE design issues: failure detection · reconfiguration · recovery from failure', 10.5, '#7c3aed', '700')}
+  ${dtext(380, 436, 'transparency · scalability — the first three walk a failure; the last two hold the whole system up', 10, '#1e293b')}
 </svg>`
 }
 
@@ -2603,16 +2603,16 @@ function os10RCensusSvg(): string {
     const ch = chapters[i]
     const x = 24 + i * 100
     const four = ch.c === 4
-    const fill = four ? '#ffedd5' : '#fef3c7'
-    const stroke = four ? '#ea580c' : '#16a34a'
-    const ink = four ? '#ea580c' : '#166534'
+    const fill = four ? '#e2e8f0' : '#e2e8f0'
+    const stroke = four ? '#7c3aed' : '#2563eb'
+    const ink = four ? '#7c3aed' : '#1e293b'
     cards += `
 <rect x="${x}" y="96" width="90" height="158" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${four ? 1.8 : 1.3}"/>
 <text x="${x + 45}" y="116" text-anchor="middle" font-size="11" font-weight="700" fill="${ink}" ${halo}>${ch.n}</text>`
     for (let j = 0; j < ch.c; j++) {
-      cards += `\n<rect x="${x + 39}" y="${126 + j * 17}" width="12" height="12" rx="3" fill="${four ? '#ea580c' : '#16a34a'}" fill-opacity="0.7"/>`
+      cards += `\n<rect x="${x + 39}" y="${126 + j * 17}" width="12" height="12" rx="3" fill="${four ? '#7c3aed' : '#2563eb'}" fill-opacity="0.7"/>`
     }
-    cards += `\n<text x="${x + 45}" y="243" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo}>${ch.c}</text>`
+    cards += `\n<text x="${x + 45}" y="243" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo}>${ch.c}</text>`
   }
   const seats = [
     {
@@ -2636,21 +2636,21 @@ function os10RCensusSvg(): string {
   for (let i = 0; i < seats.length; i++) {
     const x = 24 + i * 252
     seatCards += `
-<rect x="${x}" y="312" width="240" height="118" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-<text x="${x + 120}" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>${seats[i].t}</text>`
+<rect x="${x}" y="312" width="240" height="118" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+<text x="${x + 120}" y="334" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>${seats[i].t}</text>`
     for (let j = 0; j < seats[i].l.length; j++) {
-      seatCards += `\n<text x="${x + 120}" y="${356 + j * 17}" text-anchor="middle" font-size="10" fill="#166534" ${halo}>${seats[i].l[j]}</text>`
+      seatCards += `\n<text x="${x + 120}" y="${356 + j * 17}" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>${seats[i].l[j]}</text>`
     }
   }
   return `<svg viewBox="0 0 1040 470" role="img" aria-label="The book-completion census: ten chapter cards, each carrying its lesson count as a column of pips — chapters 1 and 2 with five pips, chapter 3 with four, chapters 4 through 8 with five, chapters 9 and 10 with four, the three four-seat chapters edged orange. The summation strip reads 5 plus 5 plus 4 plus 5 plus 5 plus 5 plus 5 plus 5 plus 4 plus 4 equals 47 lessons on 10 of 10 chapters. Beneath it the unit census: seat 10.1 the one-page ladder, ten chapters with flagship mechanisms, the ten-station arc and the Linux census of 1991 and the 80386; seat 10.2 the craft census — the Gantt pair at 13.5 against 9.5, the Banker walk P2 then P3 then P1, the 140-nanosecond EAT and the 16-process fork count; seat 10.3 the doorsteps — the advantages census, the migration trio, the five design issues and the five-nines ladder; and seat 10.R, this review." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="180" cy="72" r="2"/><circle cx="560" cy="66" r="2"/><circle cx="900" cy="74" r="2"/>
     <circle cx="90" cy="290" r="2"/><circle cx="640" cy="296" r="2"/><circle cx="980" cy="288" r="2"/>
   </g>
-  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE BOOK-COMPLETION CENSUS — the OS book closes complete</text>
-  <text x="520" y="56" text-anchor="middle" font-size="11.5" fill="#0d9488" ${halo}>10 of 10 chapters · 47 lessons · the three four-seat chapters: ch.3, ch.9, ch.10</text>${cards}
-  <text x="532" y="286" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534" ${halo}>5 + 5 + <tspan fill="#ea580c">4</tspan> + 5 + 5 + 5 + 5 + 5 + <tspan fill="#ea580c">4</tspan> + <tspan fill="#ea580c">4</tspan> = 47 lessons · 10 of 10 chapters</text>${seatCards}
-  <text x="520" y="456" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the orange edges are the four-seat chapters — every count engine-verified in the pin table; the review seat is a taught lesson, not a colophon</text>
+  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE BOOK-COMPLETION CENSUS — the OS book closes complete</text>
+  <text x="520" y="56" text-anchor="middle" font-size="11.5" fill="#059669" ${halo}>10 of 10 chapters · 47 lessons · the three four-seat chapters: ch.3, ch.9, ch.10</text>${cards}
+  <text x="532" y="286" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>5 + 5 + <tspan fill="#7c3aed">4</tspan> + 5 + 5 + 5 + 5 + 5 + <tspan fill="#7c3aed">4</tspan> + <tspan fill="#7c3aed">4</tspan> = 47 lessons · 10 of 10 chapters</text>${seatCards}
+  <text x="520" y="456" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the orange edges are the four-seat chapters — every count engine-verified in the pin table; the review seat is a taught lesson, not a colophon</text>
 </svg>`
 }
 
@@ -2673,14 +2673,14 @@ function os10RBookMapSvg(): string {
     x: number, y: number, badge: string, name: string,
     l1: string, l2: string, foot: string, hot: boolean,
   ): string => {
-    const fill = hot ? '#ffedd5' : '#fef3c7'
-    const stroke = hot ? '#ea580c' : '#16a34a'
+    const fill = hot ? '#e2e8f0' : '#e2e8f0'
+    const stroke = hot ? '#7c3aed' : '#2563eb'
     return `
 <rect x="${x}" y="${y}" width="176" height="92" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${hot ? 1.8 : 1.3}"/>
-<text x="${x + 10}" y="${y + 17}" font-size="9" font-weight="700" fill="#0d9488" ${halo}>${badge}</text>
-<text x="${x + 10}" y="${y + 34}" font-size="12.5" font-weight="700" fill="#166534" ${halo}>${name}</text>
-<text x="${x + 10}" y="${y + 51}" font-size="10" fill="#166534" ${halo}>${l1}</text>
-<text x="${x + 10}" y="${y + 65}" font-size="10" fill="#166534" ${halo}>${l2}</text>
+<text x="${x + 10}" y="${y + 17}" font-size="9" font-weight="700" fill="#059669" ${halo}>${badge}</text>
+<text x="${x + 10}" y="${y + 34}" font-size="12.5" font-weight="700" fill="#1e293b" ${halo}>${name}</text>
+<text x="${x + 10}" y="${y + 51}" font-size="10" fill="#1e293b" ${halo}>${l1}</text>
+<text x="${x + 10}" y="${y + 65}" font-size="10" fill="#1e293b" ${halo}>${l2}</text>
 <text x="${x + 10}" y="${y + 81}" font-size="9.5" font-style="italic" fill="#d97706" ${halo}>${foot}</text>`
   }
   const row1 = [
@@ -2713,23 +2713,23 @@ function os10RBookMapSvg(): string {
 <polygon points="928,248 923.5,240 932.5,240" fill="#d97706"/>
 <line x1="112" y1="346" x2="112" y2="388" stroke="#d97706" stroke-width="1.6"/>
 <polygon points="112,396 107.5,388 116.5,388" fill="#d97706"/>
-<rect x="24" y="400" width="984" height="112" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
-<text x="516" y="422" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534" ${halo}>THE DOORSTEP — the manager’s arc ends where the network’s begins</text>
-<rect x="44" y="434" width="460" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-<text x="274" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>DISTRIBUTED SYSTEMS — networks the managers</text>
-<text x="274" y="470" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>loosely coupled nodes · the migration trio · the five design issues</text>
-<rect x="528" y="434" width="464" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.3"/>
-<text x="760" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#0f766e" ${halo}>CLOUD COMPUTING — rents the managers at scale</text>
-<text x="760" y="470" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>the IaaS/PaaS/SaaS theory lives in the Cloud Computing book</text>
+<rect x="24" y="400" width="984" height="112" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="516" y="422" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b" ${halo}>THE DOORSTEP — the manager’s arc ends where the network’s begins</text>
+<rect x="44" y="434" width="460" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+<text x="274" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>DISTRIBUTED SYSTEMS — networks the managers</text>
+<text x="274" y="470" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>loosely coupled nodes · the migration trio · the five design issues</text>
+<rect x="528" y="434" width="464" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.3"/>
+<text x="760" y="452" text-anchor="middle" font-size="11" font-weight="700" fill="#334155" ${halo}>CLOUD COMPUTING — rents the managers at scale</text>
+<text x="760" y="470" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>the IaaS/PaaS/SaaS theory lives in the Cloud Computing book</text>
 <text x="516" y="502" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>the case studies continue on the Drive — ch.9’s virtual machines handed over at the door</text>`
   return `<svg viewBox="0 0 1040 560" role="img" aria-label="The book map: the whole arc as one route. Row one runs boot, station 1 with chapter 1’s mode bit and trap census; process, station 2 with chapter 2’s fork/exec/wait and PCB census; schedule, station 3 with chapter 3’s Gantt trace and criteria panel; synchronize, station 4 with chapter 4’s Peterson, semaphores and monitors; deadlock, station 5 with chapter 5’s four conditions and Banker walk. The route folds down to row two: memory, station 6 with chapter 6’s page walk and TLB arithmetic; file, station 7 with chapter 7’s inode ladder and journal replay; practice, station 8 with chapter 8’s single tree and permissions arithmetic; guard, station 9 with chapter 9’s access matrix and hypervisor ladder; synthesis, station 10, chapter 10’s one page, edged orange. Below, the doorstep strip: Distributed Systems, which networks the managers, and Cloud Computing, which rents them at scale, with the case studies continuing on the Drive." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="180" cy="72" r="2"/><circle cx="560" cy="66" r="2"/><circle cx="960" cy="74" r="2"/>
     <circle cx="60" cy="540" r="2"/><circle cx="520" cy="548" r="2"/><circle cx="980" cy="544" r="2"/>
   </g>
-  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE BOOK MAP — the whole arc as one route: ten stations to the doorstep</text>
-  <text x="520" y="56" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis → the doorsteps</text>${body}
-  <text x="520" y="540" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the concept map in one picture: ten stations, eleven edges, one doorstep — every edge named in the walk below</text>
+  <text x="520" y="34" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE BOOK MAP — the whole arc as one route: ten stations to the doorstep</text>
+  <text x="520" y="56" text-anchor="middle" font-size="11" fill="#059669" ${halo}>boot → process → schedule → synchronize → deadlock → memory → file → practice → guard → synthesis → the doorsteps</text>${body}
+  <text x="520" y="540" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the concept map in one picture: ten stations, eleven edges, one doorstep — every edge named in the walk below</text>
 </svg>`
 }
 
@@ -2873,10 +2873,10 @@ function os10RBloodlinesSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const panel = (x: number, y: number, w: number, title: string, l1: string, l2: string, teal: boolean): string => `
-<rect x="${x}" y="${y}" width="${w}" height="62" rx="8" fill="#fef3c7" stroke="${teal ? '#0d9488' : '#16a34a'}" stroke-width="1.3"/>
-<text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${teal ? '#0f766e' : '#166534'}" ${halo}>${title}</text>
-<text x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-size="10" fill="#166534" ${halo}>${l1}</text>
-<text x="${x + w / 2}" y="${y + 52}" text-anchor="middle" font-size="10" fill="#166534" ${halo}>${l2}</text>`
+<rect x="${x}" y="${y}" width="${w}" height="62" rx="8" fill="#e2e8f0" stroke="${teal ? '#059669' : '#2563eb'}" stroke-width="1.3"/>
+<text x="${x + w / 2}" y="${y + 19}" text-anchor="middle" font-size="10.5" font-weight="700" fill="${teal ? '#334155' : '#1e293b'}" ${halo}>${title}</text>
+<text x="${x + w / 2}" y="${y + 37}" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>${l1}</text>
+<text x="${x + w / 2}" y="${y + 52}" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>${l2}</text>`
   const illusions = [
     { t: 'THE MACHINE OF YOUR OWN', l1: 'ch.2’s processes · ch.9’s', l2: 'virtual machines' },
     { t: 'ENDLESS MEMORY', l1: 'ch.6’s page walk and', l2: 'the TLB arithmetic' },
@@ -2887,29 +2887,29 @@ function os10RBloodlinesSvg(): string {
   for (let i = 0; i < illusions.length; i++) {
     const x = 29 + i * 248
     illusionCards += `
-<rect x="${x}" y="352" width="238" height="74" rx="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-<text x="${x + 119}" y="372" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>${illusions[i].t}</text>
-<text x="${x + 119}" y="390" text-anchor="middle" font-size="10" fill="#166534" ${halo}>${illusions[i].l1}</text>
-<text x="${x + 119}" y="405" text-anchor="middle" font-size="10" fill="#166534" ${halo}>${illusions[i].l2}</text>`
+<rect x="${x}" y="352" width="238" height="74" rx="9" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="${x + 119}" y="372" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>${illusions[i].t}</text>
+<text x="${x + 119}" y="390" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>${illusions[i].l1}</text>
+<text x="${x + 119}" y="405" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>${illusions[i].l2}</text>`
   }
   return `<svg viewBox="0 0 1040 470" role="img" aria-label="The bloodlines recalled, in three bands. Band one: bloodline 1, convenience against efficiency — chapter 1’s two products; convenience is a machine of your own, clean abstractions, named files, one keystroke at a time; efficiency is multiplexing the real machine, the CPU, memory and devices kept always busy. Band two: bloodline 2, mechanism against policy, the split through every chapter — the mechanisms the semaphore, the page table, the inode, the access matrix, the fixed machinery; the policies whom to wake, which page to replace, whom to admit, which rights to grant. Band three: bloodline 3, the manager as illusionist — four manufactured illusions: the machine of your own from chapter 2’s processes and chapter 9’s virtual machines; endless memory from chapter 6’s page walk and TLB arithmetic; permanent named files from chapter 7’s inode and chapter 8’s single tree; the guarded guard from chapter 9’s matrix, the rings and the hypervisor ladder." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="68" r="2"/><circle cx="600" cy="62" r="2"/><circle cx="960" cy="70" r="2"/>
     <circle cx="80" cy="448" r="2"/><circle cx="520" cy="456" r="2"/><circle cx="980" cy="452" r="2"/>
   </g>
-  <text x="520" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE BLOODLINES RECALLED — three lines running through all ten chapters</text>
-  <text x="520" y="54" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>what ch.1 promised, the nine chapters after it kept paying — and the review now collects</text>
-  <rect x="24" y="76" width="984" height="108" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="44" y="98" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>BLOODLINE 1 · CONVENIENCE against EFFICIENCY — ch.1’s two products</text>
+  <text x="520" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE BLOODLINES RECALLED — three lines running through all ten chapters</text>
+  <text x="520" y="54" text-anchor="middle" font-size="11" fill="#059669" ${halo}>what ch.1 promised, the nine chapters after it kept paying — and the review now collects</text>
+  <rect x="24" y="76" width="984" height="108" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="44" y="98" font-size="11.5" font-weight="700" fill="#334155" ${halo}>BLOODLINE 1 · CONVENIENCE against EFFICIENCY — ch.1’s two products</text>
   ${panel(44, 108, 450, 'CONVENIENCE — the product sold', 'a machine of your own: clean abstractions,', 'named files, one keystroke at a time', false)}
   ${panel(538, 108, 450, 'EFFICIENCY — the product paid for', 'multiplexing the real machine: the CPU,', 'memory and devices kept always busy', true)}
-  <rect x="24" y="196" width="984" height="108" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="44" y="218" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>BLOODLINE 2 · MECHANISM against POLICY — the split through every chapter</text>
+  <rect x="24" y="196" width="984" height="108" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="44" y="218" font-size="11.5" font-weight="700" fill="#334155" ${halo}>BLOODLINE 2 · MECHANISM against POLICY — the split through every chapter</text>
   ${panel(44, 228, 450, 'THE MECHANISMS — what the book built', 'the semaphore · the page table · the inode ·', 'the access matrix — the fixed machinery', false)}
   ${panel(538, 228, 450, 'THE POLICIES — what the book decided', 'whom to wake · which page to replace ·', 'whom to admit · which rights to grant', true)}
-  <rect x="24" y="316" width="984" height="118" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="44" y="338" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>BLOODLINE 3 · THE MANAGER AS ILLUSIONIST — every illusion the book manufactured</text>${illusionCards}
-  <text x="520" y="456" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>convenience sells the illusion, efficiency pays for it · the mechanism builds, the policy decides · the guard, in the end, guards the guard</text>
+  <rect x="24" y="316" width="984" height="118" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="44" y="338" font-size="11.5" font-weight="700" fill="#334155" ${halo}>BLOODLINE 3 · THE MANAGER AS ILLUSIONIST — every illusion the book manufactured</text>${illusionCards}
+  <text x="520" y="456" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>convenience sells the illusion, efficiency pays for it · the mechanism builds, the policy decides · the guard, in the end, guards the guard</text>
 </svg>`
 }
 
@@ -2960,24 +2960,24 @@ function os10RWeekSvg(): string {
     const x = 24 + i * 142
     const hot = i === 6
     cards += `
-<rect x="${x}" y="80" width="134" height="310" rx="10" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.3}"/>
-<rect x="${x}" y="80" width="134" height="30" rx="10" fill="${hot ? '#ea580c' : '#0f766e'}"/>
-<rect x="${x}" y="96" width="134" height="14" fill="${hot ? '#ea580c' : '#0f766e'}"/>
+<rect x="${x}" y="80" width="134" height="310" rx="10" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.3}"/>
+<rect x="${x}" y="80" width="134" height="30" rx="10" fill="${hot ? '#7c3aed' : '#334155'}"/>
+<rect x="${x}" y="96" width="134" height="14" fill="${hot ? '#7c3aed' : '#334155'}"/>
 <text x="${x + 67}" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">${d.n}</text>
-<text x="${x + 67}" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#166534" ${halo}>${d.t}</text>`
+<text x="${x + 67}" y="130" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b" ${halo}>${d.t}</text>`
     for (let j = 0; j < d.l.length; j++) {
-      cards += `\n<text x="${x + 67}" y="${156 + j * 16}" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>${d.l[j]}</text>`
+      cards += `\n<text x="${x + 67}" y="${156 + j * 16}" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>${d.l[j]}</text>`
     }
   }
   return `<svg viewBox="0 0 1040 480" role="img" aria-label="The spaced-repetition week plan: seven day cards. Day 1, the ladder — the one-page ladder cold, ten chapters with flagship mechanisms, the ten-station arc from boot to synthesis said aloud unaided. Day 2, the process station — chapter 2’s fork, exec, wait and the PCB census, the fork arithmetic 2 to the fourth equals 16 processes, 15 children plus the original. Day 3, the scheduling craft — chapter 3’s Gantt traces, the W X Y Z cousin priced both ways, 13.5 against 9.5, SJF saving 16 wait-seconds. Day 4, the memory craft — chapter 6’s page walk and TLB arithmetic, TLB 20 nanoseconds, memory 100, hit rate 80 percent, EAT 140 nanoseconds. Day 5, the file and practice stations — chapter 7’s inode ladder and journal replay, chapter 8’s single tree, /etc and /dev, the permissions arithmetic. Day 6, the guard and the doorsteps — chapter 9’s access matrix and hypervisor ladder, the migration trio, the five design issues, the nines ladder 8.76 hours down to 5.256 minutes. Day 7, the whole book cold — every census, the 10-of-10, 47-lesson shape, the concept map edge to edge, the quiz keys, the shelf doorstep." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="68" r="2"/><circle cx="600" cy="62" r="2"/><circle cx="960" cy="70" r="2"/>
     <circle cx="80" cy="462" r="2"/><circle cx="520" cy="468" r="2"/><circle cx="980" cy="464" r="2"/>
   </g>
-  <text x="520" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE SPACED-REPETITION WEEK PLAN — seven days from the ladder to the whole book cold</text>
-  <text x="520" y="54" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>each day rehearses PRODUCTION: draw the trace, fill the table, run the arithmetic — never recognition</text>${cards}
-  <text x="520" y="414" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>the pinned numbers reappear every day: 2⁴ = 16 · 13.5 vs 9.5 · 16 wait-seconds · EAT 140 ns · 525.6 min → 5.256 min · 47 lessons</text>
-  <text x="520" y="436" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>day 7 is the book-completion rehearsal — the whole arc from boot to doorstep, unaided; then rest, and the shelf’s next stop</text>
+  <text x="520" y="32" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE SPACED-REPETITION WEEK PLAN — seven days from the ladder to the whole book cold</text>
+  <text x="520" y="54" text-anchor="middle" font-size="11" fill="#059669" ${halo}>each day rehearses PRODUCTION: draw the trace, fill the table, run the arithmetic — never recognition</text>${cards}
+  <text x="520" y="414" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>the pinned numbers reappear every day: 2⁴ = 16 · 13.5 vs 9.5 · 16 wait-seconds · EAT 140 ns · 525.6 min → 5.256 min · 47 lessons</text>
+  <text x="520" y="436" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>day 7 is the book-completion rehearsal — the whole arc from boot to doorstep, unaided; then rest, and the shelf’s next stop</text>
 </svg>`
 }
 
@@ -3130,28 +3130,28 @@ function os10RCraftPanelSvg(): string {
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const x0 = 70
   const sc = 20
-  const colors = ['#16a34a', '#d97706', '#0d9488', '#ea580c']
+  const colors = ['#2563eb', '#d97706', '#059669', '#7c3aed']
   const seg = (t1: number, t2: number, y: number, label: string, color: string): string => {
     const xa = x0 + t1 * sc
     const w = (t2 - t1) * sc
     return `
 <rect x="${xa}" y="${y}" width="${w}" height="32" rx="4" fill="${color}" fill-opacity="0.16" stroke="${color}" stroke-width="1.4"/>
-<text x="${xa + w / 2}" y="${y + 20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#166534" ${halo}>${label}</text>`
+<text x="${xa + w / 2}" y="${y + 20}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>${label}</text>`
   }
   const under = (t1: number, t2: number, y: number, w: string, ta: string): string => {
     const cx = x0 + ((t1 + t2) / 2) * sc
-    return `\n<text x="${cx}" y="${y}" text-anchor="middle" font-size="9.5" fill="#166534" ${halo}>${w}</text>\n<text x="${cx}" y="${y + 15}" text-anchor="middle" font-size="9.5" fill="#0d9488" ${halo}>${ta}</text>`
+    return `\n<text x="${cx}" y="${y}" text-anchor="middle" font-size="9.5" fill="#1e293b" ${halo}>${w}</text>\n<text x="${cx}" y="${y + 15}" text-anchor="middle" font-size="9.5" fill="#059669" ${halo}>${ta}</text>`
   }
   const ticks = (y: number, ty: number): string => {
     let t = ''
     for (let v = 0; v <= 30; v += 6) {
       const x = x0 + v * sc
-      t += `\n<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 6}" stroke="#0d9488" stroke-width="1.2"/><text x="${x}" y="${ty}" text-anchor="middle" font-size="9.5" fill="#0f766e" ${halo}>${v}</text>`
+      t += `\n<line x1="${x}" y1="${y}" x2="${x}" y2="${y + 6}" stroke="#059669" stroke-width="1.2"/><text x="${x}" y="${ty}" text-anchor="middle" font-size="9.5" fill="#334155" ${halo}>${v}</text>`
     }
     return t
   }
   let body = ''
-  body += `\n<text x="70" y="84" font-size="10.5" font-weight="700" fill="#166534" ${halo}>FCFS — order M, N, O, P</text>`
+  body += `\n<text x="70" y="84" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>FCFS — order M, N, O, P</text>`
   body += `\n<text x="670" y="84" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>avg wait 11.25 · avg turnaround 18.75</text>`
   body += seg(0, 6, 94, 'M · 6', colors[0])
   body += seg(6, 18, 94, 'N · 12', colors[1])
@@ -3162,7 +3162,7 @@ function os10RCraftPanelSvg(): string {
   body += under(18, 21, 138, 'w 18', 'TA 21')
   body += under(21, 30, 138, 'w 21', 'TA 30')
   body += ticks(166, 182)
-  body += `\n<text x="70" y="208" font-size="10.5" font-weight="700" fill="#166534" ${halo}>SJF — order O, M, P, N</text>`
+  body += `\n<text x="70" y="208" font-size="10.5" font-weight="700" fill="#1e293b" ${halo}>SJF — order O, M, P, N</text>`
   body += `\n<text x="670" y="208" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>avg wait 7.5 · avg turnaround 15</text>`
   body += seg(0, 3, 218, 'O · 3', colors[2])
   body += seg(3, 9, 218, 'M · 6', colors[0])
@@ -3185,24 +3185,24 @@ function os10RCraftPanelSvg(): string {
   ]
   let ledgerText = ''
   for (let i = 0; i < ledger.length; i++) {
-    ledgerText += `\n<text x="716" y="${130 + i * 24}" font-size="10.5" fill="#166534" ${halo}>${ledger[i]}</text>`
+    ledgerText += `\n<text x="716" y="${130 + i * 24}" font-size="10.5" fill="#1e293b" ${halo}>${ledger[i]}</text>`
   }
   return `<svg viewBox="0 0 1040 456" role="img" aria-label="The Gantt cousin priced both ways on a common zero-to-thirty time axis. The FCFS trace runs M for 6, then N for 12, then O for 3, then P for 9 — waits 0, 6, 18 and 21, turnarounds 6, 18, 21 and 30, average wait 11.25 and average turnaround 18.75. The SJF trace runs O, M, P, N — waits 0, 3, 9 and 18, turnarounds 3, 9, 18 and 30, average wait 7.5 and average turnaround 15. The worked ledger at the right: FCFS waits 0 plus 6 plus 18 plus 21 equals 45, average 11.25; FCFS turnarounds sum 75, average 18.75; SJF waits sum 30, average 7.5; SJF turnarounds sum 60, average 15; saved 45 minus 30 equals 15 wait-seconds; the average gap 11.25 minus 7.5 equals 3.75; and the check — each average turnaround equals its average wait plus the 7.5 mean burst, 18.75 and 15 both closing." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="70" r="2"/><circle cx="600" cy="64" r="2"/><circle cx="980" cy="72" r="2"/>
     <circle cx="80" cy="440" r="2"/><circle cx="520" cy="448" r="2"/><circle cx="960" cy="444" r="2"/>
   </g>
-  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE GANTT COUSIN, PRICED BOTH WAYS — M 6 · N 12 · O 3 · P 9, all arrive 0</text>
-  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>a fresh workload, our own — the method is the pinned W/X/Y/Z census’s, the operands are new</text>${body}
-  <rect x="700" y="84" width="316" height="360" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="858" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#0f766e" ${halo}>THE LEDGER, WORKED</text>${ledgerText}
-  <text x="716" y="332" font-size="11" font-weight="700" fill="#ea580c" ${halo}>saved: 45 − 30 = 15 wait-seconds</text>
-  <text x="716" y="356" font-size="11" font-weight="700" fill="#ea580c" ${halo}>the gap: 11.25 − 7.5 = 3.75</text>
-  <text x="716" y="384" font-size="10.5" fill="#166534" ${halo}>the check: each avg TA = its</text>
-  <text x="716" y="400" font-size="10.5" fill="#166534" ${halo}>avg wait + 7.5, the mean burst —</text>
-  <text x="716" y="416" font-size="10.5" fill="#166534" ${halo}>11.25 + 7.5 = 18.75 · 7.5 + 7.5 = 15</text>
-  <text x="375" y="344" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the same workload, two orders — the short job first is the whole trick</text>
-  <text x="375" y="366" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>the pinned shape: 13.5 vs 9.5, 16 saved, gap 4.0 — the cousin: 11.25 vs 7.5, 15 saved, gap 3.75</text>
+  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE GANTT COUSIN, PRICED BOTH WAYS — M 6 · N 12 · O 3 · P 9, all arrive 0</text>
+  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#059669" ${halo}>a fresh workload, our own — the method is the pinned W/X/Y/Z census’s, the operands are new</text>${body}
+  <rect x="700" y="84" width="316" height="360" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="858" y="106" text-anchor="middle" font-size="12" font-weight="700" fill="#334155" ${halo}>THE LEDGER, WORKED</text>${ledgerText}
+  <text x="716" y="332" font-size="11" font-weight="700" fill="#7c3aed" ${halo}>saved: 45 − 30 = 15 wait-seconds</text>
+  <text x="716" y="356" font-size="11" font-weight="700" fill="#7c3aed" ${halo}>the gap: 11.25 − 7.5 = 3.75</text>
+  <text x="716" y="384" font-size="10.5" fill="#1e293b" ${halo}>the check: each avg TA = its</text>
+  <text x="716" y="400" font-size="10.5" fill="#1e293b" ${halo}>avg wait + 7.5, the mean burst —</text>
+  <text x="716" y="416" font-size="10.5" fill="#1e293b" ${halo}>11.25 + 7.5 = 18.75 · 7.5 + 7.5 = 15</text>
+  <text x="375" y="344" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the same workload, two orders — the short job first is the whole trick</text>
+  <text x="375" y="366" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>the pinned shape: 13.5 vs 9.5, 16 saved, gap 4.0 — the cousin: 11.25 vs 7.5, 15 saved, gap 3.75</text>
 </svg>`
 }
 
@@ -3230,25 +3230,25 @@ function os10RNinesCousinSvg(): string {
     const r = rungs[i]
     const y = 92 + i * 56
     const w = Math.round((r.log / 3.7206) * 560)
-    const fill = r.hot ? '#ffedd5' : '#fef3c7'
-    const stroke = r.hot ? '#ea580c' : '#16a34a'
-    const ink = r.hot ? '#ea580c' : '#166534'
+    const fill = r.hot ? '#e2e8f0' : '#e2e8f0'
+    const stroke = r.hot ? '#7c3aed' : '#2563eb'
+    const ink = r.hot ? '#7c3aed' : '#1e293b'
     body += `
 <rect x="${bx}" y="${y}" width="${w}" height="30" rx="6" fill="${fill}" stroke="${stroke}" stroke-width="${r.hot ? 1.8 : 1.3}"/>
 <text x="24" y="${y + 20}" font-size="11" font-weight="700" fill="${ink}" ${halo}>${r.label}</text>
 <text x="${bx + w + 12}" y="${y + 20}" font-size="11" font-weight="700" fill="${ink}" ${halo}>${r.value}</text>`
   }
   return `<svg viewBox="0 0 1040 444" role="img" aria-label="The new rung priced on the five-nines ladder, bars log-scaled. Two nines, 99%, gives 5,256 minutes — 3.65 days down per year. Three nines, 99.9%, gives 525.6 minutes — 8.76 hours. The new rung, 99.95%, in orange: 525,600 times 0.0005 equals 262.8 minutes — 4.38 hours, exactly half the three-nines figure. Four nines, 99.99%, gives 52.56 minutes. Five nines, 99.999%, gives 5.256 minutes. The arithmetic strip beneath: the new rung worked as 525,600 times 0.0005 equals 262.8 minutes, converted 262.8 divided by 60 equals 4.38 hours; and the ladder still spans 5,256 divided by 5.256 equals a 1,000-fold difference from two nines to five — each added nine divides the downtime by ten." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="70" r="2"/><circle cx="600" cy="64" r="2"/><circle cx="980" cy="72" r="2"/>
     <circle cx="60" cy="424" r="2"/><circle cx="520" cy="432" r="2"/><circle cx="960" cy="428" r="2"/>
   </g>
-  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE NINES COUSIN — a new rung priced on the five-nines ladder</text>
-  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>525,600 minutes per year · bar lengths log-scaled · the new rung in orange</text>${body}
-  <rect x="24" y="364" width="984" height="54" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="516" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo}>the new rung worked: 525,600 × 0.0005 = 262.8 minutes → 262.8 ÷ 60 = 4.38 hours down per year</text>
-  <text x="516" y="406" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>exactly half of three nines’ 525.6 minutes — and the ladder still spans 5,256 ÷ 5.256 = 1,000× from two nines to five</text>
-  <text x="520" y="436" text-anchor="middle" font-size="10.5" fill="#0d9488" ${halo}>each added nine divides the downtime by ten — 3.65 days · 8.76 hours · 52.56 minutes · 5.256 minutes</text>
+  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE NINES COUSIN — a new rung priced on the five-nines ladder</text>
+  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#059669" ${halo}>525,600 minutes per year · bar lengths log-scaled · the new rung in orange</text>${body}
+  <rect x="24" y="364" width="984" height="54" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="516" y="386" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo}>the new rung worked: 525,600 × 0.0005 = 262.8 minutes → 262.8 ÷ 60 = 4.38 hours down per year</text>
+  <text x="516" y="406" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>exactly half of three nines’ 525.6 minutes — and the ladder still spans 5,256 ÷ 5.256 = 1,000× from two nines to five</text>
+  <text x="520" y="436" text-anchor="middle" font-size="10.5" fill="#059669" ${halo}>each added nine divides the downtime by ten — 3.65 days · 8.76 hours · 52.56 minutes · 5.256 minutes</text>
 </svg>`
 }
 
@@ -3278,39 +3278,39 @@ function os10RShelfSvg(): string {
   ]
   let rows = ''
   for (let i = 0; i < chapters.length; i++) {
-    rows += `\n<text x="40" y="${128 + i * 19}" font-size="10" fill="#166534" ${halo}>${chapters[i]}</text>`
+    rows += `\n<text x="40" y="${128 + i * 19}" font-size="10" fill="#1e293b" ${halo}>${chapters[i]}</text>`
   }
   return `<svg viewBox="0 0 1040 444" role="img" aria-label="The shelf doorstep: the OS book complete at left — ten chapter chips from chapter 1’s mode bit with 5 seats, chapter 2’s fork and PCB with 5, chapter 3’s Gantt trace with 4, chapter 4’s critical section with 5, chapter 5’s Banker walk with 5, chapter 6’s page walk with 5, chapter 7’s inode ladder with 5, chapter 8’s single tree with 5, chapter 9’s access matrix with 4, chapter 10’s synthesis with 4 — the badge reading 10 of 10 chapters, 47 lessons. Two arrows lead to the named next stops: Distributed Systems, which networks the managers — loosely coupled nodes on a communication network, the migration trio, the five design issues, the distributed file system line; and Cloud Computing, which rents the managers at scale — the IaaS, PaaS and SaaS theory belonging to the Cloud Computing book, declared here and not duplicated. Beneath, the chip: the case studies continue on the Drive — the Linux census of 1991 and the 80386 walks on beside the reader." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="200" cy="68" r="2"/><circle cx="620" cy="62" r="2"/><circle cx="980" cy="70" r="2"/>
     <circle cx="60" cy="428" r="2"/><circle cx="520" cy="436" r="2"/><circle cx="960" cy="432" r="2"/>
   </g>
-  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#166534" ${halo}>THE SHELF DOORSTEP — the OS book closed, the next stops named</text>
-  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#0d9488" ${halo}>the manager’s arc ends where the network’s begins</text>
-  <rect x="24" y="80" width="310" height="280" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-  <text x="179" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#166534" ${halo}>THE OS BOOK — COMPLETE</text>${rows}
-  <rect x="54" y="320" width="250" height="26" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="179" y="337" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo}>10 of 10 · 47 lessons</text>
+  <text x="520" y="30" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b" ${halo}>THE SHELF DOORSTEP — the OS book closed, the next stops named</text>
+  <text x="520" y="52" text-anchor="middle" font-size="11" fill="#059669" ${halo}>the manager’s arc ends where the network’s begins</text>
+  <rect x="24" y="80" width="310" height="280" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="179" y="104" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" ${halo}>THE OS BOOK — COMPLETE</text>${rows}
+  <rect x="54" y="320" width="250" height="26" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="179" y="337" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo}>10 of 10 · 47 lessons</text>
   <line x1="338" y1="145" x2="592" y2="145" stroke="#d97706" stroke-width="1.6"/>
   <polygon points="600,145 592,140.5 592,149.5" fill="#d97706"/>
   <line x1="338" y1="295" x2="592" y2="295" stroke="#d97706" stroke-width="1.6"/>
   <polygon points="600,295 592,290.5 592,299.5" fill="#d97706"/>
-  <rect x="600" y="80" width="416" height="130" rx="10" fill="#ffedd5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="808" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>DISTRIBUTED SYSTEMS</text>
+  <rect x="600" y="80" width="416" height="130" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="808" y="104" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>DISTRIBUTED SYSTEMS</text>
   <text x="808" y="120" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>networks the managers</text>
-  <text x="808" y="140" text-anchor="middle" font-size="10" fill="#166534" ${halo}>loosely coupled nodes on a</text>
-  <text x="808" y="156" text-anchor="middle" font-size="10" fill="#166534" ${halo}>communication network · the</text>
-  <text x="808" y="172" text-anchor="middle" font-size="10" fill="#166534" ${halo}>migration trio · the five</text>
-  <text x="808" y="188" text-anchor="middle" font-size="10" fill="#166534" ${halo}>design issues · the DFS line</text>
-  <rect x="600" y="230" width="416" height="130" rx="10" fill="#ffedd5" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="808" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f766e" ${halo}>CLOUD COMPUTING</text>
+  <text x="808" y="140" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>loosely coupled nodes on a</text>
+  <text x="808" y="156" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>communication network · the</text>
+  <text x="808" y="172" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>migration trio · the five</text>
+  <text x="808" y="188" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>design issues · the DFS line</text>
+  <rect x="600" y="230" width="416" height="130" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="808" y="254" text-anchor="middle" font-size="12.5" font-weight="700" fill="#334155" ${halo}>CLOUD COMPUTING</text>
   <text x="808" y="270" text-anchor="middle" font-size="10.5" font-weight="700" fill="#d97706" ${halo}>rents the managers at scale</text>
-  <text x="808" y="290" text-anchor="middle" font-size="10" fill="#166534" ${halo}>the IaaS/PaaS/SaaS theory</text>
-  <text x="808" y="306" text-anchor="middle" font-size="10" fill="#166534" ${halo}>belongs to the Cloud</text>
-  <text x="808" y="322" text-anchor="middle" font-size="10" fill="#166534" ${halo}>Computing book — declared,</text>
-  <text x="808" y="338" text-anchor="middle" font-size="10" fill="#166534" ${halo}>not duplicated</text>
-  <rect x="24" y="380" width="984" height="44" rx="10" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
-  <text x="516" y="406" text-anchor="middle" font-size="11" font-weight="700" fill="#166534" ${halo}>THE CASE STUDIES CONTINUE ON THE DRIVE — the Linux census (1991, the 80386) walks on beside you</text>
+  <text x="808" y="290" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>the IaaS/PaaS/SaaS theory</text>
+  <text x="808" y="306" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>belongs to the Cloud</text>
+  <text x="808" y="322" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>Computing book — declared,</text>
+  <text x="808" y="338" text-anchor="middle" font-size="10" fill="#1e293b" ${halo}>not duplicated</text>
+  <rect x="24" y="380" width="984" height="44" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <text x="516" y="406" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b" ${halo}>THE CASE STUDIES CONTINUE ON THE DRIVE — the Linux census (1991, the 80386) walks on beside you</text>
 </svg>`
 }
 

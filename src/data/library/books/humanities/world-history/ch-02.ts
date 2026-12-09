@@ -32,7 +32,7 @@ import type { Chapter, Lesson } from '../../../types'
 /* ================================================================== */
 /* lesson 2.1 — from docs/research/wh-ch02-wip/part-wh201.ts            */
 /* ================================================================== */
-const c21 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c21 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f21 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh2ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -457,7 +457,7 @@ export const lessonWh201: Lesson = {
  * Palette c22 + font f22 + helpers wh2B* — same 14 hexes as ch.1's c11. SVG law:
  * text plain, minus U+2212, years plain, font-size 11–14.5, strokes >= 1.2. */
 
-const c22 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c22 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f22 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh2BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -903,7 +903,7 @@ export const lessonWh202: Lesson = {
 /* ================================================================== */
 /* lesson 2.3 — from docs/research/wh-ch02-wip/part-wh203.ts            */
 /* ================================================================== */
-const c23 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c23 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f23 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh2CSvg = (w: number, h: number, label: string, body: string | string[]): string =>

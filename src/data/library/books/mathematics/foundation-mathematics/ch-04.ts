@@ -228,12 +228,12 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="116">1</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="116">2</text>
     </g>
-    <circle cx="250" cy="70" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">3/4</text>
-    <circle cx="490" cy="70" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="48" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 = 1 3/4</text>
+    <circle cx="250" cy="70" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="48" text-anchor="middle" fill="#7c3aed" font-weight="700">3/4</text>
+    <circle cx="490" cy="70" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490" y="48" text-anchor="middle" fill="#7c3aed" font-weight="700">7/4 = 1 3/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="290" y="155" text-anchor="middle" opacity="0.8">the gap between 1 and 2, magnified</text>
-    <line x1="490" y1="76" x2="535" y2="204" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
+    <line x1="490" y1="76" x2="535" y2="204" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.5"/>
     <line x1="70" y1="210" x2="690" y2="210" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1.5">
       <line x1="70" y1="202" x2="70" y2="218"/>
@@ -261,8 +261,8 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="256">1</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="256">2</text>
     </g>
-    <circle cx="535" cy="210" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="188" text-anchor="middle" fill="#ea580c" font-weight="700">7/4 again</text>
+    <circle cx="535" cy="210" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="188" text-anchor="middle" fill="#7c3aed" font-weight="700">7/4 again</text>
   </g>
 </svg>`,
         },
@@ -391,7 +391,7 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="30">the last 1/6</text>
     </g>
     <rect x="70" y="60" width="620" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="60" width="103.33" height="56"/>
       <rect x="173.33" y="60" width="103.33" height="56"/>
       <rect x="276.67" y="60" width="103.33" height="56"/>
@@ -603,9 +603,9 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three wardrobe bins sorting the fractions of this exercise: the proper bin holds 4/15 and 3/11 between 0 and 1, the frontier bin holds 8/8 and 9/9 worth exactly 1, the improper bin holds 13/6, 11/3 and 15/4 worth at least one whole">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">the question's fractions, sorted by the wardrobe key: numerator against denominator</text>
-    <rect x="70" y="48" width="200" height="150" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
-    <rect x="280" y="48" width="200" height="150" rx="8" fill="#0f766e" opacity="0.1" stroke="#0f766e" stroke-width="1.5"/>
-    <rect x="490" y="48" width="200" height="150" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="70" y="48" width="200" height="150" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="280" y="48" width="200" height="150" rx="8" fill="#334155" opacity="0.1" stroke="#334155" stroke-width="1.5"/>
+    <rect x="490" y="48" width="200" height="150" rx="8" fill="#7c3aed" opacity="0.1" stroke="#7c3aed" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="76" text-anchor="middle" font-size="15" font-weight="700">PROPER</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="96" text-anchor="middle" font-size="12" opacity="0.85">worth less than 1 whole</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="126" text-anchor="middle">4/15 — between 0 and 1</text>
@@ -661,10 +661,10 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="94">3</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="94">4</text>
     </g>
-    <circle cx="318" cy="64" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="42" text-anchor="middle" fill="#ea580c" font-weight="700">17/5 = 3 2/5</text>
-    <rect x="145" y="120" width="470" height="70" rx="8" fill="#0f766e" opacity="0.1" stroke="#0f766e" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="149" text-anchor="middle" font-size="16" font-weight="700">17 = <tspan fill="#0f766e">3</tspan> × 5 + <tspan fill="#ea580c">2</tspan></text>
+    <circle cx="318" cy="64" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="42" text-anchor="middle" fill="#7c3aed" font-weight="700">17/5 = 3 2/5</text>
+    <rect x="145" y="120" width="470" height="70" rx="8" fill="#334155" opacity="0.1" stroke="#334155" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="149" text-anchor="middle" font-size="16" font-weight="700">17 = <tspan fill="#334155">3</tspan> × 5 + <tspan fill="#7c3aed">2</tspan></text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="175" text-anchor="middle" font-size="12.5" opacity="0.9">quotient 3 → the 3 wholes · remainder 2 over divisor 5 → the 2/5 more</text>
   </g>
 </svg>`,
@@ -695,7 +695,7 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of four equal shares of 21 making 84: the first three shares shaded and taken as 3 times 21 equals 63, the fourth share left untaken">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" opacity="0.8">the quantity 84, split into 4 equal shares of 21 each</text>
-    <g fill="#f59e0b" opacity="0.18">
+    <g fill="#d97706" opacity="0.18">
       <rect x="70" y="50" width="155" height="56"/>
       <rect x="225" y="50" width="155" height="56"/>
       <rect x="380" y="50" width="155" height="56"/>
@@ -712,12 +712,12 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="85">21</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.5" y="85">21</text>
     </g>
-    <g stroke="#ea580c" stroke-width="1.5">
+    <g stroke="#7c3aed" stroke-width="1.5">
       <line x1="70" y1="128" x2="535" y2="128"/>
       <line x1="70" y1="124" x2="70" y2="132"/>
       <line x1="535" y1="124" x2="535" y2="132"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302.5" y="156" text-anchor="middle" fill="#ea580c" font-weight="700">3 shares taken: 3 × 21 = 63</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="302.5" y="156" text-anchor="middle" fill="#7c3aed" font-weight="700">3 shares taken: 3 × 21 = 63</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.5" y="156" text-anchor="middle" font-size="12" opacity="0.85">the untaken share</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="192" text-anchor="middle" font-size="12" opacity="0.85">the shares rebuild the whole: 63 and 21 make 84</text>
   </g>
@@ -747,7 +747,7 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="176">1 whole</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="212">1 whole</text>
     </g>
-    <g fill="#f59e0b" opacity="0.15">
+    <g fill="#d97706" opacity="0.15">
       <rect x="70" y="50" width="620" height="28"/>
       <rect x="70" y="86" width="620" height="28"/>
       <rect x="70" y="122" width="620" height="28"/>
@@ -810,21 +810,21 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 205" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of twenty equal cells: five shaded amber as one quarter, one shaded teal as one twentieth, fourteen unshaded — six twentieths shaded in all, which is three tenths">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" opacity="0.8">the common bar: one whole cut into 20 equal twentieths</text>
-    <g stroke="#f59e0b" stroke-width="1.5">
+    <g stroke="#d97706" stroke-width="1.5">
       <line x1="70" y1="42" x2="225" y2="42"/>
       <line x1="70" y1="38" x2="70" y2="46"/>
       <line x1="225" y1="38" x2="225" y2="46"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="147.5" y="60" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">1/4 — 5 cells</text>
-    <g stroke="#0f766e" stroke-width="1.5">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="147.5" y="60" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="700">1/4 — 5 cells</text>
+    <g stroke="#334155" stroke-width="1.5">
       <line x1="225" y1="42" x2="256" y2="42"/>
       <line x1="256" y1="38" x2="256" y2="46"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240.5" y="60" text-anchor="middle" font-size="12.5" fill="#0f766e" font-weight="700">1/20 — 1 cell</text>
-    <g fill="#f59e0b" opacity="0.2">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240.5" y="60" text-anchor="middle" font-size="12.5" fill="#334155" font-weight="700">1/20 — 1 cell</text>
+    <g fill="#d97706" opacity="0.2">
       <rect x="70" y="70" width="155" height="56"/>
     </g>
-    <g fill="#0f766e" opacity="0.2">
+    <g fill="#334155" opacity="0.2">
       <rect x="225" y="70" width="31" height="56"/>
     </g>
     <rect x="70" y="70" width="620" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -832,7 +832,7 @@ export const chapter04: Chapter = {
       <line x1="101" y1="70" x2="101" y2="126"/><line x1="132" y1="70" x2="132" y2="126"/><line x1="163" y1="70" x2="163" y2="126"/><line x1="194" y1="70" x2="194" y2="126"/>
       <line x1="256" y1="70" x2="256" y2="126"/><line x1="287" y1="70" x2="287" y2="126"/><line x1="318" y1="70" x2="318" y2="126"/><line x1="349" y1="70" x2="349" y2="126"/><line x1="380" y1="70" x2="380" y2="126"/><line x1="411" y1="70" x2="411" y2="126"/><line x1="442" y1="70" x2="442" y2="126"/><line x1="473" y1="70" x2="473" y2="126"/><line x1="504" y1="70" x2="504" y2="126"/><line x1="535" y1="70" x2="535" y2="126"/><line x1="566" y1="70" x2="566" y2="126"/><line x1="597" y1="70" x2="597" y2="126"/><line x1="628" y1="70" x2="628" y2="126"/><line x1="659" y1="70" x2="659" y2="126"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="163" y="150" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">6 of 20 cells shaded</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="163" y="150" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="700">6 of 20 cells shaded</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="473" y="150" text-anchor="middle" font-size="12.5" opacity="0.85">14 unshaded = 7/10 of the bar</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="182" text-anchor="middle" font-weight="700">1/4 + 1/20 = 5/20 + 1/20 = 6/20 = 3/10</text>
   </g>
@@ -878,26 +878,26 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="586.67" y="96">0.445</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="96">0.45</text>
     </g>
-    <circle cx="247.14" cy="66" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247.14" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">3/7 ≈ 0.42857</text>
-    <circle cx="431.67" cy="66" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">7/16 = 0.4375</text>
-    <circle cx="483.33" cy="66" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="24" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">11/25 = 0.44</text>
-    <circle cx="575.19" cy="66" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575.19" y="44" text-anchor="middle" fill="#ea580c" font-weight="700" font-size="12.5">4/9 ≈ 0.44444</text>
-    <g stroke="#f59e0b" stroke-width="1.5">
+    <circle cx="247.14" cy="66" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="247.14" y="44" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="12.5">3/7 ≈ 0.42857</text>
+    <circle cx="431.67" cy="66" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="44" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="12.5">7/16 = 0.4375</text>
+    <circle cx="483.33" cy="66" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="24" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="12.5">11/25 = 0.44</text>
+    <circle cx="575.19" cy="66" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575.19" y="44" text-anchor="middle" fill="#7c3aed" font-weight="700" font-size="12.5">4/9 ≈ 0.44444</text>
+    <g stroke="#d97706" stroke-width="1.5">
       <line x1="247.14" y1="130" x2="575.19" y2="130"/>
       <line x1="247.14" y1="126" x2="247.14" y2="134"/>
       <line x1="575.19" y1="126" x2="575.19" y2="134"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="411.17" y="156" text-anchor="middle" font-size="12.5" fill="#ea580c" font-weight="700">3/7 → 4/9: width 1/63 ≈ 0.0159</text>
-    <g stroke="#0f766e" stroke-width="1.5">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="411.17" y="156" text-anchor="middle" font-size="12.5" fill="#7c3aed" font-weight="700">3/7 → 4/9: width 1/63 ≈ 0.0159</text>
+    <g stroke="#334155" stroke-width="1.5">
       <line x1="483.33" y1="178" x2="575.19" y2="178"/>
       <line x1="483.33" y1="174" x2="483.33" y2="182"/>
       <line x1="575.19" y1="174" x2="575.19" y2="182"/>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529.26" y="204" text-anchor="middle" font-size="12.5" fill="#0f766e" font-weight="700">11/25 → 4/9: width 1/225 ≈ 0.0044</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529.26" y="204" text-anchor="middle" font-size="12.5" fill="#334155" font-weight="700">11/25 → 4/9: width 1/225 ≈ 0.0044</text>
   </g>
 </svg>`,
                     },
@@ -1003,7 +1003,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 4 equal pieces — 3 shaded: 3/4</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="44" width="155" height="44"/>
       <rect x="225" y="44" width="155" height="44"/>
       <rect x="380" y="44" width="155" height="44"/>
@@ -1017,7 +1017,7 @@ export const chapter04: Chapter = {
 
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 8 equal pieces — 6 shaded: 6/8</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="132" width="77.5" height="44"/>
       <rect x="147.5" y="132" width="77.5" height="44"/>
       <rect x="225" y="132" width="77.5" height="44"/>
@@ -1038,7 +1038,7 @@ export const chapter04: Chapter = {
 
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">cut into 16 equal pieces — 12 shaded: 12/16</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="220" width="38.75" height="44"/>
       <rect x="108.75" y="220" width="38.75" height="44"/>
       <rect x="147.5" y="220" width="38.75" height="44"/>
@@ -1071,7 +1071,7 @@ export const chapter04: Chapter = {
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">12/16</text>
 
-    <line x1="535" y1="38" x2="535" y2="272" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <line x1="535" y1="38" x2="535" y2="272" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="300" text-anchor="middle" font-weight="700">the shading stops at the same place: 3/4 = 6/8 = 12/16</text>
   </g>
 </svg>`,
@@ -1274,8 +1274,8 @@ export const chapter04: Chapter = {
       <line x1="621.11" y1="75" x2="621.11" y2="85"/>
       <line x1="655.56" y1="75" x2="655.56" y2="85"/>
     </g>
-    <line x1="483.33" y1="58" x2="483.33" y2="72" stroke="#ea580c" stroke-width="1.2" opacity="0.7"/>
-    <line x1="483.33" y1="152" x2="483.33" y2="88" stroke="#ea580c" stroke-width="1.2" opacity="0.7" stroke-dasharray="3 3"/>
+    <line x1="483.33" y1="58" x2="483.33" y2="72" stroke="#7c3aed" stroke-width="1.2" opacity="0.7"/>
+    <line x1="483.33" y1="152" x2="483.33" y2="88" stroke="#7c3aed" stroke-width="1.2" opacity="0.7" stroke-dasharray="3 3"/>
     <g text-anchor="middle" font-size="12" opacity="0.85">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="276.67" y="106">1/3 = 6/18</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="106" font-weight="700">2/3 = 12/18 = 4/6</text>
@@ -1284,9 +1284,9 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="130">0</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="130">1</text>
     </g>
-    <circle cx="483.33" cy="80" r="6" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="52" text-anchor="middle" fill="#ea580c" font-weight="700">2/3 raised by 6: 12/18</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="166" text-anchor="middle" fill="#ea580c" font-weight="700">4/6 raised by 3: 12/18</text>
+    <circle cx="483.33" cy="80" r="6" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="52" text-anchor="middle" fill="#7c3aed" font-weight="700">2/3 raised by 6: 12/18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="483.33" y="166" text-anchor="middle" fill="#7c3aed" font-weight="700">4/6 raised by 3: 12/18</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="194" text-anchor="middle" font-weight="700">cross-products: 2 × 6 = 12 and 3 × 4 = 12 — equal counts of 1/18-pieces</text>
   </g>
 </svg>`,
@@ -1443,7 +1443,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8">the family of 2/5 — three raisings of the multiplying rule</text>
     <rect x="70" y="38" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="38" width="124" height="44"/>
       <rect x="194" y="38" width="124" height="44"/>
     </g>
@@ -1456,7 +1456,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="64" font-weight="700">2/5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="103" font-size="12.5" opacity="0.85">2/5 raised by k = 2 — both parts × 2</text>
     <rect x="70" y="124" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="124" width="62" height="44"/>
       <rect x="132" y="124" width="62" height="44"/>
       <rect x="194" y="124" width="62" height="44"/>
@@ -1476,7 +1476,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="150" font-weight="700">4/10</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="189" font-size="12.5" opacity="0.85">2/5 raised by k = 3 — both parts × 3</text>
     <rect x="70" y="210" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="210" width="41.33" height="44"/>
       <rect x="111.33" y="210" width="41.33" height="44"/>
       <rect x="152.67" y="210" width="41.33" height="44"/>
@@ -1503,7 +1503,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="236" font-weight="700">6/15</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="275" font-size="12.5" opacity="0.85">2/5 raised by k = 7 — both parts × 7</text>
     <rect x="70" y="296" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="296" width="17.71" height="44"/>
       <rect x="87.71" y="296" width="17.71" height="44"/>
       <rect x="105.43" y="296" width="17.71" height="44"/>
@@ -1556,7 +1556,7 @@ export const chapter04: Chapter = {
       <line x1="672.29" y1="296" x2="672.29" y2="340"/>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="322" font-weight="700">14/35</text>
-    <line x1="318" y1="36" x2="318" y2="344" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <line x1="318" y1="36" x2="318" y2="344" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="356" text-anchor="middle" font-weight="700">every rung raises both parts — the shading still ends at the same mark: 2/5 = 4/10 = 6/15 = 14/35</text>
   </g>
 </svg>`,
@@ -1608,30 +1608,30 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">two routes to the lowest-terms name of 60/84</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="40" font-size="12" opacity="0.7">stepwise route</text>
-    <rect x="94" y="48" width="116" height="44" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="94" y="48" width="116" height="44" rx="8" fill="#7c3aed" opacity="0.1" stroke="#7c3aed" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="75" text-anchor="middle">60/84</text>
     <line x1="210" y1="70" x2="240" y2="70" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="246,70 238,66 238,74" fill="currentColor"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228" y="62" text-anchor="middle" font-size="11.5">÷ 2</text>
-    <rect x="246" y="48" width="116" height="44" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="246" y="48" width="116" height="44" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="75" text-anchor="middle">30/42</text>
     <line x1="362" y1="70" x2="392" y2="70" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="398,70 390,66 390,74" fill="currentColor"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62" text-anchor="middle" font-size="11.5">÷ 2</text>
-    <rect x="398" y="48" width="116" height="44" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="398" y="48" width="116" height="44" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456" y="75" text-anchor="middle">15/21</text>
     <line x1="514" y1="70" x2="544" y2="70" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="550,70 542,66 542,74" fill="currentColor"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="62" text-anchor="middle" font-size="11.5">÷ 3</text>
-    <rect x="550" y="48" width="116" height="44" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="550" y="48" width="116" height="44" rx="8" fill="#334155" opacity="0.15" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="75" text-anchor="middle" font-weight="700">5/7</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="140" font-size="12" opacity="0.7">one-step route</text>
-    <rect x="94" y="148" width="116" height="44" rx="8" fill="#ea580c" opacity="0.1" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="94" y="148" width="116" height="44" rx="8" fill="#7c3aed" opacity="0.1" stroke="#7c3aed" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="175" text-anchor="middle">60/84</text>
     <line x1="210" y1="170" x2="544" y2="170" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="550,170 542,166 542,174" fill="currentColor"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="162" text-anchor="middle" font-size="12">÷ 12 — Euclid hands over the HCF in one division</text>
-    <rect x="550" y="148" width="116" height="44" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="550" y="148" width="116" height="44" rx="8" fill="#334155" opacity="0.15" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="175" text-anchor="middle" font-weight="700">5/7</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" text-anchor="middle" font-size="12.5" opacity="0.85">the stops differ — 2, then 2, then 3, or 12 once — the destination does not (2 × 2 × 3 = 12)</text>
   </g>
@@ -1661,7 +1661,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8">the recipe note: 3/8 kg doubled, then simplified</text>
     <rect x="70" y="38" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="38" width="62.5" height="44"/>
       <rect x="132.5" y="38" width="62.5" height="44"/>
       <rect x="195" y="38" width="62.5" height="44"/>
@@ -1681,7 +1681,7 @@ export const chapter04: Chapter = {
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="103" font-size="12.5" opacity="0.85">double it — both parts × 2: 3 × 2 = 6, 8 × 2 = 8</text>
     <rect x="70" y="112" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="112" width="62.5" height="44"/>
       <rect x="132.5" y="112" width="62.5" height="44"/>
       <rect x="195" y="112" width="62.5" height="44"/>
@@ -1704,7 +1704,7 @@ export const chapter04: Chapter = {
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="177" font-size="12.5" opacity="0.85">simplify — divide both parts by HCF(6, 8) = 2</text>
     <rect x="70" y="186" width="500" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="186" width="125" height="44"/>
       <rect x="195" y="186" width="125" height="44"/>
       <rect x="320" y="186" width="125" height="44"/>
@@ -1718,7 +1718,7 @@ export const chapter04: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="206" font-weight="700">3/4 kg</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="224" font-size="11.5" opacity="0.7">friend's lowest name</text>
     </g>
-    <line x1="445" y1="108" x2="445" y2="234" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+    <line x1="445" y1="108" x2="445" y2="234" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="266" text-anchor="middle" font-size="12.5" opacity="0.85">the doubling moved the shading (3/8 → 6/8); the simplification only re-spelled it (6/8 → 3/4)</text>
   </g>
 </svg>`,
@@ -1774,18 +1774,18 @@ export const chapter04: Chapter = {
       <line x1="690" y1="68" x2="690" y2="84"/>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="54" text-anchor="middle" font-size="12" opacity="0.7">the equal addition creeps past 2/3 towards 1 — never reaching it</text>
-    <circle cx="173.33" cy="76" r="5" fill="#0f766e"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="173.33" y="54" text-anchor="middle" fill="#0f766e" font-weight="700">2/3 = 24/36</text>
-    <circle cx="187.3" cy="76" r="5" fill="#ea580c"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187.3" y="108" text-anchor="middle" fill="#ea580c" font-weight="700">25/37</text>
+    <circle cx="173.33" cy="76" r="5" fill="#334155"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="173.33" y="54" text-anchor="middle" fill="#334155" font-weight="700">2/3 = 24/36</text>
+    <circle cx="187.3" cy="76" r="5" fill="#7c3aed"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187.3" y="108" text-anchor="middle" fill="#7c3aed" font-weight="700">25/37</text>
     <g text-anchor="middle" font-size="12" opacity="0.7">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="124">0.60</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="124">1</text>
     </g>
-    <rect x="70" y="146" width="290" height="54" rx="8" fill="#0f766e" opacity="0.08" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="70" y="146" width="290" height="54" rx="8" fill="#334155" opacity="0.08" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="170" text-anchor="middle" font-weight="700">24 × 37 = 888</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="190" text-anchor="middle" font-size="12" opacity="0.85">numerator × other denominator</text>
-    <rect x="390" y="146" width="290" height="54" rx="8" fill="#ea580c" opacity="0.08" stroke="#ea580c" stroke-width="1.5"/>
+    <rect x="390" y="146" width="290" height="54" rx="8" fill="#7c3aed" opacity="0.08" stroke="#7c3aed" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="170" text-anchor="middle" font-weight="700">36 × 25 = 900</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="190" text-anchor="middle" font-size="12" opacity="0.85">denominator × other numerator</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" text-anchor="middle" font-size="12.5" opacity="0.85">888 ≠ 900 — not equivalent; and 888 &lt; 900 says 24/36 &lt; 25/37</text>
@@ -1834,10 +1834,10 @@ export const chapter04: Chapter = {
       <line x1="586.67" y1="70" x2="586.67" y2="82"/>
       <line x1="638.33" y1="70" x2="638.33" y2="82"/>
     </g>
-    <line x1="431.67" y1="56" x2="431.67" y2="84" stroke="#0f766e" stroke-width="2"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="48" text-anchor="middle" fill="#0f766e" font-weight="700">7/12 = 56/96 (raised by 8)</text>
-    <line x1="457.5" y1="68" x2="457.5" y2="96" stroke="#ea580c" stroke-width="2"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="112" text-anchor="middle" fill="#ea580c" font-weight="700">5/8 = 60/96 (raised by 12)</text>
+    <line x1="431.67" y1="56" x2="431.67" y2="84" stroke="#334155" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="431.67" y="48" text-anchor="middle" fill="#334155" font-weight="700">7/12 = 56/96 (raised by 8)</text>
+    <line x1="457.5" y1="68" x2="457.5" y2="96" stroke="#7c3aed" stroke-width="2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="457.5" y="112" text-anchor="middle" fill="#7c3aed" font-weight="700">5/8 = 60/96 (raised by 12)</text>
     <g text-anchor="middle" font-size="12" opacity="0.7">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="132">0</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="132">1/2</text>
@@ -1866,23 +1866,23 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Euclid's algorithm ladder for 231 and 275: 275 = 1 × 231 + 44, 231 = 5 × 44 + 11, 44 = 4 × 11 + 0, so the HCF is 11, and dividing both parts by 11 gives 231/275 = 21/25">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" opacity="0.8" font-weight="700">Euclid's algorithm decides 231/275 without trial-dividing</text>
-    <rect x="250" y="40" width="260" height="40" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="250" y="40" width="260" height="40" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="64" text-anchor="middle">275 = 1 × 231 + 44</text>
     <line x1="380" y1="80" x2="380" y2="108" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="380,114 376,106 384,106" fill="currentColor"/>
-    <rect x="250" y="114" width="260" height="40" rx="8" fill="#f59e0b" opacity="0.1" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="250" y="114" width="260" height="40" rx="8" fill="#d97706" opacity="0.1" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="138" text-anchor="middle">231 = 5 × 44 + 11</text>
     <line x1="380" y1="154" x2="380" y2="172" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="380,178 376,170 384,170" fill="currentColor"/>
-    <rect x="230" y="178" width="300" height="40" rx="8" fill="#0f766e" opacity="0.15" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="230" y="178" width="300" height="40" rx="8" fill="#334155" opacity="0.15" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="202" text-anchor="middle" font-weight="700">44 = 4 × 11 + 0 — the HCF is 11</text>
     <line x1="530" y1="198" x2="554" y2="170" stroke="currentColor" stroke-width="1.5"/>
     <polygon points="560,164 550,166 556,174" fill="currentColor"/>
-    <rect x="560" y="114" width="184" height="104" rx="8" fill="#0f766e" opacity="0.08" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="560" y="114" width="184" height="104" rx="8" fill="#334155" opacity="0.08" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="138" text-anchor="middle" font-size="12" opacity="0.75">divide both by 11:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="160" text-anchor="middle">231 ÷ 11 = 21</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="182" text-anchor="middle">275 ÷ 11 = 25</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="206" text-anchor="middle" fill="#0f766e" font-weight="700">231/275 = 21/25</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="652" y="206" text-anchor="middle" fill="#334155" font-weight="700">231/275 = 21/25</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" text-anchor="middle" font-size="12.5" opacity="0.85">factor view agrees: 231 = 3 × 7 × 11 and 275 = 5 × 5 × 11 — exactly one shared atom</text>
   </g>
 </svg>`,
@@ -2121,7 +2121,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 12 equal pieces — 7 shaded: 7/12</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="44" width="51.67" height="44"/>
       <rect x="121.67" y="44" width="51.67" height="44"/>
       <rect x="173.33" y="44" width="51.67" height="44"/>
@@ -2146,7 +2146,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="71" font-weight="700">7/12</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 8 equal pieces — 5 shaded: 5/8</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="132" width="77.5" height="44"/>
       <rect x="147.5" y="132" width="77.5" height="44"/>
       <rect x="225" y="132" width="77.5" height="44"/>
@@ -2165,7 +2165,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="159" font-weight="700">5/8</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">raised to the 24-ruler: 7/12 = 14/24</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="220" width="25.83" height="44"/>
       <rect x="95.83" y="220" width="25.83" height="44"/>
       <rect x="121.67" y="220" width="25.83" height="44"/>
@@ -2209,7 +2209,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">14/24</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="298">raised to the 24-ruler: 5/8 = 15/24</text>
     <rect x="70" y="308" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="308" width="25.83" height="44"/>
       <rect x="95.83" y="308" width="25.83" height="44"/>
       <rect x="121.67" y="308" width="25.83" height="44"/>
@@ -2252,9 +2252,9 @@ export const chapter04: Chapter = {
       <line x1="664.17" y1="308" x2="664.17" y2="352"/>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="335" font-weight="700">15/24</text>
-  <line x1="431.67" y1="214" x2="431.67" y2="358" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-  <line x1="457.5" y1="214" x2="457.5" y2="358" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-  <rect x="431.67" y="308" width="25.83" height="44" fill="#ea580c" opacity="0.45"/>
+  <line x1="431.67" y1="214" x2="431.67" y2="358" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="457.5" y1="214" x2="457.5" y2="358" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <rect x="431.67" y="308" width="25.83" height="44" fill="#7c3aed" opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="385" text-anchor="middle" font-weight="700">the single extra twenty-fourth decides: 5/8 &gt; 7/12</text>
   </g>
 </svg>`,
@@ -2488,27 +2488,27 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(a) same ruler — count decides</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(b) same count — piece size decides</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="30" text-anchor="middle" font-weight="700" font-size="12.5">(c) both rulers complete</text>
-    <rect x="21" y="56" width="58.1818" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="21" y="56" width="58.1818" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 35.5455 56 V 86 M 50.0909 56 V 86 M 64.6364 56 V 86 M 79.1818 56 V 86 M 93.7273 56 V 86 M 108.273 56 V 86 M 122.818 56 V 86 M 137.364 56 V 86 M 151.909 56 V 86 M 166.455 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="21" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="76" font-weight="700">4/11</text>
-    <rect x="21" y="118" width="101.818" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="21" y="118" width="101.818" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 35.5455 118 V 148 M 50.0909 118 V 148 M 64.6364 118 V 148 M 79.1818 118 V 148 M 93.7273 118 V 148 M 108.273 118 V 148 M 122.818 118 V 148 M 137.364 118 V 148 M 151.909 118 V 148 M 166.455 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="21" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="187" y="138" font-weight="700">7/11</text>
-    <rect x="283" y="56" width="88.8889" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="283" y="56" width="88.8889" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 300.778 56 V 86 M 318.556 56 V 86 M 336.333 56 V 86 M 354.111 56 V 86 M 371.889 56 V 86 M 389.667 56 V 86 M 407.444 56 V 86 M 425.222 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="283" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="76" font-weight="700">5/9</text>
-    <rect x="283" y="118" width="66.6667" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="283" y="118" width="66.6667" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 296.333 118 V 148 M 309.667 118 V 148 M 323 118 V 148 M 336.333 118 V 148 M 349.667 118 V 148 M 363 118 V 148 M 376.333 118 V 148 M 389.667 118 V 148 M 403 118 V 148 M 416.333 118 V 148 M 429.667 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="283" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="449" y="138" font-weight="700">5/12</text>
-    <rect x="545" y="56" width="160" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="545" y="56" width="160" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 571.667 56 V 86 M 598.333 56 V 86 M 625 56 V 86 M 651.667 56 V 86 M 678.333 56 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="545" y="56" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="711" y="76" font-weight="700">6/6</text>
-    <rect x="545" y="118" width="160" height="30" fill="#f59e0b" opacity="0.4"/>
+    <rect x="545" y="118" width="160" height="30" fill="#d97706" opacity="0.4"/>
     <path d="M 557.308 118 V 148 M 569.615 118 V 148 M 581.923 118 V 148 M 594.231 118 V 148 M 606.538 118 V 148 M 618.846 118 V 148 M 631.154 118 V 148 M 643.462 118 V 148 M 655.769 118 V 148 M 668.077 118 V 148 M 680.385 118 V 148 M 692.692 118 V 148" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="545" y="118" width="160" height="30" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="711" y="138" font-weight="700">13/13</text>
@@ -2542,16 +2542,16 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two ten-cell rulers: the top bar shaded 6 of 10 cells as 3/5 raised to 6/10, the bottom bar shaded 7 of 10 cells with the seventh cell highlighted dark, one extra tenth deciding 3/5 is less than 7/10">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">raise 3/5 to the tenth-ruler and read the counts</text>
-    <rect x="100" y="46" width="336" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="46" width="336" height="40" fill="#d97706" opacity="0.4"/>
     <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">3/5 = 6/10</text>
-    <rect x="100" y="116" width="336" height="40" fill="#f59e0b" opacity="0.4"/>
-    <rect x="436" y="116" width="56" height="40" fill="#ea580c" opacity="0.8"/>
+    <rect x="100" y="116" width="336" height="40" fill="#d97706" opacity="0.4"/>
+    <rect x="436" y="116" width="56" height="40" fill="#7c3aed" opacity="0.8"/>
     <path d="M 156 116 V 156 M 212 116 V 156 M 268 116 V 156 M 324 116 V 156 M 380 116 V 156 M 436 116 V 156 M 492 116 V 156 M 548 116 V 156 M 604 116 V 156" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="116" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="140" text-anchor="end" font-weight="700">7/10</text>
-    <line x1="436" y1="46" x2="436" y2="156" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
+    <line x1="436" y1="46" x2="436" y2="156" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="198" text-anchor="middle" font-size="12.5">6 &lt; 7 — one extra tenth decides: 3/5 &lt; 7/10, the gap exactly 1/10</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="222" text-anchor="middle" font-size="12.5" opacity="0.9">cross-test confirms: 3 × 10 = 30 &lt; 35 = 7 × 5</text>
   </g>
@@ -2583,19 +2583,19 @@ export const chapter04: Chapter = {
     <line x1="60" y1="118" x2="690" y2="118" stroke="currentColor" stroke-width="1.5"/>
     <path d="M 690 118 l -9 -4 v 8 z" fill="currentColor"/>
     <line x1="66.3" y1="111" x2="66.3" y2="125" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="66.3" cy="118" r="4" fill="#ea580c"/>
+    <circle cx="66.3" cy="118" r="4" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="66.3" y="98" text-anchor="middle" font-weight="700">1/100</text>
     <line x1="130" y1="111" x2="130" y2="125" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="130" cy="118" r="4" fill="#ea580c"/>
+    <circle cx="130" cy="118" r="4" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="152" text-anchor="middle" font-weight="700">1/9</text>
     <line x1="217.5" y1="111" x2="217.5" y2="125" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="217.5" cy="118" r="4" fill="#ea580c"/>
+    <circle cx="217.5" cy="118" r="4" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="217.5" y="98" text-anchor="middle" font-weight="700">1/4</text>
     <line x1="270" y1="111" x2="270" y2="125" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="270" cy="118" r="4" fill="#ea580c"/>
+    <circle cx="270" cy="118" r="4" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="152" text-anchor="middle" font-weight="700">1/3</text>
     <line x1="375" y1="111" x2="375" y2="125" stroke="currentColor" stroke-width="1.5"/>
-    <circle cx="375" cy="118" r="4" fill="#ea580c"/>
+    <circle cx="375" cy="118" r="4" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="98" text-anchor="middle" font-weight="700">1/2</text>
     <line x1="60" y1="110" x2="60" y2="126" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="152" text-anchor="middle">0</text>
@@ -2624,7 +2624,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the half decides — one point above it, one below it</text>
     <rect x="40" y="84" width="320" height="50" fill="currentColor" opacity="0.05"/>
-    <rect x="360" y="84" width="360" height="50" fill="#f59e0b" opacity="0.09"/>
+    <rect x="360" y="84" width="360" height="50" fill="#d97706" opacity="0.09"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="78" text-anchor="middle" font-size="12" opacity="0.8">below the half</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="78" text-anchor="middle" font-size="12" opacity="0.8">above the half</text>
     <line x1="40" y1="112" x2="720" y2="112" stroke="currentColor" stroke-width="1.5"/>
@@ -2640,8 +2640,8 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="456.667" y="154" text-anchor="middle" font-weight="400" font-size="12.5">8/15</text>
     <line x1="650" y1="104" x2="650" y2="120" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="154" text-anchor="middle" font-weight="400" font-size="12.5">3/5</text>
-    <circle cx="239.167" cy="112" r="4.5" fill="#ea580c"/>
-    <circle cx="456.667" cy="112" r="4.5" fill="#ea580c"/>
+    <circle cx="239.167" cy="112" r="4.5" fill="#7c3aed"/>
+    <circle cx="456.667" cy="112" r="4.5" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="188" text-anchor="middle" font-size="12.5">double each numerator: 2 × 11 = 22 &lt; 24 (11/24 falls short) · 2 × 8 = 16 &gt; 15 (8/15 clears it)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="214" text-anchor="middle" font-weight="700" font-size="13.5">hence 11/24 &lt; 8/15 — cross-check: 8 × 24 = 192 &gt; 165 = 15 × 11 ✓</text>
   </g>
@@ -2706,18 +2706,18 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two equal-width bars each one piece short of the whole: the top bar shows 9 of 10 cells shaded with the tenth cell an empty dashed hole labelled missing 1/10, the bottom shows 11 of 12 shaded with the twelfth dashed hole labelled missing 1/12, the twelfth hole visibly narrower">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">both one piece short of the whole — the smaller hole holds more</text>
-    <rect x="100" y="46" width="504" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="46" width="504" height="40" fill="#d97706" opacity="0.4"/>
     <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <rect x="604" y="46" width="56" height="40" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="604" y="46" width="56" height="40" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="70" font-weight="700">9/10</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="108" text-anchor="middle" font-size="12" fill="#ea580c">missing 1/10</text>
-    <rect x="100" y="150" width="513.333" height="40" fill="#f59e0b" opacity="0.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="108" text-anchor="middle" font-size="12" fill="#7c3aed">missing 1/10</text>
+    <rect x="100" y="150" width="513.333" height="40" fill="#d97706" opacity="0.4"/>
     <path d="M 146.667 150 V 190 M 193.333 150 V 190 M 240 150 V 190 M 286.667 150 V 190 M 333.333 150 V 190 M 380 150 V 190 M 426.667 150 V 190 M 473.333 150 V 190 M 520 150 V 190 M 566.667 150 V 190 M 613.333 150 V 190" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="150" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <rect x="613.333" y="150" width="46.6667" height="40" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="613.333" y="150" width="46.6667" height="40" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 3"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="174" font-weight="700">11/12</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636.667" y="212" text-anchor="middle" font-size="12" fill="#ea580c">missing 1/12</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636.667" y="212" text-anchor="middle" font-size="12" fill="#7c3aed">missing 1/12</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240" text-anchor="middle" font-size="12.5">1/12 &lt; 1/10 → 11/12 is missing less → 11/12 &gt; 9/10 (cross-test: 108 &lt; 110)</text>
   </g>
 </svg>`,
@@ -2745,22 +2745,22 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four bars on one 120-cell common ruler shaded to the raised counts: 3/5 to 72 cells, 5/8 to 75, 2/3 to 80 and 7/10 to 84, each bar longer than the last, so 3/5 is less than 5/8 less than 2/3 less than 7/10">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">one common ruler — 120 cells — and the counts sort themselves</text>
-    <rect x="100" y="50" width="342" height="42" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="50" width="342" height="42" fill="#d97706" opacity="0.4"/>
     <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
     <path d="M 104.75 50 V 92 M 109.5 50 V 92 M 114.25 50 V 92 M 119 50 V 92 M 123.75 50 V 92 M 128.5 50 V 92 M 133.25 50 V 92 M 138 50 V 92 M 142.75 50 V 92 M 147.5 50 V 92 M 152.25 50 V 92 M 157 50 V 92 M 161.75 50 V 92 M 166.5 50 V 92 M 171.25 50 V 92 M 176 50 V 92 M 180.75 50 V 92 M 185.5 50 V 92 M 190.25 50 V 92 M 195 50 V 92 M 199.75 50 V 92 M 204.5 50 V 92 M 209.25 50 V 92 M 214 50 V 92 M 218.75 50 V 92 M 223.5 50 V 92 M 228.25 50 V 92 M 233 50 V 92 M 237.75 50 V 92 M 242.5 50 V 92 M 247.25 50 V 92 M 252 50 V 92 M 256.75 50 V 92 M 261.5 50 V 92 M 266.25 50 V 92 M 271 50 V 92 M 275.75 50 V 92 M 280.5 50 V 92 M 285.25 50 V 92 M 290 50 V 92 M 294.75 50 V 92 M 299.5 50 V 92 M 304.25 50 V 92 M 309 50 V 92 M 313.75 50 V 92 M 318.5 50 V 92 M 323.25 50 V 92 M 328 50 V 92 M 332.75 50 V 92 M 337.5 50 V 92 M 342.25 50 V 92 M 347 50 V 92 M 351.75 50 V 92 M 356.5 50 V 92 M 361.25 50 V 92 M 366 50 V 92 M 370.75 50 V 92 M 375.5 50 V 92 M 380.25 50 V 92 M 385 50 V 92 M 389.75 50 V 92 M 394.5 50 V 92 M 399.25 50 V 92 M 404 50 V 92 M 408.75 50 V 92 M 413.5 50 V 92 M 418.25 50 V 92 M 423 50 V 92 M 427.75 50 V 92 M 432.5 50 V 92 M 437.25 50 V 92 M 442 50 V 92 M 446.75 50 V 92 M 451.5 50 V 92 M 456.25 50 V 92 M 461 50 V 92 M 465.75 50 V 92 M 470.5 50 V 92 M 475.25 50 V 92 M 480 50 V 92 M 484.75 50 V 92 M 489.5 50 V 92 M 494.25 50 V 92 M 499 50 V 92 M 503.75 50 V 92 M 508.5 50 V 92 M 513.25 50 V 92 M 518 50 V 92 M 522.75 50 V 92 M 527.5 50 V 92 M 532.25 50 V 92 M 537 50 V 92 M 541.75 50 V 92 M 546.5 50 V 92 M 551.25 50 V 92 M 556 50 V 92 M 560.75 50 V 92 M 565.5 50 V 92 M 570.25 50 V 92 M 575 50 V 92 M 579.75 50 V 92 M 584.5 50 V 92 M 589.25 50 V 92 M 594 50 V 92 M 598.75 50 V 92 M 603.5 50 V 92 M 608.25 50 V 92 M 613 50 V 92 M 617.75 50 V 92 M 622.5 50 V 92 M 627.25 50 V 92 M 632 50 V 92 M 636.75 50 V 92 M 641.5 50 V 92 M 646.25 50 V 92 M 651 50 V 92 M 655.75 50 V 92 M 660.5 50 V 92 M 665.25 50 V 92" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
     <rect x="100" y="50" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="76" text-anchor="end" font-weight="700" font-size="12.5">3/5 = 72/120</text>
-    <rect x="100" y="112" width="356.25" height="42" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="112" width="356.25" height="42" fill="#d97706" opacity="0.4"/>
     <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
     <path d="M 104.75 112 V 154 M 109.5 112 V 154 M 114.25 112 V 154 M 119 112 V 154 M 123.75 112 V 154 M 128.5 112 V 154 M 133.25 112 V 154 M 138 112 V 154 M 142.75 112 V 154 M 147.5 112 V 154 M 152.25 112 V 154 M 157 112 V 154 M 161.75 112 V 154 M 166.5 112 V 154 M 171.25 112 V 154 M 176 112 V 154 M 180.75 112 V 154 M 185.5 112 V 154 M 190.25 112 V 154 M 195 112 V 154 M 199.75 112 V 154 M 204.5 112 V 154 M 209.25 112 V 154 M 214 112 V 154 M 218.75 112 V 154 M 223.5 112 V 154 M 228.25 112 V 154 M 233 112 V 154 M 237.75 112 V 154 M 242.5 112 V 154 M 247.25 112 V 154 M 252 112 V 154 M 256.75 112 V 154 M 261.5 112 V 154 M 266.25 112 V 154 M 271 112 V 154 M 275.75 112 V 154 M 280.5 112 V 154 M 285.25 112 V 154 M 290 112 V 154 M 294.75 112 V 154 M 299.5 112 V 154 M 304.25 112 V 154 M 309 112 V 154 M 313.75 112 V 154 M 318.5 112 V 154 M 323.25 112 V 154 M 328 112 V 154 M 332.75 112 V 154 M 337.5 112 V 154 M 342.25 112 V 154 M 347 112 V 154 M 351.75 112 V 154 M 356.5 112 V 154 M 361.25 112 V 154 M 366 112 V 154 M 370.75 112 V 154 M 375.5 112 V 154 M 380.25 112 V 154 M 385 112 V 154 M 389.75 112 V 154 M 394.5 112 V 154 M 399.25 112 V 154 M 404 112 V 154 M 408.75 112 V 154 M 413.5 112 V 154 M 418.25 112 V 154 M 423 112 V 154 M 427.75 112 V 154 M 432.5 112 V 154 M 437.25 112 V 154 M 442 112 V 154 M 446.75 112 V 154 M 451.5 112 V 154 M 456.25 112 V 154 M 461 112 V 154 M 465.75 112 V 154 M 470.5 112 V 154 M 475.25 112 V 154 M 480 112 V 154 M 484.75 112 V 154 M 489.5 112 V 154 M 494.25 112 V 154 M 499 112 V 154 M 503.75 112 V 154 M 508.5 112 V 154 M 513.25 112 V 154 M 518 112 V 154 M 522.75 112 V 154 M 527.5 112 V 154 M 532.25 112 V 154 M 537 112 V 154 M 541.75 112 V 154 M 546.5 112 V 154 M 551.25 112 V 154 M 556 112 V 154 M 560.75 112 V 154 M 565.5 112 V 154 M 570.25 112 V 154 M 575 112 V 154 M 579.75 112 V 154 M 584.5 112 V 154 M 589.25 112 V 154 M 594 112 V 154 M 598.75 112 V 154 M 603.5 112 V 154 M 608.25 112 V 154 M 613 112 V 154 M 617.75 112 V 154 M 622.5 112 V 154 M 627.25 112 V 154 M 632 112 V 154 M 636.75 112 V 154 M 641.5 112 V 154 M 646.25 112 V 154 M 651 112 V 154 M 655.75 112 V 154 M 660.5 112 V 154 M 665.25 112 V 154" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
     <rect x="100" y="112" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="138" text-anchor="end" font-weight="700" font-size="12.5">5/8 = 75/120</text>
-    <rect x="100" y="174" width="380" height="42" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="174" width="380" height="42" fill="#d97706" opacity="0.4"/>
     <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
     <path d="M 104.75 174 V 216 M 109.5 174 V 216 M 114.25 174 V 216 M 119 174 V 216 M 123.75 174 V 216 M 128.5 174 V 216 M 133.25 174 V 216 M 138 174 V 216 M 142.75 174 V 216 M 147.5 174 V 216 M 152.25 174 V 216 M 157 174 V 216 M 161.75 174 V 216 M 166.5 174 V 216 M 171.25 174 V 216 M 176 174 V 216 M 180.75 174 V 216 M 185.5 174 V 216 M 190.25 174 V 216 M 195 174 V 216 M 199.75 174 V 216 M 204.5 174 V 216 M 209.25 174 V 216 M 214 174 V 216 M 218.75 174 V 216 M 223.5 174 V 216 M 228.25 174 V 216 M 233 174 V 216 M 237.75 174 V 216 M 242.5 174 V 216 M 247.25 174 V 216 M 252 174 V 216 M 256.75 174 V 216 M 261.5 174 V 216 M 266.25 174 V 216 M 271 174 V 216 M 275.75 174 V 216 M 280.5 174 V 216 M 285.25 174 V 216 M 290 174 V 216 M 294.75 174 V 216 M 299.5 174 V 216 M 304.25 174 V 216 M 309 174 V 216 M 313.75 174 V 216 M 318.5 174 V 216 M 323.25 174 V 216 M 328 174 V 216 M 332.75 174 V 216 M 337.5 174 V 216 M 342.25 174 V 216 M 347 174 V 216 M 351.75 174 V 216 M 356.5 174 V 216 M 361.25 174 V 216 M 366 174 V 216 M 370.75 174 V 216 M 375.5 174 V 216 M 380.25 174 V 216 M 385 174 V 216 M 389.75 174 V 216 M 394.5 174 V 216 M 399.25 174 V 216 M 404 174 V 216 M 408.75 174 V 216 M 413.5 174 V 216 M 418.25 174 V 216 M 423 174 V 216 M 427.75 174 V 216 M 432.5 174 V 216 M 437.25 174 V 216 M 442 174 V 216 M 446.75 174 V 216 M 451.5 174 V 216 M 456.25 174 V 216 M 461 174 V 216 M 465.75 174 V 216 M 470.5 174 V 216 M 475.25 174 V 216 M 480 174 V 216 M 484.75 174 V 216 M 489.5 174 V 216 M 494.25 174 V 216 M 499 174 V 216 M 503.75 174 V 216 M 508.5 174 V 216 M 513.25 174 V 216 M 518 174 V 216 M 522.75 174 V 216 M 527.5 174 V 216 M 532.25 174 V 216 M 537 174 V 216 M 541.75 174 V 216 M 546.5 174 V 216 M 551.25 174 V 216 M 556 174 V 216 M 560.75 174 V 216 M 565.5 174 V 216 M 570.25 174 V 216 M 575 174 V 216 M 579.75 174 V 216 M 584.5 174 V 216 M 589.25 174 V 216 M 594 174 V 216 M 598.75 174 V 216 M 603.5 174 V 216 M 608.25 174 V 216 M 613 174 V 216 M 617.75 174 V 216 M 622.5 174 V 216 M 627.25 174 V 216 M 632 174 V 216 M 636.75 174 V 216 M 641.5 174 V 216 M 646.25 174 V 216 M 651 174 V 216 M 655.75 174 V 216 M 660.5 174 V 216 M 665.25 174 V 216" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
     <rect x="100" y="174" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="200" text-anchor="end" font-weight="700" font-size="12.5">2/3 = 80/120</text>
-    <rect x="100" y="236" width="399" height="42" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="236" width="399" height="42" fill="#d97706" opacity="0.4"/>
     <path d="M 214 44 V 284 M 328 44 V 284 M 442 44 V 284 M 556 44 V 284" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.3" fill="none"/>
     <path d="M 104.75 236 V 278 M 109.5 236 V 278 M 114.25 236 V 278 M 119 236 V 278 M 123.75 236 V 278 M 128.5 236 V 278 M 133.25 236 V 278 M 138 236 V 278 M 142.75 236 V 278 M 147.5 236 V 278 M 152.25 236 V 278 M 157 236 V 278 M 161.75 236 V 278 M 166.5 236 V 278 M 171.25 236 V 278 M 176 236 V 278 M 180.75 236 V 278 M 185.5 236 V 278 M 190.25 236 V 278 M 195 236 V 278 M 199.75 236 V 278 M 204.5 236 V 278 M 209.25 236 V 278 M 214 236 V 278 M 218.75 236 V 278 M 223.5 236 V 278 M 228.25 236 V 278 M 233 236 V 278 M 237.75 236 V 278 M 242.5 236 V 278 M 247.25 236 V 278 M 252 236 V 278 M 256.75 236 V 278 M 261.5 236 V 278 M 266.25 236 V 278 M 271 236 V 278 M 275.75 236 V 278 M 280.5 236 V 278 M 285.25 236 V 278 M 290 236 V 278 M 294.75 236 V 278 M 299.5 236 V 278 M 304.25 236 V 278 M 309 236 V 278 M 313.75 236 V 278 M 318.5 236 V 278 M 323.25 236 V 278 M 328 236 V 278 M 332.75 236 V 278 M 337.5 236 V 278 M 342.25 236 V 278 M 347 236 V 278 M 351.75 236 V 278 M 356.5 236 V 278 M 361.25 236 V 278 M 366 236 V 278 M 370.75 236 V 278 M 375.5 236 V 278 M 380.25 236 V 278 M 385 236 V 278 M 389.75 236 V 278 M 394.5 236 V 278 M 399.25 236 V 278 M 404 236 V 278 M 408.75 236 V 278 M 413.5 236 V 278 M 418.25 236 V 278 M 423 236 V 278 M 427.75 236 V 278 M 432.5 236 V 278 M 437.25 236 V 278 M 442 236 V 278 M 446.75 236 V 278 M 451.5 236 V 278 M 456.25 236 V 278 M 461 236 V 278 M 465.75 236 V 278 M 470.5 236 V 278 M 475.25 236 V 278 M 480 236 V 278 M 484.75 236 V 278 M 489.5 236 V 278 M 494.25 236 V 278 M 499 236 V 278 M 503.75 236 V 278 M 508.5 236 V 278 M 513.25 236 V 278 M 518 236 V 278 M 522.75 236 V 278 M 527.5 236 V 278 M 532.25 236 V 278 M 537 236 V 278 M 541.75 236 V 278 M 546.5 236 V 278 M 551.25 236 V 278 M 556 236 V 278 M 560.75 236 V 278 M 565.5 236 V 278 M 570.25 236 V 278 M 575 236 V 278 M 579.75 236 V 278 M 584.5 236 V 278 M 589.25 236 V 278 M 594 236 V 278 M 598.75 236 V 278 M 603.5 236 V 278 M 608.25 236 V 278 M 613 236 V 278 M 617.75 236 V 278 M 622.5 236 V 278 M 627.25 236 V 278 M 632 236 V 278 M 636.75 236 V 278 M 641.5 236 V 278 M 646.25 236 V 278 M 651 236 V 278 M 655.75 236 V 278 M 660.5 236 V 278 M 665.25 236 V 278" stroke="currentColor" stroke-width="0.5" opacity="0.5" fill="none"/>
     <rect x="100" y="236" width="570" height="42" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -2956,7 +2956,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="34">cut into 4 equal pieces — 1 shaded: 1/4</text>
     <rect x="70" y="44" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="44" width="155" height="44"/>
     </g>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
@@ -2967,7 +2967,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="71" font-weight="700">1/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="122">cut into 6 equal pieces — 1 shaded: 1/6</text>
     <rect x="70" y="132" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="132" width="103.33" height="44"/>
     </g>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
@@ -2980,7 +2980,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="159" font-weight="700">1/6</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="210">raised to the 12-ruler: 1/4 = 3/12</text>
     <rect x="70" y="220" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="220" width="51.67" height="44"/>
       <rect x="121.67" y="220" width="51.67" height="44"/>
       <rect x="173.33" y="220" width="51.67" height="44"/>
@@ -3001,7 +3001,7 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="247" font-weight="700">3/12</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="298">raised to the 12-ruler: 1/6 = 2/12</text>
     <rect x="70" y="308" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.15">
+    <g fill="#7c3aed" opacity="0.15">
       <rect x="70" y="308" width="51.67" height="44"/>
       <rect x="121.67" y="308" width="51.67" height="44"/>
     </g>
@@ -3019,10 +3019,10 @@ export const chapter04: Chapter = {
       <line x1="638.33" y1="308" x2="638.33" y2="352"/>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="706" y="335" font-weight="700">2/12</text>
-  <line x1="225" y1="390" x2="225" y2="446" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
+  <line x1="225" y1="390" x2="225" y2="446" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="386">the sum on one ruler: 3 + 2 = 5 twelfths</text>
     <rect x="70" y="396" width="620" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.3">
+    <g fill="#7c3aed" opacity="0.3">
       <rect x="70" y="396" width="51.67" height="44"/>
       <rect x="121.67" y="396" width="51.67" height="44"/>
       <rect x="173.33" y="396" width="51.67" height="44"/>
@@ -3137,7 +3137,7 @@ export const chapter04: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="465" y="198" text-anchor="middle" font-weight="700">5/8</text>
   <line x1="720" y1="162" x2="720" y2="178" stroke="currentColor" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="198" text-anchor="middle" font-weight="700">1</text>
-  <path d="M 436.67 170 A 14.17 26 0 0 1 465 170" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <path d="M 436.67 170 A 14.17 26 0 0 1 465 170" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450.83" y="134" text-anchor="middle" font-weight="700">1/24</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-weight="700">subtraction names the gap between the points: 5/8 − 7/12 = 1/24</text>
   </g>
@@ -3333,14 +3333,14 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A ten-cell bar with five amber cells then three teal cells shaded making 8/10, re-cut below into five double-cells with four shaded, showing 8/10 equals 4/5">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">pool the counts, then re-cut the ruler</text>
-    <rect x="100" y="46" width="280" height="40" fill="#f59e0b" opacity="0.4"/>
-    <rect x="380" y="46" width="168" height="40" fill="#0f766e" opacity="0.32"/>
+    <rect x="100" y="46" width="280" height="40" fill="#d97706" opacity="0.4"/>
+    <rect x="380" y="46" width="168" height="40" fill="#334155" opacity="0.32"/>
     <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">5/10 + 3/10</text>
     <line x1="100" y1="96" x2="100" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
     <line x1="660" y1="96" x2="660" y2="140" stroke="currentColor" stroke-width="1" stroke-dasharray="4 4" opacity="0.6"/>
-    <rect x="100" y="146" width="448" height="40" fill="#f59e0b" opacity="0.45"/>
+    <rect x="100" y="146" width="448" height="40" fill="#d97706" opacity="0.45"/>
     <path d="M 212 146 V 186 M 324 146 V 186 M 436 146 V 186 M 548 146 V 186" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="146" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="170" text-anchor="end" font-weight="700">8/10 = 4/5</text>
@@ -3371,13 +3371,13 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A full ten-cell bar labeled the first whole 10/10, then a second row with three shaded cells labeled the overflow 3/10, reading 13/10 as 1 whole and 3/10 more">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the sum passes the whole: 13 cells on the ten-ruler</text>
-    <rect x="100" y="46" width="560" height="40" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="46" width="560" height="40" fill="#d97706" opacity="0.4"/>
     <path d="M 156 46 V 86 M 212 46 V 86 M 268 46 V 86 M 324 46 V 86 M 380 46 V 86 M 436 46 V 86 M 492 46 V 86 M 548 46 V 86 M 604 46 V 86" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="46" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="70" text-anchor="end" font-weight="700">13/10</text>
     <path d="M 100 94 V 100 M 660 94 V 100 M 100 100 H 660" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="116" text-anchor="middle" font-size="12">the first whole: 10/10</text>
-    <rect x="100" y="156" width="168" height="40" fill="#0f766e" opacity="0.35"/>
+    <rect x="100" y="156" width="168" height="40" fill="#334155" opacity="0.35"/>
     <path d="M 156 156 V 196 M 212 156 V 196 M 268 156 V 196 M 324 156 V 196 M 380 156 V 196 M 436 156 V 196 M 492 156 V 196 M 548 156 V 196 M 604 156 V 196" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="156" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <path d="M 100 204 V 210 M 268 204 V 210 M 100 210 H 268" fill="none" stroke="currentColor" stroke-width="1.5"/>
@@ -3431,8 +3431,8 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A twelve-cell tank bar with the first four cells amber from the 1/3 pour, the next three teal from the 1/4 pour and five cells empty, brackets naming 4/12, 3/12 and the 5/12 that stays empty">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">the tank on the twelve-ruler: 4 + 3 filled, 5 empty</text>
-    <rect x="100" y="52" width="186.667" height="44" fill="#f59e0b" opacity="0.4"/>
-    <rect x="286.667" y="52" width="140" height="44" fill="#0f766e" opacity="0.32"/>
+    <rect x="100" y="52" width="186.667" height="44" fill="#d97706" opacity="0.4"/>
+    <rect x="286.667" y="52" width="140" height="44" fill="#334155" opacity="0.32"/>
     <path d="M 146.667 52 V 96 M 193.333 52 V 96 M 240 52 V 96 M 286.667 52 V 96 M 333.333 52 V 96 M 380 52 V 96 M 426.667 52 V 96 M 473.333 52 V 96 M 520 52 V 96 M 566.667 52 V 96 M 613.333 52 V 96" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="52" width="560" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="78" text-anchor="end" font-weight="700">7/12 full</text>
@@ -3440,8 +3440,8 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="193.333" y="128" text-anchor="middle" font-size="12">1/3 = 4/12</text>
     <path d="M 286.667 106 V 112 M 426.667 106 V 112 M 286.667 112 H 426.667" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="356.667" y="128" text-anchor="middle" font-size="12">1/4 = 3/12</text>
-    <path d="M 426.667 106 V 112 M 660 106 V 112 M 426.667 112 H 660" fill="none" stroke="#166534" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="543.333" y="128" text-anchor="middle" font-size="12" fill="#166534">empty: 5/12</text>
+    <path d="M 426.667 106 V 112 M 660 106 V 112 M 426.667 112 H 660" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="543.333" y="128" text-anchor="middle" font-size="12" fill="#1e293b">empty: 5/12</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="206" text-anchor="middle" font-size="12.5">the free check: 7/12 + 5/12 = 12/12 = 1 — the parts complete the tank</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-size="12.5" opacity="0.9">LCM(3, 4) = 12 — the smallest ruler both pours share</text>
   </g>
@@ -3470,8 +3470,8 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A twenty-cell salary bar with five amber cells spent on rent, eight teal cells spent on food and seven cells unshaded naming the remainder 7/20">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">spend on one 20-cell ruler, read the remainder</text>
-    <rect x="100" y="52" width="140" height="44" fill="#f59e0b" opacity="0.4"/>
-    <rect x="240" y="52" width="224" height="44" fill="#0f766e" opacity="0.32"/>
+    <rect x="100" y="52" width="140" height="44" fill="#d97706" opacity="0.4"/>
+    <rect x="240" y="52" width="224" height="44" fill="#334155" opacity="0.32"/>
     <path d="M 128 52 V 96 M 156 52 V 96 M 184 52 V 96 M 212 52 V 96 M 240 52 V 96 M 268 52 V 96 M 296 52 V 96 M 324 52 V 96 M 352 52 V 96 M 380 52 V 96 M 408 52 V 96 M 436 52 V 96 M 464 52 V 96 M 492 52 V 96 M 520 52 V 96 M 548 52 V 96 M 576 52 V 96 M 604 52 V 96 M 632 52 V 96" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="52" width="560" height="44" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="78" text-anchor="end" font-weight="700">salary</text>
@@ -3479,8 +3479,8 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="128" text-anchor="middle" font-size="12">rent 1/4 = 5/20</text>
     <path d="M 240 106 V 112 M 464 106 V 112 M 240 112 H 464" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="352" y="128" text-anchor="middle" font-size="12">food 2/5 = 8/20</text>
-    <path d="M 464 106 V 112 M 660 106 V 112 M 464 112 H 660" fill="none" stroke="#166534" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="128" text-anchor="middle" font-size="12" fill="#166534">remains 7/20</text>
+    <path d="M 464 106 V 112 M 660 106 V 112 M 464 112 H 660" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="128" text-anchor="middle" font-size="12" fill="#1e293b">remains 7/20</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="216" text-anchor="middle" font-size="12.5">spent 5 + 8 = 13/20 → complement 20/20 − 13/20 = 7/20, already lowest (gcd 7, 20 = 1)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" text-anchor="middle" font-size="12.5" opacity="0.9">LCM(4, 5) = 20 — one ruler carries both spends side by side</text>
   </g>
@@ -3514,7 +3514,7 @@ export const chapter04: Chapter = {
     <rect x="326" y="46" width="190" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="421" y="73" text-anchor="middle" font-weight="700">3 wholes + 5/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="74" text-anchor="middle">→</text>
-    <rect x="550" y="46" width="110" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <rect x="550" y="46" width="110" height="44" rx="8" fill="none" stroke="#334155" stroke-width="2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="73" text-anchor="middle" font-weight="700">4 1/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="116" text-anchor="middle" font-size="12" opacity="0.85">parts 3/4 + 2/4 = 5/4 overflow → carry 1 whole up: 3 + 1 = 4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="14" y="192" font-size="12" opacity="0.75">improper</text>
@@ -3527,7 +3527,7 @@ export const chapter04: Chapter = {
     <rect x="326" y="166" width="190" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="421" y="193" text-anchor="middle" font-weight="700">17/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="194" text-anchor="middle">→</text>
-    <rect x="550" y="166" width="110" height="44" rx="8" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <rect x="550" y="166" width="110" height="44" rx="8" fill="none" stroke="#334155" stroke-width="2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="193" text-anchor="middle" font-weight="700">4 1/4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" text-anchor="middle" font-size="12" opacity="0.85">2 3/4 = 11/4, 1 1/2 = 6/4 — pool 11 + 6 = 17; 17 = 4 × 4 + 1 reads it back</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-size="12.5">the overflow carries honestly in each — same sum, two bookkeepings</text>
@@ -3557,21 +3557,21 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three bars on the eighteen-ruler shaded 9, 6 and 2 cells for 1/2, 1/3 and 1/9, then a pooled bar of 17 shaded cells with one empty, naming 17/18 and its complement 1/18">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700" font-size="13" opacity="0.85">three raisings onto the eighteen-ruler, pooled</text>
-    <rect x="100" y="46" width="280" height="36" fill="#f59e0b" opacity="0.4"/>
+    <rect x="100" y="46" width="280" height="36" fill="#d97706" opacity="0.4"/>
     <path d="M 131.111 46 V 82 M 162.222 46 V 82 M 193.333 46 V 82 M 224.444 46 V 82 M 255.556 46 V 82 M 286.667 46 V 82 M 317.778 46 V 82 M 348.889 46 V 82 M 380 46 V 82 M 411.111 46 V 82 M 442.222 46 V 82 M 473.333 46 V 82 M 504.444 46 V 82 M 535.556 46 V 82 M 566.667 46 V 82 M 597.778 46 V 82 M 628.889 46 V 82" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="46" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="69" text-anchor="end" font-weight="700" font-size="12.5">1/2 = 9/18</text>
-    <rect x="100" y="104" width="186.667" height="36" fill="#0f766e" opacity="0.32"/>
+    <rect x="100" y="104" width="186.667" height="36" fill="#334155" opacity="0.32"/>
     <path d="M 131.111 104 V 140 M 162.222 104 V 140 M 193.333 104 V 140 M 224.444 104 V 140 M 255.556 104 V 140 M 286.667 104 V 140 M 317.778 104 V 140 M 348.889 104 V 140 M 380 104 V 140 M 411.111 104 V 140 M 442.222 104 V 140 M 473.333 104 V 140 M 504.444 104 V 140 M 535.556 104 V 140 M 566.667 104 V 140 M 597.778 104 V 140 M 628.889 104 V 140" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="104" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="127" text-anchor="end" font-weight="700" font-size="12.5">1/3 = 6/18</text>
-    <rect x="100" y="162" width="62.2222" height="36" fill="#ea580c" opacity="0.45"/>
+    <rect x="100" y="162" width="62.2222" height="36" fill="#7c3aed" opacity="0.45"/>
     <path d="M 131.111 162 V 198 M 162.222 162 V 198 M 193.333 162 V 198 M 224.444 162 V 198 M 255.556 162 V 198 M 286.667 162 V 198 M 317.778 162 V 198 M 348.889 162 V 198 M 380 162 V 198 M 411.111 162 V 198 M 442.222 162 V 198 M 473.333 162 V 198 M 504.444 162 V 198 M 535.556 162 V 198 M 566.667 162 V 198 M 597.778 162 V 198 M 628.889 162 V 198" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="162" width="560" height="36" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="185" text-anchor="end" font-weight="700" font-size="12.5">1/9 = 2/18</text>
-    <rect x="100" y="226" width="280" height="40" fill="#f59e0b" opacity="0.4"/>
-    <rect x="380" y="226" width="186.667" height="40" fill="#0f766e" opacity="0.32"/>
-    <rect x="566.667" y="226" width="62.2222" height="40" fill="#ea580c" opacity="0.45"/>
+    <rect x="100" y="226" width="280" height="40" fill="#d97706" opacity="0.4"/>
+    <rect x="380" y="226" width="186.667" height="40" fill="#334155" opacity="0.32"/>
+    <rect x="566.667" y="226" width="62.2222" height="40" fill="#7c3aed" opacity="0.45"/>
     <path d="M 131.111 226 V 266 M 162.222 226 V 266 M 193.333 226 V 266 M 224.444 226 V 266 M 255.556 226 V 266 M 286.667 226 V 266 M 317.778 226 V 266 M 348.889 226 V 266 M 380 226 V 266 M 411.111 226 V 266 M 442.222 226 V 266 M 473.333 226 V 266 M 504.444 226 V 266 M 535.556 226 V 266 M 566.667 226 V 266 M 597.778 226 V 266 M 628.889 226 V 266" stroke="currentColor" stroke-width="1" opacity="0.55" fill="none"/>
     <rect x="100" y="226" width="560" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="92" y="250" text-anchor="end" font-weight="700">17/18</text>
@@ -3742,13 +3742,13 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="40">cut into 5 columns — 3 shaded: 3/5</text>
     <rect x="70" y="60" width="620" height="300" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g fill="#ea580c" opacity="0.18">
+    <g fill="#7c3aed" opacity="0.18">
       <rect x="70" y="60" width="372" height="300"/>
     </g>
     <g fill="#d97706" opacity="0.12">
       <rect x="70" y="60" width="620" height="200"/>
     </g>
-    <rect x="70" y="60" width="372" height="200" fill="none" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <rect x="70" y="60" width="372" height="200" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="4 4"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
       <line x1="194" y1="60" x2="194" y2="360"/>
       <line x1="318" y1="60" x2="318" y2="360"/>
@@ -3886,11 +3886,11 @@ export const chapter04: Chapter = {
   </g>
   <line x1="40" y1="160" x2="40" y2="180" stroke="currentColor" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="200" text-anchor="middle" font-weight="700">0</text>
-  <line x1="550" y1="158" x2="550" y2="182" stroke="#ea580c" stroke-width="1.5"/>
+  <line x1="550" y1="158" x2="550" y2="182" stroke="#7c3aed" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="200" text-anchor="middle" font-weight="700">3/4</text>
   <line x1="720" y1="160" x2="720" y2="180" stroke="currentColor" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="200" text-anchor="middle" font-weight="700">1</text>
-  <path d="M 40 170 A 255 46 0 0 1 550 170" fill="none" stroke="#ea580c" stroke-width="1.5"/>
+  <path d="M 40 170 A 255 46 0 0 1 550 170" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="295" y="96" text-anchor="middle" font-weight="700">6 × 1/8 = 6 eighth-steps</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-weight="700">division measures: 3/4 ÷ 1/8 = 6 — six eighths fit in three quarters</text>
   </g>
@@ -4118,7 +4118,7 @@ export const chapter04: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" text-anchor="middle" font-weight="700">1/2 of 4/5: cut every fifth in half, keep one of each pair</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="58">the whole amount: 4/5 — four shaded fifths</text>
-    <rect x="80" y="70" width="480" height="56" fill="#f59e0b" opacity="0.35"/>
+    <rect x="80" y="70" width="480" height="56" fill="#d97706" opacity="0.35"/>
     <rect x="80" y="70" width="600" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.7">
       <line x1="200" y1="70" x2="200" y2="126"/>
@@ -4127,12 +4127,12 @@ export const chapter04: Chapter = {
       <line x1="560" y1="70" x2="560" y2="126"/>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="152" text-anchor="middle">cut every fifth in half: 5 fifths become 10 tenths</text>
-    <rect x="80" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
-    <rect x="200" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
-    <rect x="320" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
-    <rect x="440" y="170" width="60" height="56" fill="#f59e0b" opacity="0.5"/>
+    <rect x="80" y="170" width="60" height="56" fill="#d97706" opacity="0.5"/>
+    <rect x="200" y="170" width="60" height="56" fill="#d97706" opacity="0.5"/>
+    <rect x="320" y="170" width="60" height="56" fill="#d97706" opacity="0.5"/>
+    <rect x="440" y="170" width="60" height="56" fill="#d97706" opacity="0.5"/>
     <rect x="80" y="170" width="600" height="56" fill="none" stroke="currentColor" stroke-width="1.5"/>
-    <g stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
+    <g stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3" fill="none">
       <rect x="140" y="170" width="60" height="56"/>
       <rect x="260" y="170" width="60" height="56"/>
       <rect x="380" y="170" width="60" height="56"/>
@@ -4149,9 +4149,9 @@ export const chapter04: Chapter = {
       <line x1="560" y1="170" x2="560" y2="226"/>
       <line x1="620" y1="170" x2="620" y2="226"/>
     </g>
-    <rect x="80" y="238" width="14" height="14" fill="#f59e0b" opacity="0.5"/>
+    <rect x="80" y="238" width="14" height="14" fill="#d97706" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="102" y="250">kept: one of each pair</text>
-    <rect x="300" y="238" width="14" height="14" fill="none" stroke="#f59e0b" stroke-width="1.2" stroke-dasharray="3 3"/>
+    <rect x="300" y="238" width="14" height="14" fill="none" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 3"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="322" y="250">dropped: its halving partner</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="290" text-anchor="middle" font-weight="700" font-size="16">1/2 of 4/5 = 4/10 = 2/5</text>
   </g>
@@ -4190,14 +4190,14 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An 18-cell ruler with the first 12 cells shaded for 2/3 = 12/18, a bracket over the first 8 cells naming one full 4/9-piece and a second bracket over the next 4 cells naming half a piece, giving 12/8 = 3/2">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">2/3 ÷ 4/9 measured on the 18-ruler: how many 8-pieces in 12?</text>
-    <path d="M 20 138 Q 180 96 340 138" fill="none" stroke="#0f766e" stroke-width="1.5"/>
-    <path d="M 20 138 l 5 -8 l 7 6 z" fill="#0f766e"/>
-    <path d="M 340 138 l -12 -2 l 5 8 z" fill="#0f766e"/>
+    <path d="M 20 138 Q 180 96 340 138" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 20 138 l 5 -8 l 7 6 z" fill="#334155"/>
+    <path d="M 340 138 l -12 -2 l 5 8 z" fill="#334155"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="84" text-anchor="middle">one full 4/9-piece: 8 eighteenths</text>
-    <path d="M 340 138 Q 420 108 500 138" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-    <path d="M 500 138 l -12 -2 l 5 8 z" fill="#ea580c"/>
+    <path d="M 340 138 Q 420 108 500 138" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <path d="M 500 138 l -12 -2 l 5 8 z" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="96" text-anchor="middle">half a piece: 4 eighteenths</text>
-    <rect x="20" y="150" width="480" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="20" y="150" width="480" height="48" fill="#334155" opacity="0.3"/>
     <rect x="20" y="150" width="720" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.6">
       <line x1="60" y1="150" x2="60" y2="198"/>
@@ -4218,7 +4218,7 @@ export const chapter04: Chapter = {
       <line x1="660" y1="150" x2="660" y2="198"/>
       <line x1="700" y1="150" x2="700" y2="198"/>
     </g>
-    <line x1="340" y1="142" x2="340" y2="206" stroke="#0f766e" stroke-width="1.2"/>
+    <line x1="340" y1="142" x2="340" y2="206" stroke="#334155" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="20" y="222" text-anchor="middle" font-weight="700">0</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="222" text-anchor="middle">2/3 = 12/18</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="222" text-anchor="middle" font-weight="700">8/18 = 4/9</text>
@@ -4257,11 +4257,11 @@ export const chapter04: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="138" text-anchor="middle" font-size="22" font-weight="700">6</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="138" text-anchor="middle" font-size="22" font-weight="700">×</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="138" text-anchor="middle" font-size="22" font-weight="700">25</text>
-    <line x1="326" y1="100" x2="386" y2="113" stroke="#f59e0b" stroke-width="1.8"/>
-    <path d="M 386 113 l -10 -2 l 4 6 z" fill="#f59e0b"/>
+    <line x1="326" y1="100" x2="386" y2="113" stroke="#d97706" stroke-width="1.8"/>
+    <path d="M 386 113 l -10 -2 l 4 6 z" fill="#d97706"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="132" font-weight="700">atom 5</text>
-    <line x1="326" y1="113" x2="386" y2="102" stroke="#0f766e" stroke-width="1.8"/>
-    <path d="M 386 102 l -8 6 l 2 8 z" fill="#0f766e"/>
+    <line x1="326" y1="113" x2="386" y2="102" stroke="#334155" stroke-width="1.8"/>
+    <path d="M 386 102 l -8 6 l 2 8 z" fill="#334155"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="412" y="94" font-weight="700">atom 6</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="176" text-anchor="middle" font-weight="700" font-size="16">cancelled route: 1/1 × 2/5 = 2/5 — no two-digit number ever appears</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="204" text-anchor="middle" opacity="0.85">5 and 25 share the atom 5: 5→1, 25→5; 6 and 12 share the atom 6: 6→1, 12→2</text>
@@ -4311,19 +4311,19 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three stacked tank bars: the full tank of 240 litres, then the tank 2/3 full with 160 litres of water and 80 litres of air, then the water split into 120 litres used and 40 litres left, with 40/240 = 1/6 of the tank bracketed">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">the tank, sieved twice: 240 L → 2/3 full → 3/4 of the water used</text>
-    <rect x="80" y="40" width="600" height="40" fill="#f59e0b" opacity="0.25"/>
+    <rect x="80" y="40" width="600" height="40" fill="#d97706" opacity="0.25"/>
     <rect x="80" y="40" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="65" text-anchor="middle">the tank: 240 L</text>
     <line x1="640" y1="84" x2="640" y2="98" stroke="currentColor" stroke-width="1.2"/>
     <path d="M 640 102 l -4 -7 l 8 0 z" fill="currentColor"/>
-    <rect x="80" y="104" width="400" height="40" fill="#0f766e" opacity="0.3"/>
+    <rect x="80" y="104" width="400" height="40" fill="#334155" opacity="0.3"/>
     <rect x="80" y="104" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="128" text-anchor="middle">water: 2/3 × 240 = 160 L</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="128" text-anchor="middle">air: 80 L</text>
     <line x1="640" y1="148" x2="640" y2="162" stroke="currentColor" stroke-width="1.2"/>
     <path d="M 640 166 l -4 -7 l 8 0 z" fill="currentColor"/>
-    <rect x="80" y="168" width="300" height="40" fill="#ea580c" opacity="0.3"/>
-    <rect x="380" y="168" width="100" height="40" fill="#0f766e" opacity="0.3"/>
+    <rect x="80" y="168" width="300" height="40" fill="#7c3aed" opacity="0.3"/>
+    <rect x="380" y="168" width="100" height="40" fill="#334155" opacity="0.3"/>
     <rect x="80" y="168" width="600" height="40" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="192" text-anchor="middle">used: 3/4 × 160 = 120 L</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="192" text-anchor="middle">40 L</text>
@@ -4358,14 +4358,14 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A quarter-ruler from 0 to 3 with the first 9 quarters shaded for 2 1/4 = 9/4, a bracket over the first 6 quarters naming one full 1 1/2-piece and a second bracket over the last 3 quarters naming half a piece, giving 9/6 = 3/2 = 1 1/2">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">2 1/4 ÷ 1 1/2 on the quarter-ruler: how many 6-quarter pieces in 9?</text>
-    <path d="M 60 138 Q 210 96 360 138" fill="none" stroke="#0f766e" stroke-width="1.5"/>
-    <path d="M 60 138 l 5 -8 l 7 6 z" fill="#0f766e"/>
-    <path d="M 360 138 l -12 -2 l 5 8 z" fill="#0f766e"/>
+    <path d="M 60 138 Q 210 96 360 138" fill="none" stroke="#334155" stroke-width="1.5"/>
+    <path d="M 60 138 l 5 -8 l 7 6 z" fill="#334155"/>
+    <path d="M 360 138 l -12 -2 l 5 8 z" fill="#334155"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="84" text-anchor="middle">one full 1 1/2 = 6 quarters</text>
-    <path d="M 360 138 Q 435 108 510 138" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-    <path d="M 510 138 l -12 -2 l 5 8 z" fill="#ea580c"/>
+    <path d="M 360 138 Q 435 108 510 138" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+    <path d="M 510 138 l -12 -2 l 5 8 z" fill="#7c3aed"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="96" text-anchor="middle">half a piece: 3 quarters</text>
-    <rect x="60" y="150" width="450" height="48" fill="#0f766e" opacity="0.3"/>
+    <rect x="60" y="150" width="450" height="48" fill="#334155" opacity="0.3"/>
     <rect x="60" y="150" width="600" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.6">
       <line x1="110" y1="150" x2="110" y2="198"/>
@@ -4380,7 +4380,7 @@ export const chapter04: Chapter = {
       <line x1="560" y1="150" x2="560" y2="198"/>
       <line x1="610" y1="150" x2="610" y2="198"/>
     </g>
-    <line x1="360" y1="142" x2="360" y2="206" stroke="#0f766e" stroke-width="1.2"/>
+    <line x1="360" y1="142" x2="360" y2="206" stroke="#334155" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="222" text-anchor="middle" font-weight="700">0</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="222" text-anchor="middle" font-weight="700">1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="222" text-anchor="middle" font-weight="700">1 1/2</text>
@@ -4410,18 +4410,18 @@ export const chapter04: Chapter = {
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A bar of ten equal segments representing the 15/2-litre drum measured in ten 3/4-litre bottle-fills, alternating teal and amber segments, a bracket over the first segment naming one bottle of 3/4 litres, boundary counts 0 to 10 below">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-weight="700">the 15/2-litre drum, measured in 3/4-litre bottle-fills</text>
-    <path d="M 40 98 Q 75 78 110 98" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+    <path d="M 40 98 Q 75 78 110 98" fill="none" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="66" text-anchor="middle">one bottle: 3/4 L</text>
-    <rect x="40" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
-    <rect x="110" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
-    <rect x="180" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
-    <rect x="250" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
-    <rect x="320" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
-    <rect x="390" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
-    <rect x="460" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
-    <rect x="530" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
-    <rect x="600" y="110" width="70" height="48" fill="#0f766e" opacity="0.3"/>
-    <rect x="670" y="110" width="70" height="48" fill="#f59e0b" opacity="0.3"/>
+    <rect x="40" y="110" width="70" height="48" fill="#334155" opacity="0.3"/>
+    <rect x="110" y="110" width="70" height="48" fill="#d97706" opacity="0.3"/>
+    <rect x="180" y="110" width="70" height="48" fill="#334155" opacity="0.3"/>
+    <rect x="250" y="110" width="70" height="48" fill="#d97706" opacity="0.3"/>
+    <rect x="320" y="110" width="70" height="48" fill="#334155" opacity="0.3"/>
+    <rect x="390" y="110" width="70" height="48" fill="#d97706" opacity="0.3"/>
+    <rect x="460" y="110" width="70" height="48" fill="#334155" opacity="0.3"/>
+    <rect x="530" y="110" width="70" height="48" fill="#d97706" opacity="0.3"/>
+    <rect x="600" y="110" width="70" height="48" fill="#334155" opacity="0.3"/>
+    <rect x="670" y="110" width="70" height="48" fill="#d97706" opacity="0.3"/>
     <rect x="40" y="110" width="700" height="48" fill="none" stroke="currentColor" stroke-width="1.5"/>
     <g stroke="currentColor" stroke-width="1" opacity="0.6">
       <line x1="110" y1="110" x2="110" y2="158"/>

@@ -69,7 +69,7 @@ import type { Chapter, Lesson } from '../../../types'
 /** 1.1 — the arrow diagram of R = {(x, y): x < y} from A to B */
 function arrowDiagramSvg(): string {
   const dot = (cx: number, cy: number, label: string, neverHit: boolean): string =>
-    `<circle cx="${cx}" cy="${cy}" r="17" fill="${neverHit ? '#fffdf5' : '#16a34a'}" stroke="${neverHit ? '#dc2626' : '#166534'}" stroke-width="2"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="17" fill="${neverHit ? '#ffffff' : '#2563eb'}" stroke="${neverHit ? '#dc2626' : '#1e293b'}" stroke-width="2"/>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="15" font-weight="700" fill="${neverHit ? '#dc2626' : '#ffffff'}">${label}</text>`
 
   const arrow = (x1: number, y1: number, x2: number, y2: number): string => {
@@ -88,10 +88,10 @@ function arrowDiagramSvg(): string {
   }
 
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arrow diagram of the relation x less than y from set A to set B">
-  <ellipse cx="170" cy="160" rx="115" ry="105" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <ellipse cx="550" cy="160" rx="115" ry="105" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">A (the inputs)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">B (the codomain)</text>
+  <ellipse cx="170" cy="160" rx="115" ry="105" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="550" cy="160" rx="115" ry="105" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">A (the inputs)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="52" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">B (the codomain)</text>
   ${dot(175, 95, '1', false)}
   ${dot(112, 200, '4', false)}
   ${dot(235, 205, '5', false)}
@@ -103,9 +103,9 @@ function arrowDiagramSvg(): string {
   ${arrow(112, 200, 607, 200)}
   ${arrow(235, 205, 607, 200)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="130" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">never hit</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="296" text-anchor="middle" font-size="14" fill="#0f766e">domain = {1, 4, 5} — every input fires</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="296" text-anchor="middle" font-size="14" fill="#0f766e">range = {2, 7} ⊆ codomain {1, 2, 7}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" text-anchor="middle" font-size="14" fill="#65a30d">R = {(1,2), (1,7), (4,7), (5,7)} — the arrows ARE the relation</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="296" text-anchor="middle" font-size="14" fill="#334155">domain = {1, 4, 5} — every input fires</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="296" text-anchor="middle" font-size="14" fill="#334155">range = {2, 7} ⊆ codomain {1, 2, 7}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" text-anchor="middle" font-size="14" fill="#64748b">R = {(1,2), (1,7), (4,7), (5,7)} — the arrows ARE the relation</text>
 </svg>`
 }
 
@@ -121,20 +121,20 @@ function mod5ClassesSvg(): string {
   const boxes = members
     .map(([label, vals], i) => {
       const x = 12 + i * 141
-      const items = (vals as string[]).map((v, j) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 64}" y="${128 + j * 34}" text-anchor="middle" font-size="19" font-weight="600" fill="#166534">${v}</text>`).join('')
+      const items = (vals as string[]).map((v, j) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 64}" y="${128 + j * 34}" text-anchor="middle" font-size="19" font-weight="600" fill="#1e293b">${v}</text>`).join('')
       return (
-        `<rect x="${x}" y="58" width="128" height="178" rx="10" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>` +
-        `<rect x="${x}" y="58" width="128" height="48" rx="10" fill="#16a34a"/>` +
-        `<rect x="${x}" y="90" width="128" height="16" fill="#16a34a"/>` +
+        `<rect x="${x}" y="58" width="128" height="178" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>` +
+        `<rect x="${x}" y="58" width="128" height="48" rx="10" fill="#2563eb"/>` +
+        `<rect x="${x}" y="90" width="128" height="16" fill="#2563eb"/>` +
         `<text x="${x + 64}" y="81" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">${label}</text>` +
         items
       )
     })
     .join('')
   return `<svg viewBox="0 0 720 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The five remainder classes mod 5 packaging the integers 0 to 12">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#166534">same remainder on division by 5 — thirteen integers, five boxes</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="34" text-anchor="middle" font-size="17" font-weight="700" fill="#1e293b">same remainder on division by 5 — thirteen integers, five boxes</text>
   ${boxes}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" text-anchor="middle" font-size="14" fill="#0f766e">every integer sits in exactly one box (a partition); −3 lives in [2] beside 2, 7 and 12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="272" text-anchor="middle" font-size="14" fill="#334155">every integer sits in exactly one box (a partition); −3 lives in [2] beside 2, 7 and 12</text>
 </svg>`
 }
 
@@ -412,39 +412,39 @@ const lesson11: Lesson = {
 function horizontalProbeSvg(): string {
   return `<svg viewBox="0 0 863 307" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two graphs: a one-one curve cut once by every horizontal probe, and a many-one curve cut twice by the probe y equals 5">
   <!-- left panel: y = x³ + x + 1 -->
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x³ + x + 1 — every probe cuts once</text>
-  <line x1="102" y1="160" x2="402" y2="160" stroke="#65a30d" stroke-width="1.4"/>
-  <line x1="252" y1="50" x2="252" y2="260" stroke="#65a30d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="176" text-anchor="end" font-size="12" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="132,250 162,199 192,170 222,156 252,150 282,144 312,130 342,101 372,50" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="112" y1="110" x2="392" y2="110" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
-  <circle cx="335" cy="110" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">one cut</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="106" font-size="12" fill="#ea580c">probe y = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="257" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">y = x³ + x + 1 — every probe cuts once</text>
+  <line x1="102" y1="160" x2="402" y2="160" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="252" y1="50" x2="252" y2="260" stroke="#64748b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="176" text-anchor="end" font-size="12" fill="#334155">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="58" font-size="12" fill="#334155">y</text>
+  <polyline points="132,250 162,199 192,170 222,156 252,150 282,144 312,130 342,101 372,50" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="112" y1="110" x2="392" y2="110" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="335" cy="110" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="96" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">one cut</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124" y="106" font-size="12" fill="#7c3aed">probe y = 5</text>
 
   <!-- right panel: y = x² + 1 -->
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">y = x² + 1 — the probe cuts twice</text>
-  <line x1="452" y1="258" x2="752" y2="258" stroke="#65a30d" stroke-width="1.4"/>
-  <line x1="602" y1="50" x2="602" y2="258" stroke="#65a30d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="748" y="274" text-anchor="end" font-size="12" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="58" font-size="12" fill="#0f766e">y</text>
-  <polyline points="452,47 482,113 512,165 542,201 572,223 602,231 632,223 662,201 692,165 722,113 752,47" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="462" y1="113" x2="762" y2="113" stroke="#ea580c" stroke-width="2" stroke-dasharray="7 5"/>
-  <circle cx="482" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <circle cx="722" cy="113" r="6" fill="#ea580c" stroke="#fffdf5" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="476" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(−2) = 5</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="724" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#ea580c">f(2) = 5</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="133" text-anchor="middle" font-size="12" fill="#ea580c">probe y = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">y = x² + 1 — the probe cuts twice</text>
+  <line x1="452" y1="258" x2="752" y2="258" stroke="#64748b" stroke-width="1.4"/>
+  <line x1="602" y1="50" x2="602" y2="258" stroke="#64748b" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="748" y="274" text-anchor="end" font-size="12" fill="#334155">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="58" font-size="12" fill="#334155">y</text>
+  <polyline points="452,47 482,113 512,165 542,201 572,223 602,231 632,223 662,201 692,165 722,113 752,47" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="462" y1="113" x2="762" y2="113" stroke="#7c3aed" stroke-width="2" stroke-dasharray="7 5"/>
+  <circle cx="482" cy="113" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="722" cy="113" r="6" fill="#7c3aed" stroke="#ffffff" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="476" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">f(−2) = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="724" y="99" text-anchor="middle" font-size="12" font-weight="700" fill="#7c3aed">f(2) = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="607" y="133" text-anchor="middle" font-size="12" fill="#7c3aed">probe y = 5</text>
 
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="294" text-anchor="middle" font-size="14" fill="#0f766e">the horizontal probe: a full-width sweep of horizontal lines — at most one cut each means one-one; any double cut means many-one</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="294" text-anchor="middle" font-size="14" fill="#334155">the horizontal probe: a full-width sweep of horizontal lines — at most one cut each means one-one; any double cut means many-one</text>
 </svg>`
 }
 
 /** 1.2 — the pigeonhole verdict + the counting panel */
 function pigeonholeCountSvg(): string {
   const input = (cx: number, cy: number, label: string): string =>
-    `<circle cx="${cx}" cy="${cy}" r="17" fill="#16a34a" stroke="#166534" stroke-width="2"/>` +
+    `<circle cx="${cx}" cy="${cy}" r="17" fill="#2563eb" stroke="#1e293b" stroke-width="2"/>` +
     `<text x="${cx}" y="${cy + 5}" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">${label}</text>`
   const arrow = (x1: number, y1: number, x2: number, y2: number, red: boolean): string => {
     const dx = x2 - x1
@@ -457,28 +457,28 @@ function pigeonholeCountSvg(): string {
       `<polygon points="${x2},${y2} ${(x2 - ux * 10).toFixed(1)},${(y2 - uy * 10 - 4).toFixed(1)} ${(x2 - ux * 10).toFixed(1)},${(y2 - uy * 10 + 4).toFixed(1)}" fill="${col}"/>`
   }
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pigeonhole verdict: three inputs into two targets force a shared image; the counting panel prices injections, surjections and bijections">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">3 inputs, 2 targets — a sharing is FORCED</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">3 inputs, 2 targets — a sharing is FORCED</text>
   ${input(110, 95, 'a')}
   ${input(110, 160, 'b')}
   ${input(110, 225, 'c')}
-  <rect x="360" y="75" width="140" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">target 1</text>
-  <rect x="360" y="185" width="140" height="64" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">target 2</text>
+  <rect x="360" y="75" width="140" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">target 1</text>
+  <rect x="360" y="185" width="140" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="222" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">target 2</text>
   ${arrow(110, 95, 362, 105, true)}
   ${arrow(110, 160, 362, 118, true)}
   ${arrow(110, 225, 362, 210, false)}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="272" text-anchor="middle" font-size="13" fill="#dc2626">the red pair must share — every 3-into-2 machine is many-one</text>
 
-  <rect x="535" y="56" width="178" height="66" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">one-one needs m ≤ n</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="98" text-anchor="middle" font-size="13" fill="#65a30d">⁵P₃ = 60 injective</text>
-  <rect x="535" y="140" width="178" height="66" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">onto needs n ≤ m</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="182" text-anchor="middle" font-size="13" fill="#65a30d">150 of 3⁵ = 243 surjective</text>
-  <rect x="535" y="224" width="178" height="60" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">bijective needs m = n</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="266" text-anchor="middle" font-size="13" fill="#65a30d">3! = 6 pairings</text>
+  <rect x="535" y="56" width="178" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="78" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">one-one needs m ≤ n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="98" text-anchor="middle" font-size="13" fill="#64748b">⁵P₃ = 60 injective</text>
+  <rect x="535" y="140" width="178" height="66" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="162" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">onto needs n ≤ m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="182" text-anchor="middle" font-size="13" fill="#64748b">150 of 3⁵ = 243 surjective</text>
+  <rect x="535" y="224" width="178" height="60" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="246" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">bijective needs m = n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624" y="266" text-anchor="middle" font-size="13" fill="#64748b">3! = 6 pairings</text>
 </svg>`
 }
 
@@ -740,11 +740,11 @@ const lesson12: Lesson = {
 /** 1.3 — the three-panel wiring: A --f--> B --g--> C with the composite read */
 function compositeSeriesSvg(): string {
   const dotA = (y: number, label: string): string =>
-    `<circle cx="130" cy="${y}" r="15" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">${label}</text>`
+    `<circle cx="130" cy="${y}" r="15" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${label}</text>`
   const dotB = (y: number, label: string): string =>
-    `<circle cx="360" cy="${y}" r="15" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">${label}</text>`
+    `<circle cx="360" cy="${y}" r="15" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">${label}</text>`
   const dotC = (y: number, label: string): string =>
-    `<circle cx="590" cy="${y}" r="15" fill="#ffedd5" stroke="#d97706" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">${label}</text>`
+    `<circle cx="590" cy="${y}" r="15" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="${y + 5}" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">${label}</text>`
   const arr = (x1: number, y1: number, x2: number, y2: number, color: string): string => {
     const mx = x2 - 22 * ((x2 - x1) / Math.hypot(x2 - x1, y2 - y1))
     const my = y2 - 22 * ((y2 - y1) / Math.hypot(x2 - x1, y2 - y1))
@@ -752,19 +752,19 @@ function compositeSeriesSvg(): string {
   }
   return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels: set A maps by f to set B, then by g to set C; the composite g after f sends each element of A straight to C, reading 10x">
   <defs>
-    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#16a34a"/></marker>
+    <marker id="arrG" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#2563eb"/></marker>
     <marker id="arrA" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#d97706"/></marker>
-    <marker id="arrT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#0f766e"/></marker>
+    <marker id="arrT" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#334155"/></marker>
   </defs>
-  <ellipse cx="130" cy="150" rx="86" ry="118" fill="#fef3c7" fill-opacity="0.45" stroke="#16a34a" stroke-width="2"/>
-  <ellipse cx="360" cy="150" rx="86" ry="118" fill="#ffedd5" fill-opacity="0.45" stroke="#16a34a" stroke-width="2"/>
-  <ellipse cx="590" cy="150" rx="86" ry="118" fill="#ffedd5" fill-opacity="0.45" stroke="#d97706" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">A = {1, 2, 3}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">B = {2, 4, 6, 8}</text>
+  <ellipse cx="130" cy="150" rx="86" ry="118" fill="#e2e8f0" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="360" cy="150" rx="86" ry="118" fill="#e2e8f0" fill-opacity="0.45" stroke="#2563eb" stroke-width="2"/>
+  <ellipse cx="590" cy="150" rx="86" ry="118" fill="#e2e8f0" fill-opacity="0.45" stroke="#d97706" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">A = {1, 2, 3}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">B = {2, 4, 6, 8}</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="590" y="20" text-anchor="middle" font-size="15" font-weight="700" fill="#d97706">C = {10, 20, 30, 40}</text>
-  <path d="M 148 100 C 240 320, 480 320, 572 100" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
-  <path d="M 148 156 C 240 340, 480 340, 572 156" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
-  <path d="M 148 212 C 240 360, 480 360, 572 212" fill="none" stroke="#0f766e" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
+  <path d="M 148 100 C 240 320, 480 320, 572 100" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
+  <path d="M 148 156 C 240 340, 480 340, 572 156" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
+  <path d="M 148 212 C 240 360, 480 360, 572 212" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="7 4" marker-end="url(#arrT)"/>
   ${dotA(96, '1')}
   ${dotA(152, '2')}
   ${dotA(208, '3')}
@@ -776,17 +776,17 @@ function compositeSeriesSvg(): string {
   ${dotC(152, '20')}
   ${dotC(208, '30')}
   ${dotC(264, '40')}
-  ${arr(130, 96, 360, 96, '#16a34a')}
-  ${arr(130, 152, 360, 152, '#16a34a')}
-  ${arr(130, 208, 360, 208, '#16a34a')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">f: n ↦ 2n</text>
+  ${arr(130, 96, 360, 96, '#2563eb')}
+  ${arr(130, 152, 360, 152, '#2563eb')}
+  ${arr(130, 208, 360, 208, '#2563eb')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="245" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">f: n ↦ 2n</text>
   ${arr(360, 96, 590, 96, '#d97706')}
   ${arr(360, 152, 590, 152, '#d97706')}
   ${arr(360, 208, 590, 208, '#d97706')}
   ${arr(360, 264, 590, 264, '#d97706')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="86" text-anchor="middle" font-size="13" font-weight="700" fill="#d97706">g: e ↦ 5e</text>
 
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f766e">the composite g∘f skips the middle shelf: 1 ↦ 10, 2 ↦ 20, 3 ↦ 30 — indeed (g∘f)(x) = 10x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="352" text-anchor="middle" font-size="13.5" font-weight="700" fill="#334155">the composite g∘f skips the middle shelf: 1 ↦ 10, 2 ↦ 20, 3 ↦ 30 — indeed (g∘f)(x) = 10x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="372" text-anchor="middle" font-size="11.5" fill="#dc2626">8 ↦ 40: fired by g, but never fed by f — the one unused wiring</text>
 </svg>`
 }
@@ -794,55 +794,55 @@ function compositeSeriesSvg(): string {
 /** 1.3 — the two non-implication wirings: composite outranks g / composite outranks f */
 function verdictInheritanceSvg(): string {
   const mini = (cx: number, cy: number, label: string, fill: string, stroke: string): string =>
-    `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">${label}</text>`
+    `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${label}</text>`
   const line = (x1: number, y1: number, x2: number, y2: number, color: string, dash: string): string =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''} marker-end="url(#arrG2)"/>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two wirings prove the non-implications: on the left g after f is one-one and onto even though g is many-one; on the right g after f is onto even though f is not onto">
   <defs>
-    <marker id="arrG2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>
+    <marker id="arrG2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>
     <marker id="arrA2" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#d97706"/></marker>
   </defs>
-  <rect x="12" y="14" width="344" height="272" rx="12" fill="#fffdf5" stroke="#16a34a" stroke-width="1.6"/>
-  <rect x="364" y="14" width="344" height="272" rx="12" fill="#fffdf5" stroke="#d97706" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">g∘f one-one ⇏ g one-one</text>
+  <rect x="12" y="14" width="344" height="272" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <rect x="364" y="14" width="344" height="272" rx="12" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">g∘f one-one ⇏ g one-one</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="40" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">g∘f onto ⇏ f onto</text>
-  ${mini(60, 96, '1', '#fef3c7', '#16a34a')}
-  ${mini(60, 156, '2', '#fef3c7', '#16a34a')}
-  ${mini(184, 76, '1', '#ffedd5', '#16a34a')}
-  ${mini(184, 126, '2', '#ffedd5', '#16a34a')}
-  ${mini(184, 176, '3', '#ffedd5', '#16a34a')}
-  ${mini(308, 101, '1', '#ffedd5', '#d97706')}
-  ${mini(308, 151, '2', '#ffedd5', '#d97706')}
-  ${line(74, 96, 170, 76, '#16a34a', '')}
-  ${line(74, 156, 170, 176, '#16a34a', '')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="122" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">f: 1↦1, 2↦3</text>
+  ${mini(60, 96, '1', '#e2e8f0', '#2563eb')}
+  ${mini(60, 156, '2', '#e2e8f0', '#2563eb')}
+  ${mini(184, 76, '1', '#e2e8f0', '#2563eb')}
+  ${mini(184, 126, '2', '#e2e8f0', '#2563eb')}
+  ${mini(184, 176, '3', '#e2e8f0', '#2563eb')}
+  ${mini(308, 101, '1', '#e2e8f0', '#d97706')}
+  ${mini(308, 151, '2', '#e2e8f0', '#d97706')}
+  ${line(74, 96, 170, 76, '#2563eb', '')}
+  ${line(74, 156, 170, 176, '#2563eb', '')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="122" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">f: 1↦1, 2↦3</text>
   ${line(198, 76, 294, 96, '#d97706', '')}
   ${line(198, 126, 294, 96, '#d97706', '')}
   ${line(198, 176, 294, 151, '#d97706', '')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="58" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">amber arrows: g(1) = g(2) = 1 — the witness</text>
-  ${line(322, 101, 388, 96, '#16a34a', '6 3')}
-  ${line(322, 151, 388, 156, '#16a34a', '6 3')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="216" text-anchor="middle" font-size="12" fill="#0f766e">composite: 1↦1, 2↦2 — one-one AND onto {1,2}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="236" text-anchor="middle" font-size="12" fill="#0f766e">while g collapses 1 and 2 — law (iii) at work</text>
-  ${mini(412, 96, '1', '#fef3c7', '#16a34a')}
-  ${mini(412, 156, '2', '#fef3c7', '#16a34a')}
-  ${mini(536, 76, '1', '#ffedd5', '#16a34a')}
-  ${mini(536, 126, '2', '#ffedd5', '#16a34a')}
-  ${mini(536, 176, '3', '#ffedd5', '#16a34a')}
-  ${mini(660, 126, '1', '#ffedd5', '#d97706')}
-  ${line(426, 96, 522, 76, '#16a34a', '')}
-  ${line(426, 156, 522, 176, '#16a34a', '')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">f: 1↦1, 2↦3</text>
+  ${line(322, 101, 388, 96, '#2563eb', '6 3')}
+  ${line(322, 151, 388, 156, '#2563eb', '6 3')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="216" text-anchor="middle" font-size="12" fill="#334155">composite: 1↦1, 2↦2 — one-one AND onto {1,2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="236" text-anchor="middle" font-size="12" fill="#334155">while g collapses 1 and 2 — law (iii) at work</text>
+  ${mini(412, 96, '1', '#e2e8f0', '#2563eb')}
+  ${mini(412, 156, '2', '#e2e8f0', '#2563eb')}
+  ${mini(536, 76, '1', '#e2e8f0', '#2563eb')}
+  ${mini(536, 126, '2', '#e2e8f0', '#2563eb')}
+  ${mini(536, 176, '3', '#e2e8f0', '#2563eb')}
+  ${mini(660, 126, '1', '#e2e8f0', '#d97706')}
+  ${line(426, 96, 522, 76, '#2563eb', '')}
+  ${line(426, 156, 522, 176, '#2563eb', '')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="72" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">f: 1↦1, 2↦3</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="204" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">target 2: never hit — f NOT onto</text>
   ${line(550, 76, 646, 121, '#d97706', '')}
   ${line(550, 126, 646, 126, '#d97706', '')}
   ${line(550, 176, 646, 131, '#d97706', '')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="100" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">g: constant 1</text>
-  ${line(674, 126, 690, 126, '#16a34a', '6 3')}
-  <circle cx="700" cy="126" r="4" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="236" text-anchor="middle" font-size="12" fill="#0f766e">composite: 1↦1, 2↦1 — onto the singleton {1}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="256" text-anchor="middle" font-size="12" fill="#0f766e">while f misses target 2 — law (iv) at work</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" text-anchor="middle" font-size="13" fill="#65a30d">the composite inherits FORWARD from f and g — never backward to both</text>
+  ${line(674, 126, 690, 126, '#2563eb', '6 3')}
+  <circle cx="700" cy="126" r="4" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="236" text-anchor="middle" font-size="12" fill="#334155">composite: 1↦1, 2↦1 — onto the singleton {1}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="536" y="256" text-anchor="middle" font-size="12" fill="#334155">while f misses target 2 — law (iv) at work</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="316" text-anchor="middle" font-size="13" fill="#64748b">the composite inherits FORWARD from f and g — never backward to both</text>
 </svg>`
 }
 
@@ -1089,54 +1089,54 @@ const lesson13: Lesson = {
 /** 1.4 — the three-panel invertibility verdict: bijective / many-one / into */
 function inverseVerdictSvg(): string {
   const node = (cx: number, cy: number, label: string, fill: string, stroke: string): string =>
-    `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">${label}</text>`
+    `<circle cx="${cx}" cy="${cy}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${label}</text>`
   const line = (x1: number, y1: number, x2: number, y2: number, color: string, dash: string): string =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="2" ${dash ? `stroke-dasharray="${dash}"` : ''} marker-end="url(#ivArr)"/>`
   const rline = (x1: number, y1: number, x2: number, y2: number): string =>
-    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f766e" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ivT)"/>`
+    `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#334155" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ivT)"/>`
   return `<svg viewBox="0 0 720 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three wirings: only the bijective machine is invertible — the many-one wiring has two arrows into one target so the undo cannot answer, and the into wiring leaves a target unhit so the undo has nothing to return">
   <defs>
-    <marker id="ivArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#16a34a"/></marker>
-    <marker id="ivT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/></marker>
+    <marker id="ivArr" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#2563eb"/></marker>
+    <marker id="ivT" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#334155"/></marker>
   </defs>
-  <rect x="10" y="16" width="230" height="296" rx="12" fill="#fffdf5" stroke="#16a34a" stroke-width="1.8"/>
-  <rect x="250" y="16" width="230" height="296" rx="12" fill="#fffdf5" stroke="#dc2626" stroke-width="1.8"/>
-  <rect x="490" y="16" width="220" height="296" rx="12" fill="#fffdf5" stroke="#dc2626" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#166534">(i) bijective → invertible</text>
+  <rect x="10" y="16" width="230" height="296" rx="12" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="250" y="16" width="230" height="296" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <rect x="490" y="16" width="220" height="296" rx="12" fill="#ffffff" stroke="#dc2626" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">(i) bijective → invertible</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">(ii) many-one → no undo</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="600" y="40" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">(iii) into → no undo</text>
   ${rline(180, 96, 84, 146)}
   ${rline(180, 146, 84, 96)}
-  ${node(70, 96, '1', '#fef3c7', '#16a34a')}
-  ${node(70, 146, '2', '#fef3c7', '#16a34a')}
-  ${node(180, 96, '6', '#ffedd5', '#16a34a')}
-  ${node(180, 146, '8', '#ffedd5', '#16a34a')}
-  ${line(84, 96, 166, 96, '#16a34a', '')}
-  ${line(84, 146, 166, 146, '#16a34a', '')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="200" text-anchor="middle" font-size="11.5" fill="#0f766e">f: 1↦6, 2↦8 — the teal</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="218" text-anchor="middle" font-size="11.5" fill="#0f766e">arrows run the line BACKWARDS</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="240" text-anchor="middle" font-size="11.5" fill="#166534">f⁻¹: 6↦1, 8↦2 — a legal machine</text>
-  ${node(310, 96, '1', '#fef3c7', '#16a34a')}
-  ${node(310, 146, '2', '#fef3c7', '#16a34a')}
-  ${node(310, 196, '3', '#fef3c7', '#16a34a')}
-  ${node(430, 121, '6', '#ffedd5', '#16a34a')}
-  ${node(430, 176, '8', '#ffedd5', '#16a34a')}
-  ${line(324, 96, 416, 118, '#16a34a', '')}
-  ${line(324, 146, 416, 122, '#16a34a', '')}
-  ${line(324, 196, 416, 174, '#16a34a', '')}
+  ${node(70, 96, '1', '#e2e8f0', '#2563eb')}
+  ${node(70, 146, '2', '#e2e8f0', '#2563eb')}
+  ${node(180, 96, '6', '#e2e8f0', '#2563eb')}
+  ${node(180, 146, '8', '#e2e8f0', '#2563eb')}
+  ${line(84, 96, 166, 96, '#2563eb', '')}
+  ${line(84, 146, 166, 146, '#2563eb', '')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="200" text-anchor="middle" font-size="11.5" fill="#334155">f: 1↦6, 2↦8 — the teal</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="218" text-anchor="middle" font-size="11.5" fill="#334155">arrows run the line BACKWARDS</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="125" y="240" text-anchor="middle" font-size="11.5" fill="#1e293b">f⁻¹: 6↦1, 8↦2 — a legal machine</text>
+  ${node(310, 96, '1', '#e2e8f0', '#2563eb')}
+  ${node(310, 146, '2', '#e2e8f0', '#2563eb')}
+  ${node(310, 196, '3', '#e2e8f0', '#2563eb')}
+  ${node(430, 121, '6', '#e2e8f0', '#2563eb')}
+  ${node(430, 176, '8', '#e2e8f0', '#2563eb')}
+  ${line(324, 96, 416, 118, '#2563eb', '')}
+  ${line(324, 146, 416, 122, '#2563eb', '')}
+  ${line(324, 196, 416, 174, '#2563eb', '')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="216" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">two arrows land on 6:</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="232" text-anchor="middle" font-size="11" fill="#dc2626">f⁻¹(6) = 1? 2? — no answer</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="256" text-anchor="middle" font-size="11.5" fill="#166534">waste kills the undo</text>
-  ${node(548, 96, '1', '#fef3c7', '#16a34a')}
-  ${node(548, 146, '2', '#fef3c7', '#16a34a')}
-  ${node(660, 96, '6', '#ffedd5', '#16a34a')}
-  ${node(660, 146, '8', '#ffedd5', '#16a34a')}
-  ${node(660, 196, '10', '#ffedd5', '#16a34a')}
-  ${line(562, 96, 646, 96, '#16a34a', '')}
-  ${line(562, 146, 646, 146, '#16a34a', '')}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="256" text-anchor="middle" font-size="11.5" fill="#1e293b">waste kills the undo</text>
+  ${node(548, 96, '1', '#e2e8f0', '#2563eb')}
+  ${node(548, 146, '2', '#e2e8f0', '#2563eb')}
+  ${node(660, 96, '6', '#e2e8f0', '#2563eb')}
+  ${node(660, 146, '8', '#e2e8f0', '#2563eb')}
+  ${node(660, 196, '10', '#e2e8f0', '#2563eb')}
+  ${line(562, 96, 646, 96, '#2563eb', '')}
+  ${line(562, 146, 646, 146, '#2563eb', '')}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="226" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">10: never hit</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="604" y="256" text-anchor="middle" font-size="11.5" fill="#166534">f⁻¹(10) has no input to return</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" text-anchor="middle" font-size="13" fill="#65a30d">the undo machine exists exactly when the relay is waste-free AND covering — the bijective verdict</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="604" y="256" text-anchor="middle" font-size="11.5" fill="#1e293b">f⁻¹(10) has no input to return</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="340" text-anchor="middle" font-size="13" fill="#64748b">the undo machine exists exactly when the relay is waste-free AND covering — the bijective verdict</text>
 </svg>`
 }
 
@@ -1145,22 +1145,22 @@ function mirrorGraphSvg(): string {
   const gx = (x: number): number => 300 + x * 52
   const gy = (y: number): number => 210 - y * 27
   return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Coordinate axes with the line y = 2x plus 1 and its inverse y = x minus 1 over 2 drawn as mirror images across the dashed line y equals x; the points 2,5 and 5,2 are marked as swapped partners">
-  <line x1="40" y1="${gy(0)}" x2="690" y2="${gy(0)}" stroke="#166534" stroke-width="1.6"/>
-  <line x1="${gx(0)}" y1="30" x2="${gx(0)}" y2="350" stroke="#166534" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="${gy(0) + 4}" font-size="13" fill="#166534">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(0) - 20}" y="24" font-size="13" fill="#166534">y</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(0) - 16}" y="${gy(0) + 16}" font-size="12" fill="#166534">O</text>
-  <line x1="60" y1="${gy(-4.8)}" x2="680" y2="${gy(4.8)}" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="8 5"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${gy(4.9)}" font-size="12.5" font-weight="700" fill="#0f766e">y = x</text>
-  <line x1="${gx(-3.4)}" y1="${gy(2 * -3.4 + 1)}" x2="${gx(2.4)}" y2="${gy(2 * 2.4 + 1)}" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2.05) + 10}" y="${gy(4.5)}" font-size="12.5" font-weight="700" fill="#166534">y = 2x + 1</text>
+  <line x1="40" y1="${gy(0)}" x2="690" y2="${gy(0)}" stroke="#1e293b" stroke-width="1.6"/>
+  <line x1="${gx(0)}" y1="30" x2="${gx(0)}" y2="350" stroke="#1e293b" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="700" y="${gy(0) + 4}" font-size="13" fill="#1e293b">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(0) - 20}" y="24" font-size="13" fill="#1e293b">y</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(0) - 16}" y="${gy(0) + 16}" font-size="12" fill="#1e293b">O</text>
+  <line x1="60" y1="${gy(-4.8)}" x2="680" y2="${gy(4.8)}" stroke="#334155" stroke-width="1.6" stroke-dasharray="8 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="${gy(4.9)}" font-size="12.5" font-weight="700" fill="#334155">y = x</text>
+  <line x1="${gx(-3.4)}" y1="${gy(2 * -3.4 + 1)}" x2="${gx(2.4)}" y2="${gy(2 * 2.4 + 1)}" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2.05) + 10}" y="${gy(4.5)}" font-size="12.5" font-weight="700" fill="#1e293b">y = 2x + 1</text>
   <line x1="${gx(-3.2)}" y1="${gy((-3.2 - 1) / 2)}" x2="${gx(5.4)}" y2="${gy((5.4 - 1) / 2)}" stroke="#d97706" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(3.4) + 6}" y="${gy(1.7)}" font-size="12.5" font-weight="700" fill="#d97706">y = (x−1)/2</text>
-  <circle cx="${gx(2)}" cy="${gy(5)}" r="5" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2) + 10}" y="${gy(5) - 8}" font-size="12" font-weight="700" fill="#166534">(2, 5)</text>
+  <circle cx="${gx(2)}" cy="${gy(5)}" r="5" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(2) + 10}" y="${gy(5) - 8}" font-size="12" font-weight="700" fill="#1e293b">(2, 5)</text>
   <circle cx="${gx(5)}" cy="${gy(2)}" r="5" fill="#d97706"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${gx(5) - 52}" y="${gy(2) - 8}" font-size="12" font-weight="700" fill="#d97706">(5, 2)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="366" text-anchor="middle" font-size="13" fill="#65a30d">the graphs mirror across y = x: every (a, b) on f reappears as (b, a) on f⁻¹</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="366" text-anchor="middle" font-size="13" fill="#64748b">the graphs mirror across y = x: every (a, b) on f reappears as (b, a) on f⁻¹</text>
 </svg>`
 }
 
@@ -1428,15 +1428,15 @@ function zooCatalogSvg(): string {
     <path d="M${C[4]-52} 122H${C[4]+52} M${C[4]} 62V196"/>
     <path d="M${C[5]-52} 122H${C[5]+52} M${C[5]} 62V196"/>
   </g>
-  <path d="M${C[0]-40} 88H${C[0]+40}" stroke="#0f766e" stroke-width="2"/>
-  <path d="M${C[1]-40} 176 L${C[1]+40} 68" stroke="#16a34a" stroke-width="2"/>
-  <path d="M${C[2]-26} 92 C${C[2]-26} 112 ${C[2]-13} 130 ${C[2]} 130 C${C[2]+13} 130 ${C[2]+26} 112 ${C[2]+26} 92" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <path d="M${C[3]+7} 98 C${C[3]+13} 112 ${C[3]+20} 118 ${C[3]+32} 121 M${C[3]-7} 146 C${C[3]-13} 132 ${C[3]-20} 126 ${C[3]-32} 123" fill="none" stroke="#0f766e" stroke-width="2"/>
-  <path d="M${C[4]-32} 154 L${C[4]} 122 L${C[4]+32} 154" fill="none" stroke="#16a34a" stroke-width="2"/>
-  <path d="M${C[5]+6} 98H${C[5]+40} M${C[5]-40} 146H${C[5]-6}" stroke="#ea580c" stroke-width="2"/>
+  <path d="M${C[0]-40} 88H${C[0]+40}" stroke="#334155" stroke-width="2"/>
+  <path d="M${C[1]-40} 176 L${C[1]+40} 68" stroke="#2563eb" stroke-width="2"/>
+  <path d="M${C[2]-26} 92 C${C[2]-26} 112 ${C[2]-13} 130 ${C[2]} 130 C${C[2]+13} 130 ${C[2]+26} 112 ${C[2]+26} 92" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M${C[3]+7} 98 C${C[3]+13} 112 ${C[3]+20} 118 ${C[3]+32} 121 M${C[3]-7} 146 C${C[3]-13} 132 ${C[3]-20} 126 ${C[3]-32} 123" fill="none" stroke="#334155" stroke-width="2"/>
+  <path d="M${C[4]-32} 154 L${C[4]} 122 L${C[4]+32} 154" fill="none" stroke="#2563eb" stroke-width="2"/>
+  <path d="M${C[5]+6} 98H${C[5]+40} M${C[5]-40} 146H${C[5]-6}" stroke="#7c3aed" stroke-width="2"/>
   <circle cx="${C[5]}" cy="122" r="3" fill="currentColor"/>
-  <circle cx="${C[5]}" cy="98" r="3" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
-  <circle cx="${C[5]}" cy="146" r="3" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>
+  <circle cx="${C[5]}" cy="98" r="3" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
+  <circle cx="${C[5]}" cy="146" r="3" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
   <g fill="currentColor" font-size="10.5" opacity="0.85" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0]}" y="210">D: ℝ</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0]}" y="226">R: {c}</text>
@@ -1459,11 +1459,11 @@ function gifSawtoothSvg(): string {
   const SC = 34, Y0 = 160, O1 = 180, O2 = 540
   const stairs = [-3, -2, -1, 0, 1, 2, 3, 4].map((n) => {
     const x1 = O1 + SC * n, x2 = O1 + SC * (n + 1), y = Y0 - 26 * n
-    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#ea580c" stroke-width="2"/><circle cx="${x1}" cy="${y}" r="3.2" fill="#ea580c"/><circle cx="${x2}" cy="${y}" r="3.2" fill="#fef3c7" stroke="#ea580c" stroke-width="1.4"/>`
+    return `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#7c3aed" stroke-width="2"/><circle cx="${x1}" cy="${y}" r="3.2" fill="#7c3aed"/><circle cx="${x2}" cy="${y}" r="3.2" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>`
   }).join('\n  ')
   const teeth = [-3, -2, -1, 0, 1, 2, 3, 4].map((n) => {
     const x1 = O2 + SC * n, y1 = Y0, x2 = O2 + SC * (n + 1), y2 = Y0 - 26
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#0f766e" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.2" fill="#0f766e"/><circle cx="${x2}" cy="${y2}" r="3.2" fill="#fef3c7" stroke="#0f766e" stroke-width="1.4"/>`
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#334155" stroke-width="2"/><circle cx="${x1}" cy="${y1}" r="3.2" fill="#334155"/><circle cx="${x2}" cy="${y2}" r="3.2" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
   }).join('\n  ')
   // y-axis rail labels — height 0 is the x-axis itself (left unlabelled);
   // the NEGATIVE rails sit left of their own stair's left end so no stroke
@@ -1486,8 +1486,8 @@ function gifSawtoothSvg(): string {
     <path d="M${O1-150} 160H${O1+150} M${O1} 48V240"/>
     <path d="M${O2-150} 160H${O2+150} M${O2} 48V160"/>
   </g>
-  <path d="M${O2+SC*(-0.6)} 166V96" stroke="#0f766e" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${O2+SC*(-0.6)+28}" y="92" font-size="11" fill="#0f766e">period 1 — every unit is a rerun</text>
+  <path d="M${O2+SC*(-0.6)} 166V96" stroke="#334155" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${O2+SC*(-0.6)+28}" y="92" font-size="11" fill="#334155">period 1 — every unit is a rerun</text>
   ${stairs}
   ${teeth}
   ${yLabels}
@@ -1531,13 +1531,13 @@ function fareStepsSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="524" y="262" text-anchor="middle">6</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="262" text-anchor="middle">8</text>
   </g>
-  <line x1="96" y1="182" x2="236" y2="182" stroke="#0f766e" stroke-width="2"/>
-  <line x1="240" y1="152" x2="452" y2="152" stroke="#16a34a" stroke-width="2"/>
-  <line x1="452" y1="152" x2="668" y2="80" stroke="#ea580c" stroke-width="2"/>
-  <circle cx="236" cy="182" r="3.4" fill="#0f766e"/>
-  <circle cx="236" cy="152" r="3.4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <circle cx="452" cy="152" r="3.4" fill="#16a34a"/>
-  <path d="M236 182V152" stroke="#16a34a" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
+  <line x1="96" y1="182" x2="236" y2="182" stroke="#334155" stroke-width="2"/>
+  <line x1="240" y1="152" x2="452" y2="152" stroke="#2563eb" stroke-width="2"/>
+  <line x1="452" y1="152" x2="668" y2="80" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="236" cy="182" r="3.4" fill="#334155"/>
+  <circle cx="236" cy="152" r="3.4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <circle cx="452" cy="152" r="3.4" fill="#2563eb"/>
+  <path d="M236 182V152" stroke="#2563eb" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
   <circle cx="200" cy="182" r="3.2" fill="#dc2626"/>
   <circle cx="380" cy="152" r="3.2" fill="#dc2626"/>
   <circle cx="668" cy="80" r="3.2" fill="#dc2626"/>
@@ -1567,9 +1567,9 @@ function modulusFacesSvg(): string {
     <path d="M56 206H304 M180 84V232"/>
     <path d="M416 206H664 M540 84V232"/>
   </g>
-  <path d="M180 206 L86 112" stroke="#ea580c" stroke-width="2" fill="none"/>
-  <path d="M180 206 L274 112" stroke="#ea580c" stroke-width="2" fill="none"/>
-  <circle cx="180" cy="206" r="3.4" fill="#ea580c"/>
+  <path d="M180 206 L86 112" stroke="#7c3aed" stroke-width="2" fill="none"/>
+  <path d="M180 206 L274 112" stroke="#7c3aed" stroke-width="2" fill="none"/>
+  <circle cx="180" cy="206" r="3.4" fill="#7c3aed"/>
   <circle cx="87" cy="113" r="3.2" fill="#dc2626"/>
   <circle cx="273" cy="113" r="3.2" fill="#dc2626"/>
   <path d="M87 113H273" stroke="#dc2626" stroke-width="0.9" stroke-dasharray="5 4" opacity="0.6"/>
@@ -1585,13 +1585,13 @@ function modulusFacesSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="250" text-anchor="middle" font-size="11" opacity="0.85">domain ℝ · range [0, ∞)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="278" text-anchor="middle" font-size="11" opacity="0.85">the two branches y = ±x meet at the origin — the V</text>
   </g>
-  <path d="M582 206 L512 136" stroke="#0f766e" stroke-width="2" fill="none"/>
-  <path d="M582 206 L652 136" stroke="#0f766e" stroke-width="2" fill="none"/>
+  <path d="M582 206 L512 136" stroke="#334155" stroke-width="2" fill="none"/>
+  <path d="M582 206 L652 136" stroke="#334155" stroke-width="2" fill="none"/>
   <path d="M470 136H672" stroke="#d97706" stroke-width="1" stroke-dasharray="6 4" opacity="0.8"/>
-  <circle cx="582" cy="206" r="3.4" fill="#0f766e"/>
-  <circle cx="512" cy="136" r="3.4" fill="#16a34a"/>
-  <circle cx="652" cy="136" r="3.4" fill="#16a34a"/>
-  <path d="M512 136V206 M652 136V206" stroke="#16a34a" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
+  <circle cx="582" cy="206" r="3.4" fill="#334155"/>
+  <circle cx="512" cy="136" r="3.4" fill="#2563eb"/>
+  <circle cx="652" cy="136" r="3.4" fill="#2563eb"/>
+  <path d="M512 136V206 M652 136V206" stroke="#2563eb" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.7"/>
   <g fill="currentColor" font-size="11">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="446" y="140" text-anchor="middle">y = 5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="588" y="94" text-anchor="middle">y = |x − 3|</text>
@@ -1614,11 +1614,11 @@ function signumStepsSvg(): string {
     <path d="M56 166H304 M180 70V224"/>
     <path d="M416 206H664 M540 60V236"/>
   </g>
-  <path d="M186 136H296" stroke="#16a34a" stroke-width="2"/>
-  <path d="M64 196H172" stroke="#ea580c" stroke-width="2"/>
-  <circle cx="180" cy="136" r="3.4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <circle cx="180" cy="196" r="3.4" fill="#fef3c7" stroke="#ea580c" stroke-width="1.6"/>
-  <circle cx="180" cy="166" r="3.4" fill="#0f766e"/>
+  <path d="M186 136H296" stroke="#2563eb" stroke-width="2"/>
+  <path d="M64 196H172" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="180" cy="136" r="3.4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <circle cx="180" cy="196" r="3.4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
+  <circle cx="180" cy="166" r="3.4" fill="#334155"/>
   <g fill="currentColor" font-size="11">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="188" y="128">y = 1 for x &gt; 0</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="64" y="214">y = −1 for x &lt; 0</text>
@@ -1631,9 +1631,9 @@ function signumStepsSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="244" text-anchor="middle" font-size="11" opacity="0.85">range {−1, 0, 1} — the sign, never the size</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="278" text-anchor="middle" font-size="11" opacity="0.85">the open dots: neither ray owns the seat x = 0</text>
   </g>
-  <path d="M486 260 L640 112" stroke="#0f766e" stroke-width="2" fill="none"/>
-  <circle cx="492" cy="254" r="3.4" fill="#16a34a"/>
-  <circle cx="588" cy="158" r="3.4" fill="#16a34a"/>
+  <path d="M486 260 L640 112" stroke="#334155" stroke-width="2" fill="none"/>
+  <circle cx="492" cy="254" r="3.4" fill="#2563eb"/>
+  <circle cx="588" cy="158" r="3.4" fill="#2563eb"/>
   <g fill="currentColor" font-size="11">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="276" text-anchor="middle">at −2: |−2| = 2, sgn(−2) = −1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492" y="292" text-anchor="middle">product: 2 × (−1) = −2 = x</text>
@@ -1650,7 +1650,7 @@ function sawtoothWitnessSvg(): string {
   const T0 = 360, Y0 = 240, XU = 50, YU = 50
   const teeth = [-3, -2, -1, 0, 1, 2, 3].map((n) => {
     const x1 = T0 + XU * n, x2 = T0 + XU * (n + 1)
-    return `<line x1="${x1}" y1="${Y0}" x2="${x2}" y2="${Y0 - YU}" stroke="#0f766e" stroke-width="2"/><circle cx="${x1}" cy="${Y0}" r="3.2" fill="#0f766e"/><circle cx="${x2}" cy="${Y0 - YU}" r="3.2" fill="#fef3c7" stroke="#0f766e" stroke-width="1.4"/>`
+    return `<line x1="${x1}" y1="${Y0}" x2="${x2}" y2="${Y0 - YU}" stroke="#334155" stroke-width="2"/><circle cx="${x1}" cy="${Y0}" r="3.2" fill="#334155"/><circle cx="${x2}" cy="${Y0 - YU}" r="3.2" fill="#e2e8f0" stroke="#334155" stroke-width="1.4"/>`
   }).join('\n  ')
   const xT = [-2, -1, 0, 1, 2, 3, 4].map((t) => t === 0
     ? `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="262" font-size="10" text-anchor="end" opacity="0.85">0</text>`
@@ -1701,13 +1701,13 @@ function envelopeCurvesSvg(): string {
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M100 200H640 M360 60V225"/>
   </g>
-  <line x1="186" y1="218" x2="624" y2="72" stroke="#0f766e" stroke-width="2"/>
+  <line x1="186" y1="218" x2="624" y2="72" stroke="#334155" stroke-width="2"/>
   <polyline points="${parPts.join(' ')}" fill="none" stroke="#d97706" stroke-width="2"/>
-  <path d="M186 218 L300 180" stroke="#16a34a" stroke-width="1.8" fill="none"/>
-  <polyline points="${envPts.join(' ')}" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <path d="M480 120 L624 72" stroke="#16a34a" stroke-width="1.8" fill="none"/>
-  <circle cx="300" cy="180" r="3.6" fill="#16a34a"/>
-  <circle cx="480" cy="120" r="3.6" fill="#16a34a"/>
+  <path d="M186 218 L300 180" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+  <polyline points="${envPts.join(' ')}" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <path d="M480 120 L624 72" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+  <circle cx="300" cy="180" r="3.6" fill="#2563eb"/>
+  <circle cx="480" cy="120" r="3.6" fill="#2563eb"/>
   <circle cx="240" cy="200" r="3.2" fill="#dc2626"/>
   <circle cx="360" cy="200" r="3.2" fill="#dc2626"/>
   <circle cx="540" cy="100" r="3.2" fill="#dc2626"/>
@@ -1768,16 +1768,16 @@ function modulusWrapsSvg(): string {
   <circle cx="${C[0] - 14}" cy="150" r="3" fill="#dc2626"/>
   <circle cx="${C[0] + 14}" cy="150" r="3" fill="#dc2626"/>
   <circle cx="${C[0]}" cy="166" r="3" fill="#dc2626"/>
-  <polyline points="${p2.join(' ')}" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <polyline points="${p2.join(' ')}" fill="none" stroke="#2563eb" stroke-width="2"/>
   <path d="M${C[1] - 14} 150 L${C[1]} 166 L${C[1] + 14} 150" fill="none" stroke="#d97706" stroke-width="1" stroke-dasharray="4 3" opacity="0.7"/>
   <circle cx="${C[1]}" cy="134" r="3" fill="#dc2626"/>
-  <polyline points="${p3.join(' ')}" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <polyline points="${p3.join(' ')}" fill="none" stroke="#334155" stroke-width="2"/>
   <circle cx="${C[2] - 28}" cy="166" r="3" fill="#dc2626"/>
   <circle cx="${C[2] + 28}" cy="166" r="3" fill="#dc2626"/>
-  <polyline points="${p4u1.join(' ')}" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <polyline points="${p4l1.join(' ')}" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <polyline points="${p4u2.join(' ')}" fill="none" stroke="#ea580c" stroke-width="2"/>
-  <polyline points="${p4l2.join(' ')}" fill="none" stroke="#ea580c" stroke-width="2"/>
+  <polyline points="${p4u1.join(' ')}" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <polyline points="${p4l1.join(' ')}" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <polyline points="${p4u2.join(' ')}" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <polyline points="${p4l2.join(' ')}" fill="none" stroke="#7c3aed" stroke-width="2"/>
   <circle cx="${C[3] - 28}" cy="114" r="3" fill="#dc2626"/>
   <circle cx="${C[3] - 28}" cy="186" r="3" fill="#dc2626"/>
   <g fill="currentColor" font-size="10.5" opacity="0.85" text-anchor="middle">
@@ -2050,19 +2050,19 @@ function mirrorHalfTurnSvg(): string {
     <path d="M40 170H320 M180 60V286"/>
     <path d="M400 170H680 M540 60V286"/>
   </g>
-  <path d="M128 90 C128 132 152 162 180 162 C208 162 232 132 232 90" fill="none" stroke="#ea580c" stroke-width="1.8"/>
-  <circle cx="212" cy="106" r="4" fill="#ea580c"/>
-  <circle cx="148" cy="106" r="4" fill="#fef3c7" stroke="#ea580c" stroke-width="1.6"/>
+  <path d="M128 90 C128 132 152 162 180 162 C208 162 232 132 232 90" fill="none" stroke="#7c3aed" stroke-width="1.8"/>
+  <circle cx="212" cy="106" r="4" fill="#7c3aed"/>
+  <circle cx="148" cy="106" r="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
   <path d="M212 106 L148 106" stroke="#d97706" stroke-width="1.1" stroke-dasharray="5 4"/>
   <path d="M180 104V84" stroke="#d97706" stroke-width="1.1" opacity="0.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="183.0" y="76.0" font-size="11" fill="currentColor" opacity="0.85">same height</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="238" y="102" font-size="11.5" fill="currentColor">x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="102" font-size="11.5" fill="currentColor">−x</text>
-  <path d="M448 252 C480 240 510 210 540 170 C570 130 600 100 632 88" fill="none" stroke="#0f766e" stroke-width="1.8"/>
-  <circle cx="576" cy="112" r="4" fill="#0f766e"/>
-  <circle cx="504" cy="228" r="4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
-  <path d="M576 112 L504 228" stroke="#0f766e" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <circle cx="540" cy="170" r="3.4" fill="#0f766e"/>
+  <path d="M448 252 C480 240 510 210 540 170 C570 130 600 100 632 88" fill="none" stroke="#334155" stroke-width="1.8"/>
+  <circle cx="576" cy="112" r="4" fill="#334155"/>
+  <circle cx="504" cy="228" r="4" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+  <path d="M576 112 L504 228" stroke="#334155" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <circle cx="540" cy="170" r="3.4" fill="#334155"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560.0" y="164.6" font-size="11" fill="currentColor" opacity="0.85">through the origin</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="577.1" y="98.2" font-size="11.5" fill="currentColor">(x, y)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428.6" y="233.4" font-size="11.5" fill="currentColor">(−x, −y)</text>
@@ -2081,19 +2081,19 @@ function extensionMirrorSvg(): string {
   <g stroke="currentColor" stroke-width="0.8" opacity="0.6">
     <path d="M60 170H660 M360 54V272"/>
   </g>
-  <path d="M360 150 L620 92" stroke="#16a34a" stroke-width="1.8"/>
+  <path d="M360 150 L620 92" stroke="#2563eb" stroke-width="1.8"/>
   <path d="M360 150 L100 92" stroke="#d97706" stroke-width="1.8"/>
-  <path d="M360 190 L100 248" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="7 4"/>
-  <circle cx="620" cy="92" r="3.4" fill="#16a34a"/>
-  <circle cx="100" cy="92" r="3.4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
-  <circle cx="100" cy="248" r="3.4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
-  <circle cx="360" cy="150" r="3.4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <circle cx="360" cy="190" r="3.4" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6"/>
+  <path d="M360 190 L100 248" stroke="#334155" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <circle cx="620" cy="92" r="3.4" fill="#2563eb"/>
+  <circle cx="100" cy="92" r="3.4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="100" cy="248" r="3.4" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
+  <circle cx="360" cy="150" r="3.4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <circle cx="360" cy="190" r="3.4" fill="#e2e8f0" stroke="#334155" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="72" font-size="11.5" fill="currentColor" text-anchor="middle">f(x) = x + 1 on (0, 3]</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="80" font-size="11.5" fill="#d97706" text-anchor="start">even mirror: f_e(x) = f(−x)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.1" y="278.2" font-size="11.5" fill="#0f766e" text-anchor="start">odd mirror: f_o(x) = −f(−x)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100.1" y="278.2" font-size="11.5" fill="#334155" text-anchor="start">odd mirror: f_o(x) = −f(−x)</text>
   <circle cx="273" cy="131" r="3.2" fill="#d97706"/>
-  <circle cx="273" cy="209" r="3.2" fill="#0f766e"/><path d="M273 209V172" stroke="#0f766e" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/><path d="M273 131V172" stroke="#d97706" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
+  <circle cx="273" cy="209" r="3.2" fill="#334155"/><path d="M273 209V172" stroke="#334155" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/><path d="M273 131V172" stroke="#d97706" stroke-width="0.8" stroke-dasharray="3 3" opacity="0.6"/>
   <g fill="currentColor" font-size="11.5">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="65.2" y="118.6">f_e(−1) = f(1) = 2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="67.7" y="261.6">f_o(−1) = −f(1) = −2</text>
@@ -2334,7 +2334,7 @@ function shiftGrammarSvg(): string {
   </g>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(4.6) - 4}" y="${OY + 14}" font-size="11" text-anchor="end" opacity="0.85">x</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 6}" y="${py(5.55) + 10}" font-size="11" opacity="0.85">y</text>
-  <path d="M${px(-2)} ${py(3)} L${px(1)} ${py(0)} L${px(4.5)} ${py(3.5)}" fill="none" stroke="#65a30d" stroke-width="2" stroke-dasharray="8 5"/>
+  <path d="M${px(-2)} ${py(3)} L${px(1)} ${py(0)} L${px(4.5)} ${py(3.5)}" fill="none" stroke="#64748b" stroke-width="2" stroke-dasharray="8 5"/>
   <g font-size="10.5" text-anchor="middle" fill="currentColor" opacity="0.85">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2)}" y="${OY + 21}">−2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-1)}" y="${OY + 21}">−1</text>
@@ -2345,40 +2345,40 @@ function shiftGrammarSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(3) + 4}" text-anchor="end">3</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 8}" y="${py(1) + 4}" text-anchor="end">1</text>
   </g>
-  <path d="M${px(-2)} ${py(4)} L${px(2)} ${py(0)} L${px(4.5)} ${py(2.5)}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <path d="M${px(-2)} ${py(4)} L${px(2)} ${py(0)} L${px(4.5)} ${py(2.5)}" fill="none" stroke="#059669" stroke-width="1.8"/>
   <path d="M${px(-1)} ${py(6)} L${px(2)} ${py(3)} L${px(4.5)} ${py(5.5)}" fill="none" stroke="#d97706" stroke-width="2" stroke-dasharray="8 5"/>
   ${arrowUp}
-  <circle cx="${px(2)}" cy="${py(0)}" r="3.4" fill="#0d9488"/>
-  <circle cx="${px(2)}" cy="${py(3)}" r="3.4" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
-  <circle cx="${px(1)}" cy="${py(0)}" r="3.4" fill="#fef3c7" stroke="#65a30d" stroke-width="1.6"/>
-  <g font-size="11" fill="#0d9488">
+  <circle cx="${px(2)}" cy="${py(0)}" r="3.4" fill="#059669"/>
+  <circle cx="${px(2)}" cy="${py(3)}" r="3.4" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <circle cx="${px(1)}" cy="${py(0)}" r="3.4" fill="#e2e8f0" stroke="#64748b" stroke-width="1.6"/>
+  <g font-size="11" fill="#059669">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="140">f(x) = |x−2|, vertex (2, 0)</text>
   </g>
   <g font-size="11" fill="#d97706">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428" y="44">f(x) + 3, vertex (2, 3)</text>
   </g>
-  <g font-size="11" fill="#65a30d">
+  <g font-size="11" fill="#64748b">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(1) - 2}" y="${py(0) + 41}" text-anchor="start">f(x + 1) = |x−1|, vertex (1, 0)</text>
   </g>
   <path d="M${px(0)} ${py(2)} H${px(-1)}" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 3" opacity="0.7"/>
   <circle cx="${px(0)}" cy="${py(2)}" r="2.6" fill="currentColor"/>
-  <circle cx="${px(-1)}" cy="${py(2)}" r="2.6" fill="#fef3c7" stroke="#65a30d" stroke-width="1.4"/>
+  <circle cx="${px(-1)}" cy="${py(2)}" r="2.6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
   <g font-size="10.5" fill="currentColor" opacity="0.9">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="64">the seat x = −1 now carries</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="24" y="80">the old height f(0) = 2</text>
   </g>
-  <rect x="470" y="60" width="190" height="58" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+  <rect x="470" y="60" width="190" height="58" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
   <path d="M500 106 H630" stroke="#d97706" stroke-width="1.8"/>
   <path d="M507 102 L500 106 L507 110" fill="none" stroke="#d97706" stroke-width="1.8"/>
   <path d="M623 102 L630 106 L623 110" fill="none" stroke="#d97706" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="82" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">constant INSIDE, with x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="98" font-size="10.5" fill="#166534" text-anchor="middle">y = f(x ± a) → moves along the x-axis</text>
-  <rect x="470" y="170" width="190" height="58" rx="8" fill="#ffedd5" stroke="#0d9488" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="192" font-size="11.5" fill="#166534" text-anchor="middle" font-weight="700">constant OUTSIDE, on f(x)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="208" font-size="10.5" fill="#166534" text-anchor="middle">y = f(x) ± a → moves along the y-axis</text>
-  <path d="M565 234 V256" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M561 241 L565 234 L569 241" fill="none" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M561 249 L565 256 L569 249" fill="none" stroke="#0d9488" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="82" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">constant INSIDE, with x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="98" font-size="10.5" fill="#1e293b" text-anchor="middle">y = f(x ± a) → moves along the x-axis</text>
+  <rect x="470" y="170" width="190" height="58" rx="8" fill="#e2e8f0" stroke="#059669" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="192" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">constant OUTSIDE, on f(x)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="208" font-size="10.5" fill="#1e293b" text-anchor="middle">y = f(x) ± a → moves along the y-axis</text>
+  <path d="M565 234 V256" stroke="#059669" stroke-width="1.8"/>
+  <path d="M561 241 L565 234 L569 241" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <path d="M561 249 L565 256 L569 249" fill="none" stroke="#059669" stroke-width="1.8"/>
   <g font-size="10.5" fill="currentColor" opacity="0.85" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="328">up arrow: the vertex lifts (2, 0) → (2, 3) — outer +3. dashed leader: the height f(0) = 2 walks LEFT to the seat x = −1 — inner +1 works BACKWARDS</text>
   </g>
@@ -2394,9 +2394,9 @@ function gifStaircaseSvg(): string {
   // rung helper: horizontal segment at height n from xa to xb, with end markers
   const rung = (n: number, xa: number, xb: number, ca: 'open' | 'closed', cb: 'open' | 'closed'): string => {
     const ya = py(n)
-    const dotA = ca === 'closed' ? `<circle cx="${px(xa)}" cy="${ya}" r="3.2" fill="#ea580c"/>` : `<circle cx="${px(xa)}" cy="${ya}" r="3.2" fill="#fffdf5" stroke="#ea580c" stroke-width="1.5"/>`
-    const dotB = cb === 'closed' ? `<circle cx="${px(xb)}" cy="${ya}" r="3.2" fill="#ea580c"/>` : `<circle cx="${px(xb)}" cy="${ya}" r="3.2" fill="#fffdf5" stroke="#ea580c" stroke-width="1.5"/>`
-    return `<line x1="${px(xa)}" y1="${ya}" x2="${px(xb)}" y2="${ya}" stroke="#ea580c" stroke-width="2"/>${dotA}${dotB}`
+    const dotA = ca === 'closed' ? `<circle cx="${px(xa)}" cy="${ya}" r="3.2" fill="#7c3aed"/>` : `<circle cx="${px(xa)}" cy="${ya}" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>`
+    const dotB = cb === 'closed' ? `<circle cx="${px(xb)}" cy="${ya}" r="3.2" fill="#7c3aed"/>` : `<circle cx="${px(xb)}" cy="${ya}" r="3.2" fill="#ffffff" stroke="#7c3aed" stroke-width="1.5"/>`
+    return `<line x1="${px(xa)}" y1="${ya}" x2="${px(xb)}" y2="${ya}" stroke="#7c3aed" stroke-width="2"/>${dotA}${dotB}`
   }
   const guide = (x: number, yTop: number): string => `<path d="M${px(x)} ${py(yTop)} V${OY}" stroke="#d97706" stroke-width="0.9" stroke-dasharray="4 3" opacity="0.65"/>`
   return `<svg viewBox="0 0 720 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The parabola f of x equals four minus x squared on the interval from minus two to two drawn as a solid teal arch from height 0 up to the apex 4, with its greatest-integer staircase drawn in orange: the lone top rung 4 as a single dot at the apex, rung 3 from x equals minus one to one with an open hole at the centre seat, rungs 2, 1 and 0 on ever-wider bands whose ends sit at the square roots of two and three, with dashed amber guides dropping from the band crossings to the x-axis">
@@ -2424,9 +2424,9 @@ function gifStaircaseSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX - 60}" y="${py(4) + 4}" text-anchor="end">4</text>
   </g>
   ${guide(-1, 3)}${guide(1, 3)}${guide(-r2, 2)}${guide(r2, 2)}${guide(-r3, 1)}${guide(r3, 1)}
-  <path d="M${px(-2)} ${OY} Q${OX} ${OY - 2 * UY * 4} ${px(2)} ${OY}" fill="none" stroke="#0d9488" stroke-width="1.8"/>
-  <circle cx="${OX}" cy="${py(4)}" r="3.6" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 18}" y="${py(4) - 8}" font-size="10.5" fill="#16a34a">the lone 4-seat: [f(0)] = 4</text>
+  <path d="M${px(-2)} ${OY} Q${OX} ${OY - 2 * UY * 4} ${px(2)} ${OY}" fill="none" stroke="#059669" stroke-width="1.8"/>
+  <circle cx="${OX}" cy="${py(4)}" r="3.6" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${OX + 18}" y="${py(4) - 8}" font-size="10.5" fill="#2563eb">the lone 4-seat: [f(0)] = 4</text>
   ${rung(3, -1, 0, 'closed', 'open')}
   ${rung(3, 0, 1, 'open', 'closed')}
   ${rung(2, -r2, -1, 'closed', 'open')}
@@ -2435,10 +2435,10 @@ function gifStaircaseSvg(): string {
   ${rung(1, r2, r3, 'open', 'closed')}
   ${rung(0, -2, -r3, 'closed', 'open')}
   ${rung(0, r3, 2, 'open', 'closed')}
-  <g font-size="11" fill="#0d9488">
+  <g font-size="11" fill="#059669">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) - 4}" y="${py(2.6)}" text-anchor="end">y = f(x) = 4−x²</text>
   </g>
-  <g font-size="11" fill="#ea580c">
+  <g font-size="11" fill="#7c3aed">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(-2) - 4}" y="${py(1.15)}" text-anchor="end">y = [f(x)]</text>
   </g>
   <g font-size="10.5" fill="currentColor" opacity="0.9" text-anchor="middle">
@@ -2699,19 +2699,19 @@ const lesson17: Lesson = {
 
 /** 1.8 fig 1 — the stretch law T/|a| priced on the sawtooth family */
 function sawtoothSqueezeSvg(): string {
-  const SC = 34, Y0 = 196, H = 26, INK = '#0f766e'
+  const SC = 34, Y0 = 196, H = 26, INK = '#334155'
   const O1 = 120, O2 = 360, O3 = 595
   const tooth = (x1: number, x2: number, y1: number, y2: number): string =>
     `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="2"/>` +
     `<circle cx="${x1}" cy="${y1}" r="3.2" fill="${INK}"/>` +
-    `<circle cx="${x2}" cy="${y2}" r="3.2" fill="#fef3c7" stroke="${INK}" stroke-width="1.4"/>`
+    `<circle cx="${x2}" cy="${y2}" r="3.2" fill="#e2e8f0" stroke="${INK}" stroke-width="1.4"/>`
   const teeth1 = [-1, 0, 1, 2].map((n) => tooth(O1 + SC * n, O1 + SC * (n + 1), Y0, Y0 - H)).join('\n  ')
   const teeth2 = [-2, -1, 0, 1, 2, 3, 4, 5].map((k) => tooth(O2 + (SC / 2) * k, O2 + (SC / 2) * (k + 1), Y0, Y0 - H)).join('\n  ')
   const teeth3 =
     tooth(O3 - 2 * SC, O3, Y0, Y0 - H) +
     tooth(O3, O3 + 2 * SC, Y0, Y0 - H)
   const axes = (O: number, x0: number, x1: number): string =>
-    `<path d="M${x0} ${Y0}H${x1} M${O} 66V200" stroke="#16a34a" stroke-width="1.2" opacity="0.75"/>`
+    `<path d="M${x0} ${Y0}H${x1} M${O} 66V200" stroke="#2563eb" stroke-width="1.2" opacity="0.75"/>`
   const xLabels1 = [-1, 0, 1, 2, 3].map((t) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${O1 + SC * t}" y="216" font-size="10" text-anchor="middle" opacity="0.85" fill="currentColor">${t}</text>`).join('')
   const xLabels2 = [-1, 0, 1, 2, 3].map((t) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${O2 + SC * t}" y="216" font-size="10" text-anchor="middle" opacity="0.85" fill="currentColor">${t}</text>`).join('')
   const halfTicks2 = [-0.5, 0.5, 1.5, 2.5].map((t) => `<path d="M${O2 + SC * t} ${Y0}V${Y0 - 4}" stroke="currentColor" stroke-width="0.9" opacity="0.45"/>`).join('')
@@ -2719,10 +2719,10 @@ function sawtoothSqueezeSvg(): string {
   const bracket = (x0: number, x1: number, label: string): string => {
     const y = 234
     return (
-      `<line x1="${x0 + 9}" y1="${y}" x2="${x1 - 9}" y2="${y}" stroke="#ea580c" stroke-width="2"/>` +
-      `<polygon points="${x0},${y} ${x0 + 10},${y - 4.5} ${x0 + 10},${y + 4.5}" fill="#ea580c"/>` +
-      `<polygon points="${x1},${y} ${x1 - 10},${y - 4.5} ${x1 - 10},${y + 4.5}" fill="#ea580c"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1 + 10}" y="${y + 4}" font-size="12.5" font-weight="700" fill="#ea580c">${label}</text>`
+      `<line x1="${x0 + 9}" y1="${y}" x2="${x1 - 9}" y2="${y}" stroke="#7c3aed" stroke-width="2"/>` +
+      `<polygon points="${x0},${y} ${x0 + 10},${y - 4.5} ${x0 + 10},${y + 4.5}" fill="#7c3aed"/>` +
+      `<polygon points="${x1},${y} ${x1 - 10},${y - 4.5} ${x1 - 10},${y + 4.5}" fill="#7c3aed"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x1 + 10}" y="${y + 4}" font-size="12.5" font-weight="700" fill="#7c3aed">${label}</text>`
     )
   }
   const dash = (x: number): string =>
@@ -2759,17 +2759,17 @@ function sawtoothSqueezeSvg(): string {
 function lcmRulerSvg(): string {
   const X = (v: number): number => 60 + v * 58
   const tile = (v0: number, v1: number, y: number, fill: string): string =>
-    `<rect x="${X(v0).toFixed(1)}" y="${y}" width="${((v1 - v0) * 58).toFixed(1)}" height="28" fill="${fill}" stroke="#16a34a" stroke-width="1.2"/>`
-  const topTiles = [0, 2, 4, 6, 8].map((v, i) => tile(v, v + 2, 116, i % 2 === 0 ? '#fef3c7' : '#ffedd5')).join('\n  ')
-  const botTiles = [0, 10 / 3, 20 / 3].map((v, i) => tile(v, v + 10 / 3, 196, i % 2 === 0 ? '#fef3c7' : '#ffedd5')).join('\n  ')
-  const topTicks = [0, 2, 4, 6, 8, 10].map((v) => `<path d="M${X(v)} 144V152" stroke="#0d9488" stroke-width="1.4"/>`).join('')
-  const botTicks = [0, 10 / 3, 20 / 3, 10].map((v) => `<path d="M${X(v).toFixed(1)} 224V232" stroke="#0d9488" stroke-width="1.4"/>`).join('')
+    `<rect x="${X(v0).toFixed(1)}" y="${y}" width="${((v1 - v0) * 58).toFixed(1)}" height="28" fill="${fill}" stroke="#2563eb" stroke-width="1.2"/>`
+  const topTiles = [0, 2, 4, 6, 8].map((v, i) => tile(v, v + 2, 116, i % 2 === 0 ? '#e2e8f0' : '#e2e8f0')).join('\n  ')
+  const botTiles = [0, 10 / 3, 20 / 3].map((v, i) => tile(v, v + 10 / 3, 196, i % 2 === 0 ? '#e2e8f0' : '#e2e8f0')).join('\n  ')
+  const topTicks = [0, 2, 4, 6, 8, 10].map((v) => `<path d="M${X(v)} 144V152" stroke="#059669" stroke-width="1.4"/>`).join('')
+  const botTicks = [0, 10 / 3, 20 / 3, 10].map((v) => `<path d="M${X(v).toFixed(1)} 224V232" stroke="#059669" stroke-width="1.4"/>`).join('')
   const topLabels = [0, 2, 4, 6, 8].map((v) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v)}" y="108" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">${v}</text>`).join('')
   const botLabels = [10 / 3, 20 / 3].map((v) => `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(v).toFixed(1)}" y="246" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">${v === 10 / 3 ? '10/3' : '20/3'}</text>`).join('')
   const cross = (cx: number, cy: number): string =>
     `<path d="M${cx - 7} ${cy - 7}L${cx + 7} ${cy + 7} M${cx - 7} ${cy + 7}L${cx + 7} ${cy - 7}" stroke="#dc2626" stroke-width="2"/>`
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two tiled rulers: a machine of window 2 repeats at 2, 4, 6, 8 and 10; a machine of window 10/3 repeats at 10/3, 20/3 and 10; the first common repeat is 10, the least common multiple - 20/3 and 8 land on one ruler each and fail as repeats of the sum">
-  <g fill="#0f766e" font-size="12.5" font-weight="700" text-anchor="middle">
+  <g fill="#334155" font-size="12.5" font-weight="700" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="64">the 2-window ruler — repeats land at 2, 4, 6, 8, 10</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="186">the 10/3-window ruler — repeats land at 10/3, 20/3, 10</text>
   </g>
@@ -2780,11 +2780,11 @@ function lcmRulerSvg(): string {
   ${topLabels}
   ${botLabels}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(0)}" y="246" font-size="11" text-anchor="middle" fill="currentColor" opacity="0.85">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(10)}" y="108" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ea580c">10</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(10)}" y="246" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ea580c">10</text>
-  <path d="M${X(10)} 148V192" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <circle cx="${X(10)}" cy="130" r="4.5" fill="#ea580c"/>
-  <circle cx="${X(10)}" cy="210" r="4.5" fill="#ea580c"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(10)}" y="108" font-size="12.5" font-weight="700" text-anchor="middle" fill="#7c3aed">10</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(10)}" y="246" font-size="12.5" font-weight="700" text-anchor="middle" fill="#7c3aed">10</text>
+  <path d="M${X(10)} 148V192" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="${X(10)}" cy="130" r="4.5" fill="#7c3aed"/>
+  <circle cx="${X(10)}" cy="210" r="4.5" fill="#7c3aed"/>
   ${cross(X(20 / 3), 130)}
   ${cross(X(8), 210)}
   <g fill="#dc2626" font-size="10" font-weight="700" text-anchor="middle">
@@ -3082,9 +3082,9 @@ function chapterArcSvg(): string {
   const W = 140, H = 52
   const rects = nodes
     .map(([x, y, num, title], i) =>
-      `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="9" fill="${i % 2 === 0 ? '#fef3c7' : '#ffedd5'}" stroke="#16a34a" stroke-width="1.6"/>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + W / 2}" y="${y + 22}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">${num}</text>` +
-      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + W / 2}" y="${y + 40}" text-anchor="middle" font-size="11" fill="#0f766e">${title}</text>`,
+      `<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="9" fill="${i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'}" stroke="#2563eb" stroke-width="1.6"/>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + W / 2}" y="${y + 22}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${num}</text>` +
+      `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + W / 2}" y="${y + 40}" text-anchor="middle" font-size="11" fill="#334155">${title}</text>`,
     )
     .join('\n  ')
   const arrow = (x1: number, y1: number, x2: number, y2: number): string => {
@@ -3092,11 +3092,11 @@ function chapterArcSvg(): string {
     const len = Math.hypot(dx, dy)
     const ux = dx / len, uy = dy / len
     const ex = x2 - ux * 8, ey = y2 - uy * 8
-    return `<line x1="${x1 + ux * 6}" y1="${y1 + uy * 6}" x2="${ex}" y2="${ey}" stroke="#ea580c" stroke-width="2"/>` +
-      `<polygon points="${ex},${ey} ${ex - ux * 9 - uy * 4},${ey - uy * 9 + ux * 4} ${ex - ux * 9 + uy * 4},${ey - uy * 9 - ux * 4}" fill="#ea580c"/>`
+    return `<line x1="${x1 + ux * 6}" y1="${y1 + uy * 6}" x2="${ex}" y2="${ey}" stroke="#7c3aed" stroke-width="2"/>` +
+      `<polygon points="${ex},${ey} ${ex - ux * 9 - uy * 4},${ey - uy * 9 + ux * 4} ${ex - ux * 9 + uy * 4},${ey - uy * 9 - ux * 4}" fill="#7c3aed"/>`
   }
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The chapter wiring diagram: eight lesson nodes in two serpentine rows, with amber forward arrows from Relations through One-one and Onto, Composition, Inverse, the Zoo, Even and Odd, Transformations to the Period Census, and dashed teal shortcut arcs for the late-cashed promises">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">the chapter at a glance: eight moves, one object</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">the chapter at a glance: eight moves, one object</text>
   ${rects}
   ${arrow(180, 90, 215, 90)}
   ${arrow(355, 90, 390, 90)}
@@ -3105,11 +3105,11 @@ function chapterArcSvg(): string {
   ${arrow(565, 236, 530, 236)}
   ${arrow(390, 236, 355, 236)}
   ${arrow(215, 236, 180, 236)}
-  <path d="M290 116 Q462 172 575 116" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488">bijective = invertible</text>
-  <path d="M285 210 Q197 166 110 210" fill="none" stroke="#0d9488" stroke-width="1.6" stroke-dasharray="5 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="197" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d9488">the window pointer</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" text-anchor="middle" font-size="11.5" fill="#65a30d">follow the amber road: each lesson hands the next its machine — the teal shortcuts mark the promises cashed late</text>
+  <path d="M290 116 Q462 172 575 116" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="166" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">bijective = invertible</text>
+  <path d="M285 210 Q197 166 110 210" fill="none" stroke="#059669" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="197" y="176" text-anchor="middle" font-size="10.5" font-weight="700" fill="#059669">the window pointer</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="300" text-anchor="middle" font-size="11.5" fill="#64748b">follow the amber road: each lesson hands the next its machine — the teal shortcuts mark the promises cashed late</text>
 </svg>`
 }
 
@@ -3123,22 +3123,22 @@ function verdictLanesSvg(): string {
   const boxes = lanes
     .map(
       ([x, head, l1, l2, l3]) =>
-        `<rect x="${x}" y="64" width="220" height="140" rx="9" fill="${head.includes('WASTE') ? '#fef3c7' : head.includes('COVER') ? '#ffedd5' : '#fef3c7'}" stroke="#16a34a" stroke-width="1.6"/>` +
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">${head}</text>` +
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="114" text-anchor="middle" font-size="10.5" fill="#0f766e">${l1}</text>` +
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="136" text-anchor="middle" font-size="10.5" fill="#0f766e">${l2}</text>` +
-        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="158" text-anchor="middle" font-size="10.5" fill="#0f766e">${l3}</text>`,
+        `<rect x="${x}" y="64" width="220" height="140" rx="9" fill="${head.includes('WASTE') ? '#e2e8f0' : head.includes('COVER') ? '#e2e8f0' : '#e2e8f0'}" stroke="#2563eb" stroke-width="1.6"/>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="88" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">${head}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="114" text-anchor="middle" font-size="10.5" fill="#334155">${l1}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="136" text-anchor="middle" font-size="10.5" fill="#334155">${l2}</text>` +
+        `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 110}" y="158" text-anchor="middle" font-size="10.5" fill="#334155">${l3}</text>`,
     )
     .join('\n  ')
   return `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The verdict panel: three question lanes for any arriving machine - does it waste inputs (the one-one verdict by the analytical sweep or the horizontal probe), does it cover the codomain (the onto verdict by finding the range or solving back), and does it repeat (the window census with the stretch law and the L.C.M. rule) - feeding the bottom bar: bijective means one-one plus onto, exactly the invertible machines">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">when a machine arrives, the chapter asks three questions</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="36" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">when a machine arrives, the chapter asks three questions</text>
   ${boxes}
-  <path d="M135 204V240" stroke="#0d9488" stroke-width="1.8"/>
-  <path d="M360 204V240" stroke="#0d9488" stroke-width="1.8"/>
-  <rect x="25" y="240" width="670" height="52" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">bijective = one-one + onto — exactly the invertible machines</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="282" text-anchor="middle" font-size="11" fill="#0f766e">and the inverse swaps domain and range: dom(f⁻¹) = ran(f), ran(f⁻¹) = dom(f)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" text-anchor="middle" font-size="10.5" fill="#65a30d">waste and cover are independent verdicts — the 2×2 table of lesson 1.2 has all four cells filled</text>
+  <path d="M135 204V240" stroke="#059669" stroke-width="1.8"/>
+  <path d="M360 204V240" stroke="#059669" stroke-width="1.8"/>
+  <rect x="25" y="240" width="670" height="52" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">bijective = one-one + onto — exactly the invertible machines</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="282" text-anchor="middle" font-size="11" fill="#334155">and the inverse swaps domain and range: dom(f⁻¹) = ran(f), ran(f⁻¹) = dom(f)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="308" text-anchor="middle" font-size="10.5" fill="#64748b">waste and cover are independent verdicts — the 2×2 table of lesson 1.2 has all four cells filled</text>
 </svg>`
 }
 

@@ -41,19 +41,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the construction chapter)                            */
 /* ------------------------------------------------------------------ */
 const c81 = {
-  ink: '#064e3b', // primary text — deep pine ink
-  mid: '#047857', // mid pine — circles, arcs, axes
-  teal: '#0f766e', // captions, bisectors, secondary structure
+  ink: '#059669', // primary text — deep pine ink
+  mid: '#059669', // mid pine — circles, arcs, axes
+  teal: '#334155', // captions, bisectors, secondary structure
   amber: '#d97706', // sums, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres, right angles, the impossible ✗
-  green: '#16a34a', // verdicts, SSS ticks, constructible yes
-  panel: '#d1fae5', // pine tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#a7f3d0', // light separators (bar fills)
-  faint: '#6ee7b7', // faint arcs, grids
+  green: '#2563eb', // verdicts, SSS ticks, constructible yes
+  panel: '#e2e8f0', // pine tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint arcs, grids
   white: '#ffffff',
-  paper: '#ecfdf5',
+  paper: '#e2e8f0',
 }
 const f81 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1306,19 +1306,19 @@ export const lessonGeo801: Lesson = {
 /* hue-shifted to the constructions chapter)                           */
 /* ------------------------------------------------------------------ */
 const c82 = {
-  ink: '#14532d', // primary text — deep plum ink
+  ink: '#1e293b', // primary text — deep plum ink
   mid: '#d97706', // mid plum — lines, arcs, axes
-  teal: '#0f766e', // captions, secondary structure, bisector strokes
+  teal: '#334155', // captions, secondary structure, bisector strokes
   amber: '#d97706', // construction arcs, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
-  green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#fef3c7', // plum tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // verdicts, bisectors, structure strokes
+  panel: '#e2e8f0', // plum tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f82 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2931,19 +2931,19 @@ export const lessonGeo802: Lesson = {
 /* family, hue-shifted to the construction chapter)                    */
 /* ------------------------------------------------------------------ */
 const c83 = {
-  ink: '#7c2d12', // primary text — deep burnt ink
-  mid: '#c2410c', // mid orange — circles, axes
-  teal: '#0d9488', // captions, parallels, secondary structure
+  ink: '#7c3aed', // primary text — deep burnt ink
+  mid: '#7c3aed', // mid orange — circles, axes
+  teal: '#059669', // captions, parallels, secondary structure
   amber: '#d97706', // construction circles, motion arrows, connectors
-  orange: '#ea580c', // tangents, ticks, key values
+  orange: '#7c3aed', // tangents, ticks, key values
   red: '#dc2626', // centres / right angles / contacts (alt)
-  green: '#16a34a', // verdicts, joins, ladder rungs
-  panel: '#ffedd5', // orange tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fed7aa', // light separators (bar fills)
-  faint: '#fdba74', // faint dots, grids
+  green: '#2563eb', // verdicts, joins, ladder rungs
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint dots, grids
   white: '#ffffff',
-  paper: '#fff7ed',
+  paper: '#e2e8f0',
 }
 const f83 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -4252,19 +4252,19 @@ export const lessonGeo803: Lesson = {
 /* the chapter-closing seat of RUN 137)                                */
 /* ------------------------------------------------------------------ */
 const c84 = {
-  ink: '#115e59', // primary text — deep teal ink
-  mid: '#0d9488', // mid teal — circles, axes
-  teal: '#0f766e', // captions, arcs, secondary structure
+  ink: '#059669', // primary text — deep slate ink
+  mid: '#059669', // mid teal — circles, axes
+  teal: '#334155', // captions, arcs, secondary structure
   amber: '#d97706', // diagonals, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
-  green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#ffedd5', // amber tinted fill
-  sep: '#99f6e4', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // verdicts, bisectors, structure strokes
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f84 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

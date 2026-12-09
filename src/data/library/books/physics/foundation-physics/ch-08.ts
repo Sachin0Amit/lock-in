@@ -52,7 +52,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const cS = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cS = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fS = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8SSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -106,7 +106,7 @@ export const lessonPf801: Lesson = {
       pf8STxt(180, 74, 'transverse — a flicked rope', 12, cS.tealInk, 'middle', '700'),
       pf8STxt(180, 104, 'the wave travels', 10.5, cS.tealInk, 'middle', '700'),
       pf8SArrow(60, 115, 300, 115, cS.teal, 3),
-      '<polyline points="40,205 45,198 50,191.1 55,184.7 60,178.8 65,173.7 70,169.4 75,166.2 80,164.1 85,163.1 90,163.3 95,164.6 100,167.2 105,170.7 110,175.3 115,180.7 120,186.8 125,193.4 130,200.3 135,207.4 140,214.3 145,221.1 150,227.3 155,233 160,237.8 165,241.8 170,244.6 175,246.4 180,247 185,246.4 190,244.6 195,241.8 200,237.8 205,233 210,227.3 215,221.1 220,214.3 225,207.4 230,200.3 235,193.4 240,186.8 245,180.7 250,175.3 255,170.7 260,167.2 265,164.6 270,163.3 275,163.1 280,164.1 285,166.2 290,169.4 295,173.7 300,178.8 305,184.7 310,191.1 315,198 320,205" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<polyline points="40,205 45,198 50,191.1 55,184.7 60,178.8 65,173.7 70,169.4 75,166.2 80,164.1 85,163.1 90,163.3 95,164.6 100,167.2 105,170.7 110,175.3 115,180.7 120,186.8 125,193.4 130,200.3 135,207.4 140,214.3 145,221.1 150,227.3 155,233 160,237.8 165,241.8 170,244.6 175,246.4 180,247 185,246.4 190,244.6 195,241.8 200,237.8 205,233 210,227.3 215,221.1 220,214.3 225,207.4 230,200.3 235,193.4 240,186.8 245,180.7 250,175.3 255,170.7 260,167.2 265,164.6 270,163.3 275,163.1 280,164.1 285,166.2 290,169.4 295,173.7 300,178.8 305,184.7 310,191.1 315,198 320,205" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
       pf8SCircle(250, 175.3, 5.5, cS.amber),
       pf8SArrow(250, 188, 250, 235, cS.orange, 2.5),
       pf8SArrow(250, 232, 250, 185, cS.orange, 2.5),
@@ -117,7 +117,7 @@ export const lessonPf801: Lesson = {
       pf8STxt(546, 74, 'longitudinal — a pushed slinky', 12, cS.tealInk, 'middle', '700'),
       pf8STxt(545, 104, 'the wave travels', 10.5, cS.tealInk, 'middle', '700'),
       pf8SArrow(400, 115, 690, 115, cS.teal, 3),
-      '<line x1="390" y1="185" x2="390" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="401.5" y1="185" x2="401.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="411.9" y1="185" x2="411.9" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="421.3" y1="185" x2="421.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="430" y1="185" x2="430" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="437.9" y1="185" x2="437.9" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="445.4" y1="185" x2="445.4" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="452.5" y1="185" x2="452.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="459.3" y1="185" x2="459.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="465.9" y1="185" x2="465.9" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="472.4" y1="185" x2="472.4" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="478.9" y1="185" x2="478.9" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="485.5" y1="185" x2="485.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="492.3" y1="185" x2="492.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="499.2" y1="185" x2="499.2" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="506.5" y1="185" x2="506.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="514.3" y1="185" x2="514.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="522.6" y1="185" x2="522.6" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="531.6" y1="185" x2="531.6" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="541.3" y1="185" x2="541.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="552" y1="185" x2="552" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="563.6" y1="185" x2="563.6" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="576.3" y1="185" x2="576.3" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="590.1" y1="185" x2="590.1" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="604.7" y1="185" x2="604.7" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="620" y1="185" x2="620" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="635.5" y1="185" x2="635.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="650.8" y1="185" x2="650.8" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="665.4" y1="185" x2="665.4" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="679" y1="185" x2="679" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/><line x1="691.5" y1="185" x2="691.5" y2="255" stroke="#166534" stroke-width="3" stroke-linecap="round"/>',
+      '<line x1="390" y1="185" x2="390" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="401.5" y1="185" x2="401.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="411.9" y1="185" x2="411.9" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="421.3" y1="185" x2="421.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="430" y1="185" x2="430" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="437.9" y1="185" x2="437.9" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="445.4" y1="185" x2="445.4" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="452.5" y1="185" x2="452.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="459.3" y1="185" x2="459.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="465.9" y1="185" x2="465.9" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="472.4" y1="185" x2="472.4" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="478.9" y1="185" x2="478.9" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="485.5" y1="185" x2="485.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="492.3" y1="185" x2="492.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="499.2" y1="185" x2="499.2" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="506.5" y1="185" x2="506.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="514.3" y1="185" x2="514.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="522.6" y1="185" x2="522.6" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="531.6" y1="185" x2="531.6" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="541.3" y1="185" x2="541.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="552" y1="185" x2="552" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="563.6" y1="185" x2="563.6" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="576.3" y1="185" x2="576.3" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="590.1" y1="185" x2="590.1" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="604.7" y1="185" x2="604.7" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="620" y1="185" x2="620" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="635.5" y1="185" x2="635.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="650.8" y1="185" x2="650.8" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="665.4" y1="185" x2="665.4" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="679" y1="185" x2="679" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/><line x1="691.5" y1="185" x2="691.5" y2="255" stroke="#1e293b" stroke-width="3" stroke-linecap="round"/>',
       pf8STxt(478, 150, 'C: compression', 11, cS.tealInk, 'middle', '700'),
       pf8STxt(478, 166, 'higher pressure', 10, cS.ink),
       pf8STxt(607, 150, 'R: rarefaction', 11, cS.amber, 'middle', '700'),
@@ -169,7 +169,7 @@ export const lessonPf801: Lesson = {
       pf8SLine(70, 60, 70, 262),
       pf8STxt(86, 72, 'displacement', 11, cS.ink, 'start'),
       pf8SLine(70, 190, 660, 190, cS.mid, 2, '7 6'),
-      '<polyline points="70,190 75,182.7 80,175.5 85,168.6 90,162.1 95,156 100,150.6 105,145.9 110,141.9 115,138.8 120,136.6 125,135.3 130,135 135,135.7 140,137.3 145,139.9 150,143.4 155,147.7 160,152.7 165,158.4 170,164.6 175,171.3 180,178.4 185,185.6 190,192.9 195,200.2 200,207.3 205,214.1 210,220.4 215,226.2 220,231.4 225,235.8 230,239.5 235,242.2 240,244 245,244.9 250,244.8 255,243.8 260,241.7 265,238.8 270,235 275,230.4 280,225.1 285,219.2 290,212.7 295,205.9 300,198.7 305,191.5 310,184.2 315,176.9 320,170 325,163.3 330,157.2 335,151.6 340,146.7 345,142.6 350,139.3 355,136.9 360,135.5 365,135 370,135.5 375,136.9 380,139.3 385,142.6 390,146.7 395,151.6 400,157.2 405,163.3 410,170 415,176.9 420,184.2 425,191.5 430,198.7 435,205.9 440,212.7 445,219.2 450,225.1 455,230.4 460,235 465,238.8 470,241.7 475,243.8 480,244.8 485,244.9 490,244 495,242.2 500,239.5 505,235.8 510,231.4 515,226.2 520,220.4 525,214.1 530,207.3 535,200.2 540,192.9 545,185.6 550,178.4 555,171.3 560,164.6 565,158.4 570,152.7 575,147.7 580,143.4 585,139.9 590,137.3 595,135.7 600,135 605,135.3 610,136.6 615,138.8 620,141.9 625,145.9 630,150.6 635,156 640,162.1 645,168.6 650,175.5 655,182.7 660,190" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<polyline points="70,190 75,182.7 80,175.5 85,168.6 90,162.1 95,156 100,150.6 105,145.9 110,141.9 115,138.8 120,136.6 125,135.3 130,135 135,135.7 140,137.3 145,139.9 150,143.4 155,147.7 160,152.7 165,158.4 170,164.6 175,171.3 180,178.4 185,185.6 190,192.9 195,200.2 200,207.3 205,214.1 210,220.4 215,226.2 220,231.4 225,235.8 230,239.5 235,242.2 240,244 245,244.9 250,244.8 255,243.8 260,241.7 265,238.8 270,235 275,230.4 280,225.1 285,219.2 290,212.7 295,205.9 300,198.7 305,191.5 310,184.2 315,176.9 320,170 325,163.3 330,157.2 335,151.6 340,146.7 345,142.6 350,139.3 355,136.9 360,135.5 365,135 370,135.5 375,136.9 380,139.3 385,142.6 390,146.7 395,151.6 400,157.2 405,163.3 410,170 415,176.9 420,184.2 425,191.5 430,198.7 435,205.9 440,212.7 445,219.2 450,225.1 455,230.4 460,235 465,238.8 470,241.7 475,243.8 480,244.8 485,244.9 490,244 495,242.2 500,239.5 505,235.8 510,231.4 515,226.2 520,220.4 525,214.1 530,207.3 535,200.2 540,192.9 545,185.6 550,178.4 555,171.3 560,164.6 565,158.4 570,152.7 575,147.7 580,143.4 585,139.9 590,137.3 595,135.7 600,135 605,135.3 610,136.6 615,138.8 620,141.9 625,145.9 630,150.6 635,156 640,162.1 645,168.6 650,175.5 655,182.7 660,190" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
       pf8SArrow(130, 190, 130, 141, cS.amber, 2.5),
       pf8SCircle(130, 190, 3.5, cS.amber),
       pf8STxt(115, 112, 'amplitude A', 10.5, cS.ink, 'middle', '700'),
@@ -183,7 +183,7 @@ export const lessonPf801: Lesson = {
       pf8STxt(235, 322, 'the same wave watched in time at one fixed point', 10.5, cS.tealInk, 'middle', '700'),
       pf8SLine(70, 328, 70, 440),
       pf8SLine(70, 390, 400, 390, cS.mid, 2, '6 5'),
-      '<polyline points="70,390 75,387 80,383.9 85,381 90,378.1 95,375.3 100,372.7 105,370.2 110,367.9 115,365.8 120,363.9 125,362.3 130,360.9 135,359.8 140,358.9 145,358.3 150,358 155,358 160,358.3 165,358.9 170,359.8 175,360.9 180,362.3 185,363.9 190,365.8 195,367.9 200,370.2 205,372.7 210,375.3 215,378.1 220,381 225,383.9 230,387 235,390 240,393 245,396.1 250,399 255,401.9 260,404.7 265,407.3 270,409.8 275,412.1 280,414.2 285,416.1 290,417.7 295,419.1 300,420.2 305,421.1 310,421.7 315,422 320,422 325,421.7 330,421.1 335,420.2 340,419.1 345,417.7 350,416.1 355,414.2 360,412.1 365,409.8 370,407.3 375,404.7 380,401.9 385,399 390,396.1 395,393 400,390" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<polyline points="70,390 75,387 80,383.9 85,381 90,378.1 95,375.3 100,372.7 105,370.2 110,367.9 115,365.8 120,363.9 125,362.3 130,360.9 135,359.8 140,358.9 145,358.3 150,358 155,358 160,358.3 165,358.9 170,359.8 175,360.9 180,362.3 185,363.9 190,365.8 195,367.9 200,370.2 205,372.7 210,375.3 215,378.1 220,381 225,383.9 230,387 235,390 240,393 245,396.1 250,399 255,401.9 260,404.7 265,407.3 270,409.8 275,412.1 280,414.2 285,416.1 290,417.7 295,419.1 300,420.2 305,421.1 310,421.7 315,422 320,422 325,421.7 330,421.1 335,420.2 340,419.1 345,417.7 350,416.1 355,414.2 360,412.1 365,409.8 370,407.3 375,404.7 380,401.9 385,399 390,396.1 395,393 400,390" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
       pf8SLine(70, 350, 400, 350, cS.amber, 2.5),
       pf8SCircle(70, 350, 3.5, cS.amber),
       pf8SCircle(400, 350, 3.5, cS.amber),
@@ -304,7 +304,7 @@ export const lessonPf801: Lesson = {
         ], answer: 'transverse: flicked rope, pond ripple, veena string; longitudinal: slinky pushed along its length, spring pushed along its length, sound in air', figures: [{ caption: 'The particle map for the sorting: air dots crowd at each compression (C) and thin at each rarefaction (R), and every particle arrow lies along the line of travel — the longitudinal signature.', svg: pf8SSvg(700, 265, 'A particle map of sound in air. A horizontal row of teal dots represents the air particles: the dots crowd together at two compressions labelled C and spread apart at two rarefactions labelled R. Orange arrows beneath the row point inward toward each compression and outward away from each rarefaction, labelled particle motion, showing oscillation parallel to the travel; a teal arrow below is labelled the wave travels; and a chip at the bottom reads longitudinal: oscillation parallel to travel.', [
           pf8STxt(350, 20, 'Sound in air: the compression–rarefaction chain', 13, cS.tealInk, 'middle', '700'),
           pf8STxt(350, 40, 'C = compression: particles pushed closer, pressure higher · R = rarefaction: particles apart, pressure lower', 10, cS.ink),
-          '<circle cx="45" cy="100" r="3.5" fill="#0d9488"/><circle cx="52" cy="100" r="3.5" fill="#0d9488"/><circle cx="59.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="66.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="74.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="82.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="91.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="101.5" cy="100" r="3.5" fill="#0d9488"/><circle cx="112.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="125.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="139.5" cy="100" r="3.5" fill="#0d9488"/><circle cx="155.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="171.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="188.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="205.2" cy="100" r="3.5" fill="#0d9488"/><circle cx="220.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="233.9" cy="100" r="3.5" fill="#0d9488"/><circle cx="245.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="256.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="265.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="273.6" cy="100" r="3.5" fill="#0d9488"/><circle cx="281.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="288.6" cy="100" r="3.5" fill="#0d9488"/><circle cx="295.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="302.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="309.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="317.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="324.9" cy="100" r="3.5" fill="#0d9488"/><circle cx="333.2" cy="100" r="3.5" fill="#0d9488"/><circle cx="342.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="352.5" cy="100" r="3.5" fill="#0d9488"/><circle cx="363.9" cy="100" r="3.5" fill="#0d9488"/><circle cx="376.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="391" cy="100" r="3.5" fill="#0d9488"/><circle cx="406.7" cy="100" r="3.5" fill="#0d9488"/><circle cx="423.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="440.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="456.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="471.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="485.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="496.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="507" cy="100" r="3.5" fill="#0d9488"/><circle cx="516.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="524.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="532" cy="100" r="3.5" fill="#0d9488"/><circle cx="539.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="546.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="553.4" cy="100" r="3.5" fill="#0d9488"/><circle cx="560.5" cy="100" r="3.5" fill="#0d9488"/><circle cx="567.8" cy="100" r="3.5" fill="#0d9488"/><circle cx="575.6" cy="100" r="3.5" fill="#0d9488"/><circle cx="584.1" cy="100" r="3.5" fill="#0d9488"/><circle cx="593.3" cy="100" r="3.5" fill="#0d9488"/><circle cx="603.5" cy="100" r="3.5" fill="#0d9488"/><circle cx="615" cy="100" r="3.5" fill="#0d9488"/><circle cx="628" cy="100" r="3.5" fill="#0d9488"/><circle cx="642.4" cy="100" r="3.5" fill="#0d9488"/>',
+          '<circle cx="45" cy="100" r="3.5" fill="#059669"/><circle cx="52" cy="100" r="3.5" fill="#059669"/><circle cx="59.1" cy="100" r="3.5" fill="#059669"/><circle cx="66.4" cy="100" r="3.5" fill="#059669"/><circle cx="74.1" cy="100" r="3.5" fill="#059669"/><circle cx="82.4" cy="100" r="3.5" fill="#059669"/><circle cx="91.4" cy="100" r="3.5" fill="#059669"/><circle cx="101.5" cy="100" r="3.5" fill="#059669"/><circle cx="112.7" cy="100" r="3.5" fill="#059669"/><circle cx="125.3" cy="100" r="3.5" fill="#059669"/><circle cx="139.5" cy="100" r="3.5" fill="#059669"/><circle cx="155.1" cy="100" r="3.5" fill="#059669"/><circle cx="171.8" cy="100" r="3.5" fill="#059669"/><circle cx="188.8" cy="100" r="3.5" fill="#059669"/><circle cx="205.2" cy="100" r="3.5" fill="#059669"/><circle cx="220.4" cy="100" r="3.5" fill="#059669"/><circle cx="233.9" cy="100" r="3.5" fill="#059669"/><circle cx="245.7" cy="100" r="3.5" fill="#059669"/><circle cx="256.1" cy="100" r="3.5" fill="#059669"/><circle cx="265.3" cy="100" r="3.5" fill="#059669"/><circle cx="273.6" cy="100" r="3.5" fill="#059669"/><circle cx="281.3" cy="100" r="3.5" fill="#059669"/><circle cx="288.6" cy="100" r="3.5" fill="#059669"/><circle cx="295.7" cy="100" r="3.5" fill="#059669"/><circle cx="302.7" cy="100" r="3.5" fill="#059669"/><circle cx="309.8" cy="100" r="3.5" fill="#059669"/><circle cx="317.1" cy="100" r="3.5" fill="#059669"/><circle cx="324.9" cy="100" r="3.5" fill="#059669"/><circle cx="333.2" cy="100" r="3.5" fill="#059669"/><circle cx="342.3" cy="100" r="3.5" fill="#059669"/><circle cx="352.5" cy="100" r="3.5" fill="#059669"/><circle cx="363.9" cy="100" r="3.5" fill="#059669"/><circle cx="376.7" cy="100" r="3.5" fill="#059669"/><circle cx="391" cy="100" r="3.5" fill="#059669"/><circle cx="406.7" cy="100" r="3.5" fill="#059669"/><circle cx="423.4" cy="100" r="3.5" fill="#059669"/><circle cx="440.4" cy="100" r="3.5" fill="#059669"/><circle cx="456.8" cy="100" r="3.5" fill="#059669"/><circle cx="471.8" cy="100" r="3.5" fill="#059669"/><circle cx="485.1" cy="100" r="3.5" fill="#059669"/><circle cx="496.8" cy="100" r="3.5" fill="#059669"/><circle cx="507" cy="100" r="3.5" fill="#059669"/><circle cx="516.1" cy="100" r="3.5" fill="#059669"/><circle cx="524.4" cy="100" r="3.5" fill="#059669"/><circle cx="532" cy="100" r="3.5" fill="#059669"/><circle cx="539.3" cy="100" r="3.5" fill="#059669"/><circle cx="546.4" cy="100" r="3.5" fill="#059669"/><circle cx="553.4" cy="100" r="3.5" fill="#059669"/><circle cx="560.5" cy="100" r="3.5" fill="#059669"/><circle cx="567.8" cy="100" r="3.5" fill="#059669"/><circle cx="575.6" cy="100" r="3.5" fill="#059669"/><circle cx="584.1" cy="100" r="3.5" fill="#059669"/><circle cx="593.3" cy="100" r="3.5" fill="#059669"/><circle cx="603.5" cy="100" r="3.5" fill="#059669"/><circle cx="615" cy="100" r="3.5" fill="#059669"/><circle cx="628" cy="100" r="3.5" fill="#059669"/><circle cx="642.4" cy="100" r="3.5" fill="#059669"/>',
           pf8STxt(295, 78, 'C', 13, cS.tealInk, 'middle', '700'),
           pf8STxt(546, 78, 'C', 13, cS.tealInk, 'middle', '700'),
           pf8STxt(170, 78, 'R', 13, cS.amber, 'middle', '700'),
@@ -416,7 +416,7 @@ export const lessonPf801: Lesson = {
           pf8STxt(620, 50, 'time →', 10, cS.ink, 'end'),
           pf8SLine(80, 50, 80, 172),
           pf8SLine(80, 130, 620, 130, cS.mid, 2, '6 5'),
-          '<polyline points="80,130 85,124 90,118 95,112.3 100,106.8 105,101.6 110,96.8 115,92.6 120,88.9 125,85.7 130,83.2 135,81.5 140,80.4 145,80 150,80.4 155,81.5 160,83.2 165,85.7 170,88.9 175,92.6 180,96.8 185,101.6 190,106.8 195,112.3 200,118 205,124 210,130 215,136 220,142 225,147.7 230,153.2 235,158.4 240,163.2 245,167.4 250,171.1 255,174.3 260,176.8 265,178.5 270,179.6 275,180 280,179.6 285,178.5 290,176.8 295,174.3 300,171.1 305,167.4 310,163.2 315,158.4 320,153.2 325,147.7 330,142 335,136 340,130 345,124 350,118 355,112.3 360,106.8 365,101.6 370,96.8 375,92.6 380,88.9 385,85.7 390,83.2 395,81.5 400,80.4 405,80 410,80.4 415,81.5 420,83.2 425,85.7 430,88.9 435,92.6 440,96.8 445,101.6 450,106.8 455,112.3 460,118 465,124 470,130 475,136 480,142 485,147.7 490,153.2 495,158.4 500,163.2 505,167.4 510,171.1 515,174.3 520,176.8 525,178.5 530,179.6 535,180 540,179.6 545,178.5 550,176.8 555,174.3 560,171.1 565,167.4 570,163.2 575,158.4 580,153.2 585,147.7 590,142 595,136 600,130" fill="none" stroke="#0d9488" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+          '<polyline points="80,130 85,124 90,118 95,112.3 100,106.8 105,101.6 110,96.8 115,92.6 120,88.9 125,85.7 130,83.2 135,81.5 140,80.4 145,80 150,80.4 155,81.5 160,83.2 165,85.7 170,88.9 175,92.6 180,96.8 185,101.6 190,106.8 195,112.3 200,118 205,124 210,130 215,136 220,142 225,147.7 230,153.2 235,158.4 240,163.2 245,167.4 250,171.1 255,174.3 260,176.8 265,178.5 270,179.6 275,180 280,179.6 285,178.5 290,176.8 295,174.3 300,171.1 305,167.4 310,163.2 315,158.4 320,153.2 325,147.7 330,142 335,136 340,130 345,124 350,118 355,112.3 360,106.8 365,101.6 370,96.8 375,92.6 380,88.9 385,85.7 390,83.2 395,81.5 400,80.4 405,80 410,80.4 415,81.5 420,83.2 425,85.7 430,88.9 435,92.6 440,96.8 445,101.6 450,106.8 455,112.3 460,118 465,124 470,130 475,136 480,142 485,147.7 490,153.2 495,158.4 500,163.2 505,167.4 510,171.1 515,174.3 520,176.8 525,178.5 530,179.6 535,180 540,179.6 545,178.5 550,176.8 555,174.3 560,171.1 565,167.4 570,163.2 575,158.4 580,153.2 585,147.7 590,142 595,136 600,130" fill="none" stroke="#059669" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
           pf8SArrow(145, 128, 145, 88, cS.amber, 2.5),
           pf8STxt(130, 152, 'amplitude', 10.5, cS.ink),
           pf8STxt(130, 168, 'A = 4 mm', 10.5, cS.ink, 'middle', '700'),
@@ -456,7 +456,7 @@ export const lessonPf801: Lesson = {
 /* lesson 8.1 — from docs/research/pf-ch08-wip/part-pf802.ts */
 /* ================================================================== */
 
-const cT = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cT = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8TSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -496,15 +496,15 @@ export const lessonPf802: Lesson = {
     { kind: 'figure', caption: 'Figure 1 — The bell-jar experiment: the electric bell hangs inside the jar, its hammer still swinging; as the pump withdraws the air, the ripple of the ring fades crossing the thinning air, and beyond the last air there is nothing to carry it — no air, no sound.', svg: pf8TSvg(720, 480, 'The bell-jar experiment. A glass bell jar sits on a base plate; inside it an electric bell hangs from a hanger, with a dashed red arc showing the hammer still swinging. Teal ripple arcs spread from the bell, cross the jar wall and fade with distance, with two fading arrows and a chip reading no air, no sound. A tube leads from the base to a pump labelled vacuum pump, withdraws air, with a teal arrow showing the air leaving. Labels read bell jar, the electric bell hangs inside, still striking, and a chip at the bottom reads sound is a mechanical wave — it needs matter to travel.', [
       pf8TTxt(360, 24, 'The bell-jar experiment: no air, no sound', 16, cT.tealInk, 'middle', '700'),
       pf8TTxt(360, 44, 'the bell rings inside; as the pump withdraws the air, the ring fades to silence', 10.5, cT.ink),
-      '<path d="M 210 330 L 210 240 Q 210 150 280 150 Q 350 150 350 240 L 350 330 Z" fill="#fffdf5" stroke="#166534" stroke-width="2.5"/>',
+      '<path d="M 210 330 L 210 240 Q 210 150 280 150 Q 350 150 350 240 L 350 330 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>',
       pf8TBox(185, 330, 190, 14, cT.panel2, cT.sep, 3),
       pf8TLine(280, 158, 280, 222, cT.ink, 2),
-      '<path d="M 262 268 L 298 268 L 292 236 Q 280 222 268 236 Z" fill="#d97706" stroke="#ea580c" stroke-width="2"/>',
+      '<path d="M 262 268 L 298 268 L 292 236 Q 280 222 268 236 Z" fill="#d97706" stroke="#7c3aed" stroke-width="2"/>',
       '<path d="M 268 272 Q 280 288 292 272" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>',
       pf8TCircle(280, 280, 3.5, cT.red),
-      '<path d="M 327.5 163.7 A 95 95 0 0 1 327.5 328.3" fill="none" stroke="#0d9488" stroke-width="2.5" opacity="0.55"/>',
-      '<path d="M 340 142.1 A 120 120 0 0 1 340 349.9" fill="none" stroke="#5eead4" stroke-width="2.5" opacity="0.32"/>',
-      '<path d="M 352.5 120.4 A 145 145 0 0 1 352.5 371.6" fill="none" stroke="#5eead4" stroke-width="2.5" opacity="0.14"/>',
+      '<path d="M 327.5 163.7 A 95 95 0 0 1 327.5 328.3" fill="none" stroke="#059669" stroke-width="2.5" opacity="0.55"/>',
+      '<path d="M 340 142.1 A 120 120 0 0 1 340 349.9" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.32"/>',
+      '<path d="M 352.5 120.4 A 145 145 0 0 1 352.5 371.6" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.14"/>',
       pf8TArrow(358, 246, 404, 246, cT.teal, 2.5),
       pf8TArrow(410, 246, 442, 246, cT.faint, 2.5),
       pf8TBox(456, 228, 148, 36, cT.panel, cT.sep, 18),
@@ -840,7 +840,7 @@ export const lessonPf802: Lesson = {
 /* lesson 8.2 — from docs/research/pf-ch08-wip/part-pf803.ts */
 /* ================================================================== */
 
-const cU = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cU = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fU = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8USvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1223,7 +1223,7 @@ export const lessonPf803: Lesson = {
 /* lesson 8.3 — from docs/research/pf-ch08-wip/part-pf804.ts */
 /* ================================================================== */
 
-const cV = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cV = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fV = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8VSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1365,11 +1365,11 @@ export const lessonPf804: Lesson = {
     ], answer: 'the sea floor sits 3000 m down' },
     { kind: 'para', text: 'The two worked examples are worth setting side by side, because they show the same rule paying out in different registers. In the naval register the clock is fine — 0.90 s, a swipe of a stopwatch — and the answer is a tactical number: how far the contact stands off. In the depth register the clock is long — 4 s of patient waiting — and the answer is a geographical one: how deep the water is under the keel. The rule, the halving and the check are identical in both; only the numbers change. That is the pleasure of the echo rangefinder: once the halving is second nature, every sonar question in an examination paper is the same question wearing different numbers.' },
     { kind: 'figure', caption: 'Figure 2 — The SONAR panel: the hull’s transmitter sends the ultrasonic pulse down (teal) and the receiver times the echo (orange dashed); at 0.90 s and 1530 m/s in seawater, 2d = v × t puts the submarine at 688.5 m.', svg: pf8VSvg(760, 434, 'A SONAR panel. A ship rides the sea surface with a transmitter and receiver in its hull; below, a submarine hangs in the dark water and the sea floor runs along the bottom of the picture. A teal arrow carries the ultrasonic pulse down to the submarine; an orange dashed arrow carries the echo back up. A clock chip reads echo at 0.90 s, a formula chip reads 2d = v × t, a result chip works d = 1530 × 0.45 = 688.5 m, and a bottom note adds the depth register: 4 s at 1500 m/s for 3000 m to the floor.', [
-      '<polygon points="40,118 720,118 720,410 40,410" fill="#5eead4" opacity="0.18"/>',
+      '<polygon points="40,118 720,118 720,410 40,410" fill="#94a3b8" opacity="0.18"/>',
       pf8VTxt(380, 22, 'SONAR — the echo tape-measure pointed under water', 15, cV.tealInk, 'middle', '700'),
       pf8VTxt(380, 44, 'the hull sends an ultrasonic pulse; the receiver times the echo — 2d = v × t', 10.5, cV.ink),
       pf8VLine(40, 118, 720, 118, cV.tealInk, 3),
-      '<polygon points="120,98 300,98 282,118 138,118" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+      '<polygon points="120,98 300,98 282,118 138,118" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>',
       pf8VBox(170, 76, 44, 22, cV.paper, cV.ink, 4),
       pf8VLine(192, 76, 192, 60, cV.ink, 2),
       pf8VTxt(430, 80, 'the ship: transmitter and receiver in the hull', 10, cV.ink, 'start'),
@@ -1379,7 +1379,7 @@ export const lessonPf804: Lesson = {
       pf8VTxt(648, 300, 'submarine', 10.5, cV.tealInk),
       pf8VArrow(250, 126, 598, 244, cV.teal, 3),
       pf8VLine(584, 270, 236, 130, cV.orange, 3, '9 7'),
-      '<circle cx="236" cy="130" r="3.5" fill="#ea580c"/>',
+      '<circle cx="236" cy="130" r="3.5" fill="#7c3aed"/>',
       pf8VTxt(400, 320, 'teal — the pulse down · orange dashed — the echo up', 10, cV.ink),
       pf8VBox(52, 150, 166, 30, cV.panel, cV.sep, 8),
       pf8VTxt(135, 169, 'clock: echo at 0.90 s', 10.5, cV.ink),
@@ -1388,7 +1388,7 @@ export const lessonPf804: Lesson = {
       pf8VBox(52, 250, 204, 46, cV.panel, cV.sep, 8),
       pf8VTxt(154, 269, 'd = 1530 × 0.45', 11, cV.ink),
       pf8VTxt(154, 289, '= 688.5 m', 13, cV.tealInk, 'middle', '700'),
-      '<polyline points="40,366 120,358 200,364 280,356 360,362 440,354 520,360 600,352 680,364 720,360" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<polyline points="40,366 120,358 200,364 280,356 360,362 440,354 520,360 600,352 680,364 720,360" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
       pf8VTxt(400, 392, 'the sea floor', 10.5, cV.ink),
       pf8VTxt(400, 420, 'the depth register: a 4 s return at 1500 m/s puts the floor 3000 m down', 10.5, cV.ink),
     ]) },
@@ -1509,7 +1509,7 @@ export const lessonPf804: Lesson = {
           pf8VCircle(350, 147, 6, cV.amber),
           pf8VTxt(350, 120, 'the object', 10, cV.ink),
           pf8VLine(350, 156, 70, 156, cV.orange, 3, '9 7'),
-          '<circle cx="70" cy="156" r="3.5" fill="#ea580c"/>',
+          '<circle cx="70" cy="156" r="3.5" fill="#7c3aed"/>',
           pf8VTxt(190, 172, 'back: 0.45 s', 10.5, cV.orange, 'middle', '700'),
           pf8VArrow(56, 188, 646, 188, cV.ink, 2.5),
           pf8VLine(70, 188, 70, 196, cV.ink, 2),
@@ -1538,19 +1538,19 @@ export const lessonPf804: Lesson = {
           'So, the longer the wait, the deeper the reading: 1.2 s prices 900 m, 6 s prices 4440 m — and the depth ladder in the figure anchors the rungs with the classic 4 s at 1500 m/s, which sits at 3000 m between them.',
           'Check: (a) 900 × 2 = 1800 m and 1800 ÷ 1500 = 1.2 s; (b) 4440 × 2 = 8880 m and 8880 ÷ 1480 = 6 s. Both books balance.',
         ], answer: '(a) 900 m; (b) 4440 m', figures: [{ caption: 'The depth ladder at honest scale: the 4 s round trip at 1500 m/s puts the floor at 3000 m; the same ladder prices 1.2 s at 900 m (a shoal) and 6 s at 1480 m/s for 4440 m.', svg: pf8VSvg(640, 400, 'A depth ladder at honest scale. A small ship rides the sea surface; a dashed level at 900 m marks a shoal reading from a 1.2 s return; the sea floor lies 3000 m down, annotated 4 s at 1500 m/s. A teal arrow sends the pulse down and an orange dashed arrow brings the echo up; the bottom note adds that the same ladder prices 1.2 s at 1500 m/s as 900 m and 6 s at 1480 m/s as 4440 m.', [
-          '<polygon points="60,78 580,78 580,350 60,350" fill="#5eead4" opacity="0.16"/>',
+          '<polygon points="60,78 580,78 580,350 60,350" fill="#94a3b8" opacity="0.16"/>',
           pf8VTxt(320, 20, 'The SONAR depth ladder', 13, cV.tealInk, 'middle', '700'),
           pf8VTxt(320, 40, '2d = v × t prices every return — the longer the wait, the deeper the reading', 10.5, cV.ink),
           pf8VLine(60, 78, 580, 78, cV.tealInk, 3),
-          '<polygon points="90,64 170,64 158,78 102,78" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+          '<polygon points="90,64 170,64 158,78 102,78" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>',
           pf8VBox(120, 50, 24, 14, cV.paper, cV.ink, 3),
           pf8VTxt(350, 62, 'every echo times the depth', 10, cV.ink),
           pf8VArrow(110, 82, 150, 336, cV.teal, 3),
           pf8VLine(185, 336, 225, 82, cV.orange, 3, '9 7'),
-          '<circle cx="225" cy="82" r="3.5" fill="#ea580c"/>',
+          '<circle cx="225" cy="82" r="3.5" fill="#7c3aed"/>',
           pf8VLine(200, 157, 560, 157, cV.sep, 2, '7 6'),
           pf8VTxt(555, 144, '1.2 s → 900 m (a shoal)', 10, cV.ink, 'end'),
-          '<polyline points="60,344 140,338 220,346 300,340 380,346 460,338 540,344 580,340" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+          '<polyline points="60,344 140,338 220,346 300,340 380,346 460,338 540,344 580,340" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
           pf8VBox(390, 292, 178, 36, cV.panel, cV.sep, 8),
           pf8VTxt(479, 308, '4 s at 1500 m/s', 10.5, cV.ink),
           pf8VTxt(479, 324, '= 3000 m to the floor', 11, cV.tealInk, 'middle', '700'),
@@ -1607,7 +1607,7 @@ export const lessonPf804: Lesson = {
 /* lesson 8.4 — from docs/research/pf-ch08-wip/part-pf805.ts */
 /* ================================================================== */
 
-const cW = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cW = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fW = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8WSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1936,9 +1936,9 @@ export const lessonPf805: Lesson = {
         ], answer: '(a) nine times as loud (amplitude ×3 → loudness ×9); (b) four times as loud (amplitude ×2 → loudness ×4)', figures: [
           { caption: 'The doubling law as bars: the hard strike doubles the amplitude (A to 2A) while the loudness grows four times (L to 4L) — each pair on its own scale, the ratios exact.', svg: pf8WSvg(700, 332, 'Two pairs of bars on a shared baseline: a gentle strike shows amplitude A and loudness L; a hard strike shows amplitude 2A and loudness 4L, with a chip between the groups reading amplitude times two and loudness times four.', [
             pf8WTxt(350, 22, 'The amplitude dial: twice the amplitude, four times the loudness', 13, cW.tealInk, 'middle', '700'),
-            '<rect x="86" y="38" width="14" height="14" rx="3" fill="#0d9488"/>',
+            '<rect x="86" y="38" width="14" height="14" rx="3" fill="#059669"/>',
             pf8WTxt(106, 49, 'amplitude of vibration', 10, cW.ink, 'start'),
-            '<rect x="256" y="38" width="14" height="14" rx="3" fill="#ea580c"/>',
+            '<rect x="256" y="38" width="14" height="14" rx="3" fill="#7c3aed"/>',
             pf8WTxt(276, 49, 'loudness heard', 10, cW.ink, 'start'),
             pf8WLine(70, 280, 630, 280, cW.ink, 2.5),
             pf8WBox(120, 225, 44, 55, cW.teal, cW.teal, 3),
@@ -2034,7 +2034,7 @@ export const lessonPf805: Lesson = {
 /* lesson 8.5 — from docs/research/pf-ch08-wip/part-pf806.ts */
 /* ================================================================== */
 
-const cX = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cX = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fX = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8XSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`

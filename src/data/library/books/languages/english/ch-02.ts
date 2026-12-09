@@ -35,7 +35,7 @@
  * ================================================================== */
 import type { Block, Chapter, Lesson } from '../../../types'
 
-const c21 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c21 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f21 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const eng2AT = (x: number, y: number, s: string, size = 13, color = c21.ink, anchor = 'middle', weight = '600'): string =>
   `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
@@ -386,7 +386,7 @@ export const lessonEng201: Lesson = {
   blocks: [...b21Open, ...b21Nouns, ...b21Pronouns, ...b21AdjAdv, ...b21Prep, ...b21Conj, ...b21Terms, ...b21Quiz, ...b21Ex, ...b21Close],
 }
 
-const c21b = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c21b = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f21b = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const eng2BT = (x: number, y: number, s: string, size = 13, color = c21b.ink, anchor = 'middle', weight = '600'): string =>
   `<text x="${x}" y="${y}" font-family="${f21b}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
@@ -699,7 +699,7 @@ export const lessonEng202: Lesson = {
   blocks: [...b22Open, ...b22Aspect, ...b22Aux, ...b22Grid, ...b22Participle, ...b22Perfect, ...b22Quiz, ...b22Ex, ...b22Close],
 }
 
-const c21c = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c21c = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f21c = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const eng2CT = (x: number, y: number, s: string, size = 13, color = c21c.ink, anchor = 'middle', weight = '600'): string =>
   `<text x="${x}" y="${y}" font-family="${f21c}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
@@ -993,7 +993,7 @@ export const lessonEng203: Lesson = {
   blocks: [...b23Open, ...b23Voice, ...b23Agreement, ...b23Indian, ...b23Terms, ...b23Quiz, ...b23Ex, ...b23Close],
 }
 
-const c21d = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c21d = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f21d = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const eng2DT = (x: number, y: number, s: string, size = 13, color = c21d.ink, anchor = 'middle', weight = '600'): string =>
   `<text x="${x}" y="${y}" font-family="${f21d}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
