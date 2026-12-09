@@ -9,6 +9,7 @@
 - **Gates:** tsc 0 errors repo-wide; lint 0 errors (41 pre-existing warnings); pack verify PASS (623 written); lesson route 200; KaTeX 0 errors; DOM detector 0 issues over all 8 SVGs with every Show solution expanded (`scripts/fig73-audit-expanded.mjs`, now self-healing); quiz re-driven live **You scored 5/5 · perfect** on picks [2,1,1,0,3]; no overflow 390+1280 light+dark; console clean except the app's signed-out /api/auth/me 401 probe. The dev server OOM-died ~8× under this lesson's 19k-px render load (the run-28/29 pattern, worse this run) — setsid restarts + the self-healing goto wrappers (ensureServer in fig73-e2e.mjs / fig73-audit-expanded.mjs) re-greened everything; `scripts/fig73-e2e-retry.sh` banked.
 - **Ledgers:** FIGURE_AUDIT_LOG +11 lines; SOURCE_LOG run-30 raster provenance; audit queue touched entry refreshed (2→9 figures, done; statuses preserved); §10.3 sync (WORK_INVENTORY rebuilt, PROGRESS.json counts + date); pointer advanced (run 31: 7.4 fm-absolute-value-as-distance, styleCursor 2 storybook watercolor).
 - **Second-lesson deferral** per the never-half-enrich law (fires are one-lesson by default; budget spent on the OOM fight).
+- **Push record:** content commit `040f0210` pushed (05b0e1b4..040f0210, ALL unpushed local commits; one-time HTTPS URL discipline, no verbose flags, origin untouched, no token anywhere); ls-remote == HEAD == remote main at `040f0210`; run ends tree clean.
 
 ## 2026-12-03 — figures lane RUN 12 (job 557902 fire, 06:05 +08 slot)
 
