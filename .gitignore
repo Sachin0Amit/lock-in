@@ -1378,6 +1378,14 @@ server.log
 !/scripts/fig71-retry-capture.sh
 !/scripts/verify-fm-71-figures.py
 
+# FIGURES LANE RUN 30 (fm 7.3): the audit/capture/e2e/imgprobe toolchain + the pre-draw verifier
+!/scripts/fig73-audit-expanded.mjs
+!/scripts/fig73-capture-retry.sh
+!/scripts/fig73-e2e.mjs
+!/scripts/fig73-e2e-retry.sh
+!/scripts/fig73-imgprobe.mjs
+!/scripts/verify-fm-73-figures.py
+
 # EXAM-GAP RUN 6 RESUME (political-science ch.1 close): the assembler + verifier + E2E grid
 !/scripts/assemble_pol1.py
 !/scripts/verify-pol-ch01.ts

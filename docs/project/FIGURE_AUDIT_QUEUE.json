@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-09 (run 30 touched fm-multiplying-integers-sign-rules: 2->9 figures, done)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 589,
-    "figureTotal": 1853,
+    "lessonsWithFigures": 623,
+    "figureTotal": 1957,
     "done": 79,
-    "pending": 510
+    "pending": 544
   },
   "items": [
     {
@@ -275,7 +275,7 @@
       "lessonId": "fm-adding-subtracting-integers",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-09",
       "note": "figures lane run 29 (job 557902): Pass A 2/2 body clean (DOM 0 + VLM light/dark), Pass B raster shipped first attempt 5/5 (flat vector slot 0, walk-road landscape), Pass C +6 solution SVGs all first-pass PASS (L1Q1 fight, L2Q1 crossing, L3Q1 flip-climb, L4Q1 dive profile 0.6 px/m, L5Q2 four stations 8 px/deg, L6Q2 interval dots); DOM 0 over all 8 expanded SVGs; values 38/38 incl. quiz keys [0,1,2,0,3] re-verified live 5/5 perfect"
@@ -284,10 +284,10 @@
       "lessonId": "fm-multiplying-integers-sign-rules",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 2,
+      "figures": 9,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-09",
+      "note": "run 30 (job 557902, 00:05 +08:00 slot): Pass A body 2/2 clean (DOM 0 + VLM light+dark, 19th consecutive clean Pass A); Pass B raster SHIPPED FIRST ATTEMPT 5/5 (slot 1 ink sketch watercolor, the staircase as a landscape); Pass C +6 solution SVGs all first-pass PASS (L1Q1 the eight-leg walk, L2Q1 the sign-vote plates, L3Q2 the parity annihilation, L4Q1 the five-hour step profile, L5Q1 the distributive factoring, L6Q1 the derivation flow); one glyph fix ((-6)->(−6) hyphen->minus) caught by VLM and re-audited PASS; DOM 0 over all 8 expanded SVGs (fig73-audit-expanded.mjs); verify-fm-73-figures.py 54/54"
     },
     {
       "lessonId": "fm-absolute-value-as-distance",
@@ -2715,6 +2715,244 @@
       "bookId": "operating-systems",
       "chapter": 4,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-four-conditions-derived",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-resource-allocation-graph",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-bankers-algorithm-worked",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-detection-and-recovery",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-5-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-contiguous-allocation-disease",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-paging-translation-walked",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-virtual-memory-replacement-census",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-thrashing-working-sets",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-6-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-files-metadata-inode-census",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-allocation-methods-directories",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-write-path-disk-scheduling",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-durability-journaling-recovery",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-7-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-hierarchy-and-shell-lever",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-devices-as-files",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-signals-local-ipc-census",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-windows-pole",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-8-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-protection-domains-access-matrices",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-security-mechanism-census",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-virtual-machines-manager-managed",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-9-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-manager-on-one-page",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-craft-census",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-doorsteps-distributed-cloud",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-10-book-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-why-files-stop-being-enough",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-schemas-instances-data-models",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-three-schema-data-independence",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-enhanced-model-census",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-engine-census",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-unit-1-completion-review",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
       "status": "pending"
     },
     {

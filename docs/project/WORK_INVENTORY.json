@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 18:57:31 (Asia/Kolkata)",
+  "generated": "2026-12-09 22:15:52 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2126,8 +2126,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 3899,
-                "readMins": 19,
+                "words": 4378,
+                "readMins": 22,
                 "concepts": [
                   "Multiplication as a walk repeated",
                   "The sign rules derived, not decreed",
@@ -2156,13 +2156,14 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 18,
+                  "para": 19,
                   "heading": 7,
                   "callout": 6,
                   "list": 2,
                   "figure": 2,
                   "example": 7,
                   "derivation": 2,
+                  "image": 1,
                   "equation": 2,
                   "table": 1,
                   "terms": 1,
@@ -2258,7 +2259,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 17564
+            "words": 18043
           },
           {
             "number": 8,
@@ -32344,7 +32345,8 @@
               "The Relational Algebra, Proved",
               "Relational Calculus: the Tuple and Domain Flavors",
               "The Identification Craft: Superkeys to Foreign Keys",
-              "Codd’s Twelve Rules, Audited"
+              "Codd’s Twelve Rules, Audited",
+              "Unit 2 Completion Review"
             ],
             "lessons": [],
             "words": 0
@@ -79205,14 +79207,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 609,
-      "totalLines": 507027,
+      "srcFilesTracked": 610,
+      "totalLines": 512228,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 464280,
+        "src/data/library (content model + books)": 469481,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -144634,6 +144636,414 @@
           "del": 13
         }
       ]
+    },
+    {
+      "sha": "c518853e47bbc764e4c68606f9be854c8c2a566b",
+      "short": "c518853e",
+      "date": "2026-12-09 13:27",
+      "message": "cs-author: dbms ch.1 opened and closed 6-of-6 — 'The Database Idea' ships; the DBMS book OPENS at 1 of 10 chapters (CS RUN 43)",
+      "filesChanged": 41,
+      "insertions": 11854,
+      "deletions": 74,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1268,
+          "del": 37
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db11-a.ts",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db11-b.ts",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db11-c.ts",
+          "add": 330,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db12-a.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db12-b.ts",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db12-c.ts",
+          "add": 287,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db13-a.ts",
+          "add": 267,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db13-b.ts",
+          "add": 248,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db13-c.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db14-a.ts",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db14-b.ts",
+          "add": 148,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db14-c.ts",
+          "add": 369,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db15-a.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db15-b.ts",
+          "add": 264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db15-c.ts",
+          "add": 505,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db1R-a.ts",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db1R-b.ts",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch01-wip/part-db1R-c.ts",
+          "add": 272,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs43.py",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs43.sh",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_db1_collisions.py",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs43.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-db1.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-db-ch01.ts",
+          "add": 263,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch04.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch05.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch06.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch07.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch08.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch09.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-dld-ch10.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 10,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-01.ts",
+          "add": 4999,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.db-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b0276d8bbcccb12f56d72b3a0310a08f22c06703",
+      "short": "b0276d8b",
+      "date": "2026-12-09 13:34",
+      "message": "cs: DBMS ch.2 bank — SKS 7e ch.2-3 extracted (PDF pp.64-153, 3,879 lines: the relational structure with the keys ground 2.3, the schema diagrams, the algebra 2.6 — sigma/pi/composition/cartesian/join/set-ops/assignment/rename walked — plus ch.3 'Introduction to SQL' banked ahead for the NEXT chapter), pins engine ALL GREEN 51/51 with OUR OWN film-club world (member 5x3 + loan 5x4, sigma Pune 2 / Delhi 2, pi city 5->3 and genre 3, the union 4 with the arity law, the difference {m5} the Esha witness, the cartesian 25, the natural join 5 with Cara doubled and Esha dropped), the calculus mirror (the tuple walk on 2 loans due 03-02, the domain walk the same 2 films, the completeness equivalence), the identification craft (the patron roster with Ravi twice killing the name column, pid and email the two candidates, the {pid,name} non-minimal superkey, the screening composite {hall,hour} at 4 distinct pairs, the m9 dangling refusal) and Codd's 12 + rule zero; COMMON_SPEC + six seat specs (2.1-2.5 + the review — six seats); book.ts ch.2 TOC repaired (Unit 2 Completion Review appended, the shelf census honestly advanced 1251 -> 1252); the quiz keys pinned banked-disjoint against the 143 banked (2.1 [2,3,4,0,1] / 2.2 [2,3,4,1,0] / 2.3 [3,1,0,4,2] / 2.4 [3,1,2,0,4] / 2.5 [4,1,2,3,0] / 2.R [3,1,2,4,0]) — the engine caught 6 first-guess errors pre-prose (1 genre census miscount, 5 key collisions against the 141-distinct banked)",
+      "filesChanged": 13,
+      "insertions": 4359,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/pins-db2.txt",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/sks7e-ch2-3-rel-sql-ref.txt",
+          "add": 3880,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db21.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db22.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db23.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db24.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db25.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/spec-db2R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_db2.py",
+          "add": 211,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "05b0e1b4dbbba8995dcb41d47862cd7cc9f0bc1f",
+      "short": "05b0e1b4",
+      "date": "2026-12-09 15:37",
+      "message": "physics: pf ch.9 bank — 'Light at First Pass' RUN 12 verify-first infrastructure: pin_check_pf9 100/100 ALL GREEN (the six-seat spine pinned: 9.1 Reflection and Plane Mirrors [2,0,3,1,2], 9.2 Images in Spherical Mirrors [1,3,2,0,3] with the Ex 9.1/9.2 worked pair, 9.3 Refraction and the Refractive Index [0,2,1,3,0] with the Snell 30->19.5 walk + the Table 9.3 register, 9.4 Lenses and the Lens Formula [3,1,0,2,1] with Ex 9.3/9.4 + the dioptre register, 9.5 Prisms Dispersion and the Human Eye [2,3,1,0,3] the fold seat carrying Dispersion by Prisms + The Color of Light and Spectra + The Human Eye and Its Defects, 9.R The Light Register [0,1,2,3,1]); six harnesses generated (v-pf901..906, 36 checks each); SPEC_CORE (the DLD slate palette law) + six briefs; the reference spine banked (NCERT jesc109 class 10 Light-Reflection-Refraction 78,786 chars + jesc110 Human Eye and Colourful World 29,768 + hesc113 class 8 Light 43,958 + leph201 class 12 Ray Optics 99,871, all fetched chunked-Range through the rebuilt /tmp/pf9-refs ISRG-Root-YE partial-chain trust, plus the two-URL web register; the Cengage P6 Drive folder honestly recorded as unreachable this run — its inventory.json was recycled); the pf9 tooling whitelisted in .gitignore (the RUN 11 lesson)",
+      "filesChanged": 21,
+      "insertions": 5958,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/SPEC_CORE.md",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/hesc113.txt",
+          "add": 762,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/jesc109.txt",
+          "add": 1500,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/jesc110.txt",
+          "add": 545,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/leph201.txt",
+          "add": 1709,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/school-light-web-register.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf901.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf902.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf903.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf904.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf905.md",
+          "add": 42,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/spec-pf906.md",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf901.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf902.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf903.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf904.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf905.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/v-pf906.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_harnesses_pf9.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf9.py",
+          "add": 146,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -144643,17 +145053,17 @@
     "chaptersWritten": 133,
     "chaptersInProgress": 0,
     "lessonsWritten": 623,
-    "wordsAuthored": 4474346,
+    "wordsAuthored": 4474825,
     "termsDefined": 6084,
     "quizItems": 3115,
     "exerciseQuestions": 6961,
     "blockTotals": {
-      "para": 14195,
+      "para": 14196,
       "callout": 4249,
       "heading": 4270,
       "list": 706,
       "terms": 902,
-      "image": 55,
+      "image": 56,
       "equation": 896,
       "figure": 1957,
       "derivation": 1200,
