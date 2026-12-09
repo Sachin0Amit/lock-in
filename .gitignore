@@ -1464,3 +1464,16 @@ server.log
 
 # CS RUN 44 (DBMS ch.2 The Relational Model) — the bank whitelist
 !/scripts/pins_db2.py
+
+# PHYSICS RUN 12 (ch.9 Light at First Pass) — the pf9 tooling whitelist
+!/scripts/pin_check_pf9.py
+!/scripts/gen_harnesses_pf9.py
+!/scripts/assemble_pf9.py
+!/scripts/verify-pf-ch09.ts
+!/scripts/e2e-pf9-direct.mjs
+!/scripts/e2e-pf-91.page.js
+!/scripts/e2e-pf-92.page.js
+!/scripts/e2e-pf-93.page.js
+!/scripts/e2e-pf-94.page.js
+!/scripts/e2e-pf-95.page.js
+!/scripts/e2e-pf-9R.page.js
