@@ -1407,3 +1407,6 @@ server.log
 !/scripts/e2e-cs38.sh
 !/scripts/probe-ch06.ts
 !/scripts/ledger_cs38.py
+
+# CS RUN 39 (OS ch.7 File Systems and I/O) — the bank whitelist
+!/scripts/pins_os7.py

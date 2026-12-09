@@ -60,6 +60,8 @@ const chapters: Chapter[] = [
       'Files, Metadata and the Inode Census',
       'Allocation Methods and Directories',
       'The Write Path and Disk Scheduling',
+      'The Durability Ledger: Journaling and Recovery',
+      'Unit 7 Completion Review',
     ],
   },
   {
