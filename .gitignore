@@ -1410,3 +1410,9 @@ server.log
 
 # CS RUN 39 (OS ch.7 File Systems and I/O) — the bank whitelist
 !/scripts/pins_os7.py
+
+# CS RUN 39 (OS ch.7 File Systems and I/O) — the tooling whitelist
+!/scripts/assemble_cs39.py
+!/scripts/verify-cs-os-ch07.ts
+!/scripts/e2e-cs39.sh
+!/scripts/probe-ch07.ts

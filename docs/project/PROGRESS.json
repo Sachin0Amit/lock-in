@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (CS RUN 38: operating-systems ch.6 'Memory Management' whole-chapter close 5-of-5 through a SECOND mid-run sandbox recycle — the OS book stands 6 of 10 chapters, 29 lessons)",
+  "updated": "2026-12-09 (CS RUN 39: operating-systems ch.7 'File Systems and I/O' whole-chapter close 5-of-5 through a third recycle — the OS book stands 7 of 10 chapters, 34 lessons)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3921,6 +3921,23 @@
     "swarm": "15 single-part agents in two waves: wave 1 (6.1/6.2/6.3) landed 9/9 files — 6.3's agent hit the gateway deadline AFTER writing all three files but its part-b carried a one-character quote corruption from the interrupted write (a double-quote string closer where a single quote belonged, line 71) — found by the esbuild bisect and fixed at the WIP source; wave 2 (6.4/6.R) landed 6/6",
     "theRecycle": "A SECOND mid-run sandbox recycle rolled the git object store back to the pre-ch.4 state — again the bank was already on GitHub (fc89829f, pushed before the swarm); again the 15 part files survived untracked; the recovery: anonymous fetch, reset --hard origin/main, the bank files restored, assemble_cs38.py re-run; two seats (6.4, 6.R) honestly reported authoring against reconstructed context (the sandbox had lost the spec files at their launch moment) — their numbers machine-verified against the pins at close",
     "gates": "verify-cs-os-ch06 191/191 ALL GREEN (after two first-ride catches: the number/slug assertion and 6.2's single prerequisite, both fixed); regressions advanced honestly to the ch.6 close: ch01 82/0, ch02 197/197, ch03 157/157, ch04 206/206, ch05 194/194; lint 0 errors (29 standing warnings); touched-surface tsc 0 errors (tsconfig.os-ch06.json); lib:pack + lib:check PASS (269 books / 599 lessons (+5) / 4,235,245 words); e2e-cs38 ALL PASS — five seats light-1280 + overflow-390 + dark (6.3, 6.4), quiz clicked 5/5 on the pinned keys with a live 'scored 5/5' probed on 6.3, KaTeX 0 errors, figures 5/5/5/5/6 all rendered, no overflow either viewport, console 0",
+    "push": "run-end push per the owner directive"
+  },
+  "csRun39": {
+    "date": "2026-12-09",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "operating-systems ch.7 'File Systems and I/O'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 5-of-5 (7.1-7.R); OS ch.1-7 COMPLETE, 34 lessons",
+    "seats": {
+      "7.1": "SHIPPED — 9,189 counted words, 5 figures, 6 exercises, quiz [2,0,1,3,4]",
+      "7.2": "SHIPPED — 10,098 counted words, 5 figures, 7 exercises, quiz [1,0,2,3,4] (17 apostrophes curled after the interrupted write)",
+      "7.3": "SHIPPED — 8,879 counted words, 5 figures, 6 exercises, quiz [3,0,4,1,2] (the flagship: the four schedulers 324/112/131/84)",
+      "7.4": "SHIPPED — 9,762 counted words, 5 figures, 6 exercises, quiz [4,0,1,2,3]",
+      "7.R": "SHIPPED — 12,385 counted words, 8 figures, 11 exercises, quiz [0,2,3,1,4]"
+    },
+    "verifyFirst": "pins_os7.py ALL GREEN 23/33 pre-prose — the inode ladder 48 KB + 4 MB + 4 GB, the bitmap walk (9 free, the 5-block refusal), the disk queue (FCFS 324 / SSTF 112 / SCAN 131 / C-SCAN 84 — the engine correcting three hand-arithmetic slips), the journal replay (tx3 ignored, idempotent); 8 first-guess errors caught pre-prose",
+    "theRecycle": "A THIRD mid-run recycle rolled the store back mid-swarm; the bank f85b3758 was already pushed; the wave-1 files survived untracked; recovered per the standing law; the bank-first pattern held for every deadline-killed agent (7.2, 7.3, 7.4 all landed complete files)",
+    "gates": "verify-cs-os-ch07 191/191 ALL GREEN; regressions ch01-06 green with censuses advanced (82/0 + 197/197 + 157/157 + 206/206 + 194/194 + 192/192); lint 0; touched-surface tsc 0; lib:pack + lib:check PASS (604 lessons, 4,285,558 words); e2e-cs39 ALL PASS (five seats light+390+dark on 7.3/7.4, quiz 5/5 on the pinned keys)",
     "push": "run-end push per the owner directive"
   }
 }

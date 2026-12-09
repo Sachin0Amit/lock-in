@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 11:57:41 (Asia/Kolkata)",
+  "generated": "2026-12-09 13:11:31 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28846,7 +28846,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -30769,15 +30769,327 @@
             "slug": "file-systems-and-io",
             "title": "File Systems and I/O",
             "summary": "The durable half of the manager: files and their metadata (the inode census), directory structures, allocation methods (contiguous, linked, indexed — the FAT/ext echo), the page cache and the write path, disk scheduling’s small census, and the file-system implementation trilogy journaling pays for.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Files, Metadata and the Inode Census",
-              "Allocation Methods and Directories",
-              "The Write Path and Disk Scheduling"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-files-metadata-inode-census",
+                "number": "7.1",
+                "title": "Files, Metadata and the Inode Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9189,
+                "readMins": 46,
+                "concepts": [
+                  "the file census: name, identifier, type, location, size, protection, owner, times",
+                  "the open-file table: the descriptor, the offset pointer, the share count",
+                  "the name-inode split: the name in the directory, everything else in the inode",
+                  "the rename witness: one directory edit, the inode untouched",
+                  "the inode reach ladder: 12 direct reach 48 KB, single-indirect adds 4 MB, double-indirect adds 4 GB",
+                  "the small-file honesty: the direct pointers cover most files with one metadata read",
+                  "hard links and symbolic links: the link count, the dangling symlink"
+                ],
+                "objectives": [
+                  "recite the file-attribute census and the open-file table fields",
+                  "explain the name-inode split and why the rename is the cheapest metadata operation",
+                  "compute the reach of each ladder level for a given block size and pointer size",
+                  "decide which ladder levels a given file size touches",
+                  "walk the hard-link census and the unlink order of operations",
+                  "distinguish hard links from symbolic links by what breaks when the target dies"
+                ],
+                "prerequisites": [
+                  "os-unit-6-completion-review",
+                  "os-paging-translation-walked"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch11-14",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "list": 2,
+                  "heading": 6,
+                  "table": 3,
+                  "callout": 8,
+                  "terms": 5,
+                  "algorithm": 1,
+                  "example": 3,
+                  "figure": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 21
+              },
+              {
+                "id": "os-allocation-methods-directories",
+                "number": "7.2",
+                "title": "Allocation Methods and Directories",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10098,
+                "readMins": 50,
+                "concepts": [
+                  "the three methods priced: contiguous, linked, indexed",
+                  "the FAT echo: the chain pulled into one table",
+                  "the free-space bit vector: the 16-block walk, the 9 free runs",
+                  "the first-fit refusal: a 5-block file against the longest run of 4",
+                  "the directory census: the linear list and the hash table",
+                  "the dentry cache and the DAG honesty"
+                ],
+                "objectives": [
+                  "price each allocation method on random access, growth and fragmentation",
+                  "explain the FAT improvement over the linked method",
+                  "walk a bitmap placement for a given file size",
+                  "exhibit the first-fit refusal on a fragmenting map",
+                  "compare the linear and hashed directory implementations",
+                  "explain why hard links make the directory tree a DAG"
+                ],
+                "prerequisites": [
+                  "os-files-metadata-inode-census",
+                  "os-contiguous-allocation-disease"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch11-14",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 33,
+                  "list": 1,
+                  "heading": 6,
+                  "terms": 3,
+                  "formula": 2,
+                  "callout": 6,
+                  "example": 3,
+                  "figure": 3,
+                  "table": 2,
+                  "algorithm": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 12
+              },
+              {
+                "id": "os-write-path-disk-scheduling",
+                "number": "7.3",
+                "title": "The Write Path and Disk Scheduling",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8879,
+                "readMins": 44,
+                "concepts": [
+                  "the I/O stack: system call to page cache to driver to controller to device",
+                  "the DMA honesty: the controller moves the block, the CPU waits once",
+                  "the write path: write-through safe and slow, write-back fast and lazy",
+                  "the four schedulers: FCFS 324, SSTF 112, SCAN 131, C-SCAN 84 on our queue",
+                  "the starvation honesty: SSTF and the far request",
+                  "the SSD honesty: no seek arm, the scheduler degenerates"
+                ],
+                "objectives": [
+                  "walk a read or write down the I/O stack naming each layer",
+                  "explain what DMA saves and what the interrupt still does",
+                  "price write-through against write-back honestly",
+                  "compute total head movement for each scheduler on a fresh queue",
+                  "explain the LOOK refinement and the C-SCAN uniformity",
+                  "say which schedulers starve and why"
+                ],
+                "prerequisites": [
+                  "os-allocation-methods-directories",
+                  "os-paging-translation-walked"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch11-14",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 3,
+                  "list": 2,
+                  "figure": 2,
+                  "terms": 3,
+                  "example": 3,
+                  "table": 1,
+                  "algorithm": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 19
+              },
+              {
+                "id": "os-durability-journaling-recovery",
+                "number": "7.4",
+                "title": "The Durability Ledger: Journaling and Recovery",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9762,
+                "readMins": 49,
+                "concepts": [
+                  "the crash-consistency witness: the two-structure write and the window between",
+                  "the two corruptions: the orphaned block, the garbage claim",
+                  "the fsck honesty: walk the disk on every boot, slow",
+                  "the write-ahead journal: the intent, the commit, the checkpoint",
+                  "the replay: tx1 and tx2 re-applied, tx3 ignored, idempotent",
+                  "the journal modes: metadata-only against full-data",
+                  "the flush honesty: the FTL reorders, fsync is the barrier"
+                ],
+                "objectives": [
+                  "walk the crash window on an append naming both structures",
+                  "explain both corruption outcomes from the two write orders",
+                  "replay a journal with commit flags and say what survives",
+                  "explain why the replay is idempotent",
+                  "price the metadata journal against the full-data journal",
+                  "explain why fsync is the only true barrier on flash"
+                ],
+                "prerequisites": [
+                  "os-write-path-disk-scheduling",
+                  "os-virtual-memory-replacement-census"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch11-14",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 8,
+                  "figure": 2,
+                  "example": 3,
+                  "terms": 2,
+                  "table": 2,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 2,
+                  "historical": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "os-unit-7-completion-review",
+                "number": "7.R",
+                "title": "Unit 7 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12385,
+                "readMins": 62,
+                "concepts": [
+                  "the unit census: four seats, four engine-verified flagships",
+                  "the concept map: the file to the inode to the layout to the write path to the journal",
+                  "the three bloodlines: metadata, layout, durability",
+                  "the honest trades recap: random access versus fragmentation, speed versus durability",
+                  "the self-test ladder with worked answers",
+                  "the drill week and the doorstep to the Linux practice pole"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "walk the three bloodlines the full width of the unit",
+                  "re-price the honest trades and defend a filesystem design",
+                  "work the self-test ladder cold and check the keys",
+                  "schedule the drill week against the keepers and forgettables"
+                ],
+                "prerequisites": [
+                  "os-files-metadata-inode-census",
+                  "os-allocation-methods-directories",
+                  "os-write-path-disk-scheduling",
+                  "os-durability-journaling-recovery"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch11-14",
+                  "cs-os-hlw3e-ch1-5-6"
+                ],
+                "blockCounts": {
+                  "para": 27,
+                  "list": 2,
+                  "heading": 6,
+                  "table": 3,
+                  "example": 6,
+                  "terms": 1,
+                  "figure": 5,
+                  "callout": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50313
           },
           {
             "number": 8,
@@ -77728,14 +78040,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 604,
-      "totalLines": 485240,
+      "srcFilesTracked": 605,
+      "totalLines": 489935,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 442493,
+        "src/data/library (content model + books)": 447188,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -141234,35 +141546,287 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "f3eb7b6127186fb5165ec64d57212f93e4d62663",
+      "short": "f3eb7b61",
+      "date": "2026-12-09 06:27",
+      "message": "cs-author: os ch.6 closed 5-of-5 — 6.1 Contiguous Allocation and Its Disease, 6.2 Paging the Translation Walked (OUR OWN walks 5,243-to-2,171 and 9,828-to-4,996, the TLB EAT 130/121 ns), 6.3 Virtual Memory and the Replacement Census (our string FIFO 12 / LRU 15 / clock 15, the Belady pair 9-vs-10), 6.4 Thrashing and Working Sets (the peak-5 walk), 6.R Unit 6 Completion Review (OS ch.1-6 COMPLETE, 29 lessons; closed THROUGH a second mid-run recycle — the bank fc89829f was already pushed, the 15 part files survived untracked, 6.3's part-b quote corruption from the interrupted write found by the esbuild bisect and fixed; verify-cs-os-ch06 191/191 ALL GREEN, regressions ch01-05 green with censuses advanced, lint 0, touched-surface tsc 0, lib:pack 599 lessons PASS, e2e-cs38 ALL PASS five seats light+390+dark with quiz 5/5 live on the pinned keys; pointer -> RUN 39 OS ch.7 File Systems and I/O)",
+      "filesChanged": 34,
+      "insertions": 10665,
+      "deletions": 72,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 599,
+          "del": 34
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os61-a.ts",
+          "add": 293,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os61-b.ts",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os61-c.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os62-a.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os62-b.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os62-c.ts",
+          "add": 359,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os63-a.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os63-b.ts",
+          "add": 371,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os63-c.ts",
+          "add": 437,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os64-a.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os64-b.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os64-c.ts",
+          "add": 367,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os6R-a.ts",
+          "add": 282,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os6R-b.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch06-wip/part-os6R-c.ts",
+          "add": 482,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs38.py",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs38.sh",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs38.py",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch06.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch06.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-06.ts",
+          "add": 4706,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f85b3758dd1f325b121dd9443e70c5fce17eb6dd",
+      "short": "f85b3758",
+      "date": "2026-12-09 06:31",
+      "message": "cs: OS ch.7 bank — OSC 10e ch.11-14 extracted (pp.571-729, 8,349 lines banked), pins engine ALL GREEN 23/23 with OUR OWN inode reach ladder (48 KB + 4 MB + 4 GB), the bitmap walk (16 blocks, 9 free, the 5-block refusal), the disk queue (head 40: FCFS 324 / SSTF 112 / SCAN 131 / C-SCAN 84 — the engine correcting my three hand-arithmetic slips pre-prose) and the three-transaction journal replay (tx3 uncommitted, ignored, idempotent), COMMON_SPEC + five seat specs (7.1 inode census, 7.2 allocation and directories, 7.3 write path and scheduling, 7.4 the durability ledger, 7.R review), book.ts ch.7 TOC repaired (The Durability Ledger inserted + Unit 7 Completion Review appended); the quiz keys re-pinned after 5 first-guess collisions against the 119 banked (7.1 [2,0,1,3,4] / 7.2 [1,0,2,3,4] / 7.3 [3,0,4,1,2] / 7.4 [4,0,1,2,3] / 7.R [0,2,3,1,4])",
+      "filesChanged": 12,
+      "insertions": 8765,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/osc-ch11-14-ref.txt",
+          "add": 8350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/pins-os7.txt",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/spec-os71.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/spec-os72.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/spec-os73.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/spec-os74.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch07-wip/spec-os7R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os7.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 128,
+    "chaptersWritten": 129,
     "chaptersInProgress": 0,
-    "lessonsWritten": 599,
-    "wordsAuthored": 4235245,
-    "termsDefined": 5739,
-    "quizItems": 2995,
-    "exerciseQuestions": 6783,
+    "lessonsWritten": 604,
+    "wordsAuthored": 4285558,
+    "termsDefined": 5810,
+    "quizItems": 3020,
+    "exerciseQuestions": 6819,
     "blockTotals": {
-      "para": 13452,
-      "callout": 4094,
-      "heading": 4116,
-      "list": 675,
-      "terms": 840,
+      "para": 13593,
+      "callout": 4123,
+      "heading": 4147,
+      "list": 682,
+      "terms": 854,
       "image": 55,
       "equation": 888,
-      "figure": 1883,
-      "derivation": 1189,
-      "table": 1166,
-      "example": 2613,
-      "quiz": 599,
-      "exercises": 602,
-      "formula": 2053,
-      "algorithm": 121
+      "figure": 1897,
+      "derivation": 1191,
+      "table": 1177,
+      "example": 2631,
+      "quiz": 604,
+      "exercises": 607,
+      "formula": 2059,
+      "algorithm": 125
     }
   }
 }

@@ -4,17 +4,18 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-6 COMPLETE (CS RUNS 23 + 34-38, 2026-12-04 to
+ * STATUS: chapters 1-7 COMPLETE (CS RUNS 23 + 34-39, 2026-12-04 to
  *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
  *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
- *   'Deadlocks' 5/5 and 'Memory Management' 5/5 (whole-chapter
- *   open-and-close by RUN 38) = 29 lessons. Chapter 7 'File Systems
- *   and I/O' is next per the CS pointer.
+ *   'Deadlocks' 5/5, 'Memory Management' 5/5 and 'File Systems and
+ *   I/O' 5/5 (whole-chapter open-and-close by RUN 39) = 34 lessons.
+ *   Chapter 8 'The Linux Practice Pole' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -48,22 +49,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'file-systems-and-io',
-    title: 'File Systems and I/O',
-    summary:
-      'The durable half of the manager: files and their metadata (the inode census), directory structures, allocation methods (contiguous, linked, indexed — the FAT/ext echo), the page cache and the write path, disk scheduling\u2019s small census, and the file-system implementation trilogy journaling pays for.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Files, Metadata and the Inode Census',
-      'Allocation Methods and Directories',
-      'The Write Path and Disk Scheduling',
-      'The Durability Ledger: Journaling and Recovery',
-      'Unit 7 Completion Review',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'the-linux-practice-pole',
