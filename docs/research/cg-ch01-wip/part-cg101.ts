@@ -477,8 +477,8 @@ const cg101F8 = (title: string, desc: string): string => {
   parts.push(cg101Txt(388, 428, 'Y′', 12, c101.ink, 'start', '700'))
   parts.push(cg101Txt(368, OY + 20, 'O', 12, c101.ink, 'end', '700'))
   // axis numbers every two units
-  for (const k of [-6, -4, -2, 2, 4, 6]) parts.push(cg101Txt(OX + k * u, OY + 20, `${k > 0 ? k : k}`, 10.5, c101.mid, 'middle'))
-  for (const k of [-4, -2, 4]) parts.push(cg101Txt(OX - 12, OY - k * u + 4, `${k > 0 ? k : k}`, 10.5, c101.mid, 'end'))
+  for (const k of [-6, -4, -2, 2, 4, 6]) parts.push(cg101Txt(OX + k * u, OY + 20, k < 0 ? `−${-k}` : `${k}`, 10.5, c101.mid, 'middle'))
+  for (const k of [-4, -2, 4]) parts.push(cg101Txt(OX - 12, OY - k * u + 4, k < 0 ? `−${-k}` : `${k}`, 10.5, c101.mid, 'end'))
   // plotting drops on the first address
   parts.push(cg101Line(OX + 2 * u, OY - 3 * u, OX + 2 * u, OY, c101.teal, 1.8, '4 3'))
   parts.push(cg101Line(OX + 2 * u, OY - 3 * u, OX, OY - 3 * u, c101.teal, 1.8, '4 3'))

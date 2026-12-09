@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
  *
- * STATUS: PLANNED (full-shelf planning pass, 2026-11-10) — 13 chapters /
- * 52 planned lessons, zero written. Lesson ids will use the `cg-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (maths lane RUNS 148 + 149, 2026-12-08/09) — ch.1 'The
+ * Coordinate System and the Locus Idea' COMPLETE (6/6 lessons, the whole-chapter
+ * swarm). Chapters 2-13 planned. Lesson ids use the `cg-` prefix (verified
+ * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Elementary Algebra chapter 10
  * 'Graphs of Equations' banked the plotting instinct — the meeting of
@@ -48,23 +50,7 @@ import type { Book, Chapter } from '../../../types'
  *   Matrix Match, Numerical Value Type; JEE Main/Advanced Archives.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-coordinate-system',
-    title: 'The Coordinate System and the Locus Idea',
-    summary:
-      'Elementary Algebra\u2019s graphs become a precise instrument: the rectangular axes, transformation of axes, the distance formula and the area of a polygon, the section formula (internal and external), the centres of a triangle (centroid, circumcentre, orthocentre, incentre, excentres), slope, polar coordinates, and the locus — the curve as the set of points that satisfy a condition, its equation found by elimination. Every formula proved, not quoted; Geometry\u2019s figures now carry addresses. The section formula priced once for internal division and once for external — the one machine behind every centre-of-gravity and ratio-point problem.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Axes, Quadrants and the Address of a Point',
-      'Distance, Section and the Area of a Polygon',
-      'The Centres of a Triangle in Coordinates',
-      'Polar Coordinates',
-      'Locus and Its Equation',
-      'Cartesian Coordinates',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'straight-lines',
@@ -260,7 +246,7 @@ export const coordinateGeometry: Book = {
   level: 'Class 9\u201312 analytic geometry \u2192 the calculus doorstep',
   description:
     'The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry\u2019s theorems cross-referenced where the algebra leans on them; Advanced Algebra\u2019s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#0f766e', '#115e59'],
   chapters,
 }

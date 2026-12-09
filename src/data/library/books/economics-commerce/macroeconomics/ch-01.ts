@@ -680,7 +680,7 @@ const macro1CFig4 = (o: { aria: string }): string => {
   const W = 820, H = 440
   const p: string[] = []
   p.push(macro1CTxt(410, 30, 'the four blind spots: what the production census cannot see', 13.5, c1C.ink, 'middle', '700'))
-  const quads: Array<[number, number, string, string, string]> = [
+  const quads: Array<[number, number, string, string, string, string]> = [
     [70, 70, 'THE HOME LEDGER', 'unpriced production: cooking, care, own-account work \u2014 outside the market boundary', c1C.panel, c1C.green],
     [430, 70, 'THE SPREAD', 'GDP per capita is a MEAN; the median and the distribution are invisible to it', c1C.panel2, c1C.amber],
     [70, 240, 'THE DAMAGE', 'externalities: pollution harms unbooked; cleanup spending books as PRODUCTION', c1C.panel2, c1C.amber],

@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09",
+  "updated": "2026-12-09 (RUN 149 close, maths lane — coordinate-geometry ch.1 CLOSED COMPLETE 6/6: the two outstanding seats cg102+cg106 landed this fire, the chapter verified 102/102 and shipped; book in-progress 1/13)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3842,5 +3842,37 @@
     "valueChecks": "26/26 incl. quiz keys [1,2,2,0,1]",
     "quizLive": "5/5 perfect",
     "next": "fm-adding-subtracting-integers (run 29), styleCursor 0"
+  },
+  "mathsRun149": {
+    "date": "2026-12-09",
+    "fire": "04:05 IST scheduled (job 555200, trace ...0635)",
+    "book": "coordinate-geometry (book 6 of the Mathematics shelf)",
+    "chapter": "ch.1 'The Coordinate System and the Locus Idea' — CLOSED COMPLETE 6 of 6",
+    "seatsLanded": [
+      {
+        "seat": "149-a",
+        "lesson": "1.6 Cartesian Coordinates",
+        "file": "docs/research/cg-ch01-wip/part-cg106.ts",
+        "words": 12111,
+        "quizKey": "13431",
+        "figures": "8 body + 4 solution",
+        "harness": "v-cg106 38/38"
+      },
+      {
+        "seat": "149-b",
+        "lesson": "1.2 Distance, Section and the Area of a Polygon",
+        "file": "docs/research/cg-ch01-wip/part-cg102.ts",
+        "words": 14941,
+        "quizKey": "40410",
+        "figures": "8 body + 3 solution",
+        "harness": "v-cg102 40/40"
+      }
+    ],
+    "seatsPreLanded": "148-a cg101 (12,640 w, 43010) / 148-c cg103 (15,918 w, 42112) / 148-d cg104 (8,798 w, 23122) / 148-e cg105 (12,808 w, 14123) — green since runs 148/149",
+    "assembly": "assemble_run148.py -> ch-01.ts 830,852 chars, 164 helper consts, zero collisions; book.ts chapter1 swap + STATUS in-progress",
+    "verify": "verify-book6-ch01.ts 102/102 (chapter 77,220 words; six keys disjoint from all 574 library keys; global id uniqueness; 70 SVGs caret/minus law clean)",
+    "gates": "lint clean; touched-surface tsc clean (maths lane); lib:pack + lib:check PASS 584 lessons / 4,108,608 words; routes 200 x6 + book; served KaTeX/raw-dollar probes clean",
+    "ridersDeferred": "quiz-click e2e battery x6 + VLM light+dark sweep (the OOM-wall precedent) ride the next fire",
+    "next": "ch.2 'Straight Lines' (the whole-chapter swarm), riders first"
   }
 }

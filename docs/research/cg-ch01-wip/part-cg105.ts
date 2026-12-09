@@ -392,7 +392,7 @@ const cg105F5 = (title: string, desc: string): string => {
     const [x, y] = at(l.t)
     const dot = l.t === 2 ? c105.amber : c105.teal
     parts.push(cg105Dot(x, y, dot, l.t === 2 ? 5.5 : 4.5))
-    const coord = `(${Math.cos(l.t).toFixed(7)}, ${Math.sin(l.t).toFixed(7)})`
+    const coord = `(${Math.cos(l.t).toFixed(7).replace('-', '\u2212')}, ${Math.sin(l.t).toFixed(7).replace('-', '\u2212')})`
     parts.push(cg105Halo(l.lx, l.ly, `t = ${l.t}: ${coord}`, 10.8, l.t === 2 ? c105.amber : c105.tealInk, l.anch, l.t === 2 ? '700' : '600'))
   }
   parts.push(cg105Txt(96, 92, 'the parameter t is the', 11.5, c105.ink, 'middle', '700'))
@@ -1040,7 +1040,7 @@ export const lessonCg105: Lesson = {
     {
       kind: 'equation',
       latex: 'PA^{2} + PB^{2} = AB^{2} \\;\\Longleftrightarrow\\; x^{2} + y^{2} = a^{2}, \\qquad A = (-a, 0), \\; B = (a, 0) \\tag{1.23}',
-      note: 'The Thales machine for a diameter of half-length a on the x-axis: the right-angle locus is the circle of radius a on that diameter, endpoints excluded. The pinned case a = 3 gives x² + y² = 9, witnessed at (1.5, 2.5980762) with PA² + PB² = 27 + 9 = 36 = AB². The exclusion is invisible to the equation and visible to the condition — a standing lesson in what algebra cannot say.',
+      note: 'Equation (1.23), the Thales machine for a diameter of half-length a on the x-axis: the right-angle locus is the circle of radius a on that diameter, endpoints excluded. The pinned case a = 3 gives x² + y² = 9, witnessed at (1.5, 2.5980762) with PA² + PB² = 27 + 9 = 36 = AB². The exclusion is invisible to the equation and visible to the condition — a standing lesson in what algebra cannot say.',
     },
     {
       kind: 'figure',
@@ -1226,7 +1226,7 @@ export const lessonCg105: Lesson = {
     {
       kind: 'equation',
       latex: 'G = \\tfrac{1}{3}(A + B + C) \\;\\Longrightarrow\\; (3x - 3)^{2} + (3y - 1)^{2} = 8, \\quad A = (2\\cos a,\\, 2\\sin a), \\; B = (2\\sin a,\\, -2\\cos a), \\; C = (3, 1) \\tag{1.25}',
-      note: 'The centroid-locus machine, pinned: the quarter-turn swing of A and B averages to zero, so the centroid rides the circle of centre (1, 1/3) — C scaled by 1/3 — and radius 2√2/3 = 0.9428090, witnessed at a = 0.9 by G = (1.9366246, 0.4411446). Two machines in sequence: the average first, the identity second.',
+      note: 'Equation (1.25), the centroid-locus machine, pinned: the quarter-turn swing of A and B averages to zero, so the centroid rides the circle of centre (1, 1/3) — C scaled by 1/3 — and radius 2√2/3 = 0.9428090, witnessed at a = 0.9 by G = (1.9366246, 0.4411446). Two machines in sequence: the average first, the identity second.',
     },
 
     /* -------------------------------------------------------------- */
