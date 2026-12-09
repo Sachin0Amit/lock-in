@@ -48,6 +48,7 @@ const chapters: Chapter[] = [
       'The Three-Schema Architecture and Data Independence',
       'The Enhanced-Model Census: Temporal, Deductive, Spatial',
       'The Engine Census',
+      'Unit 1 Completion Review',
     ],
   },
   {

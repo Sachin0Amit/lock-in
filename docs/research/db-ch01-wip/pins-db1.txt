@@ -1,0 +1,42 @@
+pins_db1.py — CS RUN 43 engine (verify-first, DBMS ch.1 'The Database Idea' — the Database Management Systems book's opening chapter). ALL GREEN 35/35 BEFORE any prose. Every number below is engine-checked; every roster, figure, quiz item and exercise in the chapter is OUR OWN (STUDY-NEVER-REPRODUCE absolute).
+
+A. WHY FILES STOP BEING ENOUGH (seat 1.1 ground — SKS 7e ch.1.1-1.2, banked db7e-ch1-intro-ref.txt)
+============================================================================
+OK   OUR OWN two-file roster (engine-checked): a firm of 6 employees — payroll.txt (6 rows: name + address + salary) and benefits.txt (6 rows: name + address + plan) = 12 rows total; the address column rides BOTH files: 6 duplicated values (the redundancy priced)
+OK   the update-anomaly walk (OUR OWN): an employee moves — 2 copies of one address to update; miss one and the two files DISAGREE (the inconsistency witness); the database answer: one fact stored once
+OK   the duplication census (engine-checked): d = 2 → every update touches 2 copies; d = 3 → 3; one miss = the disagreement — redundancy, inconsistency and the anomaly all priced on the same d
+OK   the file-problem census (banked 1.2 ground): redundancy, inconsistency, isolation (files hard to share programmatic access) — plus the atomicity/security/integrity echo named honestly
+
+B. SCHEMAS, INSTANCES AND DATA MODELS (seat 1.2 ground — banked 1.3)
+============================================================================
+OK   the type-vs-value census: schema = the type; instance = the values at a moment (banked 1.3.3's exact contract)
+OK   OUR OWN instructor relation (engine-checked): instructor(ID, name, dept_name, salary) — 4 columns; the instance 4 rows at time t1, 5 at t2 (one hire): the instance CHANGES while the schema holds
+OK   the model census (banked 1.3.1): relational (the spine), network (the ancestor), hierarchical (the ancestor), object-based — 4 families
+OK   the relational census: relations the tables, attributes the columns, tuples the rows
+
+C. THE THREE-SCHEMA ARCHITECTURE AND DATA INDEPENDENCE (seat 1.3 ground — banked 1.7 + 1.4)
+============================================================================
+OK   the levels census (engine-checked): external (the views), conceptual (the logical whole), internal (the physical files)
+OK   the two independences (engine-checked): logical data independence = the CONCEPTUAL changes without breaking the EXTERNAL views; physical data independence = the INTERNAL changes without breaking the CONCEPTUAL
+OK   the direction census: physical independence is the everyday one (a new index, a reorganized file); logical the rarer one (a recombined relation) — the view layer absorbs it
+OK   the language census (banked 1.4): DDL (define), DML (manipulate) — the SQL preview named as ch.3's subject
+
+D. THE ENHANCED-MODEL CENSUS (seat 1.4 ground — banked 1.3.1 + the no-duplication contract)
+============================================================================
+OK   the enhanced census (engine-checked): temporal (time-stamped facts), multimedia (the blob ground), deductive (rules + facts), mobile, spatial / GIS — 5 families
+OK   the cross-references DECLARED (not duplicated): the distributed echo -> Distributed Systems; the XML/internet arc -> Big Data Engineering; the post-relational scale-out -> Big Data
+
+E. THE ENGINE CENSUS (seat 1.5 ground — banked 1.6 + 1.7 + 1.9)
+============================================================================
+OK   the engine census (engine-checked): the storage manager, the query processor, the transaction manager — 3 components
+OK   the storage-manager census (banked 1.6.1): the file manager, the buffer manager, the authorization and integrity manager, the DDL interpreter — 4 sub-components
+OK   the query-processor census (banked 1.6.2): the DML compiler, the query interpreter, the query optimizer — 3 sub-components
+OK   the transaction-manager census (banked 1.6.3): concurrency control, recovery, the deadlock echo (the OS book's ch.4/5 cross-reference)
+OK   the architecture census (banked 1.7): centralized, client/server two-tier, client/server three-tier (the web-tier arc)
+OK   the history echo (banked 1.9): the ancestors named, the relational turn, the NoSQL 'eventual consistency' line
+
+F. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+OK   the six pinned keys are pairwise distinct within the chapter: 1.1 [1,2,3,0,4], 1.2 [1,4,2,3,0], 1.3 [2,0,3,4,1], 1.4 [2,1,3,0,4], 1.5 [2,1,3,4,0], 1.R [2,3,0,1,4]
+OK   each pinned key is a permutation of 0..4 (5 items, 5 options, exactly one correct each)
+OK   the pinned keys are disjoint from the 137 banked CS tuples (OS ch.1-10 + CF + DLD) — banked 137, collisions []

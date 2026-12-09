@@ -1444,3 +1444,6 @@ server.log
 !/scripts/verify-cs-os-ch10.ts
 !/scripts/e2e-cs42.sh
 !/scripts/probe-ch10.ts
+
+# CS RUN 43 (DBMS ch.1 The Database Idea) — the bank whitelist
+!/scripts/pins_db1.py
