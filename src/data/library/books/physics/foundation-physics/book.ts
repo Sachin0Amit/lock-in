@@ -7,11 +7,12 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 11, 2026-12-08 — ch.1 'What Physics
+ * STATUS: IN-PROGRESS (PHYSICS RUN 12, 2026-12-09 — ch.1 'What Physics
  * Measures' CLOSED COMPLETE 6 of 6 by RUN 3 (~35,300 chapter words);
  * ch.2 'Dimensions and Errors' CLOSED COMPLETE 6 of 6 by RUN 4
  * (37,291 chapter words); ch.3 'Motion in One Dimension' CLOSED
@@ -21,17 +22,18 @@ import { chapter8 } from './ch-08'
  * words); ch.6 'Work, Energy and Power' CLOSED COMPLETE 6 of 6 by
  * RUN 8 (42,842 chapter words); ch.7 'Heat at First Pass' CLOSED
  * COMPLETE 6 of 6 by RUN 10 (50,853 chapter words); ch.8 'Waves and
- * Sound at First Pass' CLOSED COMPLETE 6 of 6 by RUN 11 (the
- * whole-chapter swarm opened bank-first, lost five seats' green
- * parts to a mid-run sandbox recycle — the bank-first push kept the
- * verify-first infrastructure on GitHub, the seats relaunched whole:
- * 8.1 The Wave Picture, 8.2 How Sound Travels, 8.3 Echo and
- * Reverberation, 8.4 Ultrasound and SONAR, 8.5 Loudness, Pitch and
- * Timbre, 8.6 The Wave and Sound Register — the 7 Drive-TOC planned
- * titles folded into the honest 6-lesson spine (the two mis-slotted
- * optics/EM titles, Uses of Polaroids and The Frequency Dependence
- * of Permittivity, folded out to their own books); the book stands
- * 8 of 10 chapters complete).
+ * Sound at First Pass' CLOSED COMPLETE 6 of 6 by RUN 11 (50,827
+ * chapter words); ch.9 'Light at First Pass' CLOSED COMPLETE 6 of 6
+ * by RUN 12 (60,393 chapter words, the book's largest — the first
+ * chapter authored in the DLD slate palette from the start: 9.1
+ * Reflection and Plane Mirrors, 9.2 Images in Spherical Mirrors,
+ * 9.3 Refraction and the Refractive Index, 9.4 Lenses and the Lens
+ * Formula, 9.5 Prisms, Dispersion and the Human Eye, 9.R The Light
+ * Register — the 7 pointer-named planned titles folded into the
+ * honest 6-lesson spine, the advanced Drive-TOC lines (cutting the
+ * lens, silvered lens, polarization) folded out to the deep optics
+ * book); the book stands 9 of 10 chapters complete — one chapter
+ * remains, ch.10 'Electricity at First Pass').
  *
  * POSITIONING (no-duplication contract): Foundation Physics owns the school first-pass (the class 9-10 register: motion, force, gravitation, work, sound, light, heat, electricity at the descriptive level). The mechanics book owns the calculus-based deepening; heat-and-thermodynamics, optics and electricity-and-magnetism own the class 11-12 arcs; foundation-physics never re-derives them, it previews them honestly.
  *
@@ -57,37 +59,8 @@ const chapters: Chapter[] = [
 
   chapter8,
 
-  {
-    number: 9,
-    slug: 'light-first-pass',
-    title: 'Light at First Pass',
-    summary:
-      'Light\u2019s rectilinear travel and shadows; reflection in plane and spherical mirrors with the mirror formula used at school depth; refraction and the lens formula; the prism\u2019s dispersion; and the human eye\u2019s defects as the classic closing register.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Reflection and Mirrors',
-      'Refraction and Lenses',
-      'Dispersion by Prisms',
-      'The Human Eye and Its Defects',
-      'Images Formed by Concave and Convex Mirrors',
-      'Images Formed by Converging and Diverging Lenses',
-      'The Color of Light and Spectra',
-      'Regular Reflection',
-      'Diffused Reflection',
-      'Refraction Through a Parallel Slab',
-      'Refraction Across Multiple Slabs',
-      'Rules for Image Formation',
-      'Cutting the Lens',
-      'Silvered Lens',
-      'Polarization by Reflection',
-      'BIO Biological Hazards of Interplanetary Travel\u0008',
-      'Retina and Color Sensitivity',
-      'Concept of Image Forming at Object Itself',
-      'Polarization',
-      'Apparent Shift of an Object Due to Refraction',
-    ],
-  },
+  chapter9,
+
   {
     number: 10,
     slug: 'electricity-first-pass',

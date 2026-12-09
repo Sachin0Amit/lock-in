@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cG = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cG = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fG = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4GSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -85,8 +85,8 @@ export const lessonPf401: Lesson = {
       pf4GCircle(315, 148, 5, cG.ink),
       pf4GLine(315, 114, 315, 182, cG.ink, 1.5),
       pf4GLine(281, 148, 349, 148, cG.ink, 1.5),
-      `<path d="M 288 180 A 42 42 0 0 1 288 116" fill="none" stroke="#0d9488" stroke-width="2.5"/>`,
-      `<circle cx="288" cy="116" r="3.5" fill="#0d9488"/>`,
+      `<path d="M 288 180 A 42 42 0 0 1 288 116" fill="none" stroke="#059669" stroke-width="2.5"/>`,
+      `<circle cx="288" cy="116" r="3.5" fill="#059669"/>`,
       pf4GTxt(276, 178, 'spins', 9.5, cG.teal, 'end'),
       pf4GCircle(315, 114, 4, cG.red),
       pf4GArrow(323, 114, 405, 114, cG.red, 2.5),

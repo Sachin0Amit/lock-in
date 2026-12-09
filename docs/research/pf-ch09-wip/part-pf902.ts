@@ -243,7 +243,7 @@ export const lessonPf902: Lesson = {
       'Sign the inputs: the object stands above the axis, so $h = +4.0$ cm; it is real and on the left, so $u = -25.0$ cm; the mirror is concave, so $f = -15.0$ cm.',
       'Now, the formula: $1/v = 1/f - 1/u = 1/(-15.0) - 1/(-25.0) = -1/15.0 + 1/25.0 = (-5.0 + 3.0)/75.0 = -2.0/75.0$, so $v = -37.5$ cm.',
       'So, the negative sign says the image forms in front of the mirror: the screen must be placed 37.5 cm in front of it, and the image there is real.',
-      'Take the magnification: $m = -v/u = -(-37.5)/(-25.0) = -1.5$ — negative, so inverted; and $h\prime = m \\times h = -1.5 \\times 4.0 = -6.0$ cm.',
+      'Take the magnification: $m = -v/u = -(-37.5)/(-25.0) = -1.5$ — negative, so inverted; and $h\\prime = m \\times h = -1.5 \\times 4.0 = -6.0$ cm.',
       'Hence, the image is real, inverted and enlarged — 6.0 cm tall, one and a half times the object — with the object standing between F and C and the image landing beyond C, exactly as the six-case table promised.',
     ], answer: 'screen at 37.5 cm in front of the mirror; v = −37.5 cm, m = −1.5, h′ = −6.0 cm — real, inverted, enlarged 1.5 times' },
     { kind: 'example', title: 'Three times, inverted', steps: [

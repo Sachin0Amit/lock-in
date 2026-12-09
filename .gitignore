@@ -1485,3 +1485,6 @@ server.log
 !/scripts/e2e-pf-94.page.js
 !/scripts/e2e-pf-95.page.js
 !/scripts/e2e-pf-9R.page.js
+!/tsconfig.pf-ch09.json
+!/scripts/e2e-pf9-overlaps-expanded.mjs
+!/scripts/ledger_pf12.py

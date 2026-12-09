@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 22:15:52 (Asia/Kolkata)",
+  "generated": "2026-12-09 22:56:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -50517,7 +50517,7 @@
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -53665,32 +53665,408 @@
             "slug": "light-first-pass",
             "title": "Light at First Pass",
             "summary": "Light’s rectilinear travel and shadows; reflection in plane and spherical mirrors with the mirror formula used at school depth; refraction and the lens formula; the prism’s dispersion; and the human eye’s defects as the classic closing register.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Reflection and Mirrors",
-              "Refraction and Lenses",
-              "Dispersion by Prisms",
-              "The Human Eye and Its Defects",
-              "Images Formed by Concave and Convex Mirrors",
-              "Images Formed by Converging and Diverging Lenses",
-              "The Color of Light and Spectra",
-              "Regular Reflection",
-              "Diffused Reflection",
-              "Refraction Through a Parallel Slab",
-              "Refraction Across Multiple Slabs",
-              "Rules for Image Formation",
-              "Cutting the Lens",
-              "Silvered Lens",
-              "Polarization by Reflection",
-              "BIO Biological Hazards of Interplanetary Travel\b",
-              "Retina and Color Sensitivity",
-              "Concept of Image Forming at Object Itself",
-              "Polarization",
-              "Apparent Shift of an Object Due to Refraction"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-reflection-and-plane-mirrors",
+                "number": "9.1",
+                "title": "Reflection and Plane Mirrors",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10318,
+                "readMins": 52,
+                "concepts": [
+                  "rectilinear propagation of light and shadows",
+                  "the ray as the path of light",
+                  "laws of reflection at any surface",
+                  "regular versus diffused reflection",
+                  "the plane mirror image and lateral inversion",
+                  "multiple images from inclined mirrors",
+                  "periscope and kaleidoscope"
+                ],
+                "objectives": [
+                  "Say why a dark room shows nothing and a lit room shows everything — objects are seen by the light they reflect into the eye — and name the two kinds of reflection a surface can perform",
+                  "State the two laws of reflection, measure both angles from the normal at the point of incidence, and convert a ray quoted at 30° to the mirror surface into i = r = 60° without hesitation",
+                  "Distinguish regular from diffused reflection, sort familiar surfaces into the two families, and explain why a page is visible from every side while a mirror shows images instead",
+                  "List the five properties of the plane mirror image — virtual, erect, same size, as far behind as the object is before it, laterally inverted — and prove that a 1.6 m person needs a mirror only 0.8 m tall",
+                  "Count the images of two mirrors inclined at θ with n = 360/θ − 1 (90° gives 3, 60° gives 5, 45° gives 7), explain the barber-shop corridor of parallel mirrors, and trace the periscope’s two 45° mirrors"
+                ],
+                "prerequisites": [
+                  "pf-the-wave-and-sound-register"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-class8-light",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 25,
+                  "callout": 9,
+                  "terms": 4,
+                  "figure": 4,
+                  "example": 4,
+                  "table": 2,
+                  "list": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "theorem": 2,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 14
+              },
+              {
+                "id": "pf-images-in-spherical-mirrors",
+                "number": "9.2",
+                "title": "Images in Spherical Mirrors",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9434,
+                "readMins": 47,
+                "concepts": [
+                  "concave and convex mirrors",
+                  "pole, centre of curvature, focus and the relation R = 2f",
+                  "ray-diagram rules for image formation",
+                  "the New Cartesian Sign Convention",
+                  "the mirror formula 1/v + 1/u = 1/f",
+                  "magnification m = −v/u",
+                  "uses of spherical mirrors"
+                ],
+                "objectives": [
+                  "Name the two families of spherical mirror — concave, whose reflecting surface curves inwards and faces the centre of the sphere, and convex, whose surface curves outwards — and point to both in a single spoon",
+                  "Define pole, centre of curvature, radius of curvature, principal axis, aperture, principal focus and focal length, and use the small-aperture relation R = 2f to move between radius and focal length (R = 20 cm gives f = 10 cm)",
+                  "Draw the four construction rays — parallel to the axis, through the focus, through the centre of curvature, and oblique at the pole — and use any two of them to locate the image a concave or convex mirror forms",
+                  "Recall the six image cases of a concave mirror and the single always-virtual case of a convex mirror, and apply the New Cartesian Sign Convention to every distance before touching the mirror formula",
+                  "Solve numerical problems with the mirror formula and the magnification m = −v/u, reading the sign of m as the verdict on the image — negative for real and inverted, positive for virtual and erect"
+                ],
+                "prerequisites": [
+                  "pf-reflection-and-plane-mirrors"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 24,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 3,
+                  "example": 5,
+                  "equation": 3,
+                  "list": 2,
+                  "table": 3,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-refraction-and-the-refractive-index",
+                "number": "9.3",
+                "title": "Refraction and the Refractive Index",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10006,
+                "readMins": 50,
+                "concepts": [
+                  "refraction as a change of speed and direction",
+                  "Snell's law sin i / sin r = constant",
+                  "absolute and relative refractive index",
+                  "optical density versus mass density",
+                  "refraction through a rectangular glass slab",
+                  "lateral displacement and apparent shift",
+                  "the doorway to total internal reflection"
+                ],
+                "objectives": [
+                  "Say what refraction is in one line — the change in direction of a ray of light when it travels obliquely from one transparent medium into another — and trace it to its cause: the change in the speed of light from medium to medium",
+                  "State both laws of refraction, apply Snell's law sin i / sin r = constant to find an unknown angle (air into glass at 30° refracts at about 19.5°), and predict the direction of every bend from the rarer-denser census",
+                  "Define the relative refractive index as a ratio of speeds and the absolute refractive index n = c/v, move freely between index and speed (glass 1.50 means 2 × 10⁸ m/s), and chain relative indices as reciprocals",
+                  "Explain why the emergent ray from a rectangular glass slab is parallel to the incident ray yet shifted sideways, separate optical density from mass density with the kerosene-and-water pair, and name the diamond doorstep that leads on to total internal reflection"
+                ],
+                "prerequisites": [
+                  "pf-images-in-spherical-mirrors"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 27,
+                  "callout": 9,
+                  "terms": 2,
+                  "equation": 5,
+                  "list": 1,
+                  "figure": 3,
+                  "example": 2,
+                  "derivation": 3,
+                  "formula": 2,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "exam": 2,
+                  "theorem": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 14
+              },
+              {
+                "id": "pf-lenses-and-the-lens-formula",
+                "number": "9.4",
+                "title": "Lenses and the Lens Formula",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8677,
+                "readMins": 43,
+                "concepts": [
+                  "converging and diverging lenses",
+                  "optical centre and principal foci",
+                  "ray-diagram rules for lenses",
+                  "the lens formula 1/v − 1/u = 1/f",
+                  "magnification m = v/u",
+                  "power of a lens in dioptres",
+                  "lenses in contact and the magnifying glass"
+                ],
+                "objectives": [
+                  "Say what a lens is — a transparent material bound by two surfaces, at least one of them spherical — and sort the two families by shape and by action: the convex (converging) lens, thicker at the middle, gathering a parallel beam to a real focus, and the concave (diverging) lens, thicker at the edges, spreading the same beam as if it came from a virtual focus",
+                  "Name the anatomy of a thin lens — the two centres of curvature, the principal axis, the optical centre O with its undeviated ray, the aperture, the two principal foci F₁ and F₂, and the focal length f — and locate a real focus with the Sun-on-paper activity, respecting its caution",
+                  "Draw the image formed by a lens for any object position using the three ray-diagram rules, and reproduce the six-case table of the convex lens, including the magnifying-glass case: object between F₁ and O, image enlarged, erect and virtual on the same side",
+                  "Apply the lens formula 1/v − 1/u = 1/f and the magnification m = v/u with the sign convention (all distances from the optical centre, convex f positive, concave f negative), keeping the lens pair cleanly separate from the mirror pair 1/v + 1/u = 1/f and m = −v/u",
+                  "Price a lens in dioptres with P = 1/f (f in metres), combine lenses in contact with P = P₁ + P₂ + …, and retire the two classic traps: a covered half-lens still forms the full image, and a stronger lens means a shorter — not longer — focal length"
+                ],
+                "prerequisites": [
+                  "pf-refraction-and-the-refractive-index"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 26,
+                  "figure": 3,
+                  "callout": 8,
+                  "terms": 1,
+                  "list": 1,
+                  "table": 3,
+                  "equation": 3,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 5,
+                  "exam": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              },
+              {
+                "id": "pf-prisms-dispersion-and-the-human-eye",
+                "number": "9.5",
+                "title": "Prisms, Dispersion and the Human Eye",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11249,
+                "readMins": 56,
+                "concepts": [
+                  "refraction through a triangular prism",
+                  "dispersion and the spectrum VIBGYOR",
+                  "recombination and white light",
+                  "the rainbow and scattering of light",
+                  "the human eye and accommodation",
+                  "myopia, hypermetropia and presbyopia",
+                  "the doorstep register of the deep books"
+                ],
+                "objectives": [
+                  "Trace a ray of light through a triangular prism with the pin-and-board activity, naming the five angles of the passage — incidence i, refraction r, emergence e, the angle of the prism A and the angle of deviation D — and explain why the emergent ray is deviated toward the base and can never emerge parallel to the incident ray",
+                  "Describe dispersion: a prism sorts a beam of white light into the seven-coloured spectrum VIBGYOR, red deviated least and violet most, and Newton’s two-prism experiments prove that the colours are pure and that white light is a mixture an inverted prism can recombine",
+                  "Explain the rainbow as droplet dispersion — refract, reflect internally, refract again — always seen opposite the Sun with the Sun behind the observer",
+                  "Name the parts of the eye and their jobs, explain accommodation with the near point 25 cm and the far point at infinity, and diagnose and correct the three defects — myopia with a concave lens, hypermetropia with a convex lens, presbyopia with bifocals — computing lens powers in dioptres",
+                  "Account for the sky’s colour register at first pass: twinkling stars against steady planets, sunrise about two minutes early and sunset about two minutes late, the blue of the clear sky and the red of sunsets and danger signals as scattering of the short wavelengths"
+                ],
+                "prerequisites": [
+                  "pf-lenses-and-the-lens-formula"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-class10-human-eye-colourful",
+                  "ncert-class8-light",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 33,
+                  "terms": 1,
+                  "callout": 14,
+                  "figure": 4,
+                  "table": 2,
+                  "formula": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "historical": 2,
+                  "warn": 2,
+                  "definition": 2,
+                  "exam": 4
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-the-light-register",
+                "number": "9.R",
+                "title": "The Light Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10709,
+                "readMins": 54,
+                "concepts": [
+                  "the chapter ladder from reflection to the eye",
+                  "the formula register compared",
+                  "the sign-convention ledger",
+                  "the twin six-case image tables",
+                  "classic worked cousins",
+                  "misconceptions retired",
+                  "the doorway to the optics book"
+                ],
+                "objectives": [
+                  "Run the chapter’s nine-row formula register as one system — i = r, n = 360/θ − 1, R = 2f, the mirror row 1/v + 1/u = 1/f with m = −v/u, Snell’s row sin i / sin r = n₂₁, the speed row n = c/v, the lens row 1/v − 1/u = 1/f with m = v/u, P = 1/f in dioptres and P = P₁ + P₂ in contact — quoting each row with the seat that earned it and the sign that trips it",
+                  "Keep the two sign ledgers apart: the mirror measures from the pole and the lens from the optical centre; u is negative for the left-placed real object in both; the concave mirror’s f is negative against the convex lens’s positive f; and a real image carries v negative before the mirror but v positive beyond the lens — the worked pair prices the same arithmetic, m = −2, in both ledgers",
+                  "Re-work the five cousins cold: the convex mirror’s v = +6 cm with m = +0.6, the R = 30 cm convex mirror’s v = +8.6 cm with h′ = +2.1 cm, the concave mirror’s v = −60 cm with m = −2, the +2.5 D lens’s v = +120 cm with m = −2, and the speed ladder 2.26, 1.97 and 1.24 × 10⁸ m/s — the higher the index, the slower the light",
+                  "Retire the six standing misconceptions — the virtual image that cannot be photographed, the image lying on the glass, magnification as stretched light, the pupil as a lens, the blue sky as faster blue light, the eye that sees upright — each with the observation that kills it",
+                  "Defend the doorstep ledger — total internal reflection, the lensmaker’s formula, the prism’s minimum deviation, optical instruments, wave optics and the cut and silvered lens — name the book that owns each door, and carry the register’s habit into ch.10 Electricity at First Pass (pf-charge-current-and-voltage)"
+                ],
+                "prerequisites": [
+                  "pf-prisms-dispersion-and-the-human-eye"
+                ],
+                "sources": [
+                  "ncert-class10-light-reflection",
+                  "ncert-class10-human-eye-colourful",
+                  "ncert-class8-light",
+                  "ncert-leph201-ray-optics",
+                  "school-light-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 23,
+                  "figure": 3,
+                  "list": 2,
+                  "table": 4,
+                  "example": 6,
+                  "callout": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 60393
           },
           {
             "number": 10,
@@ -79208,13 +79584,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 610,
-      "totalLines": 512228,
+      "totalLines": 512201,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 469481,
+        "src/data/library (content model + books)": 469454,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -145044,34 +145420,187 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "040f02108b00f60569760bb891b0871196da3609",
+      "short": "040f0210",
+      "date": "2026-12-09 16:48",
+      "message": "figures lane: run 30 enriches fm-multiplying-integers-sign-rules (7.3) — Pass A 2/2 clean (DOM 0 + VLM light/dark PASS; nineteenth consecutive clean Pass A); Pass B raster SHIPPED FIRST-ATTEMPT 5/5 (slot 1 ink sketch + warm watercolor wash: the staircase of products as a hiker's landscape — seven stone steps from the cool teal valley of -15 to the sunlit amber hilltop of +15, traveler with satchel mid-climb, milestone stones; webp q88 189,180 bytes; embedded kind:'image' after the staircase derivation with intro prose + teaching caption, zero numerals; in-context light+dark PASS via fig73-imgprobe.mjs scroll-priming); Pass C +6 solution SVGs (L1Q1 the eight-leg walk to -48 at 78 px/leg, L2Q1 the sign-vote plates, L3Q2 the parity annihilation flow, L4Q1 the five-hour step profile at 36 px/6 deg, L5Q1 the distributive factoring panel, L6Q1 the four-box derivation flow; 1 fix: L5Q1 ASCII '(-6)' -> real minus U+2212, VLM-flagged convention catch, re-audited PASS); DOM 0 over all 8 expanded SVGs (fig73-audit-expanded.mjs now self-healing); verify-fm-73-figures.py 54/54 incl. quiz keys [2,1,1,0,3] + all 12 exercise answers; quiz re-driven live 'You scored 5/5 - perfect'; gates tsc 0 / lint 0 / pack verify PASS 623 written / KaTeX 0 / no overflow 390+1280 light+dark / console clean; dev server OOM-died ~8x under the 19k-px lesson — self-healing goto wrappers banked; ledgers WORKLOG + FIGURE_AUDIT_LOG (+11) + SOURCE_LOG + queue (2->9 done) + PROGRESS sync + WORK_INVENTORY rebuilt; pointer -> run 31 (7.4 fm-absolute-value-as-distance, styleCursor 2 storybook watercolor); no token",
+      "filesChanged": 17,
+      "insertions": 1398,
+      "deletions": 29,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 8
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 246,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 15,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 422,
+          "del": 12
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-7-3-sign-staircase.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig73-audit-expanded.mjs",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig73-capture-retry.sh",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig73-e2e-retry.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig73-e2e.mjs",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/fig73-imgprobe.mjs",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-fm-73-figures.py",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-07.ts",
+          "add": 200,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8148b63ee77fe585fb47b9fe398c3960ea0e7b41",
+      "short": "8148b63e",
+      "date": "2026-12-09 16:48",
+      "message": "figures lane: run 30 push record — 040f0210 synced (05b0e1b4..040f0210; ls-remote == HEAD == remote main; run ends tree clean, no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "34e9617472dafd0ccb4fca63355d605b95bee450",
+      "short": "34e96174",
+      "date": "2026-12-09 16:56",
+      "message": "physics: pf ch.9 bank — all six seats GREEN before assembly (PHYSICS RUN 12): part-pf901 10,318 words + part-pf902 9,434 + part-pf903 10,006 + part-pf904 + part-pf905 11,249 (the fold seat, completed through two staged relaunches per the write-early-often law — stages 1-3 survived the agent's death on disk, stage 4 finished by a focused repair seat) + part-pf906 10,709 (the Light Register review); every harness ENGINE 10/10 + PINS 27/27 ALL GREEN (222 checks total); the swarm rode two seat deaths (901 finished body-only and completed by the 901R quiz+exercises repair; 904 completed but died reporting — verified green by the orchestrator)",
+      "filesChanged": 6,
+      "insertions": 2994,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf901.ts",
+          "add": 482,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf902.ts",
+          "add": 484,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf903.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf904.ts",
+          "add": 476,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf905.ts",
+          "add": 517,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch09-wip/part-pf906.ts",
+          "add": 559,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 133,
+    "chaptersWritten": 134,
     "chaptersInProgress": 0,
-    "lessonsWritten": 623,
-    "wordsAuthored": 4474825,
-    "termsDefined": 6084,
-    "quizItems": 3115,
-    "exerciseQuestions": 6961,
+    "lessonsWritten": 629,
+    "wordsAuthored": 4535218,
+    "termsDefined": 6140,
+    "quizItems": 3145,
+    "exerciseQuestions": 7033,
     "blockTotals": {
-      "para": 14196,
-      "callout": 4249,
-      "heading": 4270,
-      "list": 706,
-      "terms": 902,
+      "para": 14354,
+      "callout": 4299,
+      "heading": 4318,
+      "list": 714,
+      "terms": 912,
       "image": 56,
-      "equation": 896,
-      "figure": 1957,
-      "derivation": 1200,
-      "table": 1222,
-      "example": 2677,
-      "quiz": 623,
-      "exercises": 626,
-      "formula": 2074,
+      "equation": 908,
+      "figure": 1977,
+      "derivation": 1205,
+      "table": 1237,
+      "example": 2700,
+      "quiz": 629,
+      "exercises": 632,
+      "formula": 2081,
       "algorithm": 144
     }
   }

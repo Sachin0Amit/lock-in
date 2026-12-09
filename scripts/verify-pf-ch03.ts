@@ -844,7 +844,7 @@ function sectionZ(): SectionResult {
   z('Z10e book ch.3 complete with our 6 lessons in order',
     book.chapters[2].status === 'complete' && book.chapters[2].lessons.length === 6 &&
     book.chapters[2].lessons.map((l) => l.id).join() === ids.join())
-  z('Z10f chapters 9-10 still planned (updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', book.chapters.slice(8).every((c) => c.status === 'planned') && book.chapters.slice(0, 8).every((c) => c.status === 'complete'))
+  z('Z10 chapters 1-9 complete (updated at the RUN 12 close: ch.9 Light at First Pass shipped) + chapter 10 still planned', book.chapters[9].status === 'planned' && book.chapters.slice(0, 9).every((c) => c.status === 'complete'))
   // Z11 global lesson-id uniqueness across the whole library
   const allIds = allBooks.flatMap((b) => b.chapters.flatMap((c) => c.lessons.map((l) => l.id)))
   z('Z11 the six pf-ch3 ids globally unique', ids.every((id) => allIds.filter((x) => x === id).length === 1))
@@ -853,7 +853,7 @@ function sectionZ(): SectionResult {
   const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#7c5a2e', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#9a6b2f']
   const hits = retired.filter((h) => chSrc.includes(h))
   z('Z12a no retired muted palette hexes in ch-03.ts', hits.length === 0, hits.join(','))
-  z('Z12b no blue/indigo strokes in ch-03.ts', !/#2563eb|#1d4ed8|#3b82f6|#4f46e5|#6366f1|#4338ca/.test(chSrc))
+  z('Z12b the DLD slate palette census (the 2284c81f migration law: blue is now the structure stroke)', (() => { const SLATE = ['#1e293b', '#334155', '#64748b', '#94a3b8', '#e2e8f0', '#2563eb', '#059669', '#7c3aed', '#d97706', '#dc2626', '#ffffff']; const hexes = [...new Set(chSrc.match(/#[0-9a-f]{6}/g) ?? [])]; return hexes.every((h) => SLATE.includes(h)) })())
   // Z13 KaTeX escape law: no lone backslash-letter outside \\ and \\uXXXX
   const lone = (chSrc.match(/(?<!\\)\\[a-zA-Z]/g) ?? [])
     .filter((s) => s !== '\\u')
@@ -876,7 +876,7 @@ function sectionZ(): SectionResult {
     z(`Z16 planned line ${line} folded out of book.ts`, !bookSrc.includes(line))
   }
   const plannedCount = (bookSrc.match(/plannedLessons: \[/g) ?? []).length
-  z('Z16b 2 remaining planned chapters in book.ts (9-10; updated at the RUN 11 close: ch.8 Waves and Sound at First Pass shipped)', plannedCount === 2, `${plannedCount}`)
+  z('Z16 1 remaining planned chapter in book.ts (10; updated at the RUN 12 close: Light at First Pass shipped)', plannedCount === 1, `${plannedCount}`)
   // Z17 each lesson id is DEFINED exactly once in the shipped file
   z('Z17 each lesson id defined exactly once in ch-03.ts',
     ids.every((id) => chSrc.split(`id: '${id}'`).length - 1 === 1), '')

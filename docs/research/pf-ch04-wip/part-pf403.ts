@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cI = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cI = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fI = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4ISvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -69,10 +69,10 @@ export const lessonPf403: Lesson = {
       // Panel B: incline at 37 degrees
       pf4ITxt(480, 78, 'B · incline at 37°', 12.5, cI.tealInk, 'middle', '700'),
       pf4ITxt(480, 99, 'N = mg cos 37° = 100 × 0.8 = 80 N', 11, cI.amber, 'middle', '700'),
-      `<polygon points="370,360 570,210 570,360" fill="#fef3c7" opacity="0.55" stroke="#166534" stroke-width="2"/>`,
-      `<path d="M 390 360 A 20 20 0 0 0 386 348" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+      `<polygon points="370,360 570,210 570,360" fill="#e2e8f0" opacity="0.55" stroke="#1e293b" stroke-width="2"/>`,
+      `<path d="M 390 360 A 20 20 0 0 0 386 348" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
       pf4ITxt(398, 352, '37°', 10.5, cI.ink, 'start'),
-      `<polygon points="488.4,271.2 460.8,234.4 424,262 451.6,298.8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>`,
+      `<polygon points="488.4,271.2 460.8,234.4 424,262 451.6,298.8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>`,
       pf4ITxt(525, 232, '10 kg', 10.5, cI.ink, 'middle', '700'),
       pf4IArrow(456.2, 266.6, 423.2, 222.6, cI.tealInk, 2.5),
       pf4ITxt(415, 211, 'N', 11, cI.tealInk, 'end', '700'),
@@ -99,7 +99,7 @@ export const lessonPf403: Lesson = {
       pf4IArrow(888, 276.9, 888, 318, cI.orange, 2.5),
       pf4ITxt(898, 300, 'W', 10.5, cI.orange, 'start', '700'),
       pf4ILine(740, 240, 790, 240, cI.ink, 1.5, '5 4'),
-      `<path d="M 770 240 A 30 30 0 0 1 766 255" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+      `<path d="M 770 240 A 30 30 0 0 1 766 255" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
       pf4ITxt(775, 232, '30°', 10.5, cI.ink, 'start'),
     ]) },
     { kind: 'para', text: 'Panel B moves the same logic onto a 37° incline, with the 10 kg register block. Resolve the weight into components: $mg\\sin 37^\\circ = 100 \\times 0.6 = 60$ N along the slope and $mg\\cos 37^\\circ = 100 \\times 0.8 = 80$ N into the slope. Perpendicular to the slope the block has no acceleration — it neither leaves the surface nor burrows into it — so the perpendicular ledger closes at zero and N = 80 N. The number to resist is 100 N: a slope never feels the full weight, only the perpendicular component of it. And the 60 N is not a force arriving from anywhere; it is a piece of the weight, booked once, already inside the ledger.' },
@@ -131,9 +131,9 @@ export const lessonPf403: Lesson = {
       pf4ICircle(560, 250, 26, cI.paper, cI.ink, 2.5),
       pf4ICircle(560, 250, 3, cI.ink),
       pf4ILine(534, 60, 534, 250, cI.tealInk, 2.5),
-      `<path d="M 534 250 A 26 26 0 0 0 586 250" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<path d="M 534 250 A 26 26 0 0 0 586 250" fill="none" stroke="#334155" stroke-width="2.5"/>`,
       pf4ILine(586, 250, 586, 150, cI.tealInk, 2.5),
-      `<path d="M 586 150 A 26 26 0 0 1 638 150" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<path d="M 586 150 A 26 26 0 0 1 638 150" fill="none" stroke="#334155" stroke-width="2.5"/>`,
       pf4ILine(638, 150, 638, 290, cI.tealInk, 2.5),
       pf4ILine(560, 250, 560, 330, cI.amber, 2.5),
       pf4IBox(608, 290, 60, 50, cI.panel2, cI.orange),
@@ -256,7 +256,7 @@ export const lessonPf403: Lesson = {
           pf4ILine(240, 60, 240, 86, cI.ink, 2.5),
           pf4ICircle(240, 110, 24, cI.paper, cI.ink, 2.5),
           pf4ICircle(240, 110, 3, cI.ink),
-          `<path d="M 216 110 A 24 24 0 0 1 264 110" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+          `<path d="M 216 110 A 24 24 0 0 1 264 110" fill="none" stroke="#334155" stroke-width="2.5"/>`,
           pf4ILine(216, 110, 216, 170, cI.tealInk, 2.5),
           pf4ILine(264, 110, 264, 200, cI.tealInk, 2.5),
           pf4IBox(194, 170, 44, 46, cI.panel2, cI.orange),
@@ -296,9 +296,9 @@ export const lessonPf403: Lesson = {
           pf4IArrow(200, 190, 170, 190, cI.tealInk, 2.5),
           pf4IArrow(290, 160, 314, 142, cI.tealInk, 2.5),
           pf4IArrow(250, 220, 250, 250, cI.tealInk, 2.5),
-          `<path d="M 210 190 A 40 40 0 0 1 282 166" fill="none" stroke="#166534" stroke-width="1.5"/>`,
-          `<path d="M 250 230 A 40 40 0 0 1 210 190" fill="none" stroke="#166534" stroke-width="1.5"/>`,
-          `<path d="M 282 166 A 40 40 0 0 1 250 230" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+          `<path d="M 210 190 A 40 40 0 0 1 282 166" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
+          `<path d="M 250 230 A 40 40 0 0 1 210 190" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
+          `<path d="M 282 166 A 40 40 0 0 1 250 230" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
           pf4ITxt(230, 134, '143°', 10.5, cI.ink, 'middle', '700'),
           pf4ITxt(203, 240, '90°', 10.5, cI.ink, 'middle', '700'),
           pf4ITxt(307, 224, '127°', 10.5, cI.ink, 'middle', '700'),

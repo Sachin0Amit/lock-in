@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cH = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cH = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fH = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4HSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -309,7 +309,7 @@ export const lessonPf402: Lesson = {
           // axes
           pf4HLine(50, 190, 420, 190, cH.ink, 2.5), pf4HLine(60, 50, 60, 198, cH.ink, 2.5),
           // shaded triangle under the ramp
-          `<polygon points="60,190 360,190 360,90" fill="#fef3c7" opacity="0.55"/>`,
+          `<polygon points="60,190 360,190 360,90" fill="#e2e8f0" opacity="0.55"/>`,
           // the ramp and its closing vertical edge
           pf4HLine(60, 190, 360, 90, cH.tealInk, 3), pf4HLine(360, 190, 360, 90, cH.tealInk, 2.5),
           // dashed guide to the peak
@@ -403,11 +403,11 @@ export const lessonPf402: Lesson = {
           pf4HArrow(140, 130, 140, 60, cH.green, 3),
           pf4HTxt(140, 48, 'rocket up', 10.5, cH.green, 'middle', '700'),
           // the rocket: nose, body, window, fins
-          `<polygon points="196,60 264,60 230,38" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`,
+          `<polygon points="196,60 264,60 230,38" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
           pf4HBox(196, 60, 68, 84, cH.panel, cH.ink, 4),
           pf4HCircle(230, 94, 9, cH.white, cH.ink, 2),
-          `<polygon points="196,144 196,166 176,166" fill="#ffedd5" stroke="#166534" stroke-width="2"/>`,
-          `<polygon points="264,144 264,166 284,166" fill="#ffedd5" stroke="#166534" stroke-width="2"/>`,
+          `<polygon points="196,144 196,166 176,166" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
+          `<polygon points="264,144 264,166 284,166" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
           // exhaust arrows, down and outward
           pf4HArrow(206, 170, 170, 214, cH.orange, 3),
           pf4HArrow(254, 170, 290, 214, cH.orange, 3),
