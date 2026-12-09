@@ -1386,3 +1386,6 @@ server.log
 
 # CS RUN 36 reconcile ledger batch (the dual-close record)
 !/scripts/ledger_cs36_reconcile.py
+
+# CS RUN 37 (OS ch.5 Deadlocks) — the bank whitelist
+!/scripts/pins_os5.py

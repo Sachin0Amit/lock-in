@@ -53,8 +53,10 @@ const chapters: Chapter[] = [
     lessons: [],
     plannedLessons: [
       'The Four Conditions, Derived',
+      'The Resource-Allocation Graph',
       'The Banker\u2019s Algorithm, Worked',
       'Detection and Recovery',
+      'Unit 5 Completion Review',
     ],
   },
   {

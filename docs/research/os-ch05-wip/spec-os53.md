@@ -1,0 +1,23 @@
+# SPEC seat # SPEC5.3 — 'The Banker's Algorithm, Worked' (part files part-os53-a/b/c.ts, blocks53a/b/c)
+
+**Lesson meta (orchestrator fills the Lesson object; you write only blocks + SVG builders):** id os-the-bankers-algorithm-worked, number 5.3. Sources: cs-os-osc10e-ch8 (the banked extract — 8.4/8.5/8.6) + cs-os-hlw3e-ch1-5-6 (the banked HLW extracts).
+
+**Arc (sections):**
+1. Opening — the graph diagnoses; the cure families price themselves. The banked methods census (8.4): ignore the disease (the ostrich algorithm — honest about when the OS actually does this), prevent it (break a condition), avoid it (the Banker), detect and recover (5.4's confession). This seat owns prevention and avoidance.
+2. PREVENTION, PRICED (banked 8.5 — the four conditions each broken at its cost): shareability kills mutual exclusion (read-only data) but not every resource can be shared; the all-or-nothing request kills hold-and-wait but starves and under-uses resources (a process holding nothing while asking for everything); preemption kills no-preemption but only for preemptible resources (the CPU, memory pages — not the printer); the total resource order kills circular wait and is THE affordable one (the lock-ordering cure of 5.1's pthread echo, generalised — the staircase). Each prevention arc is 5.1's counterfactuals repriced as engineering trade-offs.
+3. AVOIDANCE, DEFINED (banked 8.6): the state-space honesty — safe state (a sequence exists that lets every process finish), unsafe state (no such sequence); the Banker needs the MAXIMUM CLAIM declared in advance; safe ≠ deadlock (an unsafe state MIGHT deadlock, not MUST) — the honest sentence most students never hear.
+4. THE SAFETY WALK, WORKED (the seat's engine — OUR OWN ledger, NOT the book's): five processes P0-P4, three resource classes A(9), B(4), C(7); the allocation, max and need tables as pinned (Need = Max − Allocation: P0 (2,2,1), P1 (2,0,3), P2 (5,1,2), P3 (2,1,1), P4 (3,2,2)); available (4,1,2) — the walk: P3 is the ONLY first move (the others need more B or C than (4,1,2) holds); the engine enumerates the safe sequences (all starting P3), the index-order walk P3, P0, P1, P2, P4 with the work vector traced step by step: (4,1,2) → (4,2,3) → (5,2,4) → (7,3,4) → (8,4,6) → (9,4,7) = the totals. Walk it twice: once as a table, once as a figure.
+5. THE RESOURCE-REQUEST PROTOCOL (banked 8.6.3.2 — the three checks): (1) request ≤ Need else error (the process lied about its maximum); (2) request ≤ Available else wait; (3) pretend-grant, run the safety algorithm — safe: grant for real; unsafe: roll back and wait. THE UNSAFE WITNESS (our own): P0 requests (2,1,1) — legal on both checks (≤ need (2,2,1), ≤ available (4,1,2)) — but the pretend-grant leaves available (2,0,1) where NO need row fits (every row wants at least one B, and zero B remain): ZERO safe sequences — the banker makes P0 wait. The rolled-back state is the same state it started in — nothing was lost.
+6. Close: avoidance is honest but heavy (the maximum-claim fiction, the m×n² safety walk per request); the next seat confesses the alternative — let it deadlock, then find it and clean up. GATE lens: the Banker's tables (available, need, the safe sequence, the grant/wait verdict) are repeat marks with numerical answers.
+
+**Pinned witnesses you may print (all engine-verified in pins-os5.txt section C):** the ledger census (totals (9,4,7), allocation sum (5,3,5), available (4,1,2)); the need table; the safety walk with the work-vector trace and the P3-only-first-move fact; the zero-safe-sequences unsafe witness; the three-check census.
+
+**Quiz key (V-OS53): [2, 4, 3, 0, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+
+**Figure plan:** body: (1) THE LEDGER TABLE — the four pinned tables (allocation, max, need, available) drawn as the Banker's desk; (2) THE WORK-VECTOR WALK — the safe sequence P3, P0, P1, P2, P4 as a five-step stair of the work vector growing (4,1,2) → (9,4,7). SOLUTION figures (2-3): the unsafe witness panel (the pretend-grant leaves zero B, no need row fits — the rollback arrow); the prevention-cost quadrant (four panels, each condition broken at its price); the safe/unsafe state-space map (the safe region inside the unsafe, the deadlock region inside the unsafe — drawn as nested shapes with the honest 'unsafe ≠ deadlock' caption).
+
+**Illustrations:** Illustration 1 the need table computed; Illustration 2 the safety walk worked step by step; Illustration 3 the unsafe request rolled back. Word floor 7,300 (engine floor 7,000).
+
+**Builder-name registry:** part-a: `os53LedgerDeskSvg()`, `os53WorkWalkSvg()`; part-b: `os53UnsafeWitnessSvg()`, `os53PreventionQuadrantSvg()`; part-c: `os53StateSpaceSvg()`.
+
+---

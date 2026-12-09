@@ -1,0 +1,49 @@
+pins_os5.py — CS RUN 37 engine (verify-first, OS ch.5 Deadlocks).
+
+A. THE SYSTEM MODEL + THE FOUR CONDITIONS (seat 5.1 ground — OSC 8.1/8.2/8.3, banked)
+============================================================================
+OK   the deadlock witness (OUR OWN): P1 holds R1 and waits for R2; P2 holds R2 and waits for R1 — both block forever
+OK   the mutual exclusion counterfactual (OUR OWN): break this one condition — make R1 shareable (a read-only dataset): both processes hold it, neither waits, the deadlock cannot form
+OK   the hold and wait counterfactual (OUR OWN): break this one condition — P1 must ask for R1 and R2 together in one atomic request: it can no longer hold R1 while wanting R2, the deadlock cannot form
+OK   the no preemption counterfactual (OUR OWN): break this one condition — let the OS take R2 away from P2 (a preemptible channel or the CPU itself): P2 loses the resource, P1 proceeds, the deadlock dissolves
+OK   the circular wait counterfactual (OUR OWN): break this one condition — impose a total resource order R1 before R2 and require every process to acquire upward: a process waiting R2 holds R1, but a process holding R2 waits only for R3 or higher — the closed chain cannot form
+OK   the four-conditions census (banked 8.3.1): mutual exclusion, hold and wait, no preemption, circular wait — all four must hold simultaneously for a deadlock; break ANY one and the deadlock cannot form
+OK   the necessity logic (banked 8.3.1): the four conditions are jointly necessary — the counterfactual walks each prove one negation; jointly sufficient only with the cycle honesty (5.2 names the multiple-instance gap)
+OK   the starvation honesty (banked 8.3.2): starvation is indefinite waiting WITHOUT a cycle; deadlock is a frozen SET — every member waits forever and no member can ever proceed; a deadlocked set starves, a starving process need not be deadlocked
+OK   the pthread witness census (banked 8.2): two threads each acquire two mutex locks in OPPOSITE orders — thread 1 takes lock A then B, thread 2 takes lock B then A — the two-resource circular wait wearing library clothes; the cure is the same total order on the locks
+
+B. THE RESOURCE-ALLOCATION GRAPH (seat 5.2 ground — OSC 8.3.2 + 8.6.2, banked)
+============================================================================
+OK   the RAG cycle walk (OUR OWN): assignment R1 to P1, R2 to P2; requests P2 to R1, P1 to R2 — the wait-for graph closes P1 to P2 to P1, a 2-cycle — cycle: P1 -> P2 -> P1
+OK   the single-instance law (banked): one instance per resource + a cycle in the RAG <=> deadlock — the cycle IS the verdict here
+OK   the multi-instance honesty (OUR OWN): P1 and P2 each hold one of TWO instances of R and each requests another — the wait-for graph shows the same 2-cycle, yet this is NOT necessarily deadlock: a released instance breaks it — a cycle is necessary but NOT sufficient when instances are multiple
+OK   the wait-for projection (banked): the detection shortcut for single-instance systems — the RAG with resource nodes REMOVED, edges process-to-process only, cycles searched there
+
+C. THE BANKER'S ALGORITHM, WORKED (seat 5.3 ground — OSC 8.6.3, banked)
+============================================================================
+OK   the ledger census (OUR OWN): total (9, 4, 7); allocation sums to (5, 3, 5); available = (4, 1, 2) — avail (4, 1, 2)
+OK   the need table (OUR OWN): Need = Max − Allocation — P0 (2,2,1), P1 (2,0,3), P2 (5,1,2), P3 (2,1,1), P4 (3,2,2)
+OK   the safety walk (OUR OWN, engine-enumerated): 18 safe sequences exist; the index-order walk finds P3, P0, P1, P2, P4 (P3 is the ONLY first move — the others need more B or C than (4,1,2) holds) — 18 sequences, all starting P3
+OK     the work-vector walk on P3: need (2, 1, 1) <= work (4, 1, 2) — grant, run, release; work becomes (4, 2, 3)
+OK     the work-vector walk on P0: need (2, 2, 1) <= work (4, 2, 3) — grant, run, release; work becomes (5, 2, 4)
+OK     the work-vector walk on P1: need (2, 0, 3) <= work (5, 2, 4) — grant, run, release; work becomes (7, 3, 4)
+OK     the work-vector walk on P2: need (5, 1, 2) <= work (7, 3, 4) — grant, run, release; work becomes (8, 4, 6)
+OK     the work-vector walk on P4: need (3, 2, 2) <= work (8, 4, 6) — grant, run, release; work becomes (9, 4, 7)
+OK     the walk ends at work (9, 4, 7) == the total (9, 4, 7) — every process completed
+OK   the unsafe request witness (OUR OWN): P0 requests (2,1,1) — legal on both checks (<= need (2,2,1), <= available (4,1,2)) — but the pretend-grant leaves available (2,0,1) where NO need row fits (every row wants at least one B, and zero B remain): the engine enumerates ZERO safe sequences — UNSAFE, the banker makes P0 wait — 0 safe sequences after the grant
+OK   the three-check census (banked 8.6.3.2): (1) request <= Need else error (the process exceeded its stated maximum); (2) request <= Available else wait; (3) pretend-grant, run the safety algorithm — safe: grant for real; unsafe: roll back and make the process wait
+
+D. DETECTION AND RECOVERY (seat 5.4 ground — OSC 8.7/8.8, banked)
+============================================================================
+OK   the wait-for cycle census (OUR OWN): P1 waits for P2, P2 for P3, P3 for P1, P4 waits for nobody — the engine finds the 3-cycle P1 to P2 to P3 to P1; the deadlocked set is {P1, P2, P3}; P4 is merely hungry
+OK   the detection walk (OUR OWN, the 8.7.2 algorithm): Work starts (0,0,0) — P0 releases first (its request row is zero, Work (1,0,0)), then P2 (Work (3,0,1)), then P3 (Work (4,1,1)), then P4 (Work (4,2,2)), then P1 (Work (4,4,3)) — Finish goes true for ALL five: NO deadlock — Work at end (4, 4, 3); deadlocked none
+OK   the detection walk, the deadlock case (OUR OWN): raise P2's request to (0,1,1) — P0 still releases (Work (1,0,0)) but now P1 (1,0,2), P2 (0,1,1), P3 (0,0,1), P4 (1,1,0) each exceed Work somewhere; the walk stops with Finish false for all four: the deadlocked set is {P1, P2, P3, P4} — deadlocked ['P1', 'P2', 'P3', 'P4']; Work (1, 0, 0)
+OK   the recovery census (banked 8.8): (a) process termination — abort all deadlocked processes (expensive, honest) or abort one at a time until the cycle breaks (each abort forces a re-run of detection); (b) resource preemption — select a victim by cost, roll it back to a safe state, guard against the victim starving (a process always picked as victim can starve — the wait-count honesty)
+OK   the rollback honesty (banked): preempting a resource means ABORTING the process that held it — total rollback is restarting the process; partial rollback is hard (the banked checkpoint honesty)
+
+E. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+OK   the five pinned keys are pairwise distinct within the chapter: 5.1 [1,0,4,3,2], 5.2 [4,0,3,2,1], 5.3 [2,4,3,0,1], 5.4 [3,2,4,1,0], 5.R [0,3,1,2,4]
+OK   the pinned keys are disjoint from the 109 banked CS tuples (OS ch.1-4 + CF + DLD) — banked 109, collisions []
+
+ALL GREEN
