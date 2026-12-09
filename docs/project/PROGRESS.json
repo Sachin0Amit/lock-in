@@ -4096,5 +4096,10 @@
       "01301"
     ],
     "pushed": "b9387343"
+  },
+  "langRun7": {
+    "when": "2026-12-10 (the 00:35 IST fire, job 556586)",
+    "what": "english ch.3 The Grammar Core II CLOSED COMPLETE 4 of 4 — seat 3.4 eng-article-preposition-craft authored orchestrator-solo (6,096 counted words, key [0,2,3,1,0], 4 body + 3 solution SVGs); eng303 bank debt repaired (2 answers + 3rd solution figure); 12 solution-figure alt fields stripped across the four parts; assemble_eng3_close.py applied the 2284c81f slate pass at assembly; verify-english-ch03.ts 117/117 GREEN; chapter 24,843 words; book STATUS 3 of 10",
+    "next": "LANG RUN 8: english ch.4 The Vocabulary Craft opens whole; riders-first: the ch.3 e2e/VLM gate battery + the ch.2 VLM crop sweep"
   }
 }

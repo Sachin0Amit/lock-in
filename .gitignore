@@ -1323,8 +1323,6 @@ server.log
 !/scripts/pins_os3.py
 !/scripts/assemble_cs35.py
 !/scripts/verify-cs-os-ch03.ts
-
-# PHYSICS RUN 11 (ch.8 Waves and Sound at First Pass) — the pf8 tooling whitelist
 !/scripts/pin_check_pf8.py
 !/scripts/gen_harnesses_pf8.py
 !/scripts/assemble_pf8.py
@@ -1339,14 +1337,10 @@ server.log
 !/scripts/e2e-pf-84.page.js
 !/scripts/e2e-pf-85.page.js
 !/scripts/e2e-pf-86.page.js
-
-# CS RUN 36 (OS ch.4 Synchronization) — the cs36 tooling whitelist (the union law)
 !/scripts/pins_os4.py
 !/scripts/assemble_cs36.py
 !/scripts/verify-cs-os-ch04.ts
 !/scripts/e2e-cs36.sh
-
-# MATHS RUN 148 (coordinate-geometry ch.1) — the cg148 tooling whitelist (the union law)
 !/scripts/pin_check_cg148.py
 !/scripts/cg148_key_census.ts
 !/scripts/cg148_key_census2.ts
@@ -1356,124 +1350,75 @@ server.log
 !/scripts/e2e-cg148.sh
 !/scripts/audit_vlm_cg148.sh
 !/scripts/capture_cg148_figures.mjs
-
-# EXAM-GAP RUN 5 (macroeconomics ch.1): the verify-first infrastructure
 !/docs/research/macroeconomics-ch01-wip/
 !/scripts/assemble_macro1.py
 !/scripts/verify-macro-ch01.ts
-
-# EXAM-GAP RUN 6 (political-science ch.1 bank): the verify-first infrastructure
 !/docs/research/pol-ch01-wip/
 !/scripts/e2e-macro1.sh
 !/scripts/e2e-macro-11.page.js
 !/scripts/e2e-macro-12.page.js
 !/scripts/e2e-macro-13.page.js
 !/scripts/e2e-macro-14.page.js
-
-# FIGURES LANE RUN 28 (fm 7.1): the audit/capture/e2e toolchain + the pre-draw verifier
 !/scripts/fig71-capture.mjs
 !/scripts/fig71-audit-expanded.mjs
 !/scripts/fig71-domprobe.mjs
 !/scripts/fig71-e2e.mjs
 !/scripts/fig71-retry-capture.sh
 !/scripts/verify-fm-71-figures.py
-
-# FIGURES LANE RUN 30 (fm 7.3): the audit/capture/e2e/imgprobe toolchain + the pre-draw verifier
 !/scripts/fig73-audit-expanded.mjs
 !/scripts/fig73-capture-retry.sh
 !/scripts/fig73-e2e.mjs
 !/scripts/fig73-e2e-retry.sh
 !/scripts/fig73-imgprobe.mjs
 !/scripts/verify-fm-73-figures.py
-
-# EXAM-GAP RUN 6 RESUME (political-science ch.1 close): the assembler + verifier + E2E grid
 !/scripts/assemble_pol1.py
 !/scripts/verify-pol-ch01.ts
 !/scripts/e2e-pol1.sh
 !/scripts/e2e-pol-lesson.page.js
-
-# CS RUN 36 reconcile ledger batch (the dual-close record)
 !/scripts/ledger_cs36_reconcile.py
-
-# CS RUN 37 (OS ch.5 Deadlocks) — the bank whitelist
 !/scripts/pins_os5.py
-
-# CS RUN 37 (OS ch.5 Deadlocks) — the tooling whitelist
 !/scripts/assemble_cs37.py
 !/scripts/verify-cs-os-ch05.ts
 !/scripts/e2e-cs37.sh
 !/scripts/probe-ch05.ts
 !/scripts/ledger_cs37.py
-!/scripts/ledger_cs36_reconcile.py
-
-# CS RUN 38 (OS ch.6 Memory Management) — the bank whitelist
 !/scripts/pins_os6.py
-
-# CS RUN 38 (OS ch.6 Memory Management) — the tooling whitelist
 !/scripts/assemble_cs38.py
 !/scripts/verify-cs-os-ch06.ts
 !/scripts/e2e-cs38.sh
 !/scripts/probe-ch06.ts
 !/scripts/ledger_cs38.py
-
-# CS RUN 39 (OS ch.7 File Systems and I/O) — the bank whitelist
 !/scripts/pins_os7.py
-
-# CS RUN 39 (OS ch.7 File Systems and I/O) — the tooling whitelist
 !/scripts/assemble_cs39.py
 !/scripts/verify-cs-os-ch07.ts
 !/scripts/e2e-cs39.sh
 !/scripts/probe-ch07.ts
-
-# CS RUN 40 (OS ch.8 The Linux Practice Pole) — the bank whitelist
 !/scripts/pins_os8.py
-
-# CS RUN 40 (OS ch.8 The Linux Practice Pole) — the tooling whitelist
 !/scripts/assemble_cs40.py
 !/scripts/gen_assemble_cs40.py
 !/scripts/verify-cs-os-ch08.ts
 !/scripts/e2e-cs40.sh
 !/scripts/probe-ch08.ts
-
-# CS RUN 41 (OS ch.9 Protection Security and Virtual Machines) — the bank whitelist
 !/scripts/pins_os9.py
-
-# CS RUN 41 (OS ch.9 Protection Security and Virtual Machines) — the tooling whitelist
 !/scripts/assemble_cs41.py
 !/scripts/verify-cs-os-ch09.ts
 !/scripts/e2e-cs41.sh
 !/scripts/probe-ch09.ts
-
-# CS RUN 42 (OS ch.10 The Synthesis and the Doorstep) — the bank whitelist
 !/scripts/pins_os10.py
-
-# CS RUN 42 (OS ch.10 The Synthesis and the Doorstep — the book CLOSES) — the tooling whitelist
 !/scripts/assemble_cs42.py
 !/scripts/verify-cs-os-ch10.ts
 !/scripts/e2e-cs42.sh
 !/scripts/probe-ch10.ts
-
-# CS RUN 43 (DBMS ch.1 The Database Idea) — the bank whitelist
 !/scripts/pins_db1.py
-
-# CS library-wide palette migration (owner directive 2026-12-09) — the tooling whitelist
 !/scripts/migrate_palette_to_dld.py
-
-# CS RUN 43 (DBMS ch.1 The Database Idea — the book opens) — the tooling whitelist
 !/scripts/assemble_cs43.py
 !/scripts/fix_db1_collisions.py
 !/scripts/verify-cs-db-ch01.ts
 !/scripts/probe-db1.ts
 !/scripts/e2e-cs43.sh
 !/tsconfig.db-ch01.json
-
-# CS RUN 43 ledger batch
 !/scripts/ledger_cs43.py
-
-# CS RUN 44 (DBMS ch.2 The Relational Model) — the bank whitelist
 !/scripts/pins_db2.py
-
-# PHYSICS RUN 12 (ch.9 Light at First Pass) — the pf9 tooling whitelist
 !/scripts/pin_check_pf9.py
 !/scripts/gen_harnesses_pf9.py
 !/scripts/assemble_pf9.py
@@ -1488,3 +1433,6 @@ server.log
 !/tsconfig.pf-ch09.json
 !/scripts/e2e-pf9-overlaps-expanded.mjs
 !/scripts/ledger_pf12.py
+!/scripts/check-eng304-seat.ts
+!/scripts/assemble_eng3_close.py
+!/scripts/verify-english-ch03.ts

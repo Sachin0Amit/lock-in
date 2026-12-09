@@ -188,7 +188,7 @@ const b32Ex: Block = { kind: 'exercises', title: 'The conditional ladder \u2014 
         eng3Box(430, 162, 130, 34, c31.panel2, c31.amber, 6), eng3T(495, 184, 'SECOND', 12, c31.ink, 'middle', '700'),
         eng3Box(430, 212, 130, 34, c31.panel2, c31.orange, 6), eng3T(495, 234, 'THIRD', 12, c31.ink, 'middle', '700'),
         eng3Line(340, 80, 430, 80, c31.mid, 2), eng3Line(340, 130, 430, 130, c31.mid, 2), eng3Line(340, 180, 430, 180, c31.amber, 2), eng3Line(340, 230, 430, 230, c31.orange, 2),
-      ]), caption: 'The rung-matcher at work: the tense slots of each sentence decide its rung', alt: 'Four sentence cards on the left connected by lines to the four rung boxes on the right' }] },
+      ]), caption: 'The rung-matcher at work: the tense slots of each sentence decide its rung' }] },
     { q: 'Write the first-conditional version of: "If you heat the ghee too long, it will smoke" \u2014 then say which tense stays OUT of the if-half.', solution: ['Sol. \u2014 The sentence already IS first conditional: heat (present simple) + will smoke.', 'Now, \u2014 the rule under test: the future stays out of the if-half.', 'Then, \u2014 a trespasser would read "If the ghee will heat too long...", which the ladder forbids.', 'So, \u2014 will belongs to the main clause alone.', 'Hence, \u2014 the if-half keeps present simple even when the meaning is future.'], answer: 'already correct \u2014 will never enters the if-half' },
     { q: 'Give the zero-conditional line a cook would say about curdling, using two present-simples.', solution: ['Sol. \u2014 A law of the kitchen, not a plan: two presents.', 'Now, \u2014 "If the milk boils over, the paneer turns grainy."', 'Then, \u2014 or the classic: "If you stir too hard, the custard splits."', 'So, \u2014 both halves carry present simple; no will, no would.', 'Hence, \u2014 the zero rung speaks the standing rule.'], answer: 'e.g. If the milk boils over, the paneer turns grainy.' },
   ] },
@@ -200,7 +200,7 @@ const b32Ex: Block = { kind: 'exercises', title: 'The conditional ladder \u2014 
         eng3T(350, 38, 'THE WERE-LAW \u2014 SEVEN PERSONS, ONE VERB', 14, c31.tealInk, 'middle', '700'),
         const7Persons(),
         eng3T(350, 202, 'formal register: were everywhere \u2014 was is the spoken informal', 11, c31.tealInk),
-      ]), caption: 'The were-law\u2019s seven-person sweep \u2014 the subjunctive never conjugates', alt: 'Seven small boxes each pairing a pronoun with the word were' }] },
+      ]), caption: 'The were-law\u2019s seven-person sweep \u2014 the subjunctive never conjugates' }] },
     { q: 'A friend writes: "If they\u2019d reviewed the plan, they\u2019d have caught the leak." Expand both contractions and name the rung.', solution: ['Sol. \u2014 Two \u2019d\u2019s, two different words.', 'Now, \u2014 in the if-half, \u2019d = had: "if they had reviewed the plan".', 'Then, \u2014 in the main half, \u2019d = would: "they would have caught the leak".', 'So, \u2014 had + reviewed builds the past perfect; would have + caught pays the three-piece machine.', 'Hence, \u2014 third rung whole \u2014 and position is what tells the two \u2019d\u2019s apart.'], answer: 'if they had reviewed... they would have caught... \u2014 the third rung' },
   ] },
   { level: 'L4', questions: [
@@ -219,7 +219,7 @@ const b32Ex: Block = { kind: 'exercises', title: 'The conditional ladder \u2014 
         eng3Line(180, 170, 540, 170, c31.amber, 2),
         eng3T(370, 92, 'if + past perfect', 12, c31.orange, 'middle', '700'), eng3T(370, 112, 'would + bare', 12, c31.amber, 'middle', '700'),
         eng3T(370, 232, 'rungs three and two shaking hands \u2014 the past cause\u2019s rent is due now', 11, c31.tealInk),
-      ]), caption: 'The mixed conditional\u2019s timeline: the unreal past still paying rent in the present', alt: 'A timeline with a past cause dot and a present result dot joined by an arrow' }] },
+      ]), caption: 'The mixed conditional\u2019s timeline: the unreal past still paying rent in the present' }] },
     { q: 'An IELTS candidate writes: "If the government will invest in metro lines, the city would breathe." Find BOTH ladder errors and rewrite.', solution: ['Sol. \u2014 Two errors, two rungs crossed.', 'Now, \u2014 error one: will trespasses into the if-half; the if-half must carry present simple \u2014 invest.', 'Then, \u2014 error two: the halves disagree \u2014 will prices an open future while would prices an unreal now.', 'So, \u2014 pick one rung: first = "If the government invests..., the city will breathe."; second = "If the government invested..., the city would breathe."', 'Hence, \u2014 one rung per sentence; the halves must live in the same world.'], answer: 'will \u2192 invests (if-half); will/would must agree on one rung' },
   ] },
   { level: 'L6', questions: [
