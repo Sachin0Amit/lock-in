@@ -65,6 +65,7 @@ const chapters: Chapter[] = [
       'Protection Domains and Access Matrices',
       'The Security Mechanism Census',
       'Virtual Machines: the Manager Managed',
+      'Unit 9 Completion Review',
     ],
   },
   {

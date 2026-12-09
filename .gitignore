@@ -1426,3 +1426,6 @@ server.log
 !/scripts/verify-cs-os-ch08.ts
 !/scripts/e2e-cs40.sh
 !/scripts/probe-ch08.ts
+
+# CS RUN 41 (OS ch.9 Protection Security and Virtual Machines) — the bank whitelist
+!/scripts/pins_os9.py
