@@ -1383,3 +1383,6 @@ server.log
 !/scripts/verify-pol-ch01.ts
 !/scripts/e2e-pol1.sh
 !/scripts/e2e-pol-lesson.page.js
+
+# CS RUN 36 reconcile ledger batch (the dual-close record)
+!/scripts/ledger_cs36_reconcile.py
