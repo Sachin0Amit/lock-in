@@ -1,7 +1,7 @@
 {
   "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
   "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
-  "updated": "2026-12-09 (exam-gap RUN 6: the humanities/political-science rotation opened — ugc-net + cuet-ug PS scope notes; the montevideo-1933/faces-of-power/constituent-assembly registers verified live, SOURCE_LOG run-6 block; 62 exams)",
+  "updated": "2026-12-10 (exam-gap RUN 7: the engineering/thermodynamics rotation opened — the NEW-DISCIPLINE flagship verification: GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K, both official PDFs fetched and transcribed verbatim; gate + fe-ncees coverageMaps extended with thermodynamics)",
   "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
   "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
   "exams": [
@@ -134,7 +134,7 @@
       "category": "pg-entrance-engineering",
       "conductor": "IISc/IITs",
       "status": "researched",
-      "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf — the ten sections; web-checked 2026-11-15)",
+      "researched": "gate2026.iitg.ac.in MA syllabus PDF + the common engineering-mathematics sections (linear algebra/calculus/differential equations/probability) (web-checked 2026-11-10) + GATE 2026 CSE syllabus PDF (gate2026.iitg.ac.in, CS_2026_Syllabus.pdf — the ten sections; web-checked 2026-11-15) + exam-gap RUN 7 (2026-12-10, the engineering rotation NEW-DISCIPLINE flagship verification): the GATE 2026 ME syllabus PDF (gate2026.iitg.ac.in ME_2026_Syllabus.pdf) fetched and its Section 3 Thermodynamics line transcribed VERBATIM: \"Thermodynamic systems and processes; properties of pure substances, behavior of ideal and real gases; zeroth and first laws of thermodynamics, calculation of work and heat in various processes; second law of thermodynamics; thermodynamic property charts and tables, availability and irreversibility; thermodynamic relations\" + the Applications line (compressors; vapour and gas power cycles with regeneration and reheat; IC engines air-standard Otto/Diesel/dual; refrigeration and psychrometry; turbomachinery). Thermodynamics ch.1 (systems/properties/zeroth law/processes-cycles) opens this register.",
       "mathSection": "Engineering Mathematics section (XE-A) + MA paper",
       "mathUnits": [
         "linear algebra: matrix algebra, systems of linear equations, eigenvalues/eigenvectors, LU decomposition",
@@ -165,7 +165,8 @@
         "database-management-systems",
         "computer-networks",
         "assembly-and-microprocessors",
-        "abstract-algebra"
+        "abstract-algebra",
+        "thermodynamics"
       ],
       "note": "the GATE MA (Mathematics) paper additionally maps the real analysis / abstract algebra / topology / complex analysis spines — the shelf's university pole",
       "csSection": "GATE CS paper (Computer Science and Information Technology), 10 sections",
@@ -1341,7 +1342,7 @@
       "category": "professional-licensing",
       "conductor": "NCEES",
       "status": "researched",
-      "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10)",
+      "researched": "ncees.org FE CBT specs (the mathematics + probability and statistics sections across disciplines: algebra, trig, calculus, linear algebra, differential equations; probability distributions, estimation, regression) (web-checked 2026-11-10) + exam-gap RUN 7 (2026-12-10): the NCEES FE Mechanical CBT specs PDF (ncees.org FE-Mechanical-CBT-specs.pdf) fetched; item 11 Thermodynamics carries 10-15 questions across topics A-K (properties of ideal gases and pure substances; energy transfers; laws of thermodynamics; processes; performance of components; power cycles; refrigeration and heat pump cycles; nonreacting mixtures; psychrometrics; HVAC; combustion). Thermodynamics ch.1 covers topics A/C/D at first-pass depth.",
       "mathSection": "Mathematics + Probability and Statistics sections (all discipline specs)",
       "mathUnits": [
         "engineering mathematics: algebra, trigonometry, exponential/logarithmic functions, analytic geometry, calculus (single + partial), linear algebra, differential equations, numerical methods",
@@ -1356,7 +1357,8 @@
         "linear-algebra",
         "numerical-analysis",
         "probability-theory",
-        "statistics"
+        "statistics",
+        "thermodynamics"
       ]
     },
     {

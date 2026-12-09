@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (physics run 12: foundation-physics ch.9 'Light at First Pass' closed complete 6/6 — 60,393 chapter words, the book's largest, first slate-authored chapter; the book stands 9 of 10; regressions ch01-08 green with the palette reconciliation)",
+  "updated": "2026-12-10 (exam-gap run 7: engineering/thermodynamics ch.1 closed complete 3/3 — 18,177 words, the book's first written chapter, slot 7 of the ALL-SUBJECTS rotation; next: slot 8 DBMS ch.1)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -4101,5 +4101,60 @@
     "when": "2026-12-10 (the 00:35 IST fire, job 556586)",
     "what": "english ch.3 The Grammar Core II CLOSED COMPLETE 4 of 4 — seat 3.4 eng-article-preposition-craft authored orchestrator-solo (6,096 counted words, key [0,2,3,1,0], 4 body + 3 solution SVGs); eng303 bank debt repaired (2 answers + 3rd solution figure); 12 solution-figure alt fields stripped across the four parts; assemble_eng3_close.py applied the 2284c81f slate pass at assembly; verify-english-ch03.ts 117/117 GREEN; chapter 24,843 words; book STATUS 3 of 10",
     "next": "LANG RUN 8: english ch.4 The Vocabulary Craft opens whole; riders-first: the ch.3 e2e/VLM gate battery + the ch.2 VLM crop sweep"
+  },
+  "examGapRun7": {
+    "date": "2026-12-10",
+    "fire": "job 555249 (03:20 +08:00)",
+    "unit": "engineering/thermodynamics ch.1 \"The Energy Worldview\" — CLOSED COMPLETE 3/3 (the ALL-SUBJECTS rotation slot 7, the book's first written chapter)",
+    "words": 18177,
+    "lessonWords": [
+      6046,
+      6049,
+      6082
+    ],
+    "engines": {
+      "therm1A": "54/54",
+      "therm1B": "53/53",
+      "therm1C": "49/49",
+      "pin_check_thermo1": "123/123 pre-prose",
+      "verify-thermo-ch01": "39/39"
+    },
+    "quizKeys": {
+      "therm-systems-boundaries-properties": [
+        0,
+        2,
+        4,
+        1,
+        3
+      ],
+      "therm-zeroth-law-temperature": [
+        3,
+        4,
+        0,
+        1,
+        2
+      ],
+      "therm-processes-and-cycles": [
+        4,
+        3,
+        2,
+        0,
+        1
+      ]
+    },
+    "gates": {
+      "lint": "0 errors",
+      "tsc": "0 repo-wide",
+      "pack": "635 written (+3 exactly)",
+      "routes": "200 x4 (prod standalone after 3 dev-OOM kills)",
+      "svgAudit": "0 issues x3 lessons after the label fix cycle",
+      "e2e": "108 PASS / 0 FAIL (3 lessons x desktop/mobile/dark, quiz 5/5 live x9)",
+      "coverage": "785/785",
+      "toc": "4023/4023"
+    },
+    "swarm": "the one-message 3-seat launch + the solo relaunch ALL died empty (4/4, the gateway wall) -> ORCHESTRATOR-WRITES per the run-5/6 precedent; all three seats authored orchestrator-solo against banked specs",
+    "researchDuty": "NEW-DISCIPLINE flagship verification: GATE 2026 ME Section 3 Thermodynamics line + NCEES FE Mechanical item 11 topics A-K, both official PDFs fetched and transcribed verbatim; gate + fe-ncees upgraded, thermodynamics registry-mapped; 62 exams / 43 researched",
+    "rider": "verify-pol-ch01.ts B22 aligned to the DLD slate census -> 36/36",
+    "next": "rotation slot 8: computer-science/database-management-systems ch.1 (cs-lane collision check at STATE time)"
   }
 }

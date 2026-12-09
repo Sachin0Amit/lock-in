@@ -1436,3 +1436,10 @@ server.log
 !/scripts/check-eng304-seat.ts
 !/scripts/assemble_eng3_close.py
 !/scripts/verify-english-ch03.ts
+!/scripts/assemble_thermo1.py
+!/scripts/verify-thermo-ch01.ts
+!/scripts/e2e-thermo1.sh
+!/scripts/e2e-thermo-lesson.page.js
+
+# EXAM-GAP RUN 7 (thermodynamics ch.1): the verify-first infrastructure
+!/docs/research/thermodynamics-ch01-wip/
