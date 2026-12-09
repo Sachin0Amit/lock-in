@@ -60,7 +60,7 @@ const loneBackslash = [...src.matchAll(/(?<!\\)\\u[0-9a-fA-F]{4}|(?<!\\)\\[a-zA-
   .map((m) => m[0])
   .filter((tok) => !/^\\u[0-9a-fA-F]{4}$/.test(tok))
 pcheck('P19 no lone TeX commands (escapes allowed)', (() => { const lone = [...src.matchAll(/(?<!\\)\\u[0-9a-fA-F]{4}|(?<!\\)\\[a-zA-Z]+/g)].map((m) => m[0]).filter((tok) => !/^\\u[0-9a-fA-F]{4}$/.test(tok) && !tok.startsWith('\\n') && !tok.startsWith('\\t')); return lone.length === 0; })(), '')
-pcheck('P20 self-contained namespace (c1D/f1D/pol1D only, no cross-seat refs)', /const c1D = \{/.test(src) && /const f1D = /.test(src) && !/c1A|c1B|c1C|c1D|c1E|pol1A|pol1B|pol1C|pol1D|pol1E/.test(src.replace('pol1D', 'SELF').replace('c1D', 'SELF')))
+pcheck('P20 self-contained namespace (c1D/f1D/pol1D only, no cross-seat refs)', /const c1D = \{/.test(src) && /const f1D = /.test(src) && !/c1A|c1B|c1C|c1E|pol1A|pol1B|pol1C|pol1E/.test(src))
 pcheck('P21 words field omitted (honest count)', !('words' in lesson))
 
 /* ---------- report ---------- */

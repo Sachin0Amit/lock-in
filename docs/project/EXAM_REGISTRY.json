@@ -341,8 +341,8 @@
       "region": "India",
       "category": "law-entrance",
       "conductor": "Consortium of NLUs",
-      "status": "adjacent",
-      "researched": "2026-11-10 — the Quantitative Techniques section is class-10 level arithmetic + data interpretation (the shelf's FM/ANS/QA register)",
+      "status": "researched",
+      "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's adjacent upgrade): the official consortiumofnlus.ac.in CLAT UG question format verified live — 120 questions, one mark each; the five sections and their official weightages: Current Affairs including General Knowledge 28-32 questions (~25%), Legal Reasoning 28-32 (~25%), English Language 22-26 (~20%), Logical Reasoning 22-26 (~20%), Quantitative Techniques 10-14 (~10%, class-10 arithmetic and data interpretation). The political-science ch.1 register (power, authority, legitimacy, the state's definitions, the Constitution's making) prices the GK section's polity share directly",
       "mathSection": "Quantitative Techniques section",
       "mathUnits": [
         "class-10 arithmetic",
@@ -351,9 +351,15 @@
       "coverageMap": [
         "foundation-mathematics",
         "quantitative-aptitude",
-        "statistics"
+        "statistics",
+        "political-science",
+        "law-and-legal-studies"
       ],
-      "note": "not separately web-checked this pass; the class-10 scope note is recorded honestly"
+      "sourceUrls": [
+        "https://clat2026.consortiumofnlus.ac.in/clat-2026/ug-question-format.html",
+        "https://consortiumofnlus.ac.in/clat-2027/ug-syllabus.html"
+      ],
+      "note": "upgraded adjacent -> researched from the official consortium format page; the 28-32/28-32/22-26/22-26/10-14 split is the official register"
     },
     {
       "id": "nda",
@@ -392,8 +398,8 @@
       "region": "India",
       "category": "defence-entrance",
       "conductor": "UPSC",
-      "status": "adjacent",
-      "researched": "2026-11-10 — the Elementary Mathematics paper mirrors the NDA scope (arithmetic, algebra, trigonometry, geometry, mensuration, statistics); not separately web-checked this pass",
+      "status": "researched",
+      "researched": "exam-gap lane RUN 6-resume (2026-12-09, the humanities/polity rotation's second adjacent upgrade): the UPSC CDS written pattern verified live — IMA/INA/AFA three papers (English, General Knowledge, Elementary Mathematics, 100 marks each, 300 total; 120 questions per paper) and OTA two papers (English + GK, 200 total), two hours per paper with one-third negative marking; the GK paper spans current affairs, Indian history and culture, geography, polity, economics and general science — the polity share (roughly 17 of 120 questions in recent years) prices this lane's political-science register directly, and the Elementary Mathematics paper (arithmetic, number system, algebra, trigonometry, geometry, mensuration, statistics) is served by the maths shelf's written chapters",
       "mathSection": "Elementary Mathematics paper",
       "mathUnits": [
         "arithmetic",
@@ -408,8 +414,15 @@
         "advanced-algebra",
         "trigonometry",
         "geometry",
-        "statistics"
-      ]
+        "statistics",
+        "political-science",
+        "world-history",
+        "geography"
+      ],
+      "sourceUrls": [
+        "https://upsc.gov.in/exam/combined-defence-services"
+      ],
+      "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)"
     },
     {
       "id": "ssc-cgl",
@@ -1618,6 +1631,12 @@
       "category": "civil-services",
       "conductor": "UPSC",
       "status": "researched",
+      "coverageMap": [
+        "macroeconomics",
+        "microeconomics",
+        "statistics-for-economics",
+        "statistics"
+      ],
       "researched": "exam-gap lane RUN 5 (2026-12-09, the economics-commerce rotation's NEW-DISCIPLINE flagship verification): the UPSC-conducted IES/ISS examination carries general economics papers I-V (IES) with the national-income accounting register at its core — the official ies.gov.in 'arthapedia' concept pages verified live this fire: the GVA identity chain (GVA at factor cost + production taxes - production subsidies = GVA at basic prices; GDP at market prices = GVA at basic prices + product taxes - product subsidies) with the official production/product tax-and-subsidy examples, the CSO-as-estimator lineage, and the 2011-12 revised-series register. Macro ch.1 'National Income Accounting' (the three lenses, the deflator, the limits register, the Indian register) closes the IES ground for the national-income unit; the syllabus rows also name growth, public finance and international economics - the macro book's chapters 2-10 and the sibling econ books queue them.",
       "sources": [
         "ies-arthapedia-gva",

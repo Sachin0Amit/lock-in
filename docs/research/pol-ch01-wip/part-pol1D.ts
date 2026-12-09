@@ -189,6 +189,51 @@ const pol1DSol2 = (o: { aria: string }): string => {
   return pol1DSvg(W, H, o.aria, p)
 }
 
+/* D6 — the relevance-rigor seesaw, 1930-1975 (stylized units, our own census) */
+const pol1DFig5 = (o: { aria: string }): string => {
+  const W = 900, H = 330
+  const p: string[] = []
+  const x0 = 110, xPerYr = 16, yTop = 62, yPerUnit = 18, yZero = yTop + 6 * yPerUnit, yBot = yTop + 11 * yPerUnit
+  const yr2x = (yr: number): number => x0 + (yr - 1930) * xPerYr
+  const u2y = (u: number): number => yZero - u * yPerUnit
+  p.push(pol1DTxt(450, 28, 'the relevance-rigor seesaw, 1930-1975', 13.5, c1D.ink, 'middle', '700'))
+  // the deficit region below zero (shaded lightly)
+  p.push(`<rect x="${r1D(x0)}" y="${r1D(yZero)}" width="${r1D(yr2x(1975) - x0)}" height="${r1D(yBot - yZero)}" fill="${c1D.panel}" opacity="0.55"/>`)
+  // axes
+  p.push(pol1DLine(x0, yTop - 14, x0, yBot, c1D.ink, 1.8))
+  p.push(pol1DLine(x0, yZero, yr2x(1975) + 24, yZero, c1D.ink, 1.8))
+  // ticks: +6 at top, zero, minus 5 at bottom (minus sign is U+2212)
+  p.push(pol1DTxt(x0 - 10, yTop - 10, '+6', 10.5, c1D.tealInk, 'end'))
+  p.push(pol1DTxt(x0 - 10, yZero + 4, '0', 10.5, c1D.tealInk, 'end'))
+  p.push(pol1DTxt(x0 - 10, yBot + 4, '−5', 10.5, c1D.tealInk, 'end'))
+  // year ticks
+  for (const yr of [1930, 1936, 1956, 1969, 1975]) p.push(pol1DTxt(yr2x(yr), yBot + 18, String(yr), 10.5, c1D.tealInk, 'middle'))
+  // the rigor line (technique's stock): +1, +2, +4, +6, +6 — flat-tops after 1969
+  const rigor: Array<[number, number]> = [[1930, 1], [1936, 2], [1956, 4], [1969, 6], [1975, 6]]
+  for (let i = 0; i < rigor.length - 1; i++) {
+    p.push(pol1DLine(yr2x(rigor[i][0]), u2y(rigor[i][1]), yr2x(rigor[i + 1][0]), u2y(rigor[i + 1][1]), c1D.teal, 2.6))
+  }
+  for (const [yr, u] of rigor) p.push(pol1DDot(yr2x(yr), u2y(u), c1D.teal, 4.5))
+  // the relevance line: +4, +3, 0, minus 4, +2 (the post-behavioural correction)
+  const relevance: Array<[number, number]> = [[1930, 4], [1936, 3], [1956, 0], [1969, -4], [1975, 2]]
+  for (let i = 0; i < relevance.length - 1; i++) {
+    p.push(pol1DLine(yr2x(relevance[i][0]), u2y(relevance[i][1]), yr2x(relevance[i + 1][0]), u2y(relevance[i + 1][1]), c1D.red, 2.6, '7 4'))
+  }
+  for (const [yr, u] of relevance) p.push(pol1DDot(yr2x(yr), u2y(u), c1D.red, 4.5))
+  // labels on the ends + the deficit read-out (U+2212 minus)
+  p.push(pol1DTxt(yr2x(1930) + 6, u2y(4) - 10, 'relevance', 11, c1D.red, 'start', '700'))
+  p.push(pol1DTxt(yr2x(1930) + 6, u2y(1) - 12, 'rigor', 11, c1D.tealInk, 'start', '700'))
+  p.push(pol1DTxt(yr2x(1969) - 8, u2y(-4) + 14, '−4: the relevance deficit', 11, c1D.red, 'end', '700'))
+  p.push(pol1DTxt(yr2x(1975) - 6, u2y(2) - 12, '+2: the correction', 11, c1D.red, 'end', '700'))
+  // the 1969 marker
+  p.push(pol1DLine(yr2x(1969), yTop - 14, yr2x(1969), yBot, c1D.orange, 2, '3 3'))
+  p.push(pol1DTxt(yr2x(1975) - 8, yTop - 4, '1969: the Credo — relevance and action', 11, c1D.orange, 'end', '700'))
+  // legend + footnote
+  p.push(pol1DTxt(450, H - 14, 'stylized units, our own census — the deficit is Easton\u2019s complaint, drawn; rigor holds, relevance is re-armed', 11.5, c1D.tealInk, 'middle'))
+  return pol1DSvg(W, H, o.aria, p)
+}
+
+
 export const lessonPol1D: Lesson = {
   id: 'pol-approaches-census',
   number: '1.4',
@@ -327,6 +372,167 @@ export const lessonPol1D: Lesson = {
         'The notification: the OUTPUT \u2014 the authoritative allocation (a binding fare rule).',
         'The next quarter\u2019s ridership: FEEDBACK \u2014 the output becomes tomorrow\u2019s environment and inputs.',
       ],
+    },
+    { kind: 'heading', text: 'The normative revival: Rawls and after' },
+    {
+      kind: 'para',
+      text: 'The normative mood\u2019s twentieth-century story is an eclipse and a return. The behavioural tide pushed the ought-question to the discipline\u2019s margins \u2014 value-talk seemed unscientific next to the survey\u2019s tables \u2014 and then 1971 reopened the door from philosophy\u2019s side: John Rawls\u2019s A Theory of Justice argued justice as fairness through the original position and the veil of ignorance \u2014 the principles you would choose for a society before knowing which person in it you would be. The book\u2019s method was pure normative craft \u2014 conceptual derivation, reflective equilibrium \u2014 and it became the century\u2019s most-quoted work of political theory, in the behavioural era\u2019s own heyday of methods.',
+    },
+    {
+      kind: 'para',
+      text: 'The reply came three years later from the right: Robert Nozick\u2019s Anarchy, State, and Utopia (1974) defended the minimal state against Rawls\u2019s distributive machinery \u2014 the entitlement reading of justice, where holdings matter only if their history is clean, not where they land on a measured distribution. The pair matters to the census because of what it demonstrates: the normative approach was never succeeded by the empirical moods \u2014 it revived, on its own methods, at the discipline\u2019s centre, and the exam\u2019s standard item (name the 1971 book that reopened the question) prices the revival\u2019s date. The census\u2019s cumulative law holds in the revival too: Rawls\u2019s derivations quote the empirical findings where they matter, and the behavioural era\u2019s craft sharpened the questions the normative mood asks.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'The revival\u2019s pair, in one frame',
+      text: 'Rawls (1971): justice as fairness \u2014 the veil of ignorance selects principles the disinterested chooser would accept; distributive patterns are the state\u2019s business. Nozick (1974): the entitlement theory \u2014 a just holding is one acquired and transferred justly; the minimal state is the ceiling. Thus the revival\u2019s two poles: the patterned reading against the historical reading of justice \u2014 the exam\u2019s favourite contrast for the normative register\u2019s own internal politics.',
+    },
+    { kind: 'heading', text: 'The institutional approach\u2019s afterlife' },
+    {
+      kind: 'para',
+      text: 'The institutional mood is the census\u2019s most often misdated: the exam\u2019s trap declares it DEAD after the behavioural turn, and the honest answer is that it persisted \u2014 not as the discipline\u2019s frontier but as its load-bearing floor. The comparative-government textbooks kept the constitutional register; the public-administration branch grew out of it; and the behavioural survey\u2019s own sampling frames were built from the institutional structures the older approach had described \u2014 the legislature\u2019s membership lists, the party\u2019s organisation charts, the electorate\u2019s polling-station geography. The machinery description did not die; it became the vocabulary in which the measured act takes place.',
+    },
+    {
+      kind: 'para',
+      text: 'The afterlife\u2019s modern form is the new-institutionalism \u2014 the late-century return of structure into the behavioural frame: rules, routines and organisations re-entered the explanations of political outcomes the survey data alone could not close. The census\u2019s reading: the institutional approach\u2019s question (how is the machinery built?) never lapsed; only its monopoly did. The exam\u2019s trap item again: the approach is dated by its DECLINE FROM PRE-EMINENCE, not by its disappearance \u2014 the distinction the cumulative derivation prices.',
+    },
+    { kind: 'heading', text: 'The behavioural ascendancy, school by school' },
+    {
+      kind: 'para',
+      text: 'The behavioural tide has named landmarks the exam quotes, and they organise into a generation. The laboratory: the Chicago school of the 1920s-30s, where Charles Merriam\u2019s program turned the study of voters into a measurable science \u2014 the first systematic voting studies, the first training of the empirical generation. The charter: Harold Lasswell\u2019s 1936 formula \u2014 politics as who gets what, when, how \u2014 which named the discipline\u2019s subject as DISTRIBUTION, and gave the survey its question. The instruments: the sample survey and the statistical archive, industrialised in the post-war decades.',
+    },
+    {
+      kind: 'para',
+      text: 'The generation\u2019s landmark studies carry the tide\u2019s diversity. David Truman\u2019s The Governmental Process (1951) built the group register: politics as the interaction of organised interests, each with its access and its counter-move \u2014 the pluralist theory of the American process. Robert Dahl\u2019s Who Governs? (1961) ran the pluralist census on one city: New Haven\u2019s mayoral elections, nomination patterns and the issue-by-issue distributions of influence, concluding that different actors lead on different issues \u2014 the polyarchy reading of power that seat A\u2019s faces-of-power debate contested. The exam\u2019s match-the-following pairs each study with its year and its register: 1951 the groups, 1961 the city.',
+    },
+    {
+      kind: 'para',
+      text: 'The ascendancy\u2019s creed, as the discipline\u2019s own statements of the era declare it: measure the observable; separate facts from values (the value-free posture); seek verifiable generalisation; welcome quantification; and let the political system be studied with the social system\u2019s tools. The creed\u2019s honest reading prices its achievements AND its costs: the discipline gained datasets, replication and comparability \u2014 and lost, for a generation, the habit of asking what the measurements were FOR. That loss is the next section\u2019s subject.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The relevance-rigor seesaw, 1930-1975 (stylized units, our own census): the rigor line rises from +1 to +6 and flat-tops after 1969; the relevance line falls from +4 through zero to its \u22124 deficit at the 1969 Credo, then recovers to +2 \u2014 the post-behavioural correction that re-arms relevance while rigor holds.',
+      svg: pol1DFig5({ aria: 'A two-line chart from 1930 to 1975: a teal rigor line rising from plus 1 to plus 6 and flat-topping, a dashed red relevance line falling from plus 4 to minus 4 at the 1969 marker labelled the Credo relevance and action, then recovering to plus 2; the region below zero is shaded and labelled minus 4 the relevance deficit; footnote: stylized units, our own census.' }),
+    },
+    { kind: 'heading', text: 'Easton 1969: the new revolution, credo by credo' },
+    {
+      kind: 'para',
+      text: 'September 1969, the American Political Science Association\u2019s annual meeting: David Easton \u2014 the frame-builder of 1965 \u2014 used the presidential address to declare the post-behavioural revolution in \u201cThe New Revolution in Political Science.\u201d The address\u2019s battle cries are the exam\u2019s quotable pair: RELEVANCE and ACTION. The complaint behind them: a discipline that had industrialised its methods was drifting from the big problems of the time \u2014 war, poverty, injustice, the cities \u2014 and the drift was not a method\u2019s fault but a purpose\u2019s. Figure 5 draws the complaint: the rigor stock at its height, the relevance line in its deficit.',
+    },
+    {
+      kind: 'para',
+      text: 'The Credo\u2019s substance organises into five commitments the exam paraphrases: (i) substance comes FIRST \u2014 the discipline\u2019s questions should come from the large problems, not from the instruments\u2019 convenience; (ii) the behavioural research\u2019s meaning must be examined \u2014 technique without purpose is idle, purpose without technique is empty; (iii) the discipline\u2019s work has STAKES \u2014 the researcher is part of the political process and cannot be a bystander to it; (iv) the VALUE-FREE posture is abandoned as a claim of innocence \u2014 knowledge is not neutral in its uses, and knowing one\u2019s values beats disowning them; (v) the discipline should be POLITICIZED in this precise sense \u2014 engaged with the great social issues \u2014 without abandoning its tools.',
+    },
+    {
+      kind: 'para',
+      text: 'The nuance the exam\u2019s honest answer keeps: the revolution is a CORRECTION, not an abolition. Easton built the behavioural era\u2019s grandest frame and then asked it what it was for \u2014 the post-behavioural turn keeps the survey, the sample and the systems language, and re-points them at the problems. The exam\u2019s trap item calls 1969 anti-science; the register\u2019s answer is the address\u2019s own: rigor must be joined to relevance, and the seesaw\u2019s correction (the relevance line\u2019s recovery to +2 while rigor holds) is the discipline\u2019s standing shape after it.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'The two battle cries, defined',
+      text: 'RELEVANCE: the discipline\u2019s questions are chosen by the significance of the problems \u2014 the work answers to the society that bears the outcomes. ACTION: the researcher\u2019s knowledge carries into the process \u2014 the study of politics is part of politics\u2019s life, not an observation post outside it. Thus the Credo\u2019s shape: purpose re-admitted at the front door, method retained in the workshop \u2014 the pair the exam quotes as the post-behavioural turn\u2019s charter.',
+    },
+    { kind: 'heading', text: 'The traditional-modern pairing, tabled' },
+    {
+      kind: 'para',
+      text: 'The exam\u2019s compare-and-contrast item on the approaches rewards a table the candidate can rebuild from memory, and the census\u2019s honest version prices each mood\u2019s question, method and classic limit side by side. The table\u2019s reading is the cumulative law again: no row is a grave \u2014 each is a register still in use, and the modern discipline\u2019s work is the mix the shelf census priced (22 quantitative, 13 qualitative, 5 formal on our own 40-study shelf, a 55% quantitative share). Read the table DOWN for the approaches and ACROSS for the exam\u2019s dimensions \u2014 question, method, landmark, limit.',
+    },
+    {
+      kind: 'table',
+      caption: 'The approaches\u2019 pairing table: question, method, landmark and limit for each mood of the census.',
+      head: ['Approach', 'The question it licenses', 'The method it trusts', 'The landmark to quote', 'The limit it must own'],
+      rows: [
+        ['Normative', 'What OUGHT the state be?', 'Conceptual argument, derivation', 'Rawls 1971; Nozick 1974', 'Thin direct evidence about what IS'],
+        ['Institutional', 'How is the machinery built?', 'Formal-legal description, comparison', 'The comparative-government register', 'Misses the informal forces'],
+        ['Behavioural', 'What do actors actually DO?', 'Survey, sampling, statistics', 'Truman 1951; Dahl 1961', 'Purpose drifts from the problems'],
+        ['Post-behavioural', 'What is the work FOR?', 'All instruments, re-pointed', 'Easton\u2019s 1969 address', 'The engagement it demands is costly'],
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'The table\u2019s exam use is the one-line distinguish: any two approaches, one difference each on question and method. The normative-institutional pair splits on ought versus is-described; the institutional-behavioural pair splits on the formal text versus the measured act; the behavioural-post-behavioural pair splits on purpose admitted versus purpose refused. The candidate who carries the table can answer the foundations register\u2019s full battery \u2014 and the table\u2019s fourth row is the discipline\u2019s own reminder that the census is still open: the approaches\u2019 next mood is priced by the problems the era names.',
+    },
+    { kind: 'heading', text: 'The census\u2019s bridge to seat E' },
+    {
+      kind: 'para',
+      text: 'The approaches choose the QUESTIONS; the methods choose the TOOLS \u2014 and the unit\u2019s last lesson prices the tools. Seat E walks the five-move cycle (question, hypothesis, design, evidence, inference), the variable and hypothesis census, the designs\u2019 portfolio, the sampling frame and its 1936 catastrophe, and the reliability-validity pairing \u2014 the craft every approach in this census borrows when it goes to work. The behavioural mood is seat E\u2019s heaviest customer (the survey and the sample are its instruments); the post-behavioural mood is its conscience (the tools serve the problems); the normative and institutional moods are its suppliers (the concepts and the structures the craft measures).',
+    },
+    {
+      kind: 'para',
+      text: 'The bridge\u2019s exam form is the method-identification item: a study\u2019s abstract is quoted, and the candidate names the approach (by its question) AND the method (by its tool) in one line each. The drill\u2019s rule \u2014 the approach is named by the question asked, not by the data used \u2014 extends here: the method is named by the tool used, not by the topic studied. A survey of attitudes is behavioural method; the question it answers (who gets what? what ought to be?) decides the approach. The two answers together are the discipline\u2019s full self-description, and this unit\u2019s last lesson earns them their craft.',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'Normative approach', def: 'The discipline\u2019s oldest mood: argues what the state OUGHT to be with conceptual craft \u2014 definitions, derivations, distinctions; revived at the centre by Rawls\u2019s 1971 theory of justice.' },
+        { term: 'Rawls\u2019s veil of ignorance', def: 'The original position\u2019s device: choose society\u2019s principles before knowing which person in it you would be \u2014 the disinterested chooser\u2019s test for justice as fairness (1971).' },
+        { term: 'Entitlement theory', def: 'Nozick\u2019s 1974 reply: a holding is just if its acquisition and transfer history is just \u2014 the historical reading of justice against Rawls\u2019s patterned reading; the minimal state as ceiling.' },
+        { term: 'Chicago school', def: 'Merriam\u2019s 1920s-30s laboratory: the first systematic voting studies and the training of the empirical generation \u2014 the behavioural tide\u2019s founding program.' },
+        { term: 'Value-free posture', def: 'The behavioural creed\u2019s claim that facts and values separate cleanly in research \u2014 abandoned as a claim of innocence by the 1969 Credo, which asks the researcher to know and own the values in use.' },
+        { term: 'Polyarchy', def: 'Dahl\u2019s New Haven reading (Who Governs?, 1961): different actors lead on different issues \u2014 the pluralist distribution of influence the faces-of-power debate contested.' },
+        { term: 'Post-behavioural revolution', def: 'Easton\u2019s 1969 presidential address \u201cThe New Revolution in Political Science\u201d: the battle cries relevance and action \u2014 purpose re-admitted, method retained; a correction, not an abolition.' },
+        { term: 'New institutionalism', def: 'The late-century return of rules, routines and organisations into behavioural explanation \u2014 the institutional approach\u2019s afterlife inside the modern frame.' },
+      ],
+    },
+    {
+      kind: 'example',
+      title: 'Worked case: naming the approach from the abstract',
+      statement: 'Three study abstracts, one line each: name the approach by its question and the method by its tool. (i) A survey of 2,000 voters on redistribution attitudes. (ii) A comparison of two constitutions\u2019 emergency clauses. (iii) A derivation of what a just war requires.',
+      steps: [
+        '(i) The tool is the sample survey \u2014 behavioural method; the question (who gets what?) is Lasswell\u2019s distribution charter \u2014 the behavioural approach.',
+        '(ii) The tool is formal-legal comparison \u2014 the institutional method; the question (how is the machinery built?) \u2014 the institutional approach.',
+        '(iii) The tool is conceptual derivation \u2014 the normative method; the question (what ought to be?) \u2014 the normative approach.',
+        'The double rule holds in all three: approach by question, method by tool \u2014 and the abstract that mixes a survey with a justice derivation is the census\u2019s own cumulative form, not a confusion.',
+      ],
+    },
+    { kind: 'heading', text: 'The systems frame, arrow by arrow' },
+    {
+      kind: 'para',
+      text: 'Easton\u2019s 1965 schematic earns the arrow-by-arrow reading the exam\u2019s placement items demand. The INPUT arrow carries two families the exam pairs: DEMANDS \u2014 the claims society presses on the system (for goods, services, rights, remedies, reductions) \u2014 and SUPPORTS \u2014 the resources the system lives on (compliance, taxes, participation, legitimacy\u2019s belief, the flag\u2019s salutes). A system\u2019s health is read off both at once: a demand overload with thinning supports is the classic crisis signature \u2014 the machinery converts claims faster than the society renews its loyalty. The conversion box is the system\u2019s itself: the legislatures, courts, ministries and councils that turn inputs into decisions \u2014 the institutional machinery the census\u2019s second mood described, now embedded as the frame\u2019s workshop.',
+    },
+    {
+      kind: 'para',
+      text: 'The OUTPUT arrow carries the authoritative allocations \u2014 decisions that BIND because the system issues them: statutes, rulings, budgets, orders, treaties. The frame\u2019s genius is the fourth arrow: FEEDBACK, where today\u2019s outputs reshape tomorrow\u2019s environment (a fare hike changes commuting; a subsidy changes planting) and return as tomorrow\u2019s inputs (the riders\u2019 new demands, the farmers\u2019 new claims). The loop converts politics from a one-way pipeline into a regulated circuit \u2014 and the exam\u2019s placement item works because every policy case touches all four arrows in turn: the demand, the conversion, the allocation, the consequence coming back.',
+    },
+    {
+      kind: 'para',
+      text: 'The frame\u2019s honest limits are the exam\u2019s critical items: it describes the machine\u2019s FORM without pricing the machine\u2019s HANDS (who controls the conversion is the power question seat A opened); its \u201callocation of values\u201d formula is broad enough to need the normative mood\u2019s distinctions to say what SHOULD be allocated; and the systems language\u2019s neutrality (input, output, feedback) can mask the conflict the behavioural data itself records. The census\u2019s cumulative reading absorbs each limit: the frame is the behavioural era\u2019s grand MAP, and the map\u2019s blank spaces are exactly the rooms the other moods furnish.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Demands against supports, in one frame',
+      text: 'Demands are claims ON the system \u2014 what society asks it to do. Supports are the system\u2019s INCOME \u2014 compliance, taxes, participation and the belief that the machinery is owed obedience (seat B\u2019s legitimacy, drawn as an input). Thus the frame\u2019s health rule: outputs must answer demands fast enough, and demands must be pressed gently enough, for supports to renew \u2014 the exam\u2019s one-line reading of any system\u2019s crisis.',
+    },
+    {
+      kind: 'example',
+      title: 'Worked case: the drought year on the four arrows',
+      statement: 'A monsoon fails; farmers demand relief; the ministry notifies a loan waiver; opposition parties question the waiver\u2019s cost; the next season\u2019s sowing recovers. Place every event on Easton\u2019s arrows.',
+      steps: [
+        'The farmers\u2019 relief demand: INPUT \u2014 a demand (pressed with supports: the votes and compliance the community withholds or grants).',
+        'The ministry\u2019s weighing and notification: the SYSTEM\u2019s conversion, then the OUTPUT \u2014 the authoritative allocation (a binding waiver rule).',
+        'The opposition\u2019s cost question: a new INPUT \u2014 a demand about the allocation itself (the frame\u2019s politics lives in this recursion).',
+        'The next season\u2019s sowing: FEEDBACK \u2014 the output becomes the environment (recovered planting) and returns as inputs (the next year\u2019s claims). Four arrows, one case, full marks.',
+      ],
+    },
+    { kind: 'heading', text: 'The dates\u2019 chain: the census as exam arithmetic' },
+    {
+      kind: 'para',
+      text: 'The census\u2019s dates assemble into the chain the exam\u2019s sequencing items price: 1936 \u2014 Lasswell\u2019s formula names the subject as distribution; 1951 \u2014 Truman\u2019s groups register the organised interests; 1961 \u2014 Dahl\u2019s New Haven census pluralises power; 1965 \u2014 Easton\u2019s frame boxes the system; 1969 \u2014 Easton\u2019s address re-points it; 1971 and 1974 \u2014 Rawls and Nozick revive the normative register in parallel. Two chains in fact: the EMPIRICAL chain (1936-1969, the methods\u2013instruments line) and the NORMATIVE revival (1971-1974, running at the same time as the post-behavioural correction). The exam\u2019s trick item interleaves the two chains and asks for order \u2014 the candidate who holds them SEPARATE never falls for it.',
+    },
+    {
+      kind: 'para',
+      text: 'The chain\u2019s reading also fixes the census\u2019s most misquoted pair: Lasswell\u2019s 1936 formula is the behavioural mood\u2019s CHARTER question (asked decades before the survey instrument matured), while Easton\u2019s 1965 frame is its LATE-CAREER schematic (built when the tide was already cresting). The formula precedes the frame by 29 years; the exam\u2019s match-the-following respects the gap. The same reading prices the 1969 address: post-behaviouralism is dated to September 1969 (the APSA meeting), not to the 1965 book \u2014 the address and the frame are five years apart and belong to different moods.',
+    },
+    {
+      kind: 'para',
+      text: 'The census\u2019s arithmetic closes the unit\u2019s second-last lesson with the shelf\u2019s own numbers restated: 40 studies, 22 quantitative, 13 qualitative, 5 formal, the 55% quantitative share \u2014 and the reading rule the whole lesson defends: the approaches are named by their QUESTIONS, the methods by their TOOLS, the dates by their REGISTERS (empirical or normative). The candidate who carries the chain, the table and the rule walks into the foundations register\u2019s full battery with every answer\u2019s spine already built.',
+    },
+    {
+      kind: 'para',
+      text: 'One closing habit seals the lesson\u2019s craft: when an exam question names an approach, answer in the approach\u2019s OWN register before criticising in any other. A normative question answered with survey tables, a behavioural question answered with conceptual derivation, an institutional question answered with movement history \u2014 each is the register-mismatch the examiner marks as confusion. The discipline\u2019s four moods are four ROOMS with four doors; the candidate enters through the right one, furnishes the room with its own tools, and only then borrows from the neighbours \u2014 the habit that converts the census from a memory list into a working discipline.',
     },
     {
       kind: 'quiz',
@@ -497,6 +703,12 @@ export const lessonPol1D: Lesson = {
               'The reconciling sentence: the post-behavioural turn keeps the instruments and re-asks their purpose \u2014 so one work can measure (behaviourally) and interrogate the measurement\u2019s purpose (post-behaviourally).',
             ],
             answer: 'Behavioural + post-behavioural; measure and interrogate the measuring.',
+            figures: [
+              {
+                caption: 'The approach-identification drill, filled: four quoted studies, four approaches \u2014 the dissertation\u2019s two chapters are the drill\u2019s third and fourth rows cohabiting one work.',
+                svg: pol1DSol2({ aria: 'Four drill rows: justice requires the veil of ignorance mapped to normative by conceptual argument; the statute vests the board mapped to institutional by structural reading; 62 percent split tickets mapped to behavioural by measured sample statistic; polling narrowness warps politics mapped to post-behavioural by the purpose question; footnote: name the approach by the question asked.' }),
+              },
+            ],
           },
         ],
       },

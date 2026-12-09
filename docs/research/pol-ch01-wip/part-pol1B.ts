@@ -60,7 +60,7 @@ const pol1BSvg = (w: number, h: number, label: string, body: string | string[]):
 
 /* B1 — Weber's three pure types */
 const pol1BFig1 = (o: { aria: string }): string => {
-  const W = 880, H = 430
+  const W = 880, H = 444
   const p: string[] = []
   p.push(pol1BTxt(440, 30, 'Weber\u2019s three pure types of legitimate rule (Economy and Society, 1922)', 13.5, c1B.ink, 'middle', '700'))
   const panels: Array<[number, string, string, string, string, string]> = [
@@ -88,7 +88,7 @@ const pol1BFig1 = (o: { aria: string }): string => {
     p.push(pol1BBar(x, base - h, 110, h, col, c1B.amber, 1.8))
     p.push(pol1BTxt(x + 55, base + 22, name, 11.5, c1B.tealInk, 'middle'))
   }
-  p.push(pol1BTxt(440, 412, 'institutionalised legitimacy outlives persons: the ladder is Weber\u2019s own succession problem solved', 12.5, c1B.orange, 'middle', '700'))
+  p.push(pol1BTxt(440, 430, 'institutionalised legitimacy outlives persons: the ladder is Weber\u2019s own succession problem solved', 12.5, c1B.orange, 'middle', '700'))
   return pol1BSvg(W, H, o.aria, p)
 }
 
@@ -102,13 +102,13 @@ const pol1BFig2 = (o: { aria: string }): string => {
   p.push(pol1BTxt(160, 156, 'A can move B', 11, c1B.tealInk, 'middle'))
   p.push(pol1BTxt(160, 174, '(seat A\u2019s relation)', 10.5, c1B.teal, 'middle'))
   p.push(pol1BArrow(265, 145, 300, 145, c1B.amber, 2.2))
-  p.push(pol1BTxt(283, 130, 'claimed', 10, c1B.amber, 'middle', '700'))
+  p.push(pol1BTxt(283, 92, 'claimed', 10, c1B.amber, 'middle', '700'))
   p.push(pol1BRrect(305, 100, 200, 90, 12, c1B.panel2, c1B.green, 1.8))
   p.push(pol1BTxt(405, 132, 'AUTHORITY', 13, c1B.ink, 'middle', '700'))
   p.push(pol1BTxt(405, 156, 'A may command B', 11, c1B.tealInk, 'middle'))
   p.push(pol1BTxt(405, 174, '(the right to rule)', 10.5, c1B.teal, 'middle'))
   p.push(pol1BArrow(510, 145, 545, 145, c1B.amber, 2.2))
-  p.push(pol1BTxt(528, 130, 'recognised', 10, c1B.amber, 'middle', '700'))
+  p.push(pol1BTxt(528, 92, 'recognised', 10, c1B.amber, 'middle', '700'))
   p.push(pol1BRrect(550, 100, 200, 90, 12, c1B.paper, c1B.orange, 1.8))
   p.push(pol1BTxt(650, 132, 'LEGITIMACY', 13, c1B.ink, 'middle', '700'))
   p.push(pol1BTxt(650, 156, 'B believes A\u2019s rule', 11, c1B.tealInk, 'middle'))
@@ -387,6 +387,125 @@ export const lessonPol1B: Lesson = {
         'Its failing key is EFFECTIVENESS: owed-ness decays with each failure \u2014 the belief\u2019s decay is the collapse\u2019s leading indicator.',
       ],
     },
+    { kind: 'heading', text: 'Weber\u2019s triad, case by case' },
+    {
+      kind: 'para',
+      text: 'The triad earns its exam weight case by case, ground first, so take each pure type at its texture. TRADITIONAL authority grounds obedience in the sanctity of age-old rules, and Weber\u2019s own subtypes give it three named costumes the papers quote. GERONTOCRATIC: the elders\u2019 council rules \u2014 obedience flows to age itself, the eldest deciding because the eldest have always decided. PATRIARCHAL: the household head\u2019s authority extended to the estate \u2014 the father\u2019s command inside the house scaled outward until the whole manor, and everyone on it, counts as family. PATRIMONIAL: the ruler\u2019s personal household staffed the state \u2014 servants become ministers, and the office is a personal grant, revocable at will, held at the master\u2019s pleasure. All three share one logic: obedience is owed to the person clothed in tradition, never to a rule standing above him.',
+    },
+    {
+      kind: 'para',
+      text: 'CHARISMATIC authority is the triad\u2019s storm. Its bearer may be the prophet with a revelation, the war leader with victories, the revolutionary founder with a vision \u2014 in every case obedience is owed to the PERSON and the gift, never to any office the person happens to occupy. The gift is held to be extraordinary, quasi-transcendent; followers do not comply because a procedure says so but because the leader\u2019s mission compels belief. That ground gives charisma its unmatched mobilising power and its two standing perils, which Weber named and the papers examine year after year. The first is SUCCESSION: the gift dies with its bearer, because a gift cannot be inherited, elected or appointed into another body. The second is THE EVERYDAY: charisma is a permanent emergency \u2014 it feeds on fresh miracles, founding energy and war, and starves in the ordinary administration of taxes, schools and drains.',
+    },
+    {
+      kind: 'para',
+      text: 'LEGAL-RATIONAL authority is the triad\u2019s settled answer to both perils. Obedience here is owed to the IMPERSONAL ORDER \u2014 to the office, not its holder: a minister\u2019s signature carries weight because the statute authorises the signature, and the signature outlives the minister. Weber read the modern BUREAUCRACY as legal-rational authority\u2019s carrier, and its salient marks are a standard exam list. THE WRITTEN FILE records every act; the JURISDICTIONAL SPHERE bounds each office to a defined competence; MERIT ENTRY fills offices by examination and qualification rather than birth or purchase; the SALARY detaches office-holding from personal profit; the HIERARCHY subordinates each lower office to a higher one in a fixed ladder. Together the marks build an authority that keeps working through succession, scandal and death \u2014 the machine-like quality Weber saw beneath every modern state.',
+    },
+    {
+      kind: 'callout',
+      tone: 'historical',
+      title: 'Weber\u2019s two texts, pinned for the papers',
+      text: 'The triad\u2019s home texts are exam-grade citations. \u201cPolitics as a Vocation\u201d, Weber\u2019s lecture of 1919, supplies two quotable anchors: the state\u2019s claim to the MONOPOLY OF LEGITIMATE PHYSICAL VIOLENCE within a territory, and the politician\u2019s ETHIC OF RESPONSIBILITY \u2014 answering for the foreseeable consequences of one\u2019s actions \u2014 set against the rival ethic of conviction. Economy and Society, published posthumously in 1922, carries the full typology of legitimate rule. Weber lived 1864-1920; the sociology outlived the sociologist by exactly the margin his own theory predicts \u2014 the deposit survived the person.',
+    },
+    { kind: 'heading', text: 'Routinisation\u2019s three deposits' },
+    {
+      kind: 'para',
+      text: 'The succession problem now gets its full mechanics. Charisma\u2019s ground is personal, so at the founder\u2019s death the belief\u2019s anchor is gone \u2014 and a movement that cannot answer \u201cwho commands now?\u201d dissolves at the graveside. The escape is ROUTINISATION: the personal gift must be DEPOSITED into a carrier the movement can obey after the person. Weber\u2019s own category is the clue \u2014 charisma is unstable precisely because it is not everyday; routinisation is charisma\u2019s conversion into an everyday, durable form. The exam\u2019s sharp question is not whether a movement routinises \u2014 every surviving one does \u2014 but WHICH DEPOSIT it chooses, because each deposit buys a different stability at a different price.',
+    },
+    {
+      kind: 'para',
+      text: 'Three deposits do the work. Deposit into OFFICE: a succession rule selects the next holder, and the papal conclave is the clean case \u2014 the office survives every occupant, and the successor\u2019s claim is regenerated by the rule itself rather than inherited from the man. Deposit into TEXT: the founder\u2019s words become canon, and the movement obeys the book \u2014 party programmes, founding scriptures and constitutions all travel this route, and the Interpreter (the congress, the clergy, the judiciary) inherits real power as the text\u2019s authorised reader. Deposit into LINEAGE: hereditary transfer, the dynastic route \u2014 the heir carries the founder\u2019s aura in the blood, which is charisma\u2019s deposit closest to traditional authority. Every deposit converts the personal into the durable; none reproduces the gift itself \u2014 the residual always decays, which is why routinised movements live partly on memory.',
+    },
+    {
+      kind: 'para',
+      text: 'For the exam, price each deposit\u2019s stability. The OFFICE deposit buys the cleanest succession \u2014 a rule that fires every time \u2014 at the price of permanent contest over who counts the rule\u2019s votes. The TEXT deposit buys doctrinal permanence \u2014 the founder\u2019s voice is quotable forever \u2014 at the price of interpretation wars, since the book cannot answer back and its authorised readers gain a veto. The LINEAGE deposit buys immediate, automatic transfer \u2014 the heir already exists at the founder\u2019s death \u2014 at the price of heir quality: the blood carries the claim whether or not it carries the capacity, and a weak heir spends the deposit fast. The standard paper asks you to name the deposit AND the price; the answer that names only the deposit is half an answer.',
+    },
+    {
+      kind: 'callout',
+      tone: 'insight',
+      title: 'One movement, three futures',
+      text: 'The same founder\u2019s death can route three ways: the conclave\u2019s office, where a rule picks the successor; the canon\u2019s text, where the book outlives the prophet; or the dynasty\u2019s lineage, where the heir inherits the claim. Real movements mix deposits \u2014 a party programme (text) read by a permanent chairmanship (office) passed down a ruling family (lineage) \u2014 and the exam answer identifies which deposit is doing the stabilising work in the case at hand, and what that choice costs.',
+    },
+    { kind: 'heading', text: 'The quadrant\u2019s dynamics' },
+    {
+      kind: 'para',
+      text: 'The quadrant\u2019s axes turn at different speeds, and that asymmetry is the dynamics the papers examine. EFFECTIVENESS is delivery \u2014 order on the streets, growth in the accounts, services at the counter \u2014 and it can collapse in a quarter: a recession, a war loss or a fuel shock shows in the ledger almost at once. LEGITIMACY is the settled belief that the institutions are the RIGHT ones, and it erodes over years, not quarters. Seymour Martin Lipset\u2019s formulation in Political Man (1960) is the pinned definition: legitimacy involves the capacity of the system to engender and maintain the belief that the existing political institutions are the most appropriate ones for society. Note the two verbs \u2014 ENGENDER and MAINTAIN: the belief must be created and then kept, a stock that leakage drains slowly but continuously, and no quarter\u2019s numbers repair it.',
+    },
+    {
+      kind: 'para',
+      text: 'The speed asymmetry produces the PERFORMANCE-LEGITIMACY TRAP. A regime that rules on delivery alone has mortgaged its survival to every recession: its owed-ness is rented, not owned, and when delivery stops nothing remains owed \u2014 the belief stock was never built, so there is nothing to draw down. The trap\u2019s cruelty is sequencing: performance is spent daily while legitimacy accumulates across decades, and the regime that treats the first as a substitute for the second discovers at the first downturn that gratitude, interest and even fear are perishable currencies. Booms, growth miracles and reconstruction surges are the classic stage-setting; the exam vignette shows the boom ending and asks what remains beneath the delivery line. The correct answer is whatever legitimacy was banked \u2014 possibly nothing \u2014 and the essay mark turns on saying WHY nothing: delivery bought gratitude, never owed-ness.',
+    },
+    {
+      kind: 'para',
+      text: 'The dynamics also separate two diagnoses the papers keep adjacent. An EFFECTIVENESS CRISIS is a delivery failure the regime can survive IF it is owed: the loved failure weathering a depression still commands queues, sacrifices and patience, because the belief that the institutions are right funds a loan of time. A LEGITIMACY CRISIS is the owed-ness itself contested: obedience evaporates even where delivery continues, because the ruled no longer believe the institutions are the most appropriate ones \u2014 the regime\u2019s clock runs out regardless of the quarter\u2019s numbers. The diagnostic question is always the same: is the crowd angry at the OUTPUT or at the ORDER? Anger at output is survivable; anger at the order converts any accident \u2014 a crash, a scandal, a lost war \u2014 into a general crisis, because the belief that filtered bad news is already gone.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Effectiveness crisis versus legitimacy crisis',
+      text: 'An EFFECTIVENESS CRISIS is a failure of delivery \u2014 output collapses while owed-ness holds \u2014 and is survivable wherever legitimacy is banked, because the belief lends the regime time to repair. A LEGITIMACY CRISIS is the failure of the belief itself: the institutions\u2019 rightness is contested, compliance is withdrawn even where output continues, and no quarterly recovery repairs it. The first is an accounting problem the regime can ride out; the second is a conversion failure \u2014 and only the second is named a legitimacy crisis in the exam register.',
+    },
+    { kind: 'heading', text: 'Recognition politics: the de jure ledger' },
+    {
+      kind: 'para',
+      text: 'De jure recognition enters the papers as two distinct acts the exam keeps deliberately adjacent, and conflating them is the standard trap. RECOGNITION OF STATES admits a new member into the family of states \u2014 declaring that an entity with territory, population and a government IS a state; this is the act seat C studies as external sovereignty\u2019s gate. RECOGNITION OF GOVERNMENTS admits that a particular regime speaks for a state that already exists \u2014 the state\u2019s membership is not in question, only who holds its voice. A coup or a revolution raises the second question while the first stays closed: the state does not become a new state because its government changed. Seat B\u2019s ledger records both acts, and the doctrine question \u2014 the papers\u2019 favourite here \u2014 is what each act SHOULD say when it is made.',
+    },
+    {
+      kind: 'para',
+      text: 'Three named doctrines answer the same question \u2014 what does recognition say? \u2014 differently, and the exam\u2019s standard item asks you to pair each doctrine with its answer. The TOBAR DOCTRINE (1907), from the Ecuadorian jurist Carlos Tobar, makes recognition judge LEGITIMACY OF ORIGIN: governments that seized power unconstitutionally should be withheld recognition \u2014 recognition becomes a certificate of legal descent. The STIMSON DOCTRINE (1932), named for US Secretary of State Henry Stimson and Japan\u2019s Manchukuo, makes recognition REFUSE CONQUEST: territorial changes achieved by force earn no recognition \u2014 non-recognition as the protest that conquest confers no title. The ESTRADA DOCTRINE (1930), from Mexico\u2019s foreign secretary Genaro Estrada, makes recognition judge NOTHING: keep or withdraw envoys without announcing recognition or its denial \u2014 the non-intervention reading, declining to grade other peoples\u2019 governments at all.',
+    },
+    {
+      kind: 'para',
+      text: 'The three doctrines share one grammar and differ in verdict. Each asks what recognition\u2019s utterance DOES: Tobar turns it into a certificate of constitutional birth; Stimson turns its refusal into a veto on armed annexation; Estrada turns the whole utterance into an intervention to be avoided. Notice the direction of travel across the trio \u2014 from judging how a government arose, to judging what it took, to judging nothing at all and merely staffing or recalling an embassy: the de jure ledger shrinking from a moral register into a protocol. For the exam, drill the pairing \u2014 doctrine, year, author, one-line answer \u2014 and then practise the vignette form: a government recognised, withheld or merely received, and the question of which doctrine the handling exemplifies. The pairings are pure recall once drilled, and the recall is the whole mark.',
+    },
+    {
+      kind: 'callout',
+      tone: 'exam',
+      title: 'Exam corner: the doctrine pairing table',
+      text: 'The recognition item is a matching exercise. TOBAR (1907): withhold recognition from unconstitutional seizures. STIMSON (1932): non-recognition of conquest \u2014 Manchukuo is the name-case. ESTRADA (1930): no recognition pronouncements at all; envoys are kept or withdrawn without ceremony. The recurring trap is reading Tobar as non-recognition of conquest (that is Stimson) or Estrada as a rule about unconstitutional seizures (that is Tobar). Pair the doctrine with WHAT RECOGNITION SAYS and the item converts every time.',
+    },
+    { kind: 'heading', text: 'The failures\u2019 case grid, filled' },
+    {
+      kind: 'para',
+      text: 'The three conversion failures now receive their diagnostic protocols, one per cell of the grid. THE USURPER \u2014 power without authority: he holds the guns and is owed nothing; the CLAIM exists, the RIGHT does not. The protocol reads seat A\u2019s registers: compliance is purchased every day, so the force and subsidy lines never shrink; obedience evaporates at the first guard defection; and the vocabulary of right is borrowed \u2014 the usurper votes himself a presidency because the presidency\u2019s costume is the only one the stage owns. Watch for the PLEBISCITE-AFTER-COUP, the mint\u2019s counterfeit: a counted affirmation staged after the seizure, trying to backdate a right onto a fact. The counterfeit fails the diagnostic precisely because authority cannot be minted retrospectively \u2014 belief in owed-ness is grown, not printed, and a ballot held under the guns measures the guns.',
+    },
+    {
+      kind: 'para',
+      text: 'THE PAPER OFFICE \u2014 authority without legitimacy: the legal form is intact and the belief is gone. This is the imposed client of the earlier grid at its fullest development: the constitution stands, the decrees are gazetted, the judges sign \u2014 and none of it moves the street, because commands that are PUBLISHED are not thereby OBEYED. The protocol measures the widening gap between the GAZETTE and the STREET: the formal register of what is decreed diverges from the behavioural register of what is actually done, paid and queued for. When the two registers separate, the offices still issue authority\u2019s paper while the society no longer supplies legitimacy\u2019s belief \u2014 a regime legal everywhere and owed nowhere, which is the exact case that breaks any identification of legitimacy with legality.',
+    },
+    {
+      kind: 'para',
+      text: 'THE EXILE \u2014 legitimacy without power: owed everywhere, commanding nothing. The government-in-exile keeps the DE JURE ledger while another holds the DE FACTO: embassies may still receive its envoys, its claim may still be taught in schools abroad, and yet it collects no taxes and commands no police. The protocol reads the two ledgers separately and finds them held by different hands \u2014 which is why seat C\u2019s sovereignty questions stay alive exactly here: is the state extinct, occupied, or merely voiceless? The exile\u2019s danger is decay, the exile\u2019s dilemma of the quadrant \u2014 owed-ness cannot survive endless failure; its asset is time bought on banked belief. The decisive diagnostic question: does any constituency still treat the exile\u2019s word as the state\u2019s word? While one classroom, one chancellery or one court does, the claim lives.',
+    },
+    {
+      kind: 'example',
+      title: 'Worked case: the two-ledger diagnostic',
+      statement: 'One hypothetical country, Marovia: the capital falls, a general rules from the palace, the constitutional cabinet operates from a hotel abroad, and the decrees of both sides are printed daily. Run all three failure diagnostics in order.',
+      steps: [
+        'Step one \u2014 the usurper test on the palace: the general holds the guns and the treasury and is owed nothing, and his staged plebiscite-after-coup is the mint\u2019s counterfeit \u2014 the cell reads POWER WITHOUT AUTHORITY.',
+        'Step two \u2014 the paper-office test on the palace\u2019s ministries: the Gazette prints decrees the street ignores; the form is legal, the belief is absent \u2014 the cell reads AUTHORITY WITHOUT LEGITIMACY, with the widening Gazette-street gap as the leading indicator.',
+        'Step three \u2014 the exile test on the hotel cabinet: it collects no taxes and commands no police, yet embassies still receive it and schools abroad still teach its claim \u2014 the cell reads LEGITIMACY WITHOUT POWER, the de jure ledger held while the de facto belongs to another.',
+        'Step four \u2014 the verdict: three cells of one grid occupied at once, by three different hands; the failures are separable, and naming WHICH cell a vignette occupies is the exam\u2019s standard ask.',
+      ],
+    },
+    {
+      kind: 'para',
+      text: 'What the grid means for the exams is best stated as a reading protocol. The question\u2019s standard form hands you a case vignette \u2014 a seizure, a hollowed client, a rump cabinet abroad \u2014 and asks you to NAME THE FAILURE. The mark scheme wants the cell\u2019s name in conversion-chain terms (which ledger is missing, which conversion broke), one line of evidence quoted from the vignette, and the consequence (what the regime must now do: earn belief, repair delivery, or live on the banked stock). Answers that merely retell the story earn nothing; the diagnosis is the answer, and the grid is its marking scheme. Rehearse the chain phrasing until it is reflexive \u2014 power without authority, authority without legitimacy, legitimacy without power \u2014 because the phrase itself carries most of the mark.',
+    },
+    {
+      kind: 'para',
+      text: 'Practise the vignettes as a trio, because the papers deliberately blur them. The usurper case is diagnosed by what he LACKS \u2014 the right; the paper-office case by the GAP between form and belief; the exile case by what he RETAINS \u2014 the claim \u2014 against what he lost, the fact. If the vignette shows force without belief, name the first cell; legal form without belief, the second; belief without force, the third. Note also the grid\u2019s quiet essay lesson: the three failures are separable, which is why a regime can repair one layer (an election restores the paper office\u2019s legality) while the real wound \u2014 owed-ness \u2014 stays open. Seat E\u2019s worked standards build on exactly this protocol, and the recognition doctrines of the last section are its de jure appendix.',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'patrimonialism', def: 'The traditional subtype in which the ruler\u2019s personal household staffs the state: offices are the master\u2019s personal grants, revocable at will, and administration follows the household\u2019s logic of favour, proximity and loyalty rather than any rule standing above the ruler.' },
+        { term: 'charisma', def: 'Weber\u2019s ground of obedience located in belief in a leader\u2019s exceptional, quasi-transcendent gift: commands are owed to the person and the mission, not to any office \u2014 a ground that mobilises completely, succeeds badly, and starves in the everyday.' },
+        { term: 'routinisation of charisma', def: 'The conversion of a founder\u2019s personal authority into durable institutional form \u2014 deposited into an office with a succession rule, a canonical text, or a hereditary lineage \u2014 so that the movement survives the person; charisma\u2019s only exit into the everyday.' },
+        { term: 'performance legitimacy', def: 'The condition of a regime whose owed-ness rests on delivery alone \u2014 growth, order, services \u2014 rather than settled belief: survival is mortgaged to every recession, since when delivery stops nothing remains owed. Lipset\u2019s quadrant names the trap.' },
+        { term: 'de jure recognition', def: 'The formal acknowledgement that a state exists in the family of states, or that a government speaks for an existing state \u2014 the right-side ledger seat C studies: the doctrines of Tobar, Stimson and Estrada name what the acknowledgement may say.' },
+        { term: 'legitimacy crisis', def: 'The crisis in which the settled belief that existing institutions are the most appropriate ones is itself contested \u2014 owed-ness withdrawn even where delivery continues. Distinct from an effectiveness crisis, a delivery failure a legitimate regime can survive.' },
+      ],
+    },
     {
       kind: 'quiz',
       
@@ -531,6 +650,12 @@ export const lessonPol1B: Lesson = {
               'The diagnosis in Lipset\u2019s keys: legitimacy near zero regardless of the papers.',
             ],
             answer: 'Authority without legitimacy; the owed-ness belief never formed.',
+            figures: [
+              {
+                caption: 'The conversion failures\u2019 case grid: the client regime sits in the middle cell \u2014 authority\u2019s papers signed, legitimacy\u2019s belief absent \u2014 between the usurper (power without authority) and the exile (legitimacy without power).',
+                svg: pol1BSol1({ aria: 'A three-cell case grid: power no authority the usurper who commands the streets and is owed nothing; authority no legitimacy the imposed client whose papers are signed while the belief is absent; legitimacy no power the exile whose belief survives while the territory does not; footnote: name the cell then state which conversion failed.' }),
+              },
+            ],
           },
           {
             q: 'Compute the succession ladder\u2019s logic: why does charismatic authority face a crisis at the founder\u2019s death while legal-rational does not?',

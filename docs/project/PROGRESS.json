@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (RUN 149 close, maths lane — coordinate-geometry ch.1 CLOSED COMPLETE 6/6: the two outstanding seats cg102+cg106 landed this fire, the chapter verified 102/102 and shipped; book in-progress 1/13)",
+  "updated": "2026-12-09 (exam-gap RUN 6 RESUME: political-science ch.1 CLOSED COMPLETE 5/5 — the humanities shelf's first written chapters; clat+cds researched; 589 written on the merged line with cg149)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -2133,7 +2133,7 @@
     "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
     "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
   },
-  "lastCompleted": "cs lane RUN 31 (2026-12-08): digital-logic-design ch.8 'Asynchronous and Pulse-Mode Circuits' CLOSED COMPLETE 4 of 4 in one run (~46,399 chapter words; verify-cs-dld-ch08 153/153; e2e-cs31 ALL PASS; DLD ch.1-8, 45 lessons)",
+  "lastCompleted": "exam-gap lane RUN 6 RESUME (2026-12-09): political-science ch.1 'What Is Politics?' CLOSED COMPLETE 5 of 5 (31,164 chapter words; verify-pol-ch01 36/36; e2e-pol1 180 PASS)",
   "run55Extras": {
     "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
     "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -3874,5 +3874,14 @@
     "gates": "lint clean; touched-surface tsc clean (maths lane); lib:pack + lib:check PASS 584 lessons / 4,108,608 words; routes 200 x6 + book; served KaTeX/raw-dollar probes clean",
     "ridersDeferred": "quiz-click e2e battery x6 + VLM light+dark sweep (the OOM-wall precedent) ride the next fire",
     "next": "ch.2 'Straight Lines' (the whole-chapter swarm), riders first"
+  },
+  "examGapRun6Resume": {
+    "date": "2026-12-09",
+    "lane": "exam-gap (job 555249 re-fire, the resume of run 6)",
+    "unit": "humanities / political-science ch.1 What Is Politics? CLOSED COMPLETE 5/5 — 31,164 counted words (floors 6,010/6,498/6,049/6,067/6,540); engines A 31/31, B-E 26/26; pin 36/36; verify-pol-ch01 36/36; solution figures embedded 3/3/3/3/3; assembled ch-01.ts 354,150 chars byte-pass-through + book.ts IN-PROGRESS; keys [4,1,3,2,0]/[2,4,0,1,3]/[1,0,3,4,2]/[3,2,0,1,4]/[0,1,2,3,4] pairwise-distinct",
+    "gates": "lint 0 errors; tsc 0 (baseline cleared); lib:pack+check PASS 583 written (+5); routes 200 x5; SVG audit 0 issues x23 after the 8-finding fix cycle; e2e-pol1 180 PASS / 0 FAIL (desktop+390+dark x5, quiz 5/5 live x15); coverage 785/785; toc 4023/4023",
+    "infra": "dev-server OOM wall (5 kills) routed around via bun run build + bun run start on :3000; the pack-before-rebuild law caught (the lesson pages serve the packed db)",
+    "research": "clat + cds upgraded adjacent -> researched (official consortium + UPSC pattern, sourceUrls logged); ies-iss coverageMap repaired; 43 researched / 62",
+    "next": "rotation slot 7: engineering/thermodynamics ch.1, subject to the eng-lane collision check at STATE time"
   }
 }

@@ -1377,3 +1377,9 @@ server.log
 !/scripts/fig71-e2e.mjs
 !/scripts/fig71-retry-capture.sh
 !/scripts/verify-fm-71-figures.py
+
+# EXAM-GAP RUN 6 RESUME (political-science ch.1 close): the assembler + verifier + E2E grid
+!/scripts/assemble_pol1.py
+!/scripts/verify-pol-ch01.ts
+!/scripts/e2e-pol1.sh
+!/scripts/e2e-pol-lesson.page.js

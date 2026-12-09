@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
- * STATUS: PLANNED (Humanities & Social Sciences full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 53 planned lessons, zero written. Lesson ids will use the `pol-` prefix
- * (verified unused across all existing lesson ids).
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 6 + resume, 2026-12-09) — ch.1 'What Is
+ * Politics?' COMPLETE (5/5 lessons, the ALL-SUBJECTS rotation slot 6, the
+ * humanities shelf's first written chapters). Chapters 2-10 planned. Lesson ids
+ * use the `pol-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -18,22 +20,7 @@ import type { Book, Chapter } from '../../../types'
  * - UPSC CSE GS Paper II (read in full this pass — lines 1-16 route here); the PSIR optional Paper I register (read this pass — nextias.com/sleepyclasses PDFs); UGC NET Political Science units 1-4 (the unit register checked this pass); AP United States Government and Politics (the five-unit register read this pass — the comparative glance).
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'what-is-politics',
-    title: 'What Is Politics?',
-    summary:
-      'The discipline\u2019s first question answered four ways: politics as the exercise of power (the faces-of-power debate — the second and third faces priced), as the machinery of government, as the public sphere\u2019s deliberation, as the allocation of values (Easton); authority\u2019s types and legitimacy\u2019s claim; the state\u2019s definition and its sovereignty; and the approaches\u2019 census — normative against empirical, behavioural, institutional, the political-economy lens — with the science\u2019s method honestly cross-referenced to the Mathematics shelf\u2019s statistics book.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Power and Its Faces',
-      'Authority and Legitimacy',
-      'The State and Sovereignty',
-      'The Approaches\u2019 Census',
-      'Unit 2: Research Methodology and Methods',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'the-concepts-of-theory',
@@ -194,7 +181,7 @@ export const politicalScience: Book = {
   discipline: 'humanities',
   level: 'Secondary school civics → university political science + UPSC/state-PSC/UGC-NET readiness',
   description: 'The discipline in one arc. What politics is (power, authority, legitimacy, the state\u2019s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy\u2019s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution\u2019s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf\u2019s Ethics for public-values register.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#0e7490', '#155e75'],
   chapters,
 }

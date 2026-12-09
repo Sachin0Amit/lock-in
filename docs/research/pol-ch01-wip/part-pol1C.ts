@@ -60,7 +60,7 @@ const pol1CSvg = (w: number, h: number, label: string, body: string | string[]):
 
 /* B1 — Montevideo Article 1: the four qualifications */
 const pol1CFig1 = (o: { aria: string }): string => {
-  const W = 880, H = 400
+  const W = 920, H = 400
   const p: string[] = []
   p.push(pol1CTxt(440, 30, 'Montevideo Convention Article 1 (signed 26 Dec 1933; in force 26 Dec 1934)', 13.5, c1C.ink, 'middle', '700'))
   p.push(pol1CTxt(440, 54, 'the state as a person of international law should possess:', 12, c1C.tealInk, 'middle'))
@@ -80,17 +80,17 @@ const pol1CFig1 = (o: { aria: string }): string => {
   }
   p.push(pol1CTxt(440, 250, 'the FOURTH qualification is the political one: capacity for relations presumes', 12, c1C.orange, 'middle', '700'))
   p.push(pol1CTxt(440, 270, 'recognition \u2014 the de jure ledger of seat B drawn into international law', 12, c1C.orange, 'middle', '700'))
-  /* scale bars: population + territory spans */
+  /* scale bars: population + territory spans (labels ride BESIDE their bars, never on them) */
   const base = 340, scaleP = 0.00008, scaleT = 0.0000018
-  p.push(pol1CLine(80, base, 800, base, c1C.ink, 1.8))
+  p.push(pol1CLine(80, base, 840, base, c1C.ink, 1.8))
   p.push(pol1CBar(110, base - 1, 90, 12, c1C.teal, c1C.amber, 1.6))
-  p.push(pol1CTxt(155, base - 10, 'microstate ~10,000 people', 9.5, c1C.tealInk, 'middle'))
+  p.push(pol1CTxt(210, base + 9, 'microstate ~10,000 people', 9.5, c1C.tealInk, 'start'))
   p.push(pol1CBar(110, base - 24, 90, 12, c1C.orange, c1C.amber, 1.6))
-  p.push(pol1CTxt(155, base - 33, 'India 1,408 million', 9.5, c1C.orange, 'middle'))
+  p.push(pol1CTxt(210, base - 15, 'India 1,408 million', 9.5, c1C.orange, 'start'))
   p.push(pol1CBar(560, base - 1, 60, 12, c1C.teal, c1C.amber, 1.6))
-  p.push(pol1CTxt(590, base - 10, 'Vatican 0.44 km\u00b2', 9.5, c1C.tealInk, 'middle'))
+  p.push(pol1CTxt(630, base + 9, 'Vatican 0.44 km\u00b2', 9.5, c1C.tealInk, 'start'))
   p.push(pol1CBar(560, base - 24, 110, 12, c1C.orange, c1C.amber, 1.6))
-  p.push(pol1CTxt(615, base - 33, 'Russia 17.1 million km\u00b2', 9.5, c1C.orange, 'middle'))
+  p.push(pol1CTxt(680, base - 15, 'Russia 17.1 million km\u00b2', 9.5, c1C.orange, 'start'))
   p.push(pol1CTxt(440, 380, 'the qualifications set NO minimum size \u2014 the state is a legal form, not a size class', 12.5, c1C.orange, 'middle', '700'))
   return pol1CSvg(W, H, o.aria, p)
 }
@@ -271,6 +271,38 @@ const pol1CSol3 = (o: { aria: string }): string => {
   return pol1CSvg(W, H, o.aria, p)
 }
 
+/* D2 — the Assembly's seat ledger: the partition waterfall (389, minus 90, 299) */
+const pol1CFig5 = (o: { aria: string }): string => {
+  const W = 900, H = 322
+  const p: string[] = []
+  const base = 245, unit = 0.485
+  p.push(pol1CTxt(450, 30, 'the Constituent Assembly\u2019s seat ledger, 1946-1950', 13.5, c1C.ink, 'middle', '700'))
+  // start bar: Dec 1946, 389 seats
+  const hStart = Math.round(389 * unit)
+  p.push(pol1CBar(140, base - hStart, 180, hStart, c1C.green, c1C.amber, 1.8))
+  p.push(pol1CTxt(230, base - hStart - 12, '389 seats', 13, c1C.ink, 'middle', '700'))
+  p.push(pol1CTxt(230, base + 20, 'Dec 1946', 11.5, c1C.tealInk, 'middle'))
+  p.push(pol1CTxt(230, base + 38, 'the Assembly first sits', 10, c1C.teal, 'middle'))
+  // the drop: minus 90 (the partition, Aug 1947)
+  const hEnd = Math.round(299 * unit)
+  const yEnd = base - hEnd
+  const dropTop = base - hStart
+  p.push(pol1CRect(340, dropTop, 110, yEnd - dropTop, c1C.red, c1C.amber, 1.4))
+  p.push(pol1CArrow(320, dropTop + (yEnd - dropTop) / 2, 452, yEnd + 10, c1C.red, 2.2))
+  p.push(pol1CTxt(395, 52, '\u221290 seats', 13, c1C.red, 'middle', '700'))
+  p.push(pol1CTxt(395, base + 20, 'Aug 1947', 11.5, c1C.tealInk, 'middle'))
+  p.push(pol1CTxt(395, base + 38, 'the partition lapse', 10, c1C.teal, 'middle'))
+  // end bar: Jan 1950, 299 seats
+  p.push(pol1CBar(560, yEnd, 180, hEnd, c1C.teal, c1C.amber, 1.8))
+  p.push(pol1CTxt(650, yEnd - 12, '299 seats', 13, c1C.ink, 'middle', '700'))
+  p.push(pol1CTxt(650, base + 20, 'Jan 1950', 11.5, c1C.tealInk, 'middle'))
+  p.push(pol1CTxt(650, base + 38, 'the Assembly winds up', 10, c1C.teal, 'middle'))
+  // the ledger frame
+  p.push(pol1CLine(100, base, 800, base, c1C.ink, 1.8))
+  p.push(pol1CTxt(450, 308, 'the partition lapsed the provincial seats allotted away \u2014 the drop is real, not a rounding step', 11.5, c1C.orange, 'middle', '600'))
+  return pol1CSvg(W, H, o.aria, p)
+}
+
 export const lessonPol1C: Lesson = {
   id: 'pol-state-and-sovereignty',
   number: '1.3',
@@ -414,6 +446,138 @@ export const lessonPol1C: Lesson = {
         'The structural-adjustment program: supervised \u2014 conditions with enforcement; refusable only by states with alternatives.',
         'The basing agreement: between the rungs \u2014 sovereign in form, priced in the patron\u2019s protection.',
         'The honest answer names the rung AND the refuser\u2019s alternatives \u2014 the ladder is a power analysis, not a legal taxonomy alone.',
+      ],
+    },
+    { kind: 'heading', text: 'The four qualifications, room by room' },
+    {
+      kind: 'para',
+      text: 'The quartet deserves the room-by-room reading the exam\u2019s definition questions actually demand. (a) The PERMANENT population: a people settled enough to be governed \u2014 permanence, not size, is the test. The scale span is the discipline\u2019s widest: a microstate of about 10,000 people qualifies beside India\u2019s 1,408 million (the FY25 official vintage), a factor of more than 140,000, and the checklist prices them identically. (b) The DEFINED territory: a border the map can carry \u2014 settled in treaty or disputed in politics, the definition survives the dispute; Vatican City\u2019s 0.44 km\u00b2 sits beside Russia\u2019s roughly 17.1 million km\u00b2, a ratio of about 3.9 crore to one. The form has no minimum area, which is why the microstate register exists at all.',
+    },
+    {
+      kind: 'para',
+      text: '(c) The GOVERNMENT: an authority that actually issues and executes commands \u2014 the qualification the failed-state case collapses, and the one whose collapse does NOT end the state\u2019s legal life (the continuity derivation above). (d) The CAPACITY to enter into relations with the other states: the political qualification. It is a capacity, not a behaviour \u2014 an entity need not win recognition from everyone, only be able to conduct relations \u2014 but it presumes an international system willing to have relations, which is where the politics enters the definition. The first three qualifications are facts on the ground; the fourth is a fact in other capitals. The exam\u2019s trap options list three qualifications and swap the fourth for a flag, an anthem or a currency \u2014 the checklist knows none of those.',
+    },
+    {
+      kind: 'callout',
+      tone: 'exam',
+      title: 'The convention\u2019s own dates \u2014 and its dissenting signature',
+      text: 'The Montevideo Convention on Rights and Duties of States was signed 26 December 1933 at the Seventh International Conference of American States, Montevideo, and entered into force 26 December 1934. The United States SIGNED but never ratified \u2014 the reservation policy kept Washington from committing to the convention\u2019s non-intervention clauses even while its Article 1 definition became the world\u2019s working standard. The exam\u2019s dates item wants both years and the ratification footnote.',
+    },
+    { kind: 'heading', text: 'The membership ladder: 1945 to today' },
+    {
+      kind: 'para',
+      text: 'The register the quartet feeds is the United Nations\u2019 membership roll. The organisation opened in 1945 with 51 founding members; today\u2019s register holds 193. The ladder\u2019s most recent rung is also its cleanest teaching case: South Sudan was admitted 14 July 2011 as the 193rd member \u2014 state-creation live on the floor of the General Assembly. The new state walked in holding the checklist\u2019s four cells: a population voting in the referendum, a territory the border had just defined, a government seated in Juba, and the capacity the admission vote itself demonstrated. Membership did not CREATE the state; it registered a statehood the quartet and the recognition politics had already assembled.',
+    },
+    {
+      kind: 'para',
+      text: 'The ladder rewards one more reading: membership is NOT the definition of statehood. The Montevideo quartet defines; the register counts. Some entities the quartet would qualify sit outside the register (the contested cases of the hard-cells section), and the register\u2019s own history \u2014 51 to 193 across the decades of decolonisation \u2014 maps the political wave that turned the checklist\u2019s form into the world\u2019s default. The exam\u2019s standard item pairs the two numbers: how many founding members, how many today \u2014 and asks what happened between (the answer is decolonisation, and the figures make the point arithmetically: the register nearly quadrupled).',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Statehood in law against membership in the register',
+      text: 'Statehood is a LEGAL status earned against the Montevideo quartet; UN membership is a REGISTER entry granted by the General Assembly\u2019s vote on the Security Council\u2019s recommendation. The two usually travel together and sometimes part: the register is a club with a door policy, statehood is a form with four cells. Thus, membership evidences statehood but does not exhaust it \u2014 the exam answer keeps the two claims in separate sentences.',
+    },
+    { kind: 'heading', text: 'Sovereignty\u2019s legal and political readings' },
+    {
+      kind: 'para',
+      text: 'The two faces of sovereignty (supremacy inside, independence outside) each carry a further split the exam\u2019s essay items are built on: the LEGAL and the POLITICAL reading. Legal sovereignty is where the LAW itself locates the supreme authority. The classic statement is John Austin\u2019s command theory (The Province of Jurisprudence Determined, 1832): the sovereign is the determinate superior who receives habitual obedience from the bulk of a given society and who is NOT in the habit of obedience to anyone else \u2014 a positive, identifiable seat of legal supremacy.',
+    },
+    {
+      kind: 'para',
+      text: 'The POLITICAL reading asks where the effective weight actually lies \u2014 which office, electorate, party or movement can in practice move the state\u2019s decisions. The two readings can point at the same seat and still disagree in hard cases: a constitution may seat legal sovereignty in parliament while political sovereignty has migrated to the electorate\u2019s referendum veto or the party machine. The pluralist reply sharpens the split: Laski and the pluralists (following Maitland\u2019s early formulation) argued law is one association\u2019s command among many \u2014 churches, unions, clubs also command allegiance, and the state does not monopolise it. Austin\u2019s determinate superior versus the pluralists\u2019 distributed allegiance is the exam\u2019s standing essay pair; the answer names Austin\u2019s two conditions (habitual obedience, not obeying in turn), then the pluralist objection, then the modern federal settlement.',
+    },
+    {
+      kind: 'para',
+      text: 'The federal settlement is where the readings meet the constitution. A unitary constitution centres sovereignty \u2014 one legal seat, the centre\u2019s law supreme everywhere. A federal constitution distributes governmental power BY LAW between centre and units \u2014 and the exam\u2019s careful phrasing matters here: federation distributes the GOVERNMENT\u2019S exercise of power while the sovereignty question (where the final authority sits, who may amend the amending power) remains the constitution\u2019s own deepest choice. India\u2019s Article 1 names the country a Union of States \u2014 the federation\u2019s reading of one sovereignty: the Union is not the mere aggregate of its units, and the units are not sovereign against it. The exam\u2019s one-liner: federalism is a DISTRIBUTION of power by law; sovereignty is the QUESTION the distribution presupposes.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Austin versus the pluralists, in one frame',
+      text: 'Austin (1832): sovereignty is ONE, indivisible, seated \u2014 the determinate superior receiving habitual obedience and owing none back. The pluralists (Laski\u2019s generation): allegiance is PLURAL \u2014 the state is one association among several, and the law\u2019s supremacy is a claim to be weighed, not a fact to be stated. The modern answer keeps both: the legal seat is real and identifiable, and its exercise is bargained across the associations the pluralists named.',
+    },
+    { kind: 'heading', text: 'Secession and recognition: the Kosovo ledger' },
+    {
+      kind: 'para',
+      text: 'Secession stresses every quartet cell at once \u2014 it is the hard-cells section\u2019s live wire, and the discipline\u2019s most quotable contemporary ledger is Kosovo. The province declared independence from Serbia on 17 February 2008. The recognition register split exactly as the theory predicts: the United States, the United Kingdom, France and Germany recognised within days; Russia and China declined; and within the European Union itself \u2014 the club Kosovo seeks \u2014 FIVE members never recognised: Spain, Slovakia, Romania, Greece and Cyprus, each guarding its own territorial question (the separatist analogy each government refuses to fund). One entity, one declaration, one continent \u2014 and four different registers running.',
+    },
+    {
+      kind: 'para',
+      text: 'The ledger\u2019s lesson is the checklist\u2019s fourth cell in motion: recognition is a POLITICAL act, not an arithmetic stamp. Kosovo holds population, territory and (contested) government \u2014 what it holds only partly is the capacity, because capacity is exercised through other states\u2019 willingness, and five EU members plus several others keep their door shut. The exam\u2019s essay form: state the quartet\u2019s reading of the entity (which cells held, which contested), then read the recognition register as the political act it is \u2014 never as a verdict the checklist forces. The statehood claim stands or falls on the register OTHER states keep; the checklist tells you what is being claimed, the register tells you what has been granted.',
+    },
+    {
+      kind: 'callout',
+      tone: 'exam',
+      title: 'Exam corner: the recognition register\u2019s five names',
+      text: 'The five EU non-recognisers of Kosovo \u2014 Spain, Slovakia, Romania, Greece, Cyprus \u2014 are the register\u2019s quotable set: the exam item names the declaration (17 February 2008) and asks for the split, or names one non-recogniser and asks what the register shows. The pattern behind the five: each manages a territorial question of its own, and recognition is never cost-free for the recogniser. The general law of the register: recognition politics follows the recogniser\u2019s interests as much as the entity\u2019s qualifications.',
+    },
+    { kind: 'heading', text: 'The state-making witness, deepened' },
+    {
+      kind: 'para',
+      text: 'The Constituent Assembly carries this lesson\u2019s Indian register, and its census rewards the close reading the exam gives it. The Assembly first sat 9 December 1946, with Dr. Sachchidananda Sinha as temporary president; Dr. Rajendra Prasad was elected permanent president; B.N. Rau served as constitutional advisor; Dr. B.R. Ambedkar chaired the drafting committee. The membership ledger moved with the country\u2019s: 389 seats in December 1946 (the provinces\u2019 allotment under the Cabinet Mission plan), 299 after August 1947 \u2014 the partition lapsed the seats of the provinces allotted away, a drop of \u221290 that Figure 5 draws as the ledger\u2019s one real step. The Assembly sat 167 days over 2 years, 11 months and 18 days; it adopted the Constitution 26 November 1949; the Constitution came into force 26 January 1950 \u2014 the date the Republic, and the state the chapter has been defining, took its legal seat.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The Assembly\u2019s seat ledger as a waterfall: 389 seats in December 1946, the partition\u2019s lapse of \u221290 in August 1947, 299 seats in January 1950. The drop is the one real step \u2014 the provinces allotted away took their seats with them, and the state-making census moved with the map.',
+      svg: pol1CFig5({ aria: 'A waterfall ledger: a tall bar labelled Dec 1946 with 389 seats, a red drop step labelled Aug 1947 with minus 90 seats for the partition lapse, and a shorter bar labelled Jan 1950 with 299 seats; footnote: the drop is real, not a rounding step.' }),
+    },
+    {
+      kind: 'para',
+      text: 'The witness\u2019s output census closes the file: the original text carried 395 articles in 22 parts with 8 schedules \u2014 the numbers every polity exam quotes, and the numbers that make the Assembly\u2019s 167 sitting days the discipline\u2019s most productive state-making sitting on record. Read the census the way this lesson reads the state: the population and territory were the country\u2019s; the GOVERNMENT the Assembly drafted; the CAPACITY it drafted for \u2014 the quartet\u2019s four cells, made in committee. The exam\u2019s dating chain (9 December 1946 first sitting; 29 August 1947 the drafting committee\u2019s report assigned; 26 November 1949 adopted; 26 January 1950 in force) is the answer\u2019s spine \u2014 the Assembly\u2019s length of stay (2 years, 11 months, 18 days) is the item that converts the chain into arithmetic.',
+    },
+    {
+      kind: 'terms',
+      items: [
+        { term: 'Permanent population', def: 'Montevideo\u2019s first qualification: a people settled on the territory \u2014 the test is permanence, not size; a microstate of about 10,000 qualifies beside a state of 1,408 million.' },
+        { term: 'Capacity to enter into relations', def: 'The quartet\u2019s fourth and political qualification: the ability to conduct relations with other states \u2014 exercised through the recognition register other capitals keep.' },
+        { term: 'Legal sovereignty', def: 'Where the LAW locates supreme authority \u2014 Austin\u2019s determinate superior receiving habitual obedience and owing none back; identifiable, seated, stated by the constitution.' },
+        { term: 'Political sovereignty', def: 'Where the effective weight actually lies \u2014 the electorate, party or movement that can in practice move the state\u2019s decisions; it may migrate while the legal seat stands still.' },
+        { term: 'Pluralism (the state\u2019s)', def: 'The Laski-generation reply to Austin: law is one association\u2019s command among many; churches, unions and clubs also hold allegiance, and the state does not monopolise it.' },
+        { term: 'Secession', def: 'The territorial claim to exit a state and form another \u2014 the checklist\u2019s live stress test, decided in the recognition register rather than in the quartet\u2019s cells.' },
+        { term: 'Recognition register', def: 'The set of states that treat an entity as a state \u2014 a political act by each recogniser, split exactly along the recogniser\u2019s interests; Kosovo\u2019s ledger is the quotable case.' },
+        { term: 'Union of States', def: 'India\u2019s Article 1 name for its federation: the Union is not the aggregate of its units and the units are not sovereign against it \u2014 one sovereignty, distributed government.' },
+      ],
+    },
+    {
+      kind: 'example',
+      title: 'Worked case: reading a recognition register',
+      statement: 'An entity holds population, territory and government, and five neighbouring states recognise it while its region\u2019s major powers do not. Run the full diagnostic.',
+      steps: [
+        'The quartet\u2019s reading: three cells held outright; the fourth (capacity) contested \u2014 capacity is exercised through other states, and the major powers\u2019 doors are shut.',
+        'The register\u2019s reading: recognition is a political act \u2014 five grants prove the claim is live, the great powers\u2019 refusals prove it is not settled.',
+        'The theory\u2019s reading: the entity is a state-in-waiting on the de jure ledger \u2014 the checklist says what is claimed, the register says what is granted.',
+        'The exam answer states all three readings in order, then names the trap: treating recognition arithmetic as the definition \u2014 the definition is the quartet; the register is the politics.',
+      ],
+    },
+    { kind: 'heading', text: 'The definition\u2019s rivals: three more doors into the state' },
+    {
+      kind: 'para',
+      text: 'Montevideo\u2019s quartet is the LEGAL definition, and the exam pairs it against three rivals the theory register keeps ready. Max Weber\u2019s definition (the 1919 lecture seat B already hosted) reads the state sociologically: that human community which claims the MONOPOLY of legitimate physical violence within a given territory \u2014 the stress on the means of coercion and on legitimacy\u2019s imprimatur, not on the checklist\u2019s four cells. The two definitions answer different questions: Montevideo\u2019s answers WHEN IS AN ENTITY A STATE IN LAW; Weber\u2019s answers WHAT DOES THE STATE DO THAT NO OTHER INSTITUTION MAY. The exam\u2019s comparison item wants both quoted and the difference named \u2014 the legal form versus the coercive function.',
+    },
+    {
+      kind: 'para',
+      text: 'The Marxist reading opens the second rival door: the state as the executive committee of the ruling class \u2014 Engels\u2019 famous line, elaborated in the classical texts \u2014 the institution through which the economically dominant class manages its dominance. The reading\u2019s test is the state\u2019s CLASS character: whose interests do the laws serve, whose property does the police protect. The pluralist reading (the Austin debate above) opens the third door: the state as one association among many, its supremacy a claim rather than a fact. Three doors, three registers: law (the quartet), function (Weber\u2019s monopoly), and interest (the Marxist and pluralist readings). The exam\u2019s essay asks the candidate to walk all three and name what each EXPLAINS BETTER \u2014 the quartet explains inclusion in the register, Weber explains the state\u2019s distinct instrument, the rival-interest readings explain whose orders the instrument serves.',
+    },
+    {
+      kind: 'para',
+      text: 'The synthesis the modern textbook reaches is also the exam\u2019s safest conclusion: the state is the legal form (the quartet) exercising a distinctive function (the coercive monopoly Weber named) whose actual direction is contested (the Marxist and pluralist registers\u2019 question). Every later chapter of this book \u2014 the ideologies of chapter 3, the policy machinery, the comparative registers \u2014 presumes this three-layer reading: form, function, contest. The candidate who keeps the layers separate writes answers the examiner can mark; the candidate who merges them writes paragraphs the examiner must untangle.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'The three-layer reading, in one frame',
+      text: 'FORM: the Montevideo quartet \u2014 population, territory, government, capacity (1933; in force 1934). FUNCTION: Weber\u2019s monopoly of legitimate physical violence over a territory (1919). CONTEST: whose interests the form and function serve \u2014 the Marxist and pluralist registers\u2019 standing question. The exam answer quotes one line for each layer and never lets a definition from one layer answer a question from another.',
+    },
+    {
+      kind: 'example',
+      title: 'Worked case: three definitions, one entity',
+      statement: 'A microstate of 12,000 people holds a recognized government, a defined territory and treaties with four neighbours; its constitution vests command in an elected council. Apply all three definitional doors.',
+      steps: [
+        'The legal door: the quartet\u2019s four cells all held \u2014 the entity is a state in law regardless of its 12,000 people; the form has no size floor.',
+        'The functional door: Weber\u2019s test asks whether the council\u2019s coercion is the territory\u2019s only legitimate force \u2014 a small state passes the monopoly test as cleanly as a large one.',
+        'The interest door: the Marxist and pluralist readings ask whose orders the council executes \u2014 the same tiny state serves as the full laboratory for the question.',
+        'The exam answer runs the three doors in order and closes with the layer rule: form for the register, function for the instrument, contest for the politics \u2014 three sentences, three marks.',
       ],
     },
     {
@@ -582,6 +746,12 @@ export const lessonPol1C: Lesson = {
               'The honesty question: who can afford to refuse \u2014 the rung converts to a power analysis.',
             ],
             answer: 'Supervised sovereignty; consent signed under price.',
+            figures: [
+              {
+                caption: 'The supervision ladder priced: full sovereignty, treaty-bound, supervised \u2014 the conditional treaty sits on the top rung\u2019s step-down, and each rung\u2019s refusal price is the power analysis.',
+                svg: pol1CSol3({ aria: 'Three bars descending: full sovereignty the textbook case; treaty-bound voluntary commitments; supervised conditions attached; footnote: each rung is voluntary in form and the honesty question asks who can afford to refuse.' }),
+              },
+            ],
           },
         ],
       },

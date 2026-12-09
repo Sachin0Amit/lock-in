@@ -63,7 +63,7 @@ const pol1EFig2 = (o: { aria: string }): string => {
   const W = 820, H = 420
   const p: string[] = []
   p.push(pol1ETxt(410, 30, 'the survey census: 800 population, 100 sampled, 85 usable', 13.5, c1E.ink, 'middle', '700'))
-  const base = 280, scale = 2.2
+  const base = 280, scale = 0.26
   p.push(pol1ELine(90, base, 730, base, c1E.ink, 1.8))
   const bars: Array<[number, number, string, string]> = [
     [130, 800, 'population', c1E.panel, c1E.green],
@@ -84,7 +84,7 @@ const pol1EFig2 = (o: { aria: string }): string => {
 
 /* B3 — reliability vs validity */
 const pol1EFig3 = (o: { aria: string }): string => {
-  const W = 820, H = 400
+  const W = 820, H = 412
   const p: string[] = []
   p.push(pol1ETxt(410, 30, 'reliability against validity: the target diagram', 13.5, c1E.ink, 'middle', '700'))
   const targets: Array<[number, string, string, string]> = [
@@ -135,6 +135,37 @@ const pol1EFig4 = (o: { aria: string }): string => {
   return pol1ESvg(W, H, o.aria, p)
 }
 
+/* B5 — the archer diagram: four targets for reliability and validity */
+const pol1EFig5 = (o: { aria: string }): string => {
+  const W = 900, H = 320
+  const p: string[] = []
+  p.push(pol1ETxt(450, 26, 'the archer\u2019s four targets: reliability \u00d7 validity', 13.5, c1E.ink, 'middle', '700'))
+  const cy = 130
+  const cells: Array<[number, string, string, string, Array<[number, number]>]> = [
+    [125, 'RELIABLE + VALID', 'the instrument works \u2014 agreement AND aim', c1E.green, [[0, -5], [5, -2], [-5, -1], [2, 4], [-3, 5], [6, 1]]],
+    [345, 'RELIABLE, INVALID', 'agreement 0.9, wrong construct \u2014 the pinned case', c1E.amber, [[30, -20], [35, -24], [26, -16], [33, -14], [28, -27], [37, -18]]],
+    [565, 'UNRELIABLE, VALID', 'aim true, hands shaking', c1E.ink, [[-22, -14], [18, -20], [-8, 12], [12, 7], [-26, 8], [24, 15], [-14, -27], [7, -31]]],
+    [785, 'UNRELIABLE + INVALID', 'the worst cell \u2014 noise plus bias', c1E.red, [[-26, 20], [-40, 11], [-14, 34], [-34, 30], [-15, 7], [-42, 27], [-23, 38], [-8, 13]]],
+  ]
+  for (const [cx, big, small, col, dots] of cells) {
+    p.push(`<circle cx="${r1E(cx)}" cy="${cy}" r="55" fill="none" stroke="${c1E.sep}" stroke-width="2"/>`)
+    p.push(`<circle cx="${r1E(cx)}" cy="${cy}" r="32" fill="none" stroke="${c1E.teal}" stroke-width="2"/>`)
+    p.push(`<circle cx="${r1E(cx)}" cy="${cy}" r="9" fill="${c1E.orange}"/>`)
+    for (const [dx, dy] of dots) p.push(pol1EDot(cx + dx, cy + dy, col, 4.5))
+    p.push(pol1ETxt(cx, 208, big, 11, col, 'middle', '700'))
+    const words = small.split(' ')
+    const lines = ['']
+    for (const w of words) {
+      if ((lines[lines.length - 1] + ' ' + w).trim().length > 24) lines.push(w)
+      else lines[lines.length - 1] = (lines[lines.length - 1] + ' ' + w).trim()
+    }
+    lines.slice(0, 3).forEach((l, k) => p.push(pol1ETxt(cx, 228 + k * 14, l, 9.5, c1E.tealInk, 'middle')))
+  }
+  p.push(pol1ETxt(450, 284, 'the four cells: agreement and aim are independent audits \u2014 BOTH must be green', 12, c1E.orange, 'middle', '700'))
+  p.push(pol1ETxt(450, 306, 'the pinned instance sits in the second target: re-test agreement 0.9, wrong construct \u2014 consistent, still aimed wrong', 11, c1E.tealInk, 'middle'))
+  return pol1ESvg(W, H, o.aria, p)
+}
+
 /* S1 — the survey census arithmetic */
 const pol1ESol1 = (o: { aria: string }): string => {
   const W = 780, H = 340
@@ -152,6 +183,33 @@ const pol1ESol1 = (o: { aria: string }): string => {
   p.push(pol1ETxt(560, 168, 'WHO among the 100 stayed silent?', 10.5, c1E.orange, 'middle'))
   p.push(pol1ETxt(390, 290, 'the two biases compose: the claim\u2019s grade is the WORSE of the two \u2014', 12.5, c1E.orange, 'middle', '700'))
   p.push(pol1ETxt(390, 314, 'and only the design memo can name which one bit', 12, c1E.tealInk, 'middle'))
+  return pol1ESvg(W, H, o.aria, p)
+}
+
+/* S3 — the 1936 catastrophe, composed: frame bias + non-response bias */
+const pol1ESol3 = (o: { aria: string }): string => {
+  const W = 800, H = 380
+  const p: string[] = []
+  p.push(pol1ETxt(400, 30, 'the 1936 catastrophe, composed: two biases, one landslide forecast', 13.5, c1E.ink, 'middle', '700'))
+  p.push(pol1ERrect(70, 62, 320, 130, 12, c1E.panel, c1E.red, 1.8))
+  p.push(pol1ETxt(230, 92, 'FRAME BIAS', 12, c1E.ink, 'middle', '700'))
+  p.push(pol1ETxt(230, 118, 'the list: automobiles + telephones', 11, c1E.tealInk, 'middle'))
+  p.push(pol1ETxt(230, 140, 'depression-era owners skewed rich', 10.5, c1E.orange, 'middle'))
+  p.push(pol1ETxt(230, 162, 'the reachable population was wrong', 10.5, c1E.orange, 'middle'))
+  p.push(pol1ERrect(410, 62, 320, 130, 12, c1E.panel2, c1E.amber, 1.8))
+  p.push(pol1ETxt(570, 92, 'NON-RESPONSE BIAS', 12, c1E.ink, 'middle', '700'))
+  p.push(pol1ETxt(570, 118, '~10 million sent, ~2.4 million back', 11, c1E.tealInk, 'middle'))
+  p.push(pol1ETxt(570, 140, 'the answering minority selected itself', 10.5, c1E.orange, 'middle'))
+  p.push(pol1ETxt(570, 162, 'the silent differed from the speakers', 10.5, c1E.orange, 'middle'))
+  p.push(pol1ELine(230, 196, 360, 240, c1E.red, 2.2))
+  p.push(pol1ELine(570, 196, 440, 240, c1E.amber, 2.2))
+  p.push(pol1ERrect(300, 246, 200, 56, 10, c1E.paper, c1E.red, 1.8))
+  p.push(pol1ETxt(400, 270, 'composed: a Landon landslide', 11.5, c1E.red, 'middle', '700'))
+  p.push(pol1ETxt(400, 290, 'predicted by almost 20 points', 11.5, c1E.red, 'middle', '700'))
+  p.push(pol1ERrect(540, 246, 200, 56, 10, c1E.panel, c1E.green, 1.8))
+  p.push(pol1ETxt(640, 270, 'the actual: Roosevelt 46 of 48', 11.5, c1E.tealInk, 'middle', '700'))
+  p.push(pol1ETxt(640, 290, 'states; 523 of 531 electoral votes', 11.5, c1E.tealInk, 'middle', '700'))
+  p.push(pol1ETxt(400, 340, 'size multiplies bias rather than dividing it \u2014 audit the frame, then audit the silence', 12, c1E.orange, 'middle', '700'))
   return pol1ESvg(W, H, o.aria, p)
 }
 
@@ -223,7 +281,7 @@ export const lessonPol1E: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'The design-first law',
-      text: 'The verdict\u2019s grade is fixed by the WEAKEST of the five moves. Thus, $\\text{claim grade} = \\min(\\text{question}, \\text{frame}, \\text{design}, \\text{evidence}, \\text{verdict honesty})$. No volume of statistics repairs a broken design \u2014 which is why design, not analysis, is where research wins or loses.',
+      text: 'The verdict\u2019s grade is fixed by the WEAKEST of the five moves. Thus, $\\text{claim grade} = \\min(\\text{all five moves})$ \u2014 the minimum over question, frame, design, evidence and verdict honesty. No volume of statistics repairs a broken design \u2014 which is why design, not analysis, is where research wins or loses.',
     },
     {
       kind: 'figure',
@@ -305,6 +363,142 @@ export const lessonPol1E: Lesson = {
         '(c) Neither \u2014 no audit trail: the free-form read cannot be repeated, so the keys cannot even be tested.',
         'The audit\u2019s law: both keys green, or the measure\u2019s verdict is downgraded.',
       ],
+    },
+    { kind: 'heading', text: 'The five-move cycle, walked again' },
+    {
+      kind: 'para',
+      text: 'The five-move cycle earns its keep only when one question is carried through all five moves, so the lesson walks it again with a political instance and holds the same question on the table from the first move to the last. The question: does turnout fall when polling day is a working day? Notice how much labour the first move already performs. The vague worry \u201cit is hard for working people to vote\u201d has been converted into an answerable form \u2014 a specified relation between a nameable cause (where polling day sits in the working week) and a nameable outcome (turnout). A vague question cannot carry a sharp design; the conversion is the move\u2019s whole labour, and the design-first law begins operating here, before a single datum exists.',
+    },
+    {
+      kind: 'para',
+      text: 'MOVE TWO states the frame: the hypothesis reads \u201cjurisdictions that hold polling on a working day record lower turnout than matched jurisdictions that hold it on a rest day\u201d \u2014 stated, testable, directional. The variables enter by name: the independent variable is the polling-day arrangement, the dependent variable is turnout, and the controls are the rivals (competitiveness of the race, compulsory-voting rules, urban density) that could mimic the effect. MOVE THREE chooses the design, and the choice is forced: no research ethics assigns polling days to jurisdictions, so the clean experiment is unavailable and the design turns comparative \u2014 jurisdictions matched on the control traits and compared on turnout, seat D\u2019s census logic applied to a single question. The weakest-move ledger already carries its first entry: matching will be imperfect, and the verdict must say so.',
+    },
+    {
+      kind: 'para',
+      text: 'MOVE FOUR gathers the evidence: turnout series across the matched set, the comparison run, the difference estimated with its uncertainty. MOVE FIVE states the verdict with its bounds, and the bounds are the honesty: \u201cturnout is plausibly lower where polling falls on a working day; the design cannot fully exclude the rival that jurisdictions choosing rest-day voting differ in civic culture; grade the association B and the causal claim C.\u201d The inference then feeds the next question \u2014 why does the gap persist: convenience alone, weaker mobilisation, or the information environment around a working-day poll? The cycle is iterative: the verdict is not a stop sign but the next question\u2019s raw material, and each pass around the loop tightens a variable, adds a control, or upgrades a design.',
+    },
+    {
+      kind: 'para',
+      text: 'The moves constrain each other in one direction only, and reading that constraint is the methods skill the exam tests. A vague question cannot carry a sharp design: \u201cis power bad?\u201d licenses no cases, no variables, no instruments \u2014 the design move inherits exactly the sharpness the question move supplies, and nothing more. An unoperationalised concept cannot enter a frame: until turnout becomes ballots cast over registered voters, no design can hold it steady. A design fixes what the evidence can show: a comparison matched on three traits licenses that comparison and no wider one, and no later cleverness widens it. And the evidence bounds the verdict: the claim may say no more than the design\u2019s warrant supports. The chain is unforgiving by construction \u2014 which is why the moves are taught as forward commitments, not a menu.',
+    },
+    {
+      kind: 'callout',
+      tone: 'insight',
+      title: 'The spiral, not the circle',
+      text: 'The moves are sequential but the cycle is a spiral: every verdict hands the next round a sharper question, a better-operationalised variable, or a design repaired at its weakest move. One pass rarely settles a political question; the discipline accumulates by the spiral\u2019s radius growing, not by single studies being final. The exam rewards answers that show the spiral \u2014 what THIS verdict makes the NEXT question answerable \u2014 over answers that recite the five moves as a memorised list.',
+    },
+    { kind: 'heading', text: 'Variables and hypotheses' },
+    {
+      kind: 'para',
+      text: 'The frame move opens with a variable census, and the exam\u2019s grammar questions live here, so the census deserves its full statement. The INDEPENDENT variable is the presumed cause \u2014 the thing the design manipulates or, where manipulation is impossible, the thing cases are compared on. The DEPENDENT variable is the measured outcome, the thing the design records. CONTROL variables are the honest third parties: traits held fixed, matched, or measured out so they cannot masquerade as effects. The CONFOUNDING variable is the census\u2019s villain \u2014 the hidden third that corrupts both ends at once, causing the apparent cause and the apparent effect and thereby manufacturing an association along which no causal path runs. A wealthy council both publishes open calendars and produces more motions: openness and motion count ride together on resources, the confound, unless the design prices it.',
+    },
+    {
+      kind: 'para',
+      text: 'Operationalisation is the census\u2019s hinge: the rule that turns a concept into a measurable. Turnout as a concept is a disposition \u2014 the propensity of a polity\u2019s members to vote; as a measure it is ballots cast over registered voters, a ratio the official register supports. The operationalisation inherits every choice its denominator makes: registered voters excludes the unregistered, so the measure prices participation among the enrolled, not among the adult population \u2014 and a claim that says \u201cvoter participation\u201d while measuring registered-voter turnout has quietly narrowed its concept. Operationalisation is therefore not clerical work; it is where validity is first won or lost, because the measure\u2019s target is fixed at the moment the denominator is chosen. The exam\u2019s operationalisation items ask exactly this: name the measure, then name what the measure does NOT cover.',
+    },
+    {
+      kind: 'callout',
+      tone: 'definition',
+      title: 'Operationalisation',
+      text: 'Operationalisation is the conversion rule that turns a concept into a measurable: the concept states what to look for, the operationalisation states how to count it. Thus $\\text{operationalisation} = \\text{the counting rule a concept licenses}$. A concept without an operationalisation cannot enter a design; an operationalisation without a concept behind it counts something, but counts nothing political. The exam asks for the pair \u2014 concept and measure together \u2014 never the word alone.',
+    },
+    {
+      kind: 'para',
+      text: 'A hypothesis earns its place in the frame only if it carries three properties. It is STATED \u2014 written before the evidence is gathered, so confirmation cannot be arranged after the fact. It is TESTABLE \u2014 tied to observables through operationalisations, so the world can speak against it. It is DIRECTIONAL or honestly symmetric: it either predicts the direction (turnout lower under working-day polling) or declares a two-sided alternative, and the analysis matches the declaration. The exam\u2019s classic item hands out pseudo-hypotheses to reject: \u201cdemocracy is good for growth\u201d (unoperationalised as written), \u201cpolitics is everywhere and always about power\u201d (unfalsifiable \u2014 what observation could speak against it?), \u201cwe expect to find something interesting\u201d (stated nowhere, testable as nothing). The failures repeat the lesson\u2019s law: the frame\u2019s quality caps the verdict\u2019s grade.',
+    },
+    {
+      kind: 'para',
+      text: 'The hypothesis grammar runs on a pair. The NULL hypothesis states no difference and no association \u2014 in symbols, $H_0$: turnout does not differ between working-day and rest-day polling; the ALTERNATIVE, $H_A$, states the expected relation \u2014 turnout is lower under working-day polling. The design\u2019s evidence speaks against the null and never proves the alternative outright: empirical inference is organised as refutation, and that organisation is Karl Popper\u2019s demarcation line made method. A claim that no observation could refute \u2014 a theory that absorbs every possible result as confirmation \u2014 is not an empirical claim at all, and no quantity of data can promote it into one. Falsifiability is the line between the empirical and the dogmatic, and the exam phrases it as a demand: state what observation WOULD count against the claim. A hypothesis with no answer is not a hypothesis; it is a creed.',
+    },
+    {
+      kind: 'example',
+      title: 'Worked instance: from concept to measure',
+      steps: [
+        'Concept: \u201cpolitical participation\u201d \u2014 too broad to count; it spans voting, campaigning, contacting officials, protesting and membership.',
+        'Narrow the concept: electoral participation in one council election \u2014 a slice the design can actually hold still.',
+        'Operationalise: turnout = ballots cast over registered voters, read from the official register \u2014 and name what the denominator excludes (the unregistered).',
+        'State the pair: the null \u2014 no turnout difference between working-day and rest-day polling; the alternative \u2014 turnout is lower under working-day polling.',
+        'Audit the pair: does the measure span the concept it claims? That question is validity \u2014 previewed here, priced in the closing section.',
+      ],
+    },
+    { kind: 'heading', text: 'The designs\u2019 portfolio' },
+    {
+      kind: 'para',
+      text: 'The portfolio\u2019s cleanest causal instrument is the EXPERIMENTAL design: cases randomly assigned to treatment and comparison, everything else balanced by the randomisation itself. What it buys is the strongest causal warrant in the portfolio \u2014 the only design where rival explanations are broken by assignment rather than argued away \u2014 and what it costs is scope: political science rarely gets to assign presidencies, constitutions or polling days, and the laboratory\u2019s smallness travels badly to the system level. The QUASI-EXPERIMENTAL design is the honest compromise: assignment by circumstance \u2014 a boundary redrawn, a rule adopted in one province and not its neighbour, a natural experiment nobody designed. The circumstance does part of the randomisation\u2019s work; the warrant is real but must be argued case by case, and the verdict grades it a notch below the experiment\u2019s.',
+    },
+    {
+      kind: 'para',
+      text: 'The COMPARATIVE design compares systems on matched traits \u2014 seat D\u2019s census logic made operational: hold the context constant by selection, vary the factor of interest, read the difference. It buys pattern-finding across real systems at a scale no experiment reaches; it costs control, because matched systems are never twins and the unmatched residue travels with the comparison. The CASE STUDY goes the other way: depth on one unit \u2014 the gates traced, the sequence reconstructed, the mechanism shown working in THIS instance. It buys the mechanism and the narrative texture that averages dissolve; it costs breadth, because the single case cannot say how often the mechanism fires elsewhere. The two are complements, not rivals: the case study finds the mechanism, the comparison tests its reach, and the design names which layer each will price.',
+    },
+    {
+      kind: 'para',
+      text: 'The SURVEY buys breadth: questions put to a sample standing for a population, and the pinned census rides here in full \u2014 population 800, sample 100 drawn, a sampling fraction of 12.5%; 85 usable responses returned, a response rate of 85%. Two fractions, two risks \u2014 priced in the survey\u2019s own section above. What the survey buys is coverage: what many people say and do. What it costs is depth: a questionnaire records that an attitude exists and how strongly, but not how it was assembled. ETHNOGRAPHY buys the depth back \u2014 immersion in the setting, participation observed from inside, the meaning of acts recovered where questionnaires only mark them \u2014 at the cost of breadth and standardisation alike. CONTENT ANALYSIS sits between: texts coded and counted, qualitative material made countable, at the price of a coding manual \u2014 without which two coders count different things.',
+    },
+    {
+      kind: 'para',
+      text: 'The ledger discipline is the section\u2019s exam yield: for every design, state what it buys and what it costs, because the verdict\u2019s grade inherits the trade. The experiment buys causal warrant at scope\u2019s expense; the quasi-experiment buys argued warrant at elegance\u2019s expense; the comparison buys pattern at control\u2019s expense; the case study buys mechanism at breadth\u2019s expense; the survey buys coverage at depth\u2019s expense; ethnography buys meaning at standardisation\u2019s expense; content analysis buys countability at the manual\u2019s expense. No row dominates another: the design-first law does not rank the instruments, it MATCHES them to questions. Figure 4 lays the portfolio the earlier section introduced; the designs added here extend the rows without changing the law.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The methods portfolio: survey, case study, comparative method and formal model \u2014 the question each answers and the trade each accepts. The portfolio\u2019s law: no instrument answers every question; the design names which instrument prices which layer.',
+      svg: pol1EFig4({ aria: 'Four rows of the methods portfolio: survey, case study, comparative method and formal model, each with the question it answers and the cost it accepts.' }),
+    },
+    {
+      kind: 'para',
+      text: 'The portfolio also closes the chapter\u2019s cross-references, and the seams now show as design choices. Seat A\u2019s faces posed evidence demands no single design could meet \u2014 the first face countable, the second face traceable, the third face inferential \u2014 and the portfolio answers with a pairing, not an instrument. Seat B\u2019s authority beliefs are survey material; seat C\u2019s state forms are comparative and case-study material; seat D\u2019s approaches census is a content analysis of the discipline\u2019s own texts. The designs\u2019 portfolio is therefore not a list to memorise but a matcher to run: question first, then the design whose buys and costs fit it. The exam\u2019s matching items are this section compressed \u2014 and the honest answer names the cost as well as the fit.',
+    },
+    { kind: 'heading', text: 'Sampling and the catastrophe of 1936' },
+    {
+      kind: 'para',
+      text: 'Probability sampling is the frame\u2019s honest branch: every unit\u2019s chance of entering the sample is known, so the sample\u2019s relation to the population is arithmetic rather than hope. SIMPLE RANDOM sampling gives every unit an equal chance \u2014 the purest protocol, and rarely the cheapest. SYSTEMATIC sampling takes every k-th unit down the frame \u2014 near-equal chances with one caution: a frame ordered with a hidden cycle can synchronise with k and warp the sample. STRATIFIED sampling splits the population into strata that matter \u2014 regions, sizes, types \u2014 and samples within each: the frame\u2019s insurance, guaranteeing small groups a seat the raw draw might deny them. CLUSTER sampling draws the clusters first \u2014 districts, precincts \u2014 and then units within them: cheap where unit lists do not exist, at the price of clustered error. Each protocol answers one question differently: what does the frame promise the inference?',
+    },
+    {
+      kind: 'para',
+      text: 'Non-probability sampling abandons the known-chance guarantee, and each of its forms imports a nameable bias. CONVENIENCE sampling takes whoever is easiest to reach: the bias of accessibility \u2014 the sample mirrors the reachable, not the population. SNOWBALL sampling recruits through referrals, each respondent naming the next: indispensable where the population hides, and biased toward the connected, because the lonely and the peripheral are never reached to refer anyone. QUOTA sampling fills preset categories with whatever bodies arrive: it fixes the sample\u2019s shape but not the selection inside each cell, so the bias rides within the quota. PURPOSIVE sampling hand-picks cases for their knowledge: right for case-study depth, wrong for any claim about prevalence. None of these is illegitimate; each changes what the sample can support, and the honest design states which bias it has accepted.',
+    },
+    {
+      kind: 'para',
+      text: 'All of this runs on an object the discussion has used but not yet named: the SAMPLING FRAME, the list from which the sample is actually drawn \u2014 the electoral register, the telephone directory, the council\u2019s roll of households. The frame stands between the population and the sample, and every probability promise is a promise about the frame: equal chances of selection are equal only among the listed. The frame\u2019s failure mode is coverage error \u2014 members of the true population absent from the list, or non-members present on it \u2014 and no protocol inside the frame can repair a frame that misses the population. Hence the audit order the coming catastrophe fixed: name the frame first, price its coverage, and only then read the sampling arithmetic \u2014 the fraction\u2019s honesty depends on the list\u2019s honesty.',
+    },
+    {
+      kind: 'para',
+      text: 'The catastrophe that founded modern polling is the Literary Digest\u2019s 1936 straw vote, and the exam owns its facts exactly. The Digest polled the 1936 US presidential election with about 10 million ballots sent out and about 2.4 million returned \u2014 the largest poll ever run to that date \u2014 and on that mountain of returns it predicted a Landon landslide by almost 20 points. The actual result ran the other way: Roosevelt carried 46 of 48 states and took 523 of 531 electoral votes. Size did not save the poll, because size multiplies bias rather than dividing it \u2014 the design-first law\u2019s oldest public demonstration. The Digest\u2019s frame leaned on automobile registrations and telephone directories, and depression-era ownership of both skewed rich: the sample was drawn from a population the economy had already sorted.',
+    },
+    {
+      kind: 'para',
+      text: 'The frame was only the first half of the failure. The 2.4 million who chose to answer skewed further: response was voluntary, the disaffected answered more readily than the contented, and so the returns piled a self-selection bias on top of the coverage bias. Two biases, both invisible from inside the dataset \u2014 the returns looked like the country to any analysis that trusted them. The lesson founded modern polling: probability frames with known chances, and non-response treated as a bias in its own right rather than a footnote. The pinned census runs the same audit in miniature \u2014 the 12.5% fraction prices the frame, the 85% response rate prices the silence \u2014 and the exam\u2019s sampling questions are this history compressed into arithmetic.',
+    },
+    {
+      kind: 'callout',
+      tone: 'historical',
+      title: 'The two biases of 1936: frame and non-response',
+      text: 'The Digest\u2019s failure was two biases composed, and naming each is the exam\u2019s task. FRAME BIAS: the list \u2014 automobile registrations and telephone directories \u2014 over-represented the affluent in a depression year, so the population the frame could reach was wrong before any ballot was answered. NON-RESPONSE BIAS: of the about 10 million ballots sent and about 2.4 million returned, the answering minority selected itself \u2014 the volunteers differed from the silent. Either bias alone would have bent the prediction; composed, they produced a landslide forecast for a candidate who carried 46 of 48 states. Modern polling\u2019s founding rule follows: audit the frame, then audit the silence \u2014 the pinned census\u2019s two fractions, writ large.',
+    },
+    { kind: 'heading', text: 'Reliability, validity, ethics' },
+    {
+      kind: 'para',
+      text: 'Reliability\u2019s kinds answer the consistency question at three levels. TEST-RETEST reliability applies the same instrument to the same unit across time and asks for close agreement \u2014 the pinned instance\u2019s 0.9 re-test agreement lives here. INTER-RATER reliability puts two coders on the same material and asks whether they agree \u2014 the coding manual\u2019s dividend, and the reason content analysis without a manual cannot even be tested for reliability. INTERNAL CONSISTENCY asks whether the instrument\u2019s items hang together \u2014 whether the several questions meant to tap one construct move as one, a property summarised since Cronbach\u2019s 1951 alpha. The kinds are siblings, not substitutes: an instrument can pass one level and fail another, and the audit names WHICH reliability is claimed before any agreement figure is quoted.',
+    },
+    {
+      kind: 'para',
+      text: 'Validity\u2019s kinds answer the truth question at several doors, and the exam expects the doors named separately. FACE validity: the measure looks right on its face \u2014 the weakest warrant, worth exactly what it says. CONTENT validity: the measure spans the concept \u2014 the items cover the construct\u2019s breadth, not one corner of it. CRITERION validity: the measure tracks the outcome it should track. CONSTRUCT validity: the measure behaves as the theory says it should \u2014 rising and falling where the theory predicts. INTERNAL validity: the causal warrant inside the design \u2014 did the effect run through the claimed channel, or did a confound drive it? EXTERNAL validity: the finding travels beyond the sample. The doors are cumulative checkpoints, not alternatives: a study can pass several and fail the next, and the verdict grades the weakest door.',
+    },
+    {
+      kind: 'para',
+      text: 'The pinned instance shows why the two audits cannot substitute for one another: an instrument with 0.9 re-test agreement can still target the wrong construct \u2014 reliable AND invalid at once, consistency aimed at the wrong bull. The archer\u2019s four targets lay the whole grid out: a tight cluster on the bull (agreement and aim together \u2014 the instrument works), a tight cluster off the bull (agreement 0.9, wrong construct \u2014 the pinned case), a wide cluster centred on the bull (aim true, hands shaking \u2014 validity\u2019s hope ruined by noise), and a wide cluster off the bull (noise plus bias, the worst cell). Reliability without validity is precise error; validity without reliability is a truth the instrument cannot repeat; and the four cells, not two, are the audit\u2019s full map.',
+    },
+    {
+      kind: 'figure',
+      caption: 'The archer\u2019s four targets: reliability and validity as the archer\u2019s cluster pattern \u2014 tight or wide (consistency) crossed with on or off the bull (truth). The pinned instance, re-test agreement 0.9 aimed at the wrong construct, sits in the second target: reliable, still invalid. All four cells exist, and both audits must pass.',
+      svg: pol1EFig5({ aria: 'Four archery targets showing the reliability and validity cells: a tight cluster on the bullseye, a tight cluster off-centre, a wide cluster centred on the bullseye, and a wide cluster off-centre, each with its verdict beneath.' }),
+    },
+    {
+      kind: 'para',
+      text: 'Ethics closes the lesson because method without consent is not method but extraction. INFORMED CONSENT: respondents know what the study asks, that participation is voluntary, and what their answers will be used for \u2014 consent obtained under pressure is not consent. ANONYMITY and the CONFIDENTIALITY REGISTER: either identities are never recorded, or they are held in a register bound to confidentiality \u2014 and the design states which, because the two promises differ. The DUTY TO PUBLISH ENOUGH METHOD FOR REPLICATION: instruments, coding manuals, sampling frames and response handling enter the public record, so another team can re-run the study and audit both keys. The PUBLIC-DATA REGISTER\u2019S obligations extend the same duty to the archive: data deposited with documentation, or the replication promise fails at the shelf. Ethics here is not decoration; it is the replication economy\u2019s operating condition.',
+    },
+    {
+      kind: 'para',
+      text: 'The three registers \u2014 reliability\u2019s kinds, validity\u2019s kinds, the ethics duties \u2014 are the lesson\u2019s closing audit, and the exam draws its hardest items from the boundaries between them. The recurring confusions: inter-rater agreement quoted as validity (two coders can agree precisely on the wrong construct \u2014 the manual\u2019s precision is not its truth); internal consistency quoted as test-retest (items hanging together says nothing about stability across time); consent quoted as anonymity (a respondent can consent to a study and still be exposed by a careless register). Every confusion is the same error \u2014 one key\u2019s evidence offered for another\u2019s audit \u2014 and the audit\u2019s law stands over the whole closing section: both keys green, or the verdict is downgraded.',
     },
     {
       kind: 'quiz',
@@ -424,6 +618,12 @@ export const lessonPol1E: Lesson = {
               'Same numbers as the chapter\u2019s census \u2014 the fractions, not the totals, price the risks.',
             ],
             answer: '12.5%; 85%.',
+            figures: [
+              {
+                caption: 'The 1936 catastrophe composed: frame bias and non-response bias multiply into a 20-point wrong forecast \u2014 size (about 10 million ballots, about 2.4 million back) saved nothing, because the fractions\u2019 risks compose.',
+                svg: pol1ESol3({ aria: 'Two bias panels composing: frame bias from the automobile and telephone lists skewing rich, non-response bias from 2.4 million self-selected returns out of 10 million ballots; arrows compose into a Landon landslide predicted by almost 20 points beside the actual result Roosevelt 46 of 48 states and 523 of 531 electoral votes; footnote: size multiplies bias rather than dividing it.' }),
+              },
+            ],
           },
           {
             q: 'Match each to its instrument: (a) \u201chow does this committee actually gatekeep?\u201d; (b) \u201cwhat follows from the premises of rational choice?\u201d; (c) \u201cwhat do 1,200 respondents report?\u201d; (d) \u201cwhat varies across four councils?\u201d',
@@ -450,6 +650,12 @@ export const lessonPol1E: Lesson = {
               'The repair: compare respondent and non-respondent profiles; re-weight or re-collect in the silent district.',
             ],
             answer: 'Response bias; the sampling fraction did not price it; profile-compare and re-collect.',
+            figures: [
+              {
+                caption: 'The survey census priced as two risks: the 12.5% fraction guards coverage, the 85% rate guards non-response \u2014 the claim\u2019s audit needs BOTH fractions, and only the design memo can name which bias bit.',
+                svg: pol1ESol1({ aria: 'Two census cards: coverage with fraction 100 over 800 at 12.5 percent and the risk sampling bias asking who was left out; non-response with rate 85 over 100 at 85 percent and the risk response bias asking who stayed silent; footnote: the two biases compose and the claim grade is the worse of the two.' }),
+              },
+            ],
           },
           {
             q: 'Build the 2\u00d72\u00d72 frame\u2019s eight cells by naming one combination per cell (openness \u00d7 gatekeeping \u00d7 rate) for at least four cells.',

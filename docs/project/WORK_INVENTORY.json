@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 05:41:33 (Asia/Kolkata)",
+  "generated": "2026-12-09 06:11:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -42987,26 +42987,325 @@
         "discipline": "humanities",
         "level": "Secondary school civics → university political science + UPSC/state-PSC/UGC-NET readiness",
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "what-is-politics",
             "title": "What Is Politics?",
-            "summary": "The discipline’s first question answered four ways: politics as the exercise of power (the faces-of-power debate — the second and third faces priced), as the machinery of government, as the public sphere’s deliberation, as the allocation of values (Easton); authority’s types and legitimacy’s claim; the state’s definition and its sovereignty; and the approaches’ census — normative against empirical, behavioural, institutional, the political-economy lens — with the science’s method honestly cross-referenced to the Mathematics shelf’s statistics book.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Power and Its Faces",
-              "Authority and Legitimacy",
-              "The State and Sovereignty",
-              "The Approaches’ Census",
-              "Unit 2: Research Methodology and Methods"
+            "summary": "The discipline’s first question answered in five lessons: power’s three faces (Dahl 1957, Bachrach-Baratz 1962, Lukes 1974, the island-council ledger); authority and legitimacy (Weber’s triad with the routinisation deposits, Lipset’s two-key quadrant, the Tobar/Stimson/Estrada recognition doctrines, the three conversion failures); the state and sovereignty (the Montevideo quartet 1933/1934, the UN membership ladder 51-to-193 with South Sudan the 193rd on 14 July 2011, Austin 1832 against the pluralists, the Kosovo recognition ledger, the Constituent Assembly’s census with the partition’s seat waterfall 389-−90-299); the approaches’ census (normative-institutional-behavioural-post-behavioural; Lasswell 1936, Easton 1965 and the 1969 Credo, Rawls 1971 and Nozick 1974); and the research craft the UGC-NET unit-2 register hosts verbatim (the five-move cycle, the 800/100/12.5%/85% survey census, the Literary Digest 1936 catastrophe, reliability against validity, Cronbach’s alpha 1951).",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-power-and-its-faces",
+                "number": "1.1",
+                "title": "Power and Its Faces",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6043,
+                "readMins": 30,
+                "concepts": [
+                  "power as a relation",
+                  "Dahl’s behavioural definition",
+                  "the second face: nondecision-making",
+                  "Lukes’ third face: preference-shaping",
+                  "power over versus power with",
+                  "force, influence, authority, persuasion",
+                  "the mobilisation of bias"
+                ],
+                "objectives": [
+                  "State the behavioural definition of power (Dahl 1957) and apply it to any named A-B pair",
+                  "Distinguish the three faces of power — decision-making, nondecision-making, preference-shaping — with their dates and evidentiary demands",
+                  "Locate force, influence, authority and persuasion on the compliance-cost spectrum",
+                  "Argue both the zero-sum and positive-sum readings of power and name the hinge between them",
+                  "Diagnose which face of power an exam case exhibits, and name the evidence each face would demand"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "heywood-politics",
+                  "faces-of-power-dates",
+                  "ncert-political-theory"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 32,
+                  "callout": 6,
+                  "figure": 4,
+                  "example": 4,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              },
+              {
+                "id": "pol-authority-and-legitimacy",
+                "number": "1.2",
+                "title": "Authority and Legitimacy",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6531,
+                "readMins": 33,
+                "concepts": [
+                  "authority as the right to rule",
+                  "Weber’s three pure types",
+                  "traditional, charismatic, legal-rational",
+                  "legitimacy as belief",
+                  "Lipset’s effectiveness and legitimacy",
+                  "de facto versus de jure rule",
+                  "the succession problem",
+                  "routinisation of charisma"
+                ],
+                "objectives": [
+                  "Define authority as the right to rule and distinguish it from seat A’s raw power",
+                  "State Weber’s three pure types with their grounds of obedience and their succession prospects",
+                  "Define legitimacy as belief and connect it to the de facto/de jure ledger distinction",
+                  "Apply Lipset’s two keys — effectiveness and legitimacy — as a diagnostic quadrant",
+                  "Diagnose the three conversion failures (power without authority, authority without legitimacy, legitimacy without power) in named cases"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces"
+                ],
+                "sources": [
+                  "heywood-politics",
+                  "ncert-political-theory"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 27,
+                  "callout": 7,
+                  "figure": 4,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 2,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 6
+              },
+              {
+                "id": "pol-state-and-sovereignty",
+                "number": "1.3",
+                "title": "The State and Sovereignty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6076,
+                "readMins": 30,
+                "concepts": [
+                  "the state’s four qualifications",
+                  "Montevideo Convention 1933",
+                  "sovereignty: internal and external",
+                  "state versus nation versus country",
+                  "the nation-state as exception",
+                  "de jure recognition",
+                  "the Constituent Assembly’s census",
+                  "failed-state and exile cases"
+                ],
+                "objectives": [
+                  "State the Montevideo Convention’s four qualifications of statehood with the treaty’s dates",
+                  "Distinguish sovereignty’s internal face (supremacy) from its external face (independence)",
+                  "Disambiguate state, nation, country and government, and name the three mismatch families",
+                  "Apply the Article 1 checklist to contested entities and locate each failure cell",
+                  "Read the Indian Constituent Assembly’s verified census as the state-making witness"
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy"
+                ],
+                "sources": [
+                  "montevideo-1933",
+                  "constituent-assembly-census",
+                  "heywood-politics"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 25,
+                  "callout": 8,
+                  "figure": 5,
+                  "example": 4,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-approaches-census",
+                "number": "1.4",
+                "title": "The Approaches’ Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6091,
+                "readMins": 30,
+                "concepts": [
+                  "normative approach",
+                  "institutional approach",
+                  "behavioural approach",
+                  "post-behavioural turn 1969",
+                  "Lasswell’s formula",
+                  "Easton’s systems frame",
+                  "authoritative allocation of values",
+                  "approaches as cumulative"
+                ],
+                "objectives": [
+                  "Census the discipline’s four approaches with the object and method each licenses",
+                  "State Lasswell’s 1936 formula and Easton’s 1965 allocation frame as the behavioural era’s charter questions",
+                  "Explain the 1969 post-behavioural turn as a question about purpose, not a rejection of method",
+                  "Place any policy case on Easton’s inputs-system-outputs-feedback frame",
+                  "Identify which approach a given study exhibits from its question, not its data"
+                ],
+                "prerequisites": [
+                  "pol-state-and-sovereignty"
+                ],
+                "sources": [
+                  "heywood-politics",
+                  "ncert-political-theory"
+                ],
+                "blockCounts": {
+                  "heading": 14,
+                  "para": 33,
+                  "figure": 5,
+                  "example": 4,
+                  "derivation": 1,
+                  "callout": 4,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "definition": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-research-methods",
+                "number": "1.5",
+                "title": "Unit 2: Research Methodology and Methods",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6616,
+                "readMins": 33,
+                "concepts": [
+                  "the research cycle",
+                  "hypothesis and variable",
+                  "survey method",
+                  "case study and comparative method",
+                  "reliability and validity",
+                  "sampling fraction and response rate",
+                  "quantitative-qualitative portfolio",
+                  "the design-first law"
+                ],
+                "objectives": [
+                  "Walk the five-move research cycle and state the design-first law’s reason",
+                  "Define hypothesis and variable, and build a 2×2×2 contingency frame",
+                  "Compute sampling fractions and response rates, and name the bias each prices",
+                  "Distinguish reliability from validity on the target diagram and audit instruments against both keys",
+                  "Match the survey, case study, comparative and formal methods to the questions each answers"
+                ],
+                "prerequisites": [
+                  "pol-approaches-census",
+                  "stat-populations-samples-data-types"
+                ],
+                "sources": [
+                  "ugc-net-ps-unit2",
+                  "heywood-politics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 33,
+                  "callout": 6,
+                  "figure": 5,
+                  "derivation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "exam": 1,
+                  "insight": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 31357
           },
           {
             "number": 2,
@@ -76794,14 +77093,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 602,
-      "totalLines": 477055,
+      "srcFilesTracked": 603,
+      "totalLines": 481155,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 434308,
+        "src/data/library (content model + books)": 438408,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -77082,10 +77381,10 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 41 researched with mathUnits + coverage maps, 10 adjacent, 11 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 43 researched with mathUnits + coverage maps, 8 adjacent, 11 not-applicable",
       "entries": 62,
-      "researched": 41,
-      "adjacent": 10,
+      "researched": 43,
+      "adjacent": 8,
       "notApplicable": 11,
       "india": 25,
       "intl": 37,
@@ -139585,33 +139884,135 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "967516724d64a728254ce185adbd2a13cd0a8c4b",
+      "short": "96751672",
+      "date": "2026-12-09 00:10",
+      "message": "cg149 close: coordinate-geometry ch.1 COMPLETE 6/6 — cg102 (14,941 w, key 40410, tail completed orchestrator-solo after the fast-tier bank) + cg106 (12,111 w, key 13431, agent-banked via staged saves) landed; assemble_run148.py -> ch-01.ts 830,852 chars / 164 consts / 0 collisions; book.ts chapter1 swap, STATUS in-progress 1/13; verify-book6-ch01.ts 102/102 (77,220 chapter words; six keys disjoint from 574 library keys; global id uniqueness; 70 SVGs caret+minus law clean); lint+tsc touched surface clean; lib:pack/lib:check PASS 584 lessons / 4,108,608 words; routes 200 x6; e2e/VLM riders deferred per the OOM-wall precedent; no token",
+      "filesChanged": 15,
+      "insertions": 14386,
+      "deletions": 990,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 33,
+          "del": 1
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1381,
+          "del": 960
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/part-cg101.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/part-cg102.ts",
+          "add": 1759,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/part-cg105.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/part-cg106.ts",
+          "add": 1460,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/v-cg102.ts",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/v-cg106.ts",
+          "add": 107,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_run148.py",
+          "add": 199,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book6-ch01.ts",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/economics-commerce/macroeconomics/ch-01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 7,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-01.ts",
+          "add": 9044,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "667a9d59253e8008aa2947e07071b92fcbc447c0",
+      "short": "667a9d59",
+      "date": "2026-12-09 00:12",
+      "message": "cg149 push record: merged line 96751672 pushed and ls-remote verified == HEAD — SYNCED; the exam-gap RUN 6 + figures run 28 landings reconciled FIRST-SHIPPED-STANDS (WORKLOG/PROGRESS union, inventory regenerated on the merged tree); re-gates on the merged line: verify-book6-ch01 102/102 + lib:pack PASS 584 lessons; run ends tree clean, no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 125,
+    "chaptersWritten": 126,
     "chaptersInProgress": 0,
-    "lessonsWritten": 584,
-    "wordsAuthored": 4110985,
-    "termsDefined": 5582,
-    "quizItems": 2920,
-    "exerciseQuestions": 6631,
+    "lessonsWritten": 589,
+    "wordsAuthored": 4142342,
+    "termsDefined": 5604,
+    "quizItems": 2945,
+    "exerciseQuestions": 6706,
     "blockTotals": {
-      "para": 13027,
-      "callout": 3996,
-      "heading": 4004,
+      "para": 13177,
+      "callout": 4027,
+      "heading": 4060,
       "list": 660,
-      "terms": 812,
+      "terms": 815,
       "image": 54,
       "equation": 881,
-      "figure": 1830,
-      "derivation": 1178,
-      "table": 1133,
-      "example": 2562,
-      "quiz": 584,
-      "exercises": 587,
+      "figure": 1853,
+      "derivation": 1183,
+      "table": 1134,
+      "example": 2578,
+      "quiz": 589,
+      "exercises": 592,
       "formula": 2039,
       "algorithm": 111
     }

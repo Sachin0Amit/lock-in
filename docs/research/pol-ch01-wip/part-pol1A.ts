@@ -292,7 +292,7 @@ export const lessonPol1A: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Power (the behavioural reading)',
-      text: 'A is said to have power over B to the extent that A can get B to do something that B would not otherwise do (Dahl, 1957). Thus, $\\text{power} \\equiv \\text{observed divergence of B\\u2019s conduct under A\\u2019s pressure}$. The definition prices power in OBSERVED BEHAVIOUR, which is simultaneously its strength (measurability) and, as the second and third faces will show, its blind spot.',
+      text: 'A is said to have power over B to the extent that A can get B to do something that B would not otherwise do (Dahl, 1957). Thus, $\\text{power} \\equiv \\text{the observed divergence}$ \u2014 B\u2019s conduct under A\u2019s pressure against what B would have done otherwise. The definition prices power in OBSERVED BEHAVIOUR, which is simultaneously its strength (measurability) and, as the second and third faces will show, its blind spot.',
     },
     {
       kind: 'figure',
@@ -313,7 +313,7 @@ export const lessonPol1A: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Nondecision-making (the second face)',
-      text: 'Bachrach and Baratz (1962) name the SECOND face of power: nondecision-making \u2014 \u201cthe mobilisation of bias\u201d that keeps issues from ever reaching the decision point. Power here is exercised by the SILENT elision: the shelved motion, the unscheduled hearing, the study that is never commissioned. Thus, $\\text{second-face power} \\equiv \\text{the set of issues a system prevents from being decided}$. The evidence is absence \u2014 which makes it harder, and more contested, to measure.',
+      text: 'Bachrach and Baratz (1962) name the SECOND face of power: nondecision-making \u2014 \u201cthe mobilisation of bias\u201d that keeps issues from ever reaching the decision point. Power here is exercised by the SILENT elision: the shelved motion, the unscheduled hearing, the study that is never commissioned. Thus, $\\text{second-face power} \\equiv \\text{the issues kept undecidable}$ \u2014 the set of issues a system prevents from ever being decided. The evidence is absence \u2014 which makes it harder, and more contested, to measure.',
     },
     {
       kind: 'para',
@@ -329,7 +329,7 @@ export const lessonPol1A: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Preference-shaping (the third face)',
-      text: 'Steven Lukes (1974) names the THIRD face: power as the shaping of perceptions and preferences themselves \u2014 so that B never FORMULATES the grievance, never drafts the motion, never imagines the alternative. The dominated accept the order as natural, legitimate, or simply the way things are. Thus, $\\text{third-face power} \\equiv \\text{the capacity to secure compliance by shaping what B wants}$. The evidence is a counterfactual want \u2014 the hardest evidence in the discipline.',
+      text: 'Steven Lukes (1974) names the THIRD face: power as the shaping of perceptions and preferences themselves \u2014 so that B never FORMULATES the grievance, never drafts the motion, never imagines the alternative. The dominated accept the order as natural, legitimate, or simply the way things are. Thus, $\\text{third-face power} \\equiv \\text{compliance by shaping wants}$ \u2014 the capacity to secure obedience by shaping what B wants. The evidence is a counterfactual want \u2014 the hardest evidence in the discipline.',
     },
     {
       kind: 'para',
