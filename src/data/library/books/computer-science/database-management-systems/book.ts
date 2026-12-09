@@ -56,6 +56,7 @@ const chapters: Chapter[] = [
       'Relational Calculus: the Tuple and Domain Flavors',
       'The Identification Craft: Superkeys to Foreign Keys',
       'Codd\u2019s Twelve Rules, Audited',
+      'Unit 2 Completion Review',
     ],
   },
   {

@@ -1461,3 +1461,6 @@ server.log
 
 # CS RUN 43 ledger batch
 !/scripts/ledger_cs43.py
+
+# CS RUN 44 (DBMS ch.2 The Relational Model) — the bank whitelist
+!/scripts/pins_db2.py
