@@ -705,7 +705,7 @@ const wh6BF1 = (): string => {
     b.push(wh6BDot(px(yr), 150, col, 6))
     b.push(wh6BTxt(px(yr), ly, name, 11.5, col))
   }
-  b.push(wh6BTxt(90, 108, 'the American lane', 12.5, c62.tealInk, 'start', '700'))
+  b.push(wh6BTxt(90, 74, 'the American lane', 12.5, c62.tealInk, 'start', '700'))
   const frEvents: Array<[number, string, number, string]> = [
     [1789, 'the Bastille', 262, c62.amber],
     [1793, 'the Terror', 288, c62.orange],
@@ -715,7 +715,7 @@ const wh6BF1 = (): string => {
   for (const [yr, name, ly, col] of frEvents) {
     b.push(wh6BLine(px(yr), 220, px(yr), ly - 12, col, 1.4, '4 4'))
     b.push(wh6BDot(px(yr), ly - 12 === 250 ? 250 : ly - 12, col, 6))
-    b.push(wh6BTxt(px(yr), ly, name, 11.5, col))
+    b.push(wh6BTxt(px(yr), ly + 10, name, 11.5, col))
   }
   b.push(wh6BTxt(640, 108, 'the French lane', 12.5, c62.amber, 'end', '700'))
   for (const yr of [1765, 1789, 1815]) b.push(wh6BTxt(px(yr), 240, String(yr), 12, c62.ink))
@@ -766,7 +766,7 @@ const wh6BF3 = (): string => {
   for (const [sx, sy, d1, d2] of steps) {
     b.push(wh6BDot(sx, sy === 110 ? 170 : sy, c62.amber, 6))
     b.push(wh6BTxt(sx, sy - 14, d1, 11, c62.ink))
-    b.push(wh6BTxt(sx, sy + 8, d2, 11, c62.tealInk))
+    b.push(wh6BTxt(sx, sy === 110 ? sy + 8 : sy + 18, d2, 11, c62.tealInk))
   }
   b.push(wh6BLine(100, 170, 520, 170, c62.amber, 2))
   b.push(wh6BLine(520, 250, 520, 170, c62.red, 1.4))
@@ -784,14 +784,14 @@ const wh6BF4 = (): string => {
   b.push(wh6BTxt(370, 42, 'The Russia retreat funnel, 1812', 13.5, c62.ink))
   b.push(wh6BPoly('170,90 570,90 500,170 240,170', c62.panel2, c62.amber))
   b.push(wh6BTxt(370, 122, 'crossed the Neman, June 24: over 450,000 men', 12.5, c62.amber, 'middle', '700'))
-  b.push(wh6BPoly('240,190 500,190 430,270 310,270', c62.paper, c62.orange))
-  b.push(wh6BTxt(370, 224, 'Moscow, September 14: 82 days in', 12, c62.orange))
-  b.push(wh6BTxt(370, 246, 'the retreat begins October 19: 35 days in Moscow', 11.5, c62.ink))
-  b.push(wh6BPoly('310,290 430,290 395,360 345,360', c62.paper, c62.red))
-  b.push(wh6BTxt(370, 330, '~112,000 back to the frontier', 12.5, c62.red, 'middle', '700'))
-  b.push(wh6BTxt(370, 392, 'about 24.9 percent of the army that crossed came home', 12, c62.ink))
-  b.push(wh6BBox(150, 410, 440, 40, c62.panel, c62.ink))
-  b.push(wh6BTxt(370, 436, 'winter, hunger and the Cossacks finished what the battles started', 11.5, c62.ink))
+  b.push(wh6BPoly('240,190 500,190 430,250 310,250', c62.paper, c62.orange))
+  b.push(wh6BTxt(370, 272, 'Moscow, September 14: 82 days in', 12, c62.orange))
+  b.push(wh6BTxt(370, 288, 'the retreat begins October 19: 35 days in Moscow', 11.5, c62.ink))
+  b.push(wh6BPoly('310,300 430,300 395,368 345,368', c62.paper, c62.red))
+  b.push(wh6BTxt(370, 388, '~112,000 back to the frontier', 12.5, c62.red, 'middle', '700'))
+  b.push(wh6BTxt(370, 408, 'about 24.9 percent of the army that crossed came home', 12, c62.ink))
+  b.push(wh6BBox(150, 420, 440, 40, c62.panel, c62.ink))
+  b.push(wh6BTxt(370, 446, 'winter, hunger and the Cossacks finished what the battles started', 11.5, c62.ink))
   return wh6BSvg(740, 470, 'The Russia retreat funnel of 1812: over 450,000 men cross the Neman on June 24, Moscow is reached September 14 after 82 days, the retreat begins October 19 after 35 days in Moscow, and about 112,000 return to the frontier, roughly 24.9 percent', b)
 }
 
@@ -823,8 +823,8 @@ const wh6BF5 = (): string => {
 /* F6 — the endgame timeline: Leipzig to St Helena                     */
 const wh6BF6 = (): string => {
   const b: string[] = []
-  b.push(wh6BBox(140, 14, 460, 44, c62.panel, c62.ink))
-  b.push(wh6BTxt(370, 42, 'The endgame: Leipzig to St Helena', 13.5, c62.ink))
+  b.push(wh6BBox(140, 14, 380, 44, c62.panel, c62.ink))
+  b.push(wh6BTxt(330, 42, 'The endgame: Leipzig to St Helena', 13.5, c62.ink))
   const evs: Array<[number, number, string, string, string]> = [
     [110, 120, 'Oct 1813', 'Leipzig', 'the nations\u2019 battle'],
     [230, 120, 'Apr 6, 1814', 'the abdication', 'Elba next'],
@@ -836,12 +836,11 @@ const wh6BF6 = (): string => {
   for (const [ex, ey, d1, d2, d3] of evs) {
     b.push(wh6BDot(ex, 160, c62.orange, 6))
     b.push(wh6BTxt(ex, ey - 6, d1, 11, c62.ink))
-    b.push(wh6BTxt(ex, ey + 14, d2, 11, c62.amber))
-    b.push(wh6BTxt(ex, ey + 32, d3, 11, c62.ink))
+    b.push(wh6BTxt(ex, ey + 10, d2, 11, c62.amber))
+    b.push(wh6BTxt(ex, ey + 26, d3, 11, c62.ink))
   }
   b.push(wh6BLine(350, 210, 490, 210, c62.red, 1.6, '6 5'))
   b.push(wh6BTxt(420, 228, '110 days: Mar 20 to Jul 8', 11, c62.red))
-  b.push(wh6BLine(556, 120, 590, 120, c62.tealInk, 1.6))
   b.push(wh6BTxt(573, 96, 'Vienna\u2019s Final Act,', 11, c62.tealInk))
   b.push(wh6BTxt(573, 78, 'June 9: nine days', 11, c62.tealInk))
   b.push(wh6BTxt(573, 60, 'before Waterloo', 11, c62.tealInk))
@@ -1284,8 +1283,8 @@ const wh6CF1 = (): string => {
   for (const [yr, name, yl, col] of below) {
     b.push(wh6CLine(px(yr), 190, px(yr), 202, col, 1.4, '4 4'))
     b.push(wh6CDot(px(yr), 190, col, 6))
-    b.push(wh6CTxt(px(yr), 208, yl, 12, c63.ink))
-    b.push(wh6CTxt(px(yr), 226, name, 11.5, col))
+    b.push(wh6CTxt(px(yr), 216, yl, 12, c63.ink))
+    b.push(wh6CTxt(px(yr), 234, name, 11.5, col))
   }
   b.push(wh6CBox(90, 258, 560, 62, c63.panel2, c63.amber))
   b.push(wh6CTxt(370, 284, '1791 \u2212 1789 = 2: Haiti\u2019s uprising lands two years after the Bastille', 12, c63.ink))

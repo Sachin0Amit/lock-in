@@ -62,8 +62,8 @@ const wh6CF1 = (): string => {
   for (const [yr, name, yl, col] of below) {
     b.push(wh6CLine(px(yr), 190, px(yr), 202, col, 1.4, '4 4'))
     b.push(wh6CDot(px(yr), 190, col, 6))
-    b.push(wh6CTxt(px(yr), 208, yl, 12, c63.ink))
-    b.push(wh6CTxt(px(yr), 226, name, 11.5, col))
+    b.push(wh6CTxt(px(yr), 216, yl, 12, c63.ink))
+    b.push(wh6CTxt(px(yr), 234, name, 11.5, col))
   }
   b.push(wh6CBox(90, 258, 560, 62, c63.panel2, c63.amber))
   b.push(wh6CTxt(370, 284, '1791 \u2212 1789 = 2: Haiti\u2019s uprising lands two years after the Bastille', 12, c63.ink))
