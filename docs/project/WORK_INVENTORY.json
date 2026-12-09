@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 14:54:07 (Asia/Kolkata)",
+  "generated": "2026-12-09 16:06:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28846,7 +28846,7 @@
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -31414,16 +31414,278 @@
             "number": 9,
             "slug": "protection-security-and-vms",
             "title": "Protection, Security and Virtual Machines",
-            "summary": "The manager as guard: protection domains and access matrices, the security mechanism census (the Cybersecurity cross-reference declared), and virtual machines as the manager managed (hypervisors and the container census — the modern deployment echo handed to Cloud Computing).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Protection Domains and Access Matrices",
-              "The Security Mechanism Census",
-              "Virtual Machines: the Manager Managed"
+            "summary": "The manager as guard: protection domains and access matrices (the ACL/capability two readings, the copy-and-switch portals, the policy families), the security mechanism census (the five violations, the smash geometry and the canary, the salt arithmetic, the PAM craft — the Cybersecurity cross-reference declared), and virtual machines as the manager managed (the hypervisor type ladder, the overcommit ledger, the container fence — the modern deployment echo handed to Cloud Computing).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-protection-domains-access-matrices",
+                "number": "9.1",
+                "title": "Protection Domains and Access Matrices",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10534,
+                "readMins": 53,
+                "concepts": [
+                  "protection vs security: the internal law against the external war",
+                  "mechanism vs policy: the split that makes both thinkable",
+                  "the ring census: 4 defined, 2 mainstream-used, the gate arithmetic (5 crossings)",
+                  "the domain: a set of object-right pairs, the UNIX uid echo",
+                  "the 4x5 access-matrix roster: 14 non-empty cells, the row and column questions",
+                  "the two readings: the ACL column [4,4,2,2,2] and the capability row [3,3,4,4] — 14 both ways",
+                  "the copy-and-switch portals: transfer and switch, the 0-crossing rebind",
+                  "revocation: the ACL one-edit against the capability chase (14 worst case)",
+                  "the policy families: RBAC, MAC, capability systems, language-based"
+                ],
+                "objectives": [
+                  "state the protection-vs-security split and the least-privilege principle",
+                  "recite the ring census and price the gate crossings",
+                  "read an access matrix by row and by column",
+                  "derive the ACL and capability lists from one matrix",
+                  "walk the copy and switch operations under their portal rules",
+                  "price revocation under both readings",
+                  "name the four policy families and their one-line laws"
+                ],
+                "prerequisites": [
+                  "os-unit-8-completion-review",
+                  "os-system-calls-kernel-versus-user"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch16-17",
+                  "cs-os-hlw3e-ch7"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 35,
+                  "callout": 9,
+                  "terms": 4,
+                  "equation": 1,
+                  "figure": 3,
+                  "algorithm": 2,
+                  "table": 3,
+                  "example": 3,
+                  "formula": 1,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "exam": 2,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 21
+              },
+              {
+                "id": "os-security-mechanism-census",
+                "number": "9.2",
+                "title": "The Security Mechanism Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12019,
+                "readMins": 60,
+                "concepts": [
+                  "the five violations: confidentiality, integrity, availability, theft of service, denial of service",
+                  "the program-threat census: trojan, trap door, login spoofer, overflow, virus, worm",
+                  "the smash geometry: 64-byte buffer, return address at 72, the 80-byte span",
+                  "the canary: a $2^{64}$ blind guess",
+                  "cryptography at census level: symmetric, asymmetric, the one-time pad (the Cybersecurity cross-reference declared)",
+                  "the salt arithmetic: 65,536 variants, the 196,608x dictionary multiplier",
+                  "the Linux craft: /etc/passwd 7 fields, /etc/shadow 9 fields, the field-2 conventions",
+                  "the PAM stack: required accumulates, requisite aborts",
+                  "the defense census: virus protection, auditing, IDS, firewall, hardening"
+                ],
+                "objectives": [
+                  "recite the five potential violations with their verbs",
+                  "narrate the smash and the canary defense",
+                  "price the salt multiplier on a dictionary attack",
+                  "read a passwd and a shadow line field by field",
+                  "walk a PAM stack to its verdict",
+                  "recite the defense census"
+                ],
+                "prerequisites": [
+                  "os-protection-domains-access-matrices",
+                  "os-the-process-concept"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch16-17",
+                  "cs-os-hlw3e-ch7"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 45,
+                  "terms": 6,
+                  "figure": 5,
+                  "table": 4,
+                  "callout": 8,
+                  "derivation": 2,
+                  "example": 3,
+                  "algorithm": 1,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "historical": 1,
+                  "insight": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 31
+              },
+              {
+                "id": "os-virtual-machines-manager-managed",
+                "number": "9.3",
+                "title": "Virtual Machines: the Manager Managed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12298,
+                "readMins": 61,
+                "concepts": [
+                  "the definition: one machine as many, the identical interface, Popek and Goldberg (1974)",
+                  "the history: CP/67, the collapse, the 1998 return",
+                  "the building blocks: trap-and-emulate, the popf honesty, binary translation, VT-x/AMD-V",
+                  "the type census: 0 firmware, 1 bare-metal, 2 hosted — the named products",
+                  "the life cycle: create, clone, sprawl, delete (the type-0 refusal)",
+                  "the overcommit ledger: 24 GB on 16 GB, ratio 1.5, the 4-GB dedup saving",
+                  "the 4-crossing type-2 round trip",
+                  "the container: namespaces + cgroups, the 5-layer image walk, the 6th COW layer, no guest kernel",
+                  "the pitfalls and the JVM runtime pole (the Cloud Computing doorstep declared)"
+                ],
+                "objectives": [
+                  "define virtualization and name the formal requirements",
+                  "narrate the history arc and the 1998 return",
+                  "classify a hypervisor by type from its product name",
+                  "price an overcommit ledger with dedup saving",
+                  "walk a type-2 syscall round trip",
+                  "walk a container image layer lookup and a copy-on-write",
+                  "state the container-vs-VM isolation trade"
+                ],
+                "prerequisites": [
+                  "os-security-mechanism-census",
+                  "os-paging-translation-walked"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch18",
+                  "cs-os-hlw3e-ch17"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 34,
+                  "callout": 7,
+                  "figure": 4,
+                  "terms": 3,
+                  "algorithm": 2,
+                  "list": 2,
+                  "table": 2,
+                  "derivation": 2,
+                  "example": 3,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 3,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 17
+              },
+              {
+                "id": "os-unit-9-completion-review",
+                "number": "9.R",
+                "title": "Unit 9 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12264,
+                "readMins": 61,
+                "concepts": [
+                  "the unit census: three seats, three engine-verified flagships",
+                  "the concept map: the ring ladder to the domain to the matrix to the two readings to the portals",
+                  "the three bloodlines: mechanism-vs-policy, least privilege, the manager managed",
+                  "the honest trades: ACL vs capability, canary vs overflow, VM vs container, the type ladder",
+                  "the self-test ladder: the cousin matrix, the cousin salt, the cousin ledger",
+                  "the spaced-repetition week plan",
+                  "the doorstep: ch.10 the synthesis — the manager on one page, the craft census, Distributed and Cloud"
+                ],
+                "objectives": [
+                  "recite the unit census and match each flagship to its engine verdict",
+                  "walk the concept map edge by edge and name each bridge",
+                  "price the three cousin problems cold",
+                  "defend the honest trades both ways",
+                  "schedule the week of drills",
+                  "state the doorstep into ch.10"
+                ],
+                "prerequisites": [
+                  "os-protection-domains-access-matrices",
+                  "os-security-mechanism-census",
+                  "os-virtual-machines-manager-managed"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch16-17",
+                  "cs-os-osc10e-ch18"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "list": 2,
+                  "table": 3,
+                  "figure": 4,
+                  "formula": 1,
+                  "callout": 5,
+                  "terms": 1,
+                  "example": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 47115
           },
           {
             "number": 10,
@@ -78343,14 +78605,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 606,
-      "totalLines": 494697,
+      "srcFilesTracked": 607,
+      "totalLines": 499137,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 451950,
+        "src/data/library (content model + books)": 456390,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -142384,35 +142646,302 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "426d215a71e4343a54a8b5e2f223a428f225c56f",
+      "short": "426d215a",
+      "date": "2026-12-09 09:24",
+      "message": "cs-author: os ch.8 closed 5-of-5 — 8.1 The Hierarchy and the Shell Lever (the FHS census, the PATH walk, 755/644/700), 8.2 Devices as Files (block vs character, major 8, udev), 8.3 Signals and the Local IPC Census (2/9/15/18/19, the pipe/FIFO/socket census, the 4,096-byte pipeline), 8.4 The Windows Pole (the five HKEY roots, the MFT, the two-pole ledger), 8.R Unit 8 Completion Review (OS ch.1-8 COMPLETE, 39 lessons; closed through a FOURTH recycle — wave-1's files wiped and relaunched clean, a CS-lane first; the raw-dollar and overflow first-ride fixes rode the pack-then-ride law; verify-cs-os-ch08 194/194 ALL GREEN, regressions ch01-07 green with censuses advanced, lint 0, touched-surface tsc 0, lib:pack 609 lessons PASS, e2e-cs40 ALL PASS five seats light+390+dark with quiz 5/5 on the pinned keys; pointer -> RUN 41 OS ch.9 Protection Security and Virtual Machines)",
+      "filesChanged": 36,
+      "insertions": 10188,
+      "deletions": 81,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 619,
+          "del": 33
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os81-a.ts",
+          "add": 287,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os81-b.ts",
+          "add": 227,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os81-c.ts",
+          "add": 356,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os82-a.ts",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os82-b.ts",
+          "add": 321,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os82-c.ts",
+          "add": 250,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os83-a.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os83-b.ts",
+          "add": 210,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os83-c.ts",
+          "add": 412,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os84-a.ts",
+          "add": 348,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os84-b.ts",
+          "add": 320,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os84-c.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os8R-a.ts",
+          "add": 310,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os8R-b.ts",
+          "add": 128,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch08-wip/part-os8R-c.ts",
+          "add": 477,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs40.py",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs40.sh",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_assemble_cs40.py",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch08.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch06.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/verify-cs-os-ch07.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch08.ts",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-08.ts",
+          "add": 4450,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0804722a917894be7344b1065970a5ce58c72125",
+      "short": "0804722a",
+      "date": "2026-12-09 09:45",
+      "message": "cs: OS ch.9 bank — the protection/security/virtualization ground extracted (OSC 10e ch.16-17 'Security'+'Protection' PDF pp.755-835 + ch.18 'Virtual Machines' pp.836-870, 5,881 lines; HLW 3e ch.7 users/auth pp.202-224 + ch.17 'Virtualization' pp.427-444, 2,009 lines), pins engine ALL GREEN 51/51 with OUR OWN 4x5 access-matrix roster (14 non-empty cells, the ACL [4,4,2,2,2] and capability [3,3,4,4] totals reading the same 14 two ways, the copy/switch portals, the 5-gate arithmetic), the smash geometry (64-byte buffer, return address at 72, the 80-byte span, the 2^64 canary), the salt arithmetic (16-bit salt = 65,536 variants, the 196,608x dictionary multiplier), the /etc/passwd 7-field and /etc/shadow 9-field censuses, the PAM four-module stack with the requisite verdict, the hypervisor type census (0/1/2 with the named examples), the overcommit ledger (24 GB on 16 GB, ratio 1.5, the 4-GB KSM dedup saving, the 4-crossing type-2 round trip) and the 5-layer container image walk (the 3-layer lookup, the 6th COW layer); COMMON_SPEC + four seat specs (9.1 protection domains, 9.2 security mechanism census, 9.3 virtual machines, 9.R review — a four-seat chapter on the ch.3 precedent); book.ts ch.9 TOC repaired (Unit 9 Completion Review appended); the quiz keys pinned banked-disjoint against the 129 banked (9.1 [1,2,0,4,3] / 9.2 [2,4,3,1,0] / 9.3 [1,4,0,2,3] / 9.R [1,2,4,3,0])",
+      "filesChanged": 13,
+      "insertions": 8413,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/hlw-ch17-virtualization-ref.txt",
+          "add": 869,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/hlw-ch7-users-auth-ref.txt",
+          "add": 1142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/osc-ch16-17-sec-prot-ref.txt",
+          "add": 4173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/osc-ch18-vms-ref.txt",
+          "add": 1710,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/pins-os9.txt",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/spec-os91.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/spec-os92.md",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/spec-os93.md",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/spec-os9R.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os9.py",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 130,
+    "chaptersWritten": 131,
     "chaptersInProgress": 0,
-    "lessonsWritten": 609,
-    "wordsAuthored": 4334807,
-    "termsDefined": 5873,
-    "quizItems": 3045,
-    "exerciseQuestions": 6857,
+    "lessonsWritten": 613,
+    "wordsAuthored": 4381922,
+    "termsDefined": 5953,
+    "quizItems": 3065,
+    "exerciseQuestions": 6886,
     "blockTotals": {
-      "para": 13754,
-      "callout": 4156,
-      "heading": 4179,
-      "list": 690,
-      "terms": 866,
+      "para": 13893,
+      "callout": 4185,
+      "heading": 4213,
+      "list": 696,
+      "terms": 880,
       "image": 55,
-      "equation": 889,
-      "figure": 1914,
-      "derivation": 1191,
-      "table": 1189,
-      "example": 2646,
-      "quiz": 609,
-      "exercises": 612,
-      "formula": 2061,
-      "algorithm": 132
+      "equation": 890,
+      "figure": 1930,
+      "derivation": 1196,
+      "table": 1201,
+      "example": 2657,
+      "quiz": 613,
+      "exercises": 616,
+      "formula": 2067,
+      "algorithm": 138
     }
   }
 }

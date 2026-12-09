@@ -5,19 +5,21 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-8 COMPLETE (CS RUNS 23 + 34-40, 2026-12-04 to
+ * STATUS: chapters 1-9 COMPLETE (CS RUNS 23 + 34-41, 2026-12-04 to
  *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
  *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
  *   'Deadlocks' 5/5, 'Memory Management' 5/5, 'File Systems and
- *   I/O' 5/5 and 'The Linux Practice Pole' 5/5 (whole-chapter
- *   open-and-close by RUN 40) = 39 lessons. Chapter 9 'Protection,
- *   Security and Virtual Machines' is next per the CS pointer.
+ *   I/O' 5/5, 'The Linux Practice Pole' 5/5 and 'Protection, Security
+ *   and Virtual Machines' 4/4 (whole-chapter open-and-close by RUN
+ *   41) = 43 lessons. Chapter 10 'The Synthesis and the Doorstep'
+ *   is next per the CS pointer — the final chapter.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -53,21 +55,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'protection-security-and-vms',
-    title: 'Protection, Security and Virtual Machines',
-    summary:
-      'The manager as guard: protection domains and access matrices, the security mechanism census (the Cybersecurity cross-reference declared), and virtual machines as the manager managed (hypervisors and the container census — the modern deployment echo handed to Cloud Computing).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Protection Domains and Access Matrices',
-      'The Security Mechanism Census',
-      'Virtual Machines: the Manager Managed',
-      'Unit 9 Completion Review',
-    ],
-  },
+  chapter9,
   {
     number: 10,
     slug: 'the-synthesis-and-the-doorstep',

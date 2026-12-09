@@ -229,9 +229,11 @@ section('Z5-wiring', () => {
   const ch8 = operatingSystems.chapters.find((c) => c.number === 8)
   ok(ch8 !== undefined && ch8!.status === 'complete' && ch8!.lessons.length === 5, 'ch.8 complete 5/5 (closed by RUN 40; assertion advanced to the RUN 40 close)')
   const ch9 = operatingSystems.chapters.find((c) => c.number === 9)
-  ok(ch9 !== undefined && ch9!.status === 'planned' && ch9!.lessons.length === 0, 'ch.9 still planned (never start a new chapter in the same run that closes another)')
+  ok(ch9 !== undefined && ch9!.status === 'complete' && ch9!.lessons.length === 4, 'ch.9 closed complete by RUN 41')
+  const ch10 = operatingSystems.chapters.find((c) => c.number === 10)
+  ok(ch10 !== undefined && ch10!.status === 'planned' && ch10!.lessons.length === 0, 'ch.10 still planned (never start a new chapter in the same run that closes another)')
   const total = operatingSystems.chapters.reduce((n, c) => n + c.lessons.length, 0)
-  ok(total === 39, `OS book lessons ${total} !== 39 (34 + ch.8's five)`)
+  ok(total === 43, `OS book lessons ${total} !== 43 (39 + ch.9's four)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()
