@@ -3,15 +3,16 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-4 COMPLETE (CS RUNS 23 + 34-36, 2026-12-04 to
- *   2026-12-08): 'What an Operating System Is' 5/5, 'Processes and
- *   Threads' 5/5, 'CPU Scheduling' 4/4 and 'Synchronization' 5/5
- *   (whole-chapter open-and-close by RUN 36, orchestrator-solo) =
- *   19 lessons. Chapter 5 'Deadlocks' is next per the CS pointer.
+ * STATUS: chapters 1-5 COMPLETE (CS RUNS 23 + 34-37, 2026-12-04 to
+ *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
+ *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5 and
+ *   'Deadlocks' 5/5 (whole-chapter open-and-close by RUN 37) = 24
+ *   lessons. Chapter 6 'Memory Management' is next per the CS pointer.
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -43,22 +44,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'deadlocks',
-    title: 'Deadlocks',
-    summary:
-      'The system that stops: the four conditions derived (why each is necessary), the resource-allocation graph as the diagnostic picture, prevention and avoidance (the Banker\u2019s algorithm worked honestly through its tables), detection and recovery, and starvation\u2019s separate disease named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Four Conditions, Derived',
-      'The Resource-Allocation Graph',
-      'The Banker\u2019s Algorithm, Worked',
-      'Detection and Recovery',
-      'Unit 5 Completion Review',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'memory-management',

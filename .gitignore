@@ -1389,3 +1389,11 @@ server.log
 
 # CS RUN 37 (OS ch.5 Deadlocks) — the bank whitelist
 !/scripts/pins_os5.py
+
+# CS RUN 37 (OS ch.5 Deadlocks) — the tooling whitelist
+!/scripts/assemble_cs37.py
+!/scripts/verify-cs-os-ch05.ts
+!/scripts/e2e-cs37.sh
+!/scripts/probe-ch05.ts
+!/scripts/ledger_cs37.py
+!/scripts/ledger_cs36_reconcile.py

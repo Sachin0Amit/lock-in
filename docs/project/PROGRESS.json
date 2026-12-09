@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-09 (figures lane run 29: fm-adding-subtracting-integers enriched — Pass A 2/2 clean, Pass B raster first-attempt 5/5 slot 0 flat vector, Pass C +6 solution SVGs all first-pass PASS, DOM 0 over 8 expanded SVGs, values 38/38, quiz live 5/5 perfect; CS RUN 37 OS ch.5 'Deadlocks' in flight per its lane pointer)",
+  "updated": "2026-12-09 (CS RUN 37: operating-systems ch.5 'Deadlocks' whole-chapter close 5-of-5 through a mid-run sandbox recycle — the OS book stands 5 of 10 chapters, 24 lessons)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -3886,5 +3886,23 @@
     "valueChecks": "38/38 incl. quiz keys [0,1,2,0,3] and all 12 exercise answers",
     "quizLive": "5/5 perfect on picks [0,1,2,0,3]",
     "next": "fm-multiplying-integers-sign-rules (7.3, run 30), styleCursor 1 ink sketch"
+  },
+  "csRun37": {
+    "date": "2026-12-09",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "operating-systems ch.5 'Deadlocks'",
+    "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 5-of-5 (5.1, 5.2, 5.3, 5.4, 5.R); OS ch.1-5 COMPLETE, 24 lessons",
+    "seats": {
+      "5.1": "SHIPPED — 8,465 counted words, 5 figures, 6 exercises, quiz [1,0,4,3,2]",
+      "5.2": "SHIPPED — 8,185 counted words, 6 figures, 6 exercises, quiz [4,0,3,2,1]",
+      "5.3": "SHIPPED — 8,926 counted words, 5 figures, 7 exercises, quiz [2,4,3,0,1] (the flagship: OUR OWN Banker ledger)",
+      "5.4": "SHIPPED — 10,067 counted words, 8 figures, 7 exercises, quiz [3,2,4,1,0]",
+      "5.R": "SHIPPED — 10,582 counted words, 5 figures, 14 exercises, quiz [0,3,1,2,4]"
+    },
+    "verifyFirst": "pins_os5.py ALL GREEN 31/31 BEFORE any prose — OUR OWN Banker ledger (A9/B4/C7, available (4,1,2), need P0 (2,2,1)/P1 (2,0,3)/P2 (5,1,2)/P3 (2,1,1)/P4 (3,2,2), P3 the ONLY first move, the safe sequence P3-P0-P1-P2-P4 with work (4,1,2) growing to (9,4,7), the unsafe witness P0 requests (2,1,1) leaving zero B and ZERO safe sequences) deliberately different from the banked OSC tables (the book's A10/B5/C7); the detection states walked both ways (healthy Work (4,4,3) against stuck (1,0,0) with {P1,P2,P3,P4} deadlocked); the engine caught 5 first-guess errors pre-prose (2 counterfactual check mismatches, the canonical safe-sequence wrong first move, the work-vector walk, 4 quiz-key collisions)",
+    "swarm": "15 single-part agents in two waves: wave 1 (5.1/5.2/5.3) landed 9/9 files — 5.2's agent hit the gateway deadline AFTER writing all three files (the bank-first pattern held; only its report was lost); wave 2 (5.4/5.R) landed 6/6; three duplicate builder names caught and renamed at the WIP source (os52DfsWalkSolutionSvg, os54RingSolutionSvg, os54FinishGridSolutionSvg)",
+    "theRecycle": "A MID-RUN SANDBOX RECYCLE rolled the git object store back to the pre-run bank commit (my unpushed-by-then ledger commits wiped locally; /tmp backups wiped) — the recovery per the standing law: anonymous fetch (the bank commit 94ccfb8b + the RUN 36 dual-close ledger e535855d were already on GitHub via the milestone-push discipline), reset --hard origin/main (dba3ca65 — a sibling figures-lane commit landed on top of the bank), the surviving untracked files preserved (the 15 part files + the assembled ch-05.ts were never in the rolled-back store), assemble_cs37.py re-run idempotently (the book.ts wiring re-applied), the whole battery re-run green on the recovered line",
+    "gates": "verify-cs-os-ch05 193/193 ALL GREEN on FIRST run before the recycle and re-confirmed after it; regressions advanced honestly to the ch.5 close: ch01 82/0, ch02 197/197, ch03 157/157, ch04 205/205; lint 0 errors (29 standing warnings — the sibling lanes' harness files); touched-surface tsc 0 errors (tsconfig.os-ch05.json); lib:pack + lib:check PASS (269 books / 594 lessons (+5) / 4,189,026 words); e2e-cs37 ALL PASS — five seats light-1280 + overflow-390 + dark (5.3, 5.4), quiz clicked 5/5 on the pinned keys with a live 'scored 5/5' probed on 5.3, KaTeX 0 errors, figures 5/6/5/8/5 all rendered, no overflow either viewport, console 0",
+    "push": "run-end push per the owner directive"
   }
 }
