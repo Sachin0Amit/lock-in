@@ -1438,3 +1438,9 @@ server.log
 
 # CS RUN 42 (OS ch.10 The Synthesis and the Doorstep) — the bank whitelist
 !/scripts/pins_os10.py
+
+# CS RUN 42 (OS ch.10 The Synthesis and the Doorstep — the book CLOSES) — the tooling whitelist
+!/scripts/assemble_cs42.py
+!/scripts/verify-cs-os-ch10.ts
+!/scripts/e2e-cs42.sh
+!/scripts/probe-ch10.ts

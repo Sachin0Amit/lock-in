@@ -3971,5 +3971,21 @@
   "verifyFirst": "pins_os9.py ALL GREEN 51/51 pre-prose (the 4x5 roster with the ACL [4,4,2,2,2] and capability [3,3,4,4] totals, the 5-gate arithmetic, the smash geometry, the salt arithmetic, the passwd/shadow censuses, the PAM stack, the type census, the overcommit ledger, the layer walk); 8 first-guess catches (5 census miscounts + 2 quiz-key collisions + 1 comprehension-binding bug caught behind a display-layer mangling)",
   "gates": "verify-cs-os-ch09 159/159 ALL GREEN; regressions ch01-08 green with censuses advanced (82/0, 198/198, 158/158, 207/207, 195/195, 193/193, 193/193, 195/195); verify-cs-exam-coverage 757/757 with the shelf census advanced 1,227 -> 1,249; lint 0 (29 standing warnings); touched-surface tsc 0; lib:pack + lib:check PASS (269 books / 613 lessons / 4,381,922 words); e2e-cs41 ALL PASS — four seats light-1280 + overflow-390, dark on 9.3/9.R, quiz 5/5 on the pinned keys (the dark passes rode the one-shell server law: the sandbox reaps the dev server between calls)",
   "push": "run-end push per the owner directive"
+ },
+ "csRun42": {
+  "date": "2026-12-09",
+  "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+  "chapter": "operating-systems ch.10 'The Synthesis and the Doorstep' — the FINAL chapter; THE OS BOOK CLOSES COMPLETE",
+  "shape": "WHOLE-CHAPTER OPEN-AND-CLOSE 4-of-4 (10.1-10.R); the book COMPLETE: 10 of 10 chapters, 47 lessons",
+  "seats": {
+   "10.1": "SHIPPED — 10,352 counted words, 5 figures, 7 exercises, quiz [0,1,4,3,2] (the one-page ladder, the ten-station arc, the Linux case study)",
+   "10.2": "SHIPPED — 8,554 counted words, 5 figures, 6 exercises, quiz [0,3,2,1,4] (the craft census: the W/X/Y/Z Gantt, the Banker cousin, the 140-ns EAT, the fork count)",
+   "10.3": "SHIPPED — 12,191 counted words, 5 figures, 7 exercises, quiz [0,4,1,2,3] (the distributed census, the migration trio, the five-nines ladder)",
+   "10.R": "SHIPPED — 10,501 counted words, 7 figures, 11 exercises, quiz [2,1,0,3,4] (the book-completion review with the worked cousins M/N/O/P, Q-walk, 114 ns, 2^5, 99.95%)"
+  },
+  "verifyFirst": "pins_os10.py ALL GREEN 48/48 pre-prose (the one-page ladder, the craft census on fresh cousin numbers, the doorsteps census with the five-nines ladder, the book-completion census); 5 first-guess catches (2 arithmetic slips, 3 quiz-key collisions)",
+  "theRecycle": "A FIFTH mid-run recycle rolled the git store back to the ch.7 bank AFTER the ch.10 bank was pushed (6026b2ea on GitHub); FIRST-SHIPPED-STANDS: fetch + reset --hard to the pushed line restored everything, the 12 untracked ch.10 part files survived on disk, node_modules reinstalled, no content lost",
+  "gates": "verify-cs-os-ch10 162/162 ALL GREEN; regressions ch01-09 ALL GREEN with the book-complete census advances; verify-cs-exam-coverage 757/757 with the shelf census advanced 1249 -> 1250; lint 0 (29 standing warnings); touched-surface tsc 0 (tsconfig.os-ch10.json); lib:pack + lib:check PASS (269 books / 617 lessons / 4,423,520 words); e2e-cs42 ALL PASS — four seats light-1280 + overflow-390 + dark (10.3, 10R), quiz 5/5 on the pinned keys, the whole ride in one shell per the server law",
+  "push": "run-end push per the owner directive"
  }
 }

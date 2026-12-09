@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-09 16:06:11 (Asia/Kolkata)",
+  "generated": "2026-12-09 16:48:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28844,9 +28844,9 @@
         "discipline": "computer-science",
         "level": "First OS course → the systems-programmer doorstep",
         "description": "The CS shelf’s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker’s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming’s concurrency craft; hands off to Distributed Systems and Cloud Computing.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -31691,16 +31691,259 @@
             "number": 10,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The manager on one page (from boot to file with the mechanisms beside), the craft census (Gantt traces, banker’s tables, fault arithmetic at gate-exam level), and the doorsteps — Distributed Systems networks the managers, Cloud Computing rents them at scale, and the case studies (Linux itself, named) continue on the Drive.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Manager on One Page",
-              "The Craft Census",
-              "The Doorsteps: Distributed and Cloud"
+            "summary": "The book on one page: the ten-chapter ladder walked from boot to guard with every flagship mechanism beside its station (the Linux case study mapping the whole arc onto the living system), the craft census — the four GATE numerical types repriced on fresh cousin numbers, and the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them at scale.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "os-manager-on-one-page",
+                "number": "10.1",
+                "title": "The Manager on One Page",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10352,
+                "readMins": 52,
+                "concepts": [
+                  "the one-page ladder: ten chapters, each with its flagship mechanism",
+                  "the arc census: boot to synthesis, ten stations",
+                  "the Linux case study: 1991, the 80386, the LKM discipline",
+                  "the echoes: task_struct, the scheduler, the ext journal, the protection masks",
+                  "the synthesis honesty: the book’s machinery IS the living system’s"
+                ],
+                "objectives": [
+                  "recite the ten-chapter ladder with its mechanisms",
+                  "walk one command through every station",
+                  "narrate the Linux history census",
+                  "map each book mechanism onto its Linux name",
+                  "state the payoff of the synthesis"
+                ],
+                "prerequisites": [
+                  "os-unit-9-completion-review",
+                  "os-a-linux-boots-the-live-tour"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch20",
+                  "cs-os-osc10e-ch16-18"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 27,
+                  "callout": 8,
+                  "figure": 3,
+                  "table": 2,
+                  "example": 2,
+                  "terms": 2,
+                  "list": 1,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 13
+              },
+              {
+                "id": "os-craft-census",
+                "number": "10.2",
+                "title": "The Craft Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8554,
+                "readMins": 43,
+                "concepts": [
+                  "the four GATE numerical types: Gantt traces, banker’s tables, fault arithmetic, fork counts",
+                  "the Gantt cousin: W/X/Y/Z at 13.5 vs 9.5 average wait",
+                  "the Banker cousin: the P2 -> P3 -> P1 safe walk and the stuck state",
+                  "the EAT cousin: 140 ns at the 80-percent hit",
+                  "the fork cousin: 4 forks, 16 processes, 15 children"
+                ],
+                "objectives": [
+                  "price the four craft types cold",
+                  "walk a fresh Gantt pair both ways",
+                  "walk a fresh Banker safety walk to its total",
+                  "compute an EAT from its parts",
+                  "count a process tree from its forks"
+                ],
+                "prerequisites": [
+                  "os-manager-on-one-page",
+                  "os-algorithm-census-gantt"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch5-6",
+                  "cs-os-osc10e-ch16-18"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 8,
+                  "terms": 3,
+                  "figure": 2,
+                  "table": 3,
+                  "formula": 2,
+                  "example": 3,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 3,
+                  "theorem": 1,
+                  "warn": 3,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "os-doorsteps-distributed-cloud",
+                "number": "10.3",
+                "title": "The Doorsteps: Distributed and Cloud",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12191,
+                "readMins": 61,
+                "concepts": [
+                  "the definition census: loosely coupled nodes, local against remote",
+                  "the advantages census: resource sharing, computation speedup, reliability",
+                  "the transport census: UDP against TCP; the migration trio",
+                  "the five design issues: failure detection, reconfiguration, recovery, transparency, scalability",
+                  "the five-nines ladder: 3.65 days to 5.256 minutes, the 1,000x span",
+                  "the doorsteps: Distributed Systems networks the managers, Cloud Computing rents them"
+                ],
+                "objectives": [
+                  "define a distributed system and its node configurations",
+                  "recite the three advantages",
+                  "choose between UDP and TCP for a given need",
+                  "name the five design issues",
+                  "price a nines rung cold",
+                  "state the two doorsteps"
+                ],
+                "prerequisites": [
+                  "os-craft-census",
+                  "os-virtual-machines-manager-managed"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch19",
+                  "cs-os-osc10e-ch20"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 41,
+                  "callout": 13,
+                  "terms": 5,
+                  "figure": 3,
+                  "example": 2,
+                  "table": 4,
+                  "algorithm": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 4,
+                  "warn": 3,
+                  "historical": 1,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 30
+              },
+              {
+                "id": "os-unit-10-book-completion-review",
+                "number": "10.R",
+                "title": "Unit 10 and Book Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10501,
+                "readMins": 53,
+                "concepts": [
+                  "the unit census: three seats, three engines",
+                  "the book-completion census: 10 of 10 chapters, 47 lessons",
+                  "the concept map: the whole arc from trap census to doorstep",
+                  "the bloodlines recalled: convenience vs efficiency, mechanism vs policy, the illusionist",
+                  "the self-test ladder across all three seats",
+                  "the shelf doorstep: Distributed Systems and Cloud Computing next"
+                ],
+                "objectives": [
+                  "recite the unit and book censuses",
+                  "walk the whole-book concept map edge by edge",
+                  "price the craft cousins cold",
+                  "recall the three bloodlines",
+                  "state the shelf doorsteps"
+                ],
+                "prerequisites": [
+                  "os-manager-on-one-page",
+                  "os-craft-census",
+                  "os-doorsteps-distributed-cloud"
+                ],
+                "sources": [
+                  "cs-os-osc10e-ch19",
+                  "cs-os-osc10e-ch20"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "callout": 3,
+                  "heading": 6,
+                  "table": 1,
+                  "example": 2,
+                  "figure": 4,
+                  "terms": 1,
+                  "formula": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 41598
           }
         ]
       },
@@ -78605,14 +78848,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 607,
-      "totalLines": 499137,
+      "srcFilesTracked": 608,
+      "totalLines": 503301,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 456390,
+        "src/data/library (content model + books)": 460554,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -142913,35 +143156,282 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a63f8f9579a42d4d57f5c0b2a4c7ac529e286289",
+      "short": "a63f8f95",
+      "date": "2026-12-09 10:36",
+      "message": "cs-author: os ch.9 closed 4-of-4 — 9.1 Protection Domains and Access Matrices (the 4x5 roster, 14 non-empty cells, the ACL [4,4,2,2,2] and capability [3,3,4,4] two readings, the copy/switch portals, the revocation chase), 9.2 The Security Mechanism Census (the five violations, the smash at offset 72 with the 2^64 canary, the salt arithmetic at 65,536 variants and the 196,608x dictionary multiplier, the passwd/shadow censuses, the PAM requisite verdict), 9.3 Virtual Machines the Manager Managed (the type 0/1/2 ladder, the 24-on-16 overcommit ledger with the 4-GB dedup saving, the 4-crossing round trip, the 5-layer image walk with the 6th COW layer), 9.R Unit 9 Completion Review (the cousin self-test ladder, 11 exercises; OS ch.1-9 COMPLETE, 43 lessons — the last content chapter); verify-cs-os-ch09 159/159 ALL GREEN first ride, regressions ch01-08 green with censuses advanced (the 43-lesson advance), exam-coverage 757/757 with the shelf census advanced 1227->1249, lint 0, touched-surface tsc 0, lib:pack 613 lessons PASS, e2e-cs41 ALL PASS four seats light+390+dark (9.3/9R) with quiz 5/5 on the pinned keys — the dark passes rode the one-shell server law; pointer -> RUN 42 OS ch.10 The Synthesis and the Doorstep, the final chapter",
+      "filesChanged": 34,
+      "insertions": 13310,
+      "deletions": 4016,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 3960,
+          "del": 3945
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 563,
+          "del": 34
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os91-a.ts",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os91-b.ts",
+          "add": 259,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os91-c.ts",
+          "add": 388,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os92-a.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os92-b.ts",
+          "add": 273,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os92-c.ts",
+          "add": 363,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os93-a.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os93-b.ts",
+          "add": 286,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os93-c.ts",
+          "add": 442,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os9R-a.ts",
+          "add": 300,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os9R-b.ts",
+          "add": 290,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch09-wip/part-os9R-c.ts",
+          "add": 483,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs41.py",
+          "add": 204,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs41.sh",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "scripts/probe-ch09.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-os-ch01.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/verify-cs-os-ch02.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch03.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch04.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch05.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch06.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch07.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch08.ts",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-os-ch09.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/ch-09.ts",
+          "add": 4175,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.os-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6026b2ea1853d4e85271f0a0750446ff03509557",
+      "short": "6026b2ea",
+      "date": "2026-12-09 10:41",
+      "message": "cs: OS ch.10 bank — the synthesis ground extracted (OSC 10e ch.19 'Networks and Distributed Systems' PDF pp.871-914 + ch.20 'The Linux System' pp.915-962, 4,637 lines), pins engine ALL GREEN 48/48 with the one-page ladder (ten chapters x flagship mechanisms, the ten-station arc), the craft census on OUR OWN cousin numbers (the W/X/Y/Z Gantt pair at 13.5 vs 9.5 avg wait, the Banker cousin with the P2->P3->P1 safe walk and the (0,1) stuck state, the 140-ns EAT, the 16-process fork count), the doorsteps census (the three advantages, the migration trio, the five design issues, the transport census) with the five-nines ladder (3.65 days / 8.76 h / 52.56 min / 5.256 min — the 1,000x span) and the book-completion census (10 of 10 chapters, 47 lessons); COMMON_SPEC + four seat specs (10.1 manager on one page, 10.2 craft census, 10.3 doorsteps, 10.R the book completion review); book.ts ch.10 TOC repaired (the review appended); the quiz keys pinned banked-disjoint against the 133 banked (10.1 [0,1,4,3,2] / 10.2 [0,3,2,1,4] / 10.3 [0,4,1,2,3] / 10.R [2,1,0,3,4])",
+      "filesChanged": 11,
+      "insertions": 5057,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/osc-ch19-distributed-ref.txt",
+          "add": 2211,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/osc-ch20-linux-ref.txt",
+          "add": 2428,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/pins-os10.txt",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/spec-os101.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/spec-os102.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/spec-os103.md",
+          "add": 25,
+          "del": 0
+        },
+        {
+          "path": "docs/research/os-ch10-wip/spec-os10R.md",
+          "add": 24,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_os10.py",
+          "add": 220,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/operating-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 131,
+    "chaptersWritten": 132,
     "chaptersInProgress": 0,
-    "lessonsWritten": 613,
-    "wordsAuthored": 4381922,
-    "termsDefined": 5953,
-    "quizItems": 3065,
-    "exerciseQuestions": 6886,
+    "lessonsWritten": 617,
+    "wordsAuthored": 4423520,
+    "termsDefined": 6019,
+    "quizItems": 3085,
+    "exerciseQuestions": 6917,
     "blockTotals": {
-      "para": 13893,
-      "callout": 4185,
-      "heading": 4213,
-      "list": 696,
-      "terms": 880,
+      "para": 14017,
+      "callout": 4217,
+      "heading": 4237,
+      "list": 699,
+      "terms": 891,
       "image": 55,
-      "equation": 890,
-      "figure": 1930,
-      "derivation": 1196,
-      "table": 1201,
-      "example": 2657,
-      "quiz": 613,
-      "exercises": 616,
-      "formula": 2067,
-      "algorithm": 138
+      "equation": 892,
+      "figure": 1942,
+      "derivation": 1198,
+      "table": 1211,
+      "example": 2666,
+      "quiz": 617,
+      "exercises": 620,
+      "formula": 2072,
+      "algorithm": 141
     }
   }
 }

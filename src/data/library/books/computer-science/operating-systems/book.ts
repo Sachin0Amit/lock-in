@@ -6,20 +6,21 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-9 COMPLETE (CS RUNS 23 + 34-41, 2026-12-04 to
- *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
- *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
- *   'Deadlocks' 5/5, 'Memory Management' 5/5, 'File Systems and
- *   I/O' 5/5, 'The Linux Practice Pole' 5/5 and 'Protection, Security
- *   and Virtual Machines' 4/4 (whole-chapter open-and-close by RUN
- *   41) = 43 lessons. Chapter 10 'The Synthesis and the Doorstep'
- *   is next per the CS pointer — the final chapter.
+ * STATUS: the book COMPLETE — all 10 chapters (CS RUNS 23 + 34-42,
+ *   2026-12-04 to 2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
+ *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5, 'Deadlocks' 5/5,
+ *   'Memory Management' 5/5, 'File Systems and I/O' 5/5, 'The Linux Practice
+ *   Pole' 5/5, 'Protection, Security and Virtual Machines' 4/4 and 'The
+ *   Synthesis and the Doorstep' 4/4 (whole-chapter open-and-close by RUN 42)
+ *   = 47 lessons. The OS book is CLOSED; the CS pointer moves to the next
+ *   book (database-management-systems per the index order).
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -56,21 +57,7 @@ const chapters: Chapter[] = [
   chapter7,
   chapter8,
   chapter9,
-  {
-    number: 10,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The manager on one page (from boot to file with the mechanisms beside), the craft census (Gantt traces, banker\u2019s tables, fault arithmetic at gate-exam level), and the doorsteps — Distributed Systems networks the managers, Cloud Computing rents them at scale, and the case studies (Linux itself, named) continue on the Drive.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Manager on One Page',
-      'The Craft Census',
-      'The Doorsteps: Distributed and Cloud',
-      'Unit 10 and Book Completion Review',
-    ],
-  },
+  chapter10,
 ]
 
 export const operatingSystems: Book = {
@@ -81,7 +68,7 @@ export const operatingSystems: Book = {
   level: 'First OS course → the systems-programmer doorstep',
   description:
     'The CS shelf\u2019s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker\u2019s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming\u2019s concurrency craft; hands off to Distributed Systems and Cloud Computing.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#0369a1', '#075985'],
   chapters,
 }
