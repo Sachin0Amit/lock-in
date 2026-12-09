@@ -33,3 +33,5 @@ Gates: lint 0; tsc 0 repo-wide; pack v2 643 written (+4 exactly, RE-PACKED after
 Research duty: ipho adjacent->researched (official statutes-syllabus verbatim transcriptions) + ap-physics-2 ADDED researched (official CED unit weightings); 63 exams / 45 researched; the physics discipline flagship-verified.
 
 Next per the pointer: rotation slot 10 — chemistry/quantum-chemistry ch.1 (the chemistry-lane collision check at STATE time).
+
+PUSH RECORD: 54887330..753b90f8 HEAD -> main (fast-forward); ls-remote == HEAD == 753b90f86dbb1c818c5aa0e197de7a664987154c — SYNCED; no token anywhere.
