@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 04:02:45 (Asia/Kolkata)",
+  "generated": "2026-12-11 05:02:14 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -17719,7 +17719,7 @@
         "description": "The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry’s theorems cross-referenced where the algebra leans on them; Advanced Algebra’s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.",
         "status": "in-progress",
         "chaptersPlanned": 13,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -18149,17 +18149,344 @@
             "slug": "straight-lines",
             "title": "Straight Lines",
             "summary": "The line algebraically owned: slope and its readings, every standard form of the equation (slope-intercept, point-slope, two-point, intercept, normal), the angle between two lines, concurrency conditions, the distance of a point from a line, the family of lines through an intersection, and the shifting of axes. The JEE workhorse chapter — built with every formula derived from the two foundations: slope and the distance formula.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Slope and the Forms of a Line’s Equation",
-              "Angles, Distances and Concurrency",
-              "The Family of Lines",
-              "Shifting the Axes: Transformation to Origin",
-              "Rotation of Axes and the Invariants"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cg-line-slope-and-the-forms-of-its-equation",
+                "number": "2.1",
+                "title": "Slope and the Forms of a Line’s Equation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11127,
+                "readMins": 56,
+                "concepts": [
+                  "slope of a line",
+                  "point-slope form",
+                  "two-point form",
+                  "intercept form",
+                  "slope-intercept form",
+                  "normal form",
+                  "symmetric and parametric forms"
+                ],
+                "objectives": [
+                  "Compute the slope of a line from any two of its points by the difference ratio, read it as the tangent of the inclination, honour the vertical-line honesty that leaves the slope undefined, and certify parallel equality and perpendicular product −1 on the chapter witnesses 4/3 and −3/4",
+                  "Derive and operate the point–slope form y − y₁ = m(x − x₁) from the slope ratio itself, reduce it to the general first-degree equation, and handle the axis-parallel cases y = y₁ and x = x₁ where one of the two differences vanishes",
+                  "Assemble the two–point form from the equality of two slope readings, state its determinant condition, and turn the same identity into the collinearity test that admits the witness (7, 10) onto the line through (1, 2) and (4, 6)",
+                  "Define the x- and y-intercepts formally, derive the intercept form x/a + y/b = 1 from the axis pair (a, 0) and (0, b), read the slope −b/a straight off the intercepts, and witness the whole chain on 2x + 3y − 12 = 0",
+                  "Convert any first-degree equation to the normal form x cos α + y sin α = p by the signed division machine, extract p and the direction (cos α, sin α), and verify both witnesses p = 12/5 = 2.4000000 and p = 3.3282012",
+                  "Parametrise a line by direction cosines through the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r, land the ±r witnesses (4.5, 7.3301270) and (−0.5, −1.3301270), and classify the parallel and perpendicular members of a family"
+                ],
+                "prerequisites": [
+                  "cg-axes-quadrants-and-the-address-of-a-point",
+                  "cg-cartesian-coordinates",
+                  "al-slope-the-steepness-theorem"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 9,
+                  "callout": 11,
+                  "equation": 6,
+                  "figure": 8,
+                  "example": 10,
+                  "derivation": 4,
+                  "table": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "warn": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              },
+              {
+                "id": "cg-angles-distances-and-concurrency",
+                "number": "2.2",
+                "title": "Angles, Distances and Concurrency",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13371,
+                "readMins": 67,
+                "concepts": [
+                  "angle between two lines",
+                  "distance of a point from a line",
+                  "distance between parallel lines",
+                  "foot of the perpendicular",
+                  "image of a point in a line",
+                  "sides of a line",
+                  "concurrency of three lines"
+                ],
+                "objectives": [
+                  "Compute the acute angle between two lines from their slopes with the tangent machine tan θ = |(m₁ − m₂)/(1 + m₁m₂)|, derive it from tan(A − B), and operate its two corollaries: the denominator test for perpendicularity and the numerator test for parallelism.",
+                  "Derive the perpendicular-distance formula d = |ax₁ + by₁ + c|/√(a² + b²) by computing one triangle’s area two ways, and run it on the pinned witnesses d = 1/5, d = 3 and d = 12/5 without losing the sign story.",
+                  "Measure the gap between parallel lines with the |c′ − c| machine on the 9/5 witness pair, and explain why the coefficients must be made to match before the machine is legal.",
+                  "Construct the foot of the perpendicular from a point to a line with the λ-machinery, verify the foot on the line, and double the step to reach the mirror image — reading both as one certificate of symmetry.",
+                  "Run the sign census L(x, y) = ax + by + c to sort points into same-side and opposite-side verdicts, locate the origin side, and describe the strip between two parallels as one inequality.",
+                  "Test three lines for concurrency by solving two and substituting in the third, connect the verdict to the vanishing 3 × 3 determinant, and read the min-max distance band [7/5, 17/5] off the amplitude machine."
+                ],
+                "prerequisites": [
+                  "cg-line-slope-and-the-forms-of-its-equation",
+                  "cg-distance-section-and-the-area-of-a-polygon"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 14,
+                  "callout": 6,
+                  "equation": 6,
+                  "figure": 8,
+                  "derivation": 4,
+                  "example": 8,
+                  "terms": 1,
+                  "formula": 5,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cg-the-family-of-lines",
+                "number": "2.3",
+                "title": "The Family of Lines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13980,
+                "readMins": 70,
+                "concepts": [
+                  "family of lines through an intersection",
+                  "the L₁ + λL₂ pencil",
+                  "fixed point of a family",
+                  "the centroid property",
+                  "farthest member of a pencil",
+                  "linear combination of lines"
+                ],
+                "objectives": [
+                  "Construct the pencil L₁ + λL₂ = 0 of all lines through the intersection of two given lines, prove the every-member-passes-I certificate by substitution, and operate the λ = 0 and λ → ∞ readings that recover the two parents honestly.",
+                  "Extract the fixed point of any one- or two-parameter line family by collecting the equation by its parameters and solving the forced system, and verify the extraction on the a(x+1) + b(y+1) family at (−1, −1) and the intercept-sum family at (2, 2).",
+                  "Prove the centroid identity L(A) + L(B) + L(C) = 3·L(G) for an arbitrary line and an arbitrary triangle, and operate its zero-sum reading: the lines through G are exactly the lines whose signed-value sum over the vertices vanishes.",
+                  "Derive the sweep principle d(Q, member) = |IQ|·|sin θ| for a pencil through I, conclude the distance interval [0, |IQ|], and identify the nearest member (through Q) and the farthest member (perpendicular to IQ at I) with their pinned λ values.",
+                  "Run the λ-solver as the workhorse: convert a pinned slope, point, perpendicularity or distance demand into one equation in λ, solve it, and verify each returned member against both its demand and its pencil membership.",
+                  "Read the family census honestly: λ is any real (the pencil is not a parametrized ray), the vertical and horizontal members arrive at interior λ values, and the two parents are recovered at λ = 0 and as the λ → ∞ limit — never silently."
+                ],
+                "prerequisites": [
+                  "cg-angles-distances-and-concurrency"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 15,
+                  "callout": 5,
+                  "equation": 5,
+                  "derivation": 4,
+                  "figure": 8,
+                  "example": 10,
+                  "table": 2,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cg-shifting-the-axes-to-the-origin",
+                "number": "2.4",
+                "title": "Shifting the Axes: Transformation to Origin",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14796,
+                "readMins": 74,
+                "concepts": [
+                  "translation of axes",
+                  "transformation to new origin",
+                  "old and new coordinates",
+                  "the shifted equation",
+                  "invariants under translation",
+                  "choosing the new origin"
+                ],
+                "objectives": [
+                  "Perform the translation of axes to a new origin (h, k) as a formal transformation: run both substitution arrows of Equation (2.18) on the pinned witnesses (5, 7) → (3, 4) and (−1, 1) → (−3, −2), and reverse them exactly",
+                  "Derive the shifted equation of any curve by substituting the round trip x = X + h, y = Y + k, proving the relocation law for a line: coefficients invariant, constant re-addressed to ah + bk + c, with L as the worked witness",
+                  "Operate the constant-kill choice: place the new origin on the line so ah + bk + c = 0, verify (0, 3) and (4, 0) both reduce L to 3X + 4Y = 0, and own the honesty that the choice is not unique",
+                  "Audit the invariants under translation — degree, slopes, distances between points, angles between lines, areas — and separate them from the frame-bound quantities: constants, intercepts and origin distances, with the distance cross-check 6/5 = 1.2000000 certified in both frames",
+                  "Read equations in the moved frame: the new-frame intercepts (−2, 0) and (0, −1.5) of 3X + 4Y + 6 = 0, the through-the-origin reading of a constant-killed line, and the discipline of converting every answer back to the frame the question asked about",
+                  "Choose the new origin deliberately for the job at hand — passing a line through the new origin, simplifying a reading, preparing the standard-position habit the conic chapters will industrialise — and hand the rigid-frame program to the rotation of lesson 2.5"
+                ],
+                "prerequisites": [
+                  "cg-line-slope-and-the-forms-of-its-equation",
+                  "cg-cartesian-coordinates"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "callout": 6,
+                  "equation": 5,
+                  "derivation": 3,
+                  "figure": 8,
+                  "table": 2,
+                  "list": 1,
+                  "example": 10,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "cg-rotation-of-axes-and-the-invariants",
+                "number": "2.5",
+                "title": "Rotation of Axes and the Invariants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12018,
+                "readMins": 60,
+                "concepts": [
+                  "rotation of axes",
+                  "orthogonal transformation",
+                  "old and new coordinates under rotation",
+                  "the intercept invariant",
+                  "invariants under rotation",
+                  "the chapter synthesis"
+                ],
+                "objectives": [
+                  "Operate the rotation machine in both directions: derive x = X cos θ − Y sin θ and y = X sin θ + Y cos θ from the unit-basis projection picture, run the inverse X = x cos θ + y sin θ and Y = −x sin θ + y cos θ, and certify the machine on the pinned witness (4, 2) → (4.4641016, −0.2679492) at 30° with its exact round trip",
+                  "Substitute the machine into first-degree equations and read what comes back: watch x − y = 0 collapse onto the new X-axis (Y = 0) at 45°, watch x + y = 1 become the vertical line X = 0.7071068, and carry out the general substitution a(X cos θ − Y sin θ) + b(X sin θ + Y cos θ) + c = 0 with its new coefficients",
+                  "Prove and use the intercept invariant: derive 1/a² + 1/b² = 1/p² from the normal form of x/a + y/b = 1, compute the rotated intercepts 2.6097871 and 6.1096635 of the spine line L at 30°, and confirm 1/a² + 1/b² = 25/144 in both frames",
+                  "Run the invariant census: prove A² + B² = a² + b² for the transformed coefficients and conclude the origin distance 12/5 survives every turn; classify what else survives (distances, angles, degree, parallelism, perpendicularity) and what honestly does not (slopes, intercepts, addresses, coefficients)",
+                  "Assemble the chapter synthesis: read the spine line L = 3x + 4y − 12 = 0 through all five lessons — forms, distances and concurrency, family, shift, rotation — and carry the JEE workhorse register: choosing θ to kill a coefficient, reading invariants as exam shortcuts, and the handoff to Pair of Straight Lines",
+                  "Name the boundary of the method honestly: a rotation of axes never breeds cross-terms in a first-degree equation, while the same substitution on second-degree equations is precisely the ground of the conic chapters — named here, taught there"
+                ],
+                "prerequisites": [
+                  "cg-shifting-the-axes-to-the-origin",
+                  "cg-polar-coordinates"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 12,
+                  "heading": 5,
+                  "callout": 5,
+                  "derivation": 2,
+                  "equation": 6,
+                  "figure": 8,
+                  "example": 10,
+                  "table": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 65292
           },
           {
             "number": 3,
@@ -83182,14 +83509,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 624,
-      "totalLines": 554900,
+      "srcFilesTracked": 625,
+      "totalLines": 562399,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 512153,
+        "src/data/library (content model + books)": 519652,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -83417,374 +83744,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -153723,34 +153688,129 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "03b96160079caf21a9b92afcd77e6790793ad5fc",
+      "short": "03b96160",
+      "date": "2026-12-10 22:32",
+      "message": "ENG RUN 6 ship post-rebase: WORK_INVENTORY regenerated on the merged line (the maths RUN 151 landing absorbed; the union conflicts resolved marker-free — all five ledgers verified 0 markers)",
+      "filesChanged": 1,
+      "insertions": 703,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 703,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "88738bc7e389866ddd30982fe9b46b54330115af",
+      "short": "88738bc7",
+      "date": "2026-12-10 22:47",
+      "message": "maths RUN 152: cg203 verify-first geometry engine — the pencil world, fixed-point extraction, centroid identity, farthest/nearest members, unit-distance surds, intercept relation + true-to-scale figure screen coordinates — 154/154 ALL GREEN pre-prose",
+      "filesChanged": 1,
+      "insertions": 338,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/cg203_geo.py",
+          "add": 338,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "adf208fb3c4bf9e4d6b98858beeeffb51dc4786c",
+      "short": "adf208fb",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: seat C cg203 'The Family of Lines' ORCHESTRATOR-WRITTEN COMPLETE (2.3, 13,980 words, quiz key 40113 the re-keyed reserve, 8 body + 4 solution figures, 10 Illustrations, tags (2.13)-(2.17), 15 exercises L1..L6 with 4 solution figures) — harness v-cg203 80/80 ALL GREEN on the re-keyed contract; chapter harnesses 214/214 (v-cg151 93 + v-cg204 41 + v-cg203 80); the pointer's orchestrator-writes clause ridden (9 empty agent deaths RUNS 150-151), no relaunch spent",
+      "filesChanged": 2,
+      "insertions": 1593,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg203.ts",
+          "add": 1467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg203.ts",
+          "add": 126,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7f1ae8b9a38dfd3b45f5c5587cb322974b012be2",
+      "short": "7f1ae8b9",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: ch.2 'Straight Lines' ASSEMBLED — assemble_run150.py inlines the five banked seats into ch-02.ts (cg201+cg202+cg203+cg204+cg205, disjoint helper families), book.ts chapter2 swap (planned object -> shipped import, STATUS comment refreshed)",
+      "filesChanged": 3,
+      "insertions": 7625,
+      "deletions": 19,
+      "files": [
+        {
+          "path": "scripts/assemble_run150.py",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 5,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-02.ts",
+          "add": 7512,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "579efe5b9912f0dc78c98bed2919ae65f2619bf8",
+      "short": "579efe5b",
+      "date": "2026-12-10 23:09",
+      "message": "maths RUN 152: verify-book6-ch02.ts — the shipped-chapter verifier, 104/104 ALL GREEN (S1-S5 engine witnesses re-read from ch-02.ts + Z census: 65,292 chapter words, re-keyed keys 32042/42311/40113/43104/43121 pairwise distinct, disjoint from all 681 shipped library keys, ch.1 keys untouched, 59 SVGs caret+minus-law clean)",
+      "filesChanged": 1,
+      "insertions": 212,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/verify-book6-ch02.ts",
+          "add": 212,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 147,
+    "chaptersWritten": 148,
     "chaptersInProgress": 0,
-    "lessonsWritten": 687,
-    "wordsAuthored": 4979003,
-    "termsDefined": 6730,
-    "quizItems": 3435,
-    "exerciseQuestions": 7683,
+    "lessonsWritten": 692,
+    "wordsAuthored": 5044295,
+    "termsDefined": 6790,
+    "quizItems": 3460,
+    "exerciseQuestions": 7758,
     "blockTotals": {
-      "para": 15843,
-      "callout": 4646,
-      "heading": 4663,
-      "list": 752,
-      "terms": 998,
+      "para": 15921,
+      "callout": 4679,
+      "heading": 4697,
+      "list": 755,
+      "terms": 1003,
       "image": 66,
-      "equation": 945,
-      "figure": 2196,
-      "derivation": 1242,
-      "table": 1381,
-      "example": 2817,
-      "quiz": 687,
-      "exercises": 690,
-      "formula": 2241,
+      "equation": 973,
+      "figure": 2236,
+      "derivation": 1259,
+      "table": 1391,
+      "example": 2865,
+      "quiz": 692,
+      "exercises": 695,
+      "formula": 2269,
       "algorithm": 241,
       "glossary": 2,
       "definition": 2

@@ -4678,3 +4678,8 @@ Plus the key-tuple scan: [4,0,2,1,3], [2,1,4,3,0], [0,3,1,4,2] already shipped e
 - **The detector:** P17 = per-label bbox vs every seg at 30 px + canvas clip; the point-in-box shortcut restricted to axis-aligned segs (diagonals measure the true distance); 15 label repositions to pass it.
 - **The hardened law:** commit-then-push IMMEDIATELY after every green — c926cbee verified by ls-remote within minutes.
 - **The deferral:** 4.2/4.4 ride RUN 7 from the SAME specs; the chapter assembles at 4 of 4 (no half-gated src/).
+
+### 2026-12-11 — maths RUN 152 (04:05 IST, job 555200)
+- coordinate-geometry ch.2 'Straight Lines' CLOSED COMPLETE 5/5 (65,292 words): 2.1 cg201 11,127 w / 2.2 cg202 13,371 w / 2.3 cg203 13,980 w (RUN 152, orchestrator-written, key 40113) / 2.4 cg204 14,796 w / 2.5 cg205 12,018 w — all re-keyed keys 32042/42311/40113/43104/43121.
+- Gates: harnesses 214/214 + pins 66/66 + geo 154/154 + verifier 104/104 + pack/check PASS + tsc 0 + lint 0 errors + routes 200 (x2). Deferred to the RUN 153 rider: browser e2e (scripts/e2e-cg152.sh committed, re-keyed intended keys), VLM sweep, SVG overlap audit — the server-reap wall (three deaths) + the recycle-wiped standalone.
+- Commits: 88738bc7 (geo engine) + adf208fb (seat C + harness) + 7f1ae8b9 (assembly + book swap) + 579efe5b (verifier) + the ledger commit.
