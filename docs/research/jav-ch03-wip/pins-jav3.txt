@@ -1,0 +1,51 @@
+[OK] 01 A01 the Member class: 6 fields (name, age, city, tier, fee, km) - the roster as a type
+[OK] 02 A02 the constructor census: THREE constructors - the full 6-arg, the 3-arg convenience (fee and km defaulted to 0), the no-arg (all defaults)
+[OK] 03 A03 the 3-arg convenience walk: new Member("Farid", 26, "Pune") -> fee 0, km 0; the defaults honest
+[OK] 04 A04 this(...) chaining: the 3-arg constructor CALLS the 6-arg with the defaults - one initialization path, never duplicated
+[OK] 05 A05 the initialization order: (1) static field initializers + static blocks ONCE, (2) instance field initializers, (3) the constructor body - every object walks the ladder
+[OK] 06 A06 the static member counter: constructing the 5 roster members leaves Member.count == 5 (a class-level field, shared, not per-object)
+[OK] 07 A07 the static factory census (EJ item 1): Trail.of("Kalsubai", 1646) names what it builds; from/of/valueOf the conventional names; caching and named-constructor wins priced
+[OK] 08 A08 the default constructor: written by the compiler ONLY when no constructor exists - declare one and the free one vanishes (the honest trap)
+[OK] 09 A09 the null reference: a Member variable not yet constructed holds null; calling a method on it throws NullPointerException
+[OK] 10 A10 the encapsulation census: private fields + public accessors (getters) + constructors - the access boundary
+[OK] 11 A11 toString discipline: the honest override prints "Asha (G, Pune, 412 km)" not Member@1b6d3586 - the identity hash hex named
+[OK] 12 A12 the fee census rides the constructors: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 (the ch.2 pin held through the object world)
+[OK] 13 B01 the == verdict: two Trail objects with identical content are still TWO objects - t1 == t2 is false (references compared)
+[OK] 14 B02 the equals contract: 5 laws - reflexive (x.equals(x)), symmetric, transitive, consistent (equal stays equal), x.equals(null) is false
+[OK] 15 B03 the hashCode contract: EQUAL objects MUST have EQUAL hash codes - the one-way law that unlocks HashSet and HashMap
+[OK] 16 B04 the proof WITH hashCode overridden: the set of two "Kalsubai 1,646" Trails holds exactly 1 entry (equals says equal, the hash lands them in the same bucket)
+[OK] 17 B05 the proof WITHOUT hashCode overridden (the bug): the same two "equal" Trails land in DIFFERENT buckets -> the set holds BOTH, 2 entries - the membership test consults the hash first
+[OK] 18 B06 the inseparability verdict: overriding equals WITHOUT hashCode breaks every hash-based collection - EJ item 11: ALWAYS override hashCode when you override equals
+[OK] 19 B07 the bucket walk: the HashSet consults hashCode to pick the bucket, then equals to confirm - two questions, both must agree
+[OK] 20 B08 the good hashCode discipline: use the SAME fields equals uses (for Trail: name and altitude); Objects.hash(name, altitude) the utility
+[OK] 21 B09 the instanceof vs getClass debate priced (EJ item 10): instanceof keeps symmetry with subclasses but risks it under inheritance; the record lesson: records get equals/hashCode FREE and correct
+[OK] 22 B10 the mutable-key hazard: mutating a Trail AFTER inserting it into a HashSet strands it - its bucket no longer matches (the warn)
+[OK] 23 C01 the record declaration: record Trail(String name, int altitude, int fee) {} - one line, the whole data carrier
+[OK] 24 C02 the record census: the compiler generates the constructor, the accessors (name(), altitude(), fee() - NOT getters), equals, hashCode, toString - six artifacts, one line
+[OK] 25 C03 the record toString: "Trail[name=Kalsubai, altitude=1646, fee=500]" - the honest form printed
+[OK] 26 C04 the compact constructor: validation WITHOUT a parameter list - record Trail(...) { Trail { if (altitude <= 0) throw new IllegalArgumentException(...); } }
+[OK] 27 C05 the record law: components are implicitly final - records are immutable data carriers; assignment inside a compact constructor routes through the implicit fields
+[OK] 28 C06 the equals census on records: two Trail("Kalsubai", 1646, 500) records are equals-true with matching hashCodes, generated correct - the B-seat bug cannot happen on a record
+[OK] 29 C07 the package census: package stc.roster; declares the namespace - the directory stc/roster matches it; the import census: single-type import, on-demand import (wildcards named, the ambiguity trap priced)
+[OK] 30 C08 the access modifiers census: private (class), package-private (no modifier - the package boundary), protected (+ subclasses), public (everyone) - four levels
+[OK] 31 C09 the JAR census: jar cvf roster.jar stc/roster/*.class - the class files packaged; the classpath walk java -cp roster.jar stc.roster.RosterMain
+[OK] 32 C10 the javadoc census: /** ... */ doc comments; javadoc -d docsrc stc/roster/*.java - the documentation generated from source
+[OK] 33 C11 the roster object census: 5 Member objects + 3 Trail records = 8 club objects walking the chapter
+[OK] 34 D01 the unit census: 3 content seats + review = 4 lessons; the arc: constructors -> equals/hashCode -> records/packages
+[OK] 35 D02 the constructor census recited: 3 constructors, this(...) chaining, the initialization ladder (static -> instance fields -> body), the static counter 5, static factories
+[OK] 36 D03 the inseparability recited: the 5 equals laws + the hashCode law + the HashSet proof (1 entry with, 2 without)
+[OK] 37 D04 the record census recited: 6 generated artifacts, the compact constructor, implicitly final components
+[OK] 38 D05 the package census recited: 4 access levels, the JAR walk, javadoc
+[OK] 39 D06 the doorstep: ch.4 Inheritance, Interfaces, Generics - the constructor chain traced through super, abstract classes vs interfaces, default methods, generics and type erasure
+[OK] 40 E01 the 4 pinned tuples are pairwise distinct
+[OK] 41 E02-3.1 pinned 3.1 uses digits 0-4 only
+[OK] 42 E02-3.2 pinned 3.2 uses digits 0-4 only
+[OK] 43 E02-3.3 pinned 3.3 uses digits 0-4 only
+[OK] 44 E02-3.R pinned 3.R uses digits 0-4 only
+[OK] 45 E10 banked tuples 159 (OS + CF + DLD + DBMS + jav ch.1-2 = the 159-tuple ledger)
+[OK] 46 E11-3.1 pinned 3.1 collides with a banked tuple
+[OK] 47 E11-3.2 pinned 3.2 collides with a banked tuple
+[OK] 48 E11-3.3 pinned 3.3 collides with a banked tuple
+[OK] 49 E11-3.R pinned 3.R collides with a banked tuple
+
+pins_jav3.py — 49/49 ALL GREEN

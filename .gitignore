@@ -1492,3 +1492,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs47.sh
 !/scripts/e2e-cs46.sh
 !/tsconfig.jav-ch02.json
+!/scripts/pins_jav3.py

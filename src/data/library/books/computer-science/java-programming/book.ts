@@ -55,6 +55,7 @@ const chapters: Chapter[] = [
       'The Constructor Census',
       'equals and hashCode, Proved Inseparable',
       'Records and the Package Census',
+      'Unit 3 Completion Review',
     ],
   },
   {
