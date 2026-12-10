@@ -54,6 +54,7 @@ const chapters: Chapter[] = [
       'Strings\u2019 Immutability Discipline',
       'Arrays, 2D Arrays and the IO Census',
       'Searching, Sorting and Recursion in Java',
+      'Unit 2 Completion Review',
     ],
   },
   {

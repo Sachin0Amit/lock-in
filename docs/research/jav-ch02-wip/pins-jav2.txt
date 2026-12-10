@@ -1,0 +1,87 @@
+[OK] 01 A01 the 8 primitive types census: byte, short, int, long, float, double, char, boolean
+[OK] 02 A02 the width census: byte 8, short 16, int 32, long 64 bits; float 32, double 64; char 16 (Unicode)
+[OK] 03 A03 int range: -2,147,483,648 to 2,147,483,647 (the 32-bit wrap: max + 1 lands at the min)
+[OK] 04 A04 the two worlds: a primitive variable HOLDS its value; a reference variable HOLDS the address of an object (the object lives on the heap)
+[OK] 05 A05 the roster widths: age fits int; fee 2,400 fits int; the double world serves averages (1,520 km / 5 = 304.0)
+[OK] 06 A06 integer division honesty: 7 / 2 = 3 (int division truncates); 7 % 2 = 1 (the remainder); 7.0 / 2 = 3.5 (double)
+[OK] 07 A07 the binary floating-point honesty: 0.1 + 0.2 == 0.30000000000000004 (never test doubles with ==)
+[OK] 08 A08 the char arithmetic: char holds a UTF-16 code unit - the tier G is code 71, T is 84, M is 77 (a char IS a number you can see)
+[OK] 09 A09 the cast law: (byte) 200 = -56 (the 8-bit wrap); (int) 3.99 = 3 (truncation, never rounding)
+[OK] 10 A10 the reference world: String trail = new String(...) vs the literal pool - literals intern; two equal literals are ONE object
+[OK] 11 A11 the boolean world: exactly true or false, no 1/0 aliases (the C honesty)
+[OK] 12 A12 var since Java 10: local type inference - the type is still THERE (static typing), the compiler writes it
+[OK] 13 A13 the roster census pinned: ages 34/28/41/25/31 (sum 159, mean 31.8); fees sum 10,400
+[OK] 14 B01 the selection census: if, if/else, else-if chains, switch (statement + arrow form), the ternary operator
+[OK] 15 B02 the where census: guides (tier G) -> Asha and Esha (2 of 5)
+[OK] 16 B03 the threshold census: age >= 30 -> Asha, Chetan, Esha (3 of 5)
+[OK] 17 B04 the && short-circuit: tier == G && km > 350 -> Asha only (Esha 301 fails the second test, never evaluated further)
+[OK] 18 B05 the switch walk: case G -> guide duty, case M -> maintenance, case T -> trekker; the default the honest else
+[OK] 19 B06 the loop census: while, do-while (the body-first honesty), for, for-each (the array walker)
+[OK] 20 B07 the fee-sum loop: for over fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400
+[OK] 21 B08 break and continue: break exits the loop; continue skips to the next iteration
+[OK] 22 B09 the do-while honesty: the body runs at least once (the trek that starts before the weather check)
+[OK] 23 B10 the ternary: (km >= 300) ? "fit" : "training" -> Asha fit (412), Bala training (265)
+[OK] 24 B11 the city census by iteration: Pune 2 (Asha, Chetan), Delhi 2 (Divya, Esha), Nashik 1 (Bala)
+[OK] 25 B12 the nested loop honesty: the 5x3 name-city pair walk prints 15 lines (the 2D census preview)
+[OK] 26 C01 the string census: length Kalsubai 8, Rajgad 6, Harishchandragad 16
+[OK] 27 C02 immutability: methods RETURN new strings, the original never changes - toUpperCase("Rajgad") = "RAJGAD", the original stays
+[OK] 28 C03 the concat walk: "Kalsu" + "bai" = "Kalsubai" (8 chars); + is the one sanctioned overload from ch.1
+[OK] 29 C04 equals vs ==: "Kalsubai".equals(k) true for equal content; == compares references - new String("Kalsubai") == "Kalsubai" is FALSE
+[OK] 30 C05 equalsIgnoreCase: "kalsubai" vs "Kalsubai" -> true (the case law of ch.1 riding here)
+[OK] 31 C06 substring: "Harishchandragad".substring(0, 10) = "Harishchan" (index 0 inclusive, 10 exclusive)
+[OK] 32 C07 indexOf: "Harishchandragad".indexOf("chandra") = 6 (the fort inside the name)
+[OK] 33 C08 the charAt walk: "Kalsubai".charAt(0) = K, .charAt(7) = i (the two ends)
+[OK] 34 C09 the StringBuilder discipline: 5 trail appends in a loop on ONE builder, not 5 discarded temporaries (the immutability price named)
+[OK] 35 C10 the pool: literals intern - "Kalsubai" used twice is one object; new String never interns
+[OK] 36 C11 the format walk: String.format with %s and %d; printf the stream cousin
+[OK] 37 C12 the parse walk: Integer.parseInt("412") = 412 (String to int; the NumberFormatException risk named)
+[OK] 38 C13 the roster name census by string: all 5 names distinct lengths 4/4/6/5/4
+[OK] 39 D01 the array declaration census: int[] km = {412, 265, 388, 154, 301}; length 5 (fixed at creation - the honest size law)
+[OK] 40 D02 the index law: 0-based - km[0] = 412 (Asha), km[4] = 301 (Esha); km[5] throws ArrayIndexOutOfBoundsException
+[OK] 41 D03 the aggregate walk: sum 1,520 km, mean 304.0, max 412 (Asha), min 154 (Divya)
+[OK] 42 D04 the 2D law: trips[3][2] - 3 trails x 2 years; trips[0][1] = 5 (Kalsubai in 2026)
+[OK] 43 D05 the 2026 column census: 5 + 4 + 3 = 12 trips (the ch.1 pin held)
+[OK] 44 D06 the 2025 column census: 7 + 2 + 2 = 11 trips (the honest year before)
+[OK] 45 D07 the row sums: Kalsubai 12, Rajgad 6, Harishchandragad 5; the grand total 23
+[OK] 46 D08 the row-major walk: the nested for prints 3 rows x 2 years = 6 values; column-major the same 6 in another order
+[OK] 47 D09 the AP 2D craft: the row-length honesty - trips[r].length; a jagged array legal (rows may differ)
+[OK] 48 D10 the IO census: Scanner in (System.in), println out, printf with %d %s %.2f (the format codes)
+[OK] 49 D11 the enhanced for (for-each): for (int k : km) walks 412, 265, 388, 154, 301 without an index
+[OK] 50 D12 Arrays.toString / Arrays.sort: the utility bench (the theory owned by the Algorithms shelf)
+[OK] 51 D13 the two-world echo: an array of int holds VALUES; an array of String holds REFERENCES (the null slot priced)
+[OK] 52 E01 linear search for 388 (Chetan): walks 412, 265, 388 -> found at index 2, 3 comparisons
+[OK] 53 E02 linear search for 154 (Divya, the min): walks 412, 265, 388, 154 -> found at index 3, 4 comparisons; for 412 the best case, 1 comparison
+[OK] 54 E03 binary search for 301 on the sorted km {154, 265, 301, 388, 412}: mid 2 hits 301, 1 comparison
+[OK] 55 E04 binary search for 154: mid 2 (301) -> left, then mid 0 (154) found: 2 comparisons (log2(5) ~ 2.32, so 2-3 probes is the honest band)
+[OK] 56 E05 the O honesty: linear O(n) walks all n in the worst case; binary O(log n) - on 1,000,000 entries at most 20 probes (log2 ~ 19.93)
+[OK] 57 E06 selection sort on {412, 265, 388, 154, 301}: sorted {154, 265, 301, 388, 412} in 4 passes, 3 swaps
+[OK] 58 E07 insertion sort on the same array: the same sorted result; the swap-adjacent walk counted honestly
+[OK] 59 E08 the merge split: 5 -> 2 + 3 -> 1+1 + 1+2 -> singles; log2(5) ~ 2.32 -> 3 levels of splitting
+[OK] 60 E09 recursion: sum([412, 265, 388, 154, 301]) = 1,520 with 5 calls (the base case + 4 unwinds)
+[OK] 61 E10 factorial: 5! = 120 (the countdown walk: 5 x 4 x 3 x 2 x 1)
+[OK] 62 E11 the base-case law: every recursion needs a floor - without it, StackOverflowError (the Esha ladder metaphor)
+[OK] 63 E12 the Fibonacci caution: fib(5) = 5; the naive tree recomputes fib(2) three times (the exponential honesty, cross-referenced to Algorithms)
+[OK] 64 E13 the census: the Algorithms shelf owns the theory (the O proofs, the merge proof); this chapter owns the JAVA of it (the loop shapes, the int[] reality)
+[OK] 65 F01 the unit census: 5 content seats + the review = 6 lessons; the spine: types -> control flow -> strings -> arrays -> algorithms
+[OK] 66 F02 the two-worlds recited: 8 primitives (the value world) vs references (the object world, the heap)
+[OK] 67 F03 the control census recited: 5 selection forms, 4 loop forms, the ternary
+[OK] 68 F04 the string census recited: immutability, equals vs ==, the pool, substring, indexOf, the builder
+[OK] 69 F05 the array census recited: the km walk 1,520/304.0/412/154; the 2D trips 12+11 = 23
+[OK] 70 F06 the algorithm census recited: linear 3-comparison find, binary 1-probe mid hit, selection sort 4 passes 3 swaps, the recursive 5-call sum
+[OK] 71 F07 the doorstep: ch.3 Objects and Classes - the constructor census, equals/hashCode PROVED inseparable, records and packages
+[OK] 72 G01 the 6 pinned tuples are pairwise distinct
+[OK] 73 G02-2.1 pinned 2.1 uses digits 0-4 only
+[OK] 74 G02-2.2 pinned 2.2 uses digits 0-4 only
+[OK] 75 G02-2.3 pinned 2.3 uses digits 0-4 only
+[OK] 76 G02-2.4 pinned 2.4 uses digits 0-4 only
+[OK] 77 G02-2.5 pinned 2.5 uses digits 0-4 only
+[OK] 78 G02-2.R pinned 2.R uses digits 0-4 only
+[OK] 79 G10 banked tuples 153 (OS + CF + DLD + DBMS + jav ch.1 = the 153-tuple ledger)
+[OK] 80 G11-2.1 pinned 2.1 collides with a banked tuple
+[OK] 81 G11-2.2 pinned 2.2 collides with a banked tuple
+[OK] 82 G11-2.3 pinned 2.3 collides with a banked tuple
+[OK] 83 G11-2.4 pinned 2.4 collides with a banked tuple
+[OK] 84 G11-2.5 pinned 2.5 collides with a banked tuple
+[OK] 85 G11-2.R pinned 2.R collides with a banked tuple
+
+pins_jav2.py — 85/85 ALL GREEN
