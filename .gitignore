@@ -1471,3 +1471,9 @@ server.log
 !/scripts/e2e-pf10.sh
 !/docs/research/pf-ch10-wip/
 docs/research/pf-ch10-wip/*.pdf
+# CS RUN 44 (DBMS ch.2 the Relational Model): the whole-chapter tooling
+!/scripts/assemble_cs44.py
+!/scripts/verify-cs-db-ch02.ts
+!/scripts/e2e-cs44.sh
+!/scripts/ledger_cs44.py
+!/tsconfig.db-ch02.json

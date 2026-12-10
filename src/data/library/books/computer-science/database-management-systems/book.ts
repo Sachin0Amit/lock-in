@@ -1,17 +1,18 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Database Idea' COMPLETE (CS RUN 43,
- *   2026-12-09, whole-chapter 6-of-6: the two-file roster, the
- *   schema-vs-instance contract, the three-schema ladder, the
- *   enhanced-model census, the engine census, the unit review).
- *   Chapters 2-10 planned (the relational model, SQL, E-R design,
- *   normalization, storage and indexing, query processing,
- *   transactions, concurrency control, recovery, the synthesis).
+ * STATUS: IN PROGRESS — ch.1 'The Database Idea' and ch.2 'The Relational
+ *   Model' COMPLETE (CS RUN 44, 2026-12-10, whole-chapter 6-of-6: the
+ *   film club, the algebra proved, the calculus mirror, the identification
+ *   craft, the Codd audit, the unit review). Chapters 3-10 planned
+ *   (SQL, E-R design, normalization, storage and indexing, query
+ *   processing, transactions, concurrency control, recovery, the
+ *   synthesis).
  * 40 planned lessons, zero written. Lesson ids will use the `db-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -42,23 +43,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'the-relational-model',
-    title: 'The Relational Model',
-    summary:
-      'Tables as mathematics: relations, tuples and attributes with the domain discipline, keys (super/candidate/primary/alternate/foreign — the identification craft), schema diagrams, the relational algebra PROVED as the query mathematics (selection, projection, union, set difference, cartesian product, joins — the Set Theory cross-reference made explicit), the relational calculus named as algebra\u2019s declarative twin (tuple and domain flavors), and Codd\u2019s twelve rules audited as the model\u2019s compliance census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Relations, Tuples and Keys',
-      'The Relational Algebra, Proved',
-      'Relational Calculus: the Tuple and Domain Flavors',
-      'The Identification Craft: Superkeys to Foreign Keys',
-      'Codd\u2019s Twelve Rules, Audited',
-      'Unit 2 Completion Review',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'sql-the-standard-voice',

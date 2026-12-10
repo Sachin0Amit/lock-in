@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-10T12:35:00+08:00 (figures lane run 32)",
+  "updated": "2026-12-10T18:30:00+05:30 (cs RUN 44: DBMS ch.2 the Relational Model closed 6-of-6)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -4315,5 +4315,24 @@
     "valueChecks": "107/107 incl. quiz keys [3,1,1,2,3], all 12 exercise answers, palette census, caret/minus laws, viewBox margins",
     "quizLive": "You scored 5/5 - perfect on picks [3,1,1,2,3]",
     "gates": "tsc 0 repo-wide; lint 0 errors (43 pre-existing warnings); lib:pack verify PASS 648 written (pack v4); route 200; KaTeX 0 errors; DOM 0 over all 8 expanded SVGs; overflow clean 390+1280 light+dark; dark probe html.dark engaged, body lab(5.7), ink rgb(28,25,23)"
+  },
+  "csRun44": {
+    "date": "2026-12-10",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "database-management-systems ch.2 'The Relational Model' — the book's SPINE chapter",
+    "shape": "WHOLE-CHAPTER CLOSE 6-of-6 (2.1-2.R, the five-plus-review shape); the book IN PROGRESS: 2 of 10 chapters, 12 lessons",
+    "seats": {
+      "2.1": "SHIPPED — 9,208 counted words, 6 figures, 6 exercises, quiz [2,3,4,0,1] (the film club member 5x3 + loan 5x4 walked row by row, the set law with the retype refused, the domain wells with the atomic-value law, the mid key first pass)",
+      "2.2": "SHIPPED — 9,740 counted words, 6 figures, 6 exercises, quiz [2,3,4,1,0] (sigma Pune 2 / Delhi 2, pi name 5 / city 5-to-3 / genre 3, the union 4 under the arity gate, the difference {m5}, the cartesian 25, the join 5 with Cara doubled and Esha dropped, rho and the assignment, the closure)",
+      "2.3": "SHIPPED — 9,913 counted words, 6 figures, 6 exercises, quiz [3,1,0,4,2] (the tuple walk 2 loans due 03-02, the domain rewrite the same 2 films, the free-variable discipline, the sigma/pi/join mirrors, the completeness census, the quantifier ladder with the safety boundary)",
+      "2.4": "SHIPPED — 9,474 counted words, 6 figures, 6 exercises, quiz [3,1,2,0,4] (the patron roster with Ravi twice killing the name, pid and email the two candidates, the {pid, name} non-minimal superkey, the screening composite {hall, hour} at 4 distinct pairs, the m9 dangling refusal, the schema-diagram conventions)",
+      "2.5": "SHIPPED — 9,025 counted words, 6 figures, 6 exercises, quiz [4,1,2,3,0] (rule zero gating the twelve, the representation block 1-6, the manipulation + independence block 7-12, the film-club audit with the m9 refusal as rule 10's witness and the join as rule 5's proof, the cross-references declared)",
+      "2.R": "SHIPPED — 9,843 counted words, 5 figures, 11 exercises, quiz [3,1,2,4,0] (the unit census seat by seat, the concept map edge by edge, the three bloodlines, the spaced-repetition week, the ch.3 SQL doorstep)"
+    },
+    "verifyFirst": "pins_db2.py ALL GREEN 51/51 pre-prose (banked b0276d8b): the film-club world, the algebra censuses, the calculus mirrors, the identification craft, the Codd census, the six pinned keys banked-disjoint against the 143 banked",
+    "theRecycle": "a SEVENTH recycle at run open (the store rolled back 36 commits to the OS ch.7 bank era); FIRST-SHIPPED-STANDS recovery to e9e08356 — RUN 43's ship, the ch.2 bank and the parallel lanes' commits all restored, node_modules reinstalled, pins re-run green, zero content lost (the ch.1 parts were TRACKED)",
+    "wipRepairs": "two families repaired at the WIP source: seat 21's invented Gulaal loan row reconciled to the pinned (m3, Ravan, drama, 12-02) — one chapter world across the six seats; seat 22's 14 quoted \\text{'X'} KaTeX strings normalized to \\text{X} (the tsc first-ride catch)",
+    "gates": "verify-cs-db-ch02 234/234 ALL GREEN (the placeholder check honestly refined to strip KaTeX spans — the \\underline law); verify-cs-db-ch01 233/233 with two stale pins advanced (9->8 chapters, 35->30 remaining); OS ch01-10 + DLD ch04-10 ALL GREEN; exam-coverage 764/764; lint 0 (43 standing warnings, none on DBMS files); tsc 0 (tsconfig.db-ch02.json); lib:pack + verify PASS (269 books / 654 lessons / 4,716,777 words); e2e-cs44 ALL PASS — six seats light-1280 + overflow-390 + dark (2.5, 2R on the prod standalone server after the dev OOM), quiz 5/5 on the pinned keys ('You scored 5/5' live-verified), 35/35 figures, console 0; palette census PASS (862 tokens, 11 distinct, zero non-DLD); the 7 pre-existing shelf-planning stale pins verified unchanged (not this lane's debt)",
+    "push": "run-end push per the owner directive"
   }
 }

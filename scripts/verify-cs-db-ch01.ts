@@ -238,9 +238,9 @@ section('Z5-wiring', () => {
   ok(ch1!.plannedLessons.length === 0, 'book-level ch.1 plannedLessons (none remaining)')
   ok(databaseManagementSystems.chapters.length === 10, 'the book keeps its 10-chapter plan')
   const stillPlanned = databaseManagementSystems.chapters.filter((c) => c.status === 'planned')
-  ok(stillPlanned.length === 9, `${stillPlanned.length} chapters still planned (expected 9: ch.2-10)`)
+  ok(stillPlanned.length === 8, `${stillPlanned.length} chapters still planned (expected 8: ch.3-10 — advanced at the RUN 44 close, ch.2 shipped)`)
   const remaining = databaseManagementSystems.chapters.reduce((n, c) => n + (c.plannedLessons?.length ?? 0), 0)
-  ok(remaining === 35, `remaining planned lessons ${remaining} !== 35 (the 41-lesson plan: 40 original + the banked ch.1 review append, minus ch.1's six shipped)`)
+  ok(remaining === 30, `remaining planned lessons ${remaining} !== 30 (the 42-lesson plan: 40 original + the banked ch.1 and ch.2 review appends, minus the twelve shipped — advanced at the RUN 44 close)`)
   // global id uniqueness across the whole library barrel
   const files = globSync('src/data/library/books/**/ch-*.ts')
   const ids = new Map<string, string>()

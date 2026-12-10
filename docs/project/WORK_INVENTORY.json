@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 10:21:19 (Asia/Kolkata)",
+  "generated": "2026-12-10 15:53:32 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -31958,7 +31958,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -32338,19 +32338,393 @@
             "number": 2,
             "slug": "the-relational-model",
             "title": "The Relational Model",
-            "summary": "Tables as mathematics: relations, tuples and attributes with the domain discipline, keys (super/candidate/primary/alternate/foreign — the identification craft), schema diagrams, the relational algebra PROVED as the query mathematics (selection, projection, union, set difference, cartesian product, joins — the Set Theory cross-reference made explicit), the relational calculus named as algebra’s declarative twin (tuple and domain flavors), and Codd’s twelve rules audited as the model’s compliance census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Relations, Tuples and Keys",
-              "The Relational Algebra, Proved",
-              "Relational Calculus: the Tuple and Domain Flavors",
-              "The Identification Craft: Superkeys to Foreign Keys",
-              "Codd’s Twelve Rules, Audited",
-              "Unit 2 Completion Review"
+            "summary": "The spine chapter makes the tables mathematics: relations as sets of tuples over domains with the atomic-value law, the relational algebra proved operation by operation on our own film-club world (selection and projection, the set operations under the arity discipline, the cartesian product against the natural join with its duplication and drop-out witnesses, the closure that composes them), the relational calculus as the declarative mirror (tuple and domain flavors, the completeness equivalence), the identification craft from superkeys through candidate and composite keys to the foreign key's referential promise, and Codd's twelve rules audited with rule zero.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-relations-tuples-keys",
+                "number": "2.1",
+                "title": "Relations, Tuples and Keys",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9208,
+                "readMins": 46,
+                "concepts": [
+                  "the film club: member(mid, name, city) 5 tuples degree 3 and loan(mid, film, genre, due) 5 tuples degree 4 — the chapter world walked row by row",
+                  "the relation as a SET: no duplicates, order carries no meaning — the retype refused at the door",
+                  "the domain discipline: every attribute draws from a declared set of permitted values, the atomic-value law against set-valued cells",
+                  "the tuple as the ordered value list matching the schema’s arity — every member tuple 3 values, one per well",
+                  "the keys first pass: mid’s 5 distinct values name every member row, the primary-key underline convention, loan’s (mid, film) pairs",
+                  "the schema-vs-instance contract repriced on the club: the schema declared once, the instance these 5 rows today"
+                ],
+                "objectives": [
+                  "walk the two relations row by row and read the degree against the cardinality",
+                  "price the set law on a duplicate-refusal and an order shuffle",
+                  "state the atomic-value law and refuse a set-valued cell",
+                  "run the domain census: 3 lived city values for 5 tuples",
+                  "underline the primary key honestly and say why loan’s mid is not one"
+                ],
+                "prerequisites": [
+                  "db-schemas-instances-data-models",
+                  "db-three-schema-data-independence",
+                  "db-unit-1-completion-review"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "callout": 10,
+                  "table": 3,
+                  "figure": 3,
+                  "terms": 3,
+                  "formula": 2,
+                  "example": 2,
+                  "list": 1,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 3,
+                  "exam": 1,
+                  "definition": 2,
+                  "warn": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "db-relational-algebra-proved",
+                "number": "2.2",
+                "title": "The Relational Algebra, Proved",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9740,
+                "readMins": 49,
+                "concepts": [
+                  "the unary pair: σ selection — Pune 2 (Ana, Cara), Delhi 2 (Bala, Esha), predicates compounding with ∧ ∨ ¬",
+                  "π projection — name 5 values, city the 5-to-3 collapse (Pune, Delhi, Nashik), genre 3 — the set-dedup witness",
+                  "the set operations: ∪ the union 4 (m1, m2, m3, m5) under the arity discipline; − the difference {m5}, Esha the alone witness",
+                  "× the cartesian product 25 (5 × 5) and ⋈ the natural join 5 — Cara doubled (the duplication witness), Esha dropped (the drop-out witness)",
+                  "the closure law: every output a relation again — π over σ over ⋈ composes like arithmetic",
+                  "ρ the rename and ← the assignment: temporaries named honestly, the expression census proved on the club"
+                ],
+                "objectives": [
+                  "walk σ and π on the member relation tuple by tuple",
+                  "price the union’s arity gate and the difference’s direction",
+                  "compute the product 25 and the join 5 against each other",
+                  "compose a three-stage expression and name every temporary",
+                  "recite the closure law and say why it makes the algebra a query language"
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-schemas-instances-data-models"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 40,
+                  "list": 1,
+                  "table": 12,
+                  "callout": 15,
+                  "formula": 5,
+                  "algorithm": 3,
+                  "figure": 3,
+                  "example": 2,
+                  "terms": 3,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 2,
+                  "definition": 6,
+                  "warn": 3,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "db-relational-calculus",
+                "number": "2.3",
+                "title": "Relational Calculus: the Tuple and Domain Flavors",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9913,
+                "readMins": 50,
+                "concepts": [
+                  "the procedural against the declarative: the algebra says HOW, the calculus says WHAT",
+                  "the tuple flavor: { t | t ∈ loan ∧ t.due = 03-02 } — the walk computed, 2 loans (Sahib m1, Vastra m3)",
+                  "the domain flavor: ⟨f⟩ under ∃m,g,d — the same 2 films from the shared attribute, attributes bound where tuples ranged",
+                  "the free-variable discipline: what is not bound is the answer",
+                  "the completeness equivalence: every algebra expression has a calculus mirror and back — the σ/π/⋈ mirrors written out",
+                  "the quantifier census: ∈ and ∃ so far, the ∀ of the universal shown on the no-loan walk, the safety boundary named"
+                ],
+                "objectives": [
+                  "read a tuple-calculus expression clause by clause and evaluate it on the loan relation",
+                  "rewrite the same query in the domain flavor",
+                  "mirror σ, π and ⋈ into the calculus honestly",
+                  "separate the bound variables from the free answer",
+                  "state the completeness equivalence and the safety discipline that keeps queries computable"
+                ],
+                "prerequisites": [
+                  "db-relational-algebra-proved",
+                  "db-relations-tuples-keys"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "callout": 9,
+                  "table": 3,
+                  "equation": 3,
+                  "formula": 2,
+                  "list": 2,
+                  "example": 2,
+                  "figure": 3,
+                  "algorithm": 1,
+                  "terms": 3,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 3,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "db-identification-craft",
+                "number": "2.4",
+                "title": "The Identification Craft: Superkeys to Foreign Keys",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9474,
+                "readMins": 47,
+                "concepts": [
+                  "identification as a schema promise: a property of the whole relation, not of any single tuple",
+                  "the patron roster: 5 tuples, 4 attributes, Ravi twice — the name column killed as a key (4 distinct of 5)",
+                  "pid and email the two candidate keys; {pid, name} a superkey only — minimality is the craft",
+                  "the key ladder: superkey → candidate key (minimal) → primary key (chosen) → alternate keys",
+                  "the composite key: screening(hall, hour, film) — 4 tuples over 2 halls × 2 hours, only {hall, hour} identifies a screening",
+                  "the foreign key: loan.mid → member.mid, every borrower ∈ member, the m9 dangling refusal, the schema-diagram arrow and underline conventions"
+                ],
+                "objectives": [
+                  "climb the key ladder on the patron roster and name every rung",
+                  "kill a column as a key with the uniqueness census",
+                  "test minimality and price the extraneous-attribute witness",
+                  "read the screening grid and name the composite key",
+                  "draw the foreign-key arrow and refuse the dangling insert honestly"
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-unit-1-completion-review"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "callout": 14,
+                  "table": 4,
+                  "figure": 3,
+                  "equation": 1,
+                  "example": 2,
+                  "terms": 2,
+                  "derivation": 1,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 5,
+                  "theorem": 1,
+                  "warn": 3,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "db-codd-twelve-rules",
+                "number": "2.5",
+                "title": "Codd’s Twelve Rules, Audited",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9025,
+                "readMins": 45,
+                "concepts": [
+                  "rule zero first: a system that cannot manage itself relationally cannot satisfy 1-12",
+                  "the representation block (rules 1-6): information, guaranteed access, systematic nulls, the online catalog, the comprehensive sublanguage, view updating",
+                  "the manipulation + independence block (rules 7-12): set-level manipulation, physical and logical independence, integrity independence, distribution independence, nonsubversion",
+                  "the audit on our own film club: the catalog as tables, the 2-promise (key + column), the m9 refusal as rule 10’s witness, the join as rule 5’s proof",
+                  "the cross-references declared: Distributed Systems owns rule 11’s arc, the OS book’s ch.7 file systems own the layer rule 8 insulates",
+                  "the rules as a map, not a courtroom — most real systems score partial, honestly"
+                ],
+                "objectives": [
+                  "recite the twelve rules with rule zero gating them",
+                  "audit the film club against the representation block rule by rule",
+                  "tie rules 8 and 9 back to chapter 1’s two independences",
+                  "price the m9 refusal as rule 10’s witness and the join as rule 5’s proof",
+                  "grade a real system honestly against the census"
+                ],
+                "prerequisites": [
+                  "db-identification-craft",
+                  "db-three-schema-data-independence"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 32,
+                  "callout": 6,
+                  "table": 4,
+                  "figure": 3,
+                  "formula": 1,
+                  "equation": 1,
+                  "example": 2,
+                  "terms": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "db-unit-2-completion-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9843,
+                "readMins": 49,
+                "concepts": [
+                  "the unit census: five seats, five engines — the film club, the algebra proved, the calculus mirror, the identification craft, the Codd audit",
+                  "the concept map walked edge by edge: the tables → the set law → the operations → the declarative mirror → the identification promise → the audit",
+                  "the bloodlines: the set law (the dedup witness at π), closure (every output a relation), the declarative mirror (completeness)",
+                  "the week plan: one seat per day in census order, the map redrawn from memory on day 6, the doorstep on day 7",
+                  "the doorstep: chapter 3 SQL, the algebra’s industrial voice — rule 5’s sublanguage arriving, the where-clause a calculus predicate"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every engine-checked count",
+                  "walk the concept map edge by edge and name each edge",
+                  "recall the three bloodlines and their witnesses",
+                  "price the exam cousins cold across all five seats",
+                  "state the chapter 3 doorstep honestly"
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-relational-algebra-proved",
+                  "db-relational-calculus",
+                  "db-identification-craft",
+                  "db-codd-twelve-rules"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch2",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 26,
+                  "callout": 5,
+                  "example": 2,
+                  "table": 1,
+                  "figure": 3,
+                  "list": 1,
+                  "equation": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 57203
           },
           {
             "number": 3,
@@ -80815,13 +81189,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 616,
-      "totalLines": 526723,
+      "totalLines": 526708,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 483976,
+        "src/data/library (content model + books)": 483961,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -148081,35 +148455,122 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "5f06bcf71fe6d71b7521029fe4bac1e352ab7723",
+      "short": "5f06bcf7",
+      "date": "2026-12-10 04:53",
+      "message": "figures lane: run 32 — fm-points-lines-and-planes 8.1 enriched (ch-08 figure pass opens)",
+      "filesChanged": 12,
+      "insertions": 5366,
+      "deletions": 4303,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 71,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4294,
+          "del": 4277
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 174,
+          "del": 8
+        },
+        {
+          "path": "scripts/fig81-e2e.mjs",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fm81-figures.py",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "scripts/patch-fm81-figures.py",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-fm-81-figures.py",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 162,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e9e083566f76063258d515060f9c57108efcfca7",
+      "short": "e9e08356",
+      "date": "2026-12-10 04:53",
+      "message": "figures lane: run 32 push record — 52df6060..5f06bcf7 synced (push first-try, no collision; ls-remote == HEAD == 5f06bcf7; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 139,
+    "chaptersWritten": 140,
     "chaptersInProgress": 0,
-    "lessonsWritten": 648,
-    "wordsAuthored": 4659574,
-    "termsDefined": 6338,
-    "quizItems": 3240,
-    "exerciseQuestions": 7318,
+    "lessonsWritten": 654,
+    "wordsAuthored": 4716777,
+    "termsDefined": 6412,
+    "quizItems": 3270,
+    "exerciseQuestions": 7359,
     "blockTotals": {
-      "para": 14759,
-      "callout": 4399,
-      "heading": 4423,
-      "list": 727,
-      "terms": 931,
+      "para": 14953,
+      "callout": 4458,
+      "heading": 4456,
+      "list": 733,
+      "terms": 945,
       "image": 61,
-      "equation": 920,
-      "figure": 2062,
-      "derivation": 1223,
-      "table": 1258,
-      "example": 2727,
-      "quiz": 648,
-      "exercises": 651,
-      "formula": 2169,
-      "algorithm": 144,
+      "equation": 929,
+      "figure": 2080,
+      "derivation": 1226,
+      "table": 1285,
+      "example": 2739,
+      "quiz": 654,
+      "exercises": 657,
+      "formula": 2180,
+      "algorithm": 150,
       "definition": 2
     }
   }
