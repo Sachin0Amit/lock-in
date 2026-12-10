@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 21:53:06 (Asia/Kolkata)",
+  "generated": "2026-12-11 01:18:03 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -151542,6 +151542,186 @@
         {
           "path": "src/data/library/books/physics/foundation-physics/ch-10.ts",
           "add": 2889,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0ecf5d355f49b3582c0923e11cd01272bbdf7f3f",
+      "short": "0ecf5d35",
+      "date": "2026-12-10 16:23",
+      "message": "PHYSICS RUN 14 CLOSE: foundation-physics ch.10 'Electricity at First Pass' CLOSED COMPLETE 6 of 6 — and THE BOOK CLOSES 10 of 10 COMPLETE (61 written lessons, status 'complete', the library's first complete book). Gates: verify-pf-ch10 83/83, lint 0, lib:pack 679 written (+6 exactly), all six lesson routes + book route 200 after repack; the e2e/VLM battery deferred to the next fire as debt-first riders. Ledgers: WORKLOG + DETAILED_LOG + PROGRESS +physicsRun14 + WORK_INVENTORY regenerated; pointer re-pointed to the shelf's second book (mechanics ch.1) with the riders first. Three snapshot restores ridden zero-loss this session (the bank-first law held)",
+      "filesChanged": 5,
+      "insertions": 584,
+      "deletions": 57,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 555,
+          "del": 53
+        }
+      ]
+    },
+    {
+      "sha": "20b25016a1ab4c3612179ac5e8c92f7a5cd0fa49",
+      "short": "20b25016",
+      "date": "2026-12-10 17:28",
+      "message": "HSS RUN 12 bank: world-history ch.7 'Industry and Capital' — the verify-first ground before any prose — reference-scan-first pass banked (SOURCE_LOG hss-wh-web-ground-ch07: NCERT Theme 9 + class X ch.4 jess304 live-confirmed, the Landes Unbound Prometheus register, AP Unit 5 topics 5.3-5.10 + Unit 6 register, and the live-web census — the 1833 Factory Act bands, Chadwick's 38/20/17 table, Snow 8 Sept 1854, the 1851 census 17,922,768 + first urban majority, the Great Exhibition 1 May-15 Oct = 167 days / 13,000 exhibits / 6,039,722 visitors = 33.7 percent of the census, Watt's Patent 913 of 9 Jan 1769, Darby 1709 -> Cort 1784, Rainhill 6-14 Oct 1829 + the 6,336-mile 1851 railway census, the Adler 7 Dec 1835, BMC Waltham 1813, Tomioka 1872/Yawata 1901, the Crimean 73,125+376,890=450,015 ledger, Koniggratz 1866/Sedan 1870 121,000-sum, Maxim 1884); WH_CH07_MASTER_PLAN.md (four seats per book.ts — the RUN 11 pointer named three, the registry's plannedLessons carries four, the whole-chapter cadence closes the registry's plan, logged); pin_check_wh7.py 127/127 ALL GREEN before any prose; four seat specs banked with quiz keys 31202/02103/13021/20312 (pairwise distinct + disjoint from all 20 unique chs-1-6 banked keys); DEBT-FIRST RIDER CAPTURE DONE: the RUN 11 deferred VLM sweeps — wh602 14 crops + wh603 16 crops light+dark via the isolate-first fallback (30 crops in /tmp awaiting the VLM gate)",
+      "filesChanged": 7,
+      "insertions": 684,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/WH_CH07_MASTER_PLAN.md",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/spec-wh701.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/spec-wh702.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/spec-wh703.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/spec-wh704.md",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_wh7.py",
+          "add": 204,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "b0f490d6e19827f6d6d1f5fd2d2633402684547a",
+      "short": "b0f490d6",
+      "date": "2026-12-10 18:08",
+      "message": "HSS RUN 12 seat banked: wh701 'Why Britain First: the Engines' — the solo-relaunch pattern landed it first try after the wave died empty (the degraded-gateway law) — 7,084 counted words via countLessonWords (floor 6500), 6 body figures + 3 solution figures, quiz key [3,1,2,0,2] with explains >= 60 chars, 15 exercises L1..L6 3/3/3/2/2/2 in the Cengage voice, authored DIRECTLY on the DLD slate census (the 2284c81f law, no warm hex), harness v-wh701 58/58 ALL GREEN (engine 14/14 + pins 44/44 + the palette pin), every number riding pin_check_wh7.py 127/127",
+      "filesChanged": 2,
+      "insertions": 774,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh701.ts",
+          "add": 604,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/v-wh701.ts",
+          "add": 170,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "abecc725bd0374863ec70d956a85d31022a170a0",
+      "short": "abecc725",
+      "date": "2026-12-10 18:34",
+      "message": "HSS RUN 12 seat banked: wh702 'The Factory World and Its Cities' — 7,164 counted words (floor 6000), 7 body figures + 3 solution figures, quiz key [0,2,1,0,3], 15 exercises L1..L6 Cengage-voice, DLD slate direct, harness v-wh702 62/62 ALL GREEN (engine 14/14 + pins 48/48 incl. the palette + math-span pins); THE EIGHTH RECYCLE ridden mid-seat: the sandbox rolled back to 05c6e1d0 erasing the bank+wh701 commits locally (all safe on GitHub) — the strays survived untracked, state rebuilt from origin/main b0f490d6, pins re-run 127/127, harness re-run 62/62 on the restored tree; the agent's honest-environment note logged",
+      "filesChanged": 2,
+      "insertions": 790,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh702.ts",
+          "add": 607,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/v-wh702.ts",
+          "add": 183,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "60599feedd7aaaecd1a0fb79daeb103e2b34fb5f",
+      "short": "60599fee",
+      "date": "2026-12-10 18:57",
+      "message": "maths: RUN 150 bank — cg ch.2 'Straight Lines' verify-first ground before any prose: m3-02 re-downloaded (47MB, 67pp) + vision-extracted in 6 batches (ref-m3-02.txt consolidated); pins_cg2.py 66/66 ALL GREEN pre-prose (the engine caught 8 pin slips pre-prose: a wrong intersection point corrected to (3/5,8/5) with 3x+2y-5=0, the farthest-member witness rebuilt (lam 37/24 -> 85x+35y-107=0, distance 13sqrt2/5 = |IQ| exactly), rotated-intercept strings fixed, a tautology replaced by the (2,2)->(2.8284271,0) collapse witness); CG_CH02_MASTER_PLAN.md banked (5 seats cg201..205; keys 32041/42310/43012/43102/43120 = the LAST FIVE free distinct-digit keys of the whole shipped library, 391 distinct shipped; the spine line 3x+4y-12=0 cross-seat coherent; the DLD slate palette law carried); five self-contained seat specs banked; the swarm rides next",
+      "filesChanged": 9,
+      "insertions": 1426,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/CG_CH02_MASTER_PLAN.md",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/ref-m3-02.txt",
+          "add": 566,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/spec-cg201.md",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/spec-cg202.md",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/spec-cg203.md",
+          "add": 104,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/spec-cg204.md",
+          "add": 103,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/spec-cg205.md",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_cg2.py",
+          "add": 205,
           "del": 0
         }
       ]

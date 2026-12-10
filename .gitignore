@@ -80,6 +80,8 @@ server.log
 !/scripts/fix-figure-overlaps.py
 # exception: the maths-lane verify-first pin engines (committed every bank)
 !/scripts/pins_cg2.py
+# exception: the maths-lane e2e rider battery (the RUN 149 debt, run 150)
+!/scripts/e2e-cg150-rider.sh
 # exception: one-shot migration of exercise solutions to the worked-step format (2026-11-03, historical record)
 !/scripts/convert-solutions-to-steps.py
 # exception: Drive folder listing + file download tools (run 14 style study; reusable)
