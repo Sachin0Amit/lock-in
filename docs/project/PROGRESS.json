@@ -4379,5 +4379,21 @@
   },
   "verdicts": "verify-cs-jav-ch02 235/235; scoped+repo tsc 0; lint 0 errors; lib:pack PASS 664 lessons; exam-coverage 764/764; toc-as-lessons 4,023/4,023; e2e-cs47 ALL PASS (6 light + 2 dark on prod-standalone; the live toast 'You scored 5/5 · perfect' hand-verified on 2.1)",
   "next": "RUN 48: jav ch.3 'Objects and Classes' — four seats (constructor census, equals/hashCode inseparable, records + packages, review); ground cj12e-v1-ch4 + EJ ch.2-3"
+ },
+ "csRun48": {
+  "date": "2026-12-10",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close)",
+  "chapter": "java-programming ch.3 'Objects and Classes'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 3 of 9 chapters, 14 lessons",
+  "bank": "a952e18c: pins_jav3.py 49/49 first-try (the objects world; the HashSet proof modeled both ways), four keys banked-disjoint [3,0,4,2,3]/[0,4,3,1,0]/[4,1,0,2,4]/[2,0,1,4,1], COMMON_SPEC + four seat specs, TOC repair + census 1,256",
+  "seats": {
+   "3.1": "SHIPPED — 9,574 words, 5 figures (the 3-door census, the ladder, the counter 5, static factories, encapsulation, NPE, toString)",
+   "3.2": "SHIPPED — 8,833 words, 5 figures (the 5 equals laws, the hashCode law, the bucket board 1-with/2-without, the contains() lie, EJ 10-11)",
+   "3.3": "SHIPPED — 9,396 words, 5 figures (the record's 6 artifacts, the compact gate, stc.roster, the 4 access levels, the JAR/javadoc walks)",
+   "3.R": "SHIPPED — 9,839 words, 4 figures, 12 exercises (the concept map, the exam crafts, the week plan, the ch.4 doorstep)"
+  },
+  "repair": "the 66-char unbreakable Itinerary builder chain token overflowing 390px, broken into worded calls at the WIP source (e2e noOverflow catch + DOM bisect)",
+  "verdicts": "verify-cs-jav-ch03 165/165; scoped+repo tsc 0; lint 0 errors; lib:pack PASS 668 lessons (+4); exam-coverage 764/764; toc 4,023/4,023; e2e-cs48 ALL PASS (4 light + 2 dark)",
+  "next": "RUN 49: jav ch.4 'Inheritance, Interfaces, Generics' — four seats; ground CJ ch.5-6+8 + EJ ch.4-5"
  }
 }

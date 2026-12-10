@@ -3,12 +3,10 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Java Idea' and ch.2 'The
- *   Fundamental Structures' COMPLETE (CS RUNS 46-47, 2026-12-10,
- *   whole-chapter 4-of-4 + 6-of-6: the platform chapter, then the
- *   vocabulary chapter — types, control flow, strings, arrays, the
- *   algorithmic spine). Chapters 3-9 planned (objects and classes,
- *   inheritance/interfaces/generics, exceptions/IO/annotations, the
+ * STATUS: IN PROGRESS — ch.1-3 COMPLETE (CS RUNS 46-48, 2026-12-10:
+ *   the platform chapter, the vocabulary chapter, the objects
+ *   chapter — 14 lessons). Chapters 4-9 planned
+ *   (inheritance/interfaces/generics, exceptions/IO/annotations, the
  *   collections and streams, concurrency, the effective craft, the
  *   synthesis). The DBMS book is PAUSED per the owner directive (2 of
  *   10 chapters, ch.3 banked for its next fire).
@@ -39,25 +37,12 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'objects-and-classes',
-    title: 'Objects and Classes',
-    summary:
-      'The paradigm implemented: classes and the constructor census (static factories named from Effective Java), encapsulation\u2019s mechanics, the Object contract (equals and hashCode PROVED inseparable — the bug priced), records as the data carrier\u2019s honest answer, and packages/JAR as the organization census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Constructor Census',
-      'equals and hashCode, Proved Inseparable',
-      'Records and the Package Census',
-      'Unit 3 Completion Review',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'inheritance-interfaces-generics',

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 17:59:19 (Asia/Kolkata)",
+  "generated": "2026-12-10 18:33:20 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -33878,7 +33878,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -34504,16 +34504,253 @@
             "number": 3,
             "slug": "objects-and-classes",
             "title": "Objects and Classes",
-            "summary": "The paradigm implemented: classes and the constructor census (static factories named from Effective Java), encapsulation’s mechanics, the Object contract (equals and hashCode PROVED inseparable — the bug priced), records as the data carrier’s honest answer, and packages/JAR as the organization census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Constructor Census",
-              "equals and hashCode, Proved Inseparable",
-              "Records and the Package Census"
+            "summary": "The objects chapter: the roster becomes classes — the constructor census (three constructors with this(...) chaining, the initialization ladder, the static counter, static factories named from Effective Java, encapsulation, the null reference), equals and hashCode proved inseparable on the HashSet census (the five equals laws, the hashCode law, the one-entry/two-entry proof, the contains() lie), and records as the honest data carrier with the package census (the six generated artifacts, the compact constructor, the four access levels, the JAR and javadoc walks).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-constructor-census",
+                "number": "3.1",
+                "title": "The Constructor Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9598,
+                "readMins": 48,
+                "concepts": [
+                  "the roster becomes a type: class Member with 6 fields (name, age, city, tier, fee, km) — 5 roster objects from one blueprint; a Member variable holds a reference to a heap object (the ch.2 two-worlds echo)",
+                  "the THREE-constructor census: the full 6-arg, the 3-arg convenience (fee 0, km 0 honest defaults), the no-arg — this(...) chaining keeps ONE initialization path; the compiler’s free no-arg vanishes the moment you declare any constructor",
+                  "the initialization ladder: static field initializers + static blocks ONCE per class → instance field initializers every object → the constructor body; the static member counter: 5 constructions leave Member.count == 5",
+                  "static factories (EJ item 1): Trail.of(\"Kalsubai\", 1646) names what it builds; from/of/valueOf the conventional names; the wins priced (names, caching, instance control); the EJ builder named with its full treatment at ch.8",
+                  "encapsulation: private fields + public accessors + constructors — the fee-corruption priced at the boundary; the null reference and NullPointerException; the toString discipline (the honest \"Asha (G, Pune, 412 km)\" against Member@1b6d3586)",
+                  "the fee census 10,400 held through the object world (the ch.2 pin riding the constructors)"
+                ],
+                "objectives": [
+                  "declare the Member class and construct the roster through all three doors, predicting every field",
+                  "trace the initialization ladder on one construction and say what runs once versus every time",
+                  "price the static factory against the constructor for Trail.of",
+                  "explain why the fee field must be private and what the accessor door refuses",
+                  "predict the output of a construction that includes static and instance initializers"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "table": 8,
+                  "terms": 1,
+                  "figure": 3,
+                  "callout": 8,
+                  "algorithm": 7,
+                  "example": 2,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 4,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "jav-equals-hashcode-inseparable",
+                "number": "3.2",
+                "title": "equals and hashCode, Proved Inseparable",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8833,
+                "readMins": 44,
+                "concepts": [
+                  "the meeting: t1 = new Trail(\"Kalsubai\", 1646, 500) and t2 = new Trail(\"Kalsubai\", 1646, 500) — identical content, two objects; t1 == t2 is false (references compared); Object’s default equals IS identity",
+                  "the equals contract: 5 laws — reflexive, symmetric, transitive, consistent, x.equals(null) false — each priced on a Trail walk (the symmetry break shown honestly)",
+                  "the hashCode contract: equal objects MUST have equal hash codes — the law that unlocks HashSet and HashMap; hash picks the bucket, equals confirms: two questions, both must agree",
+                  "THE PROOF: the HashSet census both ways — WITH hashCode overridden, two \"Kalsubai 1,646\" Trails collapse to 1 entry; WITHOUT it the identity hash separates them into different buckets → 2 entries, the silent bug until contains() lies (EJ item 11)",
+                  "the craft: the good hashCode uses the SAME fields equals uses (Objects.hash(name, altitude)); the cheap constant hashCode priced at O(n); the instanceof vs getClass debate (EJ item 10); the mutable-key stranding hazard",
+                  "the record verdict: records get equals/hashCode generated free and correct — the whole bug class cannot happen on a record"
+                ],
+                "objectives": [
+                  "predict == versus equals on two content-identical Trails",
+                  "recite the 5 equals laws and the hashCode law and say which collection each unlocks",
+                  "walk the HashSet census both ways and count the entries",
+                  "break each equals law on a Trail and name what downstream behavior breaks",
+                  "say why a mutable key strands in a set and what the record fixes"
+                ],
+                "prerequisites": [
+                  "jav-constructor-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "algorithm": 7,
+                  "table": 4,
+                  "figure": 3,
+                  "terms": 3,
+                  "callout": 8,
+                  "list": 1,
+                  "equation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 3,
+                  "exam": 1,
+                  "theorem": 1,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "jav-records-package-census",
+                "number": "3.3",
+                "title": "Records and the Package Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9396,
+                "readMins": 47,
+                "concepts": [
+                  "the honest data carrier: record Trail(String name, int altitude, int fee) {} — one line writes fields, accessors, equals, hashCode, toString, deconstruction",
+                  "the record census: SIX generated artifacts — the constructor, the component-style accessors (name(), altitude(), fee() — NOT getters), equals, hashCode, toString \"Trail[name=Kalsubai, altitude=1646, fee=500]\"; the 3.2 verdict cashed: the bug class is dead on a record",
+                  "the compact constructor: validation without a parameter list — if (altitude <= 0) throw new IllegalArgumentException; the implicitly final components (records are immutable data carriers)",
+                  "the package census: package stc.roster with the matching directory; the import census (single-type and on-demand, the ambiguity trap); the FOUR access levels (private, package-private, protected, public)",
+                  "the JAR census: jar cvf roster.jar stc/roster/*.class, the manifest, the classpath walk java -cp roster.jar stc.roster.RosterMain; javadoc from the /** ... */ doc comments",
+                  "the 8-object closing census: 5 Member objects + 3 Trail records walking the chapter"
+                ],
+                "objectives": [
+                  "expand the record one-liner into its six artifacts and name each",
+                  "write a compact constructor that refuses a negative altitude",
+                  "read the import census and predict the ambiguity error",
+                  "walk the JAR packaging and the classpath launch of the roster",
+                  "choose between a class and a record for a given data carrier and say why"
+                ],
+                "prerequisites": [
+                  "jav-constructor-census",
+                  "jav-equals-hashcode-inseparable"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "algorithm": 6,
+                  "terms": 1,
+                  "callout": 8,
+                  "list": 1,
+                  "figure": 3,
+                  "table": 6,
+                  "equation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "exam": 3,
+                  "warn": 3,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 5
+              },
+              {
+                "id": "jav-unit-3-completion-review",
+                "number": "3.R",
+                "title": "Unit 3 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9839,
+                "readMins": 49,
+                "concepts": [
+                  "the unit census: constructors (the 3-door census, the ladder, the counter 5, static factories), equality (the 5 laws + the hashCode law, the HashSet proof 1-with/2-without), records and packages (6 artifacts, the compact constructor, the 4 access levels, the JAR/javadoc walks, the 8-object census)",
+                  "every number recited from the pins: 6 fields; 3 constructors; the counter 5; the fee census 10,400; the proof (1 entry with, 2 without); the 6 record artifacts; the 4 access levels; the 8 objects",
+                  "the concept map walked edge by edge: class → constructor → object (references) → equality (== vs equals) → hashCode (the collections’ key) → the record (equality generated) → the package (the access boundary)",
+                  "the exam craft: the predict-the-output (the ladder with a static counter; the set cardinality with/without hashCode), the find-the-bug (equals without hashCode; the mutable key; the broken symmetry), the contract trivia — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: chapter 4 Inheritance, Interfaces, Generics — the constructor chain through super, abstract classes vs interfaces, default methods, and generics’ type-erasure honesty"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict, find-the-bug, contract trivia)",
+                  "state the inseparability verdict and its HashSet proof",
+                  "say what chapter 4 adds to the ladder and the roster"
+                ],
+                "prerequisites": [
+                  "jav-constructor-census",
+                  "jav-equals-hashcode-inseparable",
+                  "jav-records-package-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 21,
+                  "callout": 5,
+                  "table": 2,
+                  "algorithm": 4,
+                  "terms": 2,
+                  "example": 4,
+                  "figure": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37666
           },
           {
             "number": 4,
@@ -81777,14 +82014,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 618,
-      "totalLines": 534705,
+      "srcFilesTracked": 619,
+      "totalLines": 540545,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 491958,
+        "src/data/library (content model + books)": 497798,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -149998,35 +150235,257 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c2940efa3168a34a809f81961a299d647ce4fbc3",
+      "short": "c2940efa",
+      "date": "2026-12-10 12:29",
+      "message": "cs-author: jav ch.2 closed 6-of-6 — 'The Fundamental Structures' ships; the book stands 2 of 9 (CS RUN 47) — 9,776/11,844/7,952/8,971/9,185/9,028 words on the pinned keys [0,3,0,4,4]/[0,1,4,2,4]/[1,3,3,0,3]/[2,0,3,3,2]/[4,4,0,3,1]/[1,4,2,0,2], verify-cs-jav-ch02 235/235 ALL GREEN, the \\$\\\\log KaTeX corruption fixed at source, gates: scoped+repo tsc 0, lint 0 errors, lib:pack 664 lessons PASS (+6 exactly), exam-coverage 764/764, toc-as-lessons 4,023/4,023, e2e-cs47 ALL PASS on the prod-standalone server (6 light + 2 dark, the score-detector hardened, the 5/5 toast hand-verified); 18 part files committed TRACKED; pointer -> RUN 48 jav ch.3 'Objects and Classes'",
+      "filesChanged": 30,
+      "insertions": 12701,
+      "deletions": 61,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 598,
+          "del": 36
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav21-a.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav21-b.ts",
+          "add": 172,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav21-c.ts",
+          "add": 435,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav22-a.ts",
+          "add": 399,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav22-b.ts",
+          "add": 364,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav22-c.ts",
+          "add": 398,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav23-a.ts",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav23-b.ts",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav23-c.ts",
+          "add": 522,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav24-a.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav24-b.ts",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav24-c.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav25-a.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav25-b.ts",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav25-c.ts",
+          "add": 399,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav2R-a.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav2R-b.ts",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/part-jav2R-c.ts",
+          "add": 415,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs47.py",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs46.sh",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-cs47.sh",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch02.ts",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 7,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-02.ts",
+          "add": 5853,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a952e18c3cec15f17fec86c91d7ca381f5dd0f65",
+      "short": "a952e18c",
+      "date": "2026-12-10 12:32",
+      "message": "cs: RUN 48 bank — jav ch.3 'Objects and Classes': pins_jav3.py ALL GREEN 49/49 first-try (the roster becomes objects: Member 6 fields, Trail name/altitude/fee with fees 500/450/400; the 3-constructor census with this(...) chaining and the initialization ladder; the static counter 5; static factories named from EJ item 1; THE HASHSET PROOF engine-modeled — 1 entry with hashCode overridden, 2 entries without, the identity-hash bucket separation; the record census 6 artifacts + the compact constructor; the package census with stc.roster + the JAR/javadoc walks; the 8-object chapter census), four keys pinned banked-disjoint against the 159-tuple ledger: 3.1 [3,0,4,2,3] / 3.2 [0,4,3,1,0] / 3.3 [4,1,0,2,4] / 3.R [2,0,1,4,1]; COMMON_SPEC + four seat specs banked (ground: CJ ch.4 + EJ items 1-10 + TiJ ch.5); book.ts ch.3 TOC repaired (shelf census 1,255 -> 1,256, exam-coverage 764/764)",
+      "filesChanged": 10,
+      "insertions": 374,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/pins-jav3.txt",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/spec-jav31.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/spec-jav32.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/spec-jav33.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/spec-jav3R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav3.py",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 142,
+    "chaptersWritten": 143,
     "chaptersInProgress": 0,
-    "lessonsWritten": 664,
-    "wordsAuthored": 4807658,
-    "termsDefined": 6538,
-    "quizItems": 3320,
-    "exerciseQuestions": 7431,
+    "lessonsWritten": 668,
+    "wordsAuthored": 4845324,
+    "termsDefined": 6574,
+    "quizItems": 3340,
+    "exerciseQuestions": 7461,
     "blockTotals": {
-      "para": 15251,
-      "callout": 4518,
-      "heading": 4506,
-      "list": 740,
-      "terms": 967,
+      "para": 15356,
+      "callout": 4547,
+      "heading": 4525,
+      "list": 743,
+      "terms": 974,
       "image": 61,
-      "equation": 931,
-      "figure": 2108,
+      "equation": 934,
+      "figure": 2119,
       "derivation": 1227,
-      "table": 1332,
-      "example": 2761,
-      "quiz": 664,
-      "exercises": 667,
+      "table": 1352,
+      "example": 2771,
+      "quiz": 668,
+      "exercises": 671,
       "formula": 2182,
-      "algorithm": 217,
+      "algorithm": 241,
       "definition": 2
     }
   }
