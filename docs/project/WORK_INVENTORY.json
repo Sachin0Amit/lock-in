@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2026-12-11 05:02:14 (Asia/Kolkata)",
-=======
-  "generated": "2026-12-11 04:39:26 (Asia/Kolkata)",
->>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
+  "generated": "2026-12-11 05:03:55 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -83786,22 +83782,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 625,
-<<<<<<< HEAD
-      "totalLines": 562399,
-=======
-      "totalLines": 559419,
->>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
+      "srcFilesTracked": 626,
+      "totalLines": 566918,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-<<<<<<< HEAD
-        "src/data/library (content model + books)": 519652,
-=======
-        "src/data/library (content model + books)": 516672,
->>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
+        "src/data/library (content model + books)": 524171,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -153991,7 +153979,6 @@
       ]
     },
     {
-<<<<<<< HEAD
       "sha": "88738bc7e389866ddd30982fe9b46b54330115af",
       "short": "88738bc7",
       "date": "2026-12-10 22:47",
@@ -154008,65 +153995,6 @@
       ]
     },
     {
-      "sha": "adf208fb3c4bf9e4d6b98858beeeffb51dc4786c",
-      "short": "adf208fb",
-      "date": "2026-12-10 23:07",
-      "message": "maths RUN 152: seat C cg203 'The Family of Lines' ORCHESTRATOR-WRITTEN COMPLETE (2.3, 13,980 words, quiz key 40113 the re-keyed reserve, 8 body + 4 solution figures, 10 Illustrations, tags (2.13)-(2.17), 15 exercises L1..L6 with 4 solution figures) — harness v-cg203 80/80 ALL GREEN on the re-keyed contract; chapter harnesses 214/214 (v-cg151 93 + v-cg204 41 + v-cg203 80); the pointer's orchestrator-writes clause ridden (9 empty agent deaths RUNS 150-151), no relaunch spent",
-      "filesChanged": 2,
-      "insertions": 1593,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "docs/research/cg-ch02-wip/part-cg203.ts",
-          "add": 1467,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/v-cg203.ts",
-          "add": 126,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "7f1ae8b9a38dfd3b45f5c5587cb322974b012be2",
-      "short": "7f1ae8b9",
-      "date": "2026-12-10 23:07",
-      "message": "maths RUN 152: ch.2 'Straight Lines' ASSEMBLED — assemble_run150.py inlines the five banked seats into ch-02.ts (cg201+cg202+cg203+cg204+cg205, disjoint helper families), book.ts chapter2 swap (planned object -> shipped import, STATUS comment refreshed)",
-      "filesChanged": 3,
-      "insertions": 7625,
-      "deletions": 19,
-      "files": [
-        {
-          "path": "scripts/assemble_run150.py",
-          "add": 108,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
-          "add": 5,
-          "del": 19
-        },
-        {
-          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-02.ts",
-          "add": 7512,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "579efe5b9912f0dc78c98bed2919ae65f2619bf8",
-      "short": "579efe5b",
-      "date": "2026-12-10 23:09",
-      "message": "maths RUN 152: verify-book6-ch02.ts — the shipped-chapter verifier, 104/104 ALL GREEN (S1-S5 engine witnesses re-read from ch-02.ts + Z census: 65,292 chapter words, re-keyed keys 32042/42311/40113/43104/43121 pairwise distinct, disjoint from all 681 shipped library keys, ch.1 keys untouched, 59 SVGs caret+minus-law clean)",
-      "filesChanged": 1,
-      "insertions": 212,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "scripts/verify-book6-ch02.ts",
-          "add": 212,
-=======
       "sha": "f062e6bbcab551c83a56ef9eeeeca038dcf1bec6",
       "short": "f062e6bb",
       "date": "2026-12-10 23:04",
@@ -154158,61 +154086,343 @@
         {
           "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
           "add": 184,
->>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "adf208fb3c4bf9e4d6b98858beeeffb51dc4786c",
+      "short": "adf208fb",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: seat C cg203 'The Family of Lines' ORCHESTRATOR-WRITTEN COMPLETE (2.3, 13,980 words, quiz key 40113 the re-keyed reserve, 8 body + 4 solution figures, 10 Illustrations, tags (2.13)-(2.17), 15 exercises L1..L6 with 4 solution figures) — harness v-cg203 80/80 ALL GREEN on the re-keyed contract; chapter harnesses 214/214 (v-cg151 93 + v-cg204 41 + v-cg203 80); the pointer's orchestrator-writes clause ridden (9 empty agent deaths RUNS 150-151), no relaunch spent",
+      "filesChanged": 2,
+      "insertions": 1593,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg203.ts",
+          "add": 1467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg203.ts",
+          "add": 126,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7f1ae8b9a38dfd3b45f5c5587cb322974b012be2",
+      "short": "7f1ae8b9",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: ch.2 'Straight Lines' ASSEMBLED — assemble_run150.py inlines the five banked seats into ch-02.ts (cg201+cg202+cg203+cg204+cg205, disjoint helper families), book.ts chapter2 swap (planned object -> shipped import, STATUS comment refreshed)",
+      "filesChanged": 3,
+      "insertions": 7625,
+      "deletions": 19,
+      "files": [
+        {
+          "path": "scripts/assemble_run150.py",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 5,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-02.ts",
+          "add": 7512,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "579efe5b9912f0dc78c98bed2919ae65f2619bf8",
+      "short": "579efe5b",
+      "date": "2026-12-10 23:09",
+      "message": "maths RUN 152: verify-book6-ch02.ts — the shipped-chapter verifier, 104/104 ALL GREEN (S1-S5 engine witnesses re-read from ch-02.ts + Z census: 65,292 chapter words, re-keyed keys 32042/42311/40113/43104/43121 pairwise distinct, disjoint from all 681 shipped library keys, ch.1 keys untouched, 59 SVGs caret+minus-law clean)",
+      "filesChanged": 1,
+      "insertions": 212,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/verify-book6-ch02.ts",
+          "add": 212,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a13a9b446120da2d80647c30bd8981a2292d9927",
+      "short": "a13a9b44",
+      "date": "2026-12-10 23:08",
+      "message": "exam-gap run 11: cell-biology ch.2 'The Prokaryotic Architecture' CLOSED COMPLETE 4/4 (33,569 words) — the wall-and-Gram expansion recorded, all gates green, state-cets researched",
+      "filesChanged": 31,
+      "insertions": 16415,
+      "deletions": 4510,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 13,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4433,
+          "del": 4443
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 403,
+          "del": 35
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/part-cell201.ts",
+          "add": 1227,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/part-cell202.ts",
+          "add": 1142,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/part-cell203.ts",
+          "add": 845,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/part-cell204.ts",
+          "add": 1074,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/pin_check_cell201.py",
+          "add": 321,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/spec-cell201.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/spec-cell202.md",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/spec-cell203.md",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/spec-cell204.md",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/v-cell201.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/v-cell202.ts",
+          "add": 662,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/v-cell203.ts",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cellbio-ch02-wip/v-cell204.ts",
+          "add": 570,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cellbio2.py",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump_quiz_keys_cell2.ts",
+          "add": 33,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-23.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cell-24.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cellbio2.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cellbio-ch02.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/biology/cell-biology/ch-02.ts",
+          "add": 4346,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7",
+      "short": "7038d8e7",
+      "date": "2026-12-10 23:11",
+      "message": "exam-gap run 11: push record — f062e6bb..a13a9b44 synced after the FIRST-SHIPPED-STANDS rebase (union on the remote base, re-gated green)",
+      "filesChanged": 2,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "efa7de7ac3f75027e5abfd83a498a88e166d8a0c",
+      "short": "efa7de7a",
+      "date": "2026-12-10 23:32",
+      "message": "maths RUN 152: ch.2 'Straight Lines' CLOSED COMPLETE 5/5 — the ledgers (WORKLOG run entry, PROGRESS mathsRun152, pointer re-pointed to the RUN 153 rider-first contract, SOURCE_LOG seat-C ground row, DETAILED_LOG, WORK_INVENTORY regenerated post-pack) + the committed e2e-cg152.sh battery for the deferred rider (re-keyed intended keys per disk)",
+      "filesChanged": 7,
+      "insertions": 5909,
+      "deletions": 5679,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4465,
+          "del": 4435
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 844,
+          "del": 844
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 460,
+          "del": 400
+        },
+        {
+          "path": "scripts/e2e-cg152.sh",
+          "add": 116,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4a386e6bbac449680623381e3d9472b8ec57263e",
+      "short": "4a386e6b",
+      "date": "2026-12-10 23:33",
+      "message": "pull: FIRST-SHIPPED-STANDS merge of the exam-gap RUN 11 line (cell-biology ch.2 close + push record) and the figures lane run 33 — zero expected file overlap with the maths cg line; shared ledgers union-resolve",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 148,
+    "chaptersWritten": 149,
     "chaptersInProgress": 0,
-<<<<<<< HEAD
-    "lessonsWritten": 692,
-    "wordsAuthored": 5044295,
-    "termsDefined": 6790,
-    "quizItems": 3460,
-    "exerciseQuestions": 7758,
+    "lessonsWritten": 696,
+    "wordsAuthored": 5078381,
+    "termsDefined": 6835,
+    "quizItems": 3480,
+    "exerciseQuestions": 7818,
     "blockTotals": {
-      "para": 15921,
-      "callout": 4679,
-      "heading": 4697,
-      "list": 755,
-      "terms": 1003,
-      "image": 66,
-      "equation": 973,
-      "figure": 2236,
-      "derivation": 1259,
-      "table": 1391,
-      "example": 2865,
-      "quiz": 692,
-      "exercises": 695,
-      "formula": 2269,
-=======
-    "lessonsWritten": 691,
-    "wordsAuthored": 5013089,
-    "termsDefined": 6775,
-    "quizItems": 3455,
-    "exerciseQuestions": 7743,
-    "blockTotals": {
-      "para": 15935,
-      "callout": 4684,
-      "heading": 4695,
-      "list": 755,
-      "terms": 1005,
+      "para": 16013,
+      "callout": 4717,
+      "heading": 4729,
+      "list": 758,
+      "terms": 1010,
       "image": 67,
-      "equation": 950,
-      "figure": 2212,
-      "derivation": 1252,
-      "table": 1389,
-      "example": 2829,
-      "quiz": 691,
-      "exercises": 694,
-      "formula": 2253,
->>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
+      "equation": 978,
+      "figure": 2252,
+      "derivation": 1269,
+      "table": 1399,
+      "example": 2877,
+      "quiz": 696,
+      "exercises": 699,
+      "formula": 2281,
       "algorithm": 241,
       "glossary": 2,
       "definition": 2
