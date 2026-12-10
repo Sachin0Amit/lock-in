@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-11T04:35:00+05:30 (exam-gap RUN 10: statistics ch.3 'Dispersion' CLOSED COMPLETE 4/4 — 30,895 words, all gates green, the four-seat first-try swarm; ibps-po + sbi-po upgraded from official sources)",
+  "updated": "2026-12-11T06:35:00+08:00 (figures lane RUN 33: fm-angles-and-their-measurement 8.2 enriched — Pass A 2/2 clean, Pass B raster first-attempt 5/5, Pass C +6 solution SVGs with the L5Q1 rings-merge redesign; counts unchanged — figures add no lessons/words; pack verify PASS 687 written; union re-based over the lane that shipped mid-run)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -4456,5 +4456,13 @@
     "gates": "v-mech401 94/94 ALL GREEN; the bank pins 120/120 re-run; commit c926cbee pushed and ls-remote verified within minutes of the green (the hardened immediate-push law); no src/ files touched (the bank-first law holds — the chapter assembles at 4 of 4)",
     "recycles": "THE ELEVENTH RECYCLE: the sandbox rewound to abecc725 mid-run, destroying the unpushed mech401 commit cba1acce (fsck: 11 dangling commits, 0 bytes recovered — the RUN 10 precedent); state rebuilt from origin/main; THE LAW HARDENED: commit-then-push IMMEDIATELY, never an unpushed artifact",
     "next": "RUN 7 closes ch.4 from the bank: mech402 (wedges + the screw jack, the exact rational solver) + mech404 (rolling resistance) — one wave attempt then straight to orchestrator-writes carrying the mech401 detector pattern; assemble_eng4.py with the defensive warm-to-slate migration pass (2284c81f); the full gate battery on the PROD-standalone server"
+  },
+  "run151Extras": {
+    "lane": "figures run 33",
+    "lesson": "fm-angles-and-their-measurement (FM 8.2, ch. 8)",
+    "figures": "2 body re-audited clean (DOM 0 + VLM light+dark, 2 nits refuted by computation) + 1 raster added FIRST-ATTEMPT 5/5 (paper-cut collage scissors, slot 4, webp q88 112,880 bytes) + 6 solution SVGs (1 VLM-driven redesign: L5Q1 five-ray census v1 rings-merged -> v3 distinct radii 70-158 + swatch legend)",
+    "verify": "verify-fm-82-figures.py 126/126 (quiz keys [1,1,0,2,2] + 12 answers + step counts unchanged)",
+    "gates": "tsc 0 NEW, lint 0, pack verify PASS 687, DOM 0 over 8 expanded SVGs, KaTeX 178 nodes 0 errors, E2E GREEN 36/36 (1280 light+dark + 390, quiz 5/5 live, raster naturalWidth 895/390 after scrollIntoView priming), prod-standalone after the dev-server churn",
+    "quizKeys": "[1,1,0,2,2] re-verified live 5/5 x3 modes"
   }
 }

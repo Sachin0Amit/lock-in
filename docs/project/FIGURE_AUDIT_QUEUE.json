@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-10 (run 32: fm-points-lines-and-planes entry refreshed 2 -> 8 figures, done)",
+  "updated": "2026-12-11 (run 33: fm-angles-and-their-measurement re-audited + enriched; statuses preserved)",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 648,
-    "figureTotal": 2062,
+    "lessonsWithFigures": 687,
+    "figureTotal": 2196,
     "done": 79,
-    "pending": 569
+    "pending": 608
   },
   "items": [
     {
@@ -302,7 +302,7 @@
       "lessonId": "fm-points-lines-and-planes",
       "bookId": "foundation-mathematics",
       "chapter": 8,
-      "figures": 8,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-10",
       "note": "figures lane run 32 (job 557902): Pass A 2/2 body re-audited (DOM 0 + VLM light PASS + dark PASS with both VLM claims refuted by close crops); Pass B raster SKIPPED per protocol (9 rejects across 2 scene families — board-fill clipping, road bend, pin-count drift); Pass C +6 solution SVGs (L1Q2 seven-step bracket, L2Q2 two opposite rays, L3Q1 four-lines pooling, L4Q2 parallel-vs-intersecting, L5Q2 380 m shaft bracket, L6Q2 three pairwise meetings) — DOM 0 over all 8 expanded SVGs, VLM light PASS on all six, dark pixel-probe PASS + one S-label reposition fix re-audited to PASS; verify-fm-81-figures.py 107/107; quiz keys [3,1,1,2,3] re-verified live 5/5 perfect"
@@ -313,8 +313,8 @@
       "chapter": 8,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-11",
+      "note": "figures lane run 33: Pass A 2/2 body SVGs clean (DOM 0 + VLM light+dark, 2 nits refuted by computation); Pass B raster added (paper-cut collage scissors, first-attempt 5/5, in-context light+dark PASS); Pass C +6 solution SVGs (L1Q1 naming; L2Q2 two clocks; L3Q2 25-min sweeps; L4Q1 60/30 split; L5Q1 five-ray census redesigned after the rings-merge VLM catch — five amber arcs on distinct radii + swatch legend; L5Q2 2:30 face); DOM 0 over all 8 expanded SVGs; verify-fm-82-figures.py 126/126; E2E GREEN 3 modes; raster + 6 SVG figures now ride with the lesson"
     },
     {
       "lessonId": "fm-parallel-lines-and-transversals",
@@ -1955,6 +1955,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "stat-range-quartiles-and-box-plots",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-mean-deviation",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-variance-and-standard-deviation-derived",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-the-coefficient-of-variation",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "cf-the-basic-structure-and-operation-of-the-computer",
       "bookId": "computer-fundamentals",
       "chapter": 1,
@@ -2956,6 +2984,146 @@
       "status": "pending"
     },
     {
+      "lessonId": "db-relations-tuples-keys",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-relational-algebra-proved",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-relational-calculus",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-identification-craft",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-codd-twelve-rules",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-unit-2-completion-review",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-the-jvm-contract",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-design-bets-priced",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-first-program-toolchain",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-1-completion-review",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-primitives-versus-references",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-selection-iteration-census",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-string-immutability",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-arrays-io-census",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-search-sort-recursion",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-2-completion-review",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-constructor-census",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-equals-hashcode-inseparable",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-records-package-census",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-3-completion-review",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
       "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
       "bookId": "engineering-mechanics",
       "chapter": 1,
@@ -3177,6 +3345,34 @@
       "bookId": "world-history",
       "chapter": 6,
       "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-why-britain-first",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-factory-world-and-its-cities",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-capitalism-socialism-debate",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-industrial-military-engine",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
       "status": "pending"
     },
     {
@@ -3673,6 +3869,48 @@
       "lessonId": "pf-the-light-register",
       "bookId": "foundation-physics",
       "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-charge-current-and-voltage",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-resistance-arithmetic",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-series-and-parallel-grouping",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-heating-and-power-in-circuits",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-magnetic-taster",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-electricity-register",
+      "bookId": "foundation-physics",
+      "chapter": 10,
       "figures": 3,
       "status": "pending"
     },
@@ -4597,6 +4835,41 @@
       "lessonId": "fchem-unit-3-review",
       "bookId": "foundation-chemistry",
       "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-periodic-map-history",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-groups-periods",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-first-trends",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-family-census",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-4-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
       "figures": 2,
       "status": "pending"
     },

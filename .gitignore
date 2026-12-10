@@ -1517,3 +1517,11 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-stat-32.page.js
 !/scripts/e2e-stat-33.page.js
 !/scripts/e2e-stat-34.page.js
+
+# figures lane run 33 (fm-angles-and-their-measurement) — whitelisted 2026-12-11
+!/scripts/gen-fm-82-solution-figures.py
+!/scripts/embed-fm-82-figures.py
+!/scripts/verify-fm-82-figures.py
+!/scripts/e2e-fm-82.sh
+!/scripts/e2e-fm-82.page.js
+!/scripts/selfheal.sh
