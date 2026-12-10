@@ -55,6 +55,7 @@ const chapters: Chapter[] = [
       'The Constructor Chain Traced',
       'Interfaces and Default Methods',
       'Generics: the Type-Erasure Honesty',
+      'Unit 4 Completion Review',
     ],
   },
   {
