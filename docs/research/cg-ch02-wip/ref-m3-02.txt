@@ -1,0 +1,566 @@
+=== BATCH ex1 ===
+# Image 1 — TOC page 2 (Chapter 2 Straight Lines, pp. 2.1–2.24)
+- Sections: Eq. of Line in Different Forms (2.1): Point–Slope (2.1), Two Points Form (2.3), Intercept Form (2.5), Normal Form (2.7); **CAE 2.1 → 2.8**; Symmetric/Parametric form (2.9); **CAE 2.2 → 2.11**; Distance of Point from Line (2.11); **CAE 2.3 → 2.14**; Position of Point w.r.t. Line (2.15); Division of Plane by Line (2.17); **CAE 2.4 → 2.19**; Image of Point in Line & Angle Bisectors (2.19); Foot of Perpendicular & Image (2.19); Bisectors of Angles (2.21); Bisector Containing Given Point (2.21); **CAE 2.5 → 2.24**; Concurrency & Family of Lines (2.24)
+
+# Image 2 — TOC page 2 (contd., pp. 2.24–2.38)
+- Concurrency of Three Lines (2.24); Family of Lines (2.25); **CAE 2.6 → 2.27**; Exercises (2.28): Single Correct (2.28), Multiple Correct (2.32), Linked Comprehension (2.34), Matrix Match (2.35), Numerical Value (2.36); Archives (2.37); Answers Key (2.38)
+
+# Image 3 — p. 2.1: Equation of Line in Different Forms
+**Formulas:**
+- General form: ax + by + c = 0 (a,b,c ∈ R, a or b ≠ 0)
+- Point–slope: (y−y₁)/(x−x₁) = m → y − y₁ = m(x − x₁)
+- Angle θ version: y − y₁ = (tanθ)(x − x₁)
+- ∥ x-axis: y = y₁; ∥ y-axis: x = x₁
+- ∥ to ax+by+c=0: ax + by + λ = 0; ⟂ to it: bx − ay + λ = 0 (slope −a/b and b/a)
+**Derivation structure:** P(x,y), A(x₁,y₁) → slope AP = m → equation; horizontal/vertical by m=0, m→∞ cases
+**Illustrations:**
+- 2.1: line through (2,3) ∥ axes → direct y=3, x=2 forms
+
+# Image 4 — p. 2.2: Illustrations 2.2–2.5
+- **2.2:** line through (2,−5) ∥/⟂ to 3x+2y−4=0 → λ-method & slope method; answers 3x+2y+4=0, 2x−3y−19=0
+- **2.3:** ⊥ bisector of A(2,3), B(6,−5) → slope −2 → ½; midpoint (4,−1); answer x−2y−6=0
+- **2.4:** locus equidistant from y=√3x−7 and (2√3,−1) → point on line → locus ⟂ line through point; answer x+√3y=√3
+- **2.5:** triangle A(1,2), B(3,1), C(−3,0): (i) altitude (slope BC=1/6 → AD=−6): 6x+y−8=0; (ii) median via midpoint E(0,½): 3x−2y+1=0; (iii) bisector: BF/CF = AB/AC = 1/2 → F(1, 2/3) → x−1=0
+
+# Image 5 — p. 2.3: Foot of ⊥ (Ill. 2.6–2.7) + Two Points Form
+**Formulas:**
+- Two points: (y−y₁)/(x−x₁) = (y₂−y₁)/(x₂−x₁) = m; y−y₁ = [(y₂−y₁)/(x₂−x₁)](x−x₁)
+- Determinant form: |x y 1; x₁ y₁ 1; x₂ y₂ 1| = 0
+- Section formula param: x=(tx₂+x₁)/(t+1), y=(ty₂+y₁)/(t+1); eliminate t
+**Derivations:** slope AP = slope AB → eq (1); slope BP = slope AB → eq (2); collinearity → determinant (3)
+**Illustrations:**
+- 2.6: foot of ⊥ from (1,−2) to y=2x+1 → PM: x+2y+3=0; M(−1,−1); image Q(−3,0)
+- 2.7: x/a + y/b = 1 with 1/a²+1/b² = 1/c² → foot of ⊥ from O satisfies x²+y²=c² (solve line pair, square-add)
+- 2.8: ratio division — line (2,3)-(4,1): x+y−5=0 cuts segment (1,2)-(4,3) in λ:1 → λ=1
+
+# Image 6 — p. 2.4: Illustrations 2.9–2.12
+- **2.9:** square A(0,0),B(2,0),C(2,2),D(0,2) rotated 30° ccw about A → B(√3,1), D(−1,√3) → BD: (2−√3)x + y = 2√3 − 2
+- **2.10:** triangle, AB: 2x+3y=29, AC: x+2y=16, midpoint BC (5,6) → parametrize C(16−2t,t), B(2t−6,12−t), t=5 → B(4,7) → BC: x+y=11
+- **2.11:** ∥ogram sides 4x+5y=0, 7x+2y=0, diagonal 11x+7y=9 → A(0,0), B(5/3,−4/3), D(−2/3,7/3), midpoint H(½,½) → other diagonal: y−x=0
+- **2.12:** square side 3x−4y−12=0, centre (0,0) → tan45° = |(m−3/4)/(1+3m/4)| → m=7, −1/7 → diagonals 7x−y=0, x+7y=0
+
+# Image 7 — p. 2.5: Illustrations 2.13–2.15 + Intercept intro
+**Formulas used:**
+- Angle between lines: tanθ = |(m₁−m)/(1+m₁m)|
+**Illustrations:**
+- 2.13: equilateral △, vertex (2,3), opposite side x+y=2 → tan60° eq → m=2±√3 → sides y−3=(2±√3)(x−2)
+- 2.14: AB=AC isosceles; AB: 4x+y−1=0, BC: 3x−4y+1=0 → equate tanα → m=52/89 → AC: 52x+89y+519=0
+- 2.15: reflection of ray x−2y−3=0 off mirror 3x−2y−5=0 → meet A(1,−1); equal angles α → m=29/2 → reflected: 29x−2y−31=0
+- Intercept intro: x-intercept a, y-intercept b
+
+# Image 8 — p. 2.6: Intercepts, Slope-Intercept & Intercept Forms (Ill. 2.16–2.19)
+**Formulas:**
+- Intercepts a,b → slope = −b/a
+- Slope-intercept: y − c = m(x−0) → y = mx + c; linear function f(x)=mx+c
+- Intercept form: y − 0 = −(b/a)(x−a) → x/a + y/b = 1
+- Equal intercepts → slope −1
+**Derivations:** point-slope at (0,c) → y=mx+c; points (a,0),(0,b) → slope −b/a → x/a+y/b=1
+**Illustrations:**
+- 2.16: y-intercept 2, angle 30° → y = x/√3 + 2 → x−√3y+2√3=0
+- 2.17: intercept −1 on y-axis, equally inclined → m=±1 → y=x−1, y=−x−1
+- 2.18: y-int 4, ⟂ to line joining (2,−3),(4,2) → m=−2/5 → 2x+5y−20=0
+- 2.19: through (2,2), a+b=9 → x/a+y/b=1 → a²−9a+18=0 → a=6 or 3 (two lines)
+
+# CAE census (from TOC)
+- CAE 2.1 (p.2.8), 2.2 (p.2.11), 2.3 (p.2.14), 2.4 (p.2.19), 2.5 (p.2.24), 2.6 (p.2.27) — 6 exercises total; question counts not visible in these pages
+
+=== BATCH ex2 ===
+# Page 2.7
+
+## Formulas
+- Intercept form: x/a + y/b = 1
+- Normal form derivation setup: OA = c cos α, OB = c sin α; P ≡ (c cos α, c sin α)
+- Equation of AB: (x/c cos α) + (y/c sin α) = 1 → x sin α + y cos α = c sin α cos α (1)
+- PN ⊥ AB: y − c sin α = cot α(x − c cos α) → x cos α − y sin α = c(cos²α − sin²α) (2)
+- Intersection: x = c cos³α, y = c sin³α → cos α = (x/c)^(1/3), sin α = (y/c)^(1/3)
+- Locus: x^(2/3) + y^(2/3) = c^(2/3)
+- Normal form inputs: perpendicular length p from origin, angle α with +x-axis; intercepts p sec α, p cosec α
+
+## Derivation structures
+- Illustr. 2.20(i): intercept form → equal intercepts a=b → pass (2,3) → a=5 → x+y=5
+- 2.20(ii): intercept form → point dividing AB(a,0),(0,b) in 1:2 = (2a/3, b/3) → equate to (−5,4) → a=−15/2, b=12 → 8x−5y+60=0
+- 2.21: rectangle OAPB → OA=c cos α, OB=c sin α → line AB eq (1), PN eq (2) → solve N → cos/sin as cube roots → square & add → locus
+
+## Illustrations
+- 2.20: Intercept form with conditions — equal intercepts / ratio division of intercept
+- 2.21: Locus via sliding segment — parametrize by α, eliminate
+
+# Page 2.8
+
+## Formulas
+- Normal form via intercepts: x/(p sec α) + y/(p cosec α) = 1 → x cos α + y sin α = p
+- Slope-intercept: y = mx + c (m = tan θ, c = y-intercept)
+- Intercept form: x/a + y/b = 1
+- Normal form conversion: divide by √(a²+b²); p = 5/√13, cos α = −2/√13, sin α = 3/√13, α = 180° − sin⁻¹(3/√13)
+
+## Derivation structures
+- Illustr. 2.22: 2x−3y+5=0 → y=(2x/3)+(5/3) → slope m=2/3, c=5/3 → intercepts a=−5/2, b=5/3 → normal: divide by √13 → p=5/√13, α = 180° − sin⁻¹(3/√13)
+- 2.23: normal form x cos α + y sin α = p → p=5, α=30° → x cos30° + y sin30° = 5 → √3x + y = 10
+
+## Illustrations
+- 2.22: Reduce line to slope-intercept, intercept, normal forms; distance & inclination — convert by rearranging/dividing by √(a²+b²)
+- 2.23: Line from (p, α) — substitute into normal form
+
+## CAE 2.1 census
+- 15 questions (Q1–15): perpendicular bisector; bisecting line of two segments; median of triangle; perpendicular line; side from midpoints; lines through origin at angle tan⁻¹m; line from image point; area with |y|; line through intersection, parallel; foot of perpendicular from origin; equilateral triangle condition; intercept-sum line; bisected intercept; perpendicular + area triangle; rectangle sides. Answers given (1–15, 16–23 on next page).
+
+# Page 2.9
+
+## Formulas (Symmetric/Parametric/Distance Form)
+- y − y₁ = tan θ (x − x₁)
+- (x − x₁)/cos θ = (y − y₁)/sin θ = r
+- Point at distance r: (x₁ + r cos θ, y₁ + r sin θ); other side: (x₁ − r cos θ, y₁ − r sin θ)
+
+## Derivation structures
+- Symmetric form: triangle PMQ → QM = r sin θ, PM = r cos θ → Q = (x₁+r cos θ, y₁+r sin θ); similarly triangle PNR → R = (x₁−r cos θ, y₁−r sin θ)
+- Illustr. 2.24: P(2,3), θ=30°, r=4 → (2 ± 4 cos30°, 3 ± 4 sin30°) = (2+2√3, 5), (2−2√3, 1)
+
+## Illustrations
+- 2.24: Points at fixed distance along a line — parametric substitution
+
+## CAE 2.1 (continued) census
+- Q16–23: rotating line with area condition; rhombus diagonal; line through origin at 60°; section-ratio point A; equilateral/square figure lines; locus of intersection AB′, A′B; regular polygon sides; direction of line for fixed distance. Answers 1–23 listed (Q20, 22 answers not shown).
+
+# Page 2.10
+
+## Formulas
+- (x − x₁)/cos θ = (y − y₁)/sin θ = r (applied)
+- Slope of AD = 3/4; D, D′ = (1 ± 5·(4/5), 2 ± 5·(3/5)); C, C′ = (−2 ± 4, 6 ± 3)
+
+## Derivation structures
+- 2.25: slope AB = 1 = tan45° → rotate +15° → 60° → parametric line AC, r = AC = √2 → C = (2 + 1/√2, √6/2)
+- 2.26: parallel slope 1 → parametric (x−1)/cos45° = (y−3)/sin45° = r → substitute in 2x−3y+9=0 → r/√2 = 2 → AP = 2√2
+- 2.27: AB=5, m_AB=−4/3 → tan θ = 3/4 → D, D′ = (1±4, 2±3) = (5,5),(−3,−1); C, C′ = (2,9),(−6,3)
+- 2.28: parametric through A(k+1, 2k) → B, C, D coords → substitute in three lines → r₁ = 9(1−k)/(7cosθ+sinθ), r₂ = 3(1−k)/(5cosθ−sinθ), r₃ = 9(1−k)/(5sinθ−cosθ) → show 1/r₂ + 1/r₃ = 2/r₁ (HP) — continues p.2.11
+
+## Illustrations
+- 2.25: Rotated line + image point C — slope shift + parametric r
+- 2.26: Distance AP without finding P — parametric r substitution
+- 2.27: Square vertices from adjacent vertices — perpendicular direction via (±5 cos θ, ±5 sin θ)
+- 2.28: Prove AC, AB, AD in H.P. — parametric lengths via line substitution
+
+# Page 2.11
+
+## Formulas
+- r₁ = 9(1−k)/(7cosθ+sinθ), r₂ = 3(1−k)/(5cosθ−sinθ), r₃ = 9(1−k)/(5sinθ−cosθ); result 1/r₂ + 1/r₃ = 2/r₁
+- Distance formula derivation: Area ΔPAB = |(ax₁+by₁+c)·c/2ab| (1); also = |c/2ab|·√(a²+b²)·d (2)
+- **d = |ax₁ + by₁ + c| / √(a²+b²)**
+- Perpendicular from origin to x/a + y/b = 1: p = ab/√(a²+b²) → 1/p² = 1/a² + 1/b²
+
+## Derivation structures
+- 2.28 (cont.): substitute parametric coords into each line → r₁,r₂,r₃ → compute 1/r₂+1/r₃ = (14cosθ+2sinθ)/9(1−k) = 2/r₁ → H.P.
+- Distance: two area expressions (1)=(2) → solve d
+
+## Illustrations
+- (2.28 conclusion) HP proof — as above
+- 2.29: Prove 1/p² = 1/a² + 1/b² — distance from origin to bx+ay−ab=0, square
+- 2.30: Point on x+y+3=0 at distance √5 from x+2y+2=0 — parametrize (t, −3−t), apply distance formula, |t+4|=5 → t=1, −9 → points (1,−4), (−9,6)
+
+## CAE 2.2 census
+- 4 questions: two particles moving along lines; square vertices from centre+vertex; length PQ where line at angle α meets Ax+By+C=0; equilateral triangle vertices on line. Answers (all 4) given.
+
+# Page 2.12
+
+## Formulas
+- d = |3cosθ − 4sinθ + 10|/5; bound −5 ≤ 3cosθ − 4sinθ ≤ 5 → 1 ≤ d ≤ 3
+- Product of perpendiculars p₁p₂ = b² (target identity)
+- Least of (x−1)²+(y−2)² = (perpendicular distance)² = 9/25
+- Locus condition: PL² = PM·PN → x² + y² − ax + (a/√3)y = 0
+- Rotation identity: 1/a² + 1/b² = 1/p² + 1/q² (target)
+
+## Derivation structures
+- 2.31: distance formula → amplitude bound of a cosθ + b sinθ → min 1, max 3
+- 2.32: line bx cosθ + ay sinθ − ab = 0 → p₁, p₂ from both points → multiply → simplify → b²
+- 2.33: expression = squared distance (1,2)-to-line → min = (|3+8−2|/5)² = 9/25
+- 2.34: sides y−√3x=0, y+√3(x−a)=0 → PL²=PM·PN with signs (P below both lines) → 4k² = (k−√3h)(k+√3(h−a)) → 3(h²+k²)−3ah+√3ak=0 → locus x²+y²−ax+(a/√3)y=0
+- 2.35: intercept form in both rotations, distance from origin equal in both → identity (proof continues beyond page)
+
+## Illustrations
+- 2.31: Max/min distance from unit-circle point — amplitude bound
+- 2.32: Product of perpendiculars = b² — direct distance formula product
+- 2.33: Least quadratic under line constraint — interpret as distance²
+- 2.34: Locus in equilateral triangle — PL²=PM·PN distance substitution
+- 2.35: Intercepts under axis rotation — invariance of perpendicular distance (proof on next page)
+
+## CAE census: none on this page.
+
+=== BATCH ex3 ===
+# Page 2.13
+
+## Formulas
+- Line w.r.t. original axes: x/a + y/b − 1 = 0
+- Line w.r.t. rotated axes: x/p + y/q − 1 = 0
+- **Rotation invariance of intercepts**: 1/a² + 1/b² = 1/p² + 1/q²
+- **Distance between two parallel lines** ax+by+c=0, ax+by+c′=0: d = |ax₁+by₁+c′|/√(a²+b²) = |c′−c|/√(a²+b²)
+
+## Derivation (parallel distance)
+- Lines (1),(2); take P(x₁,y₁) on (1) → ax₁+by₁+c=0
+- Point-to-line distance from P to (2) → substitute −c → |c′−c|/√(a²+b²)
+
+## Derivation (rotation, intercepts)
+- Same line, distance from origin unchanged → equate |0/a+0/b−1|/√(1/a²+1/b²) = |0/p+0/q−1|/√(1/p²+1/q²) → 1/a²+1/b² = 1/p²+1/q²
+
+## Illustrations
+- **2.36**: Square sides x+y=1, x+y+2=0 → area. Method: side = distance between parallels = 3/√2; area = 9/2
+- **2.37**: Line equidistant from 9x+6y−7=0, 3x+2y+6=0. Method: parallel family 9x+6y+c=0, equate distances → c=11/2 → 18x+12y+11=0
+- **2.38**: One side 2x−y+6=0, vertex (2,1), find other sides. Method: parallel & perpendicular through (2,1); distance 9/√5 → x+2y+5=0 or x+2y−13=0
+
+## CAE census: none on this page
+
+---
+
+# Page 2.14
+
+## Formulas
+- tan θ = |(m₁−m₂)/(1+m₁m₂)|
+- Area of parallelogram between lines = d₁d₂ cosec θ
+- Δ = 4 sec θ cosec θ = 8/sin 2θ (min at θ=π/4)
+
+## Illustrations
+- **2.39**: Prove parallelogram from 4y−3x−a=0, 3y−4x+a=0, 4y−3x−3a=0, 3y−4x+2a=0 has area (2/7)a². Method: tan θ=7/24 → cosec θ=25/7; d₁=2a/5, d₂=a/5 → Area = d₁d₂ cosec θ = 2a²/7
+- **2.40**: Lines through (−2,−7) with intercept 3 between 4x+3y=12, 4x+3y=3. Method: AL=9/5, LB=12/5, tan α=3/4; tan θ=−4/3 → m=∞ or −7/24 → x+2=0 and 7x+24y+182=0
+- **2.41**: Line from P(4,3) to parallels 3x+4y+5=0, 3x+4y+15=0; least parallelogram area. Method: distance 2, Δ=8/sin2θ min at θ=π/4; tan45° → m=1/7 or −7 → x−7y+17=0 or 7x+y−31=0
+
+## Concept Application Exercise 2.3 (Q1–7)
+1. Points on y-axis at distance 3 from 4x−3y−12=0
+2. Prove 4p²+p′²=k² for x secα + y cosecα = k, x cosα − y sinα = k cos2α
+3. Perpendiculars from (m²,2m), (mm′,m+m′), (m′²,2m′) to x+y+1=0 in GP
+4. Ratio of division of distance between 3x+4y+5=0, 3x+4y−5=0 by 3x+4y+2=0
+5. Incentre of triangle from three lines x cosθ + y sinθ = π forms (π/9, 8π/9, 13π/9)
+6. Lines parallel to 3x−4y−5=0 at unit distance
+7. Line through (−5,4) intercepting √2 between x+y+1=0, x+y−1=0
+- Answers: 1. (0,1),(0,−9); 2. 3:7 (Q4); 3. (0,0) (Q5); 6. 3x−4y−10=0 or 3x−4y=0; 7. x−y+9=0
+
+---
+
+# Page 2.15
+
+## Formulas (Position of point w.r.t. line)
+- Line ax+by+c=0, points P(x₁,y₁), Q(x₂,y₂); section point R ≡ ((λx₂+x₁)/(λ+1), (λy₂+y₁)/(λ+1))
+- λ = −(ax₁+by₁+c)/(ax₂+by₂+c)
+- Opposite sides: λ>0 → (ax₁+by₁+c)/(ax₂+by₂+c) < 0
+- Same side: λ<0 → ratio > 0
+- Key result: same side ⇔ ax₁+by₁+c and ax₂+by₂+c same sign
+
+## Derivation steps
+- R divides PQ in ratio λ:1 → R on line → λ expression → sign analysis for internal/external division
+
+## Illustrations
+- **2.42**: Are (3,4), (2,−6) same/opposite side of 3x−4y=8? Method: L-values −15, 22 → opposite sides
+- **2.43**: Positive b so origin & (1,1) same side of a²x+aby+1=0 ∀a. Method: a²+ab+1>0 ∀a → D<0 → b²−4<0 → b∈(0,2)
+- **2.44**: (a², a+1) in angle between 3x−y+1=0, x+2y−5=0 containing origin. Method: match signs with origin → a∈(−3,0)∪(1/3,1)
+
+## CAE census: answers section of 2.3 (Q1–7) ends here
+
+---
+
+# Page 2.16
+
+## Formulas
+- None new; uses L(x,y)=0 sign convention
+
+## Illustrations
+- **2.45**: (a,a) between |x+y|=4. Method: intersect y=x with both lines → A(2,2), B(−2,−2) → −2<a<2
+- **2.46**: (3a,a) inside triangle y=x, x-axis, x+y=4. Method: on x=3y between O and P(3,1) → 0<a<1
+- **2.47**: (α,α²) inside triangle 2x+3y−1=0, x+2y−3=0, 5x−6y−1=0. Method: sign constraints per line: 2α+3α²−1>0, α+2α²−3<0, 5α−6α²−1<0 → α∈(−3/2,−1)∪(1/2,1)
+
+## CAE census: none
+
+---
+
+# Page 2.17 (Division of Plane by Line)
+
+## Formulas / Results
+- Line ax+by+c=0, L(x,y)=ax+by+c; b>0 case:
+  - Points above line: ax+by+c > 0
+  - Points below line: ax+by+c < 0
+  - Region containing origin: L(x,y) < 0 (when c<0)
+- General: half-planes determined by sign of L(x,y)
+
+## Derivation steps
+- P(x₁,y₁) above, Q(x₁,y₂) on line, y₁>y₂; b>0 → by₁>by₂ → ax₁+by₁+c>0; similarly R below → <0
+
+## Illustrations
+- **2.48**: Sketch regions: (i) 2x−3y−5>0 (origin side check), (ii) −3x+4y+7>0 (above line), (iii) x>2 (right of x=2), (iv) y>−3 (above y=−3). Method: evaluate L(0,0)
+- **2.49**: Sketch: (i) |x+y|<2, (ii) |2x−y|>3, (iii) |x|>|y|. (statement only)
+
+## CAE census: none
+
+---
+
+# Page 2.18
+
+## Formulas
+- |ax+by+c| < d ⇔ region between ax+by+c=d and ax+by+c=−d
+- |ax+by+c| > d ⇔ region outside these parallels
+- Above-line test (b coefficient of y negative case): y₁>y₂ ⇒ 3x₁−a(a−2)−4y₁<0
+
+## Illustrations
+- **2.49 (Sol)**: (i) |x+y|<2 → strip between x+y=±2; (ii) |2x−y|>3 → two outer half-planes; (iii) |x|>|y| → quadrant-wise case analysis (x>y, x>−y etc.) → region around x-axis between y=±x
+- **2.50**: (2b+3, b²) above 3x−4y−a(a−2)=0 ∀a. Method: L<0 condition → a²−2a+4b²−6b−9>0 ∀a → D<0 → 2b²−3b−5>0 → b∈(−∞,−1)∪(5/2,∞)
+
+## CAE census: none on this page
+
+---
+
+**Overall census**: Illustrations 2.36–2.50 (15 total, all solved). CAE 2.3: 7 questions (Q1–4 on p2.14, Q5–7 on p2.15, answers given).
+
+=== BATCH ex4 ===
+# Page 2.19
+
+**Concept: Image/Foot of Perpendicular — region plots**
+
+## Formulas (exact)
+- Slope of L ≡ ax+by+c=0 is −a/b
+- Slope of PM: (y₂−y₁)/(x₂−x₁); PM⊥L ⇒ (y₂−y₁)/(x₂−x₁) × (−a/b) = −1
+- (x₂−x₁)/a = (y₂−y₁)/b = λ
+- x₂ = x₁ + aλ, y₂ = y₁ + bλ
+- λ = −(ax₁+by₁+c)/(a²+b²)
+
+## Derivation structure (foot of perpendicular)
+1. Set PM⊥L slope product = −1
+2. Define λ; express x₂, y₂ in terms of λ
+3. Impose (x₂,y₂) on L ⇒ λ formula
+
+## Illustrations
+- **2.51**: Region |x|+|y|<1 — case-split by quadrants ⇒ interior of square |x|+|y|=1 (diamond, vertices (±1,0),(0,±1))
+- **2.52**: Region 2 > max{|x|,|y|} — decompose to |x|<2, |y|<2 ⇒ square x=±2, y=±2
+
+## Concept Application Exercise 2.4 (8 Qs, mixed)
+1. Position of lines 2x+3y−4=0, 6x+9y+8=0 wrt (8,−9)
+2. Same/opposite side of 3x−8y−7=0 for two pairs
+3. Range of α: points (α, 2+α), (3α/2, α²) opposite sides of 2x+3y=6
+4. P(a², a) in acute-angle region of 2y=x, 4y=x
+5. (a,3a) between 2x+y+4=0 and x+4y−8=0
+6. (α, tan α) inside triangle with sides y=x+√3−π/3, x+y+1/√3+π/6=0, x−π/2=0
+7. Area: 3 ≤ |x|+|y| ≤ 5
+8. Area: |x|+|y|+|x+y| ≤ 2
+
+**Answers**: 1. same side; 2.(i) opposite (ii) same; 3. α∈(−∞,−2)∪(0,1); 4. a∈(2,4); 5. −4/5<a<8/13; 6. −π/6<α<π/3; 7. 32 sq. units; 8. 3 sq. units
+
+# Page 2.20
+
+## Formulas (exact)
+- Foot of perpendicular: (x₂−x₁)/a = (y₂−y₁)/b = −(ax₁+by₁+c)/(a²+b²)  (2)
+- Image of point: (x₃−x₁)/a = (y₃−y₁)/b = −2(ax₁+by₁+c)/(a²+b²)
+- Midpoint: x₂=(x₁+x₃)/2, y₂=(y₁+y₃)/2
+- Reflection in y=x swaps coordinates; distance: AM = |3(3)+4(2)+8|/√(3²+4²) = 5
+
+## Derivation structure (image of point)
+1. Write M as midpoint of P and Q
+2. Substitute midpoint into foot formula (2)
+3. Rearrange ⇒ image formula
+
+## Illustrations
+- **2.53**: Square vertex (3,2), diagonal along 3x+4y+8=0 — foot of ⊥ from A to diagonal = centre (0,−2); C=2M−A=(−3,−6); other vertices B,D = (∓4, −2±3) ⇒ (−4,1),(4,−5)
+- **2.54**: Triangle: A(1,2), internal bisector of ∠B: 2x−y+10=0, perp. bisector of AC: y=x — image of A in bisector → D on BC (D(−7,6)); image of A in y=x → C(2,1); BC: 5x+9y−19=0
+- **2.55**: Locus of image of (λ², 2λ) in mirror x−y+1=0 — h+1=2λ, k=λ²+1 ⇒ 4(y−1)=(x+1)²
+- **2.56**: Lines L₁: ax+by+c=0, L₂: lx+my+n=0 meeting at angle θ; find other line through P making angle θ with L₁ (setup: image of P in L₁ lies on L₂)
+
+# Page 2.21
+
+## Formulas (exact)
+- Required line (Ill. 2.56): 2(al+mb)(ax+by+c) − (a²+b²)(lx+my+n) = 0
+- Bisectors of angles between L₁≡a₁x+b₁y+c₁=0, L₂≡a₂x+b₂y+c₂=0:
+  (a₁x+b₁y+c₁)/√(a₁²+b₁²) = ±(a₂x+b₂y+c₂)/√(a₂²+b₂²)
+- Acute/obtuse test: |tan(α/2)| ≷ 1 ⇔ α ≶ 90°
+- Shortcut (c₁,c₂>0): a₁a₂+b₁b₂ < 0 ⇒ (+)-equation is acute bisector; > 0 ⇒ (−)-equation is acute bisector
+- Bisector containing point: same-sign region ⇒ plus bisector; opposite-sign ⇒ minus bisector
+
+## Derivation structure (bisectors)
+1. Equidistant point: PM = PN (distance-to-line formula)
+2. ⇒ two equations (1) plus, (2) minus
+3. Perpendicularity of bisectors: ∠QEP = (90°−θ/2)+(θ/2) = 90°
+4. Identification via tan(α/2) or sign-shortcut a₁a₂+b₁b₂
+
+## Illustrations
+- **2.56** (contd.): method — image of P in L₁ lies on L₂; substitute image coordinates into L₂
+
+# Page 2.22
+
+## Formulas (exact)
+- Same/opposite sign rule for point (α,β) and bisectors (as above)
+- If c₁, c₂ same sign, plus-bisector contains origin
+- Bisector equations for 4x+3y−6=0 & 5x+12y+9=0: 9x−7y−41=0 and 7x+9y−3=0
+- tan(α/2) = |(−4/3 − 9/7)/(1+(−4/3)(9/7))| = 11/3 > 1
+- d₁ = |2(−11)−16(4)−5|/√(4+256) = 91/(2√65) ≅ 5.6; d₂ = |64(−11)+8(4)+35|/√(64²+8²) = 637/64.49 ≅ 9.87
+
+## Illustrations
+- **2.57**: Lines 4x+3y−6=0, 5x+12y+9=0 — (i) obtuse bisector 9x−7y−41=0; (ii) acute 7x+9y−3=0; (iii) containing (1,2): 9x−7y−41=0; (iv) containing origin: 7x+9y−3=0
+- **2.58**: Bisectors 2x−16y−5=0 & 64x+8y+35=0, L₁ through (−11,4) — compare distances d₁<d₂ ⇒ 2x−16y−5=0 acute, 64x+8y+35=0 obtuse
+- **2.59**: x+y=0 bisector of angle containing (1,0) for 3x+4y+b=0, 4x+3y−b=0 — sign condition (3+b)(4−b)<0 ⇒ b>4 or b<−3
+
+# Page 2.23
+
+## Formulas (exact)
+- Bisectors: (7x−y+3)/√50 = ±(x+y−3)/√2 ⇒ 3x+y−3=0, x−3y+9=0
+- Acute bisector of 3x−4y=0 & 12x−5y=0: (3x−4y)/5 = −(12x−5y)/13 ⇒ 9x−7y=0
+- Coordinates of B: (12cosθ, 12sinθ) = (84/√130, 108/√130)
+- Bisectors of 4x−3y=0(y-side): (4x−3y)/5 = ±y/1 ⇒ x−2y=0, 2x+y=0
+- Result: a²+b² = 3/(4p²)
+
+## Illustrations
+- **2.60**: Isosceles triangle, equal sides 7x−y+3=0 & x+y−3=0, third side through (1,−10) — third side ∥ angle bisectors ⇒ 3x+y+7=0 or x−3y−31=0
+- **2.61**: Triangle ABC, B on 3y=4x, C on y=0, BC through (2/3,2/3), ABOC rhombus — diagonals ∥ bisectors ⇒ BC: 2x+y−2=0
+- **2.62**: Rhombus sides 3x−4y=0 & 12x−5y=0, longer diagonal 12 — B on acute bisector, AB∥OC, BC∥OA ⇒ equations via point-slope through B
+- **2.63**: ax+by=1 through intersection of y=x tanα + p secα and y sin(30°−α) − x cos(30°−α) = p, inclined 30° to y=tanα·x — line is acute bisector; a = [sinα+sin(60°+α)]/2p, b = [cosα+cos(60°+α)]/2p; square+add ⇒ a²+b²=3/(4p²)
+
+# Page 2.24
+
+## Formulas (exact)
+- Condition of concurrency:
+  | a₁ b₁ c₁ / a₂ b₂ c₂ / a₃ b₃ c₃ | = 0
+- Intersection of lines (2),(3): ((b₃c₂−b₂c₃)/(a₃b₂−a₂b₃), (c₃a₂−c₂a₃)/(a₃b₂−a₂b₃))
+- Linear-combination condition: λ₁(a₁x+b₁y+c₁)+λ₂(a₂x+b₂y+c₂)+λ₃(a₃x+b₃y+c₃)=0, λ's not all zero
+
+## Derivation structure (concurrency)
+1. Point of intersection of (2),(3) computed
+2. Substitute in (1) ⇒ determinant condition
+3. Alternative: solve two lines, plug into third
+
+## Concept Application Exercise 2.5 (8 Qs) + Answers
+1. Obtuse bisector of 3x−4y+7=0, 12x+5y−2=0 → 21x+77y−101=0
+2. Mirror for incident 3x−4y−3=0, reflected 24x+7y+5=0 → 9x+27y+20=0 or 39x−13y−10=0
+3. Rhombus sides x+2y+2=0, 2x+y−3=0; slope of longer diagonal → −1
+4. Right bisectors x+y=0, y−x=0, A(5,7); side BC → 14y=10x
+5. Reflection of ax+by+c=0 in x+y+1=0 is bx+ay+(a+b−c)=0 (prove)
+6. Two altitudes of equilateral triangle given; third altitude → y=10
+7. Perp. bisectors x−y+5=0, x+2y=0, A(1,−2); BC → 14x+23y−40=0
+8. Rhombus sides ∥ y=x+2, y=7x+3, diagonals meet (1,2), A on y-axis → (0,0) or (0,5/2)
+
+## Illustrations
+- **2.64**: λ for concurrency of 3x−4y−13=0, 8x−11y−33=0, 2x−3y+λ=0 — determinant or intersection (11,5) in third ⇒ λ=−7
+- **2.65**: a₁x+b₁y+1=0, a₂x+b₂y+1=0, a₃x+b₃y+1=0 concurrent ⇒ (a₁,b₁),(a₂,b₂),(a₃,b₃) collinear — determinant with column of 1's
+
+## Exercise-type census
+- CAE 2.4: 8 questions (subjective/short answer), answers given
+- CAE 2.5: 8 questions (subjective/short answer), answers given
+- No Single Correct/Multiple Correct/Comprehension/Matrix Match/Numerical sections on these pages
+
+=== BATCH ex5 ===
+## Page 2.25 (Straight Lines — Family of Lines)
+
+**Formulas:**
+- Family through intersection of L₁ ≡ a₁x + b₁y + c₁ = 0, L₂ ≡ a₂x + b₂y + c₂ = 0: (a₁x + b₁y + c₁) + λ(a₂x + b₂y + c₂) = 0, λ ∈ R
+- Concurrency condition: if al + bm + cn = 0 (l, m, n const), then c = −(al + bm)/n, giving a(x − l/n) + b(y − m/n) = 0 → concurrent at (l/n, m/n)
+- Perpendicular-distance sum: Σᵣ₌₁ⁿ (axᵣ + byᵣ + c)/√(a² + b²) = 0
+- ⇒ aΣxᵣ + bΣyᵣ + nc = 0 ⇒ a(x₁+…+xₙ)/n + b(y₁+…+yₙ)/n + c = 0 (Eq. 2)
+- Conclusion: (x, y) ≡ ((x₁+…+xₙ)/n, (y₁+…+yₙ)/n) — centroid property: line through centroid has zero algebraic-distance sum from vertices
+
+**Derivations (step-structures):**
+- Collinearity ⇔ concurrence argument: concurrent lines → substituted point satisfies Σ = 0 → mean point
+- Variable-line concurrency: impose relation al+bm+cn=0 → substitute c → factor into a(x−l/n)+b(y−m/n)=0
+
+**Illustrations:**
+- **2.66**: Fixed point of x(a+2b) + y(a+3b) = a+b → rearrange as a(x+y−1) + b(2x+3y−1) = 0; intersect x+y−1=0, 2x+3y−1=0 → (2, −1)
+- **2.67** (start): a, b, c = 1st, 3rd, 7th terms of A.P. → b = a+2d, c = a+6d → line: ax + (a+2d)y + a+6d = 0
+
+**Exercise census:** none on this page.
+
+---
+
+## Page 2.26
+
+**Formulas:**
+- Intercept form: x/a + y/b = 1 (⇒ bx + ay = ab)
+- Diagonal of parallelogram U=a, U=b, V=a′, V=b′ (U = lx+my+n, V = l′x+m′y+n′):
+  |U V 1; a a′ 1; b b′ 1| = 0
+- Family through (U−a, V−a′) point: (U−a) + λ(V−a′) = 0; λ = μ = −(a−b)/(a′−b′)
+
+**Derivations (steps):**
+- Il. 2.67 (end): a(x+y+1) + d(2y+6) = 0 → intersect x+y+1=0, 2y+6=0 → (2, −3)
+- 2.68: intercept form → a+b = ab/2 → 2a+2b = ab → b(x−2) + a(y−2) = 0 → fixed point (2, 2)
+- 2.69: family 2x+3y+5 + λ(5x−2y−16) = 0; impose point (−1, 3) → λ = 4/9 → 2x + y − 1 = 0
+- 2.70: family (x+y) + λ(2x−y+1) = 0; concurrent at P(−1/3, 1/3); farthest from Q(1, −3) → L₄ ⊥ PQ; m_PQ = −5/2 → m_L₄ = 2/5 → y−1/3 = (2/5)(x+1/3) → 6x − 15y + 7 = 0
+- 2.71: diagonal AC: (U−a)+λ(V−a′)=0 and (U−b)+μ(V−b′)=0 are same line → 1 = λ/μ = (a+λa′)/(b+μb′) → λ = μ = −(a−b)/(a′−b′)
+
+**Illustrations:**
+- **2.68**: intercept-sum = half product → fixed point via family
+- **2.69**: line through intersection of two lines + given point (family, solve λ)
+- **2.70**: member of family farthest from a point (⊥ to joining segment)
+- **2.71**: parallelogram diagonal equation via determinant form
+
+**Exercise census:** none.
+
+---
+
+## Page 2.27
+
+**Formulas:**
+- Σᵢ₌₁⁶ (axᵢ + byᵢ + c)/√(a²+b²) = 0 ⇒ a(Σxᵢ/6) + b(Σyᵢ/6) + c = 0
+- Fixed point: x/(Σxᵢ/6) = y/(Σyᵢ/6) = 1 ⇒ (x,y) ≡ (Σxᵢ/6, Σyᵢ/6)
+- Mean equations: (2+3+7+h₁+h₂+h₃)/6 = 2, (k₁+k₂+k₃+4+5−3)/6 = 1
+
+**Derivation (steps, Il. 2.72):**
+- Assume ax+by+c=0 (1) → write distance-sum condition (2) → compare (1),(2) → identify mean point → impose line passes (2,1) → mean = (2,1) → Σxᵢ/6=2, Σyᵢ/6=1 → h₁+h₂+h₃=0, k₁+k₂+k₃=0 → non-negative ⇒ all zero.
+
+**Illustrations:**
+- **2.72** (cont.): diagonal equation: (U−a) − [(a−b)/(a′−b′)](V−a′) = 0, i.e. |U V 1; a a′ 1; b b′ 1| = 0
+- **2.72**: perpendicular-sum from six points zero → h₁=h₂=h₃=k₁=k₂=k₃=0
+
+**Concept Application Exercise 2.6 census:** 5 questions (all subjective/short-answer), with Answers given: 1. (−1, −2); 2. (1, −2); 3. (0, 0); 4. 5x−2y−7=0; 5. (−1/6, −5/9)
+- Q1: fixed point of (a−2b)x + (a+3b)y + 3a+4b = 0
+- Q2: a,b,c in H.P. → x/a + y/b + l/c = 0 fixed point
+- Q3: distance-sum zero from (2,0),(0,2),(−2,−2)
+- Q4: common line to two families
+- Q5: concurrency point of family 2ax+3by+c=0
+
+---
+
+## Page 2.28 (Exercises)
+
+**Single Correct Answer Type — Questions 1–17 (4 options each):**
+Topics: Q1 square diagonals from x=0,y=0,x=1,y=1; Q2 hexagon diagonal CE; Q3 collinearity; Q4 perpendicular to x secθ + y cosecθ = a through (a cos³θ, a sin³θ); Q5 rotated line (45°); Q6 intercept-sum locus; Q7 gradient interval (x-intercept > 1/2); Q8 normal form (p=4, 120°); Q9 square CD midpoint; Q10 intercept division ratio 5:3; Q11 square diagonal with angle α; Q12 angle bisector of ∠PQR; Q13 greatest-distance line; Q14 square sides from diagonal 8x−15y=0; Q15 angle between parallelogram diagonals; Q16 rational slope distance; Q17 angle bisector pair.
+
+**Census:** Single Correct = 17 Q on this page (Q1–17). No MCQ/Multiple Correct/Comprehension/Matrix Match/Numerical on this page.
+
+---
+
+## Page 2.29
+
+**Single Correct — Questions 18–35 (continuation, 4 options each):**
+Q18 locus of midpoint BC; Q19 count of lines (area 12); Q20 distance between parallel intercept lines; Q21 circumcenter locus; Q22 refracted ray (30° turn); Q23 count of integral m; Q24 locus |sum of distances|=1; Q25 lines at distance 2 from origin (x cosα + y sinα = 2); Q26 equal intercepts m₁,m₂,m₃ relation; Q27 right angle at origin condition; Q28 triangle area (y=ax, x+y−a=0, y-axis); Q29 area ratio on x/a+y/b=1; Q30 square vertex farthest from origin; Q31 parallelogram area ax±bx±c=0; Q32 square area from diagonal 3x−4y+8=0; Q33 isosceles triangle area; Q34 division ratio on parallel lines; Q35 foot of perpendicular.
+
+**Census:** Single Correct Q18–35 (18 Q).
+
+---
+
+## Page 2.30
+
+**Single Correct — Questions 36–55 (continuation, 4 options each):**
+Q36 isosceles triangle area (7x∓2y±10=0, y=2); Q37 circumcenter; Q38 range of m (intercept < 5); Q39 same-side θ range; Q40 distance along line y=√3x+k; Q41 |PA−PB| max; Q42 PA+PB min; Q43 area 2|x|+3|y| ≤ 6; Q44 orthocenter locus; Q45 inradius from bisectors; Q46 equilateral side between parallel lines; Q47 equilateral side length; Q48 equidistant locus; Q49 perpendicular-diagonal quadrilateral condition (a²+b² = a′²+b′²); Q50 midpoint locus of segment; Q51 isosceles triangle area; Q52 locus of P (AM, BN intersection); Q53 count of triangles from 4 lines; Q54 least area, HM of intercepts = 8; Q55 max of f(x).
+
+**Census:** Single Correct Q36–55 (20 Q).
+**Total section census (this excerpt):** Single Correct Answer Type: Q1–55, all 4-option MCQ; no Multiple Correct / Comprehension / Matrix Match / Numerical sections present in scanned pages.
+
+=== BATCH ex6 (exercise census) ===
+# Cengage Straight Lines — Pages 2.31–2.36 Extraction
+
+## Census
+- **Single Correct Answer Type (p.2.31–2.32, Q56–82):** 27 questions (56–74 on 2.31, 75–82 on 2.32)
+- **Multiple Correct Answers Type (p.2.32–2.34, Q1–30):** 30 questions (1–8 on 2.32, 9–25 on 2.33, 26–30 on 2.34)
+- **Linked Comprehension Type (p.2.34–2.35):** 27 questions in 9 passages (Q1–3, 4–6, 7–9, 10–12, 13–15, 16–18, 19–21, 22–24, 25–27)
+- **Matrix Match Type (p.2.35–2.36, Q1–8):** 8 questions
+- **Numerical Value Type (p.2.36, Q1–7):** 7 questions
+- **JEE Archives:** Not present on these pages (no archive section visible)
+
+## Representative Problem Archetypes
+- **Locus via variable-line family:** Triangle from x±y=0, lx+my=1 with l²+m²=1; find circumcenter locus
+- **Shortest-path reflection:** Minimize broken path PQ+QR via points on y=x and x-axis (image/reflection technique)
+- **Area between distance-locus lines:** Point equidistant-sum from two lines (locus forms rhombus); find bounded area
+- **Triangle reconstruction from cevians:** Given vertex, one median and one angle bisector, find missing side
+- **Image of a point in a line:** Shift point parallel to a line by given distance, then reflect in another line
+- **Concurrence with parameter:** Three lines concurrent; find fixed point / locus of (a,b) / distance of locus from origin
+- **Square/triangle from given sides:** Lines form square sides; find remaining side or third side of isosceles triangle
+- **Angle bisector identification:** Two lines given; find equation of acute/obtuse angle bisector, or which line bisects which angle
+- **Family of lines & fixed point:** Line family √a·x+√b·y+√c=0 with constraint passes through fixed point; find it
+- **Line making given angle & intercept length:** Lines at 30° to x-axis with segment of length 10 between axes; find equations
+- **Parallelogram/rhombus from diagonals:** Given diagonal equations, area/length data; find sides, other diagonal, vertices
+- **Max-min angle subtended by segment:** Point P(0,λ) on y-axis; maximize angle APB and locate maximizing point (circle through A,B tangent to y-axis)
+- **Quadrilateral classification (Matrix Match):** Match four-line figures to parallelogram/rhombus/square/trapezium types
+- **Optimization of intercept sum (NV):** Line through fixed point cutting positive axes; minimum OP+OQ
+- **Incenter of triangle from sides (NV):** Triangle from three lines; compute incenter coordinates / h+k
+
+## Notes
+- Comprehension passage themes: family-of-lines farthest line; equilateral triangle from altitude; variable line through origin cutting parallels (OP/locus relations); line bisecting triangle area+perimeter; angle-bisector triangle reconstruction; parallelogram diagonals; triangle PQR centers (orthocenter–circumcenter distance, inradius); isosceles triangle cut by line (area/length ranges); y-axis angle APB/AQB maximization.
+- No Numerical Value answers/archive-year tags legible on these pages.
