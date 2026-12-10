@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-10T18:30:00+05:30 (cs RUN 44: DBMS ch.2 the Relational Model closed 6-of-6)",
+  "updated": "2026-12-10T19:40:00+05:30 (cs RUN 45 bank: DBMS ch.3 SQL verify-first infrastructure)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -4334,5 +4334,13 @@
     "wipRepairs": "two families repaired at the WIP source: seat 21's invented Gulaal loan row reconciled to the pinned (m3, Ravan, drama, 12-02) — one chapter world across the six seats; seat 22's 14 quoted \\text{'X'} KaTeX strings normalized to \\text{X} (the tsc first-ride catch)",
     "gates": "verify-cs-db-ch02 234/234 ALL GREEN (the placeholder check honestly refined to strip KaTeX spans — the \\underline law); verify-cs-db-ch01 233/233 with two stale pins advanced (9->8 chapters, 35->30 remaining); OS ch01-10 + DLD ch04-10 ALL GREEN; exam-coverage 764/764; lint 0 (43 standing warnings, none on DBMS files); tsc 0 (tsconfig.db-ch02.json); lib:pack + verify PASS (269 books / 654 lessons / 4,716,777 words); e2e-cs44 ALL PASS — six seats light-1280 + overflow-390 + dark (2.5, 2R on the prod standalone server after the dev OOM), quiz 5/5 on the pinned keys ('You scored 5/5' live-verified), 35/35 figures, console 0; palette census PASS (862 tokens, 11 distinct, zero non-DLD); the 7 pre-existing shelf-planning stale pins verified unchanged (not this lane's debt)",
     "push": "run-end push per the owner directive"
+  },
+  "csRun45Bank": {
+    "date": "2026-12-10",
+    "fire": "owner-directed continuous authoring (push after each chapter/book; PAT one-time URL)",
+    "chapter": "database-management-systems ch.3 'SQL: the Standard Voice' — the BANK (verify-first infrastructure)",
+    "shape": "the SKS ch.4-5 ground re-extracted (2,726 lines), pins_db3.py 91/91 ALL GREEN, the 8 seat specs + COMMON_SPEC banked, the TOC review append (shelf census 1,252 -> 1,253), the MySQL/Owasp web registers verified",
+    "gates": "verify-cs-exam-coverage 764/764 after the census re-pin; the swarm rides the next fire",
+    "push": "bank push per the owner directive (bank-first means bank to GITHUB)"
   }
 }

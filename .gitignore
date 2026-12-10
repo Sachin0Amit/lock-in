@@ -1477,3 +1477,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs44.sh
 !/scripts/ledger_cs44.py
 !/tsconfig.db-ch02.json
+
+# CS RUN 45 (DBMS ch.3 SQL): the verify-first bank tooling
+!/scripts/pins_db3.py
+!/scripts/ledger_cs45bank.py

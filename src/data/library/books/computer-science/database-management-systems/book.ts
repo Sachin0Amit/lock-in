@@ -60,6 +60,7 @@ const chapters: Chapter[] = [
       'Views, Constraints and Authorization',
       'Stored Procedures, Triggers and the SQL-Injection Risk',
       'The Craft Census: Queries Written',
+      'Unit 3 Completion Review',
     ],
   },
   {
