@@ -1482,3 +1482,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/pins_db3.py
 !/scripts/ledger_cs45bank.py
 !/scripts/pins_jav1.py
+!/scripts/assemble_cs46.py
+!/scripts/verify-cs-jav-ch01.ts
+!/scripts/e2e-cs46.sh
+!/tsconfig.jav-ch01.json

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 16:16:16 (Asia/Kolkata)",
+  "generated": "2026-12-10 17:14:53 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32740,7 +32740,8 @@
               "Aggregation, Grouping and Subqueries",
               "Views, Constraints and Authorization",
               "Stored Procedures, Triggers and the SQL-Injection Risk",
-              "The Craft Census: Queries Written"
+              "The Craft Census: Queries Written",
+              "Unit 3 Completion Review"
             ],
             "lessons": [],
             "words": 0
@@ -33875,24 +33876,257 @@
         "discipline": "computer-science",
         "level": "First Java course → industrial Java fluency",
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-java-idea",
             "title": "The Java Idea",
-            "summary": "Write once, run anywhere priced honestly: the JVM’s contract (bytecode, the runtime’s services), the language’s design bets (no pointers, GC, single inheritance with interfaces — each priced on the problem it solved), the platform census (language, JVM, ecosystem), and the first program written with the toolchain.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The JVM’s Contract",
-              "The Design Bets Priced",
-              "The First Program and the Toolchain"
+            "summary": "The platform chapter prices the promise: the JVM's contract walked on the club's own first program (the compile-run pipeline, bytecode and its magic number, the stack-machine honesty, write-once-run-anywhere on three machines, the five runtime services with the tiered JIT inside), the language's design bets priced on a two-column ledger (the white-paper buzzwords, the six removals against C++, GC on the club's abandoned records, single inheritance with stateless interfaces against the diamond, checked exceptions both ways, the release cadence and the LTS line), and the first program through the real toolchain (the main signature priced keyword by keyword, the file-name law, the six-tool bench, jshell, and the honest diagnostics read like sentences), closed by the unit review.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-the-jvm-contract",
+                "number": "1.1",
+                "title": "The JVM’s Contract",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8580,
+                "readMins": 43,
+                "concepts": [
+                  "the charter census: the Sahyadri Trek Club — 5 members, 3 trails (Kalsubai 1,646 m, Harishchandragad 1,422 m, Rajgad 1,318 m), founded 2016, the club year 2026, 12 trips with the honest even mean 4 per trail",
+                  "the compile-run walk: WelcomeStc.java → javac → WelcomeStc.class → java → the 40-char banner — 1 source, 1 class file, 1 output line",
+                  "the class-file census: the magic number 0xCAFEBABE over the first 4 bytes (JVM spec §4.1), bytecode as the JVM’s instruction set — not machine code, the stack-machine honesty (getstatic / ldc / invokevirtual)",
+                  "javac the COMPILER and java the LAUNCHER (spins one JVM instance, loads the main class, calls main); write-once-run-anywhere priced: compiled once, the same bytes run on 3 machines with 1 identical output",
+                  "the runtime-services census: 5 services (class loading + verification, garbage collection, JIT compilation with the 3-tier ladder interpreter → C1 → C2, thread scheduling, security) — each cross-referenced to the OS book that owns its theory",
+                  "the contract’s two sides: the compiler promises only bytecode; the JVM promises to run any valid class file, the verifier checking it BEFORE the first instruction executes"
+                ],
+                "objectives": [
+                  "walk the banner’s compile-run pipeline and name every artifact it produces",
+                  "read the class file’s opening bytes and say what the magic number certifies",
+                  "tell javac and java apart by what each one does to the same file",
+                  "recite the five runtime services and name the OS theory behind each",
+                  "price write-once-run-anywhere on the three-machine census"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 31,
+                  "list": 1,
+                  "callout": 6,
+                  "terms": 2,
+                  "algorithm": 3,
+                  "table": 3,
+                  "figure": 3,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "jav-design-bets-priced",
+                "number": "1.2",
+                "title": "The Design Bets Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8053,
+                "readMins": 40,
+                "concepts": [
+                  "every language is a ledger of bets: the 1995 Sun white paper’s 11 buzzwords (Simple, Object-Oriented, Distributed, Robust, Secure, Architecture-Neutral, Portable, Interpreted, High-Performance, Multithreaded, Dynamic) as the design-goal census",
+                  "the removal ledger — 6 bets against C++: no pointer arithmetic, no operator overloading (the + on String the one sanctioned exception), no unsigned types, no goto, no header files, no manual memory management",
+                  "the GC bet priced on the club: a 12-record ledger with 3 abandoned needs no free calls — what GC solves (leaks, dangling pointers, double frees) and what it charges (pauses, overhead)",
+                  "the single-inheritance bet + the interface invention: the diamond of state cannot form when one superclass and many stateless interfaces rule",
+                  "the checked-exceptions bet priced both ways (the compiler demands a recovery list; RuntimeException and Error the unchecked escape) and the threads bet (the booking-counter race named as the ch.7 preview)",
+                  "the release ledger: Oak 1991 → Java 1995, the six-month cadence since 2018, the LTS line 8, 11, 17, 21, 25 — every third release, Java 25 (September 2025) the current LTS in the club year 2026"
+                ],
+                "objectives": [
+                  "recite the 11-buzzword census in the white paper’s order",
+                  "price each removal on its two-column ledger: the problem solved and the price charged",
+                  "walk the GC ledger and say what the collector reclaims and at what cost",
+                  "draw the diamond of state both ways and say why Java’s answer forbids it",
+                  "read the release timeline: the cadence, the LTS line, the current LTS"
+                ],
+                "prerequisites": [
+                  "jav-the-jvm-contract"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "callout": 7,
+                  "terms": 3,
+                  "table": 1,
+                  "list": 2,
+                  "algorithm": 3,
+                  "figure": 3,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "exam": 2,
+                  "insight": 3,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "jav-first-program-toolchain",
+                "number": "1.3",
+                "title": "The First Program and the Toolchain",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8969,
+                "readMins": 45,
+                "concepts": [
+                  "the smallest honest Java program: 1 class, 1 method, 1 statement — the 40-char banner on the screen",
+                  "the main signature priced keyword by keyword: public (the JVM calls from outside), static (no object first), void (nothing returns), main (the agreed name), String[] args (the command line: args[0] is \"kalsubai\", args.length 1)",
+                  "the file-name law: the public class WelcomeStc lives in WelcomeStc.java — the names match exactly, case included",
+                  "the toolchain census: 6 tools (javac, java, javadoc, jar, jshell, jdb) + the two-command walk and the Java 11+ single-file launch that compiles in memory",
+                  "the honest diagnostics: the case law (java welcomestc → NoClassDefFoundError, the classpath miss), the semicolon law (1 deletion → exactly 1 error, pointing at the NEXT line), the brace discipline",
+                  "jshell the REPL (Java 9+): 2 + 2 → 4, no class shell needed, /exit closes the session"
+                ],
+                "objectives": [
+                  "write and run the banner program through the two-command walk, reading every artifact",
+                  "price each keyword of the main signature by what breaks without it",
+                  "run the toolchain census and match each tool to its one-line job",
+                  "break the program twice on purpose and read the diagnostics like sentences",
+                  "try the program in jshell and explain what the REPL leaves out"
+                ],
+                "prerequisites": [
+                  "jav-the-jvm-contract",
+                  "jav-design-bets-priced"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 37,
+                  "algorithm": 4,
+                  "callout": 4,
+                  "table": 5,
+                  "figure": 3,
+                  "terms": 2,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 12
+              },
+              {
+                "id": "jav-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8523,
+                "readMins": 43,
+                "concepts": [
+                  "the unit census: the contract (1 source → 1 class → 1 banner; 3 machines one banner; 0xCAFEBABE 4 bytes; 3 JIT tiers; 5 services), the bets (11 buzzwords, 6 removals + 3 additions), the first program (the signature priced, 6 tools, the honest diagnostics)",
+                  "the concept map walked edge by edge (8 edges: javac, .class, the verifier, the class loader, the JIT, the GC, main, println) — the banner’s journey told as pipeline then as bets",
+                  "the exam craft: the role question (compiler vs launcher vs verifier vs JIT), the signature question (which keyword missing → which break), the diagnostic question — each with its answer strategy",
+                  "the week plan: one seat per day (4 days), the map redrawn from memory on day 5, the doorstep on day 6",
+                  "the doorstep: chapter 2 The Fundamental Structures — types (the primitives/references two worlds), operators, selection and iteration, strings’ immutability, arrays incl. the AP-style 2D craft, and the algorithmic spine (searching, sorting, recursion)"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number",
+                  "walk the 8-edge concept map and name each edge’s promise and service",
+                  "solve the three exam question shapes cold (role, signature, diagnostic)",
+                  "state the two-column honesty for every design bet recited",
+                  "say what chapter 2 gives the club and why it starts with the two worlds"
+                ],
+                "prerequisites": [
+                  "jav-the-jvm-contract",
+                  "jav-design-bets-priced",
+                  "jav-first-program-toolchain"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 20,
+                  "algorithm": 1,
+                  "list": 1,
+                  "callout": 4,
+                  "example": 2,
+                  "figure": 2,
+                  "table": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 9
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 34125
           },
           {
             "number": 2,
@@ -81189,13 +81423,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 617,
-      "totalLines": 531000,
+      "totalLines": 530997,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 488253,
+        "src/data/library (content model + books)": 488250,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -148871,35 +149105,366 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "bef7c00fbbb9d0ee81ad528736e58d30e2e9e826",
+      "short": "bef7c00f",
+      "date": "2026-12-10 10:34",
+      "message": "cs: DBMS ch.3 bank — SKS 7e ch.4-5 ground re-extracted (pp.154-300: views 4.2, integrity constraints 4.4, data types 4.5, indexes 4.6, authorization 4.7, join expressions 4.1, procedures 5.2, triggers 5.3 — 2,726 lines, working PDF deleted per the storage law), pins engine ALL GREEN 91/91 with the film club carried into SQL (member/loan + the NEW fee fines ledger m1-120/m2-260/m3-40/m3-90/m4-0 — avg 102, sum 510, max 260, min 0, count 5, the club year 2026 declared; the engine caught ALL EIGHT first-guess quiz-key collisions against the 149-tuple banked ledger and six arithmetic pin slips pre-prose, the keys re-pinned banked-disjoint: 3.1 [3,2,0,4,1] / 3.2 [3,4,0,1,2] / 3.3 [3,4,0,2,1] / 3.4 [3,4,1,2,0] / 3.5 [3,4,2,1,0] / 3.6 [4,2,3,1,0] / 3.7 [4,3,0,1,2] / 3.R [4,3,1,0,2]), COMMON_SPEC (the SQL-source law: SQL code in algorithm code: lines, results as table blocks) + EIGHT seat specs banked (the DLD 8-seat precedent: basic structure, DDL/DML, the function census, aggregation/grouping/subqueries, views/constraints/authorization, procedures/triggers/injection, the craft census, the unit review), the MySQL 8 function census + the OWASP injection-prevention register web-verified and logged; book.ts ch.3 TOC repaired (Unit 3 Completion Review appended, the shelf census honestly advanced 1252 -> 1253, exam-coverage 764/764 after the re-pin)",
+      "filesChanged": 19,
+      "insertions": 3395,
+      "deletions": 2,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/pins-db3.txt",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/sks7e-ch4-5-sql-ground.txt",
+          "add": 2707,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db31.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db32.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db33.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db34.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db35.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db36.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db37.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/spec-db3R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs45bank.py",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_db3.py",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a53cc527ab529e11f23e24196040798f584f99d4",
+      "short": "a53cc527",
+      "date": "2026-12-10 10:35",
+      "message": "cs: RUN 45 pointer re-point — the bank is pushed (bef7c00f), the eight-seat swarm rides the next fire with the pinned keys named",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "873f0d3b8f267753def97cd6ab01d62504484577",
+      "short": "873f0d3b",
+      "date": "2026-12-10 10:36",
+      "message": "cs: the RUN 45 bank pin riders — the ch.1/ch.2 verifiers' remaining-planned census honestly advanced 30 -> 31 (the ch.3 review append counts); both batteries ALL GREEN again (233/233 + 234/234)",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "scripts/verify-cs-db-ch01.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-db-ch02.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "7a0d9954814cab881b2336b9ceb9655394a4210b",
+      "short": "7a0d9954",
+      "date": "2026-12-10 10:46",
+      "message": "physics: RUN 13 run-end — ledgers WORKLOG + PROGRESS physicsRun13 + SOURCE_LOG physics-pf-ground-ch10 + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> RUN 14 (close ch.10 whole and the book: seats 1004/1006 green and pushed, 1001/1002/1003/1005 relaunch bank-first, assemble_pf10 + gates, then mechanics book #2 per the owner's never-stop directive)",
+      "filesChanged": 6,
+      "insertions": 364,
+      "deletions": 22,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 9
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 5
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 333,
+          "del": 4
+        }
+      ]
+    },
+    {
+      "sha": "bd5fc2cea7fde4882ba65cb912789e1c9e6d3fbd",
+      "short": "bd5fc2ce",
+      "date": "2026-12-10 10:47",
+      "message": "physics: RUN 13 push record — 7a0d9954 synced (ls-remote == HEAD == remote main after two collision rides; run ends tree clean, no lesson in flight; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4e9bb0fba1cb0e6de8394b7ed0167661efdacfb8",
+      "short": "4e9bb0fb",
+      "date": "2026-12-10 10:56",
+      "message": "cs: RUN 46 bank — the Java book OPENS per the owner directive (DBMS paused at 2 of 10, ch.3 banked for its next fire): the four-pole ground downloaded and extracted (Core Java 12e vol 1 pp.26-1194 ranged by chapter, Effective Java 3e, JCiP, Thinking in Java 4e — 5.2MB text in docs/research/jav-src/ with the honest MANIFEST: the Drive 'vols I+II' file carries vol 1 only, pp.1196+ are unrelated appended material never read; working PDFs deleted per the storage law); pins_jav1.py ALL GREEN 54/54 on OUR OWN trek-club world (the Sahyadri Trek Club: 5 members, 3 trails Kalsubai 1,646 / Harishchandragad 1,422 / Rajgad 1,318 m, 12 trips in the club year 2026, the 40-char banner) — the engine caught 3 pin slips pre-prose; the Java quiz-key census law honestly declared: the 120-permutation pool is exhausted (110 banked by OS/CF/DLD/DBMS), so 1.1/1.2 ride the last two free permutations and 1.3/1R take repeat-digit tuples, all banked-disjoint against the 149-tuple ledger; keys 1.1 [3,4,0,2,1] / 1.2 [3,4,1,2,0] / 1.3 [4,2,0,3,2] / 1.R [2,0,4,3,2]; COMMON_SPEC (the Java-source law: code in algorithm code: lines, generics in words in prose) + four seat specs banked; book.ts ch.1 TOC repaired (Unit 1 Completion Review appended, shelf census 1,253 -> 1,254, exam-coverage 764/764)",
+      "filesChanged": 24,
+      "insertions": 133508,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/pins-jav1.txt",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/spec-jav11.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/spec-jav12.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/spec-jav13.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/spec-jav1R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/MANIFEST.md",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch1.txt",
+          "add": 548,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch12.txt",
+          "add": 5480,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch2.txt",
+          "add": 609,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch3.txt",
+          "add": 3627,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch4.txt",
+          "add": 4001,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch5.txt",
+          "add": 4919,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch6.txt",
+          "add": 3552,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch7.txt",
+          "add": 2833,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch8.txt",
+          "add": 2496,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/cj12e-v1-ch9.txt",
+          "add": 3765,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/ej3e-full.txt",
+          "add": 17986,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/jcip-full.txt",
+          "add": 20592,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-src/tij4e-full.txt",
+          "add": 62689,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav1.py",
+          "add": 167,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 140,
+    "chaptersWritten": 141,
     "chaptersInProgress": 0,
-    "lessonsWritten": 654,
-    "wordsAuthored": 4716777,
-    "termsDefined": 6412,
-    "quizItems": 3270,
-    "exerciseQuestions": 7359,
+    "lessonsWritten": 658,
+    "wordsAuthored": 4750902,
+    "termsDefined": 6454,
+    "quizItems": 3290,
+    "exerciseQuestions": 7389,
     "blockTotals": {
-      "para": 14953,
-      "callout": 4458,
-      "heading": 4456,
-      "list": 733,
-      "terms": 945,
+      "para": 15070,
+      "callout": 4479,
+      "heading": 4476,
+      "list": 738,
+      "terms": 953,
       "image": 61,
       "equation": 929,
-      "figure": 2080,
+      "figure": 2091,
       "derivation": 1226,
-      "table": 1285,
-      "example": 2739,
-      "quiz": 654,
-      "exercises": 657,
+      "table": 1296,
+      "example": 2747,
+      "quiz": 658,
+      "exercises": 661,
       "formula": 2180,
-      "algorithm": 150,
+      "algorithm": 161,
       "definition": 2
     }
   }

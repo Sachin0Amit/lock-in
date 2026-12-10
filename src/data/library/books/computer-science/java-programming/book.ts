@@ -3,7 +3,14 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 9 chapters /
+ * STATUS: IN PROGRESS — ch.1 'The Java Idea' COMPLETE (CS RUN 46,
+ *   2026-12-10, whole-chapter 4-of-4: the JVM's contract, the design
+ *   bets priced, the first program and the toolchain, the unit review).
+ *   Chapters 2-9 planned (fundamental structures, objects and classes,
+ *   inheritance/interfaces/generics, exceptions/IO/annotations, the
+ *   collections and streams, concurrency, the effective craft, the
+ *   synthesis). The DBMS book is PAUSED per the owner directive (2 of
+ *   10 chapters, ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -29,22 +36,10 @@ import type { Book, Chapter } from '../../../types'
  *   docs/research/CS_EXAM_TOPIC_LEDGER.md; the standing gate is
  *   scripts/verify-cs-exam-coverage.ts.
  */
+import { chapter1 } from './ch-01'
+
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-java-idea',
-    title: 'The Java Idea',
-    summary:
-      'Write once, run anywhere priced honestly: the JVM\u2019s contract (bytecode, the runtime\u2019s services), the language\u2019s design bets (no pointers, GC, single inheritance with interfaces — each priced on the problem it solved), the platform census (language, JVM, ecosystem), and the first program written with the toolchain.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The JVM\u2019s Contract',
-      'The Design Bets Priced',
-      'The First Program and the Toolchain',
-      'Unit 1 Completion Review',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'fundamental-structures',
@@ -170,7 +165,7 @@ export const javaProgramming: Book = {
   level: 'First Java course → industrial Java fluency',
   description:
     'The four-pole Java home (Core Java\u2019s reference arc, Thinking in Java\u2019s WHY pole, Effective Java\u2019s idioms, Java Concurrency in Practice\u2019s craft — all Drive-extracted). The JVM\u2019s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics\u2019 type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model\u2019s happens-before, immutability\u2019s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering\u2019s server ecosystem.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#ea580c', '#c2410c'],
   chapters,
 }
