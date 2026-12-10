@@ -1,12 +1,13 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Coordinate Geometry — the sixth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (maths lane RUNS 148 + 149, 2026-12-08/09) — ch.1 'The
- * Coordinate System and the Locus Idea' COMPLETE (6/6 lessons, the whole-chapter
- * swarm). Chapters 2-13 planned. Lesson ids use the `cg-` prefix (verified
+ * STATUS: IN-PROGRESS (maths lane RUNS 148-152, 2026-12-08/09-11) — ch.1 'The
+ * Coordinate System and the Locus Idea' COMPLETE (6/6) and ch.2 'Straight Lines'
+ * COMPLETE (5/5, RUNS 150-152). Chapters 3-13 planned. Lesson ids use the `cg-` prefix (verified
  * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Elementary Algebra chapter 10
@@ -51,22 +52,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'straight-lines',
-    title: 'Straight Lines',
-    summary:
-      'The line algebraically owned: slope and its readings, every standard form of the equation (slope-intercept, point-slope, two-point, intercept, normal), the angle between two lines, concurrency conditions, the distance of a point from a line, the family of lines through an intersection, and the shifting of axes. The JEE workhorse chapter — built with every formula derived from the two foundations: slope and the distance formula.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Slope and the Forms of a Line\u2019s Equation',
-      'Angles, Distances and Concurrency',
-      'The Family of Lines',
-      'Shifting the Axes: Transformation to Origin',
-      'Rotation of Axes and the Invariants',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'pair-of-straight-lines',
