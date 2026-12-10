@@ -3,15 +3,17 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 11, 2026-12-09 — ch.6 'The Atlantic
- * Revolutions' CLOSE 3 of 3 COMPLETE: 6.1 'The Enlightenment and Its
- * Ideas' (wh601, 69/69, re-authored from the banked spec after the RUN 10
- * rollback loss), 6.2 'America and France' (wh602, 63/63, the RUN 10
- * orchestrator-solo landing) and 6.3 'The Abolition Wave and the Echoes'
- * (wh603, 73/73) shipped; the three warm-palette parts migrated to the DLD
- * slate census at assembly (the 2284c81f library-wide directive);
- * verify-wh-ch06 3-section + CLOSE-Z census green; chs 1-6 complete,
- * chs 7-10 planned — RUN 12 opens ch.7 'Industry and Capital' whole.
+ * STATUS: IN-PROGRESS (HSS RUN 12, 2026-12-10/11 — ch.7 'Industry and
+ * Capital' OPENED AND CLOSED COMPLETE 4 of 4 in one run: 7.1 'Why Britain
+ * First: the Engines' (wh701, 7,084w, quiz [3,1,2,0,2]), 7.2 'The Factory
+ * World and Its Cities' (wh702, 7,164w, quiz [0,2,1,0,3]), 7.3 'Capitalism,
+ * Socialism and the Century's Debate' (wh703, 6,666w, quiz [1,3,0,2,1]) and
+ * 7.4 'The Industrial-Military Engine' (wh704, 6,051w, quiz [2,0,3,1,2]);
+ * pin_check_wh7.py 127/127 before prose, verify-wh-ch07 green on the shipped
+ * file; all four parts authored DIRECTLY on the DLD slate census (the
+ * 2284c81f directive); chs 1-7 complete, chs 8-11 planned — RUN 13 opens
+ * ch.8 'Nationalism and Imperialism' whole (the RUN 11 VLM debt riders
+ * captured this run; the ch.7 VLM sweep + e2e shape ride the RUN 12 close).
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'
@@ -20,6 +22,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -32,21 +35,7 @@ const chapters: Chapter[] = [
   chapter5,
 
   chapter6,
-  {
-    number: 7,
-    slug: 'industry-and-capital',
-    title: 'Industry and Capital',
-    summary:
-      'The industrial revolution: why Britain first (coal, colonies, capital, the patent culture), the factory system, the steam and steel engines, the railway and telegraph shrinking distance; capitalism\u2019s forms and the workers\u2019 world it made (the condition-of-England question, the new cities, the public-health disasters and reforms); socialism as the century\u2019s answer; and the industrial-military engine that armed the coming imperial scramble — the GS1 register\u2019s political-philosophies line begins here.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Why Britain First: the Engines',
-      'The Factory World and Its Cities',
-      'Capitalism, Socialism and the Century\u2019s Debate',
-      'The Industrial-Military Engine',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'nationalism-and-imperialism',
