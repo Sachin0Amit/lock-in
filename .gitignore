@@ -1461,3 +1461,13 @@ server.log
 !/scripts/fig81-e2e.mjs
 !/scripts/gen-fm81-figures.py
 !/scripts/patch-fm81-figures.py
+
+# PHYSICS RUN 13 (foundation-physics ch.10): the verify-first infrastructure
+!/scripts/pin_check_pf10.py
+!/scripts/gen_harnesses_pf10.py
+!/scripts/ncert_fetch_pf10.py
+!/scripts/assemble_pf10.py
+!/scripts/verify-pf-ch10.ts
+!/scripts/e2e-pf10.sh
+!/docs/research/pf-ch10-wip/
+docs/research/pf-ch10-wip/*.pdf
