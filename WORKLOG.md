@@ -1228,3 +1228,5 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 - **Collision ridden:** the cs lane's DBMS ch.2 close (adf23a1d) landed mid-push; the seats commit rebased over it (FIRST-SHIPPED-STANDS, no ledger conflicts) and pushed as 472ca68e.
 - **DEFERRAL (the 35-minute law):** with ~30 minutes left after the second wall round, no further lesson was started. Seats 1001/1002/1003/1005 + assemble_pf10 + the gate battery + the book's close ride RUN 14; the pointer names the order.
 - **Ledgers:** PROGRESS physicsRun13 + DETAILED_LOG + SOURCE_LOG physics-pf-ground-ch10 + WORK_INVENTORY regenerated + the pointer -> RUN 14. Pushes: b441fe50 -> 795f35cc -> 472ca68e, each ls-remote verified; PAT one-time URLs only; no token in any file or log.
+
+- **RUN 13 push record:** 7a0d9954 synced (the ledgers commit; ls-remote == remote main == local HEAD after the double cs-collision rebase ride — adf23a1d and 873f0d3b both ridden by FIRST-SHIPPED-STANDS with union-resolved ledgers; the content-tree sha this record names is verified by the next ls-remote; no token anywhere; run ends tree clean).
