@@ -1481,3 +1481,4 @@ docs/research/pf-ch10-wip/*.pdf
 # CS RUN 45 (DBMS ch.3 SQL): the verify-first bank tooling
 !/scripts/pins_db3.py
 !/scripts/ledger_cs45bank.py
+!/scripts/pins_jav1.py

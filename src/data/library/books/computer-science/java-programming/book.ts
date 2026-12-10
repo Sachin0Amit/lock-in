@@ -42,6 +42,7 @@ const chapters: Chapter[] = [
       'The JVM\u2019s Contract',
       'The Design Bets Priced',
       'The First Program and the Toolchain',
+      'Unit 1 Completion Review',
     ],
   },
   {

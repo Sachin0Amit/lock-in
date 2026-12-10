@@ -1,0 +1,609 @@
+Chapter 2. The Java Programming Environment
+In this chapter
+• 2.1 Installing the Java Development Kit
+• 2.2 Using the Command-Line Tools
+• 2.3 Using an Integrated Development Environment
+• 2.4 JShell
+
+In this chapter, you will learn how to install the Java Development Kit (JDK)
+and how to compile and run Java programs. You can run the JDK tools by
+typing commands in a terminal window. However, many programmers
+prefer the comfort of an integrated development environment. You will learn
+how to use a freely available development environment to compile and run
+Java programs. Once you have mastered the techniques in this chapter and
+picked your development tools, you are ready to move on to Chapter 3,
+where you will begin exploring the Java programming language.
+
+2.1 Installing the Java Development Kit
+In days past, the most complete and up-to-date versions of the Java
+Development Kit (JDK) was available from Oracle. Nowadays many
+different companies, including Microsoft, Amazon, Red Hat, and Azul,
+provide up-to-date OpenJDK builds, some with better licensing conditions
+than Oracle. As I write this chapter, my favorite site is
+https://adoptium.net, run by a community of vendors, developers, and user
+groups. They provide free builds for Linux, Mac OS, and Windows.
+2.1.1 Downloading the JDK
+
+You can download the Java Development Kit from https://adoptium.net,
+or from Oracle at www.oracle.com/technetwork/java/javase/downloads, or
+from another provider. You should use the Java SE 17 (LTS) JDK. See Table
+2.1 for a summary of the acronyms and jargon that you may encounter on
+the download site.
+Table 2.1 Java Jargon
+
+2.1.2 Setting up the JDK
+After downloading the JDK, you need to install it and ﬁgure out where it
+was installed—you’ll need that information later.
+• Under Windows, launch the setup program. You will be asked where to
+install the JDK. It is best not to accept a default location with spaces in the
+
+path name, such as c:\Program Files\Java\jdk-17.0.x. Just take out the
+Program Files part of the path name.
+• On the Mac, run the installer. It installs the software into /Library/Java/
+JavaVirtualMachines/jdk-17.0.x.jdk/Contents/Home. Locate it with the
+Finder.
+• On Linux, simply uncompress the .tar.gz ﬁle to a location of your choice,
+such as your home directory or /opt. Or, if you installed from the RPM ﬁle,
+double-check that it is installed in /usr/java/jdk-17.0.x.
+In this book, the installation directory is denoted as jdk. For example, when
+referring to the jdk/bin directory, I mean the directory with a name such as
+/opt/jdk-17.0.4/bin or c:\Java\jdk-17.0.4\bin.
+Here is how you test whether you did it right. Start a terminal window. Type
+the line
+javac --version
+
+and press the Enter key. You should get a display such as this one:
+javac 17.0.4
+
+If instead you get a message such as “javac: command not found” or “The
+name speciﬁed is not recognized as an internal or external command,
+operable program or batch ﬁle,” then you need to double-check your
+installation.
+When you install the JDK on Windows or Linux, you may need to carry out
+one additional step: Add the jdk/bin directory to the executable path—the
+list of directories that the operating system traverses to locate executable
+ﬁles.
+• On Linux, add a line such as the following to the end of your ~/.bashrc or
+~/.bash_profile ﬁle:
+export PATH=jdk/bin:$PATH
+
+Be sure to use the correct path to the JDK, such as /opt/jdk-17.0.4.
+• Under Windows 10, type “environment” into the search bar of the
+Windows Settings, and select “Edit environment variables for your
+account” (see Figure 2.1). An Environment Variables dialog should appear.
+(It may hide performance>behind the Windows Settings dialog. If you
+can’t ﬁnd it anywhere, try running sysdm.cpl from the Run dialog that you
+get by holding down the Windows and R key at the same time, and then
+select the Advanced tab and click the Environment Variables button.)
+Locate and select a variable named Path in the User Variables list. Click
+the Edit button, then the New button, and add an entry with the jdk\bin
+directory (see Figure 2.2).
+
+Figure 2.1 Setting system properties in Windows
+Save your settings. Any new “Command Prompt” windows that you start
+will have the correct path.
+2.1.3 Installing Source Files and Documentation
+
+The library source ﬁles are delivered in the JDK as a compressed ﬁle
+lib/src.zip. Unpack that ﬁle to get access to the source code. Simply do the
+following:
+1. Make sure the JDK is installed and the jdk/bin directory is on the
+executable path.
+2. Make a directory javasrc in your home directory. If you like, you can do
+this from a terminal window.
+mkdir javasrc
+
+3. Inside the jdk/lib directory, locate the ﬁle src.zip. 4. Unzip the src.zip
+ﬁle into the javasrc directory. In a terminal window, you can execute the
+commands
+cd javasrc
+jar xvf jdk/lib/src.zip
+cd ..
+
+Figure 2.2 Setting the Path environment variable in Windows
+
+TIP:
+
+The src.zip ﬁle contains the source code for all public libraries. To obtain
+even more source (for the compiler, the virtual machine, the native methods,
+and the private helper classes), go to http://openjdk.java.net.
+The documentation is contained in a compressed ﬁle that is separate from the
+JDK.
+You
+can
+download
+the
+documentation
+from
+www.oracle.com/technetwork/java/javase/downloads. Follow these steps:
+1. Download the documentation zip ﬁle. It is called jdk-17.0.x_docall.zip.
+2. Unzip the ﬁle and rename the doc directory into something more
+descriptive, like javadoc. If you like, you can do this from the command
+line:
+jar xvf Downloads/jdk-17.0.x_doc-all.zip
+mv docs jdk-17-docs
+
+3. In your browser, navigate to jdk-17-docs/index.html and add this page
+to your bookmarks.
+You should also install the Core Java program examples. You can download
+them from http://horstmann.com/corejava. The programs are packaged into
+a zip ﬁle corejava.zip. Just unzip them into your home directory. They will
+be located in a directory corejava. If you like, you can do this from the
+command line:
+jar xvf Downloads/corejava.zip
+
+2.2 Using the Command-Line Tools
+If your programming experience comes from a development environment
+such as Microsoft Visual Studio, you are accustomed to a system with a
+builtin text editor, menus to compile and launch a program, and a debugger.
+The JDK contains nothing even remotely similar. You do everything by
+typing in commands in a terminal window. This may sound cumbersome,
+but it is nevertheless an essential skill. When you ﬁrst install Java, you will
+want to troubleshoot your installation before you install a development
+
+environment. Moreover, by executing the basic steps yourself, you gain a
+better understanding of what a development environment does behind your
+back.
+However, after you have mastered the basic steps of compiling and running
+Java programs, you will want to use a professional development
+environment. You will see how to do that in the following section.
+Let’s get started the hard way: compiling and launching a Java program from
+the command line.
+1. Open a terminal window.
+2. Go to the corejava/v1ch02/Welcome directory. (The corejava directory is
+where you installed the source code for the book examples, as explained
+in Section 2.1.3, “Installing Source Files and Documentation,” on p. 20.)
+3. Enter the following commands:
+javac Welcome.java
+java Welcome
+
+You should see the output shown in Figure 2.3 in the terminal window.
+Congratulations! You have just compiled and run your ﬁrst Java program.
+
+Figure 2.3 Compiling and running Welcome.java
+What happened? The javac program is the Java compiler. It compiles the ﬁle
+Welcome.java into the ﬁle Welcome.class. The java program launches the
+
+Java virtual machine. It executes the bytecodes that the compiler placed in
+the class ﬁle.
+The Welcome program is extremely simple. It merely prints a message to the
+terminal. You may enjoy looking inside the program, shown in Listing 2.1.
+You will see how it works in the next chapter.
+Listing 2.1 Welcome/Welcome.java
+1
+2
+3
+4
+5
+6
+7
+
+/**
+* This program displays a greeting for the reader.
+* @version 1.30 2014-02-27
+* @author Cay Horstmann
+*/
+public class Welcome
+{
+
+8
+9
+10
+11
+12
+13
+14
+15
+16
+
+public static void main(String[] args)
+{
+String greeting = "Welcome to Core Java!";
+System.out.println(greeting);
+for (int i = 0; i < greeting.length(); i++)
+System.out.print("=");
+System.out.println();
+}
+}
+
+In the age of integrated development environments, many programmers are
+unfamiliar with running programs in a terminal window. Any number of
+things can go wrong, leading to frustrating results.
+Pay attention to the following points:
+• If you type in the program by hand, make sure you correctly enter the
+uppercase and lowercase letters. In particular, the class name is Welcome
+and not welcome or WELCOME.
+• The compiler requires a ﬁle name (Welcome.java). When you run the
+program, you specify a class name (Welcome) without a .java or .class
+extension.
+• If you get a message such as “Bad command or ﬁle name” or “javac:
+command not found”, go back and double-check your installation, in
+particular the executable path setting.
+• If javac reports that it cannot ﬁnd the ﬁle Welcome.java, you should check
+whether that ﬁle is present in the directory.
+Under Linux, check that you used the correct capitalization for
+Welcome.java.
+Under Windows, use the dir command, not the graphical Explorer tool.
+Some text editors (in particular Notepad) insist on adding an extension
+.txt to every ﬁle’s name. If you use Notepad to edit Welcome.java, it will
+actually save it as Welcome.java.txt. Under the default Windows settings,
+Explorer conspires with Notepad and hides the .txt extension because it
+belongs to a “known ﬁle type.” In that case, you need to rename the ﬁle,
+
+using the ren command, or save it again, placing quotes around the ﬁle
+name: "Welcome.java".
+• If you launch your program and get an error message complaining about a
+java.lang.NoClassDefFoundError, then carefully check the name of the
+offending class.
+If you get a complaint about welcome (with a lowercase w), then you should
+reissue the java Welcome command with an uppercase W. As always, case
+matters in Java.
+If you get a complaint about Welcome/java, it means you accidentally typed
+java Welcome.java. Reissue the command as java Welcome.
+• If you typed java Welcome and the virtual machine can’t ﬁnd the Welcome
+class, check if someone has set the CLASSPATH environment variable on your
+system. It is not a good idea to set this variable globally, but some poorly
+written software installers in Windows do just that. Follow the same
+procedure as for setting the PATH environment variable, but this time,
+remove the setting.
+
+TIP:
+The
+
+excellent
+
+tutorial
+
+at
+http://docs.oracle.com/javase/tutorial/getStarted/cupojava goes into
+much greater detail about the “gotchas” that beginners can run into.
+
+NOTE:
+You can skip the javac command if you have a single source ﬁle. This
+feature is intended for shell scripts (starting with a “shebang” line
+#!/path/to/java) and perhaps for simple student programs. Once your
+programs get more complex, you need to use javac.
+The Welcome program was not terribly exciting. Next, try out a graphical
+application. This program is a simple image ﬁle viewer that loads and
+
+displays an image. As before, compile and run the program from the
+command line.
+1. Open a terminal window.
+2. Change to the directory corejava/v1ch02/ImageViewer.
+3. Enter the following:
+javac ImageViewer.java
+java ImageViewer
+
+A new program window pops up with the ImageViewer application. Now,
+select File → Open and look for an image ﬁle to open. (There are a couple of
+sample ﬁles in the same directory.) The image is displayed (see Figure 2.4).
+To close the program, click on the Close box in the title bar or select File →
+Exit from the menu.
+
+Figure 2.4 Running the ImageViewer application
+Have a quick look at the source code (Listing 2.2). The program is
+substantially longer than the ﬁrst program, but it is not too complex if you
+consider how much code it would take in C or C++ to write a similar
+application. Of course, nowadays it is not common to write desktop
+
+applications with graphical user interfaces, but if you are interested, you can
+ﬁnd more details in Chapter 10.
+Listing 2.2 ImageViewer/ImageViewer.java
+1 import java.awt.*;
+2 import java.io.*;
+3 import javax.swing.*;
+4
+5 /**
+6
+* A program for viewing images.
+7
+* @version 1.31 2018-04-10
+8
+* @author Cay Horstmann
+9
+*/
+10 public class ImageViewer
+11 {
+12
+public static void main(String[] args)
+13
+{
+14
+EventQueue.invokeLater(() ->
+15
+{
+16
+var frame = new ImageViewerFrame();
+17
+frame.setTitle("ImageViewer");
+18
+frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOS
+E);
+19
+frame.setVisible(true);
+20
+});
+21
+}
+22 }
+23
+24 /**
+25
+* A frame with a label to show an image.
+26
+*/
+27 class ImageViewerFrame extends JFrame
+28 {
+29
+private static final int DEFAULT_WIDTH = 300;
+30
+private static final int DEFAULT_HEIGHT = 400;
+31
+32
+public ImageViewerFrame()
+33
+{
+
+34
+setSize(DEFAULT_WIDTH, DEFAULT_HEIGHT);
+35
+36
+// use a label to display the images
+37
+var label = new JLabel();
+38
+add(label);
+39
+40
+// set up the file chooser
+41
+var chooser = new JFileChooser();
+42
+chooser.setCurrentDirectory(new File("."));
+43
+44
+// set up the menu bar
+45
+var menuBar = new JMenuBar();
+46
+setJMenuBar(menuBar);
+47
+48
+var menu = new JMenu("File");
+49
+menuBar.add(menu);
+50
+51
+var openItem = new JMenuItem("Open");
+52
+menu.add(openItem);
+53
+openItem.addActionListener(event ->
+54
+{
+55
+// show file chooser dialog
+56
+int result = chooser.showOpenDialog(null);
+57
+58
+// if file selected, set it as icon of the label
+59
+if (result == JFileChooser.APPROVE_OPTION)
+60
+{
+61
+String name =
+chooser.getSelectedFile().getPath();
+62
+label.setIcon(new ImageIcon(name));
+63
+}
+64
+});
+65
+66
+var exitItem = new JMenuItem("Exit");
+67
+menu.add(exitItem);
+68
+exitItem.addActionListener(event -> System.exit(0));
+69
+}
+70 }
+
+2.3 Using an Integrated Development Environment
+In the preceding section, you saw how to compile and run a Java program
+from the command line. That is a useful skill for troubleshooting, but for
+most day-to-day work, you should use an integrated development
+environment. These environments are so powerful and convenient that it
+simply doesn’t make much sense to labor on without them. Excellent choices
+are the freely available Eclipse, IntelliJ IDEA, and NetBeans. In this chapter,
+you will learn how to get started with Eclipse. Of course, if you prefer a
+different development environment, you can certainly use it with this book.
+Get started by downloading Eclipse from http://eclipse.org/downloads.
+Versions exist for Linux, Mac OS X, and Windows. Run the installation
+program and pick the installation set called “Eclipse IDE for Java
+Developers”.
+Here are the steps to write a program with Eclipse.
+1. After starting Eclipse, select File → New → Project from the menu.
+2. Select “Java Project” from the wizard dialog (see Figure 2.5).
+
+Figure 2.5 The New Project dialog in Eclipse
+3. Click the Next button. Uncheck the “Use default location” checkbox.
+Click on Browse and navigate to the corejava/v1ch02/Welcome directory
+(Figure 2.6).
+
+Figure 2.6 Conﬁguring a project in Eclipse
+4. Click the Finish button. The project is now created.
+
+5. Click on the triangles in the left pane next to the project until you locate
+the ﬁle Welcome.java, and double-click on it. You should now see a pane
+with the program code (see Figure 2.7).
+
+Figure 2.7 Editing a source ﬁle with Eclipse
+6. With the right mouse button, click on the project name (Welcome) in the
+left pane. Select Run → Run As → Java Application. The program
+output is displayed in the console pane.
+Presumably, this program does not have typos or bugs. (It was only a few
+lines of code, after all.) Let us suppose, for the sake of argument, that your
+code occasionally contains a typo (perhaps even a syntax error). Try it
+
+out.ruin your ﬁle, for example, by changing the capitalization of String as
+follows:
+string greeting = "Welcome to Core Java!";
+
+Note the wiggly line under string. In the tabs below the source code, click
+on Problems and expand the triangles until you see an error message that
+complains about an unknown string type (see Figure 2.8). Click on the error
+message. The cursor moves to the matching line in the edit pane, where you
+can correct your error. This allows you to ﬁx your errors quickly.
+
+Figure 2.8 Error messages in Eclipse
+
+TIP:
+Often, an Eclipse error report is accompanied by a lightbulb icon. Click on
+the lightbulb to get a list of suggested ﬁxes.
+
+2.4 JShell
+In the preceding section, you saw how to compile and run a Java program.
+Java 9 introduced another way of working with Java. The JShell program
+provides a “read-evaluate-print loop,” or REPL. You type a Java expression;
+JShell evaluates your input, prints the result, and waits for your next input.
+To start JShell, simply type jshell in a terminal window (see Figure 2.9).
+
+Figure 2.9 Running JShell
+
+JShell starts with a greeting, followed by a prompt:
+|
+|
+
+Welcome to JShell -- Version 17.0.4
+For an introduction type: /help intro
+
+jshell>
+
+Now type an expression, such as
+"Core Java".length()
+
+JShell responds with the result—in this case, the number of characters in the
+string “Core Java”.
+$1 ==> 9
+
+Note that you do not type System.out.println. JShell automatically prints
+the value of every expression that you enter.
+The $1 in the output indicates that the result is available in further
+calculations. For example, if you type
+5 * $1 - 3
+
+the response is
+$2 ==> 42
+
+If you need a variable many times, you can give it a more memorable name.
+You have to follow the Java syntax (explained in Chapter 3) and specify the
+type, followed by the name. For example,
+jshell> int answer = 6 * 7
+answer ==> 42
+
+Another useful feature is tab completion. Type
+Math.
+
+followed by the Tab key. You get a list of all methods that you can invoke
+with the Math class:
+jshell> Math.
+E
+absExact(
+atan(
+class
+decrementExact(
+floorDiv(
+(
+hypot(
+log1p(
+ct(
+multiplyFull(
+nextDown(
+rint(
+sin(
+ct(
+tan(
+toRadians(
+
+IEEEremainder(
+acos(
+atan2(
+copySign(
+exp(
+floorMod(
+
+PI abs(
+addExact(
+cbrt(
+cos(
+expm1(
+fma(
+
+asin(
+ceil(
+cosh(
+floor(
+getExponent
+
+incrementExact(
+max(
+
+log(
+min(
+
+log10(
+multiplyExa
+
+multiplyHigh(
+nextUp(
+round(
+sinh(
+
+negateExact(
+pow(
+scalb(
+sqrt(
+
+nextAfter(
+random()
+signum(
+subtractExa
+
+tanh(
+ulp(
+
+toDegrees(
+
+toIntExact(
+
+Now type l and hit the Tab key again. The method name is completed to log,
+and you get a shorter list:
+jshell> Math.log
+log(
+log10(
+
+log1p(
+
+Now you can ﬁll in the rest by hand:
+jshell> Math.log10(0.001)
+$3 ==> -3.0
+
+To repeat a command, hit the ↑ key until you see the line that you want to
+reissue or edit. You can move the cursor in the line with the ← and → keys,
+and add or delete characters. Hit Enter when you are done. For example, hit
+and replace 0.001 with 1000, then hit Enter:
+jshell> Math.log10(1000)
+$4 ==> 3.0
+
+JShell makes it easy and fun to learn about the Java language and library
+without having to launch a heavy-duty development environment and
+without fussing with public static void main.
+In this chapter, you learned about the mechanics of compiling and running
+Java programs. You are now ready to move on to Chapter 3 where you will
+start learning the Java language.
+
+
