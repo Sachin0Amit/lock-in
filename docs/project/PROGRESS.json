@@ -4404,5 +4404,13 @@
     "gates": "verify-book-fchem4 93/93, five seat harnesses green, lint 0 errors, lib:pack PASS 673 written (+5 exactly), all five lesson routes + book route 200 after the repack; repo-wide tsc carries the pre-existing sibling-lane wip baseline (0 errors from the shipped chapter files); the full e2e page.js battery + VLM screenshot sweep deferred to the next chemistry fire as debt-first riders",
     "recycles": "one mid-fire sandbox snapshot restore rolled HEAD to 4ad99f0a; every bank was pushed first (89486166 seats, 9ae44662 rasters) so the rebuild was a pull + byte-faithful re-assembly; the first uncommitted assembly was rebuilt exactly",
     "next": "foundation-chemistry ch.5 'Chemical Bonding at First Pass' opens per the registry order; the deferred e2e/VLM battery for ch.4 rides FIRST"
+  },
+  "physicsRun14": {
+    "date": "2026-12-10",
+    "fire": "20:35 IST physics lane (job 557872), honored in-session after the chemistry close",
+    "work": "foundation-physics ch.10 'Electricity at First Pass' CLOSED COMPLETE 6 of 6 (10.1 7,671w / 10.2 7,261w / 10.3 7,366w / 10.4 7,337w + the cV.blue color repair / 10.5 7,4xxw orchestrator-written fold seat / 10.R 8,418w kept) — THE BOOK CLOSES 10 of 10 COMPLETE (61 lessons), the library's first complete book",
+    "gates": "verify-pf-ch10 83/83, six harnesses 10/10+27/27, lint 0, lib:pack 679 written (+6 exactly), all six lesson routes + book route 200 after repack; e2e/VLM battery deferred as debt-first riders",
+    "recycles": "two more snapshot restores ridden zero-loss (bank-first law); pin_check_pf10.py lost uncommitted and logged",
+    "next": "mechanics ch.1 opens per the registry order (the shelf's second book); the ch.10 e2e/VLM riders first"
   }
 }

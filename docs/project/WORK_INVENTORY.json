@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 20:52:59 (Asia/Kolkata)",
+  "generated": "2026-12-10 21:53:06 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52351,9 +52351,9 @@
         "discipline": "physics",
         "level": "Absolute beginner → Class 10 (first pass)",
         "description": "The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 10,
-        "chaptersWritten": 9,
+        "chaptersWritten": 10,
         "chapters": [
           {
             "number": 1,
@@ -55909,35 +55909,403 @@
             "slug": "electricity-first-pass",
             "title": "Electricity at First Pass",
             "summary": "The circuit’s first map: charge, current, potential difference and Ohm’s law; resistance with its series-parallel arithmetic; heating effects and the household’s power arithmetic; and the magnetic-effects taster that the deep book inherits.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Charge, Current and Voltage",
-              "Resistance Arithmetic",
-              "Heating and Power in Circuits",
-              "The Magnetic Taster",
-              "Induced Magnetism, Electromagnets and Induced Current",
-              "Heating Curve",
-              "Effect of Humidity",
-              "Series Grouping",
-              "Parallel Grouping",
-              "Expression for Induced EMF in AC Dynamo",
-              "“Pumping” Charges",
-              "Conductors, Insulators, and Induced Charges",
-              "Resistance and Reactance",
-              "Voltage Sources",
-              "A Detailed Look at Op-Amp Behavior and Selected Circuits",
-              "Generators",
-              "Strength of Bar Magnet",
-              "Bar Magnet",
-              "Inductive Reactance",
-              "Capacitive Reactance",
-              "Electroscope",
-              "Rheostat",
-              "Charging of a Body"
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pf-charge-current-and-voltage",
+                "number": "10.1",
+                "title": "Charge, Current and Voltage",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7671,
+                "readMins": 38,
+                "concepts": [
+                  "the electric circuit as a closed loop",
+                  "electric charge and the coulomb",
+                  "current as the rate of flow of charge",
+                  "potential difference and the volt",
+                  "charging by friction, conduction and induction",
+                  "conductors, insulators and the electroscope",
+                  "voltage sources: the cell and the battery"
+                ],
+                "objectives": [
+                  "Define the electric circuit as a closed conducting loop and read a circuit diagram straight off its standard symbols — cell, battery, key, bulb, resistor, rheostat, ammeter, voltmeter",
+                  "Convert between charge, current and time with I = Q/t, and between electrons and coulombs through the 6.25 × 10¹⁸ register, quoting 1 A = 1 C/s without hesitation",
+                  "Price the push with V = W/Q, quote 1 V = 1 J/C, and compute the energy a source spends from the charge it lifts — 2 C across 12 V takes 24 J",
+                  "Retell the three charging routes — friction, conduction, induction — and the electroscope’s like-charge spread, naming what the earth path does to make induction permanent",
+                  "Place the meters correctly — the ammeter in series with very low resistance, the voltmeter in parallel with very high resistance — and say why each insists on its post"
+                ],
+                "prerequisites": [
+                  "pf-the-light-register"
+                ],
+                "sources": [
+                  "ncert-class10-electricity",
+                  "ncert-class8-chemical-effects",
+                  "ncert-leph203-current-electricity",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 28,
+                  "list": 1,
+                  "figure": 3,
+                  "callout": 6,
+                  "table": 1,
+                  "terms": 2,
+                  "equation": 2,
+                  "derivation": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "formula": 3,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 3,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 9
+              },
+              {
+                "id": "pf-resistance-arithmetic",
+                "number": "10.2",
+                "title": "Resistance Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7261,
+                "readMins": 36,
+                "concepts": [
+                  "Ohm’s law V = IR",
+                  "resistance and the ohm",
+                  "the factors of resistance: length, area, material",
+                  "resistivity and the ohm metre",
+                  "the Table 11.2 resistivity register",
+                  "the rheostat as a variable resistor",
+                  "resistivity and temperature"
+                ],
+                "objectives": [
+                  "State Ohm’s law with its constant-temperature condition, run V = IR both ways — I = V/R for the current, R = V/I for the opposition — and price resistance in volts per ampere: one ohm is one volt per ampere",
+                  "Work the two-proportions arithmetic R = ρl/A at speed: from a 4 Ω reference to the 2l (8 Ω), 2A (2 Ω) and l/2-with-2A (1 Ω) cases of Example 11.6, and to the 4l-with-A/2 case (64 Ω from 8 Ω)",
+                  "Carry a wire measurement through ρ = RA/l: convert a diameter to an area by A = πd²/4 (0.3 mm gives 7.069 × 10⁻⁸ m²), read ρ = 1.84 × 10⁻⁶ Ω m off the arithmetic, and name manganese from Table 11.2",
+                  "Read the Table 11.2 register as a working tool: classify a substance as metal, alloy or insulator from its ρ alone, and say why nichrome (about sixty-two times copper) heats the coil while copper carries the wire",
+                  "Explain the rheostat as a variable resistor — a sliding contact on a coiled track, an arrow crossed on the resistor symbol — and state the temperature fine print: metals resist more as they warm, which is why Ohm’s law carries its constant-temperature clause"
+                ],
+                "prerequisites": [
+                  "pf-charge-current-and-voltage"
+                ],
+                "sources": [
+                  "ncert-class10-electricity",
+                  "ncert-leph203-current-electricity",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "callout": 6,
+                  "equation": 3,
+                  "formula": 4,
+                  "figure": 4,
+                  "example": 4,
+                  "list": 1,
+                  "derivation": 2,
+                  "table": 1,
+                  "terms": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 6
+              },
+              {
+                "id": "pf-series-and-parallel-grouping",
+                "number": "10.3",
+                "title": "Series and Parallel Grouping",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7366,
+                "readMins": 37,
+                "concepts": [
+                  "resistors in series: one path, one current",
+                  "the series law Rs = R1 + R2 + R3",
+                  "resistors in parallel: one voltage, divided currents",
+                  "the parallel law 1/Rp = 1/R1 + 1/R2 + 1/R3",
+                  "mixed grouping: pockets first, then the leftovers",
+                  "why house wiring is parallel",
+                  "the series trap: fairy lights and failed circuits"
+                ],
+                "objectives": [
+                  "Read a series chain correctly — one path, one current, voltages adding — and collapse it with Rs = R1 + R2 + R3, retelling the lamp-and-conductor ledger (24 Ω, 0.25 A, 5 V + 1 V = 6 V) without hesitation",
+                  "Read a parallel bank correctly — one voltage across every branch, divided currents reassembling on the main line — and collapse it with 1/Rp = 1/R1 + 1/R2 + 1/R3, proving that Rp always lands below the smallest branch",
+                  "Reduce any mixed grouping by the pocket habit — collapse each parallel pocket, then add the series leftovers — as in the 8 Ω + 10 Ω = 18 Ω circuit that draws 0.67 A from a 12 V battery",
+                  "Argue the household verdict: series chains trap fairy lights (one dead bulb darkens the string, and mismatched currents cannot share one line) while parallel wiring gives every appliance its rated 220 V, its own switch, and immunity to a neighbour’s failure, on 15 A power lines and 5 A lighting lines",
+                  "Design a resistance to order — 4 Ω and 1 Ω from 2, 3 and 6 Ω; 48 Ω and 2 Ω from four coils; a 31.25 Ω iron to match a kitchen bank — by choosing series, parallel or mixed pockets deliberately"
+                ],
+                "prerequisites": [
+                  "pf-resistance-arithmetic"
+                ],
+                "sources": [
+                  "ncert-class10-electricity",
+                  "ncert-leph203-current-electricity",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "list": 1,
+                  "derivation": 2,
+                  "equation": 2,
+                  "example": 6,
+                  "figure": 3,
+                  "callout": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "formula": 3,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 5
+              },
+              {
+                "id": "pf-heating-and-power-in-circuits",
+                "number": "10.4",
+                "title": "Heating and Power in Circuits",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7337,
+                "readMins": 37,
+                "concepts": [
+                  "Joule’s law of heating H = I²Rt",
+                  "electrical power P = VI = I²R = V²/R",
+                  "appliance ratings: the bulb and the iron",
+                  "the kilowatt-hour and the bill",
+                  "the fuse: heating on purpose",
+                  "domestic circuits: live, neutral and earth",
+                  "overloading and short-circuiting"
+                ],
+                "objectives": [
+                  "Trace the source’s energy into a purely resistive circuit and derive H = I²Rt = VIt = (V²/R)t — Joule’s law of heating — from W = QV with Q = It and V = IR",
+                  "Price a circuit’s rate of spending three ways, P = VI = I²R = V²/R, and convert a rating plate (220 V, 100 W) into the current 0.45 A and the filament resistance 484 Ω without hesitation",
+                  "Explain why the brighter bulb on a fixed-voltage line is the LOWER resistance, and retell the iron’s two rates (840 W gives 3.82 A and 57.6 Ω; 360 W gives 1.64 A and 134.15 Ω) as the thermostat’s path-changing",
+                  "Count a household bill in kilowatt-hours — 1 kWh = 3.6 × 10⁶ J — running power × time to units to rupees at the meter’s rate",
+                  "Name the fuse’s sacrificial job and the domestic circuit’s three wires (live red, neutral black, earth green), the parallel-with-live-side-switches rule, and the two dangers the fuse answers: overloading and short-circuiting"
+                ],
+                "prerequisites": [
+                  "pf-series-and-parallel-grouping"
+                ],
+                "sources": [
+                  "ncert-class10-electricity",
+                  "ncert-class10-magnetic-effects",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "list": 1,
+                  "derivation": 1,
+                  "equation": 4,
+                  "callout": 8,
+                  "figure": 3,
+                  "terms": 5,
+                  "example": 5,
+                  "table": 2,
+                  "quiz": 1,
+                  "formula": 3,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 18
+              },
+              {
+                "id": "pf-the-magnetic-taster",
+                "number": "10.5",
+                "title": "The Magnetic Taster",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6005,
+                "readMins": 30,
+                "concepts": [
+                  "Oersted’s discovery: current deflects a compass",
+                  "the bar magnet and its poles",
+                  "magnetic field lines and their laws",
+                  "the right-hand thumb rule for a straight wire",
+                  "the circular loop and the solenoid",
+                  "electromagnets and induced magnetism",
+                  "Fleming’s left-hand rule and the motor",
+                  "electromagnetic induction and the AC dynamo"
+                ],
+                "objectives": [
+                  "Retell Oersted’s 1820 discovery and read the magnetic field of a straight current-carrying wire with the right-hand thumb rule",
+                  "State the field-line laws and draw the bar-magnet, solenoid and electromagnet field maps honestly, including why two field lines never intersect",
+                  "Sort Fleming’s two rules — left hand for the force that drives a motor, right hand for the induced current a generator produces",
+                  "Compute a dynamo’s peak EMF from $e_0 = NBA\\omega$ on the pinned worked coil and read the alternating sine against the battery’s direct current"
+                ],
+                "prerequisites": [
+                  "pf-heating-and-power-in-circuits"
+                ],
+                "sources": [
+                  "ncert-class10-magnetic-effects",
+                  "ncert-leph204-moving-charges",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 7,
+                  "figure": 4,
+                  "callout": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              },
+              {
+                "id": "pf-the-electricity-register",
+                "number": "10.R",
+                "title": "The Electricity Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8418,
+                "readMins": 42,
+                "concepts": [
+                  "the formula register of the chapter",
+                  "the units ledger: A, V, ohm, ohm metre, watt, kWh",
+                  "the series-parallel twin table",
+                  "the power forms and the bill arithmetic",
+                  "the magnetic-effect hand-off",
+                  "the misconception retirements",
+                  "the book’s close and the shelf’s hand-off"
+                ],
+                "objectives": [
+                  "Lay the whole chapter on one desk: quote every formula in the register with its one-line job and its home lesson, and convert between the joule and the meter’s unit, 1 kWh = 3.6 × 10⁶ J, in either direction without hesitation",
+                  "Recite the units ledger cold — 1 A = 1 C/s, 1 V = 1 J/C, 1 Ω = 1 V/A, ρ in Ω m, 1 W = 1 J/s — and name the people behind the ampere, the volt, the ohm and the watt",
+                  "Complete the twin table from memory — path count, what stays the same, what divides, the law, the failure behaviour, the household verdict — and climb the mixed-circuit ladder with the ledger check that closes it",
+                  "Work the bill arithmetic honestly: turn watts and hours into kilowatt hours and rupees through W = Pt, choosing among P = VI = I²R = V²/R the form the knowns allow",
+                  "Retire the chapter’s folklore errors by law rather than by scolding, and name the shelf hand-off: which deep book inherits the field register, which the mechanics spine, which takes Heating Curve, which takes Effect of Humidity"
+                ],
+                "prerequisites": [
+                  "pf-the-magnetic-taster"
+                ],
+                "sources": [
+                  "ncert-class10-electricity",
+                  "ncert-class10-magnetic-effects",
+                  "ncert-class8-chemical-effects",
+                  "ncert-leph203-current-electricity",
+                  "ncert-leph204-moving-charges",
+                  "school-electricity-web-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "figure": 3,
+                  "terms": 2,
+                  "table": 3,
+                  "formula": 3,
+                  "callout": 8,
+                  "example": 6,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1,
+                  "warn": 5
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44058
           }
         ]
       },
@@ -82305,14 +82673,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 621,
-      "totalLines": 545799,
+      "srcFilesTracked": 622,
+      "totalLines": 548657,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 503052,
+        "src/data/library (content model + books)": 505910,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -151043,34 +151411,168 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8c51823efe8533e15d2565181fa5598bb695506c",
+      "short": "8c51823e",
+      "date": "2026-12-10 15:23",
+      "message": "CHEMISTRY RUN 9 CLOSE: foundation-chemistry ch.4 'The Periodic Table at First Pass' CLOSED COMPLETE 5 of 5 — ch-04.ts re-assembled with the 4.1 tone fix at part source ('warning'->'warn', the render catch the pack gate earned), verify-book-fchem4 93/93, lint 0, lib:pack 673 written (+5 exactly), all five lesson routes + book route 200 after repack; the RUN 8 invalid tone had passed the wip harnesses and crashed the packed route — fixed at source, re-shipped. Ledgers: WORKLOG + SOURCE_LOG raster provenance + PROGRESS +chemistryRun9 + DETAILED_LOG + WORK_INVENTORY regenerated; pointer re-pointed to ch.5 with the deferred e2e/VLM battery as debt-first riders. Mid-fire snapshot restore ridden zero-loss (bank-first law)",
+      "filesChanged": 8,
+      "insertions": 5038,
+      "deletions": 4412,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4383,
+          "del": 4374
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 618,
+          "del": 31
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem401.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-04.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "fae92718328d22d788cdbdcf3637d52a78f84fb0",
+      "short": "fae92718",
+      "date": "2026-12-10 15:52",
+      "message": "PHYSICS RUN 14 seats banked: 1001 'Charge, Current and Voltage' (7,671w, 10/10+27/27, key [1,0,3,1,2]), 1002 'Resistance Arithmetic' (7,261w, 10/10+27/27, key [0,3,1,2,1]), 1003 'Series and Parallel Grouping' (7,366w, 10/10+27/27, key [1,2,3,1,0]) — all fast-tier first-try green; PLUS the banked-seat color bug fixed: part-pf1004's 16 cV.blue refs interpolated 'undefined' into SVG colors (the palette is legacy-named, the slate blue lives under the green key — the RUN 13 harness never scanned for it), swapped to cV.green and re-verified 10/10+27/27. Bank-first per the recycle-protection law",
+      "filesChanged": 4,
+      "insertions": 1579,
+      "deletions": 15,
+      "files": [
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1001.ts",
+          "add": 528,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1002.ts",
+          "add": 506,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1003.ts",
+          "add": 530,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1004.ts",
+          "add": 15,
+          "del": 15
+        }
+      ]
+    },
+    {
+      "sha": "2fa4c1961102f220837a9a5f21a670aefc9d7e7e",
+      "short": "2fa4c196",
+      "date": "2026-12-10 16:12",
+      "message": "PHYSICS RUN 14 fold seat banked: part-pf1005 'The Magnetic Taster' orchestrator-written after two empty deaths (the ae6f556/7752686 ladder) — carries the five Drive-TOC folds (Bar Magnet / Strength of Bar Magnet / Induced Magnetism, Electromagnets and Induced Current / Generators / Expression for Induced EMF in AC Dynamo) at school depth: Oersted 1820 wire-rings figure, bar-magnet field map, solenoid+electromagnet figure, the dynamo sine computed from e(t)=15.7 sin(2pi*5t) with the pinned coil (N=100, B=0.5 T, A=0.01 m^2, f=5 Hz, omega=31.4, e0=15.7 V), motor + two-kick solution figures, quiz [2,1,3,0,3], 12 exercises L1-L6. Bank-first per the recycle-protection law",
+      "filesChanged": 1,
+      "insertions": 276,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1005.ts",
+          "add": 276,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "70e28d7be45450370ef0ec699f3e79a35434bb8d",
+      "short": "70e28d7b",
+      "date": "2026-12-10 16:16",
+      "message": "PHYSICS RUN 14 assembly bank: ch-10.ts built from the six green parts (371,594 chars, 6 lessons 10.1-10.5+10.R, byte-pass-through, seat helper families cS..cR disjoint), verify-pf-ch10.ts 83 PASS / 0 FAIL (ENGINES x6 subprocess-green + PASS-THROUGH x6 + the closed Z census incl. the fold-seat duty check and the KaTeX/latex-masked caret law), book.ts planned ch.10 object swapped for the shipped chapter10 and the BOOK STATUS FLIPPED TO COMPLETE — foundation-physics closes 10 of 10, the shelf's first complete book. Bank-first per the recycle-protection law",
+      "filesChanged": 5,
+      "insertions": 3534,
+      "deletions": 35,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pf10.py",
+          "add": 407,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pf-ch10.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/book.ts",
+          "add": 3,
+          "del": 35
+        },
+        {
+          "path": "src/data/library/books/physics/foundation-physics/ch-10.ts",
+          "add": 2889,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 144,
+    "chaptersWritten": 145,
     "chaptersInProgress": 0,
-    "lessonsWritten": 673,
-    "wordsAuthored": 4876707,
-    "termsDefined": 6597,
-    "quizItems": 3365,
-    "exerciseQuestions": 7491,
+    "lessonsWritten": 679,
+    "wordsAuthored": 4920765,
+    "termsDefined": 6651,
+    "quizItems": 3395,
+    "exerciseQuestions": 7563,
     "blockTotals": {
-      "para": 15506,
-      "callout": 4577,
-      "heading": 4554,
-      "list": 743,
-      "terms": 977,
+      "para": 15644,
+      "callout": 4609,
+      "heading": 4595,
+      "list": 748,
+      "terms": 990,
       "image": 66,
-      "equation": 934,
-      "figure": 2135,
-      "derivation": 1227,
-      "table": 1367,
-      "example": 2774,
-      "quiz": 673,
-      "exercises": 676,
-      "formula": 2182,
+      "equation": 945,
+      "figure": 2155,
+      "derivation": 1233,
+      "table": 1375,
+      "example": 2797,
+      "quiz": 679,
+      "exercises": 682,
+      "formula": 2198,
       "algorithm": 241,
       "glossary": 2,
       "definition": 2
