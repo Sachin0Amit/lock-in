@@ -56,7 +56,7 @@ const wh7DF1 = (): string => {
   return wh7DSvg(740, 306, 'The spread panel: six industrial stations from Cromford 1771 to the Trans-Siberian begun 1891', b.join(''))
 }
 /* the F1 stubs keep the rows honest without inline clutter */
-const wh7CLineStub = (): string => `<line x1="96" y1="30" x2="96" y2="284" stroke="${c74.sep}" stroke-width="2"/>`
+const wh7CLineStub = (): string => `<line x1="70" y1="30" x2="70" y2="284" stroke="${c74.sep}" stroke-width="2"/>`
 const wh7CTxtStub = (y: number, l1: string, l2: string, yr: string): string =>
   `<text x="118" y="${y - 5}" font-family="${f74}" font-size="12" fill="${c74.ink}" text-anchor="start" font-weight="600">${l1}</text>` +
   `<text x="118" y="${y + 11}" font-family="${f74}" font-size="11.5" fill="${c74.mid}" text-anchor="start">${l2}</text>` +
@@ -87,7 +87,8 @@ const wh7DF3 = (): string => {
   b.push(wh7DTxt(94, 128, 'steel: about 50,000 tons — 50,000 / 2,250,000 ≈ 2.2 per cent', 12, c74.ink, 'start', '600'))
   b.push(wh7DTxt(70, 172, 'the gate:', 12, c74.ink, 'start', '700'))
   b.push(wh7DArrow(140, 168, 320, 168, c74.amber, 3))
-  b.push(wh7DTxt(336, 172, 'Bessemer\u2019s converter, patented 1856 — 1856 − 1848 = 8 years after the Manifesto', 12, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(336, 168, 'Bessemer\u2019s converter, patented 1856', 12, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(336, 186, '1856 \u2212 1848 = 8 years after the Manifesto', 12, c74.mid, 'start'))
   b.push(wh7DTxt(70, 206, 'steel\u2019s century follows: rails, ships, guns, girders — the converter blows the door open', 11.5, c74.mid, 'start'))
   return wh7DSvg(740, 224, 'The steel gate: of 2.25 million tons of pig iron in 1850 only about 2.2 per cent was steel, until the Bessemer converter of 1856', b.join(''))
 }
@@ -135,23 +136,19 @@ const wh7DF5 = (): string => {
 /* F6 — the arms timeline: 1856 to 1884, with Berlin drawn hollow       */
 const wh7DF6 = (): string => {
   const b: string[] = []
-  const X = (year: number): number => 80 + (year - 1856) * 21
+  const X = (year: number): number => 60 + (year - 1856) * 18
   b.push(wh7DLine(60, 140, 700, 140, c74.ink, 2.5))
-  const ev = [
-    { yr: 1856, l1: 'Bessemer\u2019s converter', ring: c74.amber, above: true },
-    { yr: 1862, l1: 'the Gatling patent, 4 November', ring: c74.teal, above: false },
-    { yr: 1866, l1: 'Koniggratz, 3 July — the needle gun', ring: c74.red, above: true },
-    { yr: 1884, l1: 'the Maxim gun — fully automatic', ring: c74.orange, above: false },
-  ]
-  ev.forEach((e, i) => {
-    b.push(wh7DBadge(X(e.yr), 140, `${i + 1}`, e.ring))
-    const l1y = e.above ? 108 : 172
-    b.push(wh7DTxt(X(e.yr), l1y, e.l1, 11.5, c74.ink, 'middle', '600'))
-    b.push(wh7DTxt(X(e.yr), l1y + (e.above ? 14 : 16), `${e.yr}`, 11, c74.mid, 'middle'))
-  })
-  b.push(`<circle cx="700" cy="140" r="11" fill="none" stroke="${c74.sep}" stroke-width="2.4" stroke-dasharray="6 4"/>`)
-  b.push(wh7DTxt(700, 108, 'Berlin, 1884 to 1885', 11.5, c74.mid, 'middle', '600'))
-  b.push(wh7DTxt(700, 172, 'ch.8\u2019s whole subject', 11, c74.mid, 'middle'))
+  b.push(wh7DBadge(X(1856), 126, '1', c74.amber))
+  b.push(wh7DBadge(X(1862), 126, '2', c74.teal))
+  b.push(wh7DBadge(X(1866), 126, '3', c74.red))
+  b.push(wh7DBadge(X(1884), 126, '4', c74.orange))
+  b.push(`<circle cx="590" cy="126" r="11" fill="none" stroke="${c74.sep}" stroke-width="2.4" stroke-dasharray="6 4"/>`)
+  b.push(wh7DTxt(30, 104, 'Bessemer\u2019s converter, 1856', 11.5, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(240, 88, 'K\u00f6niggr\u00e4tz (Sadowa), 3 July 1866', 11.5, c74.ink, 'middle', '600'))
+  b.push(wh7DTxt(168, 172, 'the Gatling patent, 4 November 1862', 11.5, c74.ink, 'middle', '600'))
+  b.push(wh7DTxt(580, 172, 'the Maxim gun — fully automatic, 1884', 11.5, c74.ink, 'end', '600'))
+  b.push(wh7DTxt(735, 88, 'Berlin, 1884 to 1885', 11.5, c74.mid, 'end', '600'))
+  b.push(wh7DTxt(735, 112, 'ch.8\u2019s whole subject', 11, c74.mid, 'end'))
   return wh7DSvg(740, 208, 'The arms timeline from Bessemer 1856 to the Maxim gun 1884, with the Berlin Conference of 1884 to 1885 drawn hollow for the next chapter', b.join(''))
 }
 
@@ -160,16 +157,16 @@ const wh7DF6 = (): string => {
 /* S1 — the 450,015 composition bar drawn as the sum it is */
 const wh7DS1 = (): string => {
   const b: string[] = []
-  const px = 804 / 450015
+  const px = 600 / 450015
   b.push(wh7DRect(80, 46, Math.round(73125 * px), 26, c74.red, '', 0))
   b.push(wh7DTxt(80 + Math.round(73125 * px) + 12, 64, '73,125 combat deaths', 11.5, c74.ink, 'start', '600'))
   b.push(wh7DRect(80, 86, Math.round(376890 * px), 26, c74.amber, '', 0))
-  b.push(wh7DTxt(80 + Math.round(376890 * px) + 12, 104, '376,890 non-combat deaths', 11.5, c74.ink, 'start', '600'))
-  b.push(wh7DTxt(80, 138, 'sum:', 12, c74.mid, 'start', '700'))
-  b.push(wh7DRect(80, 148, Math.round(450015 * px), 30, c74.teal, '', 0))
-  b.push(wh7DTxt(84, 168, '450,015 dead in all', 12, c74.white, 'start', '700'))
-  b.push(wh7DTxt(80, 200, 'bars to scale: 804 px = 450,015', 11, c74.mid, 'start'))
-  return wh7DSvg(740, 216, 'The 450,015 composition bar drawn as the sum: 73,125 combat plus 376,890 disease equals the total', b.join(''))
+  b.push(wh7DTxt(80, 132, '376,890 non-combat deaths (disease, cold, the camp)', 11.5, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(80, 156, 'sum:', 12, c74.mid, 'start', '700'))
+  b.push(wh7DRect(80, 164, 600, 28, c74.teal, '', 0))
+  b.push(wh7DTxt(80, 210, '450,015 dead in all', 12, c74.ink, 'start', '700'))
+  b.push(wh7DTxt(80, 228, 'bars to scale: 600 px = 450,015', 11, c74.mid, 'start'))
+  return wh7DSvg(740, 242, 'The 450,015 composition bar drawn as the sum: 73,125 combat plus 376,890 disease equals the total', b.join(''))
 }
 
 /* S2 — the 121,000 Sedan sum bar drawn as the addition it is */
@@ -209,7 +206,7 @@ const wh7DS3 = (): string => {
 const openingBlocks: Block[] = [
   { kind: 'para', text: 'The engines of seat 7.1 did not stay English, and the debates of seat 7.3 did not contain them. While Parliament climbed its stair of reform and the Chartists counted their signatures, the industrial revolution crossed borders, changed owners and changed trades — from cloth to steel, from workshops to war ministries. This seat follows the engine abroad and into the armoury: who built it next (the German union, the American mill, the Japanese state factory), what it made possible (the steel gate of 1856), how its first full-scale rehearsals ran (the Crimea, the American Civil War, the wars of German unification), and what it armed (the conquest engine of the Maxim decade). The ch.7 hand-off from 7.1 still counts here: Cromford 1771 to Yawata 1901 is 130 years from one Derwent valley to a Japanese blast furnace.' },
   { kind: 'para', text: 'The pattern this seat pins is the state\u2019s arrival as an industrial entrepreneur. Britain\u2019s revolution had been private-first — partnerships, mill owners, railway companies. Everywhere else, governments led: the German customs union made the market before the railways built it; the American company at Waltham was private but the later mill city carried state-chartered corporations\u2019 ambition; Japan\u2019s Meiji government literally built model factories to be copied; Russia\u2019s Trans-Siberian was a state project from the first survey. The exam registers price exactly this contrast — AP Unit 5.4 \u2018Industrialization Spreads\u2019 and Unit 6 \u2018Consequences of Industrialization\u2019, with NCERT Theme 9\u2019s closing pages on the case of the colonies.' },
-  { kind: 'historical', title: 'The word \u2018industrial war\u2019', text: 'The seat\u2019s title — the industrial-military engine — names a fusion the century itself felt arriving. Railways, telegraphs, rifles, iron hulls and shell guns each began as civilian or scientific projects; every army that bought them first bought their side-effects. By the 1860s the wars of Europe and America were being planned, supplied and reported at industrial speed, and the first observers wrote the phrase this seat carries: war itself had become an industry.' },
+  { kind: 'callout', tone: 'historical', title: 'The word \u2018industrial war\u2019', text: 'The seat\u2019s title — the industrial-military engine — names a fusion the century itself felt arriving. Railways, telegraphs, rifles, iron hulls and shell guns each began as civilian or scientific projects; every army that bought them first bought their side-effects. By the 1860s the wars of Europe and America were being planned, supplied and reported at industrial speed, and the first observers wrote the phrase this seat carries: war itself had become an industry.' },
   { kind: 'para', text: 'How to read the figures: F1 sets the six spread stations in order; F2 zooms on the Adler, Germany\u2019s first steam railway, as the case study of the state-first pattern; F3 shows the 1850 iron census and the Bessemer gate; F4 draws the Crimean ledger\u2019s composition; F5 the Sedan funnel; F6 the arms timeline with Berlin drawn hollow — because the scramble the Maxim decade armed is chapter 8\u2019s whole subject, and this seat\u2019s close is honest about the deferral.' },
   { kind: 'para', text: 'A note on method before the stations: this seat never draws a map, because a map drawn from a schoolroom atlas invites you to colour empires before you have priced them. F1 is a ladder instead — six stations in strict time order — and the prose walks it rung by rung. The dates are pinned in the chapter engine before any prose was written, and every figure carries its scale note where scale is claimed. When you revise, do it the same way: order first, interval second, interpretation last. The interpretation is where exam marks are won, but the ordering is where they are lost.' },
   { kind: 'figure', caption: 'The spread panel — six industrial stations from Cromford 1771 to the Trans-Siberian begun 1891', svg: wh7DF1() },
@@ -271,7 +268,7 @@ const sec4Blocks: Block[] = [
 const sec5Blocks: Block[] = [
   { kind: 'heading', text: 'The conquest engine, and the honest close' },
   { kind: 'para', text: 'The timeline\u2019s last machine arrived in 1884: Hiram Maxim\u2019s gun, the first fully automatic machine gun — recoil loading, recoil firing, as long as the belt held. The historians\u2019 verdict on it is blunt: Martin Gilbert\u2019s phrase, \u2018the weapon most associated with imperial conquest\u2019, has stuck because it fits. A squad behind a Maxim could hold a position against columns of defenders armed with nothing faster than muzzle-loaders; the industrial power\u2019s margin over the non-industrial world had become, for the first time, a matter of machinery rather than mass or manoeuvre. 1884 − 1866 = 18 years from the needle gun\u2019s proof to full automatic fire; 1884 − 1862 = 22 from the Gatling patent.' },
-  { kind: 'insight', title: 'The engine, named', text: 'By 1884 the parts of one system stand visible: Bessemer\u2019s steel for the guns and rails, the telegraph for the orders, the railways for the mass, the general staff for the timetable, the Maxim for the margin. That system — the industrial-military engine — is what turned the industrial revolution outward into the age of empire. Name its parts in an exam answer and date each one; the registers (AP 6.1 to 6.5, the GS-I imperial-scramble line) price exactly that assembly.' },
+  { kind: 'callout', tone: 'insight', title: 'The engine, named', text: 'By 1884 the parts of one system stand visible: Bessemer\u2019s steel for the guns and rails, the telegraph for the orders, the railways for the mass, the general staff for the timetable, the Maxim for the margin. That system — the industrial-military engine — is what turned the industrial revolution outward into the age of empire. Name its parts in an exam answer and date each one; the registers (AP 6.1 to 6.5, the GS-I imperial-scramble line) price exactly that assembly.' },
   { kind: 'para', text: 'The honest close: the very same year\u2019s conference drew the map the engine would arm. In Berlin, from November 1884 to February 1885, the European powers agreed the rules of the Scramble — effective occupation, free navigation, notification of claims — before most of them had seen the territory. This seat draws Berlin hollow in F6 on purpose: the scramble\u2019s course, the Raj\u2019s consolidation, China\u2019s century of humiliation and Japan\u2019s Meiji exception are chapter 8\u2019s whole subject, \u2018Nationalism and Imperialism\u2019. Deferring them is not a tease; it is the honest boundary between the engine and its consequences.' },
   { kind: 'para', text: 'The colonised world deserves a sentence here that chapter 8 will spend thousands giving: the engine\u2019s spread was never neutral geography. The railways that carried German grain carried Indian cotton; the mills that clothed Lancashire dressed the Raj; the telegraph that ran from London to the Crimea ran on to Calcutta. Industrial power, once built, searched for markets, materials and coaling stations — and the search shaped the map as surely as any army did. That search is why this seat\u2019s close must be honest about deferral: the machinery of expansion is priced here; the expansion itself, with its conquered and its responders, is the next chapter\u2019s census.' },
   { kind: 'para', text: 'And the bridge home: everything this chapter priced began in the five engines of seat 7.1 — coal, colonies, capital, patents, agriculture — and everything the arms timeline carries is those engines\u2019 output redirected. The factory world of seat 7.2 built the workers whose debates filled seat 7.3; the same steel gate that opened the way to cheap rails opened the way to cheap guns; the sanitary lesson of the Crimea reached back into the cities whose sewers were still unfinished. The industrial-military engine is not a separate machine from the industrial revolution — it is the same machine, with the safety off. Chapter 8 follows the safety off into the world.' },

@@ -44,7 +44,7 @@ const wh7CF1 = (): string => {
   b.push(wh7CLine(70, 190, 690, 190, c73.ink, 2.5))
   for (let y = 1770; y <= 1850; y += 10) {
     b.push(wh7CLine(X(y), 190, X(y), 196, c73.sep, 1.6))
-    b.push(wh7CTxt(X(y), 210, `${y}`, 11, c73.mid))
+    b.push(wh7CTxt(X(y), 218, `${y}`, 11, c73.mid))
   }
   const ev = [
     { yr: 1776, ring: c73.green, l1: 'Smith, The Wealth of Nations', above: true },
@@ -73,11 +73,11 @@ const wh7CF2 = (): string => {
     { label: 'the eight-hour demand of 1810', hours: 8, color: c73.teal, y: 150 },
   ]
   rows.forEach((r) => {
-    b.push(wh7CTxt(56, r.y + 14, r.label, 12, c73.ink, 'end', '600'))
-    b.push(wh7CRect(64, r.y, r.hours * 22, 26, r.color, '', 0))
-    b.push(wh7CTxt(64 + r.hours * 22 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
+    b.push(wh7CTxt(8, r.y + 14, r.label, 12, c73.ink, 'start', '600'))
+    b.push(wh7CRect(190, r.y, r.hours * 20, 26, r.color, '', 0))
+    b.push(wh7CTxt(190 + r.hours * 20 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
   })
-  b.push(wh7CLine(64, 36, 64, 188, c73.sep, 1.6))
+  b.push(wh7CLine(190, 36, 190, 188, c73.sep, 1.6))
   /* the right panel: the New Lanark dates */
   b.push(wh7CLine(500, 44, 500, 178, c73.sep, 2))
   b.push(wh7CBadge(500, 56, '1', c73.amber))
@@ -89,7 +89,7 @@ const wh7CF2 = (): string => {
   b.push(wh7CBadge(500, 168, '3', c73.teal))
   b.push(wh7CTxt(516, 164, 'no children under ten in the mills;', 12, c73.ink, 'start', '600'))
   b.push(wh7CTxt(516, 180, 'schooling urged to age 12', 11.5, c73.mid, 'start'))
-  b.push(wh7CTxt(240, 214, 'hours to scale at 22 px per hour', 11, c73.mid))
+  b.push(wh7CTxt(240, 214, 'hours to scale at 20 px per hour', 11, c73.mid))
   return wh7CSvg(740, 232, 'Owen’s ledger: the working day cut from 11 to 10.5 hours against the eight-hour demand of 1810, and the New Lanark dates', b.join(''))
 }
 
@@ -124,20 +124,20 @@ const wh7CF4 = (): string => {
     { x: 530, millions: 5, color: c73.amber, label: '1848', value: 'the claimed 5 million' },
   ]
   bars.forEach((r) => {
-    const h = r.millions * 60
+    const h = r.millions * 52
     if (r.millions === 5) {
       b.push(`<rect x="${r.x}" y="${base - h}" width="90" height="${h}" rx="4" fill="none" stroke="${r.color}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
     } else {
       b.push(wh7CRect(r.x, base - h, 90, h, r.color, '', 0))
     }
-    b.push(wh7CTxt(r.x + 45, base - h - 26, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
+    b.push(wh7CTxt(r.x + 45, base - h - 10, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
     b.push(wh7CTxt(r.x + 45, base + 20, r.label, 12, c73.ink, 'middle', '600'))
   })
   b.push(wh7CLine(110, base, 660, base, c73.ink, 2.5))
-  b.push(wh7CTxt(660, 288, '60 px = one million signatures', 11, c73.mid, 'end'))
+  b.push(wh7CTxt(110, 340, '52 px = one million signatures', 11, c73.mid, 'start'))
   b.push(wh7CTxt(110, 30, 'the three great petitions, to scale', 12, c73.ink, 'start', '700'))
   b.push(wh7CTxt(110, 48, 'the 1842 petition was about a third of Britain’s adults', 11.5, c73.mid, 'start'))
-  return wh7CSvg(740, 330, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
+  return wh7CSvg(740, 356, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
 }
 
 /* F5 — the Manifesto-to-Kapital span, with the First International     */
@@ -145,24 +145,24 @@ const wh7CF5 = (): string => {
   const b: string[] = []
   const x0 = 140, x1 = 540
   const pxPerYear = (x1 - x0) / 19
-  b.push(wh7CRect(x0, 118, x1 - x0, 26, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 118, x0, 144, c73.red, 3))
-  b.push(wh7CLine(x1, 118, x1, 144, c73.orange, 3))
-  b.push(wh7CBadge(x0, 131, 'A', c73.red))
-  b.push(wh7CBadge(x1, 131, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 96, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x0, 112, 'February 1848, London', 11.5, c73.mid))
-  b.push(wh7CTxt(x1, 96, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x1, 112, 'volume one, 1867', 11.5, c73.mid))
-  b.push(wh7CTxt((x0 + x1) / 2, 135, '19 years between the two books', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CRect(x0, 128, x1 - x0, 22, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 128, x0, 150, c73.red, 3))
+  b.push(wh7CLine(x1, 128, x1, 150, c73.orange, 3))
+  b.push(wh7CBadge(x0, 106, 'A', c73.red))
+  b.push(wh7CBadge(x1, 106, 'B', c73.orange))
+  b.push(wh7CTxt(x0, 66, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x0, 82, 'February 1848, London', 11.5, c73.mid))
+  b.push(wh7CTxt(x1, 66, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x1, 82, 'volume one, 1867', 11.5, c73.mid))
+  b.push(wh7CTxt((x0 + x1) / 2, 178, '19 years between the two books', 12, c73.ink, 'middle', '700'))
   const xi = x0 + 16 * pxPerYear
-  b.push(wh7CBadge(xi, 170, 'C', c73.teal))
-  b.push(wh7CTxt(xi, 192, 'the First International, 1864', 11.5, c73.ink, 'middle'))
-  b.push(wh7CArrow(x1 + 6, 131, 690, 131, c73.sep, 2))
-  b.push(wh7CTxt(660, 112, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(660, 152, '16 years after Kapital', 11, c73.mid, 'middle'))
-  b.push(wh7CTxt(140, 218, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 238, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx’s death in 1883 beyond it', b.join(''))
+  b.push(wh7CBadge(xi, 214, 'C', c73.teal))
+  b.push(wh7CTxt(xi + 22, 219, 'the First International, 1864', 11.5, c73.ink, 'start'))
+  b.push(wh7CArrow(x1 + 6, 139, 690, 139, c73.sep, 2))
+  b.push(wh7CTxt(660, 108, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
+  b.push(wh7CTxt(660, 158, '16 years after Kapital', 11, c73.mid, 'middle'))
+  b.push(wh7CTxt(140, 240, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 254, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx\u2019s death in 1883 beyond it', b.join(''))
 }
 
 /* F6 — the Reform Acts stair: 1832, 1867, 1884                          */
@@ -177,21 +177,21 @@ const wh7CF6 = (): string => {
     const yBase = 200
     b.push(wh7CRect(s.x, s.top, 160, yBase - s.top, c73.panel, '', 0))
     b.push(wh7CLine(s.x, s.top, s.x + 160, s.top, s.ring, 3))
-    b.push(wh7CBadge(s.x + 24, s.top + 22, `${i + 1}`, s.ring))
-    b.push(wh7CTxt(s.x + 80, s.top + 27, s.yr, 14, c73.ink, 'middle', '700'))
-    b.push(wh7CTxt(s.x + 80, s.top + 48, s.l1, 12, c73.ink, 'middle', '600'))
-    b.push(wh7CTxt(s.x + 80, yBase + 20, s.l2, 11.5, c73.mid, 'middle'))
-    b.push(wh7CTxt(s.x + 80, yBase + 36, s.l3, 11.5, c73.mid, 'middle'))
-    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 12, s.x + 200, s.top + 12, c73.sep, 2))
+    b.push(wh7CBadge(s.x + 24, s.top - 14, `${i + 1}`, s.ring))
+    b.push(wh7CTxt(s.x + 44, s.top - 9, s.yr, 14, c73.ink, 'start', '700'))
+    b.push(wh7CTxt(s.x + 80, yBase + 22, s.l1, 12, c73.ink, 'middle', '600'))
+    b.push(wh7CTxt(s.x + 80, yBase + 40, s.l2, 11.5, c73.mid, 'middle'))
+    b.push(wh7CTxt(s.x + 80, yBase + 56, s.l3, 11.5, c73.mid, 'middle'))
+    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 14, s.x + 200, s.top + 14, c73.sep, 2))
   })
-  return wh7CSvg(740, 250, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
+  return wh7CSvg(740, 268, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
 }
 
 /* ================= OPENING ================= */
 const openingBlocks: Block[] = [
   { kind: 'para', text: 'Seat 7.1 built the engines and seat 7.2 walked the streets they filled; this seat is the argument about what both of them made. Between the founding text of the market and the founding text of the socialist critique lie exactly 72 years: Smith’s An Inquiry into the Nature and Causes of the Wealth of Nations appeared in 1776 and the Manifesto of the Communist Party came off a London press in February 1848, and 1848 − 1776 = 72. Every voice you will meet in this lesson stands somewhere on the line between those two books. Some wrote the market’s grammar, some counted its casualties, some marched against it, and two of them tried to explain it as a system whose replacement they considered inevitable. The century’s whole political argument — the one the GS-I register prices as ‘political philosophies like Communism, Capitalism, Socialism — their forms and effect on society’ — is the story of that line.' },
   { kind: 'para', text: 'What was the argument actually about? Three questions, asked again and again as the factory system spread. First, ownership: who commands the engines, the mills and the capital that drive them. Second, distribution: who keeps the product, and on what rule — wages bargained in the market, hours set by law, or the value of the work itself. Third, the state’s duty: whether government should stand aside so the market can work, or step in so the workers can live. The answers define the century’s camps: the classical economists built the case for standing aside, Owen built the case that humane management pays, the Chartists demanded the vote as the instrument to change the rules, and Marx and Engels argued the rules themselves were the problem.' },
-  { kind: 'historical', title: 'The words were young', text: 'A small honesty about vocabulary: the century’s quarrel outran its dictionary. In 1776 Smith never spoke of ‘capitalism’ — the word hardened decades later, and the thinkers of the 1830s and 1840s usually said ‘the capitalist class’ or ‘the masters’. ‘Socialism’ and ‘communism’ were likewise young words in 1848, brand-new labels for grievances and hopes that were already decades old. When you meet the labels in an exam question, date the ideas, not just the nouns.' },
+  { kind: 'callout', tone: 'historical', title: 'The words were young', text: 'A small honesty about vocabulary: the century’s quarrel outran its dictionary. In 1776 Smith never spoke of ‘capitalism’ — the word hardened decades later, and the thinkers of the 1830s and 1840s usually said ‘the capitalist class’ or ‘the masters’. ‘Socialism’ and ‘communism’ were likewise young words in 1848, brand-new labels for grievances and hopes that were already decades old. When you meet the labels in an exam question, date the ideas, not just the nouns.' },
   { kind: 'para', text: 'The exam stakes are explicit. UPSC GS-I carries the line about industrial revolution and political philosophies — their forms and their effect on society — and expects the arc from Smith through Owen to Marx with dates and consequences. AP World History: Modern prices the same ground as topics 5.7 (Economic Developments and Innovations in the Industrial Age) and 5.8 (Reactions to the Industrial Economy), and NCERT’s class XI Theme 9 and class X chapter 4 teach the factory system and its critics in almost exactly this order. Read the figures the way the prose reads them: F1 sets the books on one timeline, F2 weighs Owen’s hours, F3 climbs the protest ladder rung by rung, F4 puts the three petitions side by side to scale, F5 measures the span between the Manifesto and Kapital, and F6 walks the Reform Acts stair.' },
   { kind: 'para', text: 'Watch one thread through the whole seat: every camp in this argument believed it was describing the SAME factory world, and the disagreement was about what to do with the description. The classical economists saw self-correcting markets; Owen saw books he could rebalance; the Chartists saw a Parliament they could not reach; Marx and Engels saw a system with a replacement already growing inside it. By the end of the lesson you should be able to state each description in one sentence, date its founding document, and name the one reform it actually won — because that is precisely what the exam registers ask: the forms of the philosophies, and their effect on society.' },
   { kind: 'figure', caption: 'The classical timeline, 1776 to 1846 — Smith, Malthus, Ricardo, the League and the repeal on one axis', svg: wh7CF1() },
@@ -239,7 +239,7 @@ const sec4Blocks: Block[] = [
   { kind: 'heading', text: 'The Charter and the petitions' },
   { kind: 'para', text: 'The People’s Charter of 1838 was the workers’ answer to the Reform Act of 1832 that had enfranchised the middle class and left them outside. Its six points were simple enough to print on a card: manhood suffrage, the secret ballot, no property qualification for members of Parliament, payment of members, equal constituencies, and annual parliaments. Five of the six aimed at making Parliament describable by the whole working population rather than the propertied tenth; only annual parliaments carried the old radical impatience. The Charter was drawn up by the London Working Men’s Association and carried into the country by orators and newspapers — above all the Northern Star of Feargus O’Connor — and it became the first national, mass, working-class political movement: Chartism.' },
   { kind: 'para', text: 'Chartism petitioned Parliament three times, and the three petitions tell its whole life. In June 1839 the first came down to the House with over 1.25 million signatures and was rejected without a hearing; the agitation that followed produced risings that were easily put down. In 1842 came the giant: 3.3 million signatures — about a third of Britain’s adult population, and well over two and a half times the first — rejected again; the same year’s strike wave spread across the manufacturing districts as far as the government treated it as insurrection. In 1848, the year of revolutions in Europe, the third petition was claimed at five million; the counting that followed exposed the claim as wildly inflated, and the movement’s credibility died on the same day its monster meeting was dissolved in the rain at Kennington Common.' },
-  { kind: 'warn', title: 'The counting lesson', text: 'The 1848 petition is a standing lesson in verification: a figure announced is not a figure established. When the clerks counted, the claimed five million came to far less, duplicate and comic entries included — and the press made the mockery of the count the obituary of the whole movement. Whenever an exam question offers a signature count, ask whether it was the claim or the certified number.' },
+  { kind: 'callout', tone: 'warn', title: 'The counting lesson', text: 'The 1848 petition is a standing lesson in verification: a figure announced is not a figure established. When the clerks counted, the claimed five million came to far less, duplicate and comic entries included — and the press made the mockery of the count the obituary of the whole movement. Whenever an exam question offers a signature count, ask whether it was the claim or the certified number.' },
   { kind: 'para', text: 'Why did Chartism fail? Partly the state’s answer — troops at every monster meeting, O’Connor and other leaders jailed, the press taxed and watched — and partly the movement’s own split between ‘moral force’ and ‘physical force’ factions that let opponents paint it as insurrection. Partly, too, the economy: the mid-1840s recovery and cheap bread after 1846 took the edge off the grievance. But the honest clause of this seat belongs in section 6: five of the six points became law within the century — the ballot in 1872, payment of members in 1911, the property qualification and the unequal constituencies dismantled step by step — so the Charter failed as a campaign and succeeded as a programme. F4 puts the three petitions side by side, to scale, with the 1848 bar drawn as an outline because its count did not hold.' },
   { kind: 'para', text: 'Notice too what the petitions built besides signatures: a national organisation that did not exist before them. To gather millions of names the movement needed local societies in every manufacturing town, a newspaper of its own, travelling lecturers, and a central office that could count and collate — the machinery of a mass party, assembled two decades before either major party built anything comparable. The monster meetings were its ceremonies, the Northern Star its common text, and the three petitions its proof of scale. When the 1848 count discredited the claim, that machinery — not the numbers — was what survived, and later movements from the trade unions to the suffrage campaigns would borrow it piece by piece.' },
   { kind: 'figure', caption: 'The petition bars — over 1.25 million signatures in June 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline, with the honest clause in the caption text', svg: wh7CF4() },
@@ -249,7 +249,7 @@ const sec4Blocks: Block[] = [
 const sec5Blocks: Block[] = [
   { kind: 'heading', text: 'The socialist answer' },
   { kind: 'para', text: 'In London, in late 1847, a small league of émigré craftsmen — the Communist League, successor to the League of the Just — commissioned two young German radicals to write down its programme. Karl Marx, aged twenty-nine, and Friedrich Engels, twenty-seven, delivered it in six weeks of compressed argument, and the pamphlet came off the press in February 1848 — days before the Paris rising that set half of Europe alight. The Manifesto of the Communist Party is barely fifty pages, and it argues in three moves: all recorded history is the history of class struggle; the modern bourgeoisie, having built the world market and the factories, has simplified the classes into bourgeoisie and proletariat; and the proletariat, organised, is the class that ends class rule. Ten short measures — progressive taxation, free schooling, the abolition of child factory labour among them — sketch what its authors expected a workers’ state to begin with.' },
-  { kind: 'insight', title: 'The debate in one line', text: 'Where Owen said reform the workplace and prove it pays, and the Chartists said reform the vote and the rest follows, Marx and Engels said the workplace and the vote are the same question: control of production decides everything else. That is the century’s argument in one line — and it is why this seat puts them on one timeline.' },
+  { kind: 'callout', tone: 'insight', title: 'The debate in one line', text: 'Where Owen said reform the workplace and prove it pays, and the Chartists said reform the vote and the rest follows, Marx and Engels said the workplace and the vote are the same question: control of production decides everything else. That is the century’s argument in one line — and it is why this seat puts them on one timeline.' },
   { kind: 'para', text: 'The year chose against them. The revolutions of 1848 — Paris in February, the German states in March, Vienna, Milan, Budapest — were crushed or diluted within eighteen months, and the Manifesto’s prophecy of imminent proletarian revolution outran its decade by a century. Marx spent the rest of his life in London exile, in the British Museum’s reading room, rebuilding the argument as economic analysis. The workers’ international he helped found in 1864 — the International Working Men’s Association, 1864 − 1848 = 16 years after the pamphlet — gathered the British unions and the continental émigrés under one roof for a dozen quarrelsome years, and dissolved amid the quarrel between Marx’s followers and Bakunin’s. The prophecy had failed twice; the analysis was still to come.' },
   { kind: 'para', text: 'That analysis arrived in 1867: the first volume of Das Kapital (1867 − 1848 = 19 years between the two books, the span F5 draws). Its core claim was surplus value: the wage buys the worker’s capacity to labour, but the hours bought yield more value than the wage costs, and that difference — appropriated by the owner of the mills and machines — is profit. Whatever one makes of the claim, it named the factory world of seat 7.2 in economic grammar: the Chadwick table explained as an accounting category. Marx died in London on 14 March 1883 (1883 − 1867 = 16 years after his book), with volumes two and three unpublished; Engels edited them from the notes. By then German social democracy was reading Kapital in its study circles, and the century’s second half had its complete critique of the system its first half built.' },
   { kind: 'para', text: 'Set the socialist answers side by side and the century’s ‘forms’ register takes shape, exactly as the GS-I line asks. Owenite socialism was cooperative and experimental: model villages, unions, bazaars, the belief that environment makes character. Chartist socialism was political: the vote first, the economy later. Marxian socialism was analytical: production relations first, politics as their shadow. Engels’s own book of 1845, built on his Manchester years, carried the factory world of seat 7.2 into the argument — the condition-of-England question with German thoroughness. The three forms disagreed with each other as sharply as they disagreed with the classical kit, which is why ‘socialism’ in an exam answer always needs a date and a surname attached.' },
@@ -375,25 +375,25 @@ const wh7CS2 = (): string => {
   })
   b.push(`<rect x="66" y="164" width="550" height="26" rx="4" fill="none" stroke="${c73.amber}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
   b.push(wh7CTxt(58, 181, '1848', 12, c73.ink, 'end', '600'))
-  b.push(wh7CTxt(628, 181, 'the claimed 5 million — discredited when counted', 11.5, c73.amber, 'start', '600'))
-  b.push(wh7CTxt(66, 210, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 224, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
+  b.push(wh7CTxt(66, 206, 'the claimed five million of 1848 — discredited when the clerks counted', 11.5, c73.amber, 'start', '600'))
+  b.push(wh7CTxt(66, 224, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 236, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
 }
 
 /* S3 — the 1848-to-1867 span bar                                       */
 const wh7CS3 = (): string => {
   const b: string[] = []
   const x0 = 150, w = 19 * 22
-  b.push(wh7CRect(x0, 62, w, 28, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 56, x0, 96, c73.red, 3))
-  b.push(wh7CLine(x0 + w, 56, x0 + w, 96, c73.orange, 3))
-  b.push(wh7CBadge(x0, 76, 'A', c73.red))
-  b.push(wh7CBadge(x0 + w, 76, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 40, 'the Manifesto, February 1848', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w, 40, 'Das Kapital, 1867', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w / 2, 80, '19 years', 12.5, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(150, 128, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 144, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
+  b.push(wh7CRect(x0, 66, w, 28, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 66, x0, 94, c73.red, 3))
+  b.push(wh7CLine(x0 + w, 66, x0 + w, 94, c73.orange, 3))
+  b.push(wh7CBadge(x0, 48, 'A', c73.red))
+  b.push(wh7CBadge(x0 + w, 48, 'B', c73.orange))
+  b.push(wh7CTxt(x0 + 22, 53, 'the Manifesto, February 1848', 11.5, c73.ink, 'start', '600'))
+  b.push(wh7CTxt(x0 + w - 22, 53, 'Das Kapital, 1867', 11.5, c73.ink, 'end', '600'))
+  b.push(wh7CTxt(x0 + w / 2, 112, '19 years', 12.5, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(150, 134, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 150, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
 }
 
 /* ================= EXERCISES ================= */

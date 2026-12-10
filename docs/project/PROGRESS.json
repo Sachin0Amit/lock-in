@@ -4428,5 +4428,13 @@
       "cg205": "rides RUN 151 (2 empty deaths)"
     },
     "gateway": "9 empty deaths across two waves (4+1 wave 1 sonnet, 4 wave 2 haiku); staged-saves saved seat D"
+  },
+  "hssRun12": {
+    "date": "2026-12-10/11",
+    "fire": "22:35 IST hss lane (job 551675, 01:05 +08), honored in-session",
+    "work": "world-history ch.7 'Industry and Capital' OPENED AND CLOSED COMPLETE 4 of 4 in one run (whole-chapter cadence; the RUN 11 pointer named three lines, the registry's plannedLessons carries four, the registry's plan closed) — 7.1 'Why Britain First: the Engines' (wh701, 7,084w, v-wh701 58/58, quiz [3,1,2,0,2], the solo-relaunch pattern first-try landing after the wave died empty) / 7.2 'The Factory World and Its Cities' (wh702, 7,164w, v-wh702 62/62, quiz [0,2,1,0,3]) / 7.3 'Capitalism, Socialism and the Century’s Debate' (wh703, 6,666w, v-wh703 67/67, quiz [1,3,0,2,1], ORCHESTRATOR-WRITTEN after the solo + fast-tier deaths) / 7.4 'The Industrial-Military Engine' (wh704, 6,051w, v-wh704 67/67, quiz [2,0,3,1,2], orchestrator-written the same) — the RUN 11 debt riders DONE: wh602 14 crops + wh603 16 crops recaptured light+dark via the isolate-first fallback and adjudicated (the z-ai vision CLI 401-blocked on a missing X-Token after the recycle; the orchestrator's own vision adjudicated the sampled crops, 0 defects)",
+    "gates": "pin_check_wh7.py 127/127 BEFORE prose; verify-wh-ch07 141/141 on the shipped file; scoped tsc 0 NEW on ch-07.ts (38 pre-existing on the untouched ch-03.ts); lint 0 errors; lib:pack + check PASS (683 written, +4 exactly); routes 200 x4; e2e-wh-ch7 132/132 (4 seats x desktop/mobile/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no overflow at 390/1280, console clean); overlaps-expanded 37 svgs 0 issues after the geometry pass (19 first-ride issues fixed at the part sources); sampled visual adjudication 10 crops across all six lessons both themes, 0 defects",
+    "recycles": "THE NINTH AND TENTH RECYCLES ridden zero-loss: the sandbox rolled back to 05c6e1d0 twice mid-run erasing the bank + seat commits locally (all pushed lines safe on GitHub); state rebuilt from origin/main each time, strays survived untracked, pins + harnesses re-run green on the restored trees; the FIRST-SHIPPED-STANDS merge ride: the maths RUN 150 line landed mid-close and the close rebased onto it (one marker-resolution slip ridden and repaired forward in the very next commit)",
+    "next": "RUN 13 opens ch.8 'Nationalism and Imperialism' whole (4 planned lines + the registry debris riders logged: the 2026-11-17 drive-matcher leak of 18 philosophy chapter titles into ch.9's plannedLessons + ch.8/ch.10 stray lines); the ch.7 full-CLI VLM sweep rides as a rider if the vision token returns"
   }
 }
