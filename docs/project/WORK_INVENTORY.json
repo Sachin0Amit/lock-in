@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 18:33:20 (Asia/Kolkata)",
+  "generated": "2026-12-10 20:52:59 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34762,7 +34762,8 @@
             "plannedLessons": [
               "The Constructor Chain Traced",
               "Interfaces and Default Methods",
-              "Generics: the Type-Erasure Honesty"
+              "Generics: the Type-Erasure Honesty",
+              "Unit 4 Completion Review"
             ],
             "lessons": [],
             "words": 0
@@ -69138,7 +69139,7 @@
         "description": "The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject’s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water’s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -70333,16 +70334,306 @@
             "slug": "periodic-table-first-pass",
             "title": "The Periodic Table at First Pass",
             "summary": "Mendeleev’s courage and the modern long form; groups and periods as the map’s grammar; the periodic law’s first trends — atomic radius, valency told simply; and the family census the inorganic book later deepens.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Map’s History",
-              "Groups and Periods",
-              "The First Trends",
-              "The Family Census"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fchem-periodic-map-history",
+                "number": "4.1",
+                "title": "The Map’s History",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6008,
+                "readMins": 30,
+                "concepts": [
+                  "periodic table history",
+                  "Dobereiner triads",
+                  "Newlands octaves",
+                  "Mendeleev",
+                  "eka elements",
+                  "atomic number",
+                  "periodic law",
+                  "long form"
+                ],
+                "objectives": [
+                  "Recount the classification story from Dobereiner’s 1829 triads through Newlands’s 1865 octaves to Mendeleev’s 1869 table, with the pinned dates and triad means",
+                  "Read the eka-element prediction table and compare each prediction against the discovered values for gallium and germanium",
+                  "Explain why atomic-weight ordering fails at the tellurium-iodine and argon-potassium inversions and how Moseley’s atomic number repairs the ruler",
+                  "State the modern periodic law and describe what the long form’s rows and columns show at a glance"
+                ],
+                "prerequisites": [
+                  "fchem-model-ladder"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u3",
+                  "libretexts-4-8-mendeleev"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "callout": 5,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 1,
+                  "image": 1,
+                  "glossary": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-groups-periods",
+                "number": "4.2",
+                "title": "Groups and Periods",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6222,
+                "readMins": 31,
+                "concepts": [
+                  "group",
+                  "period",
+                  "block",
+                  "alkali metals",
+                  "alkaline earth metals",
+                  "halogens",
+                  "noble gases",
+                  "transition elements"
+                ],
+                "objectives": [
+                  "Read the long form as a coordinate map: seven numbered rows (periods) and eighteen numbered columns (groups), with every element carrying one address",
+                  "State the period census 2, 8, 8, 18, 18, 32, 32 and connect each length to the subshell-filling engine from lesson 3.3",
+                  "Name the IUPAC groups 1-18 with their family names — alkali metals, alkaline earth metals, halogens, noble gases — and locate the d-block bridge of groups 3-12 and the two f-block panels",
+                  "Convert between outer electron configurations and map addresses in both directions, using the block letters s, p, d, f as the last electron’s district"
+                ],
+                "prerequisites": [
+                  "fchem-periodic-map-history",
+                  "fchem-electron-address"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u3",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 30,
+                  "callout": 4,
+                  "table": 2,
+                  "figure": 3,
+                  "image": 1,
+                  "example": 1,
+                  "glossary": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-first-trends",
+                "number": "4.3",
+                "title": "The First Trends",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7269,
+                "readMins": 36,
+                "concepts": [
+                  "periodic law",
+                  "atomic radius",
+                  "covalent radius",
+                  "effective nuclear charge",
+                  "shielding",
+                  "ionization enthalpy",
+                  "anomaly",
+                  "valency ladder"
+                ],
+                "objectives": [
+                  "State the modern periodic law as a function of atomic numbers and trace every trend back to recurring outer configurations",
+                  "Read the pinned radius ladders — across periods 2 and 3, down groups 1 and 17 — and give the school cause for each direction, quoting the 87 pm and 110 pm spans",
+                  "Explain ionization enthalpy as an escape fee, quote the pinned period-3 and group-13 readings, and account for the aluminium fold and the oxygen-versus-nitrogen anomaly in shell language",
+                  "Run the valency machine (keep the outer census up to four, otherwise 8 minus outer) to rebuild the period-3 valency ladder and fold radius, fee and valency into one reading protocol"
+                ],
+                "prerequisites": [
+                  "fchem-groups-periods",
+                  "fchem-bohr-limits"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u3",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "callout": 8,
+                  "table": 3,
+                  "figure": 4,
+                  "image": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "exam": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fchem-family-census",
+                "number": "4.4",
+                "title": "The Family Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6288,
+                "readMins": 31,
+                "concepts": [
+                  "Families as columns sharing one outer address",
+                  "The alkali family (group 1)",
+                  "The halogen family (group 17)",
+                  "The noble family (group 18)",
+                  "The working metals: the d-block bridge and the f-block panels",
+                  "The census table and the trends it explains"
+                ],
+                "objectives": [
+                  "Walk the family street: state what a family is (one column, one repeated outer address) and run the census question — outer census 1, 2, 7 or 8 — for any atom the map hands you",
+                  "Read the alkali and halogen families through their pinned witnesses — Na 496 kJ/mol and the two radius ladders — and connect both to 4.3’s down-group rules",
+                  "Explain noble inertness from closed books (He 1s², Ne (2, 8), Ar (2, 8, 8)) and place helium honestly at the family head with its census of 2",
+                  "Count the d-block bridge (Z 21..30, ten wide) and the f-panels (Z 57..71; Z 89..103, fifteen each), and tell Seaborg’s placement story honestly — Nobel 1951, element 106 seaborgium"
+                ],
+                "prerequisites": [
+                  "fchem-groups-periods",
+                  "fchem-first-trends"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u3",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "image": 1,
+                  "figure": 3,
+                  "callout": 6,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "fchem-unit-4-review",
+                "number": "4.R",
+                "title": "Unit 4 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5596,
+                "readMins": 28,
+                "concepts": [
+                  "The four-station route from history to families",
+                  "The pinned number register, re-assembled",
+                  "The period and valency censuses",
+                  "Grammar drills: census to address and back",
+                  "Trend drills on the pinned ladders",
+                  "The honest edges of the first pass"
+                ],
+                "objectives": [
+                  "Re-walk the four lessons in order and name the pinned cargo each station contributed to the unit.",
+                  "Re-compute every register number once by hand: triad means, the eka table, the radius ladders, the escape fees and both censuses.",
+                  "Run configuration-to-address and address-to-configuration drills fluently, including the new calcium and sulfur chains.",
+                  "Predict-then-check on the pinned ladders, and state the honest edges where the first pass stops."
+                ],
+                "prerequisites": [
+                  "fchem-periodic-map-history",
+                  "fchem-groups-periods",
+                  "fchem-first-trends",
+                  "fchem-family-census"
+                ],
+                "sources": [
+                  "ncert-class11-chem-u3",
+                  "libretexts-4-8-mendeleev"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "image": 1,
+                  "heading": 5,
+                  "figure": 2,
+                  "table": 7,
+                  "callout": 7,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 31383
           },
           {
             "number": 5,
@@ -82014,14 +82305,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 619,
-      "totalLines": 540545,
+      "srcFilesTracked": 621,
+      "totalLines": 545799,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 497798,
+        "src/data/library (content model + books)": 503052,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -150457,35 +150748,331 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "89486166108d07de860793f1f7c486fb36a1f621",
+      "short": "89486166",
+      "date": "2026-12-10 12:57",
+      "message": "CHEMISTRY RUN 9: both dead seats relanded green — 4.2 'Groups and Periods' orchestrator-written per the second-empty-death law (6,222 words, v-fchem402 ENGINE 9/9+PINS 25/25, key [2,3,0,1,2], 3 body SVGs city-grid/A/B/C + 2 solution figures, raster slot fchem-4-2-citymap.webp, superscript law + zero leaks) and 4.3 'The First Trends' fast-tier first-try (7,269 words, v-fchem403 9/9+25/25, key [0,1,2,3,0], radius/IE ladders pinned, raster slot fchem-4-3-terraces.webp). Bank-first per the recycle-protection law",
+      "filesChanged": 2,
+      "insertions": 589,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem402.ts",
+          "add": 267,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem403.ts",
+          "add": 322,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6074e9fcb674da24788e60c60c421a1be6b9a81e",
+      "short": "6074e9fc",
+      "date": "2026-12-10 13:03",
+      "message": "cs-author: jav ch.3 closed 4-of-4 — 'Objects and Classes' ships; the book stands 3 of 9 (CS RUN 48) — 9,574/8,833/9,396/9,839 words on the pinned keys [3,0,4,2,3]/[0,4,3,1,0]/[4,1,0,2,4]/[2,0,1,4,1], verify-cs-jav-ch03 165/165 ALL GREEN (the HashSet proof both ways, the record census, the package walks); one 390px overflow repaired at source (the 66-char unbreakable Itinerary builder chain token broken into worded calls — the e2e noOverflow catch + DOM bisect); gates: scoped+repo tsc 0, lint 0 errors, lib:pack 668 lessons PASS (+4 exactly), exam-coverage 764/764, toc-as-lessons 4,023/4,023, e2e-cs48 ALL PASS (4 light + 2 dark on prod-standalone); 12 part files committed TRACKED; pointer -> RUN 49 jav ch.4 'Inheritance, Interfaces, Generics'",
+      "filesChanged": 23,
+      "insertions": 8097,
+      "deletions": 56,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 491,
+          "del": 32
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav31-a.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav31-b.ts",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav31-c.ts",
+          "add": 437,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav32-a.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav32-b.ts",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav32-c.ts",
+          "add": 448,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav33-a.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav33-b.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav33-c.ts",
+          "add": 456,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav3R-a.ts",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav3R-b.ts",
+          "add": 195,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch03-wip/part-jav3R-c.ts",
+          "add": 354,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs48.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs48.sh",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch03.ts",
+          "add": 272,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 6,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-03.ts",
+          "add": 3584,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch03.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "9ae446629fcb9e6941415f9d61fe5d442e67b90f",
+      "short": "9ae44662",
+      "date": "2026-12-10 13:06",
+      "message": "CHEMISTRY RUN 9: all five ch.4 rasters shipped via instrument (c) Wikimedia Commons (z-ai image+SDK both 401 again) — mendeleev 1890s portrait PD, citymap Midtown night grid CC BY 2.0 (MetLife rooftop strip cropped out), terraces Longji CC0, families colored row CC BY 2.0, workbench magnifier CC BY-SA 4.0 — each inspected at native res + corner zooms, ZERO watermarks; terraces/families/workbench alts+captions+proximal prose adapted to the real photos; harnesses 403/404/4R re-green. Bank-first per the recycle-protection law",
+      "filesChanged": 8,
+      "insertions": 5,
+      "deletions": 5,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem403.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem404.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem4R.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-4-1-mendeleev.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-4-2-citymap.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-4-3-terraces.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-4-4-families.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-4R-workbench.webp",
+          "add": 0,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5da8a4ec7870cac38dc7127fb231e7016aee4baf",
+      "short": "5da8a4ec",
+      "date": "2026-12-10 13:06",
+      "message": "cs: RUN 49 bank — jav ch.4 'Inheritance, Interfaces, Generics': pins_jav4.py ALL GREEN 46/46 (the subtype census: Guide extends Member with the chain super-first, the 20-percent discount 2,400 -> 1,920 on both guides, the dispatch verdict, the abstract Trip with DayTrip 6,000 and Expedition 7,000, the interface census with refundPercent(8)=100/(3)=50, the diamond of defaults, the functional census, sealed permits, MAX_SEATS 24, THE ERASURE VERDICT both lists java.util.ArrayList at runtime, PECS, the generic method, the heap pollution — the engine caught 2 pin slips pre-prose), four keys banked-disjoint against the 163-tuple ledger: 4.1 [1,0,3,4,4] / 4.2 [3,4,2,1,2] / 4.3 [1,3,4,0,1] / 4.R [0,2,4,1,4]; COMMON_SPEC + four seat specs (ground: CJ ch.5-6+8 + EJ ch.4-5); book.ts ch.4 TOC repair (shelf census 1,256 -> 1,257, exam-coverage 764/764)",
+      "filesChanged": 10,
+      "insertions": 343,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/pins-jav4.txt",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/spec-jav41.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/spec-jav42.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/spec-jav43.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/spec-jav4R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav4.py",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "38f18c7ef110d609437797e4a948fb34bab114cd",
+      "short": "38f18c7e",
+      "date": "2026-12-10 15:12",
+      "message": "CHEMISTRY RUN 9 assembly bank: ch-04.ts built from the five green parts (271,783 chars, 5 lessons 4.1-4.4+4.R, byte-pass-through, seat helper families kept disjoint), verify-book-fchem4.ts 93 PASS / 0 FAIL (ENGINES x5 re-run + PASS-THROUGH x5 + the closed Z census incl. the Z16 KaTeX-masked caret law and the Z02b ch-04-scoped leak law), book.ts planned ch.4 object swapped for the shipped chapter4 (status complete, plannedLessons folded, 6 planned chapters remain). Bank-first per the recycle-protection law — the mid-fire snapshot restore ate the first uncommitted assembly; rebuilt byte-faithful from the pushed banks",
+      "filesChanged": 5,
+      "insertions": 2368,
+      "deletions": 15,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fchem4.py",
+          "add": 432,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem4.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 2,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-04.ts",
+          "add": 1680,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 143,
+    "chaptersWritten": 144,
     "chaptersInProgress": 0,
-    "lessonsWritten": 668,
-    "wordsAuthored": 4845324,
-    "termsDefined": 6574,
-    "quizItems": 3340,
-    "exerciseQuestions": 7461,
+    "lessonsWritten": 673,
+    "wordsAuthored": 4876707,
+    "termsDefined": 6597,
+    "quizItems": 3365,
+    "exerciseQuestions": 7491,
     "blockTotals": {
-      "para": 15356,
-      "callout": 4547,
-      "heading": 4525,
+      "para": 15506,
+      "callout": 4577,
+      "heading": 4554,
       "list": 743,
-      "terms": 974,
-      "image": 61,
+      "terms": 977,
+      "image": 66,
       "equation": 934,
-      "figure": 2119,
+      "figure": 2135,
       "derivation": 1227,
-      "table": 1352,
-      "example": 2771,
-      "quiz": 668,
-      "exercises": 671,
+      "table": 1367,
+      "example": 2774,
+      "quiz": 673,
+      "exercises": 676,
       "formula": 2182,
       "algorithm": 241,
+      "glossary": 2,
       "definition": 2
     }
   }

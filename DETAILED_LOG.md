@@ -35,3 +35,8 @@ Research duty: ipho adjacent->researched (official statutes-syllabus verbatim tr
 Next per the pointer: rotation slot 10 — chemistry/quantum-chemistry ch.1 (the chemistry-lane collision check at STATE time).
 
 PUSH RECORD: 54887330..753b90f8 HEAD -> main (fast-forward); ls-remote == HEAD == 753b90f86dbb1c818c5aa0e197de7a664987154c — SYNCED; no token anywhere.
+
+
+## CHEMISTRY RUN 9 (2026-12-10) — foundation-chemistry ch.4 closed complete; the snapshot-restore recovery + the pack-gate render catch
+
+Ch.4 'The Periodic Table at First Pass' closed 5 of 5 in ~31,400 words: 4.1 fchem-periodic-map-history (6,023w), 4.2 fchem-groups-periods (6,222w, orchestrator-written after two more empty deaths), 4.3 fchem-first-trends (7,269w), 4.4 fchem-family-census (6,283w), 4.R fchem-unit-4-review (5,602w). The chapter-4 lesson census advances the book to 24 written lessons across 4 complete chapters (6+7+6+5) with 6 chapters planned. The five rasters shipped as instrument-(c) Commons downloads with per-file provenance in SOURCE_LOG. Gates: verify-book-fchem4 93/93; lint 0; lib:pack 673 (+5); routes 200 x5 + book page; the e2e/VLM battery deferred to the next fire as debt-first riders. Recycle ridden zero-loss (bank-first law). The render catch: the RUN 8 part's tone 'warning' (invalid CalloutTone) passed the wip harnesses, crashed the packed lesson route, fixed at source + repacked. Push records: 89486166 (seats), 9ae44662 (rasters), 38f18c7e (assembly), final close push at run end.
