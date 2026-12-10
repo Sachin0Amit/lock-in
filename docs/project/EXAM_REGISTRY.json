@@ -458,9 +458,9 @@
    "region": "India",
    "category": "banking",
    "conductor": "IBPS",
-   "status": "adjacent",
-   "researched": "2026-11-10 — the banking aptitude census (Khattar QA's stated audience: Bank/LIC/Railways/SSC): simplification, approximation, number series, quadratic equations, arithmetic word problems, data interpretation and data sufficiency",
-   "mathSection": "Quantitative Aptitude section",
+   "status": "researched",
+   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official CRP PO/MT-XVI Detailed Notification (ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf, dated 30.06.2026) downloaded and read — the structure of examination VERBATIM: preliminary 100 Q / 100 marks / 60 min (English Language 30 Q / 30 marks / 20 min; Quantitative Aptitude 35 Q / 30 marks / 20 min; Reasoning Ability 35 Q / 40 marks / 20 min, separately timed, sectional cut-offs); mains objective 170 Q / 200 marks / 160 min (Reasoning 40/60/45 min; General/Economy/Banking/Digital/Financial Awareness incl. RBI circulars 50/60/35; English Language 40/20/35; DATA ANALYSIS & INTERPRETATION 40 Q / 60 marks / 45 min) plus a descriptive paper (2 Q, 25 marks, 30 min, essay & comprehension) and a Personality Test (self-report) + Common Interview; the DA&I mains section — the heaviest mains test alongside Reasoning at 60 marks — is the statistics-adjacent craft served by the maths shelf's statistics chapters (means, dispersion, CV) and the QA/DI ground",
+   "mathSection": "Quantitative Aptitude (prelims) + Data Analysis & Interpretation (mains)",
    "mathUnits": [
     "simplification and approximation",
     "number series",
@@ -480,9 +480,9 @@
    "region": "India",
    "category": "banking",
    "conductor": "SBI",
-   "status": "adjacent",
-   "researched": "2026-11-10 — the same banking aptitude census as IBPS PO (not separately web-checked this pass)",
-   "mathSection": "Quantitative Aptitude section",
+   "status": "researched",
+   "researched": "exam-gap lane RUN 10 (2026-12-11, the statistics rotation's adjacent upgrade): the official SBI careers portal (sbi.bank.in/web/careers/current-openings) live-verified carrying advertisement CRPD/PO/2026-27/09 for 1,500 Probationary Officers with its English detailed advertisement PDF, corrigendum and Acquaint Yourself booklet — the recruitment phases VERBATIM: Preliminary Examination, Main Examination, Interview, and an Online Psychometric Test in remote proctored mode; the mains' DATA ANALYSIS & INTERPRETATION section (30 questions, 60 marks, 45 minutes per the advertisement structure as mirrored on the official result portals — the mains marks split 60+60+20+60 = 200 plus the 50-mark descriptive) is the statistics-adjacent craft: mean/average-based DI sets, consistency comparisons and percentage-change tables — served by the maths shelf's statistics chapters",
+   "mathSection": "Quantitative Aptitude (prelims) + Data Analysis & Interpretation (mains)",
    "mathUnits": [
     "the IBPS-family census",
     "data interpretation"

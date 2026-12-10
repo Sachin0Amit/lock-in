@@ -1,14 +1,15 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Statistics — the nineteenth book of the Mathematics shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane runs 1-2, 2026-11-29/30) — ch.1 'Data and
- * Its Shapes' + ch.2 'Central Tendency' COMPLETE (6 written lessons); chapters
- * 3-8 planned (25 planned lessons). Lesson ids use the `stat-`
- * prefix (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane runs 1-2 + 10, 2026-11-29/30 +
+ * 2026-12-11) — ch.1 'Data and Its Shapes' + ch.2 'Central Tendency' +
+ * ch.3 'Dispersion' COMPLETE (10 written lessons); chapters 4-8 planned
+ * (21 planned lessons). Lesson ids use the `stat-` prefix.
  *
  * POSITIONING (no-duplication contract): Foundation Mathematics ch. 10
  * 'Data and Graphs' banked the first census; Probability Theory hands
@@ -50,21 +51,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'dispersion',
-    title: 'Dispersion',
-    summary:
-      'The spread priced: range and quartiles (the interquartile range and box plots), mean deviation (its mean-centring minimality proved), variance and standard deviation (the grouped-data engine, the computational formula DERIVED from the definitional one — per house discipline), the coefficient of variation for honest comparison across scales, and the outlier sensitivity census of every measure.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Range, Quartiles and Box Plots',
-      'Mean Deviation',
-      'Variance and Standard Deviation, Derived',
-      'The Coefficient of Variation',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'correlation-and-regression',

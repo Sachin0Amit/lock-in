@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 01:43:53 (Asia/Kolkata)",
+  "generated": "2026-12-11 02:24:33 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19996,7 +19996,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -20435,16 +20435,278 @@
             "slug": "dispersion",
             "title": "Dispersion",
             "summary": "The spread priced: range and quartiles (the interquartile range and box plots), mean deviation (its mean-centring minimality proved), variance and standard deviation (the grouped-data engine, the computational formula DERIVED from the definitional one — per house discipline), the coefficient of variation for honest comparison across scales, and the outlier sensitivity census of every measure.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Range, Quartiles and Box Plots",
-              "Mean Deviation",
-              "Variance and Standard Deviation, Derived",
-              "The Coefficient of Variation"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-range-quartiles-and-box-plots",
+                "number": "3.1",
+                "title": "Range, Quartiles and Box Plots",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7912,
+                "readMins": 40,
+                "concepts": [
+                  "range",
+                  "quartile",
+                  "interquartile range",
+                  "quartile deviation",
+                  "five-number summary",
+                  "box plot",
+                  "outlier fence",
+                  "cumulative frequency ogive"
+                ],
+                "objectives": [
+                  "Compute the range, name the two values that own it, and state why one outlier can inflate it",
+                  "Locate quartiles by the (n+1) convention with linear interpolation and derive the IQR and quartile deviation",
+                  "Compute grouped quartiles from the cumulative-frequency ladder and read them off an ogive",
+                  "Assemble the five-number summary, draw and read a box plot, and judge skew from the median seat",
+                  "Apply the 1.5·IQR fence law to flag outliers and explain why the IQR resists what the range forgives"
+                ],
+                "prerequisites": [
+                  "stat-median-and-mode",
+                  "stat-frequency-distributions-and-their-graphs"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 22,
+                  "callout": 9,
+                  "derivation": 2,
+                  "table": 1,
+                  "figure": 4,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 4,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "stat-mean-deviation",
+                "number": "3.2",
+                "title": "Mean Deviation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8042,
+                "readMins": 40,
+                "concepts": [
+                  "mean deviation",
+                  "absolute deviation",
+                  "deviation about the mean",
+                  "deviation about the median",
+                  "minimality of the median",
+                  "grouped mean deviation",
+                  "class-mark smoothing"
+                ],
+                "objectives": [
+                  "Define the mean deviation $\\text{MD}(a) = \\frac{\\sum |x_i - a|}{n}$ about any anchor $a$ and compute it about the mean and about the median",
+                  "Prove and apply the minimality theorem: $\\sum |x_i - a|$ is minimized at the median, and witness the V-curve on the pinned data",
+                  "Compute the mean deviation of grouped data about the mean, the median and the mode from class marks, and state honestly what class-mark smoothing does to the minimality verdict",
+                  "Explain why the absolute value obstructs calculus (the kink) and why the squared deviation wins the minimization game — the bridge to Lesson 3.3"
+                ],
+                "prerequisites": [
+                  "stat-range-quartiles-and-box-plots",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 25,
+                  "callout": 6,
+                  "derivation": 2,
+                  "table": 2,
+                  "figure": 4,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-variance-and-standard-deviation-derived",
+                "number": "3.3",
+                "title": "Variance and Standard Deviation, Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7554,
+                "readMins": 38,
+                "concepts": [
+                  "variance",
+                  "standard deviation",
+                  "squared deviation",
+                  "the computational formula",
+                  "step-deviation sigma",
+                  "shift invariance",
+                  "scale linearity",
+                  "units law"
+                ],
+                "objectives": [
+                  "Define variance $\\sigma^2 = \\frac{\\sum (x - \\bar{x})^2}{n}$ and standard deviation $\\sigma$, and compute both on ungrouped data by the definitional route",
+                  "Derive the computational identity $\\sigma^2 = \\frac{\\sum x^2}{n} - \\bar{x}^2$ step by step and use it as the examination speed craft",
+                  "Compute the variance of grouped data by the direct route and by the step-deviation route $\\sigma^2 = h^2\\left(\\frac{\\sum fu^2}{n} - \\left(\\frac{\\sum fu}{n}\\right)^2\\right)$, checking that the two agree",
+                  "State and witness the shift law ($\\sigma^2$ is invariant under adding a constant) and the scale law ($\\sigma^2$ scales by $a^2$), and price the outlier penalty that the square imposes",
+                  "Explain why the standard deviation, not the variance, is the reportable spread: the units law and the sampling caveat deferred to estimation"
+                ],
+                "prerequisites": [
+                  "stat-mean-deviation",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 22,
+                  "callout": 6,
+                  "figure": 4,
+                  "derivation": 3,
+                  "table": 2,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-the-coefficient-of-variation",
+                "number": "3.4",
+                "title": "The Coefficient of Variation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7387,
+                "readMins": 37,
+                "concepts": [
+                  "coefficient of variation",
+                  "relative spread",
+                  "consistency",
+                  "unit-free comparison",
+                  "zero-shift trap",
+                  "grouped coefficient of variation",
+                  "more-consistent verdict"
+                ],
+                "objectives": [
+                  "Define the coefficient of variation $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\cdot 100$ and compute it for ungrouped and grouped data",
+                  "Decide the more-consistent verdict between two series from their CVs, and say exactly when the verdict is licensed",
+                  "Diagnose the zero-shift trap: why the same climate shows CV 25% in Celsius and 13.24% in Fahrenheit, and why CV is honest only on ratio scales",
+                  "Compute grouped CVs from reused tables (G1 and the ch.2 40-student table) and rank them by relative spread",
+                  "State the scale law $\\text{CV}(kx) = \\text{CV}(x)$ and the shift law of the CV, and name the failure modes of relative spread"
+                ],
+                "prerequisites": [
+                  "stat-variance-and-standard-deviation-derived",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 22,
+                  "callout": 6,
+                  "derivation": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30895
           },
           {
             "number": 4,
@@ -44923,7 +45185,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 7,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -46379,263 +46641,16 @@
             "slug": "industry-and-capital",
             "title": "Industry and Capital",
             "summary": "The industrial revolution: why Britain first (coal, colonies, capital, the patent culture), the factory system, the steam and steel engines, the railway and telegraph shrinking distance; capitalism’s forms and the workers’ world it made (the condition-of-England question, the new cities, the public-health disasters and reforms); socialism as the century’s answer; and the industrial-military engine that armed the coming imperial scramble — the GS1 register’s political-philosophies line begins here.",
-            "status": "complete",
-            "lessonsWritten": 4,
-            "plannedLessons": [],
-            "lessons": [
-              {
-                "id": "wh-why-britain-first",
-                "number": "7.1",
-                "title": "Why Britain First: the Engines",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7084,
-                "readMins": 35,
-                "concepts": [
-                  "the ten-year hand-off from Waterloo",
-                  "coal islands and colonies",
-                  "the patent culture",
-                  "Newcomen to Watt’s Patent 913",
-                  "the textile machine census",
-                  "coke to puddling iron",
-                  "the railway census",
-                  "the shrinking telegraph world"
-                ],
-                "objectives": [
-                  "Recompute the hand-off: 1825 − 1815 = 10 (Waterloo to Locomotion No 1) and 1851 − 1776 = 75 (Smith to the Great Exhibition)",
-                  "Name the five engines with their pins: coal islands (coal under iron, ports near); colonies (cotton and captive markets, the abolition echo of 6.3 held honestly); capital (Bank of England 1694, 1769 − 1694 = 75); the patent culture (Statute of Monopolies 1624, 1769 − 1624 = 145; the census of 1801 ≈ 9 million England and Wales plus 1.6 million Scotland); the agricultural precondition (enclosure, the Norfolk rotation)",
-                  "Recompute the steam line: Newcomen 1712; Patent 913 of 9 January 1769 (fuel cut about three quarters — one quarter of the coal does the same work); 1775 − 1769 = 6 to Boulton and Watt; 1781 − 1769 = 12 to the rotative patent; 1819 − 1769 = 50 to Watt’s death",
-                  "Recompute the textile ladder: the jenny about 1764; the water frame invented 1765, patented 1769; Cromford 1771 (1771 − 1764 = 7); the mule 1779 (1779 − 1771 = 8); the power loom 1785 (1785 − 1779 = 6; 1785 − 1764 = 21)",
-                  "Recompute the iron line and the iron census of 1850: Darby’s coke 1709 to Cort’s puddling 1784 (1784 − 1709 = 75); about 50 million tons of coal (about 225 million by 1900, 4.5 times); 2,250,000 tons of pig iron with about 50,000 tons of steel ≈ 2.2 percent; about half the world’s pig iron",
-                  "Recompute the railway and telegraph lines: Stockton and Darlington 27 September 1825; the Rainhill trials 6 to 14 October 1829 (£500 prize; Rocket 12 mph average, 30 mph top); Liverpool and Manchester 15 September 1830; 1851 − 1830 = 21 years to 6,336 miles (about 302 miles a year; bursts 1837 to 1838 and 1845 to 1847); the needle telegraph 1837 dominant until 1870 (33 years); Morse 24 May 1844; the durable cable 1866 (1866 − 1837 = 29)"
-                ],
-                "prerequisites": [
-                  "wh-abolition-wave-and-the-echoes"
-                ],
-                "sources": [
-                  "wh-web-engines",
-                  "wh-ncert-canon",
-                  "wh-survey-ground"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 23,
-                  "figure": 6,
-                  "callout": 1,
-                  "terms": 1,
-                  "formula": 5,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "exam": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 2,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 9
-              },
-              {
-                "id": "wh-factory-world-and-its-cities",
-                "number": "7.2",
-                "title": "The Factory World and Its Cities",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 7164,
-                "readMins": 36,
-                "concepts": [
-                  "the factory as machine",
-                  "the clock and the shift",
-                  "the children’s ledger",
-                  "Chadwick’s table",
-                  "the cholera years",
-                  "Snow and the pump",
-                  "Manchester’s doubling stair",
-                  "the census and the Exhibition"
-                ],
-                "objectives": [
-                  "Recompute the frame: 1833 − 1771 = 62 years from Cromford, the first factory village, to the first Factory Act with teeth — and read the factory as machine: power, supervision and the division of labour replacing the season and the task",
-                  "Recompute the Act of 1833’s three bands: under-9s barred from the textile mills; ages 9 to 13 at 48 hours a week limited to 8 hours a day (48 ÷ 8 = 6 days) with two hours of schooling; ages 13 to 18 at 12 hours a day; the first factory inspectorate of four inspectors — and what the textile-only Act did not touch",
-                  "Recompute Chadwick’s July 1842 table and its gaps: Manchester 38 professional, 20 tradesmen, 17 labourers; Liverpool 35, 22, 15; Rutland 52, 41, 38; the gaps 52 − 38 = 14, 38 − 17 = 21, 35 − 15 = 20",
-                  "Recompute the cholera ledger: first cases autumn 1831, the summer 1832 epidemic (Britain 32,000 dead, London 6,536, “King Cholera”), the second epidemic 1848 to 1849, the Public Health Act 1848 (1848 − 1842 = 6), and Snow at the Broad Street pump — more than 500 deaths, the handle removed 8 September, cases already falling",
-                  "Recompute the cities: Manchester under 75,000 (1801) to more than 300,000 (1851) to 600,000 and more (1901), 300000 ÷ 75000 = 4 in 50 years; the mills peaked at 108 in 1853; the municipal borough 1838 (1838 − 1801 = 37); the census of 30 March 1851 counting 17,922,768 in Great Britain (17922768 ÷ 9000000 ≈ 2.0) — the first urban-majority census, over half in towns",
-                  "Recompute the Great Exhibition ledger: 167 days (30 + 30 + 31 + 31 + 30 + 15, 1 May to 15 October 1851); 13,000 exhibits; 6,039,722 visitors (6039722 ÷ 17922768 ≈ 33.7 percent, one third of the census); the reported average day 42,831 (implying about 141 counted days) and the 7 October peak of 109,915; 4.5 million shilling admissions ≈ 74.5 percent; the Crystal Palace about 92,000 m² ≈ 23 acres raised by 5,000 labourers in about five months — and the honest reading: the century’s self-portrait handing its new rich and new poor to 7.3’s debate"
-                ],
-                "prerequisites": [
-                  "wh-why-britain-first"
-                ],
-                "sources": [
-                  "wh-web-factories",
-                  "wh-ncert-canon",
-                  "wh-survey-ground"
-                ],
-                "blockCounts": {
-                  "heading": 6,
-                  "para": 25,
-                  "figure": 7,
-                  "callout": 4,
-                  "terms": 1,
-                  "formula": 5,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "insight": 1,
-                  "warn": 1,
-                  "exam": 2
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 2,
-                  "L4": 2,
-                  "L5": 3,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 11
-              },
-              {
-                "id": "wh-capitalism-socialism-debate",
-                "number": "7.3",
-                "title": "Capitalism, Socialism and the Century’s Debate",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 6882,
-                "readMins": 34,
-                "concepts": [
-                  "the classical voice",
-                  "the Corn Laws repeal",
-                  "Owen’s humane count",
-                  "the protest ladder",
-                  "the Charter’s six points",
-                  "the three petitions",
-                  "the Manifesto and Kapital",
-                  "the Reform Acts’ slow wins"
-                ],
-                "objectives": [
-                  "Date the classical kit: Smith 1776, Malthus 1798 (1798 − 1776 = 22), Ricardo 1817 (1817 − 1776 = 41); the Anti-Corn Law League formed in Manchester 1839 and the Corn Laws repealed June 1846 (1846 − 1839 = 7)",
-                  "Price Owen’s ledger: the eight-hour campaign from 1810 (1816 − 1810 = 6 to the Institute), the day cut from 11 to 10.5 hours, no children under ten, the Institute for the Formation of Character opened 1 January 1816, schooling urged to 12",
-                  "Climb the protest ladder: the Luddites 1811-13 and the Frame Breaking Act 1812; Peterloo 16 August 1819 (about 60,000 gathered; estimates eleven to eighteen dead, four hundred to seven hundred injured); the Combination Acts 1799/1800 repealed 1824 (1824 − 1800 = 24); Tolpuddle 1834 with the pardon of 1836 (1836 − 1834 = 2)",
-                  "Weigh the three petitions: June 1839 over 1.25 million rejected; 1842 3.3 million — about a third of Britain’s adults and 3.3 ÷ 1.25 = 2.64 times the first; 1848 the claimed 5 million discredited when counted",
-                  "Span the socialist answer: the Manifesto written late 1847 as the Communist League’s programme, printed February 1848 London (1848 − 1776 = 72 after Smith); the First International 1864 (1864 − 1848 = 16); Das Kapital 1867 (1867 − 1848 = 19); Marx dies London 1883 (1883 − 1867 = 16)",
-                  "Walk the slow wins: the Reform Acts 1832/1867/1884 (1867 − 1832 = 35, 1884 − 1867 = 17); the ballot 1872 and payment of members 1911 as Charter points landing; and the bridge to 7.4, where the engines go multinational and military"
-                ],
-                "prerequisites": [
-                  "wh-why-britain-first",
-                  "wh-factory-world-and-its-cities"
-                ],
-                "sources": [
-                  "wh-web-debate",
-                  "wh-ncert-canon",
-                  "wh-survey-ground"
-                ],
-                "blockCounts": {
-                  "para": 30,
-                  "callout": 3,
-                  "figure": 6,
-                  "heading": 6,
-                  "example": 2,
-                  "terms": 1,
-                  "formula": 5,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "historical": 1,
-                  "warn": 1,
-                  "insight": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 2,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 9
-              },
-              {
-                "id": "wh-industrial-military-engine",
-                "number": "7.4",
-                "title": "The Industrial-Military Engine",
-                "authoredOn": "unknown",
-                "authoredInCommit": "unknown",
-                "unit": "unknown",
-                "words": 6213,
-                "readMins": 31,
-                "concepts": [
-                  "the spread across continents",
-                  "the Zollverein and the Adler",
-                  "the Waltham system",
-                  "Japan’s state mills",
-                  "the Crimean rehearsal",
-                  "the ironclad race",
-                  "Sedan’s railway armies",
-                  "the conquest engine"
-                ],
-                "objectives": [
-                  "Track the spread: Cromford 1771 to Waltham 1813 (42 years) to the Zollverein 1834 and the Adler 7 December 1835 (1835 − 1834 = 1) to Tomioka 1872 (Brunat commissioned 1870) and Yawata 1901 (1901 − 1872 = 29) to the Trans-Siberian begun 1891",
-                  "Open the steel gate: the 1850 census’s 50,000 of 2,250,000 tons (about 2.2 per cent) and Bessemer’s converter of 1856 (1856 − 1848 = 8 after the Manifesto)",
-                  "Price the Crimean rehearsal: 73,125 + 376,890 = 450,015 dead in 1853 to 1856, disease about 5.2 times the battlefield, the first high-technology conflict (railways, telegraph, photography)",
-                  "Run the industrial wars: Gloire 1859 to Warrior 1860 (1 year) to Hampton Roads 9 March 1862; Gatling patented 4 November 1862; Königgrätz 3 July 1866 (the needle gun); Sedan 1 to 2 September 1870 (1870 − 1866 = 4), the losses 17,000 + 21,000 + 83,000 = 121,000 against about 9,000 German",
-                  "Arm the conquest engine: the Maxim gun of 1884, the first fully automatic machine gun (1884 − 1862 = 22, 1884 − 1866 = 18), ‘the weapon most associated with imperial conquest’",
-                  "Close honestly: the Berlin Conference of 1884 to 1885 opened the Scramble’s rules — and the scramble itself is chapter 8’s whole subject, drawn hollow in the arms timeline by design"
-                ],
-                "prerequisites": [
-                  "wh-why-britain-first",
-                  "wh-factory-world-and-its-cities",
-                  "wh-capitalism-socialism-debate"
-                ],
-                "sources": [
-                  "wh-web-spread",
-                  "wh-web-arms",
-                  "wh-ncert-canon",
-                  "wh-survey-ground"
-                ],
-                "blockCounts": {
-                  "para": 30,
-                  "callout": 2,
-                  "figure": 6,
-                  "heading": 5,
-                  "example": 2,
-                  "terms": 1,
-                  "formula": 5,
-                  "quiz": 1,
-                  "exercises": 1
-                },
-                "calloutTones": {
-                  "historical": 1,
-                  "insight": 1
-                },
-                "quizItems": 5,
-                "exercisesByLevel": {
-                  "L1": 3,
-                  "L2": 3,
-                  "L3": 3,
-                  "L4": 2,
-                  "L5": 2,
-                  "L6": 2
-                },
-                "exerciseQuestions": 15,
-                "termsDefined": 9
-              }
+            "status": "planned",
+            "lessonsWritten": 0,
+            "plannedLessons": [
+              "Why Britain First: the Engines",
+              "The Factory World and Its Cities",
+              "Capitalism, Socialism and the Century’s Debate",
+              "The Industrial-Military Engine"
             ],
-            "words": 27343
+            "lessons": [],
+            "words": 0
           },
           {
             "number": 8,
@@ -82920,14 +82935,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 623,
-      "totalLines": 550998,
+      "srcFilesTracked": 622,
+      "totalLines": 548644,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 508251,
+        "src/data/library (content model + books)": 505897,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -83155,374 +83170,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -83570,10 +83223,10 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 47 researched with mathUnits + coverage maps, 6 adjacent, 11 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 49 researched with mathUnits + coverage maps, 4 adjacent, 11 not-applicable",
       "entries": 64,
-      "researched": 47,
-      "adjacent": 6,
+      "researched": 49,
+      "adjacent": 4,
       "notApplicable": 11,
       "india": 26,
       "intl": 38,
@@ -152280,62 +151933,6 @@
       ]
     },
     {
-      "sha": "60599feedd7aaaecd1a0fb79daeb103e2b34fb5f",
-      "short": "60599fee",
-      "date": "2026-12-10 18:57",
-      "message": "maths: RUN 150 bank — cg ch.2 'Straight Lines' verify-first ground before any prose: m3-02 re-downloaded (47MB, 67pp) + vision-extracted in 6 batches (ref-m3-02.txt consolidated); pins_cg2.py 66/66 ALL GREEN pre-prose (the engine caught 8 pin slips pre-prose: a wrong intersection point corrected to (3/5,8/5) with 3x+2y-5=0, the farthest-member witness rebuilt (lam 37/24 -> 85x+35y-107=0, distance 13sqrt2/5 = |IQ| exactly), rotated-intercept strings fixed, a tautology replaced by the (2,2)->(2.8284271,0) collapse witness); CG_CH02_MASTER_PLAN.md banked (5 seats cg201..205; keys 32041/42310/43012/43102/43120 = the LAST FIVE free distinct-digit keys of the whole shipped library, 391 distinct shipped; the spine line 3x+4y-12=0 cross-seat coherent; the DLD slate palette law carried); five self-contained seat specs banked; the swarm rides next",
-      "filesChanged": 9,
-      "insertions": 1426,
-      "deletions": 0,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 2,
-          "del": 0
-        },
-        {
-          "path": "docs/research/CG_CH02_MASTER_PLAN.md",
-          "add": 122,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/ref-m3-02.txt",
-          "add": 566,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/spec-cg201.md",
-          "add": 112,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/spec-cg202.md",
-          "add": 103,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/spec-cg203.md",
-          "add": 104,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/spec-cg204.md",
-          "add": 103,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/spec-cg205.md",
-          "add": 109,
-          "del": 0
-        },
-        {
-          "path": "scripts/pins_cg2.py",
-          "add": 205,
-          "del": 0
-        }
-      ]
-    },
-    {
       "sha": "0dd43cc2010fa4bd8a2ad58f801beb05401e8f22",
       "short": "0dd43cc2",
       "date": "2026-12-10 19:05",
@@ -152355,247 +151952,6 @@
           "del": 0
         }
       ]
-    },
-    {
-      "sha": "119c72246a31da7792fd0079c4fe91304d83d312",
-      "short": "119c7224",
-      "date": "2026-12-10 19:31",
-      "message": "HSS RUN 12 seat banked: wh704 'The Industrial-Military Engine' — ORCHESTRATOR-WRITTEN after the solo relaunch AND the fast-tier retry both died empty (the sanctioned last resort, the seat-7.3 precedent this same run) — staged saves with the Stage-1 tail rebuilt (placeholder garbage removed, the wh7C->wh7D prefix crossing fixed at 60 call sites, the dollar-figure raw-$ law ridden at 7 occurrences) — 6,047+ counted words, 6 body figures + 3 solution figures (the 450,015 composition bar, the 121,000 Sedan sum bar, the arms-gap ladder), 15 exercises L1..L6, quiz key [2,0,3,1,2] tokens Zollverein/Waltham/Crimea/Koniggratz/Maxim, harness v-wh704 67/67 ALL GREEN incl. the DLD slate palette pin — ALL FOUR SEATS GREEN, the chapter ready for the close-shape assembly",
-      "filesChanged": 2,
-      "insertions": 702,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh704.ts",
-          "add": 523,
-          "del": 0
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/v-wh704.ts",
-          "add": 179,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "b45a608be9f663414a10a1cac75201e80ff6d00d",
-      "short": "b45a608b",
-      "date": "2026-12-10 19:48",
-      "message": "maths: RUN 150 close — the RUN 149 riders PAID IN FULL + cg ch.2 'Straight Lines' STAGED 1 of 5. RIDERS: e2e-cg150-rider ALL PASS on prod-standalone (the dev server OOM-died mid-battery, the honest evidence of the deferral) — 6/6 ch.1 lessons quiz 5/5 live on the pinned keys 43010/40410/42112/23122/14123/13431 with 'You scored 5/5 · perfect' on every lesson, KaTeX clean, figures 11-12/11-12 rendered, no overflow 1280/390, console clean, dark 1.3+1.6 green; the VLM per-lesson sweep rides RUN 151. BANK (60599fee): pins_cg2.py 66/66 ALL GREEN pre-prose (8 pin slips caught: the (3/5,8/5) concurrency fix, the farthest-member 85x+35y-107=0 rebuild at distance 13sqrt2/5 = |IQ|, the rotated-intercept strings, the (2,2)->(2.8284271,0) collapse witness), CG_CH02_MASTER_PLAN.md, ref-m3-02.txt (the m3-02 46.6MB re-download + 6-batch vision extraction of all forms/distance/foot-image/bisectors/concurrency/family ground), five seat specs, keys 32041/42310/43012/43102/43120 = the LAST FIVE free distinct-digit keys of the shipped library. SWARM: the degraded gateway wall again (9 empty deaths, two waves); seat D staged complete by the dying agent and verified GREEN (part-cg204.ts 14,796 words, v-cg204 41/41, key 43102, 8+4 figures, ladder exact); the four remaining seats ride RUN 151 from the banked specs with orchestrator-writes sanctioned. No src/ files touched (assembly waits for all five parts). Ledgers: SOURCE_LOG += cg-ch02-cengage-m3-02 + cg-ch02-web-ground; PROGRESS += run150Extras; pointer re-pointed (the full RUN 151 contract); WORK_INVENTORY regenerated; the battery script + part + harness committed TRACKED (recycle-proof)",
-      "filesChanged": 10,
-      "insertions": 1926,
-      "deletions": 3,
-      "files": [
-        {
-          "path": ".gitignore",
-          "add": 2,
-          "del": 0
-        },
-        {
-          "path": "DETAILED_LOG.md",
-          "add": 1,
-          "del": 0
-        },
-        {
-          "path": "docs/project/PROGRESS.json",
-          "add": 16,
-          "del": 0
-        },
-        {
-          "path": "docs/project/RESUME_POINTER.json",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/project/SOURCE_LOG.md",
-          "add": 12,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 12,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORK_INVENTORY.json",
-          "add": 181,
-          "del": 1
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/part-cg204.ts",
-          "add": 1470,
-          "del": 0
-        },
-        {
-          "path": "docs/research/cg-ch02-wip/v-cg204.ts",
-          "add": 70,
-          "del": 0
-        },
-        {
-          "path": "scripts/e2e-cg150-rider.sh",
-          "add": 160,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "493727d31849e5dba1927789dbe0b14e90cef36b",
-      "short": "493727d3",
-      "date": "2026-12-10 19:48",
-      "message": "merge: FIRST-SHIPPED-STANDS — the hss lane's RUN 12 wh703/wh704 banks land; this lane's RUN 150 close kept (union)",
-      "filesChanged": 0,
-      "insertions": 0,
-      "deletions": 0,
-      "files": []
-    },
-    {
-      "sha": "409abeb47a5a41b8c06413fd6f6760979a7b41f5",
-      "short": "409abeb4",
-      "date": "2026-12-10 19:49",
-      "message": "maths: RUN 150 push record — 493727d3 synced (FIRST-SHIPPED-STANDS merge of the hss wh703/wh704 banks; ls-remote == HEAD == remote main; run ends tree clean, no lesson in flight; no token)",
-      "filesChanged": 1,
-      "insertions": 2,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 2,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "5d940ed4200c3aa1c2734dc9552821397df4832e",
-      "short": "5d940ed4",
-      "date": "2026-12-10 19:33",
-      "message": "HSS RUN 12 close-shape assembly: world-history ch.7 'Industry and Capital' assembled COMPLETE 4 of 4 — ch-07.ts 2,354 lines / 275,556 bytes / exactly 11 DLD colors; the 2284c81f slate migration pass rode DEFENSIVE at 0 remaps x4 (the wh7 parts authored DIRECTLY on slate — the first chapter to ship that way end to end); the cross-part rename guard renamed the 10 shared section-array consts per part (the wh7A/wh7B/wh7C/wh7D namespaces held); book.ts chapter7 import + slot swap + STATUS refresh + the 4 planned-line leaks asserted absent; verify-wh-ch07.ts 141/141 ALL GREEN (Z census: keys 31202/02103/13021/20312 distinct + disjoint from chs 5-6, the prereq chain, 26,965 chapter words)",
-      "filesChanged": 5,
-      "insertions": 2789,
-      "deletions": 24,
-      "files": [
-        {
-          "path": "docs/research/wh-ch07-wip/_ch07_summary.txt",
-          "add": 1,
-          "del": 0
-        },
-        {
-          "path": "scripts/assemble_hss7.py",
-          "add": 257,
-          "del": 0
-        },
-        {
-          "path": "scripts/verify-wh-ch07.ts",
-          "add": 164,
-          "del": 0
-        },
-        {
-          "path": "src/data/library/books/humanities/world-history/book.ts",
-          "add": 13,
-          "del": 24
-        },
-        {
-          "path": "src/data/library/books/humanities/world-history/ch-07.ts",
-          "add": 2354,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "99faaa75b87a03a28fa7e9a87e08e9c40721e04b",
-      "short": "99faaa75",
-      "date": "2026-12-10 19:34",
-      "message": "HSS RUN 12 repair at the WIP source (the RUN 44 law): the five orchestrator-written callouts in wh703/wh704 used the kind:'historical' shorthand — tsc scoped caught them as 5 NEW errors against the Block union; rewritten to the honest {kind:'callout', tone:...} shape, harnesses re-run 67/67 both, re-assembled (ch-07.ts 275,641 bytes), verify-wh-ch07 141/141, scoped tsc 0 NEW on ch-07.ts (the 38 pre-existing on the untouched ch-03.ts stay the honest baseline)",
-      "filesChanged": 4,
-      "insertions": 23,
-      "deletions": 10,
-      "files": [
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh703.ts",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh704.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "src/data/library/books/humanities/world-history/ch-07.ts",
-          "add": 5,
-          "del": 5
-        },
-        {
-          "path": "tsconfig.wh-ch07.json",
-          "add": 13,
-          "del": 0
-        }
-      ]
-    },
-    {
-      "sha": "15761419e04abe869b3cf9b5613a7e68bab283a2",
-      "short": "15761419",
-      "date": "2026-12-10 20:11",
-      "message": "HSS RUN 12 CLOSE: world-history ch.7 'Industry and Capital' COMPLETE 4 of 4 — the geometry pass (19 first-ride overlaps-expanded issues fixed at the part sources: badges moved off bars and lines, the Owen-ledger relayout, the petition bars rescaled to 52px/M, the arms timeline rebuilt with year-carrying labels and the inward hollow Berlin marker, the 450,015 composition bar rescaled to 600px, CLIPs cleared) re-audited to 37 svgs 0 issues; the e2e probes' regex escapes repaired (the quiz matcher /\\d+ question/, the dollar and hygiene regexes byte-exact) and the battery re-ridden on the PROD-standalone server: e2e-wh-ch7 132/132 (four seats x desktop-1280/mobile-390/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no raw dollars, no overflow, console clean); the figure VLM gate ridden honestly — the z-ai vision CLI 401-blocked (missing X-Token after the recycle, logged without credentials), the orchestrator's own vision adjudicated the sampled crops (10 across all six swept lessons, light+dark, 0 defects) atop the deterministic 37/37 detector; the RUN 11 debt riders CLOSED (wh602+wh603 recaptured and adjudicated); the ledgers written (PROGRESS hssRun12, WORKLOG, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated) and the pointer re-pointed to RUN 13 (ch.8 'Nationalism and Imperialism' whole + the ch.9/ch.8/ch.10 registry-debris riders + the ch.7 CLI VLM sweep if the token returns)",
-      "filesChanged": 11,
-      "insertions": 952,
-      "deletions": 199,
-      "files": [
-        {
-          "path": "docs/project/DETAILED_LOG.md",
-          "add": 9,
-          "del": 0
-        },
-        {
-          "path": "docs/project/HSS_AUTHORING_POINTER.json",
-          "add": 3,
-          "del": 3
-        },
-        {
-          "path": "docs/project/PROGRESS.json",
-          "add": 10,
-          "del": 0
-        },
-        {
-          "path": "docs/project/SOURCE_LOG.md",
-          "add": 6,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 15,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORK_INVENTORY.json",
-          "add": 751,
-          "del": 32
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh701.ts",
-          "add": 8,
-          "del": 8
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh702.ts",
-          "add": 2,
-          "del": 2
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh703.ts",
-          "add": 47,
-          "del": 47
-        },
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh704.ts",
-          "add": 22,
-          "del": 25
-        },
-        {
-          "path": "src/data/library/books/humanities/world-history/ch-07.ts",
-          "add": 79,
-          "del": 82
-        }
-      ]
     }
   ],
   "totals": {
@@ -152605,25 +151961,25 @@
     "chaptersWritten": 146,
     "chaptersInProgress": 0,
     "lessonsWritten": 683,
-    "wordsAuthored": 4948108,
-    "termsDefined": 6689,
+    "wordsAuthored": 4951660,
+    "termsDefined": 6692,
     "quizItems": 3415,
     "exerciseQuestions": 7623,
     "blockTotals": {
-      "para": 15752,
-      "callout": 4619,
-      "heading": 4618,
-      "list": 748,
+      "para": 15735,
+      "callout": 4636,
+      "heading": 4640,
+      "list": 752,
       "terms": 994,
       "image": 66,
       "equation": 945,
-      "figure": 2180,
-      "derivation": 1233,
-      "table": 1375,
-      "example": 2801,
+      "figure": 2171,
+      "derivation": 1242,
+      "table": 1381,
+      "example": 2813,
       "quiz": 683,
       "exercises": 686,
-      "formula": 2218,
+      "formula": 2221,
       "algorithm": 241,
       "glossary": 2,
       "definition": 2
