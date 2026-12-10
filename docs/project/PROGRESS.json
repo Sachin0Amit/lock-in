@@ -4436,5 +4436,26 @@
     "gates": "pin_check_wh7.py 127/127 BEFORE prose; verify-wh-ch07 141/141 on the shipped file; scoped tsc 0 NEW on ch-07.ts (38 pre-existing on the untouched ch-03.ts); lint 0 errors; lib:pack + check PASS (683 written, +4 exactly); routes 200 x4; e2e-wh-ch7 132/132 (4 seats x desktop/mobile/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no overflow at 390/1280, console clean); overlaps-expanded 37 svgs 0 issues after the geometry pass (19 first-ride issues fixed at the part sources); sampled visual adjudication 10 crops across all six lessons both themes, 0 defects",
     "recycles": "THE NINTH AND TENTH RECYCLES ridden zero-loss: the sandbox rolled back to 05c6e1d0 twice mid-run erasing the bank + seat commits locally (all pushed lines safe on GitHub); state rebuilt from origin/main each time, strays survived untracked, pins + harnesses re-run green on the restored trees; the FIRST-SHIPPED-STANDS merge ride: the maths RUN 150 line landed mid-close and the close rebased onto it (one marker-resolution slip ridden and repaired forward in the very next commit)",
     "next": "RUN 13 opens ch.8 'Nationalism and Imperialism' whole (4 planned lines + the registry debris riders logged: the 2026-11-17 drive-matcher leak of 18 philosophy chapter titles into ch.9's plannedLessons + ch.8/ch.10 stray lines); the ch.7 full-CLI VLM sweep rides as a rider if the vision token returns"
+  },
+  "run151Extras": {
+    "run": 151,
+    "date": "2026-12-11",
+    "firedFrom": "job 555200, the 02:05 IST fire (trace 1a22818149a09921-cron-agent-loop-202612110435)",
+    "step0": "SSH fail; anonymous fetch afd09d74; DIVERGED (local 1 / remote 4); clean FIRST-SHIPPED-STANDS merge b8c8b167, zero conflicts",
+    "riders": {
+      "vlmSweep": "PAID — 8 z-ai vision CLI calls (6 lessons light + dark 1.3/1.6, 70 figures): 0 garbled, 0 watermark, 0 broken; ~17 visible label-collision sites logged (1.2 carries one severe x-axis pile-up)",
+      "overlapAudit": "expanded audit ridden for the first time on all six ch.1 lessons: 135 flags banked (TEXT/TEXT 36, CLIP/text 24, TEXT/CIRCLE 23, TEXT/LINE 20, TEXT/RECT 15, TEXT/POLYGON 6, TEXT/PATH 5, TEXT/ELLIPSE 4, CLIP/circle 2); per-figure JSONs in docs/research/cg-ch01-wip/_audit151/; the fix-at-source geometry pass rides RUN 152 and does not block the ch.2 close"
+    },
+    "swarm": "8 launches, 6 deaths (B wave-1 empty; C wave-1 + retry + two half-seats empty x4; B retry hit the deadline but STAGED its complete 142,097-byte part) — A and E green first try",
+    "banked": {
+      "cg201": "11,127 w, key 32041, 8 body + 4 solution figures",
+      "cg202": "13,371 w, key 42310, 8 body + 4 solution figures",
+      "cg204": "14,796 w, key 43102 (RUN 150; re-verified v-cg204 41/41)",
+      "cg205": "12,018 w, key 43120, 8 body + 3 solution figures"
+    },
+    "harnesses": "v-cg151.ts 93/93 + v-cg204.ts 41/41 = 134/134 ALL GREEN (the caret masker now covers double-quoted formula:/latex: fields)",
+    "staged": "4 of 5 — cg203 rides RUN 152 (orchestrator-write exhaustively sanctioned: 4 empty deaths this fire, 9 across RUNS 150-151; one fast-tier relaunch MAX first)",
+    "keys": "32041/42310/43102/43120 shipped in the banked parts; 43012 reserved for cg203",
+    "noSrc": "NO src/ files touched this fire (the RUN 149 convention — assembly waits for all five parts)"
   }
 }

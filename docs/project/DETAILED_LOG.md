@@ -4660,3 +4660,11 @@ Plus the key-tuple scan: [4,0,2,1,3], [2,1,4,3,0], [0,3,1,4,2] already shipped e
 - **The chapter:** ch-07.ts 2,351 lines / 275,647 bytes / 11 DLD colors; keys 31202/02103/13021/20312; 26,965 words; the first chapter authored directly on the slate census end to end (0 remaps at assembly).
 - **The gate battery:** verify-wh-ch07 141/141; tsc scoped 0 new; lint 0 errors; lib:pack v70/v71 + check PASS (683 lessons, +4 exactly); routes 200 x4; e2e-wh-ch7 132/132 (prod-standalone, three viewports per seat); overlaps-expanded 37/37 svgs 0 issues; the figure gate by sampled orchestrator-vision (0 defects) with the CLI 401 logged.
 - **Hand-off:** ch.7's close drew the Berlin Conference hollow — ch.8 'Nationalism and Imperialism' opens with it; the registry debris riders (ch.9's 18 philosophy leaks + ch.8/ch.10 stray lines) ride RUN 13's bookkeeping first.
+
+## 2026-12-11 — MATHS RUN 151 (job 555200, 02:05 IST fire)
+- Pull: anonymous fetch; DIVERGED (local 1 / remote 4); FIRST-SHIPPED-STANDS merge b8c8b167, zero conflicts.
+- Riders: VLM sweep PAID (8 CLI calls, 70 figures, 0 garbled/0 watermark/0 broken, ~17 visible label-collision sites); overlap audit ridden first time on ch.1 — 135 flags banked with per-figure JSONs (docs/research/cg-ch01-wip/_audit151/); fix pass rides RUN 152.
+- Swarm: 8 launches, 6 deaths; cg201 (11,127 w) + cg205 (12,018 w) green first try; cg202 staged complete (13,371 w) by its dying agent; cg203 zero bytes x4.
+- Harnesses: v-cg151.ts 93/93 + v-cg204.ts 41/41 = 134/134 ALL GREEN; keys 32041/42310/43102/43120 exact; 43012 reserved.
+- Close: STAGED 4 of 5 per the 35-minute law (no cg203 start with ~27 min left); NO src/ files touched; cg203 rides RUN 152 (orchestrator-write exhaustively sanctioned).
+- Rider debt named: the ch.1 135-flag geometry pass at the cg-ch01-wip part sources.
