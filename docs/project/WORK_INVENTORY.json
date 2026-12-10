@@ -2,11 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-<<<<<<< HEAD
-  "generated": "2026-12-11 01:18:03 (Asia/Kolkata)",
-=======
-  "generated": "2026-12-11 01:40:00 (Asia/Kolkata)",
->>>>>>> ffe68847 (HSS RUN 12 CLOSE: world-history ch.7 'Industry and Capital' COMPLETE 4 of 4 — the geometry pass (19 first-ride overlaps-expanded issues fixed at the part sources: badges moved off bars and lines, the Owen-ledger relayout, the petition bars rescaled to 52px/M, the arms timeline rebuilt with year-carrying labels and the inward hollow Berlin marker, the 450,015 composition bar rescaled to 600px, CLIPs cleared) re-audited to 37 svgs 0 issues; the e2e probes' regex escapes repaired (the quiz matcher /\d+ question/, the dollar and hygiene regexes byte-exact) and the battery re-ridden on the PROD-standalone server: e2e-wh-ch7 132/132 (four seats x desktop-1280/mobile-390/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no raw dollars, no overflow, console clean); the figure VLM gate ridden honestly — the z-ai vision CLI 401-blocked (missing X-Token after the recycle, logged without credentials), the orchestrator's own vision adjudicated the sampled crops (10 across all six swept lessons, light+dark, 0 defects) atop the deterministic 37/37 detector; the RUN 11 debt riders CLOSED (wh602+wh603 recaptured and adjudicated); the ledgers written (PROGRESS hssRun12, WORKLOG, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated) and the pointer re-pointed to RUN 13 (ch.8 'Nationalism and Imperialism' whole + the ch.9/ch.8/ch.10 registry-debris riders + the ch.7 CLI VLM sweep if the token returns))
+  "generated": "2026-12-11 01:43:53 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -152284,7 +152280,6 @@
       ]
     },
     {
-<<<<<<< HEAD
       "sha": "60599feedd7aaaecd1a0fb79daeb103e2b34fb5f",
       "short": "60599fee",
       "date": "2026-12-10 18:57",
@@ -152305,23 +152300,10 @@
         },
         {
           "path": "docs/research/cg-ch02-wip/ref-m3-02.txt",
-=======
-      "sha": "0dd43cc2010fa4bd8a2ad58f801beb05401e8f22",
-      "short": "0dd43cc2",
-      "date": "2026-12-10 19:05",
-      "message": "HSS RUN 12 seat banked: wh703 'Capitalism, Socialism and the Century's Debate' — ORCHESTRATOR-WRITTEN after the solo relaunch died empty AND the fast-tier retry died empty (the sanctioned last resort, the LANG 3.4 precedent), written in staged saves with nine pins-law fixes caught pre-harness (five raw apostrophes, the String.prototype hack replaced with the palette's own violet key, the quiz re-keyed to [1,3,0,2,1] with token-carrying correct options, the 5-caret formula redrawn, the four-times-the-first arithmetic error corrected to 2.64) — 6,666 counted words (floor 6500), 6 body figures + 3 solution figures (the 22-and-41 book bars, the 3.3 million petition bar, the 1848-to-1867 span bar), 15 exercises L1..L6, harness v-wh703 67/67 ALL GREEN incl. the DLD slate palette pin",
-      "filesChanged": 2,
-      "insertions": 752,
-      "deletions": 0,
-      "files": [
-        {
-          "path": "docs/research/wh-ch07-wip/part-wh703.ts",
->>>>>>> ffe68847 (HSS RUN 12 CLOSE: world-history ch.7 'Industry and Capital' COMPLETE 4 of 4 — the geometry pass (19 first-ride overlaps-expanded issues fixed at the part sources: badges moved off bars and lines, the Owen-ledger relayout, the petition bars rescaled to 52px/M, the arms timeline rebuilt with year-carrying labels and the inward hollow Berlin marker, the 450,015 composition bar rescaled to 600px, CLIPs cleared) re-audited to 37 svgs 0 issues; the e2e probes' regex escapes repaired (the quiz matcher /\d+ question/, the dollar and hygiene regexes byte-exact) and the battery re-ridden on the PROD-standalone server: e2e-wh-ch7 132/132 (four seats x desktop-1280/mobile-390/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no raw dollars, no overflow, console clean); the figure VLM gate ridden honestly — the z-ai vision CLI 401-blocked (missing X-Token after the recycle, logged without credentials), the orchestrator's own vision adjudicated the sampled crops (10 across all six swept lessons, light+dark, 0 defects) atop the deterministic 37/37 detector; the RUN 11 debt riders CLOSED (wh602+wh603 recaptured and adjudicated); the ledgers written (PROGRESS hssRun12, WORKLOG, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated) and the pointer re-pointed to RUN 13 (ch.8 'Nationalism and Imperialism' whole + the ch.9/ch.8/ch.10 registry-debris riders + the ch.7 CLI VLM sweep if the token returns))
           "add": 566,
           "del": 0
         },
         {
-<<<<<<< HEAD
           "path": "docs/research/cg-ch02-wip/spec-cg201.md",
           "add": 112,
           "del": 0
@@ -152349,7 +152331,25 @@
         {
           "path": "scripts/pins_cg2.py",
           "add": 205,
-=======
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0dd43cc2010fa4bd8a2ad58f801beb05401e8f22",
+      "short": "0dd43cc2",
+      "date": "2026-12-10 19:05",
+      "message": "HSS RUN 12 seat banked: wh703 'Capitalism, Socialism and the Century's Debate' — ORCHESTRATOR-WRITTEN after the solo relaunch died empty AND the fast-tier retry died empty (the sanctioned last resort, the LANG 3.4 precedent), written in staged saves with nine pins-law fixes caught pre-harness (five raw apostrophes, the String.prototype hack replaced with the palette's own violet key, the quiz re-keyed to [1,3,0,2,1] with token-carrying correct options, the 5-caret formula redrawn, the four-times-the-first arithmetic error corrected to 2.64) — 6,666 counted words (floor 6500), 6 body figures + 3 solution figures (the 22-and-41 book bars, the 3.3 million petition bar, the 1848-to-1867 span bar), 15 exercises L1..L6, harness v-wh703 67/67 ALL GREEN incl. the DLD slate palette pin",
+      "filesChanged": 2,
+      "insertions": 752,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh703.ts",
+          "add": 566,
+          "del": 0
+        },
+        {
           "path": "docs/research/wh-ch07-wip/v-wh703.ts",
           "add": 186,
           "del": 0
@@ -152378,8 +152378,95 @@
       ]
     },
     {
-      "sha": "3b07b3a71e7655fd4ed3d5f2e2d7cd13ad38b018",
-      "short": "3b07b3a7",
+      "sha": "b45a608be9f663414a10a1cac75201e80ff6d00d",
+      "short": "b45a608b",
+      "date": "2026-12-10 19:48",
+      "message": "maths: RUN 150 close — the RUN 149 riders PAID IN FULL + cg ch.2 'Straight Lines' STAGED 1 of 5. RIDERS: e2e-cg150-rider ALL PASS on prod-standalone (the dev server OOM-died mid-battery, the honest evidence of the deferral) — 6/6 ch.1 lessons quiz 5/5 live on the pinned keys 43010/40410/42112/23122/14123/13431 with 'You scored 5/5 · perfect' on every lesson, KaTeX clean, figures 11-12/11-12 rendered, no overflow 1280/390, console clean, dark 1.3+1.6 green; the VLM per-lesson sweep rides RUN 151. BANK (60599fee): pins_cg2.py 66/66 ALL GREEN pre-prose (8 pin slips caught: the (3/5,8/5) concurrency fix, the farthest-member 85x+35y-107=0 rebuild at distance 13sqrt2/5 = |IQ|, the rotated-intercept strings, the (2,2)->(2.8284271,0) collapse witness), CG_CH02_MASTER_PLAN.md, ref-m3-02.txt (the m3-02 46.6MB re-download + 6-batch vision extraction of all forms/distance/foot-image/bisectors/concurrency/family ground), five seat specs, keys 32041/42310/43012/43102/43120 = the LAST FIVE free distinct-digit keys of the shipped library. SWARM: the degraded gateway wall again (9 empty deaths, two waves); seat D staged complete by the dying agent and verified GREEN (part-cg204.ts 14,796 words, v-cg204 41/41, key 43102, 8+4 figures, ladder exact); the four remaining seats ride RUN 151 from the banked specs with orchestrator-writes sanctioned. No src/ files touched (assembly waits for all five parts). Ledgers: SOURCE_LOG += cg-ch02-cengage-m3-02 + cg-ch02-web-ground; PROGRESS += run150Extras; pointer re-pointed (the full RUN 151 contract); WORK_INVENTORY regenerated; the battery script + part + harness committed TRACKED (recycle-proof)",
+      "filesChanged": 10,
+      "insertions": 1926,
+      "deletions": 3,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 181,
+          "del": 1
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg204.ts",
+          "add": 1470,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg204.ts",
+          "add": 70,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg150-rider.sh",
+          "add": 160,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "493727d31849e5dba1927789dbe0b14e90cef36b",
+      "short": "493727d3",
+      "date": "2026-12-10 19:48",
+      "message": "merge: FIRST-SHIPPED-STANDS — the hss lane's RUN 12 wh703/wh704 banks land; this lane's RUN 150 close kept (union)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "409abeb47a5a41b8c06413fd6f6760979a7b41f5",
+      "short": "409abeb4",
+      "date": "2026-12-10 19:49",
+      "message": "maths: RUN 150 push record — 493727d3 synced (FIRST-SHIPPED-STANDS merge of the hss wh703/wh704 banks; ls-remote == HEAD == remote main; run ends tree clean, no lesson in flight; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5d940ed4200c3aa1c2734dc9552821397df4832e",
+      "short": "5d940ed4",
       "date": "2026-12-10 19:33",
       "message": "HSS RUN 12 close-shape assembly: world-history ch.7 'Industry and Capital' assembled COMPLETE 4 of 4 — ch-07.ts 2,354 lines / 275,556 bytes / exactly 11 DLD colors; the 2284c81f slate migration pass rode DEFENSIVE at 0 remaps x4 (the wh7 parts authored DIRECTLY on slate — the first chapter to ship that way end to end); the cross-part rename guard renamed the 10 shared section-array consts per part (the wh7A/wh7B/wh7C/wh7D namespaces held); book.ts chapter7 import + slot swap + STATUS refresh + the 4 planned-line leaks asserted absent; verify-wh-ch07.ts 141/141 ALL GREEN (Z census: keys 31202/02103/13021/20312 distinct + disjoint from chs 5-6, the prereq chain, 26,965 chapter words)",
       "filesChanged": 5,
@@ -152414,8 +152501,8 @@
       ]
     },
     {
-      "sha": "15b43ddcca38c5a5f59e89c2a5e82e197f55b8da",
-      "short": "15b43ddc",
+      "sha": "99faaa75b87a03a28fa7e9a87e08e9c40721e04b",
+      "short": "99faaa75",
       "date": "2026-12-10 19:34",
       "message": "HSS RUN 12 repair at the WIP source (the RUN 44 law): the five orchestrator-written callouts in wh703/wh704 used the kind:'historical' shorthand — tsc scoped caught them as 5 NEW errors against the Block union; rewritten to the honest {kind:'callout', tone:...} shape, harnesses re-run 67/67 both, re-assembled (ch-07.ts 275,641 bytes), verify-wh-ch07 141/141, scoped tsc 0 NEW on ch-07.ts (the 38 pre-existing on the untouched ch-03.ts stay the honest baseline)",
       "filesChanged": 4,
@@ -152440,8 +152527,73 @@
         {
           "path": "tsconfig.wh-ch07.json",
           "add": 13,
->>>>>>> ffe68847 (HSS RUN 12 CLOSE: world-history ch.7 'Industry and Capital' COMPLETE 4 of 4 — the geometry pass (19 first-ride overlaps-expanded issues fixed at the part sources: badges moved off bars and lines, the Owen-ledger relayout, the petition bars rescaled to 52px/M, the arms timeline rebuilt with year-carrying labels and the inward hollow Berlin marker, the 450,015 composition bar rescaled to 600px, CLIPs cleared) re-audited to 37 svgs 0 issues; the e2e probes' regex escapes repaired (the quiz matcher /\d+ question/, the dollar and hygiene regexes byte-exact) and the battery re-ridden on the PROD-standalone server: e2e-wh-ch7 132/132 (four seats x desktop-1280/mobile-390/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no raw dollars, no overflow, console clean); the figure VLM gate ridden honestly — the z-ai vision CLI 401-blocked (missing X-Token after the recycle, logged without credentials), the orchestrator's own vision adjudicated the sampled crops (10 across all six swept lessons, light+dark, 0 defects) atop the deterministic 37/37 detector; the RUN 11 debt riders CLOSED (wh602+wh603 recaptured and adjudicated); the ledgers written (PROGRESS hssRun12, WORKLOG, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated) and the pointer re-pointed to RUN 13 (ch.8 'Nationalism and Imperialism' whole + the ch.9/ch.8/ch.10 registry-debris riders + the ch.7 CLI VLM sweep if the token returns))
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "15761419e04abe869b3cf9b5613a7e68bab283a2",
+      "short": "15761419",
+      "date": "2026-12-10 20:11",
+      "message": "HSS RUN 12 CLOSE: world-history ch.7 'Industry and Capital' COMPLETE 4 of 4 — the geometry pass (19 first-ride overlaps-expanded issues fixed at the part sources: badges moved off bars and lines, the Owen-ledger relayout, the petition bars rescaled to 52px/M, the arms timeline rebuilt with year-carrying labels and the inward hollow Berlin marker, the 450,015 composition bar rescaled to 600px, CLIPs cleared) re-audited to 37 svgs 0 issues; the e2e probes' regex escapes repaired (the quiz matcher /\\d+ question/, the dollar and hygiene regexes byte-exact) and the battery re-ridden on the PROD-standalone server: e2e-wh-ch7 132/132 (four seats x desktop-1280/mobile-390/dark, quiz 5/5 live on the pinned keys, KaTeX 0 errors, no raw dollars, no overflow, console clean); the figure VLM gate ridden honestly — the z-ai vision CLI 401-blocked (missing X-Token after the recycle, logged without credentials), the orchestrator's own vision adjudicated the sampled crops (10 across all six swept lessons, light+dark, 0 defects) atop the deterministic 37/37 detector; the RUN 11 debt riders CLOSED (wh602+wh603 recaptured and adjudicated); the ledgers written (PROGRESS hssRun12, WORKLOG, DETAILED_LOG, SOURCE_LOG provenance, WORK_INVENTORY regenerated) and the pointer re-pointed to RUN 13 (ch.8 'Nationalism and Imperialism' whole + the ch.9/ch.8/ch.10 registry-debris riders + the ch.7 CLI VLM sweep if the token returns)",
+      "filesChanged": 11,
+      "insertions": 952,
+      "deletions": 199,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 751,
+          "del": 32
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh701.ts",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh702.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh703.ts",
+          "add": 47,
+          "del": 47
+        },
+        {
+          "path": "docs/research/wh-ch07-wip/part-wh704.ts",
+          "add": 22,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-07.ts",
+          "add": 79,
+          "del": 82
         }
       ]
     }
