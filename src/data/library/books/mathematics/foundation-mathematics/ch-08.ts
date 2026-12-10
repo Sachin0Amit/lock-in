@@ -755,6 +755,50 @@ export const chapter08: Chapter = {
                     'Hence $7$ — and the reversed order $|2 - 9| = 7$ agrees, as the formula promised.',
                   ],
                   answer: '$7$',
+                    figures: [
+                      {
+                        caption:
+                          'The segment from 2 to 9 on the number line: the amber dots wear the two coordinates, the bracket spans the seven steps between them, and the read-out restates the length this solution cashed — |9 − 2| = |7| = 7, with the reversed order |2 − 9| giving the same 7.',
+                        svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 0 to 10 with amber dots at 2 and 9 and a bracket spanning the seven steps between them, labelled length equals 7">
+  <line x1="40" y1="95" x2="720" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40.0,95.0 52.0,91.0 52.0,99.0" fill="currentColor"/>
+  <polygon points="720.0,95.0 708.0,99.0 708.0,91.0" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="120" y1="87" x2="120" y2="103"/>
+    <line x1="170" y1="87" x2="170" y2="103"/>
+    <line x1="220" y1="87" x2="220" y2="103"/>
+    <line x1="270" y1="87" x2="270" y2="103"/>
+    <line x1="320" y1="87" x2="320" y2="103"/>
+    <line x1="370" y1="87" x2="370" y2="103"/>
+    <line x1="420" y1="87" x2="420" y2="103"/>
+    <line x1="470" y1="87" x2="470" y2="103"/>
+    <line x1="520" y1="87" x2="520" y2="103"/>
+    <line x1="570" y1="87" x2="570" y2="103"/>
+    <line x1="620" y1="87" x2="620" y2="103"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">10</text>
+  <circle cx="220" cy="95" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="570" cy="95" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <g stroke="#d97706" stroke-width="2" fill="none">
+    <line x1="220" y1="117" x2="220" y2="131"/>
+    <line x1="220" y1="124" x2="570" y2="124"/>
+    <line x1="570" y1="117" x2="570" y2="131"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">the seven steps from 2 to 9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="178" font-size="13.5" fill="currentColor" text-anchor="middle">length = |9 − 2| = |7| = 7</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -769,6 +813,25 @@ export const chapter08: Chapter = {
                     'Hence exactly $2$: ray $\\overrightarrow{AB}$ and ray $\\overrightarrow{BA}$.',
                   ],
                   answer: 'two — $\\overrightarrow{AB}$ and $\\overrightarrow{BA}$',
+                    figures: [
+                      {
+                        caption:
+                          'The two rays the pair A, B determines: the teal ray starts at A and runs through B forever; the amber ray starts at B and runs through A forever — different endpoints, opposite directions, so ray AB ≠ ray BA, and exactly these two rays carry the pair’s names.',
+                        svg: `<svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A horizontal path with point A and point B: an amber ray starts at B and runs left through A forever, and a teal ray starts at A and runs right through B forever — two different rays from the same two points">
+  <line x1="510" y1="90" x2="60" y2="90" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="60.0,90.0 72.0,86.0 72.0,94.0" fill="#d97706"/>
+  <line x1="250" y1="90" x2="700" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="700.0,90.0 688.0,94.0 688.0,86.0" fill="#0f766e"/>
+  <circle cx="250" cy="90" r="5.5" fill="currentColor"/>
+  <circle cx="510" cy="90" r="5.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="118" font-size="14" fill="currentColor" text-anchor="middle">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="118" font-size="14" fill="currentColor" text-anchor="middle">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="52" font-size="12.5" fill="#0f766e" text-anchor="middle">ray AB — starts at A, runs through B forever</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="146" font-size="12.5" fill="#b45309" text-anchor="middle">ray BA — starts at B, runs through A forever</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="176" font-size="12.5" fill="currentColor" text-anchor="middle">between A and B the two rays share the same piece — beyond it they part forever</text>
+</svg>`,
+                      },
+                    ],
                 },
                 {
                   q: 'Four points lie in a plane, no three collinear. How many segments do they determine? How many lines?',
@@ -793,6 +856,36 @@ export const chapter08: Chapter = {
                     'Hence $1 + 3 = 4$ lines — six pairs, pooled into four.',
                   ],
                   answer: '$4$ lines',
+                    figures: [
+                      {
+                        caption:
+                          'Why six pairs give only four lines here: P, Q, R sit on one straight line (drawn horizontally), so their three pairs PQ, QR, PR pool into that single line; the pairs PS, QS, RS each own a fresh line through S — 1 + 3 = 4, the pool having absorbed the two duplicate names.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four points: P, Q and R sit on one straight line while S sits off it; that one pooled line plus three fresh lines through S to P, to Q and to R make exactly four lines from six pairs">
+  <line x1="368.5" y1="54.5" x2="121.5" y2="275.5" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="368.5,54.5 362.2,65.5 356.9,59.5" fill="#0f766e"/>
+  <polygon points="121.5,275.5 127.8,264.5 133.1,270.5" fill="#0f766e"/>
+  <line x1="346.0" y1="54.5" x2="294.0" y2="275.5" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="346.0,54.5 347.1,67.1 339.4,65.3" fill="#d97706"/>
+  <polygon points="294.0,275.5 292.9,262.9 300.6,264.7" fill="#d97706"/>
+  <line x1="323.5" y1="54.5" x2="466.5" y2="275.5" stroke="#166534" stroke-width="1.8"/>
+  <polygon points="323.5,54.5 333.4,62.4 326.7,66.7" fill="#166534"/>
+  <polygon points="466.5,275.5 456.6,267.6 463.3,263.3" fill="#166534"/>
+  <line x1="90" y1="250" x2="590" y2="250" stroke="currentColor" stroke-width="2"/>
+  <polygon points="90.0,250.0 102.0,246.0 102.0,254.0" fill="currentColor"/>
+  <polygon points="590.0,250.0 578.0,254.0 578.0,246.0" fill="currentColor"/>
+  <circle cx="150" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="276" font-size="14" fill="currentColor" text-anchor="middle">P</text>
+  <circle cx="300" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="276" font-size="14" fill="currentColor" text-anchor="middle">Q</text>
+  <circle cx="450" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="276" font-size="14" fill="currentColor" text-anchor="middle">R</text>
+  <circle cx="340" cy="80" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="84" font-size="14" fill="currentColor" text-anchor="middle">S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="56" font-size="12.5" fill="currentColor" text-anchor="middle">three fresh lines, all through S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="306" font-size="12.5" fill="currentColor" text-anchor="middle">the one line through P, Q, R</text>
+</svg>`,
+                      },
+                    ],
                 },
                 {
                   q: 'Three lines in a plane, no two parallel and not all through one point: what is the greatest number of intersection points they can have? What is the arrangement called if all three DO pass through one point?',
@@ -827,6 +920,29 @@ export const chapter08: Chapter = {
                     'Hence $l \\parallel m$ (parallel); $m$ and $n$ intersecting.',
                   ],
                   answer: '$l$ and $m$ parallel; $m$ and $n$ intersecting',
+                    figures: [
+                      {
+                        caption:
+                          'The two verdicts of this solution side by side: l and m keep the same lean with a constant gap — no common point, parallel; m and n cross at exactly one point, P — intersecting. (The window crops n before it could reach l; the named pair is m and n.)',
+                        svg: `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallel lines l and m with a constant gap and no common point, and a third line n crossing m at exactly one labelled point P">
+  <line x1="80" y1="150" x2="620" y2="90" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="80.0,150.0 91.5,144.7 92.4,152.7" fill="currentColor"/>
+  <polygon points="620.0,90.0 608.5,95.3 607.6,87.3" fill="currentColor"/>
+  <line x1="80" y1="230" x2="620" y2="170" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="80.0,230.0 91.5,224.7 92.4,232.7" fill="currentColor"/>
+  <polygon points="620.0,170.0 608.5,175.3 607.6,167.3" fill="currentColor"/>
+  <line x1="270" y1="200" x2="450" y2="20" stroke="#0f766e" stroke-width="2"/>
+  <polygon points="270.0,200.0 275.7,188.7 281.3,194.3" fill="#0f766e"/>
+  <polygon points="450.0,20.0 444.3,31.3 438.7,25.7" fill="#0f766e"/>
+  <circle cx="350" cy="120" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="148" font-size="13.5" fill="currentColor" text-anchor="middle">P</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="96" font-size="14" fill="currentColor" text-anchor="start">m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="176" font-size="14" fill="currentColor" text-anchor="start">l</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="30" font-size="14" fill="#0f766e" text-anchor="start">n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">l and m: no common point — parallel;  m and n: exactly one common point, P — intersecting</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -851,6 +967,28 @@ export const chapter08: Chapter = {
                     'Hence $380$ m — the shaft measured once, direction discarded.',
                   ],
                   answer: '$380$ m',
+                    figures: [
+                      {
+                        caption:
+                          'The mineral shaft as a vertical segment: the platform at +260 m and the working at −120 m wear their signed names, the zero level sits between them — 234 px above the working’s side, 108 px below the platform’s, the 260:120 ratio kept at 0.9 px per metre — and the bracket spans the whole segment: |260 − (−120)| = |380| = 380 m.',
+                        svg: `<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical segment for the mineral shaft: the platform at plus 260 metres on top, the working at minus 120 metres at the bottom, the zero level marked between them, and a bracket spanning the whole segment labelled 380 metres">
+  <line x1="200" y1="70" x2="200" y2="412" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="200" cy="70" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="200" cy="412" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="192" y1="304" x2="208" y2="304" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="76" font-size="12.5" fill="currentColor" text-anchor="end">+260 m — the platform</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="418" font-size="12.5" fill="currentColor" text-anchor="end">−120 m — the working</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="308" font-size="12.5" fill="currentColor" text-anchor="start">0</text>
+  <g stroke="#d97706" stroke-width="2" fill="none">
+    <line x1="208" y1="70" x2="260" y2="70"/>
+    <line x1="260" y1="70" x2="260" y2="412"/>
+    <line x1="208" y1="412" x2="260" y2="412"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="228" font-size="12.5" fill="currentColor" text-anchor="start">the shaft’s length</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="252" font-size="13.5" fill="#b45309" text-anchor="start">|260 − (−120)| = |380| = 380 m</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -877,6 +1015,30 @@ export const chapter08: Chapter = {
                     'Hence exactly three lines, pairwise meetings exactly at the three points — the triangle\u2019s sides were there all along, waiting for the cap.',
                   ],
                   answer: 'exactly $3$ lines; they meet pairwise exactly at $A$, $B$, $C$',
+                    figures: [
+                      {
+                        caption:
+                          'The three lines this solution counts: one through A and B, one through B and C, one through C and A — exactly three, since a fourth would have to hold all three points; and each pair of lines shares exactly one of the three points, so the pairwise meetings land exactly at A, B and C.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three non-collinear points A, B and C with exactly three straight lines through the pairs AB, BC and CA, each pair of lines meeting exactly at one of the three points">
+  <line x1="146.0" y1="87.0" x2="614.0" y2="113.0" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="146.0,87.0 158.2,83.7 157.8,91.7" fill="#d97706"/>
+  <polygon points="614.0,113.0 601.8,116.3 602.2,108.3" fill="#d97706"/>
+  <line x1="587.0" y1="87.5" x2="353.0" y2="282.5" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="587.0,87.5 580.3,98.3 575.2,92.1" fill="#0f766e"/>
+  <polygon points="353.0,282.5 359.7,271.7 364.8,277.9" fill="#0f766e"/>
+  <line x1="407.0" y1="285.5" x2="173.0" y2="64.5" stroke="#166534" stroke-width="1.8"/>
+  <polygon points="407.0,285.5 395.5,280.2 401.0,274.4" fill="#166534"/>
+  <polygon points="173.0,64.5 184.5,69.8 179.0,75.6" fill="#166534"/>
+  <circle cx="200" cy="90" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="68" font-size="14" fill="currentColor" text-anchor="middle">A</text>
+  <circle cx="560" cy="110" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="140" font-size="14" fill="currentColor" text-anchor="middle">B</text>
+  <circle cx="380" cy="260" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="296" font-size="14" fill="currentColor" text-anchor="middle">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="40" font-size="12.5" fill="currentColor" text-anchor="middle">exactly three lines — one through each pair — and their pairwise meetings land exactly at A, B and C</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },

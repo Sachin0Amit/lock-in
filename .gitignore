@@ -1457,3 +1457,7 @@ server.log
 !/scripts/verify-qchem-ch01.ts
 !/scripts/e2e-qchem1.sh
 !/scripts/e2e-qchem-lesson.page.js
+!/scripts/verify-fm-81-figures.py
+!/scripts/fig81-e2e.mjs
+!/scripts/gen-fm81-figures.py
+!/scripts/patch-fm81-figures.py

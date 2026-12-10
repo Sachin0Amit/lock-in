@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 06:39:05 (Asia/Kolkata)",
+  "generated": "2026-12-10 10:21:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2278,8 +2278,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5245,
-                "readMins": 26,
+                "words": 5578,
+                "readMins": 28,
                 "concepts": [
                   "Point as pure location",
                   "The line — breadthless and endless",
@@ -2610,7 +2610,7 @@
                 "termsDefined": 14
               }
             ],
-            "words": 27479
+            "words": 27812
           },
           {
             "number": 9,
@@ -80814,14 +80814,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 615,
-      "totalLines": 523083,
+      "srcFilesTracked": 616,
+      "totalLines": 526723,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 480336,
+        "src/data/library (content model + books)": 483976,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -147915,6 +147915,172 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "52df6060045e0be387a8682f30572bca0207288f",
+      "short": "52df6060",
+      "date": "2026-12-10 01:09",
+      "message": "exam-gap RUN 9 run-end: chemistry/quantum-chemistry ch.1 'The Chemical Origins of Quantum' CLOSED COMPLETE 5 of 5 — the ALL-SUBJECTS rotation slot 10 (the book's FIRST written chapter; the chemistry-lane collision check NEGATIVE at STATE time: they hold foundation-chemistry ch.4, quantum-chemistry is 8th in their registry order) — 1.1 'The Crisis Registers' 6,513 words 60/60 key [1,3,2,0,4]; 1.2 'Bohr's Chemical Seed' 6,720 words 85/85 key [3,1,2,4,0]; 1.3 'The Wave Honesty' 6,017 words 57/57 key [0,4,1,3,2]; 1.4 'The Dual Register' 6,879 words 58/58 key [4,2,0,3,1]; 1.5 'Experimental Facts in Favour of Bohr's Theory' 6,093 words 55/55 key [2,4,1,0,3]; 32,222 chapter words; pin_check_qchem1 128/128 GREEN pre-prose (7 real catches incl. the virial pair KE_1 = 13.598287 eV and the confinement floor = KE_1/4; 3 key tuples re-keyed library-fresh); assemble_qchem1.py -> ch-01.ts 345,033 chars + book.ts swap STATUS IN-PROGRESS; verify-qchem-ch01 51/51 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack 648 written (+5 exactly), routes 200 x5 (prod standalone after 2 dev-OOM kills), SVG audit 19 SVGs / 0 issues after the 21-finding cycle (the REAL catch: the Moseley marked points re-derived to the pinned sqrt(nu) values; the audit script's prefix-case list extended with the exam-gap book routes), e2e-qchem1 180 PASS / 0 FAIL (the dark-mode toggle moved before the dark runs — the run-8 ordering bug fixed), coverage 807/807, toc 4023/4023; the gateway wall 6th fire BUT seat B landed green first-try (85/85, the wall's first breach) and seat D verified from staged remains (58/58); A/C/E orchestrator-solo; RESEARCH DUTY: the NEW-DISCIPLINE chemistry flagship verification — icho upgraded adjacent->researched (official IChO theoretical syllabus, the hydrogen-atom section verbatim) + csir-net-chem ADDED researched (official CSIR HRDG Chemical Science syllabus, the quantum-mechanics line verbatim); 64 exams / 47 researched; ledgers WORKLOG + PROGRESS + SOURCE_LOG + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> slot 1 mathematics/statistics ch.3 'Dispersion' (the cycle restarts, the maths-lane collision check named at STATE time)",
+      "filesChanged": 31,
+      "insertions": 13673,
+      "deletions": 4289,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 16
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 25,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4278,
+          "del": 4207
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 448,
+          "del": 41
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/part-qchemA.ts",
+          "add": 690,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/part-qchemB.ts",
+          "add": 670,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/part-qchemC.ts",
+          "add": 695,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/part-qchemD.ts",
+          "add": 692,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/part-qchemE.ts",
+          "add": 681,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/pin_check_qchem1.py",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/spec-qchemA.md",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/spec-qchemB.md",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/spec-qchemC.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/spec-qchemD.md",
+          "add": 66,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/spec-qchemE.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/v-qchemA.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/v-qchemB.ts",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/v-qchemC.ts",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/v-qchemD.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/qchem-ch01-wip/v-qchemE.ts",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_qchem1.py",
+          "add": 205,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem-lesson.page.js",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-qchem1.sh",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-qchem-ch01.ts",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/book.ts",
+          "add": 8,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/chemistry/quantum-chemistry/ch-01.ts",
+          "add": 3477,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -147924,7 +148090,7 @@
     "chaptersWritten": 139,
     "chaptersInProgress": 0,
     "lessonsWritten": 648,
-    "wordsAuthored": 4659241,
+    "wordsAuthored": 4659574,
     "termsDefined": 6338,
     "quizItems": 3240,
     "exerciseQuestions": 7318,
