@@ -247,7 +247,7 @@ section('Z5-wiring', () => {
   const stillPlanned = databaseManagementSystems.chapters.filter((c) => c.status === 'planned')
   ok(stillPlanned.length === 8, `${stillPlanned.length} chapters still planned (expected 8: ch.3-10)`)
   const remaining = databaseManagementSystems.chapters.reduce((n, c) => n + (c.plannedLessons?.length ?? 0), 0)
-  ok(remaining === 30, `remaining planned lessons ${remaining} !== 30 (the 42-lesson plan: 40 original + the banked ch.1 and ch.2 review appends, minus the twelve shipped)`)
+  ok(remaining === 31, `remaining planned lessons ${remaining} !== 31 (the 43-lesson plan: 40 original + the three banked review appends, minus the twelve shipped — advanced at the RUN 45 bank)`)
   const written = databaseManagementSystems.chapters.reduce((n, c) => n + (c.lessons?.length ?? 0), 0)
   ok(written === 12, `written lessons in book ${written} !== 12 (ch.1 + ch.2, six each)`)
   // global id uniqueness across the whole library barrel
