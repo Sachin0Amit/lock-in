@@ -44,7 +44,7 @@ const wh7CF1 = (): string => {
   b.push(wh7CLine(70, 190, 690, 190, c73.ink, 2.5))
   for (let y = 1770; y <= 1850; y += 10) {
     b.push(wh7CLine(X(y), 190, X(y), 196, c73.sep, 1.6))
-    b.push(wh7CTxt(X(y), 210, `${y}`, 11, c73.mid))
+    b.push(wh7CTxt(X(y), 218, `${y}`, 11, c73.mid))
   }
   const ev = [
     { yr: 1776, ring: c73.green, l1: 'Smith, The Wealth of Nations', above: true },
@@ -73,11 +73,11 @@ const wh7CF2 = (): string => {
     { label: 'the eight-hour demand of 1810', hours: 8, color: c73.teal, y: 150 },
   ]
   rows.forEach((r) => {
-    b.push(wh7CTxt(56, r.y + 14, r.label, 12, c73.ink, 'end', '600'))
-    b.push(wh7CRect(64, r.y, r.hours * 22, 26, r.color, '', 0))
-    b.push(wh7CTxt(64 + r.hours * 22 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
+    b.push(wh7CTxt(8, r.y + 14, r.label, 12, c73.ink, 'start', '600'))
+    b.push(wh7CRect(190, r.y, r.hours * 20, 26, r.color, '', 0))
+    b.push(wh7CTxt(190 + r.hours * 20 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
   })
-  b.push(wh7CLine(64, 36, 64, 188, c73.sep, 1.6))
+  b.push(wh7CLine(190, 36, 190, 188, c73.sep, 1.6))
   /* the right panel: the New Lanark dates */
   b.push(wh7CLine(500, 44, 500, 178, c73.sep, 2))
   b.push(wh7CBadge(500, 56, '1', c73.amber))
@@ -89,7 +89,7 @@ const wh7CF2 = (): string => {
   b.push(wh7CBadge(500, 168, '3', c73.teal))
   b.push(wh7CTxt(516, 164, 'no children under ten in the mills;', 12, c73.ink, 'start', '600'))
   b.push(wh7CTxt(516, 180, 'schooling urged to age 12', 11.5, c73.mid, 'start'))
-  b.push(wh7CTxt(240, 214, 'hours to scale at 22 px per hour', 11, c73.mid))
+  b.push(wh7CTxt(240, 214, 'hours to scale at 20 px per hour', 11, c73.mid))
   return wh7CSvg(740, 232, 'Owen’s ledger: the working day cut from 11 to 10.5 hours against the eight-hour demand of 1810, and the New Lanark dates', b.join(''))
 }
 
@@ -124,20 +124,20 @@ const wh7CF4 = (): string => {
     { x: 530, millions: 5, color: c73.amber, label: '1848', value: 'the claimed 5 million' },
   ]
   bars.forEach((r) => {
-    const h = r.millions * 60
+    const h = r.millions * 52
     if (r.millions === 5) {
       b.push(`<rect x="${r.x}" y="${base - h}" width="90" height="${h}" rx="4" fill="none" stroke="${r.color}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
     } else {
       b.push(wh7CRect(r.x, base - h, 90, h, r.color, '', 0))
     }
-    b.push(wh7CTxt(r.x + 45, base - h - 26, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
+    b.push(wh7CTxt(r.x + 45, base - h - 10, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
     b.push(wh7CTxt(r.x + 45, base + 20, r.label, 12, c73.ink, 'middle', '600'))
   })
   b.push(wh7CLine(110, base, 660, base, c73.ink, 2.5))
-  b.push(wh7CTxt(660, 288, '60 px = one million signatures', 11, c73.mid, 'end'))
+  b.push(wh7CTxt(110, 340, '52 px = one million signatures', 11, c73.mid, 'start'))
   b.push(wh7CTxt(110, 30, 'the three great petitions, to scale', 12, c73.ink, 'start', '700'))
   b.push(wh7CTxt(110, 48, 'the 1842 petition was about a third of Britain’s adults', 11.5, c73.mid, 'start'))
-  return wh7CSvg(740, 330, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
+  return wh7CSvg(740, 356, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
 }
 
 /* F5 — the Manifesto-to-Kapital span, with the First International     */
@@ -145,24 +145,24 @@ const wh7CF5 = (): string => {
   const b: string[] = []
   const x0 = 140, x1 = 540
   const pxPerYear = (x1 - x0) / 19
-  b.push(wh7CRect(x0, 118, x1 - x0, 26, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 118, x0, 144, c73.red, 3))
-  b.push(wh7CLine(x1, 118, x1, 144, c73.orange, 3))
-  b.push(wh7CBadge(x0, 131, 'A', c73.red))
-  b.push(wh7CBadge(x1, 131, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 96, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x0, 112, 'February 1848, London', 11.5, c73.mid))
-  b.push(wh7CTxt(x1, 96, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x1, 112, 'volume one, 1867', 11.5, c73.mid))
-  b.push(wh7CTxt((x0 + x1) / 2, 135, '19 years between the two books', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CRect(x0, 128, x1 - x0, 22, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 128, x0, 150, c73.red, 3))
+  b.push(wh7CLine(x1, 128, x1, 150, c73.orange, 3))
+  b.push(wh7CBadge(x0, 106, 'A', c73.red))
+  b.push(wh7CBadge(x1, 106, 'B', c73.orange))
+  b.push(wh7CTxt(x0, 66, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x0, 82, 'February 1848, London', 11.5, c73.mid))
+  b.push(wh7CTxt(x1, 66, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x1, 82, 'volume one, 1867', 11.5, c73.mid))
+  b.push(wh7CTxt((x0 + x1) / 2, 178, '19 years between the two books', 12, c73.ink, 'middle', '700'))
   const xi = x0 + 16 * pxPerYear
-  b.push(wh7CBadge(xi, 170, 'C', c73.teal))
-  b.push(wh7CTxt(xi, 192, 'the First International, 1864', 11.5, c73.ink, 'middle'))
-  b.push(wh7CArrow(x1 + 6, 131, 690, 131, c73.sep, 2))
-  b.push(wh7CTxt(660, 112, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(660, 152, '16 years after Kapital', 11, c73.mid, 'middle'))
-  b.push(wh7CTxt(140, 218, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 238, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx’s death in 1883 beyond it', b.join(''))
+  b.push(wh7CBadge(xi, 214, 'C', c73.teal))
+  b.push(wh7CTxt(xi + 22, 219, 'the First International, 1864', 11.5, c73.ink, 'start'))
+  b.push(wh7CArrow(x1 + 6, 139, 690, 139, c73.sep, 2))
+  b.push(wh7CTxt(660, 108, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
+  b.push(wh7CTxt(660, 158, '16 years after Kapital', 11, c73.mid, 'middle'))
+  b.push(wh7CTxt(140, 240, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 254, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx\u2019s death in 1883 beyond it', b.join(''))
 }
 
 /* F6 — the Reform Acts stair: 1832, 1867, 1884                          */
@@ -177,14 +177,14 @@ const wh7CF6 = (): string => {
     const yBase = 200
     b.push(wh7CRect(s.x, s.top, 160, yBase - s.top, c73.panel, '', 0))
     b.push(wh7CLine(s.x, s.top, s.x + 160, s.top, s.ring, 3))
-    b.push(wh7CBadge(s.x + 24, s.top + 22, `${i + 1}`, s.ring))
-    b.push(wh7CTxt(s.x + 80, s.top + 27, s.yr, 14, c73.ink, 'middle', '700'))
-    b.push(wh7CTxt(s.x + 80, s.top + 48, s.l1, 12, c73.ink, 'middle', '600'))
-    b.push(wh7CTxt(s.x + 80, yBase + 20, s.l2, 11.5, c73.mid, 'middle'))
-    b.push(wh7CTxt(s.x + 80, yBase + 36, s.l3, 11.5, c73.mid, 'middle'))
-    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 12, s.x + 200, s.top + 12, c73.sep, 2))
+    b.push(wh7CBadge(s.x + 24, s.top - 14, `${i + 1}`, s.ring))
+    b.push(wh7CTxt(s.x + 44, s.top - 9, s.yr, 14, c73.ink, 'start', '700'))
+    b.push(wh7CTxt(s.x + 80, yBase + 22, s.l1, 12, c73.ink, 'middle', '600'))
+    b.push(wh7CTxt(s.x + 80, yBase + 40, s.l2, 11.5, c73.mid, 'middle'))
+    b.push(wh7CTxt(s.x + 80, yBase + 56, s.l3, 11.5, c73.mid, 'middle'))
+    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 14, s.x + 200, s.top + 14, c73.sep, 2))
   })
-  return wh7CSvg(740, 250, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
+  return wh7CSvg(740, 268, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
 }
 
 /* ================= OPENING ================= */
@@ -375,25 +375,25 @@ const wh7CS2 = (): string => {
   })
   b.push(`<rect x="66" y="164" width="550" height="26" rx="4" fill="none" stroke="${c73.amber}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
   b.push(wh7CTxt(58, 181, '1848', 12, c73.ink, 'end', '600'))
-  b.push(wh7CTxt(628, 181, 'the claimed 5 million — discredited when counted', 11.5, c73.amber, 'start', '600'))
-  b.push(wh7CTxt(66, 210, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 224, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
+  b.push(wh7CTxt(66, 206, 'the claimed five million of 1848 — discredited when the clerks counted', 11.5, c73.amber, 'start', '600'))
+  b.push(wh7CTxt(66, 224, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 236, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
 }
 
 /* S3 — the 1848-to-1867 span bar                                       */
 const wh7CS3 = (): string => {
   const b: string[] = []
   const x0 = 150, w = 19 * 22
-  b.push(wh7CRect(x0, 62, w, 28, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 56, x0, 96, c73.red, 3))
-  b.push(wh7CLine(x0 + w, 56, x0 + w, 96, c73.orange, 3))
-  b.push(wh7CBadge(x0, 76, 'A', c73.red))
-  b.push(wh7CBadge(x0 + w, 76, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 40, 'the Manifesto, February 1848', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w, 40, 'Das Kapital, 1867', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w / 2, 80, '19 years', 12.5, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(150, 128, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 144, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
+  b.push(wh7CRect(x0, 66, w, 28, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 66, x0, 94, c73.red, 3))
+  b.push(wh7CLine(x0 + w, 66, x0 + w, 94, c73.orange, 3))
+  b.push(wh7CBadge(x0, 48, 'A', c73.red))
+  b.push(wh7CBadge(x0 + w, 48, 'B', c73.orange))
+  b.push(wh7CTxt(x0 + 22, 53, 'the Manifesto, February 1848', 11.5, c73.ink, 'start', '600'))
+  b.push(wh7CTxt(x0 + w - 22, 53, 'Das Kapital, 1867', 11.5, c73.ink, 'end', '600'))
+  b.push(wh7CTxt(x0 + w / 2, 112, '19 years', 12.5, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(150, 134, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 150, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
 }
 
 /* ================= EXERCISES ================= */

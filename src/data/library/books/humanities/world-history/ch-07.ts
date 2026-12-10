@@ -184,9 +184,9 @@ const wh7AF4 = (): string => {
   b.push(wh7ALine(px(1764) - 13, 230, px(1785) + 13, 230, c71.green, 2.5))
   b.push(wh7ATxt(485, 214, 'the textile line, 1764 to 1785', 12, c71.green, 'start', '700'))
   for (const yr of [1764, 1769, 1771, 1779, 1785]) b.push(wh7ADot(px(yr), 230, c71.green, 5))
-  b.push(wh7ATxt(px(1764), 244, 'jenny 1764', 11.5, c71.ink, 'end'))
-  b.push(wh7ATxt(px(1771), 244, 'Cromford 1771', 11.5, c71.ink))
-  b.push(wh7ATxt(px(1785), 244, 'power loom 1785', 11.5, c71.ink, 'start'))
+  b.push(wh7ATxt(px(1764), 252, 'jenny 1764', 11.5, c71.ink, 'end'))
+  b.push(wh7ATxt(px(1771), 252, 'Cromford 1771', 11.5, c71.ink))
+  b.push(wh7ATxt(px(1785), 252, 'power loom 1785', 11.5, c71.ink, 'start'))
   b.push(wh7ATxt(px(1769), 266, 'water frame 1769', 11.5, c71.green, 'end', '700'))
   b.push(wh7ATxt(px(1779), 266, 'mule 1779', 11.5, c71.green, 'middle', '700'))
   b.push(wh7ALine(px(1709) - 13, 320, px(1784) + 13, 320, c71.amber, 2.5))
@@ -450,14 +450,14 @@ const wh7AS3 = (): string => {
   const b: string[] = []
   b.push(wh7ABox(130, 14, 480, 44, c71.panel, c71.ink))
   b.push(wh7ATxt(370, 42, 'The 6,336-mile span: 21 years of construction', 13, c71.ink))
-  b.push(wh7ATxt(280, 106, '1837 to 1838', 11.5, c71.amber, 'middle', '700'))
-  b.push(wh7ATxt(460, 106, '1845 to 1847', 11.5, c71.amber, 'middle', '700'))
-  b.push(wh7ALine(280, 110, 280, 120, c71.amber, 1.4))
-  b.push(wh7ALine(460, 110, 460, 120, c71.amber, 1.4))
+  b.push(wh7ATxt(280, 94, '1837 to 1838', 11.5, c71.amber, 'middle', '700'))
+  b.push(wh7ATxt(460, 94, '1845 to 1847', 11.5, c71.amber, 'middle', '700'))
+  b.push(wh7ALine(280, 100, 280, 118, c71.amber, 1.4))
+  b.push(wh7ALine(460, 100, 460, 118, c71.amber, 1.4))
   b.push(wh7ARect(100, 120, 504, 46, c71.panel, c71.tealInk, 2))
   b.push(wh7ARect(268, 120, 24, 46, c71.amber, c71.amber, 1.6))
   b.push(wh7ARect(436, 120, 48, 46, c71.amber, c71.amber, 1.6))
-  b.push(wh7ATxt(352, 148, '6,336 miles open by the 1851 census', 12.5, c71.ink, 'middle', '700'))
+  b.push(wh7ATxt(352, 78, '6,336 miles open by the 1851 census', 12.5, c71.ink, 'middle', '700'))
   b.push(wh7ALine(100, 166, 100, 178, c71.ink, 1.4))
   b.push(wh7ALine(604, 166, 604, 178, c71.ink, 1.4))
   b.push(wh7ATxt(100, 192, '1830', 11.5, c71.ink))
@@ -804,7 +804,7 @@ const wh7BF4 = (): string => {
   b.push(wh7BLine(488, 194, 488, 148, c72.green, 1.4, '4 4'))
   b.push(wh7BTxt(468, 122, '1848 to 1849: the second epidemic', 12, c72.green, 'middle', '700'))
   b.push(wh7BTxt(468, 140, 'the Public Health Act, 1848', 11, c72.ink))
-  b.push(wh7BTxt(468, 158, '1848 \u2212 1842 = 6 years after Chadwick\u2019s table', 11, c72.amber))
+  b.push(wh7BTxt(478, 158, '1848 \u2212 1842 = 6 years after Chadwick\u2019s table', 11, c72.amber, 'end'))
   b.push(wh7BDot(632, 200, c72.red, 6))
   b.push(wh7BLine(632, 206, 632, 240, c72.red, 1.4, '4 4'))
   b.push(wh7BTxt(596, 258, 'September 1854: Snow at the pump', 12, c72.red, 'middle', '700'))
@@ -829,7 +829,7 @@ const wh7BF5 = (): string => {
   b.push(wh7BTxt(390, 192, 'more than 300,000', 12, c72.ink, 'middle', '700'))
   b.push(wh7BTxt(390, 352, '1851', 12, c72.ink))
   b.push(wh7BRect(490, 78, 120, 252, c72.amber, c72.amber, 1.6))
-  b.push(wh7BTxt(550, 66, '600,000 and more', 12, c72.ink, 'middle', '700'))
+  b.push(wh7BTxt(550, 72, '600,000 and more', 12, c72.ink, 'middle', '700'))
   b.push(wh7BTxt(550, 352, '1901', 12, c72.ink))
   b.push(wh7BArrow(300, 296, 326, 212, c72.amber, 2))
   b.push(wh7BTxt(312, 262, '\u00d74', 12.5, c72.amber, 'middle', '700'))
@@ -1296,7 +1296,7 @@ const wh7CF1 = (): string => {
   b.push(wh7CLine(70, 190, 690, 190, c73.ink, 2.5))
   for (let y = 1770; y <= 1850; y += 10) {
     b.push(wh7CLine(X(y), 190, X(y), 196, c73.sep, 1.6))
-    b.push(wh7CTxt(X(y), 210, `${y}`, 11, c73.mid))
+    b.push(wh7CTxt(X(y), 218, `${y}`, 11, c73.mid))
   }
   const ev = [
     { yr: 1776, ring: c73.green, l1: 'Smith, The Wealth of Nations', above: true },
@@ -1325,11 +1325,11 @@ const wh7CF2 = (): string => {
     { label: 'the eight-hour demand of 1810', hours: 8, color: c73.teal, y: 150 },
   ]
   rows.forEach((r) => {
-    b.push(wh7CTxt(56, r.y + 14, r.label, 12, c73.ink, 'end', '600'))
-    b.push(wh7CRect(64, r.y, r.hours * 22, 26, r.color, '', 0))
-    b.push(wh7CTxt(64 + r.hours * 22 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
+    b.push(wh7CTxt(8, r.y + 14, r.label, 12, c73.ink, 'start', '600'))
+    b.push(wh7CRect(190, r.y, r.hours * 20, 26, r.color, '', 0))
+    b.push(wh7CTxt(190 + r.hours * 20 + 10, r.y + 18, `${r.hours} hours`, 11.5, c73.mid, 'start'))
   })
-  b.push(wh7CLine(64, 36, 64, 188, c73.sep, 1.6))
+  b.push(wh7CLine(190, 36, 190, 188, c73.sep, 1.6))
   /* the right panel: the New Lanark dates */
   b.push(wh7CLine(500, 44, 500, 178, c73.sep, 2))
   b.push(wh7CBadge(500, 56, '1', c73.amber))
@@ -1341,7 +1341,7 @@ const wh7CF2 = (): string => {
   b.push(wh7CBadge(500, 168, '3', c73.teal))
   b.push(wh7CTxt(516, 164, 'no children under ten in the mills;', 12, c73.ink, 'start', '600'))
   b.push(wh7CTxt(516, 180, 'schooling urged to age 12', 11.5, c73.mid, 'start'))
-  b.push(wh7CTxt(240, 214, 'hours to scale at 22 px per hour', 11, c73.mid))
+  b.push(wh7CTxt(240, 214, 'hours to scale at 20 px per hour', 11, c73.mid))
   return wh7CSvg(740, 232, 'Owen’s ledger: the working day cut from 11 to 10.5 hours against the eight-hour demand of 1810, and the New Lanark dates', b.join(''))
 }
 
@@ -1376,20 +1376,20 @@ const wh7CF4 = (): string => {
     { x: 530, millions: 5, color: c73.amber, label: '1848', value: 'the claimed 5 million' },
   ]
   bars.forEach((r) => {
-    const h = r.millions * 60
+    const h = r.millions * 52
     if (r.millions === 5) {
       b.push(`<rect x="${r.x}" y="${base - h}" width="90" height="${h}" rx="4" fill="none" stroke="${r.color}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
     } else {
       b.push(wh7CRect(r.x, base - h, 90, h, r.color, '', 0))
     }
-    b.push(wh7CTxt(r.x + 45, base - h - 26, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
+    b.push(wh7CTxt(r.x + 45, base - h - 10, r.value, 11.5, r.millions === 5 ? c73.amber : c73.ink, 'middle', '700'))
     b.push(wh7CTxt(r.x + 45, base + 20, r.label, 12, c73.ink, 'middle', '600'))
   })
   b.push(wh7CLine(110, base, 660, base, c73.ink, 2.5))
-  b.push(wh7CTxt(660, 288, '60 px = one million signatures', 11, c73.mid, 'end'))
+  b.push(wh7CTxt(110, 340, '52 px = one million signatures', 11, c73.mid, 'start'))
   b.push(wh7CTxt(110, 30, 'the three great petitions, to scale', 12, c73.ink, 'start', '700'))
   b.push(wh7CTxt(110, 48, 'the 1842 petition was about a third of Britain’s adults', 11.5, c73.mid, 'start'))
-  return wh7CSvg(740, 330, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
+  return wh7CSvg(740, 356, 'The petition bars to scale: over 1.25 million in 1839, 3.3 million in 1842, and the claimed five million of 1848 drawn as an outline', b.join(''))
 }
 
 /* F5 — the Manifesto-to-Kapital span, with the First International     */
@@ -1397,24 +1397,24 @@ const wh7CF5 = (): string => {
   const b: string[] = []
   const x0 = 140, x1 = 540
   const pxPerYear = (x1 - x0) / 19
-  b.push(wh7CRect(x0, 118, x1 - x0, 26, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 118, x0, 144, c73.red, 3))
-  b.push(wh7CLine(x1, 118, x1, 144, c73.orange, 3))
-  b.push(wh7CBadge(x0, 131, 'A', c73.red))
-  b.push(wh7CBadge(x1, 131, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 96, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x0, 112, 'February 1848, London', 11.5, c73.mid))
-  b.push(wh7CTxt(x1, 96, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(x1, 112, 'volume one, 1867', 11.5, c73.mid))
-  b.push(wh7CTxt((x0 + x1) / 2, 135, '19 years between the two books', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CRect(x0, 128, x1 - x0, 22, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 128, x0, 150, c73.red, 3))
+  b.push(wh7CLine(x1, 128, x1, 150, c73.orange, 3))
+  b.push(wh7CBadge(x0, 106, 'A', c73.red))
+  b.push(wh7CBadge(x1, 106, 'B', c73.orange))
+  b.push(wh7CTxt(x0, 66, 'the Manifesto,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x0, 82, 'February 1848, London', 11.5, c73.mid))
+  b.push(wh7CTxt(x1, 66, 'Das Kapital,', 12, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(x1, 82, 'volume one, 1867', 11.5, c73.mid))
+  b.push(wh7CTxt((x0 + x1) / 2, 178, '19 years between the two books', 12, c73.ink, 'middle', '700'))
   const xi = x0 + 16 * pxPerYear
-  b.push(wh7CBadge(xi, 170, 'C', c73.teal))
-  b.push(wh7CTxt(xi, 192, 'the First International, 1864', 11.5, c73.ink, 'middle'))
-  b.push(wh7CArrow(x1 + 6, 131, 690, 131, c73.sep, 2))
-  b.push(wh7CTxt(660, 112, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(660, 152, '16 years after Kapital', 11, c73.mid, 'middle'))
-  b.push(wh7CTxt(140, 218, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 238, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx’s death in 1883 beyond it', b.join(''))
+  b.push(wh7CBadge(xi, 214, 'C', c73.teal))
+  b.push(wh7CTxt(xi + 22, 219, 'the First International, 1864', 11.5, c73.ink, 'start'))
+  b.push(wh7CArrow(x1 + 6, 139, 690, 139, c73.sep, 2))
+  b.push(wh7CTxt(660, 108, 'Marx dies in London, 1883', 11.5, c73.ink, 'middle', '600'))
+  b.push(wh7CTxt(660, 158, '16 years after Kapital', 11, c73.mid, 'middle'))
+  b.push(wh7CTxt(140, 240, 'the span to scale: 320 px = 19 years', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 254, 'The Manifesto to Kapital span: February 1848 to 1867 is 19 years, with the First International of 1864 on the span and Marx\u2019s death in 1883 beyond it', b.join(''))
 }
 
 /* F6 — the Reform Acts stair: 1832, 1867, 1884                          */
@@ -1429,14 +1429,14 @@ const wh7CF6 = (): string => {
     const yBase = 200
     b.push(wh7CRect(s.x, s.top, 160, yBase - s.top, c73.panel, '', 0))
     b.push(wh7CLine(s.x, s.top, s.x + 160, s.top, s.ring, 3))
-    b.push(wh7CBadge(s.x + 24, s.top + 22, `${i + 1}`, s.ring))
-    b.push(wh7CTxt(s.x + 80, s.top + 27, s.yr, 14, c73.ink, 'middle', '700'))
-    b.push(wh7CTxt(s.x + 80, s.top + 48, s.l1, 12, c73.ink, 'middle', '600'))
-    b.push(wh7CTxt(s.x + 80, yBase + 20, s.l2, 11.5, c73.mid, 'middle'))
-    b.push(wh7CTxt(s.x + 80, yBase + 36, s.l3, 11.5, c73.mid, 'middle'))
-    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 12, s.x + 200, s.top + 12, c73.sep, 2))
+    b.push(wh7CBadge(s.x + 24, s.top - 14, `${i + 1}`, s.ring))
+    b.push(wh7CTxt(s.x + 44, s.top - 9, s.yr, 14, c73.ink, 'start', '700'))
+    b.push(wh7CTxt(s.x + 80, yBase + 22, s.l1, 12, c73.ink, 'middle', '600'))
+    b.push(wh7CTxt(s.x + 80, yBase + 40, s.l2, 11.5, c73.mid, 'middle'))
+    b.push(wh7CTxt(s.x + 80, yBase + 56, s.l3, 11.5, c73.mid, 'middle'))
+    if (i < 2) b.push(wh7CArrow(s.x + 160, s.top + 14, s.x + 200, s.top + 14, c73.sep, 2))
   })
-  return wh7CSvg(740, 250, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
+  return wh7CSvg(740, 268, 'The Reform Acts stair: 1832, 1867 and 1884, each step widening the vote', b.join(''))
 }
 
 /* ================= OPENING ================= */
@@ -1627,25 +1627,25 @@ const wh7CS2 = (): string => {
   })
   b.push(`<rect x="66" y="164" width="550" height="26" rx="4" fill="none" stroke="${c73.amber}" stroke-width="2.4" stroke-dasharray="7 5"/>`)
   b.push(wh7CTxt(58, 181, '1848', 12, c73.ink, 'end', '600'))
-  b.push(wh7CTxt(628, 181, 'the claimed 5 million — discredited when counted', 11.5, c73.amber, 'start', '600'))
-  b.push(wh7CTxt(66, 210, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 224, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
+  b.push(wh7CTxt(66, 206, 'the claimed five million of 1848 — discredited when the clerks counted', 11.5, c73.amber, 'start', '600'))
+  b.push(wh7CTxt(66, 224, 'bars to scale at 110 px per million signatures', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 236, 'The 3.3 million petition bar: the 1839 and 1842 petitions filled, the claimed 1848 five million as a dashed outline', b.join(''))
 }
 
 /* S3 — the 1848-to-1867 span bar                                       */
 const wh7CS3 = (): string => {
   const b: string[] = []
   const x0 = 150, w = 19 * 22
-  b.push(wh7CRect(x0, 62, w, 28, c73.panel, '', 0))
-  b.push(wh7CLine(x0, 56, x0, 96, c73.red, 3))
-  b.push(wh7CLine(x0 + w, 56, x0 + w, 96, c73.orange, 3))
-  b.push(wh7CBadge(x0, 76, 'A', c73.red))
-  b.push(wh7CBadge(x0 + w, 76, 'B', c73.orange))
-  b.push(wh7CTxt(x0, 40, 'the Manifesto, February 1848', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w, 40, 'Das Kapital, 1867', 11.5, c73.ink, 'middle', '600'))
-  b.push(wh7CTxt(x0 + w / 2, 80, '19 years', 12.5, c73.ink, 'middle', '700'))
-  b.push(wh7CTxt(150, 128, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
-  return wh7CSvg(740, 144, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
+  b.push(wh7CRect(x0, 66, w, 28, c73.panel, '', 0))
+  b.push(wh7CLine(x0, 66, x0, 94, c73.red, 3))
+  b.push(wh7CLine(x0 + w, 66, x0 + w, 94, c73.orange, 3))
+  b.push(wh7CBadge(x0, 48, 'A', c73.red))
+  b.push(wh7CBadge(x0 + w, 48, 'B', c73.orange))
+  b.push(wh7CTxt(x0 + 22, 53, 'the Manifesto, February 1848', 11.5, c73.ink, 'start', '600'))
+  b.push(wh7CTxt(x0 + w - 22, 53, 'Das Kapital, 1867', 11.5, c73.ink, 'end', '600'))
+  b.push(wh7CTxt(x0 + w / 2, 112, '19 years', 12.5, c73.ink, 'middle', '700'))
+  b.push(wh7CTxt(150, 134, 'the span to scale at 22 px per year', 11, c73.mid, 'start'))
+  return wh7CSvg(740, 150, 'The 1848 to 1867 span bar: nineteen years between the Manifesto and Das Kapital', b.join(''))
 }
 
 /* ================= EXERCISES ================= */
@@ -1876,7 +1876,7 @@ const wh7DF1 = (): string => {
   return wh7DSvg(740, 306, 'The spread panel: six industrial stations from Cromford 1771 to the Trans-Siberian begun 1891', b.join(''))
 }
 /* the F1 stubs keep the rows honest without inline clutter */
-const wh7CLineStub = (): string => `<line x1="96" y1="30" x2="96" y2="284" stroke="${c74.sep}" stroke-width="2"/>`
+const wh7CLineStub = (): string => `<line x1="70" y1="30" x2="70" y2="284" stroke="${c74.sep}" stroke-width="2"/>`
 const wh7CTxtStub = (y: number, l1: string, l2: string, yr: string): string =>
   `<text x="118" y="${y - 5}" font-family="${f74}" font-size="12" fill="${c74.ink}" text-anchor="start" font-weight="600">${l1}</text>` +
   `<text x="118" y="${y + 11}" font-family="${f74}" font-size="11.5" fill="${c74.mid}" text-anchor="start">${l2}</text>` +
@@ -1907,7 +1907,8 @@ const wh7DF3 = (): string => {
   b.push(wh7DTxt(94, 128, 'steel: about 50,000 tons — 50,000 / 2,250,000 ≈ 2.2 per cent', 12, c74.ink, 'start', '600'))
   b.push(wh7DTxt(70, 172, 'the gate:', 12, c74.ink, 'start', '700'))
   b.push(wh7DArrow(140, 168, 320, 168, c74.amber, 3))
-  b.push(wh7DTxt(336, 172, 'Bessemer\u2019s converter, patented 1856 — 1856 − 1848 = 8 years after the Manifesto', 12, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(336, 168, 'Bessemer\u2019s converter, patented 1856', 12, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(336, 186, '1856 \u2212 1848 = 8 years after the Manifesto', 12, c74.mid, 'start'))
   b.push(wh7DTxt(70, 206, 'steel\u2019s century follows: rails, ships, guns, girders — the converter blows the door open', 11.5, c74.mid, 'start'))
   return wh7DSvg(740, 224, 'The steel gate: of 2.25 million tons of pig iron in 1850 only about 2.2 per cent was steel, until the Bessemer converter of 1856', b.join(''))
 }
@@ -1955,23 +1956,19 @@ const wh7DF5 = (): string => {
 /* F6 — the arms timeline: 1856 to 1884, with Berlin drawn hollow       */
 const wh7DF6 = (): string => {
   const b: string[] = []
-  const X = (year: number): number => 80 + (year - 1856) * 21
+  const X = (year: number): number => 60 + (year - 1856) * 18
   b.push(wh7DLine(60, 140, 700, 140, c74.ink, 2.5))
-  const ev = [
-    { yr: 1856, l1: 'Bessemer\u2019s converter', ring: c74.amber, above: true },
-    { yr: 1862, l1: 'the Gatling patent, 4 November', ring: c74.teal, above: false },
-    { yr: 1866, l1: 'Koniggratz, 3 July — the needle gun', ring: c74.red, above: true },
-    { yr: 1884, l1: 'the Maxim gun — fully automatic', ring: c74.orange, above: false },
-  ]
-  ev.forEach((e, i) => {
-    b.push(wh7DBadge(X(e.yr), 140, `${i + 1}`, e.ring))
-    const l1y = e.above ? 108 : 172
-    b.push(wh7DTxt(X(e.yr), l1y, e.l1, 11.5, c74.ink, 'middle', '600'))
-    b.push(wh7DTxt(X(e.yr), l1y + (e.above ? 14 : 16), `${e.yr}`, 11, c74.mid, 'middle'))
-  })
-  b.push(`<circle cx="700" cy="140" r="11" fill="none" stroke="${c74.sep}" stroke-width="2.4" stroke-dasharray="6 4"/>`)
-  b.push(wh7DTxt(700, 108, 'Berlin, 1884 to 1885', 11.5, c74.mid, 'middle', '600'))
-  b.push(wh7DTxt(700, 172, 'ch.8\u2019s whole subject', 11, c74.mid, 'middle'))
+  b.push(wh7DBadge(X(1856), 126, '1', c74.amber))
+  b.push(wh7DBadge(X(1862), 126, '2', c74.teal))
+  b.push(wh7DBadge(X(1866), 126, '3', c74.red))
+  b.push(wh7DBadge(X(1884), 126, '4', c74.orange))
+  b.push(`<circle cx="590" cy="126" r="11" fill="none" stroke="${c74.sep}" stroke-width="2.4" stroke-dasharray="6 4"/>`)
+  b.push(wh7DTxt(30, 104, 'Bessemer\u2019s converter, 1856', 11.5, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(240, 88, 'K\u00f6niggr\u00e4tz (Sadowa), 3 July 1866', 11.5, c74.ink, 'middle', '600'))
+  b.push(wh7DTxt(168, 172, 'the Gatling patent, 4 November 1862', 11.5, c74.ink, 'middle', '600'))
+  b.push(wh7DTxt(580, 172, 'the Maxim gun — fully automatic, 1884', 11.5, c74.ink, 'end', '600'))
+  b.push(wh7DTxt(735, 88, 'Berlin, 1884 to 1885', 11.5, c74.mid, 'end', '600'))
+  b.push(wh7DTxt(735, 112, 'ch.8\u2019s whole subject', 11, c74.mid, 'end'))
   return wh7DSvg(740, 208, 'The arms timeline from Bessemer 1856 to the Maxim gun 1884, with the Berlin Conference of 1884 to 1885 drawn hollow for the next chapter', b.join(''))
 }
 
@@ -1980,16 +1977,16 @@ const wh7DF6 = (): string => {
 /* S1 — the 450,015 composition bar drawn as the sum it is */
 const wh7DS1 = (): string => {
   const b: string[] = []
-  const px = 804 / 450015
+  const px = 600 / 450015
   b.push(wh7DRect(80, 46, Math.round(73125 * px), 26, c74.red, '', 0))
   b.push(wh7DTxt(80 + Math.round(73125 * px) + 12, 64, '73,125 combat deaths', 11.5, c74.ink, 'start', '600'))
   b.push(wh7DRect(80, 86, Math.round(376890 * px), 26, c74.amber, '', 0))
-  b.push(wh7DTxt(80 + Math.round(376890 * px) + 12, 104, '376,890 non-combat deaths', 11.5, c74.ink, 'start', '600'))
-  b.push(wh7DTxt(80, 138, 'sum:', 12, c74.mid, 'start', '700'))
-  b.push(wh7DRect(80, 148, Math.round(450015 * px), 30, c74.teal, '', 0))
-  b.push(wh7DTxt(84, 168, '450,015 dead in all', 12, c74.white, 'start', '700'))
-  b.push(wh7DTxt(80, 200, 'bars to scale: 804 px = 450,015', 11, c74.mid, 'start'))
-  return wh7DSvg(740, 216, 'The 450,015 composition bar drawn as the sum: 73,125 combat plus 376,890 disease equals the total', b.join(''))
+  b.push(wh7DTxt(80, 132, '376,890 non-combat deaths (disease, cold, the camp)', 11.5, c74.ink, 'start', '600'))
+  b.push(wh7DTxt(80, 156, 'sum:', 12, c74.mid, 'start', '700'))
+  b.push(wh7DRect(80, 164, 600, 28, c74.teal, '', 0))
+  b.push(wh7DTxt(80, 210, '450,015 dead in all', 12, c74.ink, 'start', '700'))
+  b.push(wh7DTxt(80, 228, 'bars to scale: 600 px = 450,015', 11, c74.mid, 'start'))
+  return wh7DSvg(740, 242, 'The 450,015 composition bar drawn as the sum: 73,125 combat plus 376,890 disease equals the total', b.join(''))
 }
 
 /* S2 — the 121,000 Sedan sum bar drawn as the addition it is */
