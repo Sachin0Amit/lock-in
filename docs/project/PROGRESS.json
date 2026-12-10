@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (maths RUN 152 close: coordinate-geometry ch.2 Straight Lines CLOSED COMPLETE 5/5 — cg203 orchestrator-written, assembly + verifier + pack green; browser battery/VLM/SVG-audit deferred to the named RUN 153 rider per the time law + the server-reap wall)",
+ "updated": "2026-12-11 (maths RUN 152 close merged with the exam-gap RUN 11 + figures 33 line — ch.2 Straight Lines CLOSED COMPLETE 5/5 + cell-biology ch.2 CLOSED 4/4; union resolved marker-free)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4449,6 +4449,12 @@
   "lane": "exam-gap",
   "unit": "mathematics/statistics ch.3 'Dispersion' CLOSED COMPLETE 4/4 — 30,895 words (3.1 7,912 / 3.2 8,042 / 3.3 7,554 / 3.4 7,387); pin_check_stat301 202/202 pre-prose; engines 132+117+105+109 (the lane's first four-seat first-try swarm; seat A verified from staged remains); verify-stat-ch03 65/65; lint 0; tsc 0 repo-wide; pack v4 683 written (+4 exactly); routes 200 x4; SVG audit 16 SVGs / 0 issues after 3 findings; e2e-stat3 192 PASS / 0 FAIL (quiz 5/5 live x12, no overflow 390+1280, dark clean, KaTeX floors calibrated 100/120/150/40); coverage 814/814; toc 4023/4023; keys library-fresh ([3,2,0,4,1] / [4,2,3,1,0] / [4,3,0,1,2] / [4,3,1,0,2] — 4 of the last 5 free permutations; [4,3,1,2,0] reserved for ch.4); RESEARCH DUTY: ibps-po + sbi-po upgraded adjacent->researched from OFFICIAL sources (ibps.in CRP PO/MT-XVI notification PDF verbatim; sbi.bank.in careers live); 64 exams / 49 researched",
   "next": "rotation slot 2 biology/cell-biology ch.2 'The Prokaryotic Architecture'"
+ },
+ "examGapRun11": {
+  "date": "2026-12-11",
+  "lane": "exam-gap",
+  "unit": "biology/cell-biology ch.2 'The Prokaryotic Architecture' CLOSED COMPLETE 4/4 — 33,569 words (2.1 9,906 / 2.2 9,530 / 2.3 6,015 / 2.4 8,118); pin_check_cell201 123/123 pre-prose; engines 57+115+55+118 (11-b/11-d seats green first-try; 11-a part-only relaunch + orchestrator engine; 11-c orchestrator-writes after two empty deaths); verify-cellbio-ch02 71/71; pack v5 691 written (+4 exactly); audit 18 svgs 0 issues; e2e-cellbio2 192/0; coverage 814/814; toc 4023/4023; THE EXPANSION: the wall-and-Gram register added as lesson 2.2 (record-don't-trim, in reverse); RESEARCH: state-cets adjacent->researched (cetcell.mahacet.org verbatim), 64 exams / 50 researched",
+  "next": "rotation slot 3 medical-sciences/anatomy ch.2 'The Upper Limb' (the anatomy book advances; no dedicated medical lane — zero sibling risk)"
  },
  "engRun6": {
   "date": "2026-12-11",

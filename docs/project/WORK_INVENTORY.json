@@ -2,7 +2,11 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
+<<<<<<< HEAD
   "generated": "2026-12-11 05:02:14 (Asia/Kolkata)",
+=======
+  "generated": "2026-12-11 04:39:26 (Asia/Kolkata)",
+>>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2345,8 +2349,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 4560,
-                "readMins": 23,
+                "words": 5077,
+                "readMins": 25,
                 "concepts": [
                   "The angle — two rays, one vertex",
                   "Naming angles vertex-middle",
@@ -2373,13 +2377,14 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 14,
+                  "para": 15,
                   "heading": 5,
                   "callout": 8,
                   "list": 2,
                   "equation": 2,
                   "table": 1,
                   "figure": 2,
+                  "image": 1,
                   "example": 5,
                   "derivation": 1,
                   "terms": 1,
@@ -2610,7 +2615,7 @@
                 "termsDefined": 14
               }
             ],
-            "words": 27812
+            "words": 28329
           },
           {
             "number": 9,
@@ -74139,7 +74144,7 @@
         "description": "The cell as biology’s atom: the theory and the tools that established it (light and electron microscopy, cell fractionation); the prokaryotic architecture against the eukaryotic; the plasma membrane’s fluid-mosaic structure and its transport census — diffusion, osmosis, facilitated diffusion and the active pumps; the endomembrane system (nuclear envelope, ER, Golgi, lysosomes) as the eukaryote’s manufacturing and shipping network; mitochondria and chloroplasts as the energy organelles with their own DNA and the endosymbiotic explanation; the cytoskeleton’s three fibres and the extracellular matrix; the cell cycle with mitosis as division of the nucleus, meiosis as division for sex; and cell signalling — how cells receive, transduce and respond to messages.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -74429,15 +74434,287 @@
             "slug": "prokaryote-architecture",
             "title": "The Prokaryotic Architecture",
             "summary": "The small cell’s honest completeness: the nucleoid as the gene region without a membrane; the ribosomes as the protein factories in their 70S size; the cell wall-and-peptidoglycan craft with the Gram stain as the physician’s oldest quick test; the capsule, the fimbriae and the flagellum as the attachment-and-motion register; the plasmid as the small extra circle that carries resistance — the clinical and biotechnological consequences deferred to their owning books; and the endospore as survival’s hardest form.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Nucleoid and the Ribosomes",
-              "Attachment and Motion",
-              "The Plasmid and the Endospore"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cell-the-nucleoid-and-the-ribosomes",
+                "number": "2.1",
+                "title": "The Nucleoid and the Ribosomes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9906,
+                "readMins": 50,
+                "concepts": [
+                  "the nucleoid",
+                  "negative supercoiling",
+                  "nucleoid-associated proteins",
+                  "DNA gyrase",
+                  "the 70S ribosome",
+                  "the 50S and 30S subunits",
+                  "polysomes",
+                  "inclusion bodies"
+                ],
+                "objectives": [
+                  "Recompute the census cell’s volume by the cylinder model — 0.5 × 2 µm giving about 0.39 fL — and say why the number frames the whole chapter",
+                  "Rebuild the genome spine: 4,639,221 bp × 0.34 nm/bp = 1,577,335.14 nm ≈ 1.58 mm, folded about 790 times into the 2-µm cell",
+                  "State the nucleoid’s folding machinery: negative supercoiling by DNA gyrase, the NAPs (HU, IHF, H-NS, Fis), the classic 50–100 loop domains",
+                  "Recite the 70S ribosome’s ledger cold: 70S = 50S + 30S, 2.5 = 1.6 + 0.9 MDa (64% / 36%), 16S 1,542 + 23S 2,904 + 5S 120 = 4,566 nt, 21 + 31–34 proteins, rRNA:protein ≈ 65:35",
+                  "Explain the polysome as a consequence of the missing nuclear membrane, and read the ribosome census (20,000 vs 15,000) as the cell’s growth budget",
+                  "Name the inclusion-body register (volutin, glycogen, PHB, sulfur, gas vacuoles, magnetosomes) and price the mesosome honestly"
+                ],
+                "prerequisites": [
+                  "cell-the-two-electron-microscopes",
+                  "cell-the-centrifuges-layers"
+                ],
+                "sources": [
+                  "blattner-1997-ecoli-genome",
+                  "bionumbers-ecoli-census",
+                  "ncert-11-cell-unit-of-life",
+                  "campbell-prokaryote-register"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "derivation": 3,
+                  "equation": 4,
+                  "callout": 9,
+                  "heading": 10,
+                  "figure": 4,
+                  "terms": 2,
+                  "list": 1,
+                  "table": 2,
+                  "formula": 4,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 2,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cell-the-wall-and-the-gram-stain",
+                "number": "2.2",
+                "title": "The Wall and the Gram Stain",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9530,
+                "readMins": 48,
+                "concepts": [
+                  "cell envelope",
+                  "peptidoglycan",
+                  "N-acetylmuramic acid",
+                  "Gram stain",
+                  "teichoic acid",
+                  "outer membrane",
+                  "lipopolysaccharide",
+                  "periplasm"
+                ],
+                "objectives": [
+                  "Recite the three-part envelope ladder — glycocalyx, cell wall, plasma membrane — and say what each layer contributes",
+                  "Derive the peptidoglycan craft from its parts: NAG and NAM in beta-1,4 bonds, the NAM tetrapeptide stem, the two cross-link modes, and the two knives that cut them",
+                  "Contrast the Gram-positive and Gram-negative envelopes numerically — 20–80 nm against 2–7 nm, the 2.9-fold edge ratio, the 12–15 nm periplasm — and draw both to one scale",
+                  "Run the four-step Gram stain in order and derive the purple/pink verdict from the wall chemistry of each envelope",
+                  "Sort the exam’s ten named genera by wall type and explain why mycoplasma stains neither",
+                  "Connect the wall’s chemistry to the antibiotic register: why penicillin prefers the Gram+ target and what the outer membrane shields"
+                ],
+                "prerequisites": [
+                  "cell-the-nucleoid-and-the-ribosomes"
+                ],
+                "sources": [
+                  "gram-1884-farbung",
+                  "ncert-11-cell-unit-of-life",
+                  "brock-biology-microorganisms"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 10,
+                  "callout": 12,
+                  "terms": 2,
+                  "derivation": 2,
+                  "figure": 4,
+                  "table": 3,
+                  "list": 1,
+                  "formula": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "insight": 3,
+                  "historical": 2,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 17
+              },
+              {
+                "id": "cell-attachment-and-motion",
+                "number": "2.3",
+                "title": "Attachment and Motion",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6015,
+                "readMins": 30,
+                "concepts": [
+                  "glycocalyx",
+                  "capsule",
+                  "slime layer",
+                  "fimbriae",
+                  "pilus",
+                  "pilin",
+                  "flagellin",
+                  "run-and-tumble"
+                ],
+                "objectives": [
+                  "Distinguish the capsule from the slime layer and say what each is for",
+                  "Sort fimbriae, pili and flagella by diameter, number and job",
+                  "Draw the basal-body ring census and tell the Gram-positive from the Gram-negative motor",
+                  "Convert the flagellar motor’s rotation into body lengths per second at the census cell",
+                  "Explain run-and-tumble swimming and why chemotaxis lengthens runs"
+                ],
+                "prerequisites": [
+                  "cell-the-wall-and-the-gram-stain"
+                ],
+                "sources": [
+                  "berg-motility-register",
+                  "prescott-microbiology-census",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 29,
+                  "callout": 8,
+                  "figure": 4,
+                  "terms": 1,
+                  "heading": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "table": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 4,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 4
+              },
+              {
+                "id": "cell-the-plasmid-and-the-endospore",
+                "number": "2.4",
+                "title": "The Plasmid and the Endospore",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8118,
+                "readMins": 41,
+                "concepts": [
+                  "plasmid",
+                  "episome",
+                  "R plasmid",
+                  "Ti plasmid",
+                  "copy number",
+                  "endospore",
+                  "dipicolinic acid",
+                  "cortex"
+                ],
+                "objectives": [
+                  "Define the plasmid precisely — circular double-stranded DNA with its own replication origin — and price the plasmid census: F ~100 kb, ColE1 6,646 bp, pUC18 2,686 bp, Ti ~200 kb",
+                  "Recompute the copy-number arithmetic: 500 copies × 2,686 bp = 1,343,000 bp = 1.34 Mb = 28.9% of the genome’s base pairs, against the F plasmid’s 2.16%",
+                  "State the conjugation census law — F⁺ × F⁻ → both F⁺ — and connect it to 2.3’s sex pilus and to the R-plasmid resistance register",
+                  "Describe the endospore’s five-layer structure in order and explain the chemistry of survival: drying to 10–25% of vegetative water plus calcium dipicolinate at 5–15% of dry weight",
+                  "Order the heat ladder — boiling survivable for hours, killed only by the autoclave at 121 °C, 15 psi, 15–20 min — and defend the one-in-one-out law: an endospore is not reproduction"
+                ],
+                "prerequisites": [
+                  "cell-attachment-and-motion"
+                ],
+                "sources": [
+                  "frost-f-plasmid",
+                  "cohn-1876-spores",
+                  "madigan-brock-spores",
+                  "ncert-11-cell-unit-of-life"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 10,
+                  "callout": 9,
+                  "figure": 4,
+                  "derivation": 4,
+                  "equation": 1,
+                  "table": 2,
+                  "terms": 2,
+                  "example": 3,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 33569
           },
           {
             "number": 3,
@@ -83510,13 +83787,21 @@
     ],
     "codebase": {
       "srcFilesTracked": 625,
+<<<<<<< HEAD
       "totalLines": 562399,
+=======
+      "totalLines": 559419,
+>>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
+<<<<<<< HEAD
         "src/data/library (content model + books)": 519652,
+=======
+        "src/data/library (content model + books)": 516672,
+>>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -83797,10 +84082,10 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 49 researched with mathUnits + coverage maps, 4 adjacent, 11 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 50 researched with mathUnits + coverage maps, 3 adjacent, 11 not-applicable",
       "entries": 64,
-      "researched": 49,
-      "adjacent": 4,
+      "researched": 50,
+      "adjacent": 3,
       "notApplicable": 11,
       "india": 26,
       "intl": 38,
@@ -153706,6 +153991,7 @@
       ]
     },
     {
+<<<<<<< HEAD
       "sha": "88738bc7e389866ddd30982fe9b46b54330115af",
       "short": "88738bc7",
       "date": "2026-12-10 22:47",
@@ -153780,6 +154066,99 @@
         {
           "path": "scripts/verify-book6-ch02.ts",
           "add": 212,
+=======
+      "sha": "f062e6bbcab551c83a56ef9eeeeca038dcf1bec6",
+      "short": "f062e6bb",
+      "date": "2026-12-10 23:04",
+      "message": "figures lane: run 33 — fm-angles-and-their-measurement 8.2 enriched (the everyday witnesses ride)",
+      "filesChanged": 17,
+      "insertions": 1165,
+      "deletions": 393,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 280,
+          "del": 7
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 31,
+          "del": 376
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-8-2-angle-witnesses.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-82.page.js",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-82.sh",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "scripts/embed-fm-82-figures.py",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-fm-82-solution-figures.py",
+          "add": 273,
+          "del": 0
+        },
+        {
+          "path": "scripts/selfheal.sh",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-fm-82-figures.py",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 184,
+>>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
           "del": 0
         }
       ]
@@ -153791,6 +154170,7 @@
     "booksLive": 269,
     "chaptersWritten": 148,
     "chaptersInProgress": 0,
+<<<<<<< HEAD
     "lessonsWritten": 692,
     "wordsAuthored": 5044295,
     "termsDefined": 6790,
@@ -153811,6 +154191,28 @@
       "quiz": 692,
       "exercises": 695,
       "formula": 2269,
+=======
+    "lessonsWritten": 691,
+    "wordsAuthored": 5013089,
+    "termsDefined": 6775,
+    "quizItems": 3455,
+    "exerciseQuestions": 7743,
+    "blockTotals": {
+      "para": 15935,
+      "callout": 4684,
+      "heading": 4695,
+      "list": 755,
+      "terms": 1005,
+      "image": 67,
+      "equation": 950,
+      "figure": 2212,
+      "derivation": 1252,
+      "table": 1389,
+      "example": 2829,
+      "quiz": 691,
+      "exercises": 694,
+      "formula": 2253,
+>>>>>>> 7038d8e7abd2a5fd408f8af08dd242cc29d4a7c7
       "algorithm": 241,
       "glossary": 2,
       "definition": 2

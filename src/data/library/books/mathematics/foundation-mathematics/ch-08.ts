@@ -1212,6 +1212,17 @@ export const chapter08: Chapter = {
           title: 'Which of the two angles?',
           text: 'Two rays always make *two* turns: one of measure $\u005ctheta$ and one of measure $360^\u005ccirc - \u005ctheta$ (walk from arm to arm the short way, or the long way). Unqualified, \u201cthe angle between two rays\u201d means the smaller of the two — the reflex measure is named explicitly when it is wanted. The clock at 9:00 shows the convention: the direct sweep from the minute hand to the hour hand is $270^\u005ccirc$, but the angle between the hands is read as $360 - 270 = 90^\u005ccirc$.',
         },
+        {
+          kind: 'para',
+          text: 'The five names earn their keep on ordinary objects, and the first witness of the table above deserves a picture of its own. A pair of scissors half closed is the angle idea made physical: the two blades are the two **arms**, the pivot screw is the **vertex**, and the opening between the blades — the amount one blade has turned away from the other — is the angle itself. Half closed, the opening is plainly less than the right angle that the door-frame or the page corner carries, so the scissors witness the **acute** class; open the blades wider and the same vertex walks through obtuse, straight and beyond, which is why the five sizes are one idea at five amounts of turn, not five different ideas.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-8-2-angle-witnesses.webp',
+          alt: 'A paper-cut layered collage of a large pair of scissors lying half open: two flat blades, one burnt orange and one deep teal, spread in a wide V from a single round pivot screw, two rounded handle rings below the pivot, the scissors resting on stacked torn-paper layers of cream and warm amber on a plain cream paper background.',
+          caption:
+            'The lesson\u2019s first everyday witness, cut from paper. Two blades spread from one pivot screw — arms and vertex, exactly as the definition above says — and the opening between the blades is the angle the eye compares without being taught. Half closed as drawn, the opening is under the right angle: an acute angle, the table\u2019s first witness. Open the blades wider and the same pivot walks through every size below. The picture carries no numerals — the measuring stays with the degree ledger above.',
+        },
         { kind: 'heading', text: 'The protractor: measuring any angle' },
         {
           kind: 'para',
@@ -1502,6 +1513,23 @@ export const chapter08: Chapter = {
                     'Hence vertex $M$, arms $\u005coverrightarrow{ML}$ and $\u005coverrightarrow{MN}$; the same angle is $\u005cangle NML$, or simply $\u005cangle M$.',
                   ],
                   answer: 'vertex $M$; arms $\u005coverrightarrow{ML}$, $\u005coverrightarrow{MN}$; also $\u005cangle NML = \u005cangle M$',
+                  figures: [
+                    {
+                      caption:
+                        'The naming rule drawn: the vertex M sits in the middle of ∠LMN, one arm runs through L, the other through N — and the outer letters commute, which is why ∠NML names the very same two arms.',
+                      svg: `<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Angle LMN: two rays from vertex M running through L and N, the middle letter naming the vertex, with the arc between the arms">
+  <line x1="185" y1="250" x2="105.51" y2="122.79" stroke="currentColor" stroke-width="2"/>
+  <line x1="185" y1="250" x2="277.35" y2="131.8" stroke="currentColor" stroke-width="2"/>
+  <polygon points="105.51,122.79 114.2,129.15 107.42,133.39" fill="currentColor"/>
+  <polygon points="277.35,131.8 274.34,142.14 268.04,137.22" fill="currentColor"/>
+  <path d="M 209.63 218.48 A 40 40 0 0 0 163.8 216.08" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="185" cy="250" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">L</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="289" y="118" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">N</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="272" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">M</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Classify each measure by size: $23^\u005ccirc$, $90^\u005ccirc$, $164^\u005ccirc$, $180^\u005ccirc$, $205^\u005ccirc$.',
@@ -1535,6 +1563,52 @@ export const chapter08: Chapter = {
                     'Hence $90^\u005ccirc$ at both hours — a right angle each time, by two different routes.',
                   ],
                   answer: '$90^\u005ccirc$ at 3:00 and $90^\u005ccirc$ at 9:00',
+                  figures: [
+                    {
+                      caption:
+                        'Both clocks drawn to the solution\u2019s own counts: at 3:00 the hour hand stands 3 × 30° = 90° from the minute hand at 12; at 9:00 the direct sweep is 9 × 30° = 270° (dashed, outside the face), but the angle between two rays is read as the smaller turn — 90° again. The square-corner mark certifies both right angles.',
+                      svg: `<svg viewBox="0 0 760 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two clocks at 3:00 and 9:00, each minute hand at 12 and hour hand three hours from it: 90 degrees either way, the 9:00 direct sweep of 270 degrees shown dashed outside the face">
+  <line x1="210" y1="76" x2="210" y2="62" stroke="currentColor" stroke-width="2"/>
+  <line x1="260.5" y1="84.53" x2="265" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="297.47" y1="121.5" x2="305.26" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="306" y1="172" x2="320" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="297.47" y1="222.5" x2="305.26" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="260.5" y1="259.47" x2="265" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="268" x2="210" y2="282" stroke="currentColor" stroke-width="2"/>
+  <line x1="159.5" y1="259.47" x2="155" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="122.53" y1="222.5" x2="114.74" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="114" y1="172" x2="100" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="122.53" y1="121.5" x2="114.74" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="159.5" y1="84.53" x2="155" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="172" x2="210" y2="77" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="210" y1="172" x2="272" y2="172" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="210" cy="172" r="5" fill="currentColor"/>
+  <path d="M 210 148 L 234 148 L 234 172" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248.89" y="137.11" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">90°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="316" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">3:00</text>
+  <line x1="550" y1="76" x2="550" y2="62" stroke="currentColor" stroke-width="2"/>
+  <line x1="600.5" y1="84.53" x2="605" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="637.47" y1="121.5" x2="645.26" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="646" y1="172" x2="660" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="637.47" y1="222.5" x2="645.26" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="600.5" y1="259.47" x2="605" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="550" y1="268" x2="550" y2="282" stroke="currentColor" stroke-width="2"/>
+  <line x1="499.5" y1="259.47" x2="495" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="462.53" y1="222.5" x2="454.74" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="454" y1="172" x2="440" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="462.53" y1="121.5" x2="454.74" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="499.5" y1="84.53" x2="495" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="550" y1="172" x2="550" y2="77" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="550" y1="172" x2="488" y2="172" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="550" cy="172" r="5" fill="currentColor"/>
+  <path d="M 550 148 L 526 148 L 526 172" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="511.11" y="137.11" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">90°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="316" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">9:00</text>
+  <path d="M 550 50 A 122 122 0 1 1 428 172" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="646.99" y="274.99" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">270°</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1560,6 +1634,35 @@ export const chapter08: Chapter = {
                     'Hence $150^\u005ccirc$ and $12.5^\u005ccirc$.',
                   ],
                   answer: 'minute hand $150^\u005ccirc$; hour hand $12.5^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The 25-minute walk on one face, sweeps drawn true: the minute hand turns 25 × 6° = 150° and lands on the 5 tick; the hour hand manages 25 × 0.5° = 12.5°. The two arcs ride different radii so both sweeps fit one face — the turns themselves live in the labels.',
+                      svg: `<svg viewBox="0 0 430 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clock 25 minutes past twelve with both sweeps drawn true: the minute hand has turned 150 degrees onto the 5 tick, the hour hand 12.5 degrees from the top">
+  <line x1="210" y1="79" x2="210" y2="67" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="93.2" x2="269" y2="82.81" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="132" x2="312.19" y2="126" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="316" y1="185" x2="328" y2="185" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="238" x2="312.19" y2="244" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="260" y1="271.6" x2="269" y2="287.19" stroke="currentColor" stroke-width="2"/>
+  <line x1="210" y1="291" x2="210" y2="303" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="276.8" x2="151" y2="287.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="238" x2="107.81" y2="244" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="104" y1="185" x2="92" y2="185" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="132" x2="107.81" y2="126" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="93.2" x2="151" y2="82.81" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 210 99 A 86 86 0 0 1 253 259.48" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 210 145 A 40 40 0 0 1 218.66 145.95" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="210" y1="185" x2="260" y2="271.6" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="210" y1="185" x2="222.55" y2="128.37" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="210" cy="185" r="5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275.68" y="171.4" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">150°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="150" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">12.5°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="295" font-size="12" fill="currentColor" text-anchor="middle">minute hand</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="120" font-size="12" fill="currentColor" text-anchor="middle">hour hand</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1575,6 +1678,25 @@ export const chapter08: Chapter = {
                     'Hence $60^\u005ccirc$.',
                   ],
                   answer: '$60^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The right angle split exactly as the equation demands: the angle 2x = 60° beside its complement x = 30°, one ray between them — and the two gaps close the square corner: 60 + 30 = 90, with 60 = 2 × 30.',
+                      svg: `<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A right angle split by one ray into 60 degrees and 30 degrees: the angle twice its complement, the two gaps summing to the square corner">
+  <line x1="80" y1="240" x2="360" y2="240" stroke="currentColor" stroke-width="2"/>
+  <polygon points="360,240 350,244 350,236" fill="currentColor"/>
+  <line x1="80" y1="240" x2="80" y2="60" stroke="currentColor" stroke-width="2"/>
+  <polygon points="80,60 84,70 76,70" fill="currentColor"/>
+  <line x1="80" y1="240" x2="185" y2="58.13" stroke="currentColor" stroke-width="2"/>
+  <polygon points="185,58.13 183.46,68.79 176.54,64.79" fill="currentColor"/>
+  <path d="M 132 240 A 52 52 0 0 0 106 194.97" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 106 194.97 A 52 52 0 0 0 80 188" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="80" cy="240" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144.1" y="203" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">60°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="172" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">30°</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Two complementary angles differ by $16^\u005ccirc$. Find both.',
@@ -1599,6 +1721,40 @@ export const chapter08: Chapter = {
                     'Hence $10$ angles.',
                   ],
                   answer: '$10$ angles',
+                  figures: [
+                    {
+                      caption:
+                        'The five-ray census drawn: 5 adjacent angles of 72° each (teal arcs, close to the point) and 5 skip-one angles of 144° each (amber arcs, every one on its own radius) — 5 + 5 = 10 = (5 × 4) ÷ 2 angles in all, as the legend below the figure reads.',
+                      svg: `<svg viewBox="0 0 480 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five rays from one point O with all ten of their angles drawn as discrete arcs: five teal adjacent arcs of 72 degrees close to the point and five amber skip-one arcs of 144 degrees each on its own radius, with a colour legend below">
+  <line x1="240" y1="225" x2="430" y2="225" stroke="currentColor" stroke-width="2"/>
+  <polygon points="430,225 420,229 420,221" fill="currentColor"/>
+  <line x1="240" y1="225" x2="298.71" y2="44.3" stroke="currentColor" stroke-width="2"/>
+  <polygon points="298.71,44.3 299.43,55.05 291.82,52.57" fill="currentColor"/>
+  <line x1="240" y1="225" x2="86.29" y2="113.32" stroke="currentColor" stroke-width="2"/>
+  <polygon points="86.29,113.32 96.73,115.96 92.03,122.43" fill="currentColor"/>
+  <line x1="240" y1="225" x2="86.29" y2="336.68" stroke="currentColor" stroke-width="2"/>
+  <polygon points="86.29,336.68 92.03,327.57 96.73,334.04" fill="currentColor"/>
+  <line x1="240" y1="225" x2="298.71" y2="405.7" stroke="currentColor" stroke-width="2"/>
+  <polygon points="298.71,405.7 291.82,397.43 299.43,394.95" fill="currentColor"/>
+  <path d="M 287.64 219.15 A 48 48 0 0 0 260.29 181.5" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 249.16 177.88 A 48 48 0 0 0 204.9 192.26" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 198.02 201.73 A 48 48 0 0 0 198.02 248.27" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 204.9 257.74 A 48 48 0 0 0 249.16 272.12" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 260.29 268.5 A 48 48 0 0 0 287.64 230.85" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 309.14 214.05 A 70 70 0 0 0 190.5 175.5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 254.39 134.13 A 92 92 0 0 0 158.03 266.77" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 138.43 173.25 A 114 114 0 0 0 257.83 337.6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 143.83 321.17 A 136 136 0 0 0 374.33 246.28" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 311.73 365.78 A 158 158 0 0 0 311.73 84.22" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="240" cy="225" r="4.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="236" y="252" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">O</text>
+  <line x1="100" y1="430" x2="132" y2="430" stroke="#0f766e" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="434" font-size="12.5" fill="currentColor" text-anchor="start">5 adjacent angles of 72° each</text>
+  <line x1="100" y1="452" x2="132" y2="452" stroke="#f59e0b" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="456" font-size="12.5" fill="currentColor" text-anchor="start">5 skip-one angles of 144° each</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the angle between the hands of a clock at 2:30, and the reflex angle between them.',
@@ -1609,6 +1765,34 @@ export const chapter08: Chapter = {
                     'Hence $105^\u005ccirc$, with reflex partner $255^\u005ccirc$.',
                   ],
                   answer: '$105^\u005ccirc$; reflex $255^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The 2:30 face with both hands where the arithmetic puts them: the hour hand at 2 × 30° + 30 × 0.5° = 75° past 12, the minute hand at 180° — the gap between the hands is 105° (amber arc) and the reflex turn the long way round is 255° (teal arc).',
+                      svg: `<svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clock at 2:30 with the hour hand at 75 degrees past 12 and the minute hand at 180: the gap between the hands 105 degrees, the reflex turn the long way round 255 degrees">
+  <line x1="210" y1="94" x2="210" y2="82" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="108.2" x2="269" y2="97.81" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="147" x2="312.19" y2="141" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="316" y1="200" x2="328" y2="200" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="253" x2="312.19" y2="259" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="291.8" x2="269" y2="302.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="300" x2="210" y2="318" stroke="currentColor" stroke-width="2"/>
+  <line x1="157" y1="291.8" x2="151" y2="302.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="253" x2="107.81" y2="259" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="104" y1="200" x2="92" y2="200" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="147" x2="107.81" y2="141" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="108.2" x2="151" y2="97.81" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 210 292 A 92 92 0 1 1 298.87 176.19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 266.02 184.99 A 58 58 0 0 1 210 258" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <line x1="210" y1="200" x2="269.89" y2="183.95" stroke="#f59e0b" stroke-width="6"/>
+  <line x1="210" y1="200" x2="210" y2="300" stroke="#0f766e" stroke-width="3.5"/>
+  <circle cx="210" cy="200" r="5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270.29" y="250.27" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">105°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160.5" y="154.5" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">255°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="344" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">2:30</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

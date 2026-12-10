@@ -1,7 +1,7 @@
 {
  "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
  "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
- "updated": "2026-12-10 exam-gap RUN 9: icho upgraded adjacent->researched (official IChO theoretical syllabus, the hydrogen-atom section transcribed verbatim) + csir-net-chem ADDED researched (official CSIR HRDG Chemical Science syllabus, the quantum-mechanics line verbatim); 65 exams / 47 researched; quantum-chemistry coverage map added",
+ "updated": "2026-12-11 (run 11: state-cets upgraded adjacent->researched from the official cetcell.mahacet.org 2026 syllabus PDF + brochure; 64 exams / 50 researched)",
  "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
  "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
  "exams": [
@@ -546,12 +546,12 @@
   },
   {
    "id": "state-cets",
-   "name": "State CETs (WBJEE / MHT-CET / KCET / COMEDK and kin)",
+   "name": "State CETs (MHT-CET / KCET / AP-TS EAPCET / WBJEE / COMEDK and kin)",
    "region": "India",
-   "category": "engineering-entrance",
+   "category": "engineering-and-medical-entrance",
    "conductor": "state bodies",
-   "status": "adjacent",
-   "researched": "2026-11-10 — the NCERT class 11/12 base with state-specific weightings (the JEE Main units minus the advanced tail); honest note: not separately web-checked this pass",
+   "status": "researched",
+   "researched": "2026-11-10 (mathematics scope, adjacent) + 2026-12-11 (exam-gap lane RUN 11, the biology rotation's adjacent upgrade): the MHT-CET 2026 official syllabus PDF (cetcell.mahacet.org, the Maharashtra CET Cell) read VERBATIM - 'MHT-CET will consist of 3 question papers of Multiple Choice Questions (MCQ) and each paper will be of 100 marks. Biology and Mathematics subjects.' The PCB group carries Physics-Chemistry (100: 50+50) and a BIOLOGY paper of 100 marks (50 Botany + 50 Zoology, 1 mark each); the Information Brochure (cetcell.mahacet.org, updated 10.02.2026) prices the PCB group and four-option MCQs. The syllabus follows the class 11-12 NCERT+state HSC board curriculum, so the cell register (cell theory, prokaryotic cell, cell organelles) is direct ground. AP/TS EAPCET agriculture-and-pharmacy streams price Botany 40 + Zoology 40 + Physics 40 + Chemistry 40 = 160 Q per the state EAPCET schemes (mirrored by the exam-prep censuses this pass; the official APSCHE/TSCHE syllabus PDFs ride a later re-verify); KEA's KCET prices a 60-MCQ biology paper per the KEA pattern (not live-verified this pass - honest note). Biology scope tie-in for RUN 11: cell-biology ch.2 'The Prokaryotic Architecture' (nucleoid, 70S ribosomes, the wall and the Gram stain, the surface appendages, plasmids and endospores) serves the MHT-CET/KCET/EAPCET cell-structure questions directly.",
    "mathSection": "Mathematics paper",
    "mathUnits": [
     "the NCERT 11/12 base",
@@ -565,7 +565,14 @@
     "differential-calculus",
     "integral-calculus",
     "probability-theory",
-    "statistics"
+    "statistics",
+    "cell-biology",
+    "foundation-biology",
+    "microbiology"
+   ],
+   "biologySection": "PCB/PCB-group Biology papers (MHT-CET 100-mark Biology paper; KCET 60 MCQs; AP-TS EAPCET Agriculture & Pharmacy Botany 40 + Zoology 40)",
+   "bioUnits": [
+    "the NCERT 11/12 biology base - cell structure and function, diversity, plant and human physiology"
    ]
   },
   {
