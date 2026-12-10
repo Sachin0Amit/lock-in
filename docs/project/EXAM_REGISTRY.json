@@ -1,7 +1,7 @@
 {
  "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
  "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
- "updated": "2026-12-10 (exam-gap RUN 8: ipho upgraded adjacent->researched from the official IPhO statutes-syllabus; ap-physics-2 ADDED researched from the official CED — the physics NEW-DISCIPLINE flagship verification; 63 exams / 45 researched)",
+ "updated": "2026-12-10 exam-gap RUN 9: icho upgraded adjacent->researched (official IChO theoretical syllabus, the hydrogen-atom section transcribed verbatim) + csir-net-chem ADDED researched (official CSIR HRDG Chemical Science syllabus, the quantum-mechanics line verbatim); 65 exams / 47 researched; quantum-chemistry coverage map added",
  "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
  "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
  "exams": [
@@ -1387,13 +1387,12 @@
    "region": "International",
    "category": "olympiad",
    "conductor": "IChO",
-   "status": "adjacent",
-   "researched": "2026-11-10 — chemistry; arithmetic/algebra as tools",
+   "status": "researched",
+   "researched": "2026-12-10 — exam-gap RUN 9 NEW-DISCIPLINE chemistry flagship verification, upgraded adjacent->researched from the OFFICIAL source: the Syllabus for the IChO theoretical part (icho.sk official file, the IChO syllabus document carried by the Regulations' Appendix C framework) fetched and transcribed this fire. VERBATIM structure ground (§1.2 The hydrogen atom): 'Concept of energy levels'; 'Understanding the simplest Schrodinger equation'; 'Square of the wave function and probability'; 'Quantum numbers (n, l, ml)'. The official Level definitions, verbatim: 'Level 1: These topics are included in the overwhelming majority of secondary school chemistry programs and need not to be mentioned in the preparatory problems.' / 'Level 2: These topics are included in a substantial number of secondary school programs and maybe used without exemplification in the preparatory problems.' / 'Level 3: These topics are not included in the majority of secondary school programs and can only be used in the competition if examples are given in the preparatory problems.' — the §1.2 ground maps to quantum-chemistry ch.1 (the crisis registers, Bohr's seed, the wave honesty: energy levels, the wavefunction-probability idea, the quantum-number preview) with ch.2-4 carrying the Schrodinger craft and the orbital shapes the syllabus names.",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
-    "foundation-mathematics",
-    "elementary-algebra"
+    "quantum-chemistry"
    ]
   },
   {
@@ -1662,6 +1661,18 @@
     "electricity-and-magnetism",
     "optics",
     "waves-and-oscillations"
+   ]
+  },
+  {
+   "id": "csir-net-chem",
+   "name": "CSIR-UGC NET Chemical Sciences",
+   "region": "India",
+   "category": "research-fellowship / lectureship",
+   "conductor": "CSIR HRDG (Human Resource Development Group)",
+   "status": "researched",
+   "researched": "2026-12-10 — exam-gap RUN 9 NEW-DISCIPLINE addition, researched from the OFFICIAL source: the CSIR HRDG 'Proposed Syllabus for Chemical Science' PDF (csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20201221135711180chemical_science_syllabus.pdf) fetched and transcribed this fire. VERBATIM Physical Chemistry ground: '1. Basic principles of quantum mechanics: Postulates; operator algebra; exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta; tunneling.' VERBATIM: '3. Atomic structure and spectroscopy; term symbols; many-electron systems and antisymmetry principle.' — the Part-B/Part-C quantum register this book's quantum-chemistry shelf serves: ch.1 opens the register (the crisis registers, Bohr's ladder, the wave honesty, the dual register, the experimental verdicts), ch.2 carries the postulates-and-operators craft, ch.3 the exactly-solvable systems the syllabus names item for item (box/oscillator/rotor), ch.4 the hydrogen atom's orbitals.",
+   "coverageMap": [
+    "quantum-chemistry"
    ]
   }
  ],
@@ -2092,6 +2103,15 @@
     "putnam",
     "step",
     "isi-admission"
+   ]
+  },
+  {
+   "book": "quantum-chemistry",
+   "serves": [
+    "jee-advanced",
+    "gate",
+    "csir-net-chem",
+    "icho"
    ]
   }
  ],

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 04:32:37 (Asia/Kolkata)",
+  "generated": "2026-12-10 06:39:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -70492,26 +70492,360 @@
         "discipline": "chemistry",
         "level": "University + GATE CY / CSIR NET register",
         "description": "The quantum register priced for chemistry: the postulates-and-operators craft, the model systems solved — the box applied to conjugation and the rotor to rotation, the hydrogen atom’s orbital census, the many-electron approximation register, the molecular-orbital machinery with the LCAO craft, and the spectroscopy-and-DFT doorway.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "origins-chemical",
             "title": "The Chemical Origins of Quantum",
-            "summary": "The crisis registers told from the chemist’s bench — the blackbody-and-photoelectric inheritances (the physics shelf’s modern book cross-referenced); the Bohr atom’s spectral arithmetic as the chemical seed; and the de Broglie wave read for the electron’s double honesty.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Crisis Registers",
-              "Bohr’s Chemical Seed",
-              "The Wave Honesty",
-              "The Dual Register",
-              "Experimental Facts in Favour of Bohr's Theory"
+            "summary": "The chemical origins of the quantum in five lessons: the four bench crisis registers (the photoelectron’s ledger E = hν = φ + KE, thresholds 579.37/288.34/195.25 nm; the Einstein solid’s 30.41%-and-92.07% census against the 3R ceiling; Balmer’s 1885 arithmetic at 656.2852/486.2737/434.1719 nm; the blackbody recalled to the physics shelf’s written owner); Bohr’s chemical seed (the ladder Eₙ = −13.598287/n² eV, radii n²a₀, the series census from Lyman 121.568 nm to Pfund 7459.88 nm, the He⁺/Li²⁺ Z² rungs at 54.3931/122.3846 eV, the Pickering coincidences); the wave honesty (λ = 12.264/√V Å, the Davisson-Germer two-sided census 1.6495 vs 1.6690 Å within 1.2%, the standing-wave rings); the dual register (the photon’s 1.3252×10⁻²⁷ kg·m/s momentum at 500 nm, the confinement floor 3.4014 eV = KE₁/4, Born’s ψ²); and the court scene — Franck-Hertz’s 4.9-V staircases paired with the 253.7 nm line at 4.8870 eV, Moseley’s screened-Bohr K-alpha law (Fe 6377.7 vs 6404 eV, ratio 1.0021), Sommerfeld’s α² = 5.3251×10⁻⁵ fine-structure margin. Official ground this fire: the GATE CY 2026 quantum register, CSIR-NET chemical sciences, and the NIST CODATA 2018 constants (all logged in SOURCE_LOG.md).",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "qchem-the-crisis-registers",
+                "number": "1.1",
+                "title": "The Crisis Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6513,
+                "readMins": 33,
+                "concepts": [
+                  "photoelectric effect",
+                  "work function",
+                  "threshold wavelength",
+                  "Dulong-Petit rule",
+                  "Einstein heat capacity",
+                  "Balmer series",
+                  "line spectrum",
+                  "quantization"
+                ],
+                "objectives": [
+                  "State the four bench registers where classical physics gave the chemist no working answer, and name the experiment that exposed each one.",
+                  "Read the photoelectric ledger $E = h\\nu = \\phi + KE_{max}$ from the metal’s side, and compute a threshold wavelength from a handbook work function.",
+                  "Use the Einstein heat-capacity formula to place a solid’s $C_v$ between its low-T freeze and the 3R ceiling at the two pinned temperatures.",
+                  "Reproduce Balmer’s 1885 arithmetic for the first four visible hydrogen lines and locate the series limit.",
+                  "Argue, from the registers themselves, why any classical repair had to fail and what a successful theory must give up."
+                ],
+                "prerequisites": [
+                  "mod-the-classical-failure",
+                  "mod-plancks-postulate"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "figure": 4,
+                  "callout": 8,
+                  "definition": 1,
+                  "equation": 3,
+                  "derivation": 2,
+                  "example": 2,
+                  "list": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "formula": 5,
+                  "terms": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "qchem-bohrs-chemical-seed",
+                "number": "1.2",
+                "title": "Bohr's Chemical Seed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6720,
+                "readMins": 34,
+                "concepts": [
+                  "Bohr model",
+                  "stationary state",
+                  "angular momentum quantization",
+                  "Bohr radius",
+                  "Rydberg constant",
+                  "spectral series",
+                  "hydrogenic ion",
+                  "ionization energy"
+                ],
+                "objectives": [
+                  "state the three Bohr postulates formally and identify the radiation clause as the break with classical electrodynamics",
+                  "derive the radius, speed and energy ladder of the stationary states from force balance plus L = n ħ, and recite the pinned census values (a0, r_2, r_3, v_1, v_3, E_1)",
+                  "run the Rydberg-formula arithmetic to produce the pinned spectral census: Lyman, Balmer, Paschen, Brackett and Pfund wavelengths, photon energies and series limits",
+                  "apply the Z² scaling to hydrogenic ions (He⁺, Li²⁺) in eV and kJ/mol, and compute the Pickering coincidences on the hydrogen Balmer ladder",
+                  "connect the ladder to chemistry: the ionization-energy reading, the reduced-mass honesty (R_inf vs R_H, the 1.08e-5 gap), and the 1312.0 kJ/mol currency"
+                ],
+                "prerequisites": [
+                  "qchem-the-crisis-registers"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "nist-h-ionization"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "callout": 9,
+                  "terms": 1,
+                  "derivation": 2,
+                  "equation": 3,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 5
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 2,
+                  "insight": 3,
+                  "warn": 1,
+                  "historical": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "qchem-the-wave-honesty",
+                "number": "1.3",
+                "title": "The Wave Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6017,
+                "readMins": 30,
+                "concepts": [
+                  "de Broglie wavelength",
+                  "matter wave",
+                  "standing wave",
+                  "Davisson-Germer experiment",
+                  "electron diffraction",
+                  "wave-particle duality",
+                  "Bragg condition"
+                ],
+                "objectives": [
+                  "State the de Broglie postulate λ = h/p and connect it to Bohr’s angular-momentum rule through the standing-wave orbit condition.",
+                  "Compute an electron’s wavelength at any accelerating voltage using the λ = 12.264/√V Å shortcut and its exact parent formula.",
+                  "Carry out the Davisson-Germer two-sided census: the Bragg prediction 1.6495 Å against the de Broglie prediction 1.6690 Å at 54 V.",
+                  "Explain why macroscopic bodies show no diffraction, with the pinned ball and car wavelengths as the quantitative verdict.",
+                  "State what the wave honesty buys the chemist: the electron-pair bond as wave bookkeeping, and the stage for the orbital picture."
+                ],
+                "prerequisites": [
+                  "qchem-bohrs-chemical-seed"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "definition": 1,
+                  "equation": 2,
+                  "derivation": 1,
+                  "figure": 4,
+                  "callout": 4,
+                  "table": 1,
+                  "list": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "qchem-the-dual-register",
+                "number": "1.4",
+                "title": "The Dual Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6879,
+                "readMins": 34,
+                "concepts": [
+                  "wave-particle duality",
+                  "complementarity",
+                  "photon momentum",
+                  "double-slit interference",
+                  "Born rule",
+                  "probability density",
+                  "uncertainty principle",
+                  "electron density"
+                ],
+                "objectives": [
+                  "write both ledgers for light — E = hν = hc/λ and p = h/λ = E/c — and read either book from the other",
+                  "compute the 500-nm photon’s full ledger (2.4797 eV; 1.3252×10⁻²⁷ kg m s⁻¹) and verify the tie E = pc",
+                  "explain what the double-slit buildup (Jonsson 1961, Tonomura 1989) shows about the electron’s wave, and convert our stated geometry (λ = 1.2264 Å, L = 1 m, d = 1 µm) into the 0.1226 mm fringe spacing",
+                  "state Born’s rule and complementarity as the reading rules that turn ψ into the chemist’s electron-density map",
+                  "derive the confinement KE floor from Δx Δp ≥ ħ/2 and identify the a0 floor as exactly KE₁/4 — the honest estimate of why the atom does not collapse"
+                ],
+                "prerequisites": [
+                  "qchem-the-wave-honesty"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 16,
+                  "figure": 4,
+                  "callout": 6,
+                  "terms": 1,
+                  "example": 3,
+                  "list": 1,
+                  "derivation": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 5
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "qchem-bohr-experimental-facts",
+                "number": "1.5",
+                "title": "Experimental Facts in Favour of Bohr’s Theory",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6093,
+                "readMins": 30,
+                "concepts": [
+                  "Franck-Hertz experiment",
+                  "excitation potential",
+                  "Moseley’s law",
+                  "characteristic X-rays",
+                  "Pickering series",
+                  "hydrogenic ion",
+                  "fine structure",
+                  "Sommerfeld correction"
+                ],
+                "objectives": [
+                  "Recount the Franck-Hertz experiment and show that the 4.9-V plateau and the 253.7 nm mercury line are one energy counted two ways.",
+                  "Derive Moseley’s screened-Bohr K-alpha law from the Bohr ladder with one unit of screening, and verify it against the pinned iron and copper census.",
+                  "Show the Pickering coincidences as the Z² scaling law caught in the laboratory, with the Fowler-Evans verdict stated honestly.",
+                  "State Sommerfeld’s fine-structure correction at the α² scale and place the H-alpha split’s 0.00874 nm scale honestly.",
+                  "Assemble the four probes into the chapter’s closing verdict: what Bohr’s arithmetic survived, and what the 1925-26 theory replaced."
+                ],
+                "prerequisites": [
+                  "qchem-bohrs-chemical-seed",
+                  "qchem-the-dual-register"
+                ],
+                "sources": [
+                  "gate-cy-2026",
+                  "csir-net-chem",
+                  "nist-codata",
+                  "xray-kalpha-reference"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 19,
+                  "figure": 4,
+                  "example": 2,
+                  "callout": 6,
+                  "derivation": 1,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "formula": 4,
+                  "terms": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 32222
           },
           {
             "number": 2,
@@ -80481,13 +80815,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 615,
-      "totalLines": 523095,
+      "totalLines": 523083,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 480348,
+        "src/data/library (content model + books)": 480336,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -80768,12 +81102,12 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 45 researched with mathUnits + coverage maps, 7 adjacent, 11 not-applicable",
-      "entries": 63,
-      "researched": 45,
-      "adjacent": 7,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 47 researched with mathUnits + coverage maps, 6 adjacent, 11 not-applicable",
+      "entries": 64,
+      "researched": 47,
+      "adjacent": 6,
       "notApplicable": 11,
-      "india": 25,
+      "india": 26,
       "intl": 38,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
@@ -147509,35 +147843,108 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "e617563364bbcda1b2465f1b8cb503132490c2cd",
+      "short": "e6175633",
+      "date": "2026-12-09 23:01",
+      "message": "figures lane: run 31 — fm-absolute-value-as-distance 7.4 enriched (ch-07 figure pass closes)",
+      "filesChanged": 9,
+      "insertions": 4780,
+      "deletions": 4226,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 19,
+          "del": 13
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 120,
+          "del": 8
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4212,
+          "del": 4195
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 178,
+          "del": 10
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-7-4-tapes-from-zero.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-07.ts",
+          "add": 223,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a919d1d53ed5fc09b924932a786cfd73cfd0c779",
+      "short": "a919d1d5",
+      "date": "2026-12-09 23:04",
+      "message": "figures lane: run 31 push record — 61a0f984..e6175633 synced (the exam-gap RUN 8 mid-run collision ridden by the FIRST-SHIPPED-STANDS rebase; three ledger conflicts union-resolved; re-gated on the merged line: pack verify PASS 643 written, verify-fm-74 25/25, tsc 0; ls-remote == HEAD == e6175633; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 138,
+    "chaptersWritten": 139,
     "chaptersInProgress": 0,
-    "lessonsWritten": 643,
-    "wordsAuthored": 4627019,
-    "termsDefined": 6284,
-    "quizItems": 3215,
-    "exerciseQuestions": 7243,
+    "lessonsWritten": 648,
+    "wordsAuthored": 4659241,
+    "termsDefined": 6338,
+    "quizItems": 3240,
+    "exerciseQuestions": 7318,
     "blockTotals": {
-      "para": 14662,
-      "callout": 4366,
-      "heading": 4394,
-      "list": 722,
-      "terms": 926,
+      "para": 14759,
+      "callout": 4399,
+      "heading": 4423,
+      "list": 727,
+      "terms": 931,
       "image": 61,
-      "equation": 912,
-      "figure": 2042,
-      "derivation": 1216,
-      "table": 1252,
-      "example": 2715,
-      "quiz": 643,
-      "exercises": 646,
-      "formula": 2146,
-      "algorithm": 144
+      "equation": 920,
+      "figure": 2062,
+      "derivation": 1223,
+      "table": 1258,
+      "example": 2727,
+      "quiz": 648,
+      "exercises": 651,
+      "formula": 2169,
+      "algorithm": 144,
+      "definition": 2
     }
   }
 }

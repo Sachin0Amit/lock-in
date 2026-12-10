@@ -1450,3 +1450,10 @@ server.log
 
 # EXAM-GAP RUN 8 (modern-physics ch.1): the verify-first infrastructure
 !/docs/research/mod-ch01-wip/
+
+# EXAM-GAP RUN 9 (chemistry/quantum-chemistry ch.1): the verify-first infrastructure
+!/docs/research/qchem-ch01-wip/
+!/scripts/assemble_qchem1.py
+!/scripts/verify-qchem-ch01.ts
+!/scripts/e2e-qchem1.sh
+!/scripts/e2e-qchem-lesson.page.js

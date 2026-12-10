@@ -1,11 +1,14 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Quantum Chemistry — the eighth book of the Chemistry shelf.
  *
- * STATUS: PLANNED (Chemistry full-shelf planning pass, 2026-11-16) — 8 chapters /
- * 66 planned lessons, zero written. Lesson ids will use the `qchem-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 9, 2026-12-10) — ch.1 'The Chemical
+ * Origins of Quantum' COMPLETE (5/5 lessons, the ALL-SUBJECTS rotation
+ * slot 10; the chemistry-lane collision check NEGATIVE at STATE time).
+ * Chapters 2-8 planned. Lesson ids use the `qchem-` prefix (verified
+ * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Quantum Chemistry owns the chemist’s quantum register (the GATE CY Physical Chemistry section’s structure-and-quantum half, read this pass — postulates, operators, the Schrodinger equations). The physics shelf’s quantum-mechanics book owns the formalism deep side; the computational book owns the applied machinery — cross-referenced honestly both ways.
  *
@@ -15,22 +18,7 @@ import type { Book, Chapter } from '../../../types'
  * - The CSIR NET Chemical Sciences syllabus PDF (read this pass — the quantum-and-computational registers) as the research expectation.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'origins-chemical',
-    title: 'The Chemical Origins of Quantum',
-    summary:
-      'The crisis registers told from the chemist\u2019s bench — the blackbody-and-photoelectric inheritances (the physics shelf\u2019s modern book cross-referenced); the Bohr atom\u2019s spectral arithmetic as the chemical seed; and the de Broglie wave read for the electron\u2019s double honesty.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Crisis Registers',
-      'Bohr\u2019s Chemical Seed',
-      'The Wave Honesty',
-      'The Dual Register',
-      'Experimental Facts in Favour of Bohr\'s Theory',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'postulates-and-operators',
@@ -157,7 +145,7 @@ export const quantumChemistry: Book = {
   discipline: 'chemistry',
   level: 'University + GATE CY / CSIR NET register',
   description: 'The quantum register priced for chemistry: the postulates-and-operators craft, the model systems solved — the box applied to conjugation and the rotor to rotation, the hydrogen atom\u2019s orbital census, the many-electron approximation register, the molecular-orbital machinery with the LCAO craft, and the spectroscopy-and-DFT doorway.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#818cf8', '#1e1b4b'],
   chapters,
 }

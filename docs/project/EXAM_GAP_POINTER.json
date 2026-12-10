@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-10 (RUN 8: rotation slot 9 physics/modern-physics ch.1 'The Quantum Crisis' CLOSED COMPLETE 4/4; slot 8 cs/DBMS ch.1 SKIPPED on the cs-lane collision and rejoins next cycle; pointer -> slot 10 chemistry/quantum-chemistry)",
+ "updated": "2026-12-10 (RUN 9: rotation slot 10 chemistry/quantum-chemistry ch.1 'The Chemical Origins of Quantum' CLOSED COMPLETE 5/5 — the book's FIRST written chapter; the chemistry-lane collision check NEGATIVE at STATE time; pointer -> slot 1 mathematics/statistics ch.3, the cycle restarts)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -84,13 +84,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "chemistry",
-  "chapter": 1,
-  "title": "Quantum Chemistry — see the book plan",
-  "discipline": "chemistry (rotation slot 10)",
-  "why": "JEE Advanced / university physical-chemistry papers (quantum postulates, particle in a box), CSIR-NET chemical sciences, GATE CY — the chemistry-lane collision check at STATE time (CHEMISTRY_AUTHORING_POINTER.json: they are on foundation-chemistry ch.1+; quantum-chemistry is 8th in their registry order — expected clear)",
-  "plannedLessons": "per the chemistry shelf's quantum-chemistry book plan (check src/data/library/books/chemistry/quantum-chemistry/book.ts at STATE time; author the WHOLE ch.1 whole-chapter swarm per the protocol)",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the 5-fire gateway record) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW LESSON from run 8: lib:pack MUST re-run after any assembly before any browser gate (the reader serves from the pack DB, not the TS bundle)."
+  "book": "statistics",
+  "chapter": 3,
+  "title": "Dispersion",
+  "discipline": "mathematics (rotation slot 1 — the cycle restarts)",
+  "why": "JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test — the maths lane's own book advances one chapter per maths visit (run 1 closed ch.1, run 2 closed ch.2)",
+  "plannedLessons": "per the statistics book's ch.3 plan (check src/data/library/books/mathematics/statistics/book.ts at STATE time; author the WHOLE ch.3 whole-chapter swarm per the protocol)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (the maths lane's RESUME_POINTER: they hold geometry ch.8 — expected clear) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the 6-fire gateway record, seat B's run-9 first-try survival noted) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW (run 9): audit-svg-overlaps.sh must know the book route — its prefix-case list carries the exam-gap lanes' books."
  },
  "queue": [
   {
@@ -100,14 +100,6 @@
    "chapter": 1,
    "title": "(re-derive at STATE time — the cs lane is authoring the DBMS book themselves: CS RUN 43 closed ch.1, CS RUN 44 pointed at ch.2 'The Relational Model')",
    "note": "SKIPPED in run 8 on the STATE-time collision; rejoins its place next cycle per the allSubjectsLaw — the collision check re-runs then, and if the cs lane has closed ch.1-ch.2 the slot re-derives to the next UNWRITTEN DBMS chapter NOT in the cs lane's plan, or skips again"
-  },
-  {
-   "rotationSlot": 1,
-   "discipline": "mathematics",
-   "book": "statistics",
-   "chapter": 3,
-   "title": "Dispersion",
-   "note": "the cycle restarts: JEE variance/SD/MD of grouped and ungrouped data; the box-plot ground SAT/A-Level/IB/HKDSE all test"
   },
   {
    "rotationSlot": 3,
@@ -205,6 +197,11 @@
    "run": 8,
    "date": "2026-12-10",
    "what": "STEP 0: local strictly ahead by one unpushed ledger append (no reset); STATE: slot-8 collision check POSITIVE (cs lane closed DBMS ch.1 run 43, points at ch.2) -> slot 8 SKIPPED per the allSubjectsLaw -> slot 9 THE UNIT: physics/modern-physics ch.1 'The Quantum Crisis' CLOSED COMPLETE 4/4 (the book's FIRST written chapter; 24,934 words; engines 60+60+64+60; pin 151/151; verify-mod-ch01 45/45; keys [0,1,4,2,3]/[1,2,0,3,4]/[2,3,1,0,4]/[1,4,3,0,2] pairwise-distinct + library-fresh; pack 643 written +4; SVG audit 0 x16 after the 27-finding cycle; e2e-mod1 144/144 with quiz 5/5 live x12; coverage 787/787; toc 4023/4023; the PACK-LAW lesson recorded — lib:pack after every assembly); the gateway wall hit 4/4 seats -> ORCHESTRATOR-SOLO x4; RESEARCH DUTY: the NEW-DISCIPLINE physics flagship verification — ipho upgraded adjacent->researched (official statutes-syllabus, the Planck/Wien/Stefan-Boltzmann line verbatim) + ap-physics-2 ADDED researched (official CED unit weightings); 63 exams / 45 researched; NEXT: rotation slot 10 chemistry/quantum-chemistry ch.1 with the chemistry-lane collision check at STATE time"
+  },
+  {
+   "run": 9,
+   "date": "2026-12-10",
+   "what": "STEP 0: local behind 2 (the figures lane's run 31) -> reset onto a919d1d5; the task text's stale RUN-3 shape superseded by the pointer (the run-5 precedent). STATE: slot-10 collision check NEGATIVE (the chemistry lane on foundation-chemistry ch.4; quantum-chemistry 8th in their registry order) -> THE UNIT: chemistry/quantum-chemistry ch.1 'The Chemical Origins of Quantum' CLOSED COMPLETE 5/5 — the book's FIRST written chapter: 1.1 'The Crisis Registers' (6,513 words, engine 60/60, key [1,3,2,0,4]), 1.2 'Bohr's Chemical Seed' (6,720, 85/85, [3,1,2,4,0]), 1.3 'The Wave Honesty' (6,017, 57/57, [0,4,1,3,2]), 1.4 'The Dual Register' (6,879, 58/58, [4,2,0,3,1]), 1.5 'Experimental Facts in Favour of Bohr's Theory' (6,093, 55/55, [2,4,1,0,3]); 32,222 chapter words; pin_check_qchem1 128/128 GREEN pre-prose (7 real catches: the virial pair, the reduced-mass ratio, the a0 form, the Einstein limit, the 10-kV rounding, the confinement floor = KE_1/4, the FH pairing energies; 3 key tuples re-keyed library-fresh); assemble_qchem1.py -> ch-01.ts 345,033 chars + book.ts swap STATUS IN-PROGRESS; verify-qchem-ch01 51/51 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack 648 written (+5 exactly), routes 200 x5 (prod standalone after 2 dev-OOM kills), SVG audit 19 SVGs / 0 issues after the 21-finding cycle (the REAL catch: the Moseley marked points plotted at sqrt((Z-1)^2 inside) — re-derived to the pinned sqrt(nu) values; the audit script's prefix-case list extended with the exam-gap book routes), e2e-qchem1 180 PASS / 0 FAIL (the dark-mode toggle moved BEFORE the dark runs — the run-8 ordering bug fixed), coverage 807/807, toc 4023/4023; the gateway wall 6th fire BUT seat B landed green first-try (85/85 — the wall's first breach) and seat D was verified from its staged remains (58/58); A/C/E orchestrator-solo; RESEARCH DUTY: the NEW-DISCIPLINE chemistry flagship verification — icho upgraded adjacent->researched (official IChO theoretical syllabus, the hydrogen-atom section verbatim) + csir-net-chem ADDED researched (official CSIR HRDG syllabus, the quantum-mechanics line verbatim); 64 exams / 47 researched; NEXT: rotation slot 1 statistics ch.3 'Dispersion' (the cycle restarts; the maths-lane collision check at STATE time)"
   }
  ]
 }
