@@ -8,6 +8,7 @@ import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
 import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
 
 /**
  * Foundation Physics — the first book of the Physics shelf.
@@ -61,40 +62,7 @@ const chapters: Chapter[] = [
 
   chapter9,
 
-  {
-    number: 10,
-    slug: 'electricity-first-pass',
-    title: 'Electricity at First Pass',
-    summary:
-      'The circuit\u2019s first map: charge, current, potential difference and Ohm\u2019s law; resistance with its series-parallel arithmetic; heating effects and the household\u2019s power arithmetic; and the magnetic-effects taster that the deep book inherits.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Charge, Current and Voltage',
-      'Resistance Arithmetic',
-      'Heating and Power in Circuits',
-      'The Magnetic Taster',
-      'Induced Magnetism, Electromagnets and Induced Current',
-      'Heating Curve',
-      'Effect of Humidity',
-      'Series Grouping',
-      'Parallel Grouping',
-      'Expression for Induced EMF in AC Dynamo',
-      '\u201cPumping\u201d Charges',
-      'Conductors, Insulators, and Induced Charges',
-      'Resistance and Reactance',
-      'Voltage Sources',
-      'A Detailed Look at Op-Amp Behavior and Selected Circuits',
-      'Generators',
-      'Strength of Bar Magnet',
-      'Bar Magnet',
-      'Inductive Reactance',
-      'Capacitive Reactance',
-      'Electroscope',
-      'Rheostat',
-      'Charging of a Body',
-    ],
-  },
+  chapter10,
 ]
 
 export const foundationPhysics: Book = {
@@ -104,7 +72,7 @@ export const foundationPhysics: Book = {
   discipline: 'physics',
   level: 'Absolute beginner → Class 10 (first pass)',
   description: 'The school-ladder opening of the physics course: what physics is, how anything is measured, and the first-pass form of every major pillar of the subject, so that the deep books of the shelf can be climbed with confidence later. Cross-references the whole physics shelf: mechanics owns the motion register, electricity-and-magnetism the field register — this book hands off to each honestly.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#38bdf8', '#075985'],
   chapters,
 }

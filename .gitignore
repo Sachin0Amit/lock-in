@@ -1501,3 +1501,6 @@ docs/research/pf-ch10-wip/*.pdf
 # exception: the chemistry ch.4 assembler + chapter verifier (committed every ship, RUN 9)
 !/scripts/assemble_fchem4.py
 !/scripts/verify-book-fchem4.ts
+# exception: the physics ch.10 assembler + chapter verifier (committed every ship, RUN 14)
+!/scripts/assemble_pf10.py
+!/scripts/verify-pf-ch10.ts
