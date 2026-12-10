@@ -1525,3 +1525,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fm-82.sh
 !/scripts/e2e-fm-82.page.js
 !/scripts/selfheal.sh
+# exam-gap lane run 11 (cell-biology ch.2) — whitelisted 2026-12-11
+!/scripts/assemble_cellbio2.py
+!/scripts/verify-cellbio-ch02.ts
+!/scripts/e2e-cellbio2.sh
+!/scripts/e2e-cell-21.page.js
+!/scripts/e2e-cell-22.page.js
+!/scripts/e2e-cell-23.page.js
+!/scripts/e2e-cell-24.page.js
+!/scripts/dump_quiz_keys_cell2.ts
