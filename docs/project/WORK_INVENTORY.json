@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 03:42:40 (Asia/Kolkata)",
+  "generated": "2026-12-11 03:44:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19996,7 +19996,7 @@
         "description": "The book that makes the sample speak. Data and its shapes; central tendency with every measure’s failure mode shown; dispersion with the computational formula derived; bivariate data — Pearson’s r bounded by derivation, Spearman’s ranks, and the two regression lines with least squares derived twice (Differential Calculus’s minimization and Linear Algebra’s projection — the cross-references both books asked for); sampling distributions with the central-limit engine applied and Student’s t introduced with its verified story; estimation with confidence intervals and the honest reading discipline; and the hypothesis-testing family — z, t, chi-square, ANOVA — with p-values read correctly and the multiple-comparisons hazard named. Cross-references Foundation Mathematics, Probability Theory, Differential Calculus and Linear Algebra; hands off to the data-science doorstep and the economics shelf.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -20435,16 +20435,278 @@
             "slug": "dispersion",
             "title": "Dispersion",
             "summary": "The spread priced: range and quartiles (the interquartile range and box plots), mean deviation (its mean-centring minimality proved), variance and standard deviation (the grouped-data engine, the computational formula DERIVED from the definitional one — per house discipline), the coefficient of variation for honest comparison across scales, and the outlier sensitivity census of every measure.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Range, Quartiles and Box Plots",
-              "Mean Deviation",
-              "Variance and Standard Deviation, Derived",
-              "The Coefficient of Variation"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "stat-range-quartiles-and-box-plots",
+                "number": "3.1",
+                "title": "Range, Quartiles and Box Plots",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7912,
+                "readMins": 40,
+                "concepts": [
+                  "range",
+                  "quartile",
+                  "interquartile range",
+                  "quartile deviation",
+                  "five-number summary",
+                  "box plot",
+                  "outlier fence",
+                  "cumulative frequency ogive"
+                ],
+                "objectives": [
+                  "Compute the range, name the two values that own it, and state why one outlier can inflate it",
+                  "Locate quartiles by the (n+1) convention with linear interpolation and derive the IQR and quartile deviation",
+                  "Compute grouped quartiles from the cumulative-frequency ladder and read them off an ogive",
+                  "Assemble the five-number summary, draw and read a box plot, and judge skew from the median seat",
+                  "Apply the 1.5·IQR fence law to flag outliers and explain why the IQR resists what the range forgives"
+                ],
+                "prerequisites": [
+                  "stat-median-and-mode",
+                  "stat-frequency-distributions-and-their-graphs"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 12,
+                  "para": 22,
+                  "callout": 9,
+                  "derivation": 2,
+                  "table": 1,
+                  "figure": 4,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 4,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "stat-mean-deviation",
+                "number": "3.2",
+                "title": "Mean Deviation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8042,
+                "readMins": 40,
+                "concepts": [
+                  "mean deviation",
+                  "absolute deviation",
+                  "deviation about the mean",
+                  "deviation about the median",
+                  "minimality of the median",
+                  "grouped mean deviation",
+                  "class-mark smoothing"
+                ],
+                "objectives": [
+                  "Define the mean deviation $\\text{MD}(a) = \\frac{\\sum |x_i - a|}{n}$ about any anchor $a$ and compute it about the mean and about the median",
+                  "Prove and apply the minimality theorem: $\\sum |x_i - a|$ is minimized at the median, and witness the V-curve on the pinned data",
+                  "Compute the mean deviation of grouped data about the mean, the median and the mode from class marks, and state honestly what class-mark smoothing does to the minimality verdict",
+                  "Explain why the absolute value obstructs calculus (the kink) and why the squared deviation wins the minimization game — the bridge to Lesson 3.3"
+                ],
+                "prerequisites": [
+                  "stat-range-quartiles-and-box-plots",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 25,
+                  "callout": 6,
+                  "derivation": 2,
+                  "table": 2,
+                  "figure": 4,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-variance-and-standard-deviation-derived",
+                "number": "3.3",
+                "title": "Variance and Standard Deviation, Derived",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7554,
+                "readMins": 38,
+                "concepts": [
+                  "variance",
+                  "standard deviation",
+                  "squared deviation",
+                  "the computational formula",
+                  "step-deviation sigma",
+                  "shift invariance",
+                  "scale linearity",
+                  "units law"
+                ],
+                "objectives": [
+                  "Define variance $\\sigma^2 = \\frac{\\sum (x - \\bar{x})^2}{n}$ and standard deviation $\\sigma$, and compute both on ungrouped data by the definitional route",
+                  "Derive the computational identity $\\sigma^2 = \\frac{\\sum x^2}{n} - \\bar{x}^2$ step by step and use it as the examination speed craft",
+                  "Compute the variance of grouped data by the direct route and by the step-deviation route $\\sigma^2 = h^2\\left(\\frac{\\sum fu^2}{n} - \\left(\\frac{\\sum fu}{n}\\right)^2\\right)$, checking that the two agree",
+                  "State and witness the shift law ($\\sigma^2$ is invariant under adding a constant) and the scale law ($\\sigma^2$ scales by $a^2$), and price the outlier penalty that the square imposes",
+                  "Explain why the standard deviation, not the variance, is the reportable spread: the units law and the sampling caveat deferred to estimation"
+                ],
+                "prerequisites": [
+                  "stat-mean-deviation",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 22,
+                  "callout": 6,
+                  "figure": 4,
+                  "derivation": 3,
+                  "table": 2,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "stat-the-coefficient-of-variation",
+                "number": "3.4",
+                "title": "The Coefficient of Variation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7387,
+                "readMins": 37,
+                "concepts": [
+                  "coefficient of variation",
+                  "relative spread",
+                  "consistency",
+                  "unit-free comparison",
+                  "zero-shift trap",
+                  "grouped coefficient of variation",
+                  "more-consistent verdict"
+                ],
+                "objectives": [
+                  "Define the coefficient of variation $\\text{CV} = \\frac{\\sigma}{\\bar{x}} \\cdot 100$ and compute it for ungrouped and grouped data",
+                  "Decide the more-consistent verdict between two series from their CVs, and say exactly when the verdict is licensed",
+                  "Diagnose the zero-shift trap: why the same climate shows CV 25% in Celsius and 13.24% in Fahrenheit, and why CV is honest only on ratio scales",
+                  "Compute grouped CVs from reused tables (G1 and the ch.2 40-student table) and rank them by relative spread",
+                  "State the scale law $\\text{CV}(kx) = \\text{CV}(x)$ and the shift law of the CV, and name the failure modes of relative spread"
+                ],
+                "prerequisites": [
+                  "stat-variance-and-standard-deviation-derived",
+                  "stat-the-mean-ungrouped-and-grouped"
+                ],
+                "sources": [
+                  "openstax-intro-statistics",
+                  "ncert-11-statistics",
+                  "cengage-m2-statistics"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 22,
+                  "callout": 6,
+                  "derivation": 2,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30895
           },
           {
             "number": 4,
@@ -82920,14 +83182,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 623,
-      "totalLines": 550998,
+      "srcFilesTracked": 624,
+      "totalLines": 554900,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 508251,
+        "src/data/library (content model + books)": 512153,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -83208,10 +83470,10 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 47 researched with mathUnits + coverage maps, 6 adjacent, 11 not-applicable",
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 49 researched with mathUnits + coverage maps, 4 adjacent, 11 not-applicable",
       "entries": 64,
-      "researched": 47,
-      "adjacent": 6,
+      "researched": 49,
+      "adjacent": 4,
       "notApplicable": 11,
       "india": 26,
       "intl": 38,
@@ -152621,34 +152883,176 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "bcbc56f4ae2c022a9070e1fb776b8e8f1e428f54",
+      "short": "bcbc56f4",
+      "date": "2026-12-10 22:13",
+      "message": "maths: RUN 151 bank — ch.2 'Straight Lines' STAGED 4 of 5, harnesses 134/134 ALL GREEN (cg201 11,127w key 32041 + cg202 13,371w key 42310 staged-by-deadline + cg205 12,018w key 43120 + cg204 re-verified 41/41); the RUN 149 rider classes PAID: VLM sweep 8 calls/70 figs 0 garbled/0 watermark/0 broken (~17 label-collision sites logged) + the first-ride expanded overlap audit on ch.1 banked at 135 flags with per-figure JSONs (_audit151/); the swarm rode 8 launches/6 deaths (the degraded-gateway wall) — cg203 zero bytes x4, rides RUN 152 (orchestrator-write exhaustively sanctioned); the 35-minute law ends the run staged, NO src/ files touched, no token",
+      "filesChanged": 23,
+      "insertions": 5380,
+      "deletions": 369,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 392,
+          "del": 367
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-axes-quadrants-and-the-address-of-a-point.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-axes-quadrants-and-the-address-of-a-point.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-cartesian-coordinates.dark.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-cartesian-coordinates.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-cartesian-coordinates.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-distance-section-and-the-area-of-a-polygon.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-distance-section-and-the-area-of-a-polygon.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-locus-and-its-equation.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-locus-and-its-equation.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-polar-coordinates.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-polar-coordinates.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-the-centres-of-a-triangle-in-coordinates.dark.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-the-centres-of-a-triangle-in-coordinates.expanded.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch01-wip/_audit151/cg-the-centres-of-a-triangle-in-coordinates.light.vlm.json",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg201.ts",
+          "add": 1642,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg202.ts",
+          "add": 1541,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg205.ts",
+          "add": 1355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg151.ts",
+          "add": 171,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "728a8076ee34b1a1d3bf20805a120affa7dd0f7c",
+      "short": "728a8076",
+      "date": "2026-12-10 22:13",
+      "message": "maths: RUN 151 push record — bank bcbc56f4 pushed on top of the step-0 merge b8c8b167 (ALL unpushed local main commits carried); ls-remote verify to follow in the same push; no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 146,
+    "chaptersWritten": 147,
     "chaptersInProgress": 0,
-    "lessonsWritten": 683,
-    "wordsAuthored": 4948108,
-    "termsDefined": 6689,
-    "quizItems": 3415,
-    "exerciseQuestions": 7623,
+    "lessonsWritten": 687,
+    "wordsAuthored": 4979003,
+    "termsDefined": 6730,
+    "quizItems": 3435,
+    "exerciseQuestions": 7683,
     "blockTotals": {
-      "para": 15752,
-      "callout": 4619,
-      "heading": 4618,
-      "list": 748,
-      "terms": 994,
+      "para": 15843,
+      "callout": 4646,
+      "heading": 4663,
+      "list": 752,
+      "terms": 998,
       "image": 66,
       "equation": 945,
-      "figure": 2180,
-      "derivation": 1233,
-      "table": 1375,
-      "example": 2801,
-      "quiz": 683,
-      "exercises": 686,
-      "formula": 2218,
+      "figure": 2196,
+      "derivation": 1242,
+      "table": 1381,
+      "example": 2817,
+      "quiz": 687,
+      "exercises": 690,
+      "formula": 2241,
       "algorithm": 241,
       "glossary": 2,
       "definition": 2

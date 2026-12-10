@@ -4457,5 +4457,17 @@
     "staged": "4 of 5 — cg203 rides RUN 152 (orchestrator-write exhaustively sanctioned: 4 empty deaths this fire, 9 across RUNS 150-151; one fast-tier relaunch MAX first)",
     "keys": "32041/42310/43102/43120 shipped in the banked parts; 43012 reserved for cg203",
     "noSrc": "NO src/ files touched this fire (the RUN 149 convention — assembly waits for all five parts)"
+  },
+  "examGapRun9": {
+    "date": "2026-12-10",
+    "lane": "exam-gap",
+    "unit": "chemistry/quantum-chemistry ch.1 'The Chemical Origins of Quantum' CLOSED COMPLETE 5/5 (32,222 words; pin 128/128 pre-prose with 7 real catches; verify-qchem-ch01 51/51; pack 648 +5; SVG audit 19/0 after 21 findings; e2e-qchem1 180/180; the NEW-DISCIPLINE chemistry flagship verification: icho upgraded researched + csir-net-chem ADDED; 64 exams / 47 researched)",
+    "note": "key back-filled by RUN 10's ledger pass (run 9's record omitted its PROGRESS key; the run-9 record lives in WORKLOG/DETAILED_LOG/pointer history)"
+  },
+  "examGapRun10": {
+    "date": "2026-12-11",
+    "lane": "exam-gap",
+    "unit": "mathematics/statistics ch.3 'Dispersion' CLOSED COMPLETE 4/4 — 30,895 words (3.1 7,912 / 3.2 8,042 / 3.3 7,554 / 3.4 7,387); pin_check_stat301 202/202 pre-prose; engines 132+117+105+109 (the lane's first four-seat first-try swarm; seat A verified from staged remains); verify-stat-ch03 65/65; lint 0; tsc 0 repo-wide; pack v4 683 written (+4 exactly); routes 200 x4; SVG audit 16 SVGs / 0 issues after 3 findings; e2e-stat3 192 PASS / 0 FAIL (quiz 5/5 live x12, no overflow 390+1280, dark clean, KaTeX floors calibrated 100/120/150/40); coverage 814/814; toc 4023/4023; keys library-fresh ([3,2,0,4,1] / [4,2,3,1,0] / [4,3,0,1,2] / [4,3,1,0,2] — 4 of the last 5 free permutations; [4,3,1,2,0] reserved for ch.4); RESEARCH DUTY: ibps-po + sbi-po upgraded adjacent->researched from OFFICIAL sources (ibps.in CRP PO/MT-XVI notification PDF verbatim; sbi.bank.in careers live); 64 exams / 49 researched",
+    "next": "rotation slot 2 biology/cell-biology ch.2 'The Prokaryotic Architecture'"
   }
 }
