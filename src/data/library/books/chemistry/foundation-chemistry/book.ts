@@ -2,6 +2,7 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
@@ -34,21 +35,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'periodic-table-first-pass',
-    title: 'The Periodic Table at First Pass',
-    summary:
-      'Mendeleev\u2019s courage and the modern long form; groups and periods as the map\u2019s grammar; the periodic law\u2019s first trends — atomic radius, valency told simply; and the family census the inorganic book later deepens.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Map\u2019s History',
-      'Groups and Periods',
-      'The First Trends',
-      'The Family Census',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'bonding-first-pass',

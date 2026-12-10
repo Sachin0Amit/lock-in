@@ -1498,3 +1498,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs48.sh
 !/tsconfig.jav-ch03.json
 !/scripts/pins_jav4.py
+# exception: the chemistry ch.4 assembler + chapter verifier (committed every ship, RUN 9)
+!/scripts/assemble_fchem4.py
+!/scripts/verify-book-fchem4.ts
