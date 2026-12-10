@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 15:53:32 (Asia/Kolkata)",
+  "generated": "2026-12-10 16:16:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -81188,14 +81188,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 616,
-      "totalLines": 526708,
+      "srcFilesTracked": 617,
+      "totalLines": 531000,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 483961,
+        "src/data/library (content model + books)": 488253,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -148540,6 +148540,335 @@
           "path": "WORKLOG.md",
           "add": 1,
           "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "b441fe509fbcc8bb02edab0ac313241883df0a00",
+      "short": "b441fe50",
+      "date": "2026-12-10 10:04",
+      "message": "PHYSICS RUN 13 bank-first (post-recycle rebuild): foundation-physics ch.10 verify-first infrastructure — pin_check_pf10 85/85 ALL GREEN, six harnesses generated, the mid-run sandbox recycle (the RUN 9/11 pattern) wiped the pre-push bank; this time the bank pushes immediately (the RUN 11 lesson: bank-first means bank to GITHUB)",
+      "filesChanged": 15,
+      "insertions": 5443,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/hesc111.txt",
+          "add": 587,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/jesc111.txt",
+          "add": 1248,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/jesc112.txt",
+          "add": 695,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/leph203.txt",
+          "add": 880,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/leph204.txt",
+          "add": 873,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1001.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1002.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1003.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1004.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1005.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/v-pf1006.ts",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_harnesses_pf10.py",
+          "add": 215,
+          "del": 0
+        },
+        {
+          "path": "scripts/ncert_fetch_pf10.py",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_pf10.py",
+          "add": 141,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "795f35cc20a12e411efdb306864590f2c3d59cfa",
+      "short": "795f35cc",
+      "date": "2026-12-10 10:07",
+      "message": "physics: pf ch.10 SPEC_CORE + six seat briefs restored post-recycle (identical to the pre-recycle bank)",
+      "filesChanged": 7,
+      "insertions": 314,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch10-wip/SPEC_CORE.md",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1001.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1002.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1003.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1004.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1005.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/spec-pf1006.md",
+          "add": 39,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "adf23a1db57500f5c22b62749615c284e3666c98",
+      "short": "adf23a1d",
+      "date": "2026-12-10 10:24",
+      "message": "cs-author: dbms ch.2 closed 6-of-6 — 'The Relational Model' ships; the DBMS book stands 2 of 10 chapters (CS RUN 44)",
+      "filesChanged": 33,
+      "insertions": 9597,
+      "deletions": 67,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 21,
+          "del": 2
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 497,
+          "del": 36
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db21-a.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db21-b.ts",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db21-c.ts",
+          "add": 340,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db22-a.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db22-b.ts",
+          "add": 132,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db22-c.ts",
+          "add": 432,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db23-a.ts",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db23-b.ts",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db23-c.ts",
+          "add": 368,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db24-a.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db24-b.ts",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db24-c.ts",
+          "add": 373,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db25-a.ts",
+          "add": 127,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db25-b.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db25-c.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db2R-a.ts",
+          "add": 439,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db2R-b.ts",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch02-wip/part-db2R-c.ts",
+          "add": 271,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs44.py",
+          "add": 211,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs44.sh",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs44.py",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-db-ch01.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/verify-cs-db-ch02.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 9,
+          "del": 24
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-02.ts",
+          "add": 4291,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.db-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "472ca68ea3a14a0030619ad4a027f2b87e5bb8f7",
+      "short": "472ca68e",
+      "date": "2026-12-10 10:31",
+      "message": "physics: pf ch.10 seats 1004 + 1006 landed GREEN bank-first (PHYSICS RUN 13, the 14:35 IST fire) — part-pf1004 'Heating and Power in Circuits' 7,337 words 3+2 figures key [3,0,2,1,0] harness 10/10 + 27/27; part-pf1006 'The Electricity Register' (the review seat) 8,418 words 3+2 figures key [0,2,0,3,1] harness 10/10 + 27/27; the gateway wall ate seats 1001/1002/1003/1005 (2 of 6 landed) — relaunch in flight",
+      "filesChanged": 2,
+      "insertions": 1010,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1004.ts",
+          "add": 495,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pf-ch10-wip/part-pf1006.ts",
+          "add": 515,
+          "del": 0
         }
       ]
     }
