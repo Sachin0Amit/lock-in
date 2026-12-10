@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-10 17:14:53 (Asia/Kolkata)",
+  "generated": "2026-12-10 17:59:19 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -33878,7 +33878,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -34132,18 +34132,373 @@
             "number": 2,
             "slug": "fundamental-structures",
             "title": "The Fundamental Structures",
-            "summary": "The language’s vocabulary: types (primitives versus references — the two worlds that explain every later surprise), operators and control flow (selection with if/else and switch, iteration with the loop census — familiar ground priced where Java differs), strings’ immutability discipline, one- and two-dimensional arrays (the AP-style 2D array craft — row/column traversal priced), the varargs/input-output census, and the algorithmic craft on the collections — sequential and binary searching, the sorting census, recursion the Java way, and the algorithm-analysis echo (Big-O cross-referenced to Algorithms).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Primitives versus References: the Two Worlds",
-              "Selection and Iteration: the Control-Flow Census",
-              "Strings’ Immutability Discipline",
-              "Arrays, 2D Arrays and the IO Census",
-              "Searching, Sorting and Recursion in Java"
+            "summary": "The vocabulary chapter gives the club its data: the two worlds (8 primitives with their widths, the 32-bit wrap, binary floating-point honesty, the references and the literal pool), the control-flow census (five selection forms, four loop forms, the short-circuit craft, the ternary), strings' immutability discipline (the pool, the == trap, the method census on the trail names, the builder), arrays with the AP-style 2D craft (the index law, the aggregate walk, the trips grid read both ways, the Scanner newline trap), and the algorithmic spine in Java — linear and binary searching, the sorting census, and recursion the Java way, with the theory owned by the Algorithms shelf.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-primitives-versus-references",
+                "number": "2.1",
+                "title": "Primitives versus References: the Two Worlds",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9776,
+                "readMins": 49,
+                "concepts": [
+                  "the 8 primitive types with their widths (byte 8, short 16, int 32, long 64, float 32, double 64, char 16 Unicode, boolean) — the value world",
+                  "int range −2,147,483,648 to 2,147,483,647 and the 32-bit wrap: max + 1 lands at the min; the cast law: (byte) 200 = −56, (int) 3.99 = 3",
+                  "the binary floating-point honesty: 0.1 + 0.2 == 0.30000000000000004 (never test doubles with ==); integer division 7 / 2 = 3, 7 % 2 = 1, 7.0 / 2 = 3.5",
+                  "the reference world: a variable holding the ADDRESS of a heap object; the literal pool; == comparing references; the null reference; assignment copying the address",
+                  "the roster priced as types: ages sum 159 mean 31.8, fees sum 10,400, km sum 1,520 mean 304.0 — every column a type decision",
+                  "var since Java 10: local type inference — the type is still there, the compiler writes it"
+                ],
+                "objectives": [
+                  "recite the 8 primitive types with their widths",
+                  "predict the wrap: what (byte) 200 and int max + 1 print",
+                  "explain why 0.1 + 0.2 fails the == test and what to use instead",
+                  "tell the two worlds apart on the roster table: which columns hold values, which hold references",
+                  "trace assignment between two reference variables and say what each one holds afterwards"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 31,
+                  "table": 5,
+                  "figure": 3,
+                  "terms": 2,
+                  "callout": 8,
+                  "example": 2,
+                  "algorithm": 5,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "warn": 3,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 14
+              },
+              {
+                "id": "jav-selection-iteration-census",
+                "number": "2.2",
+                "title": "Selection and Iteration: the Control-Flow Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11844,
+                "readMins": 59,
+                "concepts": [
+                  "the selection census: if, if/else, the else-if ladder, switch (statement + arrow form), the ternary — the threshold walk age >= 30 giving Asha, Chetan, Esha (3 of 5)",
+                  "the boolean craft: && and || short-circuit (tier G && km > 350 → Asha only, Esha’s 301 fails the second test), ! negation, boolean variables carrying conditions honestly",
+                  "the loop census: while, do-while (the body-first honesty — runs at least once), the classic for (init/test/update as three slots), for-each (no index)",
+                  "break and continue; the labeled break named; the infinite-loop and off-by-one traps priced",
+                  "the worked spine: the fee-sum loop 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400 traced variable by variable; the city census Pune 2 / Delhi 2 / Nashik 1; the nested 5 × 3 pair walk (15 lines)",
+                  "the switch fall-through trap in the old form and the default as the honest else"
+                ],
+                "objectives": [
+                  "walk the roster through the age-30 branch and name both arms",
+                  "trace a fee-sum loop in a variable table, iteration by iteration",
+                  "predict when the right side of && never runs",
+                  "choose the loop shape for the trek-before-weather check and the gate-checked climb",
+                  "read a nested loop and count its printed lines before running it"
+                ],
+                "prerequisites": [
+                  "jav-primitives-versus-references"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 34,
+                  "callout": 7,
+                  "table": 10,
+                  "terms": 3,
+                  "algorithm": 21,
+                  "example": 2,
+                  "figure": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 4,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 21
+              },
+              {
+                "id": "jav-string-immutability",
+                "number": "2.3",
+                "title": "Strings’ Immutability Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7952,
+                "readMins": 40,
+                "concepts": [
+                  "the immutability contract: every String method RETURNS a new string, the original untouched — \"Rajgad\".toUpperCase() → \"RAJGAD\", the original stays",
+                  "the design bet and its price: the pool can exist, sharing is safe, hash codes cache — but a loop of + manufactures discarded temporaries",
+                  "the pool and the equality trap: literals intern (\"Kalsubai\" used twice is one object), new String never interns, == compares references while equals compares content — the classic predict-the-output",
+                  "the method census on the trail names: length 8/6/16, charAt the two ends, substring(0, 10) = \"Harishchan\" (0-inclusive, 10-exclusive), indexOf(\"chandra\") = 6, equalsIgnoreCase",
+                  "the parse and format walks: Integer.parseInt(\"412\") = 412 (the NumberFormatException risk), String.format with %s %d, printf with %.2f → 304.00",
+                  "StringBuilder: 5 trail appends on ONE builder (34 chars joined) against 5 discarded temporaries — when the builder wins (loops) and when + is fine (one expression)"
+                ],
+                "objectives": [
+                  "state the immutability contract and prove it with toUpperCase on a trail name",
+                  "predict == vs equals on literals, new String, and the pool",
+                  "read the substring window law on the indexed line [0, 10)",
+                  "walk parseInt and its failure mode",
+                  "choose between + and StringBuilder for a given concatenation shape"
+                ],
+                "prerequisites": [
+                  "jav-primitives-versus-references",
+                  "jav-selection-iteration-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 39,
+                  "callout": 6,
+                  "algorithm": 10,
+                  "table": 11,
+                  "terms": 2,
+                  "figure": 3,
+                  "list": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "jav-arrays-io-census",
+                "number": "2.4",
+                "title": "Arrays, 2D Arrays and the IO Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8971,
+                "readMins": 45,
+                "concepts": [
+                  "the 1D walk: int[] km = {412, 265, 388, 154, 301} — fixed size at creation (the honest size law), 0-based indexing, km[5] → ArrayIndexOutOfBoundsException (the fence)",
+                  "the aggregate walk: sum 1,520, mean 304.0, max 412 (Asha), min 154 (Divya); the enhanced for-each; Arrays.toString and Arrays.sort (the utility bench)",
+                  "the two-worlds echo: an int[] holds VALUES, a String[] holds REFERENCES — the null slot priced",
+                  "the 2D walk (the AP craft): trips[3][2] = {{7, 5}, {2, 4}, {2, 3}} — trips[0][1] = 5 (Kalsubai 2026); the 2026 column 12 (ch.1’s pin held), the 2025 column 11, rows 12/6/5, grand 23",
+                  "row-major vs column-major traversal (the same 6 values, two orders); the row-length honesty trips[r].length; jagged rows legal",
+                  "the IO census: Scanner on System.in (nextInt, nextLine, the newline trap), println, printf with %d %s %.2f"
+                ],
+                "objectives": [
+                  "declare, fill, and read the km array without touching the fence",
+                  "trace the aggregate census: sum, mean, max, min",
+                  "read the trips grid both ways — row sums, then column sums, then the grand total",
+                  "predict the Scanner newline trap and its fix",
+                  "walk a 2D grid with nested loops and count the visits"
+                ],
+                "prerequisites": [
+                  "jav-primitives-versus-references",
+                  "jav-selection-iteration-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "callout": 7,
+                  "algorithm": 8,
+                  "figure": 3,
+                  "terms": 2,
+                  "table": 4,
+                  "example": 2,
+                  "formula": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 13
+              },
+              {
+                "id": "jav-search-sort-recursion",
+                "number": "2.5",
+                "title": "Searching, Sorting and Recursion in Java",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9185,
+                "readMins": 46,
+                "concepts": [
+                  "the standing division of labor: the Algorithms shelf owns the theory (the O proofs, the merge proof); this seat owns the JAVA of the loops on the km array",
+                  "linear search: 388 found at index 2 after 3 comparisons; 154 at index 3 after 4; 412 the best case at 1; O(n)",
+                  "binary search on the sorted ledger: 301 found at mid 2 with 1 comparison, 154 in 2 probes; O(log n) — on 1,000,000 sorted entries at most 20 probes; the sorted precondition as the law",
+                  "the sorting census: selection sort on {412, 265, 388, 154, 301} in 4 passes with 3 swaps → {154, 265, 301, 388, 412}; insertion sort the swap-adjacent walk to the same result; merge sort named with its split census (5 → 2 + 3 → singles, 3 levels) with the proof left to Algorithms; Arrays.sort the industrial answer",
+                  "recursion: the 5-call sum (412 + 265 + 388 + 154 + 301 = 1,520 with the base case + 4 unwinds) drawn as a call stack; 5! = 120 down the ladder",
+                  "the base-case law: without a floor, StackOverflowError; the Fibonacci caution (the naive tree recomputes fib(2) three times — the exponential honesty)"
+                ],
+                "objectives": [
+                  "trace a linear and a binary search probe by probe and count the comparisons",
+                  "walk selection sort pass by pass and count the swaps",
+                  "draw the recursion stack for the array sum and unwind it",
+                  "state the sorted precondition and the base-case law and say what breaks without each",
+                  "say where the O proofs live and what this chapter owns instead"
+                ],
+                "prerequisites": [
+                  "jav-arrays-io-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 31,
+                  "callout": 6,
+                  "table": 4,
+                  "algorithm": 9,
+                  "figure": 3,
+                  "formula": 1,
+                  "example": 2,
+                  "terms": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 17
+              },
+              {
+                "id": "jav-unit-2-completion-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9028,
+                "readMins": 45,
+                "concepts": [
+                  "the unit census: six lessons, one vocabulary — types (8 primitives, the wrap, the casts, the pool), control flow (5 + 4 forms, the short-circuit), strings (immutability, == vs equals, the builder), arrays (the fence, the grid, the IO census), the algorithmic spine (probes, passes, the recursion stack)",
+                  "every number recited from the pins: int max 2,147,483,647; 0.1 + 0.2 = 0.30000000000000004; the fee sum 10,400; the km census 1,520/304.0/412/154; the trips grid 12 + 11 = 23; the 1-probe binary hit; the 3-swap selection walk; the 5-call recursive sum; 5! = 120",
+                  "the concept map walked edge by edge: types → variables → control flow → strings (references, the pool) → arrays (the value/reference echo) → algorithms (the loops on the arrays)",
+                  "the exam craft: the predict-the-output (the wrap, the mutation ignored, the loop off-by-one, the recursion trace), the find-the-bug (== on strings, km[5], the missing base case), the count-the-work (probes, passes) — AP Units 2/3/4/6/7/10 + OCA named as the unit’s map",
+                  "the week plan: one seat per day (5 days), the map redrawn from memory, the doorstep on day 7",
+                  "the doorstep: chapter 3 Objects and Classes — the constructor census, equals and hashCode PROVED inseparable, records, packages and JARs; the roster becomes objects"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict, find-the-bug, count-the-work)",
+                  "state the two-worlds discipline and where every later surprise traces from",
+                  "say what chapter 3 gives the club and why the roster becomes objects"
+                ],
+                "prerequisites": [
+                  "jav-primitives-versus-references",
+                  "jav-selection-iteration-census",
+                  "jav-string-immutability",
+                  "jav-arrays-io-census",
+                  "jav-search-sort-recursion"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ap-csa"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 21,
+                  "callout": 5,
+                  "table": 2,
+                  "algorithm": 3,
+                  "terms": 2,
+                  "example": 4,
+                  "figure": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 56756
           },
           {
             "number": 3,
@@ -81422,14 +81777,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 617,
-      "totalLines": 530997,
+      "srcFilesTracked": 618,
+      "totalLines": 534705,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 488250,
+        "src/data/library (content model + books)": 491958,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -149436,35 +149791,242 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b51e79c30eb1bc71d408ba4626fdccdd9fcd7e57",
+      "short": "b51e79c3",
+      "date": "2026-12-10 11:45",
+      "message": "cs-author: jav ch.1 closed 4-of-4 — 'The Java Idea' ships; the book OPENS (CS RUN 46, the owner's pause-DBMS-author-Java directive) — 8,580/8,053/8,961/8,523 words on the pinned keys [3,4,0,2,1]/[3,4,1,2,0]/[4,2,0,3,2]/[2,0,4,3,2], verify-cs-jav-ch01 165/165 ALL GREEN, the sixth recycle ridden zero-loss mid-swarm (the pushed bank 4e9bb0fb + the 12 surviving untracked part files + reset --hard FETCH_HEAD; the 1.2 seat agent's mid-drop restoration byte-verified), the \\$div silent-corruption + four raw-\\$ glyph repairs at the WIP source, gates: scoped+repo tsc 0, lint 0 errors, lib:pack 658 lessons PASS, exam-coverage 764/764, toc-as-lessons 4,023/4,023, e2e-cs46 ALL PASS (light+390 x4, dark on 1.3/1R via prod-standalone after the dev OOM); 12 part files committed TRACKED (recycle-proof); pointer -> RUN 47 jav ch.2 'The Fundamental Structures' (six seats)",
+      "filesChanged": 25,
+      "insertions": 12836,
+      "deletions": 4378,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4341,
+          "del": 4324
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 597,
+          "del": 32
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav11-a.ts",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav11-b.ts",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav11-c.ts",
+          "add": 334,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav12-a.ts",
+          "add": 305,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav12-b.ts",
+          "add": 313,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav12-c.ts",
+          "add": 525,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav13-a.ts",
+          "add": 198,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav13-b.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav13-c.ts",
+          "add": 414,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav1R-a.ts",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav1R-b.ts",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch01-wip/part-jav1R-c.ts",
+          "add": 433,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs46.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs46.sh",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch01.ts",
+          "add": 271,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 12,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-01.ts",
+          "add": 3720,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4ad99f0a7d48d4878aea34453d89fea78c4f6dcb",
+      "short": "4ad99f0a",
+      "date": "2026-12-10 11:50",
+      "message": "cs: RUN 47 bank — jav ch.2 'The Fundamental Structures': pins_jav2.py ALL GREEN 85/85 on the trek-club world with its new numbers (the roster table 5 members x ages/fees/km; the km array {412, 265, 388, 154, 301} sum 1,520 mean 304.0; the trips matrix 3x2 = {{7,5},{2,4},{2,3}} holding the ch.1 2026 pin of 12, 2025 = 11, grand 23; the int wrap; 0.1+0.2 = 0.30000000000000004; the linear/binary/selection/insertion/merge/factorial censuses — the engine caught 6 pin slips pre-prose incl. the binary-search miscount and the Python-vs-Java wrap semantics), the six keys pinned banked-disjoint per the Java census law (2.1 [0,3,0,4,4] / 2.2 [0,1,4,2,4] / 2.3 [1,3,3,0,3] / 2.4 [2,0,3,3,2] / 2.5 [4,4,0,3,1] / 2.R [1,4,2,0,2]) against the 153-tuple ledger; COMMON_SPEC (the no-raw-$ law extended to SVG terminal panels) + six seat specs banked; book.ts ch.2 TOC repaired (Unit 2 Completion Review appended, shelf census 1,254 -> 1,255, exam-coverage 764/764)",
+      "filesChanged": 12,
+      "insertions": 585,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/pins-jav2.txt",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav21.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav22.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav23.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav24.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav25.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch02-wip/spec-jav2R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav2.py",
+          "add": 298,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 141,
+    "chaptersWritten": 142,
     "chaptersInProgress": 0,
-    "lessonsWritten": 658,
-    "wordsAuthored": 4750902,
-    "termsDefined": 6454,
-    "quizItems": 3290,
-    "exerciseQuestions": 7389,
+    "lessonsWritten": 664,
+    "wordsAuthored": 4807658,
+    "termsDefined": 6538,
+    "quizItems": 3320,
+    "exerciseQuestions": 7431,
     "blockTotals": {
-      "para": 15070,
-      "callout": 4479,
-      "heading": 4476,
-      "list": 738,
-      "terms": 953,
+      "para": 15251,
+      "callout": 4518,
+      "heading": 4506,
+      "list": 740,
+      "terms": 967,
       "image": 61,
-      "equation": 929,
-      "figure": 2091,
-      "derivation": 1226,
-      "table": 1296,
-      "example": 2747,
-      "quiz": 658,
-      "exercises": 661,
-      "formula": 2180,
-      "algorithm": 161,
+      "equation": 931,
+      "figure": 2108,
+      "derivation": 1227,
+      "table": 1332,
+      "example": 2761,
+      "quiz": 664,
+      "exercises": 667,
+      "formula": 2182,
+      "algorithm": 217,
       "definition": 2
     }
   }

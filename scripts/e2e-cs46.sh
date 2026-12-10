@@ -49,7 +49,7 @@ if(quizSection){var allButtons=Array.prototype.slice.call(quizSection.querySelec
 var groups={};Array.prototype.forEach.call(allButtons,function(b){var wrap=b.closest('div.px-5')||b.closest('div[class*=space-y]')||b.parentElement;var key=Array.prototype.indexOf.call(Array.prototype.slice.call(quizSection.querySelectorAll('div')).filter(function(d){return d.querySelectorAll('button').length>=5&&d.querySelectorAll('button').length<=6}),wrap);(groups[key]=groups[key]||[]).push(b)});
 Object.keys(groups).sort(function(a,b){return a-b}).forEach(function(k,i){var btns=groups[k];var idx=intended[i]!==undefined?intended[i]:0;if(btns[idx]){btns[idx].click();clicked++}});}
 r.quizClicked=clicked;
-r.quizScoreText=(function(){var s=Array.prototype.slice.call(document.querySelectorAll('*')).map(function(e){return e.textContent||''}).find(function(t){return /YOUR SCORE|You scored|score/i.test(t)&&/\d+\s*\/\s*5/.test(t)});return s||''})();
+r.quizScoreText=(function(){var s=Array.prototype.slice.call(document.querySelectorAll('*')).map(function(e){return e.textContent||''}).filter(function(t){return t.length<200&&/YOUR SCORE|You scored|scored/i.test(t)}).find(function(t){return /\d+\s*\/\s*5/.test(t)});return s||''})();
 var showBtns=Array.prototype.slice.call(document.querySelectorAll('button')).filter(function(b){return /show solution/i.test(b.textContent||'')});
 r.showButtons=showBtns.length;Array.prototype.forEach.call(showBtns,function(b){b.click()});
 r.katexNodes=document.querySelectorAll('.lesson-body .katex').length;

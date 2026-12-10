@@ -4362,5 +4362,22 @@
   "repairs": "the silent single-backslash KaTeX corruption in seat 11 part-c ($\\div$, caught by the 1.R seat's flag) + four raw-$ glyphs in seat 13 (terminal prompts and the jshell $1 scratch var) fixed at the WIP source",
   "verdicts": "verify-cs-jav-ch01 165/165 ALL GREEN; scoped tsc 0; repo tsc 0; eslint 0 errors; lib:pack+check PASS (658 lessons / 4,750,894 words); exam-coverage 764/764; toc-as-lessons 4,023/4,023; e2e-cs46 ALL PASS (4 light + 390-overflow; dark on 1.3/1.R via prod-standalone after the dev OOM); palette census 430 hex / 11 distinct / zero non-DLD; library census 548 lesson ids",
   "next": "RUN 47: jav ch.2 'The Fundamental Structures' — SIX seats (the primitives/references two worlds, the control-flow census, strings' immutability, arrays + 2D + the IO census, the search/sort/recursion spine, the unit review); then ch.3-9 to the book's close"
+ },
+ "csRun47": {
+  "date": "2026-12-10",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close; PAT one-time URL)",
+  "chapter": "java-programming ch.2 'The Fundamental Structures' — the vocabulary chapter",
+  "shape": "WHOLE-CHAPTER CLOSE 6-of-6; the book IN PROGRESS: 2 of 9 chapters, 10 lessons",
+  "bank": "4ad99f0a: pins_jav2.py 85/85 (the roster/km/trips worlds; 6 pin slips caught pre-prose), six keys banked-disjoint [0,3,0,4,4]/[0,1,4,2,4]/[1,3,3,0,3]/[2,0,3,3,2]/[4,4,0,3,1]/[1,4,2,0,2], COMMON_SPEC + six seat specs, TOC repair + census 1,255",
+  "seats": {
+   "2.1": "SHIPPED — 9,776 words, 5 figures (the two worlds, the 8-type census, the wrap, 0.1+0.2, the char codes, the pool)",
+   "2.2": "SHIPPED — 11,844 words, 5 figures (5 selection forms, 4 loop forms, the short-circuit, the fee-sum 10,400 traced, the 15-line nested walk)",
+   "2.3": "SHIPPED — 7,952 words, 5 figures (immutability, the pool, == vs equals, the method census on the trail names, the builder)",
+   "2.4": "SHIPPED — 8,971 words, 6 figures (the fence, the km census 1,520/304.0/412/154, the trips grid 12+11=23, the Scanner newline trap)",
+   "2.5": "SHIPPED — 9,185 words, 5 figures (linear 3 comparisons, binary 1 probe + the 20-probe bound, selection 4 passes 3 swaps, the 5-call recursive sum, 5! = 120)",
+   "2.R": "SHIPPED — 9,028 words, 5 figures, 11 exercises (the concept map, the three exam crafts, the week plan, the ch.3 doorstep)"
+  },
+  "verdicts": "verify-cs-jav-ch02 235/235; scoped+repo tsc 0; lint 0 errors; lib:pack PASS 664 lessons; exam-coverage 764/764; toc-as-lessons 4,023/4,023; e2e-cs47 ALL PASS (6 light + 2 dark on prod-standalone; the live toast 'You scored 5/5 · perfect' hand-verified on 2.1)",
+  "next": "RUN 48: jav ch.3 'Objects and Classes' — four seats (constructor census, equals/hashCode inseparable, records + packages, review); ground cj12e-v1-ch4 + EJ ch.2-3"
  }
 }

@@ -3,10 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Java Idea' COMPLETE (CS RUN 46,
- *   2026-12-10, whole-chapter 4-of-4: the JVM's contract, the design
- *   bets priced, the first program and the toolchain, the unit review).
- *   Chapters 2-9 planned (fundamental structures, objects and classes,
+ * STATUS: IN PROGRESS — ch.1 'The Java Idea' and ch.2 'The
+ *   Fundamental Structures' COMPLETE (CS RUNS 46-47, 2026-12-10,
+ *   whole-chapter 4-of-4 + 6-of-6: the platform chapter, then the
+ *   vocabulary chapter — types, control flow, strings, arrays, the
+ *   algorithmic spine). Chapters 3-9 planned (objects and classes,
  *   inheritance/interfaces/generics, exceptions/IO/annotations, the
  *   collections and streams, concurrency, the effective craft, the
  *   synthesis). The DBMS book is PAUSED per the owner directive (2 of
@@ -37,26 +38,11 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'fundamental-structures',
-    title: 'The Fundamental Structures',
-    summary:
-      'The language\u2019s vocabulary: types (primitives versus references — the two worlds that explain every later surprise), operators and control flow (selection with if/else and switch, iteration with the loop census — familiar ground priced where Java differs), strings\u2019 immutability discipline, one- and two-dimensional arrays (the AP-style 2D array craft — row/column traversal priced), the varargs/input-output census, and the algorithmic craft on the collections — sequential and binary searching, the sorting census, recursion the Java way, and the algorithm-analysis echo (Big-O cross-referenced to Algorithms).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Primitives versus References: the Two Worlds',
-      'Selection and Iteration: the Control-Flow Census',
-      'Strings\u2019 Immutability Discipline',
-      'Arrays, 2D Arrays and the IO Census',
-      'Searching, Sorting and Recursion in Java',
-      'Unit 2 Completion Review',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'objects-and-classes',
