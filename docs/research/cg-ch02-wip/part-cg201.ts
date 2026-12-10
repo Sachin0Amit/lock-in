@@ -1343,8 +1343,8 @@ export const lessonCg201: Lesson = {
         },
         {
           q: 'The slope of the spine line L: 3x + 4y − 12 = 0 is',
-          options: ['3/4', '−3/4', '−4/3', '4/3', '−1'],
-          answer: 1,
+          options: ['3/4', '−4/3', '−3/4', '4/3', '−1'],
+          answer: 2,
           explain: 'Solving for y: 4y = −3x + 12 gives y = −(3/4)x + 3, so m = −3/4 = −0.75 — negative because L falls to the right (its x-intercept 4 sits to the right of its y-intercept 3). The value 4/3 is the perpendicular slope, 3/4 drops the sign, −4/3 inverts the ratio, and −1 is no line’s slope here.',
         },
       ],

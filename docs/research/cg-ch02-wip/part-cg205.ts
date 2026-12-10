@@ -1076,13 +1076,13 @@ export const lessonCg205: Lesson = {
         {
           q: 'As the axes rotate through ANY angle θ, the distance from the origin to the spine line L: 3x + 4y − 12 = 0 is',
           options: [
-            '12/5 = 2.4 in every frame — A² + B² = a² + b² keeps the denominator at 5',
             '2.4 only when θ = 0; it grows as the frame turns',
+            '12/5 = 2.4 in every frame — A² + B² = a² + b² keeps the denominator at 5',
             '12/√25 = 12/5 in the old frame but |−12|/√(A² + B²) with A, B changing, so it varies',
             '25/144, the intercept invariant, read as a distance',
           ],
-          answer: 0,
-          explain: 'Option (a) is the origin-distance invariance: under any rotation the coefficients go to A = a cos θ + b sin θ and B = −a sin θ + b cos θ, and Equation (2.26) gives A² + B² = a² + b² = 25 for every θ, so d = |−12|/√25 = 12/5 = 2.4000000 always — Figure F6 drew the same drop in two frames. Option (b) forgets that the COEFFICIENTS move with the frame: the growing-frame picture applies to fixed-coefficient formulas fed wrong inputs, not to the line\u2019s true reading. Option (c) is half-right and stops early — A and B do change, but their squares sum to the constant 25, which is exactly the content of the identity; the distance cannot vary. Option (d) confuses the invariant with its reciprocal square: 25/144 is 1/p², a dimensionless ratio, not a distance — the distance is its reciprocal square root, 2.4.',
+          answer: 1,
+          explain: 'Option (b) is the origin-distance invariance: under any rotation the coefficients go to A = a cos θ + b sin θ and B = −a sin θ + b cos θ, and Equation (2.26) gives A² + B² = a² + b² = 25 for every θ, so d = |−12|/√25 = 12/5 = 2.4000000 always — Figure F6 drew the same drop in two frames. Option (a) forgets that the COEFFICIENTS move with the frame: the growing-frame picture applies to fixed-coefficient formulas fed wrong inputs, not to the line\u2019s true reading. Option (c) is half-right and stops early — A and B do change, but their squares sum to the constant 25, which is exactly the content of the identity; the distance cannot vary. Option (d) confuses the invariant with its reciprocal square: 25/144 is 1/p², a dimensionless ratio, not a distance — the distance is its reciprocal square root, 2.4.',
         },
       ],
     },

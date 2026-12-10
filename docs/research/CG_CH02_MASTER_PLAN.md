@@ -22,11 +22,18 @@ live this fire — after them the pool goes to repeated-digit tuples):
 
 | lesson | quiz key | tuple |
 |--------|----------|-------|
-| 2.1 | 32041 | [3,2,0,4,1] |
-| 2.2 | 42310 | [4,2,3,1,0] |
-| 2.3 | 43012 | [4,3,0,1,2] |
-| 2.4 | 43102 | [4,3,1,0,2] |
-| 2.5 | 43120 | [4,3,1,2,0] |
+| 2.1 | 32042 | [3,2,0,4,2] |
+| 2.2 | 42311 | [4,2,3,1,1] |
+| 2.3 | 40113 | [4,0,1,1,3] |
+| 2.4 | 43104 | [4,3,1,0,4] |
+| 2.5 | 43121 | [4,3,1,2,1] |
+
+RE-KEYED at RUN 151 (2026-12-11): the exam-gap lane's statistics ch.3 shipped the four original tuples
+(32041/42310/43012/43102) in its RUN 10 close and RESERVED 43120 for its ch.4 — a genuine cross-lane
+split-brain collision (both lanes verified FREE against different remote states mid-fire). FIRST-SHIPPED-
+STANDS: their shipped keys stand; this chapter re-keyed to near-original repeated-digit tuples (the
+honest cs-lane fallback class), verified library-free against the merged 395-key census, pairwise distinct.
+cg203's reserve moved 43012 -> 40113.
 
 Pairwise distinct; all five verified FREE against the whole shipped library
 (391 distinct shipped keys; the ch.1 keys 43010/40410/42112/23122/14123/13431

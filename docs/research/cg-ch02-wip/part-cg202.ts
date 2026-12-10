@@ -1306,14 +1306,14 @@ export const lessonCg202: Lesson = {
         {
           q: 'For the line 3x − 4y − 8 = 0, the points (3, 4) and (2, −6) satisfy L(3, 4) = −15 and L(2, −6) = +22. Which verdict is correct?',
           options: [
-            'opposite sides — the census signs disagree (product −330 < 0)',
             'same side — both magnitudes exceed the coefficient length 5',
+            'opposite sides — the census signs disagree (product −330 < 0)',
             'same side — the product (−15)(+22) is positive',
             '(3, 4) lies on the line, since its distance is 3',
             '(2, −6) lies on the line, since its value is +22',
           ],
-          answer: 0,
-          explain: 'Equation (2.11) decides by signs alone: −15 and +22 disagree, so the product (−15)(+22) = −330 is negative and the points are on OPPOSITE sides — option (a), the engine’s pinned census. Option (b) invents a magnitude rule: distances compare points to the LINE, not sides to each other. Option (c) botches the arithmetic — a negative times a positive is negative. Options (d) and (e) confuse nonzero census values with membership: a point on the line reads exactly 0, and neither witness does; (3, 4) is at distance |−15|/5 = 3 from the line and (2, −6) at |22|/5 = 4.4 — both off the line, on opposite sides.',
+          answer: 1,
+          explain: 'Equation (2.11) decides by signs alone: −15 and +22 disagree, so the product (−15)(+22) = −330 is negative and the points are on OPPOSITE sides — option (b), the engine’s pinned census. Option (a) invents a magnitude rule: distances compare points to the LINE, not sides to each other. Option (c) botches the arithmetic — a negative times a positive is negative. Options (d) and (e) confuse nonzero census values with membership: a point on the line reads exactly 0, and neither witness does; (3, 4) is at distance |−15|/5 = 3 from the line and (2, −6) at |22|/5 = 4.4 — both off the line, on opposite sides.',
         },
       ],
     },

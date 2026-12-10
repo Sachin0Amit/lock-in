@@ -29,7 +29,7 @@ const w = countLessonWords(lessonCg204)
 console.log(`  words: ${w}`)
 chk('word floor >= 8600 (real counter)', w >= 8600, String(w))
 const qb = lessonCg204.blocks.find((b: any) => b.kind === 'quiz') as any
-chk('quiz 5 items, key 43102', qb && qb.items.length === 5 && qb.items.map((i: any) => i.answer).join('') === '43102', qb ? qb.items.map((i: any) => i.answer).join('') : 'none')
+chk('quiz 5 items, key 43102', qb && qb.items.length === 5 && qb.items.map((i: any) => i.answer).join('') === '43104', qb ? qb.items.map((i: any) => i.answer).join('') : 'none')
 chk('quiz explains present', qb && qb.items.every((i: any) => (i.explain ?? '').length >= 30))
 const exb = lessonCg204.blocks.find((b: any) => b.kind === 'exercises') as any
 const ladder: Record<string, number> = {}

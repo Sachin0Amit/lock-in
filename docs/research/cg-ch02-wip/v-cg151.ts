@@ -103,7 +103,7 @@ await seat(
   'cg-line-slope-and-the-forms-of-its-equation',
   '2.1',
   'Slope and the Forms of a Line’s Equation',
-  '32041',
+  '32042',
   ['cg-axes-quadrants-and-the-address-of-a-point', 'cg-cartesian-coordinates', 'al-slope-the-steepness-theorem'],
   [
     ['slope witnesses 4/3 and -2/3', ['4/3', '−2/3']],
@@ -127,7 +127,7 @@ await seat(
   'cg-angles-distances-and-concurrency',
   '2.2',
   'Angles, Distances and Concurrency',
-  '42310',
+  '42311',
   ['cg-line-slope-and-the-forms-of-its-equation', 'cg-distance-section-and-the-area-of-a-polygon'],
   [
     ['angle 45° (m1=2, m2=-3)', ['45°']],
@@ -150,7 +150,7 @@ await seat(
   'cg-rotation-of-axes-and-the-invariants',
   '2.5',
   'Rotation of Axes and the Invariants',
-  '43120',
+  '43121',
   ['cg-shifting-the-axes-to-the-origin', 'cg-polar-coordinates'],
   [
     ['re-address (4,2)->(4.4641016, −0.2679492)', ['4.4641016', '−0.2679492']],
