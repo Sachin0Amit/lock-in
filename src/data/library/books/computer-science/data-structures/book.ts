@@ -57,6 +57,7 @@ const chapters: Chapter[] = [
       'The Stack: LIFO, PUSH and POP',
       'The Queue Family: FIFO, the Deque, the Priority Queue',
       'Expressions: Infix, Prefix, Postfix — Stacks at Work',
+      'Unit 4 Completion Review',
     ],
   },
   {

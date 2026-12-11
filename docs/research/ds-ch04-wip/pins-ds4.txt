@@ -1,0 +1,48 @@
+[OK] 01 A01 the plate walk re-run as a REAL stack: push t1 t2 t3 t4, pop four -> t4 t3 t2 t1 (the last-in plate serves first — ch.1’s exemplar made a structure)
+[OK] 02 A02 the peek: reads thali-4 WITHOUT removing it (top index 4, length stays 4); the pop after still serves thali-4
+[OK] 03 A03 the top-index arithmetic: after 4 pushes top = 4; after 2 pops top = 2 (the array implementation’s whole state is one index)
+[OK] 04 A04 THE OVERFLOW WITNESS: the 6-plate dispenser refuses a 7th push (top = 6, capacity 6 — the fixed capacity inherited from the array)
+[OK] 05 A05 THE UNDERFLOW WITNESS: pop on the empty dispenser hands the attendant the spring base (the empty stack’s honest refusal — top = 0 and the pop must not read below)
+[OK] 06 A06 the O(1) census: push and pop touch ONLY the top — no shifts ever (the array’s 67-shift insert never happens at a stack’s open end); the linked implementation prices the same O(1) at the head
+[OK] 07 A07 THE SIDING REVERSAL: the maintenance rake pushed M1 M2 M3 M4 onto the siding stack, popped M4 M3 M2 M1 — ch.3’s pointer craft re-imagined: a stack reverses any sequence in n pushes + n pops (8 moves on 4 coaches)
+[OK] 08 A08 the call-stack application: the guard’s clipboard — each station’s checks pushed at boarding, popped at the return leg; the cancellation witness (a cancelled mid-journey return pops in REVERSE order — the LIFO discipline the function call stack shares)
+[OK] 09 A09 the bracket-matching application: the ticket gate reads ( [ { } ] ) — every opener pushed, every closer must match the popped opener; the mismatch refusal and the leftover-opener refusal named
+[OK] 10 A10 the GATE S4 lens: push/pop traces and the after-state of a push-pop sequence are standing MCQ families
+[OK] 11 B01 the tea-stall walk re-run as a REAL queue: enqueue Anaya Bhaskar Chinmay Divya -> dequeue serves Anaya (first in, first served); front reads Bhaskar, length 3
+[OK] 12 B02 THE RING: the 8-slot platform bench as a circular array queue — front and rear indices, the wrap arithmetic rear = (rear + 1) mod 8: from slot 7 the next enqueue lands at slot 0
+[OK] 13 B03 THE FALSE-FULL TRAP: with front = 2 and rear = 1 the ring holds 7 riders in 8 slots and looks full — the honest solutions named: sacrifice one slot (full when (rear + 1) mod 8 == front) or carry a count (full when count = 8)
+[OK] 14 B04 the count solution: the count-carrying ring serves all 8 slots — front = 2, rear = 1, count = 7 is NOT full in the count dialect (only count = 8 is)
+[OK] 15 B05 the deque: the platform’s two-ended gate — board at the front or the rear, alight at either end (pushFront, pushBack, popFront, popBack — the four verbs); the census that a deque is NOT a stack + queue glued (both ends live)
+[OK] 16 B06 the priority queue: the waitlist — the VIP quota and the elderly board BEFORE the FIFO line regardless of arrival; the ADT named (insert with priority, serve the highest) with the heap deferred to ch.6
+[OK] 17 B07 the honest price of the naive priority queue: serving the highest priority from an unsorted array costs the full scan O(n) per serve; the heap (ch.6’s promise) serves in O(log n) — the improvement named as a doorstep, not delivered early
+[OK] 18 B08 the application census: the printer spool, the OS ready queue, the BFS frontier (ch.8’s graph walk rides a queue — the cross-reference named), the call stack’s LIFO against the line’s FIFO
+[OK] 19 B09 the O(1) census: the ring’s enqueue and dequeue are both O(1) (two index moves, no shifting); the linked queue’s tail pointer prices the enqueue O(1) without the walk
+[OK] 20 B10 the GATE S4 lens: the circular-queue index traces (front/rear after each operation) are the standing family
+[OK] 21 C01 THE FARE EXPRESSIONS declared: (40 + 12) x 2 and 40 + 12 x 2 — the SAME three numbers, two different fares (the parentheses decide: 104 against 64)
+[OK] 22 C02 THE POSTFIX FORMS: (40 + 12) x 2 -> 40 12 + 2 x; 40 + 12 x 2 -> 40 12 2 x + — the operator rides AFTER its operands, no parentheses needed (the order carries the structure)
+[OK] 23 C03 THE PREFIX FORM: (40 + 12) x 2 -> * + 40 12 2 — the operator rides BEFORE its operands
+[OK] 24 C04 THE EVALUATION WALK: 40 12 + 2 x on the stack — push 40, push 12; + pops 12 and 40, pushes 52; push 2; x pops 2 and 52, pushes 104 -> the fare 104
+[OK] 25 C05 the second evaluation: 40 12 2 x + — push 40, push 12, push 2; x pops 2 and 12, pushes 24; + pops 24 and 40, pushes 64 -> the fare 64 (the precedence baked into the order)
+[OK] 26 C06 THE CONVERSION DISCIPLINE (the shunting yard): the operator stack holds open the low-precedence + until the closing parenthesis pops it — ( 40 + 12 ) x 2 walks: output 40; push +; output 12; the closer pops + to the output; output 2; the x rides to the end -> 40 12 + 2 x
+[OK] 27 C07 the precedence census: the four arithmetic families priced (+ and - the low tier, x and the divide the high tier; the exponent highest, right-associative); the equal-tier left-to-right tiebreak walked
+[OK] 28 C08 the no-parentheses honesty: in 40 + 12 x 2 the multiply binds first because its tier is higher — the parentheses in the first fare were not decoration, they were a precedence override
+[OK] 29 C09 the single-scan census: postfix evaluation is one pass, O(n), each token touched once — the stack’s discipline is what removes the re-scan
+[OK] 30 C10 the GATE S4 lens: convert-and-evaluate MCQs are the standing exam family (the census named: infix-to-postfix traces, postfix evaluations, operator-stack states)
+[OK] 31 R01 the unit census: 3 content seats (the stack, the queue family, the expressions) + the review = 4 lessons; the world rides: the plate dispenser, the platform bench ring, the waitlist, the fare expressions
+[OK] 32 R02 the witnesses re-run: the plate walk t4-first; the peek law; the top-index arithmetic; the overflow/underflow refusals; the siding reversal M4-M3-M2-M1; the tea-stall walk Anaya-first with Bhaskar at front and length 3; the ring wrap (7+1) mod 8 = 0; the false-full front=2 rear=1 with 7 riders; the fares 104 and 64; the postfix forms; the conversion discipline; the single-scan census
+[OK] 33 R03 the concept map: the LIFO discipline (the stack) -> the FIFO family (the ring, the deque, the priority) -> the stack at work (the expressions) — three stations, three named edges
+[OK] 34 R04 the doorstep: ch.5 Trees — the hierarchy the valley’s station map has hinted at all along; the traversal census (pre/in/post) is the expression chapter’s close cousin named forward
+[OK] 35 R05 the fresh fare drill: (24 + 18) x 3 -> 24 18 + 3 x -> the evaluation collapses 24 + 18 = 42, then 42 x 3 = 126 -> the fare 126
+[OK] 36 R06 the fresh ring drill: the 6-slot ring at front = 4, rear = 2, count = 5 (slots 4, 5, 0, 1, 2 seated; slot 3 free) — one enqueue lands rear at (2 + 1) mod 6 = 3 with count 6 FULL, the next refused; one dequeue moves front to (4 + 1) mod 6 = 5 with count 5
+[OK] 37 I01 the 4 pinned tuples are pairwise distinct
+[OK] 38 I02-4.1 pinned 4.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 39 I02-4.2 pinned 4.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 40 I02-4.3 pinned 4.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 41 I02-4.R pinned 4.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 42 I10 banked tuples 207 === 207 (the five shipped books + the DS ch.1-3 ledger)
+[OK] 43 I11-4.1 pinned 4.1 collides with a banked tuple
+[OK] 44 I11-4.2 pinned 4.2 collides with a banked tuple
+[OK] 45 I11-4.3 pinned 4.3 collides with a banked tuple
+[OK] 46 I11-4.R pinned 4.R collides with a banked tuple
+
+pins_ds4.py — 46/46 ALL GREEN
