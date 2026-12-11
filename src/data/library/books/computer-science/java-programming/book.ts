@@ -3,12 +3,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-7 COMPLETE (CS RUNS 46-52, 2026-12-10/11:
+ * STATUS: IN PROGRESS — ch.1-8 COMPLETE (CS RUNS 46-53, 2026-12-10/11:
  *   the platform, vocabulary, objects, type machinery, robustness,
- *   library-spine and concurrency chapters — 31 lessons).
- *   Chapters 8-9 planned (the effective craft, the synthesis).
- *   The DBMS book is PAUSED per the owner directive (2 of 10
- *   chapters, ch.3 banked for its next fire).
+ *   library-spine, concurrency and effective-craft chapters —
+ *   35 lessons). Chapter 9 planned (the synthesis). The DBMS
+ *   book is PAUSED per the owner directive (2 of 10 chapters,
+ *   ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -41,6 +41,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -50,21 +51,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'the-effective-craft',
-    title: 'The Effective Craft',
-    summary:
-      'The idioms that mark a professional: the creation idioms (static factories, builders), the equals/hashCode/compareTo craft deepened, the immutability playbook, the common pitfalls census (the objects-when-maybe-null question, defensive copies), and the ecosystem tour — the build tools and the test discipline named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Creation Idioms',
-      'The Immutability Playbook',
-      'The Pitfalls Census and the Ecosystem',
-      'Unit 8 Completion Review',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'the-synthesis-and-the-doorstep',

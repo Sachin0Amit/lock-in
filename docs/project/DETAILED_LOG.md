@@ -4756,3 +4756,17 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-jav-ch07 200/200 ALL GREEN first ride; scoped tsc 0; eslint 0; lib:pack PASS 717 (+5); exam-coverage 767/767; toc 4,023/4,023. **E2E:** all on prod-standalone — 5 light ALL PASS + dark 7.2/7R ALL PASS, ZERO rendering repairs (second consecutive e2e-clean first-try chapter).
 
 **Ledgers:** PROGRESS += csRun52; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; 15 parts TRACKED; pointer → RUN 53 (jav ch.8 'The Effective Craft' — four seats; ground = EJ + TiJ).
+
+## 2026-12-11 — CS RUN 53: java-programming ch.8 'The Effective Craft' CLOSED COMPLETE 4-of-4
+
+**Bank:** pins_jav8.py 49/49 — the professional idioms (the five factory wins; the telescoping 2→4→6 with the 33-char ambiguous call; the builder walk 8,400 and the with-pattern 9,400; the Integer cache −128 to 127; the exposure bug 3+1=4 with copy-in copy-out; the equals craft; the six pitfalls with fixes; Maven 2004 / Gradle 2012; the JUnit census). FOUR key collisions re-pinned (the all-distinct pool down to 1 spare).
+
+**The eighth recycle** hit mid-swarm (store → f85b3758): the bank was pushed first (the law held); fetch + reset --hard restored everything; the 12 parts survived; seat 8.3 watched the tree vanish and honestly rebuilt its directory.
+
+**Swarm:** four greens first-try: 10,111 / 9,641 / 10,850 / 11,338 words; figures 6/5/5/5; exercises 7/7/7/12; keys exact; the escape scan clean after the caret-check fix.
+
+**The 390 fix:** seven unbreakable 68-char builder chains in 8R's RichText reworded into chained-worded reads at the source (the 8.1/8.2 seats' own chains, written with the law taught, held).
+
+**Gates:** verify-cs-jav-ch08 168/168 ALL GREEN; scoped tsc 0; eslint 0; lib:pack PASS 721 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** 4 light + dark 8.2/8R ALL PASS on prod-standalone.
+
+**Ledgers:** PROGRESS += csRun53; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 54 (jav ch.9 — THE BOOK CLOSE, three seats, all four poles).

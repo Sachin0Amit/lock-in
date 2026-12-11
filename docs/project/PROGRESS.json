@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (CS RUN 52 close: jav ch.7 5-of-5 — the book 7 of 9, 31 lessons)",
+ "updated": "2026-12-11 (CS RUN 53 close: jav ch.8 4-of-4 — the book 8 of 9, 35 lessons; the eighth recycle ridden mid-swarm)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4538,5 +4538,22 @@
   "repair": "none content-side — the five-seat swarm delivered green first-try, the escape scan ZERO corruptions, e2e ALL PASS first ride",
   "verdicts": "verify-cs-jav-ch07 200/200 ALL GREEN first ride; scoped tsc 0; lint 0; lib:pack PASS 717 lessons (+5); exam-coverage 767/767; toc 4,023/4,023; e2e-cs52 ALL PASS 5 light + 2 dark on prod-standalone",
   "next": "RUN 53: jav ch.8 'The Effective Craft' (four seats: the creation idioms, the immutability playbook, the pitfalls census + ecosystem, the unit review; ground = EJ + TiJ)"
+ },
+ "csRun53": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close)",
+  "chapter": "java-programming ch.8 'The Effective Craft'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 8 of 9 chapters, 35 lessons",
+  "bank": "43329366 (pushed clean): pins_jav8.py 49/49 ALL GREEN (1 string-length slip + FOUR key collisions caught pre-prose; the all-distinct permutation pool nearly exhausted, the keys taking 2 of the last 3 free permutations), COMMON_SPEC + four seat specs (ground: EJ + TiJ), book.ts ch.8 TOC repair (shelf census 1,260 -> 1,261)",
+  "seats": {
+   "8.1": "SHIPPED — 10,111 words, 6 figures (the creation doors with the five wins, the telescoping ladder 2 -> 4 -> 6, the builder walk with the 8,400 ledger; solution: the Integer-cache plate, the DI bench, the trip-queue leak)",
+   "8.2": "SHIPPED — 9,641 words, 5 figures (the playbook seals, the exposure bug with the copy-in copy-out wall, the with-pattern 8,400 beside 9,400; solution: the equals plate, the copy bench)",
+   "8.3": "SHIPPED — 10,850 words, 5 figures (the six-trap bench, the Maven/Gradle doors, the red-green-refactor cycle; solution: the boxed plate, the concatenation ladder)",
+   "8.R": "SHIPPED — 11,338 words, 5 figures, 12 exercises (the unit concept map, the week plan; solution: the Integer-cache plate, the exposure find-the-bug, the exam-craft plate)"
+  },
+  "recycle": "THE EIGHTH RECYCLE mid-swarm: the store rolled to f85b3758 while the four seats flew; the bank 43329366 was already pushed; anonymous fetch + reset --hard restored everything; the 12 part files survived untracked; node_modules reinstalled; seat 8.3 watched the research tree vanish and rebuild it",
+  "repair": "the 8R noOverflow390 catch: seven occurrences of the 68-char unbreakable TripItinerary builder chain in RichText reworded into chained-worded reads at the WIP source (the 8.1/8.2 seats' own builder chains, written after the law was taught, held); the scan's caret check fixed for SVG ${x} interpolations (template literals stripped before the parity check)",
+  "verdicts": "verify-cs-jav-ch08 168/168 ALL GREEN; scoped tsc 0; lint 0; lib:pack PASS 721 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs53 ALL PASS 4 light + 2 dark on prod-standalone",
+  "next": "RUN 54: jav ch.9 'The Synthesis and the Doorstep' (THREE seats — the platform on one page, the craft census, the doorsteps; ground = all four poles) — THE BOOK CLOSES at 9 of 9 / 38 lessons with the status flip to complete"
  }
 }

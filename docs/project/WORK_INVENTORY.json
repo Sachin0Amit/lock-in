@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 08:41:04 (Asia/Kolkata)",
+  "generated": "2026-12-11 09:22:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34468,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -36411,16 +36411,250 @@
             "number": 8,
             "slug": "the-effective-craft",
             "title": "The Effective Craft",
-            "summary": "The idioms that mark a professional: the creation idioms (static factories, builders), the equals/hashCode/compareTo craft deepened, the immutability playbook, the common pitfalls census (the objects-when-maybe-null question, defensive copies), and the ecosystem tour — the build tools and the test discipline named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Creation Idioms",
-              "The Immutability Playbook",
-              "The Pitfalls Census and the Ecosystem"
+            "summary": "The professional idioms: the creation census (the five static-factory wins, the telescoping problem priced, the builder walk with the named call sites, the utility and DI verdicts, the Integer cache), the immutability playbook (the recipe promoted from the concurrency chapter into the creation craft, the exposure bug with the defensive-copy fix, the equals/hashCode craft deepened, the with-pattern), and the pitfalls census with the ecosystem tour (the six traps and their fixes, Maven and Gradle, the JUnit test discipline, the coverage honesty).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-creation-idioms",
+                "number": "8.1",
+                "title": "The Creation Idioms",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10111,
+                "readMins": 51,
+                "concepts": [
+                  "the creation census: how objects come into being, priced door by door; THE STATIC FACTORY (EJ item 1, the 3.1 cash deepened): from / of / valueOf / getInstance the conventional names; THE FIVE WINS priced against the constructor — a NAME (unlike any constructor), no new-object obligation (caching possible), any return TYPE (an interface), instance CONTROL, the provider door; Trail.of building the 3-trail roster (the 4,386-meter census again)",
+                  "THE TELESCOPING PROBLEM (EJ item 2): the Trip constructor growing 2 → 4 → 6 parameters; the 4-arg call cannot say which number is the fee and which the seats — the ambiguity the compiler cannot catch (the 7.1 silent-wrong-number echo)",
+                  "THE BUILDER WALK (EJ item 3): every parameter NAMED at its call site, the object immutable at the end, the invalid states unrepresentable; THE ITINERARY ARITHMETIC: the trail fee 500 × 12 = 6,000 plus the guide fee 2,400 = 8,400 the honest total",
+                  "the craft close: the utility verdict (EJ item 4: a private constructor for the static-method class — RosterMath, the instantiation refusal at the door); the DI verdict (EJ item 5: pass the resource in, do not reach out); the unnecessary-object census (EJ item 6: the loop-cached box, the concatenation, the autoboxing tax); the obsolete-reference verdict (EJ item 7: a leak the GC cannot see); the cleaner verdict (EJ item 8: finalizers dangerous and slow — the 5.2 try-with-resources was always the answer)",
+                  "THE INTEGER CACHE PIN: valueOf caches −128 to 127 — two boxed 100s compare true (cached), two boxed 200s compare false (fresh); the honest == for primitives, equals for boxes"
+                ],
+                "objectives": [
+                  "price the constructor against the factory for three club creations",
+                  "walk the telescoping ladder and say where the ambiguity first bites",
+                  "walk the builder chain and predict the itinerary total 8,400",
+                  "recite the five factory wins and price each honestly",
+                  "predict the two boxed comparisons (100 true / 200 false) and explain the cache"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-ej3e",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "terms": 1,
+                  "callout": 10,
+                  "algorithm": 10,
+                  "figure": 3,
+                  "table": 4,
+                  "equation": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "historical": 1,
+                  "warn": 3,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "jav-immutability-playbook",
+                "number": "8.2",
+                "title": "The Immutability Playbook",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9641,
+                "readMins": 48,
+                "concepts": [
+                  "THE RECIPE CASHED (EJ item 17 promoted from 7.3 into the creation craft): (1) no setters; (2) all fields final; (3) the class final OR private constructors + factories; (4) defensive copies for any mutable interior",
+                  "THE BENEFITS CENSUS: immutable objects are SIMPLE (one state, forever), THREAD-SAFE (the 7.3 verdict), FREELY SHARED (no defensive copies needed on read) — and the design cost priced honestly (a new object per change)",
+                  "THE EXPOSURE BUG: a Trip carrying a mutable List of 3 trails exposed through its getter; a caller adds a 4th — the census reads 4 where the construction pinned 3; the silent corruption priced; THE DEFENSIVE-COPY FIX (EJ item 50): the getter returns List.of(trails) — the caller’s add refused with an exception (the loud refusal preferred); the constructor-side copy too (copy in, copy out — both doors guarded)",
+                  "THE EQUALS/HASHCODE CRAFT DEEPENED (EJ items 10-11, the 3.2 proof cashed): the 5 laws + the hashCode law; the recipe — the SAME fields both sides, Objects.hash for the composite, getClass for the strict; equals on (name, altitude) for Trail — two Kalsubai 1,646 trails equal",
+                  "THE RECORD VERDICT (3.3 cashed): a record IS the playbook in one line (final components, no setters, equals/hashCode generated free); THE WITH-PATTERN: itinerary.withSeats(14) returns a NEW itinerary 500 × 14 + 2,400 = 9,400, the old 8,400 untouched"
+                ],
+                "objectives": [
+                  "apply the four seals to a mutable Trip and say what each removes",
+                  "recite the benefits census and the cost honestly",
+                  "walk the exposure bug and close both doors (copy in, copy out)",
+                  "recite the 5 equals laws + the hash law and build a compliant equals",
+                  "price the with-pattern: the fresh 9,400 sibling beside the untouched 8,400"
+                ],
+                "prerequisites": [
+                  "jav-creation-idioms"
+                ],
+                "sources": [
+                  "cs-jav-ej3e",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 19,
+                  "callout": 7,
+                  "figure": 3,
+                  "algorithm": 6,
+                  "example": 2,
+                  "terms": 2,
+                  "table": 4,
+                  "equation": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 3,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 10
+              },
+              {
+                "id": "jav-pitfalls-census-ecosystem",
+                "number": "8.3",
+                "title": "The Pitfalls Census and the Ecosystem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10850,
+                "readMins": 54,
+                "concepts": [
+                  "THE NULL-RETURN PITFALL (EJ item 54, 6.3 cashed): find returning null forces the check on every caller — one forgotten check is the 3.3 NPE; the Optional door makes the absence visible in the type; THE EMPTY-RETURN CENSUS: return an empty collection, never null — the empty roster is a 0-row list; the caller’s for-each rides empty cleanly",
+                  "THE BOXED-COMPARISON PITFALL: == on boxed types compares REFERENCES — two Integer 200s are false (the 8.1 cache again), two 100s true; the honest == for primitives, equals for boxes; THE CONCATENATION VERDICT (EJ item 63): a loop building one String from thousands of appends re-copies the growing buffer — the quadratic cost; the StringBuilder the linear answer",
+                  "THE FLOAT-EXACTNESS ECHO (EJ item 60, ch.2 cashed): never float or double for exact answers — 0.1 + 0.2 = 0.30000000000000004; the rupee ledger priced in integers",
+                  "THE INTERFACE-REFERENCE VERDICT (EJ item 64): refer to objects by their interfaces — the List variable declared as List whatever the implementation; THE VARARGS HONESTY (EJ item 53): the hidden array creation behind every call — no varargs on the performance-critical path",
+                  "THE ECOSYSTEM TOUR: the build census — Maven (the pom.xml, convention over configuration, 2004) and Gradle (the build.gradle, incremental builds, the Kotlin/Groovy DSL, 2012) named as the two standard doors; the dependency coordinates (the group / artifact / version triple); the test census — JUnit the standard frame: @Test (the 5.3 annotation cashed), the assertion census, the arrange-act-assert discipline, the red-green-refactor cycle; the coverage honesty (what ran is not what was checked); the assert verdict (the −ea debug door versus the test frame)"
+                ],
+                "objectives": [
+                  "match each of the six traps to its fix cold",
+                  "predict the boxed comparisons and explain the cache boundary",
+                  "price the quadratic concatenation against the linear builder",
+                  "read a JUnit test and name its three phases",
+                  "state the coverage honesty and the −ea distinction"
+                ],
+                "prerequisites": [
+                  "jav-creation-idioms",
+                  "jav-immutability-playbook"
+                ],
+                "sources": [
+                  "cs-jav-ej3e",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 32,
+                  "figure": 3,
+                  "callout": 8,
+                  "terms": 2,
+                  "example": 2,
+                  "algorithm": 10,
+                  "table": 4,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 3,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 15
+              },
+              {
+                "id": "jav-unit-8-completion-review",
+                "number": "8.R",
+                "title": "Unit 8 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11414,
+                "readMins": 57,
+                "concepts": [
+                  "the unit census: the creation doors (the five factory wins, the telescoping problem 2 → 4 → 6, the builder walk with the 8,400 itinerary, the utility private door, the DI verdict, the Integer cache −128 to 127), the immutable design (the 4-rule recipe, the benefits census, the exposure bug 3 + 1 = 4 with the defensive-copy fix, the equals craft with the 5 laws + the hash law, the with-pattern 9,400), the professional traps (the six traps with their fixes, the build census Maven 2004 / Gradle 2012, the JUnit discipline, the coverage honesty)",
+                  "the concept map walked edge by edge: the constructor → the factory → the cache → the builder → the immutable result → the exposure guarded → the equals contract → the pitfalls trapped → the ecosystem; the map redrawn as a table: seat | the law it taught | the pinned witness",
+                  "the exam craft: the recognition (which creation door for which job), the predict-the-output (the Integer cache 100 true / 200 false; the boxed comparison), the find-the-bug (the exposure bug; the telescoping ambiguity; the null-returning find) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.9 The Synthesis and the Doorstep — the platform on one page (types → objects → the type machinery → the library → concurrency with the disciplines beside), the craft census at exam level, the doorsteps — Backend Engineering’s Spring ecosystem and the JVM’s modern language family named"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (8,400; 9,400; −128 to 127; 2004 / 2012)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (recognition, predict-the-output, find-the-bug)",
+                  "state the five factory wins and the exposure fix in one breath",
+                  "say what chapter 9 adds (the synthesis and the doorsteps)"
+                ],
+                "prerequisites": [
+                  "jav-creation-idioms",
+                  "jav-immutability-playbook",
+                  "jav-pitfalls-census-ecosystem"
+                ],
+                "sources": [
+                  "cs-jav-ej3e",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 28,
+                  "equation": 3,
+                  "callout": 5,
+                  "table": 3,
+                  "algorithm": 4,
+                  "terms": 2,
+                  "example": 4,
+                  "figure": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 14
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 42016
           },
           {
             "number": 9,
@@ -85005,14 +85239,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 630,
-      "totalLines": 581367,
+      "srcFilesTracked": 631,
+      "totalLines": 586025,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 538620,
+        "src/data/library (content model + books)": 543278,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -156767,35 +157001,247 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "39182fa80e7bfac17ce95025ed92f37a39a45a54",
+      "short": "39182fa8",
+      "date": "2026-12-11 03:11",
+      "message": "cs-author: jav ch.7 closed 5-of-5 — 'Concurrency: the JVM Craft' (the five-seat chapter): 7.1 The Atomicity/Visibility Lesson (8,904 words — the two desks sharing one counter, the broken counter at the honest 2,000 against the fewer-that-varies, the 3-operation census read/add/write, THE TINY LOST-UPDATE WALK 41 -> 42/42 with one lost of the honest 43, the silent wrong number, the synchronized lock door and the CAS door both 2,000-exact, the volatile verdict visibility-yes-atomicity-never, the stop-flag walk, EJ item 78), 7.2 The Memory Model's Happens-Before (10,981 words — the JMM contract, the compiler/CPU/cache reordering honesty, the FIVE rules (program order, unlock-lock, volatile write-read, start, join), the piggy-back transitivity, the data race defined, the half-built improperly published object, the unlock-carries-all ledger, the final-field guarantee), 7.3 Immutability and Safe Publication (10,624 words — the thread-safe-by-construction verdict, the EJ item 17 recipe (no setters / all fields final / class final / defensive copies), the List.of walk, the record cash, the four publication doors, the this-escape, the three treatments confine/guard/remove, the 2,000-row snapshot merge), 7.4 Executors and the Concurrent Census (8,401 words — tasks not threads, newFixedThreadPool(2), the Future receipts carrying the Kalsubai DayTrip 500x12=6,000 and the Harishchandragad Expedition 450x10+2,500=7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning, ConcurrentHashMap with putIfAbsent and size-is-an-estimate, CopyOnWriteArrayList, BlockingQueue, the fail-fast echo with weakly consistent iteration, the CompletableFuture + Java 21 virtual doorsteps), 7.R the Unit 7 Completion Review (11,276 words, 11 exercises); quiz keys [2,2,0,4,1]/[1,3,3,0,4]/[0,1,4,2,2]/[3,0,1,1,4]/[4,2,3,0,3] banked-disjoint against the 175-tuple ledger; verify-cs-jav-ch07 200/200 ALL GREEN on the first ride, scoped tsc 0, lint 0, lib:pack PASS 717 lessons (+5), exam-coverage 767/767, toc 4,023/4,023, e2e-cs52 ALL PASS 5 light + 2 dark on prod-standalone with zero rendering repairs; the book stands 7 of 9 chapters, 31 lessons; pointer -> RUN 53 jav ch.8 'The Effective Craft'",
+      "filesChanged": 28,
+      "insertions": 10478,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 546,
+          "del": 35
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav71-a.ts",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav71-b.ts",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav71-c.ts",
+          "add": 469,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav72-a.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav72-b.ts",
+          "add": 248,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav72-c.ts",
+          "add": 514,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav73-a.ts",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav73-b.ts",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav73-c.ts",
+          "add": 449,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav74-a.ts",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav74-b.ts",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav74-c.ts",
+          "add": 460,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav7R-a.ts",
+          "add": 227,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav7R-b.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/part-jav7R-c.ts",
+          "add": 366,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs52.py",
+          "add": 249,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs52.sh",
+          "add": 144,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs52.py",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch07.ts",
+          "add": 288,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-07.ts",
+          "add": 4669,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "433293665d527500581c92228b5f448e09387f7c",
+      "short": "43329366",
+      "date": "2026-12-11 03:15",
+      "message": "cs: RUN 53 bank — jav ch.8 'The Effective Craft': pins_jav8.py 49/49 ALL GREEN (the professional idioms: the static-factory census with EJ item 1's five wins (a name / no new-object obligation / any return type / instance control / the provider door) and Trail.of on the 3-trail 4,386 roster, THE TELESCOPING PROBLEM priced (the Trip constructor 2 -> 4 -> 6, the 4-arg 33-char call whose fee-versus-seats ambiguity the compiler cannot catch), THE BUILDER WALK (the named call sites, the immutable result) with the itinerary arithmetic 500 x 12 = 6,000 + the guide 2,400 = 8,400 and the with-pattern sibling 500 x 14 + 2,400 = 9,400, the utility private door RosterMath, the DI verdict, the unnecessary-object census, the obsolete reference, the cleaner verdict, THE INTEGER CACHE -128 to 127 with the two boxed 100s true and two boxed 200s false; the immutability playbook — the EJ item 17 recipe promoted from 7.3 into the creation craft, the benefits census (simple / thread-safe / freely shared / a new object per change), THE EXPOSURE BUG (the mutable 3-trail list leaking through the getter, the caller's 4th silently corrupting the census) with the defensive-copy fix copy-in copy-out, the equals/hashCode craft deepened (the 5 laws + the hash law, the same fields both sides), the record verdict; the pitfalls census — the null return vs the Optional door, empty never null, the boxed comparison, the quadratic concatenation vs the linear StringBuilder, the float exactness echo 0.1 + 0.2 = 0.30000000000000004, the hidden varargs array, the interface-reference verdict, Maven 2004 / Gradle 2012 the build doors, the JUnit @Test census with arrange-act-assert and red-green-refactor, the -ea debug door, the coverage honesty — the engine caught a 30-vs-33 string-length slip and FOUR key collisions (the all-distinct permutation pool nearly exhausted, the keys taking 2 of the last 3 free permutations); four keys: 8.1 [1,4,2,2,0] / 8.2 [4,3,1,0,2] / 8.3 [0,3,4,1,1] / 8.R [4,3,1,2,0]); COMMON_SPEC + four seat specs (ground: EJ items 1-11+17+50+53-54+60+63-64 + TiJ the WHY pole); book.ts ch.8 TOC repair (Unit 8 Completion Review appended, shelf census 1,260 -> 1,261, exam-coverage 767/767)",
+      "filesChanged": 10,
+      "insertions": 352,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/pins-jav8.txt",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/spec-jav81.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/spec-jav82.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/spec-jav83.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/spec-jav8R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav8.py",
+          "add": 148,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 154,
+    "chaptersWritten": 155,
     "chaptersInProgress": 0,
-    "lessonsWritten": 717,
-    "wordsAuthored": 5278555,
-    "termsDefined": 7105,
-    "quizItems": 3585,
-    "exerciseQuestions": 8006,
+    "lessonsWritten": 721,
+    "wordsAuthored": 5320571,
+    "termsDefined": 7152,
+    "quizItems": 3605,
+    "exerciseQuestions": 8039,
     "blockTotals": {
-      "para": 16534,
-      "callout": 4836,
-      "heading": 4843,
-      "list": 775,
-      "terms": 1060,
+      "para": 16639,
+      "callout": 4866,
+      "heading": 4863,
+      "list": 776,
+      "terms": 1067,
       "image": 67,
-      "equation": 996,
-      "figure": 2318,
-      "derivation": 1280,
-      "table": 1480,
-      "example": 2923,
-      "quiz": 717,
-      "exercises": 720,
-      "formula": 2288,
-      "algorithm": 367,
+      "equation": 1003,
+      "figure": 2329,
+      "derivation": 1282,
+      "table": 1495,
+      "example": 2933,
+      "quiz": 721,
+      "exercises": 724,
+      "formula": 2289,
+      "algorithm": 397,
       "glossary": 2,
       "definition": 2
     }
