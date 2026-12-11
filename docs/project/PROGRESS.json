@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-12T08:05:00+05:30 (figures lane run 35: fm-triangles-and-the-angle-sum enriched — 3 body clean + 6 solution SVGs added, raster skipped per protocol, DOM 0 over 9 SVGs, verify 102/102, E2E 33/33; library counts recomputed: 269 books, 761 written, 9533 planned)",
+ "updated": "2026-12-12T08:05:00+05:30 (figures lane run 35: fm-triangles-and-the-angle-sum enriched — 3 body clean + 6 solution SVGs added, raster skipped per protocol, DOM 0 over 9 SVGs, verify 102/102, E2E 33/33; library counts recomputed: 269 books, 761 written, 9533 planned) — union on the physics RUN 15 ship line (FIRST-SHIPPED-STANDS)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4688,6 +4688,41 @@
   "gates": "verify-macro-ch02 94/94; lint 0 (the /* global */ comment catch); tsc 0 repo-wide; pack v4 757 written (+5 exactly); lib:check PASS; routes 200 x5 (prod standalone after the dev-OOM ride); SVG audit 25 figures 0 issues after the 19-finding cycle; e2e-macro2 225 PASS / 0 FAIL (15 passes incl. 390px + dark x5); coverage 826/826; toc 4023/4023",
   "research": "state-pscs + ioi upgraded adjacent->researched from OFFICIAL sources (UPPSC papers portal + the IOI 2025 syllabus AL3b verbatim); 64 exams / 52 researched; ntse-inspire rides run 14",
   "next": "rotation slot 5 languages — the shelf's first exam-gap visit (all its books planned; open the highest-demand book's ch.1; the lang-lane sibling check NAMED)"
+ },
+ "physicsRun15": {
+  "run": 15,
+  "date": "2026-12-12",
+  "fire": "02:35 IST (job 557872, trace cron-agent-loop-202612120505)",
+  "ridersPaid": [
+   "pf ch.10 e2e battery: 306 PASS / 0 FAIL (six lessons x desktop 1280 + mobile 390 + dark, quiz 5/5 on the shipped keys, the gen_pf10_e2e.py probes + driver on the fchem4 pattern)",
+   "pf ch.10 amendment-16 SVG overlap audit: 9 real defects found and fixed at the part sources AND mirrored to shipped ch-10.ts (the 0.4 A / 10 ohm nudge, the nights-tick nudge, the magnet-map end arcs + interior return lines + title + clipped break-note + iron-core label), re-audited 0 issues over all 28 figures",
+   "pf ch.10 VLM sweep: the CDP screenshot wall (all 56 crops blank at 5,289 bytes, viewport AND element-targeted, the engch2 RUN 4 precedent) — logged, the DOM-render + detector fallbacks carried the audit (e2e svgAll censuses green, overlap detector 0, zero rasters in ch.10 so the no-watermark gate is vacuous)"
+  ],
+  "chapter": {
+   "book": "mechanics (book #2 opens)",
+   "chapter": 1,
+   "title": "Kinematics in One Dimension",
+   "status": "complete 6 of 6",
+   "seats": {
+    "1.1": "orchestrator-written after two empty deaths (generation + fast-tier smaller-spec relaunch), ~6.2k words, key [0,0,0,1,2]",
+    "1.2": "agent seat first-try green, 7,814 words, 4 figs, key [0,0,1,3,3]",
+    "1.3": "orchestrator-written after two empty deaths, the four derivations on the brake/free worlds + nth-second + odd chant, key [0,0,3,1,2]",
+    "1.4": "agent seat first-try green, ~10k words, 4 figs, key [0,1,0,3,3]",
+    "1.5": "orchestrator-written after two empty deaths, drop/rise registers + the 45 m ladder + the chant at g + the thrown-down composite, key [0,1,3,1,2]",
+    "1.R": "agent seat first-try green, ~8.4k words, 7 tables, key [0,2,0,3,3]"
+   }
+  },
+  "gates": {
+   "pinCheck": "pin_check_mech1.py 46/46 pre-prose (two pin slips caught pre-prose: x(2)=9 not 13, secants 12.92/12.09)",
+   "keyCensus": "mech1_key_census.ts: 756 lessons 447 distinct keys, six chosen free + pairwise distinct",
+   "harnesses": "v-mech101..106 all 10 ENGINE + 28 PINS ALL GREEN",
+   "verifier": "verify-mech-ch01 78 PASS / 0 FAIL (ENGINES + PASS-THROUGH + Z)",
+   "pack": "lib:pack v31 PASS — 269 books, 767 written (+6), 9,533 planned",
+   "tsc": "0 errors",
+   "lint": "0 errors (70 pre-existing sibling warnings)",
+   "routes": "all six pmech lesson routes + the mechanics book route 200 on the repacked standalone server"
+  },
+  "bookState": "foundation-physics COMPLETE 10/10 (61 lessons); mechanics ch.1 COMPLETE 6/6, 11 chapters planned remain; the shelf order continues with mechanics ch.2 'Kinematics in Two Dimensions'"
  },
  "figuresRun35Extras": {
   "lane": "figures run 35",

@@ -408,7 +408,7 @@ export const lessonPf1004: Lesson = {
                 pf10VArrow(70, 250, 432, 250, cV.ink, 2.5),
                 pf10VArrow(70, 250, 70, 62, cV.ink, 2.5),
                 pf10VTxt(82, 66, 'kWh', 10, cV.ink, 'start', '400'),
-                pf10VTxt(428, 268, 'nights', 10, cV.ink, 'end', '400'),
+                pf10VTxt(428, 288, 'nights', 10, cV.ink, 'end', '400'),
                 pf10VLine(70, 250, 410, 70, cV.green, 3),
                 pf10VLine(70, 190, 183, 190, cV.mid, 1.5, '4 4'),
                 pf10VCircle(183, 190, 3.5, cV.green),

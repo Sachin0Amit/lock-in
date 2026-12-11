@@ -1666,6 +1666,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-macro-23.page.js
 !/scripts/e2e-macro-24.page.js
 !/scripts/e2e-macro-25.page.js
+!/scripts/sweep_vlm_pf10b.sh
 !/scripts/verify-fm-84-figures.py
 !/scripts/e2e-fm-84.sh
 !/scripts/e2e-fm-84.page.js
