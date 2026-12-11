@@ -498,8 +498,8 @@
    "region": "India",
    "category": "civil-service",
    "conductor": "state PSCs",
-   "status": "adjacent",
-   "researched": "2026-11-10 — aptitude/prelims papers ride the CSAT scope (basic numeracy + data interpretation)",
+   "status": "researched",
+   "researched": "2026-12-12 — upgraded adjacent->researched from the OFFICIAL UPPSC papers portal (uppsc.up.nic.in OuterPages/PreQuesPapers: 'Upper Subordinate Services (PCS) Pre. Examination-2025 (GENERAL STUDIES-I)' named verbatim) + the corroborated structure (two papers: General Studies-I + Paper-II CSAT qualifying at 33% = 66/200; GS-I scope: History, Indian Polity & Constitution, Geography, Indian Economy, General Science, Current Affairs); the library maps GS-I's polity/economy/history/geography across the political-science, economics and humanities shelves; the CSAT aptitude ride stays as logged 2026-11-10",
    "mathSection": "aptitude papers (varies by state)",
    "mathUnits": [
     "basic numeracy",
@@ -1437,8 +1437,8 @@
    "region": "International",
    "category": "olympiad",
    "conductor": "IOI",
-   "status": "adjacent",
-   "researched": "2026-11-10 — computer science; the Discrete Mathematics + Combinatorics ground is the closest shelf neighbour + IOI Syllabus 2024 (ioinformatics.org/files/ioi-syllabus-2024.pdf — the ✓-category census; web-checked 2026-11-15)",
+   "status": "researched",
+   "researched": "2026-12-12 — upgraded adjacent->researched from the OFFICIAL IOI 2025 syllabus PDF (ioinformatics.org/files/ioi-syllabus-2025.pdf, section AL3b read verbatim): included (check) stacks and queues; representations of graphs (adjacency lists/matrix); binary heaps; union-find; statically balanced BSTs (Fenwick/segment trees); balanced BSTs; augmented BSTs; excluded (cross) data structures for dynamically changing trees (link/cut trees) — the cs data-structures book (ch.2 stacks/queues, ch.3 linked lists, ch.5 BSTs/AVL) sits squarely inside the included census; the 2026-11-15 syllabus-census ride stays logged",
    "mathSection": "-",
    "mathUnits": [
     "algorithmic thinking, graphs, counting"

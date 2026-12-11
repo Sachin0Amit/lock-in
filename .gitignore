@@ -1657,3 +1657,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/pin_check_mech1.py
 !/scripts/assemble_mech1.py
 !/scripts/verify-mech-ch01.ts
+# exam-gap RUN 13: macroeconomics ch.2 tooling (whitelisted run 13)
+!/scripts/assemble_macro2.py
+!/scripts/verify-macro-ch02.ts
+!/scripts/e2e-macro2.sh
+!/scripts/e2e-macro-21.page.js
+!/scripts/e2e-macro-22.page.js
+!/scripts/e2e-macro-23.page.js
+!/scripts/e2e-macro-24.page.js
+!/scripts/e2e-macro-25.page.js

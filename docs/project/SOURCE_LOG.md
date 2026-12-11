@@ -4663,6 +4663,10 @@ Study-never-reproduce absolute: every roster, figure, quiz item and exercise aut
 - **Candidate register kept for RUN 12** (each still passes the NO-WATERMARK GATE on inspection once any route lives; licence notes to be recorded at download time per instrument (c)): the six titles above, all Commons-registered freely-licensed files.
 - **No source URLs were used for any shipped prose this fire** — the four seats were written against the RUN 10 banked ground (pin_check_fchem5.py 81/81 + SPEC_CORE + the kech104 register, SOURCE_LOG fchem-ch05-ground), unchanged.
 
+
+## 2026-12-12 — exam-gap run 13 provenance (research duty)
+- state-pscs adjacent->researched: the OFFICIAL UPPSC papers portal (https://uppsc.up.nic.in/OuterPages/PreQuesPapers.aspx) lists 'Upper Subordinate Services (PCS) Pre. Examination-2025 (GENERAL STUDIES-I)' verbatim; the two-paper structure (General Studies-I + Paper-II CSAT qualifying at 33% = 66/200) corroborated across the portal's papers listing and the 2025-26 notification coverage; GS-I scope (History, Indian Polity & Constitution, Geography, Indian Economy, General Science, Current Affairs) mapped to the political-science/economics/humanities shelves.
+- ioi adjacent->researched: the OFFICIAL IOI 2025 syllabus PDF (https://ioinformatics.org/files/ioi-syllabus-2025.pdf) downloaded and section AL3b (Data structures) read verbatim: included (check) — stacks and queues; representations of graphs (adjacency lists, adjacency matrix); binary heap data structures; union-find; statically balanced BSTs (Fenwick/segment trees); balanced BSTs; augmented BSTs; excluded (cross) — data structures for dynamically changing trees (link/cut trees). The cs data-structures book (ch.2 stacks/queues, ch.3 linked lists, ch.5 BSTs/AVL) sits inside the included census.
 ## lang-eng-ch3-ch2-vlm-e2e-riders (LANG RUN 8, 2026-12-12)
 
 - **No NEW external sources this run** — the run was the rider battery (e2e + overlap audit + VLM sweeps), instrument work on already-banked content; the RUN 1 ground (CEFR coe.int, Murphy, Lewis WPME, Swan, the IELTS/TOEFL registers) remains the chapter's evidence base and rides RUN 9's ch.4 reference scan.

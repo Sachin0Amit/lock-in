@@ -59,36 +59,33 @@ function anat2DFig1({ aria }: { aria: string }): string {
   // arterial rail (drawn first, boxes pass over it)
   b.push(anat2DLine(110, 40, 110, 316, anat2DPAL.structure, 3.5));
   b.push(`<polygon points="110,322 104,312 116,312" fill="${anat2DPAL.structure}"/>`);
-  b.push(anat2DTxt(110, 34, 'axillary artery', 12.5, anat2DPAL.ink, 700, 'middle'));
+  b.push(anat2DTxt(110, 338, 'axillary artery', 12.5, anat2DPAL.ink, 700, 'middle'));
   // row 1: first part
   b.push(anat2DBox(88, 44, 564, 58, anat2DPAL.tintA, anat2DPAL.ink, 10));
-  b.push(anat2DTxt(146, 66, 'first part', 13.5, anat2DPAL.inkOnPaper, 700));
+  b.push(anat2DTxt(146, 66, 'first part · 1 branch', 13.5, anat2DPAL.inkOnPaper, 700));
   b.push(anat2DTxt(146, 86, 'above the upper border', 11.5, anat2DPAL.ink, 400));
   b.push(anat2DChip(400, 52, 200, 40, 'supreme thoracic', anat2DPAL.teal));
-  b.push(anat2DTxt(668, 77, '1 branch', 13, anat2DPAL.accent, 700, 'end'));
   // pectoralis minor band between rows 1 and 2
   b.push(anat2DLine(88, 108, 340, 108, anat2DPAL.teal, 2, '6 5'));
   b.push(anat2DLine(88, 114, 340, 114, anat2DPAL.teal, 2, '6 5'));
   b.push(anat2DTxt(352, 115, 'pectoralis minor', 12, anat2DPAL.tealInk, 700));
   // row 2: second part
   b.push(anat2DBox(88, 122, 564, 78, anat2DPAL.tintB, anat2DPAL.ink, 10));
-  b.push(anat2DTxt(146, 148, 'second part', 13.5, anat2DPAL.inkOnPaper, 700));
+  b.push(anat2DTxt(146, 148, 'second part · 2 branches', 13.5, anat2DPAL.inkOnPaper, 700));
   b.push(anat2DTxt(146, 168, 'behind the muscle', 11.5, anat2DPAL.ink, 400));
   b.push(anat2DChip(400, 130, 200, 28, 'thoracoacromial', anat2DPAL.accent));
   b.push(anat2DChip(400, 164, 200, 28, 'lateral thoracic', anat2DPAL.accent));
-  b.push(anat2DTxt(668, 166, '2 branches', 13, anat2DPAL.accent, 700, 'end'));
   // pectoralis minor lower border between rows 2 and 3
   b.push(anat2DLine(88, 206, 340, 206, anat2DPAL.teal, 2, '6 5'));
-  b.push(anat2DTxt(352, 210, 'lower border', 12, anat2DPAL.tealInk, 700));
+  b.push(anat2DTxt(362, 192, 'lower border', 12, anat2DPAL.tealInk, 700, 'middle'));
   // row 3: third part
   b.push(anat2DBox(88, 214, 564, 100, anat2DPAL.tintA, anat2DPAL.ink, 10));
-  b.push(anat2DTxt(146, 240, 'third part', 13.5, anat2DPAL.inkOnPaper, 700));
+  b.push(anat2DTxt(146, 240, 'third part · 3 branches', 13.5, anat2DPAL.inkOnPaper, 700));
   b.push(anat2DTxt(146, 260, 'below the lower border', 11.5, anat2DPAL.ink, 400));
   b.push(anat2DTxt(146, 278, 'the surgical part', 11.5, anat2DPAL.warn, 700));
   b.push(anat2DChip(400, 220, 240, 24, 'subscapular', anat2DPAL.conn));
   b.push(anat2DChip(400, 250, 240, 24, 'anterior circumflex humeral', anat2DPAL.conn));
   b.push(anat2DChip(400, 280, 240, 24, 'posterior circumflex humeral', anat2DPAL.conn));
-  b.push(anat2DTxt(668, 266, '3 branches', 13, anat2DPAL.accent, 700, 'end'));
   // part badges on the rail
   b.push(anat2DBadge(110, 73, '1', anat2DPAL.teal));
   b.push(anat2DBadge(110, 161, '2', anat2DPAL.accent));
@@ -112,12 +109,13 @@ function anat2DFig2({ aria }: { aria: string }): string {
   b.push(`<polygon points="178,294 172,284 184,284" fill="${anat2DPAL.structure}"/>`);
   b.push(anat2DTxt(88, 92, 'brachial artery', 12.5, anat2DPAL.ink, 700));
   b.push(anat2DTxt(88, 110, 'in the anterior sleeve', 11, anat2DPAL.ink, 400));
-  // pressure point: squeeze toward the bone
+  // pressure point: squeeze toward the bone (labels ride clear of the
+  // arrow's line and head: the name above it, the qualifier below the disc)
   b.push(anat2DArrow(120, 168, 40, anat2DPAL.warn));
   b.push(`<circle cx="178" cy="168" r="13" fill="${anat2DPAL.white}" stroke="${anat2DPAL.warn}" stroke-width="3"/>`);
   b.push(anat2DDot(178, 168, 5, anat2DPAL.warn));
-  b.push(anat2DTxt(88, 172, 'pressure point', 12, anat2DPAL.warn, 700));
-  b.push(anat2DTxt(88, 188, 'artery vs humerus', 11, anat2DPAL.warn, 400));
+  b.push(anat2DTxt(88, 156, 'pressure point', 12, anat2DPAL.warn, 700));
+  b.push(anat2DTxt(88, 190, 'artery vs humerus', 11, anat2DPAL.warn, 400));
   // cubital fossa line and bifurcation
   b.push(anat2DLine(88, 296, 300, 296, anat2DPAL.ink, 1.6, '4 4'));
   b.push(anat2DTxt(88, 312, 'cubital fossa', 11.5, anat2DPAL.ink, 400));
@@ -158,14 +156,15 @@ function anat2DFig3({ aria }: { aria: string }): string {
   b.push(anat2DBox(240, 70, 180, 250, anat2DPAL.paper, anat2DPAL.ink, 60));
   // dorsal arch (hand, bottom)
   b.push(anat2DLine(292, 306, 380, 306, anat2DPAL.teal, 3));
-  b.push(anat2DTxt(336, 330, 'dorsal venous arch', 12, anat2DPAL.tealInk, 700, 'middle'));
+  b.push(anat2DTxt(336, 334, 'dorsal venous arch', 12, anat2DPAL.tealInk, 700, 'middle'));
   // cephalic: lateral edge, up to the axillary vein
   b.push(anat2DLine(380, 306, 404, 200, anat2DPAL.teal, 3));
   b.push(anat2DLine(404, 200, 404, 92, anat2DPAL.teal, 3));
   b.push(anat2DLine(404, 92, 344, 74, anat2DPAL.teal, 3));
-  b.push(anat2DTxt(420, 150, 'cephalic', 13, anat2DPAL.tealInk, 700));
-  b.push(anat2DTxt(420, 168, 'lateral · to the', 11, anat2DPAL.ink, 400));
-  b.push(anat2DTxt(420, 184, 'deltopectoral groove', 11, anat2DPAL.ink, 400));
+  b.push(anat2DTxt(426, 150, 'cephalic', 13, anat2DPAL.tealInk, 700));
+  b.push(anat2DTxt(426, 168, 'lateral · to the', 11, anat2DPAL.ink, 400));
+  b.push(anat2DTxt(426, 184, 'deltopectoral', 11, anat2DPAL.ink, 400));
+  b.push(anat2DTxt(426, 200, 'groove', 11, anat2DPAL.ink, 400));
   // basilic: medial edge, dives to the deep join
   b.push(anat2DLine(292, 306, 256, 200, anat2DPAL.tealInk, 3));
   b.push(anat2DLine(256, 200, 256, 140, anat2DPAL.tealInk, 3));
@@ -202,8 +201,8 @@ function anat2DFig4({ aria }: { aria: string }): string {
   b.push(anat2DTxt(350, 26, 'The BP register drawn as anatomy: cuff and listening point', 16, anat2DPAL.ink, 700, 'middle'));
   // arm (horizontal), medial side to the right
   b.push(anat2DBox(60, 120, 420, 110, anat2DPAL.paper, anat2DPAL.ink, 40));
-  b.push(anat2DTxt(76, 250, 'lateral end', 11.5, anat2DPAL.ink, 400));
-  b.push(anat2DTxt(468, 250, 'medial end', 11.5, anat2DPAL.ink, 400, 'end'));
+  b.push(anat2DTxt(92, 250, 'lateral end', 11.5, anat2DPAL.ink, 400, 'end'));
+  b.push(anat2DTxt(468, 262, 'medial end', 11.5, anat2DPAL.ink, 400, 'end'));
   // cuff
   b.push(anat2DBox(96, 92, 160, 166, anat2DPAL.tintB, anat2DPAL.accent, 14));
   b.push(anat2DTxt(176, 76, 'cuff squeezes the arm', 12.5, anat2DPAL.accent, 700, 'middle'));
@@ -215,8 +214,8 @@ function anat2DFig4({ aria }: { aria: string }): string {
   b.push(anat2DTxt(414, 112, 'biceps tendon', 11.5, anat2DPAL.conn, 700, 'middle'));
   b.push(`<circle cx="448" cy="175" r="16" fill="${anat2DPAL.white}" stroke="${anat2DPAL.teal}" stroke-width="3.5"/>`);
   b.push(anat2DDot(448, 175, 6, anat2DPAL.teal));
-  b.push(anat2DTxt(448, 216, 'listening point', 12.5, anat2DPAL.tealInk, 700, 'middle'));
-  b.push(anat2DTxt(448, 234, 'medial to the tendon', 11, anat2DPAL.tealInk, 400, 'middle'));
+  b.push(anat2DTxt(436, 222, 'listening point', 12.5, anat2DPAL.tealInk, 700, 'middle'));
+  b.push(anat2DTxt(436, 246, 'medial to the tendon', 11, anat2DPAL.tealInk, 400, 'middle'));
   // right panel: three anchors
   b.push(anat2DBox(520, 60, 150, 250, anat2DPAL.tintA, anat2DPAL.ink, 12));
   b.push(anat2DTxt(595, 86, 'three anchors', 13, anat2DPAL.ink, 700, 'middle'));
@@ -267,20 +266,22 @@ function anat2DFig5({ aria }: { aria: string }): string {
   b.push(anat2DLine(340, 180, 340, 212, anat2DPAL.conn, 3));
   b.push(anat2DLine(430, 180, 430, 212, anat2DPAL.inkOnPaper, 1.2, '2 3'));
   b.push(anat2DLine(430, 196, 672, 196, anat2DPAL.tealInk, 3.5));
-  const vStops: [number, number, string, string][] = [
-    [80, 196, 'dorsal arch', 'the hand’s return'],
-    [300, 180, 'cephalic', 'lateral major'],
-    [300, 212, 'basilic', 'medial major'],
-    [540, 196, 'axillary vein', 'the families merged'],
-    [664, 196, 'subclavian vein', 'through rib 1'],
+  const vStops: [number, number, number, string, string][] = [
+    [80, 196, 80, 'dorsal arch', 'the hand’s return'],
+    [300, 180, 200, 'cephalic', 'lateral major'],
+    [300, 212, 200, 'basilic', 'medial major'],
+    [540, 196, 540, 'axillary vein', 'the families merged'],
+    [664, 196, 664, 'subclavian vein', 'through rib 1'],
   ];
-  for (const [x, y, name, note] of vStops) {
-    b.push(anat2DDot(x, y, 6, anat2DPAL.tealInk));
+  // [x, y, dotX, name, note] — the two majors' stop DOTS ride at dotX so
+  // the between-rails label stack at x=300 never touches a disc
+  for (const [x, y, dx, name, note] of vStops) {
+    b.push(anat2DDot(dx, y, 6, anat2DPAL.tealInk));
     b.push(anat2DTxt(x, y - 16, name, 12.5, anat2DPAL.tealInk, 700, 'middle'));
     b.push(anat2DTxt(x, y + 30, note, 10.5, anat2DPAL.ink, 400, 'middle'));
   }
-  b.push(anat2DTxt(340, 222, 'median cubital crossing', 11, anat2DPAL.conn, 700, 'middle'));
-  b.push(anat2DTxt(360, 252, 'arteries hug bones · veins cross fossae · the same borders price both', 13.5, anat2DPAL.accent, 700, 'middle'));
+  b.push(anat2DTxt(340, 226, 'median cubital crossing', 11, anat2DPAL.conn, 700, 'middle'));
+  b.push(anat2DTxt(360, 262, 'arteries hug bones · veins cross fossae · the same borders price both', 13.5, anat2DPAL.accent, 700, 'middle'));
   return anat2DSvg(720, 268, aria, b.join(''));
 }
 
