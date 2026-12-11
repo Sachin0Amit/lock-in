@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 00:02:44 (Asia/Kolkata)",
+  "generated": "2026-12-12 00:11:26 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -48350,7 +48350,7 @@
         "description": "The world’s story told as one arc rather than a parade of nations. The historian’s craft first — sources, periodisation, the BC/CE convention, the difference between a document and a ruin; then the pre-1200 world (the Neolithic revolution, the first cities of Mesopotamia, Egypt, the Indus and China, the classical Mediterranean, the Silk Roads); the early-modern crossings (the Ottoman-Safavid-Mughal-Ming-Qing land empires, the Indian Ocean and trans-Saharan exchange networks, the European voyages and the Columbian exchange); the Atlantic revolutions (the Enlightenment, America, France, Haiti, Latin America); the industrial revolution and capitalism’s forms; nationalism and the age of imperialism 1870-1914; the world wars with the Russian Revolution, fascism and the Holocaust; the Cold War, decolonisation and the redrawal of national boundaries; and globalisation with the political philosophies — communism, capitalism, socialism — the UPSC register prices. Cross-references Indian History (the colonial and imperial bridge where the two arcs meet) and hands off to Political Science (the nation-state’s ideas) and to the reader’s own present.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -50065,20 +50065,259 @@
             "words": 27343
           },
           {
-            "number": 8,
+            "number": 7,
             "slug": "nationalism-and-imperialism",
             "title": "Nationalism and Imperialism",
             "summary": "The nation-state system: nationalism’s theory and its engines (print, schools, language standardisation), the unifications of Italy and Germany, the multi-national empires’ dilemma; the age of imperialism 1870-1914 — the Scramble for Africa at Berlin’s table, the Raj’s consolidation, China’s century of humiliation, Japan’s Meiji exception; the colonised world’s responses from the Brahmo to the Boxer; and the system’s tension accumulating toward 1914.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Nation-State and Its Engines",
-              "Unifications: Italy and Germany",
-              "The Scramble and the Age of Imperialism",
-              "The Colonised World Responds"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "wh-nation-state-and-its-engines",
+                "number": "8.1",
+                "title": "The Nation-State and Its Engines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6519,
+                "readMins": 33,
+                "concepts": [
+                  "the 56-year frame from Vienna",
+                  "the Vienna settlement of 1815",
+                  "the Zollverein’s currency fold",
+                  "the Frankfurt parliament of 1848",
+                  "Sorrieu’s 1848 utopia",
+                  "Greece's eleven-year struggle",
+                  "the three engines: print, schools, language",
+                  "the volksgeist and the Romantic imagination"
+                ],
+                "objectives": [
+                  "Recompute the frame: 1871 − 1815 = 56 (Vienna to Versailles) and hold every date against it",
+                  "Recompute the Zollverein’s intervals: 1834 − 1815 = 19 (Vienna to the customs union), 1871 − 1834 = 37 (union to empire), 19 + 37 = 56, and the fold from 30-plus currencies to 2",
+                  "Recompute the Frankfurt arithmetic: 18 May 1848, 831 elected representatives, 0 women on the floor, the crown offered to Friedrich Wilhelm IV and refused",
+                  "Recompute Greece's span: 1832 − 1821 = 11 from uprising to recognition, and Mazzini's 1861 − 1831 = 30 from Young Italy to the Kingdom",
+                  "Name the three engines with their evidence: print (papers and caricatures), schools (the curriculum citizen), language (the elle chaos standardised), with Herder’s volksgeist and the Grimms as the cultural proof",
+                  "Hold the honest ledger: 831 to 0 on the floor, and the Ottoman provinces, Ireland and Poland as the people the nation’s engines counted out"
+                ],
+                "prerequisites": [
+                  "wh-industrial-military-engine"
+                ],
+                "sources": [
+                  "wh-web-nationstate",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 22,
+                  "figure": 6,
+                  "callout": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-unifications-italy-germany",
+                "number": "8.2",
+                "title": "Unifications: Italy and Germany",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6939,
+                "readMins": 35,
+                "concepts": [
+                  "the ten-year double proclamation",
+                  "Young Italy and the idea track",
+                  "Cavour’s French alliance of 1859",
+                  "Garibaldi’s expedition of the Thousand",
+                  "the Zollverein’s 37-year economic ground",
+                  "Bismarck’s three wars over seven years",
+                  "the Hall of Mirrors proclamation at Versailles",
+                  "the kleindeutsch exclusion and the Rome gap"
+                ],
+                "objectives": [
+                  "Recompute the double proclamation: 1871 − 1861 = 10 years between the Kingdom of Italy (1861) and the German Empire (18 January 1871), both carried by war under an aristocracy’s flag",
+                  "Recompute Italy’s three tracks: Young Italy 1831, Austria defeated 1859 (1859 − 1831 = 28), the Thousand 1860, Victor Emmanuel II proclaimed 1861 (1861 − 1859 = 2), Rome 1870 (1870 − 1861 = 9)",
+                  "Recompute Bismarck’s ladder: Denmark 1864, Austria 1866 (1866 − 1864 = 2), France 1870 to 1871 (1870 − 1866 = 4), the whole span 1871 − 1864 = 7 with 2 + 4 = 6 inside",
+                  "Recompute the economic ground: the Zollverein 1834 to 1871 = 37 years, tariff barriers abolished and over thirty currencies cut to two before any war was fought",
+                  "Carry the honesty lines: kleindeutsch (Austria excluded in 1871), the Rome gap (1870 − 1861 = 9), the La Talia anecdote of peasant illiteracy, and Werner’s 2.7 m × 2.7 m canvas of 1885 (1885 − 1871 = 14)",
+                  "Price the ledger and the hand-off: Sedan’s 121,000 carried from chapter 7 as the Franco-Prussian war’s price, and 1884 − 1871 = 13 from Versailles to Berlin’s table — the engine turned outward"
+                ],
+                "prerequisites": [
+                  "wh-nation-state-and-its-engines"
+                ],
+                "sources": [
+                  "wh-web-unifications",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 23,
+                  "figure": 6,
+                  "callout": 2,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-scramble-and-age-of-imperialism",
+                "number": "8.3",
+                "title": "The Scramble and the Age of Imperialism",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6506,
+                "readMins": 33,
+                "concepts": [
+                  "the 80-point climb from 10 to 90",
+                  "the rationales versus the census",
+                  "the Berlin Conference’s 103 days",
+                  "the General Act’s four rules",
+                  "the Raj consolidation tower",
+                  "the famine of 1876-78",
+                  "the same-year engine of 1884",
+                  "Ethiopia and Liberia, the two exceptions"
+                ],
+                "objectives": [
+                  "Recompute the climb: 90 − 10 = 80 points of African territory inside 1914 − 1870 = 44 years, with Ethiopia and Liberia the two outside European control",
+                  "Recompute the Berlin arithmetic: 15 November 1884 to 26 February 1885, 15 + 31 + 31 + 26 = 103 days, 14 governments, 0 African representatives, the four General Act rules",
+                  "Recompute the Raj intervals: 1869 − 1858 = 11 (Act to Suez), 1877 − 1858 = 19 (Act to Durbar, Qaisar-i-Hind), 1876 − 1858 = 18 (Act to famine onset)",
+                  "Recompute the famine ledger: 1878 − 1876 = 2 years, about 5,250,000 dead, the Durbar’s 1877 inside the famine’s window",
+                  "Recompute the same-year engine: Maxim’s 1884 patent and Berlin’s 1884 table, reaching 1900 − 1884 = 16 to the siege and 1914 − 1884 = 30 to the war",
+                  "Hold the honest ledger: the rationale-versus-census panel, the 103-day clock with no Africans, and the tension 1914 − 1885 = 29 from the Act to the war"
+                ],
+                "prerequisites": [
+                  "wh-nation-state-and-its-engines",
+                  "wh-unifications-italy-germany"
+                ],
+                "sources": [
+                  "wh-web-scramble",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "figure": 7,
+                  "callout": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "wh-colonised-world-responds",
+                "number": "8.4",
+                "title": "The Colonised World Responds",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7255,
+                "readMins": 36,
+                "concepts": [
+                  "the 72-year response census",
+                  "the Opium humiliation clock",
+                  "the 55-day siege of the Legation Quarter",
+                  "the Boxer Protocol and its 450 million taels",
+                  "the Meiji ladder from Perry to empire",
+                  "the Charter Oath frame and the restricted franchise",
+                  "the Brahmo Sabha and the Bengal Renaissance",
+                  "swadeshi against the partition of Bengal"
+                ],
+                "objectives": [
+                  "Recompute the response census: 1900 − 1828 = 72 years from the Brahmo Sabha (20 August 1828) to the Boxer Rebellion (1900), with swadeshi just past at 1905 − 1828 = 77",
+                  "Recompute the Opium humiliation clock: 1842 − 1839 = 3 years for the first war, 1860 − 1839 = 21 years for the two-war row, and 1866 − 1842 = 24 years from the first war’s end to Sun Yat-sen’s birth",
+                  "Recompute the Boxer crisis: 10 + 31 + 14 = 55 days of siege; 473 + 409 = 882 inside the Legation Quarter; the Boxer Protocol of 7 September 1901 (1901 − 1900 = 1) with 450 million taels of fine silver",
+                  "Recompute the Meiji ladder: 1868 − 1853 = 15 to the Restoration, 1872 − 1868 = 4 to compulsory schooling and the Tokyo to Yokohama railway, 1889 − 1868 = 21 to the restricted franchise, 1905 − 1894 = 11 between the victories",
+                  "Recompute the India spans: 1858 − 1828 = 30 from the Brahmo to the Raj, 1911 − 1905 = 6 of swadeshi, 1905 − 1828 = 77 from the Brahmo to swadeshi",
+                  "Recompute the threshold: 1914 − 1901 = 13 years from the Boxer Protocol to Sarajevo and 1914 − 1828 = 86 years from the Brahmo to the war’s threshold — the bridge to chapter 9"
+                ],
+                "prerequisites": [
+                  "wh-nation-state-and-its-engines",
+                  "wh-unifications-italy-germany",
+                  "wh-scramble-and-age-of-imperialism"
+                ],
+                "sources": [
+                  "wh-web-responses",
+                  "wh-ncert-canon",
+                  "wh-survey-ground"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "figure": 6,
+                  "callout": 1,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27219
           },
           {
             "number": 9,
@@ -86819,14 +87058,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 638,
-      "totalLines": 612844,
+      "srcFilesTracked": 639,
+      "totalLines": 615183,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 570097,
+        "src/data/library (content model + books)": 572436,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -87054,12 +87293,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -160642,34 +161243,197 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b74de1aadd4f83fe91792d2e5df98681f2d79f91",
+      "short": "b74de1aa",
+      "date": "2026-12-11 18:33",
+      "message": "CHEMISTRY RUN 11 run-end — ledgers WORKLOG + PROGRESS chemistryRun11 + SOURCE_LOG (the honest raster negative: z-ai dead, Commons API-first 429 on all six slots) + DETAILED_LOG + WORK_INVENTORY regenerated + the pointer -> RUN 12 (rasters FIRST, then the close chain: gen_fchem5_harnesses -> assemble_fchem5 -> verify-book-fchem5 -> gates -> close); the four orchestrator-written seats 5.2/5.4/5.5/5R stand banked (56e99b4e/ea55476f/3ba29d60/c1991366); tree clean, no lesson in flight",
+      "filesChanged": 7,
+      "insertions": 5115,
+      "deletions": 4668,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4637,
+          "del": 4628
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 423,
+          "del": 28
+        },
+        {
+          "path": "scripts/fetch_fchem5_rasters.py",
+          "add": 14,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "201c13614c8899c43e6fae772d23f931b1d0cd5a",
+      "short": "201c1361",
+      "date": "2026-12-11 18:33",
+      "message": "chemistry: RUN 11 push record — b74de1aa synced (ls-remote == HEAD == remote main; run ends tree clean, no lesson in flight; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "00ec11d0c4775a5dfaa35f57688483fe0d6aa819",
+      "short": "00ec11d0",
+      "date": "2026-12-11 18:40",
+      "message": "HSS RUN 13 close: world-history ch.8 'Nationalism and Imperialism' OPENED AND CLOSED COMPLETE 4 of 4 in one run — 8.1 wh-nation-state-and-its-engines (quiz [3,0,1,3,0]) + 8.2 wh-unifications-italy-germany ([1,2,0,1,2]) + 8.3 wh-scramble-and-age-of-imperialism ([0,3,3,1,0]) + 8.4 wh-colonised-world-responds ([2,1,0,0,1]); the wave + solo relaunches + fast-tier retries died empty for seats 1/2/3 (9 deaths, the degraded-gateway law), wh804 agent-written first-try, wh802 landed on the fast-tier RESUME, wh801/wh803 ORCHESTRATOR-WRITTEN (the sanctioned last resort, the RUN 12 precedent); v-wh80.ts seat harness 223/223 after 3 rounds (28 defects found and fixed: word floors, missing figure placements, quiz option order, font 10.5, hyphen-minus in svg, the c8D.blue inventions); assemble_hss8.py -> ch-08.ts 2,352 lines / 275,528 bytes / exactly 11 DLD colors / 0 remaps / book.ts wired; verify-wh-ch08 141/141 ALL GREEN (shipped chapter words 27,219; keys distinct + disjoint from all 24 banked chs-1-7; the prereq chain; the planned-lines-gone asserts); scoped tsc 0 new; lint 0; lib:pack+check PASS 752 written (+4, pack v75); ledgers + pointer re-pointed to RUN 14 (the ch.8 e2e/overlaps/VLM battery + the ch.7 crops adjudication ride the opening debt-first riders, then ch.9 'The World Wars' whole — its debris cleaned); no token anywhere",
+      "filesChanged": 16,
+      "insertions": 6296,
+      "deletions": 85,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/HSS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 988,
+          "del": 56
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/_ch08_summary.txt",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/part-wh801.ts",
+          "add": 527,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/part-wh802.ts",
+          "add": 641,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/part-wh803.ts",
+          "add": 527,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/part-wh804.ts",
+          "add": 610,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/v-wh80.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hss8.py",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-wh-ch08.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 12,
+          "del": 26
+        },
+        {
+          "path": "src/data/library/books/humanities/world-history/ch-08.ts",
+          "add": 2352,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.wh-ch08.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "86aab1db0a2e99567e4593f30e2d589f71045190",
+      "short": "86aab1db",
+      "date": "2026-12-11 18:41",
+      "message": "merge: the sibling lines first-shipped (FIRST-SHIPPED-STANDS) — PROGRESS union-merged (their keys + our hssRun13), WORK_INVENTORY taken remote and regenerated",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 161,
+    "chaptersWritten": 162,
     "chaptersInProgress": 0,
-    "lessonsWritten": 748,
-    "wordsAuthored": 5583111,
-    "termsDefined": 7406,
-    "quizItems": 3740,
-    "exerciseQuestions": 8252,
+    "lessonsWritten": 752,
+    "wordsAuthored": 5610330,
+    "termsDefined": 7448,
+    "quizItems": 3760,
+    "exerciseQuestions": 8312,
     "blockTotals": {
-      "para": 17478,
-      "callout": 5006,
-      "heading": 5028,
+      "para": 17565,
+      "callout": 5011,
+      "heading": 5048,
       "list": 803,
-      "terms": 1110,
+      "terms": 1114,
       "image": 68,
       "equation": 1025,
-      "figure": 2390,
+      "figure": 2415,
       "derivation": 1312,
       "table": 1651,
       "example": 2992,
-      "quiz": 748,
-      "exercises": 752,
-      "formula": 2315,
+      "quiz": 752,
+      "exercises": 756,
+      "formula": 2334,
       "algorithm": 486,
       "glossary": 2,
       "definition": 2
