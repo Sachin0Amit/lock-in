@@ -1596,3 +1596,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/wordcheck-db3.ts
 
 !/scripts/pins_ds1.py
+!/scripts/scan_cs56.py
+!/scripts/wordcheck-ds1.ts
+!/scripts/assemble_ds1.py
+!/scripts/verify-cs-ds-ch01.ts
+!/scripts/e2e-cs56.sh
+!/tsconfig.ds-ch01.json

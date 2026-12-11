@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 12:49:13 (Asia/Kolkata)",
+  "generated": "2026-12-11 18:34:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28788,24 +28788,263 @@
         "discipline": "computer-science",
         "level": "First data-structures course → structure-choice fluency",
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "the-organisation-of-data",
             "title": "The Organisation of Data",
             "summary": "Why organisation beats brute force priced on a search’s cost, the abstract data type as the honest contract (what a structure promises, never how), and the complexity vocabulary borrowed briefly from Algorithms — the book’s own spine for every later claim.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Why Organisation Beats Brute Force",
-              "The Abstract Data Type Idea",
-              "The Complexity Contract, Borrowed"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-why-organisation-beats-brute-force",
+                "number": "1.1",
+                "title": "Why Organisation Beats Brute Force",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7872,
+                "readMins": 39,
+                "concepts": [
+                  "The linear scan: one probe per passenger, the line walked honestly",
+                  "The sort-honesty: a PNR-sorted manifest buys PNR search only",
+                  "The binary walk: halve the ledger, probe the mid, verdict every step",
+                  "The worst-case law: the 15-roster answered in 4 probes",
+                  "The scale honesty: twenty times the passengers for 5 extra probes"
+                ],
+                "objectives": [
+                  "Walk the by-name scan on the 15-roster: 9 probes to Indrayani, 15 to Omkar",
+                  "Trace the canonical binary walk: Kiran 47187 through mids 8-12-10-11",
+                  "Trace the absent walk: 46000 through 8-12-10-9 with the gap verdict named",
+                  "Price the festival census: 60 linear worst, 30.5 average, 6 binary",
+                  "Price the mela census: 1,200 linear against 11 binary"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "callout": 5,
+                  "terms": 2,
+                  "table": 5,
+                  "algorithm": 2,
+                  "example": 2,
+                  "figure": 2,
+                  "derivation": 2,
+                  "list": 1,
+                  "equation": 1,
+                  "formula": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "ds-abstract-data-type-idea",
+                "number": "1.2",
+                "title": "The Abstract Data Type Idea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8009,
+                "readMins": 40,
+                "concepts": [
+                  "The ADT contract: operations named, representation hidden",
+                  "The stack: push, pop, peek, isEmpty — LIFO priced on the plate dispenser",
+                  "The queue: enqueue, dequeue, front, isEmpty — FIFO priced on the tea stall",
+                  "The List: access, insert, delete, search, length — the manifest’s five verbs",
+                  "One contract, two prices: the array door and the linked door"
+                ],
+                "objectives": [
+                  "Define the abstract data type as the honest what-not-how contract",
+                  "Walk the buffet plate stack: four pushed, the fourth served first",
+                  "Walk the tea-stall queue: Anaya out first, Bhaskar at front, length 3",
+                  "Census the List, Stack and Queue operations: five, four, four",
+                  "Price the two-prices preview: O(1) versus O(n) on access and head-insert"
+                ],
+                "prerequisites": [
+                  "ds-why-organisation-beats-brute-force"
+                ],
+                "sources": [
+                  "cs-ds-sedgewick4e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 38,
+                  "callout": 8,
+                  "terms": 2,
+                  "table": 4,
+                  "figure": 2,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "ds-complexity-contract-borrowed",
+                "number": "1.3",
+                "title": "The Complexity Contract, Borrowed",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8879,
+                "readMins": 44,
+                "concepts": [
+                  "The probe unit: one array read plus one comparison",
+                  "The constant class: berth i at base + i, computed not searched",
+                  "The doubling ladder: every doubling adds exactly one probe",
+                  "The borrowed boundary: Algorithms owns the craft, this book owns the tables",
+                  "The cost-table discipline: operations priced on one honest table"
+                ],
+                "objectives": [
+                  "Define the probe and price the five register classes on the festival world",
+                  "Walk the doubling ladder 60-120-240-480-960-1920 through 6-11",
+                  "Price the sort-once investment: 60 probes deep against the linear 60",
+                  "Price the handshake: 60 passengers, 1,770 greetings on the platform",
+                  "Name the borrowed boundary: what this book prices and what Algorithms owns"
+                ],
+                "prerequisites": [
+                  "ds-abstract-data-type-idea"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-sedgewick4e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 24,
+                  "callout": 5,
+                  "equation": 1,
+                  "terms": 1,
+                  "table": 3,
+                  "figure": 2,
+                  "algorithm": 3,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              },
+              {
+                "id": "ds-unit-1-completion-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8670,
+                "readMins": 43,
+                "concepts": [
+                  "The unit recited: three seats plus the review on one valley line",
+                  "The concept map: brute force, organisation, contract, price",
+                  "The witnesses re-run: every pinned number walked again",
+                  "The craft census: the GATE S4 register drilled",
+                  "The ch.2 doorstep: the contiguous contract of arrays"
+                ],
+                "objectives": [
+                  "Recite the 15-name roster and its PNR ledger whole",
+                  "Re-walk the canonical and absent binary traces with every verdict named",
+                  "Re-run the arithmetic: 60/30.5/6, 1,200/11, the sort-once, the handshake, the ladder",
+                  "Answer the exam-lens plates: probe walks, complexity classes, ADT contracts",
+                  "Name the doorstep: arrays and strings, the address arithmetic made real"
+                ],
+                "prerequisites": [
+                  "ds-why-organisation-beats-brute-force",
+                  "ds-abstract-data-type-idea",
+                  "ds-complexity-contract-borrowed"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-sedgewick4e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "callout": 5,
+                  "table": 8,
+                  "example": 2,
+                  "figure": 2,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "theorem": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 33430
           },
           {
             "number": 2,
@@ -85868,14 +86107,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 633,
-      "totalLines": 593121,
+      "srcFilesTracked": 634,
+      "totalLines": 598360,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 550374,
+        "src/data/library (content model + books)": 555613,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -158353,35 +158592,298 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "22001ed895c916fbc4d4c2a7a59ea6edadfd0689",
+      "short": "22001ed8",
+      "date": "2026-12-11 07:19",
+      "message": "cs: RUN 55 — dbms ch.3 'SQL: the Standard Voice' CLOSED COMPLETE 8-of-8 — the book stands 3 of 10 chapters, 26 lessons",
+      "filesChanged": 26,
+      "insertions": 8188,
+      "deletions": 95,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 20,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 594,
+          "del": 44
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db31-a.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db31-c.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db32-a.ts",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db32-b.ts",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db32-c.ts",
+          "add": 334,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db33-c.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db34-c.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db35-a.ts",
+          "add": 106,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db35-b.ts",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db35-c.ts",
+          "add": 262,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db36-a.ts",
+          "add": 147,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db36-b.ts",
+          "add": 129,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db36-c.ts",
+          "add": 300,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db37-c.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db3R-c.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/assemble_db3.py",
+          "add": 272,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-db-ch03.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-db3.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/book.ts",
+          "add": 4,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/database-management-systems/ch-03.ts",
+          "add": 5248,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fcdc9711ac27666b7d2870c8e67497695616e3df",
+      "short": "fcdc9711",
+      "date": "2026-12-11 07:20",
+      "message": "cs: RUN 55 push record — 2ffc1dc1..22001ed8 synced (ls-remote == HEAD; first-try push, no collision; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f6cb61febe45a380482cb75607198f22b9b7b2ac",
+      "short": "f6cb61fe",
+      "date": "2026-12-11 12:21",
+      "message": "cs: RUN 56 bank — ds ch.1 'The Organisation of Data' (THE OPENER of the data-structures book, the 2026-12-11 owner directive 'pause dbms and start authoring data structure book and finish it completely'; DBMS stands paused at 3 of 10): the three-pole ground extracted and banked (CLRS 3e ch.1 The Role of Algorithms + ch.3 Growth of Functions + ch.10 Elementary Structures opening; Skiena 3e ch.2 Algorithm Analysis + ch.3 Data Structures whole; Sedgewick & Wayne 4e sections 1.2 Data Abstraction + 1.3 Bags Queues Stacks + 1.4 Analysis + 1.5 Union-Find — 9 ground files, ~19,600 lines); pins_ds1.py 46/46 ALL GREEN with OUR OWN railway world (the Amba Valley Railway: 8 valley stations, the 15-passenger 8:05 Ambavane roster PNR-sorted, the 60-passenger Diwali Special, the 1,200-passenger Mela Special) — the linear-by-name walk 9 probes with the PNR-sorted-not-name-sorted honesty, THE canonical binary walk Kiran 47187 through mids 8-12-10-11 found at 4, the absent walk 46000 through 8-12-10-9 landing in the 45905/46546 gap, the worst-case law ceil(log2 15) = 4, the festival census 60/30.5 vs 6, the mela 1,200 vs 11, the 20x-for-5 arithmetic, the List/Stack/Queue op censuses 5/4/4, the buffet-plate LIFO walk t4-first, the tea-stall FIFO walk Anaya-first, the two-prices preview, the 9-structure census, the doubling ladder 6-7-8-9-10-11, the sort-once 360, the handshake 1,770, and the fresh drill 44970 walked 8-4-6-7; the four quiz keys [2,0,3,1,0]/[1,3,0,4,3]/[4,1,3,0,4]/[0,2,4,1,2] re-pinned as near-permutations after ALL FOUR first-guess permutations collided with the 193-banked ledger (the all-distinct permutation space confirmed exhausted: 0 of 120 free — banked-scan now over ALL five shipped books OS+CF+DLD+DBMS+JAV at 195 tuples); COMMON_SPEC + four seat specs (1.1 why organisation beats brute force, 1.2 the ADT idea, 1.3 the complexity contract borrowed, 1.R the unit review); book.ts ch.1 TOC repaired (Unit 1 Completion Review appended, shelf census 1,261 -> 1,262, exam-coverage 767/767 on the bumped pin)",
+      "filesChanged": 19,
+      "insertions": 17036,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/clrs3e-ch1-role.txt",
+          "add": 435,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/clrs3e-ch10-elementary.txt",
+          "add": 1490,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/clrs3e-ch3-growth.txt",
+          "add": 1235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/pins-ds1.txt",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/sedgewick4e-12-data-abstraction.txt",
+          "add": 1724,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/sedgewick4e-13-bags-queues-stacks.txt",
+          "add": 3630,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/sedgewick4e-14-analysis.txt",
+          "add": 2522,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/sedgewick4e-15-union-find.txt",
+          "add": 1110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/skiena3e-ch2-analysis.txt",
+          "add": 2181,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/skiena3e-ch3-structures.txt",
+          "add": 2314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/spec-ds11.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/spec-ds12.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/spec-ds13.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/spec-ds1R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds1.py",
+          "add": 194,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 157,
+    "chaptersWritten": 158,
     "chaptersInProgress": 0,
-    "lessonsWritten": 732,
-    "wordsAuthored": 5426611,
-    "termsDefined": 7231,
-    "quizItems": 3660,
-    "exerciseQuestions": 8127,
+    "lessonsWritten": 736,
+    "wordsAuthored": 5460041,
+    "termsDefined": 7270,
+    "quizItems": 3680,
+    "exerciseQuestions": 8156,
     "blockTotals": {
-      "para": 16969,
-      "callout": 4910,
-      "heading": 4935,
-      "list": 789,
-      "terms": 1081,
+      "para": 17096,
+      "callout": 4933,
+      "heading": 4959,
+      "list": 792,
+      "terms": 1087,
       "image": 68,
-      "equation": 1015,
-      "figure": 2358,
-      "derivation": 1293,
-      "table": 1572,
-      "example": 2959,
-      "quiz": 732,
-      "exercises": 736,
-      "formula": 2293,
-      "algorithm": 451,
+      "equation": 1017,
+      "figure": 2366,
+      "derivation": 1297,
+      "table": 1592,
+      "example": 2968,
+      "quiz": 736,
+      "exercises": 740,
+      "formula": 2297,
+      "algorithm": 457,
       "glossary": 2,
       "definition": 2
     }

@@ -1,10 +1,13 @@
+import { chapter1 } from './ch-01'
 import type { Book, Chapter } from '../../../types'
 
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 9 chapters /
- * 31 planned lessons, zero written. Lesson ids will use the `ds-` prefix
+ * STATUS: IN PROGRESS — ch.1 'The Organisation of Data' COMPLETE (CS RUN 56,
+ *   2026-12-11, whole-chapter 4-of-4 under the owner directive 'pause dbms
+ *   and start authoring data structure book and finish it completely').
+ *   Chapters 2-9 planned. Lesson ids will use the `ds-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
@@ -38,21 +41,7 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-organisation-of-data',
-    title: 'The Organisation of Data',
-    summary:
-      'Why organisation beats brute force priced on a search\u2019s cost, the abstract data type as the honest contract (what a structure promises, never how), and the complexity vocabulary borrowed briefly from Algorithms — the book\u2019s own spine for every later claim.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Why Organisation Beats Brute Force',
-      'The Abstract Data Type Idea',
-      'The Complexity Contract, Borrowed',
-      'Unit 1 Completion Review',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'arrays-and-strings',
@@ -179,7 +168,7 @@ export const dataStructures: Book = {
   level: 'First data-structures course → structure-choice fluency',
   description:
     'The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL\u2019s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs\u2019 representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#7c3aed', '#5b21b6'],
   chapters,
 }
