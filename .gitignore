@@ -1570,3 +1570,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-jav-ch07.ts
 !/scripts/e2e-cs52.sh
 !/tsconfig.jav-ch07.json
+!/scripts/pins_jav8.py

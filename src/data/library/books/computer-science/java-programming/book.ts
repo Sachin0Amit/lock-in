@@ -62,6 +62,7 @@ const chapters: Chapter[] = [
       'The Creation Idioms',
       'The Immutability Playbook',
       'The Pitfalls Census and the Ecosystem',
+      'Unit 8 Completion Review',
     ],
   },
   {
