@@ -1602,3 +1602,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-ds-ch01.ts
 !/scripts/e2e-cs56.sh
 !/tsconfig.ds-ch01.json
+!/scripts/pins_ds2.py

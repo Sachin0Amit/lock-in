@@ -1,0 +1,17 @@
+# web-register.txt — CS RUN 57 (ds ch.2 'Arrays and Strings') — the internet pole, cited as source, always OUR OWN walkthrough on the railway world
+
+## Row-major and column-major address calculation
+- Wikipedia, 'Row- and column-major order' — https://en.wikipedia.org/wiki/Row-_and_column-major_order
+  (the two storage dialects defined; the formula census; C row-major vs Fortran/MATLAB column-major convention)
+- GeeksforGeeks, 'Calculation of address of elements in 1-D, 2-D and 3-D arrays (row-major and column-major)' — https://www.geeksforgeeks.org/dsa/calculation-of-address-of-element-of-1-d-2-d-and-3-d-using-row-major-and-column-major-order
+  (the GATE-style worked formula set: 1D base + w·(i−LB), 2D row-major base + w·(n·(i−1) + (j−1)), column-major base + w·(m·(j−1) + (i−1)), the 3D extension)
+
+## Null-terminated vs length-prefixed strings
+- LangDev StackExchange, 'What are the advantages/disadvantages of null-terminated vs length-prefixed strings?' — https://langdev.stackexchange.com/questions/228/what-are-the-advantages-disadvantages-of-null-terminated-strings-vs-length-prefi
+  (the design trade-off: O(1) length vs O(n) sentinel walk; concat accounting; the embedded-NUL restriction)
+- Stack Overflow, 'What's the rationale for null terminated strings?' — https://stackoverflow.com/questions/4418708/whats-the-rationale-for-null-terminated-strings
+  (the historical rationale: the PDP-11 era; why C chose the sentinel)
+- Wikipedia, 'Null-terminated string' — https://en.wikipedia.org/wiki/Null-terminated_string
+  (the sentinel definition; the over-read hazard; Pascal's length prefix as the alternative)
+
+Retrieved 2026-12-11. These registers GROUND the chapter's formula census and string trade-off table; the shipped content walks OUR OWN Amba Valley Railway world (the 72-berth coaches, the 8×72 reservation grid, the station-name board) — study-never-reproduce holds absolutely.

@@ -54,6 +54,7 @@ const chapters: Chapter[] = [
       'Arrays: the Contiguous Contract',
       'The Address Arithmetic',
       'Strings as Structures',
+      'Unit 2 Completion Review',
     ],
   },
   {
