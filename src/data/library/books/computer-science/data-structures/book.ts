@@ -62,6 +62,7 @@ const chapters: Chapter[] = [
       'The Balance Problem: AVL',
       'The Threaded Binary Tree, Named',
       'External Balance: B, B+ and B* Trees',
+      'Unit 5 Completion Review',
     ],
   },
   {

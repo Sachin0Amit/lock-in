@@ -1623,3 +1623,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-ds-ch04.ts
 !/scripts/e2e-cs59.sh
 !/tsconfig.ds-ch04.json
+!/scripts/pins_ds5.py
