@@ -3266,6 +3266,25 @@ export const chapter08: Chapter = {
                       'Hence the third angle is $57^\\circ$.',
                     ],
                     answer: '$57^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The angle-sum ledger drawn for this solution: the straight angle at O split into the given 71° and 52° and the computed 57° (teal), the three arcs composing one unbroken line — and 71 + 52 + 57 re-sums to 180.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Straight angle on a line at O split into three consecutive arcs of 71, 52 and 57 degrees which sum to 180">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">the angle-sum ledger for 71°, 52° and the unknown third angle</text>
+  <line x1="60" y1="250" x2="700" y2="250" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="380" y1="250" x2="350.05" y2="163.01" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <line x1="380" y1="250" x2="430.11" y2="172.84" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <path d="M 336.00 250.00 A 44 44 0 0 1 365.68 208.40" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="323.01" y="213.35" font-size="13" fill="currentColor" text-anchor="middle" font-weight="normal">71°</text>
+  <path d="M 365.68 208.40 A 44 44 0 0 1 403.96 213.10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388.53" y="184.52" font-size="13" fill="currentColor" text-anchor="middle" font-weight="normal">52°</text>
+  <path d="M 403.96 213.10 A 44 44 0 0 1 424.00 250.00" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441.52" y="220.60" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">57°</text>
+  <circle cx="380" cy="250" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="302" font-size="12.5" fill="currentColor" text-anchor="middle">71° + 52° + 57° = 180° — the ledger closes on the straight angle</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A right triangle has one acute angle of $28^\\circ$. Find the other acute angle.',
@@ -3291,6 +3310,42 @@ export const chapter08: Chapter = {
                       'Hence $36^\\circ$, $60^\\circ$, $84^\\circ$; an acute triangle.',
                     ],
                     answer: '$36^\\circ$, $60^\\circ$, $84^\\circ$; acute',
+                    figures: [
+                      {
+                        caption: 'The 15-part budget drawn to scale: each part x = 12°, the groups 3x, 5x and 7x measuring 36°, 60° and 84°, and the bar re-sums to the full 180° — all three acute.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 180 degree angle budget as a bar of 15 equal parts grouped 3, 5 and 7 giving 36, 60 and 84 degrees">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">fifteen equal parts x share the 180° budget: groups 3x, 5x and 7x</text>
+  <rect x="60.00" y="150" width="128.00" height="48" fill="#fef3c7" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 64.00 136 L 64.00 140 L 124.00 140 L 124.00 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 184.00 136 L 184.00 140 L 124.00 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124.00" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">3x = 36°</text>
+  <rect x="188.00" y="150" width="213.33" height="48" fill="#ffedd5" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 192.00 136 L 192.00 140 L 294.67 140 L 294.67 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 397.33 136 L 397.33 140 L 294.67 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="294.67" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">5x = 60°</text>
+  <rect x="401.33" y="150" width="298.67" height="48" fill="#fef3c7" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 405.33 136 L 405.33 140 L 550.67 140 L 550.67 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 696.00 136 L 696.00 140 L 550.67 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550.67" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">7x = 84°</text>
+  <line x1="102.67" y1="190" x2="102.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="145.33" y1="190" x2="145.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="188.00" y1="190" x2="188.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="230.67" y1="190" x2="230.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="273.33" y1="190" x2="273.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="316.00" y1="190" x2="316.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="358.67" y1="190" x2="358.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="401.33" y1="190" x2="401.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="444.00" y1="190" x2="444.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="486.67" y1="190" x2="486.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="529.33" y1="190" x2="529.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="572.00" y1="190" x2="572.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="614.67" y1="190" x2="614.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="657.33" y1="190" x2="657.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="234" font-size="12.5" fill="currentColor" text-anchor="middle">15x = 180° → one part x = 12° → 3x = 36°, 5x = 60°, 7x = 84°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="bold">36° + 60° + 84° = 180° — all acute (largest 84°)</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'An exterior angle at $B$ of a triangle measures $134^\\circ$, and a remote interior angle at $A$ measures $41^\\circ$. Find the interior angles.',
@@ -3301,6 +3356,33 @@ export const chapter08: Chapter = {
                       'Hence the interior angles are $41^\\circ$, $46^\\circ$, $93^\\circ$.',
                     ],
                     answer: '$41^\\circ$, $46^\\circ$, $93^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The chase drawn to scale: the exterior 134° at B (teal) collects the remote pair 41° at A and 93° at C, and its linear-pair mate ∠B takes the leftover 46° — both routes land on the same triple.',
+                        svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle with exterior angle 134 degrees at B equal to the remote interiors 41 at A and 93 at C, the adjacent interior B measuring 46">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">the exterior-angle chase: 41° + 93° = 134°, so ∠B = 180° − 134° = 46°</text>
+  <line x1="470.0" y1="250.0" x2="30" y2="250.0" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="30,250.0 41,254.5 41,245.5" fill="currentColor"/>
+  <line x1="470.0" y1="250.0" x2="296.42" y2="99.11" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="150.0" y1="250.0" x2="296.42" y2="99.11" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="470.00" cy="250.00" r="4" fill="currentColor"/>
+  <circle cx="150.00" cy="250.00" r="4" fill="currentColor"/>
+  <circle cx="296.42" cy="99.11" r="4" fill="currentColor"/>
+  <path d="M 173.68 225.60 A 34 34 0 0 0 116.00 250.00" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="127.40" y="200.58" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">134°</text>
+  <path d="M 440.00 250.00 A 30 30 0 0 1 447.36 230.32" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="423.17" y="236.49" font-size="13" fill="currentColor" text-anchor="middle">41°</text>
+  <path d="M 180.00 250.00 A 30 30 0 0 0 170.89 228.47" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196.05" y="234.52" font-size="13" fill="currentColor" text-anchor="middle">46°</text>
+  <path d="M 275.53 120.64 A 30 30 0 0 0 319.06 118.79" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298.54" y="153.06" font-size="13" fill="currentColor" text-anchor="middle">93°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486.0" y="274.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="276.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.42" y="87.11" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="310" font-size="12.5" fill="currentColor" text-anchor="middle">remote pair 41° + 93° = 134° (teal) — the linear-pair mate ∠B takes what the exterior leaves: 46°</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -3351,6 +3433,39 @@ export const chapter08: Chapter = {
                       'Hence $(5, 7, 12)$: no (degenerate); $(5, 7, 11)$: yes.',
                     ],
                     answer: '$(5,7,12)$ no; $(5,7,11)$ yes',
+                    figures: [
+                      {
+                        caption: 'The two-circle hunt drawn to scale with c = 12 and c = 11: at equality the circles touch at one point ON the line (red) — collinear, no triangle; one unit of slack and they cross at C and its mirror below (hollow) — the triangle exists. Radii follow the alphabetical dress: a = 5 at B, b = 7 at A.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-circle existence test: circles of radii 5 and 7 around A and B touch on the line for lengths 5, 7, 12 giving no triangle, and cross off the line for 5, 7, 11 giving a triangle">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="40" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">(5, 7, 12)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="40" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">(5, 7, 11)</text>
+  <circle cx="126.0" cy="150.0" r="105.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <circle cx="306.0" cy="150.0" r="75.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="126.0" y1="150.0" x2="306.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="231" cy="150" r="4" fill="#dc2626"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="106" font-size="12.5" fill="currentColor" text-anchor="middle">r = 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286" y="116" font-size="12.5" fill="currentColor" text-anchor="middle">r = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="172" font-size="12.5" fill="currentColor" text-anchor="middle">c = 12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <circle cx="486.0" cy="150.0" r="105.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <circle cx="651.0" cy="150.0" r="75.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="486.0" y1="150.0" x2="651.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="486.0" y1="150.0" x2="584.86" y2="114.63" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="651.0" y1="150.0" x2="584.86" y2="114.63" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="584.86" cy="114.63" r="4" fill="#16a34a"/>
+  <circle cx="584.86" cy="185.37" r="4" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="106" font-size="12.5" fill="currentColor" text-anchor="middle">r = 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="116" font-size="12.5" fill="currentColor" text-anchor="middle">r = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568.5" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">c = 11</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560.86" y="108.63" font-size="14" fill="#166534" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="665.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="300" font-size="12.5" fill="#dc2626" text-anchor="middle">5 + 7 = 12 — the circles touch on the line: collinear, NO triangle</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="300" font-size="12.5" fill="#166534" text-anchor="middle">5 + 7 = 12 &gt; 11 — the circles cross: triangle YES</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'In a triangle, an exterior angle measures $(2x + 20)^\\circ$ and the two remote interior angles measure $x^\\circ$ and $50^\\circ$. Find $x$, the exterior angle, and the third interior angle.',
@@ -3386,6 +3501,29 @@ export const chapter08: Chapter = {
                       'Hence $36^\\circ$ and $54^\\circ$.',
                     ],
                     answer: '$36^\\circ$ and $54^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The right triangle drawn to scale: the right angle at C (square mark), the acute pair standing in ratio 2 : 3 as 36° and 54°, and 36 + 54 re-fills the right angle.',
+                        svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle with the right angle at C, acute angles 54 at A and 36 at B, the acute pair summing to 90">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">the acute pair shares the right angle: 36° + 54° = 90°</text>
+  <line x1="170.0" y1="290.0" x2="472.8" y2="290.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="170.0" y1="290.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="170.0" y1="70.0" x2="472.8" y2="290.0" stroke="currentColor" stroke-width="1.8"/>
+  <polyline points="186.0,290.0 186.0,274.0 170.0,274.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="170.0" cy="70.0" r="4" fill="currentColor"/>
+  <circle cx="472.8" cy="290.0" r="4" fill="currentColor"/>
+  <circle cx="170.0" cy="290.0" r="4" fill="currentColor"/>
+  <path d="M 445.29 270.02 A 34 34 0 0 0 438.80 290.00" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="417.64" y="276.08" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">36°</text>
+  <path d="M 170.00 104.00 A 34 34 0 0 0 197.51 89.98" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196.33" y="125.68" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">54°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="60.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492.8" y="314.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="314.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="bold">2x + 3x = 90 → x = 18 → 36° and 54° (ratio 2 : 3 held)</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -3401,6 +3539,34 @@ export const chapter08: Chapter = {
                       'Hence $\\angle ACD = \\angle A + \\angle B$; and since each remote angle is a positive part of the sum, $\\angle ACD > \\angle A$ and $\\angle ACD > \\angle B$ — Euclid I.16\u2019s inequality rides free.',
                     ],
                     answer: '$\\angle ACD = 180^\\circ - \\angle ACB$ (linear pair) $= 180^\\circ - (180^\\circ - \\angle A - \\angle B)$ (tag 1) $= \\angle A + \\angle B$',
+                    figures: [
+                      {
+                        caption: 'The proof as a picture: BC produced past C to D, the exterior angle ∠ACD (teal) opening between the produced ray and CA, the two remote interiors ∠A and ∠B marked — the chain at the bottom is the derivation itself: linear pair, angle sum, substitute.',
+                        svg: `<svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proof figure: triangle ABC with BC produced past C to D, the exterior angle ACD in teal equal to the two remote interior angles at A and B marked in amber">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">BC produced past C to D: the exterior angle collects the two remote interiors</text>
+  <line x1="120.0" y1="300.0" x2="680.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="680.0,300.0 669.0,304.5 669.0,295.5" fill="currentColor"/>
+  <line x1="300.0" y1="80.0" x2="120.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="300.0" y1="80.0" x2="560.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="300.0" cy="80.0" r="4" fill="currentColor"/>
+  <circle cx="120.0" cy="300.0" r="4" fill="currentColor"/>
+  <circle cx="560.0" cy="300.0" r="4" fill="currentColor"/>
+  <path d="M 277.23 107.88 A 36 36 0 0 0 327.48 103.26" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305.50" y="143.75" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠A</text>
+  <path d="M 156.00 300.00 A 36 36 0 0 0 142.80 272.14" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="174.22" y="278.31" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠B</text>
+  <path d="M 540.15 283.21 A 26 26 0 0 0 534.00 300.00" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518.68" y="288.87" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠C</text>
+  <path d="M 602.00 300.00 A 42 42 0 0 0 527.94 272.87" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="584.08" y="238.27" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">∠ACD</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300.0" y="68.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="106.0" y="320.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560.0" y="318.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="686.0" y="288.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">D</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="334" font-size="12.5" fill="currentColor" text-anchor="middle">linear pair: ∠ACD = 180° − ∠ACB; angle sum: ∠ACB = 180° − ∠A − ∠B; hence ∠ACD = ∠A + ∠B</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'An isosceles triangle has apex angle $40^\\circ$ at $A$, with the side $BC$ produced past $C$ to $D$. Find the exterior angle at $C$ twice — once by the exterior angle property, once by the linear pair — and reconcile the two answers.',

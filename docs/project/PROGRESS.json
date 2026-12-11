@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-12T05:20:00+05:30 (exam-gap RUN 13: the anatomy SVG debt 37->0 ridden first, then macroeconomics ch.2 'Money and the Economy' CLOSED COMPLETE 5/5 — 33,918 words, all gates green; state-pscs + ioi upgraded from official sources; union on the eng/physics/lang line)",
+ "updated": "2026-12-12T08:05:00+05:30 (figures lane run 35: fm-triangles-and-the-angle-sum enriched — 3 body clean + 6 solution SVGs added, raster skipped per protocol, DOM 0 over 9 SVGs, verify 102/102, E2E 33/33; library counts recomputed: 269 books, 761 written, 9533 planned)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4688,5 +4688,19 @@
   "gates": "verify-macro-ch02 94/94; lint 0 (the /* global */ comment catch); tsc 0 repo-wide; pack v4 757 written (+5 exactly); lib:check PASS; routes 200 x5 (prod standalone after the dev-OOM ride); SVG audit 25 figures 0 issues after the 19-finding cycle; e2e-macro2 225 PASS / 0 FAIL (15 passes incl. 390px + dark x5); coverage 826/826; toc 4023/4023",
   "research": "state-pscs + ioi upgraded adjacent->researched from OFFICIAL sources (UPPSC papers portal + the IOI 2025 syllabus AL3b verbatim); 64 exams / 52 researched; ntse-inspire rides run 14",
   "next": "rotation slot 5 languages — the shelf's first exam-gap visit (all its books planned; open the highest-demand book's ch.1; the lang-lane sibling check NAMED)"
+ },
+ "figuresRun35Extras": {
+  "lane": "figures run 35",
+  "lesson": "fm-triangles-and-the-angle-sum (FM 8.4, ch. 8)",
+  "figures": "3 body re-audited clean (twenty-fourth consecutive clean Pass A; DOM 0 + VLM light+dark; 2 VLM premise errors + 1 dark-capture claim refuted by measurement/caption-accurate re-audit; 1 cosmetic nit logged) + raster SKIPPED per protocol (4 rejects across 2 scene families: torn-corners x3, Gauss triangulation x1; cursor advanced anyway) + 6 solution SVGs added (values code-verified first 25/25; S2 census catch twelve->fifteen fixed; S4 label strike-through + missing mirror dot fixed; S6 VLM claim refuted by pixel census then junction decluttered)",
+  "verify": "scripts/verify-fm-84-figures.py 102/102 (quiz keys [1,2,1,1,2] + 13 answers + step ladder + 17 drawn-value pins + SVG laws)",
+  "gates": "DOM 0 over all 9 expanded SVGs; scoped tsc 0 (repo-wide tsc OOM — known churn); lint 0; pack verify PASS 761 (pack v3); route 200; E2E 33/33 (1280 light+dark + 390)",
+  "quizKeys": [
+   1,
+   2,
+   1,
+   1,
+   2
+  ]
  }
 }

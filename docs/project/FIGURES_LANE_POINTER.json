@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-11 (run 34 done — fm-parallel-lines-and-transversals 8.3, enriched: Pass A 2/2 body clean (DOM 0 + VLM light+dark; the '60 vs 120' nit refuted by sector inspection — twenty-third consecutive clean Pass A), Pass B raster SHIPPED FIRST-ATTEMPT 5/5 (slot 5 retro screen-print — the zebra-crossing street witness: two kerbs as the parallels, every stripe a transversal making the same corresponding angles with both, which is why the stripes are parallel; webp q88 227,386 bytes; in-context light+dark PASS, naturalWidth 895 desktop / 390 loads), Pass C +7 solution SVGs (L1Q1 the interior/exterior census on green-ringed discs; L1Q2 the 118 deg crossing with VO + linear partners; L2Q1 all eight read from 35 deg drawn to scale at exactly tan 35; L3Q2 the C pattern 95+85; L4Q1 the F pattern 110/110; L5Q1 three parallels x one transversal = 12 angles 2 measures; L6Q1 the proof as a four-link chain); THREE real generator catches fixed pre-insertion (S1 viewBox clip, S7 rings-merge, S5 mirrored transversal) and ONE new leak class caught by VLM (single-backslash captions render \\t->TAB, \\c->c — captions now double their backslashes, pinned in the verifier); DOM 0 over all 9 expanded SVGs; verify-fm-83-figures.py 106/106 incl. quiz keys [1,2,1,0,2] untouched; gates tsc 0 repo-wide / lint 0 / pack verify PASS 721 (pack v3) / route 200 prod-standalone (dev OOM-killed twice, the known churn) / E2E 8/8 (1280+390, console 0, dark engages); one lesson this fire per the 35-minute law; styleCursor wraps to 0 (flat vector))",
+ "updated": "2026-12-12 (run 35 done — fm-triangles-and-the-angle-sum 8.4, enriched: Pass A 3/3 body clean (DOM 0 + VLM light+dark; 2 VLM premise errors + 1 dark-capture claim refuted by measurement — twenty-fourth consecutive clean Pass A), Pass B raster SKIPPED per protocol (4 rejects across 2 scene families: torn-corners x3 — corners never composed along the ruler into the straight angle; Gauss mountain-triangulation pivot x1 — sight lines never closed a triangle; cursor advanced anyway), Pass C +6 solution SVGs (L1Q1 the 71/52/57 straight-angle ledger; L2Q1 the 15-part budget bar 36/60/84 — the 'twelve equal parts' census catch fixed pre-ship; L2Q2 the exterior chase 134/41/93/46 drawn to scale from its own angles; L4Q1 the two-circle existence test touch-vs-cross with the mirror intersection added and the 'c = 11' ring strike-through fixed; L5Q2 the right triangle 36/54 drawn to scale via CA/tan36; L6Q1 the proof figure whose 'arc crosses CA' VLM claim was REFUTED BY PIXEL CENSUS — 0 teal px left of CA — then the junction decluttered r26/r42); DOM 0 over all 9 expanded SVGs; verify-fm-84-figures.py 102/102 incl. quiz keys [1,2,1,1,2] untouched; gates: scoped tsc 0 (repo-wide tsc OOM — the known churn), lint 0, pack verify PASS 761 (pack v3), route 200, E2E 33/33 (1280 light+dark + 390, quiz 5/5 live); one lesson this fire per the 35-minute law; styleCursor advances to slot 1 (ink sketch wash))",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "foundation-mathematics",
   "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
   "chapter": 8,
-  "lessonId": "fm-triangles-and-the-angle-sum",
-  "lessonTitle": "Triangles and the Angle Sum",
+  "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
+  "lessonTitle": "Perimeter and Area of Rectangles, Triangles and Circles",
   "status": "pending",
-  "statusNote": "run 35 target; 8.3 enriched in run 34 (2/2 body clean, raster first-attempt 5/5, 7 solution SVGs with 3 generator-level catches fixed: S1 clip, S7 rings-merge, S5 mirrored transversal; the caption double-backslash leak class caught and pinned; quiz 5/5 keys [1,2,1,0,2] untouched); styleCursor wraps to slot 0 (flat vector)"
+  "statusNote": "run 36 target; 8.4 enriched in run 35 (3/3 body clean, raster skipped per protocol, 6 solution SVGs with the S2 census catch + S4 strike-through fixed pre-ship; the S6 pixel-census refutation banked); styleCursor carries slot 1 (ink sketch wash)"
  },
  "order": [
   {
@@ -54,8 +54,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 0,
- "styleCursorNote": "run 34 carried slot 5 (retro screen-print) for fm-parallel-lines-and-transversals — SHIPPED FIRST-ATTEMPT 5/5 (the zebra-crossing street witness; the kerbs read as the parallels, the stripes as a family of parallel transversals). Run 35 carries slot 0 (flat vector) — the six-style cycle wraps.",
+ "styleCursor": 1,
+ "styleCursorNote": "run 35 carried slot 0 (flat vector) but the raster was SKIPPED per protocol after 4 rejects across 2 scene families (the torn-corners family could not compose the three corners along the ruler; the Gauss triangulation pivot never closed its triangle) — the cursor advanced anyway per the run-27 precedent. Run 36 carries slot 1 (hand-drawn ink sketch with warm watercolor wash).",
  "accuracyCatches": [
   {
    "run": 18,
@@ -78,10 +78,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "fm-parallel-lines-and-transversals",
-  "date": "2026-12-11",
-  "run": "figures lane run 34 (job 557902, 09:35 IST slot, fired 12:05 +08:00)",
-  "summary": "Step-0: anonymous fetch clean 52df6060..ea092fe0, fast-forward 86 commits (pack 687->721); a stale uncommitted duplicate of the run-33-era state archived to a stash un-popped (hash-verified identical/older than origin/main). Pass A: body 2/2 — DOM 0 both; VLM light+dark PASS both; the '60 vs 120' nit refuted (different sectors) — twenty-third consecutive clean Pass A. Pass B: raster SHIPPED FIRST-ATTEMPT 5/5 (slot 5 retro screen-print zebra crossing; webp q88 227,386 bytes; in-context light+dark PASS, nw 895 desktop / 390 loads — the blank-capture first read was the lazy-load artifact). Pass C: +7 solution SVGs with every drawn value computed (generator asserts ALL GREEN); THREE real generator catches fixed pre-insertion (S1 viewBox clip 3x, S7 rings-merge, S5 mirrored transversal sign error); ONE new leak class caught by VLM and fixed (single-backslash captions render \\t->TAB, \\c->c: 'irc'/'imes' — captions now double their backslashes, pinned); DOM 0 over all 9 expanded SVGs; verify-fm-83-figures.py 106/106 incl. quiz keys [1,2,1,0,2]; gates tsc 0 repo-wide / lint 0 / pack verify PASS 721 (pack v3) / route 200 prod-standalone / E2E 8/8 (1280+390, console 0, dark); one lesson this fire per the 35-minute law; no token anywhere."
+  "lessonId": "fm-triangles-and-the-angle-sum",
+  "date": "2026-12-12",
+  "run": "figures lane run 35 (job 557902, 06:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch clean 52df6060..aa349cb6 (126 commits, LOCAL-BEHIND), fast-forwarded clean; the stale uncommitted worktree hash-classified first (17 modified + 157 untracked byte-identical to origin, 0 local-only) and archived to a stash un-popped. Pass A: body 3/3 — DOM 0 all; VLM light+dark PASS all (2 premise errors + 1 dark-capture claim refuted; 1 cosmetic nit logged) — twenty-fourth consecutive clean Pass A. Pass B: raster SKIPPED per protocol (4 rejects, 2 scene families; cursor advanced anyway). Pass C: +6 solution SVGs, values code-verified first (25/25); two real generator catches fixed pre-ship (S2 twelve->fifteen census; S4 label strike-through + missing mirror dot); one VLM claim refuted by pixel census then killed by redesign (S6); the mirrored-direction bug class (raw screen dy vs math-up) caught pre-insertion by assert gates. DOM 0 over all 9 expanded SVGs; verify-fm-84-figures.py 102/102 incl. quiz keys [1,2,1,1,2]; gates scoped tsc 0 / lint 0 / pack verify PASS 761 (pack v3) / route 200 / E2E 33/33 (1280 light+dark + 390, quiz 5/5 live on the pinned keys, selfheal rider for the dev churn); one lesson this fire per the 35-minute law; no token anywhere."
  },
  "history": [
   {
@@ -335,6 +335,13 @@
    "lesson": "fm-parallel-lines-and-transversals",
    "verdict": "done",
    "figures": "2 body re-audited (0 fixes — twenty-third clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (retro screen-print zebra crossing, slot 5) + 7 solution SVGs added (3 real catches fixed at the generator: S1 clip, S7 rings-merge, S5 mirrored transversal; the caption backslash leak class caught and pinned; 106/106 value checks incl. quiz keys)"
+  },
+  {
+   "run": 35,
+   "date": "2026-12-12",
+   "lesson": "fm-triangles-and-the-angle-sum",
+   "verdict": "done",
+   "figures": "3 body re-audited clean (twenty-fourth consecutive clean Pass A) + raster SKIPPED per protocol (4 rejects, 2 scene families; cursor advanced) + 6 solution SVGs added (2 real catches fixed pre-ship: S2 census, S4 strike-through + mirror dot; 1 VLM claim refuted by pixel census: S6)"
   }
  ]
 }
