@@ -50,6 +50,7 @@ const chapters: Chapter[] = [
       'Why Organisation Beats Brute Force',
       'The Abstract Data Type Idea',
       'The Complexity Contract, Borrowed',
+      'Unit 1 Completion Review',
     ],
   },
   {

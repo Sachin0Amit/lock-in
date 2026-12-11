@@ -1,0 +1,1724 @@
+1.2
+
+DATA ABSTRACTION
+
+A data type is a set of values and a set of operations on those values. So far, we have
+discussed in detail Java’s primitive data types: for example, the values of the primitive
+data type int are integers between 231 and 231  1; the operations of int include +, *,
+-, /, %, <, and >. In principle, we could write all of our programs using only the built-in
+primitive types, but it is much more convenient to write programs at a higher level of
+abstraction. In this section, we focus on the process of defining and using data types,
+which is known as data abstraction (and supplements the function abstraction style that
+is the basis of SECTION 1.1).
+Programming in Java is largely based on building data types known as reference types
+with the familiar Java class. This style of programming is known as object-oriented
+programming, as it revolves around the concept of an object, an entity that holds a data
+type value. With Java’s primitive types we are largely confined to programs that operate
+on numbers, but with reference types we can write programs that operate on strings,
+pictures, sounds, any of hundreds of other abstractions that are available in Java’s standard libraries or on our booksite. Even more significant than libraries of predefined
+data types is that the range of data types available in Java programming is open-ended,
+because you can define your own data types to implement any abstraction whatsoever.
+An abstract data type (ADT) is a data type whose representation is hidden from the
+client. Implementing an ADT as a Java class is not very different from implementing a
+function library as a set of static methods. The primary difference is that we associate
+data with the function implementations and we hide the representation of the data
+from the client. When using an ADT, we focus on the operations specified in the API and
+pay no attention to the data representation; when implementing an ADT, we focus on
+the data, then implement operations on that data.
+Abstract data types are important because they support encapsulation in program
+design. In this book, we use them as a means to
+■ Precisely specify problems in the form of APIs for use by diverse clients
+■ Describe algorithms and data structures as API implementations
+Our primary reason for studying different algorithms for the same task is that performance characteristics differ. Abstract data types are an appropriate framework for the
+study of algorithms because they allow us to put knowledge of algorithm performance
+to immediate use: we can substitute one algorithm for another to improve performance
+for all clients without changing any client code.
+
+64
+
+1.2
+
+■
+
+Data Abstraction
+
+Using abstract data types You do not need to know how a data type is implemented in order to be able to use it, so we begin by describing how to write programs
+that use a simple data type named Counter whose values are a name and a nonnegative integer and whose operations are create and initialize to zero, increment by one, and
+examine the current value. This abstraction is useful in many contexts. For example, it
+would be reasonable to use such a data type in electronic voting software, to ensure that
+the only thing that a voter can do is increment a chosen candidate’s tally by one. Or,
+we might use a Counter to keep track of fundamental operations when analyzing the
+performance of algorithms. To use a Counter, you need to learn our mechanism for
+specifying the operations defined in the data type and the Java language mechanisms
+for creating and manipulating data-type values. Such mechanisms are critically important in modern programming, and we use them throughout this book, so this first
+example is worthy of careful attention.
+API for an abstract data type. To specify the behavior of an abstract data type, we use
+an application programming interface (API), which is a list of constructors and instance
+methods (operations), with an informal description of the effect of each, as in this API
+for Counter:
+public class Counter
+Counter(String id)
+
+create a counter named id
+
+void
+
+increment()
+
+increment the counter by one
+
+int
+
+tally()
+
+number of increments since creation
+
+toString()
+
+string representation
+
+String
+
+An API for a counter
+
+Even though the basis of a data-type definition is a set of values, the role of the values
+is not visible from the API, only the operations on those values. Accordingly, an ADT
+definition has many similarities with a library of static methods (see page 24):
+■ Both are implemented as a Java class.
+■ Instance methods may take zero or more arguments of a specified type, separated by commas and enclosed in parentheses.
+■ They may provide a return value of a specified type or no return value (signified
+by void).
+And there are three significant differences:
+■ Some entries in the API have the same name as the class and lack a return type.
+Such entries are known as constructors and play a special role. In this case,
+Counter has a constructor that takes a String argument.
+
+65
+
+66
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Instance methods lack the static modifier. They are not static methods—their
+purpose is to operate on data type values.
+■ Some instance methods are present so as to adhere to Java conventions—we
+refer to such methods as inherited methods and shade them gray in the API.
+As with APIs for libraries of static methods, an API for an abstract data type is a contract with all clients and, therefore, the starting point both for developing any client
+code and for developing any data-type implementation. In this case, the API tells us
+that to use Counter, we have available the Counter() constructor, the increment()
+and tally() instance methods, and the inherited toString() method.
+■
+
+Inherited methods. Various Java conventions enable a data type to take advantage of
+built-in language mechanisms by including specific methods in the API. For example,
+all Java data types inherit a toString() method that returns a String representation
+of the data-type values. Java calls this method when any data-type value is to be concatenated with a String value with the + operator. The default implementation is not particularly useful (it gives a string representation of the memory address of the data-type
+value), so we often provide an implementation that overrides the default, and include
+toString() in the API whenever we do so. Other examples of such methods include
+equals(), compareTo(), and hashCode() (see page 101).
+Client code. As with modular programming based on static methods, the API allows
+us to write client code without knowing details of the implementation (and to write
+implementation code without knowing details of any particular client). The mechanisms introduced on page 28 for organizing programs as independent modules are useful for all Java classes, and thus are effective for modular programming with ADTs as
+well as for libraries of static methods. Accordingly, we can use an ADT in any program
+provided that the source code is in a .java file in the same directory, or in the standard
+Java library, or accessible through an import statement, or through one of the classpath
+mechanisms described on the booksite. All of the benefits of modular programming
+follow. By encapsulating all the code that implements a data type within a single Java
+class, we enable the development of client code at a higher level of abstraction. To develop client code, you need to be able to declare variables, create objects to hold datatype values, and provide access to the values for instance methods to operate on them.
+These processes are different from the corresponding processes for primitive types,
+though you will notice many similarities.
+
+1.2
+
+■
+
+Data Abstraction
+
+67
+
+Objects. Naturally, you can declare that a variable heads is to be associated with data
+of type Counter with the code
+Counter heads;
+
+but how can you assign values or specify operations? The answer to this question involves a fundamental concept in data abstraction: an object is an entity that can take on
+a data-type value. Objects are characterized by three essential properties: state, identity, and behavior. The state of an object is a value one Counter object
+from its data type. The identity of an object distinguishes one object
+from another. It is useful to think of an object’s identity as the place
+reference
+where its value is stored in memory. The behavior of an object is the
+heads
+460
+effect of data-type operations. The implementation has the sole responsibility for maintaining an object’s identity, so that client code
+identity
+(details hidden
+can use a data type without regard to the representation of its state
+460
+by conforming to an API that describes an object’s behavior. An object’s state might be used to provide information to a client or cause
+a side effect or be changed by one of its data type’s operations, but
+the details of the representation of the data-type value are not relevant to client code. A reference is a mechanism for accessing an object. Java nomenclature makes clear the distinction from primitive two Counter objects
+types (where variables are associated with values) by using the term
+reference types for nonprimitive types. The details of implementing
+references vary in Java implementations, but it is useful to think of a heads
+460
+612
+reference as a memory address, as shown at right (for brevity, we use tails
+identity
+three-digit memory addresses in the diagram).
+of heads
+460
+Creating objects. Each data-type value is stored in an object. To
+create (or instantiate) an individual object, we invoke a constructor
+identity
+by using the keyword new, followed by the class name, followed by
+of tails
+() (or a list of argument values enclosed in parentheses, if the con612
+structor takes arguments). A constructor has no return type because
+it always returns a reference to an object of its data type. Each time
+that a client uses new(), the system
+■ Allocates memory space for the object
+Object representation
+■ Invokes the constructor to initialize its value
+■ Returns a reference to the object
+In client code we typically create objects in an initializing declaration that associates a
+variable with the object, as we often do with variables of primitive types. Unlike primitive types, variables are associated with references to objects, not the data-type values
+
+68
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+themselves. We can create any number of objects from the same class—
+each object has its own identity
+and may or may not store the same
+value as another object of the same
+type. For example, the code
+
+declaration to associate
+variable with object reference
+
+Counter heads
+
+=
+
+call on constructor
+to create an object
+
+new Counter("heads");
+
+Creating an object
+
+Counter heads = new Counter("heads");
+Counter tails = new Counter("tails");
+
+creates two different Counter objects. In an abstract data type, details of the representation of the value are hidden from client code. You might assume that the value associated with each Counter object is a String name and an int tally, but you cannot write
+code that depends on any specific representation (or even know whether that assumption
+is true—perhaps the tally is a long value).
+
+Invoking instance methods. The purpose of an instance method is to operate on datatype values, so the Java language includes a special mechanism to invoke instance methods that emphasizes a connection to an object. Specifically, we invoke an instance method by writing a variable name that refers to an object,
+declaration
+followed by a period, followed by an instance method
+Counter heads;
+name, followed by 0 or more arguments, enclosed in
+with new (constructor)
+parentheses and separated by commas. An instance
+heads = new Counter ("heads");
+method might change the data-type value or just examine the data-type value. Instance methods have all of
+invoke a constructor (create an object)
+the properties of static methods that we considered on
+as a statement (void return value)
+page 24—arguments are passed by value, method names
+heads.increment();
+can be overloaded, they may have a return value, and
+object name
+they may cause side effects—but they have an addiinvoke an instance method
+that changes the object’s value
+tional property that characterizes them: each invocation is associated with an object. For example, the code
+as an expression
+heads.tally() - tails.tally()
+object name
+
+invoke an instance method
+that accesses the object’s value
+
+via automatic type conversion (toString())
+
+heads.increment();
+
+invokes the instance method increment() to operate
+on the Counter object heads (in this case the operation involves incrementing the tally), and the code
+heads.tally() - tails.tally();
+
+StdOut.println( heads );
+invoke heads.toString()
+Invoking instance methods
+
+invokes the instance method tally() twice, first to
+operate on the Counter object heads and then to operate on the Counter object tails (in this case the
+
+1.2
+
+■
+
+Data Abstraction
+
+69
+
+operation involves returning the tally as an int value). As these examples illustrate, you
+can use calls on instance methods in client code in the same way as you use calls on static methods—as statements (void methods) or values in expressions (methods that return a value). The primary purpose of static methods is to implement functions; the
+instance method
+static method
+primary purpose of non-static (instance)
+head.increment() Math.sqrt(2.0)
+sample call
+methods is to implement data-type operations. Either type of method may appear in
+invoked with
+object name
+class name
+client code, but you can easily distinguish
+reference to object
+between them, because a static method
+parameters
+argument(s)
+and argument(s)
+call starts with a class name (uppercase, by
+examine or change compute return
+primary
+convention) and a non-static method call
+purpose
+object value
+value
+always starts with an object name (lowercase, by convention). These differences are
+Instance methods versus static methods
+summarized in the table at right.
+
+Using objects. Declarations give us variable names for objects that we can use in code
+not just to create objects and invoke instance methods, but also in the same way as we
+use variable names for integers, floating-point numbers, and other primitive types. To
+develop client code for a given data type, w:
+■ Declare variables of the type, for use in referring to objects
+■ Use the keyword new to invoke a constructor that creates objects of the type
+■ Use the object name to invoke instance methods, either as statements or within
+expressions
+For example, the class Flips shown at the top of the next page is a Counter client that
+takes a command-line argument T and simulates T coin flips (it is also a StdRandom client). Beyond these direct uses, we can use variables associated with objects in the same
+way as we use variables associated with primitive-type values:
+■ In assignment statements
+■ To pass or return objects from methods
+■ To create and use arrays of object.
+Understanding the behavior of each of these types of uses requires thinking in terms of
+references, not values, as you will see when we consider them, in turn.
+Assignment statements. An assignment statement with a reference type creates a copy
+of the reference. The assignment statement does not create a new object, just another
+reference to an existing object. This situation is known as aliasing: both variables refer
+to the same object. The effect of aliasing is a bit unexpected, because it is different for
+variables holding values of a primitive type. Be sure that you understand the difference.
+
+70
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+public class Flips
+{
+public static void main(String[] args)
+{
+int T = Integer.parseInt(args[0]);
+Counter heads = new Counter("heads");
+Counter tails = new Counter("tails");
+for (int t = 0; t < T; t++)
+if (StdRandom.bernoulli(0.5))
+heads.increment();
+else tails.increment();
+StdOut.println(heads);
+StdOut.println(tails);
+int d = heads.tally() - tails.tally();
+StdOut.println("delta: " + Math.abs(d));
+}
+}
+
+% java Flips 10
+5 heads
+5 tails
+delta: 0
+% java Flips 10
+8 heads
+2 tails
+delta: 6
+% java Flips 1000000
+499710 heads
+500290 tails
+delta: 580
+
+Counter client that simulates T coin flips
+
+If x and y are variables of a primitive type, then the assignment x = y copies the value of y to x. For reference
+types, the reference is copied (not the value). Aliasing is a
+common source of bugs in Java programs, as illustrated
+by the following example:
+Counter c1 = new Counter("ones");
+c1.increment();
+Counter c2 = c1;
+c2.increment();
+StdOut.println(c1);
+
+With a typical toString() implementation this code
+would print the string "2 ones" which may or may not
+be what was intended and is counterintuitive at first. Such
+bugs are common in programs written by people without
+much experience in using objects (that may be you, so pay
+attention here!). Changing the state of an object impacts
+all code involving aliased variables referencing that object. We are used to thinking of two different variables of
+primitive types as being independent, but that intuition
+does not carry over to variables of reference types.
+
+Counter c1;
+c1 = new Counter("ones");
+c1.increment();
+Counter c2 = c1;
+c2.increment();
+
+c1
+c2
+
+811
+811
+
+references to
+same object
+
+reference to
+
+811
+
+"ones"
+
+2
+
+Aliasing
+
+1.2
+
+■
+
+Data Abstraction
+
+71
+
+Objects as arguments. You can pass objects as arguments to methods. This ability typically simplifies client code. For example, when we use a Counter as an argument, we are
+essentially passing both a name and a tally, but need only specify one variable. When
+we call a method with arguments, the effect in Java is as if each argument value were
+to appear on the right-hand side of an assignment statement with the corresponding
+argument name on the left. That is, Java passes a copy of the argument value from the
+calling program to the method. This arrangement is known as pass by value (see page
+24). One important consequence is that the method cannot change the value of a caller’s
+variable. For primitive types, this policy is what we expect (the two variables are independent), but each time that we use a reference type as a method argument we create
+an alias, so we must be cautious. In other words, the convention is to pass the reference
+by value (make a copy of it) but to pass the object by reference. For example, if we pass
+a reference to an object of type Counter, the method cannot change the original reference (make it point to a different Counter), but it can change the value of the object,
+for example by using the reference to call increment().
+Objects as return values. Naturally, you can also use an object as a return value from
+a method. The method might return an object passed to it as an argument, as in the
+example below, or it might create an object and return a reference to it. This capability is important because
+Java methods allow only one
+public class FlipsMax
+{
+return value—using objects
+public static Counter max(Counter x, Counter y)
+enables us to write code that,
+{
+in effect, returns multiple
+if (x.tally() > y.tally()) return x;
+else
+return y;
+values.
+}
+
+public static void main(String[] args)
+{
+int T = Integer.parseInt(args[0]);
+Counter heads = new Counter("heads");
+Counter tails = new Counter("tails");
+for (int t = 0; t < T; t++)
+if (StdRandom.bernoulli(0.5))
+heads.increment();
+else tails.increment();
+
+% java FlipsMax 1000000
+500281 tails wins
+
+if (heads.tally() == tails.tally())
+StdOut.println("Tie");
+else StdOut.println(max(heads, tails) + " wins");
+}
+}
+Example of a static method with object arguments and return values
+
+72
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Arrays are objects. In Java, every value of any nonprimitive type is an object. In particular, arrays are objects. As with strings, there is special language support for certain
+operations on arrays: declarations, initialization, and indexing. As with any other object, when we pass an array to a method or use an array variable on the right hand side
+of an assignment statement, we are making a copy of the array reference, not a copy
+of the array. This convention is appropriate for the typical case where we expect the
+method to be able to modify the array, by rearranging its entries, as, for example, in
+java.util.Arrays.sort() or the shuffle() method that we considered on page 32.
+Arrays of objects. Array entries can be of any type, as we have already seen: args[] in
+our main() implementations is an array of String objects. When we create an array of
+objects, we do so in two steps:
+■ Create the array, using the bracket syntax for array constructors.
+■ Create each object in the array, using a standard constructor for each.
+For example, the code below simulates rolling a die, using an array of Counter objects
+to keep track of the number of occurrences of each possible value. An array of objects
+in Java is an array of references to objects, not the objects themselves. If the objects are
+large, then we may gain efficiency by not having to move them around, just their references. If they are small, we may lose efficiency by having to follow a reference each time
+we need to get to some information.
+
+public class Rolls
+{
+public static void main(String[] args)
+{
+int T = Integer.parseInt(args[0]);
+int SIDES = 6;
+Counter[] rolls = new Counter[SIDES+1];
+for (int i = 1; i <= SIDES; i++)
+rolls[i] = new Counter(i + "'s");
+for (int t = 0; t < T; t++)
+{
+int result = StdRandom.uniform(1, SIDES+1);
+rolls[result].increment();
+}
+for (int i = 1; i <= SIDES; i++)
+StdOut.println(rolls[i]);
+}
+}
+Counter client that simulates T rolls of a die
+
+% java Rolls 1000000
+167308 1's
+166540 2's
+166087 3's
+167051 4's
+166422 5's
+166592 6's
+
+1.2
+
+■
+
+Data Abstraction
+
+With this focus on objects, writing code that embraces data abstraction (defining
+and using data types, with data-type values held in objects) is widely referred to as
+object-oriented programming. The basic concepts that we have just covered are the starting point for object-oriented programming, so it is worthwhile to briefly summarize
+them. A data type is a set of values and a set of operations defined on those values. We
+implement data types in independent Java class modules and write client programs
+that use them. An object is an entity that can take on a data-type value or an instance of
+a data type. Objects are characterized by three essential properties: state, identity, and
+behavior. A data-type implementation supports clients of the data type as follows:
+■ Client code can create objects (establish identity) by using the new construct to
+invoke a constructor that creates an object, initializes its instance variables, and
+returns a reference to that object.
+■ Client code can manipulate data-type values (control an object’s behavior, possibly changing its state) by using a variable associated with an object to invoke
+an instance method that operates on that object’s instance variables.
+■ Client code can manipulate objects by creating arrays of objects and passing them
+and returning them to methods, in the same way as for primitive-type values,
+except that variables refer to references to values, not the values themselves.
+These capabilities are the foundation of a flexible, modern, and widely useful programming style that we will use as the basis for studying algorithms in this book.
+
+73
+
+74
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Examples of abstract data types The Java language has thousands of built-in
+ADTs, and we have defined many other ADTs to facilitate the study of algorithms. Indeed, every Java program that we write is a data-type implementation (or a library of
+static methods). To control complexity, we will specifically cite APIs for any ADT that
+we use in this book (not many, actually).
+In this section, we introduce as examples several data types, with some examples
+of client code. In some cases, we present excerpts of APIs that may contain dozens of
+instance methods or more. We articulate these APIs to present real-world examples, to
+specify the instance methods that we will use in the book, and to emphasize that you
+do not need to know the details of an ADT implementation in order to be able to use it.
+For reference, the data types that we use and develop in this book are shown on the
+facing page. These fall into several different categories:
+■ Standard system ADTs in java.lang.*, which can be used in any Java program.
+■ Java ADTs in libraries such as java.awt, java.net, and java.io, which can also
+be used in any Java program, but need an import statement.
+■ Our I/O ADTs that allow us to work with multiple input/output streams similar
+to StdIn and StdOut.
+■ Data-oriented ADTs whose primary purpose is to facilitate organizing and processing data by encapsulating the representation. We describe several examples
+for applications in computational geometry and information processing later in
+this section and use them as examples in client code later on.
+■ Collection ADTs whose primary purpose is to facilitate manipulation collections
+of data of the same. We describe the basic Bag, Stack, and Queue types in Section 1.3, PQ types in Chapter 2, and the ST and SET types in Chapters 3 and 5.
+■ Opertions-oriented ADTs that we use to analyze algorithms, as described in Section 1.4 and Section 1.5.
+■ ADTs for graph algorithms, including both data-oriented ADTs that focus on
+encapsulating representations of various kinds of graphs and operations-oriented ADTs that focus on providing specifications for graph-processing algorithms.
+This list does not include the dozens of types that we consider in exercises, which may
+be found in the index. Also, as described on page 90, we often distinguish multiple implementations of various ADTs with a descriptive prefix. As a group, the ADTs that we
+use demonstrate that organizing and understanding the data types that you use is an
+important factor in modern programming.
+A typical application might use only five to ten of these ADTs. A prime goal in the
+development and organization of the ADTs in this book is to enable programmers to
+easily take advantage of a relatively small set of them in developing client code.
+
+1.2
+
+standard Java system types in java.lang
+
+■
+
+Data Abstraction
+
+75
+
+collection types
+
+Integer
+
+int wrapper
+
+Stack
+
+pushdown stack
+
+Double
+
+double wrapper
+
+Queue
+
+FIFO queue
+
+String
+
+indexed chars
+
+Bag
+
+bag
+
+StringBuilder
+
+builder for strings
+
+MinPQ MaxPQ
+
+priority queue
+
+IndexMinPQ IndexMinPQ
+
+priority queue (indexed )
+
+other Java types
+java.awt.Color
+
+colors
+
+ST
+
+symbol table
+
+java.awt.Font
+
+fonts
+
+SET
+
+set
+
+java.net.URL
+
+URLs
+
+StringST
+
+symbol table (string keys )
+
+java.io.File
+
+files
+
+data-oriented graph types
+
+our standard I/O types
+
+Graph
+
+graph
+
+In
+
+input stream
+
+Digraph
+
+directed graph
+
+Out
+
+output stream
+
+Edge
+
+edge (weighted )
+
+Draw
+
+drawing
+
+EdgeWeightedGraph
+
+graph (weighted )
+
+DirectedEdge
+
+edge (directed, weighted )
+
+EdgeWeightedDigraph
+
+graph (directed, weighted )
+
+data-oriented types for client examples
+Point2D
+
+point in the plane
+
+Interval1D
+
+1D interval
+
+Interval2D
+
+2D interval
+
+UF
+
+dynamic connectivity
+
+Date
+
+date
+
+DepthFirstPaths
+
+DFS path searcher
+
+Transaction
+
+transaction
+
+CC
+
+connected components
+
+BreadthFirstPaths
+
+BFS path search
+
+operations-oriented graph types
+
+types for the analysis of algorithms
+Counter
+
+counter
+
+DirectedDFS
+
+DFS digraph path search
+
+Accumulator
+
+accumulator
+
+DirectedBFS
+
+BFS digraph path search
+
+VisualAccumulator
+
+visual version
+
+TransitiveClosure
+
+all paths
+
+Stopwatch
+
+stopwatch
+
+Topological
+
+topological order
+
+DepthFirstOrder
+
+DFS order
+
+DirectedCycle
+
+cycle search
+
+SCC
+
+strong components
+
+MST
+
+minimum spanning tree
+
+SP
+
+shortest paths
+
+Selected ADTs used in this book
+
+76
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Geometric objects. A natural example of object-oriented programming is designing data types for geometric objects. For example, the APIs on the facing page define
+abstract data types for three familiar
+geometric objects: Point2D (points
+public static void main(String[] args)
+in the plane), Interval1D (intervals
+{
+double xlo = Double.parseDouble(args[0]);
+on the line), and Interval2D (twodouble xhi = Double.parseDouble(args[1]);
+dimensional
+intervals in the plane, or
+double ylo = Double.parseDouble(args[2]);
+double yhi = Double.parseDouble(args[3]);
+axis-aligned rectangles). As usual, the
+int T = Integer.parseInt(args[4]);
+APIs are essentially self-documenting
+Interval1D x = new Interval1D(xlo, xhi);
+and lead immediately to easily underInterval1D y = new Interval1D(ylo, yhi);
+stood client code such as the example
+Interval2D box = new Interval2D(x, y);
+at left, which reads the boundaries
+box.draw();
+of an Interval2D and an integer T
+Counter c = new Counter(“hits”);
+from the command line, generates T
+for (int t = 0; t < T; t++)
+{
+random points in the unit square, and
+double x = Math.random();
+counts the number of points that fall
+double y = Math.random();
+in the interval (an estimate of the area
+Point p = new Point(x, y);
+if (box.contains(p)) c.increment();
+of the rectangle). For dramatic effect,
+else
+p.draw();
+the client also draws the interval and
+}
+the points that fall outside the interStdOut.println(c);
+val. This computation is a model for
+StdOut.println(box.area());
+}
+a method that reduces the problem
+of computing the area and volume
+Interval2D test client
+of geometric shapes to the problem
+of determining whether a point falls
+within the shape or not (a less difficult but not trivial problem). Of course, we can define APIs for other geometric objects such as line segments, triangles, polygons, circles, and
+so forth, though implementing operations on them can be
+challenging. Several examples are addressed in the exercises
+at the end of this section.
+
+% java Interval2D .2 .5 .5 .6 10000
+297 hits
+.03
+
+Programs that process geometric objects have wide
+application in computing with models of the natural world,
+in scientific computing, video games, movies, and many
+other applications. The development and study of such programs and applications has blossomed into a far-reaching
+field of study known as computational geometry, which is a
+
+1.2
+
+■
+
+Data Abstraction
+
+public class Point2D
+Point2D(double x, double y)
+
+create a point
+
+double
+
+x()
+
+x coordinate
+
+double
+
+y()
+
+y coordinate
+
+double
+
+r()
+
+radius (polar coordinates)
+
+double
+
+theta()
+
+angle (polar coordinates)
+
+double
+
+distTo(Point2D that)
+
+Euclidean distance from this point to that
+
+draw()
+
+draw the point on StdDraw
+
+void
+
+An API for points in the plane
+
+public class Interval1D
+Interval1D(double lo, double hi)
+
+create an interval
+
+double
+
+length()
+
+length of the interval
+
+boolean
+
+contains(double x)
+
+does the interval contain x?
+
+boolean
+
+intersects(Interval1D that)
+
+does the interval intersect that?
+
+draw()
+
+draw the interval on StdDraw
+
+void
+
+An API for intervals on the line
+
+public class Interval2D
+Interval2D(Interval1D x, Interval1D y)
+
+create a 2D interval
+
+double
+
+area()
+
+area of the 2D interval
+
+boolean
+
+contains(Point p)
+
+does the 2D interval contain p?
+
+boolean
+
+intersects(Interval2D that)
+
+does the 2D interval intersect that?
+
+draw()
+
+draw the 2D interval on StdDraw
+
+void
+
+An API for two dimensional intervals in the plane
+
+fertile area of examples for the application of the algorithms that we address in this
+book, as you will see in examples throughout the book. In the present context, our
+interest is to suggest that abstract data types that directly represent geometric abstractions are not difficult to define and can lead to simple and clear client code. This idea is
+reinforced in several exercises at the end of this section and on the booksite.
+
+77
+
+78
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Information processing Whether it be a bank processing millions of credit card transactions or a web analytics company processing billions of touchpad taps or a scientific research group processing millions of experimental observations, a great many
+applications are centered around processing and organizing information. Abstract data
+types provide a natural mechanism for organizing the information. Without getting
+into details, the two APIs on the facing page suggest a typical approach for a commercial application. The idea is to define data types that allow us to keep information in
+objects that correspond to things in the real world. A date is a day, a month, and a year
+and a transaction is a customer, a date, and an amount. These two are just examples: we
+might also define data types that can hold detailed information for customers, times,
+locations, goods and services, or whatever. Each data type consists of constructors that
+create objects containing the data and methods for use by client code to access it. To
+simplify client code, we provide two constructors for each type, one that presents the
+data in its appropriate type and another that parses a string to get the data (see Exercise 1.2.19 for details). As usual, there is no reason for client code to know the representation of the data. Most often, the reason to organize the data in this way is to
+treat the data associated with an object as a single entity: we can maintain arrays of
+Transaction values, use Date values as a argument or a return value for a method, and
+so forth. The focus of such data types is on encapsulating the data, while at the same
+time enabling the development of client code that does not depend on the representation of the data. We do not dwell on organizing information in this way, except to take
+note that doing so and including the inherited methods toString(), compareTo(),
+equals(), and hashCode() allows us to take advantage of algorithm implementations
+that can process any type of data. We will discuss inherited methods in more detail
+on page 100. For example, we have already noted Java’s convention that enables clients
+to print a string representation of every value if we include toString() implementation in a data type. We consider conventions corresponding to the other inherited
+methods in Section 1.3, Section 2.5, Section 3.4, and Section 3.5, using Date and
+Transaction as examples. Section 1.3 gives classic examples of data types and a Java
+language mechanism known as parameterized types, or generics, that takes advantage of
+these conventions, and Chapter 2 and Chapter 3 are also devoted to taking advantage
+of generic types and inherited methods to develop implementations of sorting and
+searching algorithms that are effective for any type of data.
+Whenever you have data of different types that logically belong together, it is
+worthwhile to contemplate defining an ADT as in these examples. The ability to do so
+helps to organize the data, can greatly simplify client code in typical applications, and
+is an important step on the road to data abstraction.
+
+1.2
+
+■
+
+Data Abstraction
+
+public class Date implements Comparable<Date>
+Date(int month, int day, int year) create a date
+Date(String date)
+
+create a date (parse constructor)
+
+int month()
+
+month
+
+int day()
+
+day
+
+int year()
+
+year
+
+String toString()
+
+string representation
+
+boolean equals(Object that)
+
+is this the same date as that?
+
+int compareTo(Date that)
+
+compare this date to that
+
+int hashCode()
+
+hash code
+
+public class Transaction implements Comparable<Transaction>
+Transaction(String who, Date when, double amount)
+Transaction(String transaction)
+String who()
+Date when()
+
+create a transaction (parse constructor)
+customer name
+date
+
+double amount()
+
+amount
+
+String toString()
+
+string representation
+
+boolean equals(Object that)
+
+is this the same transaction as that?
+
+int compareTo(Transaction that)
+
+compare this transaction to that
+
+int hashCode()
+
+hash code
+
+Sample APIs for commercial applications (dates and transactions)
+
+79
+
+80
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Strings. Java’s String is an important and useful ADT. A String is an indexed sequence of char values. String has dozens of instance methods, including the following:
+public class String
+String()
+
+create an empty string
+
+int
+
+length()
+
+length of the string
+
+int
+
+charAt(int i)
+
+ith character
+
+int
+
+indexOf(String p)
+
+first occurrence of p (-1 if none)
+
+int
+
+indexOf(String p, int i)
+
+first occurrence of p after i (-1 if none)
+
+String
+
+concat(String t)
+
+this string with t appended
+
+String
+
+substring(int i, int j)
+
+substring of this string (ith to j-1st chars)
+
+String[]
+
+split(String delim)
+
+strings between occurrences of delim
+
+int
+
+compareTo(String t)
+
+string comparison
+
+equals(String t)
+
+is this string’s value the same as t’s ?
+
+hashCode()
+
+hash code
+
+boolean
+int
+
+Java String API (partial list of methods)
+
+String values are similar to arrays of characters, but the two are not the same. Arrays have built-in Java language syntax for accessing a character; String has instance
+
+methods for indexed access, length, and many other operations. On the other hand,
+String has special language support for initialization and concatenation: instead of
+creating and initializing a string with a constructor, we can use a string literal; instead
+of invoking the method concat() we can use the + operator. We do not need to consider the details of the implementation, though
+understanding performance characteristics of String a = "now is ";
+some of the methods is important when develop- String b = "the time ";
+ing string-processing algorithms, as you will see String c = "to"
+call
+value
+in Chapter 5. Why not just use arrays of characa.length()
+7
+ters instead of String values? The answer to this
+a.charAt(4)
+i
+question is the same as for any ADT: to simplify
+a.concat(c)
+"now is to"
+and clarify client code. With String, we can write
+a.indexOf("is")
+4
+clear and simple client code that uses numerous a.substring(2, 5) "w i"
+a.split(" ")[0]
+"now"
+convenient instance methods without regard to
+a.split(" ")[1]
+"is"
+the way in which strings are represented (see facb.equals(c)
+false
+ing page). Even this short list contains powerful
+Examples of string operations
+operations that require advanced algorithms such
+
+1.2
+
+task
+
+is the string
+a palindrome?
+
+■
+
+Data Abstraction
+
+implementation
+
+public static boolean isPalindrome(String s)
+{
+int N = s.length();
+for (int i = 0; i < N/2; i++)
+if (s.charAt(i) != s.charAt(N-1-i))
+return false;
+return true;
+}
+
+extract file name
+and extension from a
+command-line
+argument
+
+String s = args[0];
+int dot = s.rank(".");
+String base
+= s.substring(0, dot);
+String extension = s.substring(dot + 1, s.length());
+
+print all lines in
+standard input that
+contain a string
+specified on the
+command line
+
+String query = args[0];
+while (!StdIn.isEmpty())
+{
+String s = StdIn.readLine();
+if (s.contains(query)) StdOut.println(s);
+}
+
+create an array
+of the strings on StdIn
+delimited by whitespace
+
+String input = StdIn.readAll();
+String[] words = input.split("\\s+");
+
+check whether an array
+of strings is in
+alphabetical order
+
+public boolean isSorted(String[] a)
+{
+for (int i = 1; i < a.length; i++)
+{
+if (a[i-1].compareTo(a[i]) > 0)
+return false;
+}
+return true;
+}
+
+Typical string-processing code
+
+81
+
+82
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+as those considered in Chapter 5. For example, the argument of split() can be a
+regular expression (see Section 5.4)—the split() example on page 81 uses the argument "\\s+", which means “one or more tabs, spaces, newlines, or returns.”
+
+Input and output revisited. A disadvantage of the StdIn, StdOut, and StdDraw standard libraries of Section 1.1 is that they restrict us to working with just one input file,
+one output file, and one drawing for any given program. With object-oriented programming, we can define similar mechanisms that allow us to work with multiple input
+streams, output streams, and drawings within one program. Specifically, our standard
+libary includes the data types In, Out, and Draw with the APIs shown on the facing page,
+When invoked with a constructor having a String argument, In and Out will first try
+to find a file in the current directory of your computer that has that name. If it cannot
+do so, it will assume the argument to be a website name and
+public class Cat
+will try to connect to that web{
+site (if no such website exists, it
+public static void main(String[] args)
+will issue a runtime exception).
+{ // Copy input files to out (last argument).
+Out out = new Out(args[args.length-1]);
+In either case, the specified file
+for (int i = 0; i < args.length - 1; i++)
+or website becomes the source/
+{ // Copy input file named on ith arg to out.
+target of the input/output for
+In in = new In(args[i]);
+the stream object thus created,
+String s = in.readAll();
+out.println(s);
+and the read*() and print*()
+in.close();
+methods will refer to that file or
+}
+website. (If you use the no-arguout.close();
+}
+ment constructor, then you ob}
+tain the standard streams.) This
+arrangement makes it possible
+A sample In and Out client
+for a single program to process
+multiple files and drawings. You also can assign such
+objects to variables, pass them as arguments or re% more in1.txt
+turn values from methods, create arrays of them, and
+This is
+manipulate them just as you manipulate objects of
+% more in2.txt
+a tiny
+any type. The program Cat shown at left is a sample
+test.
+client of In and Out that uses multiple input streams
+% java Cat in1.txt in2.txt out.txt
+to concatenate several input files into a single output file. The In and Out classes also contain static
+% more out.txt
+This is
+methods for reading files containing values that are
+a tiny
+all int, double, or String types into an array (see
+test.
+page 126 and Exercise 1.2.15).
+
+1.2
+
+■
+
+Data Abstraction
+
+public class In
+In()
+
+create an input stream from standard input
+
+In(String name)
+
+create an input stream from a file or website
+
+boolean
+
+isEmpty()
+
+true if no more input, false otherwise
+
+int
+
+readInt()
+
+read a value of type int
+
+readDouble()
+
+read a value of type double
+
+double
+
+...
+void
+
+close()
+
+close the input stream
+
+Note: all operations supported by StdIn are also supported for In objects.
+API for our data type for input streams
+
+public class Out
+Out()
+
+create an output stream to standard output
+
+Out(String name)
+
+create an output stream to a file
+
+void
+
+print(String s)
+
+append s to the output stream
+
+void
+
+println(String s)
+
+append s and a newline to the output stream
+
+void
+
+println()
+
+append a newline to the output stream
+
+void
+
+printf(String f, ...)
+
+formatted print to the output steam
+
+void
+
+close()
+
+close the output stream
+
+Note: all operations supported by StdOut are also supported for Out objects.
+API for our data type for output streams
+
+public class Draw
+Draw()
+void
+
+line(double x0, double y0, double x1, double y1)
+
+void
+
+point(double x, double y)
+...
+
+Note: all operations supported by StdDraw are also supported for Draw objects.
+API for our data type for drawings
+
+83
+
+84
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Implementing an abstract data type. As with libraries of static methods, we
+implement ADTs with a Java class, putting the code in a file with the same name as
+the class, followed by the .java extension. The first statements in the file declare instance variables that define the data-type values. Following the instance variables are the
+constructor and the instance methods that implement operations on data-type values.
+Instance methods may be public (specified in the API) or private (used to organize the
+computation and not available to clients). A data-type definition may have multiple
+constructors and may also include definitions of static methods. In particular, a unittest client main() is normally useful for testing and debugging. As a first example, we
+consider an implementation of the Counter ADT that we defined on page 65. A full
+annotated implementation is shown on the facing page, for reference as we discuss its
+constituent parts. Every ADT implementation that you will develop has the same basic
+ingredients as this simple example.
+public class Counter
+
+{
+Instance variables. To define data-type
+instance
+private final String name;
+values (the state of each object), we devariable
+private int count;
+clare instance variables in much the same declarations ...
+}
+way as we declare local variables. There is a
+Instance
+variables in ADTs are private
+critical distinction between instance variables and the local variables within a static
+method or a block that you are accustomed to: there is just one value corresponding to
+each local variable at a given time, but there are numerous values corresponding to each
+instance variable (one for each object that is an instance of the data type). There is no
+ambiguity with this arrangement, because each time that we access an instance variable,
+we do so with an object name—that object is the one whose value we are accessing.
+Also, each declaration is qualified by a visibility modifier. In ADT implementations, we
+use private, using a Java language mechansim to enforce the idea that the representation of an ADT is to be hidden from the client, and also final, if the value is not to be
+changed once it is initialized. Counter has two instance variables: a String value name
+and an int value count. If we were to use public instance variables (allowed in Java)
+the data type would, by definition, not be abstract, so we do not do so.
+
+Constructors. Every Java class has at least one constructor that establishes an object’s
+identity. A constructor is like a static method, but it can refer directly to instance variables and has no return value. Generally, the purpose of a constructor is to initialize
+the instance variables. Every constructor creates an object and provides to the client a
+reference to that object. Constructors always share the same name as the class. We can
+overload the name and have multiple constructors with different signatures, just as
+with methods. If no other constructor is defined, a default no-argument constructor is
+
+1.2
+
+instance
+variables
+
+public class Counter
+{
+private final String name;
+private int count;
+
+■
+
+Data Abstraction
+
+class
+name
+
+public Counter(String id)
+{ name = id; }
+
+constructor
+
+public void increment()
+{ count++; }
+public int tally()
+{ return count; }
+
+instance
+methods
+
+instance
+variable
+name
+
+public String toString()
+{ return count + " " + name; }
+
+public static void main(String[] args)
+{
+Counter heads = new Counter("heads");
+Counter tails = new Counter("tails");
+
+test client
+create
+and
+initialize
+objects
+
+heads.increment();
+heads.increment();
+tails.increment();
+
+invoke
+constructor
+automatically invoke
+toString()
+
+object
+name
+StdOut.println(heads + " " + tails);
+StdOut.println(heads.tally() + tails.tally() );
+}
+
+invoke
+method
+
+}
+
+Anatomy of a class that defines a data type
+
+85
+
+86
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+implicit, has no arguments, and initializes instance values to default values. The default
+values of instance variables are 0 for primitive numeric types, false for boolean, and
+null for reference types. These defaults
+public class Counter
+may be changed by using initializing
+{
+declarations for instance variables. Java
+private final String name;
+automatically invokes a constructor
+private int count;
+...
+when a client program uses the keyword
+constructor name
+visibility
+parameter
+NO return
+new. Overloaded constructors are typi- modifier
+(same as class name)
+type
+variable
+cally used to initialize instance variables
+to client-supplied values other than the
+public Counter ( String id )
+defaults. For example, Counter has a
+{ name = id; }
+signature
+one-argument constructor that initialcode to initialize instance variables
+izes the name instance variable to the
+(count initialized to 0 by default)
+...
+value given as argument (leaving the
+}
+count instance variable to be initialized
+Anatomy of a constructor
+to the default value 0).
+
+Instance methods. To implement data-type instance methods (the behavior of each
+object), we implement instance methods with code that is precisely like the code that you
+learned in Section 1.1 to implement static methods (functions). Each instance method
+has a return type, a signature (which specifies its name and the types and names of its
+parameter variables), and a body (which
+consists of a sequence of statements, invisibility return
+method
+modifier type
+name
+cluding a return statement that provides
+signature
+a value of the return type back to the clipublic void increment()
+ent). When a client invokes a method, the
+{ count++; }
+parameter values (if any) are initialized
+with client values, the statements are exinstance variable name
+ecuted until a return value is computed,
+Anatomy of an instance method
+and the value is returned to the client,
+with the same effect as if the method invocation in the client were replaced with that value. All of this action is the same as for
+static methods, but there is one critical distinction for instance methods: they can access
+and perform operations on instance variables. How do we specify which object’s instance
+variables we want to use? If you think about this question for a moment, you will see
+the logical answer: a reference to a variable in an instance method refers to the value
+for the object that was used to invoke the method. When we say heads.increment() the
+code in increment() is referring to the instance variables for heads. In other words,
+
+1.2
+
+■
+
+Data Abstraction
+
+object-oriented programming adds one critically important additional way to use variables in a Java program:
+■ to invoke an instance method that operates on the object’s values.
+The difference from working solely with static methods is semantic (see the Q&A),
+but has reoriented the way that modern programmers think about developing code in
+many situations. As you will see, it also dovetails well with the study of algorithms and
+data structures.
+
+Scope. In summary, the Java code that we write to implement instance methods uses
+three kinds of variables:
+■ Parameter variables
+■ Local variables
+■ Instance variables
+The first two of these are the same as for static methods: parameter variables are specified in the method signature and initialized with client values when the method is
+called, and local variables are declared and initialized within the method body. The
+scope of parameter variables is the entire method; the scope of local variables is the
+following statements in the block where they are defined. Instance variables are completely different: they hold data-type values for objects in a class, and their scope is the
+entire class (whenever there is an ambiguity, you can use the this prefix to identify instance variables). Understanding the distinctions among these three kinds of variables
+in instance methods is a key to success in object-oriented programming.
+public class Example
+{
+private int var;
+...
+
+instance
+variable
+
+private void method1()
+{
+int var;
+local variable
+refers to local variable, NOT instance variable
+... var
+...
+... this.var ...
+}
+
+refers to instance variable
+
+private void method2()
+{
+... var
+...
+}
+refers to instance variable
+...
+}
+Scope of instance and local variables in an instance method
+
+87
+
+88
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+API, clients, and implementations. These are the basic components that you need
+to understand to be able to build and use abstract data types in Java. Every ADT implementation that we will consider will be a Java class with private instance variables,
+constructors, instance methods, and a client. To fully understand a data type, we need
+the API, typical client code, and an implementation, summarized for Counter on the
+facing page. To emphasize the separation of client and implementation, we normally
+present each client as a separate class containing a static method main() and reserve
+test client’s main() in the data-type definition for minimal unit testing and development (calling each instance method at least once). In each data type that we develop,
+we go through the same steps. Rather than thinking about what action we need to take
+next to accomplish a computational goal (as we did when first learning to program), we
+think about the needs of a client, then accommodate them in an ADT, following these
+three steps:
+■ Specify an API. The purpose of the API is to separate clients from implementations, to enable modular programming. We have two goals when specifying an
+API. First, we want to enable clear and correct client code. Indeed, it is a good
+idea to write some client code before finalizing the API to gain confidence that
+the specified data-type operations are the ones that clients need. Second, we
+want to be able to implement the operations. There is no point specifying operations that we have no idea how to implement.
+■ Implement a Java class that meets the API specifications. First we choose the
+instance variables, then we write constructors and the instance methods.
+■ Develop multiple test clients, to validate the design decisions made in the first
+two steps.
+What operations do clients need to perform, and what data-type values can best support those operations? These basic decisions are at the heart of every implementation
+that we develop.
+
+

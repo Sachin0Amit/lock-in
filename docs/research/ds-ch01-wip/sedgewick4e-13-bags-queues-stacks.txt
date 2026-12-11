@@ -1,0 +1,3630 @@
+90
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+More ADT implementations As with any programming concept, the best way
+to understand the power and utility of ADTs is to consider carefully more examples
+and more implementations. There will be ample opportunity for you to do so, as much
+of this book is devoted to ADT implementations, but a few more simple examples will
+help us lay the groundwork for addressing them.
+
+Date. Shown on the facing page are two implementations of the Date ADT that we considered on page 79. To reduce clutter, we omit the parsing constructor (which is described
+in Exercise 1.2.19) and the inherited methods equals() (see page 103), compareTo() (see
+page 247), and hashCode() (see Exercise 3.4.22). The straightforward implementation
+on the left maintains the day, month, and year as instance variables, so that the instance
+methods can just return the appropriate value; the more space-efficient implementation on the right uses only a single int value to represent a date, using a mixed-radix
+number that represents the date with day d, month m, and year y as 512y + 32m + d.
+One way that a client might notice the difference between these implementations is by
+violating implicit assumptions: the second implementation depends for its correctness
+on the day being between 0 and 31, the month being between 0 and 15, and the year being positive (in practice, both implementations should check that months are between
+1 and 12, days are between 1 and 31, and that dates such as June 31 and February 29,
+2009, are illegal, though that requires a bit more work). This example highlights the
+idea that we rarely fully specify implementation requirements in an API (we normally
+do the best we can, and could do better here). Another way that a client might notice the
+difference between the two implementations is performance: the implementation on the
+right uses less space to hold data-type values at the cost of more time to provide them to
+the client in the agreed form (one or two arithmetic operations are needed). Such tradeoffs are common: one client may prefer one of the implementations and another client
+might prefer the other, so we need to accommodate both. Indeed, one of the recurring
+themes of this book is that we need to understand the space and time requirements of
+various implementations and their suitability for use by various clients. One of the key
+advantages of using data abstraction in our implementations is that we can normally
+change from one implementation to another without changing any client code.
+Maintaining multiple implementations. Multiple implementations of the same API
+can present maintainence and nomenclature issues. In some cases, we simply want to
+replace an old implementation with an improved one. In others, we may need to maintain two implementations, one suitable for some clients, the other suitable for others.
+Indeed, a prime goal of this book is to consider in depth several implementations of
+each of a number of fundamental ADTs, generally with different performance characteristics. In this book, we often compare the performance of a single client using two
+
+1.2
+
+API
+
+■
+
+Data Abstraction
+
+91
+
+public class Date
+Date(int month, int day, int year)
+int month()
+
+create a date
+month
+day
+year
+string representation
+
+int day()
+int year()
+String toString()
+
+test client
+
+application
+% java Date 12 31 1999
+12/31/1999
+
+public static void main(String[] args)
+{
+int m = Integer.parseInt(args[0]);
+int d = Integer.parseInt(args[1]);
+int y = Integer.parseInt(args[2]);
+Date date = new Date(m, d, y);
+StdOut.println(date);
+}
+
+implementation
+
+alternate implementation
+
+public class Date
+{
+private final int month;
+private final int day;
+private final int year;
+
+public class Date
+{
+private final int value;
+public Date(int m, int d, int y)
+{ value = y*512 + m*32 + d; }
+
+public Date(int m, int d, int y)
+{ month = m; day = d; year = y; }
+
+public int month()
+{ return (value / 32) % 16; }
+
+public int month()
+{ return month; }
+
+public int day()
+{ return value % 32; }
+
+public int day()
+{ return day; }
+
+public int year()
+{ return value / 512; }
+
+public int year()
+{ return day; }
+public String toString()
+{ return month() + "/" + day()
++ "/" + year();
+
+public String toString()
+{ return month() + "/" + day()
++ "/" + year();
+}
+
+}
+
+}
+
+An abstract data type to encapsulate dates, with two implementations
+
+}
+
+92
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+different implementations of the same API. For this reason, we generally adopt an informal naming convention where we:
+■ Identify different implementations of the same API by prepending a descriptive modifier. For example, we might name our Date implementations on the
+previous page BasicDate and SmallDate, and we might wish to develop a
+SmartDate implementation that can validate that dates are legal.
+■ Maintain a reference implementation with no prefix that makes a choice that
+should be suitable for most clients. That is, most clients should just use Date.
+In a large system, this solution is not ideal, as it might involve changing client code. For
+example, if we were to develop a new implementation ExtraSmallDate, then our only
+options are to change client code or to make it the reference implementation for use by
+all clients. Java has various advanced language mechanisms for maintaining multiple
+implementations without needing to change client code, but we use them sparingly
+because their use is challenging (and even controversial) even for experts, especially in
+conjuction with other advanced language features that we do value (generics and iterators). These issues are important (for example, ignoring them led to the celebrated Y2K
+problem at the turn of the millennium, because many programs used their own implementations of the date abstraction that did not take into account the first two digits of
+the year), but detailed consideration of these issues would take us rather far afield from
+the study of algorithms.
+
+Accumulator. The accumulator API shown on the facing page defines an abstract data
+type that provides to clients the ability to maintain a running average of data values. For
+example, we use this data type frequently in this book to process experimental results
+(see Section 1.4). The implementation is straightforward: it maintains a int instance
+variable counts the number of data values seen so far and a double instance variable
+that keeps track of the sum of the values seen so far; to compute the average it divides
+the sum by the count. Note that the implementation does not save the data values—it
+could be used for a huge number of them (even on a device that is not capable of
+holding that many), or a huge number of accumulators could be used on a big system.
+This performance characteristic is subtle and might be specified in the API, because
+an implementation that does save the values might cause an application to run out of
+memory.
+
+1.2
+
+API
+
+■
+
+Data Abstraction
+
+public class Accumulator
+Accumulator()
+void addDataValue(double val)
+double mean()
+String toString()
+
+create an accumulator
+add a new data value
+mean of all data values
+string representation
+
+typical client
+
+public class TestAccumulator
+{
+public static void main(String[] args)
+{
+int T = Integer.parseInt(args[0]);
+Accumulator a = new Accumulator();
+for (int t = 0; t < T; t++)
+a.addDataValue(StdRandom.random());
+StdOut.println(a);
+}
+}
+
+application
+
+% java TestAccumulator 1000
+Mean (1000 values): 0.51829
+% java TestAccumulator 1000000
+Mean (1000000 values): 0.49948
+% java TestAccumulator 1000000
+Mean (1000000 values): 0.50014
+
+implementation
+
+public class Accumulator
+{
+private double total;
+private int N;
+public void addDataValue(double val)
+{
+N++;
+total += val;
+}
+public double mean()
+{ return total/N; }
+public String toString()
+{ return "Mean (" + N + " values): "
++ String.format("%7.5f", mean()); }
+}
+
+An abstract data type for accumulating data values
+
+93
+
+94
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Visual accumulator. The visual accumulator implementation shown on the facing
+page extends Accumulator to present a useful side effect: it draws on StdDraw all the
+data (in gray) and the running average (in red).
+height of Nth red dot from the left
+is the average of the heights
+The easiest way to do so is to add a constructor
+of the leftmost N gray dots
+that provides the number of points to be plotted
+and the maximum value, for rescaling the plot.
+VisualAccumulator is not technically an implementation of the Accumulator API (its construcheight of gray dot
+tor has a different signature and it causes a differis the data point value
+ent prescribed side effect). Generally, we are
+Visual accumulator plot
+careful to fully specify APIs and are loath to make
+any changes in an API once articulated, as it might
+involve changing an unknown amount of client (and implementation) code, but adding a constructor to gain functionality can sometimes be defended because it involves
+changing the same line in client code that we change when changing a class name. In
+this example, if we have developed a client that uses an Accumulator and perhaps has
+many calls to addDataValue() and avg(), we can enjoy the benefits of
+VisualAccumulator by just changing one line of client code.
+application
+
+% java TestVisualAccumulator 2000
+Mean (2000 values): 0.509789
+
+1.2
+
+API
+
+■
+
+Data Abstraction
+
+public class VisualAccumulator
+VisualAccumulator(int trials, double max)
+void addDataValue(double val)
+double avg()
+String toString()
+
+typical client
+
+implementation
+
+add a new data value
+average of all data values
+string representation
+
+public class TestVisualAccumulator
+{
+public static void main(String[] args)
+{
+int T = Integer.parseInt(args[0]);
+VisualAccumulator a = new VisualAccumulator(T, 1.0);
+for (int t = 0; t < T; t++)
+a.addDataValue(StdRandom.random());
+StdOut.println(a);
+}
+}
+
+public class VisualAccumulator
+{
+private double total;
+private int N;
+public VisualAccumulator(int trials, double max)
+{
+StdDraw.setXscale(0, trials);
+StdDraw.setYscale(0, max);
+StdDraw.setPenRadius(.005);
+}
+public void addDataValue(double val)
+{
+N++;
+total += val;
+StdDraw.setPenColor(StdDraw.DARK_GRAY);
+StdDraw.point(N, val);
+StdDraw.setPenColor(StdDraw.RED);
+StdDraw.point(N, total/N);
+}
+public double mean()
+public String toString()
+// Same as Accumulator.
+}
+
+An abstract data type for accumulating data values (visual version)
+
+95
+
+96
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Data-type design An abstract data type is a data type whose representation is hidden from the client. This idea has had a powerful effect on modern programming. The
+various examples that we have considered give us the vocabulary to address advanced
+characteristics of ADTs and their implementation as Java classes. Many of these topics
+are, on the surface, tangential to the study of algorithms, so it is safe for you to skim
+this section and refer to it later in the context of specific implementation problems. Our
+goal is to put important information related to designing data types in one place for
+reference and to set the stage for implementations throughout this book.
+
+Encapsulation. A hallmark of object-oriented programming is that it enables us to
+encapsulate data types within their implementations, to facilitate separate development
+of clients and data type implementations. Encapsulation enables modular programming, allowing us to
+■ Independently develop of client and implementation code
+■ Substitute improved implementations without affecting clients
+■ Support programs not yet written (the API is a guide for any future client)
+Encapsulation also isolates data-type operations, which leads to the possibility of
+■ Limiting the potential for error
+■ Adding consistency checks and other debugging tools in implementations
+■ Clarifying client code
+An encapsulated data type can be used by any client, so it extends the Java language.
+The programming style that we are advocating is predicated on the idea of breaking
+large programs into small modules that can be developed and debugged independently.
+This approach improves the resiliency of our software by limiting and localizing the effects of making changes, and it promotes code reuse by making it possible to substitute
+new implementations of a data type to improve performance, accuracy, or memory
+footprint. The same idea works in many settings. We often reap the benefits of encapsulation when we use system libraries. New versions of the Java system often include
+new implementations of various data types or static method libraries, but the APIs do
+not change. In the context of the study of algorithms and data structures, there is strong
+and constant motivation to develop better algorithms because we can improve performance for all clients by substituting an improved ADT implementation without changing the code of any client. The key to success in modular programming is to maintain
+independence among modules. We do so by insisting on the API being the only point of
+dependence between client and implementation. You do not need to know how a data
+type is implemented in order to use it and you can assume that a client knows nothing but
+the API when implementing a data type. Encapsulation is the key to attaining both of
+these advantages.
+
+1.2
+
+■
+
+Data Abstraction
+
+Designing APIs. One of the most important and most challenging steps in building
+modern software is designing APIs. This task takes practice, careful deliberation, and
+many iterations, but any time spent designing a good API is certain to be repaid in time
+saved debugging or code reuse. Articulating an API might seem to be overkill when
+writing a small program, but you should consider writing every program as though you
+will need to reuse the code someday. Ideally, an API would clearly articulate behavior
+for all possible inputs, including side effects, and then we would have software to check
+that implementations meet the specification. Unfortunately, a fundamental result from
+theoretical computer science known as the specification problem implies that this goal
+is actually impossible to achieve. Briefly, such a specification would have to be written
+in a formal language like a programming language, and the problem of determining
+whether two programs perform the same computation is known, mathematically, to be
+undecidable. Therefore, our APIs are brief English-language descriptions of the set of
+values in the associated abstract data type along with a list of constructors and instance
+methods, again with brief English-language descriptions of their purpose, including
+side effects. To validate the design, we always include examples of client code in the text
+surrounding our APIs. Within this broad outline, there are numerous pitfalls that every
+API design is susceptible to:
+■ An API may be too hard to implement, implying implementations that are difficult or impossible to develop.
+■ An API may be too hard to use, leading to client code that is more complicated
+than it would be without the API.
+■ An API may be too narrow, omitting methods that clients need.
+■ An API may be too wide, including a large number of methods not needed
+by any client. This pitfall is perhaps the most common, and one of the most
+difficult to avoid. The size of an API tends to grow over time because it is not
+difficult to add methods to an existing API, but it is difficult to remove methods
+without breaking existing clients.
+■ An API may be too general, providing no useful abstractions.
+■ An API may be too specific, providing abstractions so detailed or so diffuse as to
+be useless.
+■ An API may be too dependent on a particular representation, therefore not serving the purpose of freeing client code from the details of using that representation. This pitfall is also difficult to avoid, because the representation is certainly
+central to the development of the implementation.
+These considerations are sometimes summarized in yet another motto: provide to clients the methods they need and no others.
+
+97
+
+98
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Algorithms and abstract data types. Data abstraction is naturally suited to the study
+of algorithms, because it helps us provide a framework within which we can precisely
+specify both what an algorithm needs to accomplish and how a client can make use of
+an algorithm. Typically, in this book, an algorithm is an implementation of an instance
+method in an abstract data type. For example, our whitelisting example at the beginning of the chapter is naturally cast as an ADT client, based on the following operations:
+■ Construct a SET from an array of given values.
+■ Determine whether a given value is in the set.
+These operations are encapsulated in the StaticSETofInts ADT, shown on the facing
+page along with Whitelist, a typical client. StaticSETofInts is a special case of the
+more general and more useful symbol table ADT that is the focus of Chapter 3. Binary
+search is one of several algorithms that we study that is suitable for implementing these
+ADTs. By comparison with the BinarySearch implementation on page 47, this implementation leads to clearer and more useful client code. For example, StaticSETofInts
+enforces the idea that the array must be sorted before rank() is called. With the abstract
+data type, we separate the client from the implementation making it easier for any client
+to benefit from the ingenuity of the binary search algorithm, just by following the API
+(clients of rank() in BinarySearch have to know to sort the array first). Whitelisting is
+one of many clients that can take advantage of binary search.
+Every Java program is a set of application
+static methods and/or a data type
+% java Whitelist largeW.txt < largeT.txt
+implementation. In this book, we
+499569
+focus primarily on abstract data
+984875
+295754
+type implementations such as
+207807
+StaticSETofInts, where the focus
+140925
+161828
+is on operations and the representa...
+tion of the data is hidden from the
+client. As this example illustrates,
+data abstraction enables us to
+■ Precisely specify what algorithms can provide for clients
+■ Separate algorithm implementations from the client code
+■ Develop layers of abstraction, where we make use of well-understood algorithms
+to develop other algorithms
+These are desirable properties of any approach to describing algorithms, whether it be
+an English-language description or pseudo-code. By embracing the Java class mechanism in support of data abstraction, we have little to lose and much to gain: working
+code that we can test and use to compare performance for diverse clients.
+
+1.2
+
+API
+
+StaticSETofInts(int[] a)
+
+implementation
+
+Data Abstraction
+
+public class StaticSETofInts
+boolean contains(int key)
+
+typical client
+
+■
+
+create a set from the values in a[]
+is key in the set?
+
+public class Whitelist
+{
+public static void main(String[] args)
+{
+int[] w = In.readInts(args[0]);
+StaticSETofInts set = new StaticSETofInts(w);
+while (!StdIn.isEmpty())
+{ // Read key, print if not in whitelist.
+int key = StdIn.readInt();
+if (set.rank(key) == -1)
+StdOut.println(key);
+}
+}
+}
+
+import java.util.Arrays;
+public class StaticSETofInts
+{
+private int[] a;
+public StaticSETofInts(int[] keys)
+{
+a = new int[keys.length];
+for (int i = 0; i < keys.length; i++)
+a[i] = keys[i]; // defensive copy
+Arrays.sort(a);
+}
+public boolean contains(int key)
+{ return rank(key) != -1; }
+private int rank(int key)
+{ // Binary search.
+int lo = 0;
+int hi = a.length - 1;
+while (lo <= hi)
+{ // Key is in a[lo..hi] or not present.
+int mid = lo + (hi - lo) / 2;
+if
+(key < a[mid]) hi = mid - 1;
+else if (key > a[mid]) lo = mid + 1;
+else
+return mid;
+}
+return -1;
+}
+}
+
+Binary search recast as an object-oriented program (an ADT for search in a set of integers)
+
+99
+
+100
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Interface inheritance. Java provides language support for defining relationships
+among objects, known as inheritance. These mechanisms are widely used by software
+developers, so you will study them in detail if you take a course in software engineering. The first inheritance mechanism that we consider is known as subtyping, which
+allows us to specify a relationship between otherwise unrelated classes by specifying in
+an interface a set of common methods that each implementing class must contain. An
+interface is nothing more than a list of instance methods. For example, instead of using
+our informal API, we might have articulated an interface for Date:
+public interface Datable
+{
+int month();
+int day();
+int year();
+}
+
+and then referred to the interface in our implementation code
+public class Date implements Datable
+{
+// implementation code (same as before)
+}
+
+so that the Java compiler will check that it matches the interface. Adding the code
+implements Datable to any class that implements month(), day(), and year() provides a guarantee to any client that an object of that class can invoke those methods.
+This arrangement is known as interface inheritance—an implementing class inherits the
+interface. Interface inheritance allows us to write client programs that can manipulate
+objects of any type that implements
+interface
+methods
+section
+the interface (even a type to be created in the future), by invoking methjava.lang.Comparable compareTo()
+2.1
+ods in the interface. We might have
+comparison
+used interface inheritance in place of
+java.util.Comparator
+compare()
+2.5
+our more informal APIs, but chose
+not to do so to avoid dependence on
+specific high-level language mechajava.lang.Iterable
+iterator()
+1.3
+nisms that are not critical to the
+iteration
+hasNext()
+understanding of algorithms and
+java.util.Iterator
+next()
+1.3
+to avoid the extra baggage of interremove()
+face files. But there are a few situaJava interfaces used in this book
+tions where Java conventions make
+
+1.2
+
+■
+
+Data Abstraction
+
+it worthwhile for us to take advantage of interfaces: we use them for comparison and for
+iteration, as detailed in the table at the bottom of the previous page, and will consider
+them in more detail when we cover those concepts.
+
+Implementation inheritance. Java also supports another inheritence mechanism
+known as subclassing, which is a powerful technique that enables a programmer to
+change behavior and add functionality without rewriting an entire class from scratch.
+The idea is to define a new class (subclass, or derived class) that inherits instance methods and instance variables from another class (superclass, or base class). The subclass
+contains more methods than the superclass. Moreover, the subclass can redefine or
+override methods in the superclass. Subclassing is widely used by systems programmers
+to build so-called extensible libraries—one programmer (even you) can add methods to
+a library built by another programmer (or, perhaps, a team of systems programmers),
+effectively reusing the code in a potentially huge library. For example, this approach is
+widely used in the development of graphical user interfaces, so that the large amount of
+code required to provide all the facilities that users expect (drop-down menus, cut-andpaste, access to files, and so forth) can be reused. The use of subclassing is controversial
+among systems and applications programmers (its advantages over interface inheritance are debatable), and we avoid it in this book because it generally works against
+encapsulation. Certain vestiges of the approach are built in to Java and therefore unavoidable: specifically, every class is a subtype of Java’s Object class. This structure
+enables the “convention” that every class includes an implementation of getClass(),
+toString(), equals(), hashCode(), and several other methods that we do not use in
+this book. Actually, every class inherits these methods from Object through subclassing,
+so any client can use them for any object. We usually override toString(), equals(),
+hashCode() in new classes because the default Object implementation generally does
+not lead to the desired behavior. We now will consider toString() and equals(); we
+discuss hashCode() in Section 3.4.
+
+method
+
+purpose
+
+section
+
+Class
+
+getClass()
+
+what class is this object?
+
+1.2
+
+String
+
+toString()
+
+string representation of this object
+
+1.1
+
+boolean
+
+equals(Object that)
+
+is this object equal to that?
+
+1.2
+
+hashCode()
+
+hash code for this object
+
+3.4
+
+int
+
+Inherited methods from Object used in this book
+
+101
+
+102
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+String conversion. By convention, every Java type inherits toString() from Object,
+so any client can invoke toString() for any object. This convention is the basis for Java’s automatic conversion of one operand of the concatenation operator + to a String
+whenever the other operand is a String. If an object’s data type does not include an
+implementation of toString(), then the default implementation in Object is invoked,
+which is normally not helpful, since it typically returns a string representation of the
+memory address of the object. Accordingly, we generally include implementations of
+toString() that override the default in every class that we develop, as highlighted for
+Date on the facing page. As illustrated in this code, toString() implementations are
+often quite simple, implicitly (through +) using toString() for each instance variable.
+Wrapper types. Java supplies built-in reference types known as wrapper types, one for
+each of the primitive types: Boolean, Byte, Character, Double, Float, Integer, Long,
+and Short correspond to boolean, byte, char, double, float, int, long, and short,
+respectively. These classes consist primarily of static methods such as parseInt() but
+they also include the inherited instance methods toString(), compareTo(), equals(),
+and hashCode(). Java automatically converts from primitive types to wrapper types
+when warranted, as described on page 122. For example, when an int value is concatenated with a String, it is converted to an Integer that can invoke toString().
+Equality. What does it mean for two objects to be equal? If we test equality with
+(a == b) where a and b are reference variables of the same type, we are testing whether
+they have the same identity : whether the references are equal. Typical clients would
+rather be able to test whether the data-type values (object state) are the same, or to
+implement some type-specific rule. Java gives us a head start by providing implementations both for standard types such as Integer, Double, and String and for more complicated types such as File and URL. When using these types of data, you can just use the
+built-in implementation. For example, if x and y are String values, then x.equals(y)
+is true if and only if x and y have the same length and are identical in each character
+position. When we define our own data types, such as Date or Transaction, we need
+to override equals(). Java’s convention is that equals() must be an equivalence relation. It must be
+■ Reflexive : x.equals(x) is true.
+■ Symmetric : x.equals(y) is true if and only if y.equals(x).
+■ Transitive : if x.equals(y) and y.equals(z) are true, then so is x.equals(z).
+In addition, it must take an Object as argument and satisfy the following properties.
+■ Consistent : multiple invocations of x.equals(y) consistently return the same
+value, provided neither object is modified.
+■ Not null : x.equals(null) returns false.
+
+1.2
+
+■
+
+Data Abstraction
+
+103
+
+These are natural definitions, but ensuring that these properties hold, adhering to Java
+conventions, and avoiding unnecessary work in an implementation can be tricky, as illustrated for Date below. It takes the following step-by-step approach:
+■ If the reference to this object is the same as the reference to the argument object,
+return true. This test saves the work of doing all the other checks in this case.
+■ If the argument is null, return false, to adhere to the convention (and to avoid
+following a null reference in code to follow).
+■ If the objects are not from the same class, return false. To determine an object’s
+class, we use getClass(). Note that we can use == to tell us whether two objects
+of type Class are equal because getClass() is guaranteed to return the same
+reference for all objects in any given class.
+■ Cast the argument
+from Object to Date
+public class Date
+(this cast must succeed
+{
+because of the previous
+private final int month;
+test).
+private final int day;
+■ Return false if any
+private final int year;
+instance variables do
+public Date(int m, int d, int y)
+{ month = m; day = d; year = y; }
+not match. For other
+classes, some other
+public int month()
+{ return month; }
+definition of equality
+public int day()
+might be appropriate.
+{ return day; }
+For example, we might
+public int year()
+regard two Counter
+{ return year; }
+objects as equal if their
+public String toString()
+count instance variables
+{ return month() + "/" + day() + "/" + year(); }
+are equal.
+public boolean equals(Object x)
+This implementation is a
+{
+model that you can use to
+if (this == x) return true;
+if (x == null) return false;
+implement equals() for any
+if (this.getClass() != x.getClass()) return false;
+type that you implement.
+Date that = (Date) x;
+Once you have implemented
+if (this.day != that.day)
+return false;
+if (this.month != that.month)
+return false;
+one equals(), you will not
+if (this.year != that.year)
+return false;
+find it difficult to implement
+return true;
+another.
+}
+}
+Overriding toString() and equals() in a data-type definition
+
+104
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Memory management. The ability to assign a new value to a reference variable creates the possibility that a program may have created an object that can no longer be
+referenced. For example, consider the three assignment statements in the figure at left.
+After the third assignment statement, not only do a and b refer to the same Date object
+(1/1/2011), but also there is no longer a reference to the Date object that was created
+and used to initialize b. The only reference to that object
+Date a = new Date(12, 31, 1999);
+was in the variable b, and this reference was overwritten
+Date b = new Date(1, 1, 2011);
+by the assignment, so there is no way to refer to the object
+b = a;
+again. Such an object is said to be orphaned. Objects are
+also orphaned when they go out of scope. Java programs
+tend to create huge numbers of objects (and variables that
+hold primitive data-type values), but only have a need for a
+a
+811
+references to
+same object
+b
+811
+small number of them at any given point in time. Accordingly, programming languages and systems need mechanisms to allocate memory for data-type values during the
+time they are needed and to free the memory when they
+orphaned
+object
+are no longer needed (for an object, sometime after it is
+655
+12
+orphaned). Memory management turns out to be easier
+New Year’s
+656
+31
+for primitive types because all of the information needed
+Eve 1999
+657
+1999
+for memory allocation is known at compile time. Java (and
+most other systems) takes care of reserving space for variables when they are declared and freeing that space when
+811
+1
+they go out of scope. Memory management for objects is
+New Year’s
+812
+1
+Day 2011
+more complicated: the system can allocate memory for an
+813
+2011
+object when it is created, but cannot know precisely when
+to free the memory associated with each object because
+the dynamics of a program in execution determines when
+objects are orphaned. In many languages (such as C and
+An orphaned object
+C++) the programmer is responsible for both allocating
+and freeing memory. Doing so is tedious and notoriously
+error-prone. One of Java’s most significant features is its ability to automatically manage memory. The idea is to free the programmers from the responsibility of managing
+memory by keeping track of orphaned objects and returning the memory they use to
+a pool of free memory. Reclaiming memory in this way is known as garbage collection.
+One of Java’s characteristic features is its policy that references cannot be modified.
+This policy enables Java to do efficient automatic garbage collection. Programmers still
+debate whether the overhead of automatic garbage collection justifies the convenience
+of not having to worry about memory management.
+
+1.2
+
+■
+
+Data Abstraction
+
+105
+
+Immutability. An immutable data type, such as Date, has the property that the value
+of an object never changes once constructed. By contrast, a mutable data type, such as
+Counter or Accumulator, manipulates object values that are intended to change. Java’s
+language support for helping to enforce immutability is the final modifier. When you
+declare a variable to be final, you are promising to assign it a value only once, either
+in an initializer or in the constructor. Code that could modify the value of a final
+variable leads to a compile-time error. In our code, we use the modifier final with
+instance variables whose values never change. This policy serves as documentation that
+the value does not change, prevents accidental changes, and makes programs easier
+to debug. For example, you do not have to include a final value in a trace, since you
+know that its value never changes. A data type such as Date whose instance variables
+are all primitive and final is immutable (in code that does not use implementation
+inheritence, our convention). Whether to make a data type immutable is an important
+design decision and depends on the application at hand. For data
+types such as Date, the purpose of the abstraction is to encapmutable
+immutable
+sulate values that do not change so that we can use them in assignment statements and as arguments and return values from
+Counter
+Date
+functions in the same way as we use primitive types (without havString
+Java arrays
+ing to worry about their values changing). A programmer implementing a Date client might reasonably expect to write the code
+Mutable/immutable examples
+d = d0 for two Date variables, in the same way as for double or
+int values. But if Date were mutable and the value of d were to
+change after the assignment d = d0, then the value of d0 would also change (they are
+both references to the same object)! On the other hand, for data types such as Counter
+and Accumulator, the very purpose of the abstraction is to encapsulate values as they
+change. You have already encountered this distinction as a client programmer, when
+using Java arrays (mutable) and Java’s String data type (immutable). When you pass
+a String to a method, you do not worry about that method changing the sequence of
+characters in the String, but when you pass an array to a method, the method is free to
+change the contents of the array. String objects are immutable because we generally do
+not want String values to change, and Java arrays are mutable because we generally do
+want array values to change. There are also situations where we want to have mutable
+strings (that is the purpose of Java’s StringBuilder class) and where we want to have
+immutable arrays (that is the purpose of the Vector class that we consider later in this
+section). Generally, immutable types are easier to use and harder to misuse than mutable types because the scope of code that can change their values is far smaller. It is easier
+to debug code that uses immutable types because it is easier to guarantee that variables
+in client code that uses them remain in a consistent state. When using mutable types,
+
+106
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+you must always be concerned about where and when their values change. The downside of immutability is that a new object must be created for every value. This expense is
+normally manageable because Java garbage collectors are typically optimized for such
+situations. Another downside of immutability stems from the fact that, unfortunately,
+final guarantees immutability only when instance variables are primitive types, not
+reference types. If an instance variable of a reference type has the final modifier, the
+value of that instance variable (the reference to an object) will never change—it will
+always refer to the same object—but the value of the object itself can change. For example, this code does not implement an immutable type:
+public class Vector
+{
+private final double[] coords;
+public Vector(double[] a)
+{ coords = a; }
+...
+}
+
+A client program could create a Vector by specifying the entries in an array, and then
+(bypassing the API) change the elements of the Vector after construction:
+double[] a = { 3.0, 4.0 };
+Vector vector = new Vector(a);
+a[0] = 0.0; // Bypasses the public API.
+
+The instance variable coords[] is private and final, but Vector is mutable because
+the client holds a reference to the data. Immutability needs to be taken into account in
+any data-type design, and whether a data type is immutable should be specified in the
+API, so that clients know that object values will not change. In this book, our primary
+interest in immutability is for use in certifying the correctness of our algorithms. For
+example, if the type of data used for a binary search algorithm were mutable, then clients could invalidate our assumption that the array is sorted for binary search.
+
+1.2
+
+■
+
+Data Abstraction
+
+Design by contract. To conclude, we briefly discuss Java language mechanisms that
+enables you to verify assumptions about your program as it is running. We use two Java
+language mechanisms for this purpose:
+■ Exceptions, which generally handle unforeseen errors outside our control
+■ Assertions, which verify assumptions that we make within code we develop
+Liberal use of both exceptions and assertions is good programming practice. We use
+them sparingly in the book for economy, but you will find them throughout the code
+on the booksite. This code aligns with a substantial amount of the surrounding commentary about each algorithm in the text that has to do with exceptional conditions
+and with asserted invariants.
+Exceptions and errors. Exceptions and errors are disruptive events that occur while a
+program is running, often to signal an error. The action taken is known as throwing an
+exception or throwing an error. We have already encountered exceptions thrown by Java
+system methods in the course of learning basic features of Java: StackOverflowError,
+ArithmeticException, ArrayIndexOutOfBoundsException, OutOfMemoryError,
+and NullPointerException are typical examples. You can also create your own exceptions. The simplest kind is a RuntimeException that terminates execution of the
+program and prints an error message
+throw new RuntimeException("Error message here.");
+
+A general practice known as fail fast programming suggests that an error is more easily
+pinpointed if an exception is thrown as soon as an error is discovered (as opposed to
+ignoring the error and deferring the exception to sometime in the future).
+
+Assertions. An assertion is a boolean expression that you are affirming is true at that
+point in the program. If the expression is false, the program will terminate and report an error message. We use assertions both to gain confidence in the correctness of
+programs and to document intent. For example, suppose that you have a computed
+value that you might use to index into an array. If this value were negative, it would
+cause an ArrayIndexOutOfBoundsException sometime later. But if you write the code
+assert index >= 0; you can pinpoint the place where the error occurred. You can
+also add an optional detail message such as
+assert index >= 0 : "Negative index in method X";
+
+to help you locate the bug. By default, assertions are disabled. You can enable them from
+the command line by using the -enableassertions flag (-ea for short). Assertions are
+for debugging: your program should not rely on assertions for normal operation since
+they may be disabled. When you take a course in systems programming, you will learn
+to use assertions to ensure that your code never terminates in a system error or goes into
+
+107
+
+108
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+an infinite loop. One model, known as the design-by-contract model of programming
+expresses the idea. The designer of a data type expresses a precondition (the condition
+that the client promises to satisfy when calling a method), a postcondition (the condition that the implementation promises to achieve when returning from a method), and
+side effects (any other change in state that the method could cause). During development, these conditions can be tested with assertions.
+
+Summary. The language mechanisms discussed throughout this section illustrate that
+effective data-type design leads to nontrivial issues that are not easy to resolve. Experts are still debating the best ways to support some of the design ideas that we are
+discussing. Why does Java not allow functions as arguments? Why does Matlab copy
+arrays passed as arguments to functions? As mentioned early in Chapter 1, it is a slippery slope from complaining about features in a programming language to becoming
+a programming-language designer. If you do not plan to do so, your best strategy is
+to use widely available languages. Most systems have extensive libraries that you certainly should use when appropriate, but you often can simplify your client code and
+protect yourself by building abstractions that can easily transport to other languages.
+Your main goal is to develop data types so that most of your work is done at a level of
+abstraction that is appropriate to the problem at hand.
+The table on the facing page summarizes the various kinds of Java classes that we
+have considered.
+
+1.2
+
+■
+
+Data Abstraction
+
+kind of class
+
+examples
+
+characteristics
+
+static methods
+
+Math StdIn StdOut
+
+no instance variables
+
+immutable
+abstract data type
+
+Date Transaction
+String Integer
+
+instance variables all private
+instance variables all final
+defensive copy for reference types
+Note: these are necessary but not sufficient.
+
+mutable
+abstract data type
+
+Counter Accumulator
+
+instance variables all private
+not all instance variables final
+
+abstract data type
+with I/O side effects
+
+VisualAccumulator
+In Out Draw
+
+instance variables all private
+instance methods do I/O
+
+Java classes (data-type implementations)
+
+109
+
+110
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Q&A
+Q. Why bother with data abstraction?
+A. It helps us produce reliable and correct code. For example, in the 2000 presidential
+election, Al Gore received –16,022 votes on an electronic voting machine in Volusia
+County, Florida—the tally was clearly not properly encapsulated in the voting machine
+software!
+Q. Why the distinction between primitive and reference types? Why not just have reference types?
+A. Performance. Java provides the reference types Integer, Double, and so forth that
+correspond to primitive types that can be used by programmers who prefer to ignore
+the distinction. Primitive types are closer to the types of data that are supported by
+computer hardware, so programs that use them usually run faster than programs that
+use corresponding reference types.
+Q. Do data types have to be abstract?
+A. No. Java also allows public and protected to allow some clients to refer directly
+to instance variables. As described in the text, the advantages of allowing client code to
+directly refer to data are greatly outweighed by the disadvantages of dependence on a
+particular representation, so all instance variables are private in our code. We also occasionally use private instance methods to share code among public methods.
+Q. What happens if I forget to use new when creating an object?
+A. To Java, it looks as though you want to call a static method with a return value of the
+object type. Since you have not defined such a method, the error message is the same as
+anytime you refer to an undefined symbol. If you compile the code
+Counter c = Counter("test");
+
+you get this error message:
+cannot find symbol
+symbol : method Counter(String)
+
+You get the same kind of error message if you provide the wrong number of arguments
+to a constructor.
+
+1.2
+
+■
+
+Data Abstraction
+
+Q. What happens if I forget to use new when creating an array of objects?
+A. You need to use new for each object that you create, so when you create an array of
+N objects, you need to use new N+1 times: once for the array and once for each of the
+objects. If you forget to create the array:
+Counter[] a;
+a[0] = new Counter("test");
+
+you get the same error message that you would get when trying to assign a value to any
+uninitialized variable:
+variable a might not have been initialized
+a[0] = new Counter("test");
+^
+
+but if you forget to use new when creating an object within the array and then try to use
+it to invoke a method:
+Counter[] a = new Counter[2];
+a[0].increment();
+
+you get a NullPointerException.
+Q. Why not write StdOut.println(x.toString()) to print objects?
+A. That code works fine, but Java saves us the trouble of writing it by automatically
+invoking the toString() method for any object, since println() has a method that
+takes an Object as argument.
+Q. What is a pointer ?
+A. Good question. Perhaps that should be NullReferenceException. Like a Java reference, you can think of a pointer as a machine address. In many programming languages, the pointer is a primitive data type that programmers can manipulate in many
+ways. But programming with pointers is notoriously error-prone, so operations provided for pointers need to be carefully designed to help programmers avoid errors.
+Java takes this point of view to an extreme (that is favored by many modern programming-language designers). In Java, there is only one way to create a reference (new) and
+only one way to change a reference (with an assignment statement). That is, the only
+things that a programmer can do with references are to create them and copy them. In
+
+111
+
+112
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Q & A (continued)
+programming-language jargon, Java references are known as safe pointers, because Java
+can guarantee that each reference points to an object of the specified type (and it can
+determine which objects are not in use, for garbage collection). Programmers used to
+writing code that directly manipulates pointers think of Java as having no pointers at
+all, but people still debate whether it is really desirable to have unsafe pointers.
+Q. Where can I find more details on how Java implements references and does garbage
+collection?
+A. One Java system might differ completely from another. For example, one natural
+scheme is to use a pointer (machine address); another is to use a handle (a pointer to
+a pointer). The former gives faster access to data; the latter provides for better garbage
+collection.
+Q. What exactly does it mean to import a name?
+A. Not much: it just saves some typing. You could type java.util.Arrays instead of
+Arrays everywhere in your code instead of using the import statement.
+Q. What is the problem with implementation inheritance?
+A. Subtyping makes modular programming more difficult for two reasons. First, any
+change in the superclass affects all subclasses. The subclass cannot be developed independently of the superclass; indeed, it is completely dependent on the superclass. This
+problem is known as the fragile base class problem. Second, the subclass code, having access to instance variables, can subvert the intention of the superclass code. For
+example, the designer of a class like Counter for a voting system may take great care
+to make it so that Counter can only increment the tally by one (remember Al Gore’s
+problem). But a subclass, with full access to the instance variable, can change it to any
+value whatever.
+Q. How do I make a class immutable?
+A. To ensure immutability of a data type that includes an instance variable of a mutable type, we need to make a local copy, known as a defensive copy. And that may not be
+enough. Making the copy is one challenge; ensuring that none of the instance methods
+change values is another.
+Q. What is null?
+
+1.2
+
+■
+
+Data Abstraction
+
+A. It is a literal value that refers to no object. Invoking a method using the null reference is meaningless and results in a NullPointerException. If you get this error
+message, check to make sure that your constructor properly initializes all of its instance
+variables.
+Q. Can I have a static method in a class that implements a data type?
+A. Of course. For example, all of our classes have main(). Also, it is natural to consider
+adding static methods for operations that involve multiple objects where none of them
+naturally suggests itself as the one that should invoke the method. For example, we
+might define a static method like the following within Point:
+public static double distance(Point a, Point b)
+{
+return a.distTo(b);
+}
+
+Often, including such methods can serve to clarify client code.
+Q. Are there other kinds of variables besides parameter, local, and instance variables?
+A. If you include the keyword static in a class declaration (outside of any type) it
+creates a completely different type of variable, known as a static variable. Like instance
+variables, static variables are accessible to every method in the class; however, they are
+not associated with any object. In older programming languages, such variables are
+known as global variables, because of their global scope. In modern programming, we
+focus on limiting scope and therefore rarely use such variables. When we do, we will call
+attention to them.
+Q. What is a deprecated method?
+A. A method that is no longer fully supported, but kept in an API to maintain compatibility. For example, Java once included a method Character.isSpace(), and programmers wrote programs that relied on using that method’s behavior. When the designers of Java later wanted to support additional Unicode whitespace characters, they
+could not change the behavior of isSpace() without breaking client programs, so,
+instead, they added a new method, Character.isWhiteSpace(), and deprecated the
+old method. As time wears on, this practice certainly complicates APIs. Sometimes, entire classes are deprecated. For example, Java deprecated its java.util.Date in order
+to better support internationalization.
+
+113
+
+114
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+EXERCISES
+1.2.1 Write a Point2D client that takes an integer value N from the command line,
+generates N random points in the unit square, and computes the distance separating
+the closest pair of points.
+1.2.2 Write an Interval1D client that takes an int value N as command-line argument, reads N intervals (each defined by a pair of double values) from standard input,
+and prints all pairs that intersect.
+1.2.3 Write an Interval2D client that takes command-line arguments N, min, and max
+and generates N random 2D intervals whose width and height are uniformly distributed
+between min and max in the unit square. Draw them on StdDraw and print the number
+of pairs of intervals that intersect and the number of intervals that are contained in one
+another.
+1.2.4 What does the following code fragment print?
+String string1 = "hello";
+String string2 = string1;
+string1 = "world";
+StdOut.println(string1);
+StdOut.println(string2);
+
+1.2.5 What does the following code fragment print?
+String s = "Hello World";
+s.toUpperCase();
+s.substring(6, 11);
+StdOut.println(s);
+
+Answer : "Hello World". String objects are immutable—string methods return
+a new String object with the appropriate value (but they do not change the value
+of the object that was used to invoke them). This code ignores the objects returned
+and just prints the original string. To print "WORLD", use s = s.toUpperCase() and
+s = s.substring(6, 11).
+1.2.6 A string s is a circular rotation of a string t if it matches when the characters
+are circularly shifted by any number of positions; e.g., ACTGACG is a circular shift of
+TGACGAC, and vice versa. Detecting this condition is important in the study of genomic
+sequences. Write a program that checks whether two given strings s and t are circular
+
+1.2
+
+■
+
+Data Abstraction
+
+shifts of one another. Hint : The solution is a one-liner with indexOf(), length(), and
+string concatenation.
+1.2.7 What does the following recursive function return?
+public static String mystery(String s)
+{
+int N = s.length();
+if (N <= 1) return s;
+String a = s.substring(0, N/2);
+String b = s.substring(N/2, N);
+return mystery(b) + mystery(a);
+}
+
+1.2.8 Suppose that a[] and b[] are each integer arrays consisting of millions of integers. What does the follow code do? Is it reasonably efficient?
+int[] t = a; a = b; b = t;
+
+Answer. It swaps them. It could hardly be more efficient because it does so by copying
+references, so that it is not necessary to copy millions of elements.
+1.2.9 Instrument BinarySearch (page 47) to use a Counter to count the total number
+of keys examined during all searches and then print the total after all searches are complete. Hint : Create a Counter in main() and pass it as an argument to rank().
+1.2.10 Develop a class VisualCounter that allows both increment and decrement
+operations. Take two arguments N and max in the constructor, where N specifies the
+maximum number of operations and max specifies the maximum absolute value for
+the counter. As a side effect, create a plot showing the value of the counter each time its
+tally changes.
+1.2.11 Develop an implementation SmartDate of our Date API that raises an exception if the date is not legal.
+1.2.12 Add a method dayOfTheWeek() to SmartDate that returns a String value
+Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, or Sunday, giving the appropriate day of the week for the date. You may assume that the date is in the 21st
+century.
+
+115
+
+116
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+EXERCISES (continued)
+1.2.13 Using our implementation of Date as a model (page 91), develop an implementation of Transaction.
+1.2.14 Using our implementation of equals() in Date as a model (page 103), develop
+implementations of equals() for Transaction.
+
+1.2
+
+■
+
+Data Abstraction
+
+CREATIVE PROBLEMS
+1.2.15 File input. Develop a possible implementation of the static readInts() method from In (which we use for various test clients, such as binary search on page 47) that
+is based on the split() method in String.
+
+Solution:
+public static int[] readInts(String name)
+{
+In in = new In(name);
+String input = StdIn.readAll();
+String[] words = input.split("\\s+");
+int[] ints = new int[words.length;
+for int i = 0; i < word.length; i++)
+ints[i] = Integer.parseInt(words[i]);
+return ints;
+}
+
+We will consider a different implementation in Section 1.3 (see page 126).
+1.2.16 Rational numbers. Implement an immutable data type Rational for rational
+numbers that supports addition, subtraction, multiplication, and division.
+public class Rational
+Rational(int numerator. int denominator)
+Rational
+
+plus(Rational b)
+
+sum of this number and b
+
+Rational
+
+minus(Rational b)
+
+difference of this number and b
+
+Rational
+
+times(Rational b)
+
+product of this number and b
+
+Rational
+
+divides(Rational b)
+
+quotient of this number and b
+
+boolean
+
+equals(Rational that)
+
+is this number equal to that ?
+
+String
+
+toString()
+
+string representation
+
+You do not have to worry about testing for overflow (see Exercise 1.2.17), but use as
+instance variables two long values that represent the numerator and denominator to
+limit the possibility of overflow. Use Euclid’s algorithm (see page 4) to ensure that the
+numerator and denominator never have any common factors. Include a test client that
+exercises all of your methods.
+
+117
+
+118
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+CREATIVE PROBLEMS (continued)
+1.2.17 Robust implementation of rational numbers. Use assertions to develop an implementation of Rational (see Exercise 1.2.16) that is immune to overflow.
+1.2.18 Variance for accumulator. Validate that the following code, which adds the
+methods var() and stddev() to Accumulator, computes both the mean and variance
+of the numbers presented as arguments to addDataValue():
+public class Accumulator
+{
+private double m;
+private double s;
+private int N;
+public void addDataValue(double x)
+{
+N++;
+s = s + 1.0 * (N-1) / N * (x - m) * (x - m);
+m = m + (x - m) / N;
+}
+public double mean()
+{ return m; }
+public double var()
+{ return s/(N - 1);
+
+}
+
+public double stddev()
+{ return Math.sqrt(this.var());
+
+}
+
+}
+
+This implementation is less susceptible to roundoff error than the straightforward implementation based on saving the sum of the squares of the numbers.
+
+1.2
+
+■
+
+Data Abstraction
+
+1.2.19 Parsing. Develop the parse constructors for your Date and Transaction implementations of Exercise 1.2.13 that take a single String argument to specify the
+initialization values, using the formats given in the table below.
+
+Partial solution:
+public Date(String date)
+{
+String[] fields = date.split("/");
+month = Integer.parseInt(fields[0]);
+day
+= Integer.parseInt(fields[1]);
+year = Integer.parseInt(fields[2]);
+}
+
+type
+
+format
+
+example
+
+Date
+
+integers separated by slashes
+
+5/22/1939
+
+Transaction
+
+customer, date, and amount,
+separated by whitespace
+
+Turing 5/22/1939 11.99
+
+Formats for parsing
+
+119
+
+1.3
+
+BAGS, QUEUES, AND STACKS
+
+Several fundamental data types involve collections of objects. Specifically, the set
+of values is a collection of objects, and the operations revolve around adding, removing, or examining objects in the collection. In this section, we consider three such data
+types, known as the bag, the queue, and the stack. They differ in the specification of
+which object is to be removed or examined next.
+Bags, queues, and stacks are fundamental and broadly useful. We use them in implementations throughout the book. Beyond this direct applicability, the client and implementation code in this section serves as an introduction to our general approach to the
+development of data structures and algorithms.
+One goal of this section is to emphasize the idea that the way in which we represent
+the objects in the collection directly impacts the efficiency of the various operations.
+For collections, we design data structures for representing the collection of objects that
+can support efficient implementation of the requisite operations.
+A second goal of this section is to introduce generics and iteration, basic Java constructs that substantially simplify client code. These are advanced programming-language mechanisms that are not necessarily essential to the understanding of algorithms,
+but their use allows us to develop client code (and implementations of algorithms) that
+is more clear, compact, and elegant than would otherwise be possible.
+A third goal of this section is to introduce and show the importance of linked data
+structures. In particular, a classic data structure known as the linked list enables implementation of bags, queues, and stacks that achieve efficiencies not otherwise possible. Understanding linked lists is a key first step to the study of algorithms and data
+structures.
+For each of the three types, we consider APIs and sample client programs, then
+look at possible representations of the data type values and implementations of the
+data-type operations. This scenario repeats (with more complicated data structures)
+throughout this book. The implementations here are models of implementations later
+in the book and worthy of careful study.
+
+120
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+APIs As usual, we begin our discussion of abstract data types for collections by defining their APIs, shown below. Each contains a no-argument constructor, a method to
+add an item to the collection, a method to test whether the collection is empty, and a
+method that returns the size of the collection. Stack and Queue each have a method to
+remove a particular item from the collection. Beyond these basics, these APIs reflect two
+Java features that we will describe on the next few pages: generics and iterable collections.
+Bag
+
+public class Bag<Item> implements Iterable<Item>
+Bag()
+void add(Item item)
+boolean isEmpty()
+int size()
+
+create an empty bag
+add an item
+is the bag empty?
+number of items in the bag
+
+FIFO queue
+
+public class Queue<Item> implements Iterable<Item>
+Queue()
+
+create an empty queue
+
+void enqueue(Item item)
+
+add an item
+
+Item dequeue()
+
+remove the least recently added item
+
+boolean isEmpty()
+int size()
+
+is the queue empty?
+number of items in the queue
+
+Pushdown (LIFO) stack
+
+public class Stack<Item> implements Iterable<Item>
+Stack()
+
+create an empty stack
+
+void push(Item item)
+
+add an item
+
+Item pop()
+
+remove the most recently added item
+
+boolean isEmpty()
+int size()
+
+is the stack empty?
+number of items in the stack
+
+APIs for fundamental generic iterable collections
+
+121
+
+122
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Generics. An essential characteristic of collection ADTs is that we should be able to use
+them for any type of data. A specific Java mechanism known as generics, also known
+as parameterized types, enables this capability. The impact of generics on the programming language is sufficiently deep that they are not found in many languages (including
+early versions of Java), but our use of them in the present context involves just a small
+bit of extra Java syntax and is easy to understand. The notation <Item> after the class
+name in each of our APIs defines the name Item as a type parameter, a symbolic placeholder for some concrete type to be used by the client. You can read Stack<Item> as
+“stack of items.” When implementing Stack, we do not know the concrete type of Item,
+but a client can use our stack for any type of data, including one defined long after we
+develop our implementation. The client code provides a concrete type when the stack
+is created: we can replace Item with the name of any reference data type (consistently,
+everywhere it appears). This provides exactly the capability that we need. For example,
+you can write code such as
+Stack<String> stack = new Stack<String>();
+stack.push("Test");
+...
+String next = stack.pop();
+
+to use a stack for String objects and code such as
+Queue<Date> queue = new Queue<Date>();
+queue.enqueue(new Date(12, 31, 1999));
+...
+Date next = queue.dequeue();
+
+to use a queue for Date objects. If you try to add a Date (or data of any other type than
+String) to stack or a String (or data of any other type than Date) to queue, you will
+get a compile-time error. Without generics, we would have to define (and implement)
+different APIs for each type of data we might need to collect; with generics, we can use
+one API (and one implementation) for all types of data, even types that are implemented in the future. As you will soon see, generic types lead to clear client code that is
+easy to understand and debug, so we use them throughout this book.
+
+Autoboxing. Type parameters have to be instantiated as reference types, so Java has
+special mechanisms to allow generic code to be used with primitive types. Recall that
+Java’s wrapper types are reference types that correspond to primitive types: Boolean,
+Byte, Character, Double, Float, Integer, Long, and Short correspond to boolean,
+byte, char, double, float, int, long, and short, respectively. Java automatically converts between these reference types and the corresponding primitive types—in assignments, method arguments, and arithmetic/logic expressions. In the present context,
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+this conversion is helpful because it enables us to use generics with primitive types, as
+in the following code:
+Stack<Integer> stack = new Stack<Integer>();
+stack.push(17);
+// auto-boxing (int -> Integer)
+int i = stack.pop(); // auto-unboxing (Integer -> int)
+
+Automatically casting a primitive type to a wrapper type is known as autoboxing, and
+automatically casting a wrapper type to a primitive type is known as auto-unboxing.
+In this example, Java automatically casts (autoboxes) the primitive value 17 to be of
+type Integer when we pass it to the push() method. The pop() method returns an
+Integer, which Java casts (auto-unboxes) to an int before assigning it to the variable i.
+
+Iterable collections. For many applications, the client’s requirement is just to process
+each of the items in some way, or to iterate through the items in the collection. This
+paradigm is so important that it has achieved first-class status in Java and many other
+modern languages (the programming language itself has specific mechanisms to support it, not just the libraries). With it, we can write clear and compact code that is free
+from dependence on the details of a collection’s implementation. For example, suppose
+that a client maintains a collection of transactions in a Queue, as follows:
+Queue<Transaction> collection = new Queue<Transaction>();
+
+If the collection is iterable, the client can print a transaction list with a single statement:
+for (Transaction t : collection)
+{ StdOut.println(t); }
+
+This construct is known as the foreach statement: you can read the for statement as for
+each transaction t in the collection, execute the following block of code. This client code
+does not need to know anything about the representation or the implementation of the
+collection; it just wants to process each of the items in the collection. The same for loop
+would work with a Bag of transactions or any other iterable collection. We could hardly
+imagine client code that is more clear and compact. As you will see, supporting this
+capability requires extra effort in the implementation, but this effort is well worthwhile.
+It is interesting to note that the only differences between the APIs for Stack and
+Queue are their names and the names of the methods. This observation highlights the
+idea that we cannot easily specify all of the characteristics of a data type in a list of
+method signatures. In this case, the true specification has to do with the English-language descriptions that specify the rules by which an item is chosen to be removed (or
+to be processed next in the foreach statement). Differences in these rules are profound,
+part of the API, and certainly of critical importance in developing client code.
+
+123
+
+124
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Bags. A bag is a collection where removing items is not supported—its purpose is to
+provide clients with the ability to collect items and then to iterate through the collected
+items (the client can also test if a bag is empty and find its number of items). The order
+of iteration is unspecified and should be immaterial to the client. To appreciate the concept, consider the idea of an avid marble collector, who might put marbles in a bag, one
+at a time, and periodically process all the marbles to look
+for one having some particular characteristic. With our a bag of
+marbles
+Bag API, a client can add items to a bag and process them
+all with a foreach statement whenever needed. Such a client could use a stack or a queue, but one way to emphasize
+that the order in which items are processed is immaterial
+is to use a Bag. The class Stats at right illustrates a typical Bag client. The task is simply to compute the average
+add( )
+and the sample standard deviation of the double values
+on standard input. If there are N numbers on standard input, their average is computed by adding the numbers and
+dividing by N; their sample standard deviation is computed by adding the squares of the difference between each
+number and the average, dividing by N–1, and taking the
+add( )
+square root. The order in which the numbers are considered is not relevant for either of these calculations, so we
+save them in a Bag and use the foreach construct to compute each sum. Note : It is possible to compute the standard
+deviation without saving all the numbers (as we did for the
+average in Accumulator—see Exercise 1.2.18). Keeping
+for (Marble m : bag)
+the all numbers in a Bag is required for more complicated
+statistics.
+process each marble m
+(in any order)
+Operations on a bag
+
+1.3
+
+typical Bag client
+
+■
+
+Bags, Queues, and Stacks
+
+public class Stats
+{
+public static void main(String[] args)
+{
+Bag<Double> numbers = new Bag<Double>();
+while (!StdIn.isEmpty())
+numbers.add(StdIn.readDouble());
+int N = numbers.size();
+double sum = 0.0;
+for (double x : numbers)
+sum += x;
+double mean = sum/N;
+sum = 0.0;
+for (double x : numbers)
+sum += (x - mean)*(x - mean);
+double std = Math.sqrt(sum/(N-1));
+StdOut.printf("Mean: %.2f\n", mean);
+StdOut.printf("Std dev: %.2f\n", std);
+}
+}
+
+application
+
+% java Stats
+100
+99
+101
+120
+98
+107
+109
+81
+101
+90
+Mean: 100.60
+Std dev: 10.51
+
+125
+
+126
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+FIFO queues. A FIFO queue (or just a queue) is a collection that is based on the firstin-first-out (FIFO) policy. The policy of doing tasks in the same order that they arrive
+is one that we encounter frequently in everyday life:
+server
+from people waiting in line at a theater, to cars waitqueue of customers
+ing in line at a toll booth, to tasks waiting to be serviced by an application on your computer. One bed0
+1
+2
+rock principle of any service policy is the perception
+new arrival
+of fairness. The first idea that comes to mind when
+at the end
+enqueue
+most people think about fairness is that whoever
+3
+0
+1
+2
+3
+has been waiting the longest should be served first.
+That is precisely the FIFO discipline. Queues are a
+new arrival
+at the end
+natural model for many everyday phenomena, and
+enqueue
+they play a central role in numerous applications.
+0
+1
+2
+3
+4
+4
+When a client iterates through the items in a queue
+first in line
+with the foreach construct, the items are processed
+leaves queue
+in the order they were added to the queue. A typidequeue
+cal reason to use a queue in an application is to save
+1
+2
+3
+0
+4
+0
+items in a collection while at the same time preservnext in line
+ing their relative order : they come out in the same
+leaves queue
+order in which they were put in. For example, the
+dequeue
+2
+3
+4
+1
+client below is a possible implementation of the
+1
+readDoubles() static method from our In class.
+A typical FIFO queue
+The problem that this method solves for the client
+is that the client can get numbers from a file into an
+array without knowing the file size ahead of time. We enqueue the numbers from the file,
+use the size() method from Queue to find the size needed for the array, create the array, and then dequeue the numpublic static int[] readInts(String name)
+bers to move them to the array.
+{
+A queue is appropriate because
+In in = new In(name);
+it puts the numbers into the arQueue<Integer> q = new Queue<Integer>();
+while (!in.isEmpty())
+ray in the order in which they
+q.enqueue(in.readInt());
+appear in the file (we might use
+int N = q.size();
+a Bag if that order is immateriint[] a = new int[N];
+al). This code uses autoboxing
+for (int i = 0; i < N; i++)
+a[i] = q.dequeue();
+and auto-unboxing to convert
+return a;
+between the client’s double
+}
+primitive type and and the
+queue’s Double wrapper type.
+Sample Queue client
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+127
+
+Pushdown stacks. A pushdown stack (or just a stack) is a stack of
+documents
+a collection that is based on the last-in-first-out (LIFO)
+policy. When you keep your mail in a pile on your desk,
+you are using a stack. You pile pieces of new mail on the
+top when they arrive and take each piece of mail from
+new (gray) one
+goes on top
+)
+the top when you are ready to read it. People do not push(
+process as many papers as they did in the past, but the
+same organizing principle underlies several of the applications that you use regularly on your computer. For
+new (black) one
+example, many people organize their email as a stack— push(
+goes on top
+)
+they push messages on the top when they are received
+and pop them from the top when they read them, with
+most recently received first (last in, first out). The adremove the
+vantage of this strategy is that we see interesting email as
+black one
+=
+pop()
+from the top
+soon as possible; the disadvantage is that some old email
+might never get read if we never empty the stack. You
+have likely encountered another common example of a
+stack when surfing the web. When you click a hyperlink,
+remove the
+gray one
+your browser displays the new page (and pushes onto a
+= pop()
+from the top
+stack). You can keep clicking on hyperlinks to visit new
+pages, but you can always revisit the previous page by
+clicking the back button (popping it from the stack).
+The LIFO policy offered by a stack provides just the beOperations on a pushdown stack
+havior that you expect. When a client iterates through
+the items in a stack with the foreach construct, the items
+are processed in the reverse of the order in
+which they were added. A typical reason to
+public class Reverse
+use a stack iterator in an application is to save
+{
+items in a collection while at the same time
+public static void main(String[] args)
+{
+reversing their relative order . For example,
+Stack<Integer> stack;
+the client Reverse at right reverses the orstack = new Stack<Integer>();
+der of the integers on standard input, again
+while (!StdIn.isEmpty())
+stack.push(StdIn.readInt());
+without having to know ahead of time how
+many there are. The importance of stacks in
+for (int i : stack)
+StdOut.println(i);
+computing is fundamental and profound,
+}
+as indicated in the detailed example that we
+}
+consider next.
+Sample Stack client
+
+128
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Arithmetic expression evaluation. As another example of a stack client, we consider
+a classic example that also demonstrates the utility of generics. Some of the first programs that we considered in Section 1.1 involved computing the value of arithmetic
+expressions like this one:
+( 1 + ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+
+If you multiply 4 by 5, add 3 to 2, multiply the result, and then add 1, you get the value
+101. But how does the Java system do this calculation? Without going into the details of
+how the Java system is built, we can address the essential ideas by writing a Java program
+that can take a string as input (the expression) and produce the number represented by
+the expression as output. For simplicity, we begin with the following explicit recursive
+definition: an arithmetic expression is either a number, or a left parenthesis followed by
+an arithmetic expression followed by an operator followed by another arithmetic expression followed by a right parenthesis. For simplicity, this definition is for fully parenthesized arithmetic expressions, which specify precisely which operators apply to which
+operands—you are a bit more familiar with expressions such as 1 + 2 * 3, where we
+often rely on precedence rules instead of parentheses. The same basic mechanisms that
+we consider can handle precedence rules, but we avoid that complication. For specificity, we support the familiar binary operators *, +, -, and /, as well as a square-root
+operator sqrt that takes just one argument. We could easily allow more operators and
+more kinds of operators to embrace a large class of familiar mathematical expressions,
+involving trigonometric, exponential, and logarithmic functions. Our focus is on understanding how to interpret the string of parentheses, operators, and numbers to enable performing in the proper order the low-level arithmetic operations that are available on any computer. Precisely how can we convert an arithmetic expression—a string
+of characters—to the value that it represents? A remarkably simple algorithm that was
+developed by E. W. Dijkstra in the 1960s uses two stacks (one for operands and one for
+operators) to do this job. An expression consists of parentheses, operators, and operands (numbers). Proceeding from left to right and taking these entities one at a time,
+we manipulate the stacks according to four possible cases, as follows:
+■ Push operands onto the operand stack.
+■ Push operators onto the operator stack.
+■ Ignore left parentheses.
+■ On encountering a right parenthesis, pop an operator, pop the requisite number
+of operands, and push onto the operand stack the result of applying that operator to those operands.
+After the final right parenthesis has been processed, there is one value on the stack,
+which is the value of the expression. This method may seem mysterious at first, but it
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+129
+
+Dijkstra’s Two-Stack Algorithm for Expression Evaluation
+public class Evaluate
+{
+public static void main(String[] args)
+{
+Stack<String> ops = new Stack<String>();
+Stack<Double> vals = new Stack<Double>();
+while (!StdIn.isEmpty())
+{ // Read token, push if operator.
+String s = StdIn.readString();
+if
+(s.equals("("))
+;
+else if (s.equals("+"))
+ops.push(s);
+else if (s.equals("-"))
+ops.push(s);
+else if (s.equals("*"))
+ops.push(s);
+else if (s.equals("/"))
+ops.push(s);
+else if (s.equals("sqrt")) ops.push(s);
+else if (s.equals(")"))
+{ // Pop, evaluate, and push result if token is ")".
+String op = ops.pop();
+double v = vals.pop();
+if
+(op.equals("+"))
+v = vals.pop() + v;
+else if (op.equals("-"))
+v = vals.pop() - v;
+else if (op.equals("*"))
+v = vals.pop() * v;
+else if (op.equals("/"))
+v = vals.pop() / v;
+else if (op.equals("sqrt")) v = Math.sqrt(v);
+vals.push(v);
+} // Token not operator or paren: push double value.
+else vals.push(Double.parseDouble(s));
+}
+StdOut.println(vals.pop());
+}
+}
+
+This Stack client uses two stacks to evaluate arithmetic expressions, illustrating an essential computational process: interpreting a string as a program and executing that program to compute the desired result. With generics, we can use the code in a single Stack implementation to implement one
+stack of String values and another stack of Double
+values. For simplicity, this code assumes that the expres% java Evaluate
+sion is fully parenthesized, with numbers and characters
+( 1 + ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+separated by whitespace.
+101.0
+% java Evaluate
+( ( 1 + sqrt ( 5.0 ) ) / 2.0 )
+1.618033988749895
+
+130
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+is easy to convince yourself that it computes the proper value: any time the algorithm
+encounters a subexpression consisting of two operands separated by an operator, all
+surrounded by parentheses, it leaves the result of performing that operation on those
+operands on the operand stack. The result is the same as if that value had appeared in
+the input instead of the subexpression, so we can think of replacing the subexpression
+by the value to get an expression that would yield the same result. We can apply this
+argument again and again until we get a single value. For example, the algorithm computes the same value for all of these expressions:
+( 1 + ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+( 1 + ( 5 * ( 4 * 5 ) ) )
+( 1 + ( 5 * 20 ) )
+( 1 + 100 )
+101
+Evaluate on the previous page is an implementation of this algorithm. This code is a
+
+simple example of an interpreter: a program that interprets the computation specified
+by a given string and performs the computation to arrive at the result.
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+left parenthesis: ignore
+
+( 1 + ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+operand: push onto operand stack
+
+operand
+stack
+
+1 + ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+1
+
+operator
+stack
+
+operator: push onto operator stack
+
++ ( ( 2 + 3 ) * ( 4 * 5 ) ) )
+1
++
+
+( ( 2 + 3 ) * ( 4 * 5 ) ) )
+1
++
+
+( 2 + 3 ) * ( 4 * 5 ) ) )
+1
++
+1 2
+
+2 + 3 ) * ( 4 * 5 ) ) )
+
++
+1 2
+
++ 3 ) * ( 4 * 5 ) ) )
+
++ +
+1 2 3
++ +
+1 5
+
+3 ) * ( 4 * 5 ) ) )
+right parenthesis: pop operator
+and operands and push result
+) * ( 4 * 5 ) ) )
+
++
+1 5
+
+* ( 4 * 5 ) ) )
+
++ *
+1 5
+
+( 4 * 5 ) ) )
+
++ *
+1 5 4
+
+4 * 5 ) ) )
+
++ *
+1 5 4
+
+* 5 ) ) )
+
++ * *
+1 5 4 5
+
+5 ) ) )
+
++ * *
+
+) ) )
+1 5 20
++ *
+
+) )
+1 100
++
+
+)
+101
+
+Trace of Dijkstra’s two-stack arithmetic expression-evaluation algorithm
+
+131
+
+132
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Implementing collections To address the issue of implementing Bag, Stack and
+Queue, we begin with a simple classic implementation, then address improvements that
+
+lead us to implementations of the APIs articulated on page 121.
+
+Fixed-capacity stack. As a strawman, we consider an abstract data type for a fixedcapacity stack of strings, shown on the opposite page. The API differs from our Stack
+API: it works only for String values, it requires the client to specify a capacity, and it
+does not support iteration. The primary choice in developing an API implementation is
+to choose a representation for the data. For FixedCapacityStackOfStrings, an obvious
+choice is to use an array of String values. Pursuing this choice leads to the implementation shown at the bottom on the opposite page, which could hardly be simpler (each
+method is a one-liner). The instance variables are an array a[] that holds the items in
+the stack and an integer N that counts the number of items in the stack. To remove an
+item, we decrement N and then return a[N]; to insert a new item, we set a[N] equal to
+the new item and then increment N. These operations preserve the following properties:
+■ The items in the array are in their insertion order.
+■ The stack is empty when N is 0.
+■ The top of the stack (if it is nonempty) is at a[N-1].
+As usual, thinking in terms of invariants of this sort is the easiest way to verify that an
+implementation operates as intended. Be sure that you fully understand this implementation. The best way to do so is to examine a trace of the stack contents for a sequence of
+operations, as illustrated at left for the test client,
+StdIn StdOut
+a[]
+which reads strings from standard input and pushN
+(push) (pop)
+0
+1
+2
+3
+4
+es each string onto a stack, unless it is "-", when it
+0
+pops
+the stack and prints the result. The primary
+to
+1
+to
+performance
+characteristic of this implementation
+be
+2
+to
+be
+is that the push and pop operations take time indeor
+3
+to
+be
+or
+not
+4
+to
+be
+or not
+pendent of the stack size. For many applications, it
+to
+5
+to
+be
+or not to
+is the method of choice because of its simplicity.
+to
+4
+to
+be
+or not to
+But it has several drawbacks that limit its potential
+be
+5
+to
+be
+or not be
+applicability as a general-purpose tool, which we
+be
+4
+to
+be
+or not be
+now address. With a moderate amount of effort
+not
+3
+to
+be
+or not be
+(and some help from Java language mechanisms),
+that
+4
+to
+be
+or that be
+we can develop an implementation that is broadly
+that
+3
+to
+be
+or that be
+useful. This effort is worthwhile because the imor
+2
+to
+be
+or that be
+plementations that we develop serve as a model for
+be
+1
+to
+be
+or that be
+is
+2
+to
+is
+or not to
+implementations of other, more powerful, abstract
+data types throughout the book.
+Trace of FixedCapacityStackOfStrings test client
+
+1.3
+
+API
+
+■
+
+Bags, Queues, and Stacks
+
+133
+
+public class FixedCapacityStackOfStrings
+FixedCapacityStackOfStrings(int cap) create an empty stack of capacity cap
+void
+
+push(String item)
+
+add a string
+
+String
+
+pop()
+
+remove the most recently added string
+
+boolean
+
+isEmpty()
+
+is the stack empty?
+
+size()
+
+number of strings on the stack
+
+int
+test client
+
+public static void main(String[] args)
+{
+FixedCapacityStackOfStrings s;
+s = new FixedCapacityStackOfStrings(100);
+while (!StdIn.isEmpty())
+{
+String item = StdIn.readString();
+if (!item.equals("-"))
+s.push(item);
+else if (!s.isEmpty()) StdOut.print(s.pop() + " ");
+}
+StdOut.println("(" + s.size() + " left on stack)");
+}
+
+application
+
+% more tobe.txt
+to be or not to - be - - that - - - is
+% java FixedCapacityStackOfStrings < tobe.txt
+to be not that or be (2 left on stack)
+
+implementation
+
+public class FixedCapacityStackOfStrings
+{
+private String[] a; // stack entries
+private int N;
+// size
+public FixedCapacityStackOfStrings(int cap)
+{ a = new String[cap]; }
+public boolean isEmpty() {
+public int size()
+{
+
+return N == 0; }
+return N; }
+
+public void push(String item)
+{ a[N++] = item; }
+public String pop()
+{ return a[--N]; }
+}
+
+An abstract data type for a fixed-capacity stack of strings
+
+134
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Generics. The first drawback of FixedCapacityStackOfStrings is that it works only
+for String objects. If we want a stack of double values, we would need to develop
+another class with similar code, essentially replacing String with double everywhere.
+This is easy enough but becomes burdensome when we consider building a stack of
+Transaction values or a queue of Date values, and so forth. As discussed on page 122,
+Java’s parameterized types (generics) are specifically designed to address this situation,
+and we saw several examples of client code (on pages 125, 126, 127, and 129). But how
+do we implement a generic stack? The code on the facing page shows the details. It implements a class FixedCapacityStack that differs from FixedCapacityStackOfStrings
+only in the code highlighted in red—we replace every occurrence of String with Item
+(with one exception, discussed below) and declare the class with the following first line
+of code:
+public class FixedCapacityStack<Item>
+
+The name Item is a type parameter, a symbolic placeholder for some concrete type to be
+used by the client. You can read FixedCapacityStack<Item> as stack of items, which is
+precisely what we want. When implementing FixedCapacityStack, we do not know
+the actual type of Item, but a client can use our stack for any type of data by providing a
+concrete type when the stack is created. Concrete types must be reference types, but clients can depend on autoboxing to convert primitive types to their corresponding wrapper types. Java uses the type parameter Item to check for type mismatch errors—even
+though no concrete type is yet known, variables of type Item must be assigned values
+of type Item, and so forth. But there is one significant hitch in this story: We would like
+to implement the constructor in FixedCapacityStack with the code
+a = new Item[cap];
+
+which calls for creation of a generic array. For historical and technical reasons beyond
+our scope, generic array creation is disallowed in Java. Instead, we need to use a cast:
+a = (Item[]) new Object[cap];
+
+This code produces the desired effect (though the Java compiler gives a warning, which
+we can safely ignore), and we use this idiom throughout the book (the Java system library implementations of similar abstract data types use the same idiom).
+
+1.3
+
+API
+
+Bags, Queues, and Stacks
+
+FixedCapacityStack(int cap)
+
+create an empty stack of capacity cap
+
+void
+
+push(Item item)
+
+add an item
+
+Item
+
+pop()
+
+remove the most recently added item
+
+isEmpty()
+
+is the stack empty?
+
+size()
+
+number of items on the stack
+
+int
+
+public static void main(String[] args)
+{
+FixedCapacityStack<String> s;
+s = new FixedCapacityStack<String>(100);
+while (!StdIn.isEmpty())
+{
+String item = StdIn.readString();
+if (!item.equals("-"))
+s.push(item);
+else if (!s.isEmpty()) StdOut.print(s.pop() + " ");
+}
+StdOut.println("(" + s.size() + " left on stack)");
+}
+
+application
+
+% more tobe.txt
+to be or not to - be - - that - - - is
+% java FixedCapacityStack < tobe.txt
+to be not that or be (2 left on stack)
+
+implementation
+
+135
+
+public class FixedCapacityStack<Item>
+
+boolean
+
+test client
+
+■
+
+public class FixedCapacityStack<Item>
+{
+private Item[] a;
+// stack entries
+private int N;
+// size
+public FixedCapacityStack(int cap)
+{ a = (Item[]) new Object[cap]; }
+public boolean isEmpty() {
+public int size()
+{
+
+return N == 0; }
+return N; }
+
+public void push(Item item)
+{ a[N++] = item; }
+public Item pop()
+{ return a[--N]; }
+}
+
+An abstract data type for a fixed-capacity generic stack
+
+136
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Array resizing. Choosing an array to represent the stack contents implies that clients
+must estimate the maximum size of the stack ahead of time. In Java, we cannot change
+the size of an array once created, so the stack always uses space proportional to that
+maximum. A client that chooses a large capacity risks wasting a large amount of memory at times when the collection is empty or nearly empty. For example, a transaction
+system might involve billions of items and thousands of collections of them. Such a
+client would have to allow for the possibility that each of those collections could hold
+all of those items, even though a typical constraint in such systems is that each item
+can appear in only one collection. Moreover, every client risks overflow if the collection
+grows larger than the array. For this reason, push() needs code to test for a full stack
+,and we should have an isFull() method in the API to allow clients to test for that
+condition. We omit that code, because our desire is to relieve the client from having to
+deal with the concept of a full stack, as articulated in our original Stack API. Instead,
+we modify the array implementation to dynamically adjust the size of the array a[] so
+that it is both sufficiently large to hold all of the items and not so large as to waste an
+excessive amount of space. Achieving these goals turns out to be remarkably easy. First,
+we implement a method that moves a stack into an array of a different size:
+private void resize(int max)
+{ // Move stack of size N <= max to a new array of size max.
+Item[] temp = (Item[]) new Object[max];
+for (int i = 0; i < N; i++)
+temp[i] = a[i];
+a = temp;
+}
+
+Now, in push(), we check whether the array is too small. In particular, we check whether there is room for the new item in the array by checking whether the stack size N is
+equal to the array size a.length. If there is no room, we double the size of the array.
+Then we simply insert the new item with the code a[N++] = item, as before:
+public void push(String item)
+{ // Add item to top of stack.
+if (N == a.length) resize(2*a.length);
+a[N++] = item;
+}
+
+Similarly, in pop(), we begin by deleting the item, then we halve the array size if it is
+too large. If you think a bit about the situation, you will see that the appropriate test
+is whether the stack size is less than one-fourth the array size. After the array is halved,
+it will be about half full and can accommodate a substantial number of push() and
+pop() operations before having to change the size of the array again.
+
+■
+
+1.3
+
+Bags, Queues, and Stacks
+
+public String pop()
+{ // Remove item from top of stack.
+String item = a[--N];
+a[N] = null; // Avoid loitering (see text).
+if (N > 0 && N == a.length/4) resize(a.length/2);
+return item;
+}
+
+With this implementation, the stack never overflows and never becomes less than onequarter full (unless the stack is empty, when the array size is 1). We will address the
+performance analysis of this approach in more detail in Section 1.4.
+
+Loitering. Java’s garbage collection policy is to reclaim the memory associated with
+any objects that can no longer be accessed. In our pop() implementations, the reference to the popped item remains in the array. The item is effectively an orphan—it will
+be never be accessed again—but the Java garbage collector has no way to know this
+until it is overwritten. Even when the client is done with the item, the reference in the
+array may keep it alive. This condition (holding a reference to an item that is no longer
+needed) is known as loitering. In this case, loitering is easy to avoid, by setting the array
+entry corresponding to the popped item to null, thus overwriting the unused reference and making it possible for the system to reclaim the memory associated with the
+popped item when the client is finished with it.
+
+a[]
+push()
+
+pop()
+
+N
+
+a.length
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+0
+
+1
+
+null
+
+to
+
+1
+
+1
+
+to
+
+be
+
+2
+
+2
+
+to
+
+or
+
+3
+
+4
+
+to
+
+be
+
+or
+
+null
+
+not
+
+4
+
+4
+
+to
+
+be
+
+or
+
+not
+
+5
+
+8
+
+to
+
+be
+
+or
+
+not
+
+to
+
+null
+
+null
+
+null
+
+4
+5
+
+8
+8
+
+to
+to
+
+be
+be
+
+or
+or
+
+not
+not
+
+null
+be
+
+null
+null
+
+null
+null
+
+null
+null
+
+to
+be
+
+to
+
+be
+
+-
+
+be
+
+4
+
+8
+
+to
+
+be
+
+or
+
+not
+
+null
+
+null
+
+null
+
+null
+
+-
+
+not
+
+3
+
+8
+
+to
+
+be
+
+or
+
+null
+
+null
+
+null
+
+null
+
+null
+
+4
+
+8
+
+to
+
+be
+
+or
+
+that
+
+null
+
+null
+
+null
+
+null
+
+null
+
+null
+
+null
+
+null
+
+that
+-
+
+that
+
+3
+
+8
+
+to
+
+be
+
+or
+
+null
+
+-
+
+or
+
+2
+
+4
+
+to
+
+be
+
+null
+
+null
+
+-
+
+be
+
+is
+
+1
+
+2
+
+to
+
+null
+
+2
+
+2
+
+to
+
+is
+
+Trace of array resizing during a sequence of push() and pop() operations
+
+137
+
+138
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Iteration. As mentioned earlier in this section, one of the fundamental operations on
+collections is to process each item by iterating through the collection using Java’s foreach
+statement. This paradigm leads to clear and compact code that is free from dependence
+on the details of a collection’s implementation. To consider the task of implementing
+iteration, we start with a snippet of client code that prints all of the items in a collection
+of strings, one per line:
+Stack<String> collection = new Stack<String>();
+...
+for (String s : collection)
+StdOut.println(s);
+...
+
+Now, this foreach statement is shorthand for a while construct (just like the for statement itself). It is essentially equivalent to the following while statement:
+Iterator<String> i = collection.iterator();
+while (i.hasNext())
+{
+String s = i.next();
+StdOut.println(s);
+}
+
+This code exposes the ingredients that we need to implement in any iterable collection:
+■ The collection must implement an iterator() method that returns an
+Iterator object.
+■ The Iterator class must include two methods: hasNext() (which returns a
+boolean value) and next() (which returns a generic item from the collection).
+In Java, we use the interface mechanism to express the idea that a class implements
+a specific method (see page 100). For iterable collections, the necessary interfaces are already defined for us in Java. To make a class iterable, the first step is to add the phrase
+implements Iterable<Item> to its declaration, matching the interface
+public interface Iterable<Item>
+{
+Iterator<Item> iterator();
+}
+
+(which is in java.lang.Iterable), and to add a method iterator() to the class that
+returns an Iterator<Item>. Iterators are generic, so we can use our parameterized
+type Item to allow clients to iterate through objects of whatever type is provided by our
+client. For the array representation that we have been using, we need to iterate through
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+an array in reverse order, so we name the iterator ReverseArrayIterator and add this
+method:
+public Iterator<Item> iterator()
+{ return new ReverseArrayIterator();
+
+}
+
+What is an iterator? An object from a class that implements the methods hasNext()
+and next(), as defined in the following interface (which is in java.util.Iterator):
+public interface Iterator<Item>
+{
+boolean hasNext();
+Item next();
+void remove();
+}
+
+Although the interface specifies a remove() method, we always use an empty method
+for remove() in this book, because interleaving iteration with operations that modify
+the data structure is best avoided. For ReverseArrayIterator, these methods are all
+one-liners, implemented in a nested class within our stack class:
+private class ReverseArrayIterator implements Iterator<Item>
+{
+private int i = N;
+public boolean hasNext() {
+public Item next()
+{
+public void remove()
+{
+
+return i > 0;
+return a[--i];
+
+}
+}
+}
+
+}
+
+Note that this nested class can access the instance variables of the enclosing class, in
+this case a[] and N (this ability is the main reason we use nested classes for iterators).
+Technically, to conform to the Iterator specification, we should throw exceptions
+in two cases: an UnsupportedOperationException if a client calls remove() and a
+NoSuchElementException if a client calls next() when i is 0. Since we only use iterators in the foreach construction where these conditions do not arise, we omit this code.
+One crucial detail remains: we have to include
+import java.util.Iterator;
+
+at the beginning of the program because (for historical reasons) Iterator is not part
+of java.lang (even though Iterable is part of java.lang). Now a client using the
+foreach statement for this class will get behavior equivalent to the common for loop for
+arrays, but does not need to be aware of the array representation (an implementation
+
+139
+
+140
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+detail). This arrangement is of critical importance for implementations of fundamental data types like the collections that we consider in this book and those included in
+Java libraries. For example, it frees us to switch to a totally different representation
+without having to change any client code. More important, taking the client’s point of
+view, it allows clients to use iteration without having to know any details of the class
+implementation.
+Algorithm 1.1 is an implementation of our Stack API that resizes the array, allows
+clients to make stacks for any type of data, and supports client use of foreach to iterate
+through the stack items in LIFO order. This implementation is based on Java language
+nuances involving Iterator and Iterable, but there is no need to study those nuances
+in detail, as the code itself is not complicated and can be used as a template for other
+collection implementations.
+For example, we can implement the Queue API by maintaining two indices as instance variables, a variable head for the beginning of the queue and a variable tail for
+the end of the queue. To remove an item, use head to access it and then increment head;
+to insert an item, use tail to store it, and then increment tail. If incrementing an
+index brings it past the end of the array, reset it to 0. Developing the details of checking
+when the queue is empty and when the array is full and needs resizing is an interesting
+and worthwhile programming exercise (see Exercise 1.3.14).
+StdIn
+
+StdOut
+
+(enqueue) (dequeue)
+-
+
+to
+
+be
+
+a[]
+N
+
+head
+
+tail
+
+5
+
+0
+
+4
+
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+to
+
+be
+
+or
+
+not
+
+to
+
+1
+
+5
+
+to
+
+be
+
+or
+
+not
+
+to
+
+5
+
+5
+
+1
+
+6
+
+to
+
+be
+
+or
+
+not
+
+to
+
+be
+
+-
+
+be
+
+4
+
+2
+
+6
+
+to
+
+be
+
+or
+
+not
+
+to
+
+be
+
+-
+
+or
+
+3
+
+3
+
+6
+
+to
+
+be
+
+or
+
+that
+
+to
+
+be
+
+6
+
+7
+
+Trace of ResizingArrayQueue test client
+
+In the context of the study of algorithms, Algorithm 1.1 is significant because
+it almost (but not quite) achieves optimum performance goals for any collection
+implementation:
+■ Each operation should require time independent of the collection size.
+■ The space used should always be within a constant factor of the collection size.
+The flaw in ResizingArrayStack is that some push and pop operations require resizing: this takes time proportional to the size of the stack. Next, we consider a way to correct this flaw, using a fundamentally different way to structure data.
+
+1.3
+
+ALGORITHM 1.1
+
+■
+
+Bags, Queues, and Stacks
+
+141
+
+Pushdown (LIFO) stack (resizing array implementation)
+
+import java.util.Iterator;
+public class ResizingArrayStack<Item> implements Iterable<Item>
+{
+private Item[] a = (Item[]) new Object[1]; // stack items
+private int N = 0;
+// number of items
+public boolean isEmpty()
+public int size()
+
+{
+{
+
+return N == 0; }
+return N;
+}
+
+private void resize(int max)
+{ // Move stack to a new array of size max.
+Item[] temp = (Item[]) new Object[max];
+for (int i = 0; i < N; i++)
+temp[i] = a[i];
+a = temp;
+}
+public void push(Item item)
+{ // Add item to top of stack.
+if (N == a.length) resize(2*a.length);
+a[N++] = item;
+}
+public Item pop()
+{ // Remove item from top of stack.
+Item item = a[--N];
+a[N] = null; // Avoid loitering (see text).
+if (N > 0 && N == a.length/4) resize(a.length/2);
+return item;
+}
+public Iterator<Item> iterator()
+{ return new ReverseArrayIterator();
+
+}
+
+private class ReverseArrayIterator implements Iterator<Item>
+{ // Support LIFO iteration.
+private int i = N;
+public boolean hasNext() { return i > 0;
+}
+public
+Item next()
+{ return a[--i]; }
+public
+void remove() {
+}
+}
+}
+
+This generic, iterable implementation of our Stack API is a model for collection ADTs that keep
+items in an array. It resizes the array to keep the array size within a constant factor of the stack size.
+
+142
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Linked lists Now we consider the use of a fundamental data structure that is an appropriate choice for representing the data in a collection ADT implementation. This is
+our first example of building a data structure that is not directly supported by the Java
+language. Our implementation serves as a model for the code that we use for building
+more complex data structures throughout the book, so you should read this section
+carefully, even if you have experience working with linked lists.
+Definition. A linked list is a recursive data structure that is either empty (null) or a
+reference to a node having a generic item and a reference to a linked list.
+
+The node in this definition is an abstract entity that might hold any kind of data, in addition to the node reference that characterizes its role in building linked lists. As with a
+recursive program, the concept of a recursive data structure can be a bit mindbending
+at first, but is of great value because of its simplicity.
+
+Node record. With object-oriented programming, implementing linked lists is not difficult. We start with a nested class that defines the node abstraction:
+private class Node
+{
+Item item;
+Node next;
+}
+
+A Node has two instance variables: an Item (a parameterized type) and a Node. We
+define Node within the class where we want to use it, and make it private because it
+is not for use by clients. As with any data type, we create an object of type Node by invoking the (no-argument) constructor with new Node(). The result is a reference to a
+Node object whose instance variables are both initialized to the value null. The Item is
+a placeholder for any data that we might want to structure with a linked list (we will use
+Java’s generic mechanism so that it can represent any reference type); the instance variable of type Node characterizes the linked nature of the data structure. To emphasize
+that we are just using the Node class to structure the data, we define no methods and
+we refer directly to the instance variables in code: if first is a variable associated with
+an object of type Node, we can refer to the instance variables with the code first.item
+and first.next. Classes of this kind are sometimes called records. They do not implement abstract data types because we refer directly to instance variables. However, Node
+and its client code are in the same class in all of our implementations and not accessible
+by clients of that class, so we still enjoy the benefits of data abstraction.
+
+1.3
+
+■
+
+143
+
+Bags, Queues, and Stacks
+
+Building a linked list. Now, from the recursive definition, we can represent a linked
+list with a variable of type Node simply by ensuring that its value is either null or a reference to a Node whose next field is a reference to a linked list. For example, to build a
+linked list that contains the items to, be, and or, we create a Node for each item:
+Node first = new Node();
+Node second = new Node();
+Node third = new Node();
+
+and set the item field in each of the nodes to the
+desired value (for simplicity, these examples assume
+that Item is String):
+first.item = "to";
+second.item = "be";
+third.item = "or";
+
+and set the next fields to build the linked list:
+first.next = second;
+second.next = third;
+
+(Note that third.next remains null, the value it
+was initialized to at the time of creation.)As a result,
+third is a linked list (it is a reference to a node that
+has a reference to null, which is the null reference
+to an empty linked list), and second is a linked list
+(it is a reference to a node that has a reference to
+third, which is a linked list), and first is a linked
+list (it is a reference to a node that has a reference to
+second, which is a linked list). The code that we will
+examine does these assignment statements in a different order, depicted in the diagram on this page.
+
+Node first
+first.item
+
+= new Node();
+= "to";
+
+first
+to
+null
+
+Node second = new Node();
+second.item = "be";
+first.next = second;
+first
+
+second
+to
+be
+null
+
+Node third = new Node();
+third.item = "or";
+second.next = third;
+first
+
+second
+third
+to
+be
+
+Linking together a list
+
+A linked list represents a sequence of items. In the example just considered, first
+represents the sequence to be or. We can also use an array to represent a sequence of
+items. For example, we could use
+String[] s = { "to", "be", "or" };
+
+to represent the same sequence of strings. The difference is that it is easier to insert
+items into the sequence and to remove items from the sequence with linked lists. Next,
+we consider code to accomplish these tasks.
+
+or
+null
+
+144
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+When tracing code that uses linked lists and other linked structures, we use a visual
+representation where
+■ We draw a rectangle to represent each object
+■ We put the values of instance variables within the rectangle
+■ We use arrows that point to the referenced objects to depict references
+This visual representation captures the essential characteristic of linked lists. For economy, we use the term links to refer to node references. For simplicity, when item values
+are strings (as in our examples), we put the string within the object rectangle rather
+than the more accurate rendition depicting the string object and the character array
+that we discussed in Section 1.2. This visual representation allows us to focus on the
+links.
+
+Insert at the beginning. First, suppose that you want to insert a new node into a linked
+list. The easiest place to do so is at the beginning of the list. For example, to insert the
+string not at the beginning of a given linked list whose first node is first, we save
+first in oldfirst, assign to first a new Node, and assign its item field to not and its
+next field to oldfirst. This code for inserting a node at the beginning of a linked list
+involves just a few assignment statements, so the amount of time that it takes is independent of the length of the list.
+save a link to the list
+
+Node oldfirst = first;
+oldfirst
+
+first
+
+to
+
+be
+
+or
+null
+
+create a new node for the beginning
+
+first = new Node();
+oldfirst
+first
+
+to
+
+be
+
+or
+null
+
+set the instance variables in the new node
+
+first.item = "not";
+first.next = oldfirst;
+first
+
+not
+
+to
+
+be
+
+or
+null
+
+Inserting a new node at the beginning of a linked list
+
+1.3
+
+■
+
+145
+
+Bags, Queues, and Stacks
+
+Remove from the beginning. Next, suppose that you first = first.next;
+want to remove the first node from a list. This opfirst
+to
+be
+eration is even easier: simply assign to first the value
+or
+null
+first.next. Normally, you would retrieve the value of
+the item (by assigning it to some variable of type Item)
+first
+to
+before doing this assignment, because once you change
+be
+or
+the value of first, you may not have any access to the
+null
+node to which it was referring. Typically, the node obRemoving the first node in a linked list
+ject becomes an orphan, and the Java memory management system eventually reclaims the memory it occupies.
+Again, this operation just involves one assignment statement, so its running time is
+independent of the length of the list.
+Insert at the end. How do we add a node to the end of a linked list? To do so, we need
+a link to the last node in the list, because that node’s link has to be changed to reference a new node containing the item to be inserted. Maintaining an extra link is not
+something that should be taken lightly in linked-list code, because every method that
+modifies the list needs code to check whether that variable needs to be modified (and
+to make the necessary modifications). For
+example, the code that we just examined for save a link to the last node
+Node oldlast = last;
+removing the first node in the list might involve changing the reference to the last node
+oldlast
+last
+in the list, since when there is only one node
+first
+to
+be
+in the list, it is both the first one and the last
+or
+null
+one! Also, this code does not work (it follows
+a null link) in the case that the list is empty. create a new node for the end
+Details like these make linked-list code notoNode last = new Node();
+riously difficult to debug.
+last.item = "not";
+Insert/remove at other positions. In summary, we have shown that we can implement
+the following operations on linked lists with
+just a few instructions, provided that we have
+access to both a link first to the first element in the list and a link last to the last
+element in the list:
+■ Insert at the beginning.
+■ Remove from the beginning.
+■ Insert at the end.
+
+oldlast
+first
+
+to
+
+last
+be
+
+or
+null
+
+not
+null
+
+link the new node to the end of the list
+
+oldlast.next = last;
+oldlast
+first
+
+to
+
+be
+
+last
+or
+
+Inserting a new node at the end of a linked list
+
+not
+null
+
+146
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Other operations, such as the following, are not so easily handled:
+■ Remove a given node.
+■ Insert a new node before a given node.
+For example, how can we remove the last node from a list? The link last is no help,
+because we need to set the link in the previous node in the list (the one with the same
+value as last) to null. In the absence of any other information, the only solution is to
+traverse the entire list looking for the node that links to last (see below and Exercise
+1.3.19). Such a solution is undesirable because it takes time proportional to the length
+of the list. The standard solution to enable arbitrary insertions and deletions is to use
+a doubly-linked list, where each node has two links, one in each direction. We leave the
+code for these operations as an exercise (see Exercise 1.3.31). We do not need doubly
+linked lists for any of our implementations.
+
+Traversal. To examine every item in an array, we use familiar code like the following
+loop for processing the items in an array a[]:
+for (int i = 0; i < N; i++)
+{
+// Process a[i].
+}
+
+There is a corresponding idiom for examining the items in a linked list: We initialize a
+loop index variable x to reference the first Node of the linked list. Then we find the item
+associated with x by accessing x.item, and then update x to refer to the next Node in the
+linked list, assigning to it the value of x.next and repeating this process until x is null
+(which indicates that we have reached the end of the linked list). This process is known
+as traversing the list and is succinctly expressed in code like the following loop for processing the items in a linked list whose first item is associated with the variable first:
+for (Node x = first; x != null; x = x.next)
+{
+// Process x.item.
+}
+
+This idiom is as natural as the standard idiom for iterating through the items in an array. In our implementations, we use it as the basis for iterators for providing client code
+the capability of iterating through the items, without having to know the details of the
+linked-list implementation.
+
+1.3
+
+■
+
+Bags, Queues, and Stacks
+
+147
+
+Stack implementation. Given these preliminaries, developing an implementation for
+our Stack API is straightforward, as shown in Algorithm 1.2 on page 149. It maintains
+the stack as a linked list, with the top of the stack at the beginning, referenced by an
+instance variable first. Thus, to push() an item, we add it to the beginning of the
+list, using the code discussed on page 144 and to pop() an item, we remove it from the
+beginning of the list, using the code discussed on page 145. To implement size(), we keep
+track of the number of items in an instance variable N, incrementing N when we push
+and decrementing N when we pop. To implement isEmpty() we check whether first
+is null (alternatively, we could check whether N is 0). The implementation uses the
+generic type Item—you can think of the code <Item> after the class name as meaning
+that any occurrence of Item in the implementation will be replaced by a client-supplied
+data-type name (see page 134). For now, we omit the code to support iteration, which we
+consider on page 155. A trace for the test client that we have been using is shown on the
+next page. This use of linked lists achieves our optimum design goals:
+■ It can be used for any type of data.
+■ The space required is always proportional to the size of the collection.
+■ The time per operation is always independent of the size of the collection.
+This implementation is a prototype for many algorithm implementations that we consider. It defines the linked-list data structure and implements the client methods push()
+and pop() that achieve the specified effect with just a few lines of code. The algorithms
+and data structure go hand in hand. In this case, the code for the algorithm implementations is quite simple, but the properties of the data structure are not at all elementary, requiring explanations on the past several pages. This interaction between data
+structure definition and algorithm implementation is typical and is our focus in ADT
+implementations throughout this book.
+public static void main(String[] args)
+{ // Create a stack and push/pop strings as directed on StdIn.
+Stack<String> s = new Stack<String>();
+while (!StdIn.isEmpty())
+{
+String item = StdIn.readString();
+if (!item.equals("-"))
+s.push(item);
+else if (!s.isEmpty()) StdOut.print(s.pop() + " ");
+}
+StdOut.println("(" + s.size() + " left on stack)");
+}
+Test client for Stack
+
+148
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+StdIn
+
+StdOut
+
+to
+
+to
+null
+
+be
+
+be
+
+to
+null
+
+or
+
+or
+
+not
+
+not
+
+to
+
+to
+
+-
+
+to
+
+be
+
+be
+
+-
+
+-
+
+be
+
+not
+
+not
+
+that
+
+not
+
+or
+
+not
+
+or
+
+be
+
+or
+
+-
+
+or
+
+be
+
+-
+
+be
+
+to
+
+is
+
+or
+
+to
+null
+
+be
+
+or
+
+be
+
+or
+
+be
+
+to
+null
+
+be
+
+is
+
+or
+
+be
+
+to
+null
+
+be
+
+to
+null
+
+be
+
+to
+null
+
+to
+
+to
+
+Trace of Stack development client
+
+to
+null
+
+to
+null
+
+or
+
+that
+
+that
+
+-
+
+not
+
+be
+
+to
+null
+
+to
+null
+
+
