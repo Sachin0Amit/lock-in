@@ -4770,3 +4770,13 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-jav-ch08 168/168 ALL GREEN; scoped tsc 0; eslint 0; lib:pack PASS 721 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** 4 light + dark 8.2/8R ALL PASS on prod-standalone.
 
 **Ledgers:** PROGRESS += csRun53; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 54 (jav ch.9 — THE BOOK CLOSE, three seats, all four poles).
+
+## 2026-12-11 — CS RUN 54: java-programming ch.9 CLOSED 3-of-3 — THE JAVA BOOK COMPLETE (9 of 9 / 38 lessons)
+
+**Bank:** pins_jav9.py 32/32 — the full arc recited (the platform arc ch.1-9; the world 4,386 / 10,400 / 2,080; the machinery 1,920 / 6,000 / 7,000 / 13,000; the robustness 500 / 250 / 21 / 4.2; the spine the sorted walk / 4,800 / the grouping; the concurrency 2,000 / the honest 43 / the Futures 13,000; the craft 8,400 / 9,400 / the cache −128 to 127; the census 22 rows; the strip 52,400; the book 4+6+4+4+4+4+5+4+3 = 38). Three keys re-pinned after collisions.
+
+**Swarm:** three greens first-try: 7,838 / 10,995 / 10,332 words; figures 5/5/5; exercises 6/6/12; keys [0,1,1,2,3] / [3,0,0,1,2] / [1,2,2,0,4] exact; the escape scan clean.
+
+**THE CLOSE:** ch-09.ts 2,993 lines; the book flip applied (status 'complete'); the census fold recorded (the doorsteps seat folded into the review, 1,262 → 1,261). verify-cs-jav-ch09 130/130 ALL GREEN (the book-close Z5); scoped tsc 0; lint 0; pack 724 (+3); coverage 767/767; toc 4,023/4,023; e2e-cs54 ALL PASS 3 light + 2 dark.
+
+**The book's final state:** 9 of 9 chapters — ch.1 The Java Idea (4), ch.2 The Fundamental Structures (6), ch.3 Objects and Classes (4), ch.4 Inheritance/Interfaces/Generics (4), ch.5 Exceptions/IO/Annotations (4), ch.6 The Collections and Streams (4), ch.7 Concurrency: the JVM Craft (5), ch.8 The Effective Craft (4), ch.9 The Synthesis and the Doorstep (3) — 38 lessons, ~300k words, all 38 quiz keys banked-disjoint, every chapter whole-closed through the full pipeline (pins → swarm → assembly → Z census → gates → e2e → ledgers → push). The DBMS book (2 of 10, ch.3 banked) and the CS shelf's remaining planned books continue per the standing never-stop directive.

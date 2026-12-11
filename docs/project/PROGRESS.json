@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (CS RUN 53 close: jav ch.8 4-of-4 — the book 8 of 9, 35 lessons; the eighth recycle ridden mid-swarm)",
+ "updated": "2026-12-11 (CS RUN 54 — THE JAVA BOOK CLOSE: java-programming COMPLETE 9 of 9 / 38 lessons; the shelf resumes with DBMS ch.3)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4555,5 +4555,21 @@
   "repair": "the 8R noOverflow390 catch: seven occurrences of the 68-char unbreakable TripItinerary builder chain in RichText reworded into chained-worded reads at the WIP source (the 8.1/8.2 seats' own builder chains, written after the law was taught, held); the scan's caret check fixed for SVG ${x} interpolations (template literals stripped before the parity check)",
   "verdicts": "verify-cs-jav-ch08 168/168 ALL GREEN; scoped tsc 0; lint 0; lib:pack PASS 721 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs53 ALL PASS 4 light + 2 dark on prod-standalone",
   "next": "RUN 54: jav ch.9 'The Synthesis and the Doorstep' (THREE seats — the platform on one page, the craft census, the doorsteps; ground = all four poles) — THE BOOK CLOSES at 9 of 9 / 38 lessons with the status flip to complete"
+ },
+ "csRun54": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each book close)",
+  "chapter": "java-programming ch.9 'The Synthesis and the Doorstep' — THE BOOK CLOSE",
+  "shape": "WHOLE-CHAPTER CLOSE 3-of-3; THE JAVA PROGRAMMING BOOK COMPLETE: 9 of 9 chapters, 38 lessons, status 'complete'",
+  "bank": "ea092fe0 (pushed clean): pins_jav9.py 32/32 ALL GREEN (the full eight-chapter arc recited with every pinned witness; the synthesis strip summing the twelve most-quoted witnesses to 52,400; the craft census 8 shapes + 8 traps + 6 families = 22 rows; the book census 4+6+4+4+4+4+5+4+3 = 38; the engine caught a C06 tuple-syntax slip, the 52,000-vs-52,400 sum, and 3 key collisions re-pinned), COMMON_SPEC + three seat specs (ground: all four poles), book.ts ch.9 TOC repair (shelf census 1,261 -> 1,262)",
+  "seats": {
+   "9.1": "SHIPPED — 7,838 words, 5 figures (the nine-chapter platform tower with the six-discipline rail, the world strip 4,386 / 10,400, the witnesses ladder; solution: the type-machinery and concurrency retelling maps)",
+   "9.2": "SHIPPED — 10,995 words, 5 figures (the 22-row census board, the three battery benches, the register map OCA chs 1-6 / OCP chs 4-8 / AP chs 1-4; solution: the constructor-order trace, the lost-update trace)",
+   "9.R": "SHIPPED — 10,332 words, 5 figures, 12 exercises (the book map with the chapter census, the doorstep with the three doors — Spring / the JVM language family / the shelf's next book; solution: the synthesis strip 52,400, the exam-craft plate, the shelf at the close)"
+  },
+  "book_close": "THE BOOK CLOSE FLIP: javaProgramming.status -> 'complete' — 9 of 9 chapters, 38 lessons, ~300k words; the four-pole home (Core Java 12e + Thinking in Java 4e + Effective Java 3e + JCiP) closed whole; the census fold recorded (the ch.9 doorsteps seat folded into the review — 4 planned titles shipped as 3 lessons, the census 1,262 -> 1,261 with the fold honestly logged)",
+  "repair": "the scan answer-counter tightened (the prose 'standing answer: 8' false-positive class); two Z4 spot corrections (the red-green-refactor and arrange-act-assert strings live in 9.1 not 9.2 — PECS took the 9.2 spot)",
+  "verdicts": "verify-cs-jav-ch09 130/130 ALL GREEN (with the book-close Z5: status complete, 38 written, 0 planned, 0 chapters still planned); scoped tsc 0; lint 0; lib:pack PASS 724 lessons (+3); exam-coverage 767/767 (the fold recorded); toc 4,023/4,023; e2e-cs54 ALL PASS 3 light + 2 dark on prod-standalone — THE BOOK CLOSE battery",
+  "next": "THE SHELF RESUMES per the standing never-stop directive: the DBMS book waits at 2 of 10 with its ch.3 bank standing (bef7c00f — 'SQL: the Standard Voice', the SKS 7e ch.3 extract already banked), then the CS shelf's remaining planned books"
  }
 }

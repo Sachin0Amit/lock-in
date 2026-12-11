@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 09:22:13 (Asia/Kolkata)",
+  "generated": "2026-12-11 10:01:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34466,9 +34466,9 @@
         "discipline": "computer-science",
         "level": "First Java course → industrial Java fluency",
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 9,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -36660,16 +36660,196 @@
             "number": 9,
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
-            "summary": "The platform on one page (types → objects → type machinery → library → concurrency with the disciplines beside), the craft census (predict-the-output generics/exception questions, find-the-bug equality and race questions at exam level), and the doorsteps — Backend Engineering’s Spring ecosystem and the JVM’s modern language family named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Platform on One Page",
-              "The Craft Census",
-              "The Doorsteps: the Server Ecosystem"
+            "summary": "The synthesis: the platform on one page (the nine-chapter arc recited with every pinned witness, the disciplines beside it), the craft census at exam level (the 22-row table — eight predict-the-output shapes, eight find-the-bug traps, six recognition families — mapped onto the OCA/OCP registers), and the doorsteps — Spring's ecosystem, the JVM's language family, and the shelf's resumption. The book closes at 9 of 9 chapters, 38 lessons.",
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-platform-one-page",
+                "number": "9.1",
+                "title": "The Platform on One Page",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7838,
+                "readMins": 39,
+                "concepts": [
+                  "the book census: 9 chapters, 38 lessons (35 shipped + these three), the four-pole home complete; THE PLATFORM ARC RECITED: the JVM contract (ch.1) → the fundamental structures (ch.2) → the objects (ch.3) → the type machinery (ch.4) → the robustness machinery (ch.5) → the library spine (ch.6) → the concurrency craft (ch.7) → the effective craft (ch.8) → the synthesis (ch.9)",
+                  "the world census recited: 5 members, 3 trails (Kalsubai 1,646 m / Harishchandragad 1,422 m / Rajgad 1,318 m), the 4,386-meter roster; the fees 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, the honest mean 2,080 — the numbers that carried every chapter",
+                  "the type machinery and the robustness recited: the Guide discount 2,400 × 0.8 = 1,920 both guides (sum 3,840); the abstract Trip census DayTrip 500 × 12 = 6,000, Expedition 450 × 10 + 2,500 = 7,000, together 13,000; the refund walk 8 days → 500, 3 days → 250, day-of-departure refused; the ratings {4, 5, 4, 5, 3} sum 21 mean 4.2; the roster file 5 lines",
+                  "the library spine and the concurrency recited: the sorted walk Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 (firstKey Rajgad, lastKey Kalsubai); the guides filter 2 of 5 with fees 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1; the broken counter (each desk 1,000, the honest 2,000, the broken fewer-that-varies); the tiny walk 41 → 42/42 with one lost of the honest 43; the Futures merging 6,000 + 7,000 = 13,000",
+                  "the craft and the disciplines beside: the builder itinerary 500 × 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache −128 to 127 (100 true, 200 false); the six disciplines on one strip — catch or declare; the reverse close order; the 5 equals laws + the hash law; the five happens-before rules; the recipe; red-green-refactor. The platform on one page, honestly: what the reader now owns"
+                ],
+                "objectives": [
+                  "recite the platform arc chapter by chapter with one witness each",
+                  "recite the world census cold (the roster, the trails, the fees)",
+                  "walk the synthesis number strip and say which chapter owns each",
+                  "recite the six disciplines and name the chapter that taught each",
+                  "say what the reader now owns and what the doorsteps are"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e",
+                  "cs-jav-jcip",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "list": 2,
+                  "figure": 3,
+                  "callout": 6,
+                  "example": 2,
+                  "terms": 2,
+                  "table": 6,
+                  "equation": 6,
+                  "derivation": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "definition": 1,
+                  "insight": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "jav-craft-census",
+                "number": "9.2",
+                "title": "The Craft Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10995,
+                "readMins": 55,
+                "concepts": [
+                  "the exam census: everything the book taught, priced the way the registers ask it; THE EIGHT QUESTION SHAPES: the constructor order (chs 3-4), the dispatch (ch.4), the erasure verdict (ch.4), the close order + suppressed (ch.5), the pipeline laziness (ch.6), the lost update (ch.7), the Integer cache (ch.8), the boxed comparison (ch.8)",
+                  "THE PREDICT-THE-OUTPUT BATTERY: the constructor-order walk (the static counter to 5, the super rungs first); the dispatch verdict (a Member variable holding a Guide answering 1,920 through the override); the erasure verdict (both lists java.util.ArrayList at runtime); the close-order walk (two resources closed reverse, the suppressed rider)",
+                  "THE FIND-THE-BUG BATTERY: the empty catch (EJ 77); the forgotten close; the for-each remove (the ConcurrentModificationException); the blind Optional get; the null-returning find; the mutable key; the exposure bug; the this-escape — eight traps with their one-line fixes",
+                  "THE RECOGNITION BATTERY: override vs overload; checked vs unchecked; the O-table (ArrayList get O(1), HashSet contains O(1), TreeMap O(log n)); PECS; the five happens-before rules; the three concurrent collections; THE CENSUS TABLE: 8 shapes + 8 traps + 6 families = 22 rows, every row carrying its unit and its pinned witness",
+                  "the close: the OCA/OCP registers named for the whole book (the Java SE Programmer I covers chs 1-6; the Programmer II covers chs 4-8; the AP CS A units ride chs 1-4); the study method recited (the week plans of the eight reviews); the doorstep to the final review"
+                ],
+                "objectives": [
+                  "recite the eight question shapes and their chapters",
+                  "walk a constructor-order predict-the-output cold",
+                  "solve one trap from each battery and name its one-line fix",
+                  "recite the census table’s 22 rows with their witnesses",
+                  "map the book’s chapters onto the OCA/OCP/AP registers"
+                ],
+                "prerequisites": [
+                  "jav-platform-one-page"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e",
+                  "cs-jav-jcip",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 29,
+                  "callout": 5,
+                  "table": 9,
+                  "figure": 3,
+                  "terms": 1,
+                  "algorithm": 9,
+                  "example": 2,
+                  "list": 3,
+                  "equation": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 3,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "jav-unit-9-completion-review",
+                "number": "9.R",
+                "title": "Unit 9 Completion Review — and the Book Closes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10332,
+                "readMins": 52,
+                "concepts": [
+                  "the unit census: 2 content seats + review = 3 lessons; THE BOOK CLOSES at 9 of 9 / 38 lessons; the book census recited: the platform chapter (4 lessons), the vocabulary chapter (6), the objects chapter (4), the type machinery (4), the robustness machinery (4), the library spine (4), the concurrency craft (5), the effective craft (4), the synthesis (3)",
+                  "THE FOUR POLES CASHED: Core Java 12e (the reference arc), Thinking in Java 4e (the WHY pole), Effective Java 3e (the idioms), Java Concurrency in Practice (the craft) — the book’s provenance recited; THE SYNTHESIS STRIP: the whole book’s most-quoted witnesses on one bar — 4,386 the roster; 10,400 / 2,080 the fees; 1,920 the discount; 6,000 / 7,000 / 13,000 the trips; 500 / 250 the refunds; 21 / 4.2 the ratings; 2,000 / 43 the counter; 8,400 / 9,400 the itineraries — the strip’s sum 52,400",
+                  "the unit review: the platform-on-one-page walk and the craft census recited; the exam craft: one worked predict-the-output, one find-the-bug, one recognition — each a 4+ step chain; the OCA/OCP registers named",
+                  "THE DOORSTEPS: Backend Engineering’s Spring ecosystem (the dependency-injection world of 8.1 cashed into the framework; the annotations of 5.3 cashed into the wiring); the JVM’s modern language family named — Kotlin, Groovy, Scala (the same bytecode, the same platform)",
+                  "THE CLOSE: the shelf resumes — the DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc); the CS shelf’s remaining planned books continue per the standing never-stop directive; the reader’s hand-off — the server doorstep, the idioms in production, the next book; the book’s last word priced on the world that carried it"
+                ],
+                "objectives": [
+                  "recite the book census chapter by chapter (4+6+4+4+4+4+5+4+3 = 38)",
+                  "recite the four poles and the synthesis strip (the 52,400 sum)",
+                  "solve one exam shape from each battery cold",
+                  "walk the doorsteps and choose a road",
+                  "say where the shelf goes next (the DBMS resumption)"
+                ],
+                "prerequisites": [
+                  "jav-platform-one-page",
+                  "jav-craft-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e",
+                  "cs-jav-jcip",
+                  "cs-jav-tij4e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "example": 2,
+                  "figure": 2,
+                  "table": 2,
+                  "callout": 4,
+                  "terms": 2,
+                  "equation": 1,
+                  "list": 6,
+                  "algorithm": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 29165
           }
         ]
       },
@@ -85239,14 +85419,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 631,
-      "totalLines": 586025,
+      "srcFilesTracked": 632,
+      "totalLines": 589923,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 543278,
+        "src/data/library (content model + books)": 547176,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -157213,35 +157393,227 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2c4996cea57aadb9af7544bae8ff81e3e1b0563d",
+      "short": "2c4996ce",
+      "date": "2026-12-11 03:52",
+      "message": "cs-author: jav ch.8 closed 4-of-4 — 'The Effective Craft': 8.1 The Creation Idioms (10,111 words — the five static-factory wins with Trail.of on the 4,386 roster, the telescoping problem 2 -> 4 -> 6 with the ambiguous 4-arg call, THE BUILDER WALK with the itinerary 500 x 12 = 6,000 + 2,400 = 8,400, the with-pattern sibling 9,400, RosterMath the private-door utility, the DI verdict, the unnecessary objects, the obsolete reference, the cleaner verdict, THE INTEGER CACHE -128 to 127 with 100-true/200-false), 8.2 The Immutability Playbook (9,641 words — the EJ item 17 recipe promoted from 7.3 into the creation craft, the benefits census, THE EXPOSURE BUG with the copy-in copy-out wall, the equals/hashCode craft deepened with the 5 laws + the hash law, the record verdict, the with-pattern), 8.3 The Pitfalls Census and the Ecosystem (10,850 words — the six traps with their fixes: the null return vs the Optional door, empty never null, the boxed comparison, the quadratic concatenation vs the linear StringBuilder, the float exactness 0.1 + 0.2 = 0.30000000000000004, the hidden varargs array; Maven 2004 / Gradle 2012, the JUnit @Test census with arrange-act-assert and red-green-refactor, the coverage honesty), 8.R the Unit 8 Completion Review (11,338 words, 12 exercises); quiz keys [1,4,2,2,0]/[4,3,1,0,2]/[0,3,4,1,1]/[4,3,1,2,0] banked-disjoint against the 180-tuple ledger (2 of the LAST 3 free all-distinct permutations); verify-cs-jav-ch08 168/168 ALL GREEN, scoped tsc 0, lint 0, lib:pack PASS 721 lessons (+4), exam-coverage 767/767, toc 4,023/4,023, e2e-cs53 ALL PASS 4 light + 2 dark on prod-standalone; the eighth recycle ridden mid-swarm zero-loss (the bank was pushed first); seven 68-char unbreakable builder chains in 8R reworded at the WIP source after the 390 catch; the book stands 8 of 9 chapters, 35 lessons; pointer -> RUN 54 jav ch.9 — THE BOOK CLOSE",
+      "filesChanged": 25,
+      "insertions": 8921,
+      "deletions": 58,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 480,
+          "del": 34
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav81-a.ts",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav81-b.ts",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav81-c.ts",
+          "add": 512,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav82-a.ts",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav82-b.ts",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav82-c.ts",
+          "add": 470,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav83-a.ts",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav83-b.ts",
+          "add": 312,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav83-c.ts",
+          "add": 454,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav8R-a.ts",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav8R-b.ts",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch08-wip/part-jav8R-c.ts",
+          "add": 449,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs53.py",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs53.sh",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs53.py",
+          "add": 122,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch08.ts",
+          "add": 277,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-08.ts",
+          "add": 3909,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea092fe0dc1a5bde29973bcd3262ebc9ffd8c2aa",
+      "short": "ea092fe0",
+      "date": "2026-12-11 03:55",
+      "message": "cs: RUN 54 bank — jav ch.9 'The Synthesis and the Doorstep' (THE BOOK CLOSE chapter): pins_jav9.py 32/32 ALL GREEN (the full eight-chapter arc recited with every pinned witness: the platform arc ch.1-9, the world census 4,386 / 10,400 / 2,080, the type machinery 1,920 / 3,840 / 6,000 / 7,000 / 13,000, the robustness 500 / 250 / refused / 21 / 4.2, the library spine the sorted walk / 4,800 / Pune 2 Delhi 2 Nashik 1, the concurrency the counter 2,000 / the tiny walk the honest 43 / the Futures 13,000, the craft 8,400 / 9,400 / the Integer cache; the craft census — 8 predict-the-output shapes + 8 find-the-bug traps + 6 recognition families = 22 rows; the synthesis strip summing the twelve most-quoted witnesses to 52,400; the book census 4+6+4+4+4+4+5+4+3 = 38 lessons; the four poles recited; the doorsteps Spring / Kotlin / Groovy / Scala; the DBMS resumption 2 of 10 with the ch.3 bank standing — the engine caught a C06 tuple-syntax slip and the 52,000-vs-52,400 sum, and 3 key collisions re-pinned: 9.1 [0,1,1,2,3] / 9.2 [3,0,0,1,2] / 9.R [1,2,2,0,4]); COMMON_SPEC + three seat specs (ground: all four poles); book.ts ch.9 TOC repair (Unit 9 Completion Review appended, shelf census 1,261 -> 1,262, exam-coverage 767/767)",
+      "filesChanged": 9,
+      "insertions": 283,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/pins-jav9.txt",
+          "add": 34,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/spec-jav91.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/spec-jav92.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/spec-jav9R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav9.py",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 155,
+    "chaptersWritten": 156,
     "chaptersInProgress": 0,
-    "lessonsWritten": 721,
-    "wordsAuthored": 5320571,
-    "termsDefined": 7152,
-    "quizItems": 3605,
-    "exerciseQuestions": 8039,
+    "lessonsWritten": 724,
+    "wordsAuthored": 5349736,
+    "termsDefined": 7183,
+    "quizItems": 3620,
+    "exerciseQuestions": 8063,
     "blockTotals": {
-      "para": 16639,
-      "callout": 4866,
-      "heading": 4863,
-      "list": 776,
-      "terms": 1067,
+      "para": 16718,
+      "callout": 4881,
+      "heading": 4879,
+      "list": 787,
+      "terms": 1072,
       "image": 67,
-      "equation": 1003,
-      "figure": 2329,
-      "derivation": 1282,
-      "table": 1495,
-      "example": 2933,
-      "quiz": 721,
-      "exercises": 724,
-      "formula": 2289,
-      "algorithm": 397,
+      "equation": 1011,
+      "figure": 2337,
+      "derivation": 1285,
+      "table": 1512,
+      "example": 2939,
+      "quiz": 724,
+      "exercises": 727,
+      "formula": 2290,
+      "algorithm": 409,
       "glossary": 2,
       "definition": 2
     }

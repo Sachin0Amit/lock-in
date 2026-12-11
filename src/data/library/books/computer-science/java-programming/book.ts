@@ -3,12 +3,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-8 COMPLETE (CS RUNS 46-53, 2026-12-10/11:
- *   the platform, vocabulary, objects, type machinery, robustness,
- *   library-spine, concurrency and effective-craft chapters —
- *   35 lessons). Chapter 9 planned (the synthesis). The DBMS
- *   book is PAUSED per the owner directive (2 of 10 chapters,
- *   ch.3 banked for its next fire).
+ * STATUS: COMPLETE — 9 of 9 chapters, 38 lessons (CS RUNS 46-54,
+ *   2026-12-10/11: the platform, vocabulary, objects, type
+ *   machinery, robustness, library-spine, concurrency,
+ *   effective-craft and synthesis chapters — the four-pole
+ *   home closed whole). The DBMS book is PAUSED per the owner
+ *   directive (2 of 10 chapters, ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -42,6 +42,7 @@ import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
 import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -52,21 +53,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The platform on one page (types → objects → type machinery → library → concurrency with the disciplines beside), the craft census (predict-the-output generics/exception questions, find-the-bug equality and race questions at exam level), and the doorsteps — Backend Engineering\u2019s Spring ecosystem and the JVM\u2019s modern language family named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Platform on One Page',
-      'The Craft Census',
-      'The Doorsteps: the Server Ecosystem',
-      'Unit 9 Completion Review',
-    ],
-  },
+  chapter9,
 ]
 
 export const javaProgramming: Book = {
@@ -77,7 +64,7 @@ export const javaProgramming: Book = {
   level: 'First Java course → industrial Java fluency',
   description:
     'The four-pole Java home (Core Java\u2019s reference arc, Thinking in Java\u2019s WHY pole, Effective Java\u2019s idioms, Java Concurrency in Practice\u2019s craft — all Drive-extracted). The JVM\u2019s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics\u2019 type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model\u2019s happens-before, immutability\u2019s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering\u2019s server ecosystem.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#ea580c', '#c2410c'],
   chapters,
 }
