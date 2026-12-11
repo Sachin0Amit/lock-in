@@ -25,23 +25,23 @@ const eng4Tri = (x: number, y: number, dir: string, color: string): string => {
 /* F1 — the four-cell wheel: four annular quarters around a hub, corner job cards */
 const svgFourCells = eng3Svg(720, 300, 'The four-cell wheel of the English article: four quarters for a, an, the and the zero article around a centre hub reading one noun one decision, with four corner cards carrying the job of each cell', [
   eng3Box(10, 10, 700, 280, c31.paper, c31.teal, 12),
-  eng3T(360, 32, 'THE ARTICLE\u2019S FOUR CELLS \u2014 ONE DECISION PER NOUN', 12.5, c31.tealInk, 'middle', '700'),
+  eng3T(360, 30, 'THE ARTICLE\u2019S FOUR CELLS \u2014 ONE DECISION PER NOUN', 12.5, c31.tealInk, 'middle', '700'),
   `<path d="M 360 42 A 118 118 0 0 1 478 160 L 402 160 A 42 42 0 0 0 360 118 Z" fill="${c31.panel}" stroke="${c31.green}" stroke-width="2"/>`,
   `<path d="M 478 160 A 118 118 0 0 1 360 278 L 360 202 A 42 42 0 0 0 402 160 Z" fill="${c31.panel2}" stroke="${c31.orange}" stroke-width="2"/>`,
   `<path d="M 360 278 A 118 118 0 0 1 242 160 L 298 160 A 42 42 0 0 0 360 202 Z" fill="${c31.white}" stroke="${c31.mid}" stroke-width="2"/>`,
   `<path d="M 242 160 A 118 118 0 0 1 360 42 L 360 118 A 42 42 0 0 0 298 160 Z" fill="${c31.panel}" stroke="${c31.teal}" stroke-width="2"/>`,
   `<circle cx="360" cy="160" r="42" fill="${c31.white}" stroke="${c31.teal}" stroke-width="2"/>`,
-  eng3T(360, 156, 'one noun,', 10, c31.ink),
-  eng3T(360, 171, 'one decision', 10, c31.ink),
+  eng3T(360, 156, 'one noun,', 11, c31.ink),
+  eng3T(360, 172, 'one decision', 11, c31.ink),
   eng3T(420, 104, 'a', 15, c31.ink, 'middle', '700'),
   eng3T(300, 104, 'an', 15, c31.ink, 'middle', '700'),
   eng3T(420, 224, 'the', 15, c31.ink, 'middle', '700'),
   eng3T(300, 224, 'zero', 15, c31.ink, 'middle', '700'),
-  eng3Box(24, 34, 168, 54, c31.white, c31.teal, 6),
+  eng3Box(24, 38, 168, 54, c31.white, c31.teal, 6),
   eng3T(108, 52, 'an \u2014 the same job as a,', 9.5, c31.ink),
   eng3T(108, 66, 'but the first sound', 9.5, c31.ink),
   eng3T(108, 80, 'is a vowel', 9.5, c31.ink),
-  eng3Box(528, 34, 168, 54, c31.white, c31.green, 6),
+  eng3Box(528, 38, 168, 54, c31.white, c31.green, 6),
   eng3T(612, 52, 'a \u2014 one countable noun,', 9.5, c31.ink),
   eng3T(612, 66, 'new to the listener,', 9.5, c31.ink),
   eng3T(612, 80, 'consonant sound', 9.5, c31.ink),
@@ -93,7 +93,7 @@ const svgSoundPanel = eng3Svg(740, 260, 'The sound panel: three an words on the 
   eng3T(535, 226, 'on- sounds like wun \u2014 a consonant first', 9.5, c31.amber),
   `<circle cx="655" cy="212" r="14" fill="${c31.panel}" stroke="${c31.amber}" stroke-width="2"/>`,
   eng3T(655, 216, 'w', 10.5, c31.amber, 'middle', '700'),
-  eng3T(370, 244, 'six words, one question \u2014 what SOUND comes first? never what letter comes first', 10, c31.ink),
+  eng3T(370, 246, 'six words, one question \u2014 what SOUND comes first? never what letter comes first', 10, c31.ink),
 ])
 
 const b34Open: Block[] = [
@@ -358,7 +358,7 @@ const svgSlipBoard = eng3Svg(760, 280, 'The slip board: six rows pairing a commo
   eng3Box(40, 216, 320, 28, c31.white, c31.red, 6), eng3T(200, 234, 'the man is mortal', 10, c31.ink),
   eng3Line(365, 230, 408, 230, c31.mid, 2), eng4Tri(410, 230, 'right', c31.mid),
   eng3Box(415, 216, 305, 28, c31.white, c31.tealInk, 6), eng3T(567, 234, 'Man is mortal \u2014 generics take zero', 10, c31.ink),
-  eng3T(380, 254, 'system slips from the mother tongue\u2019s map (L1 transfer) \u2014 corrected with affection, drilled with method', 9.5, c31.ink),
+  eng3T(380, 260, 'system slips from the mother tongue\u2019s map (L1 transfer) \u2014 corrected with affection, drilled with method', 9.5, c31.ink),
 ])
 
 const svgTowerPlace = eng3Svg(740, 260, 'Six time phrases dropped onto their tiers: at dawn and at noon on the clock-times tier, on Friday and on 15 August on the days tier, in December and in 2027 on the months tier, the span of each phrase picking its tier', [

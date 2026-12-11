@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 00:11:26 (Asia/Kolkata)",
+  "generated": "2026-12-12 01:13:43 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -161406,6 +161406,38 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "1afc23e3ca43ba462d4afa44e47909d4ffe37dfe",
+      "short": "1afc23e3",
+      "date": "2026-12-11 18:41",
+      "message": "merge follow-up: WORK_INVENTORY regenerated on the merged line",
+      "filesChanged": 1,
+      "insertions": 797,
+      "deletions": 33,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 797,
+          "del": 33
+        }
+      ]
+    },
+    {
+      "sha": "b92bf90abf8e69e6f0dadbe5e248f8ecc02eb194",
+      "short": "b92bf90a",
+      "date": "2026-12-11 18:41",
+      "message": "HSS RUN 13: the push record — close pushed clean 201c1361..1afc23e3 after the FIRST-SHIPPED-STANDS merge (verify-wh-ch08 re-run 141/141 on the merged tree); ls-remote == HEAD verified",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {

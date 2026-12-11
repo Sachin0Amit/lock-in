@@ -132,11 +132,11 @@ const svgFunctions = eng3Svg(720, 320, 'The three-function map with three column
   eng3Box(280, 54, 160, 28, c31.white, c31.teal, 6), eng3T(360, 73, 'OBLIGATION', 12, c31.ink, 'middle', '700'),
   eng3Box(500, 54, 160, 28, c31.white, c31.teal, 6), eng3T(580, 73, 'PROBABILITY', 12, c31.ink, 'middle', '700'),
   eng3Box(75, 96, 130, 28, c31.white, c31.mid, 6), eng3T(140, 114, 'can', 11.5, c31.ink, 'middle', '700'),
-  eng3Box(75, 132, 130, 28, c31.white, c31.mid, 6), eng3T(140, 150, 'could', 11.5, c31.ink, 'middle', '700'), rungDisc(196, 136, '\u00d72', c31.amber),
-  eng3Box(75, 168, 130, 28, c31.white, c31.mid, 6), eng3T(140, 186, 'may', 11.5, c31.ink, 'middle', '700'), rungDisc(196, 172, '\u00d72', c31.amber),
-  eng3Box(295, 96, 130, 28, c31.white, c31.amber, 6), eng3T(360, 114, 'must', 11.5, c31.ink, 'middle', '700'), rungDisc(416, 100, '\u00d72', c31.amber),
+  eng3Box(75, 132, 130, 28, c31.white, c31.mid, 6), eng3T(140, 150, 'could', 11.5, c31.ink, 'middle', '700'), rungDisc(222, 146, '\u00d72', c31.amber),
+  eng3Box(75, 168, 130, 28, c31.white, c31.mid, 6), eng3T(140, 186, 'may', 11.5, c31.ink, 'middle', '700'), rungDisc(222, 182, '\u00d72', c31.amber),
+  eng3Box(295, 96, 130, 28, c31.white, c31.amber, 6), eng3T(360, 114, 'must', 11.5, c31.ink, 'middle', '700'), rungDisc(442, 110, '\u00d72', c31.amber),
   eng3Box(295, 132, 130, 28, c31.white, c31.amber, 6), eng3T(360, 150, 'should', 11.5, c31.ink, 'middle', '700'),
-  eng3Box(295, 168, 130, 28, c31.white, c31.amber, 6), eng3T(360, 186, 'shall', 11.5, c31.ink, 'middle', '700'), rungDisc(416, 172, '\u00d72', c31.amber),
+  eng3Box(295, 168, 130, 28, c31.white, c31.amber, 6), eng3T(360, 186, 'shall', 11.5, c31.ink, 'middle', '700'), rungDisc(442, 182, '\u00d72', c31.amber),
   eng3Box(295, 204, 130, 28, c31.panel, c31.tealInk, 6), eng3T(360, 222, 'have to \u2014 semi-modal', 10.5, c31.ink, 'middle', '700'),
   eng3Box(515, 96, 130, 28, c31.white, c31.teal, 6), eng3T(580, 114, 'will', 11.5, c31.ink, 'middle', '700'),
   eng3Box(515, 132, 130, 28, c31.white, c31.teal, 6), eng3T(580, 150, 'would', 11.5, c31.ink, 'middle', '700'),
@@ -281,7 +281,7 @@ const svgRewrite = eng3Svg(720, 260, 'The ladder rewrite panel: the bare demand 
   eng3T(467, 128, 'WOULD', 12, c31.ink, 'middle', '700'), eng3T(467, 142, '"Would you mind lending it?"', 10.5, c31.amber),
   eng3Box(556, 52, 148, 46, c31.white, c31.orange, 8), rungDisc(572, 67, '4', c31.orange),
   eng3T(630, 80, 'MIGHT', 12, c31.ink, 'middle', '700'), eng3T(630, 94, '"Might I borrow your pen?"', 10.5, c31.orange),
-  eng3T(400, 248, 'the bare demand \u2014 "Give me your pen." \u2014 stands OFF the ladder', 10.5, c31.tealInk),
+  eng3T(400, 244, 'the bare demand \u2014 "Give me your pen." \u2014 stands OFF the ladder', 10.5, c31.tealInk),
 ])
 
 const b31Ex: Block = { kind: 'exercises', title: 'The register \u2014 fifteen questions', sets: [
@@ -369,7 +369,7 @@ const svgDistance = eng3Svg(720, 260, 'A horizontal distance-from-reality axis f
   eng3T(360, 40, 'THE DISTANCE-FROM-REALITY AXIS', 14, c31.tealInk, 'middle', '700'),
   eng3Line(70, 150, 650, 150, c31.ink, 2.5),
   eng3Line(650, 144, 664, 150, c31.ink, 2.5), eng3Line(650, 156, 664, 150, c31.ink, 2.5),
-  eng3T(684, 155, 'farther', 11.5, c31.ink, 'end'),
+  eng3T(684, 133, 'farther', 11.5, c31.ink, 'end'),
   eng3Dot(130, 150, 9, c31.mid), eng3T(130, 136, '0', 11.5, c31.ink, 'middle', '700'),
   eng3Dot(270, 150, 9, c31.mid), eng3T(270, 136, '1', 11.5, c31.ink, 'middle', '700'),
   eng3Dot(410, 150, 9, c31.amber), eng3T(410, 136, '2', 11.5, c31.ink, 'middle', '700'),
@@ -617,8 +617,8 @@ const svgShiftMap = eng3Svg(740, 260, 'The six time-and-place shifts as arrow pa
 ])
 function const6Shifts(): string {
   const rows: Array<[string, string, number]> = [
-    ['now', 'then', 96], ['today', 'that day', 122], ['here', 'there', 148],
-    ['this', 'that', 174], ['tomorrow', 'the next day', 200], ['yesterday', 'the day before', 226],
+    ['now', 'then', 92], ['today', 'that day', 116], ['here', 'there', 140],
+    ['this', 'that', 164], ['tomorrow', 'the next day', 188], ['yesterday', 'the day before', 212],
   ]
   return rows.map(([a, b, y]) =>
     eng3Box(90, y - 14, 120, 26, c31.white, c31.mid, 6) + eng3T(150, y + 4, a, 12, c31.ink)
@@ -637,14 +637,14 @@ const svgSeesaw = eng3Svg(700, 280, 'The polarity seesaw with two beams: a posit
   eng3Line(370, 190, 550, 190, c31.amber, 2.5), eng3Dot(460, 202, 6, c31.amber),
   eng3Box(280, 216, 120, 30, c31.white, c31.amber, 6), eng3T(340, 236, 'You aren\u2019t late', 11, c31.ink),
   eng3Box(490, 216, 120, 30, c31.panel, c31.mid, 6), eng3T(550, 236, 'are you?', 11, c31.ink),
-  eng3T(460, 202, '\u2212 statement \u2192 + tag', 11.5, c31.ink, 'middle', '700'),
+  eng3T(460, 176, '\u2212 statement \u2192 + tag', 11.5, c31.ink, 'middle', '700'),
   const3Laws(),
 ])
 function const3Laws(): string {
   const laws: Array<[string, number]> = [
-    ['1. polarity flips', 66], ['2. copy the auxiliary (or do/does/did)', 84], ['3. pronoun matches the subject', 102],
+    ['1. polarity flips', 74], ['2. copy the auxiliary (or do/does/did)', 92], ['3. pronoun matches the subject', 110],
   ]
-  return eng3Box(40, 56, 180, 60, c31.panel, c31.mid, 6) + laws.map(([s, y]) => eng3T(46, y, s, 9.5, c31.ink, 'start')).join('')
+  return eng3Box(470, 56, 200, 60, c31.panel, c31.mid, 6) + laws.map(([s, y]) => eng3T(478, y, s, 10, c31.ink, 'start')).join('')
 }
 
 /* F4 — the four specials panel */
@@ -886,23 +886,23 @@ const eng4Tri = (x: number, y: number, dir: string, color: string): string => {
 /* F1 — the four-cell wheel: four annular quarters around a hub, corner job cards */
 const svgFourCells = eng3Svg(720, 300, 'The four-cell wheel of the English article: four quarters for a, an, the and the zero article around a centre hub reading one noun one decision, with four corner cards carrying the job of each cell', [
   eng3Box(10, 10, 700, 280, c31.paper, c31.teal, 12),
-  eng3T(360, 32, 'THE ARTICLE\u2019S FOUR CELLS \u2014 ONE DECISION PER NOUN', 12.5, c31.tealInk, 'middle', '700'),
+  eng3T(360, 30, 'THE ARTICLE\u2019S FOUR CELLS \u2014 ONE DECISION PER NOUN', 12.5, c31.tealInk, 'middle', '700'),
   `<path d="M 360 42 A 118 118 0 0 1 478 160 L 402 160 A 42 42 0 0 0 360 118 Z" fill="${c31.panel}" stroke="${c31.green}" stroke-width="2"/>`,
   `<path d="M 478 160 A 118 118 0 0 1 360 278 L 360 202 A 42 42 0 0 0 402 160 Z" fill="${c31.panel2}" stroke="${c31.orange}" stroke-width="2"/>`,
   `<path d="M 360 278 A 118 118 0 0 1 242 160 L 298 160 A 42 42 0 0 0 360 202 Z" fill="${c31.white}" stroke="${c31.mid}" stroke-width="2"/>`,
   `<path d="M 242 160 A 118 118 0 0 1 360 42 L 360 118 A 42 42 0 0 0 298 160 Z" fill="${c31.panel}" stroke="${c31.teal}" stroke-width="2"/>`,
   `<circle cx="360" cy="160" r="42" fill="${c31.white}" stroke="${c31.teal}" stroke-width="2"/>`,
-  eng3T(360, 156, 'one noun,', 10, c31.ink),
-  eng3T(360, 171, 'one decision', 10, c31.ink),
+  eng3T(360, 156, 'one noun,', 11, c31.ink),
+  eng3T(360, 172, 'one decision', 11, c31.ink),
   eng3T(420, 104, 'a', 15, c31.ink, 'middle', '700'),
   eng3T(300, 104, 'an', 15, c31.ink, 'middle', '700'),
   eng3T(420, 224, 'the', 15, c31.ink, 'middle', '700'),
   eng3T(300, 224, 'zero', 15, c31.ink, 'middle', '700'),
-  eng3Box(24, 34, 168, 54, c31.white, c31.teal, 6),
+  eng3Box(24, 38, 168, 54, c31.white, c31.teal, 6),
   eng3T(108, 52, 'an \u2014 the same job as a,', 9.5, c31.ink),
   eng3T(108, 66, 'but the first sound', 9.5, c31.ink),
   eng3T(108, 80, 'is a vowel', 9.5, c31.ink),
-  eng3Box(528, 34, 168, 54, c31.white, c31.green, 6),
+  eng3Box(528, 38, 168, 54, c31.white, c31.green, 6),
   eng3T(612, 52, 'a \u2014 one countable noun,', 9.5, c31.ink),
   eng3T(612, 66, 'new to the listener,', 9.5, c31.ink),
   eng3T(612, 80, 'consonant sound', 9.5, c31.ink),
@@ -954,7 +954,7 @@ const svgSoundPanel = eng3Svg(740, 260, 'The sound panel: three an words on the 
   eng3T(535, 226, 'on- sounds like wun \u2014 a consonant first', 9.5, c31.amber),
   `<circle cx="655" cy="212" r="14" fill="${c31.panel}" stroke="${c31.amber}" stroke-width="2"/>`,
   eng3T(655, 216, 'w', 10.5, c31.amber, 'middle', '700'),
-  eng3T(370, 244, 'six words, one question \u2014 what SOUND comes first? never what letter comes first', 10, c31.ink),
+  eng3T(370, 246, 'six words, one question \u2014 what SOUND comes first? never what letter comes first', 10, c31.ink),
 ])
 
 const b34Open: Block[] = [
@@ -1219,7 +1219,7 @@ const svgSlipBoard = eng3Svg(760, 280, 'The slip board: six rows pairing a commo
   eng3Box(40, 216, 320, 28, c31.white, c31.red, 6), eng3T(200, 234, 'the man is mortal', 10, c31.ink),
   eng3Line(365, 230, 408, 230, c31.mid, 2), eng4Tri(410, 230, 'right', c31.mid),
   eng3Box(415, 216, 305, 28, c31.white, c31.tealInk, 6), eng3T(567, 234, 'Man is mortal \u2014 generics take zero', 10, c31.ink),
-  eng3T(380, 254, 'system slips from the mother tongue\u2019s map (L1 transfer) \u2014 corrected with affection, drilled with method', 9.5, c31.ink),
+  eng3T(380, 260, 'system slips from the mother tongue\u2019s map (L1 transfer) \u2014 corrected with affection, drilled with method', 9.5, c31.ink),
 ])
 
 const svgTowerPlace = eng3Svg(740, 260, 'Six time phrases dropped onto their tiers: at dawn and at noon on the clock-times tier, on Friday and on 15 August on the days tier, in December and in 2027 on the months tier, the span of each phrase picking its tier', [

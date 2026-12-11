@@ -4845,3 +4845,5 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 
 **Deferral:** harnesses → assembly → verifier → gates → close all recorded in the pointer for RUN 12, rasters FIRST (no gate can honestly pass with the six raster-on-disk pins unmet).
 **Ledgers:** WORKLOG +PROGRESS +SOURCE_LOG +DETAILED_LOG +WORK_INVENTORY (regenerated); pointer → RUN 12.
+## 2026-12-12 — LANG RUN 8 (job 556586): english ch.3 gate-battery riders paid (e2e 156/156, audit 0x4 after 7 fixes, VLM ch.3 64 crops + ch.2 40 crops with 2 real fixes re-verified); ch.4 deferred to RUN 9 (time-budget law)
+

@@ -41,8 +41,8 @@ const svgShiftMap = eng3Svg(740, 260, 'The six time-and-place shifts as arrow pa
 ])
 function const6Shifts(): string {
   const rows: Array<[string, string, number]> = [
-    ['now', 'then', 96], ['today', 'that day', 122], ['here', 'there', 148],
-    ['this', 'that', 174], ['tomorrow', 'the next day', 200], ['yesterday', 'the day before', 226],
+    ['now', 'then', 92], ['today', 'that day', 116], ['here', 'there', 140],
+    ['this', 'that', 164], ['tomorrow', 'the next day', 188], ['yesterday', 'the day before', 212],
   ]
   return rows.map(([a, b, y]) =>
     eng3Box(90, y - 14, 120, 26, c31.white, c31.mid, 6) + eng3T(150, y + 4, a, 12, c31.ink)
@@ -61,14 +61,14 @@ const svgSeesaw = eng3Svg(700, 280, 'The polarity seesaw with two beams: a posit
   eng3Line(370, 190, 550, 190, c31.amber, 2.5), eng3Dot(460, 202, 6, c31.amber),
   eng3Box(280, 216, 120, 30, c31.white, c31.amber, 6), eng3T(340, 236, 'You aren\u2019t late', 11, c31.ink),
   eng3Box(490, 216, 120, 30, c31.panel, c31.mid, 6), eng3T(550, 236, 'are you?', 11, c31.ink),
-  eng3T(460, 202, '\u2212 statement \u2192 + tag', 11.5, c31.ink, 'middle', '700'),
+  eng3T(460, 176, '\u2212 statement \u2192 + tag', 11.5, c31.ink, 'middle', '700'),
   const3Laws(),
 ])
 function const3Laws(): string {
   const laws: Array<[string, number]> = [
-    ['1. polarity flips', 66], ['2. copy the auxiliary (or do/does/did)', 84], ['3. pronoun matches the subject', 102],
+    ['1. polarity flips', 74], ['2. copy the auxiliary (or do/does/did)', 92], ['3. pronoun matches the subject', 110],
   ]
-  return eng3Box(40, 56, 180, 60, c31.panel, c31.mid, 6) + laws.map(([s, y]) => eng3T(46, y, s, 9.5, c31.ink, 'start')).join('')
+  return eng3Box(470, 56, 200, 60, c31.panel, c31.mid, 6) + laws.map(([s, y]) => eng3T(478, y, s, 10, c31.ink, 'start')).join('')
 }
 
 /* F4 — the four specials panel */

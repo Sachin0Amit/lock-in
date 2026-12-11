@@ -1624,3 +1624,16 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs59.sh
 !/tsconfig.ds-ch04.json
 !/scripts/pins_ds5.py
+
+# LANG RUN 8 (english ch.3 riders + ch.2 crop sweep, 2026-12-12): e2e generator + probes + driver + live census + overlap audit + vlm sweep/audit + ledger writer
+!/scripts/gen-eng-ch3-e2e.py
+!/scripts/e2e-eng-31.page.js
+!/scripts/e2e-eng-32.page.js
+!/scripts/e2e-eng-33.page.js
+!/scripts/e2e-eng-34.page.js
+!/scripts/e2e-eng-ch3.sh
+!/scripts/census-eng-ch3.sh
+!/scripts/audit-eng-ch3-svg.sh
+!/scripts/sweep_vlm_engch3.sh
+!/scripts/audit_vlm_engch3.sh
+!/scripts/log_lang8.py

@@ -129,7 +129,7 @@ const svgErrorLogLayout = eng2DSvg(720, 260, 'The error log ledger: five field c
   eng2DT(350, 112, 'spot-the-error', 11, c21d.ink),
   eng2DT(475, 112, 'chose past simple', 11, c21d.red),
   eng2DT(600, 112, 'back to day 1', 11, c21d.orange),
-  eng2DT(100, 130, 'the ledger row the miss earned', 9.5, c21d.tealInk),
+  eng2DT(100, 150, 'the ledger row the miss earned', 9.5, c21d.tealInk),
   eng2DT(360, 170, 'every miss gets a dated row \u2014 the date makes the reschedule a PROMISE, not a mood', 11, c21d.ink, 'middle'),
   eng2DT(360, 200, 'the log turns \u201cI keep getting this wrong\u201d into a queue with dates on it', 11, c21d.tealInk, 'middle'),
 ])

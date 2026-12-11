@@ -40,7 +40,7 @@ const svgDistance = eng3Svg(720, 260, 'A horizontal distance-from-reality axis f
   eng3T(360, 40, 'THE DISTANCE-FROM-REALITY AXIS', 14, c31.tealInk, 'middle', '700'),
   eng3Line(70, 150, 650, 150, c31.ink, 2.5),
   eng3Line(650, 144, 664, 150, c31.ink, 2.5), eng3Line(650, 156, 664, 150, c31.ink, 2.5),
-  eng3T(684, 155, 'farther', 11.5, c31.ink, 'end'),
+  eng3T(684, 133, 'farther', 11.5, c31.ink, 'end'),
   eng3Dot(130, 150, 9, c31.mid), eng3T(130, 136, '0', 11.5, c31.ink, 'middle', '700'),
   eng3Dot(270, 150, 9, c31.mid), eng3T(270, 136, '1', 11.5, c31.ink, 'middle', '700'),
   eng3Dot(410, 150, 9, c31.amber), eng3T(410, 136, '2', 11.5, c31.ink, 'middle', '700'),

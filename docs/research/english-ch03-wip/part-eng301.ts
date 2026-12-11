@@ -89,11 +89,11 @@ const svgFunctions = eng3Svg(720, 320, 'The three-function map with three column
   eng3Box(280, 54, 160, 28, c31.white, c31.teal, 6), eng3T(360, 73, 'OBLIGATION', 12, c31.ink, 'middle', '700'),
   eng3Box(500, 54, 160, 28, c31.white, c31.teal, 6), eng3T(580, 73, 'PROBABILITY', 12, c31.ink, 'middle', '700'),
   eng3Box(75, 96, 130, 28, c31.white, c31.mid, 6), eng3T(140, 114, 'can', 11.5, c31.ink, 'middle', '700'),
-  eng3Box(75, 132, 130, 28, c31.white, c31.mid, 6), eng3T(140, 150, 'could', 11.5, c31.ink, 'middle', '700'), rungDisc(196, 136, '\u00d72', c31.amber),
-  eng3Box(75, 168, 130, 28, c31.white, c31.mid, 6), eng3T(140, 186, 'may', 11.5, c31.ink, 'middle', '700'), rungDisc(196, 172, '\u00d72', c31.amber),
-  eng3Box(295, 96, 130, 28, c31.white, c31.amber, 6), eng3T(360, 114, 'must', 11.5, c31.ink, 'middle', '700'), rungDisc(416, 100, '\u00d72', c31.amber),
+  eng3Box(75, 132, 130, 28, c31.white, c31.mid, 6), eng3T(140, 150, 'could', 11.5, c31.ink, 'middle', '700'), rungDisc(222, 146, '\u00d72', c31.amber),
+  eng3Box(75, 168, 130, 28, c31.white, c31.mid, 6), eng3T(140, 186, 'may', 11.5, c31.ink, 'middle', '700'), rungDisc(222, 182, '\u00d72', c31.amber),
+  eng3Box(295, 96, 130, 28, c31.white, c31.amber, 6), eng3T(360, 114, 'must', 11.5, c31.ink, 'middle', '700'), rungDisc(442, 110, '\u00d72', c31.amber),
   eng3Box(295, 132, 130, 28, c31.white, c31.amber, 6), eng3T(360, 150, 'should', 11.5, c31.ink, 'middle', '700'),
-  eng3Box(295, 168, 130, 28, c31.white, c31.amber, 6), eng3T(360, 186, 'shall', 11.5, c31.ink, 'middle', '700'), rungDisc(416, 172, '\u00d72', c31.amber),
+  eng3Box(295, 168, 130, 28, c31.white, c31.amber, 6), eng3T(360, 186, 'shall', 11.5, c31.ink, 'middle', '700'), rungDisc(442, 182, '\u00d72', c31.amber),
   eng3Box(295, 204, 130, 28, c31.panel, c31.tealInk, 6), eng3T(360, 222, 'have to \u2014 semi-modal', 10.5, c31.ink, 'middle', '700'),
   eng3Box(515, 96, 130, 28, c31.white, c31.teal, 6), eng3T(580, 114, 'will', 11.5, c31.ink, 'middle', '700'),
   eng3Box(515, 132, 130, 28, c31.white, c31.teal, 6), eng3T(580, 150, 'would', 11.5, c31.ink, 'middle', '700'),
@@ -238,7 +238,7 @@ const svgRewrite = eng3Svg(720, 260, 'The ladder rewrite panel: the bare demand 
   eng3T(467, 128, 'WOULD', 12, c31.ink, 'middle', '700'), eng3T(467, 142, '"Would you mind lending it?"', 10.5, c31.amber),
   eng3Box(556, 52, 148, 46, c31.white, c31.orange, 8), rungDisc(572, 67, '4', c31.orange),
   eng3T(630, 80, 'MIGHT', 12, c31.ink, 'middle', '700'), eng3T(630, 94, '"Might I borrow your pen?"', 10.5, c31.orange),
-  eng3T(400, 248, 'the bare demand \u2014 "Give me your pen." \u2014 stands OFF the ladder', 10.5, c31.tealInk),
+  eng3T(400, 244, 'the bare demand \u2014 "Give me your pen." \u2014 stands OFF the ladder', 10.5, c31.tealInk),
 ])
 
 const b31Ex: Block = { kind: 'exercises', title: 'The register \u2014 fifteen questions', sets: [
