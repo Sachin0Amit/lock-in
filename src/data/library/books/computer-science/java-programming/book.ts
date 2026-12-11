@@ -57,6 +57,7 @@ const chapters: Chapter[] = [
       'Checked versus Unchecked, Priced',
       'try-with-resources and the IO Census',
       'Annotations: the Wiring Layer',
+      'Unit 5 Completion Review',
     ],
   },
   {

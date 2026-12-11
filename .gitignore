@@ -1553,3 +1553,4 @@ docs/research/pf-ch10-wip/*.pdf
 
 # CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
 !/scripts/fchem5_key_census.ts
+!/scripts/pins_jav5.py
