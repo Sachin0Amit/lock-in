@@ -1,3 +1,4 @@
+import { chapter4 } from './ch-04'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
@@ -45,21 +46,7 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'stacks-and-queues',
-    title: 'Stacks and Queues',
-    summary:
-      'The last-in-first-out discipline (LIFO — push, pop, the peek) and the first-in-first-out family (FIFO — the linear queue, the circular ring, the deque, the priority queue), each priced on its honest cost table, and the application census — infix, prefix and postfix expressions converted and evaluated on a stack, function calls, parsing, and BFS\u2019s frontier.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Stack: LIFO, PUSH and POP',
-      'The Queue Family: FIFO, the Deque, the Priority Queue',
-      'Expressions: Infix, Prefix, Postfix — Stacks at Work',
-      'Unit 4 Completion Review',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'trees',

@@ -4632,3 +4632,9 @@ Study-never-reproduce absolute: every roster, figure, quiz item and exercise aut
 - **Book extracts (re-banked self-contained in docs/research/ds-ch03-wip/):** CLRS 3e ch.10 (10.2 linked lists: the representation, the sentinel, insertion and deletion — clrs3e-ch10-elementary.txt) and Skiena 3e ch.3 (3.1.2 pointers and linked structures, 3.1.3 the comparison — skiena3e-ch3-structures.txt). The application census (polynomial arithmetic, sparse matrices) continues the classic register on OUR OWN fare polynomials and booking grids — study-never-reproduce held: no CLRS list diagrams, no Skiena search-list listings, no textbook polynomial/matrix examples appear in the shipped chapter.
 - **No internet pole this chapter** (two real books banked; the web-register law satisfied by the standing ch.2 register where the representation trade-offs were cited). No new URLs.
 - **No internet images, no AI rasters this run:** all 16 figures are code-computed SVG in the DLD slate palette. No provenance entries owed.
+
+## 2026-12-11 — CS RUN 59 (data-structures ch.4 'Stacks and Queues') — the source record
+
+- **Book extracts (re-banked self-contained in docs/research/ds-ch04-wip/):** CLRS 3e ch.10 (10.1 stacks and queues: the definitions, the array implementations, the underflow) and Skiena 3e ch.3 (3.2 containers). The expressions seat's conversion/evaluation discipline (the shunting yard, the postfix evaluation) is the classic GATE register walked on OUR OWN fare expressions — study-never-reproduce held: no CLRS pseudocode listings, no Skiena listings appear in the shipped chapter.
+- **No internet pole this chapter** (two real books banked). No new URLs.
+- **No internet images, no AI rasters this run:** all 16 figures are code-computed SVG in the DLD slate palette. No provenance entries owed.
