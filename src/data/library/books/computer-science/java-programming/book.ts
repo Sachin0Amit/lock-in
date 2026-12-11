@@ -59,6 +59,7 @@ const chapters: Chapter[] = [
       'The Collections Census with Costs',
       'Streams: Declarative Pipelines',
       'Optional, Named Honestly',
+      'Unit 6 Completion Review',
     ],
   },
   {
