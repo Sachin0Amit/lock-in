@@ -4724,3 +4724,15 @@ E2E: the battery pattern gained (a) a per-lesson curl pre-warm (route compile se
 AUDIT: 42 raw findings; 4 fixed (2.1 svg3 artery ring r 44->55 + ties; 2.3 svg0 label x-1, svg1 palm-cue relocated, svg3 viewBox 428->440); 37 stand on 2.2/2.4 as the committed finding JSONs — the run-13 debt-first rider.
 RESEARCH: registry census upkeep (3 anatomy entries' coverageDetail + ch.2 lessons + updated line); SOURCE_LOG run-12 block; adjacent upgrades deferred.
 SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore whitelist; explicit adds; run-end push (recorded below, no token).
+
+## 2026-12-11 — CS RUN 50: java-programming ch.5 'Exceptions, IO and Annotations' CLOSED COMPLETE 4-of-4
+
+**Bank:** pins_jav5.py 53/53 (the engine caught 5 trivia-length pins — the string-length census on RatingBugException/throws/getSuppressed/data-roster.txt/getAnnotation — and 4 first-guess key collisions against the 167-tuple ledger; the re-pin took the LAST 8 free all-distinct permutations of 120, the pool nearly exhausted). COMMON_SPEC with the escape law (backslashes doubled in TS string literals — RUN 49's ten-fix class now spec-level). Four seat specs: 5.1 checked-vs-unchecked priced (the hierarchy, the refund walk 500/250/refused, the multi-catch, the EJ verdicts); 5.2 try-with-resources + the IO census (the roster file, the reverse close order, the suppressed rider, the Files short doors); 5.3 annotations the wiring layer (the standing census, @interface LedCapable, the reflection read, the retention census, the naming-pattern lie); 5.R the review.
+
+**Swarm:** four seats, four greens first-try: 10,511 / 9,189 / 9,360 / 11,002 words; figures 5/5/5/5; exercises 6/6/7/12; keys [3,2,0,4,1] / [4,3,0,1,2] / [4,3,2,0,1] / [3,4,2,1,0] exact. The escape scan (scan_cs50.py): ZERO corruptions — the escape law taught at spec level held.
+
+**The 390 fix:** the e2e noOverflow390 catch on 5.3 — the DOM bisect found the doc at 448px on a 390 viewport: seven unbreakable 40-plus-char dotted-expression tokens in RichText fields (the widest a quiz option carrying Guide.class.getAnnotation(LedCapable.class).maxSeats()). All seven reworded into worded reads at the part sources (the algorithm code lines untouched — they render inside overflow-x-auto scrollables); re-assembled, re-verified, re-packed.
+
+**Gates:** verify-cs-jav-ch05 166/166; scoped tsc 0; eslint 0; lib:pack PASS 708 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** the whole battery on prod-standalone (no dev server at all — the OOM law applied proactively): 4 light ALL PASS (quiz 5/5 clicked on the pinned keys, KaTeX clean, svgs 5/5 each, no overflow 1280/390, console clean) + dark 5.2/5R ALL PASS.
+
+**Ledgers:** PROGRESS += csRun50; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 51 (jav ch.6 'The Collections and Streams' — bank first).

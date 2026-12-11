@@ -1550,3 +1550,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-anat-22.page.js
 !/scripts/e2e-anat-23.page.js
 !/scripts/e2e-anat-24.page.js
+!/scripts/scan_cs50.py
+!/scripts/assemble_cs50.py
+!/scripts/verify-cs-jav-ch05.ts
+!/scripts/e2e-cs50.sh
+!/tsconfig.jav-ch05.json

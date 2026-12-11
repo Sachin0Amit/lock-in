@@ -3,13 +3,13 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-4 COMPLETE (CS RUNS 46-49, 2026-12-10/11:
+ * STATUS: IN PROGRESS — ch.1-5 COMPLETE (CS RUNS 46-50, 2026-12-10/11:
  *   the platform chapter, the vocabulary chapter, the objects
- *   chapter, the type machinery chapter — 18 lessons). Chapters 5-9
- *   planned (exceptions/IO/annotations, the collections and streams,
- *   concurrency, the effective craft, the synthesis). The DBMS book is
- *   PAUSED per the owner directive (2 of 10 chapters, ch.3 banked for
- *   its next fire).
+ *   chapter, the type machinery chapter, the robustness chapter
+ *   — 22 lessons). Chapters 6-9 planned (the collections and
+ *   streams, concurrency, the effective craft, the synthesis). The
+ *   DBMS book is PAUSED per the owner directive (2 of 10 chapters,
+ *   ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -39,27 +39,14 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'exceptions-and-io',
-    title: 'Exceptions, IO and Annotations',
-    summary:
-      'The robustness machinery: the exception hierarchy (checked versus unchecked — the design debate priced both ways), try-with-resources as RAII\u2019s Java accent, the modern IO census (the stream/NIO discipline), and annotations as metadata-driven programming (how the ecosystem actually wires itself).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Checked versus Unchecked, Priced',
-      'try-with-resources and the IO Census',
-      'Annotations: the Wiring Layer',
-      'Unit 5 Completion Review',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'the-collections-and-streams',

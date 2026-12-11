@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 07:00:05 (Asia/Kolkata)",
+  "generated": "2026-12-11 07:31:31 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34468,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -35597,16 +35597,254 @@
             "number": 5,
             "slug": "exceptions-and-io",
             "title": "Exceptions, IO and Annotations",
-            "summary": "The robustness machinery: the exception hierarchy (checked versus unchecked — the design debate priced both ways), try-with-resources as RAII’s Java accent, the modern IO census (the stream/NIO discipline), and annotations as metadata-driven programming (how the ecosystem actually wires itself).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Checked versus Unchecked, Priced",
-              "try-with-resources and the IO Census",
-              "Annotations: the Wiring Layer"
+            "summary": "The robustness machinery: the exception hierarchy with the checked/unchecked divide priced on the club's own RefundDeniedException and RatingBugException (the catch-or-declare rule, the refund walk 500/250/refused, the multi-catch, the chaining, the EJ verdicts with the five standard doors), try-with-resources and the IO census (the roster file, the byte/character doors, the old way's three failures, the reverse close order, the suppressed exception, the Files/Path modern short doors), and the annotation wiring layer (the standing census cashed, the @interface declaration, the reflection read, the retention ladder, the naming-pattern lie priced).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-checked-unchecked-priced",
+                "number": "5.1",
+                "title": "Checked versus Unchecked, Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10511,
+                "readMins": 53,
+                "concepts": [
+                  "the van leaves at dawn: a member cancels the day of departure — the return-code world priced honestly (return -1? a null? the ambiguity when -1 is a legal fee) → Java’s alternative exit path: the method throws; the mission: transfer control from where the error occurred to a handler that can deal with it",
+                  "THE HIERARCHY: Throwable → Error + Exception; Exception → RuntimeException + the checked rest; Error = the runtime’s internal failures; RuntimeException = YOUR fault (bad cast, out-of-bounds, null dereference); the checked rest = a bad thing happened to an otherwise good program; the JLS verdict: Error + RuntimeException unchecked, everything else checked",
+                  "CHECKED, PRICED: the club’s own class RefundDeniedException extends Exception; the header advertises it — public int refund(int daysBefore) throws RefundDeniedException; THE COMPILER’S RULE: catch or declare; the refund walk on a Kalsubai seat (500): 8 days → 100 percent → 500 back; 3 days → 50 percent → 250 back; 0 days → REFUSED (the van leaves, the seat released, no rupees back)",
+                  "UNCHECKED, PRICED: class RatingBugException extends RuntimeException — a programming error, the fix is code not a handler; the ratings census {4, 5, 4, 5, 3} sum 21 mean 4.2; the index-5 walk on a length-5 array refused: ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5",
+                  "the craft close: the multi-catch (one handler, two unrelated types); the exception chaining with getCause(); the EJ verdicts — item 69 exceptions only for exceptional conditions, item 70 checked for recoverable / runtime for programming errors, item 72 favor the standard exceptions (the five doors), item 75 failure-capture information in the message, item 77 never ignore (the empty catch block priced)"
+                ],
+                "objectives": [
+                  "price the return-code world against the throw on the dawn cancellation",
+                  "read the hierarchy and place any exception on its branch (Error, RuntimeException, checked)",
+                  "walk the refund ladder on all three windows and say which throws",
+                  "predict the compile verdict on five unhandled calls (the catch-or-declare gate)",
+                  "choose the honest door for a given mistake from the five standard exceptions"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "algorithm": 8,
+                  "callout": 6,
+                  "terms": 4,
+                  "list": 1,
+                  "figure": 3,
+                  "table": 6,
+                  "equation": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "insight": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 16
+              },
+              {
+                "id": "jav-try-with-resources-io-census",
+                "number": "5.2",
+                "title": "try-with-resources and the IO Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9189,
+                "readMins": 46,
+                "concepts": [
+                  "the roster graduates to a file: roster.txt carries 5 lines, one per member; the read-back census: the fee sum 10,400, the honest mean 2,080; the IO door census: the BYTE doors (InputStream / OutputStream — raw 8-bit, binary) versus the CHARACTER doors (Reader / Writer — text, the charset applied)",
+                  "THE CHECKED IO VERDICT: IOException is checked — every file door declares it; FileNotFoundException its subclass (the missing roster.txt caught by its own arm first); the ch.2 Scanner cashed: new Scanner(Path.of(\"roster.txt\")) walking hasNextLine / nextLine / nextInt",
+                  "THE OLD WAY PRICED: try { open } finally { close } — three honest failures: the close can be forgotten (the leak), the close itself throws (the masked exception), two resources need two nested try blocks; the leak walked on the roster read",
+                  "TRY-WITH-RESOURCES: the resource declared in the header, AutoCloseable implemented, the close called AUTOMATICALLY even on exception; THE CLOSE-ORDER LAW: opened A then B then C, closed C then B then A (the reverse of creation); THE SUPPRESSED EXCEPTION: the body throws the primary and the close throws too — the close’s exception rides alongside as suppressed; ex.getSuppressed()[0] carries it",
+                  "THE MODERN SHORT DOORS: Path.of the modern name (the File class the legacy door); Files.readString returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep); Files.exists; the printf census cashed from ch.2"
+                ],
+                "objectives": [
+                  "read the roster file back and verify the fee census 10,400 / 2,080",
+                  "choose the byte or the character door for a given file and justify it",
+                  "price the old try/finally way’s three failures on the roster read",
+                  "walk a two-resource close order and name the suppressed exception",
+                  "route a roster read through the modern Files short doors"
+                ],
+                "prerequisites": [
+                  "jav-checked-unchecked-priced"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "table": 4,
+                  "derivation": 1,
+                  "equation": 1,
+                  "terms": 2,
+                  "figure": 3,
+                  "callout": 5,
+                  "algorithm": 7,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "jav-annotations-wiring-layer",
+                "number": "5.3",
+                "title": "Annotations: the Wiring Layer",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9439,
+                "readMins": 47,
+                "concepts": [
+                  "the roster tool’s old answer was a naming convention: any method spelled lead-something means lead-capable — THE NAMING-PATTERN LIE: the old roster carried 3 methods spelled lead-something (leadKalsubai, leadRajgad, leadCleanup) but only 2 meant it; a misspelled convention fails SILENTLY",
+                  "THE STANDING CENSUS CASHED: @Override (the typo-catcher), @FunctionalInterface (the one-abstract-method verifier), @SuppressWarnings (the raw-type silencer), @Deprecated (the sunset marker — the compiler warns at every use) — four standing annotations, each doing work the naming convention cannot",
+                  "THE DECLARATION: @interface LedCapable { int maxSeats() default 24; } — the annotation TYPE declared like an interface with an @; the elements look like methods with defaults; the use @LedCapable(maxSeats = 24) on class Guide",
+                  "THE WIRING: reflection reads runtime annotations — Guide.class.isAnnotationPresent(LedCapable.class) true; the ordinary Trekker false; LedCapable led = Guide.class.getAnnotation(LedCapable.class); led.maxSeats() == 24; THE RETENTION CENSUS: SOURCE / CLASS / RUNTIME; THE TARGETS census: @Target({ElementType.METHOD, ElementType.TYPE}) — the misplaced use a compile error",
+                  "the craft close: the EJ verdicts — item 39 prefer annotations to naming patterns; item 40 consistently use @Override; item 41 marker interfaces (Serializable) versus annotations — both keep their jobs; the ecosystem wiring named as doorsteps only: @Test, @Entity / @Table, @Component"
+                ],
+                "objectives": [
+                  "price the naming convention against the annotation on the roster (3 spelled, 2 meant)",
+                  "expand the standing census and say what each annotation checks",
+                  "declare an annotation type with an element and a default, and use it",
+                  "wire a tool by reflection: isAnnotationPresent, getAnnotation, the element read",
+                  "place an annotation on the retention ladder and say who can read it"
+                ],
+                "prerequisites": [
+                  "jav-checked-unchecked-priced",
+                  "jav-try-with-resources-io-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "algorithm": 7,
+                  "figure": 3,
+                  "list": 4,
+                  "callout": 7,
+                  "terms": 3,
+                  "example": 2,
+                  "equation": 2,
+                  "table": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "definition": 2,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 17
+              },
+              {
+                "id": "jav-unit-5-completion-review",
+                "number": "5.R",
+                "title": "Unit 5 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11002,
+                "readMins": 55,
+                "concepts": [
+                  "the unit census: the failure doors (the hierarchy, the checked RefundDeniedException / unchecked RatingBugException, the refund walk 500 / 250 / refused, the multi-catch, the EJ verdicts 69/70/72/75/77), the resource discipline (the roster file 5 lines, the fee sum 10,400 / mean 2,080, the door census, the reverse close order, the suppressed exception, the Files short doors), the wiring layer (the 4 standing annotations, @interface LedCapable maxSeats 24, the reflection read, the retention census, the naming-pattern lie)",
+                  "the concept map walked edge by edge: the trip goes wrong → the throw → the hierarchy → the checked verdict → the unchecked verdict → the handler → the resource → the automatic close → the suppressed rider → the metadata → the wiring; the map redrawn as a table: seat | the law it taught | the pinned witness",
+                  "the exam craft: the predict-the-compile (five unhandled calls; the close-order walk; the retention question), the find-the-bug (the empty catch block; the forgotten close; the misspelled naming pattern), the recognition trivia (the five standard doors; SOURCE vs RUNTIME; byte vs character) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.6 The Collections and Streams — the List/Set/Map census with cost tables (Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative pipelines (Files.lines already streaming), Optional named honestly"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (500 / 250 / refused; 21 / 4.2; 10,400 / 2,080; 24)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict-the-compile, find-the-bug, recognition)",
+                  "walk a two-resource close order and name the suppressed rider",
+                  "say what chapter 6 adds to the platform (the collections spine)"
+                ],
+                "prerequisites": [
+                  "jav-checked-unchecked-priced",
+                  "jav-try-with-resources-io-census",
+                  "jav-annotations-wiring-layer"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 23,
+                  "table": 4,
+                  "equation": 1,
+                  "terms": 1,
+                  "callout": 5,
+                  "algorithm": 5,
+                  "example": 4,
+                  "figure": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 40141
           },
           {
             "number": 6,
@@ -84238,13 +84476,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 628,
-      "totalLines": 573713,
+      "totalLines": 573701,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 530966,
+        "src/data/library (content model + books)": 530954,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -155403,35 +155641,138 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "12f49bb2df9ac21f42a2c1ecea9e15a6d6d915c2",
+      "short": "12f49bb2",
+      "date": "2026-12-11 01:30",
+      "message": "exam-gap RUN 12 push record: the FIRST-SHIPPED-STANDS rebase onto the chemistry RUN 10 + cs jav-ch.4 line (union on the remote base: PROGRESS examGapRun12 re-keyed in, SOURCE_LOG run-12 block appended, .gitignore whitelist unioned, WORK_INVENTORY regenerated on the merged tree); re-gated on the merged line",
+      "filesChanged": 1,
+      "insertions": 1297,
+      "deletions": 60,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1297,
+          "del": 60
+        }
+      ]
+    },
+    {
+      "sha": "4cee4fd45e937e122deb5f47ed376a1dc59477b5",
+      "short": "4cee4fd4",
+      "date": "2026-12-11 01:30",
+      "message": "exam-gap RUN 12 push record — 4e4ccc02..12f49bb2 synced (the chemistry RUN 10 + cs jav-ch.4 mid-fire collision ridden by the FIRST-SHIPPED-STANDS rebase; four shared-ledger conflicts union-resolved; re-gated on the merged line: pack PASS, verify-anat-ch02 80/80, coverage 826/826, toc 4023/4023; ls-remote == HEAD == 12f49bb2; no token)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "50c4273be6fe0721e3cbbbf6db22bdf052ee02dd",
+      "short": "50c4273b",
+      "date": "2026-12-11 01:32",
+      "message": "cs: RUN 50 bank — jav ch.5 'Exceptions, IO and Annotations': pins_jav5.py 53/53 ALL GREEN (the robustness machinery: the exception hierarchy census Throwable to Error + Exception to RuntimeException with the club's own checked RefundDeniedException and unchecked RatingBugException, the refund walk on a 500-rupee Kalsubai seat 8-days-100-percent-500 / 3-days-50-percent-250 / day-of-departure REFUSED, the throws declaration, the catch-or-declare rule, the multi-catch, the ratings census 4-5-4-5-3 sum 21 mean 4.2 with the index-5 refusal 'Index 5 out of bounds for length 5', the EJ items 69/70/72/75/77 with the five standard doors, the roster.txt file 5 lines fee-sum 10,400 mean 2,080, the byte/character IO door census with IOException checked and FileNotFoundException its subclass, the old try/finally three failures, AutoCloseable with the reverse close order A-B-C closed C-B-A, the suppressed exception via getSuppressed, the Files/Path modern short doors readString/writeString/lines, the annotation census @Override + @FunctionalInterface + @SuppressWarnings + @Deprecated, the @interface LedCapable maxSeats 24 wired by reflection Guide-true/Trekker-false, the SOURCE/CLASS/RUNTIME retention census, the naming-pattern lie 3-spelled-2-meant, EJ items 39/40/41 — the engine caught 5 trivia-length slips and 4 first-guess key collisions, the keys re-pinned from the LAST 8 free all-distinct permutations: 5.1 [3,2,0,4,1] / 5.2 [4,3,0,1,2] / 5.3 [4,3,2,0,1] / 5.R [3,4,2,1,0]); COMMON_SPEC + four seat specs (ground: CJ ch.7 + EJ ch.6+10); book.ts ch.5 TOC repair (Unit 5 Completion Review appended, shelf census 1,257 -> 1,258, exam-coverage 767/767)",
+      "filesChanged": 10,
+      "insertions": 373,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/pins-jav5.txt",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/spec-jav51.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/spec-jav52.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/spec-jav53.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/spec-jav5R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav5.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "af4a92a96db9fb47294e9bf1422c38b2b5539cf4",
+      "short": "af4a92a9",
+      "date": "2026-12-11 01:32",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 151,
+    "chaptersWritten": 152,
     "chaptersInProgress": 0,
-    "lessonsWritten": 704,
-    "wordsAuthored": 5148324,
-    "termsDefined": 6931,
-    "quizItems": 3520,
-    "exerciseQuestions": 7910,
+    "lessonsWritten": 708,
+    "wordsAuthored": 5188465,
+    "termsDefined": 6982,
+    "quizItems": 3540,
+    "exerciseQuestions": 7941,
     "blockTotals": {
-      "para": 16207,
-      "callout": 4759,
-      "heading": 4779,
-      "list": 760,
-      "terms": 1026,
+      "para": 16305,
+      "callout": 4782,
+      "heading": 4799,
+      "list": 767,
+      "terms": 1036,
       "image": 67,
-      "equation": 981,
-      "figure": 2282,
-      "derivation": 1276,
-      "table": 1422,
-      "example": 2893,
-      "quiz": 704,
-      "exercises": 707,
+      "equation": 986,
+      "figure": 2293,
+      "derivation": 1278,
+      "table": 1441,
+      "example": 2903,
+      "quiz": 708,
+      "exercises": 711,
       "formula": 2287,
-      "algorithm": 270,
+      "algorithm": 297,
       "glossary": 2,
       "definition": 2
     }

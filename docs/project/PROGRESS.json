@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (exam-gap RUN 12 appended after the chemistry run-10 + cs jav-ch.4 lines — the union on the remote base)",
+ "updated": "2026-12-11 (CS RUN 50 close: jav ch.5 4-of-4 — the book 5 of 9)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4465,5 +4465,21 @@
   "svgDebt": "THE HONEST DEBT: the amendment-16 zero-overlap audit found 42 raw findings across the 19 figures; 4 fixed at source in 2.1/2.3 (engines re-green, reassembled, verifier re-green); the 2.2/2.4 fixer seats died EMPTY 3x each (the degraded-gateway wall — 6 agent deaths this run) so 37 findings remain (2.2: 18, 2.4: 19) — recorded as the DEBT-FIRST RIDER for run 13: clear them, re-audit to 0, re-gate, THEN open the next unit",
   "research": "coverage census upkeep: mcat/fmge/usmle-step1 coverageDetail extended to the written ch.2 lessons (no new claims); adjacent upgrades (state-pscs, ioi, ntse-inspire) ride run 13; 64 exams / 50 researched",
   "pointer": "-> rotation slot 4 economics-commerce/macroeconomics ch.2 (ch.1 closed run 5)"
+ },
+ "csRun50": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close)",
+  "chapter": "java-programming ch.5 'Exceptions, IO and Annotations'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 5 of 9 chapters, 22 lessons",
+  "bank": "af4a92a9 (pushed pre-swarm, through one FIRST-SHIPPED-STANDS merge with the exam-gap RUN 12 landing): pins_jav5.py 53/53 ALL GREEN (5 trivia-length pins and 4 first-guess key collisions caught pre-prose; the keys re-pinned from the LAST 8 free all-distinct permutations), COMMON_SPEC (the escape law added) + four seat specs, book.ts ch.5 TOC repair (shelf census 1,257 -> 1,258)",
+  "seats": {
+   "5.1": "SHIPPED — 10,511 words, 5 figures (the exception tree, the refund ladder 500/250/refused, the catch-or-declare gate; solution: the multi-catch bench, the five standard doors)",
+   "5.2": "SHIPPED — 9,189 words, 5 figures (the roster file plate 10,400/2,080, the close-order stack, the byte/character doors; solution: the leak ledger, the suppressed timeline)",
+   "5.3": "SHIPPED — 9,360 words, 5 figures (the naming-pattern lie 3-spelled-2-meant, the wiring read, the retention ladder; solution: the declaration plate, the marker comparison)",
+   "5.R": "SHIPPED — 11,002 words, 5 figures, 12 exercises (the unit concept map, the week plan; solution: the compiler-gate walk, the close-order timeline, the exam-craft plate)"
+  },
+  "repair": "the e2e noOverflow390 catch on 5.3: seven unbreakable 40+-char dotted-expression tokens (Guide.class.getAnnotation(LedCapable.class).maxSeats() et al.) in RichText fields reworded into worded reads at the WIP source per the Java-source law (code lines in scrollable algorithm blocks left as-is)",
+  "verdicts": "verify-cs-jav-ch05 166/166; scoped tsc 0; lint 0; lib:pack PASS 708 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs50 ALL PASS 4 light + 2 dark — the WHOLE battery on the prod-standalone server from the start (the dev-OOM law applied proactively)",
+  "next": "RUN 51: jav ch.6 'The Collections and Streams' (bank first: pins_jav6.py + four seat specs; ground = CJ ch.9 + EJ ch.7)"
  }
 }
