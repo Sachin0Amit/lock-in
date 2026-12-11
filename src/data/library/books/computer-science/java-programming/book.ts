@@ -61,6 +61,7 @@ const chapters: Chapter[] = [
       'The Memory Model\u2019s Happens-Before',
       'Immutability and Safe Publication',
       'Executors and the Concurrent Census',
+      'Unit 7 Completion Review',
     ],
   },
   {
