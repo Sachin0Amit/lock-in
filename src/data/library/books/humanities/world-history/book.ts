@@ -3,17 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 12, 2026-12-10/11 — ch.7 'Industry and
- * Capital' OPENED AND CLOSED COMPLETE 4 of 4 in one run: 7.1 'Why Britain
- * First: the Engines' (wh701, 7,084w, quiz [3,1,2,0,2]), 7.2 'The Factory
- * World and Its Cities' (wh702, 7,164w, quiz [0,2,1,0,3]), 7.3 'Capitalism,
- * Socialism and the Century's Debate' (wh703, 6,666w, quiz [1,3,0,2,1]) and
- * 7.4 'The Industrial-Military Engine' (wh704, 6,051w, quiz [2,0,3,1,2]);
- * pin_check_wh7.py 127/127 before prose, verify-wh-ch07 green on the shipped
- * file; all four parts authored DIRECTLY on the DLD slate census (the
- * 2284c81f directive); chs 1-7 complete, chs 8-11 planned — RUN 13 opens
- * ch.8 'Nationalism and Imperialism' whole (the RUN 11 VLM debt riders
- * captured this run; the ch.7 VLM sweep + e2e shape ride the RUN 12 close).
+ * STATUS: IN-PROGRESS (HSS RUN 13, 2026-12-11/12 — ch.8 'Nationalism and
+ * Imperialism' OPENED AND CLOSED COMPLETE 4 of 4 in one run: 8.1 'The
+ * Nation-State and Its Engines' (wh801, quiz [3,0,1,3,0]), 8.2 'Unifications:
+ * Italy and Germany' (wh802, quiz [1,2,0,1,2]), 8.3 'The Scramble and the Age
+ * of Imperialism' (wh803, quiz [0,3,3,1,0]) and 8.4 'The Colonised World
+ * Responds' (wh804, quiz [2,1,0,0,1]); pin_check_wh8.py 73/73 before prose,
+ * v-wh80 223/223 on the parts, verify-wh-ch08 green on the shipped file;
+ * all four parts authored DIRECTLY on the DLD slate census (the 2284c81f
+ * directive); chs 1-8 complete, chs 9-11 planned — RUN 14 opens ch.9 'The
+ * World Wars' whole (4 planned lines).
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'
@@ -23,6 +22,7 @@ import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
 import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -36,21 +36,7 @@ const chapters: Chapter[] = [
 
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'nationalism-and-imperialism',
-    title: 'Nationalism and Imperialism',
-    summary:
-      'The nation-state system: nationalism\u2019s theory and its engines (print, schools, language standardisation), the unifications of Italy and Germany, the multi-national empires\u2019 dilemma; the age of imperialism 1870-1914 — the Scramble for Africa at Berlin\u2019s table, the Raj\u2019s consolidation, China\u2019s century of humiliation, Japan\u2019s Meiji exception; the colonised world\u2019s responses from the Brahmo to the Boxer; and the system\u2019s tension accumulating toward 1914.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Nation-State and Its Engines',
-      'Unifications: Italy and Germany',
-      'The Scramble and the Age of Imperialism',
-      'The Colonised World Responds',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'the-world-wars',

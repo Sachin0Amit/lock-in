@@ -4827,3 +4827,11 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-ds-ch04 3377/0 ALL GREEN; scoped tsc 0; lint 0; pack 748 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages.
 
 **Ledgers:** WORKLOG += run 59; PROGRESS += csRun59; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 60 (ds ch.5 Trees — six seats).
+
+## HSS RUN 13 (2026-12-11/12, job 551675) — world-history ch.8 'Nationalism and Imperialism' complete 4 of 4
+
+- Pull: b0f490d6..fbb7751b fast-forward. Riders: registry debris cleaned (ch.9's 18 philosophy leaks, ch.8/ch.10 strays; toc-as-lessons 4023/4023; push d5210af7); ch.7 VLM crops recaptured 58 light+dark (per-lesson dev restarts beat the tall-page wedge), adjudication deferred.
+- Ground: jess301/jess302/kehs107 downloaded + Britannica Berlin/Scramble + AP Unit 6 + Raj/Boxer/Brahmo/Meiji/Ujiji/Suez census; Adwa + Congo added mid-flight. pin_check_wh8.py 73/73 pre-prose. Bank pushed 0ce32bda.
+- Swarm: 10 launches, 9 deaths (degraded gateway); wh804 agent-written first-try; wh802 landed on the fast-tier RESUME; wh801/wh803 orchestrator-written. Harness v-wh80.ts: 3 rounds, 28 defects found and fixed (word floors, missing figure placements, quiz option order, 10.5 font, hyphen-minus in svg, c8D.blue inventions), final 223/223.
+- Assembly: assemble_hss8.py → ch-08.ts 2,352 lines / 275,528 bytes / 11 DLD colors / 0 remaps; book.ts wired (import guard fixed to ch-08). verify-wh-ch08.ts 141/141; scoped tsc 0 new; lint 0; pack v75 +4 (752 written). Chapter words 27,219.
+- Deferred to RUN 14: ch.8 e2e (prod-standalone x3 viewports), overlaps-expanded (37 svgs), VLM sweeps (ch.8 + ch.7 adjudication).
