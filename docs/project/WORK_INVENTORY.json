@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 05:03:55 (Asia/Kolkata)",
+  "generated": "2026-12-11 06:55:33 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34468,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -35346,17 +35346,252 @@
             "number": 4,
             "slug": "inheritance-interfaces-generics",
             "title": "Inheritance, Interfaces, Generics",
-            "summary": "The type machinery: inheritance and super (the constructor chain traced), abstract classes versus interfaces (and the default-method evolution), the equals/toString inheritance craft, generics’ honest story (type erasure priced — what the compiler checks, what the JVM forgets), and the collections census with the streaming echo named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Constructor Chain Traced",
-              "Interfaces and Default Methods",
-              "Generics: the Type-Erasure Honesty",
-              "Unit 4 Completion Review"
+            "summary": "The type machinery: the roster grows its first subtype with the constructor chain traced through super (the parent rungs first, the Guide discount 1,920 on both guides, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 and Expedition 7,000), the contracts census (interfaces with implicit public abstract methods and public static final fields, default methods and the diamond resolved, the functional census, the sealed permits gate), and generics with the type-erasure honesty — the compiler checks what the JVM forgets, the raw-type warning, the PECS wildcards, the generic method and the heap pollution priced honestly.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-constructor-chain-traced",
+                "number": "4.1",
+                "title": "The Constructor Chain Traced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11142,
+                "readMins": 56,
+                "concepts": [
+                  "the roster grows its first subtype: class Guide extends Member — the two tier-G members Asha and Esha become Guide objects (2 of 5); one bloodline, fields and methods inherited, the private fields inherited but not directly reachable (the ch.1 single-inheritance bet cashed)",
+                  "THE CHAIN TRACED: new Guide(\"Asha\", 34, \"Pune\", 2400, 412) → super(\"Asha\", 34, \"Pune\", ’G’, 2400, 412) FIRST — the ch.3 ladder gains its parent rungs, the parent fields set before the child body adds leadCount 3; the compiler’s free super() call when you write none",
+                  "OVERRIDING AND DISPATCH: the Guide discount — annualFee() overridden at 20 percent (2,400 × 0.8 = 1,920, both guides); overriding vs overloading (same signature = the contract re-priced, different = a new door); @Override the typo-catcher; THE DISPATCH VERDICT — Member m = new Guide(...); m.annualFee() runs the GUIDE override (dynamic dispatch on the actual object)",
+                  "THE ABSTRACT WALK: abstract class Trip declares abstract int cost(); DayTrip computes fee × seats (Kalsubai 500 × 12 = 6,000); Expedition adds the 2,500 base (Harishchandragad 450 × 10 + 2,500 = 7,000); abstract = shape without body, instantiation refused",
+                  "the craft close: instanceof and the checked downcast (the ClassCastException refusal priced); Guide.equals calls super.equals FIRST then adds the Guide fields; the protected level’s reason (the ch.3 four-level census cashed); the final class named"
+                ],
+                "objectives": [
+                  "trace the Guide construction rung by rung through super and predict every field",
+                  "price the 20-percent discount on both guides and say which annualFee() runs through a Member variable",
+                  "distinguish overriding from overloading on a signature walk and use @Override to catch the typo",
+                  "read the abstract Trip shape and compute DayTrip and Expedition costs cold",
+                  "gate a downcast with instanceof and extend equals the honest way (super first)"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "terms": 2,
+                  "algorithm": 8,
+                  "callout": 9,
+                  "table": 6,
+                  "figure": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 3,
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 12
+              },
+              {
+                "id": "jav-interfaces-default-methods",
+                "number": "4.2",
+                "title": "Interfaces and Default Methods",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8602,
+                "readMins": 43,
+                "concepts": [
+                  "the club’s contracts: Permitted (boolean canLead()) and Refundable (the refund policy); the implements walk — class Guide extends Member implements Permitted, ONE bloodline, MANY contracts (the ch.1 diamond bet cashed in code)",
+                  "the interface shape: methods implicitly public abstract; fields implicitly public static final (MAX_SEATS = 24 in the contract); the abstract-class-vs-interface census (state + one bloodline vs no state + many contracts + defaults since Java 8)",
+                  "DEFAULT METHODS: the Java 8 evolution problem (adding a method to a published interface would break every implementor) solved by the default keyword; the walk refundPercent(8) = 100 (full), refundPercent(3) = 50 (half)",
+                  "THE DIAMOND OF DEFAULTS: two interfaces both default refundPercent → the implementing class MUST override (the compiler refuses the ambiguity); the resolution walk (the class picks, or delegates as Refundable.super.refundPercent(days)); the ch.1 diamond-of-state contrast — interfaces carry no state, so only the method diamond exists and it is resolved explicitly",
+                  "the functional + sealed census: exactly ONE abstract method (Runnable, Comparator, the club’s Permitted; @FunctionalInterface verifies); sealed interface Permitted permits Guide, Trekker (Java 17 — the subtypes enumerated, the surprise subclass refused at compile time); the roster implements census (Guide: 2 contracts; the ordinary Trekker: Refundable only)"
+                ],
+                "objectives": [
+                  "read the implements walk and say what extends gives that implements cannot",
+                  "walk the default refundPercent on both windows (days 8 and days 3) and predict the refund",
+                  "resolve a default-method diamond two ways (the class picks; InterfaceName.super delegates)",
+                  "run the functional-interface census on four candidates and justify each verdict",
+                  "read the sealed permits gate and predict which subclass attempts compile"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "algorithm": 7,
+                  "terms": 2,
+                  "figure": 3,
+                  "callout": 5,
+                  "table": 2,
+                  "formula": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "jav-generics-type-erasure",
+                "number": "4.3",
+                "title": "Generics: the Type-Erasure Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10223,
+                "readMins": 51,
+                "concepts": [
+                  "the club wants a shelf of trails: an ArrayList of Trail holding 3 trails, an ArrayList of Member holding 5 — the pre-generics world (a shelf of Object, every read a cast, the runtime ClassCastException) priced honestly",
+                  "the parameterized world: the compiler knows the difference — adding a Member to the List of Trail is a compile error naming the type at the line; the reads need no cast (Trail t = trails.get(0))",
+                  "THE ERASURE VERDICT: at runtime both lists print the same class — java.util.ArrayList — the type argument erased; the two-sided honesty (the COMPILER adds the checks, the JVM forgets the parameter; the erased class carries Object, the compiler inserts the cast at the boundary); the raw type’s warning (the pre-generics 2004 form)",
+                  "wildcards + the generic method: List of ? extends Trip accepts a List of DayTrip AND a List of Expedition (the producer side); List of ? super DayTrip writes (the consumer side) — the PECS mnemonic; <T> T firstOf(List of T) returns a Trail without a cast",
+                  "the honesty close: the heap pollution (a lying cast on a raw list surfaces LATER at an unrelated read); erasure keeps the FIRST bound; the bridge method named; ch.6’s collections receive this ground"
+                ],
+                "objectives": [
+                  "price the pre-generics shelf against the parameterized shelf with a program each",
+                  "state the erasure verdict and explain the two-sided honesty (compiler checks, JVM forgets)",
+                  "predict which adds compile and which warn on the raw type",
+                  "route DayTrip and Expedition lists through one wildcard method using PECS",
+                  "trace a heap-pollution crime to its far-from-the-cast surfacing"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced",
+                  "jav-interfaces-default-methods"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "algorithm": 10,
+                  "table": 4,
+                  "list": 1,
+                  "callout": 6,
+                  "terms": 3,
+                  "figure": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "exam": 2,
+                  "insight": 2,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 17
+              },
+              {
+                "id": "jav-unit-4-completion-review",
+                "number": "4.R",
+                "title": "Unit 4 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11789,
+                "readMins": 59,
+                "concepts": [
+                  "the unit census: the chain (super first, the Guide discount 1,920 both — sum 3,840; the dispatch verdict; the abstract Trip census DayTrip 6,000 / Expedition 7,000 — 13,000), the contracts (2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census, sealed permits, MAX_SEATS 24), the type parameters (the compiler checks + the JVM forgets, the raw-type warning, the PECS census, the generic method, the heap pollution)",
+                  "the concept map walked edge by edge: class → extends (one bloodline, the parent rungs) → overriding (same signature) → dispatch (the actual object decides) → the abstract shape → the interfaces (many contracts, defaults) → the diamond resolved → the sealed gate → the type parameters (the compiler’s checks) → the erasure (the JVM’s forgetting)",
+                  "the exam craft: the predict-the-output (the constructor order with super and a static counter; the dispatch through a parent variable; the default method’s verdict), the find-the-bug (the override typo without @Override; the missing diamond override; the raw type), the recognition trivia (override vs overload; PECS) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.5 Exceptions, IO and Annotations — the checked/unchecked debate priced both ways, try-with-resources, the modern IO census, the annotation wiring layer"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (3,840; 6,000; 7,000; 13,000; 100/50; 24)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict, find-the-bug, recognition)",
+                  "state the erasure verdict and its two-sided honesty in one breath",
+                  "say what chapter 5 adds to the platform (the robustness machinery)"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced",
+                  "jav-interfaces-default-methods",
+                  "jav-generics-type-erasure"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "callout": 6,
+                  "table": 4,
+                  "equation": 1,
+                  "derivation": 1,
+                  "algorithm": 4,
+                  "figure": 2,
+                  "terms": 2,
+                  "example": 4,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 17
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 41756
           },
           {
             "number": 5,
@@ -83783,13 +84018,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 626,
-      "totalLines": 566918,
+      "totalLines": 566905,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 524171,
+        "src/data/library (content model + books)": 524158,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -154395,35 +154630,67 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "acb72f8e59c5d1183d581a4b65bb75f85a3eb350",
+      "short": "acb72f8e",
+      "date": "2026-12-10 23:34",
+      "message": "maths RUN 152 post-merge: WORK_INVENTORY regenerated on the union line (exam-gap RUN 11 + figures 33 + maths RUN 152 absorbed)",
+      "filesChanged": 1,
+      "insertions": 312,
+      "deletions": 102,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 312,
+          "del": 102
+        }
+      ]
+    },
+    {
+      "sha": "f20a498a694af15aa6369da868d676a2d687ec1a",
+      "short": "f20a498a",
+      "date": "2026-12-10 23:34",
+      "message": "maths RUN 152 push record — SYNCED acb72f8e (attempt 1 rejected by the exam-gap RUN 11 + figures 33 landing -> FIRST-SHIPPED-STANDS merge with union-resolved ledgers -> verifier re-run 104/104 on the merged line -> pack PASS 696 lessons -> attempt 2 synced, ls-remote == HEAD) — no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 149,
+    "chaptersWritten": 150,
     "chaptersInProgress": 0,
-    "lessonsWritten": 696,
-    "wordsAuthored": 5078381,
-    "termsDefined": 6835,
-    "quizItems": 3480,
-    "exerciseQuestions": 7818,
+    "lessonsWritten": 700,
+    "wordsAuthored": 5120137,
+    "termsDefined": 6892,
+    "quizItems": 3500,
+    "exerciseQuestions": 7850,
     "blockTotals": {
-      "para": 16013,
-      "callout": 4717,
-      "heading": 4729,
-      "list": 758,
-      "terms": 1010,
+      "para": 16127,
+      "callout": 4743,
+      "heading": 4750,
+      "list": 760,
+      "terms": 1019,
       "image": 67,
-      "equation": 978,
-      "figure": 2252,
-      "derivation": 1269,
-      "table": 1399,
-      "example": 2877,
-      "quiz": 696,
-      "exercises": 699,
-      "formula": 2281,
-      "algorithm": 241,
+      "equation": 981,
+      "figure": 2263,
+      "derivation": 1272,
+      "table": 1415,
+      "example": 2887,
+      "quiz": 700,
+      "exercises": 703,
+      "formula": 2283,
+      "algorithm": 270,
       "glossary": 2,
       "definition": 2
     }

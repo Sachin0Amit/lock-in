@@ -3,13 +3,13 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-3 COMPLETE (CS RUNS 46-48, 2026-12-10:
+ * STATUS: IN PROGRESS — ch.1-4 COMPLETE (CS RUNS 46-49, 2026-12-10/11:
  *   the platform chapter, the vocabulary chapter, the objects
- *   chapter — 14 lessons). Chapters 4-9 planned
- *   (inheritance/interfaces/generics, exceptions/IO/annotations, the
- *   collections and streams, concurrency, the effective craft, the
- *   synthesis). The DBMS book is PAUSED per the owner directive (2 of
- *   10 chapters, ch.3 banked for its next fire).
+ *   chapter, the type machinery chapter — 18 lessons). Chapters 5-9
+ *   planned (exceptions/IO/annotations, the collections and streams,
+ *   concurrency, the effective craft, the synthesis). The DBMS book is
+ *   PAUSED per the owner directive (2 of 10 chapters, ch.3 banked for
+ *   its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -38,26 +38,13 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'inheritance-interfaces-generics',
-    title: 'Inheritance, Interfaces, Generics',
-    summary:
-      'The type machinery: inheritance and super (the constructor chain traced), abstract classes versus interfaces (and the default-method evolution), the equals/toString inheritance craft, generics\u2019 honest story (type erasure priced — what the compiler checks, what the JVM forgets), and the collections census with the streaming echo named.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Constructor Chain Traced',
-      'Interfaces and Default Methods',
-      'Generics: the Type-Erasure Honesty',
-      'Unit 4 Completion Review',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'exceptions-and-io',

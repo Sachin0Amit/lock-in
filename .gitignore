@@ -1534,3 +1534,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cell-23.page.js
 !/scripts/e2e-cell-24.page.js
 !/scripts/dump_quiz_keys_cell2.ts
+!/scripts/scan_cs49.py
+!/scripts/assemble_cs49.py
+!/scripts/verify-cs-jav-ch04.ts
+!/scripts/e2e-cs49.sh
+!/scripts/e2e-cs49-dark.sh
+!/tsconfig.jav-ch04.json

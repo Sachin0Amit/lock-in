@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (maths RUN 152 close merged with the exam-gap RUN 11 + figures 33 line — ch.2 Straight Lines CLOSED COMPLETE 5/5 + cell-biology ch.2 CLOSED 4/4; union resolved marker-free)",
+ "updated": "2026-12-11 (CS RUN 49 close: jav ch.4 4-of-4 — the book 4 of 9; parallel maths/exam-gap/eng lines merged union-resolve per FIRST-SHIPPED-STANDS)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4492,5 +4492,21 @@
    "579efe5b verifier 104/104"
   ],
   "next": "RUN 153 = the rider fire: e2e-cg152.sh on a live server (dev or rebuilt standalone), the SVG overlap audit on the five lessons (0 required), the VLM sweep light+dark, THEN the ch.1 geometry rider if the budget holds, THEN ch.3 'Pair of Straight Lines' opens whole"
+ },
+ "csRun49": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close); the standing directive paused DBMS at 2 of 10",
+  "chapter": "java-programming ch.4 'Inheritance, Interfaces, Generics'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 4 of 9 chapters, 18 lessons",
+  "bank": "5da8a4ec (already pushed pre-swarm): pins_jav4.py 46/46 ALL GREEN, four keys banked-disjoint against the 163-tuple ledger [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4], COMMON_SPEC + four seat specs, book.ts ch.4 TOC repair (shelf census 1,256 -> 1,257)",
+  "seats": {
+   "4.1": "SHIPPED — 11,142 words, 5 figures (the parent rungs ladder, the dispatch arrow 1,920 vs the greyed 2,400, the abstract Trip shape with DayTrip 6,000 / Expedition 7,000; solution: the signature bench, the downcast gate)",
+   "4.2": "SHIPPED — 8,602 words, 5 figures (the contract plates with MAX_SEATS 24, the diamond of defaults forced to override, the sealed permits gate; solution: the refund ladder 100/50, the functional census plate)",
+   "4.3": "SHIPPED — 10,223 words, 5 figures (the two shelves, the erasure plate java.util.ArrayList, the PECS board; solution: the heap-pollution timeline, the generic-method walk)",
+   "4.R": "SHIPPED — 11,789 words, 4 figures, 12 exercises (the unit concept map, the week plan; solution: the predict-the-output trace, the exam-craft plate)"
+  },
+  "repair": "TEN single-backslash escape corruptions caught by the orchestrator's post-swarm scan and fixed at the WIP source (9x $\\times$ eaten to TAB-imes across seat 41 prose, 1x \\end{cases} eaten to end{cases} in seat 42's cases equation) — the class promoted to a standing scan law in scripts/scan_cs49.py",
+  "verdicts": "verify-cs-jav-ch04 167/167; scoped tsc 0; repo tsc: zero errors in java-programming (134 standing other-lane src residuals unchanged); lint 0 errors; lib:pack PASS 700 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on the prod-standalone server (the dev-server OOM law)",
+  "next": "RUN 50: jav ch.5 'Exceptions, IO and Annotations' (bank first: pins_jav5.py + four seat specs; ground = CJ ch.7 + EJ ch.6+10)"
  }
 }
