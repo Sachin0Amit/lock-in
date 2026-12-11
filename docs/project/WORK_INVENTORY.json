@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 07:32:17 (Asia/Kolkata)",
+  "generated": "2026-12-11 07:33:41 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -155746,6 +155746,63 @@
       "files": []
     },
     {
+      "sha": "823c597b5e8e60f4901505e942087f898cd8ccc8",
+      "short": "823c597b",
+      "date": "2026-12-11 01:41",
+      "message": "CHEMISTRY RUN 10 close: ch.5 OPENED 2 of 6 — the pointer re-pointed to RUN 11 (the four wall-eaten seats 5.2/5.4/5.5/5R orchestrator-write-sanctioned after two full dead generations, then the six Commons rasters — the route 429-dead this fire — then assemble_fchem5.py + gen_fchem5_harnesses.py + verify-book-fchem5.ts + the full gate chain + close); ledgers written (WORKLOG run entry, PROGRESS chemistryRun10, SOURCE_LOG ground, DETAILED_LOG, WORK_INVENTORY regenerated); the snapshot restore (the lane's fifth) ridden zero-loss bank-first; deferral per the time-budget law — tree clean, no lesson in flight",
+      "filesChanged": 6,
+      "insertions": 4585,
+      "deletions": 4453,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4453,
+          "del": 4445
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 108,
+          "del": 4
+        }
+      ]
+    },
+    {
+      "sha": "8e29654838054c9942e35c135e67c282a854c14a",
+      "short": "8e296548",
+      "date": "2026-12-11 01:42",
+      "message": "CHEMISTRY RUN 10 close (second basket): the rider + raster scripts tracked per the whitelist law (gen_fchem4_e2e.py + e2e-fchem4.sh + the five probes + audit-fchem-svg.sh committed with the riders earlier — restored on the merged line; fetch_fchem5_rasters.py banked for RUN 11's Commons attempt); lib:pack re-run post-restore (pack v30, 704 written, lib:check PASS)",
+      "filesChanged": 1,
+      "insertions": 66,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/fetch_fchem5_rasters.py",
+          "add": 66,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "9373008fdcf919bb5fc11aec2423c524c65549af",
       "short": "9373008f",
       "date": "2026-12-11 02:01",
@@ -155880,6 +155937,16 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "76bf8166bf8db24ba29300bad1bf7574fc38b59b",
+      "short": "76bf8166",
+      "date": "2026-12-11 02:03",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
     }
   ],
   "totals": {
