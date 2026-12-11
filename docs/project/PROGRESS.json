@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-12T08:05:00+05:30 (figures lane run 35: fm-triangles-and-the-angle-sum enriched — 3 body clean + 6 solution SVGs added, raster skipped per protocol, DOM 0 over 9 SVGs, verify 102/102, E2E 33/33; library counts recomputed: 269 books, 761 written, 9533 planned) — union on the physics RUN 15 ship line (FIRST-SHIPPED-STANDS)",
+ "updated": "2026-12-12T08:05:00+05:30 (figures lane run 35: fm-triangles-and-the-angle-sum enriched — 3 body clean + 6 solution SVGs added, raster skipped per protocol, DOM 0 over 9 SVGs, verify 102/102, E2E 33/33; library counts recomputed: 269 books, 767 written, 9533 planned) — union on the physics RUN 15 ship line (FIRST-SHIPPED-STANDS)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
