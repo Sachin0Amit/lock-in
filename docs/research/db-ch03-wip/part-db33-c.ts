@@ -202,7 +202,7 @@ export const blocks33c: Block[] = [
         'ceil(2.1) = 3 and floor(2.9) = 2',
         'ceil(2.1) = 2.1 and floor(2.9) = 2.9',
       ],
-      answer: 3,
+      answer: 1,
       explain: 'The ceiling rounds up — the smallest whole number not below the input — so ceil(2.1) = 3 even though 2.1 is nearer to 2; the floor rounds down, so floor(2.9) = 2 even though 2.9 is nearer to 3. Option 0 swaps both sides; option 1 keeps only the floor right; option 2 keeps only the ceiling right; option 4 returns the inputs unchanged — ceil and floor always return whole numbers, that is their contract.',
     },
     {
@@ -214,7 +214,7 @@ export const blocks33c: Block[] = [
         '‘Sahib disc’ and ‘astr’',
         '‘Sahib disc’ and ‘Vas’',
       ],
-      answer: 4,
+      answer: 2,
       explain: 'concat glues its arguments in order, and the space is a real character riding inside the second argument — so ‘Sahib disc’, not ‘Sahibdisc’. substring is one-based: three characters starting at position 1 read V, a, s — ‘Vas’. Option 0 drops the space and miscounts the slice; option 1 slices as if from position 0, the zero-based habit this family exists to break; option 2 doubles both errors; option 3 slides the window to position 2, which is not what the call asks.',
     },
     {
@@ -226,7 +226,7 @@ export const blocks33c: Block[] = [
         'datediff(‘2026-03-12’, ‘2026-03-02’) = 14 — the span to the return wave',
         'datediff(‘2026-03-12’, ‘2026-03-02’) = 12 — the call reads the later date’s calendar day',
       ],
-      answer: 0,
+      answer: 3,
       explain: 'Inside one month the day gap is the difference of the day numbers: 5 − 2 = 3, later-first and positive — option 0. Option 1 is the swapped call, which returns −3, the signed mirror; the engine never normalizes order. Option 2 confuses the gap with a day-of-month reading — the call subtracts dates, not labels. The return wave is ten days on, 12 − 2 — not 14 (option 3) and not 12 (option 4, the same day-of-month confusion again).',
     },
     {
@@ -238,7 +238,7 @@ export const blocks33c: Block[] = [
         'count(*) = 4, because Divya’s zero row is not really a value',
         'avg(amount) = 102.6 — an average always carries a fraction',
       ],
-      answer: 2,
+      answer: 0,
       explain: 'The addition walks 60 + 260 + 70 + 120 + 0 = 510, and 510 ÷ 5 = 102 exactly — option 2. Option 0 prices the average as if the sixth duplicate row had already arrived, 630 ÷ 6 = 105; over the pinned five the average is 102. Option 1 half-holds: the 260 is right but it is Bala’s row — m2 — not Cara’s. Option 3 misreads count(*): it counts rows, and the zero is a value sitting in a real row, so the count is 5. Option 4 imports 102.6, this lesson’s rounding illustration, which is not this ledger’s average.',
     },
     {

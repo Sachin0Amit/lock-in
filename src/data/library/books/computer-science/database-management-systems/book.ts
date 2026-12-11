@@ -1,13 +1,14 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Database Idea' and ch.2 'The Relational
- *   Model' COMPLETE (CS RUN 44, 2026-12-10, whole-chapter 6-of-6: the
+ * STATUS: IN PROGRESS — ch.1 'The Database Idea', ch.2 'The Relational
+ *   Model' and ch.3 'SQL: the Standard Voice' COMPLETE (CS RUN 44, 2026-12-10, whole-chapter 6-of-6: the
  *   film club, the algebra proved, the calculus mirror, the identification
  *   craft, the Codd audit, the unit review). Chapters 3-10 planned
  *   (SQL, E-R design, normalization, storage and indexing, query
@@ -44,25 +45,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'sql-the-standard-voice',
-    title: 'SQL: the Standard Voice',
-    summary:
-      'The industry\u2019s language from data definition to the query craft: basic structure (select-from-where walked honestly), the DDL/DML/DQL split priced on MySQL (CREATE TABLE, DROP, ALTER with the data-type census; INSERT, UPDATE, DELETE), the function census (math, text, date and the aggregates — GROUP BY, HAVING, ORDER BY), joins, set operations, null values\u2019 three-valued discipline, nested subqueries (correlated and not), views, integrity constraints and authorization, stored procedures, functions and triggers with the SQL-injection risk named (Cybersecurity cross-referenced), and indexes declared in SQL.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Basic Structure Walked',
-      'DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE',
-      'The Function Census: Math, Text, Date, Aggregates',
-      'Aggregation, Grouping and Subqueries',
-      'Views, Constraints and Authorization',
-      'Stored Procedures, Triggers and the SQL-Injection Risk',
-      'The Craft Census: Queries Written',
-      'Unit 3 Completion Review',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'database-design-and-er-modeling',

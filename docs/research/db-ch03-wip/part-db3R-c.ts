@@ -243,7 +243,7 @@ export const blocks3Rc: Block[] = [
         '170 — the same 510 divided by 3 city piles, not by 5 rows: averaging the group sums divides by piles.',
         '510 — the grouping conserves the total, so the reported average is the total itself.',
       ],
-      answer: 3,
+      answer: 1,
       explain:
         'Option 3 is right: the per-city sums are 250, 260 and 0, and their average is 510 over 3 piles — 170, the pinned census. Both averages are honest answers to different questions: 102 is 510 over 5 fines, 170 is 510 over 3 cities, and the denominator is the whole difference. Option 0 is the trap itself — same total, different denominator, so the two averages cannot agree. Option 1 confuses the average with the maximum: Delhi’s 260 is the largest pile, but an average of 250, 260 and 0 cannot equal the largest member. Option 2 invents arithmetic — the zero pile lowers no denominator; 510 divided by 3 is 170 regardless of what any pile holds. Option 4 confuses the sum with the average: conservation guarantees the total survives the grouping, and the average is that total divided by the pile count, not the total itself.',
     },
@@ -269,7 +269,7 @@ export const blocks3Rc: Block[] = [
         'Only the rows whose stored password is literally the text 1=1.',
         'Five rows — but only because the engine silently repairs the quote before running.',
       ],
-      answer: 0,
+      answer: 3,
       explain:
         'Option 0 is right: concatenation splices the input into the predicate text, so the engine reads name = ‘…’ and password = ‘’ OR ‘1’=‘1 — the AND-pair fails honestly for every row, but the OR-truth 1 = 1 is true for every row, the whole disjunction is a tautology, and all 5 member rows return where 1 was intended: the pinned arithmetic. Option 1 forgets that the OR-truth outranks the failing pair — one true disjunct is enough. Option 2 is the comfortable lie: the classic quote-break composes a legal, if hostile, statement — which is precisely the danger, since the engine cannot tell attack from query. Option 3 misreads the tautology as a value comparison; 1 = 1 was never compared against stored data. Option 4 invents a repair that does not happen — engines parse what they are handed, which is why the defense is structural: the parameterized query hands the same input to a ? slot as a VALUE, it matches no member, and no rows return.',
     },
@@ -282,7 +282,7 @@ export const blocks3Rc: Block[] = [
         'The whole member table — a view always exposes its base relation without narrowing.',
         'The two rows as they were at creation; later changes to member never reach the view.',
       ],
-      answer: 2,
+      answer: 0,
       explain:
         'Option 2 is right: the view is a virtual relation — stored once as its defining query, with its rows computed fresh at every use; the later select walks the stored query against the live member table and materializes (m1, Ana) and (m3, Cara), the pinned 2 rows. Options 0 and 4 describe a materialized snapshot — a table copy — which is exactly what a view in this census is not: the rows are never stored, so they can never go stale. Option 1 erases the wrong half: the rows are not stored, but the QUERY is — that stored query is the whole content of the view. Option 3 erases the where clause: the view narrows to the Pune rows, 2 of the roster’s 5 — narrowing what a user can see is the view’s classic security use.',
     },

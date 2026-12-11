@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 10:34:35 (Asia/Kolkata)",
+  "generated": "2026-12-11 12:49:13 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -32549,7 +32549,7 @@
         "description": "The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong’s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer’s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra’s mathematics); hands off to Big Data Engineering and Backend Engineering.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -33322,20 +33322,468 @@
             "slug": "sql-the-standard-voice",
             "title": "SQL: the Standard Voice",
             "summary": "The industry’s language from data definition to the query craft: basic structure (select-from-where walked honestly), the DDL/DML/DQL split priced on MySQL (CREATE TABLE, DROP, ALTER with the data-type census; INSERT, UPDATE, DELETE), the function census (math, text, date and the aggregates — GROUP BY, HAVING, ORDER BY), joins, set operations, null values’ three-valued discipline, nested subqueries (correlated and not), views, integrity constraints and authorization, stored procedures, functions and triggers with the SQL-injection risk named (Cybersecurity cross-referenced), and indexes declared in SQL.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Basic Structure Walked",
-              "DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE",
-              "The Function Census: Math, Text, Date, Aggregates",
-              "Aggregation, Grouping and Subqueries",
-              "Views, Constraints and Authorization",
-              "Stored Procedures, Triggers and the SQL-Injection Risk",
-              "The Craft Census: Queries Written",
-              "Unit 3 Completion Review"
+            "status": "complete",
+            "lessonsWritten": 8,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "db-basic-structure-walked",
+                "number": "3.1",
+                "title": "The Basic Structure Walked",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10704,
+                "readMins": 54,
+                "concepts": [
+                  "The transversal of languages: SQL next to the algebra",
+                  "The single-relation walk: select, from, where",
+                  "The bag honesty and the distinct discipline",
+                  "The join and the rename: comma, as, the SQL-92 forms",
+                  "The predicate extensions: like, order by, the set operations",
+                  "The null honesty: three-valued logic at the where gate"
+                ],
+                "objectives": [
+                  "Walk every basic query shape on the film club and read its exact row census",
+                  "Price the bag-versus-set honesty: duplicates, distinct, and the union-all escape",
+                  "Write the join four ways — comma-plus-where, join-on, natural, cross — and rename with as",
+                  "Run the predicate extensions: like patterns, order-by walks, union, intersect, except",
+                  "Apply the three-valued null discipline: unknown at the gate, is null as the rescue"
+                ],
+                "prerequisites": [
+                  "db-relations-tuples-keys",
+                  "db-relational-algebra-proved"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "callout": 7,
+                  "table": 13,
+                  "terms": 2,
+                  "formula": 2,
+                  "figure": 3,
+                  "algorithm": 11,
+                  "derivation": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "warn": 2,
+                  "definition": 1,
+                  "insight": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 9
+              },
+              {
+                "id": "db-ddl-dml-census",
+                "number": "3.2",
+                "title": "DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7380,
+                "readMins": 37,
+                "concepts": [
+                  "The schema-instance contract as the DDL/DML split",
+                  "The seven-type census with the char/varchar and numeric-precision laws",
+                  "The create-table walk with composite and foreign keys",
+                  "The DML trio: insert, the insert-select, update, delete",
+                  "Alter and drop: renovating and retiring the structure"
+                ],
+                "objectives": [
+                  "Declare the club: three create-table walks with keys and references",
+                  "Price the seven basic types with the char-pad and numeric-precision arithmetic",
+                  "Walk the DML trio with exact row and sum arithmetic at every station",
+                  "Distinguish delete from drop and alter from insert by what each leaves behind",
+                  "Recite the lifecycle: create, insert, update, delete, drop with row counts"
+                ],
+                "prerequisites": [
+                  "db-basic-structure-walked"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 28,
+                  "callout": 2,
+                  "figure": 3,
+                  "table": 3,
+                  "derivation": 1,
+                  "algorithm": 2,
+                  "example": 3,
+                  "exercises": 2,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L2": 4,
+                  "L1": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 9,
+                "termsDefined": 0
+              },
+              {
+                "id": "db-function-census",
+                "number": "3.3",
+                "title": "The Function Census: Math, Text, Date, Aggregates",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10279,
+                "readMins": 51,
+                "concepts": [
+                  "The toolbox: scalar versus aggregate functions",
+                  "The math family: abs, round, ceil, floor, mod, power",
+                  "The text family: concat, upper, length, substring, replace, trim",
+                  "The date family: year, month, day, datediff, date_format, curdate",
+                  "The aggregate five over the fee ledger, with the retention honesty"
+                ],
+                "objectives": [
+                  "Census the four function families with the MySQL 8 register as the named dialect",
+                  "Compute every pinned function walk on the club values",
+                  "Price the aggregate five: sum 510, count 5, avg 102, max 260, min 0, count-distinct 4",
+                  "Apply the retention honesty: what a sixth row changes and what it does not",
+                  "Guard the null-skip trap with the coalesce bridge to grouping"
+                ],
+                "prerequisites": [
+                  "db-ddl-dml-census"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-mysql-ref",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 40,
+                  "callout": 4,
+                  "terms": 3,
+                  "algorithm": 5,
+                  "table": 6,
+                  "figure": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "db-aggregation-grouping-subqueries",
+                "number": "3.4",
+                "title": "Aggregation, Grouping and Subqueries",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10289,
+                "readMins": 51,
+                "concepts": [
+                  "Group by: the group-then-count discipline",
+                  "The join-then-group pipe and the having gate",
+                  "The nest: in, not in, exists, not exists, the scalar subquery",
+                  "Some and all: the quantifier discipline",
+                  "Derived tables and the with clause"
+                ],
+                "objectives": [
+                  "Run group-by censuses on the club: per-city counts and per-city sums",
+                  "Price the where-versus-having order on the six-stage pipeline",
+                  "Walk the nested subqueries: membership, difference, existence, the scalar compare",
+                  "Apply some and all to the fee ledger with the empty-set honesty",
+                  "Build the derived table: the average city fee 170 against the 102-per-row decoy"
+                ],
+                "prerequisites": [
+                  "db-function-census"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 36,
+                  "callout": 5,
+                  "terms": 2,
+                  "algorithm": 12,
+                  "table": 12,
+                  "example": 2,
+                  "figure": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "warn": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "db-views-constraints-authorization",
+                "number": "3.5",
+                "title": "Views, Constraints and Authorization",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7094,
+                "readMins": 35,
+                "concepts": [
+                  "The view: a stored query worn as a table",
+                  "The view-update honesty and views for security",
+                  "The five-family constraint census",
+                  "The cascade arithmetic: cascade, set null, restrict",
+                  "The privilege census: grant, revoke, roles"
+                ],
+                "objectives": [
+                  "Build and query the pune_members view and price the virtual-relation honesty",
+                  "Census the five constraint families with the club declarations",
+                  "Price the cascade arithmetic: deleting m4 kills 3 rows; set null keeps 2",
+                  "Walk the grant tree: grant, revoke, roles, and the authorization-on-views compound",
+                  "Recite the three promises: the view narrows seeing, the constraint writing, the privilege touching"
+                ],
+                "prerequisites": [
+                  "db-aggregation-grouping-subqueries"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-sks7e-ch4-5",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 29,
+                  "callout": 1,
+                  "figure": 3,
+                  "example": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 2
+                },
+                "exerciseQuestions": 10,
+                "termsDefined": 0
+              },
+              {
+                "id": "db-procedures-triggers-injection",
+                "number": "3.6",
+                "title": "Stored Procedures, Triggers and the SQL-Injection Risk",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7126,
+                "readMins": 36,
+                "concepts": [
+                  "Functions and procedures: the stored logic",
+                  "The add_fine walk and the function-versus-procedure split",
+                  "Triggers: event, condition, action, begin atomic",
+                  "The quote-break: the injection tautology priced at 5 rows",
+                  "The defense census: parameterize, procedure, least privilege, validate"
+                ],
+                "objectives": [
+                  "Author and call add_fine: the ledger walks 510 to 580",
+                  "Distinguish function from procedure by return versus work",
+                  "Fire the loan-arrival trigger exactly once and price the atomicity guarantee",
+                  "Reconstruct the quote-break tautology: the where gate floods to all 5 rows",
+                  "Apply the defense census: parameterize first, then procedure, privilege, validation"
+                ],
+                "prerequisites": [
+                  "db-views-constraints-authorization"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-sks7e-ch4-5",
+                  "cs-db-owasp",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 30,
+                  "figure": 4,
+                  "example": 4,
+                  "table": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 4
+                },
+                "exerciseQuestions": 9,
+                "termsDefined": 0
+              },
+              {
+                "id": "db-craft-census-queries-written",
+                "number": "3.7",
+                "title": "The Craft Census: Queries Written",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10697,
+                "readMins": 53,
+                "concepts": [
+                  "The craft census: English to SQL to result to shape",
+                  "The single-relation set walked",
+                  "The multi-relation set: joins, roll-ups, the 170-versus-102 denominator",
+                  "The five-step discipline and the four standing traps",
+                  "The register re-printed and the GATE lens"
+                ],
+                "objectives": [
+                  "Translate every census query from English to SQL to exact result",
+                  "Price the conservation checks: the join count, the group sum, the average denominator",
+                  "Apply the five-step query discipline and escape the four standing traps",
+                  "Re-print the whole register with results earned, not quoted",
+                  "Carry the GATE S9 lens: query writing and nested subqueries as the standing set"
+                ],
+                "prerequisites": [
+                  "db-procedures-triggers-injection"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "terms": 1,
+                  "table": 15,
+                  "figure": 2,
+                  "callout": 5,
+                  "algorithm": 9,
+                  "derivation": 2,
+                  "example": 2,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "warn": 1,
+                  "definition": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 5
+              },
+              {
+                "id": "db-unit-3-completion-review",
+                "number": "3.R",
+                "title": "Unit 3 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12824,
+                "readMins": 64,
+                "concepts": [
+                  "The chapter recited seat by seat with the pinned witnesses",
+                  "The concept map: eight stations, seven named edges",
+                  "The cousin census and the dependency boards",
+                  "The exam lens and the craft census re-printed",
+                  "The ch.4 E-R doorstep"
+                ],
+                "objectives": [
+                  "Recite every pinned witness of seats 3.1-3.7 from the club world",
+                  "Walk the concept map edge by edge with the question each seat forced",
+                  "Re-run the census arithmetic: 510, 102, 170, the cascades, the tautology flood",
+                  "Answer the exam-lens plates: query writing, subqueries, constraints, injection",
+                  "Name the doorstep: the E-R design craft that decides what the schema should be"
+                ],
+                "prerequisites": [
+                  "db-craft-census-queries-written"
+                ],
+                "sources": [
+                  "cs-db-sks7e-ch3",
+                  "cs-db-gate-s9"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 32,
+                  "table": 9,
+                  "algorithm": 3,
+                  "callout": 5,
+                  "example": 2,
+                  "figure": 2,
+                  "list": 1,
+                  "equation": 3,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 76393
           },
           {
             "number": 4,
@@ -85421,13 +85869,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 633,
-      "totalLines": 593138,
+      "totalLines": 593121,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 550391,
+        "src/data/library (content model + books)": 550374,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -157714,13 +158162,13 @@
       ]
     },
     {
-      "sha": "1972f3ee52cf1e25f30dc04c71999822474b482e",
-      "short": "1972f3ee",
+      "sha": "bcb03d87517efdc6ddd9eba9a7248dd3efd174e2",
+      "short": "bcb03d87",
       "date": "2026-12-11 05:02",
       "message": "figures lane: run 34 — fm-parallel-lines-and-transversals 8.3 enriched (ch-08 figure pass continues)",
       "filesChanged": 16,
-      "insertions": 11116,
-      "deletions": 10070,
+      "insertions": 11320,
+      "deletions": 9862,
       "files": [
         {
           "path": ".gitignore",
@@ -157749,7 +158197,7 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 4531,
+          "add": 4547,
           "del": 4550
         },
         {
@@ -157764,8 +158212,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 41,
-          "del": 219
+          "add": 229,
+          "del": 11
         },
         {
           "path": "public/figures/foundation-mathematics/fm-8-3-zebra-crossing.webp",
@@ -157803,35 +158251,137 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b0dc0536ffc0b01a48c55818baa0f9217ada6da7",
+      "short": "b0dc0536",
+      "date": "2026-12-11 05:05",
+      "message": "figures lane: run 34 push record — 1df96141..bcb03d87 synced (rebase over the cs java book-close, ledgers union-merged, ls-remote == HEAD; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "2ffc1dc1ec2f81c1b29bf8ec530ec191b29c2c07",
+      "short": "2ffc1dc1",
+      "date": "2026-12-11 06:38",
+      "message": "cs: RUN 55 bank — dbms ch.3 'SQL: the Standard Voice' seats 31/33/34/37/3R banked GREEN (5 of 8 seats, 15 part files): 31 'The Basic Structure Walked' ~10,900w quiz key [3,2,0,4,1] exact (query pipe + join board + null ladder builders, bag honesty, the 5-row join, like/order-by/union/intersect, three-valued null walk); 33 'The Function Census' ~10,279w key [3,4,0,2,1] exact (math/text/date families + the aggregate five sum 510 / count 5 / avg 102 / max 260 / min 0 / count-distinct 4, the retention honesty 102->105); 34 'Aggregation, Grouping and Subqueries' ~10,427w key [3,4,1,2,0] exact (group-then-count D01-D03, membership/not-in/exists correlated D05-D09, SOME/ALL, derived table avg-of-cities 170, having gate + exists corridor solution figures); 37 'The Craft Census' ~10,900w key [4,3,0,1,2] exact (the 8-line census plate, the four standing traps, the register re-print, craft pipeline + verify board solution figures); 3R the Unit 3 Completion Review (concept map 8 stations 7 edges, the week walk, cousin panel + dependency builders; key [4,3,1,0,2] exact) — seats 32/35/36 died empty twice each (the wall); ORCHESTRATOR-WRITES sanctioned next; bank-first law: pushed before the orchestrator seats fly",
+      "filesChanged": 15,
+      "insertions": 3316,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/db-ch03-wip/part-db31-a.ts",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db31-b.ts",
+          "add": 203,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db31-c.ts",
+          "add": 283,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db33-a.ts",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db33-b.ts",
+          "add": 120,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db33-c.ts",
+          "add": 352,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db34-a.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db34-b.ts",
+          "add": 177,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db34-c.ts",
+          "add": 281,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db37-a.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db37-b.ts",
+          "add": 179,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db37-c.ts",
+          "add": 290,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db3R-a.ts",
+          "add": 175,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db3R-b.ts",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "docs/research/db-ch03-wip/part-db3R-c.ts",
+          "add": 442,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 156,
+    "chaptersWritten": 157,
     "chaptersInProgress": 0,
-    "lessonsWritten": 724,
-    "wordsAuthored": 5350218,
-    "termsDefined": 7183,
-    "quizItems": 3620,
-    "exerciseQuestions": 8063,
+    "lessonsWritten": 732,
+    "wordsAuthored": 5426611,
+    "termsDefined": 7231,
+    "quizItems": 3660,
+    "exerciseQuestions": 8127,
     "blockTotals": {
-      "para": 16719,
-      "callout": 4881,
-      "heading": 4879,
-      "list": 787,
-      "terms": 1072,
+      "para": 16969,
+      "callout": 4910,
+      "heading": 4935,
+      "list": 789,
+      "terms": 1081,
       "image": 68,
-      "equation": 1011,
-      "figure": 2337,
-      "derivation": 1285,
-      "table": 1512,
-      "example": 2939,
-      "quiz": 724,
-      "exercises": 727,
-      "formula": 2290,
-      "algorithm": 409,
+      "equation": 1015,
+      "figure": 2358,
+      "derivation": 1293,
+      "table": 1572,
+      "example": 2959,
+      "quiz": 732,
+      "exercises": 736,
+      "formula": 2293,
+      "algorithm": 451,
       "glossary": 2,
       "definition": 2
     }

@@ -1589,3 +1589,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/capture_fig83.sh
 !/scripts/verify-fm-83-figures.py
 !/scripts/e2e-fm83.sh
+
+# cs lane run 55 (dbms ch.3) — whitelisted 2026-12-11
+!/scripts/assemble_db3.py
+!/scripts/verify-cs-db-ch03.ts
+!/scripts/wordcheck-db3.ts

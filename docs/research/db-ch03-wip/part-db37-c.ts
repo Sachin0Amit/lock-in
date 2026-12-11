@@ -129,7 +129,7 @@ export const blocks37c: Block[] = [
         'Cara twice — her two loan rows both pass the genre gate.',
         'Ana once and Divya once — exactly the ledger’s two classic rows, one name each.',
       ],
-      answer: 4,
+      answer: 3,
       explain: 'The join builds the five matched pairs and the genre gate keeps the two whose genre is classic — m1’s Sahib and m4’s Sahib — so the projection returns Ana and Divya, one row each. Option 0 forgets both the gate and the join’s drop: Esha builds no pair at all, and the two dramas never pass. Option 1 invents a date test — the predicate reads genre, not due, and the due date appears nowhere in the query. Option 2 doubles Ana: she holds one loan row, and doubling would need two classic rows for the same member — rung one’s trap avoided here, not fallen into. Option 3 confuses Cara’s two rows — thriller and drama — with classics; both fail the gate.',
     },
     {
@@ -141,7 +141,7 @@ export const blocks37c: Block[] = [
         'It refuses: sum(amount) is an aggregate, and aggregates may not appear in where — the honest form moves the test to having, which runs after the groups form.',
         'It refuses because the join is missing a distinct keyword.',
       ],
-      answer: 3,
+      answer: 2,
       explain: 'Timing is the whole bug: where reads rows one at a time before any group exists, and sum(amount) prices a whole column — the engine refuses the mix rather than guess. The honest form is having sum(amount) > 100, which gates the piles after they form and returns Pune 250 and Delhi 260. Option 0 and option 1 assume the query runs — and option 0 is doubly wrong, since Pune’s 250 clears 100 too. Option 2 invents silent ignoring: the engine never pretends a test passed. Option 4 reaches for distinct, rung one’s escape, when the failure is rung two’s — the ladder exists precisely to keep the rungs distinct.',
     },
     {
@@ -153,7 +153,7 @@ export const blocks37c: Block[] = [
         '86 — 510 ÷ 6, because Cara’s doubled row makes six groups.',
         '102 — because Esha’s drop-out leaves only four rows to average.',
       ],
-      answer: 0,
+      answer: 3,
       explain: 'The question’s noun is city, so the denominator is the three groups: 510 ÷ 3 = 170, and the derived table — the roll-up named in the from clause, averaged in the outer query — is the honest form. Option 1 equates the two averages: 102 is 510 ÷ 5, the average fine per row, a different question. Option 2 claims the direct form computes 170 — it computes 102, because the join still holds five rows, one per fee row, not one per city. Option 3 invents six groups: the join forms five pairs over three cities, and Cara’s doubling adds a pile amount, not a pile. Option 4 scrambles both counts — Esha’s drop costs the join nothing on the fee side, the row count stays five, and the city count stays three.',
     },
     {
@@ -165,7 +165,7 @@ export const blocks37c: Block[] = [
         'Cara twice — her two loan rows make the inner query fire twice for her.',
         'No rows at all — not exists is the empty test, and the loan ledger is not empty.',
       ],
-      answer: 1,
+      answer: 0,
       explain: 'The inner probe runs once per outer row, testing loan.mid = member.mid: Ana, Bala, Cara and Divya each light a corridor, so exists reads true and not exists reads false for them; Esha lights none, so not exists reads true exactly for her — {Esha}. Option 0 flips the verdict. Option 2 answers the exists form, not the not exists form — the mirror mistake. Option 3 misreads the probe: one verdict per outer row, however many inner rows match — Cara’s two rows still only make exists true once. Option 4 confuses a question about the whole ledger with the per-row test: the ledger being non-empty says nothing about any single member’s corridors.',
     },
     {
@@ -177,7 +177,7 @@ export const blocks37c: Block[] = [
         'All three films — every group has at least one row, so the gate passes them all.',
         'One row reading 2 — count(*) collapses the whole ledger to one value before the films are named.',
       ],
-      answer: 2,
+      answer: 4,
       explain: 'group by film forms three groups — Sahib with m1’s and m4’s rows, Ravan with m2’s and m3’s, Vastra with her single thriller — and having count(*) > 1 keeps exactly the two 2-groups: Ravan and Sahib. Option 0 adds a condition the query never states: the count is over rows, and Ravan’s two rows qualify exactly as Sahib’s do. Option 1 forgets Sahib’s two rows. Option 3 ignores the gate — Vastra’s group of 1 fails it. Option 4 describes the un-grouped scalar aggregate: with a group by present, count(*) prices each group separately, not the whole ledger.',
     },
   ] },

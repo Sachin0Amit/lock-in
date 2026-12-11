@@ -106,7 +106,7 @@ export const blocks31a: Block[] = [
     ['m4', 'Divya', 'Nashik'],
     ['m5', 'Esha', 'Delhi'],
   ] },
-  { kind: 'table', caption: 'The lending ledger loan as pinned — five tuples over mid, film, genre, due. Cara rides two rows (the doubling witness); Esha rides none (the drop-out witness); both witnesses return in the join section.', head: ['mid', 'film', 'genre', 'due'], rows: [
+  { kind: 'table', caption: 'The lending ledger loan as pinned — five tuples over mid, film, genre, due. Cara rides two rows (the doubling witness); Esha rides none (the drop-out witness); both witnesses return in the join half of the seat.', head: ['mid', 'film', 'genre', 'due'], rows: [
     ['m1', 'Sahib', 'classic', '2026-03-02'],
     ['m2', 'Ravan', 'drama', '2026-03-05'],
     ['m3', 'Vastra', 'thriller', '2026-03-02'],
