@@ -4847,3 +4847,11 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Ledgers:** WORKLOG +PROGRESS +SOURCE_LOG +DETAILED_LOG +WORK_INVENTORY (regenerated); pointer → RUN 12.
 ## 2026-12-12 — LANG RUN 8 (job 556586): english ch.3 gate-battery riders paid (e2e 156/156, audit 0x4 after 7 fixes, VLM ch.3 64 crops + ch.2 40 crops with 2 real fixes re-verified); ch.4 deferred to RUN 9 (time-budget law)
 
+
+## 2026-12-12 — ENG RUN 7 (job 551676): engineering-mechanics ch.4 CLOSED COMPLETE 4 of 4 (28,028 words shipped)
+
+- **Wave-empty law:** the pointer's one two-agent wave died empty both seats (zero bytes; the eleventh fresh-seat death across RUNS 5-7); orchestrator-writes carried both seats green per the pointer's ladder.
+- **4.2 (mech402, 95/95, 6,385 words):** engine-first pin_check_mech402.py → v-mech402.ts 43/43; five prose catches fixed from engine truth; 8 SVGs (true-to-scale wedge, FBD set, unwrapped thread, torque bill, self-locking boundary + 3 solution figures); quiz [2,0,3,1,3]; 13 exercises L1-L6; pushed 58a3754d.
+- **4.4 (mech404, 89/89, 6,098 words):** engine 37/37; 8 SVGs (shifted-reaction wheel, pull budget, disc annulus, grade budget, pricing bars at 0.015 px/N + 3 solution figures); quiz [3,1,2,0,3]; 14 exercises L1-L6; pushed fa9ae184.
+- **Assembly:** assemble_eng4.py — palette value-guard, section-const rename, Block-annotation pass, DLD slate migration (11 colors); ch-04.ts 2708 lines; verifier 435/435 on the shipped file; book.ts swap + duplicate trim + STATUS; close pushed 913085c6.
+- **Gates:** scoped tsc 0; lint 0 errors; lib:pack PASS (756 written, +4). Deferred: routes/e2e/VLM → RUN 8 first rider (the next build was still compiling at the cap).

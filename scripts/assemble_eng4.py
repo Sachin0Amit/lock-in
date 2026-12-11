@@ -82,7 +82,7 @@ def rename_section_consts(text: str, suffix: str) -> str:
     return text
 
 
-CHAPTER_HEAD = """import type { Chapter, Lesson } from '../../../types'
+CHAPTER_HEAD = """import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
  * Engineering Mechanics — chapter 4 "Friction and Its Applications" — COMPLETE (4 of 4).
@@ -168,6 +168,12 @@ def strip_part(name: str, drop_palette: bool, suffix: str = "") -> str:
     text = READ(os.path.join(WIP, f"part-{name}.ts"))
     if suffix:
         text = rename_section_consts(text, suffix)
+    # the Block-annotation pass: any section-array const declared without a type
+    # annotation gets `: Block[]` (the banked parts were bun-run, never tsc'd;
+    # at assembly the widened `kind: string` literal would fail the Block union)
+    for cname in SECTION_CONSTS:
+        actual = f"{cname}{suffix}"
+        text = re.sub(rf"^const {actual} = \[", f"const {actual}: Block[] = [", text, flags=re.M)
     stripped = re.sub(
         r"^import type \{ Lesson \} from '\.\./\.\./\.\./src/data/library/types'\n",
         "", text, flags=re.M)
@@ -216,7 +222,7 @@ def job1_build_ch04() -> None:
         for name in SECTION_CONSTS:
             if not re.search(rf"\b{name}\b", raw):
                 continue
-            assert out.count(f"const {name}{sfx} = [") == 1, f"{seat}: const {name}{sfx} not renamed exactly once"
+            assert out.count(f"const {name}{sfx}: Block[] = [") == 1, f"{seat}: const {name}{sfx}: Block[] not annotated exactly once"
     out = migrate_palette(out, "ch-04.ts")
     WRITE(CH04, out)
     print(f"JOB 1: wrote {CH04} ({len(out.splitlines())} lines)")

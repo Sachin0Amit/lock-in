@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 01:13:43 (Asia/Kolkata)",
+  "generated": "2026-12-12 02:46:50 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -41633,7 +41633,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -42220,18 +42220,271 @@
             "number": 4,
             "slug": "friction-and-its-applications",
             "title": "Friction and Its Applications",
-            "summary": "Dry friction from the Coulomb law with its honest limits; angles of friction and tipping-versus-sliding; then the application census the GATE register prices — wedges, the screw jack and self-locking threads, flat and V-belts over pulleys, journal and disc friction, brakes and clutches at mechanism level, and rolling resistance priced against sliding.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Dry Friction: Tipping versus Sliding",
-              "Wedges and the Screw Jack",
-              "Belt-Pulley Systems and Brake/Clutch Friction",
-              "Rolling Resistance Priced",
-              "Pulleys Connected with a Belt"
+            "summary": "Dry friction from the Coulomb law with its honest limits; angles of friction and tipping-versus-sliding; then the application census the GATE register prices — wedges, the screw jack and self-locking threads, flat and V-belts over pulleys, journal and disc friction, brakes and clutches at mechanism level, and rolling resistance priced against sliding. The chapter where friction turns from adversary to working substance: the wedge locks, the screw holds, the wheel converts.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-dry-friction-tipping-versus-sliding",
+                "number": "4.1",
+                "title": "Dry Friction: Tipping versus Sliding",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6037,
+                "readMins": 30,
+                "concepts": [
+                  "Coulomb friction",
+                  "coefficient of static friction",
+                  "coefficient of kinetic friction",
+                  "angle of friction",
+                  "friction cone",
+                  "impending motion",
+                  "tipping",
+                  "three problem classes"
+                ],
+                "objectives": [
+                  "State the Coulomb laws with their honest limits: F ≤ μ_s N at the verge, F = μ_k N in motion with μ_k < μ_s, area-independence to first order — the 200 N start and 150 N keep of the 500 N crate",
+                  "Carry the friction angle and the cone: φ = arctan μ (26.565051° at 0.5, 19.290046° at 0.35), the incline verge tan θ = μ proved, and the 15° slope’s FOS 1.306218",
+                  "Run the three problem classes and the decision procedure: the unknown-friction range 192.153903 ≤ P ≤ 607.846097 N, the verge’s sign discipline, the kinetic phase",
+                  "Price the tipping-versus-sliding duel: P_tip = Wb/(2d) = 200 N at d = 0.5 m against the slide 250 N, the referee d* = b/(2μ) = 0.4 m, and the design read d ≤ d*",
+                  "Solve the ladder: θ_min = 51.340192° empty, 65.432829° with the 600 N climber at the top (35/16), the 0.757094 climb fraction at 60°",
+                  "Decide the stack’s failure mode by the pull point: 295 N moves the whole stack from B, 70 N strips A alone — friction transmits through μ times the weight below"
+                ],
+                "prerequisites": [
+                  "mech-moments-couples-and-their-algebra",
+                  "mech-the-free-body-diagram-the-engineers-first-instrument"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "callout": 2,
+                  "figure": 5,
+                  "heading": 8,
+                  "formula": 7,
+                  "derivation": 2,
+                  "example": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-wedges-and-the-screw-jack",
+                "number": "4.2",
+                "title": "Wedges and the Screw Jack",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6385,
+                "readMins": 32,
+                "concepts": [
+                  "wedge",
+                  "self-locking",
+                  "friction angle",
+                  "square thread",
+                  "helix angle",
+                  "lead",
+                  "screw jack",
+                  "collar friction"
+                ],
+                "objectives": [
+                  "Fix the wedge direction set from kinematics: wedge right, B rises u = v tan α, friction on B down-slope, wall friction down — and exploit the action–reaction pair across the incline",
+                  "Solve the chapter wedge exactly: N1 = 23035.022138 N, N2 = 8638.133302 N, N3 = 22315.177696 N, P = 14216.927726 N (0.710846× the load, a 1.406774× hand multiplier)",
+                  "Read self-locking from the lowering sign: P_pull = −7482.019501 N means locked; the boundary is tan α* = (μ1 + μ3)/(1 − μ1μ3) = tan(φ1 + φ3) = 8/15, α* = 28.072487°, independent of μ2",
+                  "Unwrap the square thread: tan θ = p/(2πr_mean) = 1/(8π) = 0.039789, and carry the wedge algebra into Q_raise = W tan(θ + φ) = 1403.471594 N, Q_lower = 599.726407 N > 0",
+                  "Price the collar: M_collar = μ_c W r_c = 36 N·m exactly, raising total 69.683318 N·m, efficiency 0.283502 → 0.137038 — the thrust bearing is where power-screw efficiency is bought",
+                  "Decide lead and backdrive: double-start lead 12 mm gives Q_raise = 1810.179668 N and η = 0.443135 still locked; μ = 0.03 < tan θ flips Q_lower to −97.770653 N and demands a brake"
+                ],
+                "prerequisites": [
+                  "mech-dry-friction-tipping-versus-sliding",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "callout": 2,
+                  "figure": 5,
+                  "heading": 7,
+                  "derivation": 2,
+                  "example": 4,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 4,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-belt-pulley-systems-and-brake-clutch-friction",
+                "number": "4.3",
+                "title": "Belt-Pulley Systems and Brake/Clutch Friction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9508,
+                "readMins": 48,
+                "concepts": [
+                  "belt friction",
+                  "capstan law",
+                  "contact angle",
+                  "band brake",
+                  "disc clutch",
+                  "uniform wear",
+                  "uniform pressure",
+                  "V-belt groove factor"
+                ],
+                "objectives": [
+                  "Derive the capstan law $T_1/T_2 = e^{\\mu\\beta}$ from the equilibrium of a differential belt element and use it to hold loads on fixed drums",
+                  "Size a band brake: convert a torque capacity into a tension difference, split it with the capstan law, and find the actuating force on the lever",
+                  "Integrate the friction of a disc clutch over its annulus under the uniform-wear and uniform-pressure assumptions and choose between them",
+                  "Compute the maximum power a flat-belt drive can transmit from the maximum tension, the coefficient of friction and the contact angle",
+                  "Locate the governing contact angle of an open belt on unequal pulleys and price the V-belt’s groove factor against the flat belt",
+                  "State the exam-critical reading habits: radians for wrap angles, T1 as the tight side, and the smaller wrap governing slip"
+                ],
+                "prerequisites": [
+                  "mech-dry-friction-tipping-versus-sliding",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 26,
+                  "callout": 8,
+                  "derivation": 2,
+                  "figure": 5,
+                  "list": 1,
+                  "example": 4,
+                  "exercises": 1,
+                  "quiz": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "table": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 2,
+                  "definition": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-rolling-resistance-priced",
+                "number": "4.4",
+                "title": "Rolling Resistance Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6098,
+                "readMins": 30,
+                "concepts": [
+                  "rolling resistance",
+                  "coefficient of rolling resistance",
+                  "journal bearing",
+                  "axle friction",
+                  "thrust bearing",
+                  "disc friction",
+                  "vehicle resistance",
+                  "friction pricing"
+                ],
+                "objectives": [
+                  "Derive and apply P = W·δ/r from the shifted reaction: the chapter wheel’s couple 0.25 N·m and pull 5/6 = 0.833333 N against 150 N of sliding — 180× cheaper, exactly",
+                  "Read δ as a LENGTH and the budget P = W(δ + μ_j·a)/r as two couples: 5.6 N with the journal term 2.4 mm dominating δ = 0.4 mm, and 0.84 N after the ball-bearing upgrade (6.666667×)",
+                  "Price thrust-bearing disc friction under both assumptions: 6.75 N·m (wear) vs 7.0 N·m (pressure) on the chapter collar, 6.0/4.5 N·m at the end bearing — and name the assumption you quote",
+                  "Build the vehicle budget: grade 1194.044628 N vs rolling 24 N on the 1-in-10 slope (49.75×), with aerodynamic drag named as the honest boundary",
+                  "Run the brake margin: a_tip = g·b/h = 21.396327 m/s² against μg = 6.864655 m/s² — a passenger car slides before it tips, and the margin flips for tall top-heavy vehicles",
+                  "Monumental pricing: the rail wheel’s 55.555556 N against 20000 N of sliding (360× exact) and the four-axle wagon’s 222.22 N — why 1000-tonne trains move"
+                ],
+                "prerequisites": [
+                  "mech-dry-friction-tipping-versus-sliding",
+                  "mech-belt-pulley-systems-and-brake-clutch-friction",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "callout": 2,
+                  "figure": 5,
+                  "heading": 5,
+                  "derivation": 2,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 4,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 14,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28028
           },
           {
             "number": 5,
@@ -87058,14 +87311,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 639,
-      "totalLines": 615183,
+      "srcFilesTracked": 640,
+      "totalLines": 617881,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 572436,
+        "src/data/library (content model + books)": 575134,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -161438,34 +161691,279 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "a34018fc04e24a0649620f6f4de3a259c946ddc2",
+      "short": "a34018fc",
+      "date": "2026-12-11 19:44",
+      "message": "LANG RUN 8 riders paid: english ch.3 gate battery + the RUN 4 ch.2 crop sweep — e2e 156/156 (4 lessons x 3 viewports, gen-eng-ch3-e2e.py with the scroll-prime raster teach + the five-checks quiz finder fix); amendment-16 overlap audit 0/0/0/0 after 7 real fixes mirrored to part sources + shipped ch-03.ts (3.1 x2 badges / 3.2 farther label / 3.3 shift rows + seesaw laws chip + pivot-dot label / 3.4 wheel title+cards+hub + two annotations) and 1 VLM-caught footer fix (3.1 rewrite panel); ch.3 VLM sweep 64 crops isolate-first (3.4 dark captions = cell-1.4 figcaption adjudication); ch.2 sweep 40 crops finally landed (2.4 ledger annotation fixed + re-verified; 2.1 dark flags = run-28 light-in-dark card law); verify-english-ch03 117/117, lint 0, scoped tsc 0, pack verify PASS 752 written; ch.4 whole deferred to RUN 9 (time-budget law); ledgers + pointer re-pointed; no token anywhere",
+      "filesChanged": 26,
+      "insertions": 802,
+      "deletions": 45,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/LANG_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 33,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch02-wip/part-eng204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch03-wip/part-eng301.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/english-ch03-wip/part-eng302.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/english-ch03-wip/part-eng303.ts",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/research/english-ch03-wip/part-eng304.ts",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "scripts/audit-eng-ch3-svg.sh",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_engch3.sh",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/census-eng-ch3.sh",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-31.page.js",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-32.page.js",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-33.page.js",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-34.page.js",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-eng-ch3.sh",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen-eng-ch3-e2e.py",
+          "add": 168,
+          "del": 0
+        },
+        {
+          "path": "scripts/log_lang8.py",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_engch2.sh",
+          "add": 4,
+          "del": 2
+        },
+        {
+          "path": "scripts/sweep_vlm_engch3.sh",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-02.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/languages/english/ch-03.ts",
+          "add": 18,
+          "del": 18
+        }
+      ]
+    },
+    {
+      "sha": "3a809827720e68673292ddea637fa2e6b477406c",
+      "short": "3a809827",
+      "date": "2026-12-11 19:44",
+      "message": "LANG RUN 8 push record: b92bf90a..a34018fc synced (ls-remote == HEAD); run ends tree clean, no lesson in flight; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "58a3754daa6ebbbd3d343c0686944ae59328bc46",
+      "short": "58a3754d",
+      "date": "2026-12-11 20:44",
+      "message": "ENG RUN 7 seat 4.2 banked: mech402 'Wedges and the Screw Jack' orchestrator-written after the two-agent wave died empty (the persistent fresh-seat wall) — engine 43/43 (wedge raise exact 160000/7..98750/7 x cos 8/sqrt65, P_raise 14216.927726 two-path 1e-9; P_hold 7482.019501 self-locking; boundary 8/15 = 28.072487; jack 1403.471594/599.726407/33.683318/14.393434/0.283502; collar 36 exact, 0.137038; double-start 1810.179668; backdrive brake 97.770653; clamp 7453.889216; lever 29688.286426; Ex1/Ex3/Ex4/Ex5/Ex11/Ex13 witnesses — 5 prose catches fixed from engine truth incl. the Ex13 collar-budget 8610.382155) + pins 52/52 (identity, words, quiz [2,0,3,1,3], 13 exercises L1-L6, 8 SVGs, P17 30-px detector clean) — pin_check_mech402.py rides as the python mirror; no token anywhere",
+      "filesChanged": 3,
+      "insertions": 953,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch04-wip/part-mech402.ts",
+          "add": 524,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/pin_check_mech402.py",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/v-mech402.ts",
+          "add": 314,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fa9ae184c9bbc25f4607cc9a5e6b24709cc04edd",
+      "short": "fa9ae184",
+      "date": "2026-12-11 20:54",
+      "message": "ENG RUN 7 seat 4.4 banked: mech404 'Rolling Resistance Priced' orchestrator-written (the wave-empty law held) — engine 37/37 (pure rolling 5/6 N 180x exact; journal wheel 5.6 N exact with mu_j*a 2.4mm vs delta 0.4mm, upgrade 0.84 N 6.666667x; disc wear 6.75 vs pressure 7.0, end bearing 6.0/4.5 all exact; vehicle grade 1194.044628 vs 24 = 49.75x, brake a_tip 21.396327 vs mu*g 6.864655; rail 55.555556 vs 20000 = 360x exact; Ex1..Ex14 witnesses) + pins 52/52 (identity, words 6.1k, quiz [3,1,2,0,3] after two option-reorders, 14 exercises L1-L6, 8 SVGs, P17 30-px detector clean after 2 nudges) — no token anywhere",
+      "filesChanged": 2,
+      "insertions": 722,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch04-wip/part-mech404.ts",
+          "add": 445,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/v-mech404.ts",
+          "add": 277,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "913085c681127d5db61a93c05a6b3c4ac644a89c",
+      "short": "913085c6",
+      "date": "2026-12-11 21:00",
+      "message": "ENG RUN 7 CLOSE: chapter 4 'Friction and Its Applications' CLOSED COMPLETE 4 of 4 — assemble_eng4.py (assemble_eng3 pattern; warm->DLD slate migration per 2284c81f, census 11 colors; cross-part section-const rename guard; value-identical palette guard; ASSEMBLE_ENG4_FORCE law; gitignore allowlist entry) built ch-04.ts (2708 lines, 28028 words); verify-eng-mech-ch04 435/435 ALL GREEN (94+95+114+89 + Z43) re-reading the SHIPPED file; book.ts chapter4 import swap, the 'Pulleys Connected with a Belt' Drive-TOC duplicate trimmed with the object, STATUS refreshed (chs 1-4 complete, 6 remain); v-mech403 P16e widened to the DLD census honestly; no token anywhere",
+      "filesChanged": 6,
+      "insertions": 4726,
+      "deletions": 27,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/v-mech403.ts",
+          "add": 5,
+          "del": 2
+        },
+        {
+          "path": "scripts/assemble_eng4.py",
+          "add": 469,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch04.ts",
+          "add": 1528,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 14,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-04.ts",
+          "add": 2708,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 162,
+    "chaptersWritten": 163,
     "chaptersInProgress": 0,
-    "lessonsWritten": 752,
-    "wordsAuthored": 5610330,
-    "termsDefined": 7448,
-    "quizItems": 3760,
-    "exerciseQuestions": 8312,
+    "lessonsWritten": 756,
+    "wordsAuthored": 5638358,
+    "termsDefined": 7480,
+    "quizItems": 3780,
+    "exerciseQuestions": 8369,
     "blockTotals": {
-      "para": 17565,
-      "callout": 5011,
-      "heading": 5048,
-      "list": 803,
-      "terms": 1114,
+      "para": 17646,
+      "callout": 5025,
+      "heading": 5079,
+      "list": 804,
+      "terms": 1118,
       "image": 68,
       "equation": 1025,
-      "figure": 2415,
-      "derivation": 1312,
-      "table": 1651,
-      "example": 2992,
-      "quiz": 752,
-      "exercises": 756,
-      "formula": 2334,
+      "figure": 2435,
+      "derivation": 1320,
+      "table": 1652,
+      "example": 3007,
+      "quiz": 756,
+      "exercises": 760,
+      "formula": 2357,
       "algorithm": 486,
       "glossary": 2,
       "definition": 2

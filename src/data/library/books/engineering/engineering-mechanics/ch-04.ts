@@ -1,4 +1,4 @@
-import type { Chapter, Lesson } from '../../../types'
+import type { Block, Chapter, Lesson } from '../../../types'
 
 /**
  * Engineering Mechanics — chapter 4 "Friction and Its Applications" — COMPLETE (4 of 4).
@@ -218,7 +218,7 @@ const mech4AF5 = (): string => {
 /* ==== STAGE TAIL ==== */
 
 /* ================= OPENING ================= */
-const openingBlocks = [
+const openingBlocks: Block[] = [
   { kind: 'para', text: 'Chapter 1 handed you a gift: the frictionless pulley, the smooth pin, the weightless rope. Every one of those idealizations was a promise that some real force could be ignored. This chapter is where the promise is called in and priced. Dry friction — the tangential resistance between two dry surfaces in contact — is the force that makes brakes, wedges, screws and ladders POSSIBLE, and the same force that makes bearings, slides and every sliding mechanism EXPENSIVE. The Coulomb law that prices it is three centuries old, brutally simple, and honest about its own limits: it describes dry surfaces under moderate pressures with no lubricant film — no fluid mechanics, no stick-slip chatter, no temperature story.' },
   { kind: 'para', text: 'The plan of the lesson runs from the law to its consequences. First the law itself, with the static and kinetic coefficients and the demo numbers that separate starting from keeping going. Then the angle of friction and the friction cone — the geometric picture in which every possible contact reaction lives inside a wedge-shaped region. Then the three problem classes (the unknown-friction equilibrium, the impending-motion verge, the kinetic phase) and the decision procedure that solves them without guesswork. The heart of the lesson is the tipping-versus-sliding duel: two failure modes racing each other as you raise the push point. The finish lines are the incline as a laboratory, the pull-angle optimum, the ladder, and the two-block stack — each one an exam staple that the same four or five equations settle.' },
   { kind: 'callout', tone: 'exam', title: 'What the examiners ask', text: 'Every exam board prices this lesson: the GATE 2026 ME syllabus carries friction and its applications as its own line; Beer & Johnston devote chapter 8 to it (sections 8.1 to 8.4 are this lesson); Hibbeler chapter 8 opens with exactly the tipping-versus-sliding duel. The typical questions: find the range of P for equilibrium; find where a push makes a block tip instead of slide; find the minimum ladder angle; decide which block of a stack slips first. Every one is a moment balance plus the Coulomb limit — nothing more.' },
@@ -226,7 +226,7 @@ const openingBlocks = [
 ]
 
 /* ================= SECTION 1 — the laws ================= */
-const sec1Blocks = [
+const sec1Blocks: Block[] = [
   { kind: 'heading', text: 'The laws of dry friction' },
   { kind: 'para', text: 'Coulomb\u2019s law states that the friction force F between two dry contacting surfaces acts tangent to the contact plane, opposes the relative motion (or the impending relative motion), and is bounded: while nothing moves, F can be anything the equilibrium needs UP TO a limit, and the limit is proportional to the normal force. Formally, the static regime reads F \u2264 \u03bc_s N, with equality exactly at impending slip; once sliding has begun, the force settles to the kinetic value F = \u03bc_k N. The two coefficients are properties of the PAIR of surfaces — steel on steel, leather on cast iron, rubber on asphalt — and the kinetic one is always the smaller: it costs more to start a body sliding than to keep it sliding.' },
   { kind: 'para', text: 'The demo numbers make the distinction physical before any exam question does. Take the 500 N crate with \u03bc_s = 0.4 and \u03bc_k = 0.3 that the pin engine carries: the pull needed to START it sliding is \u03bc_s W = 200 N; once it is moving, the force that KEEPS it moving at constant speed drops to \u03bc_k W = 150 N. The difference is the stiction hump — the reason a heavy drawer breaks free with a jerk and then glides, and the reason an ABS braking system beats a locked-wheel skid: a rolling or intermittent contact keeps the larger static coefficient in play. Watch the 50 N drop as the kinetic signature in every problem that asks both questions.' },
@@ -236,7 +236,7 @@ const sec1Blocks = [
 ]
 
 /* ================= SECTION 2 — the angle and the cone ================= */
-const sec2Blocks = [
+const sec2Blocks: Block[] = [
   { kind: 'heading', text: 'The angle of friction and the cone' },
   { kind: 'para', text: 'Geometry makes the law easier to carry than any table. At a contact, the surface pushes back with a normal force N and resists with friction F; their resultant R is tilted from the normal by an angle \u03c6 that grows as F does. The tilt stops growing at impending slip, when F = \u03bc_s N — and at that instant tan \u03c6_s = F/N = \u03bc_s. This \u03c6_s is the ANGLE OF FRICTION: arctan of the static coefficient. The numbers: \u03c6 = 26.565051\u00b0 at \u03bc = 0.5, \u03c6 = 19.290046\u00b0 at \u03bc = 0.35. Every reaction the surface can possibly deliver lies inside the double cone of half-angle \u03c6_s built on the normal — the FRICTION CONE. Inside the cone, equilibrium is possible; on the cone surface, slip is impending; outside it, no force system can balance and the body moves.' },
   { kind: 'derivation', title: 'The incline verge, proved', statement: 'A block rests on an incline of angle \u03b8 with coefficient \u03bc. Show that slipping impends exactly when tan \u03b8 = \u03bc.', steps: [
@@ -249,7 +249,7 @@ const sec2Blocks = [
 ]
 
 /* ================= SECTION 3 — the three classes ================= */
-const sec3Blocks = [
+const sec3Blocks: Block[] = [
   { kind: 'heading', text: 'The three problem classes' },
   { kind: 'para', text: 'Every dry-friction problem is one of three kinds, and knowing which kind you are in is half the solution. Class (a): equilibrium with unknown friction — nothing is moving or about to move, the friction force is a plain unknown constrained to 0 \u2264 F \u2264 \u03bcN, and the honest answer is often a RANGE rather than a number. Class (b): impending motion — the verge, where F = \u03bc_s N exactly and the whole art is pointing it the right way: friction opposes the IMPENDING slip, so you must first guess which way the body is about to move. Class (c): motion at constant speed — F = \u03bc_k N, the kinetic regime, one coefficient swap after the verge analysis.' },
   { kind: 'para', text: 'The decision procedure, as a flow you can run under exam pressure. Draw the free-body diagram with the friction force as an unknown. Guess the impending slip direction and put F = \u03bc_s N against that guess. Solve the equilibrium system (the verge equations are linear once the direction is fixed). Then CHECK: every normal force must still be compressive (\u2265 0 — a negative normal means your FBD assumed a contact that has opened, or guessed the wrong tipping mode), and every friction demand must satisfy its own inequality. If the check fails, the guess was wrong: flip the slip direction or switch the failure mode to tipping and run again. The engines in this chapter\u2019s harness run exactly this loop on every witness number below.' },
@@ -257,7 +257,7 @@ const sec3Blocks = [
 ]
 
 /* ================= SECTION 4 — the duel ================= */
-const sec4Blocks = [
+const sec4Blocks: Block[] = [
   { kind: 'heading', text: 'The tipping-versus-sliding duel' },
   { kind: 'para', text: 'Now the heart. A block b = 0.4 m wide, h = 0.6 m tall, weighing W = 500 N, rests on a floor with \u03bc_s = 0.5. You push it horizontally with force P at height d above the floor. Two failure modes compete. SLIDING: the whole block translates when P reaches \u03bcW = 250 N — the friction budget, wherever the contact sits. TIPPING: the block rotates about its front bottom edge when your push\u2019s moment about that edge beats the weight\u2019s restoring moment — P\u00b7d = W\u00b7b/2, so P_tip = Wb/(2d). Note the physics in the formula: tipping gets EASIER as d grows (a taller push point is a longer lever), while sliding never cares where you push.' },
   { kind: 'para', text: 'The two thresholds cross at a critical push height. Set Wb/(2d) = \u03bcW: d* = b/(2\u03bc) = 0.4/(2\u00d70.5) = 0.4 m. The duel\u2019s referee: push BELOW d* and the block slides first (tipping would need more force than sliding demands); push ABOVE d* and it tips first. The engine runs both regimes: at d = 0.5 m (above d*), P_tip = 500\u00d70.4/(2\u00d70.5) = 200 N — it tips at 200 N, and the friction demand at that tipping verge is only 200 \u2264 250, satisfied: tipping wins the race. At d = 0.3 m (below d*), P_tip = 1000/3 = 333.333 N — sliding wins at 250 N long before the block could lift its normal off the ground. One block, one push, and the failure mode is decided entirely by geometry.' },
@@ -274,7 +274,7 @@ const sec4Blocks = [
 ]
 
 /* ================= SECTION 5 — the incline laboratory ================= */
-const sec5Blocks = [
+const sec5Blocks: Block[] = [
   { kind: 'heading', text: 'The incline as the friction laboratory' },
   { kind: 'para', text: 'The incline verges already proved that \u03bc = tan \u03b8 at slip. The richer question is the RANGE of equilibrium below the verge: what pull P keeps the 800 N crate in equilibrium on a 30\u00b0 incline with \u03bc = 0.3? Two verges bound the answer. Hold it from sliding DOWN: P_min = W(sin \u03b8 \u2212 \u03bc cos \u03b8) = 800(0.5 \u2212 0.3 \u00d7 0.866025) = 192.153903 N. Push it to the verge of sliding UP: P_max = W(sin \u03b8 + \u03bc cos \u03b8) = 607.846097 N. Between those numbers, EVERY P holds the crate still — friction makes equilibrium a range, not a value, and that is the honest answer to \u201cwhat force holds it\u201d: any force from 192.15 to 607.85 N.' },
   { kind: 'para', text: 'The width of the range is 2\u03bcW cos \u03b8 = 415.69 N — friction\u2019s whole gift, priced in one subtraction. And the special case \u03bc = tan \u03b8 = 0.577350 at 30\u00b0 collapses the range to a point: P = 0 holds the crate at every angle at or below the verge (the derivation in section 2). The horizontal-push variant closes the section: shove the 500 N crate up a 20\u00b0 incline (\u03bc = 0.3) with a horizontal P — the force balance P cos \u03b8 up-slope and P sin \u03b8 into the slope gives P(cos \u03b8 + \u03bc sin \u03b8) = W(\u03bc cos \u03b8 + sin \u03b8), so P = 299.303813 N. The horizontal push is worse than a slope-parallel one (which would need only W(sin \u03b8 + \u03bc cos \u03b8) = 427.10 N to move it up — wait, priced honestly: the horizontal component doing the work is smaller, but the same push\u2019s normal-increasing component buys extra friction; the net verdict is 299.303813 N for the shove that just moves it up, and the holding verge in the down-slip direction is 28.836436 N). The engine prints both; the difference is the friction sign flipped, exactly the discipline section 3 promised.' },
@@ -335,7 +335,7 @@ const sec8Blocks: Block[] = [
 ]
 
 /* ================= TERMS ================= */
-const termsBlocks = [
+const termsBlocks: Block[] = [
   { kind: 'terms', items: [
     { term: 'Coulomb friction', def: 'the dry-contact law: friction opposes relative slip and is bounded by \u03bc times the normal force, equality at impending motion.' },
     { term: 'coefficient of static friction', def: 'the slip-verge ratio \u03bc_s = F/N at impending motion — the largest friction the pair can supply.' },
@@ -349,7 +349,7 @@ const termsBlocks = [
 ]
 
 /* ================= FORMULA CARDS ================= */
-const formulaBlocks = [
+const formulaBlocks: Block[] = [
   { kind: 'formula', name: 'the Coulomb laws', latex: 'F \\le \\mu_s N, F = \\mu_k N \\; (\\mu_k < \\mu_s)', note: 'the static bound with equality at the verge; the kinetic regime pays less.' },
   { kind: 'formula', name: 'the friction angle', latex: '\\tan\\varphi = \\mu', note: 'the verge reaction tilts by \u03c6 = arctan \u03bc; 26.565051\u00b0 at \u03bc = 0.5, 19.290046\u00b0 at 0.35.' },
   { kind: 'formula', name: 'the tipping threshold', latex: 'P_{tip} = \\frac{W b}{2 d}', note: 'the push moment about the front edge against the weight\u2019s restoring moment.' },
@@ -358,7 +358,7 @@ const formulaBlocks = [
 ]
 
 /* ================= QUIZ ================= */
-const quizBlocks = [
+const quizBlocks: Block[] = [
   { kind: 'quiz', title: 'Check the duel', items: [
     { q: 'A block sits on a 30\u00b0 incline with \u03bc = tan 30\u00b0 exactly. The force that holds it is —',
       options: [
@@ -470,7 +470,7 @@ const mech4AStackFBD = (): string => {
 }
 
 /* ================= EXERCISES ================= */
-const exerciseBlocks = [
+const exerciseBlocks: Block[] = [
   { kind: 'exercises', title: 'Work the duel', sets: [
     { level: 'L1', questions: [
       { q: 'Ex1 — a 600 N block, b = 0.45 m, h = 0.7 m, \u03bc = 0.45, pushed horizontally at d = 0.35 m. Does it slide or tip first, and at what force?', solution: [
@@ -898,14 +898,14 @@ const mech4BS3 = (): string => {
 }
 
 /* ================= BODY SECTIONS ================= */
-const openingBlocks402 = [
+const openingBlocks402: Block[] = [
   { kind: 'para', text: 'Chapter 4.1 priced friction as an adversary: the force that decides whether your block slides or tips, the budget your push must beat. This lesson introduces friction\u2019s second career \u2014 as the working substance of two of the oldest machines on earth. A carpenter\u2019s wedge the size of a hand lifts a 20 kN load; a screw that you can turn with two fingers carries 10 kN. Neither machine would work WITHOUT friction: the wedge stays put under its load only because friction refuses to let it back out, and the screw holds a jack\u2019s car only because the thread\u2019s friction angle exceeds the helix angle. Self-locking is the property that turns friction from a loss into a LOCK, and it is the single most examinable idea in applied friction.' },
   { kind: 'para', text: 'The lesson runs one arc twice \u2014 once flat, once rolled into a cylinder. First the wedge: the direction-set discipline (which way each friction acts and WHY), the linear system it produces, the chapter wedge solved to exact fractions, the lowering analysis where the pull comes out NEGATIVE, and the self-locking boundary derived cleanly as tan \u03b1* = tan(\u03c61 + \u03c63). Then the screw: the thread unwrapped into the same inclined plane, the jack algebra in tangent form, the efficiency that the collar tax nearly halves, the multiple-start trade, and the backdrive case where a lubricated screw must be BRAKED because the load would unscrew it. Every number is engine-verified against the chapter\u2019s pin register; every wedge and thread figure is computed true to scale.' },
   { kind: 'callout', tone: 'exam', title: 'What the examiners ask', text: 'Beer & Johnston\u2019s chapter 8 spends sections 8.5 and 8.6 here; Hibbeler\u2019s 8.3\u20138.4 carry the same ground; the GATE 2026 ME syllabus lists wedge and screw jack as named census items. The recurring questions: find the force P to raise (or lower) a load with a wedge against a wall; decide whether a screw jack is self-locking and what force holds it; compute the torque to raise and lower with a collar; find the efficiency; find the self-locking boundary angle. Every one is a linear system plus a tangent identity \u2014 the craft is the DIRECTION SET, not the algebra.' },
   { kind: 'figure', caption: 'The chapter wedge, true to scale \u2014 tan \u03b1 = 1/8 under block B against a vertical wall, driven RIGHT by P to raise the 20 kN load', svg: mech4BF1() },
 ] as const
 
-const sec1Blocks402 = [
+const sec1Blocks402: Block[] = [
   { kind: 'heading', text: 'The wedge mechanics: the direction set decides everything' },
   { kind: 'para', text: 'The chapter wedge is three friction contacts sharing one kinematic event. Block B of weight W rests with its inclined bottom face on the wedge; the wedge\u2019s top face rises to the LEFT at angle \u03b1 (so the wedge is a thin-right, thick-left triangle); B\u2019s vertical left face bears against a smooth-but-rough wall of coefficient \u03bc2; the wedge\u2019s base rubs the ground with \u03bc3; the incline between B and the wedge carries \u03bc1. To RAISE the load you push the wedge RIGHT with P. Kinematics first, forces second: if the wedge advances by v, the incline surface under B rises, and B (held horizontally by the wall) climbs by u = v\u00b7tan \u03b1. Relative to the wedge, B slides UP the slope \u2014 so the incline\u2019s friction on B acts DOWN the slope, opposing that relative slip. And because B moves UP the wall, the wall\u2019s friction on B acts DOWN. Two sentences of kinematics fix all four friction directions; nothing in the problem is guessed.' },
   { kind: 'para', text: 'The unknowns are the three normals N1 (incline), N2 (wall) and N3 (base), plus the push P. At impending slip every friction equals its \u03bc times its normal, so the force system is LINEAR \u2014 four equilibrium equations (two for B, two for the wedge) in four unknowns, solvable in closed form whenever tan \u03b1 and the coefficients are rational. That linearity is the wedge\u2019s gift to the exam: unlike the tipping duel of 4.1, no mode-switch lurks here; the only judgment is the direction set, and the direction set is kinematics, not courage. The lowering analysis reuses the SAME equations with every friction sign flipped \u2014 the discipline 4.1 promised, priced again.' },
@@ -920,7 +920,7 @@ const sec1Blocks402 = [
   ], result: 'N1 = W/{cos \u03b1[(1 \u2212 \u03bc1\u03bc2) \u2212 tan \u03b1(\u03bc1 + \u03bc2)]}, N2 = N1(sin \u03b1 + \u03bc1 cos \u03b1), N3 = N1 cos \u03b1(1 \u2212 \u03bc1 tan \u03b1), P = N1 cos \u03b1[(tan \u03b1 + \u03bc1) + \u03bc3(1 \u2212 \u03bc1 tan \u03b1)] \u2014 the whole raise problem in four linear lines.' },
 ] as const
 
-const sec2Blocks402 = [
+const sec2Blocks402: Block[] = [
   { kind: 'heading', text: 'The chapter wedge, solved exactly' },
   { kind: 'para', text: 'Run the machine. The load is W = 20 kN; the wedge rises at tan \u03b1 = 1/8, so \u03b1 = arctan(0.125) = 7.125016\u00b0 and $\\cos\\alpha = 8/\\sqrt{65}$; all three coefficients are 1/4. The denominators collapse beautifully: $(1 - \\mu_1\\mu_2) - \\tan\\alpha(\\mu_1 + \\mu_2) = 15/16 - 1/16 = 7/8$, so the cos-factors are EXACT rationals: $N_1 \\cos\\alpha = 160000/7$, $N_2 \\cos\\alpha = 60000/7$, $N_3 \\cos\\alpha = 155000/7$, $P \\cos\\alpha = 98750/7$. Multiplying by the common factor $\\sqrt{65}/8 = 1.007782$ converts them to newtons: N1 = 23035.022138 N, N2 = 8638.133302 N, N3 = 22315.177696 N, and the push P = 14216.927726 N. The engine closes the loop two independent ways \u2014 the exact-fraction path and a direct numerical equilibrium path \u2014 and the two agree to 1e-9.' },
   { kind: 'para', text: 'Read the receipt like an engineer. The push is 0.710846\u00d7 the load: fourteen kilonewtons of hand against twenty kilonewtons of load \u2014 the wedge multiplies your effort by 1.406774\u00d7 even AFTER paying friction on all three faces. The wall normal N2 = 8638.133302 N is barely a third of N1: the wall\u2019s job is horizontal restraint, and the steep-ish 7.125\u00b0 incline keeps the incline pair\u2019s horizontal drift modest. And the base normal N3 = 22315.177696 N slightly EXCEEDS the load itself \u2014 the down-slope friction\u2019s vertical component presses the wedge harder into the ground. Every one of those readings is a check your exam answer should survive.' },
@@ -934,7 +934,7 @@ const sec2Blocks402 = [
   ] },
 ] as const
 
-const sec3Blocks402 = [
+const sec3Blocks402: Block[] = [
   { kind: 'heading', text: 'Lowering and the self-locking law' },
   { kind: 'para', text: 'Now pull the wedge LEFT to lower the load. Every friction direction flips: B slips DOWN-slope relative to the wedge, so friction on B acts UP-slope; B moves down the wall, so wall friction (if contact holds) acts UP; and the ground friction on the wedge acts RIGHT, aiding the pull. The lowering algebra has a surprise built in: with tan \u03b1 = 0.125 smaller than \u03bc1 = 0.25, the incline is shallower than its own friction angle \u2014 the wedge surface can hold B against the wall\u2019s play all by itself, and the wall SEPARATES (N2 = 0). The system collapses to two bodies-in-contact and the pull solves to P_pull = \u22127482.019501 N. NEGATIVE. The minus sign is the whole lesson: to LOWER this load you must PUSH the wedge right \u2014 the direction that raises it. Left alone, the wedge holds 20 kN forever.' },
   { kind: 'figure', caption: 'The self-locking boundary \u2014 P_pull against tan \u03b1 crosses zero at tan( \u03c61 + \u03c63) = 8/15; locked to the left, backdrive to the right', svg: mech4BF5() },
@@ -948,20 +948,20 @@ const sec3Blocks402 = [
   { kind: 'para', text: 'The boundary carries an honesty note worth its own paragraph: \u03bc2 NEVER enters it. The wall is out of the play at the verge of back-sliding \u2014 once the wedge is shallow enough to lock, the incline and the ground hold everything and the wall could be made of butter. That is why the derivation ran with the wall separated; running it with the wall in contact gives the same crossing after messier algebra. Design-wise, the 7.125\u00b0 wedge sits 20.9 degrees inside the 28.072487\u00b0 boundary: a margin of more than three friction angles. Exam questions love the reverse read too \u2014 given a demanded lock, the MAXIMUM permissible wedge angle is \u03b1*; anything shallower is safe with room to spare, and the margin is measurable in friction-angle degrees.' },
 ] as const
 
-const sec4Blocks402 = [
+const sec4Blocks402: Block[] = [
   { kind: 'heading', text: 'The screw thread: the wedge wrapped in a circle' },
   { kind: 'para', text: 'A square thread is the wedge lesson\u2019s second costume. Slice a screw on its axis and unroll one full turn of the thread: the trace is a right triangle whose base is the mean circumference $2\\pi r_{mean}$ and whose height is the LEAD \u2014 the axial advance per turn, p for a single-start thread. The hypotenuse rises at the helix angle, with $\\tan\\theta = p/(2\\pi r_{mean})$. For the chapter jack (p = 6 mm, r_mean = 24 mm): tan \u03b8 = 6/150.80 = 1/(8\u03c0) = 0.039789, so \u03b8 = 2.280\u00b0 \u2014 a shallower incline than any practical wedge, which is exactly why a screw holds such large loads with such small torques. The unwrapped picture in the figure below is worth memorizing: EVERY screw formula in this lesson is the wedge formula wearing helix notation.' },
   { kind: 'figure', caption: 'The square thread unwrapped \u2014 the incline is the screw opened flat: base 2\u03c0r_mean = 150.80 mm, lead 6 mm, \u03b8 = 2.280\u00b0', svg: mech4BF3() },
   { kind: 'para', text: 'Why SQUARE threads for power screws? A V-thread\u2019s flanks are inclined, so the axial load\u2019s normal reaction picks up a radial BURSTING component that pries the nut open and multiplies the friction by the flank\u2019s wedge factor \u2014 the same 1/sin(half-angle) amplification lesson 4.3 prices for V-belts. A square thread\u2019s flanks are radial planes, the normal reaction is purely axial, and the thread friction is plain Coulomb friction at the bearing surfaces \u2014 maximum efficiency for a given \u03bc, minimum radial load. (Acme threads, the trapezoidal compromise, trade a little of that efficiency for manufacturability and split-nut wear adjustment; the exam\u2019s power-screw problems assume square unless stated.) The honest cost: square threads are harder to cut and cannot be compensated for wear as cheaply. Machines choose; physics prices.' },
 ] as const
 
-const sec5Blocks402 = [
+const sec5Blocks402: Block[] = [
   { kind: 'heading', text: 'The screw jack algebra' },
   { kind: 'para', text: 'Wrap the incline back around the cylinder and the wedge\u2019s push P becomes a torque\u2019s tangential effect Q at the mean radius: $M = Q\\,r_{mean}$. The raising and lowering forces carry over with one substitution \u2014 the incline\u2019s \u03bc1 becomes the thread\u2019s \u03bc, and the base\u2019s \u03bc3 disappears (there is no second contact): $Q_{raise} = W\\tan(\\theta + \\phi) = W(\\tan\\theta + \\tan\\phi)/(1 - \\tan\\theta\\tan\\phi)$ and $Q_{lower} = W\\tan(\\theta - \\phi)$. The self-locking condition survives verbatim: the jack holds its load iff $\\tan\\theta < \\tan\\phi$, i.e. the helix angle is smaller than the thread\u2019s friction angle. For the chapter jack (p = 6 mm, r_mean = 24 mm, \u03bc = 0.10, W = 10 kN): tan \u03b8 = 0.039789, tan \u03c6 = 0.10, giving $Q_{raise} = 1403.471594$ N and $Q_{lower} = 599.726407$ N. The LOWERING force is POSITIVE \u2014 you must twist the handle to make the load come down \u2014 and that positivity is the self-locking certificate: $\\tan\\theta = 0.0398 < \\tan\\phi = 0.10$.' },
   { kind: 'para', text: 'Torques are one multiplication away. The thread torque to raise is $M_{raise} = Q_{raise}\\,r_{mean} = 1403.471594 \\times 0.024 = 33.683318$ N\u00b7m; to lower, $M_{lower} = 599.726407 \\times 0.024 = 14.393434$ N\u00b7m. Notice the asymmetry: lowering costs 43 per cent of raising \u2014 the load helps you, but friction bills you for the difference. If the thread were frictionless (\u03bc = 0), raising and lowering would cost the same 9.55 N\u00b7m-ish ideal ($Wp/2\\pi = 9.549297$ N\u00b7m at this geometry... priced exactly: $W \\tan\\theta\\, r_{mean} = 10000 \\times 0.039789 \\times 0.024 = 9.549297$ N\u00b7m) \u2014 the gap between 9.55 and 33.68 is what friction charges, and the next section adds the collar\u2019s bill on top.' },
 ] as const
 
-const sec6Blocks402 = [
+const sec6Blocks402: Block[] = [
   { kind: 'heading', text: 'Efficiency and the collar\u2019s tax' },
   { kind: 'para', text: 'Efficiency for a power screw is ideal-work-over-actual-work: one turn lifts the load by the lead p while you turn through $2\\pi$ radians at torque M, so $\\eta = Wp/(2\\pi M)$. Substituting the tangent algebra gives the beautiful identity $\\eta = \\tan\\theta/\\tan(\\theta + \\phi)$ \u2014 efficiency is the ratio of the helix slope to the TOTAL slope you must climb when friction adds its angle. The chapter jack: $\\eta = 0.039789/0.140363 = 0.283502$ \u2014 28.35 per cent, and that is BEFORE the collar. The collar \u2014 the flat bearing ring between the rotating cap and the jack body \u2014 carries the same axial load W on a rubbing annulus of mean radius r_c: its torque is $M_{collar} = \\mu_c W r_c$ (the uniform-wear integral of lesson 4.4 collapsed to its mean-radius form). For r_c = 30 mm and \u03bc_c = 0.12: $M_{collar} = 0.12 \\times 10000 \\times 0.030 = 36$ N\u00b7m, EXACTLY. The raising total becomes $69.683318$ N\u00b7m and efficiency falls to $Wp/(2\\pi M_{total}) = 0.137038$ \u2014 the collar nearly HALVES the jack.' },
   { kind: 'figure', caption: 'The jack\u2019s torque bill, raise and lower \u2014 the thread\u2019s 33.683318 N\u00b7m plus the collar\u2019s 36 N\u00b7m tax; efficiency 28.35% falling to 13.70%', svg: mech4BF4() },
@@ -983,7 +983,7 @@ const sec6Blocks402 = [
   ] },
 ] as const
 
-const sec7Blocks402 = [
+const sec7Blocks402: Block[] = [
   { kind: 'heading', text: 'Lead versus pitch, and the backdrive case' },
   { kind: 'para', text: 'Multiple-start threads decouple lead from pitch: n starts interleaved give lead = n\u00b7p, multiplying the helix angle while keeping the thread pitch (and the mechanical strength) fixed. A double-start version of the chapter jack has lead = 12 mm: tan \u03b8 = 12/150.80 = 1/(4\u03c0) = 0.079577, and $Q_{raise} = 10000 \\times 0.179577/0.992057 = 1810.179668$ N. Faster per turn (twice the advance), and MORE efficient \u2014 $\\eta = \\tan\\theta/\\tan(\\theta + \\phi)$ grows with tan \u03b8 because the friction angle\u2019s addition is relatively smaller \u2014 yet still self-locking here (0.079577 < 0.10, with Q_lower = 202.612942 N priced honestly in the exercises). Push the starts higher (or the thread smoother) and the lock BREAKS: at tan \u03b8 > tan \u03c6 the load walks the screw down. That failure mode has a name and a use.' },
   { kind: 'para', text: 'BACKDRIVE is the deliberate design where the load, not the hand, turns the screw. Lubricate the chapter jack to \u03bc = 0.03: now tan \u03b8 = 0.039789 EXCEEDS tan \u03c6 = 0.03, and the lowering force flips sign: $Q_{lower} = 10000(0.03 - 0.039789)/(1 + 0.03 \\times 0.039789) = -97.770653$ N. The load UNSCREWS the jack \u2014 you must apply 97.770653 N in the BRAKING direction to control the descent. Screws that must NOT self-lock: screw presses (the flywheel\u2019s energy should reach the work, not fight the thread), turnbuckles adjusted under load, the lead screws of positioning stages that must back-drive for homing. Screws that MUST: jacks, C-clamps, vices, valve stems \u2014 anywhere a released handle must mean a held load. The sign of Q_lower is the discriminator, and the engine prints it for every case in this lesson.' },
@@ -997,7 +997,7 @@ const sec7Blocks402 = [
   ] },
 ] as const
 
-const termsBlocks402 = [
+const termsBlocks402: Block[] = [
   { kind: 'terms', items: [
     { term: 'wedge', def: 'A thin-right inclined block driven horizontally to raise a load against a wall or stop; the inclined plane wearing friction as armour \u2014 its whole mechanics is a linear system once the direction set is fixed.' },
     { term: 'self-locking', def: 'The property that a lowering analysis requires a PUSH to back the machine out (P_pull < 0 or Q_lower > 0 flipped): friction holds the load with zero applied force. For a screw: tan \u03b8 < tan \u03c6.' },
@@ -1010,7 +1010,7 @@ const termsBlocks402 = [
   ] },
 ] as const
 
-const formulaBlocks402 = [
+const formulaBlocks402: Block[] = [
   { kind: 'formula', name: 'the tangent sum: the raising force', latex: 'Q_{raise} = W\\tan(\\theta + \\phi) = W\\,\\frac{\\tan\\theta + \\tan\\phi}{1 - \\tan\\theta\\,\\tan\\phi}', note: 'the wedge\u2019s push algebra in helix notation; lowering is the same line with the sign flipped: Q_lower = W tan(\u03b8 \u2212 \u03c6).' },
   { kind: 'formula', name: 'the self-locking law', latex: '\\text{self-locking} \\iff \\tan\\theta < \\tan\\phi \\iff Q_{lower} > 0', note: 'the helix angle must be shallower than the friction angle; the sign of the lowering force is the certificate.' },
   { kind: 'formula', name: 'the wedge boundary angle', latex: '\\tan\\alpha^{*} = \\frac{\\mu_1 + \\mu_3}{1 - \\mu_1\\mu_3} = \\tan(\\phi_1 + \\phi_3)', note: 'independent of the wall\u2019s \u03bc2 \u2014 the two faces the wedge itself touches decide the lock; for \u03bc = 1/4: t* = 8/15, \u03b1* = 28.072487\u00b0.' },
@@ -1018,7 +1018,7 @@ const formulaBlocks402 = [
   { kind: 'formula', name: 'the screw-jack efficiency', latex: '\\eta = \\frac{W p}{2\\pi M} = \\frac{\\tan\\theta}{\\tan(\\theta + \\phi)}', note: 'ideal lead-work over actual torque-work; the collar moves it from 28.35% to 13.70% in the chapter jack \u2014 power screws are rescued at the thrust bearing.' },
 ] as const
 
-const quizBlocks402 = [
+const quizBlocks402: Block[] = [
   { kind: 'quiz', title: 'Check yourself \u2014 wedges and the screw jack', items: [
     { q: 'A wedge is driven RIGHT to raise a load whose left face bears on a wall. In which direction does the incline\u2019s friction on the LOAD act, and why?', options: ['UP the slope \u2014 friction always assists the raising motion', 'It is zero \u2014 the load and wedge move together without slipping', 'DOWN the slope \u2014 the load slips UP-slope RELATIVE to the wedge, and friction opposes that relative slip', 'Horizontal \u2014 friction acts only on the vertical wall face'], answer: 2, explain: 'Kinematics decides: the wedge advances right while B climbs vertically, so relative to the wedge surface B slides up-slope. Friction on B opposes that relative slip and acts down-slope; on the wedge the same pair acts up-slope. Absolute motion never sets friction directions.' },
     { q: 'The 20 kN chapter wedge (tan \u03b1 = 1/8, \u03bc = 1/4 on every face) is fully inserted. What keeps the load raised?', options: ['Nothing at all \u2014 the wedge is self-locking; withdrawing it needs a 7482.019501 N push to the right', 'A steady holding force of 14216.927726 N applied continuously', 'A 7482.019501 N pull to the left to keep it from sliding out', 'Nothing \u2014 because the wall\u2019s normal N2 holds it, which is why \u03bc2 matters'], answer: 0, explain: 'The lowering algebra gives P_pull = \u22127482.019501 N: negative means locked. The wedge backs out only under a 7482.019501 N push in the raising direction. The wall separates (N2 = 0) in the lowering branch, so \u03bc2 cannot be the holder \u2014 the incline\u2019s friction angle exceeds the slope.' },
@@ -1028,7 +1028,7 @@ const quizBlocks402 = [
   ] },
 ] as const
 
-const exerciseBlocks402 = [
+const exerciseBlocks402: Block[] = [
   { kind: 'exercises', title: 'Practice \u2014 wedges and the screw jack', sets: [
     { level: 'L1', questions: [
       { q: 'The chapter wedge (W = 20 kN, tan \u03b1 = 1/8, \u03bc1 = \u03bc2 = \u03bc3 = 1/4) sits fully inserted and loaded. Show that it is self-locking by computing the force needed to withdraw it.', solution: [
@@ -2439,14 +2439,14 @@ const mech4DS3 = (): string => {
 }
 
 /* ================= BODY SECTIONS ================= */
-const openingBlocks404 = [
+const openingBlocks404: Block[] = [
   { kind: 'para', text: 'Why does the wheel exist? Lesson 4.1 gave the tools to answer quantitatively. Slide the 500 N crate across dry tile at \u03bc = 0.3 and the pull is 150 N. Roll the same crate on a hard wheel and the pull is 0.833333 N \u2014 180 times cheaper, EXACTLY. The wheel is not a friction-eliminator: nothing in Coulomb\u2019s world deletes friction. It is a friction-CONVERTER \u2014 it trades sliding\u2019s big coefficient (order 0.3) for rolling resistance\u2019s tiny lever arm (\u03b4 of order half a millimetre against a wheel radius of 300 mm), and this lesson prices that conversion honestly, term by term, from the hand trolley to the 1000-tonne train.' },
   { kind: 'para', text: 'The pricing runs in four movements. First the pure-rolling mechanism: the ground reaction shifts forward by a length \u03b4, the shift creates a couple W\u00b7\u03b4, and the pull at the axle is P = W\u00b7\u03b4/r. Second the journal-bearing wheel, where axle friction joins the bill: P = W(\u03b4 + \u03bc_j\u00b7a)/r \u2014 one formula carrying both couples, and the arithmetic that explains why the ball bearing was worth inventing. Third the thrust bearings and disc friction, the same integrals lesson 4.3 priced for clutches, now worn faces under steady axial load. Fourth the vehicle census the GATE syllabus names: the resistance budget on a grade and the braking margin that decides whether a car slides or tips. Every number is engine-verified; every figure is computed and true to scale \u2014 including the pricing bars whose honest message is that the rolling bar is barely a pixel wide.' },
   { kind: 'callout', tone: 'exam', title: 'What the examiners ask', text: 'Beer & Johnston\u2019s sections 8.7\u20138.9 carry this lesson (journal bearings, thrust bearings and disk friction, wheel friction and rolling resistance); Hibbeler\u2019s 8.7\u20138.8 mirror it; the GATE 2026 ME census names rolling friction and vehicles. The recurring questions: find the pull to roll a wheel (pure and with a journal); compute the disc-friction torque under uniform wear and uniform pressure; build a vehicle\u2019s resistance budget on a grade; and decide slide-before-tip in braking. Every one is a couple balance or a moment balance \u2014 the craft is keeping the units honest, because \u03b4 is a LENGTH and the classic error is leaving it in millimetres.' },
   { kind: 'figure', caption: 'The rolling wheel with the shifted reaction \u2014 the couple W\u00b7\u03b4 overcome by the pull\u2019s moment P\u00b7r: 0.833333 N against 150 N of sliding', svg: mech4DF1() },
 ] as const
 
-const sec1Blocks404 = [
+const sec1Blocks404: Block[] = [
   { kind: 'heading', text: 'The rolling-resistance mechanism' },
   { kind: 'para', text: 'A real wheel and a real ground both deform. The contact is not a point but a small patch, and the ground\u2019s reaction \u2014 instead of passing through the wheel\u2019s centre \u2014 shifts FORWARD by a small lever arm \u03b4, in the direction of rolling. That forward shift is the whole physics: the reaction\u2019s vertical part still equals W, but now it acts at a distance \u03b4 ahead of the centre, so it exerts a couple W\u00b7\u03b4 that resists the wheel\u2019s turning. To roll at constant speed, the pull P at the axle must supply the balancing moment P\u00b7r = W\u00b7\u03b4, giving the lesson\u2019s first law: $P = W\\delta/r$. Note what \u03b4 IS: a LENGTH, in millimetres \u2014 the coefficient of rolling resistance is not a coefficient in the Coulomb sense at all, and that honesty is worth marks: the classic exam slip is dividing by r in metres while \u03b4 is still in millimetres, inflating the pull a thousand-fold.' },
   { kind: 'derivation', title: 'The shifted reaction, derived', statement: 'For a wheel of radius r carrying W, with the ground reaction shifted forward by \u03b4, show that the axle pull for constant-speed rolling is P = W\u00b7\u03b4/r.', steps: [
@@ -2459,7 +2459,7 @@ const sec1Blocks404 = [
   { kind: 'para', text: 'What controls \u03b4 in practice? The honest answer is everything the Coulomb law waves away: the hardness and cleanliness of both surfaces, the size of the real contact patch, the depth to which a soft wheel dents a soft floor, even the rolling speed at the margins. A steel wheel on a steel rail deforms little and prices a tiny \u03b4; the same wheel on soft soil plows a furrow and prices a large one; a pneumatic tire on asphalt deforms deliberately \u2014 that deformation is the ride \u2014 and pays for it with a bigger \u03b4. This is why the lesson never quotes a universal table: \u03b4 is a property of the PAIR and the service, in the same way \u03bc is, and the exam\u2019s \u03b4 values are given data, not remembered data. What the lesson does insist on is the SHAPE of the law: whatever \u03b4 the pair prices, the pull is W\u00b7\u03b4/r, and every design lever \u2014 radius, load sharing, surface choice \u2014 enters through that one line.' },
 ] as const
 
-const sec2Blocks404 = [
+const sec2Blocks404: Block[] = [
   { kind: 'heading', text: 'The journal-bearing wheel: the pull budget' },
   { kind: 'para', text: 'Real wheels roll on AXLES, and the axle sits in a journal bearing that has its own Coulomb friction. The pull now pays TWO couples: the rolling couple W\u00b7\u03b4 at the ground, and the axle-friction couple \u03bc_j\u00b7W\u00b7a at the bearing (axle radius a, journal coefficient \u03bc_j \u2014 the axle turns in its bushing while the wheel rolls, so the rubbing speed is the same and the friction torque is \u03bc_j times the axle load times the axle radius). Both couples are overcome by the same pull\u2019s moment P\u00b7r: $P = W(\\delta + \\mu_j a)/r$. One formula, two taxes \u2014 and the exam\u2019s favourite part is reading WHICH tax dominates.' },
   { kind: 'figure', caption: 'The journal-wheel pull budget \u2014 the rolling couple 0.320000 N\u00b7m beside the journal couple 1.920000 N\u00b7m: P = 5.600000 N, and the bearing upgrade saves 6.666667\u00d7', svg: mech4DF2() },
@@ -2473,7 +2473,7 @@ const sec2Blocks404 = [
   { kind: 'para', text: 'The ball-bearing paragraph deserves its engineering context, because the arithmetic above is its entire business case. A ball bearing replaces the sliding rub of a bushing with rolling contact between hardened balls and races \u2014 the same conversion the wheel worked on the ground, now applied to the axle itself, driving \u03bc_j from the 0.1\u20130.15 of plain journals down to the 0.001\u20130.002 of rolling-element bearings. In the chapter wheel that single substitution cut the pull from 5.6 N to 0.84 N, and the exercises repeat the lesson on a hand trolley whose cheap casters bill 22.5 N where ball-bearing casters would bill under 5. The design language follows directly: where a budget reads in millimetres, attack the biggest millimetre term first \u2014 the formula makes the bottleneck visible in one subtraction, which is why the pull budget is the exam\u2019s favourite reading question.' },
 ] as const
 
-const sec3Blocks404 = [
+const sec3Blocks404: Block[] = [
   { kind: 'heading', text: 'Thrust bearings and disc friction' },
   { kind: 'para', text: 'When a rotating shaft carries an AXIAL load into a bearing surface \u2014 the collar of the lesson 4.2 jack, the thrust bearing under a turbine rotor \u2014 the friction acts over an annulus and the torque is an integral. The integrals are lesson 4.3\u2019s clutch integrals verbatim; the honest new point is which assumption fits which wear state. UNIFORM WEAR (run-in faces, the long-service case, and the assumption behind 4.2\u2019s collar formula): pressure distributes so every point wears equally, giving $M = \\mu W(r_o + r_i)/2$. UNIFORM PRESSURE (new, perfectly flat faces): $M = (2/3)\\mu W(r_o^3 - r_i^3)/(r_o^2 - r_i^2)$. The chapter collar: \u03bc = 0.2, W = 900 N, r_o = 50 mm, r_i = 25 mm \u2014 wear 6.75 N\u00b7m, pressure 7.0 N\u00b7m, all exact rationals, a gap of about 2 per cent. The end bearing (r_i = 0, a solid flat face) prices at 6.0 N\u00b7m under pressure and 4.5 N\u00b7m under wear.' },
   { kind: 'figure', caption: 'The disc-friction annulus \u2014 r_o = 50 mm, r_i = 25 mm: uniform wear 6.750000 N\u00b7m against uniform pressure 7.000000 N\u00b7m, ~2% apart', svg: mech4DF3() },
@@ -2481,7 +2481,7 @@ const sec3Blocks404 = [
   { kind: 'para', text: 'The run-in assumption behind the wear formula earns one more honest paragraph, because exam questions turn on it. When two annulus faces first meet, the contact is imperfect: high spots carry disproportionate load, and the pressure distribution is closer to uniform than to the worn ideal. Service does the integrating \u2014 the high spots wear faster, the load spreads, and after a run-in period the faces settle into the uniform-wear state that the M = \u03bcW(r_o + r_i)/2 formula assumes. The design consequence is conservative: size the thrust bearing by the PRESSURE value when new (the larger torque) and by the WEAR value in service (the smaller), and the machine is covered at both ends of its life. The same logic priced 4.2\u2019s jack collar at its mean radius \u2014 a run-in collar \u2014 and the chapter\u2019s honest read is that the two formulas are not rivals but a schedule: pressure for day one, wear for year ten, and the difference is the machine\u2019s running-in dividend.' },
 ] as const
 
-const sec4Blocks404 = [
+const sec4Blocks404: Block[] = [
   { kind: 'heading', text: 'Vehicles priced: the grade, the brake margin' },
   { kind: 'para', text: 'The GATE census line puts vehicles next to rolling friction, and the honest vehicle budget has two engine-priced terms and one named-not-modelled one. On a grade of 1-in-10, the 12 kN chapter car fights the grade force W\u00b7sin \u03b8 = 12000/\u221a101 = 1194.044628 N and the rolling force W\u00b7\u03b4/r = 12000 \u00d7 0.0006/0.3 = 24 N. The grade costs 49.75 times the rolling resistance \u2014 hills bill, bearings price. (Aerodynamic drag is REAL and at highway speed it dominates both \u2014 but it belongs to fluid mechanics, and this lesson\u2019s honest boundary names it without computing it.) On the flat at low speed, the rolling force is the whole story: 24 N is what a hand can hold on a slope of zero, and the 180\u00d7 arithmetic of section 1 is why parking a car by hand is conceivable at all.' },
   { kind: 'figure', caption: 'The vehicle on the grade \u2014 1194.044628 N of grade force against 24 N of rolling: the grade costs 49.75\u00d7; the brake margin slides before it tips', svg: mech4DF4() },
@@ -2489,7 +2489,7 @@ const sec4Blocks404 = [
   { kind: 'para', text: 'The grade arithmetic rewards a second, quieter reading. The grade force W\u00b7sin \u03b8 depends on the SLOPE ALONE \u2014 no friction, no wheels, no bearings; it is gravity\u2019s bill for gaining height, and it scales with the load directly. The rolling force W\u00b7\u03b4/r depends on the wheel engineering. The ratio between them (49.75 here) is therefore a statement about how small \u03b4/r has become: the whole improvement of two centuries of bearing and surface engineering shows up as the shrinking of that ratio\u2019s second term. A horse-drawn cart on mud priced \u03b4/r of order a hundredth; the chapter car prices 0.002; the rail wheel prices 0.000556 \u2014 and the grade term never moved. That is why railway engineering fought grades with cuttings, tunnels and switchbacks long before it perfected the wheel: against gravity\u2019s fixed bill, the only defense is geometry, and the rolling lesson explains exactly what the geometry was defending.' },
 ] as const
 
-const sec5Blocks404 = [
+const sec5Blocks404: Block[] = [
   { kind: 'heading', text: 'The rail wheel: the pricing made monumental' },
   { kind: 'para', text: 'Steel on steel has the smallest \u03b4 in common engineering \u2014 a rail wheel\u2019s contact patch is millimetres wide and \u03b4 of order a quarter millimetre. The chapter wheel: r = 450 mm, W = 100 kN (one axle of a heavy wagon), \u03b4 = 0.25 mm. The pull per wheel: P = 100000 \u00d7 0.00025/0.45 = 55.555556 N. Sliding the same 100 kN at \u03bc = 0.2 would cost 20000 N. The ratio is exactly 360. A four-axle wagon therefore rolls on 222.22 N of total rolling resistance \u2014 the pull of one person on a lever \u2014 while sliding it would take 80 kN, four fire crews. THAT is why 1000-tonne trains move and why the figure\u2019s pricing bars draw the rolling bar as a hair: the honest picture of rolling resistance is a picture of almost nothing, next to a wall.' },
   { kind: 'figure', caption: 'The pricing bars at one scale \u2014 rail sliding 20000 N, crate sliding 150 N, rail rolling 55.6 N: the rolling bar is a hair, and that is the message', svg: mech4DF5() },
@@ -2506,7 +2506,7 @@ const sec5Blocks404 = [
   { kind: 'para', text: 'One design caveat keeps the pricing honest: \u03b4 is not a machine constant but a service constant, and budgets that ignore the service re-price themselves in the field. A rail \u03b4 of 0.25 mm assumes clean, aligned rail and sound bearings; a wheel flatspot, a dipped joint or a dry bushing raises the local \u03b4 several-fold, and the couple \u2014 linear in \u03b4 \u2014 rises with it, which is why maintenance schedules for wheels and rails are written against the same pull budget this lesson derives. The exam\u2019s \u03b4 values are clean-data values; the engineer\u2019s \u03b4 values drift. Both readings use the same P = W(\u03b4 + \u03bc_j\u00b7a)/r line, and the professional habit the lesson leaves you with is to ask, for every budget you are handed, which millimetre terms have drifted since the data sheet was printed \u2014 because the formula bills the drifted value, not the nominal one.' },
 ] as const
 
-const termsBlocks404 = [
+const termsBlocks404: Block[] = [
   { kind: 'terms', items: [
     { term: 'rolling resistance', def: 'The couple-based resistance of a rolling wheel: the ground reaction shifts forward by \u03b4 and the pull P = W\u00b7\u03b4/r overcomes the resulting couple \u2014 a moment balance, not a Coulomb surface force.' },
     { term: 'coefficient of rolling resistance', def: '\u03b4 \u2014 a LENGTH (millimetres), the forward offset of the ground reaction; the honest name is the rolling-resistance lever arm. \u03b4/r plays the effective-friction role.' },
@@ -2519,7 +2519,7 @@ const termsBlocks404 = [
   ] },
 ] as const
 
-const formulaBlocks404 = [
+const formulaBlocks404: Block[] = [
   { kind: 'formula', name: 'the rolling-resistance pull', latex: 'P = \\frac{W\\delta}{r}', note: 'the shifted reaction\u2019s couple divided by the wheel radius; \u03b4 is a LENGTH \u2014 convert mm to m first. Chapter wheel: 0.25 N\u00b7m over 0.3 m = 0.833333 N.' },
   { kind: 'formula', name: 'the journal-bearing pull budget', latex: 'P = \\frac{W(\\delta + \\mu_j a)}{r}', note: 'both couples in one line; the terms \u03b4 and \u03bc_j\u00b7a are both lengths and directly comparable \u2014 2.4 mm against 0.4 mm in the chapter wheel.' },
   { kind: 'formula', name: 'the uniform-wear disc torque', latex: 'M = \\frac{\\mu W (r_o + r_i)}{2}', note: 'run-in faces wear equally; the 4.2 collar\u2019s M = \u03bc_c W r_c is this line with r_i = 0\u2026 at the collar\u2019s mean radius convention.' },
@@ -2527,7 +2527,7 @@ const formulaBlocks404 = [
   { kind: 'formula', name: 'the braking tip threshold', latex: 'a_{tip} = g\\,\\frac{b}{h}', note: 'the deceleration that parks the road reaction on the front edge; compare with \u03bcg \u2014 the smaller governs. Chapter car: 21.396327 vs 6.864655 m/s\u00b2: slides first.' },
 ] as const
 
-const quizBlocks404 = [
+const quizBlocks404: Block[] = [
   { kind: 'quiz', title: 'Check yourself \u2014 rolling resistance priced', items: [
     { q: 'Why does the \u201ccoefficient of rolling resistance\u201d carry units of length, unlike \u03bc?', options: ['It does not \u2014 \u03b4 is dimensionless like every other coefficient', 'Because it scales with gravity, which has units', 'It is a torque, measured in newton-metres per newton', 'It is a LENGTH \u2014 the lever arm \u03b4 by which the ground reaction shifts forward, so the couple is W\u00b7\u03b4 and P = W\u00b7\u03b4/r'], answer: 3, explain: '\u03b4 IS a length \u2014 the forward offset of the ground\u2019s reaction, of order a millimetre. The couple W\u00b7\u03b4 divides by the radius r to give the pull, which is exactly why bigger wheels roll easier and why the unit slip (mm against m) inflates answers a thousand-fold.' },
     { q: 'The chapter journal wheel (r = 400 mm, a = 20 mm, \u03bc_j = 0.12, \u03b4 = 0.4 mm, W = 800 N) needs P = 5.6 N. What does the budget read?', options: ['Rolling dominates \u2014 the ground term is 6\u00d7 the bearing term', 'The journal term \u03bc_j\u00b7a = 2.4 mm dominates \u03b4 = 0.4 mm \u2014 six sevenths of the pull is bearing friction', 'The two terms are equal \u2014 a coincidence of the numbers', 'Neither: the pull is all aerodynamic drag'], answer: 1, explain: '\u03bc_j\u00b7a = 0.12 \u00d7 20 mm = 2.4 mm against \u03b4 = 0.4 mm: the bearing term is 6\u00d7 the ground term (1.92 vs 0.32 N\u00b7m). Upgrading \u03bc_j to 0.001 drops P to 0.84 N \u2014 the 6.666667\u00d7 case for the ball bearing.' },
@@ -2537,7 +2537,7 @@ const quizBlocks404 = [
   ] },
 ] as const
 
-const sec6Blocks404 = [
+const sec6Blocks404: Block[] = [
   { kind: 'example', title: 'The crate versus the wheel, priced', steps: [
     'The crate: W = 500 N on dry tile, \u03bc = 0.3. Sliding pull: F = \u03bcW = 150 N.',
     'The wheel: r = 300 mm, \u03b4 = 0.5 mm. The couple: W\u00b7\u03b4 = 500 \u00d7 0.0005 = 0.25 N\u00b7m.',
@@ -2554,7 +2554,7 @@ const sec6Blocks404 = [
   ] },
 ] as const
 
-const exerciseBlocks404 = [
+const exerciseBlocks404: Block[] = [
   { kind: 'exercises', title: 'Practice \u2014 rolling resistance priced', sets: [
     { level: 'L1', questions: [
       { q: 'Pure rolling: a wheel of r = 200 mm carries W = 300 N with \u03b4 = 0.4 mm. Find the pull P and compare with sliding at \u03bc = 0.4.', figures: [{ caption: 'The shifted-reaction wheel for Ex1 \u2014 P = 0.600000 N against 120 N of sliding', svg: mech4DS1() }], solution: [
