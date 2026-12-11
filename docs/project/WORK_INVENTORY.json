@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 06:57:49 (Asia/Kolkata)",
+  "generated": "2026-12-11 07:00:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -17720,7 +17720,7 @@
         "description": "The book where geometry and algebra fuse completely. The coordinate system and the locus idea; straight lines in every form; the pair of lines; the circle with its radical-axis theory; the three conics — parabola, ellipse, hyperbola — each with tangents, normals, parametric forms and famous properties; then the unified conic family with eccentricity as the dial. The third dimension follows: points, spheres and direction cosines, vector algebra with its three products, and lines and planes in space including skew lines. Every formula derived; Geometry’s theorems cross-referenced where the algebra leans on them; Advanced Algebra’s quadratic work cashed as the second-degree family. Cross-references Elementary Algebra, Geometry, Advanced Algebra and Trigonometry; hands off to Differential Calculus, with Multivariable Calculus named as the sequel.",
         "status": "in-progress",
         "chaptersPlanned": 13,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -18150,17 +18150,344 @@
             "slug": "straight-lines",
             "title": "Straight Lines",
             "summary": "The line algebraically owned: slope and its readings, every standard form of the equation (slope-intercept, point-slope, two-point, intercept, normal), the angle between two lines, concurrency conditions, the distance of a point from a line, the family of lines through an intersection, and the shifting of axes. The JEE workhorse chapter — built with every formula derived from the two foundations: slope and the distance formula.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Slope and the Forms of a Line’s Equation",
-              "Angles, Distances and Concurrency",
-              "The Family of Lines",
-              "Shifting the Axes: Transformation to Origin",
-              "Rotation of Axes and the Invariants"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "cg-line-slope-and-the-forms-of-its-equation",
+                "number": "2.1",
+                "title": "Slope and the Forms of a Line’s Equation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11127,
+                "readMins": 56,
+                "concepts": [
+                  "slope of a line",
+                  "point-slope form",
+                  "two-point form",
+                  "intercept form",
+                  "slope-intercept form",
+                  "normal form",
+                  "symmetric and parametric forms"
+                ],
+                "objectives": [
+                  "Compute the slope of a line from any two of its points by the difference ratio, read it as the tangent of the inclination, honour the vertical-line honesty that leaves the slope undefined, and certify parallel equality and perpendicular product −1 on the chapter witnesses 4/3 and −3/4",
+                  "Derive and operate the point–slope form y − y₁ = m(x − x₁) from the slope ratio itself, reduce it to the general first-degree equation, and handle the axis-parallel cases y = y₁ and x = x₁ where one of the two differences vanishes",
+                  "Assemble the two–point form from the equality of two slope readings, state its determinant condition, and turn the same identity into the collinearity test that admits the witness (7, 10) onto the line through (1, 2) and (4, 6)",
+                  "Define the x- and y-intercepts formally, derive the intercept form x/a + y/b = 1 from the axis pair (a, 0) and (0, b), read the slope −b/a straight off the intercepts, and witness the whole chain on 2x + 3y − 12 = 0",
+                  "Convert any first-degree equation to the normal form x cos α + y sin α = p by the signed division machine, extract p and the direction (cos α, sin α), and verify both witnesses p = 12/5 = 2.4000000 and p = 3.3282012",
+                  "Parametrise a line by direction cosines through the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r, land the ±r witnesses (4.5, 7.3301270) and (−0.5, −1.3301270), and classify the parallel and perpendicular members of a family"
+                ],
+                "prerequisites": [
+                  "cg-axes-quadrants-and-the-address-of-a-point",
+                  "cg-cartesian-coordinates",
+                  "al-slope-the-steepness-theorem"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 9,
+                  "callout": 11,
+                  "equation": 6,
+                  "figure": 8,
+                  "example": 10,
+                  "derivation": 4,
+                  "table": 2,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "warn": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              },
+              {
+                "id": "cg-angles-distances-and-concurrency",
+                "number": "2.2",
+                "title": "Angles, Distances and Concurrency",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13371,
+                "readMins": 67,
+                "concepts": [
+                  "angle between two lines",
+                  "distance of a point from a line",
+                  "distance between parallel lines",
+                  "foot of the perpendicular",
+                  "image of a point in a line",
+                  "sides of a line",
+                  "concurrency of three lines"
+                ],
+                "objectives": [
+                  "Compute the acute angle between two lines from their slopes with the tangent machine tan θ = |(m₁ − m₂)/(1 + m₁m₂)|, derive it from tan(A − B), and operate its two corollaries: the denominator test for perpendicularity and the numerator test for parallelism.",
+                  "Derive the perpendicular-distance formula d = |ax₁ + by₁ + c|/√(a² + b²) by computing one triangle’s area two ways, and run it on the pinned witnesses d = 1/5, d = 3 and d = 12/5 without losing the sign story.",
+                  "Measure the gap between parallel lines with the |c′ − c| machine on the 9/5 witness pair, and explain why the coefficients must be made to match before the machine is legal.",
+                  "Construct the foot of the perpendicular from a point to a line with the λ-machinery, verify the foot on the line, and double the step to reach the mirror image — reading both as one certificate of symmetry.",
+                  "Run the sign census L(x, y) = ax + by + c to sort points into same-side and opposite-side verdicts, locate the origin side, and describe the strip between two parallels as one inequality.",
+                  "Test three lines for concurrency by solving two and substituting in the third, connect the verdict to the vanishing 3 × 3 determinant, and read the min-max distance band [7/5, 17/5] off the amplitude machine."
+                ],
+                "prerequisites": [
+                  "cg-line-slope-and-the-forms-of-its-equation",
+                  "cg-distance-section-and-the-area-of-a-polygon"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 14,
+                  "callout": 6,
+                  "equation": 6,
+                  "figure": 8,
+                  "derivation": 4,
+                  "example": 8,
+                  "terms": 1,
+                  "formula": 5,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cg-the-family-of-lines",
+                "number": "2.3",
+                "title": "The Family of Lines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13980,
+                "readMins": 70,
+                "concepts": [
+                  "family of lines through an intersection",
+                  "the L₁ + λL₂ pencil",
+                  "fixed point of a family",
+                  "the centroid property",
+                  "farthest member of a pencil",
+                  "linear combination of lines"
+                ],
+                "objectives": [
+                  "Construct the pencil L₁ + λL₂ = 0 of all lines through the intersection of two given lines, prove the every-member-passes-I certificate by substitution, and operate the λ = 0 and λ → ∞ readings that recover the two parents honestly.",
+                  "Extract the fixed point of any one- or two-parameter line family by collecting the equation by its parameters and solving the forced system, and verify the extraction on the a(x+1) + b(y+1) family at (−1, −1) and the intercept-sum family at (2, 2).",
+                  "Prove the centroid identity L(A) + L(B) + L(C) = 3·L(G) for an arbitrary line and an arbitrary triangle, and operate its zero-sum reading: the lines through G are exactly the lines whose signed-value sum over the vertices vanishes.",
+                  "Derive the sweep principle d(Q, member) = |IQ|·|sin θ| for a pencil through I, conclude the distance interval [0, |IQ|], and identify the nearest member (through Q) and the farthest member (perpendicular to IQ at I) with their pinned λ values.",
+                  "Run the λ-solver as the workhorse: convert a pinned slope, point, perpendicularity or distance demand into one equation in λ, solve it, and verify each returned member against both its demand and its pencil membership.",
+                  "Read the family census honestly: λ is any real (the pencil is not a parametrized ray), the vertical and horizontal members arrive at interior λ values, and the two parents are recovered at λ = 0 and as the λ → ∞ limit — never silently."
+                ],
+                "prerequisites": [
+                  "cg-angles-distances-and-concurrency"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 15,
+                  "callout": 5,
+                  "equation": 5,
+                  "derivation": 4,
+                  "figure": 8,
+                  "example": 10,
+                  "table": 2,
+                  "terms": 1,
+                  "formula": 5,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "cg-shifting-the-axes-to-the-origin",
+                "number": "2.4",
+                "title": "Shifting the Axes: Transformation to Origin",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14796,
+                "readMins": 74,
+                "concepts": [
+                  "translation of axes",
+                  "transformation to new origin",
+                  "old and new coordinates",
+                  "the shifted equation",
+                  "invariants under translation",
+                  "choosing the new origin"
+                ],
+                "objectives": [
+                  "Perform the translation of axes to a new origin (h, k) as a formal transformation: run both substitution arrows of Equation (2.18) on the pinned witnesses (5, 7) → (3, 4) and (−1, 1) → (−3, −2), and reverse them exactly",
+                  "Derive the shifted equation of any curve by substituting the round trip x = X + h, y = Y + k, proving the relocation law for a line: coefficients invariant, constant re-addressed to ah + bk + c, with L as the worked witness",
+                  "Operate the constant-kill choice: place the new origin on the line so ah + bk + c = 0, verify (0, 3) and (4, 0) both reduce L to 3X + 4Y = 0, and own the honesty that the choice is not unique",
+                  "Audit the invariants under translation — degree, slopes, distances between points, angles between lines, areas — and separate them from the frame-bound quantities: constants, intercepts and origin distances, with the distance cross-check 6/5 = 1.2000000 certified in both frames",
+                  "Read equations in the moved frame: the new-frame intercepts (−2, 0) and (0, −1.5) of 3X + 4Y + 6 = 0, the through-the-origin reading of a constant-killed line, and the discipline of converting every answer back to the frame the question asked about",
+                  "Choose the new origin deliberately for the job at hand — passing a line through the new origin, simplifying a reading, preparing the standard-position habit the conic chapters will industrialise — and hand the rigid-frame program to the rotation of lesson 2.5"
+                ],
+                "prerequisites": [
+                  "cg-line-slope-and-the-forms-of-its-equation",
+                  "cg-cartesian-coordinates"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "callout": 6,
+                  "equation": 5,
+                  "derivation": 3,
+                  "figure": 8,
+                  "table": 2,
+                  "list": 1,
+                  "example": 10,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "cg-rotation-of-axes-and-the-invariants",
+                "number": "2.5",
+                "title": "Rotation of Axes and the Invariants",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12018,
+                "readMins": 60,
+                "concepts": [
+                  "rotation of axes",
+                  "orthogonal transformation",
+                  "old and new coordinates under rotation",
+                  "the intercept invariant",
+                  "invariants under rotation",
+                  "the chapter synthesis"
+                ],
+                "objectives": [
+                  "Operate the rotation machine in both directions: derive x = X cos θ − Y sin θ and y = X sin θ + Y cos θ from the unit-basis projection picture, run the inverse X = x cos θ + y sin θ and Y = −x sin θ + y cos θ, and certify the machine on the pinned witness (4, 2) → (4.4641016, −0.2679492) at 30° with its exact round trip",
+                  "Substitute the machine into first-degree equations and read what comes back: watch x − y = 0 collapse onto the new X-axis (Y = 0) at 45°, watch x + y = 1 become the vertical line X = 0.7071068, and carry out the general substitution a(X cos θ − Y sin θ) + b(X sin θ + Y cos θ) + c = 0 with its new coefficients",
+                  "Prove and use the intercept invariant: derive 1/a² + 1/b² = 1/p² from the normal form of x/a + y/b = 1, compute the rotated intercepts 2.6097871 and 6.1096635 of the spine line L at 30°, and confirm 1/a² + 1/b² = 25/144 in both frames",
+                  "Run the invariant census: prove A² + B² = a² + b² for the transformed coefficients and conclude the origin distance 12/5 survives every turn; classify what else survives (distances, angles, degree, parallelism, perpendicularity) and what honestly does not (slopes, intercepts, addresses, coefficients)",
+                  "Assemble the chapter synthesis: read the spine line L = 3x + 4y − 12 = 0 through all five lessons — forms, distances and concurrency, family, shift, rotation — and carry the JEE workhorse register: choosing θ to kill a coefficient, reading invariants as exam shortcuts, and the handoff to Pair of Straight Lines",
+                  "Name the boundary of the method honestly: a rotation of axes never breeds cross-terms in a first-degree equation, while the same substitution on second-degree equations is precisely the ground of the conic chapters — named here, taught there"
+                ],
+                "prerequisites": [
+                  "cg-shifting-the-axes-to-the-origin",
+                  "cg-polar-coordinates"
+                ],
+                "sources": [
+                  "cg-ch02-cengage-m3-02",
+                  "cg-ch02-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 12,
+                  "heading": 5,
+                  "callout": 5,
+                  "derivation": 2,
+                  "equation": 6,
+                  "figure": 8,
+                  "example": 10,
+                  "table": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 65292
           },
           {
             "number": 3,
@@ -34141,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -35019,17 +35346,252 @@
             "number": 4,
             "slug": "inheritance-interfaces-generics",
             "title": "Inheritance, Interfaces, Generics",
-            "summary": "The type machinery: inheritance and super (the constructor chain traced), abstract classes versus interfaces (and the default-method evolution), the equals/toString inheritance craft, generics’ honest story (type erasure priced — what the compiler checks, what the JVM forgets), and the collections census with the streaming echo named.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Constructor Chain Traced",
-              "Interfaces and Default Methods",
-              "Generics: the Type-Erasure Honesty",
-              "Unit 4 Completion Review"
+            "summary": "The type machinery: the roster grows its first subtype with the constructor chain traced through super (the parent rungs first, the Guide discount 1,920 on both guides, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 and Expedition 7,000), the contracts census (interfaces with implicit public abstract methods and public static final fields, default methods and the diamond resolved, the functional census, the sealed permits gate), and generics with the type-erasure honesty — the compiler checks what the JVM forgets, the raw-type warning, the PECS wildcards, the generic method and the heap pollution priced honestly.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-constructor-chain-traced",
+                "number": "4.1",
+                "title": "The Constructor Chain Traced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11142,
+                "readMins": 56,
+                "concepts": [
+                  "the roster grows its first subtype: class Guide extends Member — the two tier-G members Asha and Esha become Guide objects (2 of 5); one bloodline, fields and methods inherited, the private fields inherited but not directly reachable (the ch.1 single-inheritance bet cashed)",
+                  "THE CHAIN TRACED: new Guide(\"Asha\", 34, \"Pune\", 2400, 412) → super(\"Asha\", 34, \"Pune\", ’G’, 2400, 412) FIRST — the ch.3 ladder gains its parent rungs, the parent fields set before the child body adds leadCount 3; the compiler’s free super() call when you write none",
+                  "OVERRIDING AND DISPATCH: the Guide discount — annualFee() overridden at 20 percent (2,400 × 0.8 = 1,920, both guides); overriding vs overloading (same signature = the contract re-priced, different = a new door); @Override the typo-catcher; THE DISPATCH VERDICT — Member m = new Guide(...); m.annualFee() runs the GUIDE override (dynamic dispatch on the actual object)",
+                  "THE ABSTRACT WALK: abstract class Trip declares abstract int cost(); DayTrip computes fee × seats (Kalsubai 500 × 12 = 6,000); Expedition adds the 2,500 base (Harishchandragad 450 × 10 + 2,500 = 7,000); abstract = shape without body, instantiation refused",
+                  "the craft close: instanceof and the checked downcast (the ClassCastException refusal priced); Guide.equals calls super.equals FIRST then adds the Guide fields; the protected level’s reason (the ch.3 four-level census cashed); the final class named"
+                ],
+                "objectives": [
+                  "trace the Guide construction rung by rung through super and predict every field",
+                  "price the 20-percent discount on both guides and say which annualFee() runs through a Member variable",
+                  "distinguish overriding from overloading on a signature walk and use @Override to catch the typo",
+                  "read the abstract Trip shape and compute DayTrip and Expedition costs cold",
+                  "gate a downcast with instanceof and extend equals the honest way (super first)"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "terms": 2,
+                  "algorithm": 8,
+                  "callout": 9,
+                  "table": 6,
+                  "figure": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 3,
+                  "definition": 1,
+                  "theorem": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 12
+              },
+              {
+                "id": "jav-interfaces-default-methods",
+                "number": "4.2",
+                "title": "Interfaces and Default Methods",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8602,
+                "readMins": 43,
+                "concepts": [
+                  "the club’s contracts: Permitted (boolean canLead()) and Refundable (the refund policy); the implements walk — class Guide extends Member implements Permitted, ONE bloodline, MANY contracts (the ch.1 diamond bet cashed in code)",
+                  "the interface shape: methods implicitly public abstract; fields implicitly public static final (MAX_SEATS = 24 in the contract); the abstract-class-vs-interface census (state + one bloodline vs no state + many contracts + defaults since Java 8)",
+                  "DEFAULT METHODS: the Java 8 evolution problem (adding a method to a published interface would break every implementor) solved by the default keyword; the walk refundPercent(8) = 100 (full), refundPercent(3) = 50 (half)",
+                  "THE DIAMOND OF DEFAULTS: two interfaces both default refundPercent → the implementing class MUST override (the compiler refuses the ambiguity); the resolution walk (the class picks, or delegates as Refundable.super.refundPercent(days)); the ch.1 diamond-of-state contrast — interfaces carry no state, so only the method diamond exists and it is resolved explicitly",
+                  "the functional + sealed census: exactly ONE abstract method (Runnable, Comparator, the club’s Permitted; @FunctionalInterface verifies); sealed interface Permitted permits Guide, Trekker (Java 17 — the subtypes enumerated, the surprise subclass refused at compile time); the roster implements census (Guide: 2 contracts; the ordinary Trekker: Refundable only)"
+                ],
+                "objectives": [
+                  "read the implements walk and say what extends gives that implements cannot",
+                  "walk the default refundPercent on both windows (days 8 and days 3) and predict the refund",
+                  "resolve a default-method diamond two ways (the class picks; InterfaceName.super delegates)",
+                  "run the functional-interface census on four candidates and justify each verdict",
+                  "read the sealed permits gate and predict which subclass attempts compile"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "algorithm": 7,
+                  "terms": 2,
+                  "figure": 3,
+                  "callout": 5,
+                  "table": 2,
+                  "formula": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "exam": 3
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "jav-generics-type-erasure",
+                "number": "4.3",
+                "title": "Generics: the Type-Erasure Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10223,
+                "readMins": 51,
+                "concepts": [
+                  "the club wants a shelf of trails: an ArrayList of Trail holding 3 trails, an ArrayList of Member holding 5 — the pre-generics world (a shelf of Object, every read a cast, the runtime ClassCastException) priced honestly",
+                  "the parameterized world: the compiler knows the difference — adding a Member to the List of Trail is a compile error naming the type at the line; the reads need no cast (Trail t = trails.get(0))",
+                  "THE ERASURE VERDICT: at runtime both lists print the same class — java.util.ArrayList — the type argument erased; the two-sided honesty (the COMPILER adds the checks, the JVM forgets the parameter; the erased class carries Object, the compiler inserts the cast at the boundary); the raw type’s warning (the pre-generics 2004 form)",
+                  "wildcards + the generic method: List of ? extends Trip accepts a List of DayTrip AND a List of Expedition (the producer side); List of ? super DayTrip writes (the consumer side) — the PECS mnemonic; <T> T firstOf(List of T) returns a Trail without a cast",
+                  "the honesty close: the heap pollution (a lying cast on a raw list surfaces LATER at an unrelated read); erasure keeps the FIRST bound; the bridge method named; ch.6’s collections receive this ground"
+                ],
+                "objectives": [
+                  "price the pre-generics shelf against the parameterized shelf with a program each",
+                  "state the erasure verdict and explain the two-sided honesty (compiler checks, JVM forgets)",
+                  "predict which adds compile and which warn on the raw type",
+                  "route DayTrip and Expedition lists through one wildcard method using PECS",
+                  "trace a heap-pollution crime to its far-from-the-cast surfacing"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced",
+                  "jav-interfaces-default-methods"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "algorithm": 10,
+                  "table": 4,
+                  "list": 1,
+                  "callout": 6,
+                  "terms": 3,
+                  "figure": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "exam": 2,
+                  "insight": 2,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 17
+              },
+              {
+                "id": "jav-unit-4-completion-review",
+                "number": "4.R",
+                "title": "Unit 4 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11789,
+                "readMins": 59,
+                "concepts": [
+                  "the unit census: the chain (super first, the Guide discount 1,920 both — sum 3,840; the dispatch verdict; the abstract Trip census DayTrip 6,000 / Expedition 7,000 — 13,000), the contracts (2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census, sealed permits, MAX_SEATS 24), the type parameters (the compiler checks + the JVM forgets, the raw-type warning, the PECS census, the generic method, the heap pollution)",
+                  "the concept map walked edge by edge: class → extends (one bloodline, the parent rungs) → overriding (same signature) → dispatch (the actual object decides) → the abstract shape → the interfaces (many contracts, defaults) → the diamond resolved → the sealed gate → the type parameters (the compiler’s checks) → the erasure (the JVM’s forgetting)",
+                  "the exam craft: the predict-the-output (the constructor order with super and a static counter; the dispatch through a parent variable; the default method’s verdict), the find-the-bug (the override typo without @Override; the missing diamond override; the raw type), the recognition trivia (override vs overload; PECS) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.5 Exceptions, IO and Annotations — the checked/unchecked debate priced both ways, try-with-resources, the modern IO census, the annotation wiring layer"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (3,840; 6,000; 7,000; 13,000; 100/50; 24)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict, find-the-bug, recognition)",
+                  "state the erasure verdict and its two-sided honesty in one breath",
+                  "say what chapter 5 adds to the platform (the robustness machinery)"
+                ],
+                "prerequisites": [
+                  "jav-constructor-chain-traced",
+                  "jav-interfaces-default-methods",
+                  "jav-generics-type-erasure"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "callout": 6,
+                  "table": 4,
+                  "equation": 1,
+                  "derivation": 1,
+                  "algorithm": 4,
+                  "figure": 2,
+                  "terms": 2,
+                  "example": 4,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 17
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 41756
           },
           {
             "number": 5,
@@ -71524,21 +72086,8 @@
               "The Octet Rule",
               "The Ionic Dress",
               "The Covalent Ledger",
-              "Hydrogen’s Weak Glue",
-              "Fajans' Rules",
-              "Lewis Symbols",
-              "Significance of Lewis Symbols",
-              "Representation of Lewis Symbols",
-              "The Coordinate (Dative) Bond",
-              "Expanded Octet",
-              "Other Drawbacks of the Octet Theory",
-              "Why Helium Molecule (He₂) is not Formed",
-              "Introduction to bonding",
               "Metallic Bonding",
-              "Concept of Hybridisation",
-              "Structure and Bonding",
-              "Polar and Nonpolar Molecules",
-              "Malleability and cohesive force"
+              "Hydrogen’s Weak Glue"
             ],
             "lessons": [],
             "words": 0
@@ -83688,14 +84237,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 625,
-      "totalLines": 559405,
+      "srcFilesTracked": 628,
+      "totalLines": 573713,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 516658,
+        "src/data/library (content model + books)": 530966,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -153885,6 +154434,22 @@
       ]
     },
     {
+      "sha": "88738bc7e389866ddd30982fe9b46b54330115af",
+      "short": "88738bc7",
+      "date": "2026-12-10 22:47",
+      "message": "maths RUN 152: cg203 verify-first geometry engine — the pencil world, fixed-point extraction, centroid identity, farthest/nearest members, unit-distance surds, intercept relation + true-to-scale figure screen coordinates — 154/154 ALL GREEN pre-prose",
+      "filesChanged": 1,
+      "insertions": 338,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/cg203_geo.py",
+          "add": 338,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "f062e6bbcab551c83a56ef9eeeeca038dcf1bec6",
       "short": "f062e6bb",
       "date": "2026-12-10 23:04",
@@ -153976,6 +154541,69 @@
         {
           "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
           "add": 184,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "adf208fb3c4bf9e4d6b98858beeeffb51dc4786c",
+      "short": "adf208fb",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: seat C cg203 'The Family of Lines' ORCHESTRATOR-WRITTEN COMPLETE (2.3, 13,980 words, quiz key 40113 the re-keyed reserve, 8 body + 4 solution figures, 10 Illustrations, tags (2.13)-(2.17), 15 exercises L1..L6 with 4 solution figures) — harness v-cg203 80/80 ALL GREEN on the re-keyed contract; chapter harnesses 214/214 (v-cg151 93 + v-cg204 41 + v-cg203 80); the pointer's orchestrator-writes clause ridden (9 empty agent deaths RUNS 150-151), no relaunch spent",
+      "filesChanged": 2,
+      "insertions": 1593,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg203.ts",
+          "add": 1467,
+          "del": 0
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg203.ts",
+          "add": 126,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7f1ae8b9a38dfd3b45f5c5587cb322974b012be2",
+      "short": "7f1ae8b9",
+      "date": "2026-12-10 23:07",
+      "message": "maths RUN 152: ch.2 'Straight Lines' ASSEMBLED — assemble_run150.py inlines the five banked seats into ch-02.ts (cg201+cg202+cg203+cg204+cg205, disjoint helper families), book.ts chapter2 swap (planned object -> shipped import, STATUS comment refreshed)",
+      "filesChanged": 3,
+      "insertions": 7625,
+      "deletions": 19,
+      "files": [
+        {
+          "path": "scripts/assemble_run150.py",
+          "add": 108,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/book.ts",
+          "add": 5,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-02.ts",
+          "add": 7512,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "579efe5b9912f0dc78c98bed2919ae65f2619bf8",
+      "short": "579efe5b",
+      "date": "2026-12-10 23:09",
+      "message": "maths RUN 152: verify-book6-ch02.ts — the shipped-chapter verifier, 104/104 ALL GREEN (S1-S5 engine witnesses re-read from ch-02.ts + Z census: 65,292 chapter words, re-keyed keys 32042/42311/40113/43104/43121 pairwise distinct, disjoint from all 681 shipped library keys, ch.1 keys untouched, 59 SVGs caret+minus-law clean)",
+      "filesChanged": 1,
+      "insertions": 212,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/verify-book6-ch02.ts",
+          "add": 212,
           "del": 0
         }
       ]
@@ -154166,35 +154794,644 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "efa7de7ac3f75027e5abfd83a498a88e166d8a0c",
+      "short": "efa7de7a",
+      "date": "2026-12-10 23:32",
+      "message": "maths RUN 152: ch.2 'Straight Lines' CLOSED COMPLETE 5/5 — the ledgers (WORKLOG run entry, PROGRESS mathsRun152, pointer re-pointed to the RUN 153 rider-first contract, SOURCE_LOG seat-C ground row, DETAILED_LOG, WORK_INVENTORY regenerated post-pack) + the committed e2e-cg152.sh battery for the deferred rider (re-keyed intended keys per disk)",
+      "filesChanged": 7,
+      "insertions": 5909,
+      "deletions": 5679,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4465,
+          "del": 4435
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 844,
+          "del": 844
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 460,
+          "del": 400
+        },
+        {
+          "path": "scripts/e2e-cg152.sh",
+          "add": 116,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4a386e6bbac449680623381e3d9472b8ec57263e",
+      "short": "4a386e6b",
+      "date": "2026-12-10 23:33",
+      "message": "pull: FIRST-SHIPPED-STANDS merge of the exam-gap RUN 11 line (cell-biology ch.2 close + push record) and the figures lane run 33 — zero expected file overlap with the maths cg line; shared ledgers union-resolve",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "acb72f8e59c5d1183d581a4b65bb75f85a3eb350",
+      "short": "acb72f8e",
+      "date": "2026-12-10 23:34",
+      "message": "maths RUN 152 post-merge: WORK_INVENTORY regenerated on the union line (exam-gap RUN 11 + figures 33 + maths RUN 152 absorbed)",
+      "filesChanged": 1,
+      "insertions": 312,
+      "deletions": 102,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 312,
+          "del": 102
+        }
+      ]
+    },
+    {
+      "sha": "f20a498a694af15aa6369da868d676a2d687ec1a",
+      "short": "f20a498a",
+      "date": "2026-12-10 23:34",
+      "message": "maths RUN 152 push record — SYNCED acb72f8e (attempt 1 rejected by the exam-gap RUN 11 + figures 33 landing -> FIRST-SHIPPED-STANDS merge with union-resolved ledgers -> verifier re-run 104/104 on the merged line -> pack PASS 696 lessons -> attempt 2 synced, ls-remote == HEAD) — no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fddbf345fc608f0340ac2a581fa519bb89cda0b4",
+      "short": "fddbf345",
+      "date": "2026-12-11 00:50",
+      "message": "CHEMISTRY RUN 10 riders: the ch.4 debt PAID — e2e battery 255/255 ALL GREEN (five lessons x desktop/mobile/dark on the prod-standalone after the dev OOM; the build's static+public copies land at the wrong nested level (.next/standalone/lock-in/) — copied into place and the hydration wall died, all chunks+images 200), the VLM no-watermark sweep 17/17 rasters PASS (z-ai vision alive this fire, no 401), and the amendment-16 SVG overlap audit caught five real label defects (period-lengths viewBox clip, the K-card shell-4 label crossing the address box, the noble-card He small print riding the family title, the halogen-pull annotation over the 114 read-out) — all five fixed at the part sources and mirrored to shipped ch-04.ts, harnesses 34/34 x2, verify-book-fchem4 93/93, pack v31 repacked, audits 0/0/0/0/0",
+      "filesChanged": 12,
+      "insertions": 605,
+      "deletions": 10,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem402.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem404.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/audit-fchem-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-41.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-42.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-43.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-44.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-4R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem4.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem4_e2e.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-04.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "b880acf8f75e41ea05d181eaf8b6879f56002de9",
+      "short": "b880acf8",
+      "date": "2026-12-11 00:51",
+      "message": "CHEMISTRY RUN 10 step-(a): ch.5 'Chemical Bonding at First Pass' plannedLessons trimmed at the chapter open — the honest five-title spine kept (The Octet Rule / The Ionic Dress / The Covalent Ledger / Metallic Bonding / Hydrogen's Weak Glue) — the Lewis-symbols cluster (3 titles) and the octet-exception cluster (Expanded Octet / Other Drawbacks / Why He2 is not Formed) folded into 5.1, Fajans' Rules folded into 5.2, the coordinate bond + polar-molecule pair folded into 5.3, malleability + structure-and-bonding folded into 5.4, and the Drive-TOC leak 'Concept of Hybridisation' trimmed (the deeper inorganic/physical register outside the chapter's own summary contract); the 5.R unit-review seat rides the chapter plan",
+      "filesChanged": 1,
+      "insertions": 13,
+      "deletions": 15,
+      "files": [
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 13,
+          "del": 15
+        }
+      ]
+    },
+    {
+      "sha": "0ed7d92be54e5d6b69427f82b0772eaa0185c50c",
+      "short": "0ed7d92b",
+      "date": "2026-12-11 00:59",
+      "message": "CHEMISTRY RUN 10 verify-first bank: pin_check_fchem5.py 81/81 ALL GREEN pre-prose (the Born-Haber NaCl census -411.2, the bond-energy arithmetic -184/-92, the order/length ladder, the valence + formal-charge censuses, the octet-exception census 4/6/10/12 + odd-electron 11/17/19, the dEN ladders, the lattice direction with the model-overshoot honesty, the ionic/molecular property ladder, the metallic registers, the two hydride bp ladders with the anomaly, the ice 4-bond census, six library-free pairwise-distinct quiz keys 12030/23120/02013/30021/11302/02321 via scripts/fchem5_key_census.ts against all 696 shipped lessons) — SPEC_CORE + six seat briefs banked; SOURCE_LOG + the kech104 real-book register (ncert.nic.in download, pdftotext) + the hydride-bp internet cross-check + the J.D. Lee survey register",
+      "filesChanged": 11,
+      "insertions": 371,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/SPEC_CORE.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/pin_check_fchem5.py",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem501.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem502.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem503.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem504.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem505.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem5R.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "scripts/fchem5_key_census.ts",
+          "add": 34,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea0e3d9228f27eba2eed1f5324bc39a9960e2ca2",
+      "short": "ea0e3d92",
+      "date": "2026-12-11 01:26",
+      "message": "cs-author: jav ch.4 closed 4-of-4 — 'Inheritance, Interfaces, Generics': 4.1 The Constructor Chain Traced (11,142 words — the parent-rungs ladder with super first, the Guide discount 2,400 x 0.8 = 1,920 both, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 / Expedition 7,000, the downcast gate, super.equals first), 4.2 Interfaces and Default Methods (8,602 words — the contract plates with canLead and MAX_SEATS 24, refundPercent(8) = 100 / (3) = 50, the diamond of defaults must-override with Refundable.super delegation, the functional census, the sealed permits gate), 4.3 Generics: the Type-Erasure Honesty (10,223 words — the two shelves, THE ERASURE VERDICT both java.util.ArrayList at runtime, the two-sided honesty compiler-checks/JVM-forgets, the raw-type 2004 warning, PECS, the generic method, the heap pollution), 4.R the Unit 4 Completion Review (11,789 words, 12 exercises — the concept map, the exam craft in three shapes, the week plan, the ch.5 doorstep); quiz keys [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4] banked-disjoint against the 163-tuple ledger; TEN single-backslash escape corruptions (9x \\times eaten to TAB-imes, 1x \\end{cases} eaten) caught by the orchestrator's scan and fixed at the WIP source — the class promoted to the standing scan law; verify-cs-jav-ch04 167/167 ALL GREEN, scoped tsc 0, lint 0, lib:pack PASS 700 lessons (+4), exam-coverage 767/767, toc 4,023/4,023, e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on prod-standalone (the dev-server OOM law); the book stands 4 of 9 chapters, 18 lessons; pointer -> RUN 50 jav ch.5 'Exceptions, IO and Annotations'",
+      "filesChanged": 26,
+      "insertions": 8465,
+      "deletions": 61,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 301,
+          "del": 34
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-a.ts",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-b.ts",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-c.ts",
+          "add": 499,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-a.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-b.ts",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-c.ts",
+          "add": 397,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-a.ts",
+          "add": 218,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-b.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-c.ts",
+          "add": 485,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-a.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-b.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-c.ts",
+          "add": 388,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs49.py",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs49-dark.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs49.sh",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs49.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch04.ts",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 8,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-04.ts",
+          "add": 3749,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch04.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1beaf95b9cbb9bf3acd1473b615154dad71c8dd2",
+      "short": "1beaf95b",
+      "date": "2026-12-11 01:26",
+      "message": "CHEMISTRY RUN 10 seats 5.1 + 5.3 banked green (first try): 5.1 'The Octet Rule' (fchem-octet-rule, ~6,674w, quiz [1,2,0,3,0], 3 body + 2 solution figures, the Lewis-symbols cluster + the octet-exception census 4/6/10/12 + odd-electron 11/17/19 + the He2 zero-drive fold) and 5.3 'The Covalent Ledger' (fchem-covalent-ledger, 7,561w, quiz [0,2,0,1,3], 3 body + 2 solution figures, the Lewis-build craft + order/length ladder + formal charges + resonance + the coordinate/polarity folds) — helper prefixes C/E disjoint, the dollar/caret/superscript laws audited by the seats themselves, rasters slotted (lewis/diamond) pending the Commons fetch; 5.2/5.4/5.5/5R relaunching fast-tier per the staged-seats law",
+      "filesChanged": 2,
+      "insertions": 703,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem501.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem503.ts",
+          "add": 338,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4f365926cba20e758d518bdfee15f700b630905d",
+      "short": "4f365926",
+      "date": "2026-12-11 01:26",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "4e4ccc02de2a05d148da5fcf4d108ac5b22e98ca",
+      "short": "4e4ccc02",
+      "date": "2026-12-11 01:26",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "ea8a1d3065d46f05de7e0afdd6108621ea97ebfc",
+      "short": "ea8a1d30",
+      "date": "2026-12-11 01:28",
+      "message": "exam-gap RUN 12 run-end: medical-sciences/anatomy ch.2 'The Upper Limb' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 3 (the anatomy book's second exam-gap chapter) — 2.1 'The Plexus Walked Once' 6,920 words engine 64/64 (the 5-3-6-3-5 walk, Erb's point, cords named by the axillary artery's 2nd part, the median's two roots, MARMU); 2.2 'The Compartment-and-Territory Honesty' 6,923 words engine 81/81 (arm 3+1 sleeves, forearm 4+1+3 with the 1.5 exception 6.5/1.5, hand 18 intrinsics, tunnel 9+1=10, TAN fossa); 2.3 'The Nerve-Injury Registers Priced' 6,954 words engine 55/55 (Erb's/Klumpke's trunk palsies, wrist drop with the spared triceps, the carpal-tunnel register, the funny bone + Froment's, the ulnar paradox, the 3.5+1.5 sensory map); 2.4 'The Vascular Register Named' 6,811 words engine 54/54 via the amendment-5 third relaunch (the axillary 1-2-3 ladder, the brachial pressure point, the BP register, cephalic/basilic + the median-cubital crossing); 27,608 chapter words; pin_check_anat201 53/53 GREEN pre-prose; quiz keys 43120/14204/04124/41031 library-fresh against the LIVE 398-key census (one free permutation total + three repeated-digit tuples per the run-10 precedent); orchestrator craft pass added derivation+formula floors (2.1/2.2/2.4) with engines re-green; assemble_anat2.py -> ch-02.ts 303,672 bytes byte-pass-through + book.ts swap + STATUS run-12 block; verify-anat-ch02 80/80; gates: lint 0, tsc 0 repo-wide, pack 695 written (+4 exactly), lib:check PASS, routes 200 x4 (PROD standalone after the dev-server OOM ride repeated), e2e-anat2 180 PASS/0 FAIL (12 passes incl. 390px + dark, with the pre-warm + hydration-poll battery upgrades), coverage 826/826, toc 4023/4023; SVG-overlap audit: 4 of 42 findings fixed at source (2.1/2.3 re-green) — the 2.2/2.4 fixer seats died EMPTY 3x each on the degraded-gateway wall, so 37 findings stand as the committed finding JSONs + the RUN-13 DEBT-FIRST RIDER (clear to 0, re-audit, re-gate, then open macroeconomics ch.2); RESEARCH DUTY: the mcat/fmge/usmle-step1 coverage census extended to the written ch.2 lessons (no new claims), adjacent upgrades deferred per the remainingResearch rule; ledgers WORKLOG + PROGRESS examGapRun12 + SOURCE_LOG + DETAILED_LOG + WORK_INVENTORY regenerated + pointer -> slot 4 economics-commerce/macroeconomics ch.2; no token",
+      "filesChanged": 35,
+      "insertions": 8804,
+      "deletions": 910,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 19
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 16
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 38,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 55
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 10
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 289,
+          "del": 785
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2A.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2B.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2C.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2D.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/SPEC-CORE.md",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-compartment-and-territory-honesty.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-nerve-injury-registers-priced.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-plexus-walked-once.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-vascular-register-named.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat201.ts",
+          "add": 953,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat202.ts",
+          "add": 659,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat203.ts",
+          "add": 693,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat204.ts",
+          "add": 724,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/pin_check_anat201.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat201.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat202.ts",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat203.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat204.ts",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_anat2.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-21.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-22.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-23.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-24.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat2.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-anat-ch02.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-02.ts",
+          "add": 3073,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 149,
+    "chaptersWritten": 151,
     "chaptersInProgress": 0,
-    "lessonsWritten": 695,
-    "wordsAuthored": 5041276,
-    "termsDefined": 6814,
-    "quizItems": 3475,
-    "exerciseQuestions": 7803,
+    "lessonsWritten": 704,
+    "wordsAuthored": 5148324,
+    "termsDefined": 6931,
+    "quizItems": 3520,
+    "exerciseQuestions": 7910,
     "blockTotals": {
-      "para": 16015,
-      "callout": 4700,
-      "heading": 4724,
-      "list": 755,
-      "terms": 1012,
+      "para": 16207,
+      "callout": 4759,
+      "heading": 4779,
+      "list": 760,
+      "terms": 1026,
       "image": 67,
-      "equation": 950,
-      "figure": 2231,
-      "derivation": 1256,
-      "table": 1396,
-      "example": 2835,
-      "quiz": 695,
-      "exercises": 698,
-      "formula": 2257,
-      "algorithm": 241,
+      "equation": 981,
+      "figure": 2282,
+      "derivation": 1276,
+      "table": 1422,
+      "example": 2893,
+      "quiz": 704,
+      "exercises": 707,
+      "formula": 2287,
+      "algorithm": 270,
       "glossary": 2,
       "definition": 2
     }
