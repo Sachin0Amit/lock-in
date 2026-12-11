@@ -49,8 +49,6 @@ const chapters: Chapter[] = [
       'Unifications: Italy and Germany',
       'The Scramble and the Age of Imperialism',
       'The Colonised World Responds',
-    
-      'Globalisation - responses from developed and developing societies'
     ],
   },
   {
@@ -66,24 +64,6 @@ const chapters: Chapter[] = [
       'The Russian Revolution',
       'Fascism, Nazism and the Interwar World',
       'The Second World War: Theatres and the Holocaust',
-      'Chapter IV. Heraclitus',
-      'Chapter V. Parmenides',
-      'Chapter VI. Empedocles',
-      'Chapter IX. The Atomists',
-      'Chapter X. Protagoras',
-      'Chapter XXVI. Cynics and Sceptics',
-      'Chapter XXVII. The Epicureans',
-      'Chapter XXIX. Stoicism',
-      'Chapter XXX. Plotinus',
-      'Chapter VI. Saint Benedict and Gregory the Great',
-      'Chapter XIII. Saint Thomas Aquinas',
-      'Chapter XIV. Franciscan Schoolmen',
-      'Chapter XV. The Eclipse of the Papacy',
-      'Chapter X. Spinoza',
-      'Chapter XXIV. Schopenhauer',
-      'Chapter XXV. Nietzsche',
-      'Chapter XXVIII. Bergson',
-      'Chapter XXX. John Dewey',
     ],
   },
   {
@@ -99,7 +79,6 @@ const chapters: Chapter[] = [
       'The Cold War\u2019s Crises and Races',
       'Decolonisation and the New Boundaries',
       'The Soviet Collapse',
-      'Unit 8: Cold War And Decolonization',
     ],
   },
   {
