@@ -1,0 +1,34 @@
+[OK] 01 A01 the book census: 9 chapters, 38 lessons (35 shipped + these three), the four-pole home complete
+[OK] 02 A02 the world census recited: 5 members, 3 trails (Kalsubai 1,646 m / Harishchandragad 1,422 m / Rajgad 1,318 m), the 4,386-meter roster
+[OK] 03 A03 the platform arc recited: the JVM contract (ch.1) -> the fundamental structures (ch.2) -> the objects (ch.3) -> the type machinery (ch.4) -> the robustness machinery (ch.5) -> the library spine (ch.6) -> the concurrency craft (ch.7) -> the effective craft (ch.8) -> the synthesis (ch.9)
+[OK] 04 A04 the fee census recited: 2,400 + 1,800 + 2,000 + 1,800 + 2,400 = 10,400, the honest mean 2,080
+[OK] 05 A05 the type-machinery census recited: the Guide discount 2,400 × 0.8 = 1,920 both guides (sum 3,840); the abstract Trip census DayTrip 500 × 12 = 6,000, Expedition 450 × 10 + 2,500 = 7,000, together 13,000
+[OK] 06 A06 the robustness census recited: the refund walk 8 days → 500, 3 days → 250, day-of-departure refused; the ratings {4, 5, 4, 5, 3} sum 21 mean 4.2; the roster file 5 lines
+[OK] 07 A07 the library-spine census recited: the sorted trail walk Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 (firstKey Rajgad, lastKey Kalsubai); the guides filter 2 of 5 with fees 4,800; the grouping Pune 2 / Delhi 2 / Nashik 1
+[OK] 08 A08 the concurrency census recited: the broken counter (each desk 1,000, the honest 2,000, the broken fewer-that-varies); the tiny walk 41 → 42/42 (one lost of the honest 43); the Futures merging 6,000 + 7,000 = 13,000
+[OK] 09 A09 the craft census recited: the builder itinerary 500 × 12 + 2,400 = 8,400 with the with-pattern sibling 9,400; the Integer cache −128 to 127 (100 true, 200 false)
+[OK] 10 A10 the disciplines beside the arc: the exception discipline (catch or declare), the resource discipline (the reverse close order), the equality discipline (the 5 laws + the hash law), the memory discipline (the five happens-before rules), the creation discipline (the recipe), the test discipline (red-green-refactor)
+[OK] 11 B01 the exam census: 8 question shapes across the book — the constructor order (ch.3/4), the dispatch (ch.4), the erasure verdict (ch.4), the close order + suppressed (ch.5), the pipeline laziness (ch.6), the lost update (ch.7), the Integer cache (ch.8), the boxed comparison (ch.8)
+[OK] 12 B02 the predict-the-output battery priced: the constructor-order walk (static counter to 5, the super rungs first — the ch.3/4 pin); the dispatch verdict (Member m = new Guide, 1,920 through the override); the erasure verdict (both lists java.util.ArrayList at runtime)
+[OK] 13 B03 the find-the-bug battery priced: the empty catch (EJ 77); the forgotten close; the for-each remove (the ConcurrentModificationException); the blind Optional get; the null-returning find; the mutable key; the exposure bug; the this-escape
+[OK] 14 B04 the recognition battery priced: override vs overload; checked vs unchecked; the O-table (ArrayList get O(1), HashSet contains O(1), TreeMap O(log n)); PECS; the five happens-before rules; the three concurrent collections
+[OK] 15 B05 the ratings pipeline recited in the census: mapToInt on {4, 5, 4, 5, 3} sum 21, average 4.2; the whole-roster terminals count 5, sum 10,400, mean 2,080
+[OK] 16 B06 the craft census arithmetic: 8 shapes + 8 bugs + 6 recognition families = the census table; every row carries its unit and its pinned witness
+[OK] 17 B07 the OCA/OCP registers named for the whole book: the Java SE Programmer I (the OCA) covers chs 1-6; the Programmer II (the OCP) covers chs 4-8; the AP CS A units ride chs 1-4
+[OK] 18 C01 the unit census: 2 content seats + review = 3 lessons; the book closes at 9 of 9 / 38 lessons
+[OK] 19 C02 the book census recited: the platform chapter (4 lessons), the vocabulary chapter (6), the objects chapter (4), the type machinery (4), the robustness machinery (4), the library spine (4), the concurrency craft (5), the effective craft (4), the synthesis (3)
+[OK] 20 C03 the four poles cashed: Core Java 12e (the reference arc), Thinking in Java 4e (the WHY pole), Effective Java 3e (the idioms), Java Concurrency in Practice (the craft) — the book's PROVENANCE recited
+[OK] 21 C04 the doorsteps: Backend Engineering's Spring ecosystem (the dependency-injection world of 8.1 cashed into the framework; the annotations of 5.3 cashed into the wiring); the JVM's modern language family named — Kotlin, Groovy, Scala (the same bytecode, the same platform)
+[OK] 22 C05 the shelf resumes: the DBMS book waits at 2 of 10 with its ch.3 bank standing (the SKS 7e arc); the shelf's remaining planned books continue per the standing never-stop directive
+[OK] 23 C06 the synthesis number: the whole book's most-quoted witnesses on one strip — 4,386 the roster; 10,400 / 2,080 the fees; 1,920 the discount; 6,000 / 7,000 / 13,000 the trips; 500 / 250 the refunds; 21 / 4.2 the ratings; 2,000 / 43 the counter; 8,400 / 9,400 the itineraries
+[OK] 24 C07 the close: the book's last lesson hands the reader to the door — the server ecosystem (Backend Engineering), the professional idioms in production (the ecosystem of ch.8), and the shelf's next book
+[OK] 25 D01 the 3 pinned tuples are pairwise distinct
+[OK] 26 D02-9.1 pinned 9.1 uses digits 0-4 only
+[OK] 27 D02-9.2 pinned 9.2 uses digits 0-4 only
+[OK] 28 D02-9.R pinned 9.R uses digits 0-4 only
+[OK] 29 D10 banked tuples 184 (OS + CF + DLD + DBMS + jav ch.1-8 = the 184-tuple ledger)
+[OK] 30 D11-9.1 pinned 9.1 collides with a banked tuple
+[OK] 31 D11-9.2 pinned 9.2 collides with a banked tuple
+[OK] 32 D11-9.R pinned 9.R collides with a banked tuple
+
+pins_jav9.py — 32/32 ALL GREEN

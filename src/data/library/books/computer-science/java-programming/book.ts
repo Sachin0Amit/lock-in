@@ -64,6 +64,7 @@ const chapters: Chapter[] = [
       'The Platform on One Page',
       'The Craft Census',
       'The Doorsteps: the Server Ecosystem',
+      'Unit 9 Completion Review',
     ],
   },
 ]

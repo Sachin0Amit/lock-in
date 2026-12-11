@@ -1576,3 +1576,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-jav-ch08.ts
 !/scripts/e2e-cs53.sh
 !/tsconfig.jav-ch08.json
+!/scripts/pins_jav9.py
