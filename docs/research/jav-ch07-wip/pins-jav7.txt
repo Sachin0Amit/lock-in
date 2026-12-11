@@ -1,0 +1,63 @@
+[OK] 01 A01 the two-desk world: two registration desks (threads) share ONE sign-up counter - the club year opens and the desks stamp concurrently
+[OK] 02 A02 THE BROKEN COUNTER: each desk stamps 1,000 sign-ups; the honest total is 2,000; the naive counter++ observes FEWER than 2,000 - the number varies run to run, and that variance IS the lesson (the honesty pin: no fixed broken number exists)
+[OK] 03 A03 the atomicity census: counter++ is THREE operations - read the value, add one, write it back; between any two of them another desk can interleave
+[OK] 04 A04 THE TINY LOST-UPDATE WALK: both desks read 41; desk A writes 42; desk B writes 42; the counter holds 42 though 2 sign-ups happened past 41 - ONE registration lost (the honest 43 never arrives)
+[OK] 05 A05 the interleaving verdict: the scheduler pauses a thread between ANY two bytecode steps - the race window is real, not hypothetical; the lost update is silent (no exception, no warning, just a wrong number)
+[OK] 06 A06 the synchronized fix: the intrinsic lock - one lock per object; a desk holding the lock excludes the other entirely; the serialised total is 2,000 EXACT every run
+[OK] 07 A07 the atomic classes: AtomicLong / AtomicInteger ride compare-and-swap (CAS) - the hardware conditional write; the total 2,000 exact without a lock; named, the lock-free door
+[OK] 08 A08 the visibility lesson: a write by one desk may sit un-seen by the other (caching, thread-local copies); the other desk loops on a stale value forever - the wrong answer arrives WITHOUT a race on the counter itself
+[OK] 09 A09 the volatile verdict: volatile guarantees VISIBILITY and ORDERING for the marked field - every read sees the latest write - but NEVER atomicity for compound operations (volatile counter++ still breaks)
+[OK] 10 A10 the stop-flag walk: the is-open boolean shared between the desks; without volatile the closing desk's false may never be seen - the loop never ends; with volatile it ends promptly
+[OK] 11 A11 the EJ item 78 verdict: synchronize access to shared mutable data - the phrase that names the whole discipline; not synchronizing is not an optimisation, it is a bug
+[OK] 12 A12 the thread census: the Thread object, the Runnable contract (the one-abstract-method echo from 4.2), start() versus run() (run is an ordinary call; start creates the concurrency)
+[OK] 13 B01 the JMM verdict: the Java Memory Model is the CONTRACT that says which reads may see which writes - without it, the compiler and the CPU may reorder freely and the program has no promises
+[OK] 14 B02 the happens-before census, rule by rule: (1) program order within one thread; (2) a monitor UNLOCK happens-before every subsequent LOCK of the same monitor; (3) a volatile WRITE happens-before every subsequent read of that field; (4) everything in a thread happens-before the Thread.start that... no - Thread.start happens-before everything in the started thread; (5) everything in a thread happens-before the join that returns
+[OK] 15 B03 the data-race definition: two conflicting accesses (at least one a write) to the same variable, unordered by happens-before - a data race; a correctly synchronised program has NONE
+[OK] 16 B04 the reordering honesty: the compiler may reorder, the CPU may reorder, the caches may delay - the single-threaded illusion is preserved, the multi-threaded program sees through it
+[OK] 17 B05 the publication walk: a freshly constructed object published through a non-volatile, non-synchronised field may be seen HALF-BUILT by another thread (the default of a field observed before the constructor ran) - the JMM terms this an improperly published object
+[OK] 18 B06 the piggy-back rule: an action that happens-before B, and B before C, gives A before C - the rules chain; the safe path is transitive
+[OK] 19 B07 the two-desk ledger priced: desk A completes the sign-up batch INSIDE the lock and then releases; desk B acquires the same lock - the unlock-lock edge carries EVERYTHING desk A did before the release; the ledger reads complete, not half
+[OK] 20 B08 the final-field guarantee: a properly constructed object with final fields is seen with its final fields set - EVEN through a data race on the publication; the JMM guarantees it (the 7.3 ground laid here)
+[OK] 21 B09 the OS cross-reference: Operating Systems owns the SCHEDULING theory (the queue, the quantum, the dispatch) - this chapter owns the JAVA memory contract; ch.1 of the OS book priced the dispatcher, this lesson prices the visibility
+[OK] 22 B10 the exam census: the happens-before rule recognition, the data-race identification, the volatile-versus-synchronized distinction are standing OCP questions
+[OK] 23 C01 the immutable verdict: an object whose state cannot change after construction is thread-safe by CONSTRUCTION - no locks needed, no races possible, every desk reads the same truth forever
+[OK] 24 C02 the immutable Trip ledger: the final-ledger walk - a final List wrapped at construction (List.of - Java 9), no setters, no mutation doors; the 3 trails pinned as an immutable roster
+[OK] 25 C03 the recipe census: (1) no setters; (2) all fields final; (3) the class final OR the constructors private + factories; (4) defensive copies for any mutable interior - the EJ item 17 recipe (minimize mutability) cashed for the concurrency craft
+[OK] 26 C04 THE SAFE PUBLICATION VERDICT: to publish safely - (1) the static initializer; (2) a volatile field; (3) a final field correctly constructed (the JMM guarantee of B08); (4) a lock-guarded field - the four doors
+[OK] 27 C05 the this-escape: publishing this (or an inner instance) from inside the constructor leaks a HALF-BUILT object - the registration desk stamping a ledger before the ink dries; the listener-registration-in-constructor is the classic bug
+[OK] 28 C06 the mutable-state census: confine it (thread-local / one thread), guard it (locks), or remove it (immutability) - the three treatments of shared mutable state; the best is the third
+[OK] 29 C07 the record cash from 3.3: a record IS the immutable carrier - all components final, no setters by design; the trail roster as records published safely anywhere
+[OK] 30 C08 the local-variable verdict: variables local to a thread (locals, parameters) are NEVER shared - no visibility problem, no race; the desk's own notepad is safe by confinement
+[OK] 31 C09 the thread-local door named: ThreadLocal gives every thread its OWN copy of a variable - the confining door, priced briefly, named honestly (the misuse of carrying shared mutable state inside it named too)
+[OK] 32 C10 the publication of the pinned walks: the sign-up LEDGER as an immutable snapshot per batch: each desk builds its own 1,000-row list, then publishes it once; the merge (List.of(a, b)) is a fresh immutable - 2,000 rows total, no lock anywhere
+[OK] 33 D01 the executor verdict: tasks, not threads - the Executor owns the lifecycle; the club submits registrations, the pool runs them; the runnable census becomes the TASK census (Runnable the fire-and-forget, Callable the value-returning)
+[OK] 34 D02 the pool census: newFixedThreadPool(2) - two desks, two workers; the submit census (submit, invokeAll); the shutdown discipline (shutdown then awaitTermination)
+[OK] 35 D03 the Future census: submit returns a Future - the receipt for an in-flight result; get() blocks until the answer exists; the two-callable walk: the trip costs computed in parallel - the Kalsubai DayTrip 500 x 12 = 6,000 and the Harishchandragad Expedition 450 x 10 + 2,500 = 7,000 arrive as two Futures, the merged census 13,000
+[OK] 36 D04 the deadlock warning priced: two locks taken in opposite orders by two desks - each holds one, each waits for the other, neither moves; the all-or-nothing lock ordering rule (take locks in one agreed order)
+[OK] 37 D05 the concurrent collections census: ConcurrentHashMap (the lock-striped, no-full-table-lock map - the fee ledger read and written by both desks), CopyOnWriteArrayList (the subscriber list - mutations copy, readers never lock), BlockingQueue (the registration QUEUE - offer/poll/take, the desks hand work to the trip desk through it)
+[OK] 38 D06 the ConcurrentHashMap census: no take-the-whole-map lock; get is lock-free; putIfAbsent the atomic compound (the check-and-put that a plain HashMap cannot promise); size is an ESTIMATE under concurrency (the honesty)
+[OK] 39 D07 the fail-fast echo: 6.1's ConcurrentModificationException priced again - the plain HashMap iterated while written throws; the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent iteration)
+[OK] 40 D08 the synchronized wrappers named: Collections.synchronizedMap exists and is the LEGACY door - every call locked, iteration still needing the manual synchronized block; the concurrent classes are the modern answer
+[OK] 41 D09 the ExecutorService lifecycle census: submit while open; shutdown refuses new work; isTerminated the all-done verdict; the pool of 2 with 1,000 tasks each: 2,000 tasks, 2 workers, the pool drains in order of completion not submission
+[OK] 42 D10 the CompletableFuture named: the compositional future (thenApply the map, thenCombine the merge) - the modern doorstep, named with its pipeline echo from 6.2, priced briefly
+[OK] 43 D11 the virtual threads named (Java 21): the millions-of-light-threads doorstep - Thread.ofVirtual, named with the LTS honesty, priced as the platform's direction
+[OK] 44 E01 the unit census: 4 content seats + review = 5 lessons; the arc: the broken counter -> the memory contract -> the immutable answer -> the executor craft
+[OK] 45 E02 the atomicity recited: the 3-step increment, the tiny walk 41 -> 42/42 (one lost of two), the honest 2,000 against the broken fewer-than-2,000, the synchronized door, the CAS door, the volatile visibility-not-atomicity verdict
+[OK] 46 E03 the memory model recited: the 5 happens-before rules (program order, unlock-lock, volatile write-read, start, join), the data-race definition, the improperly-published half-built object, the final-field guarantee
+[OK] 47 E04 the immutability recited: the recipe (no setters / all fields final / class final / defensive copies), the four safe-publication doors, the this-escape, the record cash, the three treatments (confine / guard / remove)
+[OK] 48 E05 the executors recited: the task census, the pool of 2, the Futures carrying 6,000 and 7,000 to the 13,000 merge, the deadlock warning, the concurrent census (ConcurrentHashMap / CopyOnWriteArrayList / BlockingQueue), the virtual doorstep
+[OK] 49 E06 the doorstep: ch.8 The Effective Craft - the creation idioms (static factories, builders), the equals/hashCode craft deepened, the immutability playbook (7.3 cashed), the pitfalls census, the ecosystem tour
+[OK] 50 F01 the 5 pinned tuples are pairwise distinct
+[OK] 51 F02-7.1 pinned 7.1 uses digits 0-4 only
+[OK] 52 F02-7.2 pinned 7.2 uses digits 0-4 only
+[OK] 53 F02-7.3 pinned 7.3 uses digits 0-4 only
+[OK] 54 F02-7.4 pinned 7.4 uses digits 0-4 only
+[OK] 55 F02-7.R pinned 7.R uses digits 0-4 only
+[OK] 56 F10 banked tuples 175 (OS + CF + DLD + DBMS + jav ch.1-6 = the 175-tuple ledger)
+[OK] 57 F11-7.1 pinned 7.1 collides with a banked tuple
+[OK] 58 F11-7.2 pinned 7.2 collides with a banked tuple
+[OK] 59 F11-7.3 pinned 7.3 collides with a banked tuple
+[OK] 60 F11-7.4 pinned 7.4 collides with a banked tuple
+[OK] 61 F11-7.R pinned 7.R collides with a banked tuple
+
+pins_jav7.py — 61/61 ALL GREEN
