@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 08:06:30 (Asia/Kolkata)",
+  "generated": "2026-12-11 08:41:04 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34468,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -36097,17 +36097,315 @@
             "number": 7,
             "slug": "concurrency-the-jvm-craft",
             "title": "Concurrency: the JVM Craft",
-            "summary": "The JCiP arc: what thread-safety means (the atomicity/visibility lesson priced on a broken counter), synchronization’s mechanics (locks, the memory model’s happens-before stated honestly), immutability and safe publication as the design escapes, the Executor framework’s task discipline, and the concurrent collections census.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Atomicity/Visibility Lesson",
-              "The Memory Model’s Happens-Before",
-              "Immutability and Safe Publication",
-              "Executors and the Concurrent Census"
+            "summary": "The concurrency craft: the atomicity/visibility lesson priced on a broken counter (the lost-update walk, the silent wrong number, the lock and CAS doors, the volatile verdict), the memory model's happens-before contract (the five rules, the data race defined, the half-built publication, the final-field guarantee), immutability and safe publication (the recipe, the four doors, the this-escape, the three treatments), and the executors with the concurrent collections census (the pool of 2, the Futures merging 6,000 and 7,000 into 13,000, the deadlock warning, the thread-safe library).",
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-atomicity-visibility",
+                "number": "7.1",
+                "title": "The Atomicity/Visibility Lesson",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8904,
+                "readMins": 45,
+                "concepts": [
+                  "the club year opens two registration desks: two desks (threads) sharing ONE sign-up counter; the Thread object, the Runnable contract (the 4.2 one-abstract-method echo), start() versus run() (run is an ordinary call; start creates the concurrency); processes own their variables, threads share them",
+                  "THE BROKEN COUNTER: each desk stamps 1,000 sign-ups, the honest total 2,000; the naive counter++ observes FEWER — the number varies run to run, and that variance IS the lesson (no fixed broken number exists); the atomicity census: counter++ is THREE operations (read, add, write), and between any two of them the other desk can interleave",
+                  "THE TINY LOST-UPDATE WALK: both desks read 41, desk A writes 42, desk B writes 42 — the counter holds 42 though 2 sign-ups happened past 41, ONE registration lost (the honest 43 never arrives); the lost update is SILENT — no exception, no warning, just a wrong number (the 5.1 contrast: those exceptions at least announced themselves)",
+                  "THE LOCK DOOR: synchronized — the intrinsic lock, one lock per object; a desk holding the lock excludes the other entirely; the serialised total 2,000 EXACT every run; THE CAS DOOR: AtomicLong / AtomicInteger riding compare-and-swap — the hardware conditional write, 2,000 exact without a lock",
+                  "the visibility lesson and the craft close: a write by one desk may sit un-seen by the other (caching, thread-local copies) — the stale loop; THE VOLATILE VERDICT: volatile guarantees visibility and ordering but NEVER atomicity for compound operations (volatile counter++ still breaks); the stop-flag walk (the un-seen false looping forever); the EJ item 78 verdict: synchronize access to shared mutable data"
+                ],
+                "objectives": [
+                  "price the shared counter against the single-desk world and say what the scheduler is allowed to do",
+                  "walk the tiny lost-update interleave step by step and say what was lost",
+                  "price the lock door and the CAS door against the broken counter (both land 2,000 exact; the costs differ)",
+                  "state the volatile verdict and price the stop-flag walk",
+                  "explain why the lost update is silent and how that silence differs from an exception"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-jcip"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "algorithm": 8,
+                  "callout": 7,
+                  "terms": 3,
+                  "figure": 3,
+                  "table": 5,
+                  "equation": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 1,
+                  "insight": 3,
+                  "definition": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "jav-happens-before",
+                "number": "7.2",
+                "title": "The Memory Model’s Happens-Before",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10981,
+                "readMins": 55,
+                "concepts": [
+                  "the JMM verdict: the Java Memory Model is the CONTRACT that says which reads may see which writes — without it the compiler and the CPU may reorder freely and the program has no promises; the broken counter was not bad luck, the machine was ALLOWED",
+                  "the reordering honesty: the compiler may reorder, the CPU may reorder, the caches may delay — the single-threaded illusion is preserved, the multi-threaded program sees through it; a single thread never notices, two desks do",
+                  "THE HAPPENS-BEFORE CENSUS, five rules: (1) program order within one thread; (2) a monitor UNLOCK happens-before every subsequent LOCK of the same monitor; (3) a volatile WRITE happens-before every subsequent read of that field; (4) Thread.start happens-before everything in the started thread; (5) everything in a thread happens-before the join that returns; the piggy-back rule: A before B before C chains — the rules are transitive",
+                  "THE DATA RACE DEFINED: two conflicting accesses (at least one a write) to the same variable, unordered by happens-before — a correctly synchronised program has NONE; THE PUBLICATION WALK: a freshly constructed object published through a non-volatile, non-synchronised field may be seen HALF-BUILT (a default observed before the constructor ran) — an improperly published object",
+                  "the two-desk ledger and the close: the unlock-lock edge carries EVERYTHING desk A did before the release; the final-field guarantee (a properly constructed object with final fields is seen with its final fields set — even through a data race on the publication); the OS cross-reference: Operating Systems owns the scheduling theory, this chapter owns the Java memory contract"
+                ],
+                "objectives": [
+                  "recite the five happens-before rules and say what each legitimises",
+                  "identify the data races in a two-desk walk and remove each by a rule",
+                  "explain the reordering honesty with the single-threaded illusion",
+                  "walk the publication failure and name the improperly published object",
+                  "carry a batch through the unlock-lock edge and say what the acquiring desk sees"
+                ],
+                "prerequisites": [
+                  "jav-atomicity-visibility"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-jcip"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 30,
+                  "terms": 3,
+                  "callout": 9,
+                  "figure": 3,
+                  "table": 4,
+                  "algorithm": 6,
+                  "list": 1,
+                  "example": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "theorem": 2,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 14
+              },
+              {
+                "id": "jav-immutability-safe-publication",
+                "number": "7.3",
+                "title": "Immutability and Safe Publication",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10624,
+                "readMins": 53,
+                "concepts": [
+                  "the lock is a tax every reader pays; the design escape: THE IMMUTABLE VERDICT — an object whose state cannot change after construction is thread-safe by CONSTRUCTION (no locks needed, no races possible, every desk reads the same truth forever)",
+                  "THE RECIPE CENSUS (EJ item 17 cashed for the concurrency craft): (1) no setters; (2) all fields final; (3) the class final OR the constructors private + factories; (4) defensive copies for any mutable interior; THE IMMUTABLE TRIP LEDGER — a final List wrapped at construction (List.of, Java 9), no mutation doors; the record cash from 3.3 (a record IS the immutable carrier)",
+                  "THE SAFE-PUBLICATION VERDICT — the four doors: (1) the static initializer; (2) a volatile field; (3) a final field correctly constructed (the JMM guarantee of 7.2); (4) a lock-guarded field; THE THIS-ESCAPE: publishing this (or an inner instance) from inside the constructor leaks a HALF-BUILT object — the listener-registration-in-constructor the classic bug",
+                  "the local-variable verdict (locals and parameters are NEVER shared — the desk’s own notepad is safe by confinement); THE MUTABLE-STATE CENSUS: confine it (thread-local / one thread — the ThreadLocal door named with its misuse priced), guard it (locks), or remove it (immutability) — the best is the third",
+                  "THE SNAPSHOT WALK: each desk builds its own 1,000-row immutable batch list, publishes it once; the merge (List.of(a, b)) is a fresh immutable — 2,000 rows total, no lock anywhere"
+                ],
+                "objectives": [
+                  "apply the four-rule recipe to a mutable ledger and say what each rule removes",
+                  "choose the treatment (confine, guard, remove) for a given shared state and justify it",
+                  "recite the four safe-publication doors and pick the right one for a given hand-off",
+                  "spot the this-escape in a constructor and name the half-built leak",
+                  "walk the snapshot merge and say where the locks went (nowhere)"
+                ],
+                "prerequisites": [
+                  "jav-atomicity-visibility",
+                  "jav-happens-before"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-jcip",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "callout": 8,
+                  "terms": 2,
+                  "figure": 3,
+                  "list": 2,
+                  "algorithm": 10,
+                  "equation": 2,
+                  "example": 2,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 3,
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "jav-executors-concurrent-census",
+                "number": "7.4",
+                "title": "Executors and the Concurrent Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8401,
+                "readMins": 42,
+                "concepts": [
+                  "THE EXECUTOR VERDICT: tasks, not threads — the Executor owns the lifecycle; the task census (Runnable the fire-and-forget, Callable the value-returning); the pool census: newFixedThreadPool(2) — two desks, two workers; the submit census (submit, invokeAll)",
+                  "THE FUTURE CENSUS: submit returns a Future — the receipt for an in-flight result; get() blocks until the answer exists; THE TWO-CALLABLE WALK: the trip costs computed in parallel — the Kalsubai DayTrip 500 × 12 = 6,000 and the Harishchandragad Expedition 450 × 10 + 2,500 = 7,000 arrive as two Futures, the merged census 13,000",
+                  "the lifecycle discipline: submit while open; shutdown refuses new work; isTerminated the all-done verdict; awaitTermination the honest close; 2,000 tasks through the pool of 2 drain in order of completion, not submission; THE DEADLOCK WARNING: two locks taken in opposite orders — each holds one, each waits, neither moves; the all-or-nothing lock ordering rule",
+                  "THE CONCURRENT COLLECTIONS CENSUS: ConcurrentHashMap (the lock-striped map — get lock-free; putIfAbsent the atomic compound a plain HashMap cannot promise; size an ESTIMATE under concurrency), CopyOnWriteArrayList (mutations copy, readers never lock — the subscriber list), BlockingQueue (offer/poll/take — the registration queue)",
+                  "the modern doorsteps: CompletableFuture (thenApply the map, thenCombine the merge — the 6.2 pipeline echo); the virtual threads named (Java 21: Thread.ofVirtual — the platform’s direction, the LTS honesty); the fail-fast echo: 6.1’s ConcurrentModificationException priced again — the plain HashMap iterated while written throws, the ConcurrentHashMap iterates WITHOUT throwing (weakly consistent); Collections.synchronizedMap the legacy door"
+                ],
+                "objectives": [
+                  "route two trip-cost callables through the pool and predict the merged census 13,000",
+                  "recite the lifecycle discipline and close a pool honestly",
+                  "spot the deadlock diamond in opposite lock orders and name the fix (the agreed order)",
+                  "choose the right concurrent collection for a given club job and justify it",
+                  "state the fail-fast echo and the weakly consistent verdict"
+                ],
+                "prerequisites": [
+                  "jav-atomicity-visibility",
+                  "jav-happens-before",
+                  "jav-immutability-safe-publication"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-jcip"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "callout": 4,
+                  "terms": 1,
+                  "algorithm": 8,
+                  "table": 5,
+                  "figure": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "jav-unit-7-completion-review",
+                "number": "7.R",
+                "title": "Unit 7 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11276,
+                "readMins": 56,
+                "concepts": [
+                  "the unit census — five lessons, one arc: the broken counter (the honest 2,000 against the broken fewer; the tiny walk 41 → 42/42 with one lost; the 3-step census; the lock door; the CAS door; the volatile verdict; the stop-flag), the memory contract (the JMM, the reordering honesty, the FIVE happens-before rules, the piggy-back transitivity, the data race defined, the half-built publication, the final-field guarantee), the immutable answer (the 4-rule recipe, the four publication doors, the this-escape, the record cash, the three treatments confine/guard/remove), the executor craft (the pool of 2, the Futures carrying 6,000 and 7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning, the concurrent census)",
+                  "the concept map walked edge by edge: the shared counter → the interleave → the atomicity break → the visibility break → the lock → the memory model → the happens-before rules → the immutable escape → the safe publication → the executor → the concurrent collections; the map redrawn as a table: seat | the law it taught | the pinned witness",
+                  "the exam craft: the predict-the-output (the interleaved counter walk — which interleavings lose the update; the happens-before rule recognition; the volatile counter verdict), the find-the-bug (the this-escape; the opposite lock orders; the un-synchronised shared mutable data — EJ 78), the recognition trivia (the five rules; putIfAbsent; the three concurrent collections) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (4 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.8 The Effective Craft — the creation idioms (static factories, builders), the equals/hashCode craft deepened, the immutability playbook (7.3 cashed), the common pitfalls census, the ecosystem tour (the build tools and the test discipline named)"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (2,000; 41 → 42/42; 6,000 + 7,000 = 13,000)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (predict-the-output, find-the-bug, recognition)",
+                  "state the volatile verdict and the final-field guarantee in one breath",
+                  "say what chapter 8 adds to the craft (the idioms and the pitfalls)"
+                ],
+                "prerequisites": [
+                  "jav-atomicity-visibility",
+                  "jav-happens-before",
+                  "jav-immutability-safe-publication",
+                  "jav-executors-concurrent-census"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-jcip",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 22,
+                  "table": 4,
+                  "list": 3,
+                  "callout": 4,
+                  "equation": 1,
+                  "algorithm": 4,
+                  "terms": 2,
+                  "example": 3,
+                  "figure": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 13
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 50186
           },
           {
             "number": 8,
@@ -84707,14 +85005,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 629,
-      "totalLines": 577421,
+      "srcFilesTracked": 630,
+      "totalLines": 581367,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 534674,
+        "src/data/library (content model + books)": 538620,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -156256,35 +156554,248 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2db751701f42b237a4d73644c9ca2d195799c4b9",
+      "short": "2db75170",
+      "date": "2026-12-11 02:36",
+      "message": "cs-author: jav ch.6 closed 4-of-4 — 'The Collections and Streams': 6.1 The Collections Census with Costs (11,392 words — the two-family split, the List/Set/Map censuses, the sorted trail walk Rajgad 1,318 -> Harishchandragad 1,422 -> Kalsubai 1,646 with the 4,386-meter census, the O-table, the fail-fast trap with the Iterator's legal remove, the legacy doors), 6.2 Streams: Declarative Pipelines (9,474 words — the lazy pipeline census, the guides filter 2 of 5 with fees 4,800, the whole-roster terminals 5/10,400/2,080, the grouping census Pune 2 / Delhi 2 / Nashik 1, the ratings pipeline 21/4.2, the collectors, Files.lines cashed, EJ 45/46/48), 6.3 Optional, Named Honestly (9,651 words — the three factories, the findFirst walks Asha / Divya / Chetan, the tier-Z empty verdict, the consumption census, the anti-pattern census, EJ 55), 6.R the Unit 6 Completion Review (9,387 words, 11 exercises); quiz keys [0,3,1,1,4]/[2,1,4,0,0]/[4,0,3,2,2]/[3,4,0,1,2] banked-disjoint against the 171-tuple ledger; verify-cs-jav-ch06 164/164 ALL GREEN on the first ride, scoped tsc 0, lint 0, lib:pack PASS 712 lessons (+4), exam-coverage 767/767, toc 4,023/4,023, e2e-cs51 ALL PASS 4 light + 2 dark on prod-standalone with ZERO rendering repairs (the unbreakable-token law promoted to the seat contract held); the book stands 6 of 9 chapters, 26 lessons; pointer -> RUN 52 jav ch.7 'Concurrency: the JVM Craft' (five seats, the biggest chapter)",
+      "filesChanged": 25,
+      "insertions": 8868,
+      "deletions": 58,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 341,
+          "del": 32
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav61-a.ts",
+          "add": 285,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav61-b.ts",
+          "add": 268,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav61-c.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav62-a.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav62-b.ts",
+          "add": 305,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav62-c.ts",
+          "add": 412,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav63-a.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav63-b.ts",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav63-c.ts",
+          "add": 481,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav6R-a.ts",
+          "add": 237,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav6R-b.ts",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/part-jav6R-c.ts",
+          "add": 348,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs51.py",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs51.sh",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs51.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch06.ts",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 8,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-06.ts",
+          "add": 3958,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "442675c43eaf5887f3c45cd23d3facdd71450b88",
+      "short": "442675c4",
+      "date": "2026-12-11 02:40",
+      "message": "cs: RUN 52 bank — jav ch.7 'Concurrency: the JVM Craft' (the FIVE-seat chapter): pins_jav7.py 61/61 ALL GREEN first-try (the two-desk world: two registration desks sharing one sign-up counter — the broken counter priced at the honest 2,000 against the broken fewer-than-2,000 with the variance-is-the-lesson honesty pin, the 3-operation atomicity census read/add/write, THE TINY LOST-UPDATE WALK both desks reading 41 both writing 42 with one sign-up lost of the honest 43, the silent wrong number, the synchronized fix 2,000-exact, the CAS door AtomicLong/compare-and-swap, the visibility lesson with the un-seen write and the stale loop, the volatile verdict visibility-yes-atomicity-never, the stop-flag walk, EJ item 78; the JMM contract with the compiler/CPU/cache reordering honesty, the FIVE happens-before rules (program order, unlock-lock, volatile write-read, start, join) with the piggy-back transitivity, the data race defined, the half-built improperly published object, the final-field guarantee, the unlock-carries-all two-desk ledger; the immutability escape — the EJ item 17 recipe (no setters / all fields final / class final / defensive copies), the List.of walk, the record cash, the locals-never-shared verdict, the four safe-publication doors (static initializer / volatile field / final field / lock-guarded), the this-escape, the three treatments confine/guard/remove, ThreadLocal named, the 2,000-row snapshot merge; the executor craft — tasks not threads, newFixedThreadPool(2), the Future receipts carrying the Kalsubai DayTrip 500x12=6,000 and the Harishchandragad Expedition 450x10+2,500=7,000 to the 13,000 merge, the shutdown discipline, the deadlock warning with the agreed-order rule, the concurrent census ConcurrentHashMap/CopyOnWriteArrayList/BlockingQueue with putIfAbsent and size-is-an-estimate, the fail-fast echo vs weakly consistent iteration, synchronizedMap the legacy door, CompletableFuture + the Java 21 virtual doorstep); five keys banked-disjoint against the 175-tuple ledger: 7.1 [2,2,0,4,1] / 7.2 [1,3,3,0,4] / 7.3 [0,1,4,2,2] / 7.4 [3,0,1,1,4] / 7.R [4,2,3,0,3]; COMMON_SPEC + five seat specs (ground: CJ ch.12 + JCiP + EJ items 17+78); book.ts ch.7 TOC repair (Unit 7 Completion Review appended, shelf census 1,259 -> 1,260, exam-coverage 767/767)",
+      "filesChanged": 9,
+      "insertions": 410,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/pins-jav7.txt",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/spec-jav71.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/spec-jav72.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/spec-jav73.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/spec-jav74.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch07-wip/spec-jav7R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav7.py",
+          "add": 174,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ad38cdd3285f6d4201c640750dde2158fca64f6e",
+      "short": "ad38cdd3",
+      "date": "2026-12-11 02:40",
+      "message": "cs: RUN 52 bank repair — the ch.7 TOC repair honestly re-applied (the Unit 7 Completion Review append) + the shelf census 1,259 -> 1,260: the bank push carried the specs and pins but the TOC heredoc died on the book.ts Unicode-escaped apostrophe before writing — caught and fixed before the swarm; exam-coverage 767/767 on the repaired line",
+      "filesChanged": 2,
+      "insertions": 2,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 153,
+    "chaptersWritten": 154,
     "chaptersInProgress": 0,
-    "lessonsWritten": 712,
-    "wordsAuthored": 5228369,
-    "termsDefined": 7046,
-    "quizItems": 3560,
-    "exerciseQuestions": 7970,
+    "lessonsWritten": 717,
+    "wordsAuthored": 5278555,
+    "termsDefined": 7105,
+    "quizItems": 3585,
+    "exerciseQuestions": 8006,
     "blockTotals": {
-      "para": 16407,
-      "callout": 4804,
-      "heading": 4818,
-      "list": 769,
-      "terms": 1049,
+      "para": 16534,
+      "callout": 4836,
+      "heading": 4843,
+      "list": 775,
+      "terms": 1060,
       "image": 67,
-      "equation": 990,
-      "figure": 2304,
-      "derivation": 1279,
-      "table": 1459,
-      "example": 2912,
-      "quiz": 712,
-      "exercises": 715,
-      "formula": 2287,
-      "algorithm": 331,
+      "equation": 996,
+      "figure": 2318,
+      "derivation": 1280,
+      "table": 1480,
+      "example": 2923,
+      "quiz": 717,
+      "exercises": 720,
+      "formula": 2288,
+      "algorithm": 367,
       "glossary": 2,
       "definition": 2
     }

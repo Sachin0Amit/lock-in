@@ -1565,3 +1565,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs51.sh
 !/tsconfig.jav-ch06.json
 !/scripts/pins_jav7.py
+!/scripts/scan_cs52.py
+!/scripts/assemble_cs52.py
+!/scripts/verify-cs-jav-ch07.ts
+!/scripts/e2e-cs52.sh
+!/tsconfig.jav-ch07.json

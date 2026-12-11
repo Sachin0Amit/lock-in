@@ -3,10 +3,10 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-6 COMPLETE (CS RUNS 46-51, 2026-12-10/11:
- *   the platform, vocabulary, objects, type machinery, robustness
- *   and library-spine chapters — 26 lessons). Chapters 7-9
- *   planned (concurrency, the effective craft, the synthesis).
+ * STATUS: IN PROGRESS — ch.1-7 COMPLETE (CS RUNS 46-52, 2026-12-10/11:
+ *   the platform, vocabulary, objects, type machinery, robustness,
+ *   library-spine and concurrency chapters — 31 lessons).
+ *   Chapters 8-9 planned (the effective craft, the synthesis).
  *   The DBMS book is PAUSED per the owner directive (2 of 10
  *   chapters, ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
@@ -40,6 +40,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -48,22 +49,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'concurrency-the-jvm-craft',
-    title: 'Concurrency: the JVM Craft',
-    summary:
-      'The JCiP arc: what thread-safety means (the atomicity/visibility lesson priced on a broken counter), synchronization\u2019s mechanics (locks, the memory model\u2019s happens-before stated honestly), immutability and safe publication as the design escapes, the Executor framework\u2019s task discipline, and the concurrent collections census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Atomicity/Visibility Lesson',
-      'The Memory Model\u2019s Happens-Before',
-      'Immutability and Safe Publication',
-      'Executors and the Concurrent Census',
-      'Unit 7 Completion Review',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'the-effective-craft',

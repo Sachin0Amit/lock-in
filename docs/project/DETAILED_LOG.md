@@ -4746,3 +4746,13 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-jav-ch06 164/164 ALL GREEN first ride; scoped tsc 0; eslint 0; lib:pack PASS 712 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** all on prod-standalone — 4 light ALL PASS + dark 6.2/6R ALL PASS, ZERO rendering repairs (the unbreakable-token law held; the first chapter e2e-clean first-try).
 
 **Ledgers:** PROGRESS += csRun51; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 52 (jav ch.7 'Concurrency: the JVM Craft' — FIVE seats, the biggest chapter; bank first).
+
+## 2026-12-11 — CS RUN 52: java-programming ch.7 'Concurrency: the JVM Craft' CLOSED COMPLETE 5-of-5
+
+**Bank:** pins_jav7.py 61/61 ALL GREEN first-try — the two-desk world (the broken counter with the variance-is-the-lesson honesty pin, the tiny walk 41→42/42, the FIVE happens-before rules, the data race defined, the half-built publication, the recipe + four doors + three treatments, the executors with the 6,000 + 7,000 = 13,000 merge, the deadlock warning, the concurrent census, the Java 21 doorstep). Five keys banked-disjoint against the 175-tuple ledger. The TOC repair ridden twice: the bank push died on the Unicode-escaped apostrophe in book.ts (the heredoc pattern missed) — caught at the census check and honestly re-applied at ad38cdd3 BEFORE the swarm.
+
+**Swarm:** FIVE seats, five greens first-try: 8,904 / 10,981 / 10,624 / 8,401 / 11,276 words; figures 5/5/5/5/4; exercises 6/7/6/6/11; keys [2,2,0,4,1] / [1,3,3,0,4] / [0,1,4,2,2] / [3,0,1,1,4] / [4,2,3,0,3] exact; the escape scan ZERO corruptions.
+
+**Gates:** verify-cs-jav-ch07 200/200 ALL GREEN first ride; scoped tsc 0; eslint 0; lib:pack PASS 717 (+5); exam-coverage 767/767; toc 4,023/4,023. **E2E:** all on prod-standalone — 5 light ALL PASS + dark 7.2/7R ALL PASS, ZERO rendering repairs (second consecutive e2e-clean first-try chapter).
+
+**Ledgers:** PROGRESS += csRun52; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; 15 parts TRACKED; pointer → RUN 53 (jav ch.8 'The Effective Craft' — four seats; ground = EJ + TiJ).
