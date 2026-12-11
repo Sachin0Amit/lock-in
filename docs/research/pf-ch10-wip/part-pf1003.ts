@@ -150,7 +150,7 @@ export const lessonPf1003: Lesson = {
       pf10UArrow(420, 148, 420, 168, cU.blue, 2.5),
       pf10UTxt(262, 162, '2.4 A', 10.5, cU.blue, 'end', '700'),
       pf10UTxt(332, 162, '1.2 A', 10.5, cU.blue, 'end', '700'),
-      pf10UTxt(402, 162, '0.4 A', 10.5, cU.blue, 'end', '700'),
+      pf10UTxt(416, 162, '0.4 A', 10.5, cU.blue, 'end', '700'),
       pf10UTxt(298, 172, '5 Ω', 10.5),
       pf10UTxt(368, 172, '10 Ω', 10.5),
       pf10UTxt(438, 172, '30 Ω', 10.5),

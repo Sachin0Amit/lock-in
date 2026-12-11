@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 03:19:53 (Asia/Kolkata)",
+  "generated": "2026-12-12 04:12:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -60464,25 +60464,376 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "kinematics-one-dimension",
             "title": "Kinematics in One Dimension",
-            "summary": "Position, velocity and acceleration as derivatives with the calculus vocabulary made honest; the v-t and a-t graphs read by slope and area; and uniformly accelerated motion derived from the derivative definitions instead of quoted.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Derivative Definitions",
-              "Graphs by Slope and Area",
-              "Deriving the Equations",
-              "Variable-Acceleration Problems",
-              "Acceleration Due to Gravity",
-              "The Kinematics Register"
+            "summary": "The calculus register of straight-line motion: position, velocity and acceleration as a derivative ladder; graphs read by slope and area; the constant-acceleration equations derived, not quoted; the three variable-acceleration registers; and the whole toolbox aimed at g.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-derivative-definitions",
+                "number": "1.1",
+                "title": "The Derivative Definitions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6009,
+                "readMins": 30,
+                "concepts": [
+                  "position as a function of time",
+                  "the derivative as an instantaneous rate",
+                  "velocity as v = dx/dt",
+                  "acceleration as a = dv/dt",
+                  "displacement versus distance",
+                  "average versus instantaneous",
+                  "the sign discipline"
+                ],
+                "objectives": [
+                  "Define position as a function of time x(t) on a chosen axis and read positions off it — the A-world x(t) = 2t³ − 3t² + 5 lands at x(0) = 5, x(1) = 4, x(2) = 9, x(3) = 32 metres",
+                  "Build velocity from the limit of secant slopes: on the A-world at t = 2 the secants give 12.92 then 12.09 metres per second, closing on the tangent value v(2) = 12 m/s",
+                  "Carry the derivative once more for acceleration: v(t) = 6t² − 6t differentiates to a(t) = 12t − 6, so a(2) = 18 m/s² and the sign flips from a(0) = −6 to a(1) = 6 exactly at the turning instant t = 1 s",
+                  "Separate displacement (27 metres over [0, 3] s) from distance (29 metres — the dip to x = 4 costs one metre backwards) and price the averages: mean velocity 9 m/s against mean speed 29/3 ≈ 9.67 m/s",
+                  "Apply the sign discipline: one direction chosen positive once and for all, negative v meaning motion the chosen negative way, and negative a meaning slowing only while v stays positive"
+                ],
+                "prerequisites": [
+                  "pf-classic-one-dimensional-problems"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit",
+                  "foundation-physics-ch03-preview"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 29,
+                  "figure": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-graphs-slope-area",
+                "number": "1.2",
+                "title": "Graphs by Slope and Area",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7814,
+                "readMins": 39,
+                "concepts": [
+                  "the x-t graph and its slope",
+                  "the v-t graph and its slope",
+                  "area under v-t as displacement",
+                  "area under a-t as velocity change",
+                  "reading motion stories off graphs",
+                  "the trapezoid and triangle worlds"
+                ],
+                "objectives": [
+                  "Read slope as velocity off a position–time graph, secant-to-tangent style: for $x(t) = t²$ the chord witnesses 6.1 and 6.01 m/s close on exactly 6 m/s at t = 3 s, matching the derivative rule of lesson 1.1",
+                  "Read slope as acceleration off a velocity–time graph: +3, 0 and −2.4 m/s² across the van’s three phases, each one checked honestly as Δv over Δt",
+                  "Convert area under v–t into distance legs — 24 m + 36 m + 30 m = 90 m over 12 s, average velocity 7.5 m/s — and say why each leg is a triangle or a rectangle and what the unit check (m/s × s = m) guarantees",
+                  "Convert area under a–t into velocity change: +12 m/s in the speed-up, −12 m/s in the braking, net zero across the whole trip — the ledger that proves the van ends where its velocity began",
+                  "Read a full motion story — fastest, cruising, slowing, stopped — straight off the three-phase trapezoid and its table, and price the sprinter’s triangle: 10 m + 100 m = 110 m in 12 s, average ≈ 9.17 m/s"
+                ],
+                "prerequisites": [
+                  "pmech-derivative-definitions"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit",
+                  "foundation-physics-ch03-preview"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 23,
+                  "list": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "formula": 4,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-deriving-the-equations",
+                "number": "1.3",
+                "title": "Deriving the Equations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6000,
+                "readMins": 30,
+                "concepts": [
+                  "integration as reverse differentiation",
+                  "v = u + at derived",
+                  "s = ut + ½at² derived",
+                  "v² = u² + 2as by elimination",
+                  "the nth-second formula",
+                  "Galileo's law of odd numbers",
+                  "the two verdict worlds"
+                ],
+                "objectives": [
+                  "Derive v = u + at by integrating a = dv/dt across a constant-acceleration interval, with the constant of integration pinned by the launch velocity u",
+                  "Derive s = ut + ½at² by integrating v = ds/dt, and check it on the free world (u = 5, a = 2, t = 6: v = 17 m/s, s = 66 m, v² = 289 = 25 + 264)",
+                  "Eliminate t for v² = u² + 2as and verify it on the brake world (u = 20 m/s, a = −4 m/s²: t_stop = 5 s, s = 50 m, and 0 = 400 − 8·50)",
+                  "Derive the nth-second formula sₙ = u + a(2n−1)/2 from s(n) − s(n−1), landing s₃ = 10 m on the free world, and read Galileo’s odd numbers 1:3:5:7 the moment u = 0",
+                  "State exactly when the constant-a toolbox applies and when it does not — the variable-acceleration lesson waits behind that boundary"
+                ],
+                "prerequisites": [
+                  "pmech-graphs-slope-area"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "ncert-class11-kinematic-equations-section",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "figure": 3,
+                  "table": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-variable-acceleration",
+                "number": "1.4",
+                "title": "Variable-Acceleration Problems",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10027,
+                "readMins": 50,
+                "concepts": [
+                  "when the constant-acceleration kit stops applying",
+                  "the three registers: a(t), a(v) and a(x)",
+                  "direct integration and the constants of motion",
+                  "separation of variables for drag worlds",
+                  "the v dv trick for position-dependent acceleration",
+                  "area under a curved v–t graph",
+                  "reaction time and two-phase stopping"
+                ],
+                "objectives": [
+                  "Name the three variable-acceleration registers — a(t), a(v) and a(x) — and pick the right move for each: direct integration, separation of variables, or the v dv trick",
+                  "Run the a(t) register on the sled world a = 3t² released from rest: v = t³ and s = t⁴/4, so v(2) = 8 m/s and s(2) = 4 m, with every result checked by differentiating back",
+                  "Separate the boat-drag world a = −0.5v into dv/v = −0.5 dt and land v(t) = 20e⁻⁰·⁵ᵗ — quoting v(2) = 20/e ≈ 7.36 m/s, s(2) = 40(1 − 1/e) ≈ 25.28 m, and a total drift of exactly 40 m",
+                  "Fire the v dv trick at the spring world a = −2x released from rest at x = +3 m: v² = 18 − 2x², so the speed at the origin is √18 ≈ 4.24 m/s and the motion is trapped between turning points x = ±3 m",
+                  "Split a real stop into its two phases — 12.5 m of thinking at 25 m/s for 0.5 s, then 62.5 m of braking at a = −5 m/s² — and total 75 m, knowing why each phase needs its own constant-a kit"
+                ],
+                "prerequisites": [
+                  "pmech-deriving-the-equations"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit",
+                  "boat-drag-register"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 29,
+                  "figure": 4,
+                  "callout": 6,
+                  "list": 1,
+                  "equation": 3,
+                  "derivation": 3,
+                  "example": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 3,
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              },
+              {
+                "id": "pmech-acceleration-due-to-gravity",
+                "number": "1.5",
+                "title": "Acceleration Due to Gravity",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6055,
+                "readMins": 30,
+                "concepts": [
+                  "free fall as constant acceleration",
+                  "g = 9.8 m/s² and its honesty",
+                  "the drop register",
+                  "the rise register",
+                  "up-down symmetry",
+                  "the odd-number law at g",
+                  "thrown-down composites"
+                ],
+                "objectives": [
+                  "Aim the whole constant-acceleration toolbox at the one acceleration the planet hands every free body near its surface — g = 9.8 m/s², used throughout with the honest note that the official value is 9.81 and that air drag is being ignored",
+                  "Run the drop register: a 45-metre drop lands in t = √(2·45/9.8) = 3.03 s at v = 29.70 m/s, and a 20-metre drop lands in 2.02 s at 19.80 m/s — the square-root law of falling",
+                  "Run the rise register: a ball thrown up at 29.4 m/s rises for exactly 3 s to h = 44.1 m and returns after 6 s, the launch speed recovered in the opposite direction at the same height",
+                  "Read Galileo’s chant at g: the per-second strips 4.9, 14.7, 24.5, 34.3 m carry the 1:3:5:7 badge, and the cumulative drop law is s = 4.9t²",
+                  "Solve the thrown-down composite: 4.9t² + 5t − 30 = 0 gives t = 2.02 s and a landing speed of 24.76 m/s, and book the two-phase thinking-then-falling structure every composite problem shares"
+                ],
+                "prerequisites": [
+                  "pmech-variable-acceleration"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "ncert-class11-gravity-free-fall",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 36,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-the-kinematics-register",
+                "number": "1.6",
+                "title": "The Kinematics Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8438,
+                "readMins": 42,
+                "concepts": [
+                  "the derivative pair v = dx/dt and a = dv/dt as the chapter’s engine",
+                  "the graph craft: slopes read velocity, areas read displacement",
+                  "the derived equations: the velocity, distance and no-clock rows",
+                  "the nth-second row and Galileo’s law of odd numbers",
+                  "the variable-acceleration registers: the boat, the spring, the sled",
+                  "the gravity register: g = 9.8 m/s² and the odd ladder 1:3:5:7",
+                  "the sign discipline and the vector door into chapter 2"
+                ],
+                "objectives": [
+                  "Re-derive the engine on the A-world: differentiate x(t) = 2t³ − 3t² + 5 m to v(t) = 6t² − 6t and a(t) = 12t − 6, and read the census x(2) = 9 m, v(2) = 12 m/s, a(2) = 18 m/s² with the turning instant t = 1 s attached",
+                  "Re-walk the graph craft on the van trapezoid: three areas 24 + 36 + 30 = 90 m over a 12 s clock, an average velocity of 7.5 m/s, and the a–t audit that books +12 and −12 m/s back to rest",
+                  "Re-derive the equation trio and the nth-second row from the graph, and run them on the brake world (5 s, 50 m), the free world (17 m/s, 66 m) and Galileo’s odd numbers 1:3:5:7",
+                  "Re-run the variable-acceleration register — the boat’s 40 m total, the spring’s √18 ≈ 4.24 m/s, the sled’s v = t³ with s(2) = 4 m — and say precisely why the trio alone cannot touch them",
+                  "Re-walk the gravity register: 45 m falls in 3.03 s at 29.70 m/s, a 29.4 m/s rise peaks at 44.1 m with T = 6 s, and the odd ladder 4.9, 14.7, 24.5, 34.3 m runs 1:3:5:7",
+                  "Mount the five-formula wall, apply the sign discipline to every world on the map, and name what chapter 2 inherits: the same engine run one axis at a time"
+                ],
+                "prerequisites": [
+                  "pmech-acceleration-due-to-gravity"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "halliday-resnick-motion-kinematics",
+                  "jeemain-2026-kinematics-unit"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 23,
+                  "figure": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "table": 7,
+                  "derivation": 1,
+                  "formula": 5,
+                  "callout": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44343
           },
           {
             "number": 2,
@@ -87631,13 +87982,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 641,
-      "totalLines": 621692,
+      "totalLines": 621680,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 578945,
+        "src/data/library (content model + books)": 578933,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -162312,34 +162663,168 @@
           "del": 56
         }
       ]
+    },
+    {
+      "sha": "d737355b7e6e4d5a3ba9d6d1a5baed191161e02b",
+      "short": "d737355b",
+      "date": "2026-12-11 21:50",
+      "message": "exam-gap RUN 13 post-merge: WORK_INVENTORY regenerated + repacked on the eng/physics/lang line (FIRST-SHIPPED-STANDS rebase: eceeb30a rebased onto eb023794; PROGRESS union examGapRun13 + engRun7/physicsRun15/langRun8; SOURCE_LOG union; .gitignore whitelist union; re-gated on the merged tree: verify-macro-ch02 94/94, verify-anat-ch02 80/80, pack v7 761 written, coverage 847/847, toc 4023/4023); no token",
+      "filesChanged": 1,
+      "insertions": 952,
+      "deletions": 40,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 952,
+          "del": 40
+        }
+      ]
+    },
+    {
+      "sha": "7417fa555640a2becc779a535c95294c5d31a560",
+      "short": "7417fa55",
+      "date": "2026-12-11 21:50",
+      "message": "exam-gap RUN 13 push record — d737355b synced (attempt 1 rejected by the eng/physics/lang line landing -> the FIRST-SHIPPED-STANDS rebase with union-resolved ledgers; re-gated on the merged line: verify-macro-ch02 94/94, verify-anat-ch02 80/80, pack v7 761 written, coverage 847/847, toc 4023/4023; attempt 2 synced, ls-remote == HEAD == d737355b); no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "aa349cb62394fd2e88ad94aa56a29e3d18cc9a0f",
+      "short": "aa349cb6",
+      "date": "2026-12-11 21:59",
+      "message": "physics: RUN 15 three mech seats banked green first-try (1.2 'Graphs by Slope and Area' 7,814 words 4 figs key [0,0,1,3,3]; 1.4 'Variable-Acceleration Problems' ~10k words 4 figs key [0,1,0,3,3]; 1.R 'The Kinematics Register' ~8.4k words 3 figs 7 tables key [0,2,0,3,3]) — v-mech102/104/106 all 10 ENGINE + 28 PINS GREEN (the harness generator gen_harnesses_mech1.py on the pf10 pattern with the amendment-15 latex mask: carets inside $..$ spans and steps-formula/latex fields are the sanctioned homes; the E01 boat engine check fixed 20/Math.E) — the six pf10 rider scripts' first battery already flew 306 PASS / 0 FAIL — the Nov-29 mech debris (part-mech101/103 on the dead vivid palette + their v-mech harnesses + pin_check_mech101.py) quarantined to stale-backup/mech-ch01-nov29-debris (never banked, never in any ledger) — seats 1.1/1.3/1.5 died empty twice (generation + fast-tier smaller-spec relaunch): ORCHESTRATOR-WRITES sanctioned per the second-empty-death law, riding the next bank",
+      "filesChanged": 13,
+      "insertions": 2682,
+      "deletions": 4954,
+      "files": [
+        {
+          "path": "docs/research/mech-ch01-wip/gen_harnesses_mech1.py",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 0,
+          "del": 1226
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech102.ts",
+          "add": 483,
+          "del": 1068
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 0,
+          "del": 1012
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech104.ts",
+          "add": 699,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech106.ts",
+          "add": 534,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/pin_check_mech101.py",
+          "add": 0,
+          "del": 182
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech101.ts",
+          "add": 111,
+          "del": 498
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech102.ts",
+          "add": 112,
+          "del": 478
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech103.ts",
+          "add": 112,
+          "del": 490
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech104.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech105.ts",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/v-mech106.ts",
+          "add": 130,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d12c2577d67706f051c92daed0a4d1aae0c8d450",
+      "short": "d12c2577",
+      "date": "2026-12-11 22:17",
+      "message": "physics: RUN 15 seats 1.1/1.3/1.5 ORCHESTRATOR-WRITTEN green (the second-empty-death law: generation + fast-tier relaunch died empty for all three) — 1.1 'The Derivative Definitions' ~6.2k words 4 figs + 2 solution figs key [0,0,0,1,2]; 1.3 'Deriving the Equations' ~6.3k words 3 figs + 3 solution figs key [0,0,3,1,2] (the four derivations on the brake/free verdict worlds + nth-second strips + the odd chant); 1.5 'Acceleration Due to Gravity' ~6.3k words 4 figs + 2 solution figs key [0,1,3,1,2] (drop/rise registers, the 45 m ladder 3.03 s + 29.70 m/s, the 44.1 m summit, the chant at g, the thrown-down composite 2.02 s + 24.76 m/s, the well-audit sound correction) — all three harnesses 10 ENGINE + 28 PINS ALL GREEN, quiz keys re-pinned to the banked [00012]/[00312]/[01312] tuples",
+      "filesChanged": 3,
+      "insertions": 699,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech101.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech103.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch01-wip/part-mech105.ts",
+          "add": 213,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 164,
+    "chaptersWritten": 165,
     "chaptersInProgress": 0,
-    "lessonsWritten": 761,
-    "wordsAuthored": 5671276,
-    "termsDefined": 7517,
-    "quizItems": 3805,
-    "exerciseQuestions": 8444,
+    "lessonsWritten": 767,
+    "wordsAuthored": 5715619,
+    "termsDefined": 7531,
+    "quizItems": 3835,
+    "exerciseQuestions": 8516,
     "blockTotals": {
-      "para": 17740,
-      "callout": 5059,
-      "heading": 5110,
-      "list": 810,
-      "terms": 1126,
+      "para": 17915,
+      "callout": 5071,
+      "heading": 5150,
+      "list": 815,
+      "terms": 1128,
       "image": 68,
-      "equation": 1033,
-      "figure": 2459,
-      "derivation": 1326,
-      "table": 1660,
-      "example": 3020,
-      "quiz": 761,
-      "exercises": 765,
-      "formula": 2370,
+      "equation": 1036,
+      "figure": 2480,
+      "derivation": 1330,
+      "table": 1670,
+      "example": 3023,
+      "quiz": 767,
+      "exercises": 771,
+      "formula": 2383,
       "algorithm": 486,
       "glossary": 2,
       "definition": 2

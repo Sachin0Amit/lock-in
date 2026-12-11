@@ -1,4 +1,5 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Mechanics — the second book of the Physics shelf.
@@ -17,8 +18,10 @@ import type { Book, Chapter } from '../../../types'
  * 1.6 The Kinematics Register (the unit review); 'Combined Rotation and
  * Translation' and 'Liquid in a Vessel Rotating with Constant Angular
  * Velocity' folded OUT to the rotational and fluid chapters where they
- * honestly live; the remaining chapter pools untouched) — eleven chapters
- * planned remain, zero written before this open.
+ * honestly live; the remaining chapter pools untouched) — CLOSED COMPLETE
+ * 6 of 6 by PHYSICS RUN 15 (2026-12-12): the six-seat swarm at
+ * ~45,000 chapter words, verify-mech-ch01 ALL GREEN — eleven chapters
+ * planned remain.
  *
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
  *
@@ -28,23 +31,8 @@ import type { Book, Chapter } from '../../../types'
  * - The JEE Main 2026 syllabus (read this pass) and Taylor, Classical Mechanics (the canonical analytical arc, named for the closing chapters) as the competitive and university poles.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'kinematics-one-dimension',
-    title: 'Kinematics in One Dimension',
-    summary:
-      'Position, velocity and acceleration as derivatives with the calculus vocabulary made honest; the v-t and a-t graphs read by slope and area; and uniformly accelerated motion derived from the derivative definitions instead of quoted.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Derivative Definitions',
-      'Graphs by Slope and Area',
-      'Deriving the Equations',
-      'Variable-Acceleration Problems',
-      'Acceleration Due to Gravity',
-      'The Kinematics Register',
-    ],
-  },
+  chapter1,
+
   {
     number: 2,
     slug: 'kinematics-two-dimensions',
