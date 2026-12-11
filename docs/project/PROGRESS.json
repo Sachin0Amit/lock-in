@@ -4650,6 +4650,15 @@
     "gates": "verify-cs-ds-ch04 3377/0 ALL GREEN; scoped tsc 0; lint 0; pack 748 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages",
     "state": "the DS book stands 4 of 9 chapters, 16 lessons, 156,500 words; DBMS stands paused at 3 of 10 per the owner directive"
   },
+  "chemistryRun11": {
+    "date": "2026-12-12",
+    "fire": "23:35 IST chemistry lane (job 557871, trace cron-agent-loop-202612120205)",
+    "work": "CHEMISTRY RUN 11: the wall broken — ch.5 seats 5.2/5.4/5.5/5R ORCHESTRATOR-WRITTEN per the second-empty-death sanction (RUN 10's 8 empty subagent deaths), each against its banked brief + pin_check_fchem5.py's pinned numbers, banked per green seat: 5.2 The Ionic Dress (56e99b4e, quiz [2,3,1,2,0]), 5.4 Metallic Bonding (ea55476f, [3,0,0,2,1]), 5.5 Hydrogen's Weak Glue (3ba29d60, [1,1,3,0,2]), 5.R Unit 5 Completion Review (c1991366, [0,2,3,2,1]); scoped tsc 0 x4, dollar/caret laws audited x4, helper families D/F/G/H disjoint, keys byte-matched to the briefs",
+    "figures": "12 body SVG figures + 8 solution figures across the four seats (transfer ladder, Born-Haber bar ladder with running totals, 4x4 lattice fragment, electron-sea map, strength ladder, slide-vs-crack split, water-dimer bridge map, group-16 bp ladder, rebuilt ice fragment with 2+2 census, five-station route map, unit-map strip, plus solution ladders/bars); 4 raster slots named (lewis/halite... 5.1+5.3 shipped in RUN 10: lewis/diamond; 5.2 halite / 5.4 copper / 5.5 strider / 5R specimens)",
+    "rasters": "THE WALL AGAIN: z-ai image path dead (function invoke failed); Commons API-first route (action=query + iiprop=url + iiurlwidth) patched into scripts/fetch_fchem5_rasters.py and retried — ALL SIX slots 429-throttled (api + upload both reject this datacenter IP this fire); zero landed; the six ride RUN 12 (rasters first, then the close chain)",
+    "deferral": "ch.5 CLOSE rides RUN 12 per the time-budget + nothing-half-gated laws: the verifier's raster-on-disk pins cannot pass with six missing rasters; harnesses (gen_fchem5_harnesses.py) + assembly (assemble_fchem5.py -> ch-05.ts + book.ts swap) + verifier (verify-book-fchem5.ts) + the gate chain are recorded in the pointer in order",
+    "ledgers": "WORKLOG += run 11; PROGRESS += chemistryRun11; SOURCE_LOG += the raster attempts; DETAILED_LOG += the run; WORK_INVENTORY regenerated; CHEMISTRY_AUTHORING_POINTER -> RUN 12"
+  },
   "hssRun13": {
     "date": "2026-12-11/12",
     "fire": "22:35 IST hss lane (job 551675, 01:05 +08), honored in-session",

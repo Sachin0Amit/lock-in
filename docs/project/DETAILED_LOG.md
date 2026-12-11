@@ -4835,3 +4835,13 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 - Swarm: 10 launches, 9 deaths (degraded gateway); wh804 agent-written first-try; wh802 landed on the fast-tier RESUME; wh801/wh803 orchestrator-written. Harness v-wh80.ts: 3 rounds, 28 defects found and fixed (word floors, missing figure placements, quiz option order, 10.5 font, hyphen-minus in svg, c8D.blue inventions), final 223/223.
 - Assembly: assemble_hss8.py → ch-08.ts 2,352 lines / 275,528 bytes / 11 DLD colors / 0 remaps; book.ts wired (import guard fixed to ch-08). verify-wh-ch08.ts 141/141; scoped tsc 0 new; lint 0; pack v75 +4 (752 written). Chapter words 27,219.
 - Deferred to RUN 14: ch.8 e2e (prod-standalone x3 viewports), overlaps-expanded (37 svgs), VLM sweeps (ch.8 + ch.7 adjudication).
+## 2026-12-12 chemistry run 11 — ch.5 seats 5.2/5.4/5.5/5R orchestrator-written, raster wall again, close rides RUN 12
+
+**Step-0:** fetch/ff 4ad99f0a → 0ce32bda; the two stale crashed-session part drafts (part-fchem402/403.ts) moved out of tree (backed up outside the repo, zero-loss).
+
+**The orchestrator-write pass:** four seats × ~6,100-7,200 file-words, each against its banked brief, banked per green seat (56e99b4e / ea55476f / 3ba29d60 / c1991366). Mid-write catches repaired at the WIP source BEFORE banking: 504's figure A core grid + figure C + the copper raster block were missing from the first draft (added), its quiz Q3/Q5 realigned to [3,0,0,2,1]; 505's ice figure rebuilt as the central-water four-bridge fragment, its quiz Q2/Q3/Q4/Q5 realigned to [1,1,3,0,2]; 5R's heading stringified and quiz Q1/Q3/Q4/Q5 realigned to [0,2,3,2,1] (a quote-doubling artifact in the reorder pass caught and repaired; stX/stY typed number). Scoped tsc 0 ×4.
+
+**The raster wall:** z-ai dead, Commons 429 on both routes (API-first patched + retried, all six slots). Honest negative logged in SOURCE_LOG; candidate register kept.
+
+**Deferral:** harnesses → assembly → verifier → gates → close all recorded in the pointer for RUN 12, rasters FIRST (no gate can honestly pass with the six raster-on-disk pins unmet).
+**Ledgers:** WORKLOG +PROGRESS +SOURCE_LOG +DETAILED_LOG +WORK_INVENTORY (regenerated); pointer → RUN 12.
