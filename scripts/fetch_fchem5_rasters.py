@@ -23,14 +23,22 @@ FILES = [
 ]
 
 def fetch(title, width):
-    import hashlib, time
-    name = title.replace(" ", "_")
-    h = hashlib.md5(name.encode("utf-8")).hexdigest()
-    url = f"https://upload.wikimedia.org/wikipedia/commons/thumb/{h[0]}/{h[:2]}/{urllib.parse.quote(name)}/{width}px-{urllib.parse.quote(name)}"
-    req = urllib.request.Request(url, headers={"User-Agent": "LockInAuthoringBot/1.0 (education; contact repo owner)"})
+    # RUN 11: the Commons API route (iiprop=url + iiurlwidth) per the pointer plan
+    import time, json as _json
+    api = ("https://commons.wikimedia.org/w/api.php?action=query&format=json"
+           "&prop=imageinfo&iiprop=url&iiurlwidth=" + str(width) +
+           "&titles=" + urllib.parse.quote("File:" + title))
+    req = urllib.request.Request(api, headers={"User-Agent": "LockInAuthoringBot/1.0 (education; contact repo owner)"})
     with urllib.request.urlopen(req, timeout=60) as r:
+        payload = _json.loads(r.read().decode("utf-8"))
+    pages = payload["query"]["pages"]
+    info = next(iter(pages.values()))["imageinfo"][0]
+    url = info.get("thumburl") or info["url"]
+    time.sleep(2)
+    req2 = urllib.request.Request(url, headers={"User-Agent": "LockInAuthoringBot/1.0 (education; contact repo owner)"})
+    with urllib.request.urlopen(req2, timeout=90) as r:
         data = r.read()
-    time.sleep(3)
+    time.sleep(4)
     return data
 
 def to_webp(data, dst):

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 20:33:55 (Asia/Kolkata)",
+  "generated": "2026-12-12 00:02:44 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -29835,7 +29835,8 @@
               "BST: Search Organised as Structure",
               "The Balance Problem: AVL",
               "The Threaded Binary Tree, Named",
-              "External Balance: B, B+ and B* Trees"
+              "External Balance: B, B+ and B* Trees",
+              "Unit 5 Completion Review"
             ],
             "lessons": [],
             "words": 0
@@ -50074,8 +50075,7 @@
               "The Nation-State and Its Engines",
               "Unifications: Italy and Germany",
               "The Scramble and the Age of Imperialism",
-              "The Colonised World Responds",
-              "Globalisation - responses from developed and developing societies"
+              "The Colonised World Responds"
             ],
             "lessons": [],
             "words": 0
@@ -50091,25 +50091,7 @@
               "The Great War and Its Peace",
               "The Russian Revolution",
               "Fascism, Nazism and the Interwar World",
-              "The Second World War: Theatres and the Holocaust",
-              "Chapter IV. Heraclitus",
-              "Chapter V. Parmenides",
-              "Chapter VI. Empedocles",
-              "Chapter IX. The Atomists",
-              "Chapter X. Protagoras",
-              "Chapter XXVI. Cynics and Sceptics",
-              "Chapter XXVII. The Epicureans",
-              "Chapter XXIX. Stoicism",
-              "Chapter XXX. Plotinus",
-              "Chapter VI. Saint Benedict and Gregory the Great",
-              "Chapter XIII. Saint Thomas Aquinas",
-              "Chapter XIV. Franciscan Schoolmen",
-              "Chapter XV. The Eclipse of the Papacy",
-              "Chapter X. Spinoza",
-              "Chapter XXIV. Schopenhauer",
-              "Chapter XXV. Nietzsche",
-              "Chapter XXVIII. Bergson",
-              "Chapter XXX. John Dewey"
+              "The Second World War: Theatres and the Holocaust"
             ],
             "lessons": [],
             "words": 0
@@ -50125,8 +50107,7 @@
               "The UN and the Postwar Order",
               "The Cold War’s Crises and Races",
               "Decolonisation and the New Boundaries",
-              "The Soviet Collapse",
-              "Unit 8: Cold War And Decolonization"
+              "The Soviet Collapse"
             ],
             "lessons": [],
             "words": 0
@@ -86838,14 +86819,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 637,
-      "totalLines": 608538,
+      "srcFilesTracked": 638,
+      "totalLines": 612844,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 565791,
+        "src/data/library (content model + books)": 570097,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -160244,6 +160225,420 @@
         {
           "path": "src/data/library/books/computer-science/data-structures/book.ts",
           "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "32f4ce79e4e8adaadd266212a4d578b28471aeaf",
+      "short": "32f4ce79",
+      "date": "2026-12-11 15:03",
+      "message": "cs-author: ds ch.4 'Stacks and Queues' CLOSED COMPLETE 4-of-4 — the discipline chapter, the book stands 4 of 9 — 4.1 The Stack: LIFO, PUSH and POP (10,963 words — the plate dispenser walked as a real structure with the peek law and the top-index arithmetic, the 6-plate overflow and the underflow refusals, THE SIDING REVERSAL M1-M4 in 8 moves, the guard's clipboard call stack, the ticket gate's bracket matching), 4.2 The Queue Family (12,653 words — the tea-stall line, THE RING with the wrap (7+1) mod 8 = 0 and the false-full trap front=2 rear=1 with both dialects, the deque's four verbs, the priority waitlist with the O(n) scan against ch.6's O(log n) promise, the BFS frontier cross-ref), 4.3 Expressions: Infix, Prefix, Postfix (9,377 words — the fares 104 and 64 with the 40-fare gap, the postfix forms and the prefix, the precedence census, the shunting-yard conversion, the evaluation traces 52->104 and 24->64, the single-scan census), 4.R the Unit 4 Completion Review (11,727 words, 13 exercises — the four structures priced on one plate, every witness re-run, the fresh drills (24+18)x3 = 126 and the 6-slot ring, the ch.5 doorstep); quiz keys [2,4,0,3,2]/[3,0,2,1,3]/[0,2,4,4,1]/[2,3,4,0,4] banked-disjoint near-permutations against the 207-tuple ledger; verify-cs-ds-ch04 3377/0 ALL GREEN (Z4: 16 SVGs / 1,200 hex calls all DLD slate), scoped tsc 0, lint 0, lib:pack PASS 748 lessons (+4 exactly), exam-coverage 767/767 (shelf census 1,265 held), e2e-cs59 ALL PASS 4 light + 2 dark on prod-standalone with the live quiz 5/5 on all four seats; four agent seats ALL GREEN FIRST-TRY; the scanner's kind regex tightened to block literals (the 9 flags were a builder's local token-union kinds); pointer -> RUN 60 ds ch.5 'Trees' — THE SIX-SEAT CHAPTER (+ the review = seven)",
+      "filesChanged": 27,
+      "insertions": 9864,
+      "deletions": 52,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 494,
+          "del": 33
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds41-a.ts",
+          "add": 254,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds41-b.ts",
+          "add": 265,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds41-c.ts",
+          "add": 470,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds42-a.ts",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds42-b.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds42-c.ts",
+          "add": 465,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds43-a.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds43-b.ts",
+          "add": 300,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds43-c.ts",
+          "add": 480,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds4R-a.ts",
+          "add": 176,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds4R-b.ts",
+          "add": 353,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch04-wip/part-ds4R-c.ts",
+          "add": 459,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds4.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs59.sh",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs59.py",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch04.ts",
+          "add": 289,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds4.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 2,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-04.ts",
+          "add": 4325,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch04.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dded2e5326c7effddb0340cb833e69b554b6c62b",
+      "short": "dded2e53",
+      "date": "2026-12-11 15:08",
+      "message": "cs: RUN 60 bank — ds ch.5 'Trees' (THE SIX-SEAT CHAPTER + the review = seven, the book's biggest): the CLRS ch.12 BST ground extracted (printed pp. 286-307 = PDF 306-327, 1,118 lines; the PDF re-verified still standing in temporary-references) + the ch.10.4 rooted-tree frame re-banked; pins_ds5.py 69/69 ALL GREEN with the railway world grown to trees (the zone hierarchy: HQ, zones West/East/North, the 8 stations = 12 nodes, 11 edges — the tree law n-1; the three general-tree traversals engine-pinned exact; the perfect 15-node tree = the roster 1+2+4+8 with the height laws; the array representation parent/i/2i/2i+1; THE DEGENERATE WITNESS: the 15 sorted PNRs build a right spine of height 14 with Kiran at 11 hops against THE BALANCED WITNESS: median-first 45264/42640/47828/... height 3 with Kiran at 4 hops and the absent walk 46000 at 4 probes — the engine's own BST simulator; the inorder law (both trees, one sorted roster); the delete census with the successor swap; the AVL: the RR rotation witness 41207-43952-46546 with BF -2, the four cases, the 1.44-bound; the threaded null census 16 = 15+1; the B-family: the 3-probe archive (100-cubed = 1,000,000), the t-census t-1..2t-1, the height law, the B+/B* variants, the DBMS hand-off); the seven quiz keys [0,0,2,4,3]/[0,3,1,4,1]/[1,2,0,2,3]/[2,3,0,0,1]/[3,2,4,3,1]/[4,2,3,1,1]/[4,4,1,0,3] near-permutations re-pinned after ALL first-guess collisions, banked-disjoint against the 211-tuple ledger; COMMON_SPEC + seven seat specs (5.1 the tree idea and traversals, 5.2 binary trees, 5.3 BST, 5.4 AVL, 5.5 threaded, 5.6 external B/B+/B*, 5.R the review); book.ts ch.5 TOC repaired (Unit 5 Completion Review appended, shelf census 1,265 -> 1,266, exam-coverage 767/767 on the bumped pin)",
+      "filesChanged": 15,
+      "insertions": 3099,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/clrs3e-ch10-elementary.txt",
+          "add": 1490,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/clrs3e-ch12-bst.txt",
+          "add": 1119,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/pins-ds5.txt",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds51.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds52.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds53.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds54.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds55.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds56.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/spec-ds5R.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds5.py",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fbb7751bbb14b8b410a290faed4a1e8b390ea40c",
+      "short": "fbb7751b",
+      "date": "2026-12-11 15:08",
+      "message": "cs: RUN 60 pointer — the ch.5 bank standing at dded2e53, the seven-seat swarm next (seats 51-56 + 5R per the RUN 56-59 pattern); the WORKLOG bank entry recorded",
+      "filesChanged": 2,
+      "insertions": 8,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 5,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d5210af7d3504b2065443232e1ef85d58100f579",
+      "short": "d5210af7",
+      "date": "2026-12-11 17:10",
+      "message": "HSS RUN 13 rider: registry debris cleaned — ch.9 plannedLessons stripped of the 18 leaked philosophy chapter titles (the 2026-11-17 a9bf57b8 drive-TOC matcher cross-discipline leak), ch.8 restored to its four planned lines (the stray 'Globalisation - responses...' survey line gone), ch.10 restored to four ('Unit 8: Cold War And Decolonization' stray gone); toc-as-lessons gate re-run 4023/4023 PASS after the edit; scoped tsc unchanged (the ch-03.ts baseline untouched)",
+      "filesChanged": 1,
+      "insertions": 0,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "src/data/library/books/humanities/world-history/book.ts",
+          "add": 0,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "0ce32bda69ad5a893f4af3e3d81905c396a667bb",
+      "short": "0ce32bda",
+      "date": "2026-12-11 17:20",
+      "message": "HSS RUN 13 bank: world-history ch.8 'Nationalism and Imperialism' — the verify-first ground before any prose — reference-scan-first pass banked (SOURCE_LOG hss-wh-web-ground-ch08: three real NCERT books live-downloaded — class X ch.1 jess301 + ch.2 jess302 + class XI Theme 7 kehs107; Britannica Berlin Conference 15 Nov 1884-26 Feb 1885 / 14 countries / effective occupation + Scramble census 10%->90% 1870s->1914 with Ethiopia+Liberia the two exceptions; the AP Unit 6 topics 6.1-6.5 register; the Raj census GoI Act 1858 / Durbar 1877 / famine 1876-78 5.25M; the Boxer 55-day siege 20 June-14 Aug 1900 + Protocol 7 Sept 1901 450M taels; Brahmo 20 Aug 1828; Meiji 1853 Perry/1868/1872/1889/1894-95/1904-05; Ujiji 10 Nov 1871; Suez Nov 1869); pin_check_wh8.py 73/73 ALL GREEN before any prose; four seat specs banked with quiz keys 30130/12012/03310/21001 (pairwise distinct + disjoint from all 24 unique chs-1-7 banked keys); COMMON_SPEC + WH_CH08_MASTER_PLAN.md banked",
+      "filesChanged": 14,
+      "insertions": 18627,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/COMMON_SPEC.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/WH_CH08_MASTER_PLAN.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/jess301.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/jess301.txt",
+          "add": 1500,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/jess302.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/jess302.txt",
+          "add": 1140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/kehs107.pdf",
+          "add": 13569,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/kehs107.txt",
+          "add": 1918,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/spec-wh801.md",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/spec-wh802.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/spec-wh803.md",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "docs/research/wh-ch08-wip/spec-wh804.md",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_wh8.py",
+          "add": 135,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "56e99b4e9e304063cdb50d288269d6fdf5322a23",
+      "short": "56e99b4e",
+      "date": "2026-12-11 18:13",
+      "message": "CHEMISTRY RUN 11 seat 5.2 banked: 'The Ionic Dress' orchestrator-written per the second-empty-death sanction (the subagent lane died empty 8x in RUN 10) — fchem-ionic-dress, ~7,200 file-words, quiz key [2,3,1,2,0] per the banked brief, 3 body figures (transfer-ladder A / Born-Haber bar-ladder B with running totals +108.4→+604.4→+725.4→+376.8→−411.2 / 4x4 lattice fragment C with the six-coordination reads) + the halite raster slot (fchem-5-2-halite.webp) referenced in section 2's prose + 2 solution figures (the MgCl2 charge-balance ladder summing to 0 / the KCl-vs-NaCl lattice swap 788→715 at r0 276→314 pm); the Fajans fold taught inside section 3 (Li+ 60 < Na+ 95 < K+ 133 pm; LiCl 878 < NaCl 1074 K); the Born-Haber audit line-by-line against pin_check_fchem5.py's pinned -411.2; the property ladder NaCl 1074/1686 vs Cl2 172 (gap 902 K) + off/on/on conductivity + brittle cleavage; MgO 3795 measured vs ~5.4x crude model = 4.8x measured honesty; helper family fcD/cd* disjoint; dollar law 7 balanced KaTeX spans, zero carets; scoped tsc clean",
+      "filesChanged": 1,
+      "insertions": 265,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem502.ts",
+          "add": 265,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea55476f05c488f0565c3fd6a65eb8e374bda0e9",
+      "short": "ea55476f",
+      "date": "2026-12-11 18:19",
+      "message": "CHEMISTRY RUN 11 seat 5.4 banked: 'Metallic Bonding' orchestrator-written (fchem-metallic-sea, quiz key [3,0,0,2,1] per the banked brief, helper family fcF/cf*) — 3 body figures (the electron-sea map 4x5 core grid + sea dots / the strength ladder Na 371 < Cu 1356 < W 3683 K on one scale / the slide-vs-crack split with the half-slide + faces + crack zigzag) + the copper raster slot (fchem-5-4-copper.webp) + 2 solution figures (Mg-vs-Na sea-density ladder 2-e vs 1-e / the alloy-bump sketch substitutional-vs-interstitial); the malleability-and-cohesive-force + structure-and-bonding folds taught inside section 2 (never as headings); sea-density strength argument, conductivity 2.1x10^7 S/m register, alloy architectures steel-interstitial/brass-substitutional, the three worked reads; Drude historical chip; tsc clean, zero carets, dollar law clean (0 spans, all numbers plain/Unicode)",
+      "filesChanged": 1,
+      "insertions": 325,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem504.ts",
+          "add": 325,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3ba29d606f3752fb2798b8ba294062aa0528e993",
+      "short": "3ba29d60",
+      "date": "2026-12-11 18:25",
+      "message": "CHEMISTRY RUN 11 seat 5.5 banked: 'Hydrogen's Weak Glue' orchestrator-written (fchem-hydrogen-glue, quiz key [1,1,3,0,2] per the banked brief, helper family fcG/cg*) — 3 body figures (the water-dimer donor-to-acceptor bridge map with lone pairs / the group-16 bp ladder H2S 213-H2Se 232-H2Te 271-H2O 373 with the glue badge / the rebuilt ice fragment: central water + four dashed bridges, 2 donated H circles + 2 accepted lone pairs, the 0.93-vs-1.00 density chips) + the strider raster slot (fchem-5-5-strider.webp) referenced in section 1's prose + 2 solution figures (the group-17 ladder 188/207/237/293 with the +105 K HF gap chip / the counterfactual strip trend-200K vs real-373K); the two bp ladders + NH3 240 > PH3 186 + the N-O-F qualification (dEN H-F 1.9, H-O 1.4, H-N 0.9); ice census 2+2, lakes freeze from the top; the o-vs-p-nitrophenol intra/inter fold with the steam-distillation consequence; the warn misread (the glue never breaks the covalent O-H 463); tsc clean, 3 balanced KaTeX spans, zero carets",
+      "filesChanged": 1,
+      "insertions": 272,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem505.ts",
+          "add": 272,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c1991366d253cb6379f820d7844f9fdafaabca23",
+      "short": "c1991366",
+      "date": "2026-12-11 18:30",
+      "message": "CHEMISTRY RUN 11 seat 5.R banked: 'Unit 5 Completion Review' orchestrator-written (fchem-unit-5-review, quiz key [0,2,3,2,1] per the banked brief, helper family fcH/ch*) — the five-station drill route (octet census re-run on fresh Na/S/Al + the 4/6/10/12 + 11/17/19 exception chant / the Born-Haber five-stair re-audit to -411.2 + the property ladder + the Fajans re-order / the fresh H2O Lewis build from the 8 census + the order-length ladder + the -184/-92 ledger + the O3 formal charges +1/0/-1 sum 0 / the sea-density re-verdict Na 371 < Cu 1356 < W 3683 + Mg-vs-Na two-term / the glue re-read 373-ladder + +105 K gap + ice 2+2 census + 0.93 chip + intra-vs-inter classifier); the five-station route map figure + the unit-map strip figure (4 dress cards with holdings, mp registers, red-line depth limits) + 6 teaching tables + 2 solution figures (the KCl lattice-swap bars / the Born-Haber five-bar re-walk); the specimens raster slot (fchem-5R-specimens.webp) referenced in the opening bench prose; tsc clean, keys [0,2,3,2,1], 6 balanced KaTeX spans, zero carets",
+      "filesChanged": 1,
+      "insertions": 266,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem5R.ts",
+          "add": 266,
           "del": 0
         }
       ]

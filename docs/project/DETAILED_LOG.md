@@ -4827,3 +4827,14 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-ds-ch04 3377/0 ALL GREEN; scoped tsc 0; lint 0; pack 748 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages.
 
 **Ledgers:** WORKLOG += run 59; PROGRESS += csRun59; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 60 (ds ch.5 Trees — six seats).
+
+## 2026-12-12 chemistry run 11 — ch.5 seats 5.2/5.4/5.5/5R orchestrator-written, raster wall again, close rides RUN 12
+
+**Step-0:** fetch/ff 4ad99f0a → 0ce32bda; the two stale crashed-session part drafts (part-fchem402/403.ts) moved out of tree (backed up outside the repo, zero-loss).
+
+**The orchestrator-write pass:** four seats × ~6,100-7,200 file-words, each against its banked brief, banked per green seat (56e99b4e / ea55476f / 3ba29d60 / c1991366). Mid-write catches repaired at the WIP source BEFORE banking: 504's figure A core grid + figure C + the copper raster block were missing from the first draft (added), its quiz Q3/Q5 realigned to [3,0,0,2,1]; 505's ice figure rebuilt as the central-water four-bridge fragment, its quiz Q2/Q3/Q4/Q5 realigned to [1,1,3,0,2]; 5R's heading stringified and quiz Q1/Q3/Q4/Q5 realigned to [0,2,3,2,1] (a quote-doubling artifact in the reorder pass caught and repaired; stX/stY typed number). Scoped tsc 0 ×4.
+
+**The raster wall:** z-ai dead, Commons 429 on both routes (API-first patched + retried, all six slots). Honest negative logged in SOURCE_LOG; candidate register kept.
+
+**Deferral:** harnesses → assembly → verifier → gates → close all recorded in the pointer for RUN 12, rasters FIRST (no gate can honestly pass with the six raster-on-disk pins unmet).
+**Ledgers:** WORKLOG +PROGRESS +SOURCE_LOG +DETAILED_LOG +WORK_INVENTORY (regenerated); pointer → RUN 12.
