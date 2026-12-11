@@ -1540,3 +1540,16 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs49.sh
 !/scripts/e2e-cs49-dark.sh
 !/tsconfig.jav-ch04.json
+
+# CHEMISTRY RUN 10 (2026-12-11): the ch.4 debt-first riders — e2e battery generator + driver + five per-lesson probes, and the chemistry SVG overlap-audit driver
+!/scripts/gen_fchem4_e2e.py
+!/scripts/e2e-fchem4.sh
+!/scripts/e2e-fchem-41.page.js
+!/scripts/e2e-fchem-42.page.js
+!/scripts/e2e-fchem-43.page.js
+!/scripts/e2e-fchem-44.page.js
+!/scripts/e2e-fchem-4R.page.js
+!/scripts/audit-fchem-svg.sh
+
+# CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
+!/scripts/fchem5_key_census.ts

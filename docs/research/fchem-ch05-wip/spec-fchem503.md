@@ -1,0 +1,19 @@
+# SEAT 5.3 — 'The Covalent Ledger' (fchem-covalent-ledger, export lessonFchem503)
+
+FILE: docs/research/fchem-ch05-wip/part-fchem503.ts. Helper prefix: fcE / fcE2 / fchemE / ce* (E-names; disjoint from every other seat).
+
+OUTLINE (six sections, ~6,600 words):
+1. 'Sharing Is the Other Trade' — the covalent bond as a shared pair: Cl2 built from two Cl each one short (2,8,7); both land on the argon census; bond energy as the release; the Langmuir 'covalent' name one line honest.
+2. 'Drawing the Ledger: Lewis Structures' — the full craft: count the valence census (CO2 16, H2O 8, CH4 8, NH3 8, N2 10, HCN 10), spend pairs on skeletons, exhaust the rest as lone pairs, move lone pairs into multiple bonds to satisfy the octet; worked constructions CO2 (2 double bonds, 2 lone pairs each O), H2O (2 lone pairs on O), N2 (triple + 1 lone pair each).
+3. 'The Bond Parameters' — length, enthalpy, order: H-H 74, H-Cl 127; the order ladder N2 109.8 (3) < O2 121 (2) < F2 143 (1); bond enthalpy arithmetic H2+Cl2->2HCl: (436+242)-2x431 = -184 kJ = -92 per mol HCl; longer bond = weaker bond.
+4. 'Formal Charge and Resonance' — FC = V - lone - half(bonded); O3: central +1, double-terminal 0, single-terminal -1, sum 0; resonance: the O3 hybrid (the two terminal positions equivalent, bond order 1.5 each); the carbonate honesty (each C-O 1 and 1/3 = 4/3); why no single drawing suffices.
+5. 'The Coordinate Fold and the Polarity Fold' — the dative/coordinate bond: BOTH electrons from ONE partner (NH4+ from NH3 + H+, H3O+ from H2O + H+ — after formation identical to any covalent bond, one honesty line); polarity: dEN ladders (HCl 0.9 polar covalent, NaCl 2.1 ionic, Cl2 0, CH4 0.4, H2O 1.4 bent -> net dipole; CO2 1.0 each side but linear -> cancels to zero — the symmetric-cancellation read).
+6. 'Reading the Ledger Like a Chemist' — three worked reads: a fresh molecule's Lewis build (HCN 10 census); an enthalpy estimate from the table; a polarity verdict from geometry + dEN.
+
+PINNED: valence censuses (CO2 16, H2O 8, CH4 8, NH3 8, O2 12, N2 10, HCN 10); lengths 74/121/109.8/127/143 with orders 1/2/3; dH -184/-92; FC O3 (+1, 0, -1, sum 0); carbonate bond order 4/3; dEN HCl 0.9, NaCl 2.1, H2O 1.4, CH4 0.4, C-O 1.0, Cl2 0; NH4+ and H3O+ coordinate formation.
+FIGURES (A/B/C + 2 solution): A=the CO2/H2O/N2 Lewis build ladder (three cards, dot-pairs as circles, lone pairs visibly distinct from bonds; labels >= 12px, zero overlap); B=the bond-order/length bar ladder (N2 109.8 / O2 121 / F2 143 descending bars with order badges 3/2/1); C=the polarity map (two mini-panels: CO2 linear cancels to zero vs H2O bent nets a dipole; arrows computed). Solution figures: the HCN build ladder + the O3 formal-charge strip.
+RASTER: src '/figures/foundation-chemistry/fchem-5-3-diamond.webp' — the diamond: carbon's giant covalent lattice made visible. Reference in section 1's prose (one honesty line: the 4-neighbor network belongs to the deeper carbon chapter; here it is the SHARED-PAIR idea at macroscopic scale).
+QUIZ KEY [0, 2, 0, 1, 3]. Tone plan: insight (the ledger metaphor), exam (the Lewis-build classics), warn (the two misreads: 'double bond means twice the energy' and 'resonance means flipping'), historical (Langmuir 1919 one line).
+VOCAB (>=40): covalent, share, pair, lone, octet, Lewis, structure, skeleton, multiple bond, double, triple, bond order, length, enthalpy, formal charge, resonance, hybrid, coordinate, dative, dipole, polarity, electronegativity.
+PREREQS ['fchem-octet-rule']. SOURCES ['ncert-class11-chem-bonding', 'jdlee-concise-inorganic'].
+LEAK LINES (never as headings): 'The Coordinate (Dative) Bond', 'Polar and Nonpolar Molecules' (both taught as folds in section 5), 'Concept of Hybridisation' (the trimmed leak — a one-line honest hand-off to the deeper books at most; NO hybridisation teaching here).
