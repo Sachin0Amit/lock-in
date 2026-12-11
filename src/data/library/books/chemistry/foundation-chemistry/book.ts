@@ -20,7 +20,18 @@ import { chapter4 } from './ch-04'
  * leak 'Population Issues - Gender and Special Groups' + the biochem leak 'Hydrophilic
  * And Hydrophobic Groups, Micelle And Bilayer Formation' trimmed (the unit review seat
  * rides the chapter plan as 4.R);
- * chapters 5-10 planned (their plannedLessons blocks intact; their own
+ * ch.5 'Chemical Bonding at First Pass' OPENED by the RUN 10 step-(a) trim
+ * (2026-12-11): the honest five-title spine kept — The Octet Rule / The Ionic
+ * Dress / The Covalent Ledger / Metallic Bonding / Hydrogen's Weak Glue — with
+ * the Lewis-symbols cluster (Lewis Symbols / Significance of Lewis Symbols /
+ * Representation of Lewis Symbols) and the octet-exception cluster (Expanded
+ * Octet / Other Drawbacks of the Octet Theory / Why He2 is not Formed) folded
+ * into 5.1, Fajans' Rules folded into 5.2, the coordinate bond + polar-molecule
+ * pair folded into 5.3, malleability + structure-and-bonding folded into 5.4,
+ * and the Drive-TOC leak 'Concept of Hybridisation' trimmed (the deeper
+ * inorganic/physical register, outside this chapter's own summary contract);
+ * the unit review seat rides the chapter plan as 5.R.
+ * chapters 6-10 planned (their plannedLessons blocks intact; their own
  * Drive-TOC leaks ride their own step-(a) trims at their chapter opens). Lesson ids use the
  * `fchem-` prefix (verified unused across all existing lesson ids).
  *
@@ -48,21 +59,8 @@ const chapters: Chapter[] = [
       'The Octet Rule',
       'The Ionic Dress',
       'The Covalent Ledger',
-      'Hydrogen\u2019s Weak Glue',
-      'Fajans\' Rules',
-      'Lewis Symbols',
-      'Significance of Lewis Symbols',
-      'Representation of Lewis Symbols',
-      'The Coordinate (Dative) Bond',
-      'Expanded Octet',
-      'Other Drawbacks of the Octet Theory',
-      'Why Helium Molecule (He\u2082) is not Formed',
-      'Introduction to bonding',
       'Metallic Bonding',
-      'Concept of Hybridisation',
-      'Structure and Bonding',
-      'Polar and Nonpolar Molecules',
-      'Malleability and cohesive force',
+      'Hydrogen\u2019s Weak Glue',
     ],
   },
   {
