@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 10:01:22 (Asia/Kolkata)",
+  "generated": "2026-12-11 10:34:35 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2413,8 +2413,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5114,
-                "readMins": 26,
+                "words": 5596,
+                "readMins": 28,
                 "concepts": [
                   "The transversal",
                   "The eight-angle scene",
@@ -2443,7 +2443,7 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 15,
+                  "para": 16,
                   "heading": 5,
                   "callout": 8,
                   "figure": 2,
@@ -2451,6 +2451,7 @@
                   "equation": 3,
                   "derivation": 5,
                   "example": 6,
+                  "image": 1,
                   "terms": 1,
                   "quiz": 1,
                   "exercises": 1
@@ -2611,7 +2612,7 @@
                 "termsDefined": 14
               }
             ],
-            "words": 28329
+            "words": 28811
           },
           {
             "number": 9,
@@ -85419,14 +85420,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 632,
-      "totalLines": 589923,
+      "srcFilesTracked": 633,
+      "totalLines": 593138,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 547176,
+        "src/data/library (content model + books)": 550391,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -157585,6 +157586,223 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1df961414407b32034fdce3d76d3403dccebfec7",
+      "short": "1df96141",
+      "date": "2026-12-11 04:31",
+      "message": "cs-author: THE JAVA PROGRAMMING BOOK IS COMPLETE — jav ch.9 closed 3-of-3, the book flips to 'complete' at 9 of 9 chapters / 38 lessons (~300k words): 9.1 The Platform on One Page (7,838 words — the nine-chapter tower with the six-discipline violet rail: catch-or-declare, the reverse close order, the 5 equals laws + the hash law, the five happens-before rules, the recipe, red-green-refactor; the world strip 4,386 / 10,400 / 2,080; the witnesses ladder), 9.2 The Craft Census (10,995 words — the 22-row census board: 8 predict-the-output shapes + 8 find-the-bug traps + 6 recognition families, the register map OCA chs 1-6 / OCP chs 4-8 / AP CS A chs 1-4), 9.R the Unit 9 Completion Review — and the Book Closes (10,332 words, 12 exercises — the book map with the census 4+6+4+4+4+4+5+4+3 = 38, the four poles recited, the synthesis strip summing the twelve witnesses to 52,400, the doorsteps Spring / Kotlin / Groovy / Scala, the shelf's resumption); quiz keys [0,1,1,2,3]/[3,0,0,1,2]/[1,2,2,0,4] banked-disjoint against the 184-tuple ledger; verify-cs-jav-ch09 130/130 ALL GREEN (the book-close Z5: status complete, 38 written, none planned), scoped tsc 0, lint 0, lib:pack PASS 724 lessons (+3), exam-coverage 767/767 (the ch.9 doorsteps fold honestly recorded), toc 4,023/4,023, e2e-cs54 THE BOOK CLOSE battery ALL PASS 3 light + 2 dark on prod-standalone; THE OWNER'S DIRECTIVE DISCHARGED — 'pause dbms and start authoring java book and finish it completely' — the Java book finished, completely, and pushed; pointer -> THE SHELF RESUMES with the DBMS book at 2 of 10 (its ch.3 bank standing at bef7c00f)",
+      "filesChanged": 23,
+      "insertions": 7024,
+      "deletions": 62,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 407,
+          "del": 35
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav91-a.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav91-b.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav91-c.ts",
+          "add": 378,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav92-a.ts",
+          "add": 255,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav92-b.ts",
+          "add": 337,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav92-c.ts",
+          "add": 499,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav9R-a.ts",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav9R-b.ts",
+          "add": 269,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch09-wip/part-jav9R-c.ts",
+          "add": 438,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs54.py",
+          "add": 211,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs54.sh",
+          "add": 142,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs54.py",
+          "add": 121,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch09.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 9,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-09.ts",
+          "add": 2993,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1972f3ee52cf1e25f30dc04c71999822474b482e",
+      "short": "1972f3ee",
+      "date": "2026-12-11 05:02",
+      "message": "figures lane: run 34 — fm-parallel-lines-and-transversals 8.3 enriched (ch-08 figure pass continues)",
+      "filesChanged": 16,
+      "insertions": 11116,
+      "deletions": 10070,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 338,
+          "del": 335
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 5204,
+          "del": 4966
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4531,
+          "del": 4550
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 41,
+          "del": 219
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-8-3-zebra-crossing.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/capture_fig83.sh",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm83.sh",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fig83_svgs.py",
+          "add": 346,
+          "del": 0
+        },
+        {
+          "path": "scripts/insert_fig83.py",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-fm-83-figures.py",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 221,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -157594,17 +157812,17 @@
     "chaptersWritten": 156,
     "chaptersInProgress": 0,
     "lessonsWritten": 724,
-    "wordsAuthored": 5349736,
+    "wordsAuthored": 5350218,
     "termsDefined": 7183,
     "quizItems": 3620,
     "exerciseQuestions": 8063,
     "blockTotals": {
-      "para": 16718,
+      "para": 16719,
       "callout": 4881,
       "heading": 4879,
       "list": 787,
       "terms": 1072,
-      "image": 67,
+      "image": 68,
       "equation": 1011,
       "figure": 2337,
       "derivation": 1285,

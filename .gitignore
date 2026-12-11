@@ -1582,3 +1582,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-jav-ch09.ts
 !/scripts/e2e-cs54.sh
 !/tsconfig.jav-ch09.json
+
+# figures lane run 34 (fm-parallel-lines-and-transversals) — whitelisted 2026-12-11
+!/scripts/gen_fig83_svgs.py
+!/scripts/insert_fig83.py
+!/scripts/capture_fig83.sh
+!/scripts/verify-fm-83-figures.py
+!/scripts/e2e-fm83.sh
