@@ -1544,3 +1544,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fchem-44.page.js
 !/scripts/e2e-fchem-4R.page.js
 !/scripts/audit-fchem-svg.sh
+
+# CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
+!/scripts/fchem5_key_census.ts
