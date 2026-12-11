@@ -55,6 +55,7 @@ const chapters: Chapter[] = [
       'The Linked Idea',
       'The Pointer Craft: Headers, Traversals, Reversal',
       'The Application Census: Polynomials and Sparse Matrices',
+      'Unit 3 Completion Review',
     ],
   },
   {
