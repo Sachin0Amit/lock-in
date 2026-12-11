@@ -3,16 +3,18 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 4, 2026-11-29 — chs 1-3 COMPLETE: ch.1
+ * STATUS: IN-PROGRESS (ENG RUN 7, 2026-12-12 — chs 1-4 COMPLETE: ch.1
  * 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and Rigid-Body
- * Equilibrium' 2/2 (20,068 words); ch.3 'Structural Analysis' CLOSED
- * COMPLETE 3 of 3 THIS RUN — 3.1 'Trusses: the Method of Joints' (mech301,
- * 108/108, 8,223 words), 3.2 'Trusses: the Method of Sections' (mech302,
- * 107/107, 12,848 words), 3.3 'Frames and Machines: Multi-force Members'
- * (mech303, 117/117, 10,681 words); verify-eng-mech-ch03 3-section +
- * CLOSED-Z census green; the 'Engineering Aptitude...' Drive-TOC leak line
- * trimmed per the MECH_CH01 trim law — the honest 3-lesson shape; 7 chapters
- * remain planned).
+ * Equilibrium' 2/2 (20,068 words); ch.3 'Structural Analysis' 3/3
+ * (31,752 words); ch.4 'Friction and Its Applications' CLOSED COMPLETE
+ * 4 of 4 THIS RUN — 4.1 'Dry Friction: Tipping versus Sliding' (mech401,
+ * 94/94), 4.2 'Wedges and the Screw Jack' (mech402, 95/95), 4.3
+ * 'Belt-Pulley Systems and Brake/Clutch Friction' (mech403, 114/114),
+ * 4.4 'Rolling Resistance Priced' (mech404, 89/89); verify-eng-mech-ch04
+ * 4-section + CLOSED-Z census green; the 'Pulleys Connected with a Belt'
+ * Drive-TOC duplicate line trimmed per the MECH_CH01 trim law — the
+ * honest 4-lesson shape; the warm parts migrated to the DLD slate
+ * palette (2284c81f); 6 chapters remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -32,6 +34,7 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -40,22 +43,8 @@ const chapters: Chapter[] = [
 
   chapter3,
 
-  {
-    number: 4,
-    slug: 'friction-and-its-applications',
-    title: 'Friction and Its Applications',
-    summary:
-      'Dry friction from the Coulomb law with its honest limits; angles of friction and tipping-versus-sliding; then the application census the GATE register prices — wedges, the screw jack and self-locking threads, flat and V-belts over pulleys, journal and disc friction, brakes and clutches at mechanism level, and rolling resistance priced against sliding.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Dry Friction: Tipping versus Sliding',
-      'Wedges and the Screw Jack',
-      'Belt-Pulley Systems and Brake/Clutch Friction',
-      'Rolling Resistance Priced',
-      'Pulleys Connected with a Belt',
-    ],
-  },
+  chapter4,
+
   {
     number: 5,
     slug: 'centroids-and-inertia',
