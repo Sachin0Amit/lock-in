@@ -1,7 +1,7 @@
 {
   "$schema": "./PROGRESS.schema.json",
   "project": "LockIn Library",
-  "updated": "2026-12-11T19:50:00+08:00 (cs RUN 57: data-structures ch.2 'Arrays and Strings' CLOSED COMPLETE 4-of-4 — 39,521 chapter words, all gates green; the 115-escape KaTeX catch doubled at the source)",
+  "updated": "2026-12-11T22:30:00+08:00 (cs RUN 58: data-structures ch.3 'Linked Lists' CLOSED COMPLETE 4-of-4 — 38,829 chapter words, all gates green; the eighth recycle ridden mid-swarm zero-loss)",
   "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
   "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
   "platform": {
@@ -4618,5 +4618,21 @@
     "quizKeys": "2.1 [3,0,1,4,3] / 2.2 [2,4,2,0,3] / 2.3 [4,2,0,1,2] / 2.R [1,4,2,3,1] — near-permutations, banked-disjoint against the 199-tuple ledger",
     "gates": "verify-cs-ds-ch02 2917/0 ALL GREEN; scoped tsc 0; lint 0; pack 740 (+4, pack v24); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages",
     "state": "the DS book stands 2 of 9 chapters, 8 lessons, 72,951 words; DBMS stands paused at 3 of 10 per the owner directive"
+  },
+  "csRun58": {
+    "date": "2026-12-11",
+    "fire": "owner-directed: 'pause dbms and start authoring data structure book and finish it completely'",
+    "chapter": "data-structures ch.3 'Linked Lists' — WHOLE-CHAPTER CLOSE 4-of-4 (the coupling answers the fixed capacity)",
+    "bank": "92990799 (pins-ds3.txt 44 witnesses ALL GREEN, COMMON_SPEC + 4 seat specs, the CLRS 10.2 + Skiena ground re-banked self-contained); pushed clean before the swarm",
+    "seats": {
+      "3.1": "SHIPPED — 9,752 words (agent seat first-try; the linked idea: two re-couplings vs the 67-shift array, the 4-hop access, the null census)",
+      "3.2": "SHIPPED — 9,266 words (agent seat first-try; the pointer craft: the engine header, the two-pointer walk, THE REVERSAL M4-M3-M2-M1, the doubly and circular variants)",
+      "3.3": "SHIPPED — 9,745 words (agent seat first-try; the sum walk 6+3x+6x2, the product walk 8+6x+22x2+15x3+5x4, the sparse witness 576 vs 78)",
+      "3.R": "SHIPPED — 10,066 words (agent seat first-try; the unit recited, the fresh drills N1-N5 and the 48-cell board, the ch.4 doorstep)"
+    },
+    "quizKeys": "3.1 [0,3,1,4,3] / 3.2 [4,1,0,3,3] / 3.3 [2,0,4,1,0] / 3.R [3,2,1,0,1] — near-permutations, banked-disjoint against the 203-tuple ledger",
+    "recycle": "the eighth recycle ridden mid-swarm zero-loss (the bank already pushed; seat 3R watched the tree vanish and rebuilt its directory)",
+    "gates": "verify-cs-ds-ch03 2385/0 ALL GREEN; scoped tsc 0; lint 0; pack 744 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages",
+    "state": "the DS book stands 3 of 9 chapters, 12 lessons, 111,780 words; DBMS stands paused at 3 of 10 per the owner directive"
   }
 }

@@ -4811,3 +4811,11 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-ds-ch02 2917/0 ALL GREEN; scoped tsc 0; lint 0; pack 740 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages.
 
 **Ledgers:** WORKLOG += run 57; PROGRESS += csRun57; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 58 (ds ch.3 Linked Lists).
+
+## 2026-12-11 cs run 58 — data-structures ch.3 'Linked Lists' (whole-chapter 4-of-4; the book at 3 of 9)
+
+**The swarm:** four agent seats ALL GREEN FIRST-TRY; bank-first push 92990799; 38,829 chapter words; the eighth recycle ridden mid-swarm zero-loss (the bank already pushed, the 12 parts survived untracked).
+
+**Gates:** verify-cs-ds-ch03 2385/0 ALL GREEN; scoped tsc 0; lint 0; pack 744 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages.
+
+**Ledgers:** WORKLOG += run 58; PROGRESS += csRun58; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 59 (ds ch.4 Stacks and Queues).

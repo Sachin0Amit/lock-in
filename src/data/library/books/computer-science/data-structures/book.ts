@@ -1,5 +1,6 @@
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 import type { Book, Chapter } from '../../../types'
 
 /**
@@ -43,21 +44,7 @@ import type { Book, Chapter } from '../../../types'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'linked-lists',
-    title: 'Linked Lists',
-    summary:
-      'The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Linked Idea',
-      'The Pointer Craft: Headers, Traversals, Reversal',
-      'The Application Census: Polynomials and Sparse Matrices',
-      'Unit 3 Completion Review',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'stacks-and-queues',

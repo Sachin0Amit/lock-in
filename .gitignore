@@ -1610,3 +1610,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs57.sh
 !/tsconfig.ds-ch02.json
 !/scripts/pins_ds3.py
+!/scripts/scan_cs58.py
+!/scripts/wordcheck-ds3.ts
+!/scripts/assemble_ds3.py
+!/scripts/verify-cs-ds-ch03.ts
+!/scripts/e2e-cs58.sh
+!/tsconfig.ds-ch03.json

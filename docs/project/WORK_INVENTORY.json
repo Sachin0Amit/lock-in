@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 19:20:11 (Asia/Kolkata)",
+  "generated": "2026-12-11 19:58:10 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28790,7 +28790,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -29309,15 +29309,259 @@
             "slug": "linked-lists",
             "title": "Linked Lists",
             "summary": "The linked idea versus the array contract (insertion at the price of access), singly and doubly linked lists with their pointer craft (the header node, the traversal discipline, the reversal), and the application census — polynomial arithmetic and sparse matrices as the classic pair.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Linked Idea",
-              "The Pointer Craft: Headers, Traversals, Reversal",
-              "The Application Census: Polynomials and Sparse Matrices"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-the-linked-idea",
+                "number": "3.1",
+                "title": "The Linked Idea",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9752,
+                "readMins": 49,
+                "concepts": [
+                  "The coupling: each coach carries its berths and one next link",
+                  "The insert witness: two re-couplings against the array’s 67 shifts",
+                  "The delete witness: one re-direction and the coach walks away",
+                  "The access honesty: four hops to coach 5 against the one-stride array",
+                  "The cost table’s second column: the coupling’s price and its purchase"
+                ],
+                "objectives": [
+                  "Walk the coupled rake C1 to C8 as a singly linked list with the engine as head",
+                  "Couple coach X between C3 and C4 in two re-directions and read the after-state",
+                  "Price the access: four coupling hops to coach 5, the walk the list charges",
+                  "Census the couplings: 8 links singly, 16 doubly, the null couplings named",
+                  "Price the second column: insert and delete O(1) at a known node, access O(n)"
+                ],
+                "prerequisites": [
+                  "ds-arrays-contiguous-contract",
+                  "ds-strings-as-structures"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 31,
+                  "terms": 2,
+                  "callout": 7,
+                  "figure": 2,
+                  "table": 3,
+                  "algorithm": 3,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 12
+              },
+              {
+                "id": "ds-pointer-craft",
+                "number": "3.2",
+                "title": "The Pointer Craft: Headers, Traversals, Reversal",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9266,
+                "readMins": 46,
+                "concepts": [
+                  "The header node: the engine owns the first coupling, head inserts uniform",
+                  "The two-pointer discipline: prev and curr, never lose the head",
+                  "THE REVERSAL: four couplings turned around, one head re-assignment",
+                  "The doubly linked craft: two couplings per coach, the backward walk",
+                  "The circular variant: the loop service couples the van back to the engine"
+                ],
+                "objectives": [
+                  "Insert after the engine uniformly and never re-couple the head pointer",
+                  "Walk the maintenance rake reversal M1-M2-M3-M4 to M4-M3-M2-M1 hop by hop",
+                  "Delete with the prev.next = curr.next re-direction on the two-pointer walk",
+                  "Walk the doubly linked rake backward: seven hops from C8 to C1",
+                  "Name the circular variant with the stop-at-head termination discipline"
+                ],
+                "prerequisites": [
+                  "ds-the-linked-idea"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 28,
+                  "list": 1,
+                  "callout": 5,
+                  "terms": 3,
+                  "example": 2,
+                  "algorithm": 6,
+                  "table": 3,
+                  "figure": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 15
+              },
+              {
+                "id": "ds-application-census",
+                "number": "3.3",
+                "title": "The Application Census: Polynomials and Sparse Matrices",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9745,
+                "readMins": 49,
+                "concepts": [
+                  "Sparse in the index: most exponents absent, most cells empty",
+                  "The sum walk: 6 + 3x + 6x², both lists walked once",
+                  "The product walk: 8 + 6x + 22x² + 15x³ + 5x⁴, nine term-products",
+                  "The sparse witness: 576 cells dense against 26 x 3 = 78, the 498 saved",
+                  "The density law: sparse wins under the one-third line (192 of 576)"
+                ],
+                "objectives": [
+                  "Walk the fare polynomials A and B as linked coefficient lists with the sum merge",
+                  "Cross-walk the product: every term of A against every term of B, the x² pile 20 + 2",
+                  "Price the off-season grid: 576 dense cells against 26 triples at 78",
+                  "Price the winter timetable: 42 cells against 9 services at 27",
+                  "State the choice table: the array list’s O(1) access against the linked insert"
+                ],
+                "prerequisites": [
+                  "ds-pointer-craft"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "terms": 3,
+                  "callout": 7,
+                  "table": 4,
+                  "derivation": 3,
+                  "equation": 2,
+                  "example": 2,
+                  "figure": 2,
+                  "algorithm": 3,
+                  "list": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 17
+              },
+              {
+                "id": "ds-unit-3-completion-review",
+                "number": "3.R",
+                "title": "Unit 3 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10066,
+                "readMins": 50,
+                "concepts": [
+                  "The unit recited: the coupling, the craft, the census",
+                  "The concept map: three stations, three named edges",
+                  "The witnesses re-run: every pinned number walked again",
+                  "The craft census: the reversal and pointer-rewiring GATE register",
+                  "The ch.4 doorstep: the plate dispenser and the tea-stall line return"
+                ],
+                "objectives": [
+                  "Recite the two-column cost table with every witness",
+                  "Re-walk the reversal M4-M3-M2-M1 and the fresh N1-N5 drill",
+                  "Re-run the polynomial walks: the sum 6 + 3x + 6x², the product 8 + 6x + 22x² + 15x³ + 5x⁴",
+                  "Re-run the sparse census: 576 vs 78, the line 192, the timetable 42 vs 27",
+                  "Name the doorstep: stacks and queues on the array ring and the linked couplings"
+                ],
+                "prerequisites": [
+                  "ds-the-linked-idea",
+                  "ds-pointer-craft",
+                  "ds-application-census"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-skiena3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 32,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 2,
+                  "example": 2,
+                  "list": 2,
+                  "algorithm": 3,
+                  "equation": 2,
+                  "formula": 1,
+                  "table": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 3
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 38829
           },
           {
             "number": 4,
@@ -86350,14 +86594,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 635,
-      "totalLines": 601131,
+      "srcFilesTracked": 636,
+      "totalLines": 604464,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 558384,
+        "src/data/library (content model + books)": 561717,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -159325,35 +159569,252 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "1fd9ba9dd7c65323c2fc341eaa5338d0b4733d47",
+      "short": "1fd9ba9d",
+      "date": "2026-12-11 13:50",
+      "message": "cs-author: ds ch.2 'Arrays and Strings' CLOSED COMPLETE 4-of-4 — the first structure on the table, the book stands 2 of 9 — 2.1 Arrays: the Contiguous Contract (8,929 words — the three-clause contract on the 72-berth coach, berth 37 at base+144 with the 23/36 adjacency, THE INSERT TRAP: 67 shifts with the 73rd refused, berth 72 at base+284, the cost table's first rows), 2.2 The Address Arithmetic (9,919 words — Indrayani at base+32, the 576-cell/2,304-byte grid, THE GRID DIALECT MAP: berth (3,25) at 168 elements = 672 bytes row-major against 194 = 776 column-major with the 104-byte disagreement, the 0-based/1-based same-berth 672, the w-trap 4,608, the 1,728-cell bay stack with the 744 offset), 2.3 Strings as Structures (10,244 words — the station board census 9/9/8/8/8/7/10/7 bytes, the O(n) sentinel walk vs the O(1) prefix, the Amba-NUL truncation to 4, Fagane+Hadshi 13 bytes, the 16-slot overflow at 20, the two verdicts), 2.R the Unit 2 Completion Review (10,429 words, 13 exercises — the concept map, every witness re-run, the fresh drill (5,40) at 327/1,308 vs 316/1,264, the ch.3 doorstep); quiz keys [3,0,1,4,3]/[2,4,2,0,3]/[4,2,0,1,2]/[1,4,2,3,1] banked-disjoint near-permutations against the 199-tuple ledger; THE 115-ESCAPE CATCH — scan_cs57 caught seat 2.2's KaTeX single-backslash class (\\mathrm/\\cdot/\\times written single-backslashed inside TS strings, the backslash eaten at parse time) and every one was doubled at the part source, plus the one raw-dollar term ('element width ($w$)' — terms render plain) reworded after the e2e dollarInText catch with the word census honestly re-pinned 9,921->9,919; verify-cs-ds-ch02 2917/0 ALL GREEN (Z4: 16 SVGs / 1,329 hex calls all DLD slate), scoped tsc 0, lint 0, lib:pack PASS 740 lessons (+4 exactly, pack v24), exam-coverage 767/767 (shelf census 1,263 held), e2e-cs57 ALL PASS 4 light + 2 dark on prod-standalone with the live quiz reading 5/5 on all four seats; four agent seats ALL GREEN FIRST-TRY; pointer -> RUN 58 ds ch.3 'Linked Lists' (the coupling answers the fixed-capacity honesty)",
+      "filesChanged": 27,
+      "insertions": 7921,
+      "deletions": 58,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 16,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 503,
+          "del": 33
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds21-a.ts",
+          "add": 236,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds21-b.ts",
+          "add": 288,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds21-c.ts",
+          "add": 351,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds22-a.ts",
+          "add": 256,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds22-b.ts",
+          "add": 270,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds22-c.ts",
+          "add": 475,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds23-a.ts",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds23-b.ts",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds23-c.ts",
+          "add": 455,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds2R-a.ts",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds2R-b.ts",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/part-ds2R-c.ts",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds2.py",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs57.sh",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs57.py",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch02.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds2.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-02.ts",
+          "add": 3344,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch02.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "92990799d01a67032d573952e603a6e2e9aa6602",
+      "short": "92990799",
+      "date": "2026-12-11 13:53",
+      "message": "cs: RUN 58 bank — ds ch.3 'Linked Lists' (the coupling answers the fixed-capacity honesty): the shared ground re-banked self-contained (CLRS 10.2 linked lists + Skiena 3.1.2 contiguous-vs-linked + the elementary frame); pins_ds3.py 44/44 ALL GREEN with the railway world on the couplings (the 8-coach rake as a singly linked list; THE INSERT WITNESS: two re-couplings against the array's 67 shifts with the walk C1 C2 C3 X C4 C5; the delete re-direction; the 4-hop access honesty; the null census 8=7+1 and doubly 16=14+2; THE REVERSAL WALK M1-M2-M3-M4 turned to M4-M3-M2-M1 with one head re-assignment; the two-pointer discipline; the circular loop service; the fare polynomials A=4+3x+x2 and B=2+5x2 with THE SUM WALK 6+3x+6x2 and THE PRODUCT WALK 8+6x+22x2+15x3+5x4 (9 term-products); THE SPARSE WITNESS 576 cells vs 26x3=78 (498 saved) with the one-third line at 192; the timetable 42 vs 27; the fresh drills N1-N5 reversed and the 48-cell board at 15); the four quiz keys [0,3,1,4,3]/[4,1,0,3,3]/[2,0,4,1,0]/[3,2,1,0,1] near-permutations banked-disjoint against the 203-tuple ledger; COMMON_SPEC + four seat specs (3.1 the linked idea, 3.2 the pointer craft, 3.3 the application census, 3.R the unit review); book.ts ch.3 TOC repaired (Unit 3 Completion Review appended, shelf census 1,263 -> 1,264, exam-coverage 767/767 on the bumped pin)",
+      "filesChanged": 12,
+      "insertions": 4179,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/clrs3e-ch10-elementary.txt",
+          "add": 1490,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/pins-ds3.txt",
+          "add": 46,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/skiena3e-ch3-structures.txt",
+          "add": 2314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/spec-ds31.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/spec-ds32.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/spec-ds33.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch03-wip/spec-ds3R.md",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds3.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 159,
+    "chaptersWritten": 160,
     "chaptersInProgress": 0,
-    "lessonsWritten": 740,
-    "wordsAuthored": 5499562,
-    "termsDefined": 7303,
-    "quizItems": 3700,
-    "exerciseQuestions": 8189,
+    "lessonsWritten": 744,
+    "wordsAuthored": 5538391,
+    "termsDefined": 7355,
+    "quizItems": 3720,
+    "exerciseQuestions": 8221,
     "blockTotals": {
-      "para": 17237,
-      "callout": 4957,
-      "heading": 4982,
-      "list": 795,
-      "terms": 1092,
+      "para": 17357,
+      "callout": 4982,
+      "heading": 5005,
+      "list": 800,
+      "terms": 1101,
       "image": 68,
-      "equation": 1019,
-      "figure": 2374,
-      "derivation": 1307,
-      "table": 1612,
-      "example": 2976,
-      "quiz": 740,
-      "exercises": 744,
-      "formula": 2308,
-      "algorithm": 461,
+      "equation": 1023,
+      "figure": 2382,
+      "derivation": 1310,
+      "table": 1625,
+      "example": 2984,
+      "quiz": 744,
+      "exercises": 748,
+      "formula": 2310,
+      "algorithm": 476,
       "glossary": 2,
       "definition": 2
     }
