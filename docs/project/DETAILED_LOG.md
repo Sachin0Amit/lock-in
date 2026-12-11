@@ -4803,3 +4803,11 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-ds-ch01 2866/0 ALL GREEN; scoped tsc 0 (tsconfig.ds-ch01.json); lint 0; pack 736 (+4); exam-coverage 767/767; routes 200 x5; live quiz 'You scored 5/5' x4 (the clicker rebuilt on the precise question selector); overflow 0 at 390+1280; dark engages.
 
 **Ledgers:** WORKLOG += run 56; PROGRESS += csRun56; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 57 (ds ch.2 'Arrays and Strings').
+
+## 2026-12-11 cs run 57 — data-structures ch.2 'Arrays and Strings' (whole-chapter 4-of-4, the first structure; the book at 2 of 9)
+
+**The swarm:** four agent seats ALL GREEN FIRST-TRY; bank-first push 48673758; 39,521 chapter words; THE 115-ESCAPE CATCH (seat 2.2's KaTeX single-backslashes doubled at the source) and the raw-dollar term reworded after the e2e catch.
+
+**Gates:** verify-cs-ds-ch02 2917/0 ALL GREEN; scoped tsc 0; lint 0; pack 740 (+4); exam-coverage 767/767; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages.
+
+**Ledgers:** WORKLOG += run 57; PROGRESS += csRun57; WORK_INVENTORY regenerated; CS_AUTHORING_POINTER → RUN 58 (ds ch.3 Linked Lists).

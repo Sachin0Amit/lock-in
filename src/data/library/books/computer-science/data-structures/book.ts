@@ -1,14 +1,14 @@
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 import type { Book, Chapter } from '../../../types'
 
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Organisation of Data' COMPLETE (CS RUN 56,
- *   2026-12-11, whole-chapter 4-of-4 under the owner directive 'pause dbms
- *   and start authoring data structure book and finish it completely').
- *   Chapters 2-9 planned. Lesson ids will use the `ds-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN PROGRESS — ch.1 'The Organisation of Data' and ch.2 'Arrays and
+ *   Strings' COMPLETE (CS RUN 57, 2026-12-11, whole-chapter 4-of-4 — the
+ *   first structure on the table). Chapters 3-9 planned. Lesson ids use
+ *   the `ds-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Discrete Mathematics (Rosen 8e) owns sets/relations/graph theory as
@@ -42,21 +42,7 @@ import type { Book, Chapter } from '../../../types'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'arrays-and-strings',
-    title: 'Arrays and Strings',
-    summary:
-      'The contiguous contract (O(1) indexing priced against the shifting cost), one- and two-dimensional arrays with the address arithmetic, the row-major and column-major census, and strings as structures (the classic null-terminated and length-prefixed designs with their trade-offs).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Arrays: the Contiguous Contract',
-      'The Address Arithmetic',
-      'Strings as Structures',
-      'Unit 2 Completion Review',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'linked-lists',

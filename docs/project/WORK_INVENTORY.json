@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 18:34:41 (Asia/Kolkata)",
+  "generated": "2026-12-11 19:20:11 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28790,7 +28790,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -29051,15 +29051,258 @@
             "slug": "arrays-and-strings",
             "title": "Arrays and Strings",
             "summary": "The contiguous contract (O(1) indexing priced against the shifting cost), one- and two-dimensional arrays with the address arithmetic, the row-major and column-major census, and strings as structures (the classic null-terminated and length-prefixed designs with their trade-offs).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Arrays: the Contiguous Contract",
-              "The Address Arithmetic",
-              "Strings as Structures"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-arrays-contiguous-contract",
+                "number": "2.1",
+                "title": "Arrays: the Contiguous Contract",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8929,
+                "readMins": 45,
+                "concepts": [
+                  "The contiguous contract: berth i+1 immediately after berth i",
+                  "The fixed capacity: 72 declared at build time, no growth mid-journey",
+                  "The O(1) access: berth i computed as base + 4·(i−1), never searched",
+                  "The insert trap: 67 shifts for one berth, the 73rd passenger refused",
+                  "The trade named: contiguity buys the arithmetic and charges the shifting"
+                ],
+                "objectives": [
+                  "State the three-clause contract of the array on the 72-berth coach",
+                  "Compute berth offsets: berth 37 at base + 144, berth 72 at base + 284",
+                  "Walk the adjacency honesty: 23 forward and 36 back from berth 37",
+                  "Price the insert trap: berth 5 of a full coach shifts 67, refuses the 73rd",
+                  "Price the cost table first rows: access and update O(1), insert O(n), tail delete O(1)"
+                ],
+                "prerequisites": [
+                  "ds-why-organisation-beats-brute-force",
+                  "ds-abstract-data-type-idea"
+                ],
+                "sources": [
+                  "cs-ds-skiena3e",
+                  "cs-ds-csapp3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 31,
+                  "terms": 2,
+                  "callout": 6,
+                  "table": 3,
+                  "figure": 2,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "algorithm": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 10
+              },
+              {
+                "id": "ds-address-arithmetic",
+                "number": "2.2",
+                "title": "The Address Arithmetic",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9919,
+                "readMins": 50,
+                "concepts": [
+                  "Memory as a numbered byte street: base, offset, element width w",
+                  "The 1D law: LOC(A[i]) = base + w·(i−1)",
+                  "Row-major and column-major: the two flattening dialects",
+                  "The 0-based and 1-based formula families",
+                  "The w-trap and the 3D extension"
+                ],
+                "objectives": [
+                  "Price the roster as memory: Indrayani at position 9 sits at base + 32",
+                  "Census the reservation grid: 576 cells, 2,304 bytes",
+                  "Walk berth (3,25) both ways: 168 elements = 672 bytes row-major, 194 = 776 column-major",
+                  "Name the two formula families and the same-berth witness at byte 672",
+                  "Extend to three dimensions: the 1,728-cell bay stack with the 744 offset"
+                ],
+                "prerequisites": [
+                  "ds-arrays-contiguous-contract"
+                ],
+                "sources": [
+                  "cs-ds-csapp3e",
+                  "cs-ds-webref",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 36,
+                  "callout": 9,
+                  "terms": 1,
+                  "equation": 2,
+                  "formula": 5,
+                  "derivation": 4,
+                  "table": 7,
+                  "figure": 2,
+                  "example": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "warn": 3,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              },
+              {
+                "id": "ds-strings-as-structures",
+                "number": "2.3",
+                "title": "Strings as Structures",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10244,
+                "readMins": 51,
+                "concepts": [
+                  "The length question: where does a string end?",
+                  "The NUL sentinel: len + 1 bytes, the O(n) walk",
+                  "The length prefix: the O(1) read at the same byte price",
+                  "The sentinel trap: an embedded NUL truncates silently",
+                  "The two verdicts: O(1) length against a byte per string"
+                ],
+                "objectives": [
+                  "Census the station-name board: eight names, 9/9/8/8/8/7/10/7 bytes",
+                  "Price the length: strlen walks 9 probes on Ghodegoan; the prefix reads one",
+                  "Show the sentinel trap: a board holding NUL reads as 4 characters",
+                  "Walk the concat census: Fagane + Hadshi = 12 characters, 13 bytes",
+                  "State the two verdicts honestly with the capacity overflow at 20 slots"
+                ],
+                "prerequisites": [
+                  "ds-address-arithmetic"
+                ],
+                "sources": [
+                  "cs-ds-webref",
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 38,
+                  "callout": 6,
+                  "terms": 1,
+                  "table": 5,
+                  "figure": 2,
+                  "list": 1,
+                  "example": 2,
+                  "formula": 1,
+                  "algorithm": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 7
+              },
+              {
+                "id": "ds-unit-2-completion-review",
+                "number": "2.R",
+                "title": "Unit 2 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10429,
+                "readMins": 52,
+                "concepts": [
+                  "The unit recited: the contract, the arithmetic, the bytes",
+                  "The concept map: three stations, three named edges",
+                  "The witnesses re-run: every pinned number walked again",
+                  "The craft census: the address-arithmetic GATE register",
+                  "The ch.3 doorstep: the coupling answers the fixed capacity"
+                ],
+                "objectives": [
+                  "Recite the cost table whole with the witnesses: 144, the 67-shift, 284",
+                  "Re-walk the grid dialects on (3,25): 168/672 against 194/776",
+                  "Re-run the string census: the boards, the truncation, the concat, the overflow",
+                  "Answer the exam-lens plates: offsets, shifts, byte counts",
+                  "Name the doorstep: linked lists — the coach that grows by re-coupling"
+                ],
+                "prerequisites": [
+                  "ds-arrays-contiguous-contract",
+                  "ds-address-arithmetic",
+                  "ds-strings-as-structures"
+                ],
+                "sources": [
+                  "cs-ds-skiena3e",
+                  "cs-ds-csapp3e",
+                  "cs-ds-webref",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 36,
+                  "callout": 3,
+                  "table": 5,
+                  "example": 2,
+                  "figure": 2,
+                  "formula": 4,
+                  "derivation": 4,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 39521
           },
           {
             "number": 3,
@@ -86107,14 +86350,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 634,
-      "totalLines": 598360,
+      "srcFilesTracked": 635,
+      "totalLines": 601131,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 555613,
+        "src/data/library (content model + books)": 558384,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -158855,35 +159098,262 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b025e9da5c50772b27119e3e17ea4c8499e2796a",
+      "short": "b025e9da",
+      "date": "2026-12-11 13:05",
+      "message": "cs-author: ds ch.1 'The Organisation of Data' CLOSED COMPLETE 4-of-4 — the book's OPENER, the DS book stands 1 of 9 — 1.1 Why Organisation Beats Brute Force (7,872 words — the 9-probe by-name walk with the PNR-sorted-not-name-sorted honesty, THE canonical binary walk Kiran 47187 through mids 8-12-10-11 found at 4, the absent walk 46000 through 8-12-10-9 landing in the 45905/46546 gap, the festival census 60/30.5 vs 6, the mela 1,200 vs 11, the 20x-for-5 arithmetic), 1.2 The Abstract Data Type Idea (8,009 words — the operations-named representation-hidden contract, the buffet plate stack t4-first, the tea-stall queue Anaya-first with Bhaskar at front and length 3, the List's five verbs, the two-prices array-vs-linked preview, the 9-structure census), 1.3 The Complexity Contract, Borrowed (8,879 words — the probe unit, the berth arithmetic O(1), the doubling ladder 60/120/240/480/960/1920 -> 6-11, the sort-once 360, the handshake 1,770, the borrowed boundary named against the Algorithms book), 1.R the Unit 1 Completion Review (8,670 words, 11 exercises — the concept map brute-force -> organisation -> contract -> price, every pinned witness re-run, the craft census with the fresh 44970 drill walked 8-4-6-7, the ch.2 arrays doorstep); quiz keys [2,0,3,1,0]/[1,3,0,4,3]/[4,1,3,0,4]/[0,2,4,1,2] near-permutations banked-disjoint against the 195-tuple five-book ledger; verify-cs-ds-ch01 2866/0 ALL GREEN (Z4: 16 SVGs / 1,021 hex calls all DLD slate), scoped tsc 0 (tsconfig.ds-ch01.json — the repo-wide tsc now OOMs at the 269-book scale, the sanctioned scoped pattern re-applied), lint 0, lib:pack PASS 736 lessons (+4 exactly), exam-coverage 767/767 (shelf census 1,262 held through the 1:1 swap), e2e-cs56 THE OPENER battery ALL PASS 4 light + 2 dark on prod-standalone with the live quiz reading 'You scored 5/5' on ALL FOUR seats (the clicker rebuilt on the precise div.px-5.py-4 question selector after the legacy heuristic double-counted the nested grids); four agent seats ALL GREEN FIRST-TRY (scan_cs56.py ALL CLEAN on the first ride); the seventh recycle ridden mid-swarm ZERO-LOSS (the bank f6cb61fe was already pushed — the push-after-bank discipline held its value the third run running); THE OWNER'S DIRECTIVE SERVED: 'pause dbms and start authoring data structure book and finish it completely' — the DS book opened; pointer -> RUN 57 ds ch.2 'Arrays and Strings' (the contiguous contract, the address arithmetic, strings as structures)",
+      "filesChanged": 27,
+      "insertions": 6833,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 536,
+          "del": 34
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds11-a.ts",
+          "add": 266,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds11-b.ts",
+          "add": 224,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds11-c.ts",
+          "add": 349,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds12-a.ts",
+          "add": 173,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds12-b.ts",
+          "add": 203,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds12-c.ts",
+          "add": 361,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds13-a.ts",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds13-b.ts",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds13-c.ts",
+          "add": 327,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds1R-a.ts",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds1R-b.ts",
+          "add": 137,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch01-wip/part-ds1R-c.ts",
+          "add": 200,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds1.py",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs56.sh",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs56.py",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch01.ts",
+          "add": 286,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds1.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 7,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-01.ts",
+          "add": 2783,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4867375867511116323bdede046cdc6a57da071a",
+      "short": "48673758",
+      "date": "2026-12-11 13:12",
+      "message": "cs: RUN 57 bank — ds ch.2 'Arrays and Strings' (the first structure on the table): the CS:APP third pole extracted (Bryant & O'Hallaron 3e section 3.8 Machine-Level Programming: Arrays — allocation, pointer arithmetic, nested/fixed/variable-size, PDF pp. 290-304, 1,198 lines) plus the shared ground re-banked alongside (Skiena ch.3 + CLRS ch.10 from the ch.1 vault) and the internet register logged with URLs (the row/column-major formula census: Wikipedia + GeeksforGeeks; the null-terminated-vs-length-prefixed trade-off: LangDev SO + Stack Overflow + Wikipedia); pins_ds2.py 43/43 ALL GREEN with the railway world extended to the coaches (the 72-berth rake C1-C8, the 8x72 reservation grid, the station-name board) — berth 37 at base+144 with the 23/36 adjacency honesty, THE INSERT TRAP (berth 5 of a full coach: 67 shifts, the 73rd refused), berth 72 at base+284, THE GRID DIALECT MAP (berth (3,25): row-major 168 elements = 672 bytes vs column-major 194 = 776 — the 104-byte disagreement on one berth; (1,1) base in both; (8,72) the 575th), the 0-based/1-based same-berth 672, the w-trap (576 cells x 8 = 4,608 bytes), the 3D bay levels 1,728 cells with the 744 offset, the string census (8/8/7/7/7/6/9/6 chars -> 9/9/8/8/8/7/10/7 bytes; strlen Ghodegoan 9 probes O(n) vs the prefix O(1); the Amba-NUL truncation to 4 chars; Fagane+Hadshi 13 bytes; the 16-slot overflow at 20; Indrayani 9+1=10), and the fresh drill (5,40) walked 327/1,308 row vs 316/1,264 column (44 bytes apart); the four quiz keys [3,0,1,4,3]/[2,4,2,0,3]/[4,2,0,1,2]/[1,4,2,3,1] near-permutations banked-disjoint against the 199-tuple ledger (one 2.R re-pin after a first-guess collision); COMMON_SPEC + four seat specs (2.1 the contiguous contract, 2.2 the address arithmetic, 2.3 strings as structures, 2.R the unit review); book.ts ch.2 TOC repaired (Unit 2 Completion Review appended, shelf census 1,262 -> 1,263, exam-coverage 767/767 on the bumped pin)",
+      "filesChanged": 14,
+      "insertions": 5371,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/clrs3e-ch10-elementary.txt",
+          "add": 1490,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/csapp3e-38-arrays.txt",
+          "add": 1199,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/pins-ds2.txt",
+          "add": 45,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/skiena3e-ch3-structures.txt",
+          "add": 2314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/spec-ds21.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/spec-ds22.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/spec-ds23.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/spec-ds2R.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch02-wip/web-register.txt",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds2.py",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 158,
+    "chaptersWritten": 159,
     "chaptersInProgress": 0,
-    "lessonsWritten": 736,
-    "wordsAuthored": 5460041,
-    "termsDefined": 7270,
-    "quizItems": 3680,
-    "exerciseQuestions": 8156,
+    "lessonsWritten": 740,
+    "wordsAuthored": 5499562,
+    "termsDefined": 7303,
+    "quizItems": 3700,
+    "exerciseQuestions": 8189,
     "blockTotals": {
-      "para": 17096,
-      "callout": 4933,
-      "heading": 4959,
-      "list": 792,
-      "terms": 1087,
+      "para": 17237,
+      "callout": 4957,
+      "heading": 4982,
+      "list": 795,
+      "terms": 1092,
       "image": 68,
-      "equation": 1017,
-      "figure": 2366,
-      "derivation": 1297,
-      "table": 1592,
-      "example": 2968,
-      "quiz": 736,
-      "exercises": 740,
-      "formula": 2297,
-      "algorithm": 457,
+      "equation": 1019,
+      "figure": 2374,
+      "derivation": 1307,
+      "table": 1612,
+      "example": 2976,
+      "quiz": 740,
+      "exercises": 744,
+      "formula": 2308,
+      "algorithm": 461,
       "glossary": 2,
       "definition": 2
     }
