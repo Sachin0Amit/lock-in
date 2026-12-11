@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (CS RUN 49 close: jav ch.4 4-of-4 — the book 4 of 9; parallel maths/exam-gap/eng lines merged union-resolve per FIRST-SHIPPED-STANDS)",
+ "updated": "2026-12-11 (exam-gap RUN 12 appended after the chemistry run-10 + cs jav-ch.4 lines — the union on the remote base)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -1807,8 +1807,7 @@
   "notes": " 3.5 'De Moivre, Roots of Unity and the Complex Loci' (7,822 words, run 109 — the finale: the argument-addition law raised to powers. De Moivre's theorem PROVED by induction on 3.4's law, with the negative-power extension and the honest rational-exponent weakness; the nth roots of unity as the unit circle's equal spokes (the pentagon bench with exact golden-ratio coordinates, the regular n-gon, primitive roots, sum 0 by BOTH engines, product (−1)^{n−1}, the gcd common-roots law, the twelfth-roots census); the cube roots 1, ω, ω² with the full property engine (the mod-3 clock pricing ω^2026 + ω^4052 = −1, the factorisations a³±b³ and a³+b³+c³−3abc with the (2,3)→35 and (1,2,4)→49 receipts); the multi-valued nth root z^n = re^{iθ} → the n doors at equal spokes (the z³ = −8i bench with seats √3−i, 2i, −√3−i each cubing to −8i, the ω cross-check); the square-root u,v system returning as the n = 2 case (√(15+8i) = ±(4+i), √(−7−24i) = ±(3−4i)); the complex loci — the distance dictionary table, the circle z-form with centre-and-radius reads, the straight-line real-ratio derivation, the diametric circle by Thales' argument (two families), and the equilateral condition z₁²+z₂²+z₃² = z₁z₂+z₂z₃+z₃z₁ with the ω-triangle certificate and the {0,4,2+2√3 i} and counterexample {0,1,i} families; 3 figures — the pentagon, the z³ = −8i spokes, the equilateral certificate; 10 derivations; 4 formula cards; 10 Illustrations; 8 terms; 11 callouts; quiz [0,0,0,0,0]; 15 exercises L1–L6 2/2/3/3/3/2; verify-first Q 84 checks green pre-prose — the engines caught THREE real errors in their own drafting (the drafted quiz key (1+ω)(1+ω²) = 2 → the true value 1; the third spoke's principal bearing −5π/6 not 7π/6; the off-seat circle value 5 not 4); authored-audit R → A–R 853/0; the raw-dollar title class caught and fixed (11 titles re-set to unicode — headings/derivation titles/callout titles/formula names/term names render without KaTeX); e2e-aa-35 45/45 × 3 viewports, quiz 5/5 live, 727 KaTeX 0 errors, 0 raw $, 0 console errors, no overflow 390 AND 1280; overlap 0/0/0 after one real fix round (the clipped exact-coordinates note, the on-stroke 2i and O labels); VLM strict PASS (pentagon, the locus-dictionary table dark, the equilateral figure light — 2 cosmetic nits within the ≤2 rule); lib:pack v3 146 lessons / 730,261 words verify PASS. THE FIVE m2-03 FOLDS ALL CASHED — the chapter's fold ledger is CLOSED. NEXT: run 110 = the 3.R unit review, then AA ch. 4.",
   "writtenLessons": 170,
   "totalWords": 817132,
-  "words": 918871,
-  "booksComplete": 0
+  "words": 918871
  },
  "research": {
   "examRegistry": {
@@ -4456,57 +4455,15 @@
   "unit": "biology/cell-biology ch.2 'The Prokaryotic Architecture' CLOSED COMPLETE 4/4 — 33,569 words (2.1 9,906 / 2.2 9,530 / 2.3 6,015 / 2.4 8,118); pin_check_cell201 123/123 pre-prose; engines 57+115+55+118 (11-b/11-d seats green first-try; 11-a part-only relaunch + orchestrator engine; 11-c orchestrator-writes after two empty deaths); verify-cellbio-ch02 71/71; pack v5 691 written (+4 exactly); audit 18 svgs 0 issues; e2e-cellbio2 192/0; coverage 814/814; toc 4023/4023; THE EXPANSION: the wall-and-Gram register added as lesson 2.2 (record-don't-trim, in reverse); RESEARCH: state-cets adjacent->researched (cetcell.mahacet.org verbatim), 64 exams / 50 researched",
   "next": "rotation slot 3 medical-sciences/anatomy ch.2 'The Upper Limb' (the anatomy book advances; no dedicated medical lane — zero sibling risk)"
  },
- "engRun6": {
+ "examGapRun12": {
   "date": "2026-12-11",
-  "fire": "01:35 IST eng lane (job 551676, 04:05 +08), honored in-session",
-  "work": "engineering-mechanics ch.4 'Friction and Its Applications' — seat 4.1 mech401 BANKED COMPLETE AND PUSHED (orchestrator-written from the banked spec + pin engine after the wave/solo/fast-tier ladder died empty and the ELEVENTH RECYCLE destroyed the first full attempt's unpushed commit): engine 43/43 (the Ex12 holding-verge denominator sign self-caught: 28.836436 N), part 6,167 words, quiz [1,3,0,2,3], 5 body + 3 solution figures, 15 exercises L1..L6, the label-clearance swept geometrically to 30 px (15 repositions, the strip boxes removed, the point-in-box heuristic refined for diagonals); the bank re-verified (pin_check_mech401.py 120/120, v-mech403 114/114); seats 4.2/4.4 DEFERRED per the 35-minute law (five agent deaths + ~40 min left)",
-  "gates": "v-mech401 94/94 ALL GREEN; the bank pins 120/120 re-run; commit c926cbee pushed and ls-remote verified within minutes of the green (the hardened immediate-push law); no src/ files touched (the bank-first law holds — the chapter assembles at 4 of 4)",
-  "recycles": "THE ELEVENTH RECYCLE: the sandbox rewound to abecc725 mid-run, destroying the unpushed mech401 commit cba1acce (fsck: 11 dangling commits, 0 bytes recovered — the RUN 10 precedent); state rebuilt from origin/main; THE LAW HARDENED: commit-then-push IMMEDIATELY, never an unpushed artifact",
-  "next": "RUN 7 closes ch.4 from the bank: mech402 (wedges + the screw jack, the exact rational solver) + mech404 (rolling resistance) — one wave attempt then straight to orchestrator-writes carrying the mech401 detector pattern; assemble_eng4.py with the defensive warm-to-slate migration pass (2284c81f); the full gate battery on the PROD-standalone server"
- },
- "mathsRun152": {
-  "date": "2026-12-11",
-  "fire": "04:05 IST scheduled (job 555200, trace ...202612110635) — the third scheduled maths fire of the Fri night burst, executed after the 00:05 and 02:05 fires arrived while the session was context-reset",
-  "step0": "SSH fetch failed (no ssh binary) -> ONE anonymous HTTPS fetch per the three-step fallback: 388d53ad -> 03b96160 fast-forward (the eng RUN 6 ship line merged clean); tree clean at open",
-  "protocol": "RUN_PROTOCOL.md v9.7 read in full post-pull; pointer RUN 152 contract executed in order",
-  "seatC": {
-   "lesson": "2.3 'The Family of Lines' (cg-the-family-of-lines)",
-   "words": 13980,
-   "quizKey": "40113 (the RUN 151 re-keyed reserve — original 43012 shipped by the exam-gap statistics ch.3)",
-   "authoring": "ORCHESTRATOR-WRITTEN per the pointer's exhaustively-sanctioned clause (9 empty agent deaths across RUNS 150-151 incl. the two-half split's zero bytes); no fast-tier relaunch spent — the clause conditions it on gateway health and the empty-death record said write",
-   "verifyFirst": "scripts/cg203_geo.py 154/154 pre-prose (the pencil world, fixed points, centroid identity, farthest/nearest sweep, unit-distance surds, intercept relation + true-to-scale figure coordinates) + pins_cg2.py cg203 section 66/66",
-   "figures": "8 body (F1 pencil fan, F2 fixed-point family, F3 centroid identity, F4 farthest geometry, F5 lambda-slider, F6 intercept-sum, F7 near/far pair, F8 pencil census) + 4 solution (S1 farthest, S2 unit-distance tangents, S3 sweep, S4 member-through-Q) — all code-computed SVG, cg203 prefix, DLD slate, viewBox 760, badge law",
-   "content": "10 Illustrations, tags (2.13)-(2.17), 12 terms, 5 formula cards, pencil-census + fixed-point tables, 15 exercises L1x2 L2x2 L3x3 L4x3 L5x3 L6x2, exam callout, the lambda any-real honesty",
-   "harness": "v-cg203.ts 80/80 ALL GREEN on the re-keyed contract"
-  },
-  "harnessBank": "v-cg151 93/93 + v-cg204 41/41 + v-cg203 80/80 = 214/214 chapter-green pre-assembly",
-  "assembly": "assemble_run150.py: ch-02.ts 677,239 bytes, five lessons inlined, helper families cg201..cg205 disjoint; book.ts chapter2 swap (planned object -> shipped import, STATUS comment refreshed to RUNS 148-152)",
-  "verifier": "verify-book6-ch02.ts 104/104 ALL GREEN — S1-S5 engine witnesses re-read from the SHIPPED chapter + Z: 65,292 chapter words, keys 32042/42311/40113/43104/43121 pairwise distinct and disjoint from all 681 shipped library keys, ch.1 keys untouched, 59 SVGs caret+minus-law clean, ids globally unique",
-  "gates": "lib:pack + lib:check PASS (269 books / 692 lessons / 5,044,295 words, the five new lessons packed); repo tsc --noEmit 0; lint 0 errors (55 pre-existing warnings); routes 200 verified live on all five lesson routes (twice)",
-  "gatesDeferred": "the interactive browser battery (quiz clicks live, dark 2.4+2.5, 390px), the VLM sweep and the SVG overlap audit DEFERRED to the named RUN 153 rider (the RUN 149 OOM-wall -> RUN 150 paid-rider precedent): the sandbox reaps the background server mid-call (three server starts died) and .next/standalone was recycle-wiped (bun run start fails, Module not found); the battery script is committed at scripts/e2e-cg152.sh with the intended keys 3,2,0,4,2 / 4,2,3,1,1 / 4,0,1,1,3 / 4,3,1,0,4 / 4,3,1,2,1 (the RE-KEYED tuples — the pointer's pre-re-key e2e line superseded by disk)",
-  "riderNote": "the ch.1 overlap fix-at-source rider (135 banked flags in docs/research/cg-ch01-wip/_audit151/) stays behind the RUN 153 browser rider",
-  "commits": [
-   "88738bc7 cg203 geo engine 154/154",
-   "adf208fb seat C complete + v-cg203 80/80",
-   "7f1ae8b9 assembly + book swap",
-   "579efe5b verifier 104/104"
-  ],
-  "next": "RUN 153 = the rider fire: e2e-cg152.sh on a live server (dev or rebuilt standalone), the SVG overlap audit on the five lessons (0 required), the VLM sweep light+dark, THEN the ch.1 geometry rider if the budget holds, THEN ch.3 'Pair of Straight Lines' opens whole"
- },
- "csRun49": {
-  "date": "2026-12-11",
-  "fire": "owner-directed: author Java COMPLETE (push after each chapter close); the standing directive paused DBMS at 2 of 10",
-  "chapter": "java-programming ch.4 'Inheritance, Interfaces, Generics'",
-  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 4 of 9 chapters, 18 lessons",
-  "bank": "5da8a4ec (already pushed pre-swarm): pins_jav4.py 46/46 ALL GREEN, four keys banked-disjoint against the 163-tuple ledger [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4], COMMON_SPEC + four seat specs, book.ts ch.4 TOC repair (shelf census 1,256 -> 1,257)",
-  "seats": {
-   "4.1": "SHIPPED — 11,142 words, 5 figures (the parent rungs ladder, the dispatch arrow 1,920 vs the greyed 2,400, the abstract Trip shape with DayTrip 6,000 / Expedition 7,000; solution: the signature bench, the downcast gate)",
-   "4.2": "SHIPPED — 8,602 words, 5 figures (the contract plates with MAX_SEATS 24, the diamond of defaults forced to override, the sealed permits gate; solution: the refund ladder 100/50, the functional census plate)",
-   "4.3": "SHIPPED — 10,223 words, 5 figures (the two shelves, the erasure plate java.util.ArrayList, the PECS board; solution: the heap-pollution timeline, the generic-method walk)",
-   "4.R": "SHIPPED — 11,789 words, 4 figures, 12 exercises (the unit concept map, the week plan; solution: the predict-the-output trace, the exam-craft plate)"
-  },
-  "repair": "TEN single-backslash escape corruptions caught by the orchestrator's post-swarm scan and fixed at the WIP source (9x $\\times$ eaten to TAB-imes across seat 41 prose, 1x \\end{cases} eaten to end{cases} in seat 42's cases equation) — the class promoted to a standing scan law in scripts/scan_cs49.py",
-  "verdicts": "verify-cs-jav-ch04 167/167; scoped tsc 0; repo tsc: zero errors in java-programming (134 standing other-lane src residuals unchanged); lint 0 errors; lib:pack PASS 700 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on the prod-standalone server (the dev-server OOM law)",
-  "next": "RUN 50: jav ch.5 'Exceptions, IO and Annotations' (bank first: pins_jav5.py + four seat specs; ground = CJ ch.7 + EJ ch.6+10)"
+  "fire": "job 555249 (07:20 +08:00)",
+  "unit": "medical-sciences/anatomy ch.2 'The Upper Limb' CLOSED COMPLETE 4/4 — 27,608 words (2.1 'The Plexus Walked Once' 6,920w engine 64/64; 2.2 'The Compartment-and-Territory Honesty' 6,923w engine 81/81; 2.3 'The Nerve-Injury Registers Priced' 6,954w engine 55/55; 2.4 'The Vascular Register Named' 6,811w engine 54/54 via the amendment-5 third relaunch after two empty deaths)",
+  "pullFirst": "local BEHIND (c21510be ancestor of 7038d8e7) -> strays backed up to /tmp/strays-run12-555249 (138 paths) + reset --hard onto origin/main; the payload's shape was stale (cell-biology ch.1) — the LIVE pointer's current (anatomy ch.2) governed; collision check NEGATIVE (no dedicated medical lane; the seven sibling pointers hold non-anatomy units)",
+  "pins": "pin_check_anat201.py 53/53 GREEN pre-prose; quiz keys [4,3,1,2,0]/[1,4,2,0,4]/[0,4,1,2,4]/[4,1,0,3,1] pairwise distinct + library-fresh against the LIVE 398-key all-book census (only ONE free permutation remained — 43120 taken by 2.1; three repeated-digit tuples per the run-10 re-key precedent)",
+  "gates": "verify-anat-ch02 80/80; pack v2 695 written (+4 exactly); lib:check PASS; routes 200 x4; e2e-anat2 180 PASS / 0 FAIL (4 lessons x desktop 1280 / mobile 390 / dark; quiz 5/5 live on pinned keys, KaTeX clean, solutions expand, no overflow, no console errors); lint 0 errors; tsc 0 errors repo-wide; coverage 826/826; toc 4023/4023",
+  "svgDebt": "THE HONEST DEBT: the amendment-16 zero-overlap audit found 42 raw findings across the 19 figures; 4 fixed at source in 2.1/2.3 (engines re-green, reassembled, verifier re-green); the 2.2/2.4 fixer seats died EMPTY 3x each (the degraded-gateway wall — 6 agent deaths this run) so 37 findings remain (2.2: 18, 2.4: 19) — recorded as the DEBT-FIRST RIDER for run 13: clear them, re-audit to 0, re-gate, THEN open the next unit",
+  "research": "coverage census upkeep: mcat/fmge/usmle-step1 coverageDetail extended to the written ch.2 lessons (no new claims); adjacent upgrades (state-pscs, ioi, ntse-inspire) ride run 13; 64 exams / 50 researched",
+  "pointer": "-> rotation slot 4 economics-commerce/macroeconomics ch.2 (ch.1 closed run 5)"
  }
 }

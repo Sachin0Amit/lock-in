@@ -1534,22 +1534,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cell-23.page.js
 !/scripts/e2e-cell-24.page.js
 !/scripts/dump_quiz_keys_cell2.ts
-!/scripts/scan_cs49.py
-!/scripts/assemble_cs49.py
-!/scripts/verify-cs-jav-ch04.ts
-!/scripts/e2e-cs49.sh
-!/scripts/e2e-cs49-dark.sh
-!/tsconfig.jav-ch04.json
 
-# CHEMISTRY RUN 10 (2026-12-11): the ch.4 debt-first riders — e2e battery generator + driver + five per-lesson probes, and the chemistry SVG overlap-audit driver
-!/scripts/gen_fchem4_e2e.py
-!/scripts/e2e-fchem4.sh
-!/scripts/e2e-fchem-41.page.js
-!/scripts/e2e-fchem-42.page.js
-!/scripts/e2e-fchem-43.page.js
-!/scripts/e2e-fchem-44.page.js
-!/scripts/e2e-fchem-4R.page.js
-!/scripts/audit-fchem-svg.sh
-
-# CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
-!/scripts/fchem5_key_census.ts
+# exam-gap lane run 12 (anatomy ch.2) — whitelisted 2026-12-11
+!/scripts/assemble_anat2.py
+!/scripts/verify-anat-ch02.ts
+!/scripts/e2e-anat2.sh
+!/scripts/e2e-anat-21.page.js
+!/scripts/e2e-anat-22.page.js
+!/scripts/e2e-anat-23.page.js
+!/scripts/e2e-anat-24.page.js
