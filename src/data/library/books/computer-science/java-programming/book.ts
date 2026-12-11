@@ -3,13 +3,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Java Programming — the eighteenth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-5 COMPLETE (CS RUNS 46-50, 2026-12-10/11:
- *   the platform chapter, the vocabulary chapter, the objects
- *   chapter, the type machinery chapter, the robustness chapter
- *   — 22 lessons). Chapters 6-9 planned (the collections and
- *   streams, concurrency, the effective craft, the synthesis). The
- *   DBMS book is PAUSED per the owner directive (2 of 10 chapters,
- *   ch.3 banked for its next fire).
+ * STATUS: IN PROGRESS — ch.1-6 COMPLETE (CS RUNS 46-51, 2026-12-10/11:
+ *   the platform, vocabulary, objects, type machinery, robustness
+ *   and library-spine chapters — 26 lessons). Chapters 7-9
+ *   planned (concurrency, the effective craft, the synthesis).
+ *   The DBMS book is PAUSED per the owner directive (2 of 10
+ *   chapters, ch.3 banked for its next fire).
  * 30 planned lessons, zero written. Lesson ids will use the `jav-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -40,6 +39,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -47,21 +47,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'the-collections-and-streams',
-    title: 'The Collections and Streams',
-    summary:
-      'The standard library\u2019s spine: the collections census (List/Set/Map implementations with their cost tables — Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative data pipelines (map/filter/collect priced against the loop), and the Optional discipline named honestly.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Collections Census with Costs',
-      'Streams: Declarative Pipelines',
-      'Optional, Named Honestly',
-      'Unit 6 Completion Review',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'concurrency-the-jvm-craft',

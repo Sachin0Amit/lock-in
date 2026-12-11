@@ -4736,3 +4736,13 @@ SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore
 **Gates:** verify-cs-jav-ch05 166/166; scoped tsc 0; eslint 0; lib:pack PASS 708 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** the whole battery on prod-standalone (no dev server at all — the OOM law applied proactively): 4 light ALL PASS (quiz 5/5 clicked on the pinned keys, KaTeX clean, svgs 5/5 each, no overflow 1280/390, console clean) + dark 5.2/5R ALL PASS.
 
 **Ledgers:** PROGRESS += csRun50; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 51 (jav ch.6 'The Collections and Streams' — bank first).
+
+## 2026-12-11 — CS RUN 51: java-programming ch.6 'The Collections and Streams' CLOSED COMPLETE 4-of-4
+
+**Bank:** pins_jav6.py 50/50 (the two-family split; the censuses; the sorted walk 4,386; the O-table; the fail-fast; the lazy pipelines; the guides 4,800; the terminals 5/10,400/2,080; the grouping Pune 2/Delhi 2/Nashik 1; the ratings 21/4.2; the three factories; the findFirst walks; the anti-patterns; EJ 45/46/48/55). The engine caught 3 slips (the tuple-unpack, the 33-vs-31 string census, and the 3,964-vs-4,386 label — the label is seat ground truth, the fix mattered) + 1 key collision (re-pinned to [3,4,0,1,2] for 6.R). The COMMON_SPEC gained the UNBREAKABLE-TOKEN law (no 40+-char dotted chains in RichText; full chains in algorithm code lines only) — RUN 50's e2e lesson promoted to the seat contract.
+
+**Swarm:** four greens first-try: 11,392 / 9,474 / 9,651 / 9,387 words; figures 5/5/5/4; exercises 6/6/6/11; keys [0,3,1,1,4] / [2,1,4,0,0] / [4,0,3,2,2] / [3,4,0,1,2] exact; the escape scan ZERO corruptions.
+
+**Gates:** verify-cs-jav-ch06 164/164 ALL GREEN first ride; scoped tsc 0; eslint 0; lib:pack PASS 712 (+4); exam-coverage 767/767; toc 4,023/4,023. **E2E:** all on prod-standalone — 4 light ALL PASS + dark 6.2/6R ALL PASS, ZERO rendering repairs (the unbreakable-token law held; the first chapter e2e-clean first-try).
+
+**Ledgers:** PROGRESS += csRun51; WORKLOG += the run; DETAILED_LOG += this; WORK_INVENTORY regenerated; parts TRACKED; pointer → RUN 52 (jav ch.7 'Concurrency: the JVM Craft' — FIVE seats, the biggest chapter; bank first).

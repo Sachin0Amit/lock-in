@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 07:33:41 (Asia/Kolkata)",
+  "generated": "2026-12-11 08:06:30 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -34468,7 +34468,7 @@
         "description": "The four-pole Java home (Core Java’s reference arc, Thinking in Java’s WHY pole, Effective Java’s idioms, Java Concurrency in Practice’s craft — all Drive-extracted). The JVM’s contract and the design bets priced; the fundamental structures with the primitives/references two-worlds lesson; objects — equals/hashCode PROVED inseparable and records; the type machinery — inheritance, interfaces, generics’ type-erasure honesty; exceptions, IO and the annotation wiring layer; the collections and streams census; concurrency — atomicity/visibility priced on a broken counter, the memory model’s happens-before, immutability’s escapes, executors; and the effective-idiom close. Cross-references Object-Oriented Programming (concepts), Operating Systems (concurrency theory) and Data Structures; hands off to Backend Engineering’s server ecosystem.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -35850,16 +35850,248 @@
             "number": 6,
             "slug": "the-collections-and-streams",
             "title": "The Collections and Streams",
-            "summary": "The standard library’s spine: the collections census (List/Set/Map implementations with their cost tables — Data Structures cross-referenced), iterators and the fail-fast discipline, streams as declarative data pipelines (map/filter/collect priced against the loop), and the Optional discipline named honestly.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Collections Census with Costs",
-              "Streams: Declarative Pipelines",
-              "Optional, Named Honestly"
+            "summary": "The library spine: the collections census with costs (the two-family split, the List/Set/Map censuses with their orders, the sorted trail walk, the O-table, the fail-fast trap, the equals/hashCode contract cashed), the streams as declarative pipelines (the lazy census, the roster priced with its terminals and groupings, the collectors, the EJ judgement), and the Optional honesty (the three factories, the findFirst walks, the consumption census, the anti-pattern census).",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "jav-collections-census-costs",
+                "number": "6.1",
+                "title": "The Collections Census with Costs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11392,
+                "readMins": 57,
+                "concepts": [
+                  "the roster outgrows the array: the library’s answer to which container for which job; the TWO-FAMILY SPLIT — the Collection family (List / Set / Queue) and the separate Map family (a Map is NOT a Collection; its keys arrive only through views)",
+                  "the List census: ArrayList (O(1) indexed get, O(n) middle insert, the grown-at-the-end array) versus LinkedList (O(1) at the ends, O(n) indexed access); the insertion order law (Asha, Bala, Chetan, Divya, Esha survives every ArrayList walk); the autoboxing warning (a List of Integer, never a List of int — the 4.3 two-worlds echo)",
+                  "the Set census: HashSet (O(1) contains, hash order) versus LinkedHashSet (insertion order) versus TreeSet (O(log n), the NavigableSet sorted walk); the 3.2 HashSet proof CASHED — equals/hashCode is the contract the sets ride, the two Kalsubai copies collapse to 1 entry with the override",
+                  "the Map census: HashMap (O(1) with the bucket story) versus TreeMap (O(log n), sorted keys) versus LinkedHashMap (insertion order); THE SORTED TRAIL WALK — a TreeMap keyed on altitude walks Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 (the 4,386-meter census; firstKey Rajgad, lastKey Kalsubai)",
+                  "the discipline close: the O-TABLE census (ArrayList get O(1) / middle-insert O(n); LinkedList ends O(1) / get O(n); HashSet contains O(1); TreeSet/TreeMap O(log n)); THE FAIL-FAST TRAP — a for-each remove throws ConcurrentModificationException, the Iterator’s own remove() the legal door; Iterable + for-each (the ch.2 loop was the iterator in disguise); the legacy doors (Vector, Stack, Hashtable — kept, never chosen new)"
+                ],
+                "objectives": [
+                  "place each club job on the right family (which Collection, when a Map)",
+                  "price ArrayList against LinkedList for a given access pattern",
+                  "recite the three sets’ orders and the three maps’ orders",
+                  "walk the sorted trail census cold (firstKey, lastKey, the 4,386-meter total)",
+                  "explain the fail-fast refusal and use the Iterator’s legal door"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "terms": 5,
+                  "callout": 7,
+                  "algorithm": 11,
+                  "figure": 3,
+                  "example": 2,
+                  "table": 5,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 25
+              },
+              {
+                "id": "jav-streams-declarative-pipelines",
+                "number": "6.2",
+                "title": "Streams: Declarative Pipelines",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9474,
+                "readMins": 47,
+                "concepts": [
+                  "the external loop priced: the for-each census of ch.2 was US walking the container; the stream hands the walk to the library; THE PIPELINE CENSUS: source → intermediate operations (filter, map, sorted — LAZY) → terminal operation (collect, forEach, count — the switch that runs everything)",
+                  "THE LAZINESS VERDICT: intermediates do NOTHING until the terminal runs — the pipeline is a recipe, not a computation; the recipe priced on the roster",
+                  "the roster priced the pipeline way: the guides filter — tier-G → 2 of 5 (Asha, Esha), fees 2,400 and 2,400, sum 4,800; the whole-roster terminals — count 5, fee sum 10,400 (the 5.2 file census reborn), honest mean 2,080; the ratings pipeline — mapToInt on {4, 5, 4, 5, 3} → sum 21, average 4.2",
+                  "the collectors: toList (an immutable List), joining (one String with a delimiter), groupingBy (a Map of lists), counting (a Long); THE GROUPING CENSUS: groupingBy city → Pune 2 (Asha, Chetan), Delhi 2 (Divya, Esha), Nashik 1 (Bala); Files.lines cashed from 5.2 (the roster file IS a stream source, lazy and close-managed)",
+                  "the craft close: the lambda cash from 4.2 (a one-abstract-method test per element); the sorted-versus-order verdict (sorted() pays O(n log n) once; a TreeSet pays O(log n) on every insert); parallelStream named with the item 48 caution; the EJ verdicts — item 45 use streams judiciously, item 46 prefer side-effect-free functions"
+                ],
+                "objectives": [
+                  "read a pipeline into its census (source, intermediates, terminal) and say when it runs",
+                  "predict the terminal outputs of the roster’s pipelines cold (2, 4,800, 5, 10,400, 2,080)",
+                  "build the grouping census by city and read back its buckets",
+                  "price laziness honestly: what a filter without a terminal does (nothing)",
+                  "choose loop or stream for a given walk and justify it with items 45/46"
+                ],
+                "prerequisites": [
+                  "jav-collections-census-costs"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 23,
+                  "table": 5,
+                  "terms": 2,
+                  "figure": 3,
+                  "algorithm": 10,
+                  "callout": 5,
+                  "example": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 11
+              },
+              {
+                "id": "jav-optional-named-honestly",
+                "number": "6.3",
+                "title": "Optional, Named Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9651,
+                "readMins": 48,
+                "concepts": [
+                  "the null problem priced: the old find-returns force every caller to remember the check; the forgotten check is the 3.3 NPE; the search that returns null is a contract the type system cannot see",
+                  "THE OPTIONAL VERDICT: a container that either holds a value or is empty — the type system carries the absence so the caller CANNOT forget; THE THREE FACTORIES: Optional.of (never null — the NPE at the factory door), Optional.ofNullable (the honest one), Optional.empty (the explicit absence)",
+                  "THE FINDFIRST WALKS: the first tier-G guide is Asha (the roster order holds); the first member from Delhi is Divya (the fourth is first); the first tier-M member is Chetan; a tier-Z search finds nothing — Optional.empty (NOT null, NOT an exception)",
+                  "the consumption census: isPresent / isEmpty (Java 11), ifPresent (the consumer rides the presence), orElse / orElseGet (the fallback priced on the tier-Z walk), orElseThrow (the exception door — the 5.1 classes reborn); the chaining: map (the transform rides the presence) and flatMap (the nested Optional collapses one level)",
+                  "the honesty close: the anti-pattern census — never .get() without the check, never a field, never a parameter; the EJ item 55 verdict: return optionals judiciously — never for fields, never for parameters, never as map keys; the primitives honesty: OptionalInt / OptionalDouble / OptionalLong (an Optional of Integer is a box)"
+                ],
+                "objectives": [
+                  "price the null-return world against the Optional box",
+                  "choose the right factory for a given value and predict the refusal",
+                  "route three searches through findFirst and predict the box each returns",
+                  "distinguish orElse from orElseGet and price both on the tier-Z walk",
+                  "recite the anti-pattern census and the EJ 55 verdict"
+                ],
+                "prerequisites": [
+                  "jav-collections-census-costs",
+                  "jav-streams-declarative-pipelines"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "terms": 4,
+                  "figure": 3,
+                  "callout": 6,
+                  "algorithm": 9,
+                  "table": 3,
+                  "example": 2,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "warn": 2,
+                  "exam": 2,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 16
+              },
+              {
+                "id": "jav-unit-6-completion-review",
+                "number": "6.R",
+                "title": "Unit 6 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9387,
+                "readMins": 47,
+                "concepts": [
+                  "the unit census: the collections spine (the two-family split, the censuses with their orders, the sorted walk Rajgad 1,318 → Harishchandragad 1,422 → Kalsubai 1,646 with the 4,386-meter census, the O-table, the fail-fast trap), the pipelines (the lazy census, the guides 2 of 5 / 4,800, the terminals 5 / 10,400 / 2,080, the grouping Pune 2 / Delhi 2 / Nashik 1, the ratings 21 / 4.2), the honesty box (the three factories, the findFirst walks Asha / Divya / Chetan, the anti-pattern census, EJ 55)",
+                  "the concept map walked edge by edge: the container → the order → the cost → the contract (the 3.2 cash) → the walk (Iterable) → the recipe (the stream) → the laziness → the collector → the absence (the Optional box) → the honesty; the map redrawn as a table: seat | the law it taught | the pinned witness",
+                  "the exam craft: the recognition (which collection for which job — five jobs priced), the predict-the-output (the pipeline: what runs, how many times; the laziness: a filter without a terminal does nothing), the find-the-bug (the for-each remove; the Optional.get blind; the mutable key) — the OCA/OCP registers named",
+                  "the week plan: one seat per day (3 days), the map redrawn, the doorstep on day 5",
+                  "the doorstep: ch.7 Concurrency: the JVM Craft — atomicity and visibility priced on a broken counter, the memory model’s happens-before, immutability and safe publication, the executors, the concurrent collections (this chapter’s census made thread-safe)"
+                ],
+                "objectives": [
+                  "recite the unit census seat by seat with every pinned number (4,386; 4,800; 10,400; 2,080; 21 / 4.2)",
+                  "walk the concept map and name each edge’s law",
+                  "solve the three exam question shapes cold (recognition, predict-the-output, find-the-bug)",
+                  "state the laziness verdict and its recipe-not-meal honesty",
+                  "say what chapter 7 adds to the census (the thread-safe collections)"
+                ],
+                "prerequisites": [
+                  "jav-collections-census-costs",
+                  "jav-streams-declarative-pipelines",
+                  "jav-optional-named-honestly"
+                ],
+                "sources": [
+                  "cs-jav-cj12e",
+                  "cs-jav-ej3e"
+                ],
+                "blockCounts": {
+                  "heading": 4,
+                  "para": 23,
+                  "table": 5,
+                  "callout": 4,
+                  "equation": 1,
+                  "algorithm": 4,
+                  "terms": 2,
+                  "example": 3,
+                  "figure": 2,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 4,
+                  "L3": 3
+                },
+                "exerciseQuestions": 11,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 39904
           },
           {
             "number": 7,
@@ -84476,13 +84708,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 629,
-      "totalLines": 577434,
+      "totalLines": 577421,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 534687,
+        "src/data/library (content model + books)": 534674,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -155947,35 +156179,112 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "4807b0b6ba82e8b7f964b72ef7551c8c63d86988",
+      "short": "4807b0b6",
+      "date": "2026-12-11 02:03",
+      "message": "progress: the union repair — csRun49 restored (dropped by the exam-gap lane's PROGRESS rewrite, caught at the RUN 50 union), csRun50 + chemistryRun10 + examGapRun12 all present; WORK_INVENTORY regenerated on the merged line",
+      "filesChanged": 1,
+      "insertions": 68,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 68,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "55d060af03791d85ee09503808398d4774b242c6",
+      "short": "55d060af",
+      "date": "2026-12-11 02:06",
+      "message": "cs: RUN 51 bank — jav ch.6 'The Collections and Streams': pins_jav6.py 50/50 ALL GREEN (the library spine: the two-family split Collection-List/Set/Queue vs Map, the List census ArrayList-vs-LinkedList, the Set census HashSet/LinkedHashSet/TreeSet with the 3.2 equals/hashCode proof cashed, the Map census with the sorted trail walk Rajgad 1,318 -> Harishchandragad 1,422 -> Kalsubai 1,646 = the 4,386-meter census with firstKey/lastKey, the O-table census, the fail-fast trap ConcurrentModificationException with the Iterator remove the legal door, Iterable + the for-each-in-disguise, the legacy doors; the streams — the lazy pipeline census source/intermediates/terminal, the guides filter 2 of 5 with fees 4,800, the whole-roster terminals count 5 / sum 10,400 / mean 2,080, the grouping census Pune 2 / Delhi 2 / Nashik 1, the ratings pipeline 21 / 4.2, the collect census toList/joining/groupingBy/counting, Files.lines cashed, EJ items 45/46/48; the Optional honesty — the three factories, findFirst Asha-the-first-guide / Divya-the-first-Delhi / Chetan-the-tier-M, the tier-Z empty verdict, the consumption census, the anti-pattern census never-get-blind/never-field/never-parameter, EJ item 55, the primitive Optionals — the engine caught 3 slips incl. a label carrying 3,964 where the census is 4,386, and 1 key collision re-pinned: 6.1 [0,3,1,1,4] / 6.2 [2,1,4,0,0] / 6.3 [4,0,3,2,2] / 6.R [3,4,0,1,2] against the 171-tuple ledger); COMMON_SPEC + four seat specs (ground: CJ ch.9 + EJ ch.7+55); book.ts ch.6 TOC repair (Unit 6 Completion Review appended, shelf census 1,258 -> 1,259, exam-coverage 767/767)",
+      "filesChanged": 10,
+      "insertions": 366,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/COMMON_SPEC.md",
+          "add": 63,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/pins-jav6.txt",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/spec-jav61.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/spec-jav62.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/spec-jav63.md",
+          "add": 22,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch06-wip/spec-jav6R.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_jav6.py",
+          "add": 161,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 152,
+    "chaptersWritten": 153,
     "chaptersInProgress": 0,
-    "lessonsWritten": 708,
-    "wordsAuthored": 5188465,
-    "termsDefined": 6982,
-    "quizItems": 3540,
-    "exerciseQuestions": 7941,
+    "lessonsWritten": 712,
+    "wordsAuthored": 5228369,
+    "termsDefined": 7046,
+    "quizItems": 3560,
+    "exerciseQuestions": 7970,
     "blockTotals": {
-      "para": 16305,
-      "callout": 4782,
-      "heading": 4799,
-      "list": 767,
-      "terms": 1036,
+      "para": 16407,
+      "callout": 4804,
+      "heading": 4818,
+      "list": 769,
+      "terms": 1049,
       "image": 67,
-      "equation": 986,
-      "figure": 2293,
-      "derivation": 1278,
-      "table": 1441,
-      "example": 2903,
-      "quiz": 708,
-      "exercises": 711,
+      "equation": 990,
+      "figure": 2304,
+      "derivation": 1279,
+      "table": 1459,
+      "example": 2912,
+      "quiz": 712,
+      "exercises": 715,
       "formula": 2287,
-      "algorithm": 297,
+      "algorithm": 331,
       "glossary": 2,
       "definition": 2
     }

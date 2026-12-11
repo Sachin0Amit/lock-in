@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (CS RUN 50 close: jav ch.5 4-of-4 — the book 5 of 9; chemistry RUN 10 ch.5 opened + anatomy exam-gap RUN 12 closed on the union line; the csRun49 entry restored — dropped by the exam-gap lane's PROGRESS rewrite, caught at the RUN 50 union)",
+ "updated": "2026-12-11 (CS RUN 51 close: jav ch.6 4-of-4 — the book 6 of 9)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4505,5 +4505,21 @@
   "repair": "TEN single-backslash escape corruptions caught by the orchestrator's post-swarm scan and fixed at the WIP source (9x $\\times$ eaten to TAB-imes across seat 41 prose, 1x \\end{cases} eaten to end{cases} in seat 42's cases equation) — the class promoted to a standing scan law in scripts/scan_cs49.py",
   "verdicts": "verify-cs-jav-ch04 167/167; scoped tsc 0; repo tsc: zero errors in java-programming (134 standing other-lane src residuals unchanged); lint 0 errors; lib:pack PASS 700 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on the prod-standalone server (the dev-server OOM law)",
   "next": "RUN 50: jav ch.5 'Exceptions, IO and Annotations' (bank first: pins_jav5.py + four seat specs; ground = CJ ch.7 + EJ ch.6+10)"
+ },
+ "csRun51": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close)",
+  "chapter": "java-programming ch.6 'The Collections and Streams'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 6 of 9 chapters, 26 lessons",
+  "bank": "55d060af (pushed clean first-try): pins_jav6.py 50/50 ALL GREEN (3 slips caught incl. a label carrying 3,964 where the census is 4,386; 1 key collision re-pinned), COMMON_SPEC + four seat specs (ground: CJ ch.9 + EJ ch.7+55), book.ts ch.6 TOC repair (shelf census 1,258 -> 1,259)",
+  "seats": {
+   "6.1": "SHIPPED — 11,392 words, 5 figures (the two-family tree, the sorted trail walk Rajgad 1,318 -> Harishchandragad 1,422 -> Kalsubai 1,646 with the 4,386-meter census, the drawn O-table; solution: the fail-fast timeline, the bucket-board cash)",
+   "6.2": "SHIPPED — 9,474 words, 5 figures (the pipeline board, the grouping map Pune 2 / Delhi 2 / Nashik 1, the two eras; solution: the laziness timeline, the fee-ladder pipeline)",
+   "6.3": "SHIPPED — 9,651 words, 5 figures (the absence carried, the findFirst walk with the tier-Z empty verdict, the consumption board; solution: the orElse fallback ladder, the flatMap collapse)",
+   "6.R": "SHIPPED — 9,387 words, 4 figures, 11 exercises (the unit concept map, the week plan; solution: the which-collection bench, the pipeline trace)"
+  },
+  "repair": "none — the unbreakable-token law taught in the seat prompts held (zero 390-overflow findings; the first chapter shipped e2e-clean on the first ride)",
+  "verdicts": "verify-cs-jav-ch06 164/164 ALL GREEN first ride; scoped tsc 0; lint 0; lib:pack PASS 712 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs51 ALL PASS 4 light + 2 dark on prod-standalone",
+  "next": "RUN 52: jav ch.7 'Concurrency: the JVM Craft' (FIVE seats: atomicity/visibility, the memory model, immutability/safe publication, executors + the concurrent census, the unit review; bank first: pins_jav7.py; ground = CJ ch.12 + JCiP)"
  }
 }
