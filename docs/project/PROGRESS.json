@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-11 (CS RUN 50 close: jav ch.5 4-of-4 — the book 5 of 9)",
+ "updated": "2026-12-11 (CS RUN 50 close: jav ch.5 4-of-4 — the book 5 of 9; chemistry RUN 10 ch.5 opened + anatomy exam-gap RUN 12 closed on the union line; the csRun49 entry restored — dropped by the exam-gap lane's PROGRESS rewrite, caught at the RUN 50 union)",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -4466,6 +4466,14 @@
   "research": "coverage census upkeep: mcat/fmge/usmle-step1 coverageDetail extended to the written ch.2 lessons (no new claims); adjacent upgrades (state-pscs, ioi, ntse-inspire) ride run 13; 64 exams / 50 researched",
   "pointer": "-> rotation slot 4 economics-commerce/macroeconomics ch.2 (ch.1 closed run 5)"
  },
+ "chemistryRun10": {
+  "date": "2026-12-11",
+  "fire": "05:35 IST chemistry lane (job 557871, trace cron-agent-loop-202612110805)",
+  "work": "CHEMISTRY RUN 10: the ch.4 debt-first riders PAID + ch.5 'Chemical Bonding at First Pass' OPENED — step-(a) trim banked (five-title spine, the Lewis cluster + octet-exception cluster folded into 5.1, Fajans into 5.2, coordinate+polar into 5.3, malleability+structure into 5.4, the Hybridisation leak trimmed), verify-first pin_check_fchem5.py 81/81 GREEN with six library-free pairwise-distinct keys (12030/23120/02013/30021/11302/02321 vs all 696 shipped), the real-book ground downloaded (ncert.nic.in kech104, pdftotext) + hydride-bp internet cross-check; the e2e battery 255/255 ALL GREEN (five ch.4 lessons x desktop/mobile/dark on the prod-standalone after the dev OOM — the build's static+public copies land at the wrong nested level, .next/standalone/lock-in/, fixed by copy), the VLM no-watermark sweep 17/17 rasters PASS (z-ai vision alive this fire), the amendment-16 SVG audit 5 real label defects caught + fixed (audits now 0/0/0/0/0); seats 5.1 (~6,674w) + 5.3 (7,561w) banked first-try green",
+  "wall": "5.2/5.4/5.5/5R died empty through TWO launch generations (the default swarm + the fast-tier relaunch, 8 empty deaths) — orchestrator-writes rides the next fire per the second-empty-death law; a mid-fire SNAPSHOT RESTORE rolled HEAD to 4ad99f0a (the lane's fifth) — ridden zero-loss (every bank was pushed before it hit; recovery = pull af4a92a9); the Commons raster route died (429 throttle + the thumb-size policy gate) — six ch.5 rasters (lewis/halite/diamond/copper/strider/specimens) ride the next fire",
+  "deferred": "ch.5 close rides RUN 11: four seats (orchestrator-writes sanctioned) + six rasters + assemble_fchem5.py + gen_fchem5_harnesses.py + verify-book-fchem5.ts + the full gate chain",
+  "status": "ch.5 IN-PROGRESS (2 of 6 seats banked); ch.1-4 COMPLETE"
+ },
  "csRun50": {
   "date": "2026-12-11",
   "fire": "owner-directed: author Java COMPLETE (push after each chapter close)",
@@ -4481,5 +4489,21 @@
   "repair": "the e2e noOverflow390 catch on 5.3: seven unbreakable 40+-char dotted-expression tokens (Guide.class.getAnnotation(LedCapable.class).maxSeats() et al.) in RichText fields reworded into worded reads at the WIP source per the Java-source law (code lines in scrollable algorithm blocks left as-is)",
   "verdicts": "verify-cs-jav-ch05 166/166; scoped tsc 0; lint 0; lib:pack PASS 708 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs50 ALL PASS 4 light + 2 dark — the WHOLE battery on the prod-standalone server from the start (the dev-OOM law applied proactively)",
   "next": "RUN 51: jav ch.6 'The Collections and Streams' (bank first: pins_jav6.py + four seat specs; ground = CJ ch.9 + EJ ch.7)"
+ },
+ "csRun49": {
+  "date": "2026-12-11",
+  "fire": "owner-directed: author Java COMPLETE (push after each chapter close); the standing directive paused DBMS at 2 of 10",
+  "chapter": "java-programming ch.4 'Inheritance, Interfaces, Generics'",
+  "shape": "WHOLE-CHAPTER CLOSE 4-of-4; the book IN PROGRESS: 4 of 9 chapters, 18 lessons",
+  "bank": "5da8a4ec (already pushed pre-swarm): pins_jav4.py 46/46 ALL GREEN, four keys banked-disjoint against the 163-tuple ledger [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4], COMMON_SPEC + four seat specs, book.ts ch.4 TOC repair (shelf census 1,256 -> 1,257)",
+  "seats": {
+   "4.1": "SHIPPED — 11,142 words, 5 figures (the parent rungs ladder, the dispatch arrow 1,920 vs the greyed 2,400, the abstract Trip shape with DayTrip 6,000 / Expedition 7,000; solution: the signature bench, the downcast gate)",
+   "4.2": "SHIPPED — 8,602 words, 5 figures (the contract plates with MAX_SEATS 24, the diamond of defaults forced to override, the sealed permits gate; solution: the refund ladder 100/50, the functional census plate)",
+   "4.3": "SHIPPED — 10,223 words, 5 figures (the two shelves, the erasure plate java.util.ArrayList, the PECS board; solution: the heap-pollution timeline, the generic-method walk)",
+   "4.R": "SHIPPED — 11,789 words, 4 figures, 12 exercises (the unit concept map, the week plan; solution: the predict-the-output trace, the exam-craft plate)"
+  },
+  "repair": "TEN single-backslash escape corruptions caught by the orchestrator's post-swarm scan and fixed at the WIP source (9x $\\times$ eaten to TAB-imes across seat 41 prose, 1x \\end{cases} eaten to end{cases} in seat 42's cases equation) — the class promoted to a standing scan law in scripts/scan_cs49.py",
+  "verdicts": "verify-cs-jav-ch04 167/167; scoped tsc 0; repo tsc: zero errors in java-programming (134 standing other-lane src residuals unchanged); lint 0 errors; lib:pack PASS 700 lessons (+4); exam-coverage 767/767; toc 4,023/4,023; e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on the prod-standalone server (the dev-server OOM law)",
+  "next": "RUN 50: jav ch.5 'Exceptions, IO and Annotations' (bank first: pins_jav5.py + four seat specs; ground = CJ ch.7 + EJ ch.6+10)"
  }
 }

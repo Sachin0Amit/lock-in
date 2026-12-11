@@ -1555,3 +1555,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-jav-ch05.ts
 !/scripts/e2e-cs50.sh
 !/tsconfig.jav-ch05.json
+
+# CHEMISTRY RUN 10: the ch.5 Commons raster pipeline (the route died this fire; rides RUN 11)
+!/scripts/fetch_fchem5_rasters.py

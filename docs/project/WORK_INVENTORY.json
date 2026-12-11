@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 07:31:31 (Asia/Kolkata)",
+  "generated": "2026-12-11 07:32:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -84475,14 +84475,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 628,
-      "totalLines": 573701,
+      "srcFilesTracked": 629,
+      "totalLines": 577434,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 530954,
+        "src/data/library (content model + books)": 534687,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -155744,6 +155744,142 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "9373008fdcf919bb5fc11aec2423c524c65549af",
+      "short": "9373008f",
+      "date": "2026-12-11 02:01",
+      "message": "cs-author: jav ch.5 closed 4-of-4 — 'Exceptions, IO and Annotations': 5.1 Checked versus Unchecked, Priced (10,511 words — the exception tree, the refund walk 500/250/refused on the Kalsubai seat, the catch-or-declare gate, the multi-catch, the ratings census 21/4.2 with the index-5 refusal, the EJ items 69/70/72/75/77 with the five standard doors), 5.2 try-with-resources and the IO Census (9,189 words — the roster file 5 lines fee-sum 10,400 mean 2,080, the byte/character doors, IOException checked, the old way's three failures, the reverse close order C-B-A, the suppressed rider, the Files/Path short doors), 5.3 Annotations: the Wiring Layer (9,360 words — the naming-pattern lie 3-spelled-2-meant, the four standing annotations cashed, @interface LedCapable maxSeats 24, the reflection read Guide-true/Trekker-false, the SOURCE/CLASS/RUNTIME retention ladder, EJ items 39/40/41), 5.R the Unit 5 Completion Review (11,002 words, 12 exercises — the concept map, the exam craft in three shapes, the week plan, the ch.6 doorstep); quiz keys [3,2,0,4,1]/[4,3,0,1,2]/[4,3,2,0,1]/[3,4,2,1,0] banked-disjoint (re-pinned from the LAST 8 free all-distinct permutations after 4 first-guess collisions); verify-cs-jav-ch05 166/167 ALL GREEN, scoped tsc 0, lint 0, lib:pack PASS 708 lessons (+4), exam-coverage 767/767, toc 4,023/4,023, e2e-cs50 ALL PASS 4 light + 2 dark with the WHOLE battery on prod-standalone (the dev-OOM law applied proactively); the seven unbreakable 40+-char dotted-expression tokens in 5.3's RichText reworded at the WIP source after the noOverflow390 catch; the book stands 5 of 9 chapters, 22 lessons; pointer -> RUN 51 jav ch.6 'The Collections and Streams'",
+      "filesChanged": 25,
+      "insertions": 8443,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 373,
+          "del": 32
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav51-a.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav51-b.ts",
+          "add": 229,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav51-c.ts",
+          "add": 503,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav52-a.ts",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav52-b.ts",
+          "add": 245,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav52-c.ts",
+          "add": 380,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav53-a.ts",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav53-b.ts",
+          "add": 220,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav53-c.ts",
+          "add": 440,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav5R-a.ts",
+          "add": 230,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav5R-b.ts",
+          "add": 202,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch05-wip/part-jav5R-c.ts",
+          "add": 407,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs50.py",
+          "add": 216,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs50.sh",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs50.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch05.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 8,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-05.ts",
+          "add": 3732,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
