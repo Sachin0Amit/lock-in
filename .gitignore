@@ -1550,3 +1550,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-anat-22.page.js
 !/scripts/e2e-anat-23.page.js
 !/scripts/e2e-anat-24.page.js
+
+# CHEMISTRY RUN 10: the ch.5 Commons raster pipeline (the route died this fire; rides RUN 11)
+!/scripts/fetch_fchem5_rasters.py
