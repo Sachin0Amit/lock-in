@@ -4711,3 +4711,16 @@ Plus the key-tuple scan: [4,0,2,1,3], [2,1,4,3,0], [0,3,1,4,2] already shipped e
 **E2E:** e2e-cs49.sh — 4.1/4.2/4.3/4R light-1280 ALL PASS (quizClicked 5 each on the pinned keys, KaTeX 0 errors, svgs 5/5, 5/5, 5/5, 4/4 rendered, no overflow at 1280 or 390, console clean); the dev server OOM-died mid-battery (four in-script restarts; the dark pages never loaded) — the dark passes re-ridden per the RUN 46 law on the prod-standalone server (e2e-cs49-dark.sh: bun run build + standalone start): dark 4.2 (5/5 svgs) and dark 4R (4/4 svgs) ALL PASS, darkClass true, no overflow.
 
 **Ledgers:** PROGRESS.json += csRun49; WORKLOG += the run; DETAILED_LOG += this entry; WORK_INVENTORY regenerated; the 12 part files committed TRACKED; CS_AUTHORING_POINTER → RUN 50 (jav ch.5 'Exceptions, IO and Annotations' — bank first: pins_jav5.py + four seat specs + TOC repair; ground = CJ ch.7 + EJ ch.6+10; then the swarm, assembly, gates, push).
+### 2026-12-11 — exam-gap RUN 12 detail (anatomy ch.2 'The Upper Limb')
+
+FIRE: job 555249, 07:20:01 +08 (the MANUAL-RUN LAW authorized the off-schedule delivery; full protocol run regardless of the wall clock).
+PULL: anonymous ls-remote 7038d8e7 vs local HEAD c21510be -> local BEHIND (ancestor) -> 44 strays (cellbio-ch02/cg-ch02/mech-ch04/fm-8.2 stale duplicates + ledger mods, all already shipped remotely) tarred to /tmp/strays-run12-555249 then removed; reset --hard to 7038d8e7; status clean.
+STATE: pointer current = anatomy ch.2 (the payload's shape stale — pointer-first law applied); sibling collision check NEGATIVE across RESUME/CS/ENG/HSS/PHYSICS/CHEMISTRY/FIGURES pointers.
+PINS: pin_check_anat201.py 53/53 (segment censuses, muscle censuses, the 1.5 exception arithmetic, tunnel 10, fossa TAN, injury registers, vascular ladders, the vein register; keys vs live census).
+SEATS: 12-a (anat201, 74,611B part + 18,028B engine, 64/64, 6,920w), 12-b (anat202, 76,255B, 81/81, 6,923w), 12-c (anat203, 78,444B, 55/55, 6,954w) — first-try; 12-d died empty twice (zero staged remains), fast-tier amendment-5 relaunch landed (anat204, 72,161B, 54/54, 6,811w).
+CRAFT: orchestrator inserted derivation+formula blocks into 2.1 (walk 22-station census), 2.2 (1.5 ledger), 2.4 (1-2-3 ladder) at source anchors; engines 254 checks re-green; assembler re-run (fallback to the shipped summary on the already-swapped tree).
+ASSEMBLY: ch-02.ts 303,672B / 3,073 lines; book.ts STATUS -> run-12 IN-PROGRESS block (8 written / 2 complete chapters / 6 planned).
+E2E: the battery pattern gained (a) a per-lesson curl pre-warm (route compile server-side) and (b) a hydration-stability poll (section count stable, non-zero) after two OOM dev-server deaths; final: 180 PASS / 0 FAIL on the PROD standalone.
+AUDIT: 42 raw findings; 4 fixed (2.1 svg3 artery ring r 44->55 + ties; 2.3 svg0 label x-1, svg1 palm-cue relocated, svg3 viewBox 428->440); 37 stand on 2.2/2.4 as the committed finding JSONs — the run-13 debt-first rider.
+RESEARCH: registry census upkeep (3 anatomy entries' coverageDetail + ch.2 lessons + updated line); SOURCE_LOG run-12 block; adjacent upgrades deferred.
+SHIP: WORKLOG/DETAILED_LOG/PROGRESS/SOURCE_LOG/POINTER/WORK_INVENTORY/.gitignore whitelist; explicit adds; run-end push (recorded below, no token).

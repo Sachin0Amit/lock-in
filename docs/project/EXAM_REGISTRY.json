@@ -1,7 +1,7 @@
 {
  "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
  "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
- "updated": "2026-12-11 (run 11: state-cets upgraded adjacent->researched from the official cetcell.mahacet.org 2026 syllabus PDF + brochure; 64 exams / 50 researched)",
+ "updated": "2026-12-11 (exam-gap lane run 12: the anatomy coverage census (mcat / fmge / usmle-step1) extended to the four WRITTEN ch.2 lessons; no new exams this fire — the authoring unit did not close early, so the adjacent-entry upgrades (state-pscs, ioi, ntse-inspire) ride the next fire; 64 exams / 50 researched)",
  "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
  "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
  "exams": [
@@ -1032,7 +1032,7 @@
    "category": "medical-entrance",
    "conductor": "AAMC",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract)",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: scope verified against the AAMC-corroborated content frame — the MCAT tests biological/biochemical, chemical/physical and psychological foundations; GROSS ANATOMY IS NOT A DEDICATED MCAT DOMAIN: the exam reaches this chapter's ground only through its organ-system passages. The anatomy book serves MCAT indirectly (the position/plane language in bio-passage framing); the physiology register belongs to the medical-physiology book per the shelf's no-duplication contract); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground)",
    "mathSection": "-",
    "mathUnits": [],
    "coverageMap": [
@@ -1049,6 +1049,17 @@
       "anat-the-surgical-safety-honesty"
      ],
      "examUnit": "Biological foundations passages (indirect: the anatomical language of the bio/biochem frames)"
+    },
+    {
+     "book": "anatomy",
+     "chapter": 2,
+     "lessons": [
+      "anat-the-plexus-walked-once",
+      "anat-the-compartment-and-territory-honesty",
+      "anat-the-nerve-injury-registers-priced",
+      "anat-the-vascular-register-named"
+     ],
+     "examUnit": "Biological foundations passages (indirect ground; the limb's nerve-territory and injury registers serve passage framing)"
     }
    ],
    "note": "upgraded from not-applicable at run 4 with the honest indirect-scope verdict (AAMC frame; no dedicated anatomy domain)"
@@ -1588,7 +1599,7 @@
    "category": "medical-licensure",
    "conductor": "NBEMS (National Board of Examinations in Medical Sciences)",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground)",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: the NBEMS screening test for foreign medical graduates runs twice yearly; the syllabus spans 19 MBBS subjects in two papers — Part A pre-clinical + para-clinical (ANATOMY FIRST AMONG THE PRE-CLINICAL), Part B clinical; anatomy-1 'The Language and the Planes' closes the language/planes/regions entry ground); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground)",
    "coverageMap": [
     "anatomy"
    ],
@@ -1603,6 +1614,17 @@
       "anat-the-surgical-safety-honesty"
      ],
      "examUnit": "Pre-clinical: Anatomy (the professional register: position, terms, planes, regions, quadrants)"
+    },
+    {
+     "book": "anatomy",
+     "chapter": 2,
+     "lessons": [
+      "anat-the-plexus-walked-once",
+      "anat-the-compartment-and-territory-honesty",
+      "anat-the-nerve-injury-registers-priced",
+      "anat-the-vascular-register-named"
+     ],
+     "examUnit": "Pre-clinical: Anatomy — the upper limb (plexus 5-3-6-3-5, compartments + the 1.5 exception, the nerve-injury registers, the vascular register)"
     }
    ],
    "note": "added at run 4 from NBEMS + corroboration (Collegedunia/Shiksha/PW 2026 syllabus pages name Anatomy first in the pre-clinical register)"
@@ -1614,7 +1636,7 @@
    "category": "medical-licensure",
    "conductor": "NBME / FSMB (the USMLE program)",
    "status": "researched",
-   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes)",
+   "researched": "2026-11-30 (exam-gap lane run 4, the medical-sciences flagship duty: verified from usmle.org official materials — Step 1 is constructed from an INTEGRATED CONTENT OUTLINE organizing basic-science material along two dimensions, organ system and physician task; foundational science is assessed within the organ-system domains; image-based stems open with the plane/region/anatomical-language ground this chapter closes); 2026-12-11 (exam-gap lane run 12: the coverage census extended to the WRITTEN anatomy ch.2 'The Upper Limb' — the written-lesson set now carries the plexus/compartments/injuries/vessels ground)",
    "coverageMap": [
     "anatomy"
    ],
@@ -1629,6 +1651,17 @@
       "anat-the-surgical-safety-honesty"
      ],
      "examUnit": "Foundational science within the organ-system domains (the plane/region language of image-based stems)"
+    },
+    {
+     "book": "anatomy",
+     "chapter": 2,
+     "lessons": [
+      "anat-the-plexus-walked-once",
+      "anat-the-compartment-and-territory-honesty",
+      "anat-the-nerve-injury-registers-priced",
+      "anat-the-vascular-register-named"
+     ],
+     "examUnit": "Foundational science within the organ-system domains (musculoskeletal/skin + neuroanatomy: the brachial plexus, compartments, injury postures, limb vessels)"
     }
    ],
    "note": "added at run 4 from usmle.org (Step 1 content outline and specifications pages)"

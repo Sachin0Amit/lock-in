@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-11 (RUN 11: rotation slot 2 biology/cell-biology ch.2 'The Prokaryotic Architecture' CLOSED COMPLETE 4 of 4 — the book stands 8 written / 3-9 planned; the wall-and-Gram register added as lesson 2.2 per the exam-gap mandate, recorded don't-trim; pointer -> slot 3 medical-sciences/anatomy ch.2 'The Upper Limb')",
+ "updated": "2026-12-11 (RUN 12: rotation slot 3 medical-sciences/anatomy ch.2 'The Upper Limb' CLOSED COMPLETE 4 of 4 — 27,608 words; the book stands 8 written / ch.3-8 planned; DEBT-FIRST RIDER recorded: the amendment-16 zero-overlap audit still carries 37 findings on the 2.2/2.4 figures (the fixer seats died empty 3x on the degraded-gateway wall) — run 13 clears them to 0 and re-gates FIRST, then takes slot 4 economics-commerce/macroeconomics ch.2)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -84,13 +84,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "anatomy",
+  "book": "macroeconomics",
   "chapter": 2,
-  "title": "The Upper Limb",
-  "discipline": "medical-sciences (rotation slot 3 — re-derived from the book plan at STATE time)",
-  "why": "NEET PG / USMLE Step 1 / FMGE / NEXT ground (the upper limb is a first-week anatomy staple in every medical curriculum), the anatomy book's second exam-gap chapter (run 4 closed ch.1 'The Language and the Planes')",
-  "plannedLessons": "per the anatomy book's ch.2 plan (check src/data/library/books/medical-sciences/anatomy/book.ts at STATE time; author the WHOLE ch.2 whole-chapter swarm per the protocol)",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (no dedicated medical lane: zero sibling risk) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback; the run-10 four-seat first-try and run-11 part-only-restart precedents noted) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly — the route gates serve from the packed database. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh knows anat-*."
+  "title": "(re-derive at STATE time — the book plan's ch.2)",
+  "discipline": "economics-commerce (rotation slot 4 — re-derived from the book plan at STATE time)",
+  "why": "CUET economics / UGC-NET / IES ground (macroeconomics ch.1 'National Income' closed in run 5; the book advances one chapter per visit)",
+  "plannedLessons": "per the macroeconomics book's ch.2 plan (check src/data/library/books/economics-commerce/macroeconomics/book.ts at STATE time; author the WHOLE ch.2 whole-chapter swarm per the protocol)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (no dedicated econ lane: zero sibling risk) -> RIDERS FIRST this fire: clear the 37 SVG-overlap audit findings on anatomy 2.2/2.4 (docs/research/anatomy-ch02-wip/anat-the-*.json hold the finding lists; fix at source, re-audit to 0, re-assemble, re-gate) -> then verify-first pin engine -> one self-contained SPEC per lesson -> the swarm -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty (the deferred adjacent upgrades: state-pscs, ioi, ntse-inspire) -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh knows anat-* and macro-*."
  },
  "queue": [
   {
@@ -108,14 +108,6 @@
    "chapter": 2,
    "title": "(see the book plan)",
    "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances one chapter per visit"
-  },
-  {
-   "rotationSlot": 4,
-   "discipline": "economics-commerce",
-   "book": "macroeconomics",
-   "chapter": 2,
-   "title": "(see the book plan)",
-   "note": "CUET/UGC-NET/IES ground - the macro book advances (ch.1 closed in run 5)"
   },
   {
    "rotationSlot": 6,
@@ -212,6 +204,11 @@
    "run": 11,
    "date": "2026-12-11",
    "what": "STEP 0: remote == local HEAD c21510be, tree clean; the task text's stale RUN-3 shape superseded by the pointer (the run-5 precedent). STATE: slot-2 collision checks NEGATIVE (no biology lane; the figures lane on fm 8.x). THE UNIT: biology/cell-biology ch.2 'The Prokaryotic Architecture' CLOSED COMPLETE 4 of 4 — 2.1 'The Nucleoid and the Ribosomes' (9,906 words, engine 57/57 orchestrator-built after the part-only relaunch; key [2,1,0,2,3]; the genome 4,639,221 bp -> 1.58 mm folded ~790x, the 70S census 2.5/1.6/0.9 MDa + 1,542/2,904/120 nt), 2.2 'The Wall and the Gram Stain' (9,530 words, 115/115, key [0,4,1,0,3]; THE EXPANSION LESSON the book plan's three lines left the wall/Gram register homeless — added per the exam-gap mandate; the NAG-NAM beta-1,4 craft, the 20-80 vs 2-7 nm ledger, the 1884 four-step stain, the 10-genre census), 2.3 'Attachment and Motion' (6,015 words, 55/55, key [3,3,0,1,4]; ORCHESTRATOR-WRITTEN after two empty seat deaths; the ring census L/P/MS/C vs MS/C, 18,000 rpm, 12.5 body lengths/s, run-and-tumble), 2.4 'The Plasmid and the Endospore' (8,118 words, 118/118, key [1,0,4,2,2]; F 2.16% / ColE1 6,646 / pUC18 28.9% copy arithmetic, Cohn 1876, Ca-DPA 5-15%, the 121 C autoclave, one-in-one-out); 33,569 chapter words; pin_check_cell201 123/123 GREEN pre-prose (the four keys library-fresh repeated-digit tuples — the pool's last distinct-digit permutation reserved for statistics ch.4); assemble_cellbio2.py -> ch-02.ts 379,338 chars + book.ts swap (8 written / 3-9 planned); verify-cellbio-ch02 71/71; gates: lint 0, tsc 0, pack v5 691 written (+4 exactly), routes 200 x4 (prod standalone after two dev-OOM deaths; THE KATEX-NON-STRING CATCH — the bulk x:->text: fix mangled latex:->latetext:, caught by a server-side block bisect, fixed at source, repacked), SVG audit 18 svgs / 0 issues after the 9-finding cycle, e2e-cellbio2 192 PASS / 0 FAIL (quiz 5/5 live x12, dark clean, floors calibrated 46/24/7/46 -> 25/20/6/20), coverage 814/814, toc 4023/4023; the gateway wall 2-of-4 empty again but the part-only relaunch + orchestrator-writes ladder carried all four lessons; RESEARCH DUTY: state-cets upgraded adjacent->researched from the official cetcell.mahacet.org 2026 syllabus PDF + brochure (the PCB Biology paper verbatim), 64 exams / 50 researched; NEXT: rotation slot 3 medical-sciences/anatomy ch.2 'The Upper Limb'"
+  },
+  {
+   "run": 12,
+   "date": "2026-12-11",
+   "what": "STEP 0 pull-first: local BEHIND -> strays backed up + reset --hard onto 7038d8e7; the payload's RUN 3 SHAPE was stale — the live pointer's current (slot 3 anatomy ch.2) governed; collision check NEGATIVE. THE UNIT: anatomy ch.2 'The Upper Limb' CLOSED COMPLETE 4/4 — 27,608 words (2.1 6,920w 64/64; 2.2 6,923w 81/81; 2.3 6,954w 55/55; 2.4 6,811w 54/54 via the amendment-5 third relaunch after two empty deaths); pin_check_anat201 53/53 pre-prose; keys 43120/14204/04124/41031 library-fresh against the LIVE 398-key census (one free permutation total); orchestrator craft pass: +1 derivation +1 formula per lesson where floors lacked (2.1/2.2/2.4), engines re-green; verify-anat-ch02 80/80; pack 695 written (+4); routes 200 x4; e2e-anat2 180 PASS/0 FAIL (12 passes incl. dark + 390px); lint 0; tsc 0 repo-wide; coverage 826/826; toc 4023/4023; RESEARCH DUTY: the anatomy coverage census (mcat/fmge/usmle-step1) extended to the written ch.2 lessons; adjacent upgrades deferred per the remainingResearch rule; THE DEBT: 37 zero-overlap audit findings remain on 2.2/2.4 (fixer seats died empty 3x on the degraded-gateway wall) — run 13 clears them FIRST"
   }
  ]
 }

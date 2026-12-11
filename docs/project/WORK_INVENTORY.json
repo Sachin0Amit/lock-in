@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-11 06:55:33 (Asia/Kolkata)",
+  "generated": "2026-12-11 07:00:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -72086,21 +72086,8 @@
               "The Octet Rule",
               "The Ionic Dress",
               "The Covalent Ledger",
-              "Hydrogen’s Weak Glue",
-              "Fajans' Rules",
-              "Lewis Symbols",
-              "Significance of Lewis Symbols",
-              "Representation of Lewis Symbols",
-              "The Coordinate (Dative) Bond",
-              "Expanded Octet",
-              "Other Drawbacks of the Octet Theory",
-              "Why Helium Molecule (He₂) is not Formed",
-              "Introduction to bonding",
               "Metallic Bonding",
-              "Concept of Hybridisation",
-              "Structure and Bonding",
-              "Polar and Nonpolar Molecules",
-              "Malleability and cohesive force"
+              "Hydrogen’s Weak Glue"
             ],
             "lessons": [],
             "words": 0
@@ -78043,7 +78030,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -78310,16 +78297,249 @@
             "slug": "upper-limb",
             "title": "The Upper Limb",
             "summary": "The arm’s register: the brachial plexus’s roots-trunks-cords-divisions architecture walked once (the landmark pattern that makes it learnable); the shoulder’s joint-and-rotator-cuff craft; the arm’s forearm’s compartments with the nerve-and-artery honesty (the median, ulnar and radial nerves’ territories); the hand-and-intrinsic register (the thenar-and-hypothenar eminences, the flexor synovial sheaths with the infection-spread consequence); the nerve-injury registers priced for the clinic (the Erb’s Klumpke’s palsies, the carpal tunnel, the ulnar nerve’s funny-bone honesty, the radial nerve’s Saturday-night palsy); and the vascular register (the brachial artery’s pressure point, the venous drainage-and-cubital craft).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Plexus Walked Once",
-              "The Compartment-and-Territory Honesty",
-              "The Nerve-Injury Registers Priced",
-              "The Vascular Register Named"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-plexus-walked-once",
+                "number": "2.1",
+                "title": "The Plexus Walked Once",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7117,
+                "readMins": 36,
+                "concepts": [
+                  "brachial plexus",
+                  "roots trunks divisions cords branches",
+                  "Erb’s point",
+                  "MARMU terminal branches",
+                  "anterior and posterior divisions",
+                  "axillary artery second part"
+                ],
+                "objectives": [
+                  "Walk the brachial plexus once, out loud, in the 5-3-6-3-5 order without a diagram.",
+                  "Name the composition of each trunk and mark Erb’s point as the C5 + C6 junction.",
+                  "Use the axillary artery’s second part as the datum that names the 3 cords and orders the 5 terminal branches.",
+                  "Build the cord-to-branch ledger from memory: each cord names exactly 2 outputs, and only the median has 2 roots.",
+                  "Avoid the three classic traps: bone-based cord naming, the median’s single-root myth, and miscounting the walk."
+                ],
+                "prerequisites": [
+                  "anat-the-position-and-the-terms-by-drill"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 22,
+                  "callout": 4,
+                  "figure": 5,
+                  "terms": 2,
+                  "table": 2,
+                  "example": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "anat-the-compartment-and-territory-honesty",
+                "number": "2.2",
+                "title": "The Compartment-and-Territory Honesty",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7101,
+                "readMins": 36,
+                "concepts": [
+                  "compartment",
+                  "musculocutaneous nerve",
+                  "median nerve",
+                  "ulnar nerve",
+                  "carpal tunnel",
+                  "cubital fossa"
+                ],
+                "objectives": [
+                  "State the compartment principle and name the two muscle families that every level of the limb wraps in fascia",
+                  "Count the arm’s sleeves: 3 anterior muscles under the musculocutaneous nerve against 1 three-headed posterior muscle under the radial",
+                  "Build the forearm’s 4+1+3 ladder and deduce the 1.5-muscle ulnar concession from the median territory of 6.5",
+                  "Audit the carpal tunnel’s 10-structure census and the cubital fossa’s TAN order without looking",
+                  "Map any muscle to its compartment, nerve and artery before predicting what a deficit must look like"
+                ],
+                "prerequisites": [
+                  "anat-the-plexus-walked-once"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "callout": 4,
+                  "figure": 5,
+                  "terms": 1,
+                  "derivation": 1,
+                  "formula": 1,
+                  "table": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "exam": 1,
+                  "warn": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 5
+              },
+              {
+                "id": "anat-the-nerve-injury-registers-priced",
+                "number": "2.3",
+                "title": "The Nerve-Injury Registers Priced",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6954,
+                "readMins": 35,
+                "concepts": [
+                  "Erb’s palsy",
+                  "Klumpke’s palsy",
+                  "wrist drop",
+                  "carpal tunnel",
+                  "Froment’s sign",
+                  "hand sensory territories"
+                ],
+                "objectives": [
+                  "Name the four lesion levels of the plexus ladder and apply the level-plus-territory rule to name the posture",
+                  "Derive the five components of the waiter’s-tip posture from the lost C5-C6 register rather than reciting them",
+                  "Distinguish the two trunk palsies: Erb’s upper-trunk posture versus Klumpke’s lower-trunk claw with Horner’s rider",
+                  "Explain the wrist drop with the triceps spared, and the carpal tunnel’s thenar wasting with the palmar cutaneous escape",
+                  "Price the ulnar paradox and state the hand’s sensory census as 3.5 + 1.5 = 5.0 digits"
+                ],
+                "prerequisites": [
+                  "anat-the-plexus-walked-once",
+                  "anat-the-compartment-and-territory-honesty"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 7,
+                  "callout": 4,
+                  "figure": 4,
+                  "terms": 2,
+                  "example": 2,
+                  "derivation": 1,
+                  "table": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-vascular-register-named",
+                "number": "2.4",
+                "title": "The Vascular Register Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7015,
+                "readMins": 35,
+                "concepts": [
+                  "axillary artery branches",
+                  "brachial artery",
+                  "cubital fossa",
+                  "cephalic vein",
+                  "basilic vein",
+                  "median cubital vein"
+                ],
+                "objectives": [
+                  "Name the six axillary branches in the 1-2-3 ladder behind pectoralis minor and say which part gives each.",
+                  "Trace the brachial artery from the lower border of teres major to its cubital bifurcation into radial and ulnar terminals.",
+                  "Use the pressure-point rule to explain how the brachial artery is compressed against the humerus shaft on the medial arm.",
+                  "Distinguish the cephalic and basilic vein majors and the fascia-tethered median cubital crossing at the venipuncture register.",
+                  "Walk the limb’s whole venous return from the dorsal arch to the axillary-into-subclavian handover at the first rib."
+                ],
+                "prerequisites": [
+                  "anat-the-compartment-and-territory-honesty"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 18,
+                  "callout": 4,
+                  "derivation": 1,
+                  "formula": 1,
+                  "figure": 5,
+                  "terms": 2,
+                  "table": 2,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 28187
           },
           {
             "number": 3,
@@ -84017,14 +84237,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 626,
-      "totalLines": 566905,
+      "srcFilesTracked": 628,
+      "totalLines": 573713,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 524158,
+        "src/data/library (content model + books)": 530966,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -154662,34 +154882,555 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fddbf345fc608f0340ac2a581fa519bb89cda0b4",
+      "short": "fddbf345",
+      "date": "2026-12-11 00:50",
+      "message": "CHEMISTRY RUN 10 riders: the ch.4 debt PAID — e2e battery 255/255 ALL GREEN (five lessons x desktop/mobile/dark on the prod-standalone after the dev OOM; the build's static+public copies land at the wrong nested level (.next/standalone/lock-in/) — copied into place and the hydration wall died, all chunks+images 200), the VLM no-watermark sweep 17/17 rasters PASS (z-ai vision alive this fire, no 401), and the amendment-16 SVG overlap audit caught five real label defects (period-lengths viewBox clip, the K-card shell-4 label crossing the address box, the noble-card He small print riding the family title, the halogen-pull annotation over the 114 read-out) — all five fixed at the part sources and mirrored to shipped ch-04.ts, harnesses 34/34 x2, verify-book-fchem4 93/93, pack v31 repacked, audits 0/0/0/0/0",
+      "filesChanged": 12,
+      "insertions": 605,
+      "deletions": 10,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem402.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/fchem-ch04-wip/part-fchem404.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "scripts/audit-fchem-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-41.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-42.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-43.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-44.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-4R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem4.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem4_e2e.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-04.ts",
+          "add": 5,
+          "del": 5
+        }
+      ]
+    },
+    {
+      "sha": "b880acf8f75e41ea05d181eaf8b6879f56002de9",
+      "short": "b880acf8",
+      "date": "2026-12-11 00:51",
+      "message": "CHEMISTRY RUN 10 step-(a): ch.5 'Chemical Bonding at First Pass' plannedLessons trimmed at the chapter open — the honest five-title spine kept (The Octet Rule / The Ionic Dress / The Covalent Ledger / Metallic Bonding / Hydrogen's Weak Glue) — the Lewis-symbols cluster (3 titles) and the octet-exception cluster (Expanded Octet / Other Drawbacks / Why He2 is not Formed) folded into 5.1, Fajans' Rules folded into 5.2, the coordinate bond + polar-molecule pair folded into 5.3, malleability + structure-and-bonding folded into 5.4, and the Drive-TOC leak 'Concept of Hybridisation' trimmed (the deeper inorganic/physical register outside the chapter's own summary contract); the 5.R unit-review seat rides the chapter plan",
+      "filesChanged": 1,
+      "insertions": 13,
+      "deletions": 15,
+      "files": [
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 13,
+          "del": 15
+        }
+      ]
+    },
+    {
+      "sha": "0ed7d92be54e5d6b69427f82b0772eaa0185c50c",
+      "short": "0ed7d92b",
+      "date": "2026-12-11 00:59",
+      "message": "CHEMISTRY RUN 10 verify-first bank: pin_check_fchem5.py 81/81 ALL GREEN pre-prose (the Born-Haber NaCl census -411.2, the bond-energy arithmetic -184/-92, the order/length ladder, the valence + formal-charge censuses, the octet-exception census 4/6/10/12 + odd-electron 11/17/19, the dEN ladders, the lattice direction with the model-overshoot honesty, the ionic/molecular property ladder, the metallic registers, the two hydride bp ladders with the anomaly, the ice 4-bond census, six library-free pairwise-distinct quiz keys 12030/23120/02013/30021/11302/02321 via scripts/fchem5_key_census.ts against all 696 shipped lessons) — SPEC_CORE + six seat briefs banked; SOURCE_LOG + the kech104 real-book register (ncert.nic.in download, pdftotext) + the hydride-bp internet cross-check + the J.D. Lee survey register",
+      "filesChanged": 11,
+      "insertions": 371,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/SPEC_CORE.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/pin_check_fchem5.py",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem501.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem502.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem503.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem504.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem505.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/spec-fchem5R.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "scripts/fchem5_key_census.ts",
+          "add": 34,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ea0e3d9228f27eba2eed1f5324bc39a9960e2ca2",
+      "short": "ea0e3d92",
+      "date": "2026-12-11 01:26",
+      "message": "cs-author: jav ch.4 closed 4-of-4 — 'Inheritance, Interfaces, Generics': 4.1 The Constructor Chain Traced (11,142 words — the parent-rungs ladder with super first, the Guide discount 2,400 x 0.8 = 1,920 both, the dispatch verdict on the actual object, the abstract Trip with DayTrip 6,000 / Expedition 7,000, the downcast gate, super.equals first), 4.2 Interfaces and Default Methods (8,602 words — the contract plates with canLead and MAX_SEATS 24, refundPercent(8) = 100 / (3) = 50, the diamond of defaults must-override with Refundable.super delegation, the functional census, the sealed permits gate), 4.3 Generics: the Type-Erasure Honesty (10,223 words — the two shelves, THE ERASURE VERDICT both java.util.ArrayList at runtime, the two-sided honesty compiler-checks/JVM-forgets, the raw-type 2004 warning, PECS, the generic method, the heap pollution), 4.R the Unit 4 Completion Review (11,789 words, 12 exercises — the concept map, the exam craft in three shapes, the week plan, the ch.5 doorstep); quiz keys [1,0,3,4,4]/[3,4,2,1,2]/[1,3,4,0,1]/[0,2,4,1,4] banked-disjoint against the 163-tuple ledger; TEN single-backslash escape corruptions (9x \\times eaten to TAB-imes, 1x \\end{cases} eaten) caught by the orchestrator's scan and fixed at the WIP source — the class promoted to the standing scan law; verify-cs-jav-ch04 167/167 ALL GREEN, scoped tsc 0, lint 0, lib:pack PASS 700 lessons (+4), exam-coverage 767/767, toc 4,023/4,023, e2e-cs49 4 light ALL PASS + dark 4.2/4R ALL PASS on prod-standalone (the dev-server OOM law); the book stands 4 of 9 chapters, 18 lessons; pointer -> RUN 50 jav ch.5 'Exceptions, IO and Annotations'",
+      "filesChanged": 26,
+      "insertions": 8465,
+      "deletions": 61,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 301,
+          "del": 34
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-a.ts",
+          "add": 214,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-b.ts",
+          "add": 253,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav41-c.ts",
+          "add": 499,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-a.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-b.ts",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav42-c.ts",
+          "add": 397,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-a.ts",
+          "add": 218,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-b.ts",
+          "add": 206,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav43-c.ts",
+          "add": 485,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-a.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-b.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/jav-ch04-wip/part-jav4R-c.ts",
+          "add": 388,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_cs49.py",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs49-dark.sh",
+          "add": 59,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs49.sh",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs49.py",
+          "add": 119,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-jav-ch04.ts",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/book.ts",
+          "add": 8,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/java-programming/ch-04.ts",
+          "add": 3749,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.jav-ch04.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1beaf95b9cbb9bf3acd1473b615154dad71c8dd2",
+      "short": "1beaf95b",
+      "date": "2026-12-11 01:26",
+      "message": "CHEMISTRY RUN 10 seats 5.1 + 5.3 banked green (first try): 5.1 'The Octet Rule' (fchem-octet-rule, ~6,674w, quiz [1,2,0,3,0], 3 body + 2 solution figures, the Lewis-symbols cluster + the octet-exception census 4/6/10/12 + odd-electron 11/17/19 + the He2 zero-drive fold) and 5.3 'The Covalent Ledger' (fchem-covalent-ledger, 7,561w, quiz [0,2,0,1,3], 3 body + 2 solution figures, the Lewis-build craft + order/length ladder + formal charges + resonance + the coordinate/polarity folds) — helper prefixes C/E disjoint, the dollar/caret/superscript laws audited by the seats themselves, rasters slotted (lewis/diamond) pending the Commons fetch; 5.2/5.4/5.5/5R relaunching fast-tier per the staged-seats law",
+      "filesChanged": 2,
+      "insertions": 703,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem501.ts",
+          "add": 365,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem503.ts",
+          "add": 338,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4f365926cba20e758d518bdfee15f700b630905d",
+      "short": "4f365926",
+      "date": "2026-12-11 01:26",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "4e4ccc02de2a05d148da5fcf4d108ac5b22e98ca",
+      "short": "4e4ccc02",
+      "date": "2026-12-11 01:26",
+      "message": "Merge branch 'main' of https://github.com/Sachin0Amit/lock-in",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "ea8a1d3065d46f05de7e0afdd6108621ea97ebfc",
+      "short": "ea8a1d30",
+      "date": "2026-12-11 01:28",
+      "message": "exam-gap RUN 12 run-end: medical-sciences/anatomy ch.2 'The Upper Limb' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 3 (the anatomy book's second exam-gap chapter) — 2.1 'The Plexus Walked Once' 6,920 words engine 64/64 (the 5-3-6-3-5 walk, Erb's point, cords named by the axillary artery's 2nd part, the median's two roots, MARMU); 2.2 'The Compartment-and-Territory Honesty' 6,923 words engine 81/81 (arm 3+1 sleeves, forearm 4+1+3 with the 1.5 exception 6.5/1.5, hand 18 intrinsics, tunnel 9+1=10, TAN fossa); 2.3 'The Nerve-Injury Registers Priced' 6,954 words engine 55/55 (Erb's/Klumpke's trunk palsies, wrist drop with the spared triceps, the carpal-tunnel register, the funny bone + Froment's, the ulnar paradox, the 3.5+1.5 sensory map); 2.4 'The Vascular Register Named' 6,811 words engine 54/54 via the amendment-5 third relaunch (the axillary 1-2-3 ladder, the brachial pressure point, the BP register, cephalic/basilic + the median-cubital crossing); 27,608 chapter words; pin_check_anat201 53/53 GREEN pre-prose; quiz keys 43120/14204/04124/41031 library-fresh against the LIVE 398-key census (one free permutation total + three repeated-digit tuples per the run-10 precedent); orchestrator craft pass added derivation+formula floors (2.1/2.2/2.4) with engines re-green; assemble_anat2.py -> ch-02.ts 303,672 bytes byte-pass-through + book.ts swap + STATUS run-12 block; verify-anat-ch02 80/80; gates: lint 0, tsc 0 repo-wide, pack 695 written (+4 exactly), lib:check PASS, routes 200 x4 (PROD standalone after the dev-server OOM ride repeated), e2e-anat2 180 PASS/0 FAIL (12 passes incl. 390px + dark, with the pre-warm + hydration-poll battery upgrades), coverage 826/826, toc 4023/4023; SVG-overlap audit: 4 of 42 findings fixed at source (2.1/2.3 re-green) — the 2.2/2.4 fixer seats died EMPTY 3x each on the degraded-gateway wall, so 37 findings stand as the committed finding JSONs + the RUN-13 DEBT-FIRST RIDER (clear to 0, re-audit, re-gate, then open macroeconomics ch.2); RESEARCH DUTY: the mcat/fmge/usmle-step1 coverage census extended to the written ch.2 lessons (no new claims), adjacent upgrades deferred per the remainingResearch rule; ledgers WORKLOG + PROGRESS examGapRun12 + SOURCE_LOG + DETAILED_LOG + WORK_INVENTORY regenerated + pointer -> slot 4 economics-commerce/macroeconomics ch.2; no token",
+      "filesChanged": 35,
+      "insertions": 8804,
+      "deletions": 910,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 19
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 16
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 38,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 12,
+          "del": 55
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 10
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 289,
+          "del": 785
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2A.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2B.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2C.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/BRIEF-2D.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/SPEC-CORE.md",
+          "add": 102,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-compartment-and-territory-honesty.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-nerve-injury-registers-priced.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-plexus-walked-once.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/anat-the-vascular-register-named.json",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat201.ts",
+          "add": 953,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat202.ts",
+          "add": 659,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat203.ts",
+          "add": 693,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/part-anat204.ts",
+          "add": 724,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/pin_check_anat201.py",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat201.ts",
+          "add": 355,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat202.ts",
+          "add": 257,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat203.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "docs/research/anatomy-ch02-wip/v-anat204.ts",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_anat2.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-21.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-22.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-23.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat-24.page.js",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-anat2.sh",
+          "add": 105,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-anat-ch02.ts",
+          "add": 251,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/medical-sciences/anatomy/ch-02.ts",
+          "add": 3073,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 150,
+    "chaptersWritten": 151,
     "chaptersInProgress": 0,
-    "lessonsWritten": 700,
-    "wordsAuthored": 5120137,
-    "termsDefined": 6892,
-    "quizItems": 3500,
-    "exerciseQuestions": 7850,
+    "lessonsWritten": 704,
+    "wordsAuthored": 5148324,
+    "termsDefined": 6931,
+    "quizItems": 3520,
+    "exerciseQuestions": 7910,
     "blockTotals": {
-      "para": 16127,
-      "callout": 4743,
-      "heading": 4750,
+      "para": 16207,
+      "callout": 4759,
+      "heading": 4779,
       "list": 760,
-      "terms": 1019,
+      "terms": 1026,
       "image": 67,
       "equation": 981,
-      "figure": 2263,
-      "derivation": 1272,
-      "table": 1415,
-      "example": 2887,
-      "quiz": 700,
-      "exercises": 703,
-      "formula": 2283,
+      "figure": 2282,
+      "derivation": 1276,
+      "table": 1422,
+      "example": 2893,
+      "quiz": 704,
+      "exercises": 707,
+      "formula": 2287,
       "algorithm": 270,
       "glossary": 2,
       "definition": 2

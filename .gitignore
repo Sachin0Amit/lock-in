@@ -935,7 +935,6 @@ server.log
 !/scripts/gen-cs15-e2e.py
 !/scripts/sweep_vlm_cs15.sh
 !/scripts/probe_cs15_census.sh
-!/scripts/gen-cs15-e2e.py
 !/scripts/e2e-cf-81.sh
 !/scripts/e2e-cf-81.page.js
 !/scripts/e2e-cf-82.sh
@@ -944,7 +943,6 @@ server.log
 !/scripts/e2e-cf-83.page.js
 !/scripts/e2e-cf-8R.sh
 !/scripts/e2e-cf-8R.page.js
-!/scripts/sweep_vlm_cs15.sh
 !/scripts/audit_vlm_cs15.sh
 
 # exam-gap lane run 1 (statistics ch.1) — whitelisted 2026-11-29
@@ -1159,7 +1157,6 @@ server.log
 !/scripts/gen_fchem3_harnesses.py
 !/scripts/assemble_fchem3.py
 !/scripts/verify-book-fchem3.ts
-!/scripts/e2e-fchem3.sh
 
 # MATHS RUN 142 (2026-12-02): geometry ch.10 close — assembler + chapter verifier + e2e/VLM battery
 !/scripts/assemble_run141.py
@@ -1494,7 +1491,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/assemble_cs47.py
 !/scripts/verify-cs-jav-ch02.ts
 !/scripts/e2e-cs47.sh
-!/scripts/e2e-cs46.sh
 !/tsconfig.jav-ch02.json
 !/scripts/pins_jav3.py
 !/scripts/assemble_cs48.py
@@ -1506,8 +1502,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/assemble_fchem4.py
 !/scripts/verify-book-fchem4.ts
 # exception: the physics ch.10 assembler + chapter verifier (committed every ship, RUN 14)
-!/scripts/assemble_pf10.py
-!/scripts/verify-pf-ch10.ts
 
 # exam-gap lane run 10 (statistics ch.3) — whitelisted 2026-12-11
 !/scripts/assemble_stat3.py
@@ -1534,12 +1528,6 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cell-23.page.js
 !/scripts/e2e-cell-24.page.js
 !/scripts/dump_quiz_keys_cell2.ts
-!/scripts/scan_cs49.py
-!/scripts/assemble_cs49.py
-!/scripts/verify-cs-jav-ch04.ts
-!/scripts/e2e-cs49.sh
-!/scripts/e2e-cs49-dark.sh
-!/tsconfig.jav-ch04.json
 
 # CHEMISTRY RUN 10 (2026-12-11): the ch.4 debt-first riders — e2e battery generator + driver + five per-lesson probes, and the chemistry SVG overlap-audit driver
 !/scripts/gen_fchem4_e2e.py
@@ -1554,3 +1542,11 @@ docs/research/pf-ch10-wip/*.pdf
 # CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
 !/scripts/fchem5_key_census.ts
 !/scripts/pins_jav5.py
+# exam-gap lane run 12 (anatomy ch.2) — whitelisted 2026-12-11
+!/scripts/assemble_anat2.py
+!/scripts/verify-anat-ch02.ts
+!/scripts/e2e-anat2.sh
+!/scripts/e2e-anat-21.page.js
+!/scripts/e2e-anat-22.page.js
+!/scripts/e2e-anat-23.page.js
+!/scripts/e2e-anat-24.page.js

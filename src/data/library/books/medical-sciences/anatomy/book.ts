@@ -3,11 +3,10 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 4, 2026-11-30) — ch.1 'The
- * Language and the Planes' COMPLETE (4 written lessons — the medical-
- * sciences shelf's FIRST written chapter); chapters 2-8 planned (33
- * planned lessons). Lesson ids use the `anat-` prefix (verified unused
- * across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane run 12, 2026-12-11) — ch.1 'The
+ * Language and the Planes' + ch.2 'The Upper Limb' COMPLETE (8 written
+ * lessons in 2 written chapters); chapters 3-8 planned. Lesson ids use
+ * the `anat-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -17,24 +16,11 @@ import type { Book, Chapter } from '../../../types'
  * - The NCERT class 11-12 human-structure lines as the school ladder (the NEET register).
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'upper-limb',
-    title: 'The Upper Limb',
-    summary:
-      'The arm\u2019s register: the brachial plexus\u2019s roots-trunks-cords-divisions architecture walked once (the landmark pattern that makes it learnable); the shoulder\u2019s joint-and-rotator-cuff craft; the arm\u2019s forearm\u2019s compartments with the nerve-and-artery honesty (the median, ulnar and radial nerves\u2019 territories); the hand-and-intrinsic register (the thenar-and-hypothenar eminences, the flexor synovial sheaths with the infection-spread consequence); the nerve-injury registers priced for the clinic (the Erb\u2019s Klumpke\u2019s palsies, the carpal tunnel, the ulnar nerve\u2019s funny-bone honesty, the radial nerve\u2019s Saturday-night palsy); and the vascular register (the brachial artery\u2019s pressure point, the venous drainage-and-cubital craft).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Plexus Walked Once',
-      'The Compartment-and-Territory Honesty',
-      'The Nerve-Injury Registers Priced',
-      'The Vascular Register Named',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'thorax',
