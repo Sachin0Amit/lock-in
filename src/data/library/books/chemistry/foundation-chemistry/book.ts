@@ -3,6 +3,7 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
@@ -47,22 +48,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'bonding-first-pass',
-    title: 'Chemical Bonding at First Pass',
-    summary:
-      'Why atoms bond — the octet as the working rule with its honest exceptions; the ionic dress — electron transfer with lattice arithmetic; the covalent dress — sharing with Lewis structures drawn; metallic bonding taster; and hydrogen bonding with the water anomaly previewed.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Octet Rule',
-      'The Ionic Dress',
-      'The Covalent Ledger',
-      'Metallic Bonding',
-      'Hydrogen\u2019s Weak Glue',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'acids-bases-and-salts',

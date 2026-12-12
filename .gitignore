@@ -1672,3 +1672,23 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fm-84.page.js
 !/scripts/gen_fm84_figures.py
 !/scripts/verify_fm84_values.py
+
+# CHEMISTRY RUN 12 (2026-12-12): ch.5 close chain (harness generator + assembler + verifier + e2e battery + the TeX-escape repair + the word-floor expansion tools)
+!/scripts/gen_fchem5_harnesses.py
+!/scripts/assemble_fchem5.py
+!/scripts/verify-book-fchem5.ts
+!/scripts/gen_fchem5_e2e.py
+!/scripts/e2e-fchem5.sh
+!/scripts/e2e-fchem5-server.sh
+!/scripts/e2e-fchem-51.page.js
+!/scripts/e2e-fchem-52.page.js
+!/scripts/e2e-fchem-53.page.js
+!/scripts/e2e-fchem-54.page.js
+!/scripts/e2e-fchem-55.page.js
+!/scripts/e2e-fchem-5R.page.js
+!/scripts/fix_fchem5_tex.py
+!/scripts/expand_fchem5_floors.py
+!/scripts/expand_fchem5_floors2.py
+!/scripts/expand_fchem5_floors3.py
+
+!/scripts/ship_fchem5_ledgers.py

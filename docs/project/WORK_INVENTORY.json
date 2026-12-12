@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 04:35:08 (Asia/Kolkata)",
+  "generated": "2026-12-12 06:23:17 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -74323,7 +74323,7 @@
         "description": "The school-ladder opening of chemistry: matter and its purification, the measurement craft with the mole as the subject’s arithmetic engine, atomic structure from Dalton to Bohr, the periodic table read at first-pass depth, bonding in its three classical dresses, acids and bases with water’s chemistry, and the laboratory register the boards demand. Cross-references physical-chemistry, organic-chemistry and inorganic-chemistry (the branch deepenings); hands off to each honestly.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -75823,18 +75823,378 @@
             "number": 5,
             "slug": "bonding-first-pass",
             "title": "Chemical Bonding at First Pass",
-            "summary": "Why atoms bond — the octet as the working rule with its honest exceptions; the ionic dress — electron transfer with lattice arithmetic; the covalent dress — sharing with Lewis structures drawn; metallic bonding taster; and hydrogen bonding with the water anomaly previewed.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Octet Rule",
-              "The Ionic Dress",
-              "The Covalent Ledger",
-              "Metallic Bonding",
-              "Hydrogen’s Weak Glue"
+            "summary": "Why atoms bond — the octet as the working rule with its honest exceptions; the ionic dress with lattice arithmetic and the Born‑Haber audit; the covalent ledger of shared pairs drawn dot by dot; the metallic sea and its alloys; and hydrogen’s weak glue priced through the water anomaly.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "fchem-octet-rule",
+                "number": "5.1",
+                "title": "The Octet Rule",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6674,
+                "readMins": 33,
+                "concepts": [
+                  "octet rule",
+                  "Lewis symbols",
+                  "valence electrons",
+                  "noble-gas census",
+                  "incomplete octet",
+                  "expanded octet",
+                  "odd-electron radical",
+                  "electron transfer and sharing"
+                ],
+                "objectives": [
+                  "State the energy reason atoms bond: the bonded, noble-gas-census arrangement sits lower in energy, and bond formation releases energy",
+                  "Draw correct Lewis dot symbols for H, Na, Mg, C, N, O, F and Cl — singles on the four sides first, then pairs — and read each symbol’s valence census at sight",
+                  "Run the octet as a first-pass bookkeeping machine: count the gap from each outer census to the nearest noble census and predict transfer, single share or double share",
+                  "Recite the exception censuses — BeCl₂ 4 and BF₃ 6 (incomplete), PCl₅ 10 and SF₆ 12 (expanded), NO 11, NO₂ 17 and ClO₂ 19 (odd-electron radicals) — and classify each honestly",
+                  "Explain the He₂ non-bond on census grounds — helium is complete at two, so no vacancy, no drive — and contrast it with the H₂ drive"
+                ],
+                "prerequisites": [
+                  "fchem-family-census",
+                  "fchem-first-trends"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 32,
+                  "callout": 4,
+                  "table": 2,
+                  "figure": 3,
+                  "image": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-ionic-dress",
+                "number": "5.2",
+                "title": "The Ionic Dress",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6202,
+                "readMins": 31,
+                "concepts": [
+                  "ionic bond",
+                  "electron transfer",
+                  "cation",
+                  "anion",
+                  "crystal lattice",
+                  "lattice enthalpy",
+                  "Born-Haber cycle",
+                  "Fajans polarisation",
+                  "brittle cleavage",
+                  "molten conduction"
+                ],
+                "objectives": [
+                  "Trace the transfer trade: sodium hands its single outer electron to chlorine, and both ions land on complete noble censuses (Na⁺ at (2,8), Cl⁻ at (2,8,8)) in one move",
+                  "Explain why the formula NaCl is a census ratio of an infinite three-dimensional lattice and not a molecule, with each Na⁺ surrounded by six Cl⁻ and each Cl⁻ by six Na⁺",
+                  "Run the Born-Haber audit line by line — sub 108.4 + ionisation 496 + ½D 121 + electron affinity −348.6 + lattice −788.0 = −411.2 kJ/mol against the measured −411 — and name which term dominates",
+                  "Read the property ladder honestly: NaCl melts at 1074 K and boils at 1686 K while Cl₂ melts at 172 K — a 902 K gap that splits the ionic register from the molecular one",
+                  "Apply the charge-and-size pricing rule: KCl (r₀ 314 pm) releases 715 kJ/mol against NaCl (r₀ 276 pm) at 788, and MgO with charge product 4 releases far more — while marking honestly where the crude model overshoots"
+                ],
+                "prerequisites": [
+                  "fchem-octet-rule"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 24,
+                  "figure": 2,
+                  "image": 1,
+                  "callout": 6,
+                  "table": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-covalent-ledger",
+                "number": "5.3",
+                "title": "The Covalent Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7561,
+                "readMins": 38,
+                "concepts": [
+                  "covalent bond",
+                  "Lewis structure",
+                  "lone pair",
+                  "bond order and bond length",
+                  "bond enthalpy",
+                  "formal charge",
+                  "resonance hybrid",
+                  "polarity and dipoles"
+                ],
+                "objectives": [
+                  "Build the Lewis structure of any first-pass molecule in four moves: count the valence census, draw the skeleton, exhaust the lone pairs, and borrow pairs into multiple bonds until every octet closes",
+                  "Read the three bond parameters — length, enthalpy and order — as one story: more shared pairs make shorter, stronger bonds, and the pinned ladder N₂ 109.8 pm < O₂ 121 pm < F₂ 143 pm is that story told in numbers",
+                  "Compute formal charges from the ledger rule FC = valence − lone − half the shared, and use resonance to explain bond orders like ozone’s 1.5 and the carbonate ion’s 4/3",
+                  "Explain the coordinate (dative) bond as a both-electrons-from-one-partner origin — ammonia hosting H⁺ — and state the honesty line that the finished bond is identical to any other covalent bond",
+                  "Give polarity verdicts from geometry plus ΔEN together, including the symmetric cancellation that makes CO₂ nonpolar despite two strongly polar bonds",
+                  "Estimate a reaction’s enthalpy change from pinned bond enthalpies with the broken-minus-formed ledger, and read the sign honestly"
+                ],
+                "prerequisites": [
+                  "fchem-octet-rule"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 42,
+                  "callout": 6,
+                  "image": 1,
+                  "table": 2,
+                  "figure": 3,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-metallic-sea",
+                "number": "5.4",
+                "title": "Metallic Bonding",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6103,
+                "readMins": 31,
+                "concepts": [
+                  "metallic bond",
+                  "electron sea",
+                  "delocalised electrons",
+                  "cation core",
+                  "malleability",
+                  "ductility",
+                  "electrical conductivity",
+                  "thermal conductivity",
+                  "lustre",
+                  "alloy",
+                  "interstitial alloy",
+                  "substitutional alloy"
+                ],
+                "objectives": [
+                  "Draw the electron-sea model: a lattice of metal cation cores parked in a shared pool of delocalised outer electrons that belongs to the WHOLE crystal, not to any pair",
+                  "Explain how one picture accounts for the whole metallic property register — malleability and ductility, electrical conductivity, thermal conduction and lustre — and mark where the first-pass model stops",
+                  "Read the strength ladder as sea density: Na melts at 371 K and boils at 1156 K with one sea electron per atom, Cu melts at 1356 K with a fuller sea and tighter packing, W holds to 3683 K",
+                  "Contrast the metallic slide with the ionic crack of lesson 5.2: layers of cations slide through the sea without any like-charge alignment ever forming",
+                  "Describe both alloy architectures — steel’s interstitial carbon and brass’s substitutional zinc — and why the bump in the lattice hardens the metal"
+                ],
+                "prerequisites": [
+                  "fchem-ionic-dress"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 22,
+                  "figure": 4,
+                  "image": 1,
+                  "callout": 5,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-hydrogen-glue",
+                "number": "5.5",
+                "title": "Hydrogen’s Weak Glue",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6027,
+                "readMins": 30,
+                "concepts": [
+                  "hydrogen bond",
+                  "intermolecular force",
+                  "intramolecular hydrogen bond",
+                  "donor",
+                  "acceptor",
+                  "lone pair",
+                  "electronegativity",
+                  "boiling-point anomaly",
+                  "surface tension",
+                  "ice lattice"
+                ],
+                "objectives": [
+                  "Locate the hydrogen bond BETWEEN molecules: the H already dressed to one electronegative partner (O, N or F) leaves a bare positive tip that a lone pair on a neighbouring molecule can embrace",
+                  "Price the glue honestly: 10-40 kJ/mol against the covalent O-H bond’s 463 — weak per bond, mighty in crowds",
+                  "Read the group-16 boiling-point ladder H₂O 373 > H₂Te 271 > H₂Se 232 > H₂S 213 K as the anomaly it is — the LIGHT hydride boils HIGHEST — and run the same read on group 17 (HF 293 > HI 237 > HBr 207 > HCl 188, the +105 K HF gap) and the group-15 taster (NH₃ 240 > PH₃ 186)",
+                  "Count ice’s four hydrogen bonds per water — 2 donated from its own H atoms + 2 accepted on its lone pairs — and connect the open tetrahedral lattice to ice’s density 0.93 against water’s 1.00",
+                  "Classify bridges as intra- or intermolecular through the o-nitrophenol versus p-nitrophenol register, and name the daily consequences (surface tension, mixing, DNA’s pairs) the glue buys"
+                ],
+                "prerequisites": [
+                  "fchem-covalent-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 24,
+                  "figure": 3,
+                  "image": 1,
+                  "callout": 6,
+                  "example": 3,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "fchem-unit-5-review",
+                "number": "5.R",
+                "title": "Unit 5 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 4795,
+                "readMins": 24,
+                "concepts": [
+                  "octet census re-derivation",
+                  "Born-Haber audit re-run",
+                  "Lewis build rehearsal",
+                  "formal-charge re-derivation",
+                  "sea-density verdict",
+                  "hydrogen-bond census",
+                  "bond-type synthesis",
+                  "school-depth limits"
+                ],
+                "objectives": [
+                  "Re-derive, never re-state: run the gap-to-noble census machine on fresh elements (Na, S, Al), each with its Lewis symbol drawn and its route named",
+                  "Re-run the Born-Haber audit with the pinned five-bar ladder (108.4 / 496 / 121 / −348.6 / −788.0 → −411.2) and re-read the property ladder (NaCl 1074 K against Cl₂’s 172) and the Fajans ordering (Li⁺ 60 < Na⁺ 95 < K⁺ 133 pm; LiCl 878 < NaCl 1074 K)",
+                  "Re-build water stepwise from its 8-electron census, re-read the order/length ladder (N₂ 109.8 < O₂ 121 < F₂ 143 pm), re-run the bond-energy arithmetic (−184 per equation, −92 per mol) and re-derive O₃’s formal charges (+1 / 0 / −1, sum 0)",
+                  "Re-read the metallic strength ladder (Na 371 < Cu 1356 < W 3683 K) as sea density, and re-check the malleable-versus-brittle split against 5.2’s like-charge crack",
+                  "Re-read both glue ladders (373/271/232/213 and 293/237/207/188), recompute the +105 K HF gap, re-count ice’s 4-bond census (2+2) and classify bridges intra versus inter"
+                ],
+                "prerequisites": [
+                  "fchem-octet-rule",
+                  "fchem-ionic-dress",
+                  "fchem-covalent-ledger",
+                  "fchem-metallic-sea",
+                  "fchem-hydrogen-glue"
+                ],
+                "sources": [
+                  "ncert-class11-chem-bonding",
+                  "jdlee-concise-inorganic"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "image": 1,
+                  "para": 18,
+                  "callout": 7,
+                  "table": 3,
+                  "figure": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 4,
+                  "warn": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37362
           },
           {
             "number": 6,
@@ -87982,13 +88342,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 642,
-      "totalLines": 624366,
+      "totalLines": 624352,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 581619,
+        "src/data/library (content model + books)": 581605,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -163000,33 +163360,81 @@
       "insertions": 0,
       "deletions": 0,
       "files": []
+    },
+    {
+      "sha": "1939068f9944dffafaa06c4d3d50fe2bd35d1295",
+      "short": "1939068f",
+      "date": "2026-12-11 23:05",
+      "message": "merge follow-up: WORK_INVENTORY regenerated on the merged line (the physics ship + figures run 35 union)",
+      "filesChanged": 1,
+      "insertions": 163029,
+      "deletions": 162826,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 163029,
+          "del": 162826
+        }
+      ]
+    },
+    {
+      "sha": "14fc2cde88467a0b0f4d9815caa9eef97e30cb57",
+      "short": "14fc2cde",
+      "date": "2026-12-11 23:05",
+      "message": "figures lane: run 35 merge follow-up — the recomputed written count on the merged line (761->767, the physics mech seats landed)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "cf2199a7a1d268b52b619e8f034cc44a9dbceb51",
+      "short": "cf2199a7",
+      "date": "2026-12-11 23:05",
+      "message": "figures lane: run 35 push record — 14fc2cde synced (attempt 1 rejected by the physics RUN 15 ship line landing; FIRST-SHIPPED-STANDS merge + union-resolved ledgers; re-gated 102/102 + scoped tsc 0 + pack 767; attempt 2 synced; ls-remote == HEAD == 14fc2cde); no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 165,
+    "chaptersWritten": 166,
     "chaptersInProgress": 0,
-    "lessonsWritten": 767,
-    "wordsAuthored": 5715876,
+    "lessonsWritten": 773,
+    "wordsAuthored": 5753238,
     "termsDefined": 7531,
-    "quizItems": 3835,
-    "exerciseQuestions": 8516,
+    "quizItems": 3865,
+    "exerciseQuestions": 8552,
     "blockTotals": {
-      "para": 17915,
-      "callout": 5071,
-      "heading": 5150,
+      "para": 18077,
+      "callout": 5105,
+      "heading": 5196,
       "list": 815,
       "terms": 1128,
-      "image": 68,
+      "image": 74,
       "equation": 1036,
-      "figure": 2480,
+      "figure": 2497,
       "derivation": 1330,
-      "table": 1670,
-      "example": 3023,
-      "quiz": 767,
-      "exercises": 771,
+      "table": 1680,
+      "example": 3035,
+      "quiz": 773,
+      "exercises": 777,
       "formula": 2383,
       "algorithm": 486,
       "glossary": 2,
