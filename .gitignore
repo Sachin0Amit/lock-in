@@ -1410,3 +1410,4 @@ server.log
 
 # CS RUN 39 (OS ch.7 File Systems and I/O) — the bank whitelist
 !/scripts/pins_os7.py
+!/scripts/pins_alg1.py

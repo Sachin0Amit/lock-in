@@ -51,6 +51,7 @@ const chapters: Chapter[] = [
       'Computational Thinking: Decompose, Pattern, Abstract',
       'Modeling: from Story to Structure',
       'Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables',
+      'Unit 1 Completion Review',
     ],
   },
   {
