@@ -1723,3 +1723,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs62.sh
 !/tsconfig.ds-ch07.json
 !/scripts/pins_ds8.py
+!/scripts/wordcheck-ds8.ts
