@@ -69,6 +69,7 @@ const chapters: Chapter[] = [
       'The Structure Map with Costs',
       'The Craft Census',
       'The Doorstep: Algorithms Rides the Structures',
+      'Unit 9 Completion Review',
     ],
   },
 ]

@@ -1730,3 +1730,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-ds-ch08.ts
 !/scripts/e2e-cs63.sh
 !/tsconfig.ds-ch08.json
+!/scripts/pins_ds9.py
