@@ -1,1275 +1,329 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-/* ------------------------------------------------------------------ */
-/* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
-/* ------------------------------------------------------------------ */
-const c21 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
-  amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
-  red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes — boxes, axes, node circles
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, unpicked borders
-  white: '#ffffff',
-  paper: '#fffdf5',
-}
-const f21 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
-
-/* ------------------------------------------------------------------ */
-/* mech2B SVG helpers (plain text only — no $, minus is U+2212)        */
-/* ------------------------------------------------------------------ */
-const mech2BTxt = (
-  x: number, y: number, s: string,
-  size = 13, color = c21.ink, anchor = 'middle', weight = '600',
-): string =>
-  `<text x="${x}" y="${y}" font-family="${f21}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
-
-const mech2BLine = (
-  x1: number, y1: number, x2: number, y2: number,
-  color = c21.ink, w = 2.5, dash = '',
-): string =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
-
-const mech2BDot = (x: number, y: number, color = c21.ink, r = 4): string =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${color}"/>`
-
-const mech2BCircle = (x: number, y: number, r: number, fill: string, stroke: string, w = 2.4): string =>
-  `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`
-
-const mech2BHead = (x: number, y: number, deg: number, color: string, s = 9): string => {
-  const a = (deg * Math.PI) / 180
-  const u = [Math.cos(a), Math.sin(a)]
-  const v = [-u[1], u[0]]
-  const p1 = [x - u[0] * s + v[0] * s * 0.6, y - u[1] * s + v[1] * s * 0.6]
-  const p2 = [x - u[0] * s - v[0] * s * 0.6, y - u[1] * s - v[1] * s * 0.6]
-  return `<polygon points="${x},${y} ${p1[0].toFixed(1)},${p1[1].toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}" fill="${color}"/>`
-}
-
-const mech2BArrow = (
-  x1: number, y1: number, x2: number, y2: number, color = c21.amber, w = 2.4, dash = '',
-): string => {
-  const a = (Math.atan2(y2 - y1, x2 - x1) * 180) / Math.PI
-  return mech2BLine(x1, y1, x2, y2, color, w, dash) + mech2BHead(x2, y2, a, color, 8.5)
-}
-
+/* mech2B helpers — seat 2.2 family (disjoint per the chapter contract) */
+const mech2BC = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
+const mech2BF = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const mech2BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
-  `<svg viewBox="0 0 ${w} ${h}" width="100%" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${Array.isArray(body) ? body.join('') : body}</svg>`
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
+const mech2BTxt = (x: number, y: number, s: string, size = 13, color = mech2BC.ink, anchor = 'middle', weight = '600'): string =>
+  `<text${color === '#ffffff' ? '' : ' stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"'} x="${x}" y="${y}" font-family="${mech2BF}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
+const mech2BLine = (x1: number, y1: number, x2: number, y2: number, color = mech2BC.ink, w = 2.5, dash = ''): string =>
+  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
+const mech2BBox = (x: number, y: number, w: number, h: number, fill: string, stroke: string, r = 8): string =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" stroke="${stroke}" stroke-width="2"/>`
+const mech2BCircle = (cx: number, cy: number, r: number, fill: string, stroke = 'none', sw = 0): string =>
+  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}"${stroke !== 'none' ? ` stroke="${stroke}" stroke-width="${sw}"` : ''}/>`
+const mech2BArrow = (x1: number, y1: number, x2: number, y2: number, color = mech2BC.ink, w = 2.5): string =>
+  mech2BLine(x1, y1, x2, y2, color, w) + `<circle cx="${x2}" cy="${y2}" r="3.5" fill="${color}"/>`
 
-const mech2BArc = (
-  cx: number, cy: number, r: number, a0: number, a1: number, color: string, w = 2, dash = '',
-): string => {
-  const x1 = cx + r * Math.cos(a0), y1 = cy + r * Math.sin(a0)
-  const x2 = cx + r * Math.cos(a1), y2 = cy + r * Math.sin(a1)
-  const ccw = a1 < a0
-  const big = Math.abs(a1 - a0) > Math.PI ? 1 : 0
-  return `<path d="M ${x1.toFixed(1)} ${y1.toFixed(1)} A ${r} ${r} 0 ${big} ${ccw ? 0 : 1} ${x2.toFixed(1)} ${y2.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round"${dash ? ` stroke-dasharray="${dash}"` : ''}/>`
-}
-
-/** a curved CCW couple arrow around (cx, cy) — free vectors get circles */
-const mech2BCouple = (cx: number, cy: number, r: number, color = c21.orange, w = 2.6): string => {
-  const a0 = -Math.PI * 0.15, a1 = Math.PI * 1.05
-  const hx = cx + r * Math.cos(a1), hy = cy + r * Math.sin(a1)
-  return mech2BArc(cx, cy, r, a0, a1, color, w) + mech2BHead(hx, hy, (a1 * 180) / Math.PI + 90, color, 8)
-}
-
-/** pin support: triangle apex at (x, y) with hatched ground */
-const mech2BPin = (x: number, y: number): string[] => {
-  const p: string[] = []
-  p.push(`<polygon points="${x},${y} ${x - 13},${y + 20} ${x + 13},${y + 20}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2.4"/>`)
-  p.push(mech2BLine(x - 22, y + 20, x + 22, y + 20, c21.ink, 2.2))
-  for (let i = -18; i <= 18; i += 9) p.push(mech2BLine(x + i, y + 20, x + i - 7, y + 29, c21.teal, 1.4))
-  return p
-}
-
-/** roller support: triangle on two circles with hatched ground */
-const mech2BRoller = (x: number, y: number): string[] => {
-  const p: string[] = []
-  p.push(`<polygon points="${x},${y} ${x - 12},${y + 17} ${x + 12},${y + 17}" fill="${c21.paper}" stroke="${c21.green}" stroke-width="2.4"/>`)
-  p.push(mech2BCircle(x - 7, y + 24, 5.5, c21.paper, c21.green, 2))
-  p.push(mech2BCircle(x + 7, y + 24, 5.5, c21.paper, c21.green, 2))
-  p.push(mech2BLine(x - 22, y + 31, x + 22, y + 31, c21.ink, 2.2))
-  for (let i = -18; i <= 18; i += 9) p.push(mech2BLine(x + i, y + 31, x + i - 7, y + 40, c21.teal, 1.4))
-  return p
-}
-
-/** fixed wall segment at x, from y1 to y2, hatching on the left */
-const mech2BWall = (x: number, y1: number, y2: number): string[] => {
-  const p: string[] = []
-  p.push(mech2BLine(x, y1, x, y2, c21.ink, 3))
-  for (let y = y1 + 8; y < y2; y += 16) p.push(mech2BLine(x, y, x - 13, y - 9, c21.teal, 1.4))
-  return p
-}
-
-/* ------------------------------------------------------------------ */
-/* F1 builder — the load-intensity concept: strip, area, centroid      */
-/* w(u) = 30 + 180·u(1 − u)(1 + 0.8u) px — a curved, asymmetric        */
-/* diagram; the centroid dot sits at the TRUE numeric centroid of the  */
-/* drawn curve (∫u w du / ∫w du = 0.516667).                           */
-/* ------------------------------------------------------------------ */
-const mech2BConcept = (o: { aria: string }): string => {
-  const W = 660, H = 372
-  const x0 = 70, x1 = 590, yB = 300 // beam line
-  const wAt = (u: number): number => 30 + 180 * u * (1 - u) * (1 + 0.8 * u)
-  // exact polynomial moments of the drawn curve
-  const A = 30 + 180 * (1 / 2 - 0.2 / 3 - 0.8 / 4) // ∫w du = 72
-  const M = 30 / 2 + 180 * (1 / 3 - 0.2 / 4 - 0.8 / 5) // ∫u w du = 37.2
-  const uBar = M / A
-  const xBar = x0 + uBar * (x1 - x0)
-  const parts: string[] = []
-  // the load area
-  const pts: string[] = [`${x0},${yB}`]
-  for (let i = 0; i <= 40; i++) {
-    const u = i / 40
-    pts.push(`${(x0 + u * (x1 - x0)).toFixed(1)},${(yB - wAt(u)).toFixed(1)}`)
-  }
-  pts.push(`${x1},${yB}`)
-  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" fill-opacity="0.9" stroke="${c21.green}" stroke-width="2.4"/>`)
-  // faint vertical strips hinting at the slicing
-  for (let i = 1; i < 10; i++) {
-    const u = i / 10
-    parts.push(mech2BLine(x0 + u * (x1 - x0), yB - 2, x0 + u * (x1 - x0), yB - wAt(u) + 2, c21.faint, 1.4))
-  }
-  // the highlighted strip at u = 0.42
-  const su = 0.42, sw = 0.055
-  const sx = x0 + su * (x1 - x0), sx2 = x0 + (su + sw) * (x1 - x0)
-  parts.push(`<rect x="${sx.toFixed(1)}" y="${(yB - wAt(su + sw / 2)).toFixed(1)}" width="${(sx2 - sx).toFixed(1)}" height="${wAt(su + sw / 2).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2.2"/>`)
-  parts.push(mech2BLine(sx, yB - wAt(su + sw / 2) - 34, sx, yB - wAt(su + sw / 2) - 2, c21.amber, 1.6, '4 3'))
-  parts.push(mech2BTxt(sx - 14, yB - wAt(su + sw / 2) - 38, 'strip: force ≈ w(x)·dx', 12, c21.amber, 'end'))
-  // the beam
-  parts.push(mech2BLine(x0 - 16, yB, x1 + 16, yB, c21.green, 3.2))
-  parts.push(mech2BTxt(160, yB + 26, 'beam (rigid body)', 12, c21.tealInk))
-  // labels
-  parts.push(mech2BTxt(x0 + 24, yB - wAt(0.55) - 12, 'w(x)  N/m', 13, c21.ink, 'start'))
-  parts.push(mech2BTxt((x0 + x1) / 2, 64, 'the whole spread replaces by ONE resultant', 13, c21.ink))
-  // the resultant arrow through the centroid
-  parts.push(mech2BArrow(xBar, 118, xBar, yB - 4, c21.orange, 3.4))
-  parts.push(mech2BTxt(xBar, 106, 'R = ∫w dx (the AREA)', 12.5, c21.orange))
-  parts.push(mech2BDot(xBar, yB, c21.red, 5))
-  parts.push(mech2BTxt(xBar, yB + 44, 'x̄ = ∫x·w dx / ∫w dx', 12.5, c21.red))
-  parts.push(mech2BLine(xBar, yB + 8, xBar, yB + 30, c21.red, 1.6, '4 3'))
-  parts.push(mech2BTxt((x0 + x1) / 2, H - 12, 'each strip pushes w(x)·dx; the sums fix both the size of R and its line of action', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* F2 builder — the standard-shapes panel (rect / triangle / parabola)  */
-/* Same w₀ height and same base L in all three panels, so the three    */
-/* areas stand in the honest ratio 1 : 1/2 : 2/3.                      */
-/* ------------------------------------------------------------------ */
-const mech2BShapes = (o: { aria: string }): string => {
-  const W = 680, H = 340
-  const parts: string[] = []
-  const h0 = 130, L = 150, yB = 262
-  const centers = [120, 340, 560]
-  const titles = ['rectangle', 'triangle (peak at left)', 'parabola w₀(1 − x²/L²)']
-  centers.forEach((cx, i) => {
-    const xl = cx - L / 2, xr = cx + L / 2
-    parts.push(mech2BTxt(cx, 46, titles[i]!, 12.5, c21.ink))
-    parts.push(mech2BLine(xl - 12, yB, xr + 12, yB, c21.green, 3))
-    // vertical intensity arrows inside each shape
-    if (i === 0) {
-      parts.push(`<rect x="${xl}" y="${yB - h0}" width="${L}" height="${h0}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      for (let k = 0; k < 4; k++) {
-        const ax = xl + 18 + k * ((L - 36) / 3)
-        parts.push(mech2BArrow(ax, yB - h0 + 6, ax, yB - 6, c21.amber, 1.8))
-      }
-      parts.push(mech2BTxt(xl - 10, yB - h0 + 6, 'w₀', 12.5, c21.ink, 'end'))
-      parts.push(mech2BArrow(cx, 108, cx, yB - 5, c21.orange, 3.2))
-      parts.push(mech2BTxt(cx, 96, 'R = w₀L', 12.5, c21.orange))
-      parts.push(mech2BTxt(cx, 308, 'at L/2', 12, c21.tealInk))
-    } else if (i === 1) {
-      parts.push(`<polygon points="${xl},${yB - h0} ${xl},${yB} ${xr},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      for (let k = 0; k < 4; k++) {
-        const u = 0.14 + k * 0.21
-        const ax = xl + u * L
-        parts.push(mech2BArrow(ax, yB - h0 * (1 - u) + 5, ax, yB - 5, c21.amber, 1.8))
-      }
-      parts.push(mech2BTxt(xl - 10, yB - h0 + 6, 'w₀', 12.5, c21.ink, 'end'))
-      const xc = xl + L / 3
-      parts.push(mech2BArrow(xc, 108, xc, yB - 5, c21.orange, 3.2))
-      parts.push(mech2BTxt(xc, 96, 'R = w₀L/2', 12.5, c21.orange))
-      parts.push(mech2BTxt(xc, 308, 'at L/3 from the peak', 12, c21.tealInk))
-    } else {
-      const ptsP: string[] = [`${xl},${yB}`]
-      for (let k = 0; k <= 30; k++) {
-        const u = k / 30
-        ptsP.push(`${(xl + u * L).toFixed(1)},${(yB - h0 * (1 - u * u)).toFixed(1)}`)
-      }
-      ptsP.push(`${xr},${yB}`)
-      parts.push(`<polygon points="${ptsP.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      for (let k = 0; k < 4; k++) {
-        const u = 0.16 + k * 0.2
-        const ax = xl + u * L
-        parts.push(mech2BArrow(ax, yB - h0 * (1 - u * u) + 5, ax, yB - 5, c21.amber, 1.8))
-      }
-      parts.push(mech2BTxt(xl - 10, yB - h0 + 6, 'w₀', 12.5, c21.ink, 'end'))
-      const xc = xl + (3 * L) / 8
-      parts.push(mech2BArrow(xc, 108, xc, yB - 5, c21.orange, 3.2))
-      parts.push(mech2BTxt(xc, 96, 'R = 2w₀L/3', 12.5, c21.orange))
-      parts.push(mech2BTxt(xc, 308, 'at 3L/8 from the peak', 12, c21.tealInk))
-    }
-    parts.push(mech2BTxt(cx, 286, 'L', 12, c21.tealInk))
-  })
-  parts.push(mech2BTxt(W / 2, H - 10, 'areas in the ratio 1 : 1/2 : 2/3 — same w₀ and L throughout', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* F3 builder — the signature beam: uniform 600 N/m on [0, 4] plus a   */
-/* triangular block peaking at 1200 N/m at x = 4 and falling to zero   */
-/* at B. Everything computed: 70 px/m, 0.09 px per N/m.                */
-/* ------------------------------------------------------------------ */
-const mech2BSignature = (o: { aria: string }): string => {
-  const W = 720, H = 470
-  const x0 = 90, s = 70, yB = 300 // 70 px per metre
-  const kH = 0.09 // px per N/m
-  const xm = (m: number): number => x0 + m * s
-  const parts: string[] = []
-  // the two load blocks
-  parts.push(`<rect x="${xm(0)}" y="${yB - 600 * kH}" width="${4 * s}" height="${600 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-  for (let k = 0; k < 5; k++) {
-    const ax = xm(0.35 + k * 0.82)
-    parts.push(mech2BArrow(ax, yB - 600 * kH + 5, ax, yB - 5, c21.amber, 1.8))
-  }
-  parts.push(`<polygon points="${xm(4)},${yB - 1200 * kH} ${xm(4)},${yB} ${xm(8)},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
-  for (let k = 0; k < 4; k++) {
-    const u = 0.16 + k * 0.21
-    const ax = xm(4 + u * 4)
-    const h = 1200 * kH * (1 - u)
-    parts.push(mech2BArrow(ax, yB - h + 4, ax, yB - 5, c21.amber, 1.8))
-  }
-  parts.push(mech2BTxt(xm(2), yB - 600 * kH - 12, '600 N/m', 12, c21.ink))
-  parts.push(mech2BTxt(xm(4) + 10, yB - 1200 * kH - 10, '1200 N/m', 12, c21.ink, 'start'))
-  // the beam
-  parts.push(mech2BLine(xm(0), yB, xm(8), yB, c21.green, 3.4))
-  parts.push(...mech2BPin(xm(0), yB))
-  parts.push(...mech2BRoller(xm(8), yB))
-  parts.push(mech2BTxt(xm(0) - 14, yB - 12, 'A', 13, c21.ink, 'end'))
-  parts.push(mech2BTxt(xm(8) + 14, yB - 12, 'B', 13, c21.ink, 'start'))
-  // the two resultants (arrows 152 -> 296)
-  parts.push(mech2BArrow(xm(2), 152, xm(2), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(2), 128, 'R₁ = 2400 N', 12.5, c21.orange))
-  parts.push(mech2BTxt(xm(2), 144, '(at 2 m)', 11.5, c21.orange))
-  parts.push(mech2BArrow(xm(16 / 3), 152, xm(16 / 3), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(16 / 3), 128, 'R₂ = 2400 N', 12.5, c21.orange))
-  parts.push(mech2BTxt(xm(16 / 3), 144, '(at 16/3 m)', 11.5, c21.orange))
-  // the reactions through the supports
-  parts.push(mech2BArrow(xm(0), 388, xm(0), yB + 2, c21.red, 3.2))
-  parts.push(mech2BTxt(xm(0), 404, 'R_A = 2600 N', 12.5, c21.red))
-  parts.push(mech2BArrow(xm(8), 388, xm(8), yB + 2, c21.red, 3.2))
-  parts.push(mech2BTxt(xm(8), 404, 'R_B = 2200 N', 12.5, c21.red))
-  // dimension line
-  parts.push(mech2BLine(xm(0), 430, xm(8), 430, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(0), 424, xm(0), 436, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(4), 424, xm(4), 436, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(8), 424, xm(8), 436, c21.teal, 1.6))
-  parts.push(mech2BTxt(xm(2), 450, '4 m', 12, c21.tealInk))
-  parts.push(mech2BTxt(xm(6), 450, '4 m', 12, c21.tealInk))
-  parts.push(mech2BTxt(xm(4), 64, 'the signature beam: 8 m span, pin at A, roller at B', 13, c21.ink))
-  parts.push(mech2BTxt(xm(4), 84, 'uniform block + falling triangle: R_A = 2600 N, R_B = 2200 N', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* F4 builder — the cantilever triangle: 0 at the wall rising to       */
-/* 1200 N/m at the tip over 3 m. R = 1800 N at 2 m; M_A = 3600 N·m.    */
-/* ------------------------------------------------------------------ */
-const mech2BCantileverTri = (o: { aria: string }): string => {
-  const W = 640, H = 380
-  const x0 = 110, s = 120, yB = 260, kH = 0.09
-  const xm = (m: number): number => x0 + m * s
-  const parts: string[] = []
-  parts.push(...mech2BWall(x0, 120, 330))
-  parts.push(`<polygon points="${xm(0)},${yB} ${xm(3)},${yB} ${xm(3)},${yB - 1200 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-  for (let k = 0; k < 4; k++) {
-    const u = 0.18 + k * 0.21
-    const ax = xm(u * 3)
-    parts.push(mech2BArrow(ax, yB - 1200 * kH * u + 4, ax, yB - 5, c21.amber, 1.8))
-  }
-  parts.push(mech2BLine(xm(0), yB, xm(3), yB, c21.green, 3.4))
-  parts.push(mech2BTxt(xm(3) + 12, yB - 1200 * kH - 6, '1200 N/m', 12, c21.ink, 'start'))
-  parts.push(mech2BArrow(xm(2), 120, xm(2), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(2), 108, 'R = 1800 N', 12.5, c21.orange))
-  parts.push(mech2BTxt(xm(2), 92, '(at 2 m from the wall)', 11.5, c21.orange))
-  parts.push(mech2BCouple(74, 232, 26, c21.red))
-  parts.push(mech2BTxt(124, 178, 'M_A = 3600 N·m', 12, c21.red, 'start'))
-  parts.push(mech2BArrow(xm(0) + 18, 330, xm(0) + 18, yB + 2, c21.red, 3))
-  parts.push(mech2BTxt(xm(0) + 18, 350, 'A_y = 1800 N', 12, c21.red))
-  // dimensions
-  parts.push(mech2BLine(xm(0), 300, xm(3), 300, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(0), 294, xm(0), 306, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(2), 294, xm(2), 306, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(3), 294, xm(3), 306, c21.teal, 1.6))
-  parts.push(mech2BTxt(xm(1), 320, '2 m', 12, c21.tealInk))
-  parts.push(mech2BTxt(xm(2.5), 320, '1 m', 12, c21.tealInk))
-  parts.push(mech2BTxt(W / 2, 44, 'the cantilever triangle: fixed at the wall, loaded 0 to 1200 N/m', 13, c21.ink))
-  parts.push(mech2BTxt(W / 2, H - 12, 'M_A = R·(2 m) = 1800·2 = 3600 N·m — the fixed end carries the whole moment', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* F5 builder — the trapezoid double split: 750 -> 300 N/m over 5 m,   */
-/* split as rectangle + triangle (left) and as two triangles (right).  */
-/* Both splits land the resultant at x̄ = 15/7 m from the steep end.    */
-/* ------------------------------------------------------------------ */
-const mech2BTrapezoid = (o: { aria: string; note?: string }): string => {
-  const W = 700, H = 392
-  const yB = 280, s = 50, kH = 0.12 // 50 px/m, 0.12 px per N/m
-  const parts: string[] = []
-  parts.push(mech2BTxt(W / 2, 40, 'the trapezoid 750 N/m → 300 N/m over 5 m, split two ways', 13, c21.ink))
-  const drawPanel = (x0: number, mode: 1 | 2): void => {
-    const xEnd = x0 + 5 * s
-    const hSteep = 750 * kH, hShallow = 300 * kH
-    if (mode === 1) {
-      parts.push(`<rect x="${x0}" y="${yB - hShallow}" width="${5 * s}" height="${hShallow}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB - hShallow} ${x0},${yB - hShallow}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
-    } else {
-      parts.push(`<polygon points="${x0},${yB - hSteep} ${xEnd},${yB} ${x0},${yB}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-      parts.push(`<polygon points="${x0},${yB} ${xEnd},${yB - hShallow} ${xEnd},${yB}" fill="${c21.panel2}" stroke="${c21.green}" stroke-width="2.2"/>`)
-    }
-    parts.push(mech2BLine(x0 - 10, yB, xEnd + 10, yB, c21.green, 3))
-    parts.push(mech2BTxt(x0 - 8, yB - hSteep + 4, '750', 11.5, c21.ink, 'end'))
-    parts.push(mech2BTxt(xEnd + 8, yB - hShallow + 4, '300', 11.5, c21.ink, 'start'))
-    // the split resultants, labelled in two rows under the beam
-    const row = (m: number, label: string, y: number): void => {
-      const x = x0 + m * s
-      parts.push(mech2BDot(x, yB, c21.amber, 4))
-      parts.push(mech2BLine(x, yB + 4, x, y - 12, c21.amber, 1.6, '4 3'))
-      parts.push(mech2BTxt(x, y, label, 11.5, c21.amber))
-    }
-    if (mode === 1) {
-      row(5 / 3, '1125 N at 5/3 m', yB + 34)
-      row(2.5, '1500 N at 2.5 m', yB + 56)
-    } else {
-      row(5 / 3, '1875 N at 5/3 m', yB + 34)
-      row(10 / 3, '750 N at 10/3 m', yB + 56)
-    }
-    // the combined resultant at 15/7
-    const xBar = x0 + (15 / 7) * s
-    parts.push(mech2BArrow(xBar, 128, xBar, yB - 4, c21.orange, 3.2))
-    parts.push(mech2BTxt(xBar, 116, 'R = 2625 N', 12.5, c21.orange))
-    parts.push(mech2BTxt(xBar, 100, 'at x̄ = 15/7 m', 11.5, c21.orange))
-    parts.push(mech2BDot(xBar, yB, c21.red, 4.5))
-  }
-  drawPanel(60, 1)
-  drawPanel(390, 2)
-  parts.push(mech2BTxt(185, 70, 'split 1: rectangle + triangle', 12.5, c21.ink))
-  parts.push(mech2BTxt(515, 70, 'split 2: two triangles', 12.5, c21.ink))
-  parts.push(mech2BTxt(W / 2, H - 12, o.note ?? 'both splits: R = 2625 N at x̄ = 15/7 from the steep end (20/7 from shallow)', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* S1 builder — the mixed-beam replacement FBD (Exercise 6): the       */
-/* signature beam reduced to two point loads plus the reactions.       */
-/* ------------------------------------------------------------------ */
-const mech2BReplace = (o: { aria: string }): string => {
-  const W = 710, H = 360
-  const x0 = 90, s = 70, yB = 220
-  const xm = (m: number): number => x0 + m * s
-  const parts: string[] = []
-  parts.push(mech2BLine(xm(0), yB, xm(8), yB, c21.green, 3.4))
-  parts.push(...mech2BPin(xm(0), yB))
-  parts.push(...mech2BRoller(xm(8), yB))
-  parts.push(mech2BTxt(xm(0) - 14, yB - 12, 'A', 13, c21.ink, 'end'))
-  parts.push(mech2BTxt(xm(8) + 14, yB - 12, 'B', 13, c21.ink, 'start'))
-  parts.push(mech2BArrow(xm(2), 130, xm(2), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(2), 118, 'R₁ = 2400 N (at 2 m)', 12.5, c21.orange))
-  parts.push(mech2BArrow(xm(16 / 3), 130, xm(16 / 3), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(16 / 3), 118, 'R₂ = 2400 N (at 16/3 m)', 12.5, c21.orange))
-  parts.push(mech2BArrow(xm(0), 300, xm(0), yB + 2, c21.red, 3.2))
-  parts.push(mech2BTxt(xm(0), 318, 'R_A = 2600 N', 12.5, c21.red))
-  parts.push(mech2BArrow(xm(8), 300, xm(8), yB + 2, c21.red, 3.2))
-  parts.push(mech2BTxt(xm(8), 318, 'R_B = 2200 N', 12.5, c21.red))
-  parts.push(mech2BTxt(W / 2 - 35, 60, 'the replacement free-body diagram: two point loads, two reactions', 12.5, c21.ink))
-  parts.push(mech2BTxt(W / 2 - 35, 348, 'check ΣM_B: 2600·8 = 20800 = 2400·6 + 2400·8/3 — the other support closes it', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* S2 builder — the parabolic spandrel (Exercise 3): w = 2400(1 − x²/L²)*/
-/* over 4 m with the integration strip and R = 6400 N at 3L/8 = 1.5 m. */
-/* ------------------------------------------------------------------ */
-const mech2BSpandrel = (o: { aria: string }): string => {
-  const W = 660, H = 372
-  const x0 = 100, s = 120, yB = 300, kH = 0.045
-  const xm = (m: number): number => x0 + m * s
-  const wAt = (m: number): number => 2400 * (1 - (m / 4) ** 2)
-  const parts: string[] = []
-  const pts: string[] = [`${xm(0)},${yB}`]
-  for (let k = 0; k <= 32; k++) {
-    const m = (k / 32) * 4
-    pts.push(`${xm(m).toFixed(1)},${(yB - wAt(m) * kH).toFixed(1)}`)
-  }
-  pts.push(`${xm(4)},${yB}`)
-  parts.push(`<polygon points="${pts.join(' ')}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.4"/>`)
-  // the integration strip at x = 1.2 m
-  const sm = 1.2, smW = 0.18
-  parts.push(`<rect x="${xm(sm)}" y="${(yB - wAt(sm + smW / 2) * kH).toFixed(1)}" width="${(smW * s).toFixed(1)}" height="${(wAt(sm + smW / 2) * kH).toFixed(1)}" fill="${c21.panel2}" stroke="${c21.amber}" stroke-width="2.2"/>`)
-  parts.push(mech2BLine(xm(0), yB, xm(4), yB, c21.green, 3.2))
-  parts.push(mech2BTxt(180, 322, 'strip w(x)·dx', 12, c21.amber))
-  parts.push(mech2BTxt(xm(4) + 16, yB + 6, 'L = 4 m', 12, c21.tealInk, 'start'))
-  parts.push(mech2BTxt(xm(0) + 6, 182, 'w₀ = 2400 N/m', 12, c21.ink, 'end'))
-  parts.push(mech2BTxt(150, 156, 'w = w₀(1 − x²/L²)', 12.5, c21.ink, 'start'))
-  parts.push(mech2BArrow(xm(1.5), 122, xm(1.5), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(1.5), 110, 'R = 2w₀L/3 = 6400 N', 12.5, c21.orange))
-  parts.push(mech2BTxt(xm(1.5), 94, 'at 3L/8 = 1.5 m from the peak', 11.5, c21.orange))
-  parts.push(mech2BDot(xm(1.5), yB, c21.red, 4.5))
-  parts.push(mech2BTxt(W / 2, 46, 'the parabolic spandrel: strip areas sum to the area, strip moments to the moment', 12.5, c21.ink))
-  parts.push(mech2BTxt(W / 2, H - 12, '∫w dx = 2w₀L/3 = 6400 N and ∫x·w dx / ∫w dx = 3L/8 = 1.5 m — both by exact integration', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ------------------------------------------------------------------ */
-/* S4 builder — the cantilever + couple (Exercise 8): uniform 500 N/m   */
-/* over 4 m with a 600 N·m CCW couple at midspan; M_A = 4600 N·m.      */
-/* ------------------------------------------------------------------ */
-const mech2BCantCouple = (o: { aria: string }): string => {
-  const W = 660, H = 384
-  const x0 = 110, s = 120, yB = 260, kH = 0.09
-  const xm = (m: number): number => x0 + m * s
-  const parts: string[] = []
-  parts.push(...mech2BWall(x0, 120, 340))
-  parts.push(`<rect x="${xm(0)}" y="${yB - 500 * kH}" width="${4 * s}" height="${500 * kH}" fill="${c21.panel}" stroke="${c21.green}" stroke-width="2.2"/>`)
-  for (let k = 0; k < 5; k++) {
-    const ax = xm(0.35 + k * 0.82)
-    parts.push(mech2BArrow(ax, yB - 500 * kH + 5, ax, yB - 5, c21.amber, 1.8))
-  }
-  parts.push(mech2BLine(xm(0), yB, xm(4), yB, c21.green, 3.4))
-  parts.push(mech2BTxt(xm(2), yB - 500 * kH - 12, '500 N/m over 4 m', 12, c21.ink))
-  parts.push(mech2BArrow(xm(2), 150, xm(2), yB - 4, c21.orange, 3.2))
-  parts.push(mech2BTxt(xm(2), 138, 'R = 2000 N (at 2 m)', 12.5, c21.orange))
-  parts.push(mech2BCouple(462, 208, 24, c21.orange))
-  parts.push(mech2BTxt(462, 166, 'M = 600 N·m (a free vector)', 12, c21.orange))
-  parts.push(mech2BCouple(74, 232, 26, c21.red))
-  parts.push(mech2BTxt(124, 178, 'M_A = 4600 N·m', 12, c21.red, 'start'))
-  parts.push(mech2BArrow(xm(0) + 18, 330, xm(0) + 18, yB + 2, c21.red, 3))
-  parts.push(mech2BTxt(xm(0) + 18, 350, 'A_y = 2000 N', 12, c21.red))
-  parts.push(mech2BLine(xm(0) + 40, 302, xm(4), 302, c21.teal, 1.6))
-  parts.push(mech2BLine(xm(4), 296, xm(4), 308, c21.teal, 1.6))
-  parts.push(mech2BTxt(xm(2.2), 322, '4 m', 12, c21.tealInk))
-  parts.push(mech2BTxt(W / 2, 44, 'the couple rides through to the wall unchanged', 12.5, c21.ink))
-  parts.push(mech2BTxt(W / 2, H - 12, 'M_A = 2000·2 + 600 = 4600 N·m — resultants multiply by their arms; couples do not', 12, c21.tealInk))
-  return mech2BSvg(W, H, o.aria, parts)
-}
-
-/* ================================================================== */
-/* LESSON 2.2 — Distributed Loads and Their Resultants                 */
-/* ================================================================== */
 export const lessonMech202: Lesson = {
-  id: 'mech-distributed-loads-and-their-resultants',
+  id: 'pmech-trajectory-equation',
   number: '2.2',
-  title: 'Distributed Loads and Their Resultants',
+  title: 'The Trajectory Equation',
   concepts: [
-    'distributed load',
-    'load intensity',
-    'resultant',
-    'centroid of the load diagram',
-    'triangular load',
-    'trapezoidal load',
-    'line of action',
-    'equivalent system',
+    'eliminating time between the reels',
+    'the trajectory equation of a projectile',
+    'the parabola and its anatomy',
+    'vertex, axis and roots',
+    'slope as the direction of velocity',
+    'the radius of curvature',
+    'symmetry of the two branches',
   ],
   objectives: [
-    'Define load intensity $w(x)$ and state the two reduction integrals — the resultant as the AREA of the load diagram, its line of action through the centroid',
-    'Derive and memorise the rectangle and triangle receipts, and recover every other shape by splitting it into those two',
-    'Replace a mixed distributed load by its resultants and solve for pin and roller reactions with the equilibrium machine of Lesson 2.1',
-    'Compute cantilever fixed-end moments from resultants, with applied couples riding through unchanged',
-    'Split a trapezoid both ways and prove the two splits agree on the resultant and its line of action',
-    'Recognise where the resultant trick is exact — external reactions of a rigid body — and where it fails: internal shear and bending keep the real $w(x)$',
+    'Eliminate t between x = u_x t and y = u_y t \u2212 g t\u00b2/2 to earn y = x tan \u03b8 \u2212 g x\u00b2/(2u\u00b2 cos\u00b2\u03b8), and read World P\u2019s version y = 0.5774x \u2212 x\u00b2/60 with roots 0 and 34.64 m',
+    'Locate the parabola\u2019s anatomy on World P: vertex at (17.32, 5) \u2014 exactly halfway in x between the roots \u2014 vertical axis of symmetry, mirrored launch and landing angles of +30\u00b0 and \u221230\u00b0',
+    'Connect calculus to physics through dy/dx = v_y/v_x: the slope of the path at any point is the direction of the velocity there, zero exactly at the apex (World P slopes 0.2887, 0, \u22120.2887 at t = 0.5, 1, 1.5 s)',
+    'Read the osculating circle: curvature radius \u03c1(t) = v\u00b3/(u_x g), giving \u03c1_apex = u_x\u00b2/g = 30 m and \u03c1_launch = u\u00b2/(g cos 30\u00b0) \u2248 46.19 m on World P\u2019s parabola \u2014 the Radius of Curvature title folded into this seat',
+    'Solve the curve\u2019s inverse readings: where y = 3.75 m (x = 8.66 up and 25.98 down \u2014 the symmetry\u2019s two roots), and where World H\u2019s y = \u2212x\u00b2/28.8 crosses y = \u221220 m (x = 24 m at t = 2 s)',
   ],
-  prerequisites: ['mech-moments-couples-and-their-algebra'],
-  sources: ['beer-johnston-9e-toc', 'hibbeler-14e-statics', 'nptel-noc-engmech'],
+  prerequisites: ['pmech-projectile-composite'],
+  sources: ['ncert-class11-motion-in-a-plane', 'openstax-up1-motion-two-dimensions', 'libretexts-projectile-motion', 'mechanics-ch01-calculus-spine'],
   blocks: [
-    /* -------------------------------------------------------------- */
-    /* 1. opening motivation                                          */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'No real load is a point' },
-    {
-      kind: 'para',
-      text: 'Snow settles on a roof without asking where the point of application is. Sand piles on a floor slab, wind pushes on a whole wall face, water presses along the entire depth of a dam — and not one of these loads acts at a single mathematical point. Yet everything you have built so far in this book — resultants, moments, free-body diagrams, the equilibrium equations — was phrased for forces that DO act at points. The bridge between the two is this lesson\u2019s single idea: a distributed load, spread over a length, can be replaced by ONE resultant force of the right size acting on the right line of action. After the replacement, the whole machine of Chapter 1 and Lesson 2.1 runs unchanged.',
-    },
-    {
-      kind: 'para',
-      text: 'The replacement is not a rough sketch; it is exact, and the reason it is exact is geometry. A load spread along a beam with intensity $w(x)$ newtons per metre draws a PICTURE — the load-intensity diagram, height $w$ above each point of the span. The total force delivered by the load is the area of that picture, and the line of action of the single force that could replace it passes through the centroid of that picture. So the statics of distributed loads is secretly the geometry of areas and centroids: compute an area, locate a centroid, drop one arrow. The mathematicians\u2019 centroid machinery and the engineers\u2019 beam problems turn out to be the same subject wearing two coats.',
-    },
-    {
-      kind: 'para',
-      text: 'The numbers in this lesson are chosen the way this book always chooses them: so that the arithmetic stays exact. The rectangle witness is $800\\,\\text{N/m}$ over $6\\,\\text{m}$ — a resultant of $4800\\,\\text{N}$, which corresponds to a mass of about $489.463782\\,\\text{kg}$ at standard gravity, acting at the midspan $3\\,\\text{m}$ mark. The triangle witness is $900\\,\\text{N/m}$ over the same $6\\,\\text{m}$ — resultant $2700\\,\\text{N}$ acting one-third of the span from the peak. The signature beam mixes a uniform block and a triangular block on one $8\\,\\text{m}$ span and closes with integer reactions $2600\\,\\text{N}$ and $2200\\,\\text{N}$. Every one of these numbers was recomputed by exact rational arithmetic before a single sentence of prose was allowed to quote it.',
-    },
-    {
-      kind: 'para',
-      text: 'One honest caveat belongs in the opening, not the footnote, because it separates statics from the subject that comes after it. Replacing a distributed load by its resultant is exact for the EXTERNAL behaviour of a rigid body — the reactions at supports come out identically. It is FALSE for internal effects: the shear and bending inside the beam depend on how the load is actually spread, and a resultant that matches the reactions will not match the internal forces. Strength of Materials therefore keeps $w(x)$ as a function and differentiates it. This lesson gives you the reduction that is legitimate — and tells you clearly where it stops being legitimate.',
-    },
-    {
-      kind: 'callout',
-      tone: 'insight',
-      title: 'What the replacement buys you',
-      text: 'The point of reducing a spread load to one arrow is ECONOMY OF THOUGHT: the snow-laden roof, the sand-covered slab and the wind-pushed wall all become a point force on a line of action, and the support reactions follow from the three equations you already own. The point of keeping the load as a function is INTERNAL honesty: shear, bending and deflection feel the spread. An engineer who knows both — and knows WHICH question is being asked — is equipped for both subjects.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 2. load intensity and the resultant                            */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Load intensity and the resultant' },
-    {
-      kind: 'para',
-      text: 'Fix the vocabulary first. A load distributed along a line — a beam, a shaft, a wall bracket — is described by its INTENSITY: the force per unit length at each point of the span. If the beam runs along an $x$-axis from $0$ to $L$, the intensity is a function $w(x)$, measured in newtons per metre, and its graph above the span is the load-intensity diagram. A uniform load has $w(x) = w_0$, a constant: the diagram is a rectangle, and engineers say \u201cuniformly distributed load\u201d, often abbreviated UDL. A linearly varying load draws a triangle or a trapezoid; a curved law draws a curve. The language of this lesson applies to all of them at once.',
-    },
-    {
-      kind: 'callout',
-      tone: 'definition',
-      title: 'Distributed load and its resultant',
-      text: 'A load is said to be DISTRIBUTED over a span $[0, L]$ when force is delivered continuously along the span with intensity $w(x)$ force per unit length. Its RESULTANT is the single force $R$ that delivers the same total force and the same total moment about every point of the span. Thus, $R = \\int_0^L w(x)\\,dx$, acting at $\\bar{x} = \\int_0^L x\\,w(x)\\,dx \\big/ \\int_0^L w(x)\\,dx$ through the centroid of the load diagram.',
-    },
-    {
-      kind: 'para',
-      text: 'Read the definition twice, because both halves carry one physical statement each. The size of the resultant is the AREA of the diagram: each metre of span contributes $w(x)$ newtons per metre times one metre, and the areas add. The position of the resultant is the CENTROID of the diagram: the line of action passes through the balance point of the area, exactly as a cardboard cut-out of the diagram would balance on a knife edge at that $x$. These two statements deserve a proper derivation — they are the engine of everything that follows, and Varignon\u2019s theorem from Lesson 2.1 does the heavy lifting.',
-    },
-    {
-      kind: 'derivation',
-      title: 'The resultant as area, the line of action as centroid',
-      statement: 'For a load of intensity $w(x)$ on $[0, L]$, show that the replacement force has magnitude $R = \\int_0^L w(x)\\,dx$ and acts at $\\bar{x} = \\int_0^L x\\,w(x)\\,dx / \\int_0^L w(x)\\,dx$, measured from the left end.',
-      steps: [
-        { label: 'Slice the load into strips', formula: '\\Delta F \\approx w(x)\\,\\Delta x', explanation: 'Cut the span into short pieces of length $\\Delta x$. Over each piece the intensity is nearly constant, so the piece carries a force $w(x)\\,\\Delta x$ — the area of a thin vertical strip of the diagram.' },
-        { label: 'Match the total force', formula: 'R = \\lim \\sum w(x)\\,\\Delta x = \\int_0^L w(x)\\,dx', explanation: 'The resultant must deliver the same total force as all the strips together. The sum of strip areas is the area under the intensity curve — the integral. SIZE fixed.' },
-        { label: 'Match the moment about the left end', formula: '\\sum x\\,w(x)\\,\\Delta x \\to \\int_0^L x\\,w(x)\\,dx', explanation: 'Each strip acts at its own station $x$, contributing moment $x \\cdot w(x)\\,\\Delta x$ about the left end. This is Varignon from Lesson 2.1 doing the bookkeeping strip by strip.' },
-        { label: 'Let the resultant carry the same moment', formula: '\\bar{x}\\,R = \\int_0^L x\\,w(x)\\,dx', explanation: 'A single force $R$ at station $\\bar{x}$ contributes moment $\\bar{x} R$. Equivalence of the two systems about the left end demands equality — and by the same argument about EVERY point, which is what makes the replacement a true equivalent system.' },
-        { label: 'Divide', formula: '\\bar{x} = \\frac{\\int_0^L x\\,w(x)\\,dx}{\\int_0^L w(x)\\,dx}', explanation: 'The station of the resultant is the area-moment divided by the area — precisely the x-coordinate of the CENTROID of the load diagram, the same quotient that defines the centroid of a plane area.' },
-      ],
-      result: 'Thus a distributed load of intensity $w(x)$ is replaced, for external purposes, by a single force equal to the AREA of the load diagram acting through the diagram\u2019s CENTROID: $R = \\int w\\,dx$ at $\\bar{x} = \\int x w\\,dx / \\int w\\,dx$. The two integrals are the whole theory; every shape formula in this lesson is one of them evaluated.',
-    },
-    {
-      kind: 'equation',
-      latex: 'R = \\int_0^L w(x)\\,dx \\qquad \\text{(the resultant is the area of the load diagram)}',
-      note: 'Units: $w$ in N/m times $dx$ in m gives newtons — an area in diagram units IS a force.',
-    },
-    {
-      kind: 'equation',
-      latex: '\\bar{x} = \\frac{\\int_0^L x\\,w(x)\\,dx}{\\int_0^L w(x)\\,dx} \\qquad \\text{(the line of action through the centroid)}',
-      note: 'Measured from the left end; the numerator is the first moment of the load area about that end.',
-    },
-    {
-      kind: 'para',
-      text: 'The figure below shows the whole argument as one picture: a curved intensity law, one highlighted strip carrying $w(x)\\,dx$, the total area shaded as the resultant $R$, and the centroid dot fixing where $R$ must act. Nothing in the picture depends on the particular curve — swap in any $w(x)$ and only the numbers change, never the two integrals.',
-    },
-    {
-      kind: 'figure',
-      caption: 'The load intensity concept. A spread load of intensity w(x) N/m draws a diagram over the span; one highlighted strip of width dx carries force w(x)·dx. The resultant R equals the whole shaded area, ∫w dx, and its line of action passes through the centroid of the diagram at x̄ = ∫x·w dx / ∫w dx — the balance point of the drawn area, marked by the red dot. Strip forces add to the area; strip moments add to the moment that fixes the station.',
-      svg: mech2BConcept({ aria: 'A beam carrying a curved distributed load: one strip of the load diagram is highlighted and labelled w of x times dx, the whole area is labelled R equals the integral of w dx, and the resultant arrow acts through the centroid point marked x bar.' }),
-    },
-    {
-      kind: 'callout',
-      tone: 'warn',
-      title: 'The rigidity caveat — read before using R anywhere',
-      text: 'The area-and-centroid replacement is EXACT for the external effects on a rigid body: reactions at supports, moments about outside points, the whole equilibrium machine. It is FALSE for internal effects. The shear just inside a support, the bending moment at midspan, the deflection curve — all of these depend on where the load actually sits, not merely on its resultant. Strength of Materials therefore refuses the trick and keeps $w(x)$ as a living function: shear is its integral, load its derivative. Use the resultant for reactions; never use it to shortcut an internal force diagram.',
-    },
-    {
-      kind: 'para',
-      text: 'A note on where this sits in the library. The integrals above are first moments of area — the geometry book develops them for their own sake, and Lesson 2.1 built the moment machinery ($\\Sigma M$, Varignon, couples) that the derivation just spent. The honest forward pointer is to strength of materials, where the same $w(x)$ reappears as the source term of the shear and bending equations; the resultant trick stops working exactly there, and the reason — internal effects feel the spread — is the caveat above. Nothing in between is needed: with the two integrals in hand, you can already solve every reaction problem in this lesson.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 3. the standard shapes and their receipts                      */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'The standard shapes and their receipts' },
-    {
-      kind: 'para',
-      text: 'Because the resultant is an area and the line of action a centroid, every standard load shape reduces to two geometry facts. You do not need many shapes — in fact you need exactly TWO cold: the rectangle and the triangle. Every other diagram in this lesson, including the parabola and every trapezoid, is either integrated once on the spot or split into rectangles and triangles. The table collects the receipts this section derives; the witness column gives the worked number this lesson carries for each.',
-    },
-    {
-      kind: 'table',
-      caption: 'The standard-shape census — every resultant and line of action derived in this section, with the lesson\u2019s worked witnesses',
-      head: ['Shape (peak at left)', 'Resultant R', 'Line of action', 'Witness in this lesson'],
-      rows: [
-        ['Rectangle: $w_0$ over $L$', '$R = w_0 L$', 'at $L/2$', '$800$ over $6$: $R = 4800$ N at 3 m'],
-        ['Triangle: peak $w_0$, zero at right', '$R = \\frac{w_0 L}{2}$', '$L/3$ from the peak ($2L/3$ from zero)', '$900$ over $6$: $R = 2700$ N at 2 m from the peak'],
-        ['Parabola: $w = w_0(1 - x^2/L^2)$', '$R = \\frac{2w_0 L}{3}$', '$3L/8$ from the peak', '$2400$ over $4$: $R = 6400$ N at 1.5 m'],
-        ['Spandrel: $y = kx^n$', '$A = \\frac{bh}{n+1}$', '$\\frac{(n+1)b}{n+2}$ from the zero end', '$n = 1$ recovers the triangle row'],
-        ['Trapezoid: $w_a \\to w_b$ over $L$', '$R = \\frac{(w_a + w_b)L}{2}$', '$\\frac{L(w_a + 2w_b)}{3(w_a + w_b)}$ from the $w_a$ end', '$750 \\to 300$ over $5$: $R = 2625$ N at $15/7$ m'],
-        ['Signature beam (mixed)', '$R_1 + R_2 = 4800$ N', 'blocks at 2 m and $16/3$ m', 'reactions $R_B = 2200$ N, $R_A = 2600$ N'],
-      ],
-    },
-    {
-      kind: 'para',
-      text: 'The rectangle needs no derivation: constant intensity $w_0$ over a span $L$ makes the diagram a rectangle of base $L$ and height $w_0$, so $R = w_0 L$ and the centroid sits at the midspan $L/2$. The triangle deserves the full treatment, because its centroid is the single most misremembered number in this subject — and the exact integration shows WHY the answer is what it is.',
-    },
-    {
-      kind: 'derivation',
-      title: 'The triangular load by exact integration',
-      statement: 'A load rises from zero at the right end to a peak $w_0$ at the left end of a span $L$ — that is, $w(x) = w_0(1 - x/L)$ on $[0, L]$ with the peak at $x = 0$. Show that $R = w_0 L/2$ acting at $L/3$ from the peak.',
-      steps: [
-        { label: 'Integrate for the resultant', formula: '\\int_0^L w_0\\left(1 - \\frac{x}{L}\\right) dx = w_0\\left(L - \\frac{L}{2}\\right) = \\frac{w_0 L}{2}', explanation: 'The antiderivative is $x - x^2/(2L)$; evaluating at $L$ leaves $L/2$. The area of the triangle is half the enclosing rectangle — as geometry always said.' },
-        { label: 'Integrate for the moment', formula: '\\int_0^L x\\,w_0\\left(1 - \\frac{x}{L}\\right) dx = w_0\\left(\\frac{L^2}{2} - \\frac{L^2}{3}\\right) = \\frac{w_0 L^2}{6}', explanation: 'The antiderivative is $x^2/2 - x^3/(3L)$; evaluating at $L$ gives $L^2/6$. This is the first moment of the load area about the peak end.' },
-        { label: 'Divide', formula: '\\bar{x} = \\frac{w_0 L^2/6}{w_0 L/2} = \\frac{L}{3}', explanation: 'The $w_0$ cancels — the centroid location never depends on the scale of the diagram, only on its shape. The station is $L/3$ from the PEAK end.' },
-        { label: 'Read it from the far end', formula: 'L - \\frac{L}{3} = \\frac{2L}{3} \\text{ from the zero end}', explanation: 'Measured from the zero end the same point sits at $2L/3$. Two-thirds from the zero end, one-third from the peak: BOTH phrasings describe one dot, and exam questions phrase it either way on purpose.' },
-      ],
-      result: 'Thus a triangular load of peak $w_0$ over a span $L$ has resultant $R = w_0 L/2$ acting at $L/3$ from the peak, that is $2L/3$ from the zero end. For the witness — $900\\,\\text{N/m}$ over $6\\,\\text{m}$ — the exact receipts are $\\int w\\,dx = 2700\\,\\text{N}$ and $\\bar{x} = 2\\,\\text{m}$ from the peak, $4\\,\\text{m}$ from the zero end.',
-    },
-    {
-      kind: 'para',
-      text: 'Say the witness out loud with the ends named, because the naming is where the errors live: the $900\\,\\text{N/m}$ triangle over $6\\,\\text{m}$ gives $R = 2700\\,\\text{N}$ acting $2\\,\\text{m}$ from the peak end — equivalently $4\\,\\text{m}$ from the zero end. The resultant hugs the HEAVY end, as it must: more area sits there. If a solution ever places a triangular resultant at $L/3$ from the ZERO end, it has swapped the ends — the single most common error in this subject, and the one this lesson\u2019s engine was built to catch.',
-    },
-    {
-      kind: 'derivation',
-      title: 'The parabolic load and the spandrel law',
-      statement: 'A load follows $w = w_0(1 - x^2/L^2)$ on $[0, L]$, peaking at $w_0$ at $x = 0$ and dying to zero at $x = L$. Show that $R = 2w_0 L/3$ acting at $3L/8$ from the peak; then generalise to the spandrel law for $y = kx^n$.',
-      steps: [
-        { label: 'Integrate for the resultant', formula: '\\int_0^L w_0\\left(1 - \\frac{x^2}{L^2}\\right) dx = w_0\\left(L - \\frac{L}{3}\\right) = \\frac{2w_0 L}{3}', explanation: 'The antiderivative is $x - x^3/(3L^2)$. Two-thirds of the enclosing rectangle survives the parabola — visibly more than the triangle\u2019s one-half, because the parabola stays fat near the peak.' },
-        { label: 'Integrate for the moment', formula: '\\int_0^L x\\,w_0\\left(1 - \\frac{x^2}{L^2}\\right) dx = w_0\\left(\\frac{L^2}{2} - \\frac{L^2}{4}\\right) = \\frac{w_0 L^2}{4}', explanation: 'The antiderivative is $x^2/2 - x^4/(4L^2)$. The first moment of the parabolic area about the peak end.' },
-        { label: 'Divide', formula: '\\bar{x} = \\frac{w_0 L^2/4}{2w_0 L/3} = \\frac{3L}{8}', explanation: 'Three-eighths of the span from the peak — between the triangle\u2019s $L/3$ and the rectangle\u2019s $L/2$, exactly where a fat-but-tapering shape should balance.' },
-        { label: 'Generalise: the spandrel', formula: 'y = kx^n \\text{ on } [0, b]: \\quad A = \\frac{bh}{n+1}, \\quad \\bar{x} = \\frac{(n+1)b}{n+2}', explanation: 'With height $h = kb$ at $x = b$: the area is $\\int_0^b kx^n dx = kb^{n+1}/(n+1) = bh/(n+1)$, and the centroid station is $\\int x \\cdot kx^n dx / A = b(n+1)/(n+2)$, measured from the ZERO end where the curve starts.' },
-        { label: 'Check the law against the family', formula: 'n = 0: \\; \\bar{x} = \\tfrac{b}{2}; \\quad n = 1: \\; \\bar{x} = \\tfrac{2b}{3}; \\quad n = 2: \\; \\bar{x} = \\tfrac{3b}{4}', explanation: 'For $n = 0$ the spandrel is the rectangle, centroid at $b/2$ — recovered. For $n = 1$ it is the triangle, centroid at $2b/3$ from the zero end — the triangle receipt read from its zero end, recovered. For $n = 2$ the parabolic spandrel balances at $3b/4$ from the zero end.' },
-      ],
-      result: 'Thus the parabolic load $w_0(1 - x^2/L^2)$ gives $R = 2w_0 L/3$ at $3L/8$ from the peak; and every power-law spandrel $y = kx^n$ obeys $A = bh/(n+1)$ with centroid $(n+1)b/(n+2)$ from the zero end. For the witness — $2400\\,\\text{N/m}$ over $4\\,\\text{m}$ — the receipts are $R = 2400 \\cdot 8/3 = 6400\\,\\text{N}$ at $3 \\cdot 4/8 = 1.5\\,\\text{m}$ from the peak.',
-    },
-    {
-      kind: 'figure',
-      caption: 'The standard shapes panel: rectangle, triangle and parabola drawn with the SAME peak intensity w₀ and the SAME base L, so their areas — and resultants — stand in the honest ratio 1 : 1/2 : 2/3. Each orange arrow is the resultant, placed at the true centroid: L/2 for the rectangle, L/3 from the peak for the triangle, 3L/8 from the peak for the parabola. The triangle\u2019s arrow hugs the heavy end; the parabola\u2019s sits between the two.',
-      svg: mech2BShapes({ aria: 'Three load diagrams side by side: a rectangle with resultant at midspan, a triangle with resultant one third of the base from the peak, and a parabola with resultant three eighths of the base from the peak, areas in ratio one, one half and two thirds.' }),
-    },
-    {
-      kind: 'para',
-      text: 'For example, run the three witnesses through the receipts: (i) the rectangle $800\\,\\text{N/m}$ over $6\\,\\text{m}$ gives $R = 800 \\times 6 = 4800\\,\\text{N}$ at $3\\,\\text{m}$; (ii) the triangle $900\\,\\text{N/m}$ over $6\\,\\text{m}$ gives $R = 900 \\times 6/2 = 2700\\,\\text{N}$ at $2\\,\\text{m}$ from the peak; (iii) the parabola $2400\\,\\text{N/m}$ over $4\\,\\text{m}$ gives $R = 2400 \\times 2 \\times 4/3 = 6400\\,\\text{N}$ at $1.5\\,\\text{m}$ from the peak. The $4800\\,\\text{N}$ rectangle resultant corresponds to a mass of $489.463782\\,\\text{kg}$ at standard gravity — a heavy room\u2019s worth of snow, carried by one arrow at midspan.',
-    },
-    {
-      kind: 'example',
-      title: 'A floor joist carries a uniform load of 800 N/m over its 6 m span. Replace the load by its resultant and state where it acts.',
-      steps: [
-        'Sol. The diagram is a rectangle of height $800\\,\\text{N/m}$ and base $6\\,\\text{m}$, so the resultant is the area: $R = 800 \\times 6 = 4800\\,\\text{N}$.',
-        'The centroid of a rectangle sits at the midspan: $\\bar{x} = 6/2 = 3\\,\\text{m}$ from either end.',
-        'So, the replacement is a single downward force of $4800\\,\\text{N}$ at the $3\\,\\text{m}$ mark — at standard gravity this is the weight of about $489.463782\\,\\text{kg}$.',
-        'Check by the integrals: $\\int_0^6 800\\,dx = 4800$ and $\\int_0^6 x \\cdot 800\\,dx / 4800 = 800 \\cdot 18/4800 = 3\\,\\text{m}$ — area and centroid agree with the geometry read.',
-        'Hence $R = 4800\\,\\text{N}$ acting at $3\\,\\text{m}$.',
-      ],
-      answer: '$R = 4800$ N acting downward at the midspan, $3$ m from either end',
-    },
-    {
-      kind: 'formula',
-      name: 'The resultant of a distributed load',
-      latex: 'R = \\int_0^L w(x)\\,dx',
-      note: 'The resultant is the AREA of the load-intensity diagram — strip areas $w(x)\\,dx$ summed over the span.',
-    },
-    {
-      kind: 'formula',
-      name: 'The line of action through the centroid',
-      latex: '\\bar{x} = \\frac{\\int_0^L x\\,w(x)\\,dx}{\\int_0^L w(x)\\,dx}',
-      note: 'The station of the resultant is the centroid of the diagram — first moment of the load area over the area.',
-    },
-    {
-      kind: 'formula',
-      name: 'Rectangle and triangle resultants',
-      latex: 'R = w_0 L \\text{ at } \\tfrac{L}{2}; \\quad R = \\tfrac{w_0 L}{2} \\text{ at } \\tfrac{L}{3} \\text{ from the peak}',
-      note: 'The two receipts to memorise cold — every other shape splits into these or integrates by the same two integrals.',
-    },
-    {
-      kind: 'formula',
-      name: 'The parabolic resultant',
-      latex: 'R = \\frac{2w_0 L}{3} \\text{ at } \\frac{3L}{8} \\text{ from the peak}',
-      note: 'For $w = w_0(1 - x^2/L^2)$; the spandrel law $y = kx^n$ gives $A = bh/(n+1)$ at $(n+1)b/(n+2)$ from the zero end.',
-    },
-    {
-      kind: 'callout',
-      tone: 'insight',
-      title: 'Two receipts are enough',
-      text: 'Resist memorising a zoo of shapes. The rectangle and the triangle — with the triangle\u2019s centroid AT $L/3$ FROM THE PEAK — generate everything: a trapezoid is a rectangle plus a triangle (or two triangles), a parabola integrates once, a truncated curve splits into standard pieces. Examiners know this and construct accordingly; the skill being tested is the SPLIT, not the recall.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 4. the signature beam                                          */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'The signature beam' },
-    {
-      kind: 'para',
-      text: 'Now the lesson\u2019s centrepiece: a beam carrying TWO different distributed loads at once, solved end to end with integer arithmetic. The span is $8\\,\\text{m}$, pin-supported at A ($x = 0$) and roller-supported at B ($x = 8$). The load: a uniform $600\\,\\text{N/m}$ block on the left half $[0, 4]$, then a triangular block peaking at $1200\\,\\text{N/m}$ just past midspan — at $x = 4$ — and falling linearly to zero at B. Note the second block\u2019s shape honestly: its peak sits at its LEFT end (the junction), so its centroid lies $L/3 = 4/3\\,\\text{m}$ to the right of that peak.',
-    },
-    {
-      kind: 'example',
-      title: 'The signature beam: 8 m span, pin at A, roller at B, uniform 600 N/m on [0, 4] and a triangular block peaking at 1200 N/m at x = 4 falling to zero at B. Find both reactions.',
-      steps: [
-        'Sol. Replace each block first. The uniform block: $R_1 = 600 \\times 4 = 2400\\,\\text{N}$ at its midspan, $x = 2\\,\\text{m}$.',
-        'The triangular block: base $4\\,\\text{m}$, peak $1200\\,\\text{N/m}$ at the junction — so $R_2 = 1200 \\times 4/2 = 2400\\,\\text{N}$ acting $L/3 = 4/3\\,\\text{m}$ from the peak: at $x = 4 + 4/3 = 16/3\\,\\text{m}$.',
-        'Now, take moments about A (the pin), which kills $R_A$: $\\Sigma M_A = 0$ gives $R_B \\times 8 = 2400 \\times 2 + 2400 \\times 16/3 = 4800 + 12800 = 17600$.',
-        'So, $R_B = 17600/8 = 2200\\,\\text{N}$, and vertical balance gives $R_A = 4800 - 2200 = 2600\\,\\text{N}$.',
-        'Check by moments about B, the OTHER support: $R_A \\times 8 = 2600 \\times 8 = 20800$, and the loads give $2400 \\times (8 - 2) + 2400 \\times (8 - 16/3) = 14400 + 2400 \\times 8/3 = 14400 + 6400 = 20800$ — the two sides agree exactly.',
-        'Hence $R_A = 2600\\,\\text{N}$ and $R_B = 2200\\,\\text{N}$, with the cross-check $20800 = 20800$.',
-      ],
-      answer: '$R_A = 2600$ N and $R_B = 2200$ N (ΣM_A: $17600/8$; cross-check ΣM_B: $20800 = 20800$)',
-    },
-    {
-      kind: 'figure',
-      caption: 'The signature beam: 8 m span with pin A and roller B, a uniform 600 N/m block on [0, 4] and a triangular block peaking at 1200 N/m at x = 4 and falling to zero at B. The two resultants — R₁ = 2400 N at 2 m and R₂ = 2400 N at 16/3 m ≈ 5.33 m — are drawn true to scale, as are the reactions R_A = 2600 N and R_B = 2200 N. Each block totals 2400 N, yet B carries less: R₂ stands closer to B, so its moment about A is larger per newton.',
-      svg: mech2BSignature({ aria: 'An eight metre beam with a pin at the left end and a roller at the right end: a uniform load block of 600 newtons per metre over the left four metres, a triangular load peaking at 1200 newtons per metre at midspan and falling to zero at the right end, resultants of 2400 newtons at 2 metres and at 16 thirds metres, and reactions of 2600 newtons at the pin and 2200 newtons at the roller.' }),
-    },
-    {
-      kind: 'para',
-      text: 'Study the asymmetry before moving on, because it is the whole pedagogical point of this witness. Both blocks total exactly $2400\\,\\text{N}$ — the load is numerically balanced — yet the reactions are NOT equal: $R_A = 2600$ against $R_B = 2200$. The reason is moment: the triangular block\u2019s resultant stands at $16/3\\,\\text{m}$, deep into the right half, so it leans on B far harder than the uniform block\u2019s resultant at $2\\,\\text{m}$ leans on A. Equal loads, unequal arms, unequal reactions — the see-saw logic of Lesson 2.1, now arrived at through areas and centroids.',
-    },
-    {
-      kind: 'para',
-      text: 'The engine\u2019s deepest check on this witness is worth quoting because it shows the power of the integral form: integrating the ACTUAL load function over the whole span — $600$ on $[0,4]$ and $300(8 - x)$ on $[4,8]$ — gives $\\int_0^8 w\\,dx = 4800\\,\\text{N}$ and $\\int_0^8 x\\,w\\,dx = 17600\\,\\text{N}\\cdot\\text{m}$, so the combined centroid sits at $17600/4800 = 11/3\\,\\text{m}$ and $R_B = 17600/8 = 2200\\,\\text{N}$ directly. The two-block split and the single integration give IDENTICAL reactions — as they must, because both are the same two integrals wearing different clothes. When your split and your integral disagree, one of them contains a transcription error; run both until they agree.',
-    },
-    {
-      kind: 'callout',
-      tone: 'insight',
-      title: 'Why moments about A, and why the cross-check about B',
-      text: 'Moments about the pin A eliminate $R_A$ from the first equation — one unknown, one equation, immediate answer. The cross-check about B then eliminates $R_B$ instead and tests the answer with INDEPENDENT arithmetic: $2600 \\times 8 = 20800$ against $14400 + 6400$. A solution that checks about only one support has tested nothing; a solution that checks about both has tested everything except the load replacement itself — which the integral receipt above closes.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 5. the cantilever family                                       */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'The cantilever family' },
-    {
-      kind: 'para',
-      text: 'A cantilever — fixed at a wall, free at the tip — adds one bookkeeping item to the replacement method: the wall supplies not just a force but a MOMENT, and the fixed-end moment $M_A$ is found by moments about the wall. The recipe never varies: replace the load by $R$ at $\\bar{x}$, balance forces for the wall\u2019s vertical reaction, and take moments about the wall for $M_A = R \\cdot \\bar{x}$ (plus any applied couples, which — being free vectors, Lesson 2.1\u2019s law — ride through unchanged).',
-    },
-    {
-      kind: 'example',
-      title: 'A 3 m cantilever carries a triangular load rising from zero at the wall to 1200 N/m at the tip. Find the resultant, the wall reaction, and the fixed-end moment.',
-      steps: [
-        'Sol. The diagram is a triangle with the PEAK at the free tip: $R = 1200 \\times 3/2 = 1800\\,\\text{N}$.',
-        'The centroid sits $2L/3 = 2\\,\\text{m}$ from the ZERO end — the wall — and therefore $1\\,\\text{m}$ from the tip; the resultant acts at $\\bar{x} = 2\\,\\text{m}$ from the wall.',
-        'Vertical balance: the wall pushes up with $A_y = 1800\\,\\text{N}$.',
-        'Moments about the wall: $M_A = R \\cdot \\bar{x} = 1800 \\times 2 = 3600\\,\\text{N}\\cdot\\text{m}$, sense opposing the load\u2019s clockwise lean about A.',
-        'Hence $R = 1800\\,\\text{N}$ at $2\\,\\text{m}$ from the wall, $A_y = 1800\\,\\text{N}$ up, and $M_A = 3600\\,\\text{N}\\cdot\\text{m}$.',
-      ],
-      answer: '$R = 1800$ N at 2 m from the wall; $A_y = 1800$ N upward; $M_A = 3600$ N·m',
-    },
-    {
-      kind: 'figure',
-      caption: 'The cantilever triangle: zero intensity at the wall rising to 1200 N/m at the 3 m tip. The resultant R = 1800 N acts at 2 m — two-thirds of the way from the zero end, one-third back from the peak — and the wall answers with A_y = 1800 N up and the fixed-end moment M_A = 1800·2 = 3600 N·m drawn as the red couple arc at the wall. The geometry is true to scale: the load heights, the resultant station and the dimension ticks are all computed from the witness numbers.',
-      svg: mech2BCantileverTri({ aria: 'A three metre cantilever fixed at a wall, loaded by a triangular load rising from zero at the wall to 1200 newtons per metre at the tip, with the 1800 newton resultant at two metres, an upward wall reaction of 1800 newtons, and a fixed-end moment of 3600 newton metres.' }),
-    },
-    {
-      kind: 'para',
-      text: 'The second member of the family mixes a load with an applied couple — and the couple is the lesson inside the lesson. A uniform $500\\,\\text{N/m}$ over $4\\,\\text{m}$ gives $R = 2000\\,\\text{N}$ at $2\\,\\text{m}$; a clockwise-facing $600\\,\\text{N}\\cdot\\text{m}$ couple applied at midspan adds to the wall moment DIRECTLY: $M_A = 2000 \\times 2 + 600 = 4600\\,\\text{N}\\cdot\\text{m}$. The couple never acquires an arm — it is a free vector, position-free by Lesson 2.1\u2019s theorem — so \u201cwhere is the couple applied?\u201d is a question with no consequence for the wall. Students who multiply the couple by a distance have confused it with a force; the engine\u2019s witness arithmetic makes the distinction unmissable.',
-    },
-    {
-      kind: 'callout',
-      tone: 'theorem',
-      title: 'The couple rides through',
-      text: 'An applied couple contributes to a fixed-end moment AT ITS OWN VALUE, independent of where along the beam it acts. In symbols: for a load replaced by $R$ at $\\bar{x}$ plus applied couples $M_1, M_2, \\ldots$, the wall carries $M_A = R\\,\\bar{x} + \\Sigma M_i$. Resultants multiply by their arms; couples, being free vectors (Lesson 2.1), do not — a $600\\,\\text{N}\\cdot\\text{m}$ couple at midspan, at the tip, or anywhere on the span changes $M_A$ by exactly $600$.',
-    },
-    {
-      kind: 'example',
-      title: 'A 4 m cantilever carries a uniform 500 N/m over its whole length plus a 600 N·m counterclockwise couple applied at midspan. Find the fixed-end moment.',
-      steps: [
-        'Sol. Replace the uniform load: $R = 500 \\times 4 = 2000\\,\\text{N}$ at the midspan $\\bar{x} = 2\\,\\text{m}$.',
-        'The wall\u2019s vertical reaction: $A_y = 2000\\,\\text{N}$ up.',
-        'Moments about the wall: the resultant contributes $2000 \\times 2 = 4000\\,\\text{N}\\cdot\\text{m}$; the couple contributes its full $600\\,\\text{N}\\cdot\\text{m}$ — no arm, because a couple is a free vector.',
-        'So, $M_A = 4000 + 600 = 4600\\,\\text{N}\\cdot\\text{m}$, the sense fixed by the couple\u2019s own direction added to the load\u2019s.',
-        'Hence $M_A = 4600\\,\\text{N}\\cdot\\text{m}$ (and $A_y = 2000\\,\\text{N}$).',
-      ],
-      answer: '$M_A = 2000 \\times 2 + 600 = 4600$ N·m, with $A_y = 2000$ N upward',
-      figures: [
-        {
-          caption: 'The cantilever with an applied couple: uniform 500 N/m over 4 m gives R = 2000 N at 2 m, and the 600 N·m couple — drawn as a circular arc because a couple is a free vector, position-free — adds itself straight to the wall moment: M_A = 2000·2 + 600 = 4600 N·m. The wall also answers with A_y = 2000 N upward.',
-          svg: mech2BCantCouple({ aria: 'A four metre cantilever fixed at a wall carrying a uniform 500 newtons per metre load, with the 2000 newton resultant at two metres, a circular arrow for the applied 600 newton metre couple, an upward wall reaction of 2000 newtons, and a fixed-end moment of 4600 newton metres.' }),
-        },
-      ],
-    },
-    {
-      kind: 'para',
-      text: 'The family\u2019s curved member anticipates the design question that ends this lesson. A parabolic load $w_0(1 - x^2/L^2)$ with $w_0 = 2400\\,\\text{N/m}$ at the wall over $4\\,\\text{m}$ has $R = 2w_0L/3 = 6400\\,\\text{N}$ acting at $3L/8 = 1.5\\,\\text{m}$, so the wall carries $M_A = 6400 \\times 1.5 = 9600\\,\\text{N}\\cdot\\text{m}$ — the heaviest moment of the lesson, earned by the fattest diagram. And the design question runs the same arithmetic backwards: GIVEN the moment, solve for the load.',
-    },
-    {
-      kind: 'example',
-      title: 'Inverse design: a triangular load peaking at the wall of a 4 m cantilever must produce a fixed-end moment of 3600 N·m. Find the required peak intensity.',
-      steps: [
-        'Sol. Write the moment in terms of the unknown peak $w_0$: the resultant is $R = w_0 L/2 = 2w_0$, acting at $L/3 = 4/3\\,\\text{m}$ from the wall (the peak end).',
-        'So, $M_A = R \\cdot \\bar{x} = 2w_0 \\times 4/3 = \\frac{8w_0}{3}$, and the requirement reads $\\frac{8w_0}{3} = 3600$.',
-        'Solve: $w_0 = 3 \\times 3600/8 = 1350\\,\\text{N/m}$.',
-        'Check the receipt: $R = 1350 \\times 4/2 = 2700\\,\\text{N}$ at $4/3\\,\\text{m}$, and $2700 \\times 4/3 = 3600\\,\\text{N}\\cdot\\text{m}$ — the required moment, exactly.',
-        'Hence $w_0 = 6M/L^2 = 6 \\times 3600/16 = 1350\\,\\text{N/m}$.',
-      ],
-      answer: '$w_0 = 6M/L^2 = 6 \\times 3600/16 = 1350$ N/m, with $R = 2700$ N at $4/3$ m',
-    },
-    /* -------------------------------------------------------------- */
-    /* 6. trapezoids and the double split                             */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Trapezoids and the double split' },
-    {
-      kind: 'para',
-      text: 'A trapezoidal load — intensity $w_a$ at one end sliding linearly to $w_b$ at the other — is the workhorse shape of real design codes, and it is ALSO the perfect test of whether you understand the replacement method, because it can be split two different ways and both must agree. The witness: $750\\,\\text{N/m}$ at the steep end falling to $300\\,\\text{N/m}$ over a $5\\,\\text{m}$ span. SPLIT ONE: a rectangle of $300\\,\\text{N/m}$ over the whole $5\\,\\text{m}$, plus the $450\\,\\text{N/m}$ triangle sitting on top of it. SPLIT TWO: no rectangle at all — one triangle peaking at $750$ on the steep side, one peaking at $300$ on the shallow side.',
-    },
-    {
-      kind: 'derivation',
-      title: 'The trapezoid centroid formula',
-      statement: 'For a trapezoidal load with intensity $w_a$ at the left end and $w_b$ at the right end of a span $L$, show that $R = (w_a + w_b)L/2$ acting at $\\bar{x} = L(w_a + 2w_b)/(3(w_a + w_b))$ from the $w_a$ end.',
-      steps: [
-        { label: 'Write the intensity', formula: 'w(x) = w_a + (w_b - w_a)\\frac{x}{L}', explanation: 'A linear slide from $w_a$ to $w_b$ — the definition of a trapezoidal diagram.' },
-        { label: 'Integrate for the resultant', formula: 'R = \\int_0^L w(x)\\,dx = w_a L + \\frac{(w_b - w_a)L}{2} = \\frac{(w_a + w_b)L}{2}', explanation: 'Rectangle plus triangle, integrated in one line — the average of the end intensities times the span.' },
-        { label: 'Integrate for the moment', formula: '\\int_0^L x\\,w(x)\\,dx = \\frac{w_a L^2}{2} + \\frac{(w_b - w_a)L^2}{3} = \\frac{L^2(w_a + 2w_b)}{6}', explanation: 'The rectangle\u2019s moment $w_a L^2/2$ plus the triangle\u2019s $(w_b - w_a)L^2/3$; collected over the common denominator 6.' },
-        { label: 'Divide', formula: '\\bar{x} = \\frac{L^2(w_a + 2w_b)/6}{(w_a + w_b)L/2} = \\frac{L(w_a + 2w_b)}{3(w_a + w_b)}', explanation: 'Measured from the $w_a$ end. The weights are asymmetric on purpose: the $w_b$ end enters DOUBLED because the triangle\u2019s centroid sits toward $w_b$.' },
-        { label: 'Check the degenerate cases', formula: 'w_a = w_b = w_0: \\; \\bar{x} = \\tfrac{L}{2}; \\quad w_a = w_0, \\; w_b = 0: \\; \\bar{x} = \\tfrac{L}{3}', explanation: 'Equal ends give the rectangle\u2019s midspan; a zero right end gives the triangle\u2019s $L/3$ from the peak — the formula contains both memorised receipts as special cases, which is the sign of a formula worth keeping.' },
-      ],
-      result: 'Thus a trapezoid of end intensities $w_a$, $w_b$ over $L$ has resultant $R = (w_a + w_b)L/2$ acting at $\\bar{x} = L(w_a + 2w_b)/(3(w_a + w_b))$ from the $w_a$ end. For the witness — $750 \\to 300$ over $5\\,\\text{m}$ — this gives $R = 2625\\,\\text{N}$ at $\\bar{x} = 5(750 + 600)/(3 \\times 1050) = 6750/3150 = 15/7\\,\\text{m}$ from the steep end.',
-    },
-    {
-      kind: 'example',
-      title: 'The double split: a trapezoidal load runs from 750 N/m at the steep end to 300 N/m at the shallow end over 5 m. Replace it by its resultant, once via rectangle-plus-triangle and once via two triangles, and show the two splits agree.',
-      steps: [
-        'Sol. SPLIT ONE — rectangle plus triangle. The rectangle: $300 \\times 5 = 1500\\,\\text{N}$ at $2.5\\,\\text{m}$. The triangle: peak $750 - 300 = 450$ over base $5$, so $R_t = 450 \\times 5/2 = 1125\\,\\text{N}$ at $L/3 = 5/3\\,\\text{m}$ from the steep end (the peak end of the triangle).',
-        'Combine split one: total $R = 1500 + 1125 = 2625\\,\\text{N}$, and $\\bar{x} = (1500 \\times 2.5 + 1125 \\times 5/3)/2625 = (3750 + 1875)/2625 = 5625/2625 = 15/7\\,\\text{m}$ from the steep end.',
-        'SPLIT TWO — two triangles. The peak-750 triangle: $750 \\times 5/2 = 1875\\,\\text{N}$ at $5/3\\,\\text{m}$ from the steep end. The peak-300 triangle peaks at the SHALLOW end, so it acts at $L/3 = 5/3$ from there $= 10/3\\,\\text{m}$ from the steep end: $R = 300 \\times 5/2 = 750\\,\\text{N}$.',
-        'Combine split two: total $R = 1875 + 750 = 2625\\,\\text{N}$ — same as before — and $\\bar{x} = (1875 \\times 5/3 + 750 \\times 10/3)/2625 = (3125 + 2500)/2625 = 5625/2625 = 15/7\\,\\text{m}$.',
-        'So, both splits deliver $R = 2625\\,\\text{N}$ at $\\bar{x} = 15/7 \\approx 2.142857\\,\\text{m}$ from the steep end — which is $5 - 15/7 = 20/7\\,\\text{m}$ from the shallow end.',
-        'Check against the closed form: $\\bar{x} = 5(750 + 2 \\times 300)/(3 \\times 1050) = 6750/3150 = 15/7$ — formula, split one and split two all agree.',
-        'Hence $R = 2625\\,\\text{N}$ acting at $15/7\\,\\text{m}$ from the steep end ($20/7\\,\\text{m}$ from the shallow end), verified both ways.',
-      ],
-      answer: '$R = 2625$ N at $\\bar{x} = 15/7 \\approx 2.142857$ m from the steep end — both splits and the closed form agree ($20/7$ m from the shallow end)',
-    },
-    {
-      kind: 'figure',
-      caption: 'The trapezoid double split. Left: split one — the 300 N/m rectangle (amber tint) plus the 450 N/m triangle on top (orange tint), resultants 1500 N at 2.5 m and 1125 N at 5/3 m. Right: split two — the peak-750 triangle (1875 N at 5/3 m) plus the peak-300 triangle (750 N at 10/3 m). Both panels land the SAME combined resultant, R = 2625 N, at the SAME station x̄ = 15/7 ≈ 2.142857 m from the steep end — the red dots coincide because there is only one trapezoid, and any correct chop of it must find the same balance point.',
-      svg: mech2BTrapezoid({ aria: 'Two panels of the same trapezoidal load from 750 to 300 newtons per metre over five metres: the left split into a rectangle of 1500 newtons at two and a half metres plus a triangle of 1125 newtons at five thirds metres, the right split into two triangles of 1875 and 750 newtons, both placing the total 2625 newton resultant at fifteen sevenths metres from the steep end.' }),
-    },
-    {
-      kind: 'para',
-      text: 'The agreement is not luck, and it is worth one sentence on why: both splits describe the SAME area, and the two reduction integrals depend only on the area and its first moment — not on how you chopped it. This is the practical face of a general principle: resultant replacement is SPLIT-INVARIANT, so you may chop a complicated diagram any way that makes the arithmetic friendly, and a different chop then becomes a free check of the first. The engine of this lesson verifies the witness both ways with exact rationals — $5625/2625 = 15/7$ from each — before the prose is allowed to print either.',
-    },
-    {
-      kind: 'formula',
-      name: 'The trapezoid centroid formula',
-      latex: '\\bar{x} = \\frac{L(w_a + 2w_b)}{3(w_a + w_b)} \\text{ from the } w_a \\text{ end}',
-      note: 'With $R = (w_a + w_b)L/2$; contains the rectangle ($L/2$) and triangle ($L/3$ from the peak) receipts as special cases.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 7. simply supported beams: the exam register                   */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Simply supported beams: the exam register' },
-    {
-      kind: 'para',
-      text: 'Three configurations account for most examination questions on this subject, and each is one moment equation once the load is replaced. THE FIRST: a triangular load over the FULL span, zero at one support and peaking $w$ at the other. The witness: $0 \\to 1200\\,\\text{N/m}$ over $6\\,\\text{m}$ with the peak at the pin A. The resultant is $R = 1200 \\times 6/2 = 3600\\,\\text{N}$ acting $L/3 = 2\\,\\text{m}$ from the peak — that is, $2\\,\\text{m}$ from A and $4\\,\\text{m}$ from B. Moments about A: $R_B = 3600 \\times 2/6 = 1200\\,\\text{N}$; vertical balance: $R_A = 3600 - 1200 = 2400\\,\\text{N}$. The cross-check about B: $2400 \\times 6 = 14400$ and $3600 \\times 4 = 14400$ — the receipt closes.',
-    },
-    {
-      kind: 'para',
-      text: 'That first configuration deserves generalising, because the result is memorable and examiners love it. For a triangle peaking at one support of a span $L$ with total $wL/2$: the support under the PEAK carries $R_A = wL/3$ and the far support carries $R_B = wL/6$ — a two-to-one split, the heavy end taking double. Verify on the witness: $wL/3 = 1200 \\times 6/3 = 2400\\,\\text{N}$ and $wL/6 = 1200 \\times 6/6 = 1200\\,\\text{N}$. The two-to-one law is worth half a memory: it turns a full moment equation into a one-line read, and it survives scale changes (any $w$, any $L$) because both sides scale identically.',
-    },
-    {
-      kind: 'para',
-      text: 'THE SECOND configuration: the trapezoid beam. The witness: $750 \\to 300\\,\\text{N/m}$ over $5\\,\\text{m}$ with the steep end on the pin A. The resultant is the section\u2019s $R = 2625\\,\\text{N}$ at $\\bar{x} = 15/7\\,\\text{m}$ from A. Moments about A: $R_B = 2625 \\times (15/7)/5 = 1125\\,\\text{N}$; balance: $R_A = 2625 - 1125 = 1500\\,\\text{N}$. Note the honest fraction $15/7$ riding through the algebra UNROUNDED — converting to $2.143$ mid-chain would leave the final check off by newtons, exactly the contamination Lesson 1.3\u2019s rounding law forbids. Fractions to the end, one decimal in the report.',
-    },
-    {
-      kind: 'para',
-      text: 'THE THIRD configuration: the partial-span uniform load — a UDL that covers only the middle of the beam. The witness: $450\\,\\text{N/m}$ from $x = 1$ to $x = 4$ on a $6\\,\\text{m}$ span. The resultant is $R = 450 \\times 3 = 1350\\,\\text{N}$ acting at the covered region\u2019s midpoint, $\\bar{x} = 2.5\\,\\text{m}$. Moments about A: $R_B = 1350 \\times 2.5/6 = 562.5\\,\\text{N}$; balance: $R_A = 1350 - 562.5 = 787.5\\,\\text{N}$. The half-newton answers are exact — no rounding — and the check about B reads $787.5 \\times 6 = 4725 = 1350 \\times 3.5$, the arm from B being $6 - 2.5 = 3.5\\,\\text{m}$.',
-    },
-    {
-      kind: 'list',
-      marker: 'roman',
-      items: [
-        'For example, the full-span triangle (peak at a support): replace by $wL/2$ at $L/3$ from the peak, then split the reactions $wL/3$ and $wL/6$ — the two-to-one law.',
-        'For example, the trapezoid beam (steep end on a support): $R = (w_a + w_b)L/2$ at $L(w_a + 2w_b)/(3(w_a + w_b))$ from the steep end, carried as an exact fraction to the last line.',
-        'For example, the partial-span uniform: $R = w \\times \\ell$ at the midpoint of the covered length $\\ell$, then one moment equation about the nearer support.',
-        'For example, any hybrid of the three: replace block by block, then take moments about the support that kills the most unknowns — the method never changes, only the bookkeeping.',
-      ],
-    },
-    {
-      kind: 'callout',
-      tone: 'insight',
-      title: 'One moment equation does it',
-      text: 'Every simply supported beam in this section was solved by ONE moment equation plus ONE force balance: moments about a support eliminate that support\u2019s reaction, and the vertical balance delivers the other. The skill being tested is entirely in the REPLACEMENT — get $R$ and $\\bar{x}$ right for each block, and the equilibrium half is two lines you could do in your sleep from Lesson 2.1.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 8. composite loads and superposition                            */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Composite loads and superposition' },
-    {
-      kind: 'para',
-      text: 'Real beams carry several loads at once, and the replacement method extends without ceremony: replace EACH block by its own resultant, then hand the collection of point forces to the equilibrium machine. The witness: a $6\\,\\text{m}$ simply supported beam carrying a uniform $300\\,\\text{N/m}$ on $[0, 4]$ plus a triangular block rising from zero at $x = 4$ to $600\\,\\text{N/m}$ at $x = 6$. The uniform block gives $R_1 = 300 \\times 4 = 1200\\,\\text{N}$ at $2\\,\\text{m}$. The triangle has base $2\\,\\text{m}$ with its peak at the RIGHT end, so its centroid sits $2L/3 = 4/3\\,\\text{m}$ from its zero end: $R_2 = 600 \\times 2/2 = 600\\,\\text{N}$ at $x = 4 + 4/3 = 16/3\\,\\text{m}$.',
-    },
-    {
-      kind: 'example',
-      title: 'A 6 m beam with pin A and roller B carries a uniform 300 N/m on [0, 4] and a triangular block rising from zero at x = 4 to 600 N/m at x = 6. Find both reactions.',
-      steps: [
-        'Sol. Replace each block: $R_1 = 300 \\times 4 = 1200\\,\\text{N}$ at $x = 2\\,\\text{m}$, and $R_2 = 600 \\times 2/2 = 600\\,\\text{N}$ at $x = 4 + 2 \\cdot 2/3 = 16/3\\,\\text{m}$ (two-thirds of its base beyond the zero end).',
-        'The total load is $R = 1200 + 600 = 1800\\,\\text{N}$.',
-        'Now, moments about A: $R_B \\times 6 = 1200 \\times 2 + 600 \\times 16/3 = 2400 + 3200 = 5600$, so $R_B = 5600/6 = 2800/3 = 933.333333\\,\\text{N}$.',
-        'So, $R_A = 1800 - 2800/3 = 5400/3 - 2800/3 = 2600/3 = 866.666667\\,\\text{N}$.',
-        'Check by moments about B: $R_A \\times 6 = 2600/3 \\times 6 = 5200$, and the loads give $1200 \\times (6 - 2) + 600 \\times (6 - 16/3) = 4800 + 600 \\times 2/3 = 4800 + 400 = 5200$ — exact.',
-        'Hence $R_A = 2600/3 = 866.666667\\,\\text{N}$ and $R_B = 2800/3 = 933.333333\\,\\text{N}$ — exact fractions reported as honest 6-decimal decimals.',
-      ],
-      answer: '$R_A = 2600/3 = 866.666667$ N and $R_B = 2800/3 = 933.333333$ N',
-    },
-    {
-      kind: 'para',
-      text: 'The honest-decimal discipline from Lesson 1.3 applies verbatim here: the answers are exact fractions $2600/3$ and $2800/3$ whose decimals never terminate, so the chain carries FRACTIONS and the report alone prints $866.666667$ and $933.333333$. Notice also the pleasing near-symmetry: B carries only $66.666667\\,\\text{N}$ more than A, because the heavy triangle leans toward B while the longer uniform block leans toward A — the moments nearly cancel.',
-    },
-    {
-      kind: 'callout',
-      tone: 'theorem',
-      title: 'The superposition law for distributed loads',
-      text: 'If a load diagram is the SUM of two diagrams — same span, intensities adding pointwise — then its resultant is the sum of their resultants and its line of action is the AREA-WEIGHTED mean of theirs. In symbols: $R = R_1 + R_2$ and $\\bar{x} = (R_1\\bar{x}_1 + R_2\\bar{x}_2)/(R_1 + R_2)$. The reason is linearity of the two reduction integrals: integrals of sums are sums of integrals, so replacement commutes with decomposition — and reactions, being computed FROM the resultants, superpose too.',
-    },
-    {
-      kind: 'para',
-      text: 'Run the law on the cleanest possible witness: superpose a uniform $300\\,\\text{N/m}$ with a triangular $300\\,\\text{N/m}$ peaking at end A, both over a $6\\,\\text{m}$ span. The uniform contributes $R_A = R_B = 900\\,\\text{N}$ (its $1800\\,\\text{N}$ resultant sits at midspan). The triangle contributes $900\\,\\text{N}$ at $L/3 = 2\\,\\text{m}$ from A, so $R_B = 900 \\times 2/6 = 300\\,\\text{N}$ and $R_A = 600\\,\\text{N}$. Totals by superposition: $R_A = 900 + 600 = 1500\\,\\text{N}$ and $R_B = 900 + 300 = 1200\\,\\text{N}$.',
-    },
-    {
-      kind: 'para',
-      text: 'Now read the SAME beam as what it visibly is — a single trapezoidal load running from $600\\,\\text{N/m}$ at A (the uniform floor plus the triangle\u2019s peak) down to $300\\,\\text{N/m}$ at B. The trapezoid receipts give $R = (600 + 300) \\times 6/2 = 2700\\,\\text{N}$ at $\\bar{x} = 6(600 + 2 \\times 300)/(3 \\times 900) = 7200/2700 = 8/3\\,\\text{m}$ from the steep end A. Moments about A: $R_B = 2700 \\times (8/3)/6 = 1200\\,\\text{N}$; balance: $R_A = 2700 - 1200 = 1500\\,\\text{N}$. The trapezoid read and the superposition read AGREE — and both splits of the trapezoid (rectangle-plus-triangle or two triangles) place the resultant at the same $8/3\\,\\text{m}$, because they are the same area. One beam, three decompositions, one answer: that is what linearity buys.',
-    },
-    {
-      kind: 'callout',
-      tone: 'insight',
-      title: 'Superposition as a free check',
-      text: 'Whenever a load diagram decomposes naturally — uniform floor plus triangle, two triangles, block plus block — solve it BOTH ways. The decomposed solve and the single-shape solve use different arithmetic on the same physics, so agreement is a genuine test: in the witness above, 1500/1200 came out of four small numbers superposed AND out of the trapezoid formula. Two roads, one destination, zero extra memorisation.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 9. how distributed-load chains fail                             */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'How distributed-load chains fail' },
-    {
-      kind: 'para',
-      text: 'The examination record on this material is remarkably uniform: the same five errors, year after year, each costing a full solution. Rehearse them as refusals.',
-    },
-    {
-      kind: 'list',
-      marker: 'roman',
-      items: [
-        'For example, the PEAK-ZERO SWAP: placing a triangular resultant at $L/3$ from the ZERO end instead of the peak. The centroid is $L/3$ from the PEAK, $2L/3$ from zero — the resultant hugs the heavy end, always. In the $900\\,\\text{N/m}$ witness the station is $2\\,\\text{m}$ from the peak; writing $2\\,\\text{m}$ from the zero end moves $2700\\,\\text{N}$ by two full metres and wrecks every downstream moment.',
-        'For example, the EQUAL-TOTALS reflex: splitting reactions evenly because two load blocks have equal totals. The signature beam\u2019s blocks EACH total $2400\\,\\text{N}$, yet the reactions are $2600$ and $2200$ — arms, not totals, decide. A diagram\u2019s resultant position is at least as informative as its area.',
-        'For example, the ARMED COUPLE: multiplying an applied couple by a distance. Couples are free vectors — a $600\\,\\text{N}\\cdot\\text{m}$ couple adds $600$ to the wall moment wherever it acts. The cantilever witness $M_A = 2000 \\times 2 + 600 = 4600\\,\\text{N}\\cdot\\text{m}$ has no $600 \\times 2$ in it anywhere.',
-        'For example, the MID-CHAIN DECIMAL: rounding $15/7$ to $2.14$ (or $2.143$) inside the moment equation. The exact value is $15/7 = 2.142857\\ldots$; a mid-chain rounding puts the final cross-check off by newtons — the contamination Lesson 1.3 banned. Carry $15/7$ as a fraction; print $2.142857$ only in the report.',
-        'For example, the INTERNAL shortcut: using the resultant to compute shear or bending inside the beam. The replacement is exact for external reactions of a rigid body and FALSE inside — the shear just past a support depends on the real spread. Strength of Materials exists precisely because the trick stops there; keep the two registers separate.',
-      ],
-    },
-    /* -------------------------------------------------------------- */
-    /* 10. terms + formula cards                                      */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Terms and formulas to carry forward' },
-    {
-      kind: 'terms',
-      items: [
-        { term: 'distributed load', def: 'A load delivered continuously along a span with intensity $w(x)$ force per unit length, rather than at a point. Its diagram\u2019s area is a force; its replacement runs through that area\u2019s centroid.' },
-        { term: 'load intensity', def: 'The force per unit length $w(x)$ at each station of the span, in N/m. Constant intensity draws a rectangle; linear draws a triangle or trapezoid; the graph above the span is the load-intensity diagram.' },
-        { term: 'resultant', def: 'The single force equivalent to a distributed load for external purposes: $R = \\int_0^L w(x)\\,dx$ — the AREA of the load diagram — acting through the diagram\u2019s centroid.' },
-        { term: 'centroid of the load diagram', def: 'The balance point of the load area, $\\bar{x} = \\int_0^L x\\,w\\,dx / \\int_0^L w\\,dx$ from the left end. Rectangle: $L/2$. Triangle: $L/3$ from the peak. Parabola $w_0(1 - x^2/L^2)$: $3L/8$ from the peak.' },
-        { term: 'triangular load', def: 'A load varying linearly from zero at one end to a peak $w_0$ at the other: resultant $w_0 L/2$ acting $L/3$ from the peak — the single most misremembered station in elementary statics.' },
-        { term: 'trapezoidal load', def: 'A load sliding linearly between end intensities $w_a$ and $w_b$: resultant $(w_a + w_b)L/2$ acting at $L(w_a + 2w_b)/(3(w_a + w_b))$ from the $w_a$ end; splits into rectangle + triangle or two triangles, both agreeing.' },
-        { term: 'line of action', def: 'The line along which a force acts. For a distributed load\u2019s resultant it passes through the centroid of the load diagram, perpendicular to the span — the station $\\bar{x}$ of the reduction integrals.' },
-        { term: 'equivalent system', def: 'Two force systems with the same resultant and the same total moment about every point. A distributed load and its area-resultant are equivalent for EXTERNAL effects of a rigid body — and for nothing internal.' },
-      ],
-    },
-    {
-      kind: 'formula',
-      name: 'The inverse design of a triangular cantilever',
-      latex: 'w_0 = \\frac{6M}{L^2}',
-      note: 'The peak intensity that produces a required fixed-end moment $M$ on a span $L$: from $M = (w_0L/2)(L/3) = w_0L^2/6$.',
-    },
-    {
-      kind: 'formula',
-      name: 'The superposition of load diagrams',
-      latex: 'R = R_1 + R_2, \\quad \\bar{x} = \\frac{R_1\\bar{x}_1 + R_2\\bar{x}_2}{R_1 + R_2}',
-      note: 'Linearity of the reduction integrals: decompose a diagram any way you like — the replacement, and hence the reactions, superpose.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 11. exam corner                                                */
-    /* -------------------------------------------------------------- */
-    { kind: 'heading', text: 'Exam corner: how these solutions are graded' },
-    {
-      kind: 'callout',
-      tone: 'exam',
-      title: 'The four laws of the distributed-load chain',
-      text: '(1) Memorise ONLY the rectangle and the triangle — with the triangle\u2019s resultant at $L/3$ FROM THE PEAK — and split everything else into them; a zoo of half-remembered shape formulas is how marks leak. (2) Replace every block BEFORE any equilibrium: name $R$ and $\\bar{x}$ for each piece, then run the Lesson 2.1 machine — graders award the replacement and the equilibrium as separate marks. (3) Check by moments about the OTHER support: the signature beam\u2019s $20800 = 20800$ costs ten seconds and certifies both reactions at once. (4) Respect the rigidity caveat: the resultant trick is for REACTIONS, never for internal shear or bending — an answer that uses it inside the beam has answered a different question.',
-    },
-    {
-      kind: 'para',
-      text: 'Marks distribute much as they did in Lesson 2.1: the replacement (each $R$ and $\\bar{x}$ with its receipt) is typically the first half of the credit, the moment equation and balance the rest, and the cross-check the difference between a good answer and a certain one. Units are part of the statement — $933.333333$ without newtons is incomplete, and $15/7$ without metres is unlocatable. When the answer is a non-terminating fraction, print BOTH faces, fraction and honest decimal, exactly as this lesson has done throughout: $2800/3 = 933.333333\\,\\text{N}$.',
-    },
-    /* -------------------------------------------------------------- */
-    /* 12. quiz                                                       */
-    /* -------------------------------------------------------------- */
-    {
-      kind: 'quiz',
-      title: 'Self-check quiz',
-      items: [
-        {
-          q: 'The resultant of a distributed load of intensity $w(x)$ over a span $L$ is found by —',
-          options: [
-            'multiplying the peak intensity by the length, $R = w_0 L$ — true for every shape of diagram',
-            'computing the area of the load-intensity diagram, $\\int_0^L w(x)\\,dx$ — for a rectangle of height $w_0$ and base $L$ this gives $R = w_0 L$',
-            'averaging the two end intensities and multiplying by the span — the only rule that works for curved loads',
-            'adding the two end intensities and dividing by the span length',
-          ],
-          answer: 1,
-          explain: 'The resultant is the AREA under the intensity curve: strip forces $w(x)\\,dx$ sum to the integral. Option (a) is the rectangle\u2019s special case mistaken for the general law — a triangle of peak $w_0$ carries only $w_0 L/2$. Option (c) describes the trapezoid rule $(w_a + w_b)L/2$, which holds only for LINEAR diagrams and fails for curves. Option (d) has the wrong dimensions altogether: N/m plus N/m over m is N/m\u00b2, not a force.',
-        },
-        {
-          q: 'A triangular load rises from zero at the left end of a span $L$ to a peak $w_0$ at the right end. Its resultant acts at —',
-          options: [
-            'one-third of the span from the peak end, $L/3$ — equivalently $2L/3$ from the zero end',
-            'one-third of the span from the zero end, $L/3$ — the centroid of a triangle is one-third of the way from any side',
-            'midspan, $L/2$ — the centroid of any diagram symmetric in appearance',
-            'two-thirds of the span from the peak end, $2L/3$',
-          ],
-          answer: 0,
-          explain: 'Exact integration gives $\\bar{x} = \\int x w\\,dx / \\int w\\,dx = 2L/3$ from the zero end, which is $L/3$ from the peak: the resultant hugs the heavy end because more area sits there. Option (b) is the classic peak-zero swap — the single most common error in the subject. Option (c) is false symmetry: a triangle is not symmetric. Option (d) swaps the ends in the other direction; only (a) names both distances consistently.',
-        },
-        {
-          q: 'The signature beam of this lesson — 8 m span, pin at A, roller at B, uniform 600 N/m on [0, 4] and a triangular block peaking at 1200 N/m at x = 4 falling to zero at B — has reactions —',
-          options: [
-            '$R_A = 2200$ N and $R_B = 2600$ N — the mirror solve, since the triangle leans on B',
-            '$R_A = R_B = 2400$ N — each block totals 2400 N, so the supports split evenly',
-            '$R_A = 2600$ N and $R_B = 2200$ N — moments about A give $17600/8 = 2200$ N at B, and the total 4800 N closes the pair',
-            '$R_A = 3000$ N and $R_B = 1800$ N — the load counted from the heavy end',
-          ],
-          answer: 2,
-          explain: 'The replacements are $R_1 = 2400$ N at 2 m and $R_2 = 2400$ N at $4 + 4/3 = 16/3$ m; moments about A give $R_B \\times 8 = 4800 + 12800 = 17600$, so $R_B = 2200$ N and $R_A = 4800 - 2200 = 2600$ N, cross-checked by $2600 \\times 8 = 20800 = 14400 + 6400$. Option (a) swaps the pair. Option (b) is the equal-totals reflex: arms, not totals, decide — $R_2$ stands nearer B yet B carries LESS because both moments about A are what matter. Option (d) fits no equation on the page.',
-        },
-        {
-          q: 'Replacing a distributed load by its resultant is —',
-          options: [
-            'exact for every purpose — internal shear and bending follow from the resultant just as reactions do',
-            'an approximation everywhere, since the load is really spread out and cannot be honestly concentrated',
-            'exact only when the diagram is a rectangle, because only rectangles have a definite centroid',
-            'exact for the external reactions of a rigid body, but false for internal effects — shear and bending keep the real $w(x)$',
-          ],
-          answer: 3,
-          explain: 'The two reduction integrals match the total force and the total moment, which is exactly what a rigid body\u2019s equilibrium sees — so reactions come out identically. Internal effects depend on where the load sits BETWEEN supports, so the replacement loses information there: Strength of Materials keeps $w(x)$ as a function. Option (a) ignores that loss. Option (b) overstates: for external purposes the replacement is exact, not approximate. Option (c) invents a restriction — every shape above has a centroid.',
-        },
-        {
-          q: 'A triangular load peaking at the wall must give a 4 m cantilever a fixed-end moment of 3600 N·m. The required peak intensity is —',
-          options: [
-            '$w_0 = 900$ N/m — one quarter of the moment over the span',
-            '$w_0 = 6M/L^2 = 6 \\times 3600/16 = 1350$ N/m, with resultant $R = 2700$ N acting at $4/3$ m',
-            '$w_0 = 1800$ N/m — half the moment in newtons per metre',
-            '$w_0 = 2M/L^2 = 450$ N/m — the uniform-load formula borrowed',
-          ],
-          answer: 1,
-          explain: 'With the peak at the wall, $M_A = (w_0 L/2)(L/3) = w_0 L^2/6$, so $w_0 = 6M/L^2 = 6 \\times 3600/16 = 1350$ N/m; the receipt $R = 2700$ N at $4/3$ m gives $2700 \\times 4/3 = 3600$ N·m exactly. Option (a) and (c) are pattern-matched guesses that fail the receipt. Option (d) borrows the wrong formula — the uniform-load relation would be $M = w_0L^2/2$, a different animal.',
-        },
-      ],
-    },
-    /* -------------------------------------------------------------- */
-    /* 13. graded exercises (15, L1–L6, full Cengage chains)          */
-    /* -------------------------------------------------------------- */
-    {
-      kind: 'exercises',
-      title: 'Exercises — distributed loads and their resultants',
-      sets: [
-        {
-          level: 'L1',
-          questions: [
-            {
-              q: 'A beam carries a uniform load of 800 N/m over its 6 m span. Replace the load by its resultant and state the station where it acts.',
-              solution: [
-                'Sol. The diagram is a rectangle of height $800\\,\\text{N/m}$ and base $6\\,\\text{m}$; the resultant is the area.',
-                'Compute the area: $R = 800 \\times 6 = 4800\\,\\text{N}$.',
-                'The centroid of a rectangle is at midspan: $\\bar{x} = 6/2 = 3\\,\\text{m}$ from either end.',
-                'Hence the replacement is a single downward force of $4800\\,\\text{N}$ at the $3\\,\\text{m}$ mark — the weight of about $489.463782\\,\\text{kg}$ at standard gravity.',
-              ],
-              answer: '$R = 4800$ N acting at the midspan, 3 m from either end',
-            },
-            {
-              q: 'A triangular load peaks at 900 N/m at the left end of a 6 m span and falls linearly to zero at the right end. Replace it by its resultant.',
-              solution: [
-                'Sol. The diagram is a triangle of peak $900\\,\\text{N/m}$ over base $6\\,\\text{m}$, so the resultant is half the enclosing rectangle: $R = 900 \\times 6/2 = 2700\\,\\text{N}$.',
-                'The centroid of a triangular load sits $L/3$ from the PEAK end: $\\bar{x} = 6/3 = 2\\,\\text{m}$ from the left (peak) end.',
-                'Equivalently, measured from the zero end the station is $2L/3 = 4\\,\\text{m}$ — the resultant hugs the heavy end.',
-                'Hence $R = 2700\\,\\text{N}$ acting at $2\\,\\text{m}$ from the peak ($4\\,\\text{m}$ from the zero end).',
-              ],
-              answer: '$R = 2700$ N at 2 m from the peak end, that is 4 m from the zero end',
-            },
-            {
-              q: 'A uniform load of 500 N/m covers a 4 m cantilever from the wall to the tip. Replace it by its resultant.',
-              solution: [
-                'Sol. Rectangle again: $R = 500 \\times 4 = 2000\\,\\text{N}$.',
-                'The centroid is at the covered length\u2019s midpoint: $\\bar{x} = 4/2 = 2\\,\\text{m}$ from the wall.',
-                'The wall will later carry $M_A = 2000 \\times 2 = 4000\\,\\text{N}\\cdot\\text{m}$ — recorded here for the exercises that build on this replacement.',
-                'Hence $R = 2000\\,\\text{N}$ at $2\\,\\text{m}$ from the wall.',
-              ],
-              answer: '$R = 2000$ N acting at 2 m from the wall',
-            },
-          ],
-        },
-        {
-          level: 'L2',
-          questions: [
-            {
-              q: 'A load follows the parabola $w = w_0(1 - x^2/L^2)$ with $w_0 = 2400$ N/m over a span of $L = 4$ m, peaking at $x = 0$. Replace it by its resultant.',
-              solution: [
-                'Sol. Integrate for the size: $R = \\int_0^L w_0(1 - x^2/L^2)\\,dx = 2w_0L/3 = 2400 \\times 8/3 = 6400\\,\\text{N}$.',
-                'Integrate for the station: $\\bar{x} = \\int_0^L x\\,w\\,dx / R = (w_0 L^2/4)/(2w_0 L/3) = 3L/8$.',
-                'So, $\\bar{x} = 3 \\times 4/8 = 1.5\\,\\text{m}$ from the peak end — between the triangle\u2019s $L/3$ and the rectangle\u2019s $L/2$, as a fat-but-tapering shape deserves.',
-                'Hence $R = 6400\\,\\text{N}$ at $1.5\\,\\text{m}$ from the peak.',
-              ],
-              answer: '$R = 2w_0L/3 = 6400$ N acting at $3L/8 = 1.5$ m from the peak',
-              figures: [
-                {
-                  caption: 'The parabolic spandrel of this exercise: w = 2400(1 − x²/L²) over 4 m, with the integration strip highlighted at x = 1.2 m carrying w(x)·dx. The strip areas sum to the area R = 2w₀L/3 = 6400 N, and the strip moments sum to the first moment that places the resultant at 3L/8 = 1.5 m from the peak — both receipts by exact integration.',
-                  svg: mech2BSpandrel({ aria: 'A parabolic load diagram of peak 2400 newtons per metre over a four metre span, with one integration strip highlighted, the 6400 newton resultant arrow at 1.5 metres from the peak, and the centroid dot on the baseline.' }),
-                },
-              ],
-            },
-            {
-              q: 'A 3 m cantilever carries a triangular load rising from zero at the wall to 1200 N/m at the tip. Find the resultant, the wall reaction, and the fixed-end moment.',
-              solution: [
-                'Sol. Triangle with the peak at the TIP: $R = 1200 \\times 3/2 = 1800\\,\\text{N}$.',
-                'The centroid sits $2L/3 = 2\\,\\text{m}$ from the zero end (the wall), that is $1\\,\\text{m}$ back from the tip.',
-                'Vertical balance gives the wall reaction: $A_y = 1800\\,\\text{N}$ upward.',
-                'Moments about the wall: $M_A = 1800 \\times 2 = 3600\\,\\text{N}\\cdot\\text{m}$.',
-                'Hence $R = 1800\\,\\text{N}$ at $2\\,\\text{m}$, $A_y = 1800\\,\\text{N}$ up, $M_A = 3600\\,\\text{N}\\cdot\\text{m}$.',
-              ],
-              answer: '$R = 1800$ N at 2 m from the wall; $A_y = 1800$ N upward; $M_A = 3600$ N·m',
-            },
-            {
-              q: 'A 6 m simply supported beam carries a uniform 450 N/m from x = 1 m to x = 4 m only. Find both reactions.',
-              solution: [
-                'Sol. The covered length is $\\ell = 4 - 1 = 3\\,\\text{m}$, so $R = 450 \\times 3 = 1350\\,\\text{N}$.',
-                'The resultant acts at the midpoint of the covered region: $\\bar{x} = (1 + 4)/2 = 2.5\\,\\text{m}$ from A.',
-                'Moments about A: $R_B \\times 6 = 1350 \\times 2.5 = 3375$, so $R_B = 562.5\\,\\text{N}$.',
-                'So, $R_A = 1350 - 562.5 = 787.5\\,\\text{N}$.',
-                'Hence $R_B = 562.5\\,\\text{N}$ and $R_A = 787.5\\,\\text{N}$ — the half-newtons are exact.',
-              ],
-              answer: '$R_B = 562.5$ N and $R_A = 787.5$ N',
-            },
-          ],
-        },
-        {
-          level: 'L3',
-          questions: [
-            {
-              q: 'A trapezoidal load runs from 750 N/m at the steep end to 300 N/m at the shallow end over 5 m. Replace it by its resultant via BOTH splits and show they agree.',
-              solution: [
-                'Sol. SPLIT ONE — rectangle plus triangle: the rectangle $300 \\times 5 = 1500\\,\\text{N}$ at $2.5\\,\\text{m}$; the triangle $450 \\times 5/2 = 1125\\,\\text{N}$ at $5/3\\,\\text{m}$ from the steep end.',
-                'Combine: $R = 1500 + 1125 = 2625\\,\\text{N}$ at $\\bar{x} = (1500 \\times 2.5 + 1125 \\times 5/3)/2625 = 5625/2625 = 15/7\\,\\text{m}$.',
-                'SPLIT TWO — two triangles: $750 \\times 5/2 = 1875\\,\\text{N}$ at $5/3\\,\\text{m}$ and $300 \\times 5/2 = 750\\,\\text{N}$ at $10/3\\,\\text{m}$ from the steep end.',
-                'Combine again: $R = 1875 + 750 = 2625\\,\\text{N}$ at $\\bar{x} = (1875 \\times 5/3 + 750 \\times 10/3)/2625 = 5625/2625 = 15/7\\,\\text{m}$ — the splits agree.',
-                'So, the station is $15/7 \\approx 2.142857\\,\\text{m}$ from the steep end, which is $5 - 15/7 = 20/7\\,\\text{m}$ from the shallow end.',
-                'Hence $R = 2625\\,\\text{N}$ at $15/7\\,\\text{m}$ from the steep end, verified both ways.',
-              ],
-              answer: '$R = 2625$ N at $15/7 \\approx 2.142857$ m from the steep end ($20/7$ m from the shallow end), both splits agreeing',
-              figures: [
-                {
-                  caption: 'The trapezoid split for this exercise: the 750 → 300 N/m diagram over 5 m chopped as rectangle-plus-triangle (1500 N at 2.5 m + 1125 N at 5/3 m) and as two triangles (1875 N at 5/3 m + 750 N at 10/3 m). Both chops deliver R = 2625 N at the same station x̄ = 15/7 from the steep end — replacement is split-invariant.',
-                  svg: mech2BTrapezoid({ aria: 'The trapezoid from 750 to 300 newtons per metre over five metres split two ways, rectangle plus triangle on the left and two triangles on the right, both placing the 2625 newton resultant at fifteen sevenths metres from the steep end.' }),
-                },
-              ],
-            },
-            {
-              q: 'The signature beam: 8 m span, pin at A, roller at B, uniform 600 N/m on [0, 4] and a triangular block peaking at 1200 N/m at x = 4 falling linearly to zero at B. Find both reactions.',
-              solution: [
-                'Sol. Replace the blocks: $R_1 = 600 \\times 4 = 2400\\,\\text{N}$ at $x = 2\\,\\text{m}$; $R_2 = 1200 \\times 4/2 = 2400\\,\\text{N}$ at $x = 4 + 4/3 = 16/3\\,\\text{m}$ (its peak is at the junction).',
-                'Moments about A: $R_B \\times 8 = 2400 \\times 2 + 2400 \\times 16/3 = 4800 + 12800 = 17600$, so $R_B = 2200\\,\\text{N}$.',
-                'So, $R_A = 4800 - 2200 = 2600\\,\\text{N}$.',
-                'Check by moments about B: $2600 \\times 8 = 20800$ and $2400 \\times 6 + 2400 \\times 8/3 = 14400 + 6400 = 20800$ — the cross-check closes.',
-                'Hence $R_A = 2600\\,\\text{N}$ and $R_B = 2200\\,\\text{N}$.',
-              ],
-              answer: '$R_A = 2600$ N and $R_B = 2200$ N (ΣM_A: 17600/8; ΣM_B cross-check: 20800 = 20800)',
-              figures: [
-                {
-                  caption: 'The replacement free-body diagram of the signature beam: the two distributed blocks are gone, replaced by the point loads R₁ = 2400 N at 2 m and R₂ = 2400 N at 16/3 m, with the reactions R_A = 2600 N and R_B = 2200 N. The check line underneath is the moment equation about B — 2600·8 = 20800 = 2400·6 + 2400·8/3 — certifying both reactions at once.',
-                  svg: mech2BReplace({ aria: 'A free-body diagram of an eight metre beam with a pin and a roller, carrying two point loads of 2400 newtons at two metres and at sixteen thirds metres, with reactions of 2600 newtons and 2200 newtons, and a check line reading the moment about B.' }),
-                },
-              ],
-            },
-            {
-              q: 'A 6 m simply supported beam carries a triangular load over its full span, from zero at the roller B to a peak of 1200 N/m at the pin A. Find both reactions.',
-              solution: [
-                'Sol. The resultant: $R = 1200 \\times 6/2 = 3600\\,\\text{N}$, acting $L/3 = 2\\,\\text{m}$ from the peak — from A.',
-                'Moments about A: $R_B \\times 6 = 3600 \\times 2 = 7200$, so $R_B = 1200\\,\\text{N}$.',
-                'So, $R_A = 3600 - 1200 = 2400\\,\\text{N}$ — the two-to-one split of the classic result.',
-                'Check about B: $2400 \\times 6 = 14400 = 3600 \\times 4$, the arm from B being $6 - 2 = 4\\,\\text{m}$.',
-                'Hence $R_B = 1200\\,\\text{N}$ and $R_A = 2400\\,\\text{N}$ — equivalently $wL/6$ and $wL/3$.',
-              ],
-              answer: '$R_B = 1200$ N and $R_A = 2400$ N — the classic $wL/6$ and $wL/3$ split',
-            },
-          ],
-        },
-        {
-          level: 'L4',
-          questions: [
-            {
-              q: 'A 4 m cantilever carries a uniform 500 N/m over its whole length plus a 600 N·m couple applied at midspan. Find the fixed-end moment and the wall reaction.',
-              solution: [
-                'Sol. Replace the uniform load: $R = 500 \\times 4 = 2000\\,\\text{N}$ at the midspan $\\bar{x} = 2\\,\\text{m}$.',
-                'Vertical balance: $A_y = 2000\\,\\text{N}$ upward.',
-                'Moments about the wall: the resultant contributes $2000 \\times 2 = 4000\\,\\text{N}\\cdot\\text{m}$; the couple contributes its full $600\\,\\text{N}\\cdot\\text{m}$ — free vectors carry no arm.',
-                'So, $M_A = 4000 + 600 = 4600\\,\\text{N}\\cdot\\text{m}$.',
-                'Hence $M_A = 4600\\,\\text{N}\\cdot\\text{m}$ and $A_y = 2000\\,\\text{N}$.',
-              ],
-              answer: '$M_A = 2000 \\times 2 + 600 = 4600$ N·m, with $A_y = 2000$ N upward',
-              figures: [
-                {
-                  caption: 'The cantilever with an applied couple for this exercise: the uniform 500 N/m block gives R = 2000 N at 2 m, and the 600 N·m couple — drawn as a circular arc because couples are free vectors — adds itself to the wall moment without acquiring an arm: M_A = 2000·2 + 600 = 4600 N·m.',
-                  svg: mech2BCantCouple({ aria: 'A four metre cantilever with a uniform 500 newtons per metre load, the 2000 newton resultant at two metres, a circular arrow for the 600 newton metre couple, and a fixed-end moment of 4600 newton metres at the wall.' }),
-                },
-              ],
-            },
-            {
-              q: 'A 5 m simply supported beam carries a trapezoidal load from 750 N/m at the pin A (the steep end) to 300 N/m at the roller B. Find both reactions.',
-              solution: [
-                'Sol. The resultant is the section\u2019s receipt: $R = (750 + 300) \\times 5/2 = 2625\\,\\text{N}$ at $\\bar{x} = 15/7\\,\\text{m}$ from the steep end A.',
-                'Moments about A: $R_B \\times 5 = 2625 \\times 15/7 = 39375/7$, so $R_B = 39375/35 = 1125\\,\\text{N}$.',
-                'So, $R_A = 2625 - 1125 = 1500\\,\\text{N}$.',
-                'Check about B: $1500 \\times 5 = 7500$ and $2625 \\times (5 - 15/7) = 2625 \\times 20/7 = 7500$ — the shallow-end arm $20/7$ closes it.',
-                'Hence $R_B = 1125\\,\\text{N}$ and $R_A = 1500\\,\\text{N}$.',
-              ],
-              answer: '$R_B = 1125$ N and $R_A = 1500$ N',
-            },
-          ],
-        },
-        {
-          level: 'L5',
-          questions: [
-            {
-              q: 'A 4 m cantilever carries a parabolic load $w = w_0(1 - x^2/L^2)$ with $w_0 = 2400$ N/m peaking at the wall. Find the fixed-end moment.',
-              solution: [
-                'Sol. The resultant: $R = 2w_0L/3 = 2400 \\times 8/3 = 6400\\,\\text{N}$.',
-                'The station: $\\bar{x} = 3L/8 = 1.5\\,\\text{m}$ from the wall (the peak end).',
-                'Vertical balance: $A_y = 6400\\,\\text{N}$ upward.',
-                'Moments about the wall: $M_A = 6400 \\times 1.5 = 9600\\,\\text{N}\\cdot\\text{m}$.',
-                'Hence $M_A = 9600\\,\\text{N}\\cdot\\text{m}$ — the heaviest moment of the lesson, from the fattest diagram.',
-              ],
-              answer: '$M_A = 6400 \\times 1.5 = 9600$ N·m',
-            },
-            {
-              q: 'A 6 m simply supported beam carries a uniform 300 N/m on [0, 4] plus a triangular block rising from zero at x = 4 to 600 N/m at x = 6. Find both reactions exactly.',
-              solution: [
-                'Sol. Replace the blocks: $R_1 = 300 \\times 4 = 1200\\,\\text{N}$ at $2\\,\\text{m}$; $R_2 = 600 \\times 2/2 = 600\\,\\text{N}$ at $4 + 2 \\times 2/3 = 16/3\\,\\text{m}$ (centroid two-thirds of the base beyond the zero end).',
-                'The total load: $R = 1200 + 600 = 1800\\,\\text{N}$.',
-                'Moments about A: $R_B \\times 6 = 1200 \\times 2 + 600 \\times 16/3 = 2400 + 3200 = 5600$, so $R_B = 5600/6 = 2800/3 = 933.333333\\,\\text{N}$.',
-                'So, $R_A = 1800 - 2800/3 = 2600/3 = 866.666667\\,\\text{N}$.',
-                'Check about B: $2600/3 \\times 6 = 5200 = 1200 \\times 4 + 600 \\times 2/3$ — exact.',
-                'Hence $R_A = 2600/3 = 866.666667\\,\\text{N}$ and $R_B = 2800/3 = 933.333333\\,\\text{N}$.',
-              ],
-              answer: '$R_A = 2600/3 = 866.666667$ N and $R_B = 2800/3 = 933.333333$ N',
-            },
-          ],
-        },
-        {
-          level: 'L6',
-          questions: [
-            {
-              q: 'Inverse design: a triangular load peaking at the wall of a 4 m cantilever must produce a fixed-end moment of exactly 3600 N·m. Find the required peak intensity, and verify with the resultant receipt.',
-              solution: [
-                'Sol. Write the moment in terms of the unknown peak: $R = w_0 L/2 = 2w_0$ acting at $L/3 = 4/3\\,\\text{m}$ from the wall.',
-                'So, $M_A = 2w_0 \\times 4/3 = 8w_0/3$, and the requirement reads $8w_0/3 = 3600$.',
-                'Solve: $w_0 = 3 \\times 3600/8 = 1350\\,\\text{N/m}$ — the inverse-design formula $w_0 = 6M/L^2$.',
-                'Verify the receipt: $R = 1350 \\times 4/2 = 2700\\,\\text{N}$ at $4/3\\,\\text{m}$, and $2700 \\times 4/3 = 3600\\,\\text{N}\\cdot\\text{m}$ — the required moment, exactly.',
-                'Hence $w_0 = 1350\\,\\text{N/m}$, with resultant $2700\\,\\text{N}$ at $4/3\\,\\text{m}$.',
-              ],
-              answer: '$w_0 = 6M/L^2 = 1350$ N/m, with $R = 2700$ N at $4/3$ m and the receipt $2700 \\times 4/3 = 3600$ N·m',
-            },
-            {
-              q: 'Superpose a uniform 300 N/m with a triangular 300 N/m peaking at end A, both over a 6 m simply supported span. Find the reactions both ways — by superposition and by reading the beam as a single trapezoid — and show the two reads agree.',
-              solution: [
-                'Sol. BY SUPERPOSITION: the uniform gives $R_A = R_B = 900\\,\\text{N}$ (its $1800\\,\\text{N}$ resultant at midspan); the triangle gives $R = 900\\,\\text{N}$ at $L/3 = 2\\,\\text{m}$ from A, so $R_B = 900 \\times 2/6 = 300\\,\\text{N}$ and $R_A = 600\\,\\text{N}$.',
-                'Total by superposition: $R_A = 900 + 600 = 1500\\,\\text{N}$ and $R_B = 900 + 300 = 1200\\,\\text{N}$.',
-                'BY THE TRAPEZOID READ: the summed diagram runs from $600\\,\\text{N/m}$ at A (steep) to $300\\,\\text{N/m}$ at B, so $R = (600 + 300) \\times 6/2 = 2700\\,\\text{N}$ at $\\bar{x} = 6(600 + 600)/(3 \\times 900) = 8/3\\,\\text{m}$ from the steep end.',
-                'Moments about A: $R_B = 2700 \\times (8/3)/6 = 1200\\,\\text{N}$, and $R_A = 2700 - 1200 = 1500\\,\\text{N}$.',
-                'So, the two reads agree exactly: $R_A = 1500\\,\\text{N}$ and $R_B = 1200\\,\\text{N}$, with the trapezoid centroid at $8/3\\,\\text{m}$ from the steep end — and both trapezoid splits (rectangle + triangle, or two triangles) place it at the same $8/3$.',
-                'Hence $R_A = 1500\\,\\text{N}$ and $R_B = 1200\\,\\text{N}$, confirmed by the trapezoid read at $\\bar{x} = 8/3\\,\\text{m}$.',
-              ],
-              answer: '$R_A = 1500$ N and $R_B = 1200$ N — superposition and the trapezoid read agree, with the centroid at $8/3$ m from the steep end',
-            },
-          ],
-        },
-      ],
-    },
+    { kind: 'heading', text: 'Eliminating Time' },
+    { kind: 'para', text: 'Seat 2.1 left the flight as two reels sharing a clock: x = u_x t gliding, y = u_y t \u2212 g t\u00b2/2 falling. Both are honest, but each answers only half of \u201cwhere is the body?\u201d. A deeper question hides between them: what SHAPE does the flying point trace? To answer it, stop asking \u201cwhere at time t?\u201d and ask \u201cwhat pairs (x, y) does the flight ever visit?\u201d. The trick is the oldest in the algebra book: if two equations share a variable, eliminate it. From the gliding reel, t = x/u_x \u2014 time expressed as distance over glide speed. Substitute into the falling reel and the clock vanishes: y = u_y(x/u_x) \u2212 g(x/u_x)\u00b2/2, which rearranges to y = (u_y/u_x)x \u2212 g x\u00b2/(2u_x\u00b2).' },
+    { kind: 'para', text: 'Written with the launch angle back in place (u_y/u_x = tan \u03b8 and u_x\u00b2 = u\u00b2 cos\u00b2\u03b8), the flight\u2019s shape reads $y = x \\tan\\theta - \\frac{g x^2}{2 u^2 \\cos^2\\theta}$ \u2014 the trajectory equation. Notice what it IS: a quadratic in x, the parabola of every school algebra course, with a linear tilt term from the upward throw and a downward bend from gravity. Notice what it is NOT: a function of time. The clock is gone; the curve is the set of all points the motion ever touches, laid out in space like a track the body rides once. Time can always be recovered \u2014 t = x/u_x \u2014 but the track itself is time-free geometry.' },
+    { kind: 'para', text: 'The honest reader should pause on one more structural fact: every projectile on flat ground draws the same KIND of curve, a parabola, regardless of speed or angle. The speed and angle set the parabola\u2019s two knobs \u2014 how steeply it starts (the tan \u03b8 tilt) and how hard it bends (the g/(2u\u00b2cos\u00b2\u03b8) curvature coefficient) \u2014 but the quadratic form is forced by the physics: constant velocity in one direction plus constant acceleration in another ALWAYS integrates to a quadratic in the displacement ratio. Galileo named this in Two New Sciences, and the real book on the desk (NCERT class 11 \u00a73.9) walks the same elimination; our derivation here is the same machine on our own World P numbers.' },
+    { kind: 'para', text: 'World P puts numbers on every knob: u = 20 m/s at 30\u00b0, g = 10. The tilt is tan 30\u00b0 = 1/\u221a3 \u2248 0.5774; the bend is g/(2u\u00b2cos\u00b230\u00b0) = 10/(2 \u00d7 400 \u00d7 3/4) = 10/600 = 1/60. So the flight rides $y = 0.5774x - x^2/60$ \u2014 and every claim this seat makes about parabolas gets checked against that one honest curve. Its roots: y = 0 at x(0.5774 \u2212 x/60) = 0, so x = 0 (the launch) and x = 60 \u00d7 0.5774 = 34.64 m (the landing) \u2014 the range, recovered from the curve alone, no clock consulted.' },
+    { kind: 'figure', caption: 'Figure 1 \u2014 The elimination ladder: the gliding reel and the falling reel each feed their readings into the shared clock, which dissolves into the single parabola y = 0.5774x \u2212 x\u00b2/60 \u2014 the flight as pure geometry.', svg: mech2BSvg(720, 330, 'Two function boxes on the left feeding arrows through a shared clock box into one parabola on the right', [
+      mech2BTxt(360, 24, 'Two reels, one clock, one curve', 14, mech2BC.tealInk),
+      mech2BTxt(360, 42, 'x = u_x t glides; y = u_y t \u2212 g t\u00b2/2 falls; t dissolves and the parabola remains', 10, mech2BC.mid, 'middle', '400'),
+      mech2BBox(40, 70, 150, 64, mech2BC.panel, mech2BC.green),
+      mech2BTxt(115, 96, 'the gliding reel', 11, mech2BC.green, 'middle', '700'),
+      mech2BTxt(115, 116, 'x = 17.32 t', 10.5, mech2BC.ink),
+      mech2BBox(40, 170, 150, 64, mech2BC.panel, mech2BC.red),
+      mech2BTxt(115, 196, 'the falling reel', 11, mech2BC.red, 'middle', '700'),
+      mech2BTxt(115, 216, 'y = 10t \u2212 5t\u00b2', 10.5, mech2BC.ink),
+      mech2BBox(260, 120, 130, 64, mech2BC.panel, mech2BC.amber),
+      mech2BTxt(325, 146, 'the shared clock', 11, mech2BC.amber, 'middle', '700'),
+      mech2BTxt(325, 166, 't = x / u_x', 10.5, mech2BC.ink),
+      mech2BArrow(190, 102, 260, 142, mech2BC.green, 2.5),
+      mech2BArrow(190, 202, 260, 162, mech2BC.red, 2.5),
+      mech2BArrow(390, 152, 460, 152, mech2BC.amber, 2.5),
+      mech2BTxt(425, 140, 'eliminate t', 9.5, mech2BC.amber),
+      mech2BLine(480, 250, 520, 226, mech2BC.teal, 3),
+      mech2BLine(520, 226, 555, 200, mech2BC.teal, 3),
+      mech2BLine(555, 200, 585, 172, mech2BC.teal, 3),
+      mech2BLine(585, 172, 610, 146, mech2BC.teal, 3),
+      mech2BLine(610, 146, 630, 124, mech2BC.teal, 3),
+      mech2BLine(630, 124, 645, 106, mech2BC.teal, 3),
+      mech2BLine(645, 106, 655, 96, mech2BC.teal, 3),
+      mech2BLine(655, 96, 660, 92, mech2BC.teal, 3),
+      mech2BLine(660, 92, 665, 96, mech2BC.teal, 3),
+      mech2BLine(665, 96, 675, 106, mech2BC.teal, 3),
+      mech2BLine(675, 106, 690, 124, mech2BC.teal, 3),
+      mech2BLine(690, 124, 700, 140, mech2BC.teal, 3),
+      mech2BTxt(590, 90, 'y = 0.5774x \u2212 x\u00b2/60', 10.5, mech2BC.teal),
+      mech2BTxt(360, 306, 'the curve is the whole flight at once \u2014 a track laid out in space, the clock recoverable from any point', 10.5, mech2BC.tealInk),
+    ]) },
+    { kind: 'heading', text: 'Reading the Parabola\u2019s Anatomy' },
+    { kind: 'para', text: 'A parabola has named parts, and World P\u2019s instance has them in honest numbers. The roots are where the curve meets the ground: x = 0 and x = 34.64 m. The vertex sits halfway between the roots in x \u2014 a property of ANY quadratic\u2019s symmetry, not a physics fact \u2014 at x = 17.32 m; substitute to find its height: y = 0.5774 \u00d7 17.32 \u2212 (17.32)\u00b2/60 = 10 \u2212 5 = 5 m. The vertex is the apex of the flight, and the physics agrees with the algebra: half the range in x is exactly where v_y passes through zero, the apex instant t_max = 1 s read geometrically. The axis of symmetry is the vertical line x = 17.32 m, and the two branches are mirror images across it \u2014 the descent is the ascent reflected, which is why y(R \u2212 x) = y(x) for every x and why the impact angle mirrors the launch angle.' },
+    { kind: 'para', text: 'The mirrored angles deserve their arithmetic. The launch direction is the curve\u2019s slope at x = 0: dy/dx at 0 is 0.5774 \u2212 2x/60 = 0.5774 \u2192 +30\u00b0. The landing direction is the slope at x = 34.64: 0.5774 \u2212 2 \u00d7 34.64/60 = 0.5774 \u2212 1.1547 = \u22120.5774 \u2192 \u221230\u00b0. Same magnitude, opposite sign: the curve arrives as steeply as it departed, the mirror law seat 2.1 promised, now read off the geometry alone. And the apex\u2019s slope is 0.5774 \u2212 2 \u00d7 17.32/60 = 0 \u2014 the tangent at the vertex is horizontal, the calculus\u2019s way of saying the body moves purely horizontally at the top.' },
+    { kind: 'para', text: 'One more reading ties the two reels to the curve: the slope of the path equals the ratio of the reels\u2019 velocities. Differentiate the trajectory equation to get dy/dx = tan \u03b8 \u2212 gx/u_x\u00b2; then divide the reels\u2019 velocity equations: v_y/v_x = (u_y \u2212 gt)/u_x = tan \u03b8 \u2212 g t/u_x = tan \u03b8 \u2212 gx/u_x\u00b2 (using t = x/u_x). The two expressions are IDENTICAL: dy/dx = v_y/v_x. The sentence it earns is the deepest of the seat: the direction of the velocity vector at any point of the flight is exactly the direction of the curve there \u2014 the body always moves TANGENT to its path. That obvious-sounding fact is a theorem, it will carry the curvature reading below, and it is the reason velocity-vector diagrams drawn on trajectories must touch the curve at honest angles.' },
+    { kind: 'figure', caption: 'Figure 2 \u2014 World P\u2019s parabola with its anatomy: roots at 0 and 34.64 m, vertex (17.32, 5), vertical axis of symmetry, mirrored tangent angles +30\u00b0 at launch and \u221230\u00b0 at landing.', svg: mech2BSvg(720, 340, 'A parabola from the origin peaking at 17.32 metres and 5 metres high and descending to 34.64 metres with the axis of symmetry drawn and tangent arrows at launch and landing', [
+      mech2BTxt(360, 24, 'World P\u2019s parabola and its named parts', 14, mech2BC.tealInk),
+      mech2BTxt(360, 42, 'y = 0.5774x \u2212 x\u00b2/60 \u2014 roots 0 and 34.64 m; vertex (17.32, 5)', 10, mech2BC.mid, 'middle', '400'),
+      mech2BLine(70, 290, 660, 290, mech2BC.mid, 2),
+      mech2BArrow(660, 290, 675, 290, mech2BC.mid, 2),
+      mech2BTxt(688, 294, 'x (m)', 12, mech2BC.mid, 'start', '700'),
+      mech2BLine(90, 310, 90, 60, mech2BC.mid, 2),
+      mech2BArrow(90, 60, 90, 48, mech2BC.mid, 2),
+      mech2BTxt(90, 40, 'y (m)', 12, mech2BC.mid, 'middle', '700'),
+      mech2BLine(120, 290, 150, 258, mech2BC.teal, 3),
+      mech2BLine(150, 258, 180, 230, mech2BC.teal, 3),
+      mech2BLine(180, 230, 210, 206, mech2BC.teal, 3),
+      mech2BLine(210, 206, 240, 186, mech2BC.teal, 3),
+      mech2BLine(240, 186, 270, 170, mech2BC.teal, 3),
+      mech2BLine(270, 170, 300, 158, mech2BC.teal, 3),
+      mech2BLine(300, 158, 330, 150, mech2BC.teal, 3),
+      mech2BLine(330, 150, 360, 146, mech2BC.teal, 3),
+      mech2BLine(360, 146, 390, 150, mech2BC.teal, 3),
+      mech2BLine(390, 150, 420, 158, mech2BC.teal, 3),
+      mech2BLine(420, 158, 450, 170, mech2BC.teal, 3),
+      mech2BLine(450, 170, 480, 186, mech2BC.teal, 3),
+      mech2BLine(480, 186, 510, 206, mech2BC.teal, 3),
+      mech2BLine(510, 206, 540, 230, mech2BC.teal, 3),
+      mech2BLine(540, 230, 570, 258, mech2BC.teal, 3),
+      mech2BLine(570, 258, 600, 290, mech2BC.teal, 3),
+      mech2BLine(330, 146, 330, 290, mech2BC.amber, 1.5, '5 3'),
+      mech2BTxt(330, 306, 'axis x = 17.32', 9.5, mech2BC.amber),
+      mech2BCircle(330, 146, 5, mech2BC.ink),
+      mech2BTxt(330, 128, 'vertex (17.32, 5)', 10, mech2BC.ink),
+      mech2BArrow(120, 290, 168, 253, mech2BC.orange, 2.5),
+      mech2BTxt(112, 318, '+30\u00b0 at launch', 9.5, mech2BC.orange, 'start'),
+      mech2BArrow(600, 290, 552, 253, mech2BC.orange, 2.5),
+      mech2BTxt(560, 318, '\u221230\u00b0 at landing', 9.5, mech2BC.orange, 'start'),
+      mech2BCircle(120, 290, 4.5, mech2BC.red),
+      mech2BCircle(600, 290, 4.5, mech2BC.red),
+      mech2BTxt(120, 274, 'root 0', 9.5, mech2BC.red),
+      mech2BTxt(600, 274, 'root 34.64', 9.5, mech2BC.red),
+      mech2BTxt(360, 332, 'halfway in x is topmost in y \u2014 the symmetry the clock already knew', 10, mech2BC.tealInk),
+    ]) },
+    { kind: 'heading', text: 'The Radius of Curvature' },
+    { kind: 'para', text: 'How sharply does the path bend? Geometry\u2019s honest answer is the osculating circle: at each point of a curve, the unique circle that best hugs the curve there \u2014 matching its position, its slope AND its rate of turning. That circle\u2019s radius, the radius of curvature \u03c1, is the number the chapter pool\u2019s \u201cRadius of Curvature\u201d title was reaching for, and it folds into this seat because the parabola\u2019s \u03c1 has a closed form the reels hand over. For a projectile, the velocity magnitude is v and the acceleration is g pointing straight down; resolving g into the path\u2019s frame, the component perpendicular to the velocity is g cos \u03c6 where \u03c6 is the velocity\u2019s angle to the horizontal \u2014 and the turning rate of the path is that perpendicular acceleration divided by the speed. The radius of curvature is speed over turning rate: \u03c1 = v\u00b2/(g cos \u03c6) \u2014 equivalently, since v = \u2a0b(u_x\u00b2 + v_y\u00b2) and cos \u03c6 = u_x/v, the clean form \u03c1(t) = v\u00b3/(u_x g).' },
+    { kind: 'para', text: 'World P reads the formula at its two named instants. At the apex, v = u_x = 17.32 m/s and the path is momentarily horizontal, so \u03c1_apex = u_x\u00b3/(u_x g) = u_x\u00b2/g = 300/10 = 30 m. The same number falls out of the curve algebra directly: the parabola y = 0.5774x \u2212 x\u00b2/60 has second derivative y\u2033 = \u22121/30 (per metre), and at the vertex where y\u2032 = 0 the curvature radius is exactly 1/|y\u2033| = 30 m \u2014 two roads, one answer, the equation\u2019s own parameter u\u00b2cos\u00b2\u03b8/g = 30 showing through. At the launch, v = u = 20 m/s at 30\u00b0: \u03c1_launch = u\u00b2/(g cos 30\u00b0) = 400/(10 \u00d7 0.866) \u2248 46.19 m \u2014 a FLATTER hug, nearly half again larger than the apex\u2019s.' },
+    { kind: 'para', text: 'The comparison teaches the honest meaning of curvature. The apex is where the path turns MOST sharply per metre of arc \u2014 smallest \u03c1 \u2014 even though the SPEED there is smallest; the launch point is fast but its turning is gentle \u2014 largest \u03c1. Curvature is geometry (how the track bends), not tempo (how the body races): a slow bend can be tight and a fast stretch can be straight. As the flight proceeds from launch to apex, v shrinks from 20 toward 17.32 while the direction tips from 30\u00b0 to 0\u00b0, and \u03c1 glides from 46.19 m down to its 30 m minimum \u2014 then the mirror reverses the glide on the way down. The circle figure below draws both hugs to scale so the eye can check the algebra.' },
+    { kind: 'figure', caption: 'Figure 3 \u2014 The osculating circles on World P\u2019s parabola, drawn to scale: the tight apex circle (radius 30 m, centred 30 m below the vertex) and the flatter launch circle (radius 46.19 m, tangent along the 30\u00b0 launch direction).', svg: mech2BSvg(720, 360, 'A parabola with two osculating circles drawn to scale, a small circle hugging the apex and a larger circle hugging the launch point', [
+      mech2BTxt(360, 24, 'How tightly does the path bend? The osculating circles tell', 14, mech2BC.tealInk),
+      mech2BTxt(360, 42, '\u03c1(t) = v\u00b3/(u_x g) \u2014 apex 30 m (tightest), launch 46.19 m (flatter)', 10, mech2BC.mid, 'middle', '400'),
+      mech2BLine(70, 300, 660, 300, mech2BC.mid, 2),
+      mech2BLine(90, 320, 90, 70, mech2BC.mid, 2),
+      mech2BLine(120, 300, 150, 268, mech2BC.teal, 3),
+      mech2BLine(150, 268, 180, 240, mech2BC.teal, 3),
+      mech2BLine(180, 240, 210, 216, mech2BC.teal, 3),
+      mech2BLine(210, 216, 240, 196, mech2BC.teal, 3),
+      mech2BLine(240, 196, 270, 180, mech2BC.teal, 3),
+      mech2BLine(270, 180, 300, 168, mech2BC.teal, 3),
+      mech2BLine(300, 168, 330, 160, mech2BC.teal, 3),
+      mech2BLine(330, 160, 360, 156, mech2BC.teal, 3),
+      mech2BLine(360, 156, 390, 160, mech2BC.teal, 3),
+      mech2BLine(390, 160, 420, 168, mech2BC.teal, 3),
+      mech2BLine(420, 168, 450, 180, mech2BC.teal, 3),
+      mech2BLine(450, 180, 480, 196, mech2BC.teal, 3),
+      mech2BLine(480, 196, 510, 216, mech2BC.teal, 3),
+      mech2BLine(510, 216, 540, 240, mech2BC.teal, 3),
+      mech2BLine(540, 240, 570, 268, mech2BC.teal, 3),
+      mech2BLine(570, 268, 600, 300, mech2BC.teal, 3),
+      mech2BCircle(360, 246, 45, mech2BC.orange, mech2BC.orange, 1),
+      mech2BTxt(415, 240, 'apex circle', 9.5, mech2BC.orange, 'start'),
+      mech2BTxt(415, 254, '\u03c1 = 30 m', 9.5, mech2BC.orange, 'start', '700'),
+      mech2BCircle(174, 186, 69, mech2BC.green, mech2BC.green, 1),
+      mech2BTxt(174, 108, 'launch circle', 9.5, mech2BC.green),
+      mech2BTxt(174, 122, '\u03c1 = 46.19 m', 9.5, mech2BC.green, 'middle', '700'),
+      mech2BLine(120, 300, 174, 253, mech2BC.amber, 1.5, '4 3'),
+      mech2BTxt(96, 246, 'tangent at', 8.5, mech2BC.amber, 'end', '400'),
+      mech2BTxt(96, 258, '30\u00b0', 8.5, mech2BC.amber, 'end', '700'),
+      mech2BCircle(360, 156, 5, mech2BC.ink),
+      mech2BTxt(360, 330, 'the slow apex turns tightest; the fast launch hugs flattest \u2014 curvature is geometry, not tempo', 10, mech2BC.tealInk),
+    ]) },
+        { kind: 'figure', caption: 'Figure 4 \u2014 Slope is direction: the parabola with tangents drawn at t = 0.5 s, 1.0 s and 1.5 s, each carrying its honest slope 0.2887, 0 and \u22120.2887 \u2014 the ratios v_y/v_x at those instants, flattening through the apex and steepening on the way down.', svg: mech2BSvg(720, 340, 'A parabola with three tangent lines drawn at the half second, one second and one and a half second points, slopes flattening through zero at the apex', [
+      mech2BTxt(360, 24, 'dy/dx = v_y/v_x: the path always knows its own velocity', 14, mech2BC.tealInk),
+      mech2BTxt(360, 42, 'tangents at t = 0.5, 1.0, 1.5 s \u2014 slopes 0.2887, 0, \u22120.2887', 10, mech2BC.mid, 'middle', '400'),
+      mech2BLine(70, 290, 660, 290, mech2BC.mid, 2),
+      mech2BLine(90, 310, 90, 60, mech2BC.mid, 2),
+      mech2BLine(120, 290, 150, 258, mech2BC.teal, 3),
+      mech2BLine(150, 258, 180, 230, mech2BC.teal, 3),
+      mech2BLine(180, 230, 210, 206, mech2BC.teal, 3),
+      mech2BLine(210, 206, 240, 186, mech2BC.teal, 3),
+      mech2BLine(240, 186, 270, 170, mech2BC.teal, 3),
+      mech2BLine(270, 170, 300, 158, mech2BC.teal, 3),
+      mech2BLine(300, 158, 330, 150, mech2BC.teal, 3),
+      mech2BLine(330, 150, 360, 146, mech2BC.teal, 3),
+      mech2BLine(360, 146, 390, 150, mech2BC.teal, 3),
+      mech2BLine(390, 150, 420, 158, mech2BC.teal, 3),
+      mech2BLine(420, 158, 450, 170, mech2BC.teal, 3),
+      mech2BLine(450, 170, 480, 186, mech2BC.teal, 3),
+      mech2BLine(480, 186, 510, 206, mech2BC.teal, 3),
+      mech2BLine(510, 206, 540, 230, mech2BC.teal, 3),
+      mech2BLine(540, 230, 570, 258, mech2BC.teal, 3),
+      mech2BLine(570, 258, 600, 290, mech2BC.teal, 3),
+      mech2BLine(180, 240, 280, 211, mech2BC.amber, 2),
+      mech2BCircle(210, 206, 4.5, mech2BC.ink),
+      mech2BTxt(214, 188, 't = 0.5', 9, mech2BC.amber, 'start'),
+      mech2BTxt(232, 242, 'slope 0.2887', 9, mech2BC.amber, 'start'),
+      mech2BLine(280, 146, 380, 146, mech2BC.green, 2),
+      mech2BCircle(330, 146, 4.5, mech2BC.ink),
+      mech2BTxt(330, 128, 't = 1: slope 0 \u2014 horizontal at the apex', 9, mech2BC.green),
+      mech2BLine(420, 170, 520, 199, mech2BC.red, 2),
+      mech2BCircle(450, 170, 4.5, mech2BC.ink),
+      mech2BTxt(454, 156, 't = 1.5', 9, mech2BC.red, 'start'),
+      mech2BTxt(472, 216, 'slope \u22120.2887', 9, mech2BC.red, 'start'),
+      mech2BTxt(360, 320, 'the same three numbers the reels report \u2014 the curve is the velocity book made visible', 10, mech2BC.tealInk),
+    ]) },
+    { kind: 'heading', text: 'Symmetry\u2019s Two Roots and the Inverse Readings' },
+    { kind: 'para', text: 'The trajectory equation also runs BACKWARDS \u2014 given a height, find the x-values where the flight visits it. Because the parabola is symmetric, every height below the apex is visited TWICE, once ascending and once descending, at two x-values symmetric about the axis. World P at y = 3.75 m: the quadratic 0.5774x \u2212 x\u00b2/60 = 3.75 rearranges to x\u00b2 \u2212 34.64x + 225 = 0, whose roots are x = (34.64 \u00b1 \u2a0b(1200 \u2212 900))/2 \u2014 wait, honestly: the discriminant is 34.64\u00b2 \u2212 4 \u00d7 225 = 1200 \u2212 900 = 300, \u221a300 \u2248 17.32, so the roots are (34.64 \u2212 17.32)/2 = 8.66 and (34.64 + 17.32)/2 = 25.98. Exactly the two addresses seat 2.1 sampled at t = 0.5 s and t = 1.5 s: the curve\u2019s two roots at y = 3.75 ARE the flight\u2019s two visits, the clock now recoverable from either (t = x/u_x gives 0.5 and 1.5). Geometry and chronology agree to the decimal.' },
+    { kind: 'para', text: 'The horizontal-launch world gives the inverse reading a steeper costume. World H\u2019s curve is y = \u2212x\u00b2/28.8 (no tilt \u2014 thrown flat), and asking where it crosses y = \u221220 m is asking when the stone has fallen 20 m: \u2212x\u00b2/28.8 = \u221220 gives x\u00b2 = 576, x = 24 m. The clock returns via the glide: t = x/12 = 2 s, which the falling reel confirms (20 = 5t\u00b2 at t = 2). One curve, three readings \u2014 spatial (x = 24), temporal (t = 2), vertical (\u221220) \u2014 all one fact wearing three coats. This is the everyday craft of the seat: on any projectile curve, ANY two of {x, y, t} determine the third, and the equation is the dictionary among them.' },
+    { kind: 'para', text: 'The seat closes where the chapter\u2019s algebra is heading anyway: the trajectory equation is a QUADRATIC in the launch angle too. Rearranged as gx\u00b2/(2u\u00b2) \u00b7 tan\u00b2\u03b8 \u2212 x tan\u03b8 + (gx\u00b2/2u\u00b2 + y) = 0, it asks \u201cwhich angles reach the point (x, y) at speed u?\u201d \u2014 and its discriminant decides reachability. Seat 2.5 lives inside that discriminant: the envelope law u\u00b2 \u2265 g(y + \u2a0b(x\u00b2+y\u00b2)), the minimum-speed launch, and the bisector angle all grow from it. Before that, though, the chapter owes the velocity-VECTOR half of the plane one more craft: what happens when BOTH bodies move \u2014 the relative-velocity subtraction of the next seat, where the reels multiply.' },
+    { kind: 'heading', text: 'A Second Curve on the Desk: the 45-Degree Standard' },
+    { kind: 'para', text: 'One worked curve per lesson is the minimum of honesty; two is the start of fluency. The 45\u00b0 standard launch \u2014 u = 15 m/s at 45\u00b0, g = 10 \u2014 earns its place beside World P because its knobs are the cleanest in the chapter. The tilt: tan 45\u00b0 = 1. The bend: g/(2u\u00b2cos\u00b245\u00b0) = 10/(2 \u00d7 225 \u00d7 0.5) = 1/22.5. So the curve reads y = x \u2212 x\u00b2/22.5, and every anatomy reading runs at a walk. Roots: x(1 \u2212 x/22.5) = 0 \u2192 0 and 22.5 m \u2014 the range, which is u\u00b2/g = 22.5 because sin 90\u00b0 = 1: the 45\u00b0 launch IS the range-optimum, and the curve shows it by having its two roots as far apart as this speed allows. Vertex: x = 11.25 (halfway, always), y = 11.25 \u2212 5.625 = 5.625 m = u\u00b2/4g, the apex of the optimum flight. The curvature at the vertex: \u03c1 = 1/|y\u2033| with y\u2033 = \u22122/22.5 = \u22121/11.25 \u2192 \u03c1_apex = 11.25 m \u2014 and the general law \u03c1_apex = u_x\u00b2/g = 112.5/10 = 11.25 confirms from the motion side.' },
+    { kind: 'para', text: 'The 45\u00b0 standard also shows the slope-is-direction identity at its most symmetric. Slopes: +1 at the launch (the tangent rides the launch diagonal), 0 at the apex, \u22121 at the landing \u2014 the tangent book mirroring the launch book at every point, the mirror law at its cleanest. The speed register: launch 15 m/s, apex 10.61 m/s (= u_x, the minimum), landing 15 m/s. The flight: T = 2u_y/g = 2.12 s, apex clock 1.06 s, the half-flight and the whole-flight in the ratio the symmetry always gives. The 3-4-5 kick of the exercises (u = 25 at 37\u00b0) then generalises the SAME walk to a non-special angle: tilt 3/4, bend 1/80, roots 0 and 60, vertex (30, 11.25) \u2014 every reading the standard taught, re-run on uglier numbers, which is exactly the fluency the chapter is buying.' },
+    { kind: 'heading', text: 'Reading Heights Off the Curve: the Inverse Craft' },
+    { kind: 'para', text: 'The inverse reading \u2014 given a height, find the x-values \u2014 deserves a full register of its own because it is the trajectory equation\u2019s most-Examined move. On World P\u2019s curve the question \u201cwhen is the body at y = 3 m?\u201d is the quadratic 0.5774x \u2212 x\u00b2/60 = 3, rearranged to x\u00b2 \u2212 34.64x + 180 = 0 (multiply through by \u221260). The discriminant: 1200 \u2212 720 = 480, \u2a0b480 \u2248 21.91; the roots (34.64 \u00b1 21.91)/2 give 6.05 and 28.59 m \u2014 ascending and descending visits, symmetric about the axis 17.32 as every height\u2019s pair must be. The clocks return by the glide: 0.35 s and 1.65 s, summing to the flight\u2019s 2 s \u2014 the symmetry\u2019s chronology stub, every pair of height-visits booking one ascent second and one descent second that together spend the whole flight.' },
+    { kind: 'para', text: 'The heights that DON\u2019T give two roots teach as much as the ones that do. Ask for y = 5.5 \u2014 above the 5 m apex \u2014 and the discriminant goes 1200 \u2212 1320 = \u2212120: negative, no real roots, the flight NEVER stands that tall. Ask for y = 5 exactly and the discriminant dies to zero with the double root x = 17.32: the apex visited once, tangentially, the curve\u2019s single kiss of its own ceiling. Ask for y = 0 and the full 1200 returns with the roots 0 and 34.64 \u2014 the ground visits bracketing everything. The apex height is precisely where the discriminant dies, and the quadratic\u2019s vertex formula \u2212b\u00b2/4a (applied to the height-quadratic in x) reads it directly: the maximum of any quadratic located by its own algebra, the same machine seat 2.5 will run in reverse when the TARGET is the given and the LAUNCH is the ask. The shape of the discriminant\u2019s life \u2014 positive, zero, negative as the asked height climbs \u2014 is the whole two-visit/one-visit/never-visit story in one signed number.' },
+    { kind: 'table', caption: 'The inverse-reading register on World P\u2019s curve y = 0.5774x \u2212 x\u00b2/60: each height asked, the discriminant\u2019s verdict, the visits and their clocks.', head: ['height asked', 'discriminant', 'x-visits (m)', 'clocks (t = x/17.32)'], rows: [
+      ['y = 0 (the ground)', '1200 (full)', '0 and 34.64', '0 s and 2 s'],
+      ['y = 3', '480', '6.05 and 28.59', '0.35 s and 1.65 s'],
+      ['y = 3.75', '300', '8.66 and 25.98', '0.5 s and 1.5 s'],
+      ['y = 5 (the apex)', '0 \u2014 double root', '17.32 only', '1 s only'],
+      ['y = 5.5 (above the apex)', '\u2212120 \u2014 no solution', 'none', 'never'],
+    ] },
+    { kind: 'para', text: 'The table\u2019s last two rows are the teaching rows. The apex row shows the double root \u2014 the quadratic touching zero discriminant exactly when the asked height coincides with the curve\u2019s maximum \u2014 and a double root is the algebra\u2019s way of saying the curve TOUCHES the asked level without crossing: the tangent at the apex is horizontal, so the flight rests at that height for one instant only. The impossible row shows the negative discriminant \u2014 no real x at all \u2014 and its honest reading is the flight\u2019s ceiling: 5 metres is all the u = 20-at-30\u00b0 sky owns. Between the rows, every reachable height books exactly two visits at two clocks symmetric about the apex instant. Three regimes, one discriminant, zero memorisation: the sign of b\u00b2 \u2212 4ac IS the visit book.' },
+    { kind: 'heading', text: 'The Two Knobs Named' },
+    { kind: 'para', text: 'Every projectile parabola is the same machine with two knobs set, and naming the knobs turns the formula zoo into one object. Knob one, the TILT: the curve\u2019s slope at the origin, exactly tan \u03b8 \u2014 the launch direction, nothing more. Knob two, the BEND: the quadratic coefficient g/(2u\u00b2cos\u00b2\u03b8), the rate at which gravity curls the path per metre of glide \u2014 equivalently 1/(2\u03c1_apex), since the apex curvature radius \u03c1_apex = u\u00b2cos\u00b2\u03b8/g is the bend\u2019s reciprocal up to the constant 2. The two knobs are independent in a specific sense: the tilt sets where the curve leaves, the bend sets how fast it comes back, and between them they determine the roots \u2014 the range is 2 \u00d7 tilt/bend = 2 tan \u03b8 \u00b7 u\u00b2cos\u00b2\u03b8/g = u\u00b2 sin 2\u03b8/g, the range formula as pure knob-arithmetic with no clock consulted anywhere in it.' },
+    { kind: 'para', text: 'The knob view also prices the complementary pair correctly, where the formula-zoo view only notes the tie. At 30\u00b0 the knobs are (0.5774, 1/60); at 60\u00b0 they are (1.7321, 1/20). The tilt triples (1.7321/0.5774 = 3 exactly) and the bend triples with it ((1/20)/(1/60) = 3 exactly) \u2014 and a parabola whose BOTH knobs multiply by the same factor k is the same parabola stretched vertically by k: same roots, tripled heights. That is the geometric truth behind \u201csame range, different skies\u201d: the 60\u00b0 flight\u2019s curve IS the 30\u00b0 flight\u2019s curve pulled up by factor 3, which is why their apexes read 5 and 15 with nothing in between and their clocks read 2 and 3.46 in the same 1.73 ratio. The 45\u00b0 standard sits outside this family \u2014 its knobs (1, 1/22.5) relate to neither twin by a single stretch \u2014 which is why the optimum is its own shape and not a member of the twin pair. Two knobs, one object, every trajectory in the chapter a setting of the same dial pair: the trajectory equation\u2019s deepest economy.' },
+    { kind: 'heading', text: 'The Curvature Ladder, Instant by Instant' },
+    { kind: 'para', text: 'The radius of curvature earned its two named values (46.19 m at the launch, 30 m at the apex) in the section above; the full ladder between them shows the glide and deserves its own walk, because \u201cthe radius tightens\u201d is only proved by watching it tighten. The formula \u03c1(t) = v\u00b3/(u_x g) with World P\u2019s numbers: at t = 0, v = 20 \u2192 \u03c1 = 8000/173.2 = 46.19 m. At t = 0.5, v = \u221a325 \u2248 18.03 \u2192 \u03c1 = 5858/173.2 \u2248 33.83 m. At t = 1 (the apex), v = 17.32 \u2192 \u03c1 = 5196/173.2 = 30.0 m. At t = 1.5, v = 18.03 again \u2192 33.83 m; at t = 2, v = 20 \u2192 46.19 m. The ladder runs 46.19 \u2192 33.83 \u2192 30.0 \u2192 33.83 \u2192 46.19 \u2014 symmetric, as the flight\u2019s mirror law demands, with the minimum exactly at the apex instant. The HUG tightens for the whole first second and relaxes for the whole second after.' },
+    { kind: 'para', text: 'Why the tightest hug sits at the SLOWEST point is worth one honest paragraph, because the intuition fights the answer. Curvature measures how sharply the path bends per metre travelled; the bending ACCELERATION is g\u2019s component perpendicular to the motion, g cos \u03c6 \u2014 and at the apex the motion is horizontal, so the FULL g bends it (cos \u03c6 = 1, the biggest perpendicular push of the flight). At the launch the motion rides at 30\u00b0, and only g cos 30\u00b0 \u2248 8.66 m/s\u00b2 pushes perpendicular. So the apex gets the STRONGEST turning push but carries the SMALLEST speed \u2014 and \u03c1 = v\u00b2/(perpendicular push) divides small by big there, and big by small at the ends. Both factors conspire: the radius tightens because v\u00b2 shrinks (20\u00b2 \u2192 300) while the perpendicular push grows (8.66 \u2192 10). The result is the 46.19 \u2192 30 tightening, nearly half again, in one second of flight.' },
+    { kind: 'heading', text: 'The Horizontal Launch\u2019s Own Curve' },
+    { kind: 'para', text: 'World H\u2019s curve y = \u2212x\u00b2/28.8 is the trajectory family\u2019s special member \u2014 tilt zero \u2014 and its anatomy reads in one pass, which makes it the fastest complete example in the chapter. Roots: x = 0 only (the launch edge; the \u201clanding root\u201d sits at the cliff\u2019s foot x = 36 only after the ground\u2019s own condition y = \u221245 is imposed \u2014 the curve itself knows no floor). Vertex: the origin, where the horizontal throw begins \u2014 the ONLY projectile parabola whose apex is its launch point, because u_y = 0 means the body starts at its own ceiling. Bend: 1/28.8 \u2248 0.0347 per metre \u2014 flatter than World P\u2019s 1/60? No: LARGER than 1/60 (0.0347 > 0.0167), the stone\u2019s path curls nearly twice as hard per metre as World P\u2019s ball\u2019s, because the bend scales with g/u\u00b2 and 12\u00b2 < 20\u00b2 \u00d7 0.75. Curvature: \u03c1 at the origin = u\u00b2/g = 144/10 = 14.4 m \u2014 the tightest launch hug in the chapter\u2019s register, and it only TIGHTENS as the stone accelerates downward (v grows while cos \u03c6 shrinks: \u03c1 = v\u00b2/(g cos \u03c6) with both factors racing; the product lands \u03c1(landing) = 32.31\u00b3/(12 \u00d7 10) = 33,731/120 \u2248 281 m \u2014 the hug opens to nearly vertical free fall, where the path has forgotten the throw).' },
+    { kind: 'para', text: 'The two chapters of the flight are visible in that one curvature number. Near the cliff the stone rides the throw (\u03c1 = 14.4 m, a gentle arcs); far from it the fall owns the path (\u03c1 \u2192 large, the parabola straightening toward the vertical plunge). The honest moral for every curve in this seat: the trajectory equation is a WHOLE-FLIGHT object \u2014 roots, vertex, knobs, curvature \u2014 but its readings localize beautifully, and the horizontal launch shows both regimes in one figure. The exercises run the same anatomy on the kick\u2019s curve and the twin pair; the register they build is the one the review seat will gather.' },
+    { kind: 'para', text: 'A final craft note ties the seat\u2019s two halves together, because the trajectory equation and the curvature reading are often learned as separate tools when they are one tool at two zoom levels. ZOOMED OUT, the equation y = x tan \u03b8 \u2212 gx\u00b2/(2u\u00b2cos\u00b2\u03b8) answers coarse questions: where does it land (the roots), how high does it go (the vertex), which heights does it visit and when (the discriminant register). ZOOMED IN, the curvature answers fine questions: how does the path bend HERE (the osculating radius), where does it bend tightest (the apex, always, on flat ground), how does the hug ride the flight (the symmetric ladder). The zoom lever is the SAME algebra \u2014 first and second derivatives of the one equation \u2014 and the exercise set runs both zooms on every curve it names. A student who can pass between the zooms owns the parabola; a student who owns only the zoomed-out picture can pass formula quizzes but misreads every question about how the flight FEELS its path.' },
+    { kind: 'para', text: 'And one honest boundary on the seat\u2019s ambition: everything here is the flat-ground, no-drag sky, and the trajectory equation inherits every idealisation the composite made. Add drag and the curve stops being an exact parabola (the bend itself becomes velocity-dependent, the knobs stop being constants, and the closed form dies \u2014 what survives is the method: sample, differentiate, fit). Land below the launch and the roots move (the landing condition becomes y = \u2212h_drop, the ground visits become one root of a taller quadratic, the symmetry splits). Seat 2.5 works exactly that asymmetric landing as its main event, and the fluid chapters will one day run the same equation with the roles reversed \u2014 the jet\u2019s own trajectory read backwards to find the speed that made it. The parabola learned here is the skeleton every one of those generalisations bends; the exercises below keep the skeleton honest.' },
+    { kind: 'para', text: 'The chapters behind and ahead deserve their one-sentence due before the quiz. Behind: seat 2.1 built the reels and the ladder; this seat dissolved the clock between them \u2014 and the dissolution is the chapter\u2019s hinge, the moment kinematics stopped being a sequence and became a shape. Ahead: seat 2.3 returns to velocity as a LIVING comparison (whose motion, seen from which frame), seat 2.4 runs that comparison on the river and the rain, and seat 2.5 inverts the whole trajectory machinery around a fixed target. The parabola this seat tamed is the object every one of them bends, and the honest summary of the seat is one sentence long: the flight was always a parabola; now the algebra says so, and says what kind.' },
+    { kind: 'para', text: 'Where the real book sits in all this is worth naming once, cleanly. NCERT\u2019s Motion in a Plane derives the same trajectory equation, reads the same t_max/T_f/h_m/R ladder, and proves the same 45\u00b0 maximum with the same one-line sine argument \u2014 the machinery of this seat is the shared property of every serious text, which is precisely why it is worth owning rather than quoting. The differences are of emphasis only: the school text keeps the angle register central and touches curvature gently; OpenStax\u2019s University Physics runs the same elimination with the same components and adds the explicit frame-setting that seat 2.3 will need; LibreTexts corroborates the complementary-angle law as a worked identity. This chapter\u2019s honest contribution is the WORKED WORLDS \u2014 World P\u2019s clean squares, World H\u2019s 45 m cliff, the 3-4-5 kick \u2014 each engine-checked before a word of prose was written, so every number a reader checks by hand checks back.' },
+    { kind: 'para', text: 'One worked micro-example closes the craft floor with the inverse reading run at exam tempo. Question: on the 45\u00b0 standard (y = x \u2212 x\u00b2/22.5), where does the flight stand at y = 4 m? Answer: rearrange to x\u00b2 \u2212 22.5x + 90 = 0; the discriminant reads 506.25 \u2212 360 = 146.25, whose square root is \u2248 12.09; the roots are (22.5 \u00b1 12.09)/2 \u2014 that is, 5.20 m ascending and 17.30 m descending, symmetric about the axis 11.25 as promised, with clocks 5.20/10.61 \u2248 0.49 s and 17.30/10.61 \u2248 1.63 s summing to the flight\u2019s 2.12 s. Every move is one line; every number checks by hand; the whole register of the seat \u2014 curve, discriminant, symmetry, clock \u2014 appears in four sentences. That tempo, not the formula, is what the exercises drill: the machine is short enough to run twelve times in an Exam hour and honest enough to show its own errors when a discriminant goes negative.' },
+    { kind: 'quiz', items: [
+      { q: 'The slope of the projectile path at any point equals which ratio?', options: ['v_y/v_x', 'v_x/v_y', 'u_y/u_x everywhere', 'g t/u_y'], answer: 0, explain: 'dy/dx = v_y/v_x \u2014 differentiate the trajectory equation and divide the reels\u2019 velocity equations: they agree identically. The body moves tangent to its path, zero slope exactly at the apex where v_y = 0.' },
+      { q: 'World P\u2019s radius of curvature at the apex is:', options: ['30 m', '40 m', '46.19 m', '17.32 m'], answer: 0, explain: '\u03c1_apex = u_x\u00b2/g = 300/10 = 30 m \u2014 also 1/|y\u2033| from the curve directly (y\u2033 = \u22121/30). The tempting 46.19 m is the LAUNCH point\u2019s radius, the flatter hug.' },
+      { q: 'What shape does the trajectory equation always draw for a projectile over flat ground, and why?', options: ['a circle \u2014 because gravity is centripetal', 'a straight line \u2014 because u_x is constant', 'a parabola \u2014 constant velocity in x plus constant acceleration in y makes y quadratic in x', 'a hyperbola \u2014 because the two reels are independent'], answer: 2, explain: 'Eliminating t leaves y = (tan\u03b8)x \u2212 (g/2u\u00b2cos\u00b2\u03b8)x\u00b2: a tilted quadratic. The linear tilt is the throw; the quadratic bend is gravity \u2014 the same form for EVERY speed and angle.' },
+      { q: 'On World P\u2019s parabola y = 0.5774x \u2212 x\u00b2/60, where is the vertex?', options: ['(8.66, 3.75)', '(17.32, 5)', '(25.98, 3.75)', '(34.64, 0)'], answer: 1, explain: 'The vertex sits halfway between the roots 0 and 34.64 in x: 17.32 m. Substituting gives y = 10 \u2212 5 = 5 m \u2014 the apex, exactly the H the ladder computed with the clock.' },
+      { q: 'World H\u2019s stone rides y = \u2212x\u00b2/28.8. At what x has it fallen 20 m?', options: ['24 m', '20 m', '12 m', '28.8 m'], answer: 0, explain: 'x\u00b2 = 28.8 \u00d7 20 = 576, so x = 24 m (t = x/12 = 2 s, confirmed by the falling reel). Every two of {x, y, t} give the third \u2014 the curve is the dictionary.' },
+    ] },
+    { kind: 'exercises', sets: [
+      { level: 'L1', questions: [
+        { q: 'A ball is launched at 15 m/s, 45\u00b0, g = 10 m/s\u00b2. Derive its trajectory equation and state its two roots.', solution: ['Components: u_x = u_y = 15/\u221a2 \u2248 10.61 m/s; tan 45\u00b0 = 1.', 'Eliminate t: y = x \u2212 g x\u00b2/(2u_x\u00b2) = x \u2212 10x\u00b2/(2 \u00d7 112.5) = x \u2212 x\u00b2/22.5.', 'Roots: x(1 \u2212 x/22.5) = 0 \u2192 x = 0 and x = 22.5 m \u2014 the launch and the range.', 'Vertex at x = 11.25: y = 11.25 \u2212 5.625 = 5.625 m \u2014 the ladder\u2019s H, read geometrically.'], answer: 'y = x \u2212 x\u00b2/22.5; roots 0 and 22.5 m; vertex (11.25, 5.625)' },
+        { q: 'State the trajectory equation in angle form and identify each knob: what do tan \u03b8 and g/(2u\u00b2cos\u00b2\u03b8) each control?', solution: ['The form: y = x tan \u03b8 \u2212 g x\u00b2/(2u\u00b2 cos\u00b2\u03b8).', 'The tan \u03b8 knob is the tilt \u2014 the curve\u2019s slope at the origin, the launch direction itself.', 'The g/(2u\u00b2cos\u00b2\u03b8) knob is the bend \u2014 how hard gravity curls the path per metre of glide.', 'A faster launch or a shallower angle shrinks the bend (cos\u00b2\u03b8 grows or u\u00b2 grows): flatter, farther arcs. A steeper angle raises the tilt: higher, shorter arcs.'], answer: 'y = x tan\u03b8 \u2212 gx\u00b2/(2u\u00b2cos\u00b2\u03b8); tilt from \u03b8, bend from g/(2u\u00b2cos\u00b2\u03b8)' },
+      ] },
+      { level: 'L2', questions: [
+        { q: 'On World P\u2019s curve, find both x-values where the flight stands at height y = 3 m, and verify their symmetry about the axis.', solution: ['Solve 0.5774x \u2212 x\u00b2/60 = 3 \u2192 x\u00b2 \u2212 34.64x + 180 = 0.', 'Discriminant: 1200 \u2212 720 = 480, \u221a480 \u2248 21.91.', 'Roots: (34.64 \u2212 21.91)/2 \u2248 6.05 m (ascending) and (34.64 + 21.91)/2 \u2248 28.59 m (descending).', 'Symmetry check: their average is 17.32 \u2014 exactly the axis. The clocks: t = x/17.32 gives 0.35 s and 1.65 s, summing to the flight\u2019s 2 s.'], answer: 'x \u2248 6.05 m and 28.59 m, symmetric about x = 17.32' },
+        { q: 'World P: confirm that y(R \u2212 x) = y(x) for x = 8.66 m, and state what the identity means for the two visits.', solution: ['R \u2212 x = 34.64 \u2212 8.66 = 25.98 m.', 'y(8.66) = 0.5774 \u00d7 8.66 \u2212 74.9/60 \u2248 5.00 \u2212 1.25 = 3.75 m.', 'y(25.98) = 0.5774 \u00d7 25.98 \u2212 674.9/60 \u2248 15.00 \u2212 11.25 = 3.75 m \u2014 the same height.', 'The identity says the descent is the ascent reflected: same heights at mirrored x, clocks 0.5 and 1.5 s, the axis holding the mirror.'], answer: 'both x = 8.66 and 25.98 ride at y = 3.75 m \u2014 the mirror law' },
+      ] },
+      { level: 'L3', questions: [
+        { q: 'World H rides y = \u2212x\u00b2/28.8. Where does the stone cross y = \u22125 m, and at what time?', solution: ['\u2212x\u00b2/28.8 = \u22125 \u2192 x\u00b2 = 144 \u2192 x = 12 m.', 'Time via the glide: t = x/u = 12/12 = 1 s.', 'Falling reel confirms: 5 t\u00b2 = 5 at t = 1 s \u2014 one second\u2019s fall is 5 m.', 'So after one second the stone is 12 m out and 5 m down: the curve, the clock and the height agree.'], answer: 'x = 12 m at t = 1 s' },
+        { q: 'A horizontal launch from h = 20 m at u = 10 m/s (g = 10): write its trajectory equation and find the landing point from the curve alone.', solution: ['The flat-throw bend: y = \u2212g x\u00b2/(2u\u00b2) = \u221210x\u00b2/200 = \u2212x\u00b2/20.', 'Landing: \u2212x\u00b2/20 = \u221220 \u2192 x\u00b2 = 400 \u2192 x = 20 m.', 'Clock from the glide: t = 20/10 = 2 s \u2014 and \u2a0b(2h/g) = \u2a0b4 = 2 s confirms.', 'Impact state: v = (10, \u221220), speed \u221a500 \u2248 22.36 m/s at 63.43\u00b0 below horizontal.'], answer: 'y = \u2212x\u00b2/20; lands 20 m out at t = 2 s' },
+      ] },
+      { level: 'L4', questions: [
+        { q: 'Compute \u03c1_apex for a launch at 15 m/s, 45\u00b0, g = 10, and compare it with \u03c1_launch.', solution: ['\u03c1_apex = u_x\u00b2/g = (15/\u221a2)\u00b2/10 = 112.5/10 = 11.25 m.', '\u03c1_launch = u\u00b2/(g cos \u03b8) = 225/(10 \u00d7 0.7071) \u2248 31.82 m.', 'The launch hug is nearly three times flatter \u2014 at 45\u00b0 the ratio \u03c1_launch/\u03c1_apex = u\u00b2/(g cos\u03b8) \u00f7 (u\u00b2cos\u00b2\u03b8/g) = 1/cos\u00b3\u03b8 = 2.83.', 'The apex is always the tightest hug on any flat-ground trajectory (v minimal there, cos \u03c6 = 1).'], answer: '\u03c1_apex = 11.25 m vs \u03c1_launch \u2248 31.82 m' },
+        { q: 'World P: find \u03c1 at t = 0.5 s and confirm it sits between the apex and launch values.', solution: ['State at t = 0.5: v_x = 17.32, v_y = 5, speed v = \u221a325 \u2248 18.03 m/s.', '\u03c1 = v\u00b3/(u_x g) = 18.03\u00b3/(17.32 \u00d7 10) \u2248 5863/173.2 \u2248 33.86 m.', 'Order check: 30 (apex) < 33.86 (mid-ascent) < 46.19 (launch) \u2014 the radius glides smoothly between its two named values.', 'The direction is already tipped 16.10\u00b0, so the hug has begun tightening from the launch\u2019s flat start.'], answer: '\u03c1(0.5 s) \u2248 33.86 m, between 30 and 46.19' },
+      ] },
+      { level: 'L5', questions: [
+        { q: 'THE 3-4-5 KICK\u2019S CURVE. For u = 25 m/s at 37\u00b0 (sin = 3/5, cos = 4/5, g = 10), write the trajectory equation, find its vertex, and locate the apex instant.', solution: ['tan 37\u00b0 = 3/4 = 0.75; bend = g/(2u\u00b2cos\u00b2\u03b8) = 10/(2 \u00d7 625 \u00d7 0.64) = 10/800 = 1/80.', 'Curve: y = 0.75x \u2212 x\u00b2/80.', 'Roots: x = 0 and x = 0.75 \u00d7 80 = 60 m \u2014 the kick\u2019s range, as seat 2.1 computed.', 'Vertex: x = 30, y = 22.5 \u2212 11.25 = 11.25 m \u2014 the ladder\u2019s H. Apex clock: t = x/u_x = 30/20 = 1.5 s = T/2.'], answer: 'y = 0.75x \u2212 x\u00b2/80; vertex (30, 11.25) at t = 1.5 s', figures: [{ caption: 'Figure S1 \u2014 The kick\u2019s curve y = 0.75x \u2212 x\u00b2/80: roots 0 and 60 m, vertex (30, 11.25), apex clock t = 1.5 s = T/2.', svg: mech2BSvg(640, 300, 'A parabola from the origin peaking at 30 metres and 11.25 metres high and landing at 60 metres with vertex and roots marked', [
+          mech2BTxt(320, 24, 'The 3-4-5 kick\u2019s parabola: y = 0.75x \u2212 x\u00b2/80', 14, mech2BC.tealInk),
+          mech2BTxt(320, 42, 'roots 0 and 60 m; vertex (30, 11.25) \u2014 halfway in x, topmost in y', 10, mech2BC.mid, 'middle', '400'),
+          mech2BLine(60, 240, 600, 240, mech2BC.mid, 2),
+          mech2BLine(80, 260, 80, 60, mech2BC.mid, 2),
+          mech2BLine(80, 240, 100, 222, mech2BC.teal, 3),
+          mech2BLine(100, 222, 130, 202, mech2BC.teal, 3),
+          mech2BLine(130, 202, 160, 184, mech2BC.teal, 3),
+          mech2BLine(160, 184, 190, 168, mech2BC.teal, 3),
+          mech2BLine(190, 168, 220, 154, mech2BC.teal, 3),
+          mech2BLine(220, 154, 250, 142, mech2BC.teal, 3),
+          mech2BLine(250, 142, 280, 132, mech2BC.teal, 3),
+          mech2BLine(280, 132, 310, 124, mech2BC.teal, 3),
+          mech2BLine(310, 124, 340, 119, mech2BC.teal, 3),
+          mech2BLine(340, 119, 370, 116, mech2BC.teal, 3),
+          mech2BLine(370, 116, 400, 119, mech2BC.teal, 3),
+          mech2BLine(400, 119, 430, 124, mech2BC.teal, 3),
+          mech2BLine(430, 124, 460, 132, mech2BC.teal, 3),
+          mech2BLine(460, 132, 490, 142, mech2BC.teal, 3),
+          mech2BLine(490, 142, 520, 154, mech2BC.teal, 3),
+          mech2BLine(520, 154, 550, 168, mech2BC.teal, 3),
+          mech2BLine(550, 168, 580, 190, mech2BC.teal, 3),
+          mech2BLine(580, 190, 600, 208, mech2BC.teal, 3),
+          mech2BCircle(370, 116, 5, mech2BC.ink),
+          mech2BTxt(370, 100, 'vertex (30, 11.25)', 10, mech2BC.ink),
+          mech2BLine(370, 116, 370, 240, mech2BC.amber, 1.5, '5 3'),
+          mech2BTxt(370, 258, 'axis x = 30', 9.5, mech2BC.amber),
+          mech2BCircle(600, 208, 5, mech2BC.red),
+          mech2BTxt(560, 196, 'landing 60 m', 9.5, mech2BC.red, 'end'),
+          mech2BTxt(320, 284, 'apex clock t = 1.5 s = T/2 \u2014 the symmetry the curve carries without a clock', 10, mech2BC.tealInk),
+        ])}] },
+        { q: 'Using the kick\u2019s curve, find both x where the ball stands at y = 8 m and the corresponding times.', solution: ['Solve 0.75x \u2212 x\u00b2/80 = 8 \u2192 x\u00b2 \u2212 60x + 640 = 0.', 'Discriminant: 3600 \u2212 2560 = 1040, \u221a1040 \u2248 32.25.', 'Roots: (60 \u2212 32.25)/2 \u2248 13.87 m and (60 + 32.25)/2 \u2248 46.13 m.', 'Times via the glide (u_x = 20): t \u2248 0.69 s and 2.31 s \u2014 symmetric about t_max = 1.5 s, sum 3 s = T.'], answer: 'x \u2248 13.87 and 46.13 m; t \u2248 0.69 and 2.31 s' },
+      ] },
+      { level: 'L6', questions: [
+        { q: 'Write both trajectory equations for u = 20 m/s at 30\u00b0 and at 60\u00b0 (g = 10), find their shared landing root, and both vertices.', solution: ['30\u00b0: tilt tan 30\u00b0 \u2248 0.5774; bend 10/(2 \u00d7 400 \u00d7 0.75) = 1/60 \u2192 y = 0.5774x \u2212 x\u00b2/60.', '60\u00b0: tilt tan 60\u00b0 \u2248 1.7321; bend 10/(2 \u00d7 400 \u00d7 0.25) = 1/20 \u2192 y = 1.7321x \u2212 x\u00b2/20.', 'Shared roots: x = 0 and \u2014 solving each \u2014 34.64 m for BOTH (the complementary tie, geometrically).', 'Vertices: both at x = 17.32; heights 5 m (30\u00b0) and 15 m (60\u00b0) \u2014 same axis, three times the height for the steep twin.'], answer: 'shared root x = 34.64 m; vertices (17.32, 5) and (17.32, 15)', figures: [{ caption: 'Figure S2 \u2014 The 30\u00b0/60\u00b0 pair on one axis: shared roots 0 and 34.64 m, vertices (17.32, 5) and (17.32, 15) \u2014 same mark, three times the sky.', svg: mech2BSvg(640, 320, 'Two parabolas from the same origin landing at the same point, one low with vertex 5 metres high and one high with vertex 15 metres', [
+          mech2BTxt(320, 24, 'The complementary pair on one axis', 14, mech2BC.tealInk),
+          mech2BTxt(320, 42, 'y = 0.5774x \u2212 x\u00b2/60 and y = 1.7321x \u2212 x\u00b2/20 \u2014 shared roots 0 and 34.64 m', 10, mech2BC.mid, 'middle', '400'),
+          mech2BLine(60, 270, 600, 270, mech2BC.mid, 2),
+          mech2BLine(80, 290, 80, 50, mech2BC.mid, 2),
+          mech2BLine(80, 270, 105, 258, mech2BC.green, 3),
+          mech2BLine(105, 258, 140, 244, mech2BC.green, 3),
+          mech2BLine(140, 244, 180, 228, mech2BC.green, 3),
+          mech2BLine(180, 228, 220, 210, mech2BC.green, 3),
+          mech2BLine(220, 210, 260, 192, mech2BC.green, 3),
+          mech2BLine(260, 192, 300, 174, mech2BC.green, 3),
+          mech2BLine(300, 174, 340, 158, mech2BC.green, 3),
+          mech2BLine(340, 158, 370, 148, mech2BC.green, 3),
+          mech2BLine(370, 148, 400, 158, mech2BC.green, 3),
+          mech2BLine(400, 158, 440, 174, mech2BC.green, 3),
+          mech2BLine(440, 174, 480, 192, mech2BC.green, 3),
+          mech2BLine(480, 192, 520, 210, mech2BC.green, 3),
+          mech2BLine(520, 210, 560, 228, mech2BC.green, 3),
+          mech2BLine(560, 228, 600, 246, mech2BC.green, 3),
+          mech2BLine(80, 270, 100, 230, mech2BC.red, 3),
+          mech2BLine(100, 230, 125, 180, mech2BC.red, 3),
+          mech2BLine(125, 180, 150, 134, mech2BC.red, 3),
+          mech2BLine(150, 134, 175, 100, mech2BC.red, 3),
+          mech2BLine(175, 100, 200, 78, mech2BC.red, 3),
+          mech2BLine(200, 78, 225, 68, mech2BC.red, 3),
+          mech2BLine(225, 68, 250, 72, mech2BC.red, 3),
+          mech2BLine(250, 72, 275, 92, mech2BC.red, 3),
+          mech2BLine(275, 92, 300, 124, mech2BC.red, 3),
+          mech2BLine(300, 124, 325, 166, mech2BC.red, 3),
+          mech2BLine(325, 166, 350, 214, mech2BC.red, 3),
+          mech2BLine(350, 214, 375, 258, mech2BC.red, 3),
+          mech2BLine(375, 258, 390, 270, mech2BC.red, 3),
+          mech2BCircle(340, 148, 4.5, mech2BC.ink),
+          mech2BTxt(340, 134, '(17.32, 5)', 9.5, mech2BC.ink),
+          mech2BCircle(250, 68, 4.5, mech2BC.ink),
+          mech2BTxt(250, 56, '(17.32, 15)', 9.5, mech2BC.ink),
+          mech2BLine(225, 68, 225, 270, mech2BC.amber, 1.5, '5 3'),
+          mech2BTxt(225, 286, 'shared axis x = 17.32', 9.5, mech2BC.amber),
+          mech2BCircle(600, 246, 5, mech2BC.teal),
+          mech2BTxt(560, 236, 'shared landing 34.64 m', 9.5, mech2BC.teal, 'end'),
+          mech2BTxt(320, 306, 'same mark, three times the sky \u2014 the two angles\u2019 only difference is the shape of the trip', 10, mech2BC.tealInk),
+        ])}] },
+        { q: 'Show from the two equations of the previous question that their shared landing root is x = u\u00b2 sin 2\u03b8/g evaluated either way, and explain why the roots MUST coincide.', solution: ['For any angle, the non-zero root of y = x tan\u03b8 \u2212 x\u00b2 \u00b7 g/(2u\u00b2cos\u00b2\u03b8) is x = 2u\u00b2 tan\u03b8 cos\u00b2\u03b8/g.', 'Simplify: 2u\u00b2 sin\u03b8 cos\u03b8/g = u\u00b2 sin 2\u03b8/g \u2014 the range formula itself, recovered from the curve.', 'At 30\u00b0: 400 \u00d7 sin 60\u00b0/10 = 34.64. At 60\u00b0: 400 \u00d7 sin 120\u00b0/10 = 34.64 \u2014 sin 120\u00b0 = sin 60\u00b0.', 'The coincidence is the sine identity, not luck: complementary angles make the SAME landing expression, which is why the two parabolas cross the axis together.'], answer: 'both roots read u\u00b2 sin 2\u03b8/g = 34.64 m; the tie is the sin 2\u03b8 identity' },
+      ] },
+    ] },
   ],
 }

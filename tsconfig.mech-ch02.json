@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/data/library/books/physics/mechanics/ch-01.ts",
+    "src/data/library/books/physics/mechanics/ch-02.ts",
+    "src/data/library/books/physics/mechanics/book.ts",
+    "scripts/verify-mech-ch02.ts",
+    "scripts/mech2_key_census.ts"
+  ]
+}
