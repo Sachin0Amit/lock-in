@@ -1382,3 +1382,4 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 - **Ledgers:** FIGURE_AUDIT_LOG.md (run 36 close + 6 Pass C lines), SOURCE_LOG.md (raster provenance, 4 attempts), DETAILED_LOG.md line, PROGRESS.json updated-date note (counts left to owning lanes; ground truth re-synced via build_work_inventory.ts), FIGURE_AUDIT_QUEUE.json rebuilt (statuses preserved), pointer advanced: current → fm-units-as-agreements 9.1 (run 37 target), styleCursor 1 → 2 (storybook watercolor), lastDone + history appended. Commit prefix 'figures lane:'; push at run end per RUN_PROTOCOL step 7.
 - **Time-budget law:** one lesson this fire — the OOM war + the 3-attempt raster consumed the surplus; 9.1 honestly deferred to run 37.
 
+**RUN 36 push record:** a666e16e..f8967fce synced (ls-remote == HEAD == remote main after the run; tree ends clean of tracked modifications; the PAT lived only inside the one-time push URL — no file, no config, no log carries it).
