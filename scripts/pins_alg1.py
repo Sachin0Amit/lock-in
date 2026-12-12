@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""pins_alg1.py — CS RUN 40 engine (verify-first, algorithms ch.1 'The
+"""pins_alg1.py — CS RUN 65 engine (verify-first, algorithms ch.1 'The
 Algorithm Idea'). Every number the six seats will print is computed HERE,
 before any prose. OUR OWN search shelves, insertion-sort walks, tour
 matrices, film festivals and trace tables replace the book's examples
@@ -19,7 +19,7 @@ def ok(name, cond, detail=''):
         FAILS.append(name)
         print(f'FAIL {name}' + (f' — {detail}' if detail else ''))
 
-print('pins_alg1.py — CS RUN 40 engine (verify-first, algorithms ch.1 The Algorithm Idea).')
+print('pins_alg1.py — CS RUN 65 engine (verify-first, algorithms ch.1 The Algorithm Idea).')
 print()
 
 # ========================================================================
@@ -209,34 +209,33 @@ ok('the three-expressions census (OUR OWN narration): the SAME maximum-finding a
 
 # ========================================================================
 print()
-print('F. QUIZ KEYS (pinned, banked-disjoint, reserved-disjoint)')
+print('F. QUIZ KEYS (pinned, banked-disjoint)')
 print('=' * 76)
 KEYS = {
-    '1.1': [0, 3, 2, 1, 4],
-    '1.2': [1, 4, 2, 3, 0],
-    '1.3': [2, 3, 0, 1, 4],
-    '1.4': [3, 4, 2, 1, 0],
-    '1.5': [4, 1, 2, 0, 3],
-    '1.R': [2, 4, 3, 1, 0],
+    '1.1': [0, 2, 4, 0, 1],
+    '1.2': [1, 0, 2, 4, 0],
+    '1.3': [4, 1, 2, 3, 1],
+    '1.4': [3, 4, 0, 2, 3],
+    '1.5': [2, 4, 3, 0, 2],
+    '1.R': [1, 3, 0, 1, 4],
 }
 vals = list(KEYS.values())
 distinct = all(vals[i] != vals[j] for i in range(len(vals)) for j in range(i + 1, len(vals)))
-ok('the six pinned keys are pairwise distinct within the chapter: 1.1 [0,3,2,1,4], 1.2 [1,4,2,3,0], 1.3 [2,3,0,1,4], 1.4 [3,4,2,1,0], 1.5 [4,1,2,0,3], 1.R [2,4,3,1,0]', distinct)
-# the reserved OS ch.7 keys (pinned in pins-os7.txt, bank pushed at f85b3758, chapter NOT yet shipped)
-RESERVED = [[2, 0, 1, 3, 4], [1, 0, 2, 3, 4], [3, 0, 4, 1, 2], [4, 0, 1, 2, 3], [0, 2, 3, 1, 4]]
-coll_res = [k for k in KEYS.values() if k in RESERVED]
-ok('the pinned keys are disjoint from the 5 RESERVED OS ch.7 tuples (pinned in pins-os7.txt, unshipped)', len(coll_res) == 0, f'collisions {coll_res}')
+ok('the six pinned keys are pairwise distinct within the chapter: 1.1 [0,2,4,0,1], 1.2 [1,0,2,4,0], 1.3 [4,1,2,3,1], 1.4 [3,4,0,2,3], 1.5 [2,4,3,0,2], 1.R [1,3,0,1,4] — the NEAR-PERMUTATION ERA (CS RUN 64 close: all 120 distinct-digit permutations are banked by the six shipped books; new keys carry one repeated digit, the DS-book convention)', distinct)
 root = Path(__file__).resolve().parent.parent
 banked = []
-for sub, pat in [('operating-systems', 'ch-0[1-6].ts'), ('computer-fundamentals', 'ch-*.ts'), ('digital-logic-design', 'ch-*.ts')]:
-    for f in sorted((root / 'src/data/library/books/computer-science' / sub).glob(pat)):
+for sub in ['computer-fundamentals', 'digital-logic-design', 'operating-systems',
+            'data-structures', 'database-management-systems', 'java-programming']:
+    for f in sorted((root / 'src/data/library/books/computer-science' / sub).glob('ch-*.ts')):
         t = f.read_text()
         answers = re.findall(r'answer:\s*(\d)\s*,\s*explain:', t)
         for i in range(0, len(answers) - 4, 5):
             banked.append(','.join(answers[i:i + 5]))
 banked_set = set(banked)
 coll = [k for k in KEYS.values() if ','.join(map(str, k)) in banked_set]
-ok(f'the pinned keys are disjoint from the {len(banked)} banked CS tuples (OS ch.1-6 + CF + DLD)', len(coll) == 0 and len(banked) == 119, f'banked {len(banked)}, collisions {coll}')
+ok(f'the pinned keys are disjoint from the {len(banked)}-tuple banked ledger (CF 38 + DLD 52 + OS 47 + DS 40 + DBMS 20 + Java 38 — the six shipped books, 233 distinct)',
+   len(coll) == 0 and len(banked) == 235,
+   f'banked {len(banked)} ({len(banked_set)} distinct), collisions {coll}')
 
 print()
 if FAILS:

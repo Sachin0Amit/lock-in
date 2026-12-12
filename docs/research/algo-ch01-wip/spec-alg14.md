@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt section D):** the objects census; the film census (the four picks and the two-film trap, both rule orders as pinned); the clash census (5 edges, the adjacency, the two triangles, three slots); the courier census (120 orderings; 254,251,200 at 50 stops).
 
-**Quiz key (V-ALG14): [3, 4, 2, 1, 0]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-ALG14): [3, 4, 0, 2, 3]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) THE FILM TIMELINE — the eight films as labelled bars on the 0-10 hour line, the four picks marked; (2) THE CLASH GRAPH — four subject vertices, the five edges, the two triangles highlighted. SOLUTION figures (2-3): the objects shelf (eight labelled silhouettes); the trap walk (the longest-film-first rule taking Granite Peak then refusing six films); the ordering explosion (120 vs 254,251,200 as a growth strip).
 

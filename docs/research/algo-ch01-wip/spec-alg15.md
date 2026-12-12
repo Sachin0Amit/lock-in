@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt section E):** the CLRS conventions census; the 9618 census; the flowchart symbol census; the trace table (all six rows + best 88 at position 5); the three-expressions census.
 
-**Quiz key (V-ALG15): [4, 1, 2, 0, 3]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-ALG15): [2, 4, 3, 0, 2]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) THE FLOWCHART — the maximum hunt drawn with the full symbol census (terminal, process, decision diamond, flow lines); (2) THE TRACE TABLE — the six engine rows as a drawn grid with the two update rows highlighted. SOLUTION figures (2-3): the symbol gallery (six symbols with their names); the pseudocode-to-flowchart correspondence panel (each pseudocode line beside its symbol); the running-sum trace (a second trace table for the summation variant).
 

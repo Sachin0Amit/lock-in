@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt section C):** the four-approach census; the topper decomposition (four subproblems); the roster abstraction (438/433/439, Sara 439/500); the three-pattern census.
 
-**Quiz key (V-ALG13): [2, 3, 0, 1, 4]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-ALG13): [4, 1, 2, 3, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) THE FOUR APPROACHES — a four-panel pipeline (the problem block shrinking stage by stage to the designed steps); (2) THE DECOMPOSITION GRID — the topper problem split into its four subproblems with the repetition band marked. SOLUTION figures (2-3): the abstraction funnel (the roster with five columns collapsing to name + total); the three-pattern gallery (three small recognisable silhouettes: the halving arrows, the running-best bar, the sorted run).
 

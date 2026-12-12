@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt sections A-E):** every unit flagship as pinned — reuse them EXACTLY (the 16-vs-5 shelf, the two-laptop pricing, the 12/10 sort census, the 36 sum, the 30031 = 59 × 509 lesson, the 46-vs-58 map, the 438/433/439 roster, the four-film picks, the two triangles, the 88 trace close).
 
-**Quiz key (V-ALG1R): [2, 4, 3, 1, 0]** — write the 5 quiz items so the correct option INDEXES are exactly these (span all five content seats).
+**Quiz key (V-ALG1R): [1, 3, 0, 1, 4]** — write the 5 quiz items so the correct option INDEXES are exactly these (span all five content seats).
 
 **Figure plan:** body: (1) THE UNIT CONCEPT MAP — the five seats as stations with the named edges; (2) THE FLAGSHIP CENSUS — the five flagship verdicts as a scored panel. SOLUTION figures (2): the drill-week ladder (the self-test ladder's three sets as rungs); the doorstep strip (the ch.2 preview panel: the step counts growing into asymptotics).
 

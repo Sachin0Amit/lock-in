@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt section B):** the proof census; the witness array walk + 12/10 census; the invariant census; the induction census; the sum formula 36; Euclid + the 30031 lesson; the grid-city counterexample (46 vs 58, both tours as pinned).
 
-**Quiz key (V-ALG12): [1, 4, 2, 3, 0]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-ALG12): [1, 0, 2, 4, 0]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) THE INVARIANT WALK — the six array states as a ladder with the sorted run growing; (2) THE GRID-CITY COUNTEREXAMPLE — the two-row map drawn with the optimal tour in green and the NN zigzag in orange, both costs labelled. SOLUTION figures (2-3): the induction ladder (basis + step for the sum formula); the 30031 panel (six primes, the remainders, the 59 × 509 factorisation); the proof anatomy diagram (statement → assumptions → chain → QED).
 

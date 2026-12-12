@@ -12,7 +12,7 @@
 
 **Pinned witnesses you may print (all engine-verified in pins-alg1.txt section A):** the informal definition; the instance/correctness census; the five properties; the shelf hunt (16 vs 5; 8 vs 4); the two-laptops pricing (all figures as pinned); the technology argument.
 
-**Quiz key (V-ALG11): [0, 3, 2, 1, 4]** — write the 5 quiz items so the correct option INDEXES are exactly these.
+**Quiz key (V-ALG11): [0, 2, 4, 0, 1]** — write the 5 quiz items so the correct option INDEXES are exactly these.
 
 **Figure plan:** body: (1) THE DEFINITION CENSUS — the input → steps → output pipeline with the five properties as tollgates; (2) THE SHELF HUNT — the 16-title shelf drawn, the linear arrow walking all 16, the halving arrows cutting 16 → 8 → 4 → 2 → 1. SOLUTION figures (2-3): the two-laptops step-count race (the four n-values as pinned panels); the property-failure gallery (a non-finite loop, a vague step, an ineffective step — three small refusal panels).
 

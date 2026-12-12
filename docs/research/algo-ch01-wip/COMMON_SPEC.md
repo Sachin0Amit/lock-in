@@ -1,7 +1,7 @@
-# COMMON SPEC — algorithms ch.1 swarm (CS RUN 40). Every seat agent reads THIS plus its own spec-alg1X.md plus pins-alg1.txt (docs/research/algo-ch01-wip/). Nothing else.
+# COMMON SPEC — algorithms ch.1 swarm  (CS RUN 65). Every seat agent reads THIS plus its own spec-alg1X.md plus pins-alg1.txt (docs/research/algo-ch01-wip/). Nothing else.
 
 ## Mission
-You are ONE authoring agent in the CS RUN 40 whole-chapter swarm for **algorithms** (the CS shelf's book #6; ch.1 'The Algorithm Idea' opens the book — no prior chapter exists; you write the book's opening voice). You own exactly ONE lesson (your seat). Deliver it as THREE section files (one `Write` each — never one giant write; write each file the moment it is done):
+You are ONE authoring agent in the CS RUN 65 whole-chapter swarm for **algorithms** (the CS shelf's book #6; ch.1 'The Algorithm Idea' opens the book — no prior chapter exists; you write the book's opening voice). You own exactly ONE lesson (your seat). Deliver it as THREE section files (one `Write` each — never one giant write; write each file the moment it is done):
 
 - `docs/research/algo-ch01-wip/part-alg1X-a.ts` — SVG builder functions used anywhere in your lesson (self-contained, no cross-file imports) + the FIRST third of the lesson blocks
 - `docs/research/algo-ch01-wip/part-alg1X-b.ts` — the MIDDLE third
