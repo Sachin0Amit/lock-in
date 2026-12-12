@@ -49,7 +49,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const cM = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cM = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fM = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5MSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -389,7 +389,7 @@ export const lessonPf501: Lesson = {
 /* lesson 4.1 — from docs/research/pf-ch05-wip/part-pf502.ts */
 /* ================================================================== */
 
-const cN = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cN = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fN = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5NSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -541,12 +541,12 @@ export const lessonPf502: Lesson = {
       pf5NBox(345, 200, 325, 132, cN.paper, cN.sep, 10),
       pf5NTxt(517, 220, 'SPRING BALANCE — MEASURES WEIGHT (N)', 10.5, cN.tealInk, 'middle', '700'),
       pf5NLine(430, 232, 430, 240, cN.ink, 2),
-      `<path d="M 430 240 l 7 4 l -14 5 l 14 5 l -14 5 l 14 5 l -7 4" fill="none" stroke="#166534" stroke-width="2"/>`,
+      `<path d="M 430 240 l 7 4 l -14 5 l 14 5 l -14 5 l 14 5 l -7 4" fill="none" stroke="#1e293b" stroke-width="2"/>`,
       pf5NBox(404, 268, 52, 34, cN.paper, cN.ink, 6),
       pf5NTxt(430, 290, '588 N', 11, cN.red, 'middle', '700'),
       pf5NTxt(430, 322, 'on Earth', 9.5, cN.ink),
       pf5NLine(604, 232, 604, 240, cN.ink, 2),
-      `<path d="M 604 240 l 6 1 l -12 1 l 12 1 l -6 2" fill="none" stroke="#166534" stroke-width="2"/>`,
+      `<path d="M 604 240 l 6 1 l -12 1 l 12 1 l -6 2" fill="none" stroke="#1e293b" stroke-width="2"/>`,
       pf5NBox(571, 245, 66, 34, cN.paper, cN.ink, 6),
       pf5NTxt(604, 267, '≈ 100 N', 11, cN.red, 'middle', '700'),
       pf5NTxt(604, 322, 'on the moon', 9.5, cN.ink),
@@ -765,7 +765,7 @@ export const lessonPf502: Lesson = {
 /* lesson 4.2 — from docs/research/pf-ch05-wip/part-pf503.ts */
 /* ================================================================== */
 
-const cO = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cO = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fO = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5OSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -837,8 +837,8 @@ export const lessonPf503: Lesson = {
     { kind: 'figure', caption: 'One brick, three pressures: the same 24.5 N weight meets areas of 0.02 m², 0.01 m² and 0.005 m² on faces 1, 2 and 3, and the pressure answers 1225 Pa, 2450 Pa and 4900 Pa.', svg: pf5OSvg(680, 300, 'A 2.5 kg brick weighing 24.5 N shown beside its three faces: face 1 is 20 cm by 10 cm with area 0.02 m² and pressure 1225 Pa, face 2 is 20 cm by 5 cm with area 0.01 m² and pressure 2450 Pa, face 3 is 10 cm by 5 cm with area 0.005 m² and pressure 4900 Pa.', [
       pf5OTxt(340, 26, 'One brick, three pressures', 16, cO.tealInk, 'middle', '700'),
       pf5OTxt(340, 46, 'the same 24.5 N thrust meets three different areas', 10.5, cO.ink),
-      `<polygon points="50,118 82,92 202,92 170,118" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>`,
-      `<polygon points="170,118 202,92 202,152 170,178" fill="#fcd34d" stroke="#ea580c" stroke-width="2"/>`,
+      `<polygon points="50,118 82,92 202,92 170,118" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>`,
+      `<polygon points="170,118 202,92 202,152 170,178" fill="#94a3b8" stroke="#7c3aed" stroke-width="2"/>`,
       pf5OBox(50, 118, 120, 60, cO.panel2, cO.orange),
       pf5OTxt(128, 78, 'the brick, 2.5 kg', 10.5, cO.tealInk, 'middle', '700'),
       pf5OTxt(110, 152, '2.5 kg', 11, cO.tealInk, 'middle', '700'),
@@ -910,11 +910,11 @@ export const lessonPf503: Lesson = {
     { kind: 'figure', caption: 'The dam wall: water pressure ramps linearly from zero at the surface to 98000 Pa at the 10 m base, so the average pressure is the half-depth value 49000 Pa, and the 200 m² of wall carries about 9.8 × 10⁶ N.', svg: pf5OSvg(680, 324, 'A dam wall 10 m deep holding back water: pressure arrows on the wall grow linearly from zero at the surface to 98000 Pa at the base, the half-depth marker at 5 m shows the average pressure of 49000 Pa, and the ledger computes the total force as 49000 Pa times 200 m², which is 9.8 times ten to the six newtons.', [
       pf5OTxt(340, 26, 'The dam: pressure grows with depth', 16, cO.tealInk, 'middle', '700'),
       pf5OTxt(340, 46, 'a 10 m depth of still water against a wall 20 m wide', 10.5, cO.ink),
-      `<rect x="60" y="90" width="340" height="200" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="60" y="90" width="340" height="200" fill="#94a3b8" opacity="0.3"/>`,
       pf5OLine(60, 90, 400, 90, cO.tealInk, 2.5),
-      `<polygon points="400,90 400,290 276,290" fill="#fef3c7" opacity="0.55"/>`,
+      `<polygon points="400,90 400,290 276,290" fill="#e2e8f0" opacity="0.55"/>`,
       pf5OLine(60, 290, 600, 290, cO.ink, 2.5),
-      `<polygon points="400,70 430,70 470,290 400,290" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`,
+      `<polygon points="400,70 430,70 470,290 400,290" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2.5"/>`,
       pf5OLine(52, 90, 52, 290, cO.ink, 1.5),
       pf5OLine(44, 90, 52, 90, cO.ink, 1.5),
       pf5OLine(44, 190, 52, 190, cO.ink, 1.5),
@@ -1052,7 +1052,7 @@ export const lessonPf503: Lesson = {
         ], answer: '9800 Pa at 1 m; 49000 Pa at 5 m; 98000 Pa at 10 m', figures: [{ caption: 'The depth ladder: with ρ = 1000 kg/m³ and g = 9.8 m/s², each metre of water adds 9800 Pa — 9800 Pa at 1 m, 49000 Pa at 5 m, 98000 Pa at 10 m.', svg: pf5OSvg(480, 260, 'Depth ladder in still water: pressure grows with depth from 9800 Pa at 1 m to 49000 Pa at 5 m and 98000 Pa at 10 m, using P = ρgh with ρ = 1000 kg/m³ and g = 9.8 m/s².', [
           pf5OTxt(240, 24, 'The depth ladder', 13, cO.tealInk, 'middle', '700'),
           pf5OTxt(240, 42, 'P = ρgh with ρ = 1000 kg/m³ and g = 9.8 m/s²', 10, cO.ink),
-          `<rect x="70" y="70" width="340" height="170" fill="#5eead4" opacity="0.3"/>`,
+          `<rect x="70" y="70" width="340" height="170" fill="#94a3b8" opacity="0.3"/>`,
           pf5OLine(70, 70, 410, 70, cO.tealInk, 2.5),
           pf5OLine(60, 240, 420, 240, cO.ink, 2.5),
           pf5OLine(70, 87, 410, 87, cO.tealInk, 1.5, '6 4'),
@@ -1102,9 +1102,9 @@ export const lessonPf503: Lesson = {
           pf5OBox(150, 110, 44, 86, cO.paper, cO.ink, 2),
           pf5OBox(436, 100, 116, 96, cO.paper, cO.ink, 2),
           pf5OBox(194, 182, 242, 14, cO.paper, cO.ink, 2),
-          `<rect x="152" y="128" width="40" height="66" fill="#5eead4" opacity="0.5"/>`,
-          `<rect x="438" y="114" width="112" height="80" fill="#5eead4" opacity="0.5"/>`,
-          `<rect x="196" y="184" width="238" height="10" fill="#5eead4" opacity="0.5"/>`,
+          `<rect x="152" y="128" width="40" height="66" fill="#94a3b8" opacity="0.5"/>`,
+          `<rect x="438" y="114" width="112" height="80" fill="#94a3b8" opacity="0.5"/>`,
+          `<rect x="196" y="184" width="238" height="10" fill="#94a3b8" opacity="0.5"/>`,
           pf5OBox(152, 118, 40, 10, cO.panel2, cO.orange, 2),
           pf5OBox(438, 104, 112, 10, cO.panel2, cO.orange, 2),
           pf5OArrow(172, 92, 172, 114, cO.red, 3),
@@ -1167,7 +1167,7 @@ export const lessonPf503: Lesson = {
 /* lesson 4.3 — from docs/research/pf-ch05-wip/part-pf504.ts */
 /* ================================================================== */
 
-const cP = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cP = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fP = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5PSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1222,7 +1222,7 @@ export const lessonPf504: Lesson = {
       pf5PTxt(350, 28, 'The buoyancy ledger', 16, cP.tealInk, 'middle', '700'),
       pf5PTxt(350, 46, 'one block, three numbers to book', 10.5, cP.ink),
       pf5PBox(40, 60, 430, 260, cP.paper, cP.sep, 10),
-      `<rect x="46" y="90" width="418" height="224" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="46" y="90" width="418" height="224" fill="#94a3b8" opacity="0.3"/>`,
       pf5PLine(46, 90, 464, 90, cP.teal, 2.5),
       pf5PTxt(60, 306, 'water, ρ = 1000 kg/m³', 10, cP.tealInk, 'start'),
       pf5PBox(215, 150, 90, 80, cP.panel2, cP.orange, 6),
@@ -1292,23 +1292,23 @@ export const lessonPf504: Lesson = {
       pf5PBox(243, 60, 214, 196, cP.paper, cP.sep, 10),
       pf5PBox(472, 60, 214, 196, cP.paper, cP.sep, 10),
       pf5PTxt(121, 78, 'FLOATS', 11, cP.green, 'middle', '700'),
-      `<rect x="22" y="100" width="198" height="140" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="22" y="100" width="198" height="140" fill="#94a3b8" opacity="0.3"/>`,
       pf5PLine(22, 100, 220, 100, cP.teal, 2.5),
       pf5PBox(81, 92, 80, 100, cP.panel, cP.tealInk, 4),
       pf5PTxt(121, 208, 'ice: ρ = 917 kg/m³', 9.5, cP.tealInk),
       pf5PTxt(121, 224, '91.7% below the surface', 9.5, cP.ink),
       pf5PTxt(121, 244, 'water: ρ = 1000 kg/m³', 9, cP.teal),
       pf5PTxt(350, 78, 'HOVERS', 11, cP.tealInk, 'middle', '700'),
-      `<rect x="251" y="100" width="198" height="140" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="251" y="100" width="198" height="140" fill="#94a3b8" opacity="0.3"/>`,
       pf5PLine(251, 100, 449, 100, cP.teal, 2.5),
-      `<ellipse cx="340" cy="168" rx="30" ry="14" fill="#0d9488"/>`,
-      `<polygon points="368,168 388,157 388,179" fill="#0f766e"/>`,
+      `<ellipse cx="340" cy="168" rx="30" ry="14" fill="#059669"/>`,
+      `<polygon points="368,168 388,157 388,179" fill="#334155"/>`,
       pf5PCircle(324, 164, 2.5, cP.white),
       pf5PTxt(350, 208, 'fish: ρ = 1000 kg/m³', 9.5, cP.tealInk),
       pf5PTxt(350, 224, 'pushes balance — it hovers', 9.5, cP.ink),
       pf5PTxt(350, 244, 'water: ρ = 1000 kg/m³', 9, cP.teal),
       pf5PTxt(579, 78, 'SINKS', 11, cP.red, 'middle', '700'),
-      `<rect x="480" y="100" width="198" height="140" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="480" y="100" width="198" height="140" fill="#94a3b8" opacity="0.3"/>`,
       pf5PLine(480, 100, 678, 100, cP.teal, 2.5),
       pf5PArrow(579, 130, 579, 170, cP.red, 3),
       pf5PTxt(579, 120, 'weight wins', 9.5, cP.red),
@@ -1468,7 +1468,7 @@ export const lessonPf504: Lesson = {
           pf5PTxt(245, 106, '29.4 N', 11, cP.teal, 'middle', '700'),
           pf5PLine(245, 122, 245, 152, cP.ink, 2),
           pf5PBox(196, 132, 98, 76, cP.paper, cP.sep, 6),
-          `<rect x="202" y="142" width="86" height="60" fill="#5eead4" opacity="0.3"/>`,
+          `<rect x="202" y="142" width="86" height="60" fill="#94a3b8" opacity="0.3"/>`,
           pf5PLine(202, 142, 288, 142, cP.teal, 2),
           pf5PBox(218, 152, 54, 40, cP.panel2, cP.orange, 4),
           pf5PTxt(245, 176, '5 kg', 10, cP.ink),
@@ -1497,11 +1497,11 @@ export const lessonPf504: Lesson = {
           'Check: the split is the density ratio, so every iceberg obeys it — big or small, the same 91.7% hides.',
         ], answer: '91.7% submerged; 8.3% above', figures: [{ caption: 'Iceberg cross-section: with ice at 917 kg/m³ on water at 1000 kg/m³, 91.7% of the volume rides below the sea surface and only the 8.3% tip shows.', svg: pf5PSvg(340, 236, 'Iceberg cross-section: ice of density 917 kg/m³ floats in water of density 1000 kg/m³, so 91.7% of its volume lies below the sea surface and only 8.3% shows above as the visible tip.', [
           pf5PTxt(170, 22, 'Only the tip is yours', 12.5, cP.tealInk, 'middle', '700'),
-          `<rect x="30" y="72" width="280" height="136" fill="#5eead4" opacity="0.3"/>`,
+          `<rect x="30" y="72" width="280" height="136" fill="#94a3b8" opacity="0.3"/>`,
           pf5PLine(30, 72, 310, 72, cP.teal, 2.5),
           pf5PTxt(264, 62, 'sea surface', 9.5, cP.tealInk, 'start'),
-          `<polygon points="152,72 163,48 187,50 195,72" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/>`,
-          `<polygon points="126,72 221,72 206,192 141,192" fill="#fef3c7" stroke="#0f766e" stroke-width="2"/>`,
+          `<polygon points="152,72 163,48 187,50 195,72" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`,
+          `<polygon points="126,72 221,72 206,192 141,192" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>`,
           pf5PTxt(96, 58, 'visible tip: 8.3%', 9, cP.ink),
           pf5PTxt(66, 128, 'ice', 10, cP.tealInk),
           pf5PTxt(66, 144, 'ρ = 917 kg/m³', 9, cP.tealInk),
@@ -1530,7 +1530,7 @@ export const lessonPf504: Lesson = {
           pf5PTxt(170, 22, 'Same mass, different volume', 12.5, cP.tealInk, 'middle', '700'),
           pf5PTxt(170, 40, 'the crown answers with a bigger volume', 10, cP.ink),
           pf5PBox(40, 60, 110, 122, cP.paper, cP.sep, 6),
-          `<rect x="46" y="66" width="98" height="42" fill="#5eead4" opacity="0.35"/>`,
+          `<rect x="46" y="66" width="98" height="42" fill="#94a3b8" opacity="0.35"/>`,
           pf5PLine(46, 66, 144, 66, cP.teal, 2),
           pf5PLine(95, 54, 95, 73, cP.ink, 1.5),
           pf5PBox(70, 74, 50, 30, cP.panel2, cP.amber, 4),
@@ -1538,10 +1538,10 @@ export const lessonPf504: Lesson = {
           pf5PTxt(95, 200, 'displaces little', 9.5, cP.tealInk),
           pf5PTxt(95, 216, 'ρ = 19300 kg/m³', 9.5, cP.ink),
           pf5PBox(190, 60, 110, 122, cP.paper, cP.sep, 6),
-          `<rect x="196" y="66" width="98" height="42" fill="#5eead4" opacity="0.35"/>`,
+          `<rect x="196" y="66" width="98" height="42" fill="#94a3b8" opacity="0.35"/>`,
           pf5PLine(196, 66, 294, 66, cP.teal, 2),
           pf5PLine(236, 54, 236, 67, cP.ink, 1.5),
-          `<polygon points="216,92 216,74 226,83 236,68 246,83 256,74 256,92" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>`,
+          `<polygon points="216,92 216,74 226,83 236,68 246,83 256,74 256,92" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>`,
           pf5PTxt(236, 106, 'crown', 9.5, cP.ink),
           pf5PTxt(245, 200, 'displaces more', 9.5, cP.tealInk),
           pf5PTxt(245, 216, 'same mass, lower ρ', 9.5, cP.ink),
@@ -1573,7 +1573,7 @@ export const lessonPf504: Lesson = {
 /* lesson 4.4 — from docs/research/pf-ch05-wip/part-pf505.ts */
 /* ================================================================== */
 
-const cQ = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cQ = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fQ = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5QSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1712,8 +1712,8 @@ export const lessonPf505: Lesson = {
       pf5QTxt(340, 44, 'how fast, how high, how long — and how to leave', 10.5, cQ.ink),
       pf5QCircle(185, 240, 42, cQ.panel, cQ.tealInk, 3),
       pf5QTxt(185, 244, 'Earth', 10.5, cQ.tealInk),
-      `<circle cx="185" cy="240" r="64" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 5"/>`,
-      `<circle cx="185" cy="240" r="145" fill="none" stroke="#65a30d" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+      `<circle cx="185" cy="240" r="64" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+      `<circle cx="185" cy="240" r="145" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 5"/>`,
       pf5QCircle(248, 229, 4, cQ.tealInk),
       pf5QCircle(325, 202, 4, cQ.green),
       pf5QArrow(217, 267, 352, 372, cQ.orange, 3),
@@ -1886,8 +1886,8 @@ export const lessonPf505: Lesson = {
           pf5QArrow(170, 94, 170, 128, cQ.tealInk, 2.5),
           pf5QTxt(160, 150, 'both fall at g = 8.7 m/s²', 10.5, cQ.tealInk, 'middle', '700'),
           pf5QTxt(160, 168, '89% of the surface 9.8', 10, cQ.ink),
-          `<path d="M 30 217 A 500 500 0 0 1 290 217 L 290 236 L 30 236 Z" fill="#fef3c7" stroke="none"/>`,
-          `<path d="M 30 217 A 500 500 0 0 1 290 217" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+          `<path d="M 30 217 A 500 500 0 0 1 290 217 L 290 236 L 30 236 Z" fill="#e2e8f0" stroke="none"/>`,
+          `<path d="M 30 217 A 500 500 0 0 1 290 217" fill="none" stroke="#334155" stroke-width="2.5"/>`,
           pf5QTxt(160, 226, 'Earth', 9.5, cQ.tealInk),
         ]) }] },
       ] },
@@ -1900,7 +1900,7 @@ export const lessonPf505: Lesson = {
         ], answer: 'reading falls from the 9.83 m/s² pole to the 9.78 m/s² equator (spin trims 0.034 m/s² more); the mass is unchanged', figures: [{ caption: 'The bulged Earth: the poles sit closer to the centre, so g reads 9.83 m/s² there against 9.78 m/s² at the equator, with the spin term ω²R = 0.034 m/s² trimming the equatorial reading further (bulge exaggerated).', svg: pf5QSvg(320, 260, 'Cross-section of the bulged Earth, wider at the equator than tall: the poles are marked with g = 9.83 m/s² and the equator with g = 9.78 m/s², a curved arrow shows the daily spin, and a note gives the spin term ω²R = 0.034 m/s². The bulge is drawn exaggerated.', [
           pf5QTxt(160, 20, 'The bulged Earth', 12, cQ.tealInk, 'middle', '700'),
           pf5QTxt(14, 40, 'spin: ω²R = 0.034 m/s²', 9.5, cQ.amber, 'start'),
-          `<ellipse cx="160" cy="135" rx="100" ry="85" fill="#fef3c7" stroke="#0f766e" stroke-width="3"/>`,
+          `<ellipse cx="160" cy="135" rx="100" ry="85" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>`,
           pf5QTxt(160, 84, '(bulge exaggerated)', 9.5, cQ.ink),
           pf5QCircle(160, 50, 4, cQ.tealInk),
           pf5QCircle(160, 220, 4, cQ.tealInk),
@@ -1927,7 +1927,7 @@ export const lessonPf505: Lesson = {
 /* lesson 4.5 — from docs/research/pf-ch05-wip/part-pf506.ts */
 /* ================================================================== */
 
-const cR = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cR = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fR = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5RSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -2087,7 +2087,7 @@ export const lessonPf506: Lesson = {
       pf5RBox(576, 54, 130, 180, cR.paper, cR.sep, 10),
       // panel A — satellite at h = R
       pf5RTxt(77, 72, 'A · THE h = R ORBIT', 9.5, cR.tealInk, 'middle', '700'),
-      `<circle cx="46" cy="148" r="31" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>`,
+      `<circle cx="46" cy="148" r="31" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 4"/>`,
       pf5RCircle(46, 148, 15, cR.teal, cR.tealInk, 2),
       pf5RCircle(68, 126, 3.5, cR.orange),
       pf5RLine(46, 148, 68, 126, cR.ink, 1.5, '4 3'),
@@ -2137,7 +2137,7 @@ export const lessonPf506: Lesson = {
       // panel E — half-depth mine
       pf5RTxt(641, 72, 'E · HALF-DEPTH MINE', 9.5, cR.tealInk, 'middle', '700'),
       pf5RTxt(641, 103, 'd = R/2', 9, cR.ink),
-      `<circle cx="641" cy="148" r="34" fill="#0d9488" stroke="#166534" stroke-width="2"/>`,
+      `<circle cx="641" cy="148" r="34" fill="#059669" stroke="#1e293b" stroke-width="2"/>`,
       pf5RLine(641, 114, 641, 148, cR.ink, 1.5, '4 3'),
       pf5RCircle(641, 131, 4, cR.red),
       pf5RCircle(641, 148, 3.5, cR.ink),
@@ -2271,8 +2271,8 @@ export const lessonPf506: Lesson = {
         ], answer: 'g/4 = 2.45 m/s²; v = 5.6 km/s = 7.92/√2', figures: [{ caption: 'The h = R orbit geometry: the satellite rides a circle of radius r = 2R, where gravity has fallen to g/4 = 2.45 m/s² and the orbital speed is 5.6 km/s — one √2 step below the near-surface 7.92 km/s.', svg: pf5RSvg(320, 256, 'The h = R orbit: a satellite rides a dashed circular orbit of radius 2R about the Earth, the radius split into R out to the surface and h = R above it; gravity there is g/4 = 2.45 m/s² and the orbital speed is 5.6 km/s, which is 7.92 km/s divided by √2.', [
           pf5RTxt(160, 22, 'The h = R orbit', 12.5, cR.tealInk, 'middle', '700'),
           pf5RTxt(160, 40, 'orbit radius r = R + h = 2R', 9.5, cR.ink),
-          `<circle cx="110" cy="132" r="62" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 5"/>`,
-          pf5RCircle(110, 132, 31, cR.teal, '#166534', 2),
+          `<circle cx="110" cy="132" r="62" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+          pf5RCircle(110, 132, 31, cR.teal, '#1e293b', 2),
           pf5RTxt(110, 121, 'Earth', 9.5, cR.white),
           pf5RLine(110, 132, 164, 132, cR.ink, 1.5, '4 3'),
           pf5RTxt(118, 148, 'R', 9.5, cR.white, 'middle', '700'),

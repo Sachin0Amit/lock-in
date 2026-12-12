@@ -1,0 +1,18 @@
+# SEAT 5.5 — 'Hydrogen's Weak Glue' (fchem-hydrogen-glue, export lessonFchem505)
+
+FILE: docs/research/fchem-ch05-wip/part-fchem505.ts. Helper prefix: fcG / fcG2 / fchemG / cg* (G-names; disjoint from every other seat).
+
+OUTLINE (five sections, ~6,100 words):
+1. 'The Glue Between Molecules' — the forces BETWEEN molecules vs the bonds inside them; the H-bond as the strongest of the intermolecular family: H already dressed to one electronegative partner (O, N, F) leaves a bare + core that a lone pair can embrace; strength register 10-40 kJ/mol vs covalent O-H 463 — weak but collective.
+2. 'The Water Anomaly' — the group-16 bp ladder H2O 373 > H2Te 271 > H2Se 232 > H2S 213 K: the LIGHT hydride boils HIGHEST, everything else climbs with mass; the counterfactual honesty (without the glue water would sit near 200 K, below H2S — no liquid water register); the group-17 ladder HF 293 > HI 237 > HBr 207 > HCl 188 (the +105 K HF gap) and the group-15 taster (NH3 240 > PH3 186); why N, O, F specifically (small + electronegative: dEN H-O 1.4, H-N 0.9, H-F 1.9).
+3. 'Ice: the Glue at Work' — each water: 2 donor H + 2 lone-pair acceptors = 4 hydrogen bonds in ice; the open tetrahedral lattice; density ice 0.93 < water 1.00 — ice floats, lakes freeze from the top, the one-line ecology honesty; melting partially collapses the lattice (water denser than ice — the anomaly of the max-density register at 4 C one line).
+4. 'Inside versus Between' — intramolecular H-bonds: o-nitrophenol's chelation ring (the H bridges two O atoms of the SAME molecule) vs p-nitrophenol's intermolecular bridges; the consequences taught honestly at school depth (o-form more volatile/steam-distillable); where the glue shows in daily registers: water's high surface tension, alcohol-water mixing, DNA's paired strands one line.
+5. 'Reading the Glue Like a Chemist' — three worked reads: predict which hydride boils highest and why; the bp-gap arithmetic (HF 293 vs HCl 188 = +105 K); classify a bridge as intra- or inter-molecular.
+
+PINNED: H-bond 10-40 vs O-H 463; group-16 ladder (373, 271, 232, 213); group-17 ladder (293, 237, 207, 188); +105 K HF gap; NH3 240 > PH3 186; ice 4 = 2+2; densities 0.93 < 1.00; dEN H-O 1.4, H-N 0.9, H-F 1.9.
+FIGURES (A/B/C + 2 solution): A=the water dimer glue map (two waters bridged, donor/acceptor arrows computed, the lone pairs visible; labels >= 12px, zero overlap); B=the group-16 bp bar ladder (H2S 213 / H2Se 232 / H2Te 271 / H2O 373 with the anomaly badge on H2O's bar, bars on a common scale); C=the ice lattice fragment (each water 4 bridges computed on a tetrahedral grid; the 0.93-vs-1.00 density chips). Solution figures: the group-17 ladder bar chart + the o-vs-p-nitrophenol bridge split.
+RASTER: src '/figures/foundation-chemistry/fchem-5-5-strider.webp' — the water strider standing on water: the surface tension the glue buys. Reference in section 1 or 3's prose.
+QUIZ KEY [1, 1, 3, 0, 2]. Tone plan: insight (weak but collective), exam (the bp-ladder classics), warn (the misread: 'H-bond breaks the covalent O-H'; it does NOT — it bridges BETWEEN molecules), historical (one line: the glue that makes life's solvent liquid).
+VOCAB (>=40): hydrogen bond, intermolecular, intramolecular, donor, acceptor, lone pair, electronegative, surface tension, anomaly, boiling point, ice, lattice, chelation, viscosity, solvent.
+PREREQS ['fchem-covalent-ledger']. SOURCES ['ncert-class11-chem-bonding', 'jdlee-concise-inorganic'].
+LEAK LINES (never as headings): none for this seat beyond the standard chapter list (the title IS the spine title 'Hydrogen's Weak Glue' — fine).

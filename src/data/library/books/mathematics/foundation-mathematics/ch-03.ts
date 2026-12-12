@@ -352,31 +352,31 @@ export const chapter03: Chapter = {
     <g text-anchor="middle">
       <rect x="200" y="54" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="79" font-weight="700">look at the last digit</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="79" fill="#ea580c" font-weight="700">2 · 5 · 10</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="79" fill="#7c3aed" font-weight="700">2 · 5 · 10</text>
       <line x1="380" y1="94" x2="380" y2="112" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="114" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="139" font-weight="700">look at the last two digits</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="139" fill="#ea580c" font-weight="700">4 · 25</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="139" fill="#7c3aed" font-weight="700">4 · 25</text>
       <line x1="380" y1="154" x2="380" y2="172" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="174" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="199" font-weight="700">look at the last three digits</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="199" fill="#ea580c" font-weight="700">8 · 125</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="199" fill="#7c3aed" font-weight="700">8 · 125</text>
       <line x1="380" y1="214" x2="380" y2="232" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="234" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="259" font-weight="700">add all the digits</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="259" fill="#ea580c" font-weight="700">3 · 9</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="259" fill="#7c3aed" font-weight="700">3 · 9</text>
       <line x1="380" y1="274" x2="380" y2="292" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="294" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="319" font-weight="700">add digits with alternating signs</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="319" fill="#ea580c" font-weight="700">11</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="319" fill="#7c3aed" font-weight="700">11</text>
       <line x1="380" y1="334" x2="380" y2="352" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
       <rect x="200" y="354" width="300" height="40" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="379" font-weight="700">split the divisor into coprime parts</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="379" fill="#ea580c" font-weight="700">6 · 12 · 15 · 18 · 24 · 88</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="379" fill="#7c3aed" font-weight="700">6 · 12 · 15 · 18 · 24 · 88</text>
       <line x1="380" y1="394" x2="380" y2="412" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
-      <rect x="200" y="414" width="300" height="40" rx="10" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="439" font-weight="700" fill="#ea580c">double the units digit and subtract</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="439" fill="#ea580c" font-weight="700">7</text>
+      <rect x="200" y="414" width="300" height="40" rx="10" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="439" font-weight="700" fill="#7c3aed">double the units digit and subtract</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="439" fill="#7c3aed" font-weight="700">7</text>
     </g>
     <line x1="380" y1="454" x2="380" y2="470" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="492" text-anchor="middle" opacity="0.8">every screen asks one question: does the remainder come out 0?</text>
@@ -551,24 +551,24 @@ export const chapter03: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="30" text-anchor="middle" font-size="12" opacity="0.7">smaller factor</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="30" text-anchor="middle" font-size="12" opacity="0.7">larger factor</text>
-    <path d="M 90 70 Q 380 38 670 70" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.85"/>
-    <path d="M 90 120 Q 380 88 670 120" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.7"/>
-    <path d="M 90 170 Q 380 138 670 170" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.55"/>
-    <path d="M 90 220 Q 380 188 670 220" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.45"/>
-    <path d="M 90 270 Q 380 238 670 270" fill="none" stroke="#f59e0b" stroke-width="1.5" opacity="0.35"/>
+    <path d="M 90 70 Q 380 38 670 70" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.85"/>
+    <path d="M 90 120 Q 380 88 670 120" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.7"/>
+    <path d="M 90 170 Q 380 138 670 170" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.55"/>
+    <path d="M 90 220 Q 380 188 670 220" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.45"/>
+    <path d="M 90 270 Q 380 238 670 270" fill="none" stroke="#d97706" stroke-width="1.5" opacity="0.35"/>
     <g text-anchor="middle">
-      <circle cx="90" cy="88" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="93" font-size="14" font-weight="700">1</text>
-      <circle cx="670" cy="88" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="93" font-size="14" font-weight="700">48</text>
-      <circle cx="90" cy="138" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="143" font-size="14" font-weight="700">2</text>
-      <circle cx="670" cy="138" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="143" font-size="14" font-weight="700">24</text>
-      <circle cx="90" cy="188" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="193" font-size="14" font-weight="700">3</text>
-      <circle cx="670" cy="188" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="193" font-size="14" font-weight="700">16</text>
-      <circle cx="90" cy="238" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="243" font-size="14" font-weight="700">4</text>
-      <circle cx="670" cy="238" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="243" font-size="14" font-weight="700">12</text>
-      <circle cx="90" cy="288" r="18" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="293" font-size="14" font-weight="700">6</text>
-      <circle cx="670" cy="288" r="18" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="293" font-size="14" font-weight="700">8</text>
+      <circle cx="90" cy="88" r="18" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="93" font-size="14" font-weight="700">1</text>
+      <circle cx="670" cy="88" r="18" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="93" font-size="14" font-weight="700">48</text>
+      <circle cx="90" cy="138" r="18" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="143" font-size="14" font-weight="700">2</text>
+      <circle cx="670" cy="138" r="18" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="143" font-size="14" font-weight="700">24</text>
+      <circle cx="90" cy="188" r="18" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="193" font-size="14" font-weight="700">3</text>
+      <circle cx="670" cy="188" r="18" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="193" font-size="14" font-weight="700">16</text>
+      <circle cx="90" cy="238" r="18" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="243" font-size="14" font-weight="700">4</text>
+      <circle cx="670" cy="238" r="18" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="243" font-size="14" font-weight="700">12</text>
+      <circle cx="90" cy="288" r="18" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="293" font-size="14" font-weight="700">6</text>
+      <circle cx="670" cy="288" r="18" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="293" font-size="14" font-weight="700">8</text>
     </g>
-    <rect x="170" y="316" width="420" height="44" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="170" y="316" width="420" height="44" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="334" text-anchor="middle" font-size="12.5">next candidate 7: 7 × 7 = 49 overshoots — the pairs close up</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="352" text-anchor="middle" font-size="12.5">√48 ≈ 6.93: no new pair can open — ten factors, five pairs</text>
   </g>
@@ -598,38 +598,38 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 780 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Verdict board of seven screens for 2,730: pass cards for 2, 3, 5, 10 in the top row and 6 below; fail cards for 4 and 9; summary strip yes 2 3 5 6 10, no 4 9">
   <g font-size="13" fill="currentColor" text-anchor="middle">
     <g>
-      <rect x="30" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <rect x="30" y="30" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="60" font-size="20" font-weight="700">2</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="82" font-size="12">last digit 0</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 2 | 2,730</text>
-      <rect x="216" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112" y="104" font-size="12.5" font-weight="700" fill="#1e293b">PASS — 2 | 2,730</text>
+      <rect x="216" y="30" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="60" font-size="20" font-weight="700">3</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="82" font-size="12">digit sum 12 = 3 × 4</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 3 | 2,730</text>
-      <rect x="402" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298" y="104" font-size="12.5" font-weight="700" fill="#1e293b">PASS — 3 | 2,730</text>
+      <rect x="402" y="30" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="60" font-size="20" font-weight="700">5</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="82" font-size="12">last digit 0</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 5 | 2,730</text>
-      <rect x="588" y="30" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="484" y="104" font-size="12.5" font-weight="700" fill="#1e293b">PASS — 5 | 2,730</text>
+      <rect x="588" y="30" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="60" font-size="20" font-weight="700">10</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="82" font-size="12">last digit 0</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="104" font-size="12.5" font-weight="700" fill="#166534">PASS — 10 | 2,730</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="670" y="104" font-size="12.5" font-weight="700" fill="#1e293b">PASS — 10 | 2,730</text>
     </g>
     <g>
-      <rect x="122" y="140" width="164" height="88" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+      <rect x="122" y="140" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="170" font-size="20" font-weight="700">4</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="192" font-size="12">tail 30 leaves 2</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="214" font-size="12.5" font-weight="700" fill="#dc2626">NO — 30 = 4 × 7 + 2</text>
-      <rect x="308" y="140" width="164" height="88" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+      <rect x="308" y="140" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="170" font-size="20" font-weight="700">6</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="192" font-size="12">even, S = 12</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="214" font-size="12.5" font-weight="700" fill="#166534">PASS — 2,730 = 455 × 6</text>
-      <rect x="494" y="140" width="164" height="88" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="214" font-size="12.5" font-weight="700" fill="#1e293b">PASS — 2,730 = 455 × 6</text>
+      <rect x="494" y="140" width="164" height="88" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="170" font-size="20" font-weight="700">9</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="192" font-size="12">S = 12, no 9-multiple</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="214" font-size="12.5" font-weight="700" fill="#dc2626">NO — remainder 3</text>
     </g>
-    <rect x="122" y="252" width="536" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="122" y="252" width="536" height="44" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="270" font-size="13" font-weight="700">verdict: divisible by 2, 3, 5, 6 and 10</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="288" font-size="12.5">fails only 4 (remainder 2) and 9 (remainder 3)</text>
   </g>
@@ -651,34 +651,34 @@ export const chapter03: Chapter = {
                       caption:
                         'The two honest splits for 2,376, side by side. Left: 6 = 2 × 3 — even, and digit sum 18 = 3 × 6, so 2,376 = 396 × 6. Right: 12 = 3 × 4, the coprime split — digit sum 18 passes 3 and the tail 76 = 4 × 19 passes 4, so 2,376 = 198 × 12. The warning strip is why the split matters: 2 × 6 shares a factor of 2, and 18 slips through that dishonest screen.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line of laps of 288: the stops 288, 576 and 864 fall short of 1,000 by 136, so the fourth lap 4 times 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32">
-  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/></marker></defs>
   <line x1="70" y1="180" x2="730" y2="180" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
-  <circle cx="228.4" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="228.4" cy="146" r="7" fill="#d97706"/>
   <line x1="228.4" y1="154" x2="228.4" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="136" font-size="12" font-weight="700" text-anchor="middle">288</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="204" font-size="11" text-anchor="middle" opacity="0.85">288</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 1</text>
-  <circle cx="386.8" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="386.8" cy="146" r="7" fill="#d97706"/>
   <line x1="386.8" y1="154" x2="386.8" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="136" font-size="12" font-weight="700" text-anchor="middle">576</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="204" font-size="11" text-anchor="middle" opacity="0.85">576</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 2</text>
-  <circle cx="545.2" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="545.2" cy="146" r="7" fill="#d97706"/>
   <line x1="545.2" y1="154" x2="545.2" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="136" font-size="12" font-weight="700" text-anchor="middle">864</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="204" font-size="11" text-anchor="middle" opacity="0.85">864</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 3</text>
-  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
-  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620.0" y="105" font-size="12" font-weight="700" text-anchor="middle">1,000</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="606.0" y="234" font-size="11" font-weight="700" text-anchor="end">four digits begin</text>
-  <circle cx="703.6" cy="152" r="11" fill="#0f766e"/>
-  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="703.6" cy="152" r="11" fill="#334155"/>
+  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#334155" stroke-width="2"/>
   <line x1="703.6" y1="171" x2="703.6" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="126" font-size="13" font-weight="700" text-anchor="middle">1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="204" font-size="11" font-weight="700" text-anchor="middle">1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="222" font-size="10.5" font-weight="700" text-anchor="middle">lap 4 — the answer</text>
-  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#arw5)"/>
+  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arw5)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582.6" y="276" font-size="11.5" font-weight="700" text-anchor="middle">136 short of the gate</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" font-weight="700" text-anchor="middle">1,000 = 3 × 288 + 136 → three laps are not enough; 4 × 288 = 1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="12.5" text-anchor="middle">both checks land: 1,152 = 64 × 18 = 48 × 24 = 36 × 32</text>
@@ -715,8 +715,8 @@ export const chapter03: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218" y="70" font-size="22" font-weight="700">8</text>
       <rect x="284" y="30" width="84" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="326" y="70" font-size="22" font-weight="700">4</text>
-      <rect x="392" y="30" width="84" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="434" y="70" font-size="22" font-weight="700" fill="#ea580c">*</text>
+      <rect x="392" y="30" width="84" height="64" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="434" y="70" font-size="22" font-weight="700" fill="#7c3aed">*</text>
       <rect x="500" y="30" width="84" height="64" rx="10" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="542" y="70" font-size="22" font-weight="700">2</text>
       <g font-size="11" opacity="0.7">
@@ -728,17 +728,17 @@ export const chapter03: Chapter = {
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="150" text-anchor="middle" font-size="14">8 + 4 + * + 2 = 14 + * — the full digit sum must be a multiple of 9</text>
     <g>
-      <rect x="115" y="180" width="110" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
+      <rect x="115" y="180" width="110" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="207" text-anchor="middle" font-weight="700">14 + *</text>
       <line x1="229" y1="202" x2="246" y2="202" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr4)"/>
       <rect x="250" y="180" width="270" height="44" rx="8" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="207" text-anchor="middle">the only reachable multiple of 9 is 18</text>
       <line x1="524" y1="202" x2="541" y2="202" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr4)"/>
-      <rect x="545" y="180" width="100" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">* = 4</text>
+      <rect x="545" y="180" width="100" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="207" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">* = 4</text>
     </g>
-    <rect x="170" y="248" width="420" height="40" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-weight="700" fill="#166534">verify: 8,442 = 9 × 938 — exact</text>
+    <rect x="170" y="248" width="420" height="40" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-weight="700" fill="#1e293b">verify: 8,442 = 9 × 938 — exact</text>
   </g>
 </svg>`,
                     },
@@ -773,8 +773,8 @@ export const chapter03: Chapter = {
                         'The same numeral through two different screens. Left, by 9: the digit sum 4 + 3 + 2 + 9 + 1 = 19 = 9 × 2 + 1, so the remainder is 1. Right, by 11: the alternating sum 4 − 3 + 2 − 9 + 1 = −5, and adding 11 lifts −5 to remainder 6. Both reconstructions land exactly: 43,291 = 9 × 4,810 + 1 = 11 × 3,935 + 6.',
                       svg: `<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two remainder screens for 43291: left panel digit sum 19 giving remainder 1 by 9; right panel alternating sum minus 5 lifted to 6 by 11; reconstruction line below confirming both">
   <g font-size="13" fill="currentColor">
-    <rect x="24" y="20" width="348" height="230" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-    <rect x="388" y="20" width="348" height="230" rx="12" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="24" y="20" width="348" height="230" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+    <rect x="388" y="20" width="348" height="230" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <g text-anchor="middle" font-size="15" font-weight="700">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="48">by 9 — the digit sum</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="48">by 11 — the alternating sum</text>
@@ -784,25 +784,25 @@ export const chapter03: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="80">+</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="80">−</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="80">+</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="80">−</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="682" y="80">+</text>
     </g>
     <g text-anchor="middle">
-      <circle cx="78" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="110" font-size="14" font-weight="700">4</text>
-      <circle cx="138" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="138" y="110" font-size="14" font-weight="700">3</text>
-      <circle cx="198" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="110" font-size="14" font-weight="700">2</text>
-      <circle cx="258" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="110" font-size="14" font-weight="700">9</text>
-      <circle cx="318" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="110" font-size="14" font-weight="700">1</text>
-      <circle cx="442" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="110" font-size="14" font-weight="700">4</text>
-      <circle cx="502" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="110" font-size="14" font-weight="700">3</text>
-      <circle cx="562" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="110" font-size="14" font-weight="700">2</text>
-      <circle cx="622" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="110" font-size="14" font-weight="700">9</text>
-      <circle cx="682" cy="105" r="15" fill="none" stroke="#0f766e" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="682" y="110" font-size="14" font-weight="700">1</text>
+      <circle cx="78" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="110" font-size="14" font-weight="700">4</text>
+      <circle cx="138" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="138" y="110" font-size="14" font-weight="700">3</text>
+      <circle cx="198" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="110" font-size="14" font-weight="700">2</text>
+      <circle cx="258" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="258" y="110" font-size="14" font-weight="700">9</text>
+      <circle cx="318" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="110" font-size="14" font-weight="700">1</text>
+      <circle cx="442" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="110" font-size="14" font-weight="700">4</text>
+      <circle cx="502" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="502" y="110" font-size="14" font-weight="700">3</text>
+      <circle cx="562" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="110" font-size="14" font-weight="700">2</text>
+      <circle cx="622" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="110" font-size="14" font-weight="700">9</text>
+      <circle cx="682" cy="105" r="15" fill="none" stroke="#334155" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="682" y="110" font-size="14" font-weight="700">1</text>
     </g>
     <g text-anchor="middle">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="150" font-size="14">4 + 3 + 2 + 9 + 1 = 19</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="150" font-size="14">4 − 3 + 2 − 9 + 1 = −5</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="198" y="178" font-size="13">19 = 9 × 2 + 1</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="562" y="178" font-size="13">−5 + 11 = 6</text>
-      <rect x="138" y="198" width="120" height="32" rx="8" fill="#166534"/>
+      <rect x="138" y="198" width="120" height="32" rx="8" fill="#1e293b"/>
       <text x="198" y="219" font-size="13" font-weight="700" fill="#ffffff">remainder 1</text>
-      <rect x="502" y="198" width="120" height="32" rx="8" fill="#166534"/>
+      <rect x="502" y="198" width="120" height="32" rx="8" fill="#1e293b"/>
       <text x="562" y="219" font-size="13" font-weight="700" fill="#ffffff">remainder 6</text>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="290" text-anchor="middle" font-size="14" font-weight="700">reconstruction: 43,291 = 9 × 4,810 + 1  ·  43,291 = 11 × 3,935 + 6</text>
@@ -847,31 +847,31 @@ export const chapter03: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" text-anchor="middle" font-size="13">the chain rule: replace n = 10a + b by a + 4b — repeat until obvious</text>
     <g>
-      <rect x="40" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <rect x="40" y="46" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="73" text-anchor="middle" font-weight="700">2,795</text>
       <line x1="134" y1="68" x2="166" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="60" text-anchor="middle" font-size="12">+20</text>
-      <rect x="170" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <rect x="170" y="46" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="73" text-anchor="middle" font-weight="700">299</text>
       <line x1="264" y1="68" x2="296" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="60" text-anchor="middle" font-size="12">+36</text>
-      <rect x="300" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <rect x="300" y="46" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="73" text-anchor="middle" font-weight="700">65</text>
       <line x1="394" y1="68" x2="426" y2="68" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410" y="60" text-anchor="middle" font-size="12">+20</text>
-      <rect x="430" y="46" width="90" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="73" text-anchor="middle" font-weight="700" fill="#ea580c">26</text>
-      <path d="M 450 46 C 455 22 495 22 500 46" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr13)"/>
+      <rect x="430" y="46" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="73" text-anchor="middle" font-weight="700" fill="#7c3aed">26</text>
+      <path d="M 450 46 C 455 22 495 22 500 46" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="73" font-size="12">maps to itself — fixed</text>
     </g>
     <g>
-      <rect x="40" y="132" width="90" height="44" rx="8" fill="#fef3c7" stroke="#166534" stroke-width="1.5"/>
+      <rect x="40" y="132" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#1e293b" stroke-width="1.5"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="159" text-anchor="middle" font-weight="700">78</text>
       <line x1="134" y1="154" x2="166" y2="154" stroke="currentColor" stroke-width="1.5" opacity="0.7" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="146" text-anchor="middle" font-size="12">+32</text>
-      <rect x="170" y="132" width="90" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="159" text-anchor="middle" font-weight="700" fill="#ea580c">39</text>
-      <path d="M 190 132 C 195 108 235 108 240 132" fill="none" stroke="#f59e0b" stroke-width="1.5" marker-end="url(#arr13)"/>
+      <rect x="170" y="132" width="90" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="159" text-anchor="middle" font-weight="700" fill="#7c3aed">39</text>
+      <path d="M 190 132 C 195 108 235 108 240 132" fill="none" stroke="#d97706" stroke-width="1.5" marker-end="url(#arr13)"/>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="159" font-size="12">maps to itself — fixed</text>
     </g>
     <g>
@@ -1094,17 +1094,17 @@ export const chapter03: Chapter = {
           caption:
             'Two factor trees for 60. Tree A opens with the cut 6 × 10; tree B opens with 4 × 15. The intermediate pieces differ, but both trees terminate in exactly the same leaves — 2, 2, 3, 5. The leaves are the prime factorisation; the branches are scaffolding.',
           svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pair-hunt for LCM a b equals 18: the divisors 1, 2, 3, 6, 9 and 18 give fifteen pairs; seven winners reach LCM 18 and eight losers fall short, so the list is complete">
-  <rect x="179" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="179" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="60" font-size="14" font-weight="700" text-anchor="middle">1</text>
-  <rect x="253" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="253" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279" y="60" font-size="14" font-weight="700" text-anchor="middle">2</text>
-  <rect x="327" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="327" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="60" font-size="14" font-weight="700" text-anchor="middle">3</text>
-  <rect x="401" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="401" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="60" font-size="14" font-weight="700" text-anchor="middle">6</text>
-  <rect x="475" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="475" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="501" y="60" font-size="14" font-weight="700" text-anchor="middle">9</text>
-  <rect x="549" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="549" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="60" font-size="14" font-weight="700" text-anchor="middle">18</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="60" font-size="12.5" font-weight="700" text-anchor="end">divisors of 18:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="60" font-size="11" text-anchor="start" opacity="0.8">every pair sits here</text>
@@ -1120,7 +1120,7 @@ export const chapter03: Chapter = {
   <rect x="482" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="147" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 9 — out</text>
-  <rect x="612" y="106" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="612" y="106" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="130" font-size="14.5" font-weight="700" text-anchor="middle">(1, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="146" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
   <rect x="92" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
@@ -1129,10 +1129,10 @@ export const chapter03: Chapter = {
   <rect x="222" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 6)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="227" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 6 — out</text>
-  <rect x="352" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="352" y="186" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="226" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="482" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="482" y="186" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="210" font-size="14.5" font-weight="700" text-anchor="middle">(2, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="226" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
   <rect x="612" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
@@ -1141,19 +1141,19 @@ export const chapter03: Chapter = {
   <rect x="92" y="266" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(3, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="307" font-size="10.5" text-anchor="middle" opacity="0.85">LCM 9 — out</text>
-  <rect x="222" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="222" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(3, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="352" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="352" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(6, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="482" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="482" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(6, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="612" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="612" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="290" font-size="14.5" font-weight="700" text-anchor="middle">(9, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="306" font-size="11" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="92" y="352" width="612" height="36" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
+  <rect x="92" y="352" width="612" height="36" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" opacity="0.95"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="375" font-size="12.5" font-weight="700" text-anchor="middle">7 winners, 8 losers, 15 pairs — every pair of divisors was tested, so the list is complete</text>
 </svg>`,
         },
@@ -1407,29 +1407,29 @@ export const chapter03: Chapter = {
     <rect x="67" y="110" width="56" height="56" rx="8" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="144" text-anchor="middle" font-size="17" font-weight="700">1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="95" y="185" text-anchor="middle" font-size="11" opacity="0.75">1 factor</text>
-    <rect x="190" y="44" width="240" height="210" rx="10" fill="#dcfce7" opacity="0.35"/>
-    <rect x="190" y="44" width="240" height="210" rx="10" fill="none" stroke="#16a34a" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="68" text-anchor="middle" font-weight="700" fill="#166534">prime</text>
+    <rect x="190" y="44" width="240" height="210" rx="10" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="190" y="44" width="240" height="210" rx="10" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="68" text-anchor="middle" font-weight="700" fill="#1e293b">prime</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="85" text-anchor="middle" font-size="11" opacity="0.7">(exactly two factors)</text>
-    <g fill="#dcfce7" stroke="#16a34a" stroke-width="1.2">
+    <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2">
       <rect x="202" y="100" width="56" height="56" rx="8"/>
       <rect x="282" y="100" width="56" height="56" rx="8"/>
       <rect x="362" y="100" width="56" height="56" rx="8"/>
       <rect x="242" y="176" width="56" height="56" rx="8"/>
       <rect x="322" y="176" width="56" height="56" rx="8"/>
     </g>
-    <g fill="#166534" font-weight="700" font-size="17" text-anchor="middle">
+    <g fill="#1e293b" font-weight="700" font-size="17" text-anchor="middle">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="134">2</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="310" y="134">3</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="134">5</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="210">7</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="210">11</text>
     </g>
-    <rect x="450" y="44" width="290" height="210" rx="10" fill="#fef3c7" opacity="0.4"/>
-    <rect x="450" y="44" width="290" height="210" rx="10" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="68" text-anchor="middle" font-weight="700" fill="#b45309">composite</text>
+    <rect x="450" y="44" width="290" height="210" rx="10" fill="#e2e8f0" opacity="0.4"/>
+    <rect x="450" y="44" width="290" height="210" rx="10" fill="none" stroke="#d97706" stroke-width="1.5"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="68" text-anchor="middle" font-weight="700" fill="#d97706">composite</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="85" text-anchor="middle" font-size="11" opacity="0.7">(three or more factors)</text>
-    <g fill="#ffffff" stroke="#f59e0b" stroke-width="1.2">
+    <g fill="#ffffff" stroke="#d97706" stroke-width="1.2">
       <rect x="487" y="100" width="56" height="56" rx="8"/>
       <rect x="567" y="100" width="56" height="56" rx="8"/>
       <rect x="647" y="100" width="56" height="56" rx="8"/>
@@ -1442,7 +1442,7 @@ export const chapter03: Chapter = {
         <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="126">4</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="126">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="675" y="126">8</text>
         <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="202">9</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="202">10</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="675" y="202">12</text>
       </g>
-      <g font-size="10" fill="#b45309">
+      <g font-size="10" fill="#d97706">
         <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="142">3 factors</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="142">4 factors</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="675" y="142">4 factors</text>
         <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="218">3 factors</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="595" y="218">4 factors</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="675" y="218">6 factors</text>
       </g>
@@ -1488,43 +1488,43 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grid of the numbers 20 to 50 with each composite struck through and labelled with the sieve worker that retired it: multiples of 2 amber, of 3 teal, of 5 orange, of 7 red; the survivors 23 29 31 37 41 43 47 are green">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">The sieve sweeps 20 … 50: one stroke per worker — the survivors are prime</text>
-    <rect x="53" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">20</text><line x1="63" y1="57" x2="103" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="119" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">21</text><line x1="129" y1="57" x2="169" y2="57" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="80" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
-    <rect x="185" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">22</text><line x1="195" y1="57" x2="235" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="251" y="36" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">23</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="80" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="317" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">24</text><line x1="327" y1="57" x2="367" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="383" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">25</text><line x1="393" y1="57" x2="433" y2="57" stroke="#ea580c" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="80" text-anchor="middle" font-size="10" fill="#ea580c">&#215;5</text>
-    <rect x="449" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">26</text><line x1="459" y1="57" x2="499" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="515" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">27</text><line x1="525" y1="57" x2="565" y2="57" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="80" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
-    <rect x="581" y="36" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">28</text><line x1="591" y1="57" x2="631" y2="57" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="80" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="647" y="36" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">29</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="80" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="53" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">30</text><line x1="63" y1="119" x2="103" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="119" y="98" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">31</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="142" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="185" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">32</text><line x1="195" y1="119" x2="235" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="251" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">33</text><line x1="261" y1="119" x2="301" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
-    <rect x="317" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">34</text><line x1="327" y1="119" x2="367" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="383" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">35</text><line x1="393" y1="119" x2="433" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
-    <rect x="449" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">36</text><line x1="459" y1="119" x2="499" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="515" y="98" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">37</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="142" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="581" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">38</text><line x1="591" y1="119" x2="631" y2="119" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="142" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="647" y="98" width="60" height="52" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">39</text><line x1="657" y1="119" x2="697" y2="119" stroke="#0f766e" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="142" text-anchor="middle" font-size="10" fill="#0f766e">&#215;3</text>
-    <rect x="53" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">40</text><line x1="63" y1="181" x2="103" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="119" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">41</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="185" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">42</text><line x1="195" y1="181" x2="235" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="251" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">43</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="317" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">44</text><line x1="327" y1="181" x2="367" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="383" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#ea580c" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">45</text><line x1="393" y1="181" x2="433" y2="181" stroke="#ea580c" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="204" text-anchor="middle" font-size="10" fill="#ea580c">&#215;5</text>
-    <rect x="449" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">46</text><line x1="459" y1="181" x2="499" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="515" y="160" width="60" height="52" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">47</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="204" text-anchor="middle" font-size="10" fill="#166534">prime</text>
-    <rect x="581" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">48</text><line x1="591" y1="181" x2="631" y2="181" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="204" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
-    <rect x="647" y="160" width="60" height="52" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">49</text><line x1="657" y1="181" x2="697" y2="181" stroke="#dc2626" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="204" text-anchor="middle" font-size="10" fill="#dc2626">&#215;7</text>
-    <rect x="53" y="222" width="60" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">50</text><line x1="63" y1="243" x2="103" y2="243" stroke="#f59e0b" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="266" text-anchor="middle" font-size="10" fill="#b45309">&#215;2</text>
+    <rect x="53" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">20</text><line x1="63" y1="57" x2="103" y2="57" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="80" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="119" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">21</text><line x1="129" y1="57" x2="169" y2="57" stroke="#334155" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="80" text-anchor="middle" font-size="10" fill="#334155">&#215;3</text>
+    <rect x="185" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">22</text><line x1="195" y1="57" x2="235" y2="57" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="80" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="251" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">23</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="80" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="317" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">24</text><line x1="327" y1="57" x2="367" y2="57" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="80" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="383" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">25</text><line x1="393" y1="57" x2="433" y2="57" stroke="#7c3aed" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="80" text-anchor="middle" font-size="10" fill="#7c3aed">&#215;5</text>
+    <rect x="449" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">26</text><line x1="459" y1="57" x2="499" y2="57" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="80" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="515" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">27</text><line x1="525" y1="57" x2="565" y2="57" stroke="#334155" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="80" text-anchor="middle" font-size="10" fill="#334155">&#215;3</text>
+    <rect x="581" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">28</text><line x1="591" y1="57" x2="631" y2="57" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="80" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="647" y="36" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="63" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">29</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="80" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="53" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">30</text><line x1="63" y1="119" x2="103" y2="119" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="142" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="119" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">31</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="142" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="185" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">32</text><line x1="195" y1="119" x2="235" y2="119" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="142" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="251" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">33</text><line x1="261" y1="119" x2="301" y2="119" stroke="#334155" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="142" text-anchor="middle" font-size="10" fill="#334155">&#215;3</text>
+    <rect x="317" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">34</text><line x1="327" y1="119" x2="367" y2="119" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="142" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="383" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">35</text><line x1="393" y1="119" x2="433" y2="119" stroke="#334155" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="142" text-anchor="middle" font-size="10" fill="#334155">&#215;3</text>
+    <rect x="449" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">36</text><line x1="459" y1="119" x2="499" y2="119" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="142" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="515" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">37</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="142" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="581" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">38</text><line x1="591" y1="119" x2="631" y2="119" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="142" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="647" y="98" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="125" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">39</text><line x1="657" y1="119" x2="697" y2="119" stroke="#334155" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="142" text-anchor="middle" font-size="10" fill="#334155">&#215;3</text>
+    <rect x="53" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">40</text><line x1="63" y1="181" x2="103" y2="181" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="204" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="119" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">41</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="149" y="204" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="185" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">42</text><line x1="195" y1="181" x2="235" y2="181" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="204" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="251" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">43</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="281" y="204" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="317" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">44</text><line x1="327" y1="181" x2="367" y2="181" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="347" y="204" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="383" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">45</text><line x1="393" y1="181" x2="433" y2="181" stroke="#7c3aed" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="413" y="204" text-anchor="middle" font-size="10" fill="#7c3aed">&#215;5</text>
+    <rect x="449" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">46</text><line x1="459" y1="181" x2="499" y2="181" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="479" y="204" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="515" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">47</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="204" text-anchor="middle" font-size="10" fill="#1e293b">prime</text>
+    <rect x="581" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">48</text><line x1="591" y1="181" x2="631" y2="181" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="611" y="204" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
+    <rect x="647" y="160" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="187" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">49</text><line x1="657" y1="181" x2="697" y2="181" stroke="#dc2626" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="677" y="204" text-anchor="middle" font-size="10" fill="#dc2626">&#215;7</text>
+    <rect x="53" y="222" width="60" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="249" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">50</text><line x1="63" y1="243" x2="103" y2="243" stroke="#d97706" stroke-width="1.8" opacity="0.85"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="83" y="266" text-anchor="middle" font-size="10" fill="#d97706">&#215;2</text>
     <g font-size="11">
-      <rect x="140" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#f59e0b"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="158" y="238" fill="currentColor" opacity="0.8">retired by 2</text>
-      <rect x="248" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#0f766e"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="238" fill="currentColor" opacity="0.8">by 3</text>
-      <rect x="326" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#ea580c"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="344" y="238" fill="currentColor" opacity="0.8">by 5</text>
-      <rect x="404" y="228" width="12" height="12" rx="3" fill="#fef3c7" stroke="#dc2626"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="238" fill="currentColor" opacity="0.8">by 7</text>
-      <rect x="482" y="228" width="12" height="12" rx="3" fill="#dcfce7" stroke="#16a34a"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="238" fill="currentColor" opacity="0.8">survivor = prime (7 of them)</text>
+      <rect x="140" y="228" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#d97706"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="158" y="238" fill="currentColor" opacity="0.8">retired by 2</text>
+      <rect x="248" y="228" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#334155"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="238" fill="currentColor" opacity="0.8">by 3</text>
+      <rect x="326" y="228" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#7c3aed"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="344" y="238" fill="currentColor" opacity="0.8">by 5</text>
+      <rect x="404" y="228" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#dc2626"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="238" fill="currentColor" opacity="0.8">by 7</text>
+      <rect x="482" y="228" width="12" height="12" rx="3" fill="#e2e8f0" stroke="#2563eb"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="238" fill="currentColor" opacity="0.8">survivor = prime (7 of them)</text>
     </g>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="286" text-anchor="middle" font-size="12" opacity="0.75">45 wears both badges (3 × 15 = 5 × 9); the solution retires it with the fives — every survivor needs only the screens 2, 3, 5, since √47 &lt; 7</text>
   </g>
@@ -1553,37 +1553,37 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six screening rows for 221: the primes 2 3 5 7 11 all miss with their reasons, and 13 hits with 13 times 17 equals 221">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">Testing 221 under the square-root licence: five misses, then the catch at 13</text>
-    <rect x="30" y="40" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
-    <circle cx="68" cy="61" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="40" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.35"/>
+    <circle cx="68" cy="61" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="66" text-anchor="middle" font-size="14" font-weight="700">2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="66" font-size="13">odd — no even factor possible</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="66" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
-    <rect x="30" y="90" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
-    <circle cx="68" cy="111" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="90" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.35"/>
+    <circle cx="68" cy="111" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="116" text-anchor="middle" font-size="14" font-weight="700">3</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="116" font-size="13">digit sum 2 + 2 + 1 = 5, not a multiple of 3</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="116" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
-    <rect x="30" y="140" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
-    <circle cx="68" cy="161" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="140" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.35"/>
+    <circle cx="68" cy="161" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="166" text-anchor="middle" font-size="14" font-weight="700">5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="166" font-size="13">tail digit 1 — no factor 5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="166" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
-    <rect x="30" y="190" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
-    <circle cx="68" cy="211" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="190" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.35"/>
+    <circle cx="68" cy="211" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="216" text-anchor="middle" font-size="14" font-weight="700">7</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="216" font-size="13">221 = 7 × 31 + 4, remainder 4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="216" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
-    <rect x="30" y="240" width="700" height="42" rx="8" fill="#ffedd5" opacity="0.35"/>
-    <circle cx="68" cy="261" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="240" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.35"/>
+    <circle cx="68" cy="261" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="266" text-anchor="middle" font-size="14" font-weight="700">11</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="266" font-size="13">alternating sum 1 − 2 + 2 − 2 = −1</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="266" text-anchor="end" font-size="12" font-weight="700" fill="#dc2626">miss</text>
-    <rect x="30" y="290" width="700" height="42" rx="8" fill="#dcfce7" opacity="0.55"/>
-    <rect x="30" y="290" width="700" height="42" rx="8" fill="none" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="68" cy="311" r="16" fill="#ffedd5" stroke="#ea580c" stroke-width="1.4"/>
+    <rect x="30" y="290" width="700" height="42" rx="8" fill="#e2e8f0" opacity="0.55"/>
+    <rect x="30" y="290" width="700" height="42" rx="8" fill="none" stroke="#2563eb" stroke-width="1.5"/>
+    <circle cx="68" cy="311" r="16" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="68" y="316" text-anchor="middle" font-size="14" font-weight="700">13</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="316" font-size="13">221 = 13 × 17 — the factor hides at the last candidate</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="316" text-anchor="end" font-size="12" font-weight="700" fill="#166534">HIT</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="712" y="316" text-anchor="end" font-size="12" font-weight="700" fill="#1e293b">HIT</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="354" text-anchor="middle" font-size="12" opacity="0.75">14&#178; = 196 &lt; 221 &lt; 225 = 15&#178;: the licence stops the search at 14 — and the caught pair 13 × 17 straddles √221 ≈ 14.87</text>
   </g>
 </svg>`,
@@ -1611,45 +1611,45 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels showing 84 as 2 squared times 3 times 7 and 126 as 2 times 3 squared times 7, with the shared atoms ringed and the shared product 42 below">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" text-anchor="middle" font-size="14" font-weight="700">Two roads to the atoms — the ringed ones are shared, at the smaller exponent</text>
-    <rect x="30" y="40" width="330" height="190" rx="10" fill="#ffedd5" opacity="0.35"/>
-    <rect x="400" y="40" width="330" height="190" rx="10" fill="#ffedd5" opacity="0.35"/>
+    <rect x="30" y="40" width="330" height="190" rx="10" fill="#e2e8f0" opacity="0.35"/>
+    <rect x="400" y="40" width="330" height="190" rx="10" fill="#e2e8f0" opacity="0.35"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="76" text-anchor="middle" font-size="20" font-weight="700">84</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="100" text-anchor="middle" font-size="14">84 = 2&#178; × 3 × 7</text>
     <rect x="47" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="75" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
-    <circle cx="75" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="75" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
 
     <rect x="127" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
 
     <rect x="207" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
-    <circle cx="235" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="235" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
 
     <rect x="287" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="315" y="158" text-anchor="middle" font-size="16" font-weight="700">7</text>
-    <circle cx="315" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="315" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="195" y="208" text-anchor="middle" font-size="11" opacity="0.75">rings: 2&#185;, 3&#185;, 7&#185; — the smaller exponents</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="76" text-anchor="middle" font-size="20" font-weight="700">126</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="100" text-anchor="middle" font-size="14">126 = 2 × 3&#178; × 7</text>
     <rect x="417" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="158" text-anchor="middle" font-size="16" font-weight="700">2</text>
-    <circle cx="445" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="445" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
 
     <rect x="497" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="525" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
-    <circle cx="525" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="525" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
 
     <rect x="577" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="158" text-anchor="middle" font-size="16" font-weight="700">3</text>
 
     <rect x="657" y="124" width="56" height="56" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="685" y="158" text-anchor="middle" font-size="16" font-weight="700">7</text>
-    <circle cx="685" cy="152" r="25" fill="none" stroke="#0f766e" stroke-width="2"/>
+    <circle cx="685" cy="152" r="25" fill="none" stroke="#334155" stroke-width="2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="208" text-anchor="middle" font-size="11" opacity="0.75">rings: 2&#185;, 3&#185;, 7&#185; — the smaller exponents</text>
-    <path d="M195 240 C 195 252, 320 246, 366 258" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
-    <path d="M565 240 C 565 252, 440 246, 394 258" fill="none" stroke="#0f766e" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">shared atoms: 2 × 3 × 7 = 42 — the greatest common factor</text>
+    <path d="M195 240 C 195 252, 320 246, 366 258" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
+    <path d="M565 240 C 565 252, 440 246, 394 258" fill="none" stroke="#334155" stroke-width="1.3" stroke-dasharray="5 4" opacity="0.8"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="284" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">shared atoms: 2 × 3 × 7 = 42 — the greatest common factor</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="308" text-anchor="middle" font-size="13" opacity="0.8">84 = 2 × 42 and 126 = 3 × 42, and 42 is the largest number that divides both</text>
   </g>
 </svg>`,
@@ -1689,13 +1689,13 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staircase of five blocks labelled 7 to the powers 0 through 4 with values 1, 7, 49, 343 and 2401, connected by an arrow labelled multiply by 7 at every step">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="22" text-anchor="middle" font-size="14" font-weight="700">2,401 = 7&#8308;: one atom at every level — no tree, five divisors</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="56" text-anchor="middle" font-size="13" fill="#0f766e">the five levels are the five divisors: (4 + 1) = 5 — and a square&#39;s divisor count is odd</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="56" text-anchor="middle" font-size="13" fill="#334155">the five levels are the five divisors: (4 + 1) = 5 — and a square&#39;s divisor count is odd</text>
     <g>
-      <rect x="40" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-      <rect x="155" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-      <rect x="270" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-      <rect x="385" y="80" width="100" height="150" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-      <rect x="500" y="80" width="100" height="150" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+      <rect x="40" y="80" width="100" height="150" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="155" y="80" width="100" height="150" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="270" y="80" width="100" height="150" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="385" y="80" width="100" height="150" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+      <rect x="500" y="80" width="100" height="150" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
     </g>
     <g text-anchor="middle">
       <g font-size="16" font-weight="700">
@@ -1705,9 +1705,9 @@ export const chapter03: Chapter = {
         <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="150">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="150">7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="150">49</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="435" y="150">343</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="150">2,401</text>
       </g>
     </g>
-    <line x1="40" y1="260" x2="596" y2="260" stroke="#16a34a" stroke-width="1.5"/>
-    <polygon points="604,260 592,255 592,265" fill="#16a34a"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="286" text-anchor="middle" font-size="12" fill="#166534">multiply by 7 at every step</text>
+    <line x1="40" y1="260" x2="596" y2="260" stroke="#2563eb" stroke-width="1.5"/>
+    <polygon points="604,260 592,255 592,265" fill="#2563eb"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="286" text-anchor="middle" font-size="12" fill="#1e293b">multiply by 7 at every step</text>
   </g>
 </svg>`,
                     },
@@ -1737,19 +1737,19 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="22" text-anchor="middle" font-size="14" font-weight="700">The divisors of 96 as the atom grid: 2-powers across, 3-factors down</text>
     <rect x="30" y="48" width="96" height="36" rx="8" fill="none" stroke="currentColor" stroke-width="1" opacity="0.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="72" text-anchor="middle" font-size="13" opacity="0.6">&#215;</text>
-    <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2">
+    <g fill="#e2e8f0" stroke="#d97706" stroke-width="1.2">
       <rect x="134" y="48" width="86" height="36" rx="8"/><rect x="222" y="48" width="86" height="36" rx="8"/>
       <rect x="310" y="48" width="86" height="36" rx="8"/><rect x="398" y="48" width="86" height="36" rx="8"/>
       <rect x="486" y="48" width="86" height="36" rx="8"/><rect x="574" y="48" width="86" height="36" rx="8"/>
     </g>
-    <g text-anchor="middle" font-size="14" font-weight="700" fill="#b45309">
+    <g text-anchor="middle" font-size="14" font-weight="700" fill="#d97706">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="72">2&#8300;</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="265" y="72">2&#185;</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="72">2&#178;</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="72">2&#179;</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="72">2&#8308;</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="617" y="72">2&#8309;</text>
     </g>
-    <rect x="30" y="96" width="96" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
-    <rect x="30" y="164" width="96" height="56" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.2"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">3&#8300;</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#ea580c">3&#185;</text>
+    <rect x="30" y="96" width="96" height="56" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>
+    <rect x="30" y="164" width="96" height="56" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.2"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">3&#8300;</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="198" text-anchor="middle" font-size="14" font-weight="700" fill="#7c3aed">3&#185;</text>
     <g fill="#ffffff" stroke="currentColor" stroke-width="1" opacity="0.9">
       <rect x="134" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/><rect x="222" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/>
       <rect x="310" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/><rect x="398" y="96" width="86" height="56" rx="8" opacity="1" stroke-opacity="0.35"/>
@@ -1759,7 +1759,7 @@ export const chapter03: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="130">1</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="265" y="130">2</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="130">4</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="130">8</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="130">16</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="617" y="130">32</text>
     </g>
-    <g fill="#ffedd5" fill-opacity="0.5" stroke="#ea580c" stroke-width="1.1">
+    <g fill="#e2e8f0" fill-opacity="0.5" stroke="#7c3aed" stroke-width="1.1">
       <rect x="134" y="164" width="86" height="56" rx="8"/><rect x="222" y="164" width="86" height="56" rx="8"/>
       <rect x="310" y="164" width="86" height="56" rx="8"/><rect x="398" y="164" width="86" height="56" rx="8"/>
       <rect x="486" y="164" width="86" height="56" rx="8"/><rect x="574" y="164" width="86" height="56" rx="8"/>
@@ -1768,7 +1768,7 @@ export const chapter03: Chapter = {
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="198">3</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="265" y="198">6</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="198">12</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441" y="198">24</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529" y="198">48</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="617" y="198">96</text>
     </g>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">(5 + 1)(1 + 1) = 12 divisors</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="250" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">(5 + 1)(1 + 1) = 12 divisors</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="274" text-anchor="middle" font-size="12" opacity="0.75">each cell = one 2-power × one 3-factor — the count is predicted before any listing</text>
   </g>
 </svg>`,
@@ -2306,10 +2306,10 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 252" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Factor chips for 36 (nine chips) and 54 (eight chips); the six common chips 1 2 3 6 9 18 are highlighted green, and a green band states the shared list, HCF 18, and that the divisors of 18 are exactly that circled list">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="14" font-weight="700">The factors of 36 and of 54, side by side</text>
-    <rect x="20" y="46" width="56" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="20" y="46" width="56" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="72" text-anchor="middle" font-size="16" font-weight="700">36</text><rect x="88" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="88" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">1</text><rect x="140" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="140" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">2</text><rect x="192" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="192" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">3</text><rect x="244" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="244" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="72" text-anchor="middle" font-size="16" font-weight="700">4</text><rect x="296" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="296" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">6</text><rect x="348" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="348" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">9</text><rect x="400" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="400" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="72" text-anchor="middle" font-size="16" font-weight="700">12</text><rect x="452" y="46" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="452" y="46" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">18</text><rect x="504" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="504" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="526" y="72" text-anchor="middle" font-size="16" font-weight="700">36</text><rect x="20" y="106" width="56" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="20" y="106" width="56" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="132" text-anchor="middle" font-size="16" font-weight="700">54</text><rect x="88" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="88" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">1</text><rect x="140" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="140" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">2</text><rect x="192" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="192" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">3</text><rect x="244" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="244" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">6</text><rect x="296" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="296" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">9</text><rect x="348" y="106" width="44" height="40" rx="8" fill="#dcfce7"/><rect x="348" y="106" width="44" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#166534">18</text><rect x="400" y="106" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="400" y="106" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="132" text-anchor="middle" font-size="16" font-weight="700">27</text><rect x="452" y="106" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="452" y="106" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="132" text-anchor="middle" font-size="16" font-weight="700">54</text>
-    <rect x="20" y="166" width="720" height="76" rx="8" fill="#dcfce7" opacity="0.35"/><rect x="20" y="166" width="720" height="76" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">shared: 1 · 2 · 3 · 6 · 9 · 18 — the HCF is 18</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="220" text-anchor="middle" font-size="12.5" fill="#166534" opacity="0.85">and the divisors of 18 are exactly 1, 2, 3, 6, 9, 18 — the circled list is complete</text>
+    <rect x="20" y="46" width="56" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="20" y="46" width="56" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="72" text-anchor="middle" font-size="16" font-weight="700">36</text><rect x="88" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="88" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">1</text><rect x="140" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="140" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">2</text><rect x="192" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="192" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">3</text><rect x="244" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="244" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="72" text-anchor="middle" font-size="16" font-weight="700">4</text><rect x="296" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="296" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">6</text><rect x="348" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="348" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">9</text><rect x="400" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="400" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="72" text-anchor="middle" font-size="16" font-weight="700">12</text><rect x="452" y="46" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="452" y="46" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="72" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">18</text><rect x="504" y="46" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="504" y="46" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="526" y="72" text-anchor="middle" font-size="16" font-weight="700">36</text><rect x="20" y="106" width="56" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="20" y="106" width="56" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="48" y="132" text-anchor="middle" font-size="16" font-weight="700">54</text><rect x="88" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="88" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">1</text><rect x="140" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="140" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">2</text><rect x="192" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="192" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">3</text><rect x="244" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="244" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="266" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">6</text><rect x="296" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="296" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">9</text><rect x="348" y="106" width="44" height="40" rx="8" fill="#e2e8f0"/><rect x="348" y="106" width="44" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="132" text-anchor="middle" font-size="16" font-weight="700" fill="#1e293b">18</text><rect x="400" y="106" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="400" y="106" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="422" y="132" text-anchor="middle" font-size="16" font-weight="700">27</text><rect x="452" y="106" width="44" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="452" y="106" width="44" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="474" y="132" text-anchor="middle" font-size="16" font-weight="700">54</text>
+    <rect x="20" y="166" width="720" height="76" rx="8" fill="#e2e8f0" opacity="0.35"/><rect x="20" y="166" width="720" height="76" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="194" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">shared: 1 · 2 · 3 · 6 · 9 · 18 — the HCF is 18</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="220" text-anchor="middle" font-size="12.5" fill="#1e293b" opacity="0.85">and the divisors of 18 are exactly 1, 2, 3, 6, 9, 18 — the circled list is complete</text>
   </g>
 </svg>`,
                     },
@@ -2344,9 +2344,9 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three lanes for the atoms route: 36 and 84 share 2 and 3 at the minimum powers, HCF 12; 34 and 102 share everything of 34, HCF 34; 27 and 63 share 3 at the minimum power 2, HCF 9; a prime missing from one side caps at 0">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="14" font-weight="700">The atoms route, three pairs — the smaller cap wins</text>
-    <rect x="20" y="44" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="44" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="72" text-anchor="start" font-size="14.5">36 = 2² × 3²   ·   84 = 2² × 3 × 7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="100" text-anchor="start" font-size="12.5" opacity="0.8">2: min(2, 2) = 2  ·  3: min(2, 1) = 1</text><line x1="460" y1="80" x2="496" y2="80" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,75 508,80 496,85" fill="currentColor" opacity="0.6"/><rect x="520" y="60" width="200" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="520" y="60" width="200" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">HCF = 2² × 3 = 12</text>
-    <rect x="20" y="128" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="128" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="156" text-anchor="start" font-size="14.5">34 = 2 × 17   ·   102 = 2 × 3 × 17</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="184" text-anchor="start" font-size="12.5" opacity="0.8">everything of 34 is shared — 102 = 3 × 34</text><line x1="460" y1="164" x2="496" y2="164" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,159 508,164 496,169" fill="currentColor" opacity="0.6"/><rect x="520" y="144" width="200" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="520" y="144" width="200" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">HCF = 34</text>
-    <rect x="20" y="212" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="212" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="240" text-anchor="start" font-size="14.5">27 = 3³   ·   63 = 3² × 7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="268" text-anchor="start" font-size="12.5" opacity="0.8">3: min(3, 2) = 2  ·  7: min(0, 1) = 0</text><line x1="460" y1="248" x2="496" y2="248" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,243 508,248 496,253" fill="currentColor" opacity="0.6"/><rect x="520" y="228" width="200" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="520" y="228" width="200" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#b45309">HCF = 3² = 9</text>
+    <rect x="20" y="44" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="44" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="72" text-anchor="start" font-size="14.5">36 = 2² × 3²   ·   84 = 2² × 3 × 7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="100" text-anchor="start" font-size="12.5" opacity="0.8">2: min(2, 2) = 2  ·  3: min(2, 1) = 1</text><line x1="460" y1="80" x2="496" y2="80" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,75 508,80 496,85" fill="currentColor" opacity="0.6"/><rect x="520" y="60" width="200" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="520" y="60" width="200" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="85" text-anchor="middle" font-size="15" font-weight="700" fill="#d97706">HCF = 2² × 3 = 12</text>
+    <rect x="20" y="128" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="128" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="156" text-anchor="start" font-size="14.5">34 = 2 × 17   ·   102 = 2 × 3 × 17</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="184" text-anchor="start" font-size="12.5" opacity="0.8">everything of 34 is shared — 102 = 3 × 34</text><line x1="460" y1="164" x2="496" y2="164" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,159 508,164 496,169" fill="currentColor" opacity="0.6"/><rect x="520" y="144" width="200" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="520" y="144" width="200" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="169" text-anchor="middle" font-size="15" font-weight="700" fill="#d97706">HCF = 34</text>
+    <rect x="20" y="212" width="720" height="72" rx="10" fill="currentColor" opacity="0.04"/><rect x="20" y="212" width="720" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="240" text-anchor="start" font-size="14.5">27 = 3³   ·   63 = 3² × 7</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="268" text-anchor="start" font-size="12.5" opacity="0.8">3: min(3, 2) = 2  ·  7: min(0, 1) = 0</text><line x1="460" y1="248" x2="496" y2="248" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="496,243 508,248 496,253" fill="currentColor" opacity="0.6"/><rect x="520" y="228" width="200" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="520" y="228" width="200" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="253" text-anchor="middle" font-size="15" font-weight="700" fill="#d97706">HCF = 3² = 9</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="302" text-anchor="middle" font-size="12" opacity="0.7">a prime missing from either side caps at 0 and stays home</text>
   </g>
 </svg>`,
@@ -2376,17 +2376,17 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="68" text-anchor="middle" font-weight="700">the ladder for (105, 70)</text>
     <rect x="44" y="84" width="372" height="34" rx="8" fill="currentColor" opacity="0.06"/><rect x="44" y="84" width="372" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="106" text-anchor="middle" font-size="14">105 = 1 × 70 + 35</text>
-    <rect x="44" y="128" width="372" height="34" rx="8" fill="#dcfce7" opacity="0.5"/><rect x="44" y="128" width="372" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">70 = 2 × 35 + 0 — last nonzero remainder 35</text>
+    <rect x="44" y="128" width="372" height="34" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="44" y="128" width="372" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">70 = 2 × 35 + 0 — last nonzero remainder 35</text>
     <line x1="444" y1="119" x2="464" y2="119" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="464,114 476,119 464,124" fill="currentColor" opacity="0.6"/>
     <rect x="480" y="44" width="260" height="150" rx="10" fill="currentColor" opacity="0.04"/><rect x="480" y="44" width="260" height="150" rx="10" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="68" text-anchor="middle" font-weight="700">fold in 175</text>
     <rect x="502" y="84" width="216" height="34" rx="8" fill="currentColor" opacity="0.06"/><rect x="502" y="84" width="216" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="106" text-anchor="middle" font-size="13.5">175 = 5 × 35 (exact)</text>
-    <rect x="502" y="128" width="216" height="34" rx="8" fill="#dcfce7" opacity="0.5"/><rect x="502" y="128" width="216" height="34" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">HCF = 35</text>
-    <rect x="20" y="214" width="720" height="56" rx="8" fill="#fef3c7" opacity="0.35"/><rect x="20" y="214" width="720" height="56" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="238" text-anchor="middle" fill="#b45309">atoms agree: 70 = 2 × 5 × 7 · 105 = 3 × 5 × 7 · 175 = 5² × 7 — shared part 5 × 7 = 35</text>
+    <rect x="502" y="128" width="216" height="34" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="502" y="128" width="216" height="34" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="610" y="150" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">HCF = 35</text>
+    <rect x="20" y="214" width="720" height="56" rx="8" fill="#e2e8f0" opacity="0.35"/><rect x="20" y="214" width="720" height="56" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="238" text-anchor="middle" fill="#d97706">atoms agree: 70 = 2 × 5 × 7 · 105 = 3 × 5 × 7 · 175 = 5² × 7 — shared part 5 × 7 = 35</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258" text-anchor="middle" font-size="11.5" opacity="0.8">the fold preserves the common divisors — the swap lemma at work; order never matters</text>
   </g>
 </svg>`,
@@ -2453,10 +2453,10 @@ export const chapter03: Chapter = {
                       svg: `<svg viewBox="0 0 760 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three rows: 689 minus 5 gives 684, 1,124 minus 8 gives 1,116, 1,706 minus 14 gives 1,692; the leftovers carry atoms 2 squared x 3 squared times 19, 31 and 47; green band: shared atoms 2 squared x 3 squared, the greatest number is 36, with the full rebuild rows">
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="14" font-weight="700">Subtract each remainder, then take the HCF of the leftovers</text>
-    <rect x="30" y="44" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="44" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="69" text-anchor="middle" font-size="15" font-weight="700">689</text><rect x="150" y="44" width="64" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="150" y="44" width="64" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="69" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">− 5</text><line x1="226" y1="64" x2="250" y2="64" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,59 262,64 250,69" fill="currentColor" opacity="0.6"/><rect x="270" y="44" width="130" height="40" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="270" y="44" width="130" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">684</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="69" text-anchor="start" font-size="12.5">= 2² × 3² × 19</text><rect x="30" y="100" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="100" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="125" text-anchor="middle" font-size="15" font-weight="700">1,124</text><rect x="150" y="100" width="64" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="150" y="100" width="64" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="125" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">− 8</text><line x1="226" y1="120" x2="250" y2="120" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,115 262,120 250,125" fill="currentColor" opacity="0.6"/><rect x="270" y="100" width="130" height="40" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="270" y="100" width="130" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1,116</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="125" text-anchor="start" font-size="12.5">= 2² × 3² × 31</text><rect x="30" y="156" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="156" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="181" text-anchor="middle" font-size="15" font-weight="700">1,706</text><rect x="150" y="156" width="64" height="40" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="150" y="156" width="64" height="40" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="181" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">− 14</text><line x1="226" y1="176" x2="250" y2="176" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,171 262,176 250,181" fill="currentColor" opacity="0.6"/><rect x="270" y="156" width="130" height="40" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="270" y="156" width="130" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">1,692</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="181" text-anchor="start" font-size="12.5">= 2² × 3² × 47</text>
-    <rect x="20" y="216" width="720" height="96" rx="8" fill="#dcfce7" opacity="0.3"/><rect x="20" y="216" width="720" height="96" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">shared atoms 2² × 3² — the greatest number is 36</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-size="12" fill="#166534" opacity="0.85">rebuild: 689 = 19 × 36 + 5 · 1,124 = 31 × 36 + 8 · 1,706 = 47 × 36 + 14</text>
+    <rect x="30" y="44" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="44" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="69" text-anchor="middle" font-size="15" font-weight="700">689</text><rect x="150" y="44" width="64" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="150" y="44" width="64" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="69" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">− 5</text><line x1="226" y1="64" x2="250" y2="64" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,59 262,64 250,69" fill="currentColor" opacity="0.6"/><rect x="270" y="44" width="130" height="40" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="270" y="44" width="130" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="69" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">684</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="69" text-anchor="start" font-size="12.5">= 2² × 3² × 19</text><rect x="30" y="100" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="100" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="125" text-anchor="middle" font-size="15" font-weight="700">1,124</text><rect x="150" y="100" width="64" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="150" y="100" width="64" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="125" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">− 8</text><line x1="226" y1="120" x2="250" y2="120" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,115 262,120 250,125" fill="currentColor" opacity="0.6"/><rect x="270" y="100" width="130" height="40" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="270" y="100" width="130" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="125" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">1,116</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="125" text-anchor="start" font-size="12.5">= 2² × 3² × 31</text><rect x="30" y="156" width="110" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="30" y="156" width="110" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="181" text-anchor="middle" font-size="15" font-weight="700">1,706</text><rect x="150" y="156" width="64" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="150" y="156" width="64" height="40" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="182" y="181" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">− 14</text><line x1="226" y1="176" x2="250" y2="176" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="250,171 262,176 250,181" fill="currentColor" opacity="0.6"/><rect x="270" y="156" width="130" height="40" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="270" y="156" width="130" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="335" y="181" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">1,692</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="181" text-anchor="start" font-size="12.5">= 2² × 3² × 47</text>
+    <rect x="20" y="216" width="720" height="96" rx="8" fill="#e2e8f0" opacity="0.3"/><rect x="20" y="216" width="720" height="96" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">shared atoms 2² × 3² — the greatest number is 36</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-size="12" fill="#1e293b" opacity="0.85">rebuild: 689 = 19 × 36 + 5 · 1,124 = 31 × 36 + 8 · 1,706 = 47 × 36 + 14</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="294" text-anchor="middle" font-size="11.5" opacity="0.7">the quotients 19, 31, 47 are prime — no larger common divisor can exist</text>
   </g>
 </svg>`,
@@ -2489,13 +2489,13 @@ export const chapter03: Chapter = {
     <rect x="376" y="84" width="150" height="40" rx="8" fill="currentColor" opacity="0.06"/><rect x="376" y="84" width="150" height="40" rx="8" fill="none" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="109" text-anchor="middle" font-size="13.5">427 − 152 = 275</text>
     <line x1="528" y1="104" x2="538" y2="104" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="538,99 550,104 538,109" fill="currentColor" opacity="0.6"/>
-    <rect x="556" y="84" width="160" height="40" rx="8" fill="#dcfce7" opacity="0.5"/><rect x="556" y="84" width="160" height="40" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="109" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">HCF = 25</text>
+    <rect x="556" y="84" width="160" height="40" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="556" y="84" width="160" height="40" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="636" y="109" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">HCF = 25</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="148" text-anchor="middle" font-size="12">125 = 5³ · 150 = 2 × 3 × 5² · 275 = 5² × 11 — only 5² is shared</text>
-    <rect x="20" y="182" width="720" height="112" rx="8" fill="#fef3c7" opacity="0.35"/><rect x="20" y="182" width="720" height="112" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="206" text-anchor="start" font-weight="700" fill="#b45309">divide back to recover the secret remainder</text>
+    <rect x="20" y="182" width="720" height="112" rx="8" fill="#e2e8f0" opacity="0.35"/><rect x="20" y="182" width="720" height="112" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="44" y="206" text-anchor="start" font-weight="700" fill="#d97706">divide back to recover the secret remainder</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" text-anchor="middle" font-size="12.5">152 = 6 × 25 + 2 · 277 = 11 × 25 + 2 · 427 = 17 × 25 + 2</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#b45309">the common remainder was 2 — hidden all along</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="256" text-anchor="middle" font-size="12.5" font-weight="700" fill="#d97706">the common remainder was 2 — hidden all along</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="280" text-anchor="middle" font-size="11.5" opacity="0.8">s cancels: x − y = d(q₁ − q₂) — the difference never mentions s</text>
   </g>
 </svg>`,
@@ -2526,10 +2526,10 @@ export const chapter03: Chapter = {
   <g font-size="13" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" text-anchor="middle" font-size="14" font-weight="700">Twelve times a coprime split of 13</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="46" text-anchor="middle" font-size="12.5" opacity="0.8">12a + 12b = 156 forces a + b = 13 — prime, so every split is automatically coprime</text>
-    <rect x="30" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="30" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">1 + 12</text><line x1="85" y1="102" x2="85" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="80,110 85,118 90,110" fill="currentColor" opacity="0.6"/><rect x="30" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="30" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(12, 144)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="178" text-anchor="middle" font-size="11" opacity="0.7">12 + 144 = 156</text><rect x="152" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="152" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">2 + 11</text><line x1="207" y1="102" x2="207" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="202,110 207,118 212,110" fill="currentColor" opacity="0.6"/><rect x="152" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="152" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(24, 132)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="178" text-anchor="middle" font-size="11" opacity="0.7">24 + 132 = 156</text><rect x="274" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="274" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">3 + 10</text><line x1="329" y1="102" x2="329" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="324,110 329,118 334,110" fill="currentColor" opacity="0.6"/><rect x="274" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="274" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(36, 120)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="178" text-anchor="middle" font-size="11" opacity="0.7">36 + 120 = 156</text><rect x="396" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="396" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">4 + 9</text><line x1="451" y1="102" x2="451" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="446,110 451,118 456,110" fill="currentColor" opacity="0.6"/><rect x="396" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="396" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(48, 108)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="178" text-anchor="middle" font-size="11" opacity="0.7">48 + 108 = 156</text><rect x="518" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="518" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">5 + 8</text><line x1="573" y1="102" x2="573" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="568,110 573,118 578,110" fill="currentColor" opacity="0.6"/><rect x="518" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="518" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(60, 96)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="178" text-anchor="middle" font-size="11" opacity="0.7">60 + 96 = 156</text><rect x="640" y="62" width="110" height="36" rx="8" fill="#fef3c7" opacity="0.5"/><rect x="640" y="62" width="110" height="36" rx="8" fill="none" stroke="#f59e0b" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b45309">6 + 7</text><line x1="695" y1="102" x2="695" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="690,110 695,118 700,110" fill="currentColor" opacity="0.6"/><rect x="640" y="122" width="110" height="36" rx="8" fill="#dcfce7" opacity="0.45"/><rect x="640" y="122" width="110" height="36" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">(72, 84)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="178" text-anchor="middle" font-size="11" opacity="0.7">72 + 84 = 156</text>
-    <rect x="20" y="200" width="720" height="84" rx="8" fill="#dcfce7" opacity="0.3"/><rect x="20" y="200" width="720" height="84" rx="8" fill="none" stroke="#16a34a" stroke-width="1.4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">six pairs, each with HCF exactly 12 and sum 156</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252" text-anchor="middle" font-size="12" fill="#166534" opacity="0.85">gcd(12a, 12b) = 12 × gcd(a, b) = 12 — the split's coprimality guarantees it</text>
+    <rect x="30" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="30" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">1 + 12</text><line x1="85" y1="102" x2="85" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="80,110 85,118 90,110" fill="currentColor" opacity="0.6"/><rect x="30" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="30" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(12, 144)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="85" y="178" text-anchor="middle" font-size="11" opacity="0.7">12 + 144 = 156</text><rect x="152" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="152" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">2 + 11</text><line x1="207" y1="102" x2="207" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="202,110 207,118 212,110" fill="currentColor" opacity="0.6"/><rect x="152" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="152" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(24, 132)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="207" y="178" text-anchor="middle" font-size="11" opacity="0.7">24 + 132 = 156</text><rect x="274" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="274" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">3 + 10</text><line x1="329" y1="102" x2="329" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="324,110 329,118 334,110" fill="currentColor" opacity="0.6"/><rect x="274" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="274" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(36, 120)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="329" y="178" text-anchor="middle" font-size="11" opacity="0.7">36 + 120 = 156</text><rect x="396" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="396" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">4 + 9</text><line x1="451" y1="102" x2="451" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="446,110 451,118 456,110" fill="currentColor" opacity="0.6"/><rect x="396" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="396" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(48, 108)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="451" y="178" text-anchor="middle" font-size="11" opacity="0.7">48 + 108 = 156</text><rect x="518" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="518" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">5 + 8</text><line x1="573" y1="102" x2="573" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="568,110 573,118 578,110" fill="currentColor" opacity="0.6"/><rect x="518" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="518" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(60, 96)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573" y="178" text-anchor="middle" font-size="11" opacity="0.7">60 + 96 = 156</text><rect x="640" y="62" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.5"/><rect x="640" y="62" width="110" height="36" rx="8" fill="none" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="84" text-anchor="middle" font-size="13.5" font-weight="700" fill="#d97706">6 + 7</text><line x1="695" y1="102" x2="695" y2="110" stroke="currentColor" stroke-width="1.4" opacity="0.6"/><polygon points="690,110 695,118 700,110" fill="currentColor" opacity="0.6"/><rect x="640" y="122" width="110" height="36" rx="8" fill="#e2e8f0" opacity="0.45"/><rect x="640" y="122" width="110" height="36" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="144" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">(72, 84)</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="695" y="178" text-anchor="middle" font-size="11" opacity="0.7">72 + 84 = 156</text>
+    <rect x="20" y="200" width="720" height="84" rx="8" fill="#e2e8f0" opacity="0.3"/><rect x="20" y="200" width="720" height="84" rx="8" fill="none" stroke="#2563eb" stroke-width="1.4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="228" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">six pairs, each with HCF exactly 12 and sum 156</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252" text-anchor="middle" font-size="12" fill="#1e293b" opacity="0.85">gcd(12a, 12b) = 12 × gcd(a, b) = 12 — the split's coprimality guarantees it</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" text-anchor="middle" font-size="11.5" opacity="0.7">completeness: any solution is 12a, 12b with a + b = 13, and a < b gives six splits — no seventh</text>
   </g>
 </svg>`,
@@ -2689,9 +2689,9 @@ export const chapter03: Chapter = {
             'The Venn picture Lesson 3.3 left unfinished, now read for the LCM. The overlap holds the shared atoms 2⁴ × 3 = 48 — the HCF. The 96-only territory holds one more 2; the 720-only territory holds 3 and 5. The LCM is the whole union — 48 × 2 × 15 = 1,440 — and it divides back exactly: 1,440 = 15 × 96 = 2 × 720.',
           svg: `<svg viewBox="0 0 760 462" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn picture of the LCM of 96 and 720: the overlap 2 to the 4 times 3 equals 48 is the HCF, the left-only territory holds one more 2, the right-only territory holds 3 and 5, and the union product 48 times 2 times 15 equals 1,440 is the LCM">
   <defs><clipPath id="rightc"><circle cx="490" cy="200" r="148"/></clipPath></defs>
-  <circle cx="270" cy="200" r="148" fill="#fef3c7" opacity="0.55"/>
-  <circle cx="270" cy="200" r="148" fill="#f59e0b" clip-path="url(#rightc)" opacity="0.30"/>
-  <circle cx="490" cy="200" r="148" fill="#ffedd5" opacity="0.55"/>
+  <circle cx="270" cy="200" r="148" fill="#e2e8f0" opacity="0.55"/>
+  <circle cx="270" cy="200" r="148" fill="#d97706" clip-path="url(#rightc)" opacity="0.30"/>
+  <circle cx="490" cy="200" r="148" fill="#e2e8f0" opacity="0.55"/>
   <circle cx="270" cy="200" r="148" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
   <circle cx="490" cy="200" r="148" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.7"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="44" font-size="14" font-weight="700" text-anchor="middle">96 = 2⁵ × 3</text>
@@ -2705,19 +2705,19 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="245" font-size="14" font-weight="700" text-anchor="middle">3 and 5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="270" font-size="13" text-anchor="middle">= 15</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="292" font-size="11" text-anchor="middle" opacity="0.7">(720 alone)</text>
-  <rect x="76.0" y="360" width="108" height="44" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+  <rect x="76.0" y="360" width="108" height="44" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.6" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="388" font-size="17" font-weight="700" text-anchor="middle">48</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="422" font-size="11" text-anchor="middle" opacity="0.8">overlap</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="192.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
-  <rect x="246.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+  <rect x="246.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="388" font-size="17" font-weight="700" text-anchor="middle">2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="422" font-size="11" text-anchor="middle" opacity="0.8">96 alone</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="362.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
-  <rect x="404.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#0f766e" stroke-width="1.6" opacity="0.9"/>
+  <rect x="404.0" y="360" width="108" height="44" rx="10" fill="#ffffff" stroke="#334155" stroke-width="1.6" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="458" y="388" font-size="17" font-weight="700" text-anchor="middle">15</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="458" y="422" font-size="11" text-anchor="middle" opacity="0.8">720 alone</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520.0" y="388" font-size="16" font-weight="700" text-anchor="middle">×</text>
-  <rect x="562.0" y="360" width="108" height="44" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6" opacity="0.9"/>
+  <rect x="562.0" y="360" width="108" height="44" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.6" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="388" font-size="17" font-weight="700" text-anchor="middle">1,440</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="422" font-size="11" text-anchor="middle" opacity="0.8">the LCM</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="554.0" y="388" font-size="16" font-weight="700" text-anchor="middle">=</text>
@@ -2986,49 +2986,49 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="588.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">40</text>
   <line x1="720.0" y1="195" x2="720.0" y2="201" stroke="currentColor" stroke-width="1.2" opacity="0.7"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720.0" y="219" font-size="11" text-anchor="middle" opacity="0.8">50</text>
-  <circle cx="112.8" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="165.6" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="218.4" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="271.2" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="324.0" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="376.8" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="429.6" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="482.4" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="535.2" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="588.0" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="640.8" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="693.6" cy="169" r="5" fill="#f59e0b"/>
-  <circle cx="139.2" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="218.4" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="297.6" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="376.8" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="456.0" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="535.2" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="614.4" cy="233" r="5" fill="#0f766e"/>
-  <circle cx="693.6" cy="233" r="5" fill="#0f766e"/>
-  <line x1="218.4" y1="175" x2="218.4" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
-  <ellipse cx="218.4" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <rect x="196.4" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <circle cx="112.8" cy="169" r="5" fill="#d97706"/>
+  <circle cx="165.6" cy="169" r="5" fill="#d97706"/>
+  <circle cx="218.4" cy="169" r="5" fill="#d97706"/>
+  <circle cx="271.2" cy="169" r="5" fill="#d97706"/>
+  <circle cx="324.0" cy="169" r="5" fill="#d97706"/>
+  <circle cx="376.8" cy="169" r="5" fill="#d97706"/>
+  <circle cx="429.6" cy="169" r="5" fill="#d97706"/>
+  <circle cx="482.4" cy="169" r="5" fill="#d97706"/>
+  <circle cx="535.2" cy="169" r="5" fill="#d97706"/>
+  <circle cx="588.0" cy="169" r="5" fill="#d97706"/>
+  <circle cx="640.8" cy="169" r="5" fill="#d97706"/>
+  <circle cx="693.6" cy="169" r="5" fill="#d97706"/>
+  <circle cx="139.2" cy="233" r="5" fill="#334155"/>
+  <circle cx="218.4" cy="233" r="5" fill="#334155"/>
+  <circle cx="297.6" cy="233" r="5" fill="#334155"/>
+  <circle cx="376.8" cy="233" r="5" fill="#334155"/>
+  <circle cx="456.0" cy="233" r="5" fill="#334155"/>
+  <circle cx="535.2" cy="233" r="5" fill="#334155"/>
+  <circle cx="614.4" cy="233" r="5" fill="#334155"/>
+  <circle cx="693.6" cy="233" r="5" fill="#334155"/>
+  <line x1="218.4" y1="175" x2="218.4" y2="227" stroke="#2563eb" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="218.4" cy="199" rx="17" ry="48" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="196.4" y="253" width="44" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218.4" y="270" font-size="13" font-weight="700" text-anchor="middle">12</text>
-  <line x1="376.8" y1="175" x2="376.8" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
-  <ellipse cx="376.8" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <rect x="354.8" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <line x1="376.8" y1="175" x2="376.8" y2="227" stroke="#2563eb" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="376.8" cy="199" rx="17" ry="48" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="354.8" y="253" width="44" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="376.8" y="270" font-size="13" font-weight="700" text-anchor="middle">24</text>
-  <line x1="535.2" y1="175" x2="535.2" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
-  <ellipse cx="535.2" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <rect x="513.2" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <line x1="535.2" y1="175" x2="535.2" y2="227" stroke="#2563eb" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="535.2" cy="199" rx="17" ry="48" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="513.2" y="253" width="44" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535.2" y="270" font-size="13" font-weight="700" text-anchor="middle">36</text>
-  <line x1="693.6" y1="175" x2="693.6" y2="227" stroke="#16a34a" stroke-width="1.3" opacity="0.75"/>
-  <ellipse cx="693.6" cy="199" rx="17" ry="48" fill="none" stroke="#16a34a" stroke-width="2.2"/>
-  <rect x="671.6" y="253" width="44" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <line x1="693.6" y1="175" x2="693.6" y2="227" stroke="#2563eb" stroke-width="1.3" opacity="0.75"/>
+  <ellipse cx="693.6" cy="199" rx="17" ry="48" fill="none" stroke="#2563eb" stroke-width="2.2"/>
+  <rect x="671.6" y="253" width="44" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="693.6" y="270" font-size="13" font-weight="700" text-anchor="middle">48</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="218.4" y="295" font-size="11.5" font-weight="700" text-anchor="middle">the first shared stop — the LCM</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="108" font-size="11.5" text-anchor="middle">the rings repeat every 12 — the structure theorem at work</text>
-  <circle cx="120" cy="36" r="6" fill="#f59e0b"/>
+  <circle cx="120" cy="36" r="6" fill="#d97706"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="41" font-size="12" text-anchor="start">multiples of 4 (above the line)</text>
-  <circle cx="120" cy="62" r="6" fill="#0f766e"/>
+  <circle cx="120" cy="62" r="6" fill="#334155"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="134" y="67" font-size="12" text-anchor="start">multiples of 6 (below the line)</text>
-  <ellipse cx="408" cy="49" rx="17" ry="26" fill="none" stroke="#16a34a" stroke-width="2"/>
+  <ellipse cx="408" cy="49" rx="17" ry="26" fill="none" stroke="#2563eb" stroke-width="2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="432" y="54" font-size="12" text-anchor="start">common to both</text>
 </svg>`,
                     },
@@ -3066,15 +3066,15 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="40" font-size="12" text-anchor="middle" opacity="0.85">the 3-column</text>
   <rect x="190.0" y="50.0" width="120" height="54" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.6" opacity="0.75"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="84" font-size="16" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="11">1</tspan></text>
-  <rect x="380.0" y="50.0" width="120" height="54" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
+  <rect x="380.0" y="50.0" width="120" height="54" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="84" font-size="16" font-weight="700" text-anchor="middle">3<tspan baseline-shift="super" font-size="11">2</tspan></text>
-  <rect x="190.0" y="130.0" width="120" height="54" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.6"/>
+  <rect x="190.0" y="130.0" width="120" height="54" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="164" font-size="16" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="11">3</tspan></text>
   <rect x="380.0" y="130.0" width="120" height="54" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.6" opacity="0.75"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="164" font-size="16" font-weight="700" text-anchor="middle">3<tspan baseline-shift="super" font-size="11">1</tspan></text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="118" font-size="11" font-weight="700" text-anchor="middle">larger power: 3²</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="198" font-size="11" font-weight="700" text-anchor="middle">larger power: 2³</text>
-  <rect x="580" y="90" width="150" height="130" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+  <rect x="580" y="90" width="150" height="130" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6" opacity="0.95"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="655" y="122" font-size="11.5" text-anchor="middle">take the winners</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="615" y="152" font-size="15" font-weight="700" text-anchor="middle">2<tspan baseline-shift="super" font-size="10">3</tspan></text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="633" y="152" font-size="14" font-weight="700" text-anchor="middle">×</text>
@@ -3122,7 +3122,7 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="135" font-size="14" font-weight="700" text-anchor="middle">4</text>
   <rect x="400" y="113" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="135" font-size="14" font-weight="700" text-anchor="middle">6</text>
-  <rect x="510" y="113" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+  <rect x="510" y="113" width="60" height="34" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="135" font-size="14" font-weight="700" text-anchor="middle">15</text>
   <rect x="620" y="113" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="135" font-size="14" font-weight="700" text-anchor="middle">10</text>
@@ -3130,7 +3130,7 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="195" font-size="14" font-weight="700" text-anchor="middle">2</text>
   <rect x="400" y="173" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="195" font-size="14" font-weight="700" text-anchor="middle">3</text>
-  <rect x="510" y="173" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+  <rect x="510" y="173" width="60" height="34" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="195" font-size="14" font-weight="700" text-anchor="middle">15</text>
   <rect x="620" y="173" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="195" font-size="14" font-weight="700" text-anchor="middle">5</text>
@@ -3138,7 +3138,7 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="255" font-size="14" font-weight="700" text-anchor="middle">1</text>
   <rect x="400" y="233" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="255" font-size="14" font-weight="700" text-anchor="middle">3</text>
-  <rect x="510" y="233" width="60" height="34" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4" opacity="0.92"/>
+  <rect x="510" y="233" width="60" height="34" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="255" font-size="14" font-weight="700" text-anchor="middle">15</text>
   <rect x="620" y="233" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="255" font-size="14" font-weight="700" text-anchor="middle">5</text>
@@ -3158,28 +3158,28 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
   <rect x="620" y="353" width="60" height="34" rx="8" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="375" font-size="14" font-weight="700" text-anchor="middle">1</text>
-  <circle cx="205" cy="100.0" r="16" fill="#f59e0b"/>
+  <circle cx="205" cy="100.0" r="16" fill="#d97706"/>
     <text x="205" y="105.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
   <path d="M 226 100.0 L 283 100.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="91.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
-  <circle cx="205" cy="160.0" r="16" fill="#f59e0b"/>
+  <circle cx="205" cy="160.0" r="16" fill="#d97706"/>
     <text x="205" y="165.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
   <path d="M 226 160.0 L 283 160.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="151.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
-  <circle cx="205" cy="220.0" r="16" fill="#f59e0b"/>
+  <circle cx="205" cy="220.0" r="16" fill="#d97706"/>
     <text x="205" y="225.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
   <path d="M 226 220.0 L 283 220.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="211.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 2</text>
-  <circle cx="205" cy="280.0" r="16" fill="#f59e0b"/>
+  <circle cx="205" cy="280.0" r="16" fill="#d97706"/>
     <text x="205" y="285.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
   <path d="M 226 280.0 L 283 280.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="271.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 3</text>
-  <circle cx="205" cy="340.0" r="16" fill="#f59e0b"/>
+  <circle cx="205" cy="340.0" r="16" fill="#d97706"/>
     <text x="205" y="345.0" font-size="13" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
   <path d="M 226 340.0 L 283 340.0" stroke="currentColor" stroke-width="1.3" opacity="0.7" marker-end="url(#arw4)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248" y="331.0" font-size="11.5" font-weight="700" text-anchor="middle">÷ 5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="96" font-size="10.5" font-weight="700" text-anchor="middle" opacity="0.9">15 carries down (odd)</text>
-  <rect x="30" y="150" width="155" height="140" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+  <rect x="30" y="150" width="155" height="140" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6" opacity="0.95"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="180" font-size="11.5" text-anchor="middle">multiply everything:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="206" font-size="14.5" font-weight="700" text-anchor="middle">2 × 2 × 2 × 3 × 5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="107" y="236" font-size="16" font-weight="700" text-anchor="middle">= 120</text>
@@ -3229,34 +3229,34 @@ export const chapter03: Chapter = {
                       caption:
                         'The laps of 288 up to the four-digit world: 288, 576, 864 are three laps — still 136 short of 1,000 — so the fourth lap 4 × 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line of laps of 288: the stops 288, 576 and 864 fall short of 1,000 by 136, so the fourth lap 4 times 288 = 1,152 is the smallest four-digit number divisible by 18, 24 and 32">
-  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <defs><marker id="arw5" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/></marker></defs>
   <line x1="70" y1="180" x2="730" y2="180" stroke="currentColor" stroke-width="1.5" opacity="0.65"/>
-  <circle cx="228.4" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="228.4" cy="146" r="7" fill="#d97706"/>
   <line x1="228.4" y1="154" x2="228.4" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="136" font-size="12" font-weight="700" text-anchor="middle">288</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="204" font-size="11" text-anchor="middle" opacity="0.85">288</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="228.4" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 1</text>
-  <circle cx="386.8" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="386.8" cy="146" r="7" fill="#d97706"/>
   <line x1="386.8" y1="154" x2="386.8" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="136" font-size="12" font-weight="700" text-anchor="middle">576</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="204" font-size="11" text-anchor="middle" opacity="0.85">576</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386.8" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 2</text>
-  <circle cx="545.2" cy="146" r="7" fill="#f59e0b"/>
+  <circle cx="545.2" cy="146" r="7" fill="#d97706"/>
   <line x1="545.2" y1="154" x2="545.2" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="136" font-size="12" font-weight="700" text-anchor="middle">864</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="204" font-size="11" text-anchor="middle" opacity="0.85">864</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545.2" y="222" font-size="10.5" text-anchor="middle" opacity="0.7">lap 3</text>
-  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#16a34a" stroke-width="2" stroke-dasharray="5 4"/>
-  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#16a34a" opacity="0.92"/>
+  <line x1="620.0" y1="110" x2="620.0" y2="232" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+  <rect x="586.0" y="88" width="68" height="24" rx="7" fill="#2563eb" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620.0" y="105" font-size="12" font-weight="700" text-anchor="middle">1,000</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="612.0" y="234" font-size="11" font-weight="700" text-anchor="end">four digits begin</text>
-  <circle cx="703.6" cy="152" r="11" fill="#0f766e"/>
-  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="703.6" cy="152" r="11" fill="#334155"/>
+  <circle cx="703.6" cy="152" r="19" fill="none" stroke="#334155" stroke-width="2"/>
   <line x1="703.6" y1="171" x2="703.6" y2="176" stroke="currentColor" stroke-width="1.1" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="126" font-size="13" font-weight="700" text-anchor="middle">1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="204" font-size="11" font-weight="700" text-anchor="middle">1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="703.6" y="222" font-size="10.5" font-weight="700" text-anchor="middle">lap 4 — the answer</text>
-  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#0f766e" stroke-width="1.3" marker-end="url(#arw5)"/>
+  <path d="M 545.2 240 Q 582.6 258 620.0 240" fill="none" stroke="#334155" stroke-width="1.3" marker-end="url(#arw5)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="582.6" y="276" font-size="11.5" font-weight="700" text-anchor="middle">136 short of the gate</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="13" font-weight="700" text-anchor="middle">1,000 = 3 × 288 + 136 → three laps are not enough; 4 × 288 = 1,152</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="304" font-size="12.5" text-anchor="middle">both checks land: 1,152 = 64 × 18 = 48 × 24 = 36 × 32</text>
@@ -3291,26 +3291,26 @@ export const chapter03: Chapter = {
                       caption:
                         'Why 51 works: each of its divisions falls short of its divisor by the same 9 (12 − 3 = 15 − 6 = 20 − 11 = 9), so N + 9 must be a common multiple — the LCM 60 — and N = 60 − 9 = 51.',
                       svg: `<svg viewBox="0 0 760 332" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Equal-deficiency panel for the least number leaving remainders 3, 6 and 11 on 12, 15 and 20: each division of 51 falls short of its divisor by the same 9, so N plus 9 equals the LCM 60 and N equals 51">
-  <defs><marker id="arw6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#0f766e" stroke-width="1.2"/></marker></defs>
+  <defs><marker id="arw6" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="none" stroke="#334155" stroke-width="1.2"/></marker></defs>
   <rect x="120" y="58" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="83" font-size="14" font-weight="700" text-anchor="middle">51 = 12 × 4 + 3</text>
-  <path d="M 358 78 L 452 78" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+  <path d="M 358 78 L 452 78" stroke="#334155" stroke-width="1.4" marker-end="url(#arw6)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="68" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
-  <rect x="460" y="58" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="460" y="58" width="170" height="40" rx="9" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="83" font-size="14" font-weight="700" text-anchor="middle">12 − 3 = 9</text>
   <rect x="120" y="118" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="143" font-size="14" font-weight="700" text-anchor="middle">51 = 15 × 3 + 6</text>
-  <path d="M 358 138 L 452 138" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+  <path d="M 358 138 L 452 138" stroke="#334155" stroke-width="1.4" marker-end="url(#arw6)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="128" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
-  <rect x="460" y="118" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="460" y="118" width="170" height="40" rx="9" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="143" font-size="14" font-weight="700" text-anchor="middle">15 − 6 = 9</text>
   <rect x="120" y="178" width="230" height="40" rx="9" fill="#ffffff" stroke="currentColor" stroke-width="1.4" opacity="0.92"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="203" font-size="14" font-weight="700" text-anchor="middle">51 = 20 × 2 + 11</text>
-  <path d="M 358 198 L 452 198" stroke="#0f766e" stroke-width="1.4" marker-end="url(#arw6)"/>
+  <path d="M 358 198 L 452 198" stroke="#334155" stroke-width="1.4" marker-end="url(#arw6)"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="405" y="188" font-size="10.5" text-anchor="middle" opacity="0.85">short by</text>
-  <rect x="460" y="178" width="170" height="40" rx="9" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="460" y="178" width="170" height="40" rx="9" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="545" y="203" font-size="14" font-weight="700" text-anchor="middle">20 − 11 = 9</text>
-  <rect x="120" y="240" width="510" height="52" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6" opacity="0.95"/>
+  <rect x="120" y="240" width="510" height="52" rx="12" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6" opacity="0.95"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="262" font-size="12.5" text-anchor="middle">the deficiencies match at 9 → N + 9 is a common multiple:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="283" font-size="14" font-weight="700" text-anchor="middle">N + 9 = lcm(12, 15, 20) = 60  →  N = 60 − 9 = 51</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="375" y="316" font-size="11.5" text-anchor="middle" opacity="0.85">all three rows rebuilt from the answer: quotients 4, 3, 2 — remainders 3, 6, 11</text>
@@ -3341,17 +3341,17 @@ export const chapter03: Chapter = {
                       caption:
                         'The complete pair-hunt for LCM(a, b) = 18: both members must be divisors of 18, and the six divisors give exactly fifteen pairs — 7 winners reach LCM 18 (green), 8 do not — so the winner list is provably complete.',
                       svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pair-hunt for LCM a b equals 18: the divisors 1, 2, 3, 6, 9 and 18 give fifteen pairs; seven winners reach LCM 18 and eight losers fall short, so the list is complete">
-  <rect x="179" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="179" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="205" y="60" font-size="14" font-weight="700" text-anchor="middle">1</text>
-  <rect x="253" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="253" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="279" y="60" font-size="14" font-weight="700" text-anchor="middle">2</text>
-  <rect x="327" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="327" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="353" y="60" font-size="14" font-weight="700" text-anchor="middle">3</text>
-  <rect x="401" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="401" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="427" y="60" font-size="14" font-weight="700" text-anchor="middle">6</text>
-  <rect x="475" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="475" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="501" y="60" font-size="14" font-weight="700" text-anchor="middle">9</text>
-  <rect x="549" y="38" width="52" height="34" rx="8" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+  <rect x="549" y="38" width="52" height="34" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="60" font-size="14" font-weight="700" text-anchor="middle">18</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="60" font-size="12.5" font-weight="700" text-anchor="end">divisors of 18:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="60" font-size="11" text-anchor="start" opacity="0.8">every pair sits here</text>
@@ -3367,7 +3367,7 @@ export const chapter03: Chapter = {
   <rect x="482" y="106" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="156" font-size="11" text-anchor="middle" opacity="0.75">LCM 9 — out</text>
-  <rect x="612" y="106" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="612" y="106" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="132" font-size="14.5" font-weight="700" text-anchor="middle">(1, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="156" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
   <rect x="92" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
@@ -3376,10 +3376,10 @@ export const chapter03: Chapter = {
   <rect x="222" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 6)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="236" font-size="11" text-anchor="middle" opacity="0.75">LCM 6 — out</text>
-  <rect x="352" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="352" y="186" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="236" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="482" y="186" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="482" y="186" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="212" font-size="14.5" font-weight="700" text-anchor="middle">(2, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="236" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
   <rect x="612" y="186" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
@@ -3388,19 +3388,19 @@ export const chapter03: Chapter = {
   <rect x="92" y="266" width="128" height="66" rx="10" fill="#ffffff" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(3, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="156.0" y="316" font-size="11" text-anchor="middle" opacity="0.75">LCM 9 — out</text>
-  <rect x="222" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="222" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(3, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="352" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="352" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(6, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="482" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="482" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(6, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="546.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="612" y="266" width="128" height="66" rx="10" fill="#16a34a" stroke="#166534" stroke-width="1.5"/>
+  <rect x="612" y="266" width="128" height="66" rx="10" fill="#2563eb" stroke="#1e293b" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="292" font-size="14.5" font-weight="700" text-anchor="middle">(9, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="676.0" y="316" font-size="12" font-weight="700" text-anchor="middle">LCM 18 ✓</text>
-  <rect x="92" y="352" width="612" height="36" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" opacity="0.95"/>
+  <rect x="92" y="352" width="612" height="36" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" opacity="0.95"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="375" font-size="12.5" font-weight="700" text-anchor="middle">7 winners, 8 losers, 15 pairs — every pair of divisors was tested, so the list is complete</text>
 </svg>`,
                     },
@@ -3777,21 +3777,21 @@ export const chapter03: Chapter = {
                         svg: `<svg viewBox="0 0 720 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Crossing products for HCF 5 and LCM 60 with one member 15: 5 times 60 equals 300 and 15 times 20 equals 300, so the missing member is 20">
   <g fill="currentColor" font-size="13">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="28" text-anchor="middle" font-weight="700">the product rule run backwards: h × l = a × b</text>
-    <path d="M 230 70 Q 360 126 490 178" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.75"/>
-    <path d="M 490 70 Q 360 126 230 178" fill="none" stroke="#0f766e" stroke-width="1.5" opacity="0.75"/>
-    <rect x="60" y="44" width="170" height="52" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <path d="M 230 70 Q 360 126 490 178" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.75"/>
+    <path d="M 490 70 Q 360 126 230 178" fill="none" stroke="#334155" stroke-width="1.5" opacity="0.75"/>
+    <rect x="60" y="44" width="170" height="52" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="66" text-anchor="middle" font-size="12">the HCF h</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="87" text-anchor="middle" font-size="16" font-weight="700">5</text>
-    <rect x="490" y="44" width="170" height="52" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="490" y="44" width="170" height="52" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="66" text-anchor="middle" font-size="12">the LCM l</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="87" text-anchor="middle" font-size="16" font-weight="700">60</text>
-    <rect x="60" y="152" width="170" height="52" rx="10" fill="#ffedd5" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="60" y="152" width="170" height="52" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="174" text-anchor="middle" font-size="12">known member a</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="145" y="195" text-anchor="middle" font-size="16" font-weight="700">15</text>
-    <rect x="490" y="152" width="170" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
+    <rect x="490" y="152" width="170" height="52" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="174" text-anchor="middle" font-size="12">rebuilt member b</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="575" y="195" text-anchor="middle" font-size="16" font-weight="700">20</text>
-    <circle cx="360" cy="127" r="46" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
+    <circle cx="360" cy="127" r="46" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="123" text-anchor="middle" font-size="18" font-weight="700">300</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="141" text-anchor="middle" font-size="11">the product</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="232" text-anchor="middle" font-size="12.5">the crossing product 300 ÷ the known member 15 = 20</text>
@@ -3816,8 +3816,8 @@ export const chapter03: Chapter = {
                           'The Venn territories verify the rule from scratch. The atoms of 45 = 15 × 3 and 60 = 15 × 4: the overlap carries the shared 3 × 5 = 15 — the HCF — the 45-only strip the spare 3, the 60-only strip the spare 2². The whole picture 15 × 3 × 4 = 180 is the LCM, and 15 × 180 = 2,700 = 45 × 60 exactly.',
                         svg: `<svg viewBox="0 0 720 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Venn territories of 45 and 60: the overlap carries 3 times 5 equals 15, the 45-only strip the spare 3, the 60-only strip the spare 2 squared; below, HCF equals 15, LCM equals 15 times 3 times 4 equals 180, and 15 times 180 equals 2700 equals 45 times 60">
   <g fill="currentColor" font-size="13">
-    <circle cx="285" cy="124" r="95" fill="#ffedd5" fill-opacity="0.4" stroke="#0f766e" stroke-width="1.8"/>
-    <circle cx="395" cy="124" r="95" fill="#fef3c7" fill-opacity="0.4" stroke="#f59e0b" stroke-width="1.8"/>
+    <circle cx="285" cy="124" r="95" fill="#e2e8f0" fill-opacity="0.4" stroke="#334155" stroke-width="1.8"/>
+    <circle cx="395" cy="124" r="95" fill="#e2e8f0" fill-opacity="0.4" stroke="#d97706" stroke-width="1.8"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="255" y="26" text-anchor="middle" font-size="14" font-weight="700">45 = 15 × 3</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="445" y="26" text-anchor="middle" font-size="14" font-weight="700">60 = 15 × 4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="340" y="118" text-anchor="middle" font-size="13" font-weight="700">3 × 5</text>
@@ -3826,9 +3826,9 @@ export const chapter03: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="138" text-anchor="middle" font-size="11">(45\'s spare)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="461" y="120" text-anchor="middle" font-size="13">spare 2²</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="461" y="138" text-anchor="middle" font-size="11">(60\'s spare)</text>
-    <rect x="60" y="238" width="600" height="28" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="60" y="238" width="600" height="28" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="257" text-anchor="middle" font-size="13">HCF = the overlap = 3 × 5 = 15</text>
-    <rect x="60" y="272" width="600" height="28" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="60" y="272" width="600" height="28" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="291" text-anchor="middle" font-size="13">LCM = the whole picture = 15 × 3 × 4 = 180</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="310" text-anchor="middle" font-size="12.5">15 × 180 = 2,700 = 45 × 60 — the rule verified</text>
   </g>
@@ -3866,23 +3866,23 @@ export const chapter03: Chapter = {
                         svg: `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A divisibility chain from 18 through any member a to 380; the dashed conclusion that 18 would divide 380 is broken by the division 380 equals 21 times 18 plus 2, remainder 2">
   <g fill="currentColor" font-size="13">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="26" text-anchor="middle" font-size="12.5">if 18 divides a and a divides 380, then 18 would divide 380 — one division tests it</text>
-    <rect x="50" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="50" y="46" width="130" height="56" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="72" text-anchor="middle" font-size="16" font-weight="700">18</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="115" y="92" text-anchor="middle" font-size="11">the HCF</text>
-    <rect x="295" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="295" y="46" width="130" height="56" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="72" text-anchor="middle" font-size="16" font-weight="700">a</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="92" text-anchor="middle" font-size="11">any member</text>
-    <rect x="540" y="46" width="130" height="56" rx="10" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5"/>
+    <rect x="540" y="46" width="130" height="56" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="72" text-anchor="middle" font-size="16" font-weight="700">380</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="605" y="92" text-anchor="middle" font-size="11">the LCM</text>
-    <line x1="180" y1="74" x2="287" y2="74" stroke="#16a34a" stroke-width="1.5"/>
-    <path d="M 287 69 L 295 74 L 287 79 Z" fill="#16a34a"/>
+    <line x1="180" y1="74" x2="287" y2="74" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M 287 69 L 295 74 L 287 79 Z" fill="#2563eb"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="237" y="64" text-anchor="middle" font-size="12">18 divides a</text>
-    <line x1="425" y1="74" x2="532" y2="74" stroke="#16a34a" stroke-width="1.5"/>
-    <path d="M 532 69 L 540 74 L 532 79 Z" fill="#16a34a"/>
+    <line x1="425" y1="74" x2="532" y2="74" stroke="#2563eb" stroke-width="1.5"/>
+    <path d="M 532 69 L 540 74 L 532 79 Z" fill="#2563eb"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="482" y="64" text-anchor="middle" font-size="12">a divides 380</text>
-    <path d="M 115 102 C 115 196, 605 196, 605 102" fill="none" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
-    <rect x="230" y="158" width="260" height="44" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
+    <path d="M 115 102 C 115 196, 605 196, 605 102" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+    <rect x="230" y="158" width="260" height="44" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="176" text-anchor="middle" font-size="13.5" font-weight="700">380 = 21 × 18 + 2</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="194" text-anchor="middle" font-size="12">remainder 2 — the chain breaks</text>
   </g>
@@ -3922,14 +3922,14 @@ export const chapter03: Chapter = {
                           'Why the fingerprint allows exactly one pair. The leftovers\' product 9 = 3² is a single prime-power block: the split (1, 9) is coprime and rebuilds (10, 90) — the divisibility extreme; the split (3, 3) shares the 3, the rebuilt pair (30, 30) would carry HCF 30, and it is struck.',
                         svg: `<svg viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The quotient 9 equals 3 squared is one prime-power block: the split (1, 9) is coprime and rebuilds the unique pair (10, 90); the split (3, 3) is struck — both sides would carry a 3, giving HCF 30">
   <g fill="currentColor" font-size="13">
-    <rect x="60" y="32" width="600" height="42" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="60" y="32" width="600" height="42" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="58" text-anchor="middle" font-size="13.5">the leftovers\' product: 90 ÷ 10 = 9 = 3² — one block, impossible to halve</text>
-    <rect x="80" y="94" width="560" height="56" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-    <circle cx="130" cy="122" r="24" fill="none" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="80" y="94" width="560" height="56" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+    <circle cx="130" cy="122" r="24" fill="none" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="127" text-anchor="middle" font-size="12.5" font-weight="700">(1, 9)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="116" font-size="12.5">one side takes the empty 1, the other the whole block</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="134" font-size="12.5">→ the unique pair (10, 90), the divisibility extreme</text>
-    <path d="M 585 122 l 6 7 l 13 -15" fill="none" stroke="#16a34a" stroke-width="2.5"/>
+    <path d="M 585 122 l 6 7 l 13 -15" fill="none" stroke="#2563eb" stroke-width="2.5"/>
     <rect x="80" y="162" width="560" height="56" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>
     <circle cx="130" cy="190" r="24" fill="none" stroke="#dc2626" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="195" text-anchor="middle" font-size="12.5" font-weight="700">(3, 3)</text>
@@ -4047,19 +4047,19 @@ export const chapter03: Chapter = {
                           'The collector\'s allocation map. The leftovers\' product 90 = 2 × 3² × 5 has three prime-power blocks, each going wholly to one side: 2³ = 8 ordered splits fold into four unordered survivors — (1, 90), (2, 45), (5, 18), (9, 10) — rebuilt as (14, 1,260), (28, 630), (70, 252), (126, 140). The factor-sharing splits (3, 30) and (6, 15) are struck, and with all eight ordered splits enumerated, the list of four is complete.',
                         svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1,260 divided by 14 equals 90 equals 2 times 3 squared times 5; three prime-power blocks give 2 cubed equals 8 ordered splits folded into four unordered survivors (1,90), (2,45), (5,18), (9,10), rebuilt times 14 as (14,1260), (28,630), (70,252), (126,140); the splits (3,30) and (6,15) sharing a factor are struck">
   <g fill="currentColor" font-size="13">
-    <rect x="60" y="30" width="640" height="42" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="60" y="30" width="640" height="42" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="56" text-anchor="middle" font-size="13.5">1,260 ÷ 14 = 90 = 2 × 3² × 5 — three prime-power blocks</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="102" text-anchor="middle" font-size="13">each block goes wholly to one side: 2³ = 8 ordered splits → 4 unordered survivors</text>
-    <rect x="60" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="60" y="124" width="150" height="64" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(1, 90)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="135" y="172" text-anchor="middle" font-size="12">× 14 → (14, 1,260)</text>
-    <rect x="230" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="230" y="124" width="150" height="64" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(2, 45)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305" y="172" text-anchor="middle" font-size="12">× 14 → (28, 630)</text>
-    <rect x="400" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="400" y="124" width="150" height="64" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(5, 18)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="475" y="172" text-anchor="middle" font-size="12">× 14 → (70, 252)</text>
-    <rect x="570" y="124" width="150" height="64" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+    <rect x="570" y="124" width="150" height="64" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="150" text-anchor="middle" font-size="13.5" font-weight="700">(9, 10)</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="645" y="172" text-anchor="middle" font-size="12">× 14 → (126, 140)</text>
     <rect x="60" y="214" width="150" height="56" rx="8" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 3"/>

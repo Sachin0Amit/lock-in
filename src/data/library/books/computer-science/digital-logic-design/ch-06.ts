@@ -268,7 +268,7 @@ export function dld61CharFamilySvg(): string {
   const warn = '#d97706'
   const danger = '#dc2626'
   const grid = '#94a3b8'
-  const neutral = '#475569'
+  const neutral = '#64748b'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const font = 'font-family="ui-sans-serif, system-ui, sans-serif"'
 
@@ -396,7 +396,7 @@ export function dld61TimelineSvg(): string {
   const accent2 = '#7c3aed'
   const success = '#059669'
   const grid = '#94a3b8'
-  const neutral = '#475569'
+  const neutral = '#64748b'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
   const font = 'font-family="ui-sans-serif, system-ui, sans-serif"'
 
@@ -1923,7 +1923,7 @@ export function dld63PricingSvg(): string {
   const accent = '#2563eb'
   const success = '#059669'
   const warn = '#d97706'
-  const neutral = '#475569'
+  const neutral = '#64748b'
   const halo = 'paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"'
 
   const panels = [

@@ -1,0 +1,70 @@
+pins_db2.py — CS RUN 44 engine (verify-first, DBMS ch.2 'The Relational Model' — the book's spine chapter). ALL GREEN 51/51 BEFORE any prose. Every number below is engine-checked; every roster, figure, quiz item and exercise in the chapter is OUR OWN (STUDY-NEVER-REPRODUCE absolute).
+
+A. RELATIONS, TUPLES AND KEYS (seat 2.1 ground — SKS 7e ch.2.1-2.2, banked sks7e-ch2-3-rel-sql-ref.txt)
+============================================================================
+[OK] 01/51 the member relation 5 !== 5 tuples
+[OK] 02/51 the loan relation 5 !== 5 tuples
+[OK] 03/51 the member mids are unique (the key discipline, OUR OWN
+[OK] 04/51 the loan rows are unique as pairs
+[OK] 05/51 member degree 3
+[OK] 06/51 loan degree 4
+[OK] 07/51 every member tuple has 3 values — the domain census
+
+B. THE RELATIONAL ALGEBRA, PROVED (seat 2.2 ground — banked 2.6)
+============================================================================
+[OK] 08/51 sigma city=Pune returns 2 !== 2 tuples (Ana, Cara)
+[OK] 09/51 sigma city=Delhi returns 2 tuples (Bala, Esha)
+[OK] 10/51 pi name over member returns 5 !== 5 distinct values
+[OK] 11/51 pi city collapses 5 tuples to 3 !== 3 distinct values (Pune, Delhi, Nashik)
+[OK] 12/51 pi genre over loan: 3 !== 3 distinct genres (classic, drama, thriller — the classic column repeats, the set collapses it)
+[OK] 13/51 the union census 4 !== 4 (m1, m2, m3, m5)
+[OK] 14/51 the union-compatibility discipline: same arity
+[OK] 15/51 the difference census: Esha (m5) alone has no loan out
+[OK] 16/51 the cartesian product 25 !== 25 tuples (5 x 5)
+[OK] 17/51 the natural join 5 !== 5 tuples (Cara doubled, Esha absent)
+[OK] 18/51 Cara carries 2 loans through the join (the duplication witness)
+[OK] 19/51 Esha carries ZERO rows through the join (the drop-out witness)
+[OK] 20/51 the closure law: the algebra composes — every output feeds the next operation
+[OK] 21/51 the census: rho renames, the assignment arrow names temporaries — both named honestly
+
+C. RELATIONAL CALCULUS (seat 2.3 ground — banked 2.5 + the Mathematics cross-reference)
+============================================================================
+[OK] 22/51 the tuple-calculus walk 2 !== 2 loans due 03-02 (Sahib m1, Vastra m3)
+[OK] 23/51 the domain-calculus walk names the same 2 films from 1 shared attribute
+[OK] 24/51 the equivalence census: every algebra expression has a calculus mirror and back (completeness)
+[OK] 25/51 the quantifier census: tuple calculus binds whole tuples, domain calculus binds attributes with exists/forall
+
+D. THE IDENTIFICATION CRAFT (seat 2.4 ground — banked 2.3-2.4)
+============================================================================
+[OK] 26/51 the patron roster: 5 tuples, 4 attributes
+[OK] 27/51 the name column 4 !== 4 distinct — Ravi appears twice, so name alone is NOT a key
+[OK] 28/51 pid and email each identify all 5 patrons — two candidate keys
+[OK] 29/51 the superkey census: {pid} and {email} candidate keys; {pid, name} a superkey only — minimality is the craft
+[OK] 30/51 the screening roster: 4 tuples over 2 halls x 2 hours
+[OK] 31/51 hall alone and hour alone each repeat — only {hall, hour} identifies a screening (the composite key)
+[OK] 32/51 every loan mid exists in member — the referential-integrity census holds
+[OK] 33/51 the refusal witness: inserting loan m9 would dangle — the foreign-key constraint refuses it
+
+E. CODD'S TWELVE RULES, AUDITED (seat 2.5 ground — the standard census + the GATE S9 line)
+============================================================================
+[OK] 34/51 the Codd census 12 !== 12 rules
+[OK] 35/51 the twelve rules are pairwise distinct
+[OK] 36/51 rule zero honesty: any system that cannot manage itself relationally cannot satisfy 1-12
+[OK] 37/51 the cross-reference: rule 8 = ch.1 physical data independence, rule 9 = ch.1 logical — the audits share the shields
+
+F. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+[OK] 38/51 the six pinned tuples are pairwise distinct
+[OK] 39/51 pinned 2.1 is a permutation of 0..4
+[OK] 40/51 pinned 2.2 is a permutation of 0..4
+[OK] 41/51 pinned 2.3 is a permutation of 0..4
+[OK] 42/51 pinned 2.4 is a permutation of 0..4
+[OK] 43/51 pinned 2.5 is a permutation of 0..4
+[OK] 44/51 pinned 2.R is a permutation of 0..4
+[OK] 45/51 banked tuples 143 !== 143 (OS ch.1-10 + CF + DLD + DBMS ch.1)
+[OK] 46/51 pinned 2.1 collides with a banked tuple
+[OK] 47/51 pinned 2.2 collides with a banked tuple
+[OK] 48/51 pinned 2.3 collides with a banked tuple
+[OK] 49/51 pinned 2.4 collides with a banked tuple
+[OK] 50/51 pinned 2.5 collides with a banked tuple
+[OK] 51/51 pinned 2.R collides with a banked tuple

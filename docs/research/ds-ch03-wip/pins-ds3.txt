@@ -1,0 +1,46 @@
+[OK] 01 A01 the coupling census: each coach carries its berths (the data) and one coupling (the next) — the 8-coach rake IS a singly linked list; the engine owns the first coupling (the head), the guard van’s back coupling is null
+[OK] 02 A02 THE INSERT WITNESS: coupling a new coach X between C3 and C4 costs two re-couplings (C3 -> X, X -> C4) — the ch.2 contrast: inserting at berth 5 of the full 72-berth array cost 67 shifts
+[OK] 03 A03 the insert walk on a 5-coach rake: inserting X at position 3 gives C1 C2 C3 X C4 C5 — the other coaches NEVER moved (their data cells untouched, only two links re-directed)
+[OK] 04 A04 the delete witness: uncoupling X re-directs ONE link (C3 -> C4) — X walks away; the array’s delete at berth 5 shifted 67
+[OK] 05 A05 THE ACCESS HONESTY: reaching coach 5 walks 4 couplings from the engine (C1 -> C2 -> C3 -> C4 -> C5); the array reached berth 37 in ONE stride — access O(n) against O(1), the honest trade
+[OK] 06 A06 the cost table’s second column priced: linked access O(n), insert-at-known-node O(1), delete-known-node O(1) — the array’s column recited beside it (access O(1), insert O(n))
+[OK] 07 A07 the null coupling census: an 8-coach singly linked rake carries 8 couplings (7 live + the guard van’s null); a doubly linked rake carries 16 (14 live + two nulls — the engine’s front and the van’s back)
+[OK] 08 A08 the empty-rake law: the engine with no coaches = the head pointing at null — the empty list is one pointer, not nothing
+[OK] 09 B01 the header node: the engine holds no berths but owns the first coupling — insertions at the head become uniform (insert after the engine, never re-couple the head pointer itself)
+[OK] 10 B02 THE REVERSAL WALK: reversing the maintenance rake M1-M2-M3-M4 by turning every coupling around — the walk visits M1 (prev=null), M2 (prev=M1), M3 (prev=M2), M4 (prev=M3) and leaves the head at M4: the rake reads M4-M3-M2-M1
+[OK] 11 B03 the reversal census: four coaches, four coupling re-directions, ONE head re-assignment (to M4) — no coach moved in the siding, only couplings turned
+[OK] 12 B04 the two-pointer discipline: the guard walks with prev and curr (a hand on the coach behind and the coach at hand) — deleting curr costs one re-direction: prev.next = curr.next
+[OK] 13 B05 the sentinel discipline: never lose the head — the guard always returns to the engine; a walk that overwrites the head pointer orphans the whole rake (the classic bug witness named)
+[OK] 14 B06 the doubly linked craft: two couplings per coach (front and back); the backward walk C8 -> C1 costs 7 hops; deleting a KNOWN coach costs O(1) re-directions (two links re-directed, the neighbours re-coupled to each other)
+[OK] 15 B07 the circular variant named: the valley’s loop service couples the van back to the engine — the walk never meets null; the termination discipline changes (stop when back at the head, not at null)
+[OK] 16 B08 the traversal census: walking the whole 8-coach rake touches every coupling once — the traversal IS the list’s O(n) honesty, the same class as the access it generalizes
+[OK] 17 B09 the search census: searching coach Ck from the engine walks k couplings — the PNR search of ch.1 re-priced on couplings: linear in the list, the binary search CANNOT ride a linked list (no mid to jump to — the honest cost of losing the arithmetic)
+[OK] 18 B10 the GATE S4 lens: reversal traces and pointer-rewiring MCQs are the standing families (the exam loves the after-state of a re-coupling sequence)
+[OK] 19 C01 the fare polynomials declared: A(x) = 4 + 3x + x² and B(x) = 2 + 0x + 5x² — the linked coefficient lists (one node per term, ascending powers)
+[OK] 20 C02 THE SUM WALK: A + B = 6 + 3x + 6x² — the merge walks both lists once, term by term; the zero coefficient of B’s x-term rides honestly (no node skipped unless the stored list omits zeros — the design census named)
+[OK] 21 C03 THE PRODUCT WALK: A x B = 8 + 6x + 22x² + 15x³ + 5x⁴ — the cross-walk pairs every term of A with every term of B (3 x 3 = 9 term-products, the x² pile collecting 20 + 2)
+[OK] 22 C04 THE SPARSE WITNESS: the off-season reservation grid 8 x 72 = 576 cells holds only 26 bookings — dense storage pays 576 cells; a linked (or array) sparse list of (coach, berth, PNR) triples pays 26 x 3 = 78 cells — the 498-cell saving priced
+[OK] 23 C05 the density law: sparse wins while entries stay under one third of the cells (26/576 = 4.5 percent — far under); the break-even named honestly at 192 entries (576/3 = 192, the one-third line)
+[OK] 24 C06 THE TIMETABLE WITNESS: the winter timetable matrix 7 days x 6 slots = 42 cells holds 9 services — dense 42 against sparse 9 x 3 = 27 (the 15-cell saving)
+[OK] 25 C07 the polynomial-list craft: storing only the nonzero terms (the zero-exponent census: B’s 0x term is dropped, 2 nodes) — the insert-in-order discipline (a new term walks to its exponent’s place) and the merge (two sorted lists interleave) named
+[OK] 26 C08 the choice table priced: the array list gives O(1) coefficient access (exponent = index) and the linked list gives O(1) term insertion in a sorted merge — the same two columns as ch.2, applied to algebra
+[OK] 27 C09 the application census recited: polynomial arithmetic and sparse matrices are the classic pair because both are SPARSE IN THE INDEX — most exponents absent, most cells empty; the linked list sells sparseness at the price of the walk
+[OK] 28 C10 the GATE S4 lens: polynomial addition walks and sparse-cell counting are the standing MCQ families
+[OK] 29 R01 the unit census: 3 content seats (the linked idea, the pointer craft, the application census) + the review = 4 lessons; the world rides: the 8-coach rake, the 4-coach maintenance rake, the fare polynomials, the off-season grid
+[OK] 30 R02 the witnesses re-run: two re-couplings vs 67 shifts; access 4 hops to C5; the reversal M4-M3-M2-M1 with the head re-assignment; the sum 6 + 3x + 6x²; the product 8 + 6x + 22x² + 15x³ + 5x⁴; the sparse census 576 vs 78 (498 saved); the timetable 42 vs 27; the one-third line 192
+[OK] 31 R03 the concept map: the coupling (the node and the next) -> the craft (the header, the two-pointer walk, the reversal) -> the census (the polynomials, the sparse grid) — three stations, three named edges
+[OK] 32 R04 the doorstep: ch.4 stacks and queues — the plate dispenser and the tea-stall line return, now IMPLEMENTED on both structures (the array ring and the linked couplings)
+[OK] 33 R05 the fresh reversal drill: the 5-coach rake N1-N5 reversed — the walk visits N1..N5 with prev marching, five coupling re-directions, one head re-assignment, the after-state N5-N4-N3-N2-N1
+[OK] 34 R06 the fresh sparse drill: a 6 x 8 = 48-cell board with 5 bookings — dense 48 against sparse 5 x 3 = 15 (the 33-cell saving)
+[OK] 35 I01 the 4 pinned tuples are pairwise distinct
+[OK] 36 I02-3.1 pinned 3.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 37 I02-3.2 pinned 3.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 38 I02-3.3 pinned 3.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 39 I02-3.R pinned 3.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 40 I10 banked tuples 203 === 203 (the five shipped books + the DS ch.1-2 ledger)
+[OK] 41 I11-3.1 pinned 3.1 collides with a banked tuple
+[OK] 42 I11-3.2 pinned 3.2 collides with a banked tuple
+[OK] 43 I11-3.3 pinned 3.3 collides with a banked tuple
+[OK] 44 I11-3.R pinned 3.R collides with a banked tuple
+
+pins_ds3.py — 44/44 ALL GREEN

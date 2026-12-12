@@ -1,13 +1,15 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * English — the first book of the Languages shelf.
  *
- * STATUS: PLANNED (Languages full-shelf planning pass, 2026-11-16) — 10 chapters /
- * 173 planned lessons, zero written. Lesson ids will use the `eng-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS — 3 of 10 chapters shipped (ch.1 the sentence's
+ * anatomy; ch.2 'The Grammar Core I' — LANG RUNS 2-4; ch.3 'The Grammar
+ * Core II' — LANG RUNS 5-7, the articles-and-prepositions seat landing
+ * the chapter CLOSED COMPLETE 4 of 4); 7 chapters planned.
  *
  * POSITIONING (no-duplication contract): English owns the English register — the world’s lingua franca and the library’s own reading key. The Humanities shelf’s law-and-legal-studies book’s CLAT-English comprehension lines cross-reference here; the future Arts shelf’s literature books (the reading of poetry, prose, drama at depth) take over where this book’s literature-reading chapter is the doorstep; the CS shelf’s books are read in this language (the tech vocabulary’s register named); every other language book’s contrastive notes point here where the reader’s English helps (the cognate bridges to French, Spanish, Portuguese, Italian and German’s shared vocabulary).
  *
@@ -21,27 +23,7 @@ import { chapter2 } from './ch-02'
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'grammar-core-ii',
-    title: 'The Grammar Core II',
-    summary:
-      'The engine\u2019s second shift: the modal\u2019s register (the can-could-may-might-must-shall-should-will-would census with the politeness and the probability scales); the conditional\u2019s ladder (the zero, first, second and third — the unreal\u2019s grammar priced honestly); the reported speech\u2019s shift (the backshift\u2019s rule and its honest exceptions); the question tag\u2019s craft and the inversion\u2019s moments; the article\u2019s deep craft (the a-an-the and the zero article\u2019s Indian difficulty priced with the method); the preposition\u2019s collocation register (the verb + preposition, the adjective + preposition families); and the relative clause\u2019s joinery.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Modals\u2019 Register',
-      'The Conditional Ladder',
-      'The Reported Speech and the Tags',
-      'The Articles, Prepositions and Relatives',
-      'Question tags (do you? isn\u2019t it? etc.)',
-      'Prefer and would rather',
-      'Modals and Auxiliary Verbs',
-      'Relative Clauses and Reported Speech',
-      'The modal auxiliaries',
-      'Have something done',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'vocabulary-craft',

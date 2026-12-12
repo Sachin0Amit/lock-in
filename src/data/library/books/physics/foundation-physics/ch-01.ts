@@ -33,7 +33,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const c1 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c1 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f1 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pf1Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -254,7 +254,7 @@ export const lessonPf101: Lesson = {
 /* lesson 1.2 — from docs/research/pf-ch01-wip/part-pf102.ts            */
 /* ================================================================== */
 
-const c2 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c2 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f2 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pf2Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -482,7 +482,7 @@ export const lessonPf102: Lesson = {
 /* lesson 1.3 — from docs/research/pf-ch01-wip/part-pf103.ts            */
 /* ================================================================== */
 
-const c3 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c3 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f3 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pf3Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -741,7 +741,7 @@ export const lessonPf103: Lesson = {
 /* lesson 1.4 — from docs/research/pf-ch01-wip/part-pf104.ts            */
 /* ================================================================== */
 
-const c4 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c4 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f4 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pf4Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -995,7 +995,7 @@ pf4Txt(150, 310, '36.87 deg', 12, c4.orange, 'middle', '700'),
 /* lesson 1.5 — from docs/research/pf-ch01-wip/part-pf105.ts            */
 /* ================================================================== */
 
-const c05 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c05 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f05 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pf05Svg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -1265,7 +1265,7 @@ export const lessonPf105: Lesson = {
 /* ================================================================== */
 
 // Seat pf1R — palette + SVG helpers (SPEC_CORE pattern, seat suffix R)
-const cR = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cR = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fR = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const pfRSvg = (w: number, h: number, label: string, body: string | string[]): string =>

@@ -1,308 +1,354 @@
 {
-  "updated": [
-    "2026-12-09 (run 29 done — fm-adding-subtracting-integers 7.2, enriched: Pass A 2/2 body clean (DOM 0 + VLM light/dark PASS, arrowhead-dot contacts = intended landing design; eighteenth consecutive clean Pass A), Pass B raster SHIPPED FIRST ATTEMPT 5/5 (slot 0 flat vector, the walk's road as a landscape — milestone-post zero, sunny amber hills right, cool teal valley left, painted direction arrows; webp q88 69,956 bytes), Pass C +6 solution SVGs ALL FIRST-PASS PASS (L1Q1 the unlike-signs fight, L2Q1 the crossing walk 5→−7, L3Q1 the flip then the climb −20→−12, L4Q1 the dive profile at 0.6 px/m — VLM verified 85 m ≈ 1.9× the 45 m gap, L5Q2 the day's four stations at 8 px/degree with the round trip visible, L6Q2 the two conditions' interval with amber dots on −1,0,1,2); DOM 0 over all 8 expanded SVGs (fig72-audit-expanded.mjs, same detector); verify-fm-72-figures.py 38/38 incl. quiz keys [0,1,2,0,3]; quiz re-driven live 'You scored 5/5 · perfect'; gates tsc 0 errors repo-wide (old lane wips resolved upstream) / lint 0 / pack verify PASS / KaTeX 0 / no overflow 390+1280 light+dark / console clean; dev server OOM-died repeatedly (the run-28 pattern), setsid + fig72-e2e-retry.sh re-greened; ledgers WORKLOG + FIGURE_AUDIT_LOG (+10) + SOURCE_LOG (raster provenance) + queue touched entry refreshed (2→9 figures, done) + §10.3 sync + pointer advanced (run 30: 7.3 fm-multiplying-integers-sign-rules, styleCursor 1 ink sketch)",
-    "2026-12-09 (run 28 done — fm-negative-numbers-why-they-exist 7.1, chapter 7's first lesson, enriched: Pass A 2/2 clean (DOM 0 + VLM light/dark PASS after 3 light-mode claims on fig 2 REFUTED by live-DOM probe — 8848.86 exact, em-dash space present, far-shore path intentional; seventeenth consecutive clean Pass A), Pass B raster SHIPPED attempt 3/3 (retro screen-print sea-level section; attempt 1 scene reject, attempt 2 style reject; VLM 5/5 standalone + in-context light+dark after fixing the lazy-load fullPage capture artifact — the <img loading=lazy> below the fold never loads under Playwright fullPage, capture chain now scroll-primes), Pass C +6 solution SVGs (L1Q2 ±2500 mirror pair; L2Q2 open-ring strictly-between — ONE FIX: highlight band h 56→42 after DOM TEXT/RECT ×3 on the label row, re-audited 0; L3Q2 magnitude bars 20 px/step; L4Q1 one-scale legs 63.2 m/px — one pre-audit fix: broken transform arrowhead replaced with a plain polygon; L5Q1 1260-minute walk-back; L6Q2 B3→9 shaft — ONE REAL BUG: TS single-quote ate \\t of \\times as a TAB, '2imes12' rendered, fixed to \\\\times, re-audited PASS; L2Q2 dark-mode VLM claims REFUTED by pixel measurement — the SVG card renders light-in-dark); DOM 0 over all 8 expanded SVGs via the new fig71-audit-expanded.mjs (the .sh wrapper skips solution expansion; same detector page-js); verify-fm-71-figures.py 26/26 incl. quiz keys [1,2,2,0,1]; quiz re-driven live 'You scored 5/5 · perfect'; gates tsc 0 NEW (ch-07 clean; 564 repo errors all other lanes' wip/harnesses) / lint 0 / pack verify PASS / KaTeX 0 / no overflow 390+1280 light+dark / console clean; dev server OOM-died 5+ times, setsid re-greened via fig71-retry-capture.sh; ledgers WORKLOG + FIGURE_AUDIT_LOG (+10) + SOURCE_LOG (raster provenance) + queue touched-entry refreshed (2→9, done) + §10.3 sync + pointer advanced (run 29: 7.2 fm-adding-subtracting-integers, styleCursor wraps 5→0 flat vector)"
-  ],
-  "lane": "figures",
-  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
-  "current": {
-    "book": "foundation-mathematics",
-    "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
-    "chapter": 7,
-    "lessonId": "fm-multiplying-integers-sign-rules",
-    "lessonTitle": "Multiplying Integers and the Sign Rules",
-    "status": "pending",
-    "statusNote": "run 30 target; 7.2 enriched in run 29 (2/2 body clean, raster first-attempt 5/5 in flat vector slot 0, 6 solution SVGs all first-pass DOM 0 + VLM PASS; quiz 5/5 re-verified live, no accuracy catch); styleCursor advances to slot 1 (hand-drawn ink sketch with warm watercolor wash)"
+ "updated": "2026-12-12 (run 36 done — fm-perimeter-and-area-rectangles-triangles-circles 8.5, enriched: Pass A 8/8 DOM 0 on the live expanded page incl. the §12 checks (twenty-fifth consecutive clean Pass A; the VLM light pass ran on halo-stripped local renders after 34 kernel OOM-kills blanked every full-page capture — the live DOM detector is the geometry gate), Pass B raster ADDED at attempt 4 (birdseye fenced plot, ink sketch wash slot 1; 3 rejects across 2 scene families), Pass C +6 solution SVGs (L1Q2 same-fill two-walks; L2Q1 pennant to scale; L2Q3 the 6-cm slide drawn honestly 3→9 cm overhang — 1 redesign cycle: arrow direction + label-line crossing; L3Q1 the 15×10 tile grid; L4Q3 the rhombus round-trip — 1 d₁/d₂ re-seat; L6Q1 the two-copy proof + altitude split — 1 label separation); verify-fm-85-values.py 40/40; DOM 0 over all 14 expanded SVGs; gates: scoped tsc (tsconfig.fm-ch08.json) 0, lint 0, pack verify PASS 777, route 200, E2E banked (webp naturalWidth 895, no overflow 1280+390, dark engages, quiz renders on the pinned keys [1,2,3,1,2] — the live click-through scoring pass was OOM-blocked, compensating checks in WORKLOG); one lesson this fire; styleCursor advances to slot 2 (storybook watercolor))",
+ "lane": "figures",
+ "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
+ "current": {
+  "book": "foundation-mathematics",
+  "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
+  "chapter": 9,
+  "lessonId": "fm-units-as-agreements",
+  "lessonTitle": "Units as Agreements",
+  "status": "pending",
+  "statusNote": "run 37 target; 8.5 enriched in run 36 (8/8 DOM 0, raster added at attempt 4 — birdseye fenced plot, ink sketch wash slot 1, 6 solution SVGs with three generator catches fixed pre-ship); styleCursor carries slot 2 (storybook watercolor)"
+ },
+ "order": [
+  {
+   "book": "foundation-mathematics",
+   "writtenLessons": 48
   },
-  "order": [
-    {
-      "book": "foundation-mathematics",
-      "writtenLessons": 48
-    },
-    {
-      "book": "arithmetic-and-number-systems",
-      "writtenLessons": 36
-    },
-    {
-      "book": "elementary-algebra",
-      "writtenLessons": 43
-    },
-    {
-      "book": "advanced-algebra",
-      "writtenLessons": 67
-    },
-    {
-      "book": "geometry",
-      "writtenLessons": 33
-    },
-    {
-      "book": "computer-fundamentals",
-      "writtenLessons": 34
-    },
-    {
-      "book": "engineering-mechanics",
-      "writtenLessons": 8
-    },
-    {
-      "book": "world-history",
-      "writtenLessons": 6
-    }
-  ],
-  "orderNote": "the written-lesson counts are the 2026-11-29 census (registry walk, 275 written total); RECOMPUTED at every fire by walking src/data/library/index.ts — books that gain written lessons later are appended in registry order when the lane reaches them; a lesson already marked done in FIGURE_AUDIT_QUEUE.json is skipped.",
-  "styleRotation": [
-    "flat vector textbook illustration, warm amber-orange-teal palette on cream",
-    "hand-drawn ink sketch with warm watercolor wash",
-    "soft storybook watercolor scene",
-    "isometric miniature diorama",
-    "paper-cut layered collage",
-    "retro screen-print with grain, limited warm palette"
-  ],
-  "styleCursor": 1,
-  "styleCursorNote": "run 29 carried slot 0 (flat vector textbook illustration) for fm-adding-subtracting-integers — SHIPPED FIRST ATTEMPT 5/5 (walker on a road crossing a striped milestone post, sunny amber hills vs cool teal valley, painted direction arrows); the winning prompt led with the style name + explicit palette and closed with the full no-text string. Run 30 carries slot 1 (hand-drawn ink sketch with warm watercolor wash).",
-  "accuracyCatches": [
-    {
-      "run": 18,
-      "date": "2026-12-05",
-      "lessonId": "fm-decimal-places-and-the-point",
-      "what": "quiz q4 '0.5 is equal to?' shipped answer: 1 (0-based) — the rendered quiz scored '0.05 — move the zero in front of the 5' as correct (blocks.tsx: selected[i] === it.answer, 0-based); the lesson's own trailing-zero licence and the item explain name 0.50 (index 0). FIXED answer: 1 -> 0 in ch-05.ts; re-pinned in scripts/verify-fm-51-figures.py (42/42); E2E re-run on the packed route: intended picks [1,2,3,0,2] -> 5/5 GREEN, banner 5/5.",
-      "proof": "0.5 = 5/10 = 50/100 = 0.50; 0.05 = 5/100 is tenfold smaller — fractions.Fraction check + the rendered DOM GREEN state on the wrong option before the fix"
-    }
-  ],
-  "rules": [
-    "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
-    "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure. Since 2026-12-05 (owner directive, §12) the detector ALSO flags the numbering-visibility failure modes — SMUDGE/SELF-HALO (near-white fill + near-white stroke halo on one text: the halo only fills the glyph counters into a smudge), TINY/BADGE (a circled number badge below 10.5 units) and TINY/PILL (a chip/pill label below 9.5 units in a rect no taller than 32) — 0 issues required on all types; number badges are light discs + colour rings + dark-ink digits with the legal interruption halo, and labels on saturated fills ride light plates in dark ink.",
-    "PASS A — SVG improvement: audit every existing figure of the lesson (DOM overlap detector + strict VLM); fix every overlap, clip, wrong label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure at the source (the ch-XX.ts part file); recomputed coordinates, never eyeballed nudges.",
-    "PASS B — different-style image generation: for each lesson, where a rich scene genuinely aids the theory, generate ONE text-free AI illustration in the rotating style (styleRotation[styleCursor mod 6], cursor advanced per lesson) and embed it as a raster figure with SVG/HTML label overlay per the section 3.3 law; graphs, diagrams, number lines, charts stay SVG always; 1-2 generated images per lesson maximum; never decoration-only; provenance logged in SOURCE_LOG.md (tool, prompt, date, verdict).",
-    "PASS C — added SVGs: where the theory or a practice-question solution would genuinely understand better with a diagram that does not exist yet, ADD a clean computed SVG (place-value boards, number-line walks, Venn/table/process diagrams, arrow flows, comparison panels, construction steps — amendments 10-11 of RUN_PROTOCOL.md); 0-2 per exercise, every drawn value computed from the solution's own numbers, caption states what THIS diagram shows for THIS solution; never change a solution's reasoning, steps or answers.",
-    "Never renumber lessons, never change lesson ids, never touch quiz keys or exercise answers unless a REAL error is proven (then fix, re-pin the verifier, log as an accuracy catch).",
-    "NEVER touch the six authoring-lane pointers (RESUME_POINTER, CS_, ENG_, HSS_, PHYSICS_, CHEMISTRY_AUTHORING_POINTER) or their in-flight lesson files; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked; RESUME_POINTER.json is never written by this lane.",
-    "Doc sync per FIGURE_VERIFICATION_PROTOCOL section 10.3 after any content change: bun run scripts/build_figure_audit_queue.ts (statuses preserved) + bun run lib:pack + tsc/lint gates + the lesson route 200 + KaTeX 0 errors.",
-    "Time budget: the gateway caps a run at ~2 hours; if fewer than ~35 minutes remain, do not start the NEXT lesson — finish, gate, log and ship the lesson in hand, note the deferral in WORKLOG.md, and end with the tree clean.",
-    "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
-  ],
-  "lastDone": {
-    "lessonId": "fm-adding-subtracting-integers",
-    "date": "2026-12-09",
-    "run": "figures lane run 29 (job 557902, 09:35 IST slot, fired 12:05 +08:00)",
-    "summary": "Step-0: anonymous fetch clean 8c2cbe8..94ccfb8, fast-forward 6 commits, tree clean. Pass A: body 2/2 — DOM 0 both; fig 1 (the two-panel walk) PASS light+dark; fig 2 (the subtraction map) PASS light+dark; arrowhead-on-dot contacts noted as the intended landing design, no source fixes — eighteenth consecutive clean Pass A. Pass B: raster SHIPPED FIRST ATTEMPT 5/5 (slot 0 flat vector — walker with satchel on a road crossing a striped milestone post, sunny amber hills right of the post, cool teal valley left, painted direction arrows on the surface; webp q88 69,956 bytes; embedded kind:'image' with intro para + teaching caption, referenced by prose). Pass C: 6 solution SVGs ALL FIRST-PASS PASS (L1Q1 the unlike-signs fight −7→−3; L2Q1 the crossing walk 5→−7; L3Q1 the flip then the climb −20→−12; L4Q1 the dive profile at 0.6 px/m — all three depths on integer px, VLM verified the 85 m gap ≈ 1.9× the 45 m gap; L5Q2 the day's four stations at 8 px/degree, midnight returns to dawn's height; L6Q2 the two conditions' interval, open at −2, closed at 2, amber dots on −1,0,1,2). DOM 0 over all 8 expanded SVGs (fig72-audit-expanded.mjs, same detector page-js). verify-fm-72-figures.py 38/38 incl. quiz keys [0,1,2,0,3] and all 12 exercise answers. Quiz re-driven live 'You scored 5/5 · perfect' on picks [0,1,2,0,3]. Gates: tsc 0 errors repo-wide (the run-28 564-baseline lane wips resolved upstream) / lint 0 errors / pack verify PASS 589 written / KaTeX 0 / no overflow 390+1280 light+dark / console clean (signed-out /api/auth/me 401 probe only). TOOLING: dev server OOM-died repeatedly under the lesson's render load (the run-28 pattern) — setsid restarts + the new fig72-e2e-retry.sh re-greened; fig72-audit-expanded.mjs + fig72-e2e.mjs banked. Ledgers: WORKLOG + FIGURE_AUDIT_LOG (+10) + SOURCE_LOG (raster provenance) + queue touched entry refreshed (2→9 figures, done) + §10.3 sync. Pointer → run 30 (7.3 fm-multiplying-integers-sign-rules, styleCursor 1 ink sketch). Second-lesson deferral per the never-half-enrich law (fires are one-lesson by default)."
+  {
+   "book": "arithmetic-and-number-systems",
+   "writtenLessons": 36
   },
-  "history": [
-    {
-      "run": 1,
-      "date": "2026-11-29",
-      "lesson": "fm-numbers-digits-place-value",
-      "verdict": "done",
-      "figures": "2 body re-audited + 1 raster added + 1 solution SVG added"
-    },
-    {
-      "run": 2,
-      "date": "2026-11-30",
-      "lesson": "fm-comparing-ordering-numbers",
-      "verdict": "done",
-      "figures": "2 body re-audited + 1 raster added + 4 solution SVGs added"
-    },
-    {
-      "run": 3,
-      "date": "2026-11-30",
-      "lesson": "fm-rounding-and-estimating",
-      "verdict": "done",
-      "figures": "2 body re-audited + 1 raster added (after 1 scene rejected) + 5 solution SVGs added"
-    },
-    {
-      "run": 4,
-      "date": "2026-11-30",
-      "lesson": "fm-addition-carrying",
-      "verdict": "done",
-      "figures": "4 body re-audited + 1 raster added + 5 solution SVGs added"
-    },
-    {
-      "run": 5,
-      "date": "2026-12-01",
-      "lesson": "fm-subtraction-borrowing",
-      "verdict": "done",
-      "figures": "4 body re-audited (1 fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added"
-    },
-    {
-      "run": 6,
-      "date": "2026-12-01",
-      "lesson": "fm-multiplication-repeated-addition",
-      "verdict": "done",
-      "figures": "2 body re-audited (1 caption nit fixed) + 1 raster added (after 4 rejects across 2 pivoted scenes) + 6 solution SVGs added"
-    },
-    {
-      "run": 7,
-      "date": "2026-12-01",
-      "lesson": "fm-division-remainders-zero",
-      "verdict": "done",
-      "figures": "2 body re-audited (2 captions + 2 raw-TeX labels fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added (1 VLM seat-alignment fix)"
-    },
-    {
-      "run": 8,
-      "date": "2026-12-02",
-      "lesson": "fm-order-of-operations",
-      "verdict": "done",
-      "figures": "1 body re-audited (0 fixes) + 1 raster added (after 1 rejection) + 4 solution SVGs added (1 TEXT/RECT fix)"
-    },
-    {
-      "run": 9,
-      "date": "2026-12-02",
-      "lesson": "fm-divisibility-and-its-tests",
-      "verdict": "done",
-      "figures": "1 body re-audited (1 wording fix) + 1 raster added (5/5 first attempt) + 6 solution SVGs added (all first-pass PASS)"
-    },
-    {
-      "run": 10,
-      "date": "2026-12-02",
-      "lesson": "fm-prime-numbers-factorisation",
-      "verdict": "done",
-      "figures": "1 body re-audited (1 dash-clearance fix) + 1 raster added (after 2 rejects, pivoted scene) + 6 solution SVGs added (all first-pass PASS)"
-    },
-    {
-      "run": 11,
-      "date": "2026-12-03",
-      "lesson": "fm-highest-common-factor",
-      "verdict": "done",
-      "figures": "1 body re-audited (0 fixes — first clean Pass A) + raster SKIPPED per protocol (5 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
-    },
-    {
-      "run": 12,
-      "date": "2026-12-03",
-      "lesson": "fm-lowest-common-multiple",
-      "verdict": "done",
-      "figures": "2 body re-audited (bus PASS untouched; Venn-union NEW) + 1 raster added (first-attempt 5/5) + 6 solution SVGs added (2 fixed after VLM flags: fig2 unit slip, fig4 badge loop)"
-    },
-    {
-      "run": 13,
-      "date": "2026-12-03",
-      "lesson": "fm-hcf-lcm-and-how-they-relate",
-      "verdict": "done",
-      "figures": "1 body re-audited (0 fixes — third clean Pass A) + 1 raster added (attempt 5 after 4 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
-    },
-    {
-      "run": 14,
-      "date": "2026-12-03",
-      "lesson": "fm-idea-of-a-fraction",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — fourth clean Pass A) + 1 raster added (attempt 6 after 5 rejects across 2 scene families) + 6 solution SVGs added (2 fixed after VLM flags: shares-bar bottom seat + glyphs, grid 1/6 label)"
-    },
-    {
-      "run": 15,
-      "date": "2026-12-04",
-      "lesson": "fm-equivalent-fractions-simplification",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — fifth clean Pass A) + raster SKIPPED per protocol (6 rejects across 4 scene families) + 6 solution SVGs added (4 VLM-driven rewording fixes, all re-audited to PASS)"
-    },
-    {
-      "run": 16,
-      "date": "2026-12-04",
-      "lesson": "fm-comparing-fractions",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — sixth clean Pass A) + 1 raster added (paper-cut collage, PASS on attempt 5 after 4 rejects across 2 scene families; extreme-contrast workaround banked) + 6 solution SVGs added (all first-pass PASS after 32/32 value checks)"
-    },
-    {
-      "run": "16b",
-      "date": "2026-12-04",
-      "lesson": "fm-adding-subtracting-fractions",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — seventh clean Pass A) + 1 raster added (retro screen-print, FIRST-ATTEMPT 5/5) + 6 solution SVGs added (1 DOM catch fixed: route labels to margin; all others first-pass PASS after 31/31 value checks)"
-    },
-    {
-      "run": 17,
-      "date": "2026-12-04",
-      "lesson": "fm-multiplying-dividing-fractions",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — eighth clean Pass A) + raster SKIPPED per protocol (7 rejects across 4 scene families) + 6 solution SVGs added (1 DOM arrow-clearance fix, re-audited to 0; 36/36 value checks)"
-    },
-    {
-      "run": 18,
-      "date": "2026-12-05",
-      "lesson": "fm-decimal-places-and-the-point",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — ninth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (ink sketch watercolor, slot 1) + 6 solution SVGs added (all first-pass PASS; 42/42 value+key checks) + quiz q4 accuracy catch fixed (answer:1 -> 0, re-pinned, E2E 5/5)"
-    },
-    {
-      "run": "18b",
-      "date": "2026-12-05",
-      "lesson": "user-directed numbering-visibility pass (computer-fundamentals 3.3 + 6.1 + 6.2; NOT a lane-order lesson — the cursor did not advance)",
-      "verdict": "done",
-      "figures": "owner screenshots fixed: DNS-ladder step badges + server-kind chips (cf-the-internet-a-network-of-networks), code-ladder percentage labels on white plates (cf-codes-ascii-unicode-and-bcd), cf61Badge census counter (cf-the-network-idea), address-space bar label + three-formats chips (same lesson); DOM 0 on all 25 body+solution svgs of the three lessons with the NEW SMUDGE/SELF-HALO + TINY/BADGE + TINY/PILL checks; VLM light+dark PASS on all five changed figures (both VLM arithmetic challenges refuted: 1,114,112/2,097,152 = 17/32 = 53.125% exact; 10²⁸ confirmed); law codified FIGURE_VERIFICATION_PROTOCOL §12 + RUN_PROTOCOL amendment 16; identical patches applied to the cf-ch03/cf-ch06 WIP part mirrors; ~45+4 helper call sites + 3 inline self-halo texts remain library-wide, closed per-lesson by the detector gate as lanes reach them"
-    },
-    {
-      "run": 19,
-      "date": "2026-12-05",
-      "lesson": "fm-decimals-and-fractions-two-ways",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — tenth clean Pass A) + raster added attempt-2 5/5 (storybook watercolor, slot 2) + 6 solution SVGs added (1 stem-crossing fix re-audited to PASS; 32/32 value checks)"
-    },
-    {
-      "run": 20,
-      "date": "2026-12-05",
-      "lesson": "fm-operating-on-decimals",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — eleventh clean Pass A) + raster added FIRST-ATTEMPT 5/5 (isometric diorama, slot 3) + 6 solution SVGs added (1 DOM arrowhead-clip fix re-audited to 0; 18/18 value checks)"
-    },
-    {
-      "run": 21,
-      "date": "2026-12-05",
-      "lesson": "fm-percent-and-its-meaning",
-      "verdict": "done",
-      "figures": "2 body re-audited (1 material fix: conversion-map '·' separators → semicolons) + raster added attempt-3 of scene family 2 (paper-cut collage, after 2 swatch-stall rejects on exact grid counts + 2 ledger rejects on style/pseudo-text) + 6 solution SVGs added (1 arc re-route fix re-audited to 0; 34/34 value checks; 1 dark miscount refuted by close-crop)"
-    },
-    {
-      "run": 22,
-      "date": "2026-12-06",
-      "lesson": "fm-percentage-change-discounts-simple-interest",
-      "verdict": "done",
-      "figures": "2 body re-audited (1 material fix: the wrong-ticket arrow re-routed to a new wrong-landing 12,000 plate box — VLM geometry catch, fixed with recomputed path/arrowhead/label clearances) + raster added FIRST-ATTEMPT 5/5 (retro screen-print cloth-stall, slot 5) + 6 solution SVGs added (all first-pass PASS; all values code-verified incl. bar proportionality; quiz keys re-verified live 0/1/1/2/3)"
-    },
-    {
-      "run": 23,
-      "date": "2026-12-06",
-      "lesson": "fm-ratio-as-a-comparison",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — twelfth clean Pass A; 1 VLM premise error refuted by pixels) + raster added FIRST-ATTEMPT 5/5 (flat vector punch-recipe, slot 0 wrap) + 6 solution SVGs added (1 arrow-landing fix re-audited to PASS; 2 VLM claims refuted by measurement; 60+ value checks; quiz keys re-verified live 5/5)"
-    },
-    {
-      "run": 24,
-      "date": "2026-12-06",
-      "lesson": "fm-rates-and-unit-rates",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — thirteenth clean Pass A; 1 VLM premise error re-refuted by pixels) + raster added at road attempt 2 (balance family 3/3 rejects + road reject 1; slot 1 ink sketch) + 6 solution SVGs added (1 DOM label-graze fixed AT SOURCE, re-audited to 0; 3 dark-sheet misreads refuted by close-crop; 35/35 value checks; quiz keys re-verified live 5/5)"
-    },
-    {
-      "run": 25,
-      "date": "2026-12-07",
-      "lesson": "fm-proportion-and-cross-multiplication",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — fourteenth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (storybook watercolor shop-sacks, slot 2) + 6 solution SVGs added (all first-pass PASS; 87/87 value checks incl. quiz keys; quiz keys re-verified live 5/5)"
-    },
-    {
-      "run": 26,
-      "date": "2026-12-07",
-      "lesson": "fm-direct-and-inverse-variation",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — fifteenth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (isometric diorama van-journey, slot 3) + 6 solution SVGs added (1 fix: L5Q1 x20,000 label + caption px rewording, re-audited PASS; 39/39 value checks incl. quiz keys; 2 VLM claims refuted by measurement; quiz keys re-verified live 5/5)"
-    },
-    {
-      "run": 27,
-      "date": "2026-12-07",
-      "lesson": "fm-scaling-maps-models-and-recipes",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — sixteenth clean Pass A; 5 VLM claims refuted by deterministic measurement) + raster SKIPPED per protocol (7 rejects across 3 scene families — paper-cut road prior burns lane markings into every road variant; cursor advanced anyway) + 6 solution SVGs added (2 fixes: L4Q1 arrows re-routed to attach at the plan rect edge; L6Q2 decorative arrow deleted for DOM 0, its 1.25 bar-ratio claim refuted by live-DOM probe; L5Q1 caption px-claims reworded ratio-only; 42/42 value checks incl. quiz keys; quiz keys re-verified live 5/5)"
-    },
-    {
-      "run": 28,
-      "date": "2026-12-09",
-      "lesson": "fm-negative-numbers-why-they-exist",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — seventeenth clean Pass A; 3 VLM claims refuted by DOM probe) + 1 raster added attempt-3 5/5 (retro screen-print sea-level section, slot 5; 2 rejects: scene, style) + 6 solution SVGs added (2 fixes: L2Q2 highlight band, L6Q2 \\times tab-escape; 26/26 value checks incl. quiz keys; quiz keys re-verified live 5/5 · perfect)"
-    },
-    {
-      "run": 29,
-      "date": "2026-12-09",
-      "lesson": "fm-adding-subtracting-integers",
-      "verdict": "done",
-      "figures": "2 body re-audited (0 fixes — eighteenth clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (flat vector walk-road landscape, slot 0) + 6 solution SVGs added (all first-pass PASS; 38/38 value checks incl. quiz keys + 12 exercise answers; quiz keys re-verified live 5/5 · perfect)"
-    }
-  ]
+  {
+   "book": "elementary-algebra",
+   "writtenLessons": 43
+  },
+  {
+   "book": "advanced-algebra",
+   "writtenLessons": 67
+  },
+  {
+   "book": "geometry",
+   "writtenLessons": 33
+  },
+  {
+   "book": "computer-fundamentals",
+   "writtenLessons": 34
+  },
+  {
+   "book": "engineering-mechanics",
+   "writtenLessons": 8
+  },
+  {
+   "book": "world-history",
+   "writtenLessons": 6
+  }
+ ],
+ "orderNote": "the written-lesson counts are the 2026-11-29 census (registry walk, 275 written total); RECOMPUTED at every fire by walking src/data/library/index.ts — books that gain written lessons later are appended in registry order when the lane reaches them; a lesson already marked done in FIGURE_AUDIT_QUEUE.json is skipped.",
+ "styleRotation": [
+  "flat vector textbook illustration, warm amber-orange-teal palette on cream",
+  "hand-drawn ink sketch with warm watercolor wash",
+  "soft storybook watercolor scene",
+  "isometric miniature diorama",
+  "paper-cut layered collage",
+  "retro screen-print with grain, limited warm palette"
+ ],
+ "styleCursor": 2,
+ "styleCursorNote": "run 36 carried slot 1 (hand-drawn ink sketch with warm watercolor wash) and shipped the raster at attempt 4 after 3 rejects (sparse interior; circular fence; tailor tape across the interior). Run 37 carries slot 2 (soft storybook watercolor scene).",
+ "accuracyCatches": [
+  {
+   "run": 18,
+   "date": "2026-12-05",
+   "lessonId": "fm-decimal-places-and-the-point",
+   "what": "quiz q4 '0.5 is equal to?' shipped answer: 1 (0-based) — the rendered quiz scored '0.05 — move the zero in front of the 5' as correct (blocks.tsx: selected[i] === it.answer, 0-based); the lesson's own trailing-zero licence and the item explain name 0.50 (index 0). FIXED answer: 1 -> 0 in ch-05.ts; re-pinned in scripts/verify-fm-51-figures.py (42/42); E2E re-run on the packed route: intended picks [1,2,3,0,2] -> 5/5 GREEN, banner 5/5.",
+   "proof": "0.5 = 5/10 = 50/100 = 0.50; 0.05 = 5/100 is tenfold smaller — fractions.Fraction check + the rendered DOM GREEN state on the wrong option before the fix"
+  }
+ ],
+ "rules": [
+  "START FROM THE FIRST: foundation-mathematics lesson 1.1 is the lane's first unit; never jump ahead, never skip a written lesson unless its queue status is already done.",
+  "ZERO OVERLAP is the bar: scripts/audit-svg-overlaps.sh + audit-svg-overlaps.page.js must report 0 issues on every figure of the lesson (body + solutions) before the lesson is marked done; every fixed figure is re-audited until clean; VLM strict pass (FIGURE_VERIFICATION_PROTOCOL section 4 layer 2) light + dark on every changed or new figure. Since 2026-12-05 (owner directive, §12) the detector ALSO flags the numbering-visibility failure modes — SMUDGE/SELF-HALO (near-white fill + near-white stroke halo on one text: the halo only fills the glyph counters into a smudge), TINY/BADGE (a circled number badge below 10.5 units) and TINY/PILL (a chip/pill label below 9.5 units in a rect no taller than 32) — 0 issues required on all types; number badges are light discs + colour rings + dark-ink digits with the legal interruption halo, and labels on saturated fills ride light plates in dark ink.",
+  "PASS A — SVG improvement: audit every existing figure of the lesson (DOM overlap detector + strict VLM); fix every overlap, clip, wrong label, wrong geometry, raw-TeX leak, palette breach and dark-mode failure at the source (the ch-XX.ts part file); recomputed coordinates, never eyeballed nudges.",
+  "PASS B — different-style image generation: for each lesson, where a rich scene genuinely aids the theory, generate ONE text-free AI illustration in the rotating style (styleRotation[styleCursor mod 6], cursor advanced per lesson) and embed it as a raster figure with SVG/HTML label overlay per the section 3.3 law; graphs, diagrams, number lines, charts stay SVG always; 1-2 generated images per lesson maximum; never decoration-only; provenance logged in SOURCE_LOG.md (tool, prompt, date, verdict).",
+  "PASS C — added SVGs: where the theory or a practice-question solution would genuinely understand better with a diagram that does not exist yet, ADD a clean computed SVG (place-value boards, number-line walks, Venn/table/process diagrams, arrow flows, comparison panels, construction steps — amendments 10-11 of RUN_PROTOCOL.md); 0-2 per exercise, every drawn value computed from the solution's own numbers, caption states what THIS diagram shows for THIS solution; never change a solution's reasoning, steps or answers.",
+  "Never renumber lessons, never change lesson ids, never touch quiz keys or exercise answers unless a REAL error is proven (then fix, re-pin the verifier, log as an accuracy catch).",
+  "NEVER touch the six authoring-lane pointers (RESUME_POINTER, CS_, ENG_, HSS_, PHYSICS_, CHEMISTRY_AUTHORING_POINTER) or their in-flight lesson files; the shared ledgers (WORKLOG/PROGRESS/SOURCE_LOG/DETAILED_LOG/WORK_INVENTORY) are appended, never forked; RESUME_POINTER.json is never written by this lane.",
+  "Doc sync per FIGURE_VERIFICATION_PROTOCOL section 10.3 after any content change: bun run scripts/build_figure_audit_queue.ts (statuses preserved) + bun run lib:pack + tsc/lint gates + the lesson route 200 + KaTeX 0 errors.",
+  "Time budget: the gateway caps a run at ~2 hours; if fewer than ~35 minutes remain, do not start the NEXT lesson — finish, gate, log and ship the lesson in hand, note the deferral in WORKLOG.md, and end with the tree clean.",
+  "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
+ ],
+ "lastDone": {
+  "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
+  "date": "2026-12-12",
+  "run": "figures lane run 36 (job 557902, 12:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch clean 52df6060..a666e16e (138 commits, LOCAL-BEHIND), stash-danced clean (346 stale uncommitted strays — every sampled file byte-identical to or older than origin — archived to a stash un-popped). The sandbox OOM-killed next-server 34 times this fire (Turbopack + Chromium in 4 GB): a respawn watchdog kept the run alive, captures moved to per-SVG element screenshots then to halo-stripped local cairosvg renders, and one live DOM-detector burst banked the geometry gate before the churn resumed. Pass A: 8/8 DOM 0 live (twenty-fifth consecutive clean Pass A). Pass B: raster SHIPPED at attempt 4 (ink sketch wash slot 1; birdseye fenced plot). Pass C: +6 solution SVGs, values code-verified first (40/40 incl. quiz keys [1,2,3,1,2]); three real generator catches fixed pre-ship (L2Q3 arrow direction + dashed-line-through-label; L4Q3 d₁/d₂ mis-seated; L6Q1 q × half-turn graze); the census misses sub-8-px grazes — separation asserts added. Gates: scoped tsc 0, lint 0, pack verify PASS 777, route 200, E2E banked (14 SVGs live, webp 895 px, no overflow 1280+390, dark engages, KaTeX 0 observed); the live quiz scoring pass was OOM-blocked — keys pinned in source + verifier + pack verify as compensation; no token anywhere."
+ },
+ "history": [
+  {
+   "run": 1,
+   "date": "2026-11-29",
+   "lesson": "fm-numbers-digits-place-value",
+   "verdict": "done",
+   "figures": "2 body re-audited + 1 raster added + 1 solution SVG added"
+  },
+  {
+   "run": 2,
+   "date": "2026-11-30",
+   "lesson": "fm-comparing-ordering-numbers",
+   "verdict": "done",
+   "figures": "2 body re-audited + 1 raster added + 4 solution SVGs added"
+  },
+  {
+   "run": 3,
+   "date": "2026-11-30",
+   "lesson": "fm-rounding-and-estimating",
+   "verdict": "done",
+   "figures": "2 body re-audited + 1 raster added (after 1 scene rejected) + 5 solution SVGs added"
+  },
+  {
+   "run": 4,
+   "date": "2026-11-30",
+   "lesson": "fm-addition-carrying",
+   "verdict": "done",
+   "figures": "4 body re-audited + 1 raster added + 5 solution SVGs added"
+  },
+  {
+   "run": 5,
+   "date": "2026-12-01",
+   "lesson": "fm-subtraction-borrowing",
+   "verdict": "done",
+   "figures": "4 body re-audited (1 fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added"
+  },
+  {
+   "run": 6,
+   "date": "2026-12-01",
+   "lesson": "fm-multiplication-repeated-addition",
+   "verdict": "done",
+   "figures": "2 body re-audited (1 caption nit fixed) + 1 raster added (after 4 rejects across 2 pivoted scenes) + 6 solution SVGs added"
+  },
+  {
+   "run": 7,
+   "date": "2026-12-01",
+   "lesson": "fm-division-remainders-zero",
+   "verdict": "done",
+   "figures": "2 body re-audited (2 captions + 2 raw-TeX labels fixed) + 1 raster added (after 1 rejection) + 6 solution SVGs added (1 VLM seat-alignment fix)"
+  },
+  {
+   "run": 8,
+   "date": "2026-12-02",
+   "lesson": "fm-order-of-operations",
+   "verdict": "done",
+   "figures": "1 body re-audited (0 fixes) + 1 raster added (after 1 rejection) + 4 solution SVGs added (1 TEXT/RECT fix)"
+  },
+  {
+   "run": 9,
+   "date": "2026-12-02",
+   "lesson": "fm-divisibility-and-its-tests",
+   "verdict": "done",
+   "figures": "1 body re-audited (1 wording fix) + 1 raster added (5/5 first attempt) + 6 solution SVGs added (all first-pass PASS)"
+  },
+  {
+   "run": 10,
+   "date": "2026-12-02",
+   "lesson": "fm-prime-numbers-factorisation",
+   "verdict": "done",
+   "figures": "1 body re-audited (1 dash-clearance fix) + 1 raster added (after 2 rejects, pivoted scene) + 6 solution SVGs added (all first-pass PASS)"
+  },
+  {
+   "run": 11,
+   "date": "2026-12-03",
+   "lesson": "fm-highest-common-factor",
+   "verdict": "done",
+   "figures": "1 body re-audited (0 fixes — first clean Pass A) + raster SKIPPED per protocol (5 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
+  },
+  {
+   "run": 12,
+   "date": "2026-12-03",
+   "lesson": "fm-lowest-common-multiple",
+   "verdict": "done",
+   "figures": "2 body re-audited (bus PASS untouched; Venn-union NEW) + 1 raster added (first-attempt 5/5) + 6 solution SVGs added (2 fixed after VLM flags: fig2 unit slip, fig4 badge loop)"
+  },
+  {
+   "run": 13,
+   "date": "2026-12-03",
+   "lesson": "fm-hcf-lcm-and-how-they-relate",
+   "verdict": "done",
+   "figures": "1 body re-audited (0 fixes — third clean Pass A) + 1 raster added (attempt 5 after 4 rejects across 3 pivoted scenes) + 6 solution SVGs added (all first-pass PASS)"
+  },
+  {
+   "run": 14,
+   "date": "2026-12-03",
+   "lesson": "fm-idea-of-a-fraction",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — fourth clean Pass A) + 1 raster added (attempt 6 after 5 rejects across 2 scene families) + 6 solution SVGs added (2 fixed after VLM flags: shares-bar bottom seat + glyphs, grid 1/6 label)"
+  },
+  {
+   "run": 15,
+   "date": "2026-12-04",
+   "lesson": "fm-equivalent-fractions-simplification",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — fifth clean Pass A) + raster SKIPPED per protocol (6 rejects across 4 scene families) + 6 solution SVGs added (4 VLM-driven rewording fixes, all re-audited to PASS)"
+  },
+  {
+   "run": 16,
+   "date": "2026-12-04",
+   "lesson": "fm-comparing-fractions",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — sixth clean Pass A) + 1 raster added (paper-cut collage, PASS on attempt 5 after 4 rejects across 2 scene families; extreme-contrast workaround banked) + 6 solution SVGs added (all first-pass PASS after 32/32 value checks)"
+  },
+  {
+   "run": "16b",
+   "date": "2026-12-04",
+   "lesson": "fm-adding-subtracting-fractions",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — seventh clean Pass A) + 1 raster added (retro screen-print, FIRST-ATTEMPT 5/5) + 6 solution SVGs added (1 DOM catch fixed: route labels to margin; all others first-pass PASS after 31/31 value checks)"
+  },
+  {
+   "run": 17,
+   "date": "2026-12-04",
+   "lesson": "fm-multiplying-dividing-fractions",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — eighth clean Pass A) + raster SKIPPED per protocol (7 rejects across 4 scene families) + 6 solution SVGs added (1 DOM arrow-clearance fix, re-audited to 0; 36/36 value checks)"
+  },
+  {
+   "run": 18,
+   "date": "2026-12-05",
+   "lesson": "fm-decimal-places-and-the-point",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — ninth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (ink sketch watercolor, slot 1) + 6 solution SVGs added (all first-pass PASS; 42/42 value+key checks) + quiz q4 accuracy catch fixed (answer:1 -> 0, re-pinned, E2E 5/5)"
+  },
+  {
+   "run": "18b",
+   "date": "2026-12-05",
+   "lesson": "user-directed numbering-visibility pass (computer-fundamentals 3.3 + 6.1 + 6.2; NOT a lane-order lesson — the cursor did not advance)",
+   "verdict": "done",
+   "figures": "owner screenshots fixed: DNS-ladder step badges + server-kind chips (cf-the-internet-a-network-of-networks), code-ladder percentage labels on white plates (cf-codes-ascii-unicode-and-bcd), cf61Badge census counter (cf-the-network-idea), address-space bar label + three-formats chips (same lesson); DOM 0 on all 25 body+solution svgs of the three lessons with the NEW SMUDGE/SELF-HALO + TINY/BADGE + TINY/PILL checks; VLM light+dark PASS on all five changed figures (both VLM arithmetic challenges refuted: 1,114,112/2,097,152 = 17/32 = 53.125% exact; 10²⁸ confirmed); law codified FIGURE_VERIFICATION_PROTOCOL §12 + RUN_PROTOCOL amendment 16; identical patches applied to the cf-ch03/cf-ch06 WIP part mirrors; ~45+4 helper call sites + 3 inline self-halo texts remain library-wide, closed per-lesson by the detector gate as lanes reach them"
+  },
+  {
+   "run": 19,
+   "date": "2026-12-05",
+   "lesson": "fm-decimals-and-fractions-two-ways",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — tenth clean Pass A) + raster added attempt-2 5/5 (storybook watercolor, slot 2) + 6 solution SVGs added (1 stem-crossing fix re-audited to PASS; 32/32 value checks)"
+  },
+  {
+   "run": 20,
+   "date": "2026-12-05",
+   "lesson": "fm-operating-on-decimals",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — eleventh clean Pass A) + raster added FIRST-ATTEMPT 5/5 (isometric diorama, slot 3) + 6 solution SVGs added (1 DOM arrowhead-clip fix re-audited to 0; 18/18 value checks)"
+  },
+  {
+   "run": 21,
+   "date": "2026-12-05",
+   "lesson": "fm-percent-and-its-meaning",
+   "verdict": "done",
+   "figures": "2 body re-audited (1 material fix: conversion-map '·' separators → semicolons) + raster added attempt-3 of scene family 2 (paper-cut collage, after 2 swatch-stall rejects on exact grid counts + 2 ledger rejects on style/pseudo-text) + 6 solution SVGs added (1 arc re-route fix re-audited to 0; 34/34 value checks; 1 dark miscount refuted by close-crop)"
+  },
+  {
+   "run": 22,
+   "date": "2026-12-06",
+   "lesson": "fm-percentage-change-discounts-simple-interest",
+   "verdict": "done",
+   "figures": "2 body re-audited (1 material fix: the wrong-ticket arrow re-routed to a new wrong-landing 12,000 plate box — VLM geometry catch, fixed with recomputed path/arrowhead/label clearances) + raster added FIRST-ATTEMPT 5/5 (retro screen-print cloth-stall, slot 5) + 6 solution SVGs added (all first-pass PASS; all values code-verified incl. bar proportionality; quiz keys re-verified live 0/1/1/2/3)"
+  },
+  {
+   "run": 23,
+   "date": "2026-12-06",
+   "lesson": "fm-ratio-as-a-comparison",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — twelfth clean Pass A; 1 VLM premise error refuted by pixels) + raster added FIRST-ATTEMPT 5/5 (flat vector punch-recipe, slot 0 wrap) + 6 solution SVGs added (1 arrow-landing fix re-audited to PASS; 2 VLM claims refuted by measurement; 60+ value checks; quiz keys re-verified live 5/5)"
+  },
+  {
+   "run": 24,
+   "date": "2026-12-06",
+   "lesson": "fm-rates-and-unit-rates",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — thirteenth clean Pass A; 1 VLM premise error re-refuted by pixels) + raster added at road attempt 2 (balance family 3/3 rejects + road reject 1; slot 1 ink sketch) + 6 solution SVGs added (1 DOM label-graze fixed AT SOURCE, re-audited to 0; 3 dark-sheet misreads refuted by close-crop; 35/35 value checks; quiz keys re-verified live 5/5)"
+  },
+  {
+   "run": 25,
+   "date": "2026-12-07",
+   "lesson": "fm-proportion-and-cross-multiplication",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — fourteenth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (storybook watercolor shop-sacks, slot 2) + 6 solution SVGs added (all first-pass PASS; 87/87 value checks incl. quiz keys; quiz keys re-verified live 5/5)"
+  },
+  {
+   "run": 26,
+   "date": "2026-12-07",
+   "lesson": "fm-direct-and-inverse-variation",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — fifteenth clean Pass A) + raster added FIRST-ATTEMPT 5/5 (isometric diorama van-journey, slot 3) + 6 solution SVGs added (1 fix: L5Q1 x20,000 label + caption px rewording, re-audited PASS; 39/39 value checks incl. quiz keys; 2 VLM claims refuted by measurement; quiz keys re-verified live 5/5)"
+  },
+  {
+   "run": 27,
+   "date": "2026-12-07",
+   "lesson": "fm-scaling-maps-models-and-recipes",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — sixteenth clean Pass A; 5 VLM claims refuted by deterministic measurement) + raster SKIPPED per protocol (7 rejects across 3 scene families — paper-cut road prior burns lane markings into every road variant; cursor advanced anyway) + 6 solution SVGs added (2 fixes: L4Q1 arrows re-routed to attach at the plan rect edge; L6Q2 decorative arrow deleted for DOM 0, its 1.25 bar-ratio claim refuted by live-DOM probe; L5Q1 caption px-claims reworded ratio-only; 42/42 value checks incl. quiz keys; quiz keys re-verified live 5/5)"
+  },
+  {
+   "run": 28,
+   "date": "2026-12-09",
+   "lesson": "fm-negative-numbers-why-they-exist",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — seventeenth clean Pass A; 3 VLM claims refuted by DOM probe) + 1 raster added attempt-3 5/5 (retro screen-print sea-level section, slot 5; 2 rejects: scene, style) + 6 solution SVGs added (2 fixes: L2Q2 highlight band, L6Q2 \\times tab-escape; 26/26 value checks incl. quiz keys; quiz keys re-verified live 5/5 · perfect)"
+  },
+  {
+   "run": 29,
+   "date": "2026-12-09",
+   "lesson": "fm-adding-subtracting-integers",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — eighteenth clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (flat vector walk-road landscape, slot 0) + 6 solution SVGs added (all first-pass PASS; 38/38 value checks incl. quiz keys + 12 exercise answers; quiz keys re-verified live 5/5 · perfect)"
+  },
+  {
+   "run": 30,
+   "date": "2026-12-09",
+   "lesson": "fm-multiplying-integers-sign-rules",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — nineteenth clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (ink sketch watercolor staircase landscape, slot 1) + 6 solution SVGs added (1 minus-glyph fix re-audited to PASS; 54/54 value checks incl. quiz keys; quiz keys re-verified live 5/5 · perfect)"
+  },
+  {
+   "run": 31,
+   "date": "2026-12-10",
+   "lesson": "fm-absolute-value-as-distance",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — twentieth clean Pass A) + raster added attempt-2 5/5 (storybook watercolor tapes-from-zero, slot 2; 1 scene reject) + 6 solution SVGs added (all first-pass PASS; 25/25 value checks incl. quiz keys; quiz keys re-verified live 5/5 · perfect)"
+  },
+  {
+   "run": 32,
+   "date": "2026-12-10",
+   "lesson": "fm-points-lines-and-planes",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — twenty-first clean Pass A) + raster SKIPPED per protocol (9 rejects across 2 scene families) + 6 solution SVGs added (1 S-label reposition fix re-audited to PASS; 107/107 value checks incl. quiz keys)"
+  },
+  {
+   "run": 33,
+   "date": "2026-12-11",
+   "lesson": "fm-angles-and-their-measurement",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — twenty-second clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (paper-cut collage scissors witness, slot 4) + 6 solution SVGs added (1 redesign cycle: L5Q1 five-ray census re-architected after the rings-merge VLM catch; 126/126 value checks incl. quiz keys)"
+  },
+  {
+   "run": 34,
+   "date": "2026-12-11",
+   "lesson": "fm-parallel-lines-and-transversals",
+   "verdict": "done",
+   "figures": "2 body re-audited (0 fixes — twenty-third clean Pass A) + 1 raster added FIRST-ATTEMPT 5/5 (retro screen-print zebra crossing, slot 5) + 7 solution SVGs added (3 real catches fixed at the generator: S1 clip, S7 rings-merge, S5 mirrored transversal; the caption backslash leak class caught and pinned; 106/106 value checks incl. quiz keys)"
+  },
+  {
+   "run": 35,
+   "date": "2026-12-12",
+   "lesson": "fm-triangles-and-the-angle-sum",
+   "verdict": "done",
+   "figures": "3 body re-audited clean (twenty-fourth consecutive clean Pass A) + raster SKIPPED per protocol (4 rejects, 2 scene families; cursor advanced) + 6 solution SVGs added (2 real catches fixed pre-ship: S2 census, S4 strike-through + mirror dot; 1 VLM claim refuted by pixel census: S6)"
+  },
+  {
+   "run": 36,
+   "date": "2026-12-12",
+   "lesson": "fm-perimeter-and-area-rectangles-triangles-circles",
+   "verdict": "done",
+   "figures": "8 body+solution re-audited (0 fixes — twenty-fifth consecutive clean Pass A; DOM 0 live) + 1 raster added attempt-4 5/5 (ink sketch wash birdseye fenced plot, slot 1) + 6 solution SVGs added (3 real catches fixed at the generator: L2Q3 arrow+line-crossing, L4Q3 d₁/d₂ re-seat, L6Q1 label separation; 40/40 value checks incl. quiz keys)"
+  }
+ ]
 }

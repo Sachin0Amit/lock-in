@@ -45,19 +45,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the circle-theorem chapter)                          */
 /* ------------------------------------------------------------------ */
 const c71 = {
-  ink: '#166534', // primary text — deep sky ink
-  mid: '#0d9488', // mid sky — circles, axes
-  teal: '#0e7490', // captions, arcs, secondary structure
+  ink: '#1e293b', // primary text — deep sky ink
+  mid: '#059669', // mid sky — circles, axes
+  teal: '#059669', // captions, arcs, secondary structure
   amber: '#d97706', // hypotenuses, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
-  green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#fef3c7', // sky tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // verdicts, bisectors, structure strokes
+  panel: '#e2e8f0', // sky tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f71 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1383,19 +1383,19 @@ export const lessonGeo701: Lesson = {
 /* the angles-in-a-circle seat of the circle-theorem chapter)          */
 /* ------------------------------------------------------------------ */
 const c72 = {
-  ink: '#14532d', // primary text — deep violet ink
+  ink: '#1e293b', // primary text — slate ink
   mid: '#d97706', // mid violet — circles, axes
-  teal: '#0f766e', // captions, arcs, secondary structure
+  teal: '#334155', // captions, arcs, secondary structure
   amber: '#d97706', // hypotenuses, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres / midpoints / right angles
-  green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#ffedd5', // violet tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#fcd34d', // faint dots, grids
+  green: '#2563eb', // verdicts, bisectors, structure strokes
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f72 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2873,19 +2873,19 @@ export const lessonGeo702: Lesson = {
 /* the tangent chapter of the circle book)                             */
 /* ------------------------------------------------------------------ */
 const c73 = {
-  ink: '#881337', // primary text — deep rose ink
-  mid: '#9f1239', // mid rose — circles, axes
-  teal: '#be123b', // captions, arcs, secondary structure
+  ink: '#dc2626', // primary text — deep rose ink
+  mid: '#dc2626', // mid rose — circles, axes
+  teal: '#dc2626', // captions, arcs, secondary structure
   amber: '#d97706', // tangents, motion arrows, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres / contact points / right angles
-  green: '#16a34a', // verdicts, bisectors, structure strokes
-  panel: '#ffe4e6', // rose tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fecdd3', // light separators (bar fills)
-  faint: '#fda4af', // faint dots, grids
+  green: '#2563eb', // verdicts, bisectors, structure strokes
+  panel: '#e2e8f0', // rose tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint dots, grids
   white: '#ffffff',
-  paper: '#fff1f2',
+  paper: '#e2e8f0',
 }
 const f73 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -4473,19 +4473,19 @@ export const lessonGeo703: Lesson = {
 /* the cyclic-quadrilateral chapter of the circle book)                */
 /* ------------------------------------------------------------------ */
 const c74 = {
-  ink: '#365314', // primary text — deep lime ink
-  mid: '#4d7c0f', // mid lime — circles, main structure strokes
-  teal: '#3f6212', // captions, secondary structure, verdicts
+  ink: '#64748b', // primary text — deep lime ink
+  mid: '#64748b', // mid lime — circles, main structure strokes
+  teal: '#64748b', // captions, secondary structure, verdicts
   amber: '#d97706', // second angle family, motion arrows, extensions
-  orange: '#ea580c', // accents — key values, exterior marks
+  orange: '#7c3aed', // accents — key values, exterior marks
   red: '#dc2626', // centres, forced points, right angles
-  green: '#16a34a', // first angle family, symmetry, verdicts
-  panel: '#ecfccb', // lime tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#d9f99d', // light separators (box fills)
-  faint: '#bef264', // faint guides, dashed circles
+  green: '#2563eb', // first angle family, symmetry, verdicts
+  panel: '#e2e8f0', // lime tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (box fills)
+  faint: '#e2e8f0', // faint guides, dashed circles
   white: '#ffffff',
-  paper: '#f7fee7',
+  paper: '#e2e8f0',
 }
 const f74 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -5739,19 +5739,19 @@ export const lessonGeo704: Lesson = {
 /* hue-shifted to the power-of-a-point seat of the circle chapter)     */
 /* ------------------------------------------------------------------ */
 const c75 = {
-  ink: '#14532d', // primary text — deep fuchsia ink
+  ink: '#1e293b', // primary text — deep fuchsia ink
   mid: '#d97706', // mid fuchsia — circles, axes
-  teal: '#0f766e', // captions, light strokes, secondary structure
+  teal: '#334155', // captions, light strokes, secondary structure
   amber: '#d97706', // tangents, motion arrows, connectors
-  orange: '#ea580c', // secants, ticks, highlights, key values
+  orange: '#7c3aed', // secants, ticks, highlights, key values
   red: '#dc2626', // centres / marked points / right angles
-  green: '#16a34a', // structure strokes — bisectors, verdicts, the radical axis
-  panel: '#fef3c7', // fuchsia tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // structure strokes — bisectors, verdicts, the radical axis
+  panel: '#e2e8f0', // fuchsia tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f75 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -6956,19 +6956,19 @@ export const lessonGeo705: Lesson = {
 /* hue-shifted to the Ptolemy seat of the circle chapter)              */
 /* ------------------------------------------------------------------ */
 const c76 = {
-  ink: '#164e63', // primary text — deep cyan ink
-  mid: '#0e7490', // mid cyan — circles, axes, structure strokes
-  teal: '#155e75', // deep teal — captions, secondary structure
+  ink: '#059669', // primary text — deep cyan ink
+  mid: '#059669', // mid cyan — circles, axes, structure strokes
+  teal: '#059669', // deep teal — captions, secondary structure
   amber: '#d97706', // diagonals AC, constructed rays, key values
-  orange: '#ea580c', // diagonals BD, accents, highlights
+  orange: '#7c3aed', // diagonals BD, accents, highlights
   red: '#dc2626', // centres, angle marks, strict-inequality flags
-  green: '#16a34a', // verdicts, equality, second similarity pair
-  panel: '#cffafe', // cyan tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#a5f3fc', // light separators (bar fills, hexagon fill)
-  faint: '#67e8f9', // faint construction strokes
+  green: '#2563eb', // verdicts, equality, second similarity pair
+  panel: '#e2e8f0', // cyan tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills, hexagon fill)
+  faint: '#e2e8f0', // faint construction strokes
   white: '#ffffff',
-  paper: '#ecfeff',
+  paper: '#e2e8f0',
 }
 const f76 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -8304,19 +8304,19 @@ export const lessonGeo706: Lesson = {
 /* the tangent-family seat of ch.7: burnt orange ink on warm paper)    */
 /* ------------------------------------------------------------------ */
 const c77 = {
-  ink: '#7c2d12', // primary text — deep burnt-orange ink
-  mid: '#c2410c', // mid orange — circle strokes, axes
-  teal: '#9a3412', // rust — captions, helper strokes, secondary structure
+  ink: '#7c3aed', // primary text — deep burnt-orange ink
+  mid: '#7c3aed', // mid orange — circle strokes, axes
+  teal: '#7c3aed', // rust — captions, helper strokes, secondary structure
   amber: '#d97706', // connectors, belt, motion
-  orange: '#ea580c', // accent — key values, highlights
+  orange: '#7c3aed', // accent — key values, highlights
   red: '#dc2626', // marked points — centres of similitude
-  green: '#16a34a', // structure strokes — the tangents themselves
-  panel: '#ffedd5', // orange tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fed7aa', // light separators (bar fills)
-  faint: '#fdba74', // faint dots, grids, ghost strokes
+  green: '#2563eb', // structure strokes — the tangents themselves
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint dots, grids, ghost strokes
   white: '#ffffff',
-  paper: '#fff7ed',
+  paper: '#e2e8f0',
 }
 const f77 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -9623,19 +9623,19 @@ export const lessonGeo707: Lesson = {
 /* the triangle-centre chapter of the circle book)                     */
 /* ------------------------------------------------------------------ */
 const c78 = {
-  ink: '#14532d', // primary text — deep slate ink
-  mid: '#0f766e', // mid slate — triangle edges, structure
-  teal: '#0f766e', // captions, Euler line, secondary structure
+  ink: '#1e293b', // primary text — deep slate ink
+  mid: '#334155', // mid slate — triangle edges, structure
+  teal: '#334155', // captions, Euler line, secondary structure
   amber: '#d97706', // medians, centroid, incircle
-  orange: '#ea580c', // accent — radii, highlights, excircles
+  orange: '#7c3aed', // accent — radii, highlights, excircles
   red: '#dc2626', // orthocentre, altitudes, marked points
-  green: '#16a34a', // circumcentre, bisectors, the nine-point circle
-  panel: '#f5f5f4', // slate tinted fill
-  panel2: '#fef3c7', // amber tinted fill (inset)
-  sep: '#ccfbf1', // light separators (panel frames)
-  faint: '#5eead4', // faint grids, ghost circles
+  green: '#2563eb', // circumcentre, bisectors, the nine-point circle
+  panel: '#e2e8f0', // slate tinted fill
+  panel2: '#e2e8f0', // light slate fill (inset)
+  sep: '#e2e8f0', // light separators (panel frames)
+  faint: '#94a3b8', // faint grids, ghost circles
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f78 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

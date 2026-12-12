@@ -2,6 +2,8 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 /**
  * Foundation Chemistry — the first book of the Chemistry shelf.
@@ -19,7 +21,18 @@ import { chapter3 } from './ch-03'
  * leak 'Population Issues - Gender and Special Groups' + the biochem leak 'Hydrophilic
  * And Hydrophobic Groups, Micelle And Bilayer Formation' trimmed (the unit review seat
  * rides the chapter plan as 4.R);
- * chapters 5-10 planned (their plannedLessons blocks intact; their own
+ * ch.5 'Chemical Bonding at First Pass' OPENED by the RUN 10 step-(a) trim
+ * (2026-12-11): the honest five-title spine kept — The Octet Rule / The Ionic
+ * Dress / The Covalent Ledger / Metallic Bonding / Hydrogen's Weak Glue — with
+ * the Lewis-symbols cluster (Lewis Symbols / Significance of Lewis Symbols /
+ * Representation of Lewis Symbols) and the octet-exception cluster (Expanded
+ * Octet / Other Drawbacks of the Octet Theory / Why He2 is not Formed) folded
+ * into 5.1, Fajans' Rules folded into 5.2, the coordinate bond + polar-molecule
+ * pair folded into 5.3, malleability + structure-and-bonding folded into 5.4,
+ * and the Drive-TOC leak 'Concept of Hybridisation' trimmed (the deeper
+ * inorganic/physical register, outside this chapter's own summary contract);
+ * the unit review seat rides the chapter plan as 5.R.
+ * chapters 6-10 planned (their plannedLessons blocks intact; their own
  * Drive-TOC leaks ride their own step-(a) trims at their chapter opens). Lesson ids use the
  * `fchem-` prefix (verified unused across all existing lesson ids).
  *
@@ -34,50 +47,8 @@ const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'periodic-table-first-pass',
-    title: 'The Periodic Table at First Pass',
-    summary:
-      'Mendeleev\u2019s courage and the modern long form; groups and periods as the map\u2019s grammar; the periodic law\u2019s first trends — atomic radius, valency told simply; and the family census the inorganic book later deepens.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Map\u2019s History',
-      'Groups and Periods',
-      'The First Trends',
-      'The Family Census',
-    ],
-  },
-  {
-    number: 5,
-    slug: 'bonding-first-pass',
-    title: 'Chemical Bonding at First Pass',
-    summary:
-      'Why atoms bond — the octet as the working rule with its honest exceptions; the ionic dress — electron transfer with lattice arithmetic; the covalent dress — sharing with Lewis structures drawn; metallic bonding taster; and hydrogen bonding with the water anomaly previewed.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Octet Rule',
-      'The Ionic Dress',
-      'The Covalent Ledger',
-      'Hydrogen\u2019s Weak Glue',
-      'Fajans\' Rules',
-      'Lewis Symbols',
-      'Significance of Lewis Symbols',
-      'Representation of Lewis Symbols',
-      'The Coordinate (Dative) Bond',
-      'Expanded Octet',
-      'Other Drawbacks of the Octet Theory',
-      'Why Helium Molecule (He\u2082) is not Formed',
-      'Introduction to bonding',
-      'Metallic Bonding',
-      'Concept of Hybridisation',
-      'Structure and Bonding',
-      'Polar and Nonpolar Molecules',
-      'Malleability and cohesive force',
-    ],
-  },
+  chapter4,
+  chapter5,
   {
     number: 6,
     slug: 'acids-bases-and-salts',

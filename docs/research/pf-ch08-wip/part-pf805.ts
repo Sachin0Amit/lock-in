@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cW = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cW = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fW = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8WSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -329,9 +329,9 @@ export const lessonPf805: Lesson = {
         ], answer: '(a) nine times as loud (amplitude ×3 → loudness ×9); (b) four times as loud (amplitude ×2 → loudness ×4)', figures: [
           { caption: 'The doubling law as bars: the hard strike doubles the amplitude (A to 2A) while the loudness grows four times (L to 4L) — each pair on its own scale, the ratios exact.', svg: pf8WSvg(700, 332, 'Two pairs of bars on a shared baseline: a gentle strike shows amplitude A and loudness L; a hard strike shows amplitude 2A and loudness 4L, with a chip between the groups reading amplitude times two and loudness times four.', [
             pf8WTxt(350, 22, 'The amplitude dial: twice the amplitude, four times the loudness', 13, cW.tealInk, 'middle', '700'),
-            '<rect x="86" y="38" width="14" height="14" rx="3" fill="#0d9488"/>',
+            '<rect x="86" y="38" width="14" height="14" rx="3" fill="#059669"/>',
             pf8WTxt(106, 49, 'amplitude of vibration', 10, cW.ink, 'start'),
-            '<rect x="256" y="38" width="14" height="14" rx="3" fill="#ea580c"/>',
+            '<rect x="256" y="38" width="14" height="14" rx="3" fill="#7c3aed"/>',
             pf8WTxt(276, 49, 'loudness heard', 10, cW.ink, 'start'),
             pf8WLine(70, 280, 630, 280, cW.ink, 2.5),
             pf8WBox(120, 225, 44, 55, cW.teal, cW.teal, 3),

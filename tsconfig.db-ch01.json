@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/computer-science/database-management-systems/ch-01.ts",
+    "src/data/library/books/computer-science/database-management-systems/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

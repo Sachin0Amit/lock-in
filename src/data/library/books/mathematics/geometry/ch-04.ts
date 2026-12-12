@@ -35,20 +35,20 @@ import type { Chapter, Lesson } from '../../../types'
 /* c31's structure hue-shifted to the similarity/map family)           */
 /* ------------------------------------------------------------------ */
 const c41 = {
-  ink: '#166534', // primary text — rich blueprint ink
-  mid: '#0d9488', // mid text — bright sky
-  teal: '#0891b2', // captions, light strokes, secondary structure (cyan)
-  tealInk: '#0e7490', // cyan ink text
+  ink: '#1e293b', // primary text — rich blueprint ink
+  mid: '#059669', // mid text — bright sky
+  teal: '#059669', // captions, light strokes, secondary structure (cyan)
+  tealInk: '#059669', // cyan ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes — boxes, axes, polygons (violet)
-  panel: '#fef3c7', // sky tinted fill
-  panel2: '#ffedd5', // violet tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids, unpicked borders
+  green: '#2563eb', // structure strokes — boxes, axes, polygons (violet)
+  panel: '#e2e8f0', // sky tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f41 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1168,20 +1168,20 @@ export const lessonGeo401: Lesson = {
 /* the c31 warm family carried to ch.4's proportionality lesson)       */
 /* ------------------------------------------------------------------ */
 const c42 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes — boxes, axes, triangles
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, grids, unpicked borders
+  green: '#2563eb', // structure strokes — boxes, axes, triangles
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, grids, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f42 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2458,20 +2458,20 @@ export const lessonGeo402: Lesson = {
 /* the deep-teal criterion family)                                     */
 /* ------------------------------------------------------------------ */
 const c43 = {
-  ink: '#115e59', // primary text — deep teal ink
-  mid: '#0d9488', // mid text — bright teal
-  teal: '#0891b2', // captions, light strokes, secondary structure (cyan)
-  tealInk: '#0e7490', // cyan ink text
+  ink: '#059669', // primary text — deep slate ink
+  mid: '#059669', // mid text — bright teal
+  teal: '#059669', // captions, light strokes, secondary structure (cyan)
+  tealInk: '#059669', // cyan ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
   green: '#059669', // structure strokes — boxes, triangles, nodes (emerald)
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#d1fae5', // emerald tinted fill
-  sep: '#5eead4', // light separators
-  faint: '#99f6e4', // faint dots, grids, unpicked borders
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#e2e8f0', // faint dots, grids, unpicked borders
   white: '#ffffff',
-  paper: '#f0fdfa', // cool paper plate
+  paper: '#e2e8f0', // cool paper plate
 }
 const f43 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -3693,20 +3693,20 @@ export const lessonGeo403: Lesson = {
 /* gets the teal-bronze family: earned ink, bronze operands)           */
 /* ------------------------------------------------------------------ */
 const c44 = {
-  ink: '#134e4a', // primary text — deep teal ink
-  mid: '#0f766e', // mid text — teal
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#115e59', // teal ink text
-  amber: '#b45309', // connectors, ticks, operand text — bronze
-  orange: '#ea580c', // accent — arrows, highlights, key values
-  red: '#be123c', // refusal / negative verdict — rose
-  green: '#15803d', // structure strokes — boxes, axes, triangles
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#99f6e4', // light separators
-  faint: '#5eead4', // faint dots, grids, arcs
+  ink: '#059669', // primary text — deep slate ink
+  mid: '#334155', // mid text — teal
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#059669', // slate ink text
+  amber: '#d97706', // connectors, ticks, operand text — bronze
+  orange: '#7c3aed', // accent — arrows, highlights, key values
+  red: '#dc2626', // refusal / negative verdict — rose
+  green: '#2563eb', // structure strokes — boxes, axes, triangles
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators
+  faint: '#94a3b8', // faint dots, grids, arcs
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f44 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

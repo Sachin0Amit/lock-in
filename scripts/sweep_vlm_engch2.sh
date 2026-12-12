@@ -7,8 +7,8 @@ OUT=/tmp/vlm-engch2
 mkdir -p "$OUT"
 
 if ! curl -s -o /dev/null http://localhost:3000/ 2>/dev/null; then
-  setsid nohup bun run dev > dev.log 2>&1 &
-  for i in $(seq 1 30); do sleep 2; curl -s -o /dev/null http://localhost:3000/ 2>/dev/null && break; done
+  (setsid nohup env NODE_ENV=production PORT=3000 HOSTNAME=127.0.0.1 node .next/standalone/server.js > /tmp/prod-lang8.log 2>&1 &)
+  for i in $(seq 1 30); do sleep 2; curl -s -o /dev/null -w "%{http_code}" http://localhost:3000/ 2>/dev/null | grep -q 200 && break; done
 fi
 agent-browser set viewport 1280 900 >/dev/null 2>&1 || true
 
@@ -36,6 +36,8 @@ for PAIR in $LESSONS; do
     [ -z "$N" ] || [ "$N" = "0" ] && break
     agent-browser wait 700 >/dev/null 2>&1 || true
   done
+  agent-browser eval "var h=document.body.scrollHeight;for(var y=0;y<h;y+=500){window.scrollTo(0,y)}window.scrollTo(0,0);'primed'" >/dev/null 2>&1 || true
+  agent-browser wait 1200 >/dev/null 2>&1 || true
   agent-browser eval "var figs=Array.prototype.slice.call(document.querySelectorAll('figure svg')).filter(function(x){return !x.closest('.katex')});figs.forEach(function(f,i){f.closest('figure').id='vlmfig'+i});var sol=Array.prototype.slice.call(document.querySelectorAll('.lesson-body svg')).filter(function(x){return !x.closest('.katex')&&!x.closest('figure')});if(sol.length){var t=sol[0];while(t&&t.tagName!=='DIV'){t=t.parentElement}if(t){t.id='vlmsol0'}};figs.length+'/'+sol.length" 2>/dev/null | tr -d '"'
   for THEME in light dark; do
     if [ "$THEME" = "dark" ]; then

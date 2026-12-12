@@ -676,15 +676,15 @@ export const chapter10: Chapter = {
     <line x1="130" y1="170" x2="130" y2="210"/><line x1="142" y1="170" x2="142" y2="210"/><line x1="154" y1="170" x2="154" y2="210"/><line x1="166" y1="170" x2="166" y2="210"/>
     <line x1="124" y1="213" x2="172" y2="167"/>
     <line x1="200" y1="170" x2="200" y2="210"/><line x1="212" y1="170" x2="212" y2="210"/><line x1="224" y1="170" x2="224" y2="210"/>
-    <line x1="236" y1="170" x2="236" y2="210" stroke="#0d9488"/>
-    <line x1="194" y1="213" x2="242" y2="167" stroke="#0d9488"/>
-    <line x1="270" y1="170" x2="270" y2="210" stroke="#0d9488"/>
+    <line x1="236" y1="170" x2="236" y2="210" stroke="#059669"/>
+    <line x1="194" y1="213" x2="242" y2="167" stroke="#059669"/>
+    <line x1="270" y1="170" x2="270" y2="210" stroke="#059669"/>
   </g>
   <g font-size="12" fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="70" y="193" text-anchor="end">after</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="304" y="193">= 2 × 5 + 1 = 11</text>
   </g>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="11.5" fill="#0d9488" text-anchor="middle">stroke 10 closes the second gate · stroke 11 stands alone</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="224" font-size="11.5" fill="#059669" text-anchor="middle">stroke 10 closes the second gate · stroke 11 stands alone</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="242" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">the row regroups mid-survey — no re-reading, no erasing: the gates do the bookkeeping</text>
 </svg>`,
                     },
@@ -1090,9 +1090,9 @@ export const chapter10: Chapter = {
     <path d="M30 280H250 M45 70V290"/>
     <path d="M280 280H500 M295 70V290"/>
   </g>
-  <rect x="63" y="152" width="34" height="128" fill="#0d9488"/>
-  <rect x="138" y="120" width="34" height="160" fill="#0d9488"/>
-  <rect x="213" y="184" width="34" height="96" fill="#0d9488"/>
+  <rect x="63" y="152" width="34" height="128" fill="#059669"/>
+  <rect x="138" y="120" width="34" height="160" fill="#059669"/>
+  <rect x="213" y="184" width="34" height="96" fill="#059669"/>
   <g fill="currentColor" font-size="11" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="144">4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="112">5</text>
@@ -1117,19 +1117,19 @@ export const chapter10: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="216">no "between" exists</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="232">between two kinds</text>
   </g>
-  <path d="M650 170 L650 92 A78 78 0 0 1 717.5 209 Z" fill="#fcd34d" stroke="#166534" stroke-width="1"/>
-  <path d="M650 170 L717.5 209 A78 78 0 0 1 572 170 Z" fill="#0f766e" stroke="#fffdf5" stroke-width="1"/>
-  <path d="M650 170 L572 170 A78 78 0 0 1 650 92 Z" fill="#ea580c" stroke="#fffdf5" stroke-width="1"/>
+  <path d="M650 170 L650 92 A78 78 0 0 1 717.5 209 Z" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
+  <path d="M650 170 L717.5 209 A78 78 0 0 1 572 170 Z" fill="#334155" stroke="#ffffff" stroke-width="1"/>
+  <path d="M650 170 L572 170 A78 78 0 0 1 650 92 Z" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>
   <g font-size="11" text-anchor="middle">
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="150" fill="#166534">120°</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="213" fill="#fffdf5">150°</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="138" fill="#fffdf5">90°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="150" fill="#1e293b">120°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="638" y="213" fill="#ffffff">150°</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="618" y="138" fill="#ffffff">90°</text>
   </g>
-  <circle cx="522" cy="281" r="5" fill="#fcd34d" stroke="#166534" stroke-width="1"/>
+  <circle cx="522" cy="281" r="5" fill="#94a3b8" stroke="#1e293b" stroke-width="1"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="532" y="285" font-size="11" fill="currentColor">mango 4/12</text>
-  <circle cx="606" cy="281" r="5" fill="#0f766e"/>
+  <circle cx="606" cy="281" r="5" fill="#334155"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="616" y="285" font-size="11" fill="currentColor">banana 5/12</text>
-  <circle cx="692" cy="281" r="5" fill="#ea580c"/>
+  <circle cx="692" cy="281" r="5" fill="#7c3aed"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="702" y="285" font-size="11" fill="currentColor">guava 3/12</text>
   <g fill="currentColor" font-size="11.5" opacity="0.85" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="330">bars compare separate kinds — the gaps are the point</text>
@@ -1407,15 +1407,15 @@ export const chapter10: Chapter = {
                       svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two identical half pies side by side, each with a 180-degree half shaded, labelled class of 20 where the half is 10 students and class of 100 where the half is 50 students">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">the same slice on two different wholes — an angle says nothing about a crowd’s size</text>
   <g>
-    <path d="M210 60 A90 90 0 0 1 210 240 L210 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M210 60 A90 90 0 0 0 210 240 L210 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M210 60 A90 90 0 0 1 210 240 L210 150 Z" fill="#059669" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M210 60 A90 90 0 0 0 210 240 L210 150 Z" fill="#94a3b8" stroke="currentColor" stroke-width="1.4"/>
     <line x1="210" y1="60" x2="210" y2="240" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152.9" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the half:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="154.5" y="136.3" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
   </g>
   <g>
-    <path d="M550 60 A90 90 0 0 1 550 240 L550 150 Z" fill="#0d9488" stroke="currentColor" stroke-width="1.4"/>
-    <path d="M550 60 A90 90 0 0 0 550 240 L550 150 Z" fill="#fcd34d" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M550 60 A90 90 0 0 1 550 240 L550 150 Z" fill="#059669" stroke="currentColor" stroke-width="1.4"/>
+    <path d="M550 60 A90 90 0 0 0 550 240 L550 150 Z" fill="#94a3b8" stroke="currentColor" stroke-width="1.4"/>
     <line x1="550" y1="60" x2="550" y2="240" stroke="currentColor" stroke-width="1.4"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="587.5" y="118.9" font-size="12" fill="currentColor" text-anchor="middle">the same half:</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="606.0" y="144.1" font-size="12" fill="currentColor" text-anchor="middle">180° = 50%</text>
@@ -1966,7 +1966,7 @@ export const chapter10: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="22" font-size="13" fill="currentColor" text-anchor="middle">one dataset, two scales — the ranking travels, the pixels do not</text>
   <g>
     <line x1="70" y1="250" x2="350" y2="250" stroke="currentColor" stroke-width="1.6"/>
-    <rect x="92" y="234" width="34" height="16" fill="#0d9488"/>
+    <rect x="92" y="234" width="34" height="16" fill="#059669"/>
     <rect x="162" y="238" width="34" height="12" fill="currentColor" opacity="0.35"/>
     <rect x="232" y="242" width="34" height="8" fill="currentColor" opacity="0.35"/>
     <rect x="302" y="246" width="34" height="4" fill="currentColor" opacity="0.35"/>
@@ -1985,7 +1985,7 @@ export const chapter10: Chapter = {
   </g>
   <g>
     <line x1="410" y1="250" x2="690" y2="250" stroke="currentColor" stroke-width="1.6"/>
-    <rect x="432" y="170" width="34" height="80" fill="#0d9488"/>
+    <rect x="432" y="170" width="34" height="80" fill="#059669"/>
     <rect x="502" y="190" width="34" height="60" fill="currentColor" opacity="0.35"/>
     <rect x="572" y="210" width="34" height="40" fill="currentColor" opacity="0.35"/>
     <rect x="642" y="230" width="34" height="20" fill="currentColor" opacity="0.35"/>
@@ -2048,8 +2048,8 @@ export const chapter10: Chapter = {
                         'Two climbs, one cause. Ice-cream sales rise 30 → 90 thousand cones; drownings rise 12 → 40 — both fed by the summer heat (the third variable). The direct causal arrow between them is refused: remove the heat and the pair falls together for no reason linking them to each other.',
                       svg: `<svg viewBox="0 0 760 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A sun labelled the summer heat feeding arrows into two rising lines, ice-cream sales rising from 30 to 90 thousand and drownings rising from 12 to 40, with a refused causal arrow between the two line ends">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="22" font-size="13" fill="currentColor" text-anchor="middle">the third variable — one cause, two effects, zero causation between them</text>
-  <circle cx="560" cy="64" r="20" fill="#fcd34d" stroke="#166534" stroke-width="1.4"/>
-  <g stroke="#166534" stroke-width="1.4">
+  <circle cx="560" cy="64" r="20" fill="#94a3b8" stroke="#1e293b" stroke-width="1.4"/>
+  <g stroke="#1e293b" stroke-width="1.4">
     <line x1="560" y1="36" x2="560" y2="26"/><line x1="560" y1="102" x2="560" y2="92"/>
     <line x1="532" y1="64" x2="522" y2="64"/><line x1="588" y1="64" x2="598" y2="64"/>
     <line x1="540" y1="44" x2="533" y2="37"/><line x1="580" y1="44" x2="587" y2="37"/>
@@ -2060,11 +2060,11 @@ export const chapter10: Chapter = {
     <path d="M534 94 L372 176"/>
   </g>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="583.0" y="126.8" font-size="12" fill="currentColor" text-anchor="middle">the summer heat — the third variable</text>
-  <line x1="130" y1="190" x2="350" y2="110" stroke="#0d9488" stroke-width="2"/>
+  <line x1="130" y1="190" x2="350" y2="110" stroke="#059669" stroke-width="2"/>
   <line x1="130" y1="225" x2="350" y2="185" stroke="#dc2626" stroke-width="2"/>
-  <circle cx="130" cy="190" r="3.4" fill="#0d9488"/><circle cx="350" cy="110" r="3.4" fill="#0d9488"/>
+  <circle cx="130" cy="190" r="3.4" fill="#059669"/><circle cx="350" cy="110" r="3.4" fill="#059669"/>
   <circle cx="130" cy="225" r="3.4" fill="#dc2626"/><circle cx="350" cy="185" r="3.4" fill="#dc2626"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="142" font-size="11.5" fill="#0d9488" text-anchor="middle">ice-cream sales: 30 → 90 thousand</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196" y="142" font-size="11.5" fill="#059669" text-anchor="middle">ice-cream sales: 30 → 90 thousand</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="248" font-size="11.5" fill="#dc2626" text-anchor="middle">drownings: 12 → 40</text>
   <polygon points="372,116 382,112 378,122" fill="currentColor"/>
   <polygon points="372,176 382,172 378,182" fill="currentColor"/>
@@ -2726,21 +2726,21 @@ export const chapter10: Chapter = {
     <rect x="490" y="254" width="40" height="36" fill="currentColor" opacity="0.35"/>
     <rect x="550" y="250" width="40" height="40" fill="currentColor" opacity="0.35"/>
     <rect x="610" y="246" width="40" height="44" fill="currentColor" opacity="0.35"/>
-    <rect x="670" y="242" width="40" height="48" fill="#0d9488"/>
+    <rect x="670" y="242" width="40" height="48" fill="#059669"/>
     <g font-size="11.5" fill="currentColor" text-anchor="middle">
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="252">40</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="248">45</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="244">50</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="630" y="240">55</text>
-      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="236" fill="#0d9488">60</text>
+      <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690" y="236" fill="#059669">60</text>
       <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="312">(ii) the 260 re-marked as 60</text>
     </g>
     <line x1="420" y1="250" x2="690" y2="250" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="232" font-size="11" fill="currentColor" text-anchor="middle">mean = median = 50</text>
   </g>
-  <path d="M354 86 C 480 40 620 110 668 234" fill="none" stroke="#0d9488" stroke-width="1.1" stroke-dasharray="5 4"/>
-  <polygon points="668,236 660,226 672,228" fill="#0d9488"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="66" font-size="11.5" fill="#0d9488" text-anchor="middle">the 260 re-marked as 60 (Δ = 200)</text>
+  <path d="M354 86 C 480 40 620 110 668 234" fill="none" stroke="#059669" stroke-width="1.1" stroke-dasharray="5 4"/>
+  <polygon points="668,236 660,226 672,228" fill="#059669"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="66" font-size="11.5" fill="#059669" text-anchor="middle">the 260 re-marked as 60 (Δ = 200)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="338" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.85">the mean moved by exactly Δ/N = 200/5 = 40 — the median never heard about it: positions, not values</text>
 </svg>`,
                     },

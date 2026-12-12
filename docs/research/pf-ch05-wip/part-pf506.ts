@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cR = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cR = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fR = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5RSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -160,7 +160,7 @@ export const lessonPf506: Lesson = {
       pf5RBox(576, 54, 130, 180, cR.paper, cR.sep, 10),
       // panel A — satellite at h = R
       pf5RTxt(77, 72, 'A · THE h = R ORBIT', 9.5, cR.tealInk, 'middle', '700'),
-      `<circle cx="46" cy="148" r="31" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="5 4"/>`,
+      `<circle cx="46" cy="148" r="31" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="5 4"/>`,
       pf5RCircle(46, 148, 15, cR.teal, cR.tealInk, 2),
       pf5RCircle(68, 126, 3.5, cR.orange),
       pf5RLine(46, 148, 68, 126, cR.ink, 1.5, '4 3'),
@@ -210,7 +210,7 @@ export const lessonPf506: Lesson = {
       // panel E — half-depth mine
       pf5RTxt(641, 72, 'E · HALF-DEPTH MINE', 9.5, cR.tealInk, 'middle', '700'),
       pf5RTxt(641, 103, 'd = R/2', 9, cR.ink),
-      `<circle cx="641" cy="148" r="34" fill="#0d9488" stroke="#166534" stroke-width="2"/>`,
+      `<circle cx="641" cy="148" r="34" fill="#059669" stroke="#1e293b" stroke-width="2"/>`,
       pf5RLine(641, 114, 641, 148, cR.ink, 1.5, '4 3'),
       pf5RCircle(641, 131, 4, cR.red),
       pf5RCircle(641, 148, 3.5, cR.ink),
@@ -344,8 +344,8 @@ export const lessonPf506: Lesson = {
         ], answer: 'g/4 = 2.45 m/s²; v = 5.6 km/s = 7.92/√2', figures: [{ caption: 'The h = R orbit geometry: the satellite rides a circle of radius r = 2R, where gravity has fallen to g/4 = 2.45 m/s² and the orbital speed is 5.6 km/s — one √2 step below the near-surface 7.92 km/s.', svg: pf5RSvg(320, 256, 'The h = R orbit: a satellite rides a dashed circular orbit of radius 2R about the Earth, the radius split into R out to the surface and h = R above it; gravity there is g/4 = 2.45 m/s² and the orbital speed is 5.6 km/s, which is 7.92 km/s divided by √2.', [
           pf5RTxt(160, 22, 'The h = R orbit', 12.5, cR.tealInk, 'middle', '700'),
           pf5RTxt(160, 40, 'orbit radius r = R + h = 2R', 9.5, cR.ink),
-          `<circle cx="110" cy="132" r="62" fill="none" stroke="#0f766e" stroke-width="1.8" stroke-dasharray="6 5"/>`,
-          pf5RCircle(110, 132, 31, cR.teal, '#166534', 2),
+          `<circle cx="110" cy="132" r="62" fill="none" stroke="#334155" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+          pf5RCircle(110, 132, 31, cR.teal, '#1e293b', 2),
           pf5RTxt(110, 121, 'Earth', 9.5, cR.white),
           pf5RLine(110, 132, 164, 132, cR.ink, 1.5, '4 3'),
           pf5RTxt(118, 148, 'R', 9.5, cR.white, 'middle', '700'),

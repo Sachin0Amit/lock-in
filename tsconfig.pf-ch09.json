@@ -1,0 +1,21 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": [
+    "src/data/library/books/physics/foundation-physics/ch-09.ts",
+    "src/data/library/books/physics/foundation-physics/book.ts",
+    "src/data/library/types.ts",
+    "src/data/library/books/physics/foundation-physics/ch-01.ts",
+    "src/data/library/books/physics/foundation-physics/ch-02.ts",
+    "src/data/library/books/physics/foundation-physics/ch-03.ts",
+    "src/data/library/books/physics/foundation-physics/ch-04.ts",
+    "src/data/library/books/physics/foundation-physics/ch-05.ts",
+    "src/data/library/books/physics/foundation-physics/ch-06.ts",
+    "src/data/library/books/physics/foundation-physics/ch-07.ts",
+    "src/data/library/books/physics/foundation-physics/ch-08.ts"
+  ]
+}

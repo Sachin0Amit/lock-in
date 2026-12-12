@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/computer-science/data-structures/ch-08.ts",
+    "src/data/library/books/computer-science/data-structures/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

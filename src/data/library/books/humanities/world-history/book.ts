@@ -3,17 +3,16 @@ import type { Book, Chapter } from '../../../types'
 /**
  * World History — the first book of the Humanities & Social Sciences shelf (History branch).
  *
- * STATUS: IN-PROGRESS (HSS RUN 9, 2026-12-05 — ch.5 'Transoceanic
- * Interconnections' CLOSE 4 of 4 COMPLETE: 5.1 'The Voyages and Their
- * Instruments' (wh501, 57/57), 5.2 'The Columbian Exchange' (wh502,
- * 57/57), 5.3 'The Atlantic System Begins' (wh503, 55/55) and 5.4
- * 'The First Global Silver Economy' (wh504) shipped; the debt-first
- * riders (e2e x3 viewports, KaTeX/raw-$ probes, the VLM sweep that
- * caught and fixed the wh501 voyage-ladder label collision) ran
- * before the seat; verify-wh-ch05 4-section + CLOSE-Z census green;
- * the ch.7 Drive-TOC leak line trimmed at the RUN 8 swap; chs 1-5
- * complete, chs 6-10 planned — RUN 10 opens ch.6 'The Atlantic
- * Revolutions' whole.
+ * STATUS: IN-PROGRESS (HSS RUN 13, 2026-12-11/12 — ch.8 'Nationalism and
+ * Imperialism' OPENED AND CLOSED COMPLETE 4 of 4 in one run: 8.1 'The
+ * Nation-State and Its Engines' (wh801, quiz [3,0,1,3,0]), 8.2 'Unifications:
+ * Italy and Germany' (wh802, quiz [1,2,0,1,2]), 8.3 'The Scramble and the Age
+ * of Imperialism' (wh803, quiz [0,3,3,1,0]) and 8.4 'The Colonised World
+ * Responds' (wh804, quiz [2,1,0,0,1]); pin_check_wh8.py 73/73 before prose,
+ * v-wh80 223/223 on the parts, verify-wh-ch08 green on the shipped file;
+ * all four parts authored DIRECTLY on the DLD slate census (the 2284c81f
+ * directive); chs 1-8 complete, chs 9-11 planned — RUN 14 opens ch.9 'The
+ * World Wars' whole (4 planned lines).
  * - AP World History: Modern (apstudents.collegeboard.org — the nine-unit register read this pass: The Global Tapestry; Networks of Exchange; Land-Based Empires; Transoceanic Interconnections; Revolutions; Consequences of Industrialization; Global Conflict; Cold War and Decolonization; Globalization) supplies the modern spine.
  */
 import { chapter1 } from './ch-01'
@@ -21,6 +20,9 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
+import { chapter8 } from './ch-08'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -32,52 +34,9 @@ const chapters: Chapter[] = [
 
   chapter5,
 
-  {
-    number: 6,
-    slug: 'the-atlantic-revolutions',
-    title: 'The Atlantic Revolutions',
-    summary:
-      'The Enlightenment\u2019s ideas and their combustions: the American revolution and its constitutional invention; the French Revolution from the Estates to the Terror, Napoleon and its impact; the Haitian revolution as the only successful slave revolt; the Latin American independence wars under Bolivar and San Martin; the abolition movement\u2019s first wave; and the revolutions\u2019 global echoes — the idea that sovereignty lives in the people crosses the world.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Enlightenment and Its Ideas',
-      'America and France',
-      'The Abolition Wave and the Echoes',
-    ],
-  },
-  {
-    number: 7,
-    slug: 'industry-and-capital',
-    title: 'Industry and Capital',
-    summary:
-      'The industrial revolution: why Britain first (coal, colonies, capital, the patent culture), the factory system, the steam and steel engines, the railway and telegraph shrinking distance; capitalism\u2019s forms and the workers\u2019 world it made (the condition-of-England question, the new cities, the public-health disasters and reforms); socialism as the century\u2019s answer; and the industrial-military engine that armed the coming imperial scramble — the GS1 register\u2019s political-philosophies line begins here.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Why Britain First: the Engines',
-      'The Factory World and Its Cities',
-      'Capitalism, Socialism and the Century\u2019s Debate',
-      'The Industrial-Military Engine',
-    ],
-  },
-  {
-    number: 8,
-    slug: 'nationalism-and-imperialism',
-    title: 'Nationalism and Imperialism',
-    summary:
-      'The nation-state system: nationalism\u2019s theory and its engines (print, schools, language standardisation), the unifications of Italy and Germany, the multi-national empires\u2019 dilemma; the age of imperialism 1870-1914 — the Scramble for Africa at Berlin\u2019s table, the Raj\u2019s consolidation, China\u2019s century of humiliation, Japan\u2019s Meiji exception; the colonised world\u2019s responses from the Brahmo to the Boxer; and the system\u2019s tension accumulating toward 1914.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Nation-State and Its Engines',
-      'Unifications: Italy and Germany',
-      'The Scramble and the Age of Imperialism',
-      'The Colonised World Responds',
-    
-      'Globalisation - responses from developed and developing societies'
-    ],
-  },
+  chapter6,
+  chapter7,
+  chapter8,
   {
     number: 9,
     slug: 'the-world-wars',
@@ -91,24 +50,6 @@ const chapters: Chapter[] = [
       'The Russian Revolution',
       'Fascism, Nazism and the Interwar World',
       'The Second World War: Theatres and the Holocaust',
-      'Chapter IV. Heraclitus',
-      'Chapter V. Parmenides',
-      'Chapter VI. Empedocles',
-      'Chapter IX. The Atomists',
-      'Chapter X. Protagoras',
-      'Chapter XXVI. Cynics and Sceptics',
-      'Chapter XXVII. The Epicureans',
-      'Chapter XXIX. Stoicism',
-      'Chapter XXX. Plotinus',
-      'Chapter VI. Saint Benedict and Gregory the Great',
-      'Chapter XIII. Saint Thomas Aquinas',
-      'Chapter XIV. Franciscan Schoolmen',
-      'Chapter XV. The Eclipse of the Papacy',
-      'Chapter X. Spinoza',
-      'Chapter XXIV. Schopenhauer',
-      'Chapter XXV. Nietzsche',
-      'Chapter XXVIII. Bergson',
-      'Chapter XXX. John Dewey',
     ],
   },
   {
@@ -124,7 +65,6 @@ const chapters: Chapter[] = [
       'The Cold War\u2019s Crises and Races',
       'Decolonisation and the New Boundaries',
       'The Soviet Collapse',
-      'Unit 8: Cold War And Decolonization',
     ],
   },
   {

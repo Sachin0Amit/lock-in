@@ -49,7 +49,7 @@ import type { Chapter, Lesson } from '../../../types'
  */
 
 
-const cG = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cG = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fG = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4GSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -134,8 +134,8 @@ export const lessonPf401: Lesson = {
       pf4GCircle(315, 148, 5, cG.ink),
       pf4GLine(315, 114, 315, 182, cG.ink, 1.5),
       pf4GLine(281, 148, 349, 148, cG.ink, 1.5),
-      `<path d="M 288 180 A 42 42 0 0 1 288 116" fill="none" stroke="#0d9488" stroke-width="2.5"/>`,
-      `<circle cx="288" cy="116" r="3.5" fill="#0d9488"/>`,
+      `<path d="M 288 180 A 42 42 0 0 1 288 116" fill="none" stroke="#059669" stroke-width="2.5"/>`,
+      `<circle cx="288" cy="116" r="3.5" fill="#059669"/>`,
       pf4GTxt(276, 178, 'spins', 9.5, cG.teal, 'end'),
       pf4GCircle(315, 114, 4, cG.red),
       pf4GArrow(323, 114, 405, 114, cG.red, 2.5),
@@ -411,7 +411,7 @@ export const lessonPf401: Lesson = {
 /* lesson 4.1 — from docs/research/pf-ch04-wip/part-pf402.ts */
 /* ================================================================== */
 
-const cH = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cH = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fH = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4HSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -720,7 +720,7 @@ export const lessonPf402: Lesson = {
           // axes
           pf4HLine(50, 190, 420, 190, cH.ink, 2.5), pf4HLine(60, 50, 60, 198, cH.ink, 2.5),
           // shaded triangle under the ramp
-          `<polygon points="60,190 360,190 360,90" fill="#fef3c7" opacity="0.55"/>`,
+          `<polygon points="60,190 360,190 360,90" fill="#e2e8f0" opacity="0.55"/>`,
           // the ramp and its closing vertical edge
           pf4HLine(60, 190, 360, 90, cH.tealInk, 3), pf4HLine(360, 190, 360, 90, cH.tealInk, 2.5),
           // dashed guide to the peak
@@ -814,11 +814,11 @@ export const lessonPf402: Lesson = {
           pf4HArrow(140, 130, 140, 60, cH.green, 3),
           pf4HTxt(140, 48, 'rocket up', 10.5, cH.green, 'middle', '700'),
           // the rocket: nose, body, window, fins
-          `<polygon points="196,60 264,60 230,38" fill="#fef3c7" stroke="#166534" stroke-width="2"/>`,
+          `<polygon points="196,60 264,60 230,38" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
           pf4HBox(196, 60, 68, 84, cH.panel, cH.ink, 4),
           pf4HCircle(230, 94, 9, cH.white, cH.ink, 2),
-          `<polygon points="196,144 196,166 176,166" fill="#ffedd5" stroke="#166534" stroke-width="2"/>`,
-          `<polygon points="264,144 264,166 284,166" fill="#ffedd5" stroke="#166534" stroke-width="2"/>`,
+          `<polygon points="196,144 196,166 176,166" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
+          `<polygon points="264,144 264,166 284,166" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/>`,
           // exhaust arrows, down and outward
           pf4HArrow(206, 170, 170, 214, cH.orange, 3),
           pf4HArrow(254, 170, 290, 214, cH.orange, 3),
@@ -846,7 +846,7 @@ export const lessonPf402: Lesson = {
 /* lesson 4.2 — from docs/research/pf-ch04-wip/part-pf403.ts */
 /* ================================================================== */
 
-const cI = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cI = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fI = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4ISvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -915,10 +915,10 @@ export const lessonPf403: Lesson = {
       // Panel B: incline at 37 degrees
       pf4ITxt(480, 78, 'B · incline at 37°', 12.5, cI.tealInk, 'middle', '700'),
       pf4ITxt(480, 99, 'N = mg cos 37° = 100 × 0.8 = 80 N', 11, cI.amber, 'middle', '700'),
-      `<polygon points="370,360 570,210 570,360" fill="#fef3c7" opacity="0.55" stroke="#166534" stroke-width="2"/>`,
-      `<path d="M 390 360 A 20 20 0 0 0 386 348" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+      `<polygon points="370,360 570,210 570,360" fill="#e2e8f0" opacity="0.55" stroke="#1e293b" stroke-width="2"/>`,
+      `<path d="M 390 360 A 20 20 0 0 0 386 348" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
       pf4ITxt(398, 352, '37°', 10.5, cI.ink, 'start'),
-      `<polygon points="488.4,271.2 460.8,234.4 424,262 451.6,298.8" fill="#ffedd5" stroke="#d97706" stroke-width="2"/>`,
+      `<polygon points="488.4,271.2 460.8,234.4 424,262 451.6,298.8" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>`,
       pf4ITxt(525, 232, '10 kg', 10.5, cI.ink, 'middle', '700'),
       pf4IArrow(456.2, 266.6, 423.2, 222.6, cI.tealInk, 2.5),
       pf4ITxt(415, 211, 'N', 11, cI.tealInk, 'end', '700'),
@@ -945,7 +945,7 @@ export const lessonPf403: Lesson = {
       pf4IArrow(888, 276.9, 888, 318, cI.orange, 2.5),
       pf4ITxt(898, 300, 'W', 10.5, cI.orange, 'start', '700'),
       pf4ILine(740, 240, 790, 240, cI.ink, 1.5, '5 4'),
-      `<path d="M 770 240 A 30 30 0 0 1 766 255" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+      `<path d="M 770 240 A 30 30 0 0 1 766 255" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
       pf4ITxt(775, 232, '30°', 10.5, cI.ink, 'start'),
     ]) },
     { kind: 'para', text: 'Panel B moves the same logic onto a 37° incline, with the 10 kg register block. Resolve the weight into components: $mg\\sin 37^\\circ = 100 \\times 0.6 = 60$ N along the slope and $mg\\cos 37^\\circ = 100 \\times 0.8 = 80$ N into the slope. Perpendicular to the slope the block has no acceleration — it neither leaves the surface nor burrows into it — so the perpendicular ledger closes at zero and N = 80 N. The number to resist is 100 N: a slope never feels the full weight, only the perpendicular component of it. And the 60 N is not a force arriving from anywhere; it is a piece of the weight, booked once, already inside the ledger.' },
@@ -977,9 +977,9 @@ export const lessonPf403: Lesson = {
       pf4ICircle(560, 250, 26, cI.paper, cI.ink, 2.5),
       pf4ICircle(560, 250, 3, cI.ink),
       pf4ILine(534, 60, 534, 250, cI.tealInk, 2.5),
-      `<path d="M 534 250 A 26 26 0 0 0 586 250" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<path d="M 534 250 A 26 26 0 0 0 586 250" fill="none" stroke="#334155" stroke-width="2.5"/>`,
       pf4ILine(586, 250, 586, 150, cI.tealInk, 2.5),
-      `<path d="M 586 150 A 26 26 0 0 1 638 150" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<path d="M 586 150 A 26 26 0 0 1 638 150" fill="none" stroke="#334155" stroke-width="2.5"/>`,
       pf4ILine(638, 150, 638, 290, cI.tealInk, 2.5),
       pf4ILine(560, 250, 560, 330, cI.amber, 2.5),
       pf4IBox(608, 290, 60, 50, cI.panel2, cI.orange),
@@ -1102,7 +1102,7 @@ export const lessonPf403: Lesson = {
           pf4ILine(240, 60, 240, 86, cI.ink, 2.5),
           pf4ICircle(240, 110, 24, cI.paper, cI.ink, 2.5),
           pf4ICircle(240, 110, 3, cI.ink),
-          `<path d="M 216 110 A 24 24 0 0 1 264 110" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+          `<path d="M 216 110 A 24 24 0 0 1 264 110" fill="none" stroke="#334155" stroke-width="2.5"/>`,
           pf4ILine(216, 110, 216, 170, cI.tealInk, 2.5),
           pf4ILine(264, 110, 264, 200, cI.tealInk, 2.5),
           pf4IBox(194, 170, 44, 46, cI.panel2, cI.orange),
@@ -1142,9 +1142,9 @@ export const lessonPf403: Lesson = {
           pf4IArrow(200, 190, 170, 190, cI.tealInk, 2.5),
           pf4IArrow(290, 160, 314, 142, cI.tealInk, 2.5),
           pf4IArrow(250, 220, 250, 250, cI.tealInk, 2.5),
-          `<path d="M 210 190 A 40 40 0 0 1 282 166" fill="none" stroke="#166534" stroke-width="1.5"/>`,
-          `<path d="M 250 230 A 40 40 0 0 1 210 190" fill="none" stroke="#166534" stroke-width="1.5"/>`,
-          `<path d="M 282 166 A 40 40 0 0 1 250 230" fill="none" stroke="#166534" stroke-width="1.5"/>`,
+          `<path d="M 210 190 A 40 40 0 0 1 282 166" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
+          `<path d="M 250 230 A 40 40 0 0 1 210 190" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
+          `<path d="M 282 166 A 40 40 0 0 1 250 230" fill="none" stroke="#1e293b" stroke-width="1.5"/>`,
           pf4ITxt(230, 134, '143°', 10.5, cI.ink, 'middle', '700'),
           pf4ITxt(203, 240, '90°', 10.5, cI.ink, 'middle', '700'),
           pf4ITxt(307, 224, '127°', 10.5, cI.ink, 'middle', '700'),
@@ -1202,7 +1202,7 @@ export const lessonPf403: Lesson = {
 /* lesson 4.3 — from docs/research/pf-ch04-wip/part-pf404.ts */
 /* ================================================================== */
 
-const cJ = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cJ = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fJ = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4JSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1245,9 +1245,9 @@ export const lessonPf404: Lesson = {
       pf4JTxt(320, 52, 'flat to the eye — but the surfaces meet only at scattered peaks', 11.5, cJ.ink, 'middle'),
       pf4JArrow(240, 78, 390, 78, cJ.tealInk, 3),
       pf4JTxt(402, 82, 'the drag shears the welds', 10.5, cJ.tealInk, 'start'),
-      `<polygon points="110,100 530,100 530,168 500,190 470,164 440,196 410,164 380,188 350,162 320,196 290,162 260,188 230,162 200,196 170,162 140,188 110,168" fill="#fef3c7" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<polygon points="110,100 530,100 530,168 500,190 470,164 440,196 410,164 380,188 350,162 320,196 290,162 260,188 230,162 200,196 170,162 140,188 110,168" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>`,
       pf4JTxt(320, 135, 'top plate', 11, cJ.ink, 'middle'),
-      `<polygon points="110,232 140,208 170,236 200,196 230,236 260,210 290,238 320,196 350,238 380,210 410,238 440,196 470,238 500,208 530,232 530,300 110,300" fill="#ffedd5" stroke="#166534" stroke-width="2.5"/>`,
+      `<polygon points="110,232 140,208 170,236 200,196 230,236 260,210 290,238 320,196 350,238 380,210 410,238 440,196 470,238 500,208 530,232 530,300 110,300" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>`,
       `<ellipse cx="200" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
       `<ellipse cx="320" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
       `<ellipse cx="440" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
@@ -1436,10 +1436,10 @@ export const lessonPf404: Lesson = {
       { level: 'L5', questions: [
         { q: 'A block rests on a tilting plane with μₛ = 0.577 (= tan 30°). Up to what angle does it hold, and what is that angle called?', solution: ['Split: on an incline at angle θ the down-slope drive is $mg\\sin\\theta$ and the normal reaction is $N = mg\\cos\\theta$.', 'Take the verge: slipping impends when $mg\\sin\\theta = \\mu_s mg\\cos\\theta$.', 'Cancel the weight: $\\tan\\theta = \\mu_s = 0.577$.', 'So, $\\theta = 30°$ — the angle of repose.', 'Hence the block rests on every incline up to 30° and slides on anything steeper.'], answer: 'the angle of repose: 30°', figures: [{ caption: 'The component ledger at the verge on a 30° incline: friction f = mg sin 30° up the slope and N = mg cos 30° into it give tan 30° = μₛ = 0.577.', svg: pf4JSvg(560, 300, 'Block on a 30-degree incline at the angle of repose: up-slope friction balances the down-slope weight component and the normal force balances the perpendicular component, giving tan 30 degrees = 0.577', [
           pf4JTxt(280, 24, 'The angle of repose', 14, cJ.tealInk, 'middle', '700'),
-          `<polygon points="110,40 456,240 110,240" fill="#ffedd5" stroke="#166534" stroke-width="2.5"/>`,
+          `<polygon points="110,40 456,240 110,240" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>`,
           pf4JLine(396, 240, 396.43, 232.17, cJ.amber, 1.5), pf4JLine(396.43, 232.17, 398.04, 224.47, cJ.amber, 1.5), pf4JLine(398.04, 224.47, 400.57, 217.04, cJ.amber, 1.5), pf4JLine(400.57, 217.04, 404.04, 210, cJ.amber, 1.5),
           pf4JTxt(376, 222, 'θ = 30°', 10.5, cJ.amber, 'middle'),
-          `<g transform="translate(290 121) rotate(30)"><rect x="-28" y="-20" width="56" height="40" rx="5" fill="#fef3c7" stroke="#166534" stroke-width="2"/></g>`,
+          `<g transform="translate(290 121) rotate(30)"><rect x="-28" y="-20" width="56" height="40" rx="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/></g>`,
           pf4JArrow(300, 103.7, 327.5, 56.1, cJ.tealInk, 2.5),
           pf4JTxt(336, 50, 'N = mg cos 30°', 10.5, cJ.tealInk, 'start'),
           pf4JArrow(265.8, 107, 218.2, 79.5, cJ.orange, 2.5),
@@ -1465,7 +1465,7 @@ export const lessonPf404: Lesson = {
 /* lesson 4.4 — from docs/research/pf-ch04-wip/part-pf405.ts */
 /* ================================================================== */
 
-const cK = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cK = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fK = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4KSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -1506,13 +1506,13 @@ export const lessonPf405: Lesson = {
     { kind: 'figure', caption: 'The inclined plane at 37°: the 100 N weight of the 10 kg block splits into 60 N along the plane and 80 N into it, with the 80 N normal reaction and the up-slope friction completing the picture.', svg: pf4KSvg(700, 460, 'Master figure: a 10 kg block on a 37 degree incline, its 100 N weight resolved into 60 N along the plane and 80 N into it, normal reaction 80 N perpendicular to the surface, friction arrow up the plane', [
       pf4KTxt(350, 30, 'The inclined plane: gravity, resolved', 17, cK.tealInk, 'middle', '700'),
       pf4KTxt(350, 52, '10 kg block on a 37° plane — mg = 100 N splits into 60 N along and 80 N into the surface', 11.5, cK.ink, 'middle'),
-      `<polygon points="110,380 470,110 470,380" fill="#ffedd5" opacity="0.55"/>`,
+      `<polygon points="110,380 470,110 470,380" fill="#e2e8f0" opacity="0.55"/>`,
       pf4KLine(110, 380, 470, 110, cK.ink, 3),
       pf4KLine(470, 110, 470, 380, cK.ink, 3),
       pf4KLine(110, 380, 470, 380, cK.ink, 3),
       `<polyline points="165,380 162,363 154,347" fill="none" stroke="${cK.ink}" stroke-width="1.5"/>`,
       pf4KTxt(185, 368, '37°', 11.5, cK.ink, 'start'),
-      `<polygon points="302,236 350,200 330,173 282,209" fill="#fef3c7" stroke="${cK.ink}" stroke-width="2"/>`,
+      `<polygon points="302,236 350,200 330,173 282,209" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
       pf4KArrow(306, 191, 258, 127, cK.teal, 3),
       pf4KTxt(246, 128, 'N = 80 N', 11.5, cK.tealInk, 'end'),
       pf4KArrow(354, 185, 402, 149, cK.orange, 3),
@@ -1773,14 +1773,14 @@ export const lessonPf405: Lesson = {
         { q: 'Two blocks are stacked on a perfectly smooth 37° incline and released (g = 10 m/s²). Using the friction-existence law, explain why the contact friction between them is zero, and state their common acceleration.', solution: ['Split: on a smooth incline, any body slides at $g\\sin 37^\\circ = 6$ m/s² — the mass cancels in $a = g\\sin\\theta$.', 'Take the law: contact friction exists exactly when the two bodies would otherwise accelerate differently.', 'So, each block\'s would-be acceleration is 6 m/s² down-slope — a perfect match — leaving no impending relative motion to resist.', 'Hence the contact force between them is purely normal, and its friction component is exactly zero.', 'Check: roughen the incline and the would-be accelerations would differ; only then would friction appear to hold the pair together.'], answer: 'contact friction = 0; both slide at 6 m/s²', figures: [{ caption: 'The stacked pair on a smooth 37° incline: both blocks accelerate at 6 m/s² with zero contact friction between them.', svg: pf4KSvg(380, 300, 'Two blocks stacked on a smooth 37 degree incline: both slide together at 6 m/s², and the contact friction between them is zero because their accelerations would match anyway', [
           pf4KTxt(190, 28, 'Stacked pair on a smooth 37° incline', 12.5, cK.tealInk, 'middle', '700'),
           pf4KTxt(190, 48, 'both slide together at 6 m/s² — the contact stays quiet', 10.5, cK.ink, 'middle'),
-          `<polygon points="60,250 340,250 340,40" fill="#ffedd5" opacity="0.55"/>`,
+          `<polygon points="60,250 340,250 340,40" fill="#e2e8f0" opacity="0.55"/>`,
           pf4KLine(60, 250, 340, 40, cK.ink, 3),
           pf4KLine(340, 40, 340, 250, cK.ink, 3),
           pf4KLine(60, 250, 340, 250, cK.ink, 3),
           `<polyline points="100,250 98,237 92,226" fill="none" stroke="${cK.ink}" stroke-width="1.5"/>`,
           pf4KTxt(118, 239, '37°', 11, cK.ink, 'start'),
-          `<polygon points="172,166 220,130 204,109 156,145" fill="#ffedd5" stroke="${cK.ink}" stroke-width="2"/>`,
-          `<polygon points="166,138 195,116 183,100 154,122" fill="#fef3c7" stroke="${cK.ink}" stroke-width="2"/>`,
+          `<polygon points="172,166 220,130 204,109 156,145" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
+          `<polygon points="166,138 195,116 183,100 154,122" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
           pf4KTxt(188, 141, 'B', 11, cK.ink, 'middle'),
           pf4KTxt(175, 122, 'A', 11, cK.ink, 'middle'),
           pf4KArrow(152, 126, 116, 153, cK.teal, 3),
@@ -1800,7 +1800,7 @@ export const lessonPf405: Lesson = {
 /* lesson 4.5 — from docs/research/pf-ch04-wip/part-pf406.ts */
 /* ================================================================== */
 
-const cL = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cL = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fL = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4LSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`

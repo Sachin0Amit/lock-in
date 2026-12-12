@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Hindi — the second book of the Languages shelf.
  *
- * STATUS: PLANNED (Languages full-shelf planning pass, 2026-11-16) — 9 chapters /
- * 44 planned lessons, zero written. Lesson ids will use the `hin-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 14, 2026-12-12) — ch.1 'The Devanagari
+ * and the Sounds' COMPLETE (4 written lessons, the languages shelf's FIRST written
+ * book); chapters 2-9 planned. Lesson ids use the `hin-` prefix (verified unused
+ * across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Hindi owns the Hindi register (the standard Khari Boli line and its registers). Sanskrit owns the classical parent (the two share Devanagari — the script’s lessons cross-referenced; the tatsama vocabulary’s deep etymons live in the Sanskrit book); the Urdu register’s shared Khari Boli base is named honestly (the future Urdu book, if promoted, will cross-reference — the Hindustani’s one-spoken-two-written register priced); the Cultural Studies book’s Indian popular register cross-references for the media’s Hindi; the Indian History book’s culture thread names the Bhakti literature’s Hindi antecedents.
  *
@@ -16,21 +18,7 @@ import type { Book, Chapter } from '../../../types'
  * - The Hindi Sahitya ka Itihas tradition named (the standard university literature-history register).
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'devanagari-phonetics',
-    title: 'The Devanagari and the Sounds',
-    summary:
-      'The script\u2019s celebrated door: the twelve vowels and their matras (the a-aa-i-ii-u-uu census with the long-short\u2019s phonemic weight); the consonants\u2019 census (the five vargas by the articulation\u2019s place — the ka-varga to the pa-varga, the aspirated\u2019s bh-b pairs, the nasals, the semivowels and the sibilants, the special sets); the akshara\u2019s genius (the one-sound-one-letter honesty — the reader\u2019s luck priced against English\u2019s chaos); the conjuncts\u2019 craft (the ligatures\u2019 census with the reading\u2019s common ones drilled); the nasalisation\u2019s anusvara and the visarga\u2019s chandrabindu; and the Romanisation\u2019s Hindi-ness (the IAST-style transliteration for the learner\u2019s first weeks).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Vowels and Their Matras',
-      'The Consonant Vargas',
-      'The Conjuncts and the Nasals',
-      'The First Reading Weeks',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'nominal-system',
@@ -161,7 +149,7 @@ export const hindi: Book = {
   discipline: 'languages',
   level: 'Absolute beginner → senior secondary Hindi + the government/competitive Hindi register',
   description: 'Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants\u2019 full census, the matras, the conjuncts — the script\u2019s celebrated one-sound-one-letter honesty priced as the learner\u2019s luck); the phonetics (the nasalisation, the aspirated\u2019s pairs, the stress); the nominal system (the gender\u2019s logic with its honest exceptions, the case\u2019s postpositional engine — the vibhakti census, the pronouns\u2019 forms, the adjectives\u2019s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs\u2019 craft); the sentence\u2019s order (the SOV core, the negation and interrogation, the complex sentence\u2019s conjunctive participle craft); the vocabulary\u2019s registers (the tadbhava-tatsama-deshaja triad as Hindi\u2019s own three-storey house, the synonyms\u2019 craft, the idioms and proverbs\u2019 census); the reading and writing (the story and essay\u2019s craft, the letter and nibandh\u2019s frames); the listening and speaking (the media\u2019s Hindi, the conversation\u2019s registers — the honorifics\u2019 tum-tum-aap ladder); the literature\u2019s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent\u2019s script and the tatsama treasury) and hands off to the reader\u2019s own Hindustani ear.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#f59e0b', '#d97706'],
   chapters,
 }

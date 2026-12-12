@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cQ = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cQ = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fQ = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5QSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -139,8 +139,8 @@ export const lessonPf505: Lesson = {
       pf5QTxt(340, 44, 'how fast, how high, how long — and how to leave', 10.5, cQ.ink),
       pf5QCircle(185, 240, 42, cQ.panel, cQ.tealInk, 3),
       pf5QTxt(185, 244, 'Earth', 10.5, cQ.tealInk),
-      `<circle cx="185" cy="240" r="64" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-dasharray="6 5"/>`,
-      `<circle cx="185" cy="240" r="145" fill="none" stroke="#65a30d" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+      `<circle cx="185" cy="240" r="64" fill="none" stroke="#059669" stroke-width="1.8" stroke-dasharray="6 5"/>`,
+      `<circle cx="185" cy="240" r="145" fill="none" stroke="#64748b" stroke-width="1.8" stroke-dasharray="6 5"/>`,
       pf5QCircle(248, 229, 4, cQ.tealInk),
       pf5QCircle(325, 202, 4, cQ.green),
       pf5QArrow(217, 267, 352, 372, cQ.orange, 3),
@@ -313,8 +313,8 @@ export const lessonPf505: Lesson = {
           pf5QArrow(170, 94, 170, 128, cQ.tealInk, 2.5),
           pf5QTxt(160, 150, 'both fall at g = 8.7 m/s²', 10.5, cQ.tealInk, 'middle', '700'),
           pf5QTxt(160, 168, '89% of the surface 9.8', 10, cQ.ink),
-          `<path d="M 30 217 A 500 500 0 0 1 290 217 L 290 236 L 30 236 Z" fill="#fef3c7" stroke="none"/>`,
-          `<path d="M 30 217 A 500 500 0 0 1 290 217" fill="none" stroke="#0f766e" stroke-width="2.5"/>`,
+          `<path d="M 30 217 A 500 500 0 0 1 290 217 L 290 236 L 30 236 Z" fill="#e2e8f0" stroke="none"/>`,
+          `<path d="M 30 217 A 500 500 0 0 1 290 217" fill="none" stroke="#334155" stroke-width="2.5"/>`,
           pf5QTxt(160, 226, 'Earth', 9.5, cQ.tealInk),
         ]) }] },
       ] },
@@ -327,7 +327,7 @@ export const lessonPf505: Lesson = {
         ], answer: 'reading falls from the 9.83 m/s² pole to the 9.78 m/s² equator (spin trims 0.034 m/s² more); the mass is unchanged', figures: [{ caption: 'The bulged Earth: the poles sit closer to the centre, so g reads 9.83 m/s² there against 9.78 m/s² at the equator, with the spin term ω²R = 0.034 m/s² trimming the equatorial reading further (bulge exaggerated).', svg: pf5QSvg(320, 260, 'Cross-section of the bulged Earth, wider at the equator than tall: the poles are marked with g = 9.83 m/s² and the equator with g = 9.78 m/s², a curved arrow shows the daily spin, and a note gives the spin term ω²R = 0.034 m/s². The bulge is drawn exaggerated.', [
           pf5QTxt(160, 20, 'The bulged Earth', 12, cQ.tealInk, 'middle', '700'),
           pf5QTxt(14, 40, 'spin: ω²R = 0.034 m/s²', 9.5, cQ.amber, 'start'),
-          `<ellipse cx="160" cy="135" rx="100" ry="85" fill="#fef3c7" stroke="#0f766e" stroke-width="3"/>`,
+          `<ellipse cx="160" cy="135" rx="100" ry="85" fill="#e2e8f0" stroke="#334155" stroke-width="3"/>`,
           pf5QTxt(160, 84, '(bulge exaggerated)', 9.5, cQ.ink),
           pf5QCircle(160, 50, 4, cQ.tealInk),
           pf5QCircle(160, 220, 4, cQ.tealInk),

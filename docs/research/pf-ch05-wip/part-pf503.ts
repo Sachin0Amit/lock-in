@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cO = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cO = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fO = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5OSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -72,8 +72,8 @@ export const lessonPf503: Lesson = {
     { kind: 'figure', caption: 'One brick, three pressures: the same 24.5 N weight meets areas of 0.02 m², 0.01 m² and 0.005 m² on faces 1, 2 and 3, and the pressure answers 1225 Pa, 2450 Pa and 4900 Pa.', svg: pf5OSvg(680, 300, 'A 2.5 kg brick weighing 24.5 N shown beside its three faces: face 1 is 20 cm by 10 cm with area 0.02 m² and pressure 1225 Pa, face 2 is 20 cm by 5 cm with area 0.01 m² and pressure 2450 Pa, face 3 is 10 cm by 5 cm with area 0.005 m² and pressure 4900 Pa.', [
       pf5OTxt(340, 26, 'One brick, three pressures', 16, cO.tealInk, 'middle', '700'),
       pf5OTxt(340, 46, 'the same 24.5 N thrust meets three different areas', 10.5, cO.ink),
-      `<polygon points="50,118 82,92 202,92 170,118" fill="#fef3c7" stroke="#ea580c" stroke-width="2"/>`,
-      `<polygon points="170,118 202,92 202,152 170,178" fill="#fcd34d" stroke="#ea580c" stroke-width="2"/>`,
+      `<polygon points="50,118 82,92 202,92 170,118" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>`,
+      `<polygon points="170,118 202,92 202,152 170,178" fill="#94a3b8" stroke="#7c3aed" stroke-width="2"/>`,
       pf5OBox(50, 118, 120, 60, cO.panel2, cO.orange),
       pf5OTxt(128, 78, 'the brick, 2.5 kg', 10.5, cO.tealInk, 'middle', '700'),
       pf5OTxt(110, 152, '2.5 kg', 11, cO.tealInk, 'middle', '700'),
@@ -145,11 +145,11 @@ export const lessonPf503: Lesson = {
     { kind: 'figure', caption: 'The dam wall: water pressure ramps linearly from zero at the surface to 98000 Pa at the 10 m base, so the average pressure is the half-depth value 49000 Pa, and the 200 m² of wall carries about 9.8 × 10⁶ N.', svg: pf5OSvg(680, 324, 'A dam wall 10 m deep holding back water: pressure arrows on the wall grow linearly from zero at the surface to 98000 Pa at the base, the half-depth marker at 5 m shows the average pressure of 49000 Pa, and the ledger computes the total force as 49000 Pa times 200 m², which is 9.8 times ten to the six newtons.', [
       pf5OTxt(340, 26, 'The dam: pressure grows with depth', 16, cO.tealInk, 'middle', '700'),
       pf5OTxt(340, 46, 'a 10 m depth of still water against a wall 20 m wide', 10.5, cO.ink),
-      `<rect x="60" y="90" width="340" height="200" fill="#5eead4" opacity="0.3"/>`,
+      `<rect x="60" y="90" width="340" height="200" fill="#94a3b8" opacity="0.3"/>`,
       pf5OLine(60, 90, 400, 90, cO.tealInk, 2.5),
-      `<polygon points="400,90 400,290 276,290" fill="#fef3c7" opacity="0.55"/>`,
+      `<polygon points="400,90 400,290 276,290" fill="#e2e8f0" opacity="0.55"/>`,
       pf5OLine(60, 290, 600, 290, cO.ink, 2.5),
-      `<polygon points="400,70 430,70 470,290 400,290" fill="#ffedd5" stroke="#ea580c" stroke-width="2.5"/>`,
+      `<polygon points="400,70 430,70 470,290 400,290" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2.5"/>`,
       pf5OLine(52, 90, 52, 290, cO.ink, 1.5),
       pf5OLine(44, 90, 52, 90, cO.ink, 1.5),
       pf5OLine(44, 190, 52, 190, cO.ink, 1.5),
@@ -287,7 +287,7 @@ export const lessonPf503: Lesson = {
         ], answer: '9800 Pa at 1 m; 49000 Pa at 5 m; 98000 Pa at 10 m', figures: [{ caption: 'The depth ladder: with ρ = 1000 kg/m³ and g = 9.8 m/s², each metre of water adds 9800 Pa — 9800 Pa at 1 m, 49000 Pa at 5 m, 98000 Pa at 10 m.', svg: pf5OSvg(480, 260, 'Depth ladder in still water: pressure grows with depth from 9800 Pa at 1 m to 49000 Pa at 5 m and 98000 Pa at 10 m, using P = ρgh with ρ = 1000 kg/m³ and g = 9.8 m/s².', [
           pf5OTxt(240, 24, 'The depth ladder', 13, cO.tealInk, 'middle', '700'),
           pf5OTxt(240, 42, 'P = ρgh with ρ = 1000 kg/m³ and g = 9.8 m/s²', 10, cO.ink),
-          `<rect x="70" y="70" width="340" height="170" fill="#5eead4" opacity="0.3"/>`,
+          `<rect x="70" y="70" width="340" height="170" fill="#94a3b8" opacity="0.3"/>`,
           pf5OLine(70, 70, 410, 70, cO.tealInk, 2.5),
           pf5OLine(60, 240, 420, 240, cO.ink, 2.5),
           pf5OLine(70, 87, 410, 87, cO.tealInk, 1.5, '6 4'),
@@ -337,9 +337,9 @@ export const lessonPf503: Lesson = {
           pf5OBox(150, 110, 44, 86, cO.paper, cO.ink, 2),
           pf5OBox(436, 100, 116, 96, cO.paper, cO.ink, 2),
           pf5OBox(194, 182, 242, 14, cO.paper, cO.ink, 2),
-          `<rect x="152" y="128" width="40" height="66" fill="#5eead4" opacity="0.5"/>`,
-          `<rect x="438" y="114" width="112" height="80" fill="#5eead4" opacity="0.5"/>`,
-          `<rect x="196" y="184" width="238" height="10" fill="#5eead4" opacity="0.5"/>`,
+          `<rect x="152" y="128" width="40" height="66" fill="#94a3b8" opacity="0.5"/>`,
+          `<rect x="438" y="114" width="112" height="80" fill="#94a3b8" opacity="0.5"/>`,
+          `<rect x="196" y="184" width="238" height="10" fill="#94a3b8" opacity="0.5"/>`,
           pf5OBox(152, 118, 40, 10, cO.panel2, cO.orange, 2),
           pf5OBox(438, 104, 112, 10, cO.panel2, cO.orange, 2),
           pf5OArrow(172, 92, 172, 114, cO.red, 3),

@@ -4,17 +4,23 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter8 } from './ch-08'
+import { chapter9 } from './ch-09'
+import { chapter10 } from './ch-10'
+import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 
 /**
  * Operating Systems — the ninth book of the Computer Science shelf.
  *
- * STATUS: chapters 1-6 COMPLETE (CS RUNS 23 + 34-38, 2026-12-04 to
- *   2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
- *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5,
- *   'Deadlocks' 5/5 and 'Memory Management' 5/5 (whole-chapter
- *   open-and-close by RUN 38) = 29 lessons. Chapter 7 'File Systems
- *   and I/O' is next per the CS pointer.
+ * STATUS: the book COMPLETE — all 10 chapters (CS RUNS 23 + 34-42,
+ *   2026-12-04 to 2026-12-09): 'What an Operating System Is' 5/5, 'Processes and
+ *   Threads' 5/5, 'CPU Scheduling' 4/4, 'Synchronization' 5/5, 'Deadlocks' 5/5,
+ *   'Memory Management' 5/5, 'File Systems and I/O' 5/5, 'The Linux Practice
+ *   Pole' 5/5, 'Protection, Security and Virtual Machines' 4/4 and 'The
+ *   Synthesis and the Doorstep' 4/4 (whole-chapter open-and-close by RUN 42)
+ *   = 47 lessons. The OS book is CLOSED; the CS pointer moves to the next
+ *   book (database-management-systems per the index order).
  * 35 planned lessons, zero written. Lesson ids will use the `os-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -48,65 +54,10 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'file-systems-and-io',
-    title: 'File Systems and I/O',
-    summary:
-      'The durable half of the manager: files and their metadata (the inode census), directory structures, allocation methods (contiguous, linked, indexed — the FAT/ext echo), the page cache and the write path, disk scheduling\u2019s small census, and the file-system implementation trilogy journaling pays for.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Files, Metadata and the Inode Census',
-      'Allocation Methods and Directories',
-      'The Write Path and Disk Scheduling',
-      'The Durability Ledger: Journaling and Recovery',
-      'Unit 7 Completion Review',
-    ],
-  },
-  {
-    number: 8,
-    slug: 'the-linux-practice-pole',
-    title: 'The Linux Practice Pole',
-    summary:
-      'The manager touched by hand (the How-Linux-Works/TLPI arc): the command line and the directory hierarchy, devices as files, the signals discipline and IPC census (pipes, FIFOs, sockets — the local family), the shell as the user\u2019s lever into the kernel\u2019s services, and the other pole the syllabi name — Windows\u2019s design principles and system components (the registry, NTFS, terminal services and fast user switching, its networking stack) priced as the same discipline in a different dress.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Hierarchy and the Shell Lever',
-      'Devices as Files',
-      'Signals and the Local IPC Census',
-      'The Windows Pole: Registry, NTFS, Terminal Services',
-    ],
-  },
-  {
-    number: 9,
-    slug: 'protection-security-and-vms',
-    title: 'Protection, Security and Virtual Machines',
-    summary:
-      'The manager as guard: protection domains and access matrices, the security mechanism census (the Cybersecurity cross-reference declared), and virtual machines as the manager managed (hypervisors and the container census — the modern deployment echo handed to Cloud Computing).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Protection Domains and Access Matrices',
-      'The Security Mechanism Census',
-      'Virtual Machines: the Manager Managed',
-    ],
-  },
-  {
-    number: 10,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The manager on one page (from boot to file with the mechanisms beside), the craft census (Gantt traces, banker\u2019s tables, fault arithmetic at gate-exam level), and the doorsteps — Distributed Systems networks the managers, Cloud Computing rents them at scale, and the case studies (Linux itself, named) continue on the Drive.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Manager on One Page',
-      'The Craft Census',
-      'The Doorsteps: Distributed and Cloud',
-    ],
-  },
+  chapter7,
+  chapter8,
+  chapter9,
+  chapter10,
 ]
 
 export const operatingSystems: Book = {
@@ -117,7 +68,7 @@ export const operatingSystems: Book = {
   level: 'First OS course → the systems-programmer doorstep',
   description:
     'The CS shelf\u2019s manager-theory home on three poles (Silberschatz theory, How Linux Works practice, TLPI systems programming). What an OS is and its trust boundary; processes and threads with fork/exec; CPU scheduling with Gantt arithmetic and multilevel feedback; synchronization — races computed, semaphores traced, monitors and the classic problems solved; deadlocks with the Banker\u2019s algorithm worked; memory from contiguous allocation through paging to virtual memory and the replacement census with thrashing; file systems and I/O with the inode and write paths; the Linux practice pole — hierarchy, devices, signals and IPC; protection, security and virtual machines; and the synthesis map. Cross-references Computer Organization and Architecture (the machine beneath) and Java Programming\u2019s concurrency craft; hands off to Distributed Systems and Cloud Computing.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#0369a1', '#075985'],
   chapters,
 }

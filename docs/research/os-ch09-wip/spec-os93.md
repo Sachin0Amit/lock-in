@@ -1,0 +1,26 @@
+# SPEC seat # SPEC9.3 — 'Virtual Machines: the Manager Managed' (part files part-os93-a/b/c.ts, blocks93a/b/c)
+
+**Lesson meta (orchestrator fills the Lesson object; you write only blocks + SVG builders):** id os-virtual-machines-manager-managed, number 9.3. Sources: cs-os-osc10e-ch18 (the banked extract osc-ch18-vms-ref.txt, OSC 10e ch.18 'Virtual Machines') + cs-os-hlw3e-ch17 (hlw-ch17-virtualization-ref.txt — the VirtualBox/Docker/Kubernetes practice craft).
+
+**Arc (sections):**
+1. Opening — the book's own framing: a VM is THE MANAGER MANAGED. The hypervisor plays to the OS the role the OS plays to the process. Definition census (banked 18.1): virtualization = one machine presented as many (or many as one); the VMM provides the guest an interface IDENTICAL to the bare machine; Popek and Goldberg (1974) the formal requirements.
+2. HISTORY (banked 18.2): IBM CP/67 the ancestor; the 1980s collapse (minicomputers, cheap PCs); the 1998 return — trap-and-emulate on the x86 (VMware). Every idea in computing gets cheap and comes back.
+3. BUILDING BLOCKS (banked 18.4): trap-and-emulate (the guest's privileged instruction traps to the VMM, which emulates it); the x86 honesty — popf does NOT trap in user mode, so pure trap-and-emulate failed until BINARY TRANSLATION rewrote the guest's privileged instructions; hardware virtualization (Intel VT-x / AMD-V) later made the traps real again.
+4. BENEFITS + THE LIFE CYCLE (banked 18.3 + 18.5.1): consolidation, migration (a VM is a file), sandboxing, disaster recovery; the life cycle — create (vCPUs, memory, disk, NIC), clone, the SPRAWL warning, delete; the type-0 honesty: the creation FAILS if the two vCPUs are not free and unallocated.
+5. THE TYPE CENSUS (banked 18.5, the seat's first engine): type 0 — the firmware partition (IBM LPAR, Oracle LDOM); type 1 — bare-metal (Xen, Hyper-V, KVM, vSphere/ESXi); type 2 — hosted (VirtualBox, VMware Workstation — HLW's example); paravirtualization (the guest KNOWS and cooperates) and full emulation the side techniques; the mode-crossing census (OUR OWN): a type-2 guest syscall round trip = guest user → guest kernel → VMM → host kernel, 2 forward crossings × 2 directions = 4 — why the type-1 world exists.
+6. THE OVERCOMMIT LEDGER (OUR OWN arithmetic, the seat's second engine): a 16-GB host runs three guests each configured for 8 GB — 24 GB configured against 16 GB physical, ratio 1.5; KSM-style page deduplication: 25% of each guest's resident memory identical → 3 × 2 GB shared down to one copy saves 4 GB — the honest lever behind cloud oversubscription.
+7. THE CONTAINERS (banked HLW 17.2, the seat's third engine): the container is a fenced PROCESS, not a machine — the fence is namespaces (the isolated views) + cgroups (the resource ceilings); Docker the standard tool (Podman the rootless alternative), LXC the earlier family, Kubernetes the orchestrator; OUR OWN image-layer walk — a 5-layer image (app code / app config / python runtime / distro base / kernel-adjacent libs); a READ walks top-down, first match wins (the python lookup consults 3 layers); a WRITE copies the file up into a fresh 6th writable layer (copy-on-write) — the image stays immutable; the boot honesty: the container shares the host kernel — NO guest kernel to boot.
+8. THE PITFALLS + THE RUNTIME POLE (banked HLW 17.2.5 + 17.3): the isolation is weaker than a VM's (the shared kernel!); the root/privileged container danger; the image sprawl cousin; runtime-based virtualization (the JVM) — virtualization at the ABI level, the 'write once, run anywhere' portability echo.
+9. Close: the doorstep DECLARED — the modern deployment echo is handed to Cloud Computing; ch.10's synthesis picks the one-page arc back up. GATE lens: 'virtual machines: types and implementations, virtualization' is a named UGC NET U5 line.
+
+**Pinned witnesses you may print (all engine-verified in pins-os9.txt section C):** the definition census + Popek/Goldberg (1974); the history census (CP/67, the 1998 return); the building blocks (trap-and-emulate, popf, binary translation, VT-x/AMD-V); the type census (0/1/2 with the named examples); the life-cycle census (create/clone/sprawl/delete; the type-0 refusal); the 4-crossing round trip; the overcommit ledger (24-on-16, ratio 1.5, the 4-GB dedup saving); the layer walk (5 layers, the 3-layer lookup, the 6th COW layer); the container pitfalls; the JVM runtime pole.
+
+**Quiz key (V-OS93): [1, 4, 0, 2, 3]** — the 5 quiz items' correct option INDEXES are exactly these.
+
+**Figure plan:** body: (1) THE TYPE LADDER — the three hypervisor types stacked with the guest/host/host-OS layers; (2) THE OVERCOMMIT LEDGER — the 16-GB bar against the three 8-GB guests, the dedup saving; (3) THE LAYER STACK — the 5-layer image with the read walk and the COW write layer. SOLUTION figures (2-3): the trap-and-emulate round trip (the 4 crossings); the container fence (namespaces + cgroups panel); the life-cycle loop.
+
+**Illustrations:** Illustration 1 price the overcommit; Illustration 2 walk the layers; Illustration 3 the round trip. Word floor 7,300 (engine floor 7,000).
+
+**Builder-name registry:** part-a: `os93TypeLadderSvg()`, `os93BuildingBlocksSvg()`; part-b: `os93OvercommitSvg()`, `os93LayerStackSvg()`; part-c: `os93ContainerFenceSvg()`.
+
+---

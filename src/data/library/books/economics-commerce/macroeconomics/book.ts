@@ -1,13 +1,14 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Macroeconomics — the third book of the Economics, Commerce & Finance shelf.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 5, 2026-12-08/09) — ch.1 'National Income
- * Accounting' COMPLETE (4/4 lessons, the ALL-SUBJECTS rotation slot 4). Chapters
- * 2-10 planned. Lesson ids use the `macro-` prefix (verified unused across all
- * existing lesson ids).
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 13, 2026-12-12) — ch.1 'National Income
+ * Accounting' + ch.2 'Money and the Economy: The Macro View' COMPLETE (9 written
+ * lessons in 2 written chapters); chapters 3-10 planned. Lesson ids use the
+ * `macro-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Macroeconomics owns the aggregate register (UGC NET Economics unit 2 read this pass). Monetary-economics owns the money-and-banking deep side; public-economics owns the government-budget deep side; international-economics owns the open-economy deep side; each is previewed here, never duplicated.
  *
@@ -18,22 +19,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'money-and-the-economy-first',
-    title: 'Money and the Economy: The Macro View',
-    summary:
-      'Money\u2019s measures M1-M3 with the multiplier seed; the money-demand register — the transactions-precautionary-speculative trio; the IS-LM book\u2019s groundwork told; and the central bank\u2019s rate ladder previewed for the monetary-economics book\u2019s deep side.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Measures Census',
-      'The Money-Demand Trio',
-      'The LM Groundwork',
-      'The Rate Ladder Previewed',
-      'Introductory Macroeconomics: Money and Banking',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'keynesian-cross',

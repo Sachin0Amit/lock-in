@@ -1,0 +1,1110 @@
+1.5
+
+CASE STUDY: UNION-FIND
+
+To illustrate our basic approach to developing and analyzing algorithms, we now
+consider a detailed example. Our purpose is to emphasize the following themes.
+■ Good algorithms can make the difference between being able to solve a practical
+problem and not being able to address it at all.
+■ An efficient algorithm can be as simple to code as an inefficient one.
+■ Understanding the performance characteristics of an implementation can be an
+interesting and satisfying intellectual challenge.
+■ The scientific method is an important tool in helping us choose among different
+methods for solving the same problem.
+■ An iterative refinement process can lead to increasingly efficient algorithms.
+These themes are reinforced throughout the book. This prototypical example sets the
+stage for our use of the same general methodology for many other problems.
+The problem that we consider is not a toy problem; it is a fundamental computational task, and the solution that we develop is of use in a variety of applications,
+from percolation in physical chemistry to connectivity in communications networks.
+We start with a simple solution, then seek to understand that solution’s performance
+characteristics, which help us to see how to improve the algorithm.
+
+Dynamic connectivity We start with the following problem specification: The
+input is a sequence of pairs of integers, where each integer represents an object of some
+type and we are to interpret the pair p q as meaning “p is connected to q.” We assume
+that “is connected to” is an equivalence relation, which means that it is
+■ Reflexive : p is connected to p.
+■ Symmetric : If p is connected to q, then q is connected to p.
+■ Transitive : If p is connected to q and q is connected to r, then p is connected to r.
+An equivalence relation partitions the objects into equivalence classes. In this case, two
+objects are in the same equivalence class if and only if they are connected. Our goal is
+to write a program to filter out extraneous pairs (pairs where both objects are in the
+same equivalence class) from the sequence. In other words, when the program reads a
+pair p q from the input, it should write the pair to the output only if the pairs it has
+seen to that point do not imply that p is connected to q. If the previous pairs do imply
+that p is connected to q, then the program should ignore the pair p q and proceed to
+read in the next pair. The figure on the facing page gives an example of this process. To
+achieve the desired goal, we need to devise a data structure that can remember sufficient
+
+216
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+217
+
+information about the pairs it has seen to be able to decide whether or not a new pair of
+objects is connected. Informally, we refer to the task of designing such a method as the
+dynamic connectivity problem. This problem arises applications such as the following:
+
+Networks. The integers might represent computers in a large network, and the pairs
+might represent connections in the network. Then, our program determines whether
+we need to establish a new direct connection for p and q to be able
+to communicate or whether we can use existing connections to
+0 1 2 3 4
+5 6 7 8 9
+set up a communications path. Or, the integers might represent
+contact sites in an electrical circuit, and the pairs might represent
+wires connecting the sites. Or, the integers might represent people 4 3
+in a social network, and the pairs might represent friendships. In
+3 8
+such applications, we might need to process millions of objects
+and billions of connections.
+6 5
+Variable-name equivalence. In certain programming environments, it is possible to declare two variable names as being equivalent (references to the same object). After a sequence of such declarations, the system needs to be able to determine whether two
+given names are equivalent. This application is an early one (for
+the FORTRAN programming language) that motivated the development of the algorithms that we are about to consider.
+Mathematical sets. On a more abstract level, you can think of
+the integers as belonging to mathematical sets. When we process a
+pair p q, we are asking whether they belong to the same set. If not,
+we unite p’s set and q’s set, putting them in the same set.
+
+9 4
+2 1
+8 9
+5 0
+7 2
+6 1
+
+don’t print
+pairs that
+are already
+connected
+
+1 0
+
+To fix ideas, we will use networking terminology for the rest of
+6 7
+this section and refer to the objects as sites, the pairs as connections, and the equivalence classes as connected components, or just 2 components
+components for short. For simplicity, we assume that we have N
+sites with integer names, from 0 to N-1. We do so without loss of
+Dynamic connectivity example
+generality because we shall be considering a host of algorithms in
+Chapter 3 that can associate arbitrary names with such integer
+identifiers in an efficient manner.
+A larger example that gives some indication of the difficulty of the connectivity
+problem is depicted in the figure at the top of the next page. You can quickly identify
+the component consisting of a single site in the left middle of the diagram and the
+
+218
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+connected
+component
+
+Medium connectivity example (625 sites, 900 edges, 3 connected components)
+
+component consisting of five sites at the bottom left, but you might have difficulty verifying that all of the other sites are connected to one another. For a program, the task is
+even more difficult, because it has to work just with site names and connections and has
+no access to the geometric placement of sites in the diagram. How can we tell quickly
+whether or not any given two sites in such a network are connected?
+The first task that we face in developing an algorithm is to specify the problem in a
+precise manner. The more we require of an algorithm, the more time and space we may
+expect it to need to finish the job. It is impossible to quantify this relationship a priori,
+and we often modify a problem specification on finding that it is difficult or expensive
+to solve or, in happy circumstances, on finding that an algorithm can provide information more useful than what was called for in the original specification. For example, our
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+connectivity problem specification requires only that our program be able to determine
+whether or not any given pair p q is connected, and not that it be able to demonstrate a
+set of connections that connect that pair. Such a requirement makes the problem more
+difficult and leads us to a different family of algorithms, which we consider in Section
+4.1.
+To specify the problem, we develop an API that encapsulates the basic operations
+that we need: initialize, add a connection between two sites, identify the component
+containing a site, determine whether two sites are in the same component, and count
+the number of components. Thus, we articulate the following API:
+public class UF
+
+initialize N sites with integer names (0 to N-1)
+
+UF(int N)
+void union(int p, int q)
+
+add connection between p and q
+
+int find(int p)
+
+component identifier for p (0 to N-1)
+
+boolean connected(int p, int q) return true if p and q are in the same component
+int count()
+
+number of components
+Union-find API
+
+The union() operation merges two components if the two sites are in different components, the find() operation returns an integer component identifier for a given site,
+the connected() operation determines whether two sites are in the same component,
+and the count() method returns the number of components. We start with N components, and each union() that merges two different components decrements the number of components by 1.
+As we shall soon see, the development of an algorithmic solution for dynamic connectivity thus reduces to the task of developing an implementation of this API. Every
+implementation has to
+■ Define a data structure to represent the known connections
+■ Develop efficient union(), find(), connected(), and count() implementations that are based on that data structure
+As usual, the nature of the data structure has a direct impact on the efficiency of the
+algorithms, so data structure and algorithm design go hand in hand. The API already
+specifies the convention that both sites and components will be identified by int values between 0 and N-1, so it makes sense to use a site-indexed array id[] as our basic
+
+219
+
+220
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+data structure to represent the components. We always use the name of one of the sites
+in a component as the component identifier, so you can think of each component as
+being represented by one of its sites. Initially, we start with N components, each site in
+its own component, so we initialize id[i] to i for all i from 0 to N-1. For each site
+i, we keep the information needed by find() to determine the component containing i in id[i], using various algorithm-dependent strategies. All of our implementations use a one-line implementation of connected() that returns the boolean value
+find(p) == find(q).
+In summary, our starting point is Algorithm 1.5 on the facing
+page. We maintain two instance variables, the count of components
+and the array id[]. Implementations of find() and union() are
+the topic of the remainder of this section.
+To test the utility of the API and to provide a basis for development, we include a client in main() that uses it to solve the dynamic connectivity problem. It reads the value of N followed by a
+sequence of pairs of integers (each in the range 0 to N-1), calling
+find() for each pair: If the two sites in the pair are already connected, it moves on to the next pair; if they are not, it calls union()
+and prints the pair. Before considering implementations, we also
+% more mediumUF.txt
+prepare test data: the file tinyUF.txt contains the 11 connections
+625
+among 10 sites used in the small example illustrated on page 217, the
+528 503
+file mediumUF.txt contains the 900 connections among 625 sites
+548 523
+...
+illustrated on page 218, and the file largeUF.txt is an example with
+[900 connections]
+2 million connections among 1 millions sites. Our goal is to be able
+% more largeUF.txt
+to handle inputs such as largeUF.txt in a reasonable amount of
+1000000
+time.
+786321 134521
+To analyze the algorithms, we focus on the number of times each
+696834 98245
+...
+algorithm accesses an array entry. By doing so, we are implicitly for[2000000 connections]
+mulating the hypothesis that the running times of the algorithms
+on a particular machine are
+within a constant factor of
+Union-find cost model. When
+this quantity. This hypothesis is immediate from
+studying algorithms to implethe code, is not difficult to validate through exment the union-find API, we
+perimentation, and provides a useful starting
+count array accesses (the numpoint for comparing algorithms, as we will see.
+ber of times an array entry is
+% more tinyUF.txt
+10
+4 3
+3 8
+6 5
+9 4
+2 1
+8 9
+5 0
+7 2
+6 1
+1 0
+6 7
+
+accessed, for read or write).
+
+1.5
+
+ALGORITHM 1.5
+
+■
+
+Case Study: Union-Find
+
+221
+
+Union-find implementation
+
+public class UF
+{
+private int[] id;
+private int count;
+
+// access to component id (site indexed)
+// number of components
+
+public UF(int N)
+{ // Initialize component id array.
+count = N;
+id = new int[N];
+for (int i = 0; i < N; i++)
+id[i] = i;
+}
+public int count()
+{ return count; }
+public boolean connected(int p, int q)
+{ return find(p) == find(q); }
+
+% java UF < tinyUF.txt
+4 3
+3 8
+6 5
+9 4
+2 1
+5 0
+7 2
+6 1
+2 components
+
+public int find(int p)
+public void union(int p, int q)
+// See page 222 (quick-find),page 224 (quick-union) andpage 228 (weighted).
+public static void main(String[] args)
+{ // Solve dynamic connectivity problem on StdIn.
+int N = StdIn.readInt();
+// Read number of sites.
+UF uf = new UF(N);
+// Initialize N components.
+while (!StdIn.isEmpty())
+{
+int p = StdIn.readInt();
+int q = StdIn.readInt();
+// Read pair to connect.
+if (uf.connected(p, q)) continue; // Ignore if connected.
+uf.union(p, q);
+// Combine components
+StdOut.println(p + " " + q);
+//
+and print connection.
+}
+StdOut.println(uf.count() + " components");
+}
+}
+
+Our UF implementations are based on this code, which maintains an array of integers id[] such
+that the find() method returns the same integer for every site in each connected component. The
+union() method must maintain this invariant.
+
+222
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Implementations
+
+We shall consider three different implementations, all based on
+using the site-indexed id[] array, to determine whether two sites are in the same connected component.
+
+Quick-find. One approach is to maintain the invariant that p and q are connected
+if and only if id[p] is equal to id[q]. In other words, all sites in a component must
+have the same value in id[]. This method is called quick-find because find(p) just
+returns id[p], which immediately implies that connected(p, q) reduces to just the
+test id[p] == id[q] and returns true if and only
+if p and q are in the same component. To maintain find examines id[5] and id[9]
+the invariant for the call union(p, q), we first check
+p q
+0 1 2 3 4 5 6 7 8 9
+whether they are already in the same component, in
+5 9
+1 1 1 8 8 1 1 1 8 8
+which case there is nothing to do. Otherwise, we are
+faced with the situation that all of the id[] entries union has to change all 1s to 8s
+p q
+0 1 2 3 4 5 6 7 8 9
+corresponding to sites in the same component as
+5
+9
+1 1 1 8 8 1 1 1 8 8
+p have one value and all of the id[] entries corre8 8 8 8 8 8 8 8 8 8
+sponding to sites in the same component as q have
+another value. To combine the two components into
+Quick-find overview
+one, we have to make all of the id[] entries corresponding to both sets of sites the same value, as
+shown in the example at right. To do so, we go through the array, changing all the entries
+with values equal to id[p] to the value id[q]. We could have decided to change all the
+entries equal to id[q] to the value id[p]—the choice between these two alternatives
+is arbitrary. The code for find() and
+union() based on these descriptions,
+public int find(int p)
+given at left, is straightforward. A full
+{ return id[p]; }
+trace for our development client with
+public void union(int p, int q)
+our sample test data tinyUF.txt is
+{ // Put p and q into the same component.
+shown on the next page.
+int pID = find(p);
+int qID = find(q);
+// Nothing to do if p and q are already
+in the same component.
+if (pID == qID) return;
+// Rename p’s component to q’s name.
+for (int i = 0; i < id.length; i++)
+if (id[i] == pID) id[i] = qID;
+count--;
+}
+Quick-find
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+Quick-find analysis. The find() operation is certainly quick, as it only accesses the
+id[] array once in order to complete the operation. But quick-find is typically not useful for large problems because union() needs to scan through the whole id[] array for
+each input pair.
+Proposition F. The quick-find algorithm uses one array access for each call to
+find() and between N + 3 and 2N + 1 array accesses for each call to union() that
+combines two components.
+
+Proof: Immediate from the code. Each call to connected() tests two entries in the
+id[] array, one for each of the two calls to find(). Each call to union() that combines two components does so by making two calls to find(), testing each of the N
+entries in the id[] array, and changing between 1 and N  1 of them.
+id[]
+p q
+
+0 1 2 3 4 5 6 7 8 9
+
+4 3
+
+0 1 2 3 4 5 6 7 8 9
+0 1 2 3 3 5 6 7 8 9
+
+3 8
+
+0 1 2 3 3 5 6 7 8 9
+0 1 2 8 8 5 6 7 8 9
+
+6 5
+
+0 1 2 8 8 5 6 7 8 9
+0 1 2 8 8 5 5 7 8 9
+
+9 4
+
+0 1 2 8 8 5 5 7 8 9
+0 1 2 8 8 5 5 7 8 8
+
+2 1
+
+0 1 2 8 8 5 5 7 8 8
+0 1 1 8 8 5 5 7 8 8
+
+8 9
+
+0 1 1 8 8 5 5 7 8 8
+
+5 0
+
+0 1 1 8 8 5 5 7 8 8
+0 1 1 8 8 0 0 7 8 8
+
+7 2
+
+0 1 1 8 8 0 0 7 8 8
+0 1 1 8 8 0 0 1 8 8
+
+6 1
+
+0 1 1 8 8 0 0 1 8 8
+1 1 1 8 8 1 1 1 8 8
+
+1 0
+
+1 1 1 8 8 1 1 1 8 8
+
+6 7
+
+1 1 1 8 8 1 1 1 8 8
+id[p] and id[q] differ, so
+union() changes entries equal
+to id[p] to id[q] (in red)
+
+id[p] and id[q]
+match, so no change
+Quick-find trace
+
+In particular, suppose that we use quick-find for the
+dynamic connectivity problem and wind up with a
+single component. This requires at least N1 calls to
+union(), and, consequently, at least (N3)(N1) ~
+N 2 array accesses—we are led immediately to the hypothesis that dynamic connectivity with quick-find
+can be a quadratic-time process. This analysis generalizes to say that quick-find is quadratic for typical
+applications where we end up with a small number of
+components. You can easily validate this hypothesis
+on your computer with a doubling test (see Exercise
+1.5.23 for an instructive example). Modern computers can execute hundreds of millions or billions of instructions per second, so this cost is not noticeable if
+N is small, but we also might find ourselves with millions or billions of sites and connections to process in
+a modern application, as represented by our test file
+largeUF.txt. If you are still not convinced and feel
+that you have a particularly fast computer, try using
+quick-find to determine the number of components
+implied by the pairs in largeUF.txt. The inescapable conclusion is that we cannot feasibly solve such
+a problem using the quick-find algorithm, so we seek
+better algorithms.
+
+223
+
+224
+
+CHAPTER 1
+
+Fundamentals
+
+■
+
+Quick-union. The next algorithm that we consider is a complementary method that
+concentrates on speeding up the union() operation. It is based on the same data
+structure—the site-indexed id[] array—but we interpret the values difprivate int find(int p)
+ferently, to define more complicated
+{ // Find component name.
+structures. Specifically, the id[] entry
+while (p != id[p]) p = id[p];
+for each site is the name of another
+return p;
+}
+site in the same component (possibly
+itself)—we refer to this connection as
+public void union(int p, int q)
+{ // Give p and q the same root.
+a link. To implement find(), we start
+int pRoot = find(p);
+at the given site, follow its link to anint qRoot = find(q);
+if (pRoot == qRoot) return;
+other site, follow that site’s link to yet
+another site, and so forth, following
+id[pRoot] = qRoot;
+links until reaching a root, a site that
+count--;
+has a link to itself (which is guaran}
+teed to happen, as you will see). Two
+sites are in the same component if and Quick-union
+only if this process leads them to the
+same root. To validate this process, we need union(p, q) to maintain this invariant,
+which is easily arranged: we follow links to find the roots associated with p and q, then
+rename one of the components by linking one of these roots to the other; hence the
+name quick-union. Again, we have an arbitrary choice of whether to rename the component containing p or the component containing q; the implementation above renames the one containing p. The
+id[] is parent-link representation
+figure on the next page shows a
+of a forest of trees
+find has to follow links to the root
+trace of the quick-union algoroot
+p q
+0 1 2 3 4 5 6 7 8 9
+1
+rithm for tinyUF.txt. This trace
+8
+5 9
+1 1 1 8 3 0 5 1 8 8
+is best understood in terms of the
+0
+2
+7
+3
+9
+graphical representation depictfind(5) is
+find(9) is
+5
+4
+id[id[id[5]]]
+id[id[9]]
+ed at left, which we consider next.
+6
+8
+
+8 becomes parent of 1
+
+1
+0
+5
+6
+
+2
+
+3
+7
+
+4
+
+union changes just one link
+9
+
+p q
+
+0 1 2 3 4 5 6 7 8 9
+
+5 9
+
+1 1 1 8 3 0 5 1 8 8
+1 8 1 8 3 0 5 1 8 8
+
+Quick-union overview
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+Forest-of-trees representation. The code for quick-union is compact, but a bit opaque.
+Representing sites as nodes (labeled circles) and links as arrows from one node to another gives a graphical representation of the data structure that makes it relatively easy
+to understand the operation of the algorithm. The resulting structures are trees—in
+technical terms, our id[] array
+id[]
+is a parent-link representation p q 0 1 2 3 4 5 6 7 8 9
+of a forest (set) of trees. To sim- 4 3 0 1 2 3 4 5 6 7 8 9
+plify the diagrams, we often omit
+0 1 2 3 3 5 6 7 8 9
+both the arrowheads in the links 3 8 0 1 2 3 3 5 6 7 8 9
+(because they all point upwards)
+0 1 2 8 3 5 6 7 8 9
+and the self-links in the roots
+of the trees. The forests corre- 6 5 0 1 2 8 3 5 6 7 8 9
+sponding to the id[] array for
+0 1 2 8 3 5 5 7 8 9
+tinyUF.txt are shown at right.
+When we start at the node cor- 9 4 0 1 2 8 3 5 5 7 8 9
+0 1 2 8 3 5 5 7 8 8
+responding to any site and follow
+links, we eventually end up at the
+root of the tree containing that 2 1 0 1 2 8 3 5 5 7 8 8
+0 1 1 8 3 5 5 7 8 8
+node. We can prove this property to be true by induction: It is
+true after the array is initialized 8 9 0 1 1 8 3 5 5 7 8 8
+to have every node link to itself, 5 0 0 1 1 8 3 5 5 7 8 8
+0 1 1 8 3 0 5 7 8 8
+and if it is true before a given
+union() operation, it is certainly
+7 2
+0 1 1 8 3 0 5 7 8 8
+true afterward. Thus, the find()
+0 1 1 8 3 0 5 1 8 8
+method on page 224 returns the
+name of the site at the root (so 6 1 0 1 1 8 3 0 5 1 8 8
+that connected() checks wheth1 1 1 8 3 0 5 1 8 8
+er two sites are in the same tree).
+This representation is useful for 1 0 1 1 1 8 3 0 5 1 8 8
+this problem because the nodes 6 7 1 1 1 8 3 0 5 1 8 8
+corresponding to two sites are in
+Quick-union trace (with corresponding forests of trees)
+the same tree if and only if the
+sites are in the same component.
+Moreover, the trees are not difficult to build: the union() implementation on page 224
+combines two trees into one in a single statement, by making the root of one the parent
+of the other.
+
+225
+
+226
+
+p q
+0 1
+0 2
+
+0 3
+
+0 4
+.
+.
+.
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Quick-union analysis. The quick-union algorithm would seem to be faster than the
+quick-find algorithm, because it does not have to go through the entire array for each
+input pair; but how much faster is it? Analyzing the
+id[]
+cost of quick-union is more difficult than it was for
+0
+1
+2
+3
+4 ...
+0 1 2 3 4 ...
+quick-find, because the cost is more dependent on
+1
+2
+3
+4 ...
+0 1 2 3 4 ...
+the nature of the input. In the best case, find() just
+0
+1 1 2 3 4 ...
+needs one array access to find the identifier associ2
+3
+4 ...
+0 1 2 3 4 ...
+ated with a site, as in quick-find; in the worst case, it
+1
+1 2 2 3 4 ...
+needs 2N + 1 array accesses, as for 0 in the example
+0
+at
+left (this count is conservative since compiled
+3
+4 ...
+0 1 2 3 4 ...
+code
+will typically not do an array access for the
+1 2 3 3 4 ...
+2
+second reference to id[p] in the while loop). Ac1
+cordingly,
+it is not difficult to construct a best-case
+0
+input for which the running time of our dynamic
+0 1 2 3 4 ...
+4 ...
+connectivity client is linear; on the other hand it is
+1 2 3 4 4 ...
+3
+also not difficult to construct a worst-case input for
+2
+which the running time is quadratic (see the dia1
+gram at left and Proposition G below). Fortunate0
+depth 4
+ly, we do not need to face the problem of analyzing
+Quick-union worst case
+quick union and we will not dwell on comparative
+performance of quick-find and quick-union because we will next examine another variant that is far more efficient than either. For the
+moment, you can regard quick-union as an improvement over quick-find because it
+removes quick-find’s main liability (that union() always takes linear time). This difference certainly represents an improvement for typical data, but quick-union still has the
+liability that we cannot guarantee it to be substantially faster than quick-find in every
+case (for certain input data, quick-union is no faster than quick-find).
+Definition. The size of a tree is its number of nodes. The depth of a node in a tree
+is the number of links on the path from it to the root. The height of a tree is the
+maximum depth among its nodes.
+
+Proposition G. The number of array accesses used by find() in quick-union is 1
+
+plus the twice the depth of the node corresponding to the given site. The number
+of array accesses used by union() and connected() is the cost of the two find()
+operations (plus 1 for union() if the given sites are in different trees).
+Proof: Immediate from the code.
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+227
+
+Again, suppose that we use quick-union for the dynamic connectivity problem and
+wind up with a single component. An immediate implication of Proposition G is that
+the running time is quadratic, in the worst case. Suppose that the input pairs come
+in the order 0-1, then 0-2, then 0-3, and so forth. After N  1 such pairs, we have N
+sites all in the same set, and the tree that is formed by the quick-union algorithm has
+height N  1, with 0 linking to 1, which links to 2, which links to 3, and so forth (see
+the diagram on the facing page). By Proposition G, the number of array accesses for
+the union() operation for the pair 0 i is exactly 2i + 2 (site 0 is at depth i and site i at
+depth 0). Thus, the total number of array accesses for the find() operations for these
+N pairs is 2 (1 + 2 + . . . + N ) ~N 2.
+quick-union
+
+q
+
+Weighted quick-union. Fortunately, there is an
+smaller
+p
+tree
+q
+easy modification to quick-union that allows us
+smaller
+to guarantee that bad cases such as this one do
+tree
+might put the
+not occur. Rather than arbitrarily connecting the
+larger
+larger tree lower
+tree
+second tree to the first for union(), we keep track
+of the size of each tree and always connect the weighted
+always chooses the
+smaller tree to the larger. This change requires
+p
+better alternative
+slightly more code and another array to hold the
+q
+q
+node counts, as shown on page 228, but it leads to
+smaller
+smaller
+larger
+substantial improvements in efficiency. We refer
+tree
+tree
+tree
+to this algorithm as the weighted quick-union algorithm. The forest of trees constructed by this
+Weighted quick-union
+algorithm for tinyUF.txt is shown in the figure
+at left on the top of page 229. Even for this small example, the tree height is substantially
+smaller than the height for the unweighted version.
+
+p
+
+larger
+tree
+
+p
+
+larger
+tree
+
+Weighted quick-union analysis. The figure at right on the top of page 229 illustrates
+the worst case for weighted quick union, when the sizes of the trees to be merged by
+union() are always equal (and a power
+of 2). These tree structures look complex,
+% java WeightedQuickUnionUF < mediumUF.txt
+but they have the simple property that
+528 503
+548 523
+the height of a tree of 2n nodes is n. Fur...
+thermore, when we merge two trees of 2n
+3 components
+nodes, we get a tree of 2n1 nodes, and we
+% java WeightedQuickUnionUF < largeUF.txt
+increase the height of the tree to n1. This
+786321 134521
+observation generalizes to provide a proof
+696834 98245
+...
+that the weighted algorithm can guarantee
+6 components
+logarithmic performance.
+
+228
+
+CHAPTER 2
+
+■
+
+Fundamentals
+
+ALGORITHM 1.5 (continued)
+
+Union-find implementation (weighted quick-union)
+
+public class WeightedQuickUnionUF
+{
+private int[] id;
+// parent link (site indexed)
+private int[] sz;
+// size of component for roots (site indexed)
+private int count;
+// number of components
+public WeightedQuickUnionUF(int N)
+{
+count = N;
+id = new int[N];
+for (int i = 0; i < N; i++) id[i] = i;
+sz = new int[N];
+for (int i = 0; i < N; i++) sz[i] = 1;
+}
+public int count()
+{ return count; }
+public boolean connected(int p, int q)
+{ return find(p) == find(q); }
+private int find(int p)
+{ // Follow links to find a root.
+while (p != id[p]) p = id[p];
+return p;
+}
+public void union(int p, int q)
+{
+int i = find(p);
+int j = find(q);
+if (i == j) return;
+// Make smaller root point to larger one.
+if
+(sz[i] < sz[j]) { id[i] = j; sz[j] += sz[i]; }
+else
+{ id[j] = i; sz[i] += sz[j]; }
+count--;
+}
+}
+
+This code is best understood in terms of the forest-of-trees representation described in the text. We
+add a site-indexed array sz[] as an instance variable so that union() can link the root of the smaller
+tree to the root of the larger tree. This addition makes it feasible to address large problems.
+
+1.5
+
+reference input
+
+■
+
+Case Study: Union-Find
+
+worst-case input
+
+p q
+
+p q
+
+4 3
+
+0 1
+
+3 8
+
+2 3
+
+6 5
+
+4 5
+
+9 4
+
+6 7
+
+2 1
+
+0 2
+
+8 9
+5 0
+
+4 6
+
+7 2
+0 4
+6 1
+1 0
+6 7
+Weighted quick-union traces (forests of trees)
+
+Proposition H. The depth of any node in a forest built by weighted quick-union for
+
+N sites is at most lg N.
+Proof: We prove a stronger fact by (strong) induction: The height of every tree of
+
+size k in the forest is at most lg k. The base case follows from the fact that the tree
+height is 0 when k is 1. By the inductive hypothesis, assume that the tree height of a
+tree of size i is at most lg i for all i < k. When we combine a tree of size i with a tree
+of size j with i  j and i  j = k, we increase the depth of each node in the smaller set
+by 1, but they are now in a tree of size i  j = k, so the property is preserved because
+1+ lg i = lg(i  i )  lg(i  j ) = lg k.
+
+229
+
+230
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+quick-union
+
+average depth: 5.11
+
+weighted
+
+average depth: 1.52
+
+Quick-union and weighted quick-union (100 sites, 88 union() operations)
+
+Corollary. For weighted quick-union with N sites, the worst-case order of growth
+
+of the cost of find(), connected(), and union() is log N.
+Proof. Each operation does at most a constant number of array accesses for each
+
+node on the path from a node to a root in the forest.
+For dynamic connectivity, the practical implication of Proposition H and its corollary
+is that weighted quick-union is the only one of the three algorithms that can feasibly
+be used for huge practical problems. The weighted quick-union algorithm uses at most
+c M lg N array accesses to process M connections among N sites for a small constant c.
+This result is in stark contrast to our finding that quick-find always (and quick-union
+sometimes) uses at least MN array accesses. Thus, with weighted quick-union, we can
+guarantee that we can solve huge practical dynamic connectivity problems in a reasonable amount of time. For the price of a few extra lines of code, we get a program that
+can be millions of times faster than the simpler algorithms for the huge dynamic connectivity problems that we might encounter in practical applications.
+A 100-site example is shown on the top of this page. It is evident from this diagram
+that relatively few nodes fall far from the root with weighted quick-union. Indeed it is
+frequently the case that a 1-node tree is merged with a larger tree, which puts the node
+just one link from the root. Empirical studies on huge problems tell us that weighted
+quick-union typically solves practical problems in constant time per operation. We
+could hardly expect to find a more efficient algorithm.
+
+1.5
+
+■
+
+Case Study: Union-Find
+
+order of growth for N sites (worst case)
+algorithm
+constructor
+
+union
+
+find
+
+quick-find
+
+N
+
+N
+
+1
+
+quick-union
+
+N
+
+tree height
+
+tree height
+
+weighted quick-union
+
+N
+
+lg N
+
+lg N
+
+weighted quick-union with
+path compresson
+
+N
+
+impossible
+
+N
+
+very, very nearly, but not quite 1 (amortized )
+(see Exercise 1.5.13)
+1
+
+1
+
+Performance characteristics of union-find algorithms
+
+Optimal algorithms. Can we find an algorithm that has guaranteed constant-timeper-operation performance? This question is an extremely difficult one that plagued
+researchers for many years. In pursuit of an answer, a number of variations of quickunion and weighted quick-union have been studied. For example, the following method, known as path compression, is easy to implement. Ideally, we would like every node
+to link directly to the root of its tree, but we do not want to pay the price of changing a
+large number of links, as we did in the quick-find algorithm. We can approach the ideal
+simply by making all the nodes that we do examine directly link to the root. This step
+seems drastic at first blush, but it is easy to implement, and there is nothing sacrosanct
+about the structure of these trees: if we can modify them to make the algorithm more
+efficient, we should do so. To implement path compression, we just add another loop to
+find() that sets the id[] entry corresponding to each node encountered along the way
+to link directly to the root. The net result is to flatten the trees almost completely, approximating the ideal achieved by the quick-find algorithm. The method is simple and
+effective, but you are not likely to be able to discern any improvement over weighted
+quick-union in a practical situation (see Exercise 1.5.24). Theoretical results about
+the situation are extremely complicated and quite remarkable. Weighted quick union
+with path compression is optimal but not quite constant-time per operation. That is, not
+only is weighted quick-find with path compression not constant-time per operation
+in the worst case (amortized), but also there exists no algorithm that can guarantee to
+perform each union-find operation in amortized constant time (under the very general
+“cell probe” model of computation). Weighted quick-union with path compression is
+very close to the best that we can do for this problem.
+
+231
+
+232
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+number of array references
+
+Amortized cost plots. As with any data type implementation, it is worthwhile to run
+experiments to test the validity of our performance hypotheses for typical clients, as discussion in Section 1.4. The figure at left shows
+quick-find
+details of the performance of the algorithms for
+1300
+our dynamic connectivity development client
+when solving our 625-site connectivity example
+(mediumUF.txt). Such diagrams are easy to produce (see Exercise 1.5.16): For the i th connecone gray dot
+for each connection
+tion processed, we maintain a variable cost that
+processed by client
+counts the number of array accesses (to id[] or
+sz[]
+) and a variable total that is the sum of
+union() operations
+use at least 625 references
+the total number of array accesses so far. Then
+we plot a gray dot at (i, cost) and a red dot
+at (i, total/i). The red dots are the average
+cost per operation, or amortized cost. These
+458
+red dots give
+plots provide good insights into algorithm becumulative average
+havior. For quick-find, every union() operation uses at least 625 accesses (plus 1 for each
+component merged, up to another 625) and
+every connected() operation uses 2 accesses.
+Initially, most of the connections lead to a call
+connected() operations
+on union(), so the cumulative average hovers
+use exactly 2 array accesses
+around
+625; later, most connections are calls to
+0
+connected()
+that cause the call to union() to
+number of connections
+0
+900
+be skipped, so the cumulative average decreases, but still remains relatively high. (Inputs that
+quick-union
+find() operations
+lead to a large number of connected() calls that
+100
+become expensive
+20
+cause union() to be skipped will exhibit significantly better performance—see Exercise 1.5.23
+0
+for an example). For quick-union, all operations
+initially require only a few array accesses; eventuweighted quick-union
+no expensive operations
+8
+ally, the height of the trees becomes a significant
+20
+0
+factor and the amortized cost grows noticably.
+For weighted quick-union, the tree height stays
+Cost of all operations (625 sites)
+small, none of the operations are expensive, and
+the amortized cost is low. These experiments
+validate our conclusion that weighted quick-union is certainly worth implementing
+and that there is not much further room for improvement for practical problems.
+
+

@@ -655,9 +655,9 @@ export const chapter07: Chapter = {
     <text x="250" y="46">the same 2500 steps</text>
     <text x="510" y="46">the same 2500 steps</text>
   </g>
-  <circle cx="120" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="120" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <circle cx="380" cy="95" r="3" fill="currentColor"/>
-  <circle cx="640" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="640" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="14" fill="currentColor" text-anchor="middle">
     <text x="120" y="122">−2500</text>
     <text x="380" y="122">0</text>
@@ -699,7 +699,7 @@ export const chapter07: Chapter = {
                       caption:
                         'Strictly between −3 and 2: the endpoints wear open rings — excluded from the set; the four amber ticks $-2, -1, 0, 1$ under the amber band are the whole answer, zero among them.',
                       svg: `<svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from minus 3 to 2 where the two endpoints wear open rings and the four inner ticks minus 2, minus 1, 0 and 1 are filled amber under a highlight band">
-  <rect x="205" y="58" width="350" height="42" rx="8" fill="#fef3c7"/>
+  <rect x="205" y="58" width="350" height="42" rx="8" fill="#e2e8f0"/>
   <text x="380" y="48" font-size="12" fill="currentColor" text-anchor="middle">the four answers</text>
   <line x1="40" y1="86" x2="720" y2="86" stroke="currentColor" stroke-width="2"/>
   <polygon points="40,86 54,80 54,92" fill="currentColor"/>
@@ -716,7 +716,7 @@ export const chapter07: Chapter = {
     <circle cx="130" cy="86" r="6.5"/>
     <circle cx="630" cy="86" r="6.5"/>
   </g>
-  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+  <g fill="#d97706" stroke="currentColor" stroke-width="1">
     <circle cx="230" cy="86" r="5"/>
     <circle cx="330" cy="86" r="5"/>
     <circle cx="430" cy="86" r="5"/>
@@ -766,11 +766,11 @@ export const chapter07: Chapter = {
                         'Two rows, one law: the magnitudes 8, 5, 3, 1 shrink left to right, yet the numbers themselves rise $-8 < -5 < -3 < -1$ — among negatives the order runs against the magnitude, deepest out first.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Magnitude bars 8, 5, 3 and 1 shrinking from top to bottom above a number line whose ticks read minus 8, minus 5, minus 3 and minus 1 in ascending order left to right">
   <text x="40" y="22" font-size="12" fill="currentColor" opacity="0.85">the magnitude of each (steps from zero)</text>
-  <g stroke="#f59e0b" stroke-width="1.2">
-    <rect x="140" y="28" width="160" height="16" fill="#ffedd5"/>
-    <rect x="140" y="54" width="100" height="16" fill="#ffedd5"/>
-    <rect x="140" y="80" width="60" height="16" fill="#ffedd5"/>
-    <rect x="140" y="106" width="20" height="16" fill="#ffedd5"/>
+  <g stroke="#d97706" stroke-width="1.2">
+    <rect x="140" y="28" width="160" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="54" width="100" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="80" width="60" height="16" fill="#e2e8f0"/>
+    <rect x="140" y="106" width="20" height="16" fill="#e2e8f0"/>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="end">
     <text x="130" y="40">−8</text>
@@ -795,7 +795,7 @@ export const chapter07: Chapter = {
     <line x1="360" y1="182" x2="360" y2="198"/>
     <line x1="400" y1="182" x2="400" y2="198"/>
   </g>
-  <g fill="#f59e0b" stroke="currentColor" stroke-width="1">
+  <g fill="#d97706" stroke="currentColor" stroke-width="1">
     <circle cx="80" cy="190" r="4.5"/>
     <circle cx="200" cy="190" r="4.5"/>
     <circle cx="280" cy="190" r="4.5"/>
@@ -901,8 +901,8 @@ export const chapter07: Chapter = {
     <line x1="672" y1="92" x2="672" y2="108"/>
   </g>
   <circle cx="80" cy="100" r="3" fill="currentColor"/>
-  <circle cx="376" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="672" cy="100" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="376" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="672" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <line x1="672" y1="70" x2="384" y2="70"/>
     <polygon points="376,70 388,64 388,76" fill="currentColor" stroke="none"/>
@@ -964,8 +964,8 @@ export const chapter07: Chapter = {
     <text x="222" y="152">0</text>
     <text x="222" y="188">−3</text>
   </g>
-  <circle cx="240" cy="184" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="240" cy="40" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="240" cy="184" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="240" cy="40" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="254" y="36" font-size="12" fill="currentColor">shop, level 9</text>
   <text x="254" y="198" font-size="12" fill="currentColor">car park B3</text>
   <g stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.5">
@@ -1550,8 +1550,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 208 85 C 240 45, 320 45, 352 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="360,95 348,88 348,100" fill="currentColor"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="360" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="360" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="280" y="36" font-size="12" fill="currentColor" text-anchor="middle">4 steps right</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="200" y="140">starts at −7</text>
@@ -1611,8 +1611,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 672 85 C 560 38, 320 38, 208 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="200,95 212,88 212,100" fill="currentColor"/>
-  <circle cx="680" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="680" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="440" y="30" font-size="12" fill="currentColor" text-anchor="middle">12 steps left: add −12</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="680" y="140">starts at 5</text>
@@ -1673,8 +1673,8 @@ export const chapter07: Chapter = {
   </g>
   <path d="M 208 85 C 300 40, 440 40, 512 85" fill="none" stroke="currentColor" stroke-width="2"/>
   <polygon points="520,95 508,88 508,100" fill="currentColor"/>
-  <circle cx="200" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="520" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="520" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <text x="360" y="30" font-size="12" fill="currentColor" text-anchor="middle">8 steps right: the flip turned −(−8) into +8</text>
   <g font-size="12" fill="currentColor" text-anchor="middle">
     <text x="200" y="140">starts at −20</text>
@@ -1713,15 +1713,15 @@ export const chapter07: Chapter = {
                       caption:
                         'The dive profile on one depth scale (0.6 px per metre): the boat sits at $-240$ m, the rise lifts it $85$ m up the axis to $-155$ m, and the dive takes it $130$ m back down past the start to $-285$ m — every station read straight off the axis.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical depth profile on one scale: the sea surface at zero metres, a submarine starting at minus 240 metres, rising 85 metres to minus 155 metres, then diving 130 metres to end at minus 285 metres">
-  <rect x="60" y="42" width="580" height="196" fill="#0f766e" opacity="0.08"/>
+  <rect x="60" y="42" width="580" height="196" fill="#334155" opacity="0.08"/>
   <line x1="60" y1="42" x2="640" y2="42" stroke="currentColor" stroke-width="1.5" stroke-dasharray="6 4"/>
   <text x="64" y="34" font-size="12" fill="currentColor">the surface — 0 m</text>
   <circle cx="200" cy="42" r="2.5" fill="currentColor"/>
   <line x1="200" y1="42" x2="200" y2="226" stroke="currentColor" stroke-width="2"/>
   <polygon points="200,240 194,226 206,226" fill="currentColor"/>
-  <circle cx="200" cy="135" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="186" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="200" cy="213" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="135" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="186" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="200" cy="213" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor" text-anchor="end">
     <text x="186" y="139">−155 m</text>
     <text x="186" y="190">−240 m</text>
@@ -1789,10 +1789,10 @@ export const chapter07: Chapter = {
   <polygon points="480,148 465.6,144.6 471,136.2" fill="currentColor"/>
   <line x1="480" y1="148" x2="626" y2="111" stroke="currentColor" stroke-width="2"/>
   <polygon points="640,108 627.6,116.3 625.2,106.5" fill="currentColor"/>
-  <circle cx="160" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="320" cy="44" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="480" cy="148" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
-  <circle cx="640" cy="108" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="160" cy="108" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="320" cy="44" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="480" cy="148" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="640" cy="108" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor">
     <text x="146" y="112" text-anchor="end">−6°</text>
     <text x="320" y="30" text-anchor="middle">2°</text>
@@ -1861,7 +1861,7 @@ export const chapter07: Chapter = {
     <line x1="480" y1="87" x2="480" y2="103"/><line x1="520" y1="89" x2="520" y2="101"/>
     <line x1="560" y1="89" x2="560" y2="101"/>
   </g>
-  <line x1="320" y1="95" x2="480" y2="95" stroke="#f59e0b" stroke-width="10" opacity="0.3"/>
+  <line x1="320" y1="95" x2="480" y2="95" stroke="#d97706" stroke-width="10" opacity="0.3"/>
   <g stroke="currentColor" stroke-width="1.5" fill="none">
     <line x1="360" y1="56" x2="480" y2="56"/>
     <line x1="360" y1="50" x2="360" y2="62"/>
@@ -1869,10 +1869,10 @@ export const chapter07: Chapter = {
   </g>
   <text x="420" y="46" font-size="12" fill="currentColor" text-anchor="middle">the four solutions — {−1, 0, 1, 2}</text>
   <circle cx="320" cy="95" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
-  <circle cx="360" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="400" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="440" cy="95" r="4.5" fill="#f59e0b" stroke="currentColor" stroke-width="1"/>
-  <circle cx="480" cy="95" r="5" fill="#f59e0b" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="360" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="400" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="440" cy="95" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="480" cy="95" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
   <g font-size="13" fill="currentColor" text-anchor="middle">
     <text x="160" y="118">−6</text><text x="200" y="118">−5</text><text x="240" y="118">−4</text>
     <text x="280" y="118">−3</text><text x="320" y="118">−2</text><text x="360" y="118">−1</text>
@@ -2108,6 +2108,17 @@ export const chapter07: Chapter = {
           ],
           result:
             'Descending the walk-count raises the product by the length at every rung: $(-1) \\times (-5) = 5$ — a debt times a minus lands on the positive side.',
+        },
+        {
+          kind: 'para',
+          text: 'The staircase deserves one look as a landscape, not just a ledger. The picture below sets the climb in country a hiker would recognise: a flight of stone steps rising out of a cool, misty valley toward a sunlit amber hilltop, each step a little higher than the last, with rounded milestone stones sitting beside the risers. Descending the multiplier *is* walking that flight — every rung down in $m$ adds another $5$ of height, the valley of negative products sinks below the early steps, the zero line passes exactly at the middle landing where $m = 0$, and nothing in the stone lets the climb stop there. The picture carries no numerals — the measuring stayed with figure 2\u2019s bar staircase; here the climbing alone does the teaching.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-7-3-sign-staircase.webp',
+          alt: 'A hand-drawn ink sketch with a warm watercolor wash: a stone staircase of seven shallow steps climbs from a cool misty teal valley on the left toward a sunlit amber hilltop on the right, each step a little higher than the last, a small traveler with a satchel pauses midway up the flight, rounded milestone stones sit beside the risers, golden light floods the upper steps while cool blue-teal shadow pools below the lowest ones.',
+          caption:
+            'The staircase as a landscape. Each riser is one step down in the multiplier — and one step up in the product: from the cool valley of $-15$ through the zero landing at $m = 0$ to the sunlit hilltop of $+15$, every rung adding exactly $5$. The traveler pausing mid-climb stands where the descent law is still deciding the minus side — and nothing in the stone lets the stair stop at zero, so the walk ends on the warm side, where a debt times a debt has become a fortune.',
         },
         {
           kind: 'para',
@@ -2376,6 +2387,65 @@ export const chapter07: Chapter = {
                     'Hence $-48$.',
                   ],
                   answer: '$-48$',
+                  figures: [
+                    {
+                      caption:
+                        'The walk for $(-6) \\times 8$: the walk-count $8$ is positive, so the model speaks directly — eight legs, each $6$ steps leftward, landing at $-6, -12, \\ldots, -48$. The times table sizes the journey ($8 \\times 6 = 48$); the length $-6$ aims every leg left.',
+                      svg: `<svg viewBox="0 0 760 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Eight leftward legs of six steps each walked from zero, landing at minus forty-eight, with ticks every six steps">
+  <line x1="40" y1="150" x2="740" y2="150" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,150 54,143 54,157" fill="currentColor"/>
+  <polygon points="740,150 726,143 726,157" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="661" y1="143" x2="661" y2="157"/><line x1="583" y1="143" x2="583" y2="157"/>
+    <line x1="505" y1="143" x2="505" y2="157"/><line x1="427" y1="143" x2="427" y2="157"/>
+    <line x1="349" y1="143" x2="349" y2="157"/><line x1="271" y1="143" x2="271" y2="157"/>
+    <line x1="193" y1="143" x2="193" y2="157"/><line x1="115" y1="143" x2="115" y2="157"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="700" y1="138" x2="700" y2="162"/><line x1="622" y1="138" x2="622" y2="162"/>
+    <line x1="544" y1="138" x2="544" y2="162"/><line x1="466" y1="138" x2="466" y2="162"/>
+    <line x1="388" y1="138" x2="388" y2="162"/><line x1="310" y1="138" x2="310" y2="162"/>
+    <line x1="232" y1="138" x2="232" y2="162"/><line x1="154" y1="138" x2="154" y2="162"/>
+    <line x1="76" y1="138" x2="76" y2="162"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="700" y="176">0</text><text x="622" y="176">−6</text>
+    <text x="544" y="176">−12</text><text x="466" y="176">−18</text>
+    <text x="388" y="176">−24</text><text x="310" y="176">−30</text>
+    <text x="232" y="176">−36</text><text x="154" y="176">−42</text>
+    <text x="76" y="176">−48</text>
+  </g>
+  <circle cx="700" cy="150" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="76" cy="150" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <path d="M 694 141 C 668 104, 654 106, 634 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="622,150 635,142 635,158" fill="currentColor"/>
+  <path d="M 616 141 C 590 104, 576 106, 556 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="544,150 557,142 557,158" fill="currentColor"/>
+  <path d="M 538 141 C 512 104, 498 106, 478 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="466,150 479,142 479,158" fill="currentColor"/>
+  <path d="M 460 141 C 434 104, 420 106, 400 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="388,150 401,142 401,158" fill="currentColor"/>
+  <path d="M 382 141 C 356 104, 342 106, 322 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="310,150 323,142 323,158" fill="currentColor"/>
+  <path d="M 304 141 C 278 104, 264 106, 244 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="232,150 245,142 245,158" fill="currentColor"/>
+  <path d="M 226 141 C 200 104, 186 106, 166 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="154,150 167,142 167,158" fill="currentColor"/>
+  <path d="M 148 141 C 122 104, 108 106, 88 137" fill="none" stroke="currentColor" stroke-width="2"/>
+  <polygon points="76,150 89,142 89,158" fill="currentColor"/>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text x="661" y="88">leg 1</text><text x="583" y="88">leg 2</text>
+    <text x="505" y="88">leg 3</text><text x="427" y="88">leg 4</text>
+    <text x="349" y="88">leg 5</text><text x="271" y="88">leg 6</text>
+    <text x="193" y="88">leg 7</text><text x="115" y="88">leg 8</text>
+  </g>
+  <line x1="76" y1="190" x2="700" y2="190" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="76" y1="184" x2="76" y2="196" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="700" y1="184" x2="700" y2="196" stroke="currentColor" stroke-width="1.5"/>
+  <text x="388" y="216" font-size="12.5" fill="currentColor" text-anchor="middle">eight legs of 6 left — the product −48</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $(-3) \\times (-12)$.',
@@ -2399,6 +2469,26 @@ export const chapter07: Chapter = {
                     'Hence $-63$.',
                   ],
                   answer: '$-63$',
+                  figures: [
+                    {
+                      caption:
+                        'The two-step decision for $9 \\times (-7)$ — the same two moves every product takes: the magnitudes multiply to $63$, and the signs vote; $+$ and $-$ differ, so the vote lands $-$. Both plates feed the one result: $-63$.',
+                      svg: `<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two decision plates for nine times minus seven: the magnitudes nine and seven multiply to sixty-three, the signs plus and minus differ so the vote lands negative, and both arrows feed the result card minus sixty-three">
+  <rect x="40" y="30" width="320" height="96" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="400" y="30" width="320" height="96" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="200" y="58" font-size="13" fill="#1e293b" text-anchor="middle">magnitudes multiply</text>
+  <text x="200" y="102" font-size="21" font-weight="600" fill="#1e293b" text-anchor="middle">9 × 7 = 63</text>
+  <text x="560" y="58" font-size="13" fill="#1e293b" text-anchor="middle">signs vote</text>
+  <text x="560" y="102" font-size="19" font-weight="600" fill="#7c3aed" text-anchor="middle">+ and − differ → −</text>
+  <line x1="200" y1="134" x2="292" y2="162" stroke="currentColor" stroke-width="2"/>
+  <polygon points="300,168 285,166 292,156" fill="currentColor"/>
+  <line x1="560" y1="134" x2="468" y2="162" stroke="currentColor" stroke-width="2"/>
+  <polygon points="460,168 468,156 475,166" fill="currentColor"/>
+  <rect x="230" y="170" width="300" height="42" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="197" font-size="17.5" font-weight="600" fill="#1e293b" text-anchor="middle">9 × (−7) = −63</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $(-5) \\times 0$.',
@@ -2431,6 +2521,40 @@ export const chapter07: Chapter = {
                     'Hence $-60$ — and the long way agrees: $(-2) \\times (-5) = 10$, then $10 \\times (-6) = -60$.',
                   ],
                   answer: '$-60$',
+                  figures: [
+                    {
+                      caption:
+                        'The parity count for $(-2) \\times (-5) \\times (-6)$: each factor splits into a sign and a magnitude; the first two minus signs pair off and annihilate, the lone survivor aims the product negative, and the magnitudes give $2 \\times 5 \\times 6 = 60$ — hence $-60$, matching the long way $10 \\times (-6)$.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three factor cards minus two, minus five and minus six split into sign discs and magnitudes: the first two minus discs annihilate as a pair, the lone survivor turns the product negative, the magnitudes multiply to sixty, so the product is minus sixty">
+  <rect x="85" y="28" width="150" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="305" y="28" width="150" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="525" y="28" width="150" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="160" y="58" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">(−2)</text>
+  <text x="380" y="58" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">(−5)</text>
+  <text x="600" y="58" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">(−6)</text>
+  <line x1="160" y1="80" x2="160" y2="102" stroke="currentColor" stroke-width="2"/>
+  <polygon points="160,108 154,97 166,97" fill="currentColor"/>
+  <line x1="380" y1="80" x2="380" y2="102" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,108 374,97 386,97" fill="currentColor"/>
+  <line x1="600" y1="80" x2="600" y2="102" stroke="currentColor" stroke-width="2"/>
+  <polygon points="600,108 594,97 606,97" fill="currentColor"/>
+  <circle cx="160" cy="130" r="18" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="380" cy="130" r="18" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="1.5"/>
+  <circle cx="600" cy="130" r="18" fill="#d97706" fill-opacity="0.15" stroke="#d97706" stroke-width="2.5"/>
+  <text x="160" y="136" font-size="15" font-weight="700" fill="#1e293b" text-anchor="middle">−</text>
+  <text x="380" y="136" font-size="15" font-weight="700" fill="#1e293b" text-anchor="middle">−</text>
+  <text x="600" y="136" font-size="15" font-weight="700" fill="#1e293b" text-anchor="middle">−</text>
+  <path d="M 178 152 C 240 196, 300 196, 362 152" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.8"/>
+  <text x="270" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">the pair annihilates</text>
+  <text x="600" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">the lone survivor</text>
+  <text x="380" y="248" font-size="13.5" fill="currentColor" text-anchor="middle">the magnitudes multiply: 2 × 5 × 6 = 60</text>
+  <line x1="380" y1="260" x2="380" y2="280" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,288 374,277 386,277" fill="currentColor"/>
+  <rect x="215" y="292" width="330" height="40" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="318" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">(−2) × (−5) × (−6) = −60</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -2445,6 +2569,31 @@ export const chapter07: Chapter = {
                     'Hence $-30$°C — thirty degrees colder than the reading at hour zero.',
                   ],
                   answer: '$-30$°C',
+                  figures: [
+                    {
+                      caption:
+                        'The five-hour cold wave as a step profile: each hour the reading drops $6$°C, from $0$ through $-6, -12, -18, -24$ down to $-30$°C at hour five — the product $(-6) \\times 5$ read straight off the thermometer, one step per hour.',
+                      svg: `<svg viewBox="0 0 760 272" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A step profile of the five-hour cold wave: each hour the temperature drops six degrees from zero through minus six, minus twelve, minus eighteen and minus twenty-four down to minus thirty degrees, with amber dots marking each hour's landing">
+  <path d="M 100 60 L 212 60 L 212 96 L 324 96 L 324 132 L 436 132 L 436 168 L 548 168 L 548 204 L 660 204 L 660 240" fill="none" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="212" cy="96" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="324" cy="132" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="436" cy="168" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="548" cy="204" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <circle cx="660" cy="240" r="4.5" fill="#d97706" stroke="currentColor" stroke-width="1"/>
+  <g font-size="12.5" fill="currentColor" text-anchor="end">
+    <text x="88" y="64">0</text><text x="88" y="100">−6</text>
+    <text x="88" y="136">−12</text><text x="88" y="172">−18</text>
+    <text x="88" y="208">−24</text><text x="88" y="244">−30</text>
+  </g>
+  <g font-size="12.5" fill="currentColor" text-anchor="middle">
+    <text x="100" y="264">hour 0</text><text x="212" y="264">hour 1</text>
+    <text x="324" y="264">hour 2</text><text x="436" y="264">hour 3</text>
+    <text x="548" y="264">hour 4</text><text x="660" y="264">hour 5</text>
+  </g>
+  <text x="130" y="42" font-size="12.5" fill="currentColor" text-anchor="start">each hour −6°C</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the integer: $(-9) \\times \\square = 72$.',
@@ -2469,6 +2618,31 @@ export const chapter07: Chapter = {
                     'Hence $-600$; the long way agrees: $-282 + (-318) = -600$.',
                   ],
                   answer: '$-600$',
+                  figures: [
+                    {
+                      caption:
+                        'The distributive factoring the solution uses: both terms carry the shared factor $(-6)$, so it comes out front and the bracket $47 + 53 = 100$ replaces two multiplications with one — $(-6) \\times 100 = -600$, and the long way $-282 + (-318)$ lands on the same number.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two term plates minus six times forty-seven and minus six times fifty-three, valued minus two hundred eighty-two and minus three hundred eighteen, converge on the factored plate minus six times the bracket forty-seven plus fifty-three, which lands on the result card minus six hundred">
+  <rect x="60" y="30" width="280" height="54" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="420" y="30" width="280" height="54" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="200" y="64" font-size="16" text-anchor="middle"><tspan fill="#7c3aed" font-weight="600">(−6)</tspan><tspan fill="#1e293b"> × 47</tspan></text>
+  <text x="560" y="64" font-size="16" text-anchor="middle"><tspan fill="#7c3aed" font-weight="600">(−6)</tspan><tspan fill="#1e293b"> × 53</tspan></text>
+  <text x="200" y="112" font-size="13.5" fill="currentColor" text-anchor="middle">−282</text>
+  <text x="560" y="112" font-size="13.5" fill="currentColor" text-anchor="middle">−318</text>
+  <line x1="200" y1="120" x2="310" y2="144" stroke="currentColor" stroke-width="2"/>
+  <polygon points="318,148 303,148 310,137" fill="currentColor"/>
+  <line x1="560" y1="120" x2="450" y2="144" stroke="currentColor" stroke-width="2"/>
+  <polygon points="442,148 450,137 457,148" fill="currentColor"/>
+  <rect x="270" y="150" width="220" height="52" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="182" font-size="15.5" fill="#1e293b" text-anchor="middle">(−6) × (47 + 53)</text>
+  <line x1="380" y1="206" x2="380" y2="228" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,234 374,223 386,223" fill="currentColor"/>
+  <rect x="215" y="238" width="330" height="50" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="269" font-size="17" font-weight="600" fill="#1e293b" text-anchor="middle">(−6) × 100 = −600</text>
+  <text x="380" y="308" font-size="13" fill="currentColor" opacity="0.85" text-anchor="middle">the long way agrees: −282 + (−318) = −600</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A school waives three pending fines of Rs $250$ each. Write the total effect as one signed product.',
@@ -2495,6 +2669,32 @@ export const chapter07: Chapter = {
                     'Hence the consequence: $(-a) \\times (-b) = (-1) \\times a \\times (-1) \\times b = (-1) \\times (-1) \\times a \\times b = 1 \\times a \\times b = a \\times b$ — the seed $(-1) \\times (-1) = 1$ in the middle, the whole sign rule around it.',
                   ],
                   answer: '$(-1) \\times a = -a$; at $a = 13$: $-13$; and $(-a) \\times (-b) = a \\times b$',
+                  figures: [
+                    {
+                      caption:
+                        'The derivation as a flow: the split $1 = 1 + (-1)$ multiplied by $a$ distributes into $a + a \\times (-1)$; the bracket being $0$ forces the sum to $0$, so $a \\times (-1)$ can only be the unique opposite $-a$ — cashed at $a = 13$ — and the seed $(-1) \\times (-1) = 1$ turns the same argument into $(-a) \\times (-b) = a \\times b$.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A four-box derivation flow: the split of one distributed over a gives a plus a times minus one equal to zero, the bracket being zero forces a times minus one to be the additive inverse minus a, cashed at a equals thirteen, and the seed makes a debt times a debt a fortune">
+  <rect x="110" y="26" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="56" font-size="15.5" fill="#1e293b" text-anchor="middle">a × (1 + (−1)) = a × 1 + a × (−1)</text>
+  <line x1="380" y1="78" x2="380" y2="100" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,104 374,93 386,93" fill="currentColor"/>
+  <text x="398" y="94" font-size="12" fill="#7c3aed" text-anchor="start">distribute</text>
+  <rect x="110" y="108" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="138" font-size="15.5" fill="#1e293b" text-anchor="middle">a + a × (−1) = a × 0 = 0</text>
+  <line x1="380" y1="160" x2="380" y2="182" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,186 374,175 386,175" fill="currentColor"/>
+  <text x="398" y="176" font-size="12" fill="#7c3aed" text-anchor="start">the bracket 1 + (−1) = 0</text>
+  <rect x="110" y="190" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="220" font-size="15.5" fill="#1e293b" text-anchor="middle">so a × (−1) = −a — the additive inverse</text>
+  <line x1="380" y1="242" x2="380" y2="264" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,268 374,257 386,257" fill="currentColor"/>
+  <text x="398" y="258" font-size="12" fill="#7c3aed" text-anchor="start">opposites are unique (7.1)</text>
+  <rect x="110" y="272" width="540" height="50" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="303" font-size="14.5" fill="#1e293b" text-anchor="middle">cashed at a = 13: (−1) × 13 = −13, and 13 + (−13) = 0</text>
+  <text x="380" y="342" font-size="12.5" fill="#7c3aed" text-anchor="middle">the seed (−1) × (−1) = 1 makes (−a) × (−b) = a × b</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $(-2) \\times (-3) \\times 4 \\times (-5)$ and state, in one sentence, the parity rule the chain exhibits.',
@@ -2655,6 +2855,17 @@ export const chapter07: Chapter = {
   </g>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="12.5" fill="currentColor" text-anchor="middle">the bars ask: how many steps from zero? — never which way</text>
 </svg>`,
+        },
+        {
+          kind: 'para',
+          text: 'The definition deserves one look as a field job, not just a line on paper. The picture below shows a surveyor\u2019s question asked with honest tools: one tall marker pole planted at the chosen zero of a green valley, and two measuring tapes unrolled from the same pole in opposite directions. The left tape runs downhill along a descending path toward a tiny stone well house deep in the cool valley bottom; the right tape runs uphill along a sunlit path to a small cottage on the hilltop. The two destinations could hardly disagree more about *which way* — one is below, one above — yet the tapes themselves report only one thing each: their length. A tape cannot point, so it never argues about direction; it just says how far. That is exactly what the bars do. The picture carries no numerals — the measuring stayed with figure 1\u2019s braces; here the two lengths do the teaching.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-7-4-tapes-from-zero.webp',
+          alt: 'A soft storybook watercolor scene: a tall wooden marker pole with ruler tick marks stands at the center of a green meadow, and two yellow measuring tapes are unrolled from the pole in opposite directions — the left tape runs downhill along a descending dirt path into a cool teal-green valley toward a tiny stone well house, the right tape runs uphill along a sunlit path to a small cottage on a warm amber hilltop, a yellow tape spool rests in the grass at the lower left, rolling hills and a soft morning sun fill the background.',
+          caption:
+            'One zero, two directions, two lengths. The pole is the chosen zero; each tape measures steps from it and nothing else. The well house deep in the valley and the cottage on the hilltop disagree about *which way* — yet the left tape\u2019s reading and the right tape\u2019s reading are plain counts of steps, like $|-8| = 8$ into the valley side and $|5| = 5$ up the hillside. A tape reports how far; only the map says which way. The bars answer the same question the surveyor\u2019s tapes answer — and discard the same information.',
         },
         {
           kind: 'example',
@@ -3014,6 +3225,43 @@ export const chapter07: Chapter = {
                     'Hence $|-15| = 15$.',
                   ],
                   answer: '$15$',
+                  figures: [
+                    {
+                      caption:
+                        'The walk the bars measure: $-15$ stands $15$ steps left of zero, and the brace counts them — $15$ steps, whichever way you count. The bars discard the direction and keep the count: $|-15| = 15$.',
+                      svg: `<svg viewBox="0 0 760 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line where minus fifteen sits fifteen steps left of zero, a brace measures the fifteen steps from minus fifteen to zero, and the readout is absolute value of minus fifteen equals fifteen">
+  <line x1="40" y1="100" x2="720" y2="100" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,100 54,93 54,107" fill="currentColor"/>
+  <polygon points="720,100 706,93 706,107" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="140" y1="93" x2="140" y2="107"/><line x1="180" y1="93" x2="180" y2="107"/>
+    <line x1="220" y1="93" x2="220" y2="107"/><line x1="260" y1="93" x2="260" y2="107"/>
+    <line x1="340" y1="93" x2="340" y2="107"/><line x1="380" y1="93" x2="380" y2="107"/>
+    <line x1="420" y1="93" x2="420" y2="107"/><line x1="460" y1="93" x2="460" y2="107"/>
+    <line x1="540" y1="93" x2="540" y2="107"/><line x1="580" y1="93" x2="580" y2="107"/>
+    <line x1="620" y1="93" x2="620" y2="107"/><line x1="660" y1="93" x2="660" y2="107"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="100" y1="92" x2="100" y2="108"/><line x1="300" y1="92" x2="300" y2="108"/>
+    <line x1="500" y1="92" x2="500" y2="108"/><line x1="700" y1="92" x2="700" y2="108"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="100" y="124">−15</text><text x="300" y="124">−10</text>
+    <text x="500" y="124">−5</text><text x="700" y="124">0</text>
+  </g>
+  <circle cx="100" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="700" cy="100" r="3" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="100" y1="150" x2="700" y2="150"/>
+    <line x1="100" y1="144" x2="100" y2="156"/>
+    <line x1="700" y1="144" x2="700" y2="156"/>
+  </g>
+  <text x="400" y="174" font-size="12.5" fill="currentColor" text-anchor="middle">15 steps — the bars keep the count, drop the direction</text>
+  <rect x="250" y="190" width="260" height="34" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="212" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">|−15| = 15</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $|7| + |-6|$.',
@@ -3037,6 +3285,30 @@ export const chapter07: Chapter = {
                     'Hence $27 = 27$ — the multiplicative property $|a \\times b| = |a| \\times |b|$, worked on agreeing signs.',
                   ],
                   answer: '$|(-9) \\times (-3)| = 27 = |-9| \\times |-3|$',
+                  figures: [
+                    {
+                      caption:
+                        'The property as two routes to one size: multiply first — $(-9) \\times (-3) = 27$, then bars — or size each factor first — $9$ and $3$, then multiply — and both routes land on $27$. The multiplicative property says they always do.',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two route plates converge on one result: multiplying first gives minus nine times minus three equals twenty seven whose bars read twenty seven, sizing first gives nine and three whose product is twenty seven, so either route lands on the same size">
+  <rect x="40" y="30" width="300" height="96" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <rect x="420" y="30" width="300" height="96" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="190" y="52" font-size="12" fill="#1e293b" opacity="0.75" text-anchor="middle">route 1 — product first</text>
+  <text x="190" y="78" font-size="15.5" fill="#1e293b" text-anchor="middle">(−9) × (−3) = 27</text>
+  <text x="190" y="106" font-size="13.5" fill="#1e293b" text-anchor="middle">|27| = 27</text>
+  <text x="570" y="52" font-size="12" fill="#1e293b" opacity="0.75" text-anchor="middle">route 2 — sizes first</text>
+  <text x="570" y="78" font-size="15.5" fill="#1e293b" text-anchor="middle">|−9| = 9 and |−3| = 3</text>
+  <text x="570" y="106" font-size="13.5" fill="#1e293b" text-anchor="middle">9 × 3 = 27</text>
+  <line x1="190" y1="126" x2="190" y2="182" stroke="currentColor" stroke-width="2"/>
+  <polygon points="190,186 184,175 196,175" fill="currentColor"/>
+  <line x1="570" y1="126" x2="570" y2="182" stroke="currentColor" stroke-width="2"/>
+  <polygon points="570,186 564,175 576,175" fill="currentColor"/>
+  <rect x="160" y="190" width="440" height="52" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="212" font-size="16" font-weight="600" fill="#1e293b" text-anchor="middle">27 = 27</text>
+  <text x="380" y="232" font-size="12" fill="#1e293b" opacity="0.8" text-anchor="middle">either route lands on the same size</text>
+  <text x="380" y="278" font-size="13" fill="currentColor" text-anchor="middle">the multiplicative property: |a × b| = |a| × |b|, worked on agreeing signs</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Evaluate $-|-6|$.',
@@ -3060,6 +3332,48 @@ export const chapter07: Chapter = {
                     'Hence $x = -12$ or $x = 12$.',
                   ],
                   answer: '$x = -12$ or $x = 12$',
+                  figures: [
+                    {
+                      caption:
+                        'The equation as a distance request: $|x| = 12$ asks who stands exactly $12$ steps from zero, and the sweep finds exactly two — the mirror pair $-12$ and $12$, twelve steps left and twelve steps right. No third integer qualifies.',
+                      svg: `<svg viewBox="0 0 760 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line where the two integers minus twelve and twelve each stand exactly twelve steps from zero, braces of twelve steps marked on each side, and the solution reads x equals minus twelve or x equals twelve">
+  <text x="380" y="40" font-size="12.5" fill="currentColor" text-anchor="middle">who stands exactly 12 steps from zero?</text>
+  <line x1="40" y1="100" x2="720" y2="100" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,100 54,93 54,107" fill="currentColor"/>
+  <polygon points="720,100 706,93 706,107" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="140" y1="93" x2="140" y2="107"/><line x1="236" y1="93" x2="236" y2="107"/>
+    <line x1="284" y1="93" x2="284" y2="107"/><line x1="332" y1="93" x2="332" y2="107"/>
+    <line x1="428" y1="93" x2="428" y2="107"/><line x1="476" y1="93" x2="476" y2="107"/>
+    <line x1="524" y1="93" x2="524" y2="107"/><line x1="620" y1="93" x2="620" y2="107"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="92" y1="90" x2="92" y2="110"/><line x1="188" y1="90" x2="188" y2="110"/>
+    <line x1="380" y1="90" x2="380" y2="110"/><line x1="572" y1="90" x2="572" y2="110"/>
+    <line x1="668" y1="90" x2="668" y2="110"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="92" y="130">−12</text><text x="188" y="130">−6</text>
+    <text x="380" y="130">0</text><text x="572" y="130">6</text><text x="668" y="130">12</text>
+  </g>
+  <circle cx="92" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="380" cy="100" r="3" fill="currentColor"/>
+  <circle cx="668" cy="100" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="92" y1="150" x2="380" y2="150"/>
+    <line x1="92" y1="144" x2="92" y2="156"/>
+    <line x1="380" y1="144" x2="380" y2="156"/>
+    <line x1="380" y1="164" x2="668" y2="164"/>
+    <line x1="380" y1="158" x2="380" y2="170"/>
+    <line x1="668" y1="158" x2="668" y2="170"/>
+  </g>
+  <text x="236" y="176" font-size="12.5" fill="currentColor" text-anchor="middle">12 steps — the left twin</text>
+  <text x="524" y="190" font-size="12.5" fill="currentColor" text-anchor="middle">12 steps — the right twin</text>
+  <rect x="240" y="204" width="280" height="34" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="226" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">x = −12 or x = 12</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the distance between $-7$ and $4$.',
@@ -3083,6 +3397,41 @@ export const chapter07: Chapter = {
                     'Hence $500$ m — the opposite-sides split $|a| + |b| = 160 + 340$ in one move.',
                   ],
                   answer: '$500$ m',
+                  figures: [
+                    {
+                      caption:
+                        'The gap as one subtraction in bars: balloon $+340$, miner $-160$ — opposite sides of the shaft mouth. The right brackets split the gap at zero into $340$ and $160$; the left bracket measures it whole: $|340 - (-160)| = |500| = 500$ m. The opposite-sides sizes add.',
+                      svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical shaft with the mouth at zero: a balloon floats 340 metres above the mouth and a miner stands 160 metres below it, the right brackets split the two legs at the mouth, a left bracket measures the whole 500 metre gap, and the readout computes absolute value of 340 minus minus 160 equals 500 metres">
+  <line x1="380" y1="32" x2="380" y2="300" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,32 373,46 387,46" fill="currentColor"/>
+  <polygon points="380,300 373,286 387,286" fill="currentColor"/>
+  <line x1="372" y1="190" x2="388" y2="190" stroke="currentColor" stroke-width="2"/>
+  <g font-size="13" fill="currentColor" text-anchor="end">
+    <text x="356" y="44">balloon +340 m</text>
+    <text x="356" y="194" font-size="12" opacity="0.85">0 — the shaft mouth</text>
+    <text x="356" y="264">miner −160 m</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="230" y1="40" x2="230" y2="260"/>
+    <line x1="222" y1="40" x2="238" y2="40"/>
+    <line x1="222" y1="260" x2="238" y2="260"/>
+    <line x1="460" y1="40" x2="460" y2="190"/>
+    <line x1="452" y1="40" x2="468" y2="40"/>
+    <line x1="452" y1="190" x2="468" y2="190"/>
+    <line x1="460" y1="190" x2="460" y2="260"/>
+    <line x1="452" y1="260" x2="468" y2="260"/>
+  </g>
+  <text x="218" y="154" font-size="13" font-weight="600" fill="currentColor" text-anchor="end">the gap: 500 m</text>
+  <text x="478" y="119" font-size="12.5" fill="currentColor" text-anchor="start">340 m</text>
+  <text x="478" y="229" font-size="12.5" fill="currentColor" text-anchor="start">160 m</text>
+  <circle cx="380" cy="40" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="380" cy="190" r="3" fill="currentColor"/>
+  <circle cx="380" cy="260" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <rect x="215" y="312" width="330" height="36" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="335" font-size="14.5" font-weight="600" fill="#1e293b" text-anchor="middle">|340 − (−160)| = |500| = 500 m</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Solve $|x| = 0$ and $|x| = -4$, with a one-line reason for each.',
@@ -3107,6 +3456,54 @@ export const chapter07: Chapter = {
                     'Hence false; equality iff $a \\times b \\ge 0$.',
                   ],
                   answer: 'False; equality holds exactly when $a \\times b \\ge 0$',
+                  figures: [
+                    {
+                      caption:
+                        'The counterexample as a walk and two bars: $(-6) + 2$ walks $6$ left then $2$ back, landing at $-4$ — the net size is $|-4| = 4$. The sizes\u2019 sum $|-6| + |2| = 8$ counts both legs as if they stacked. The double-back is exactly what the sizes\u2019 sum overstates: $4 < 8$, the statement is false.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A walk that starts at zero, goes six steps left to minus six, then doubles back two steps right to land at minus four, above two comparison bars: the sizes bar of six and two makes eight, while the net size bar shows four, and four is less than eight">
+  <text x="380" y="28" font-size="12.5" fill="currentColor" text-anchor="middle">start at zero, walk 6 left, then 2 back</text>
+  <line x1="380" y1="60" x2="206" y2="60" stroke="currentColor" stroke-width="2"/>
+  <polygon points="200,60 213,54 213,66" fill="currentColor"/>
+  <text x="293" y="48" font-size="12" fill="currentColor" text-anchor="middle">the −6 leg</text>
+  <line x1="200" y1="60" x2="200" y2="96" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="200" y1="96" x2="254" y2="96" stroke="currentColor" stroke-width="2"/>
+  <polygon points="260,96 247,90 247,102" fill="currentColor"/>
+  <text x="208" y="86" font-size="12" fill="currentColor" text-anchor="start">the +2 leg</text>
+  <line x1="260" y1="96" x2="260" y2="105" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="40" y1="110" x2="720" y2="110" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40,110 54,103 54,117" fill="currentColor"/>
+  <polygon points="720,110 706,103 706,117" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="140" y1="103" x2="140" y2="117"/><line x1="170" y1="103" x2="170" y2="117"/>
+    <line x1="230" y1="103" x2="230" y2="117"/><line x1="290" y1="103" x2="290" y2="117"/>
+    <line x1="350" y1="103" x2="350" y2="117"/><line x1="410" y1="103" x2="410" y2="117"/>
+    <line x1="470" y1="103" x2="470" y2="117"/><line x1="500" y1="103" x2="500" y2="117"/>
+  </g>
+  <g stroke="currentColor" stroke-width="2">
+    <line x1="200" y1="100" x2="200" y2="120"/><line x1="260" y1="100" x2="260" y2="120"/>
+    <line x1="320" y1="100" x2="320" y2="120"/><line x1="380" y1="100" x2="380" y2="120"/>
+    <line x1="440" y1="100" x2="440" y2="120"/>
+  </g>
+  <g font-size="13" fill="currentColor" text-anchor="middle">
+    <text x="200" y="136">−6</text><text x="260" y="136">−4</text>
+    <text x="320" y="136">−2</text><text x="380" y="136">0</text><text x="440" y="136">2</text>
+  </g>
+  <circle cx="260" cy="110" r="5" fill="#d97706" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="380" cy="110" r="3" fill="currentColor"/>
+  <text x="140" y="168" font-size="12" fill="currentColor" opacity="0.85" text-anchor="start">the sizes add</text>
+  <rect x="140" y="176" width="480" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <line x1="500" y1="176" x2="500" y2="202" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="320" y="194" font-size="13" fill="#1e293b" text-anchor="middle">6</text>
+  <text x="560" y="194" font-size="13" fill="#1e293b" text-anchor="middle">2</text>
+  <text x="628" y="194" font-size="12.5" fill="currentColor" text-anchor="start">6 + 2 = 8</text>
+  <text x="140" y="232" font-size="12" fill="currentColor" opacity="0.85" text-anchor="start">the net size</text>
+  <rect x="140" y="240" width="240" height="26" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="260" y="258" font-size="13" fill="#1e293b" text-anchor="middle">4</text>
+  <text x="388" y="258" font-size="12.5" fill="currentColor" text-anchor="start">|−4| = 4</text>
+  <text x="380" y="300" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">4 &lt; 8 — the walk doubles back, the sizes' sum overstates the net</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A hill station\u2019s dawn reads $-9$°C and its noon reads $17$°C. By how many degrees did the temperature rise? Write the computation as one gap.',
@@ -3132,6 +3529,32 @@ export const chapter07: Chapter = {
                     'Hence $\\text{gap}(a, b) = |a - b| = |b - a|$, zero exactly when $a = b$.',
                   ],
                   answer: '$\\text{gap}(a, b) = |a - b| = |b - a|$; at $(-5, 8)$: $13$',
+                  figures: [
+                    {
+                      caption:
+                        'The derivation as a flow, then cashed: 7.2\u2019s movement equation $a + (\\text{the walk}) = b$ solves to $\\text{walk} = b - a$, the gap is that walk\u2019s size, and at $(a, b) = (-5, 8)$ both orders read $13$ — $|8 - (-5)| = |13| = 13$ and $|-5 - 8| = |-13| = 13$. Either order, one gap; zero exactly when $a = b$.',
+                      svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A four box derivation flow: the movement equation a plus the walk equals b, solved to the walk equals b minus a, lifted to the gap formula gap of a and b equals the bars of b minus a, and cashed at minus five and eight where both orders read thirteen">
+  <rect x="110" y="26" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="56" font-size="15" fill="#1e293b" text-anchor="middle">a + (the walk) = b</text>
+  <line x1="380" y1="78" x2="380" y2="100" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,104 374,93 386,93" fill="currentColor"/>
+  <text x="398" y="94" font-size="12" fill="#7c3aed" text-anchor="start">solve for the walk</text>
+  <rect x="110" y="108" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="138" font-size="15" fill="#1e293b" text-anchor="middle">the walk = b − a</text>
+  <line x1="380" y1="160" x2="380" y2="182" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,186 374,175 386,175" fill="currentColor"/>
+  <text x="398" y="180" font-size="12" fill="#7c3aed" text-anchor="start">the gap is the walk's size</text>
+  <rect x="110" y="190" width="540" height="48" rx="8" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="380" y="220" font-size="15" fill="#1e293b" text-anchor="middle">gap(a, b) = |b − a| = |a − b|</text>
+  <line x1="380" y1="242" x2="380" y2="264" stroke="currentColor" stroke-width="2"/>
+  <polygon points="380,268 374,257 386,257" fill="currentColor"/>
+  <text x="398" y="264" font-size="12" fill="#7c3aed" text-anchor="start">cash at (a, b) = (−5, 8)</text>
+  <rect x="170" y="272" width="420" height="52" rx="8" fill="#d97706" fill-opacity="0.18" stroke="#d97706" stroke-width="1.5"/>
+  <text x="380" y="294" font-size="15" font-weight="600" fill="#1e293b" text-anchor="middle">|8 − (−5)| = |13| = 13</text>
+  <text x="380" y="314" font-size="12" fill="#1e293b" opacity="0.8" text-anchor="middle">|−5 − 8| = |−13| = 13 — either order, one gap</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Prove: for integers $a$ and $b$, equality holds in $|a + b| \\le |a| + |b|$ exactly when $a \\times b \\ge 0$.',

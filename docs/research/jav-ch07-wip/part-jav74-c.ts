@@ -1,0 +1,460 @@
+import type { Block } from '../../../src/data/library/types'
+
+/* ------------------------------------------------------------------ */
+/* Body figure 3 — THE CONCURRENT CENSUS: three doors for three club    */
+/* jobs — the striped map (ConcurrentHashMap), the copy-on-write list   */
+/* (CopyOnWriteArrayList), the blocking queue (BlockingQueue).          */
+/* ------------------------------------------------------------------ */
+
+function jav74CensusSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 800 440" role="img" aria-label="The concurrent census — three doors. Door one, the striped map, ConcurrentHashMap, the fee ledger: stripes each with their own lock, get is lock-free, putIfAbsent is one atomic check-and-put, size is an estimate. Door two, the copy-on-write list, CopyOnWriteArrayList, the subscriber list: the live array, a fresh copy on mutation, readers keep the snapshot and never lock. Door three, the blocking queue, BlockingQueue, the registration queue: offer is true or false, poll is a value or nothing, take waits for work. The strip: three doors, thread-safe by construction, with no synchronized block written by the club.">`)
+  parts.push(`<text x="400" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the concurrent census — three doors for three club jobs</text>`)
+  // door one — the striped map
+  parts.push(`<rect x="36" y="52" width="216" height="296" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="144" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#2563eb">THE STRIPED MAP</text>`)
+  parts.push(`<text x="144" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">ConcurrentHashMap</text>`)
+  const stripes = ['stripe 1 · its own lock', 'stripe 2 · its own lock', 'stripe 3 · its own lock']
+  for (let i = 0; i < stripes.length; i++) {
+    const y = 106 + i * 28
+    parts.push(`<rect x="52" y="${y}" width="184" height="22" rx="5" fill="#334155"/>`)
+    parts.push(`<text x="144" y="${y + 16}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">${stripes[i]}</text>`)
+  }
+  const mapLines = ['get is lock-free — no lock', 'putIfAbsent — one atomic', 'check-and-put', 'size is an ESTIMATE,', 'honest under concurrency']
+  for (let i = 0; i < mapLines.length; i++) {
+    parts.push(`<text x="144" y="${204 + i * 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${mapLines[i]}</text>`)
+  }
+  parts.push(`<text x="144" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the fee ledger — read and</text>`)
+  parts.push(`<text x="144" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">written by both desks</text>`)
+  // door two — the copy-on-write list
+  parts.push(`<rect x="292" y="52" width="216" height="296" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>`)
+  parts.push(`<text x="400" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#059669">THE COPY-ON-WRITE LIST</text>`)
+  parts.push(`<text x="400" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">CopyOnWriteArrayList</text>`)
+  parts.push(`<rect x="308" y="106" width="184" height="22" rx="5" fill="#334155"/>`)
+  parts.push(`<text x="400" y="122" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">the live array</text>`)
+  parts.push(`<rect x="308" y="134" width="184" height="22" rx="5" fill="#334155"/>`)
+  parts.push(`<text x="400" y="150" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">a fresh copy on mutation</text>`)
+  const cowLines = ['mutations copy the array,', 'write into the fresh copy,', 'then swap the reference —', 'readers keep the snapshot', 'and never lock, never wait']
+  for (let i = 0; i < cowLines.length; i++) {
+    parts.push(`<text x="400" y="${184 + i * 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${cowLines[i]}</text>`)
+  }
+  parts.push(`<text x="400" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the subscriber list — five</text>`)
+  parts.push(`<text x="400" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">members, rarely changed</text>`)
+  // door three — the blocking queue
+  parts.push(`<rect x="548" y="52" width="216" height="296" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`)
+  parts.push(`<text x="656" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#d97706">THE BLOCKING QUEUE</text>`)
+  parts.push(`<text x="656" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">BlockingQueue</text>`)
+  const queueDoors = ['offer — true or false', 'poll — a value or nothing', 'take — waits for work']
+  for (let i = 0; i < queueDoors.length; i++) {
+    const y = 106 + i * 28
+    parts.push(`<rect x="564" y="${y}" width="184" height="22" rx="5" fill="#334155"/>`)
+    parts.push(`<text x="656" y="${y + 16}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">${queueDoors[i]}</text>`)
+  }
+  const queueLines = ['the desks offer registrations,', 'the trip desk takes the next,', 'work flows desk to desk', 'without a lock in sight']
+  for (let i = 0; i < queueLines.length; i++) {
+    parts.push(`<text x="656" y="${204 + i * 18}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">${queueLines[i]}</text>`)
+  }
+  parts.push(`<text x="656" y="308" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">the registration queue —</text>`)
+  parts.push(`<text x="656" y="326" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">work handed on safely</text>`)
+  // the law strip
+  parts.push(`<rect x="36" y="368" width="728" height="48" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="400" y="390" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">three doors — the striped map, the copy-on-write list, the blocking queue</text>`)
+  parts.push(`<text x="400" y="410" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">thread-safe by construction — no synchronized block written by the club</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure — THE DEADLOCK DIAMOND: two desks, two locks,        */
+/* opposite orders — each holds one, each waits, neither moves.         */
+/* ------------------------------------------------------------------ */
+
+function jav74DeadlockSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 760 416" role="img" aria-label="The deadlock diamond. Desk A takes the roster lock first, then the ledger; desk B takes the ledger lock first, then the roster. With unlucky timing, desk A holds the roster lock and waits for the ledger lock, while desk B holds the ledger lock and waits for the roster lock — each holds one, each waits, neither moves. The strip: the fix is one agreed order — every desk takes the roster lock first, then the ledger lock.">`)
+  parts.push(`<defs><marker id="jav74dGreen" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#059669"/></marker></defs>`)
+  parts.push(`<defs><marker id="jav74dRed" viewBox="0 0 8 8" refX="6.5" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 Z" fill="#dc2626"/></marker></defs>`)
+  parts.push(`<text x="380" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the deadlock diamond — opposite orders, neither moves</text>`)
+  // the four stations
+  parts.push(`<rect x="48" y="64" width="210" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="153" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">DESK A</text>`)
+  parts.push(`<text x="153" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">takes roster, then ledger</text>`)
+  parts.push(`<rect x="502" y="64" width="210" height="64" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>`)
+  parts.push(`<text x="607" y="90" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#059669">LOCK 1 — the roster</text>`)
+  parts.push(`<text x="607" y="112" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">held by desk A</text>`)
+  parts.push(`<rect x="502" y="280" width="210" height="64" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`)
+  parts.push(`<text x="607" y="306" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#2563eb">DESK B</text>`)
+  parts.push(`<text x="607" y="328" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">takes ledger, then roster</text>`)
+  parts.push(`<rect x="48" y="280" width="210" height="64" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>`)
+  parts.push(`<text x="153" y="306" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" fill="#059669">LOCK 2 — the ledger</text>`)
+  parts.push(`<text x="153" y="328" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#334155">held by desk B</text>`)
+  // the holds — green, solid
+  parts.push(`<line x1="258" y1="96" x2="498" y2="96" stroke="#059669" stroke-width="1.5" marker-end="url(#jav74dGreen)"/>`)
+  parts.push(`<text x="378" y="88" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#059669">desk A holds the roster lock</text>`)
+  parts.push(`<line x1="502" y1="312" x2="258" y2="312" stroke="#059669" stroke-width="1.5" marker-end="url(#jav74dGreen)"/>`)
+  parts.push(`<text x="380" y="336" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#059669">desk B holds the ledger lock</text>`)
+  // the waits — red, dashed
+  parts.push(`<line x1="128" y1="128" x2="128" y2="276" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#jav74dRed)"/>`)
+  parts.push(`<text x="136" y="250" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#dc2626">desk A waits for the ledger</text>`)
+  parts.push(`<line x1="632" y1="276" x2="632" y2="128" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#jav74dRed)"/>`)
+  parts.push(`<text x="624" y="250" text-anchor="end" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#dc2626">desk B waits for the roster</text>`)
+  // the center verdict
+  parts.push(`<rect x="295" y="172" width="170" height="56" rx="8" fill="#dc2626"/>`)
+  parts.push(`<text x="380" y="194" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">each holds one lock,</text>`)
+  parts.push(`<text x="380" y="214" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">and waits for the other</text>`)
+  // the law strip
+  parts.push(`<rect x="36" y="364" width="688" height="40" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="380" y="389" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">the fix — one agreed order: every desk takes the roster lock first, then the ledger lock</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+
+/* ------------------------------------------------------------------ */
+/* Solution figure — THE PUTIFABSENT WALK: the plain HashMap's two-step */
+/* race against the ConcurrentHashMap's one atomic compound.            */
+/* ------------------------------------------------------------------ */
+
+function jav74PutIfAbsentSvg(): string {
+  const parts: string[] = []
+  parts.push(`<svg viewBox="0 0 760 400" role="img" aria-label="The putIfAbsent walk. Left panel, the plain HashMap: check, then put — two steps. Desk A checks and sees absent; desk B checks and also sees absent; desk A puts Asha; desk B puts Bala — the later put silently overwrites, and the first claim is lost. Right panel, the ConcurrentHashMap: putIfAbsent is one atomic step — the compound check-and-put; desk A finds the key absent and Asha lands; desk B finds the key present and Asha stays; the loser reads the winner, because putIfAbsent hands back the value already there. The strip: the atomic compound — the promise a plain HashMap cannot make.">`)
+  parts.push(`<text x="380" y="26" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#64748b">the putIfAbsent walk — one atomic compound against a two-step race</text>`)
+  // left panel — the plain HashMap
+  parts.push(`<rect x="36" y="52" width="340" height="288" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>`)
+  parts.push(`<text x="206" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#dc2626">THE PLAIN HASHMAP</text>`)
+  parts.push(`<text x="206" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">check, then put — two steps</text>`)
+  const plainSteps = ['step 1 — desk A checks: absent', 'step 1 — desk B checks: absent', 'step 2 — desk A puts: Asha', 'step 2 — desk B puts: Bala']
+  for (let i = 0; i < plainSteps.length; i++) {
+    const y = 106 + i * 32
+    parts.push(`<rect x="52" y="${y}" width="308" height="24" rx="5" fill="#334155"/>`)
+    parts.push(`<text x="206" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">${plainSteps[i]}</text>`)
+  }
+  parts.push(`<text x="206" y="248" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#dc2626">the later put silently overwrites —</text>`)
+  parts.push(`<text x="206" y="268" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">the first claim is lost</text>`)
+  parts.push(`<text x="206" y="300" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">two steps, a window between them</text>`)
+  // right panel — the ConcurrentHashMap
+  parts.push(`<rect x="412" y="52" width="312" height="288" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>`)
+  parts.push(`<text x="568" y="76" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" font-weight="600" fill="#059669">CONCURRENTHASHMAP</text>`)
+  parts.push(`<text x="568" y="94" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">putIfAbsent — one atomic step</text>`)
+  const compoundSteps = ['one call — check-and-put', 'desk A: absent — Asha lands', 'desk B: present — Asha stays']
+  for (let i = 0; i < compoundSteps.length; i++) {
+    const y = 106 + i * 32
+    parts.push(`<rect x="428" y="${y}" width="280" height="24" rx="5" fill="#334155"/>`)
+    parts.push(`<text x="568" y="${y + 17}" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#ffffff">${compoundSteps[i]}</text>`)
+  }
+  parts.push(`<text x="568" y="216" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">the loser reads the winner —</text>`)
+  parts.push(`<text x="568" y="236" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">putIfAbsent hands back the</text>`)
+  parts.push(`<text x="568" y="256" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#1e293b">value already there</text>`)
+  parts.push(`<text x="568" y="300" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="12" fill="#64748b">exactly one claim lands</text>`)
+  // the law strip
+  parts.push(`<rect x="36" y="352" width="688" height="40" rx="8" fill="#1e293b"/>`)
+  parts.push(`<text x="380" y="377" text-anchor="middle" font-family="ui-sans-serif, system-ui, sans-serif" font-size="13" fill="#ffffff">the atomic compound — the promise a plain HashMap cannot make</text>`)
+  parts.push(`</svg>`)
+  return parts.join('')
+}
+
+export const blocks74c: Block[] = [
+  {
+    kind: 'heading',
+    text: 'The concurrent collections census',
+  },
+  {
+    kind: 'para',
+    text: 'The chapter’s earlier census of shared mutable state ended with three treatments: confine it to one thread, guard it with a lock, or remove it by making it immutable — and 7.3 argued hard for the third. But some state refuses to be removed. The fee ledger must accept new registrations all season; the subscriber list must admit a new member now and then; the work queue must absorb whatever the desks produce. For state like that, the library offers a fourth answer the club could not have built by hand in one lesson: collections that arrive thread-safe by construction, guarded so thoroughly that the guard never shows in the club’s code. The census has three doors, and each one fits a club job exactly.',
+  },
+  {
+    kind: 'para',
+    text: 'The first door is ConcurrentHashMap — the striped map, the fee ledger read and written by both desks. Its craft is lock striping: the map’s interior is divided into stripes, and a write locks only the stripe it touches, never the whole table — two desks writing different stripes never wait for each other, and a reader never waits at all, because get is lock-free. putIfAbsent is the door’s atomic compound: check whether the key is present and install it if not, one indivisible step — the promise a plain HashMap cannot make, even though the same two calls exist on it, because between a separate check and a separate put another desk can always act. And the map is honest about its limits: under concurrent writes, size is an estimate, not a census — the number is computed while the map is changing, and the class does not pretend otherwise.',
+  },
+  {
+    kind: 'para',
+    text: 'The second door is CopyOnWriteArrayList — the subscriber list. The discipline is in the name: every mutation copies the underlying array, writes into the fresh copy, and swaps the reference over; a reader never locks, never blocks, and never sees a half-written list — it simply holds the snapshot that existed when it started reading. The club’s subscriber list is this door’s perfect customer: five members, read on every page the desks render, edited only when someone joins or leaves — a multitude of readers, a handful of writers. The door would be the wrong answer for a list mutated in a tight loop, because every write pays for a whole copy; the census is always about matching the door to the job.',
+  },
+  {
+    kind: 'para',
+    text: 'The third door is BlockingQueue — the registration queue. Its three verbs are a courtesy census. offer is the honest attempt: true if the item went in, false if it did not, never an exception for a full or empty queue. poll is the honest peek: the head of the queue, or nothing when the queue is empty. take is the patient door: it waits until work actually arrives. Behind it, the desks and the trip desk finally have the hand-off 7.1 lacked — a registration desk offers finished sign-ups into the queue, the trip desk takes the next one, and the queue itself is the synchronisation, with not one lock written by either side. The producers produce, the consumers consume, and the work crosses safely between them.',
+  },
+  {
+    kind: 'figure',
+    caption: 'The concurrent census — three doors. The striped map: ConcurrentHashMap as the fee ledger, stripes with their own locks, lock-free get, putIfAbsent the atomic compound, size an estimate. The copy-on-write list: CopyOnWriteArrayList as the subscriber list — mutations copy the array, readers hold the snapshot and never lock. The blocking queue: BlockingQueue as the registration queue — offer the honest attempt, poll the honest peek, take the waiting consumer. The strip: thread-safe by construction, with no synchronized block written by the club.',
+    svg: jav74CensusSvg(),
+  },
+  {
+    kind: 'algorithm',
+    title: 'The putIfAbsent walk — the two-step race against the compound',
+    lines: [
+      { code: 'ConcurrentHashMap<String, Integer> fees = new ConcurrentHashMap<>();', note: 'the fee ledger — the striped door' },
+      { code: '// the two-step door — the race a plain HashMap leaves open', note: 'both calls exist; the PAIR is not atomic' },
+      { code: 'if (!fees.containsKey("Kalsubai")) {', note: 'step 1 — the check' },
+      { code: '    fees.put("Kalsubai", 500);', note: 'step 2 — another desk may act in between' },
+      { code: '}', note: 'a window sits between the two steps' },
+      { code: '// the atomic compound — ONE indivisible step', note: 'the promise the two-step door cannot make' },
+      { code: 'fees.putIfAbsent("Kalsubai", 500);', note: 'check-and-put: installed at most once' },
+    ],
+    note: 'The two-step version compiles and even runs — until the unlucky interleaving, when both desks see the key absent and both put, one silently over the other. putIfAbsent closes the window by making the check and the put one operation; the losing call reads the winning value instead of clobbering it.',
+  },
+  {
+    kind: 'algorithm',
+    title: 'The registration queue — three doors of courtesy',
+    lines: [
+      { code: 'BlockingQueue<String> registrations = new LinkedBlockingQueue<>();', note: 'the registration queue — the hand-off door' },
+      { code: 'registrations.offer("Asha to Kalsubai");', note: 'the honest attempt — true or false' },
+      { code: 'String peeked = registrations.poll();', note: 'the honest peek — the head, or nothing' },
+      { code: 'String next = registrations.take();', note: 'the patient door — waits for work' },
+    ],
+    note: 'The three doors are alternatives, not a sequence: offer when a failed hand-off should be reported, poll when absence is normal and waiting is not, take when the consumer’s whole job is to wait for the next item. The desks offer; the trip desk takes; the queue is the synchronisation.',
+  },
+  {
+    kind: 'table',
+    caption: 'The concurrent census — three doors, three club jobs, three honest promises.',
+    head: ['The door', 'The class', 'The club job', 'The honest promise'],
+    rows: [
+      ['the striped map', 'ConcurrentHashMap', 'the fee ledger — read and written by both desks', 'no full-table lock; get is lock-free; putIfAbsent is one atomic compound; size is an estimate'],
+      ['the copy-on-write list', 'CopyOnWriteArrayList', 'the subscriber list — five members, read constantly, rarely changed', 'mutations copy the array; readers hold the snapshot, never lock, never block'],
+      ['the blocking queue', 'BlockingQueue', 'the registration queue — the desks hand work to the trip desk', 'offer is the honest attempt; poll the honest peek; take waits for work'],
+    ],
+  },
+  {
+    kind: 'para',
+    text: 'Chapter 6.1 priced the fail-fast door: a plain collection’s iterator keeps a modification count, and if the collection changes under the iteration, the very next step throws ConcurrentModificationException — loudly, on purpose, because a walk over a shifting structure is a walk over a lie. The echo prices that door again on the concurrent stage. A plain HashMap iterated by one desk while the other writes throws — the fail-fast contract doing its work in the middle of registration week. The ConcurrentHashMap iterated under the same race does not throw: its iterators are weakly consistent — they may or may not reflect writes made after the walk began, but they never return the same entry twice and never throw. A quiet, approximate walk of a changing map is often the honest choice; an exception at the busiest moment of the season rarely is.',
+  },
+  {
+    kind: 'para',
+    text: 'The legacy door deserves its name in full: Collections.synchronizedMap. It exists, it works, and for years it was the standard answer — every call wrapped in one lock, so each get and put is individually safe. But the lock is global: every reader waits for every other reader, and iteration, being a sequence of calls rather than one call, still needs the manual synchronized block on the map or the fail-fast exception returns. The concurrent classes are the modern census — striped instead of global, lock-free where they can be, honest about what they cannot promise. When an exam shows a synchronizedMap and calls its iteration safe because every call is locked, that is the tell: safe calls do not add up to a safe compound.',
+  },
+  {
+    kind: 'table',
+    caption: 'The fail-fast echo — the same race, three maps, three verdicts.',
+    head: ['The map, iterated while written', 'What happens'],
+    rows: [
+      ['plain HashMap', 'the iterator throws ConcurrentModificationException — 6.1’s fail-fast door, priced again'],
+      ['ConcurrentHashMap', 'no throw — weakly consistent iteration: it may miss the newest write, but never repeats an entry and never fails'],
+      ['Collections.synchronizedMap — the legacy door', 'each call is locked, but iteration still needs the manual synchronized block on the map'],
+    ],
+  },
+  {
+    kind: 'example',
+    title: 'Illustration 2. Choose the right concurrent collection for three club jobs',
+    steps: [
+      'Take the three jobs as pinned: the fee ledger that both desks read and write all through registration week; the subscriber list of five members that every rendered page reads but only the committee edits; the registration queue through which the desks hand finished sign-ups to the trip desk.',
+      'So, price the ledger first: it is written concurrently from two desks, and a registration sometimes needs a check-and-put — the striped map is the door, with no full-table lock, lock-free get, putIfAbsent the atomic compound, and an honest size estimate.',
+      'Now, price the subscriber list: readers vastly outnumber writers — five members, edits rare — so copying the array on each mutation costs little and every reader holds a stable snapshot without ever locking: the copy-on-write list.',
+      'Check the registration queue: the desks produce work, the trip desk consumes it, and the hand-off needs a door that waits — offer the honest attempt, poll the honest peek, take the waiting consumer: the blocking queue.',
+      'Hence the census: the ledger to the striped map, the subscribers to the copy-on-write list, the hand-off to the blocking queue — three doors, three jobs, and not one synchronized block written by the club.',
+    ],
+    answer: 'The ledger goes to ConcurrentHashMap, the subscriber list to CopyOnWriteArrayList, and the work hand-off to BlockingQueue.',
+  },
+  {
+    kind: 'heading',
+    text: 'The modern doorsteps — and the chapter’s craft close',
+  },
+  {
+    kind: 'para',
+    text: 'The Future census has one honest limitation: get blocks. The calling thread spends its wait doing nothing, and if the answer feeds a second computation and that feeds a third, the receipts pile up into a ladder of blocking waits. The modern doorstep is CompletableFuture — the compositional future. It implements Future, so get still exists, but it adds the pipeline doors: thenApply is the map — hand it a function and it returns a new future holding that function’s answer, computed when the first answer exists; thenCombine is the merge — hand it a second future and a combining function, and it returns a future holding both answers joined. The shape is 6.2’s stream pipeline reborn on the asynchronous stage — source, stage, stage, terminal — described once, run when the answers exist, with no thread blocking anywhere in the describing code.',
+  },
+  {
+    kind: 'algorithm',
+    title: 'The compositional doorstep — the two costs as one pipeline',
+    lines: [
+      { code: 'CompletableFuture<Integer> dayCost =', note: 'the compositional future' },
+      { code: '    CompletableFuture.supplyAsync(() -> 500 * 12, pool);', note: 'the source — runs on the pool' },
+      { code: 'CompletableFuture<Integer> expeditionCost =', note: 'a second source, in parallel' },
+      { code: '    CompletableFuture.supplyAsync(() -> 450 * 10, pool)', note: 'the raw Expedition seats arithmetic' },
+      { code: '        .thenApply(base -> base + 2500);', note: 'the map — the 2,500 base added' },
+      { code: 'CompletableFuture<Integer> mergedCensus =', note: 'the merge door' },
+      { code: '    dayCost.thenCombine(expeditionCost, Integer::sum);', note: 'the fold — 6,000 + 7,000' },
+    ],
+    note: 'The pipeline composes: supplyAsync starts each cost on the pool, thenApply maps the second by adding the base, and thenCombine folds the two answers — a compositional census of 13,000, collected once at the end and never blocked on in the middle.',
+  },
+  {
+    kind: 'para',
+    text: 'The second doorstep is the platform’s own direction: the virtual threads, Java 21’s Thread.ofVirtual. A virtual thread is a thread the JVM manages itself instead of asking the operating system — light enough that a program can hold millions of them, each waiting patiently on its own answer. The LTS honesty cuts both ways: virtual threads arrived in Java 21, the long-term-support line, and they change the economics of thread-per-task without changing one syllable of this chapter’s discipline — a virtual thread that shares mutable state still races, still needs the happens-before contract, still wants the immutable answer first. The pool remains the honest default for the club’s bounded work; the doorstep is named because the platform is walking toward it, and an engineer who meets it in a later season should recognise where it came from.',
+  },
+  {
+    kind: 'callout',
+    tone: 'exam',
+    title: 'The OCP lens — the standing exams of this lesson',
+    text: 'Three recognition families recur from this lesson. The executor lifecycle — what shutdown refuses, what awaitTermination waits for, what isTerminated answers. The putIfAbsent recognition — the atomic compound against the two-step race, with the size-is-an-estimate honesty beside it. The lock-ordering question — spotting the two paths that take the same locks in opposite orders. Add the Future census — what submit returns and when get returns — and the fail-fast echo — which map throws under concurrent iteration and which never does. These are drills, not trivia: each one is a production bug wearing an exam mask.',
+  },
+  {
+    kind: 'para',
+    text: 'That closes the chapter’s arc. The broken counter taught atomicity; the memory model taught visibility; the immutable answer taught the design escape; and the executor craft taught the club to run its work through a pool it never has to manage, behind collections that guard themselves. Chapter 8 — The Effective Craft — cashes all of it: the creation idioms that produce immutable carriers safely, the equals and hashCode discipline deepened, the immutability playbook of 7.3 turned into a daily habit, and a final census of the pitfalls that collect careless programs. The two desks close for the season; the craft opens.',
+  },
+  {
+    kind: 'quiz',
+    title: 'Check yourself',
+    items: [
+      {
+        q: 'The club builds its pool with newFixedThreadPool(2) and submits a Callable that computes a trip cost. What does the call to submit hand back, and when?',
+        options: [
+          'The computed cost itself — submit runs the Callable on the calling desk and returns its value synchronously',
+          'Nothing at all — submit is a void door; the pool logs the result internally for later',
+          'A new Thread object, already started, which the club must join by hand',
+          'A Future — the receipt for the in-flight result, handed back immediately, before the cost exists',
+          'An Optional holding the cost, empty while the pool is busy',
+        ],
+        answer: 3,
+        explain:
+          'The Future census is pinned: submit returns at once, before the work has run, and what it returns is the Future — the receipt for an answer that does not exist yet, collected later through get(). Option 0 describes the synchronous world — if submit ran the work on the calling desk there would be no concurrency to buy, and the whole point of the receipt is that the desk does not wait. Option 1 confuses submit with execute, the plain fire-and-forget door that returns void. Option 2 is the pre-executor world: the pool owns its threads, and the club never receives one to join. Option 4 names the wrong container — the Optional of 6.3 is the absence box, while the Future is the in-flight receipt, two contracts for two different problems.',
+      },
+      {
+        q: 'The two desks have submitted their 2,000 tasks and the committee calls shutdown() on the pool. What is the pinned effect?',
+        options: [
+          'New submissions are refused, but every already-submitted task — running or queued — still runs to completion',
+          'Every queued task is cancelled at once and the running tasks are interrupted mid-flight',
+          'The pool keeps accepting work; shutdown merely records a preference to close later',
+          'The call blocks until all 2,000 tasks finish, then returns — making awaitTermination redundant',
+          'The program refuses to compile: shutdown may only be called after awaitTermination',
+        ],
+        answer: 0,
+        explain:
+          'The lifecycle census is pinned: shutdown is the graceful door — it refuses all new work, turning a late submit away with a RejectedExecutionException, while every submitted task, running or queued, completes. Option 1 describes shutdownNow, the abrupt door that cancels the un-started — a different tool for a different day. Option 2 understates the state change: after shutdown the pool is closing, and the refusal at the door is real, not a recorded preference. Option 3 swaps the two calls — shutdown returns immediately, and the waiting is exactly what awaitTermination exists to do, which is why the pinned discipline is the pair in order. Option 4 invents a rule with the order backwards; the pinned order is shutdown first, then awaitTermination.',
+      },
+      {
+        q: 'Two desks race to register the same trail fee. On a plain HashMap each runs containsKey, then put. What does putIfAbsent on a ConcurrentHashMap promise that the two-step door cannot?',
+        options: [
+          'It locks the entire map for the whole call, so no other desk can even read while it runs',
+          'The check-and-put happens as ONE atomic compound — if the key is absent it is installed exactly once, the promise the two-step door cannot make',
+          'It retries the whole map copy until no other desk has written, then installs the value',
+          'It guarantees size() returns the exact entry count even while both desks are writing',
+          'It throws ConcurrentModificationException when another desk writes between the check and the put',
+        ],
+        answer: 1,
+        explain:
+          'The putIfAbsent census is pinned: the compound is one indivisible step — check whether the key is present and install it if not — so exactly one claim lands, while the same two calls made separately leave a window between the check and the put in which another desk can act. Option 0 is the opposite of the striped design: the whole point is that there is no full-table lock, and get is lock-free. Option 2 invents a copy-and-retry protocol that exists nowhere in the door. Option 3 contradicts the honesty pin — size is an ESTIMATE under concurrency, not an exact census. Option 4 prices the wrong map: the concurrent map never throws the fail-fast exception, because its iteration is weakly consistent.',
+      },
+      {
+        q: 'Desk one takes the roster lock and then the ledger lock; desk two takes the ledger lock and then the roster lock. With unlucky timing, what happens — and what is the fix?',
+        options: [
+          'Nothing bad — mutual exclusion keeps the two desks politely serialised, so one waits its turn and both finish',
+          'Each desk holds one lock and waits forever for the other — the deadlock; the fix is the all-or-nothing rule: every desk takes the two locks in one agreed order',
+          'The JVM detects the cycle, chooses a victim desk and aborts it, the way a database server aborts a deadlocked transaction',
+          'The second synchronized block throws IllegalStateException, so the desks cannot stay deadlocked for long',
+          'The desks deadlock only when the pool has more than two workers; two workers can never close a cycle',
+        ],
+        answer: 1,
+        explain:
+          'The deadlock warning is pinned: with the two opposite orders and unlucky timing, each desk holds one monitor and blocks forever waiting for the other — neither moves, neither throws — and the fix is one fixed lock order, taken by every desk without exception. Option 0 mistakes the mechanism for the cure: mutual exclusion is exactly what lets each desk KEEP its lock while it waits, which is how the cycle closes. Option 2 credits the JVM with a rescue it does not perform — no detection, no victim, no recovery, only a restart. Option 3 invents an exception; the deadlock is silent, which is precisely what makes it dangerous. Option 4 miscounts: two threads and two locks are all a cycle needs, and the pool size has nothing to do with the monitors.',
+      },
+      {
+        q: 'The pool of 2 computes the two pinned costs in parallel: the Kalsubai DayTrip — fee 500, 12 seats — and the Harishchandragad Expedition — fee 450, 10 seats, plus the 2,500 expedition base. What merged census do the two receipts carry to the fold?',
+        options: [
+          '10,500 — the DayTrip arithmetic applied to both: 500 × 12 and 450 × 10, the base forgotten',
+          '12,900 — the seats swapped between the trails: 500 × 10 and 450 × 12, plus the base',
+          '15,500 — the base charged to both trips: 500 × 12 + 2,500 and 450 × 10 + 2,500',
+          '10,000 — Rajgad’s fee 400 charged for the second trip: 500 × 12 and 400 × 10',
+          '13,000 — 500 × 12 is 6,000, 450 × 10 + 2,500 is 7,000, and the merged census folds 6,000 + 7,000',
+        ],
+        answer: 4,
+        explain:
+          'The two-callable walk is pinned: the DayTrip is fee times seats, 500 × 12 = 6,000; the Expedition is fee times seats plus the base, 450 × 10 + 2,500 = 7,000; and the merged census is 6,000 + 7,000 = 13,000. Option 0 forgets the 2,500 base — 6,000 + 4,500 = 10,500, the DayTrip arithmetic forced onto an Expedition. Option 1 swaps the seats, 5,000 + 5,400 + 2,500 = 12,900 — plausible arithmetic over the wrong inputs. Option 2 double-charges the base, 8,500 + 7,000 = 15,500 — the Expedition surcharge paid twice. Option 3 substitutes Rajgad’s pinned fee 400 for Harishchandragad’s 450, landing 6,000 + 4,000 = 10,000 — the right shape over the wrong trail.',
+      },
+    ],
+  },
+  {
+    kind: 'exercises',
+    title: 'Exercises',
+    sets: [
+      {
+        level: 'L1',
+        questions: [
+          {
+            q: 'Route the pinned two-callable walk through the pool of 2 and predict every number the program prints: what each receipt carries, and the merged census.',
+            solution: [
+              'Take the two pinned trips: the Kalsubai DayTrip — fee 500, 12 seats, the fee-times-seats arithmetic — and the Harishchandragad Expedition — fee 450, 10 seats, plus the 2,500 expedition base from ch. 4.',
+              'So, wrap each cost as a Callable of Integer and submit both to the pool built with newFixedThreadPool(2): two workers, two tasks, and each submit hands back its Future receipt at once, before either cost exists.',
+              'Now, the workers compute in parallel: the Kalsubai call runs 500 × 12 and the Harishchandragad call runs 450 × 10 + 2,500 — neither desk waits for the other’s arithmetic, and each receipt is honoured the moment its own answer exists.',
+              'Check the arithmetic cold: 500 × 12 is 6,000, and 450 × 10 + 2,500 is 4,500 + 2,500 = 7,000 — the DayTrip and Expedition censuses exactly as ch. 4 pinned them.',
+              'Hence the merged fold: get() on the first receipt hands back 6,000, get() on the second hands back 7,000, and the printed merged census is 6,000 + 7,000 = 13,000.',
+            ],
+            answer:
+              'The Kalsubai receipt carries 6,000, the Harishchandragad receipt carries 7,000, and the merged census prints 13,000.',
+          },
+          {
+            q: 'The 2,000-task drain: each of the two desks submits 1,000 tasks to the open pool of 2, then the committee calls shutdown — and one late task arrives after the close. Predict what the workers do, what happens to the late task, and the order the finishes arrive in.',
+            solution: [
+              'Take the census: 1,000 tasks from each desk, 2,000 tasks total, and a pool built with newFixedThreadPool(2) — two workers and one submission queue.',
+              'So, at any instant at most two tasks run; the other 1,998 wait in the queue, and each worker takes the next task the moment it finishes one — the pool owns the pacing, and the desks do not steer it.',
+              'Now, shutdown closes the door: every one of the 2,000 already-submitted tasks still runs to completion — the graceful close — but the late arrival is refused at the door with a RejectedExecutionException, because shutdown accepts no new work.',
+              'Check the order: the pool drains in order of completion, not submission — a fast task submitted late finishes before a slow task submitted early, and no arrival order is promised at all.',
+              'Hence the close itself: awaitTermination waits out the drain, isTerminated turns true only when the last of the 2,000 has finished, and the pool retires its own two workers — the Executor owned the lifecycle throughout.',
+            ],
+            answer:
+              'At most 2 run at a time; all 2,000 submitted tasks complete; the late task is rejected; the finishes arrive in completion order, never submission order.',
+          },
+        ],
+      },
+      {
+        level: 'L2',
+        questions: [
+          {
+            q: 'The trip-lead claim: two desks race to claim the weekend’s Kalsubai lead slot. Desk one runs the two-step door on a plain HashMap — containsKey, then put; desk two runs the very same two steps a moment later. Walk the unlucky interleaving, then walk the same race through putIfAbsent on the concurrent ledger, and name the promise only the second door can make.',
+            solution: [
+              'Take the race: both desks aim at the same key — the Kalsubai lead slot — and the plain HashMap door is two steps: check whether the key is absent, then put.',
+              'So, the unlucky interleaving: desk one checks and sees absent; before it puts, desk two checks and also sees absent; now both desks put — desk one’s claim lands, then desk two’s put silently overwrites it, and the first claim is lost with no exception and no warning.',
+              'Now, the atomic compound: putIfAbsent on the ConcurrentHashMap checks and installs in ONE indivisible step — desk one’s call finds the key absent and installs its claim; desk two’s call, whenever it runs, finds the key present and leaves it untouched.',
+              'Check the extra honesty: putIfAbsent hands back the value already present when the key exists — the losing desk reads the winner’s name instead of overwriting it, so the race resolves to exactly one claim.',
+              'Hence the promise: the check-and-put compound is atomic — the guarantee a plain HashMap cannot make even though it offers both calls — and no lock of the club’s own appears anywhere in the winning code.',
+            ],
+            answer:
+              'The plain HashMap loses the first claim to a silent overwrite; putIfAbsent installs exactly one claim and tells the loser — the atomic compound is the promise.',
+            figures: [
+              {
+                caption:
+                  'The putIfAbsent walk. Left: the plain HashMap two-step — both desks check and see absent, both put, and the later put silently overwrites the first claim. Right: the ConcurrentHashMap compound — one atomic check-and-put, the first claim lands, the second desk reads the winner; exactly one claim survives.',
+                svg: jav74PutIfAbsentSvg(),
+              },
+            ],
+          },
+          {
+            q: 'The deadlock walk: the roster lock and the ledger lock. Desk one takes the roster first and then the ledger; desk two takes the ledger first and then the roster. Name the unlucky timing, what each desk holds and waits for, why the JVM never rescues the pair, and the all-or-nothing fix.',
+            solution: [
+              'Take the two locks as pinned: the roster’s monitor and the ledger’s monitor, both needed by both desks for the season’s reconciliation.',
+              'So, the unlucky timing: desk one acquires the roster lock and, in the same breath, desk two acquires the ledger lock; now desk one reaches for the ledger — held by desk two — and blocks, while desk two reaches for the roster — held by desk one — and blocks too.',
+              'Now, the verdict: each desk holds one lock and waits forever for the other; neither moves, neither throws, no error is printed — the cycle is closed and both workers stand still for as long as the program lives.',
+              'Check the platform’s honesty: the JVM does not detect the cycle and does not pick a victim — unlike a database server, which aborts one deadlocked transaction — so the only rescue is to restart the program.',
+              'Hence the fix, all-or-nothing: every desk that needs both locks takes them in ONE agreed order — roster first, ledger second, everywhere in the program — and the cycle can never close.',
+            ],
+            answer:
+              'Each desk holds one lock and waits forever for the other, silently; the JVM neither detects nor rescues; the fix is one fixed global lock order, taken by every desk without exception.',
+            figures: [
+              {
+                caption:
+                  'The deadlock diamond. Desk A holds the roster lock and waits for the ledger; desk B holds the ledger lock and waits for the roster — each holds one, each waits, neither moves. The strip names the fix: one agreed lock order, taken by every desk.',
+                svg: jav74DeadlockSvg(),
+              },
+            ],
+          },
+        ],
+      },
+      {
+        level: 'L3',
+        questions: [
+          {
+            q: 'The fail-fast echo: one desk iterates the trail-fee map — Kalsubai 500, Harishchandragad 450, Rajgad 400 — while the other desk writes a new fee into it. Predict the plain HashMap’s behaviour, the ConcurrentHashMap’s behaviour, and what Collections.synchronizedMap would still demand of the iterating desk.',
+            solution: [
+              'Take the map as pinned: three trails and their fees — Kalsubai 500, Harishchandragad 450, Rajgad 400 — being walked by one desk’s iterator while the other desk adds a fourth entry.',
+              'So, the plain HashMap: the iterator is fail-fast by 6.1’s contract — the structural write bumps the modification count, and the iterator’s very next step throws ConcurrentModificationException, loudly, mid-walk.',
+              'Now, the ConcurrentHashMap under the same race: no throw — its iterators are weakly consistent, so the walk may or may not see the new entry, but it never returns an entry twice and never raises the fail-fast exception.',
+              'Check the legacy door: Collections.synchronizedMap locks every individual call, so each get and put is safe alone — but iteration is a compound, so the iterating desk must still wrap the whole loop in a synchronized block on the map, or the fail-fast exception returns.',
+              'Hence the census: throw on the plain map, quiet consistency on the striped map, and a manual synchronized block on the legacy wrapper — the concurrent classes are the modern answer, priced by exactly this race.',
+            ],
+            answer:
+              'The plain HashMap throws ConcurrentModificationException; the ConcurrentHashMap iterates weakly consistently without throwing; the synchronized wrapper still needs the manual synchronized block around the iteration.',
+          },
+          {
+            q: 'The compositional doorstep: route the same two pinned costs through CompletableFuture — the day trip started with supplyAsync, the expedition started with supplyAsync and then mapped with thenApply to add the 2,500 base, and the two futures merged with thenCombine. Predict the merged census, and name the stream-pipeline stages the two composition doors echo.',
+            solution: [
+              'Take the two costs as pinned: the Kalsubai DayTrip 500 × 12 and the Harishchandragad Expedition 450 × 10 plus the 2,500 base — the same two callables the pool walked earlier in the lesson.',
+              'So, supplyAsync starts each computation on the pool and hands back a CompletableFuture at once: the day-trip future will hold 500 × 12, and the expedition future starts as 450 × 10 — neither thread blocks, and neither value exists yet.',
+              'Now, thenApply is the map door: it returns a new future holding the function of the first — here, the function that adds the 2,500 base — so the mapped future will hold 4,500 + 2,500 = 7,000, arranged without any thread waiting.',
+              'Check thenCombine, the merge door: given both futures and a summing function, it returns a future holding 6,000 + 7,000 — the compositional census, collected once at the end.',
+              'Hence the echo: thenApply maps like the stream pipeline’s map stage and thenCombine folds two answers like a terminal merge — 6.2’s source-stage-stage-terminal shape reborn on the asynchronous stage, with the merged census printing 13,000.',
+            ],
+            answer:
+              'The merged census is 13,000 — thenApply echoes the pipeline’s map stage, thenCombine the terminal merge.',
+          },
+        ],
+      },
+    ],
+  },
+]

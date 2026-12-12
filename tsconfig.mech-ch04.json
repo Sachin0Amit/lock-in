@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/data/library/books/engineering/engineering-mechanics/ch-04.ts",
+    "src/data/library/books/engineering/engineering-mechanics/book.ts",
+    "src/data/library/types.ts"
+  ]
+}

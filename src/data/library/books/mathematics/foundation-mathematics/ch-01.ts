@@ -53,7 +53,7 @@ const seatRows = SEAT_ROWS.map((s, i) => {
 const seatBands = seatRows
   .map(
     (r) =>
-      `<rect x="${+(r.seatLeft - 3).toFixed(1)}" y="${r.base - 25}" width="${+(DIGIT_W * r.n + 6).toFixed(1)}" height="32" rx="6" fill="#ea580c" fill-opacity="0.14" stroke="#ea580c" stroke-opacity="0.55"/>`
+      `<rect x="${+(r.seatLeft - 3).toFixed(1)}" y="${r.base - 25}" width="${+(DIGIT_W * r.n + 6).toFixed(1)}" height="32" rx="6" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-opacity="0.55"/>`
   )
   .join('\n  ')
 const seatArrows = seatRows
@@ -61,8 +61,8 @@ const seatArrows = seatRows
   .map((r, i) => {
     const nxt = seatRows[i + 1]
     const midY = (r.base + nxt.base) / 2 + 4
-    return `<line x1="${r.cx}" y1="${r.base + 9}" x2="${nxt.cx}" y2="${nxt.base - 27}" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#seat-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nxt.cx - 16}" y="${midY}" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="end">×10</text>`
+    return `<line x1="${r.cx}" y1="${r.base + 9}" x2="${nxt.cx}" y2="${nxt.base - 27}" stroke="#7c3aed" stroke-width="1.5" stroke-dasharray="3 3" marker-end="url(#seat-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${nxt.cx - 16}" y="${midY}" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="end">×10</text>`
   })
   .join('\n  ')
 const seatNumerals = seatRows
@@ -72,7 +72,7 @@ const seatNumerals = seatRows
       .map((d, di) => {
         const k = r.n - 1 - di // seat index from the right
         const x = +(RIGHT_X - DIGIT_W * k).toFixed(1)
-        const style = di === 0 ? ' fill="#ea580c" font-weight="700"' : ' fill="currentColor" opacity="0.5"'
+        const style = di === 0 ? ' fill="#7c3aed" font-weight="700"' : ' fill="currentColor" opacity="0.5"'
         return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${r.base}" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="24"${style}>${d}</text>`
       })
       .join('\n  ')
@@ -199,7 +199,7 @@ export const chapter01: Chapter = {
           svg: `<svg viewBox="0 0 620 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The same digit 5 shown in four numerals: 5, 50, 500 and 5000. Each appended zero moves the digit one seat to the left and multiplies its contribution by ten.">
   <defs>
     <marker id="seat-arrow" markerWidth="10" markerHeight="8" refX="8" refY="4" orient="auto">
-      <path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/>
+      <path d="M0,0 L8,4 L0,8 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   <!-- column headers -->
@@ -302,10 +302,10 @@ export const chapter01: Chapter = {
     }).join('\n    ')}
   </g>
   <!-- origin emphasis -->
-  <circle cx="380" cy="80" r="4" fill="#ea580c"/>
+  <circle cx="380" cy="80" r="4" fill="#7c3aed"/>
   <!-- caption-promised emphasis dots: 7 sits at x = 380 + 7*33 = 611, −4 at x = 380 − 4*33 = 248 -->
-  <circle cx="611" cy="80" r="5" fill="#ea580c"/>
-  <circle cx="248" cy="80" r="5" fill="#ea580c"/>
+  <circle cx="611" cy="80" r="5" fill="#7c3aed"/>
+  <circle cx="248" cy="80" r="5" fill="#7c3aed"/>
   <!-- labels -->
   <g font-size="14" fill="currentColor" text-anchor="middle">
     ${Array.from({ length: 21 }, (_, i) => {
@@ -314,7 +314,7 @@ export const chapter01: Chapter = {
       const strong = v % 5 === 0
       const marked = v === 7 || v === -4
       const attrs = marked
-        ? 'font-weight="700" font-size="15" fill="#ea580c"'
+        ? 'font-weight="700" font-size="15" fill="#7c3aed"'
         : strong
           ? 'font-weight="700" font-size="15"'
           : 'opacity="0.7"'
@@ -494,7 +494,7 @@ export const chapter01: Chapter = {
                         return `<svg viewBox="0 0 740 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from minus 5 to 5. A teal dot sits at minus 4 and seven numbered one-unit hops move right, landing on an amber dot at 3.">
   <defs>
     <marker id="hop-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
-      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   <!-- the line -->
@@ -512,21 +512,21 @@ export const chapter01: Chapter = {
   <g font-size="14" fill="currentColor" text-anchor="middle">
     ${Array.from({ length: 11 }, (_, i) => {
       const v = i - 5
-      const attrs = v === -4 || v === 3 ? 'font-weight="700" fill="#ea580c"' : v % 5 === 0 ? 'font-weight="700"' : 'opacity="0.7"'
+      const attrs = v === -4 || v === 3 ? 'font-weight="700" fill="#7c3aed"' : v % 5 === 0 ? 'font-weight="700"' : 'opacity="0.7"'
       return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(v)}" y="118" ${attrs}>${v}</text>`
     }).join('\n    ')}
   </g>
   <!-- the seven hops: uniform arcs, peak y=52 -->
-  <g fill="none" stroke="#ea580c" stroke-width="2">
+  <g fill="none" stroke="#7c3aed" stroke-width="2">
     ${hops.map(hp => `<path d="M ${hp.x1} 74 A 30 22 0 0 1 ${hp.x2} 74" marker-end="url(#hop-arrow)"/>`).join('\n    ')}
   </g>
   <!-- step badges clear above the arcs -->
-  ${hops.map(hp => `<circle cx="${hp.midX}" cy="30" r="9" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${hp.midX}" y="34" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">${hp.n}</text>`).join('\n  ')}
+  ${hops.map(hp => `<circle cx="${hp.midX}" cy="30" r="9" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${hp.midX}" y="34" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="middle">${hp.n}</text>`).join('\n  ')}
   <!-- start and landing dots -->
-  <circle cx="${x(-4)}" cy="80" r="6" fill="#0f766e"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(-4)}" y="145" font-size="12" font-weight="700" fill="#0f766e" text-anchor="middle">start</text>
-  <circle cx="${x(3)}" cy="80" r="7" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(3)}" y="145" font-size="12" font-weight="700" fill="#ea580c" text-anchor="middle">landing</text>
+  <circle cx="${x(-4)}" cy="80" r="6" fill="#334155"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(-4)}" y="145" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">start</text>
+  <circle cx="${x(3)}" cy="80" r="7" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x(3)}" y="145" font-size="12" font-weight="700" fill="#7c3aed" text-anchor="middle">landing</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="176" font-size="12.5" fill="currentColor" opacity="0.75" text-anchor="middle">−4 + 7 = 3 : seven unit hops right carry −4 to 3, passing −3, −2, −1, 0, 1 and 2 on the way</text>
 </svg>`
                       })(),
@@ -714,29 +714,29 @@ export const chapter01: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="34" font-size="14" opacity="0.75" text-anchor="start">seat →</text>
     <rect x="150" y="44" width="130" height="40" rx="6" fill="currentColor" opacity="0.06"/>
     <rect x="290" y="44" width="130" height="40" rx="6" fill="currentColor" opacity="0.06"/>
-    <rect x="430" y="44" width="130" height="40" rx="6" fill="#ea580c" opacity="0.16"/>
+    <rect x="430" y="44" width="130" height="40" rx="6" fill="#7c3aed" opacity="0.16"/>
     <rect x="570" y="44" width="130" height="40" rx="6" fill="currentColor" opacity="0.06"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="69" font-size="14">thousands</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="69" font-size="14">hundreds</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="69" font-size="14" font-weight="700" fill="#ea580c">tens</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="69" font-size="14" font-weight="700" fill="#7c3aed">tens</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="69" font-size="14">ones</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="120" font-size="14" opacity="0.75" text-anchor="start">4,589</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="182" font-size="14" opacity="0.75" text-anchor="start">4,598</text>
     <rect x="150" y="94" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <rect x="290" y="94" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-    <rect x="430" y="94" width="130" height="46" rx="6" fill="#ea580c" opacity="0.14" stroke="#ea580c" stroke-width="2"/>
+    <rect x="430" y="94" width="130" height="46" rx="6" fill="#7c3aed" opacity="0.14" stroke="#7c3aed" stroke-width="2"/>
     <rect x="570" y="94" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <rect x="150" y="156" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <rect x="290" y="156" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
-    <rect x="430" y="156" width="130" height="46" rx="6" fill="#ea580c" opacity="0.14" stroke="#ea580c" stroke-width="2"/>
+    <rect x="430" y="156" width="130" height="46" rx="6" fill="#7c3aed" opacity="0.14" stroke="#7c3aed" stroke-width="2"/>
     <rect x="570" y="156" width="130" height="46" rx="6" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="124" font-size="22" font-weight="700">4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="124" font-size="22" font-weight="700">5</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="124" font-size="22" font-weight="700" fill="#ea580c">8</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="124" font-size="22" font-weight="700" fill="#7c3aed">8</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="124" font-size="22" font-weight="700">9</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="215" y="186" font-size="22" font-weight="700">4</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="355" y="186" font-size="22" font-weight="700">5</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="186" font-size="22" font-weight="700" fill="#ea580c">9</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="495" y="186" font-size="22" font-weight="700" fill="#7c3aed">9</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="635" y="186" font-size="22" font-weight="700">8</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="425" y="232" font-size="13" opacity="0.8">first difference at the tens seat → 4,598 wins by 9, the ones digit cannot rescue 4,589</text>
   </g>
@@ -755,14 +755,14 @@ export const chapter01: Chapter = {
   </defs>
   <g fill="currentColor">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="40" font-size="14">the deciding tens seat: (9 − 8) × 10</text>
-    <rect x="150" y="48" width="520" height="32" rx="4" fill="#ea580c"/>
+    <rect x="150" y="48" width="520" height="32" rx="4" fill="#7c3aed"/>
     <text x="660" y="69" font-size="16" font-weight="700" fill="#ffffff" text-anchor="end">= 10</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="120" font-size="14">every lower seat at maximum: 9 × 1</text>
     <rect x="150" y="128" width="468" height="32" rx="4" fill="url(#fig-tug-stripes)" stroke="currentColor" stroke-width="1" opacity="0.9"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="149" font-size="16" font-weight="700" text-anchor="end">= 9</text>
-    <rect x="618" y="128" width="52" height="32" rx="4" fill="none" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="149" font-size="15" font-weight="700" fill="#ea580c" text-anchor="middle">1</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="178" font-size="13" fill="#ea580c" text-anchor="middle">unclosable gap</text>
+    <rect x="618" y="128" width="52" height="32" rx="4" fill="none" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="149" font-size="15" font-weight="700" fill="#7c3aed" text-anchor="middle">1</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="644" y="178" font-size="13" fill="#7c3aed" text-anchor="middle">unclosable gap</text>
     <line x1="150" y1="204" x2="670" y2="204" stroke="currentColor" stroke-width="1.5" opacity="0.5"/>
     <line x1="150" y1="199" x2="150" y2="209" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="228" font-size="14" fill="currentColor" opacity="0.75" text-anchor="middle">0</text>
@@ -943,9 +943,9 @@ export const chapter01: Chapter = {
                               .map((d, i) => {
                                 const hot = i === 2
                                 const box = hot
-                                  ? `<rect x="${colX(i)}" y="${r.y}" width="120" height="44" rx="6" fill="#ea580c" fill-opacity="0.14" stroke="#ea580c" stroke-width="2"/>`
+                                  ? `<rect x="${colX(i)}" y="${r.y}" width="120" height="44" rx="6" fill="#7c3aed" fill-opacity="0.14" stroke="#7c3aed" stroke-width="2"/>`
                                   : `<rect x="${colX(i)}" y="${r.y}" width="120" height="44" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.45"/>`
-                                const glyph = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(i) + 60}" y="${r.y + 30}" text-anchor="middle" font-size="21" font-weight="700"${hot ? ' fill="#ea580c"' : ''}>${d}</text>`
+                                const glyph = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${colX(i) + 60}" y="${r.y + 30}" text-anchor="middle" font-size="21" font-weight="700"${hot ? ' fill="#7c3aed"' : ''}>${d}</text>`
                                 return `${box}\n    ${glyph}`
                               })
                               .join('\n    ')
@@ -971,7 +971,7 @@ export const chapter01: Chapter = {
                         return `<svg viewBox="0 0 800 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Seat scan comparing 45,306 with 45,036. The hundreds seat differs first, 3 over 0, and is tinted; contribution chips re-add the lower seats, plus 300 from hundreds, minus 30 from tens, 0 from ones, for a total difference of 270.">
   <defs>
     <marker id="scan-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
-      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   ${seatSvg}
@@ -979,8 +979,8 @@ export const chapter01: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="78" y="143" text-anchor="end" font-size="14" fill="currentColor" opacity="0.75">45,036</text>
   ${rowSvg}
   ${chipSvg}
-  <line x1="568" y1="208" x2="600" y2="208" stroke="#ea580c" stroke-width="1.5" marker-end="url(#scan-arrow)"/>
-  <rect x="612" y="190" width="118" height="36" rx="7" fill="#f59e0b"/>
+  <line x1="568" y1="208" x2="600" y2="208" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#scan-arrow)"/>
+  <rect x="612" y="190" width="118" height="36" rx="7" fill="#d97706"/>
   <text x="671" y="213" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">total 270</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="266" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8">first differing seat: hundreds — the sign is known before any subtraction begins</text>
 </svg>`
@@ -1018,7 +1018,7 @@ export const chapter01: Chapter = {
                                 : `${chip(p.x + 12, p.items[0])}\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x + 110}" y="119" text-anchor="middle" font-size="15" fill="currentColor" opacity="0.8">&lt;</text>\n    ${chip(p.x + 122, p.items[1])}`
                             const note =
                               i === 2
-                                ? `\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x + 110}" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#ea580c">tens seat: 0 &lt; 8</text>`
+                                ? `\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${p.x + 110}" y="158" text-anchor="middle" font-size="12.5" font-weight="600" fill="#7c3aed">tens seat: 0 &lt; 8</text>`
                                 : ''
                             return `${head}\n    ${chips}${note}`
                           })
@@ -1029,12 +1029,12 @@ export const chapter01: Chapter = {
                         return `<svg viewBox="0 0 780 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bucket sort of 88, 808, 8,008 and 8,080: the two-digit bucket holds 88, the three-digit bucket 808, and the four-digit bucket holds 8,008 before 8,080 because at the tens seat 0 is less than 8; the ascending order runs along the arrow below.">
   <defs>
     <marker id="bucket-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
-      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   ${panelSvg}
   ${gapSvg}
-  <line x1="70" y1="224" x2="706" y2="224" stroke="#ea580c" stroke-width="1.5" marker-end="url(#bucket-arrow)"/>
+  <line x1="70" y1="224" x2="706" y2="224" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#bucket-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="254" text-anchor="middle" font-size="14" fill="currentColor" opacity="0.85">ascending order: 88 &lt; 808 &lt; 8,008 &lt; 8,080</text>
 </svg>`
                       })(),
@@ -1064,7 +1064,7 @@ export const chapter01: Chapter = {
                         const seatX = (i: number) => 250 + i * 72
                         const boards = [
                           { label: 'greatest — digits descending', digits: [9, 7, 5, 4, 1, 0], value: '9,75,410', y: 84, colors: [] as string[] },
-                          { label: 'smallest — 1 promoted, 0 after', digits: [1, 0, 4, 5, 7, 9], value: '1,04,579', y: 150, colors: ['#16a34a', '#0f766e'] },
+                          { label: 'smallest — 1 promoted, 0 after', digits: [1, 0, 4, 5, 7, 9], value: '1,04,579', y: 150, colors: ['#2563eb', '#334155'] },
                         ]
                         const boardSvg = boards
                           .map((b) => {
@@ -1075,7 +1075,7 @@ export const chapter01: Chapter = {
                                 return `<rect x="${seatX(i)}" y="${b.y}" width="60" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-opacity="0.45"/>\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${seatX(i) + 30}" y="${b.y + 28}" text-anchor="middle" font-size="20" font-weight="700"${style}>${d}</text>`
                               })
                               .join('\n    ')
-                            return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="${b.y + 27}" font-size="13.5" fill="currentColor" opacity="0.85">${b.label}</text>\n    ${cells}\n    <rect x="684" y="${b.y}" width="100" height="42" rx="7" fill="currentColor" fill-opacity="0.05" stroke="#f59e0b" stroke-opacity="0.9"/>\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="734" y="${b.y + 27}" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">${b.value}</text>`
+                            return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="${b.y + 27}" font-size="13.5" fill="currentColor" opacity="0.85">${b.label}</text>\n    ${cells}\n    <rect x="684" y="${b.y}" width="100" height="42" rx="7" fill="currentColor" fill-opacity="0.05" stroke="#d97706" stroke-opacity="0.9"/>\n    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="734" y="${b.y + 27}" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">${b.value}</text>`
                           })
                           .join('\n    ')
                         const givenChips = [9, 0, 1, 5, 4, 7]
@@ -1088,7 +1088,7 @@ export const chapter01: Chapter = {
   ${givenChips}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="30" y="37" font-size="13" fill="currentColor" opacity="0.72">given digits</text>
   ${boardSvg}
-  <rect x="150" y="216" width="290" height="38" rx="7" fill="#f59e0b"/>
+  <rect x="150" y="216" width="290" height="38" rx="7" fill="#d97706"/>
   <text x="295" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#ffffff">9,75,410 − 1,04,579 = 8,70,831</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="284" text-anchor="middle" font-size="13" fill="currentColor" opacity="0.8">digit sums 26 · 26 · 27 — and 27 = 9 × 3, the rearrangement fingerprint</text>
 </svg>`
@@ -1155,9 +1155,9 @@ export const chapter01: Chapter = {
                               .map((d, j) => {
                                 const hot = j === n.hot
                                 const box = hot
-                                  ? `<rect x="${bx + j * 50}" y="52" width="46" height="42" rx="6" fill="#ea580c" fill-opacity="0.16" stroke="#ea580c" stroke-width="2"/>`
+                                  ? `<rect x="${bx + j * 50}" y="52" width="46" height="42" rx="6" fill="#7c3aed" fill-opacity="0.16" stroke="#7c3aed" stroke-width="2"/>`
                                   : `<rect x="${bx + j * 50}" y="52" width="46" height="42" rx="6" fill="none" stroke="currentColor" stroke-width="1.3" stroke-opacity="0.45"/>`
-                                const glyph = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + j * 50 + 23}" y="81" text-anchor="middle" font-size="19" font-weight="700"${hot ? ' fill="#ea580c"' : ''}>${d}</text>`
+                                const glyph = `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${bx + j * 50 + 23}" y="81" text-anchor="middle" font-size="19" font-weight="700"${hot ? ' fill="#7c3aed"' : ''}>${d}</text>`
                                 return `${box}\n    ${glyph}`
                               })
                               .join('\n    ')
@@ -1167,7 +1167,7 @@ export const chapter01: Chapter = {
                         const stepArrows = [226, 466]
                           .map(
                             (x) =>
-                              `<line x1="${x}" y1="73" x2="${x + 70}" y2="73" stroke="#ea580c" stroke-width="1.5" marker-end="url(#rot-arrow)"/>`
+                              `<line x1="${x}" y1="73" x2="${x + 70}" y2="73" stroke="#7c3aed" stroke-width="1.5" marker-end="url(#rot-arrow)"/>`
                           )
                           .join('\n    ')
                         const stepLabels = [
@@ -1182,13 +1182,13 @@ export const chapter01: Chapter = {
                         return `<svg viewBox="0 0 780 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rotation walk of 257: three place-value boards show 257, 572 and 725 with the digit 7 tinted as it travels from ones to tens to hundreds; 572 minus 257 is 315, which is 9 times 35, and 725 minus 572 is 153, which is 9 times 17; the whole span 725 minus 257 is 468, which is 9 times 52.">
   <defs>
     <marker id="rot-arrow" markerWidth="8" markerHeight="6" refX="6.5" refY="3" orient="auto">
-      <path d="M0,0 L6.5,3 L0,6 Z" fill="#ea580c"/>
+      <path d="M0,0 L6.5,3 L0,6 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   ${boardSvg}
   ${stepArrows}
   ${stepLabels}
-  <rect x="230" y="196" width="330" height="40" rx="7" fill="#f59e0b"/>
+  <rect x="230" y="196" width="330" height="40" rx="7" fill="#d97706"/>
   <text x="395" y="221" text-anchor="middle" font-size="14.5" font-weight="700" fill="#ffffff">largest − smallest: 725 − 257 = 468 = 9 × 52</text>
 </svg>`
                       })(),
@@ -1315,7 +1315,7 @@ export const chapter01: Chapter = {
           svg: `<svg viewBox="0 0 760 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Number line from 40 to 50 showing 43 rounding down to 40 and 47 rounding up to 50 with the midpoint 45 marked">
   <defs>
     <marker id="rl-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto">
-      <path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/>
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/>
     </marker>
   </defs>
   <line x1="70" y1="95" x2="690" y2="95" stroke="currentColor" stroke-width="2"/>
@@ -1325,7 +1325,7 @@ export const chapter01: Chapter = {
     <line x1="194" y1="89" x2="194" y2="101"/>
     <line x1="256" y1="89" x2="256" y2="101"/>
     <line x1="318" y1="89" x2="318" y2="101"/>
-    <line x1="380" y1="85" x2="380" y2="105" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="380" y1="85" x2="380" y2="105" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
     <line x1="442" y1="89" x2="442" y2="101"/>
     <line x1="504" y1="89" x2="504" y2="101"/>
     <line x1="566" y1="89" x2="566" y2="101"/>
@@ -1338,7 +1338,7 @@ export const chapter01: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="194" y="122" opacity="0.7">42</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="122" opacity="0.7">43</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="122" opacity="0.7">44</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="122" font-weight="700" fill="#ea580c">45</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="122" font-weight="700" fill="#7c3aed">45</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442" y="122" opacity="0.7">46</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="504" y="122" opacity="0.7">47</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="566" y="122" opacity="0.7">48</text>
@@ -1348,11 +1348,11 @@ export const chapter01: Chapter = {
   <g>
     <circle cx="256" cy="95" r="5" fill="currentColor"/>
     <circle cx="504" cy="95" r="5" fill="currentColor"/>
-    <path d="M256,88 Q160,34 70,86" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#rl-arrow)"/>
-    <path d="M504,88 Q600,34 690,86" fill="none" stroke="#ea580c" stroke-width="2" marker-end="url(#rl-arrow)"/>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="40" font-size="14" fill="#ea580c" text-anchor="middle">43 rounds down</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="40" font-size="14" fill="#ea580c" text-anchor="middle">47 rounds up</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="152" font-size="13" fill="#ea580c" text-anchor="middle">midpoint 45 — ties round up</text>
+    <path d="M256,88 Q160,34 70,86" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#rl-arrow)"/>
+    <path d="M504,88 Q600,34 690,86" fill="none" stroke="#7c3aed" stroke-width="2" marker-end="url(#rl-arrow)"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="40" font-size="14" fill="#7c3aed" text-anchor="middle">43 rounds down</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="580" y="40" font-size="14" fill="#7c3aed" text-anchor="middle">47 rounds up</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="152" font-size="13" fill="#7c3aed" text-anchor="middle">midpoint 45 — ties round up</text>
   </g>
 </svg>`,
         },
@@ -1440,22 +1440,22 @@ export const chapter01: Chapter = {
     <line x1="80" y1="62" x2="80" y2="78"/>
     <line x1="680" y1="62" x2="680" y2="78"/>
   </g>
-  <line x1="380" y1="56" x2="380" y2="78" stroke="#ea580c" stroke-width="2" stroke-dasharray="4 3"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50" font-size="14" fill="#ea580c" text-anchor="middle">the midpoint 4,850</text>
+  <line x1="380" y1="56" x2="380" y2="78" stroke="#7c3aed" stroke-width="2" stroke-dasharray="4 3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50" font-size="14" fill="#7c3aed" text-anchor="middle">the midpoint 4,850</text>
   <g font-size="14" fill="currentColor" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="94">4,800</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="254" y="94">4,829</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="386" y="94">4,851</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="94">4,900</text>
   </g>
-  <circle cx="254" cy="70" r="5" fill="#16a34a"/>
-  <circle cx="386" cy="70" r="5" fill="#16a34a"/>
-  <g stroke="#16a34a" stroke-width="2" fill="none">
+  <circle cx="254" cy="70" r="5" fill="#2563eb"/>
+  <circle cx="386" cy="70" r="5" fill="#2563eb"/>
+  <g stroke="#2563eb" stroke-width="2" fill="none">
     <line x1="254" y1="104" x2="254" y2="124"/>
     <line x1="386" y1="104" x2="386" y2="124"/>
     <line x1="254" y1="124" x2="386" y2="124"/>
   </g>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="146" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">true gap = 22</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="146" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">true gap = 22</text>
   <path d="M254,62 Q120,108 82,178" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#trap-arrow)"/>
   <path d="M386,62 Q640,108 678,178" fill="none" stroke="#d97706" stroke-width="2" marker-end="url(#trap-arrow)"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="38" font-size="14" fill="#d97706" text-anchor="middle">rounds down</text>
@@ -1471,12 +1471,12 @@ export const chapter01: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="222">4,800</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="680" y="222">4,900</text>
   </g>
-  <g stroke="#ea580c" stroke-width="2" fill="none">
+  <g stroke="#7c3aed" stroke-width="2" fill="none">
     <line x1="80" y1="232" x2="80" y2="248"/>
     <line x1="680" y1="232" x2="680" y2="248"/>
     <line x1="80" y1="248" x2="680" y2="248"/>
   </g>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="270" font-size="14" font-weight="700" fill="#ea580c" text-anchor="middle">gap the subtraction now measures = 100</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="270" font-size="14" font-weight="700" fill="#7c3aed" text-anchor="middle">gap the subtraction now measures = 100</text>
 </svg>`,
         },
         { kind: 'heading', text: 'Overestimates, underestimates, and when to round up on purpose' },
@@ -1628,61 +1628,61 @@ export const chapter01: Chapter = {
                       caption:
                         'The three-way ladder for 6,749, tile by tile. Row 1: nearest ten — deciding digit 9 (orange) forces the kept tens 4 up to 5, ones zeroed: 6,750 (up by 1). Row 2: nearest hundred — deciding digit 4 is below 5, so the kept 7 stands and the tail zeros: 6,700 (down 49). Row 3: nearest thousand — deciding digit 7 steps the 6 up: 7,000 (up 251). One glance at one orange tile settles each row.',
                       svg: `<svg viewBox="0 0 860 322" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Rounding ladder for 6,749: to the nearest ten the deciding digit 9 steps the tens up to 6,750; to the nearest hundred the deciding digit 4 keeps 6,700; to the nearest thousand the deciding digit 7 steps 6 up to 7,000.">
-  <defs><marker id="lad-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <defs><marker id="lad-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/></marker></defs>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="62.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="81.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest ten</text>
   <rect x="210" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="233.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
   <rect x="264" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="287.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">7</text>
-  <rect x="318" y="38" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="318" y="38" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="341.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">4</text>
-  <rect x="372" y="38" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <rect x="372" y="38" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">9</text>
-  <line x1="452" y1="65.0" x2="502" y2="65.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <line x1="452" y1="65.0" x2="502" y2="65.0" stroke="#7c3aed" stroke-width="2" marker-end="url(#lad-arrow)"/>
   <rect x="512" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
   <rect x="566" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="589.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">7</text>
-  <rect x="620" y="38" width="46" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <rect x="620" y="38" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="643.0" y="70.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">5</text>
   <rect x="674" y="38" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="697.0" y="70.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="63.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">moves up by 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="82.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds up</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="63.0" font-size="13" font-weight="700" fill="#1e293b" text-anchor="end">moves up by 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="82.0" font-size="12.5" fill="#7c3aed" text-anchor="end">rounds up</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="158.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="177.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest hundred</text>
   <rect x="210" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="233.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
-  <rect x="264" y="134" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="264" y="134" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="287.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
-  <rect x="318" y="134" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <rect x="318" y="134" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="341.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">4</text>
   <rect x="372" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">9</text>
-  <line x1="452" y1="161.0" x2="502" y2="161.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <line x1="452" y1="161.0" x2="502" y2="161.0" stroke="#7c3aed" stroke-width="2" marker-end="url(#lad-arrow)"/>
   <rect x="512" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">6</text>
-  <rect x="566" y="134" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="566" y="134" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="589.0" y="166.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
   <rect x="620" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="643.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
   <rect x="674" y="134" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="697.0" y="166.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="159.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">stays (down 49)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="178.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds down</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="159.0" font-size="13" font-weight="700" fill="#1e293b" text-anchor="end">stays (down 49)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="178.0" font-size="12.5" fill="#7c3aed" text-anchor="end">rounds down</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="254.0" font-size="14" fill="currentColor" text-anchor="middle" opacity="0.85">to the</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="273.0" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">nearest thousand</text>
-  <rect x="210" y="230" width="46" height="46" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+  <rect x="210" y="230" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="233.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">6</text>
-  <rect x="264" y="230" width="46" height="46" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.6"/>
+  <rect x="264" y="230" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="287.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
   <rect x="318" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="341.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">4</text>
   <rect x="372" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.55"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">9</text>
-  <line x1="452" y1="257.0" x2="502" y2="257.0" stroke="#ea580c" stroke-width="2" marker-end="url(#lad-arrow)"/>
-  <rect x="512" y="230" width="46" height="46" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+  <line x1="452" y1="257.0" x2="502" y2="257.0" stroke="#7c3aed" stroke-width="2" marker-end="url(#lad-arrow)"/>
+  <rect x="512" y="230" width="46" height="46" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.6"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535.0" y="262.0" font-size="19" font-weight="700" fill="currentColor" text-anchor="middle">7</text>
   <rect x="566" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="589.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
@@ -1690,8 +1690,8 @@ export const chapter01: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="643.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
   <rect x="674" y="230" width="46" height="46" rx="8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-opacity="0.45"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="697.0" y="262.0" font-size="19" font-weight="400" fill="currentColor" text-anchor="middle">0</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="255.0" font-size="13" font-weight="700" fill="#166534" text-anchor="end">steps up by 251</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="274.0" font-size="12.5" fill="#ea580c" text-anchor="end">rounds up</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="255.0" font-size="13" font-weight="700" fill="#1e293b" text-anchor="end">steps up by 251</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="842" y="274.0" font-size="12.5" fill="#7c3aed" text-anchor="end">rounds up</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430.0" y="310" font-size="13" fill="currentColor" text-anchor="middle">amber tile = the kept place · orange tile = the deciding digit · green tile = the digit that stepped up</text>
   </svg>`,
                     },
@@ -1732,17 +1732,17 @@ export const chapter01: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="410.0" y="228" font-size="13" fill="currentColor" text-anchor="middle">1,300</text>
   <line x1="690.0" y1="198" x2="690.0" y2="210" stroke="currentColor" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="690.0" y="228" font-size="13" fill="currentColor" text-anchor="middle">1,400</text>
-  <line x1="390.4" y1="34" x2="390.4" y2="204" stroke="#166534" stroke-width="2" stroke-dasharray="6 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400.4" y="44" font-size="14" font-weight="700" fill="#166534">the requirement: 1,293 students</text>
-  <rect x="130" y="61.0" width="182.0" height="34" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <line x1="390.4" y1="34" x2="390.4" y2="204" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400.4" y="44" font-size="14" font-weight="700" fill="#1e293b">the requirement: 1,293 students</text>
+  <rect x="130" y="61.0" width="182.0" height="34" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="83" font-size="14" font-weight="700" fill="currentColor">23 buses seat 1,265</text>
   <line x1="312.0" y1="54" x2="312.0" y2="102" stroke="#dc2626" stroke-width="2"/>
   <path d="M312.0,48 L312.0,38 L390.4,38 L390.4,48" fill="none" stroke="#dc2626" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="130" y="32" font-size="13.5" font-weight="700" fill="#dc2626">short 28 — a failure</text>
-  <rect x="130" y="131.0" width="336.0" height="34" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="130" y="131.0" width="336.0" height="34" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="153" font-size="14" font-weight="700" fill="currentColor">24 buses seat 1,320</text>
-  <path d="M390.4,118 L390.4,108 L466.0,108 L466.0,118" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428.2" y="102" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">spare 27 — everyone seated</text>
+  <path d="M390.4,118 L390.4,108 L466.0,108 L466.0,118" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="428.2" y="102" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">spare 27 — everyone seated</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380.0" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">scale zoomed to 1,200–1,400 so the 28-student shortfall stays visible; the bracket bars start at the 1,200 gridline</text>
   </svg>`,
                     },
@@ -1788,22 +1788,22 @@ export const chapter01: Chapter = {
                       caption:
                         'The wallet ladder for the ₹249 + ₹375 + ₹89 + ₹1,299 bill, on a zoomed axis. The dashed green line is the exact total, 2,012. The nearest-grain estimate (2,040) happens to clear this particular bill by 28 — but only by luck of the digits, because estimates straddle the truth. Rounding every price up gives 2,100, which clears it by 88 no matter what the digits do: that is the guaranteed-safe figure.',
                       svg: `<svg viewBox="0 0 780 256" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wallet ladder on a zoomed axis: the exact bill is 2,012; the nearest-grain estimate 2,040 clears it by 28 only by luck; rounding every price up gives 2,100, which is guaranteed safe by 88.">
-  <line x1="273.1" y1="30" x2="273.1" y2="206" stroke="#166534" stroke-width="2" stroke-dasharray="6 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="273.1" y="22" font-size="13.5" font-weight="700" fill="#166534" text-anchor="middle">the bill: ₹2,012</text>
+  <line x1="273.1" y1="30" x2="273.1" y2="206" stroke="#1e293b" stroke-width="2" stroke-dasharray="6 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="273.1" y="22" font-size="13.5" font-weight="700" fill="#1e293b" text-anchor="middle">the bill: ₹2,012</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="60" font-size="14" fill="currentColor" text-anchor="end">exact total</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="77" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,012</text>
-  <rect x="236" y="47.0" width="37.1" height="30" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
-  <line x1="273.1" y1="42.0" x2="273.1" y2="82.0" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="236" y="47.0" width="37.1" height="30" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
+  <line x1="273.1" y1="42.0" x2="273.1" y2="82.0" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="283.1" y="67" font-size="13" font-weight="700" fill="currentColor">the bill, to the rupee</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="108" font-size="14" fill="currentColor" text-anchor="end">nearest-grain estimate</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="125" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,040</text>
-  <rect x="236" y="95.0" width="123.7" height="30" rx="7" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
-  <line x1="359.7" y1="90.0" x2="359.7" y2="130.0" stroke="#ea580c" stroke-width="2"/>
+  <rect x="236" y="95.0" width="123.7" height="30" rx="7" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.8"/>
+  <line x1="359.7" y1="90.0" x2="359.7" y2="130.0" stroke="#7c3aed" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="369.7" y="115" font-size="13" font-weight="700" fill="currentColor">clears this bill by 28 — luck of the digits</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="156" font-size="14" fill="currentColor" text-anchor="end">round-everything-up</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="204" y="173" font-size="13" fill="currentColor" text-anchor="end" font-weight="700">2,100</text>
-  <rect x="236" y="143.0" width="309.3" height="30" rx="7" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="545.3" y1="138.0" x2="545.3" y2="178.0" stroke="#16a34a" stroke-width="2"/>
+  <rect x="236" y="143.0" width="309.3" height="30" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="545.3" y1="138.0" x2="545.3" y2="178.0" stroke="#2563eb" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="555.3" y="163" font-size="13" font-weight="700" fill="currentColor">clears it by 88 — guaranteed safe</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380.0" y="248" font-size="12.5" fill="currentColor" text-anchor="middle">scale zoomed to 2,000–2,150; bars start at the 2,000 gridline — direction of the error, not its size, is what "wallet-safe" means</text>
   </svg>`,
@@ -1829,46 +1829,46 @@ export const chapter01: Chapter = {
                       caption:
                         'The worst case, lived out strip by strip. Each of 150, 250, 350 and 450 sits exactly on its midpoint (amber dot) and the ties-round-up convention sends each up by the full 50 (orange arrow): 200, 300, 400, 500. Summing, the true total 1,200 becomes 1,400 — an error of exactly 200, the guaranteed ceiling 4 × 50 reached precisely. No four hundred-rounded numbers can mislead you by more.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four midpoint numbers 150, 250, 350 and 450, each sitting exactly on the midpoint of its hundred and rounding up by 50 to 200, 300, 400 and 500; the exact sum 1,200 becomes 1,400 — an error of exactly 200, the guaranteed bound attained.">
-  <defs><marker id="bd-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#ea580c"/></marker></defs>
+  <defs><marker id="bd-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#7c3aed"/></marker></defs>
   <line x1="170" y1="44" x2="560" y2="44" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="37" x2="170" y2="51" stroke="currentColor" stroke-width="2"/>
   <line x1="560" y1="37" x2="560" y2="51" stroke="currentColor" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="49" font-size="13.5" fill="currentColor" text-anchor="end">100</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="49" font-size="13.5" fill="currentColor">200</text>
-  <circle cx="365" cy="44" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="365" cy="44" r="5.5" fill="#d97706" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="32" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">150</text>
-  <line x1="373" y1="58" x2="556" y2="58" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="76" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="373" y1="58" x2="556" y2="58" stroke="#7c3aed" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="76" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">+50</text>
   <line x1="170" y1="98" x2="560" y2="98" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="91" x2="170" y2="105" stroke="currentColor" stroke-width="2"/>
   <line x1="560" y1="91" x2="560" y2="105" stroke="currentColor" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="103" font-size="13.5" fill="currentColor" text-anchor="end">200</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="103" font-size="13.5" fill="currentColor">300</text>
-  <circle cx="365" cy="98" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="365" cy="98" r="5.5" fill="#d97706" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">250</text>
-  <line x1="373" y1="112" x2="556" y2="112" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="130" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="373" y1="112" x2="556" y2="112" stroke="#7c3aed" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="130" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">+50</text>
   <line x1="170" y1="152" x2="560" y2="152" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="145" x2="170" y2="159" stroke="currentColor" stroke-width="2"/>
   <line x1="560" y1="145" x2="560" y2="159" stroke="currentColor" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="157" font-size="13.5" fill="currentColor" text-anchor="end">300</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="157" font-size="13.5" fill="currentColor">400</text>
-  <circle cx="365" cy="152" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="365" cy="152" r="5.5" fill="#d97706" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="140" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">350</text>
-  <line x1="373" y1="166" x2="556" y2="166" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="184" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
+  <line x1="373" y1="166" x2="556" y2="166" stroke="#7c3aed" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="184" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">+50</text>
   <line x1="170" y1="206" x2="560" y2="206" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="199" x2="170" y2="213" stroke="currentColor" stroke-width="2"/>
   <line x1="560" y1="199" x2="560" y2="213" stroke="currentColor" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="211" font-size="13.5" fill="currentColor" text-anchor="end">400</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="211" font-size="13.5" fill="currentColor">500</text>
-  <circle cx="365" cy="206" r="5.5" fill="#f59e0b" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="365" cy="206" r="5.5" fill="#d97706" stroke="#d97706" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="194" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">450</text>
-  <line x1="373" y1="220" x2="556" y2="220" stroke="#ea580c" stroke-width="2" marker-end="url(#bd-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="238" font-size="12.5" font-weight="700" fill="#ea580c" text-anchor="middle">+50</text>
-  <rect x="170" y="254" width="490" height="40" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+  <line x1="373" y1="220" x2="556" y2="220" stroke="#7c3aed" stroke-width="2" marker-end="url(#bd-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="238" font-size="12.5" font-weight="700" fill="#7c3aed" text-anchor="middle">+50</text>
+  <rect x="170" y="254" width="490" height="40" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="279" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">150+250+350+450 = 1,200 &#160;→&#160; 200+300+400+500 = 1,400</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="316" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">error = 1,400 − 1,200 = 200 — the bound 4 × 50, attained exactly</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="316" font-size="14" font-weight="700" fill="#1e293b" text-anchor="middle">error = 1,400 − 1,200 = 200 — the bound 4 × 50, attained exactly</text>
   </svg>`,
                     },
                   ],
@@ -1898,48 +1898,48 @@ export const chapter01: Chapter = {
                       caption:
                         'Round-half-to-even, tie by tie. The amber dots are the midpoints 15, 25, 35, 45; the teal tick marks the even neighbour each tie must go to. So 15 and 35 step right (+5, +5) while 25 and 45 step left (−5, −5) — the errors cancel in pairs and sum to 0, where the school rule\'s four ties would all add +5. That cancellation is why IEEE 754 arithmetic can round billions of times without drifting upward.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Round-half-to-even on the four midpoint ties: 15 goes right to 20 (error +5), 25 goes left to 20 (error -5), 35 goes right to 40 (error +5), 45 goes left to 40 (error -5); the errors cancel in pairs and sum to zero.">
-  <defs><marker id="he-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#0f766e"/></marker></defs>
+  <defs><marker id="he-arrow" markerWidth="9" markerHeight="7" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 Z" fill="#334155"/></marker></defs>
   <line x1="170" y1="44" x2="560" y2="44" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="37" x2="170" y2="51" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <line x1="560" y1="37" x2="560" y2="51" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-  <circle cx="365" cy="44" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="365" cy="44" r="5.5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="32" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">15</text>
-  <line x1="560" y1="35" x2="560" y2="53" stroke="#0f766e" stroke-width="1.8"/>
-  <line x1="373" y1="58" x2="556" y2="58" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="76" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
+  <line x1="560" y1="35" x2="560" y2="53" stroke="#334155" stroke-width="1.8"/>
+  <line x1="373" y1="58" x2="556" y2="58" stroke="#334155" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="76" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">+5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="49" font-size="13.5" fill="currentColor" text-anchor="end">10</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="49" font-size="13.5" fill="currentColor">20</text>
   <line x1="170" y1="98" x2="560" y2="98" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="91" x2="170" y2="105" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <line x1="560" y1="91" x2="560" y2="105" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-  <circle cx="365" cy="98" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="365" cy="98" r="5.5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="86" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">25</text>
-  <line x1="170" y1="89" x2="170" y2="107" stroke="#0f766e" stroke-width="1.8"/>
-  <line x1="357" y1="112" x2="174" y2="112" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="130" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
+  <line x1="170" y1="89" x2="170" y2="107" stroke="#334155" stroke-width="1.8"/>
+  <line x1="357" y1="112" x2="174" y2="112" stroke="#334155" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="130" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">-5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="103" font-size="13.5" fill="currentColor" text-anchor="end">20</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="103" font-size="13.5" fill="currentColor">30</text>
   <line x1="170" y1="152" x2="560" y2="152" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="145" x2="170" y2="159" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <line x1="560" y1="145" x2="560" y2="159" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-  <circle cx="365" cy="152" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="365" cy="152" r="5.5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="140" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">35</text>
-  <line x1="560" y1="143" x2="560" y2="161" stroke="#0f766e" stroke-width="1.8"/>
-  <line x1="373" y1="166" x2="556" y2="166" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="184" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">+5</text>
+  <line x1="560" y1="143" x2="560" y2="161" stroke="#334155" stroke-width="1.8"/>
+  <line x1="373" y1="166" x2="556" y2="166" stroke="#334155" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="462" y="184" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">+5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="157" font-size="13.5" fill="currentColor" text-anchor="end">30</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="157" font-size="13.5" fill="currentColor">40</text>
   <line x1="170" y1="206" x2="560" y2="206" stroke="currentColor" stroke-width="2"/>
   <line x1="170" y1="199" x2="170" y2="213" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
   <line x1="560" y1="199" x2="560" y2="213" stroke="currentColor" stroke-width="1.6" opacity="0.55"/>
-  <circle cx="365" cy="206" r="5.5" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+  <circle cx="365" cy="206" r="5.5" fill="#e2e8f0" stroke="#7c3aed" stroke-width="2"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="365" y="194" font-size="13.5" font-weight="700" fill="currentColor" text-anchor="middle">45</text>
-  <line x1="170" y1="197" x2="170" y2="215" stroke="#0f766e" stroke-width="1.8"/>
-  <line x1="357" y1="220" x2="174" y2="220" stroke="#0f766e" stroke-width="2" marker-end="url(#he-arrow)"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="238" font-size="12.5" font-weight="700" fill="#0f766e" text-anchor="middle">-5</text>
+  <line x1="170" y1="197" x2="170" y2="215" stroke="#334155" stroke-width="1.8"/>
+  <line x1="357" y1="220" x2="174" y2="220" stroke="#334155" stroke-width="2" marker-end="url(#he-arrow)"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="268" y="238" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">-5</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160" y="211" font-size="13.5" fill="currentColor" text-anchor="end">40</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="211" font-size="13.5" fill="currentColor">50</text>
-  <rect x="170" y="254" width="490" height="40" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="1.8"/>
+  <rect x="170" y="254" width="490" height="40" rx="8" fill="#e2e8f0" stroke="#334155" stroke-width="1.8"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="279" font-size="14.5" font-weight="700" fill="currentColor" text-anchor="middle">+5 &#160;− 5 &#160;+5 &#160;− 5 &#160;=&#160; 0 — the midpoint drift cancels in pairs</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="415" y="316" font-size="13.5" fill="currentColor" text-anchor="middle">teal tick = the even neighbour the tie goes to · compare the school rule, where all four errors are +5</text>
   </svg>`,

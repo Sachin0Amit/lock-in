@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cK = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cK = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fK = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4KSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -41,13 +41,13 @@ export const lessonPf405: Lesson = {
     { kind: 'figure', caption: 'The inclined plane at 37°: the 100 N weight of the 10 kg block splits into 60 N along the plane and 80 N into it, with the 80 N normal reaction and the up-slope friction completing the picture.', svg: pf4KSvg(700, 460, 'Master figure: a 10 kg block on a 37 degree incline, its 100 N weight resolved into 60 N along the plane and 80 N into it, normal reaction 80 N perpendicular to the surface, friction arrow up the plane', [
       pf4KTxt(350, 30, 'The inclined plane: gravity, resolved', 17, cK.tealInk, 'middle', '700'),
       pf4KTxt(350, 52, '10 kg block on a 37° plane — mg = 100 N splits into 60 N along and 80 N into the surface', 11.5, cK.ink, 'middle'),
-      `<polygon points="110,380 470,110 470,380" fill="#ffedd5" opacity="0.55"/>`,
+      `<polygon points="110,380 470,110 470,380" fill="#e2e8f0" opacity="0.55"/>`,
       pf4KLine(110, 380, 470, 110, cK.ink, 3),
       pf4KLine(470, 110, 470, 380, cK.ink, 3),
       pf4KLine(110, 380, 470, 380, cK.ink, 3),
       `<polyline points="165,380 162,363 154,347" fill="none" stroke="${cK.ink}" stroke-width="1.5"/>`,
       pf4KTxt(185, 368, '37°', 11.5, cK.ink, 'start'),
-      `<polygon points="302,236 350,200 330,173 282,209" fill="#fef3c7" stroke="${cK.ink}" stroke-width="2"/>`,
+      `<polygon points="302,236 350,200 330,173 282,209" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
       pf4KArrow(306, 191, 258, 127, cK.teal, 3),
       pf4KTxt(246, 128, 'N = 80 N', 11.5, cK.tealInk, 'end'),
       pf4KArrow(354, 185, 402, 149, cK.orange, 3),
@@ -308,14 +308,14 @@ export const lessonPf405: Lesson = {
         { q: 'Two blocks are stacked on a perfectly smooth 37° incline and released (g = 10 m/s²). Using the friction-existence law, explain why the contact friction between them is zero, and state their common acceleration.', solution: ['Split: on a smooth incline, any body slides at $g\\sin 37^\\circ = 6$ m/s² — the mass cancels in $a = g\\sin\\theta$.', 'Take the law: contact friction exists exactly when the two bodies would otherwise accelerate differently.', 'So, each block\'s would-be acceleration is 6 m/s² down-slope — a perfect match — leaving no impending relative motion to resist.', 'Hence the contact force between them is purely normal, and its friction component is exactly zero.', 'Check: roughen the incline and the would-be accelerations would differ; only then would friction appear to hold the pair together.'], answer: 'contact friction = 0; both slide at 6 m/s²', figures: [{ caption: 'The stacked pair on a smooth 37° incline: both blocks accelerate at 6 m/s² with zero contact friction between them.', svg: pf4KSvg(380, 300, 'Two blocks stacked on a smooth 37 degree incline: both slide together at 6 m/s², and the contact friction between them is zero because their accelerations would match anyway', [
           pf4KTxt(190, 28, 'Stacked pair on a smooth 37° incline', 12.5, cK.tealInk, 'middle', '700'),
           pf4KTxt(190, 48, 'both slide together at 6 m/s² — the contact stays quiet', 10.5, cK.ink, 'middle'),
-          `<polygon points="60,250 340,250 340,40" fill="#ffedd5" opacity="0.55"/>`,
+          `<polygon points="60,250 340,250 340,40" fill="#e2e8f0" opacity="0.55"/>`,
           pf4KLine(60, 250, 340, 40, cK.ink, 3),
           pf4KLine(340, 40, 340, 250, cK.ink, 3),
           pf4KLine(60, 250, 340, 250, cK.ink, 3),
           `<polyline points="100,250 98,237 92,226" fill="none" stroke="${cK.ink}" stroke-width="1.5"/>`,
           pf4KTxt(118, 239, '37°', 11, cK.ink, 'start'),
-          `<polygon points="172,166 220,130 204,109 156,145" fill="#ffedd5" stroke="${cK.ink}" stroke-width="2"/>`,
-          `<polygon points="166,138 195,116 183,100 154,122" fill="#fef3c7" stroke="${cK.ink}" stroke-width="2"/>`,
+          `<polygon points="172,166 220,130 204,109 156,145" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
+          `<polygon points="166,138 195,116 183,100 154,122" fill="#e2e8f0" stroke="${cK.ink}" stroke-width="2"/>`,
           pf4KTxt(188, 141, 'B', 11, cK.ink, 'middle'),
           pf4KTxt(175, 122, 'A', 11, cK.ink, 'middle'),
           pf4KArrow(152, 126, 116, 153, cK.teal, 3),

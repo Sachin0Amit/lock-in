@@ -118,10 +118,14 @@ pcheck('B21 global id uniqueness (pol- ids appear nowhere else)', idClash === ''
 
 /* palette + escape hygiene on the shipped file */
 const chSrc = await Bun.file(new URL('../src/data/library/books/humanities/political-science/ch-01.ts', import.meta.url).pathname).text()
-const retired = ['#3f6212', '#365314', '#6b7a52', '#b45309', '#9a6b2f', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#7c5a2e']
+/* RUN 7 rider: B22 aligned to the DLD slate census (the 2284c81f law the chapter
+ * was assembled under — the 11 library-wide hexes, byte-honest per role; the
+ * old blue-ban regex flagged the slate's own #2563eb structure stroke). */
+const slate = new Set(['#1e293b', '#334155', '#64748b', '#94a3b8', '#e2e8f0', '#059669', '#2563eb', '#7c3aed', '#d97706', '#dc2626', '#ffffff'])
+const retired = ['#3f6212', '#365314', '#6b7a72', '#b45309', '#9a6b2f', '#4d7c0f', '#1f5c4d', '#123f35', '#7c2d12', '#9a3412', '#fdf8ef', '#f5eddd', '#d8d2c2', '#b9c6bd', '#b9c4bd', '#7c5a2e']
 const hexes = [...chSrc.matchAll(/#[0-9a-fA-F]{6}/g)].map((m) => m[0].toLowerCase())
-const badHex = hexes.filter((h) => retired.includes(h) || /^(#0000ff|#1e40af|#3b82f6|#6366f1|#2563eb|#4f46e5|#1d4ed8|#4338ca)/.test(h))
-pcheck('B22 no retired hexes, no blue/indigo in the shipped chapter', badHex.length === 0, [...new Set(badHex)].join(','))
+const badHex = hexes.filter((h) => !slate.has(h) || retired.includes(h))
+pcheck('B22 the DLD slate 11-hex census byte-honest (no strays, no retired hexes)', badHex.length === 0, [...new Set(badHex)].join(','))
 const loneBackslash = [...chSrc.matchAll(/(?<!\\)\\u[0-9a-fA-F]{4}|(?<!\\)\\[a-zA-Z]+/g)]
   .map((m) => m[0])
   .filter((tok) => !/^\\u[0-9a-fA-F]{4}$/.test(tok) && !tok.startsWith('\\n') && !tok.startsWith('\\t'))

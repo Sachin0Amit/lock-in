@@ -1,0 +1,1199 @@
+Section 3.7
+long P(long x)
+x in %rdi
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+16
+17
+18
+19
+20
+
+P:
+pushq
+pushq
+pushq
+pushq
+pushq
+pushq
+subq
+movq
+leaq
+leaq
+leaq
+leaq
+leaq
+leaq
+movq
+leaq
+movq
+movl
+call
+
+%r15
+%r14
+%r13
+%r12
+%rbp
+%rbx
+$24, %rsp
+%rdi, %rbx
+1(%rdi), %r15
+2(%rdi), %r14
+3(%rdi), %r13
+4(%rdi), %r12
+5(%rdi), %rbp
+6(%rdi), %rax
+%rax, (%rsp)
+7(%rdi), %rdx
+%rdx, 8(%rsp)
+$0, %eax
+Q
+
+. . .
+
+A. Identify which local values get stored in callee-saved registers.
+B. Identify which local values get stored on the stack.
+C. Explain why the program could not store all of the local values in calleesaved registers.
+
+3.7.6 Recursive Procedures
+The conventions we have described for using the registers and the stack allow
+x86-64 procedures to call themselves recursively. Each procedure call has its own
+private space on the stack, and so the local variables of the multiple outstanding
+calls do not interfere with one another. Furthermore, the stack discipline naturally
+provides the proper policy for allocating local storage when the procedure is called
+and deallocating it before returning.
+Figure 3.35 shows both the C code and the generated assembly code for a
+recursive factorial function. We can see that the assembly code uses register %rbx
+to hold the parameter n, after first saving the existing value on the stack (line 2)
+and later restoring the value before returning (line 11). Due to the stack discipline,
+and the register-saving conventions, we can be assured that when the recursive call
+to rfact(n-1) returns (line 9) that (1) the result of the call will be held in register
+
+Procedures
+
+289
+
+290
+
+Chapter 3
+
+Machine-Level Representation of Programs
+
+(a) C code
+
+long rfact(long n)
+{
+long result;
+if (n <= 1)
+result = 1;
+else
+result = n * rfact(n-1);
+return result;
+}
+(b) Generated assembly code
+long rfact(long n)
+n in %rdi
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+
+rfact:
+pushq
+movq
+movl
+cmpq
+jle
+leaq
+call
+imulq
+.L35:
+popq
+ret
+
+%rbx
+%rdi, %rbx
+$1, %eax
+$1, %rdi
+.L35
+-1(%rdi), %rdi
+rfact
+%rbx, %rax
+%rbx
+
+Save %rbx
+Store n in callee-saved register
+Set return value = 1
+Compare n:1
+If <=, goto done
+Compute n-1
+Call rfact(n-1)
+Multiply result by n
+done:
+Restore %rbx
+Return
+
+Figure 3.35 Code for recursive factorial program. The standard procedure handling
+mechanisms suffice for implementing recursive functions.
+
+%rax, and (2) the value of argument n will held in register %rbx. Multiplying these
+two values then computes the desired result.
+We can see from this example that calling a function recursively proceeds just
+like any other function call. Our stack discipline provides a mechanism where
+each invocation of a function has its own private storage for state information
+(saved values of the return location and callee-saved registers). If need be, it
+can also provide storage for local variables. The stack discipline of allocation and
+deallocation naturally matches the call-return ordering of functions. This method
+of implementing function calls and returns even works for more complex patterns,
+including mutual recursion (e.g., when procedure P calls Q, which in turn calls P).
+
+Practice Problem 3.35 (solution page 376)
+For a C function having the general structure
+
+Section 3.8
+
+long rfun(unsigned long x) {
+if (
+)
+return
+;
+unsigned long nx =
+long rv = rfun(nx);
+return
+;
+}
+
+Array Allocation and Access
+
+;
+
+gcc generates the following assembly code:
+long rfun(unsigned long x)
+x in %rdi
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+
+rfun:
+pushq
+movq
+movl
+testq
+je
+shrq
+call
+addq
+.L2:
+popq
+ret
+
+%rbx
+%rdi, %rbx
+$0, %eax
+%rdi, %rdi
+.L2
+$2, %rdi
+rfun
+%rbx, %rax
+%rbx
+
+A. What value does rfun store in the callee-saved register %rbx?
+B. Fill in the missing expressions in the C code shown above.
+
+3.8 Array Allocation and Access
+Arrays in C are one means of aggregating scalar data into larger data types. C
+uses a particularly simple implementation of arrays, and hence the translation
+into machine code is fairly straightforward. One unusual feature of C is that we
+can generate pointers to elements within arrays and perform arithmetic with these
+pointers. These are translated into address computations in machine code.
+Optimizing compilers are particularly good at simplifying the address computations used by array indexing. This can make the correspondence between the C
+code and its translation into machine code somewhat difficult to decipher.
+
+3.8.1 Basic Principles
+For data type T and integer constant N , consider a declaration of the form
+T A[N];
+
+291
+
+292
+
+Chapter 3
+
+Machine-Level Representation of Programs
+
+Let us denote the starting location as xA. The declaration has two effects. First,
+it allocates a contiguous region of L . N bytes in memory, where L is the size (in
+bytes) of data type T . Second, it introduces an identifier A that can be used as
+a pointer to the beginning of the array. The value of this pointer will be xA. The
+array elements can be accessed using an integer index ranging between 0 and N −1.
+Array element i will be stored at address xA + L . i.
+As examples, consider the following declarations:
+char
+A[12];
+char
+*B[8];
+int
+C[6];
+double *D[5];
+
+These declarations will generate arrays with the following parameters:
+Array
+
+Element size
+
+Total size
+
+Start address
+
+Element i
+
+A
+B
+C
+D
+
+1
+8
+4
+8
+
+12
+64
+24
+40
+
+xA
+xB
+xC
+xD
+
+xA + i
+xB + 8i
+xC + 4i
+xD + 8i
+
+Array A consists of 12 single-byte (char) elements. Array C consists of 6 integers,
+each requiring 4 bytes. B and D are both arrays of pointers, and hence the array
+elements are 8 bytes each.
+The memory referencing instructions of x86-64 are designed to simplify array
+access. For example, suppose E is an array of values of type int and we wish to
+evaluate E[i], where the address of E is stored in register %rdx and i is stored in
+register %rcx. Then the instruction
+movl (%rdx,%rcx,4),%eax
+
+will perform the address computation xE + 4i, read that memory location, and
+copy the result to register %eax. The allowed scaling factors of 1, 2, 4, and 8 cover
+the sizes of the common primitive data types.
+
+Practice Problem 3.36 (solution page 377)
+Consider the following declarations:
+int
+P[5];
+short Q[2];
+int
+**R[9];
+double *S[10];
+short *T[2];
+
+Fill in the following table describing the element size, the total size, and the
+address of element i for each of these arrays.
+
+Section 3.8
+
+Array
+
+Element size
+
+Total size
+
+Start address
+
+Array Allocation and Access
+
+Element i
+
+xP
+xQ
+xR
+xS
+xT
+
+P
+Q
+R
+S
+T
+
+3.8.2 Pointer Arithmetic
+C allows arithmetic on pointers, where the computed value is scaled according to
+the size of the data type referenced by the pointer. That is, if p is a pointer to data
+of type T , and the value of p is xp, then the expression p+i has value xp + L . i,
+where L is the size of data type T .
+The unary operators ‘&’ and ‘*’ allow the generation and dereferencing of
+pointers. That is, for an expression Expr denoting some object, &Expr is a pointer
+giving the address of the object. For an expression AExpr denoting an address,
+*AExpr gives the value at that address. The expressions Expr and *&Expr are
+therefore equivalent. The array subscripting operation can be applied to both
+arrays and pointers. The array reference A[i] is identical to the expression *(A+i).
+It computes the address of the ith array element and then accesses this memory
+location.
+Expanding on our earlier example, suppose the starting address of integer
+array E and integer index i are stored in registers %rdx and %rcx, respectively.
+The following are some expressions involving E. We also show an assembly-code
+implementation of each expression, with the result being stored in either register
+%eax (for data) or register %rax (for pointers).
+Expression
+
+Type
+
+Value
+
+Assembly code
+
+E
+E[0]
+E[i]
+&E[2]
+E+i-1
+*(E+i-3)
+&E[i]-E
+
+int *
+int
+int
+int *
+int *
+int
+long
+
+xE
+M[xE ]
+M[xE + 4i]
+xE + 8
+xE + 4i − 4
+M[xE + 4i − 12]
+i
+
+movl %rdx,%rax
+movl (%rdx),%eax
+movl (%rdx,%rcx,4),%eax
+leaq 8(%rdx),%rax
+leaq -4(%rdx,%rcx,4),%rax
+movl -12(%rdx,%rcx,4),%eax
+movq %rcx,%rax
+
+In these examples, we see that operations that return array values have type
+int, and hence involve 4-byte operations (e.g., movl) and registers (e.g., %eax).
+Those that return pointers have type int *, and hence involve 8-byte operations
+(e.g., leaq) and registers (e.g., %rax). The final example shows that one can
+compute the difference of two pointers within the same data structure, with the
+result being data having type long and value equal to the difference of the two
+addresses divided by the size of the data type.
+
+293
+
+294
+
+Chapter 3
+
+Machine-Level Representation of Programs
+
+Practice Problem 3.37 (solution page 377)
+Suppose xP, the address of short integer array P, and long integer index i are stored
+in registers %rdx and %rcx, respectively. For each of the following expressions, give
+its type, a formula for its value, and an assembly-code implementation. The result
+should be stored in register %rax if it is a pointer and register element %ax if it has
+data type short.
+Expression
+
+Type
+
+Value
+
+Assembly code
+
+P[1]
+P+3+i
+P[i * 6 - 5]
+P[2]
+&P[i + 2]
+
+3.8.3 Nested Arrays
+The general principles of array allocation and referencing hold even when we
+create arrays of arrays. For example, the declaration
+int A[5][3];
+
+is equivalent to the declaration
+typedef int row3_t[3];
+row3_t A[5];
+
+Data type row3_t is defined to be an array of three integers. Array A contains five
+such elements, each requiring 12 bytes to store the three integers. The total array
+size is then 4 . 5 . 3 = 60 bytes.
+Array A can also be viewed as a two-dimensional array with five rows and
+three columns, referenced as A[0][0] through A[4][2]. The array elements are
+ordered in memory in row-major order, meaning all elements of row 0, which
+can be written A[0], followed by all elements of row 1 (A[1]), and so on. This is
+illustrated in Figure 3.36.
+This ordering is a consequence of our nested declaration. Viewing A as an
+array of five elements, each of which is an array of three int’s, we first have A[0],
+followed by A[1], and so on.
+To access elements of multidimensional arrays, the compiler generates code to
+compute the offset of the desired element and then uses one of the mov instructions
+with the start of the array as the base address and the (possibly scaled) offset as
+an index. In general, for an array declared as
+T D[R][C];
+
+array element D[i][j] is at memory address
+&D[i][j] = xD + L(C . i + j )
+
+(3.1)
+
+Section 3.8
+
+Figure 3.36
+Elements of array in
+row-major order.
+
+Row
+
+Element
+
+Array Allocation and Access
+
+Address
+
+xA
+
+A[0] A[0][0]
+A[0][1]
+
+xA + 4
+
+A[0][2]
+
+xA + 8
+
+A[1] A[1][0]
+
+xA + 12
+
+A[1][1]
+
+xA + 16
+
+A[1][2]
+
+xA + 20
+
+A[2] A[2][0]
+
+xA + 24
+
+A[2][1]
+
+xA + 28
+
+A[2][2]
+
+xA + 32
+
+A[3] A[3][0]
+
+xA + 36
+
+A[3][1]
+
+xA + 40
+
+A[4][2]
+
+xA + 44
+
+A[4] A[4][0]
+
+xA + 48
+
+A[4][1]
+
+xA + 52
+
+A[4][2]
+
+xA + 56
+
+where L is the size of data type T in bytes. As an example, consider the 5 × 3 integer
+array A defined earlier. Suppose xA, i, and j are in registers %rdi, %rsi, and %rdx,
+respectively. Then array element A[i][j] can be copied to register %eax by the
+following code:
+A in %rdi, i in %rsi, and j in %rdx
+1
+2
+3
+
+leaq
+leaq
+movl
+
+(%rsi,%rsi,2), %rax
+(%rdi,%rax,4), %rax
+(%rax,%rdx,4), %eax
+
+Compute 3i
+Compute xA + 12i
+Read from M[xA + 12i + 4]
+
+As can be seen, this code computes the element’s address as xA + 12i + 4j = xA +
+4(3i + j ) using the scaling and addition capabilities of x86-64 address arithmetic.
+
+Practice Problem 3.38 (solution page 377)
+Consider the following source code, where M and N are constants declared with
+#define:
+long P[M][N];
+long Q[N][M];
+long sum_element(long i, long j) {
+return P[i][j] + Q[j][i];
+}
+
+In compiling this program, gcc generates the following assembly code:
+
+295
+
+296
+
+Chapter 3
+
+Machine-Level Representation of Programs
+long sum_element(long i, long j)
+i in %rdi, j in %rsi
+1
+2
+3
+4
+5
+6
+7
+8
+9
+
+sum_element:
+leaq
+0(,%rdi,8), %rdx
+subq
+%rdi, %rdx
+addq
+%rsi, %rdx
+leaq
+(%rsi,%rsi,4), %rax
+addq
+%rax, %rdi
+movq
+Q(,%rdi,8), %rax
+addq
+P(,%rdx,8), %rax
+ret
+
+Use your reverse engineering skills to determine the values of M and N based
+on this assembly code.
+
+3.8.4 Fixed-Size Arrays
+The C compiler is able to make many optimizations for code operating on multidimensional arrays of fixed size. Here we demonstrate some of the optimizations
+made by gcc when the optimization level is set with the flag -O1. Suppose we
+declare data type fix_matrix to be 16 × 16 arrays of integers as follows:
+#define N 16
+typedef int fix_matrix[N][N];
+
+(This example illustrates a good coding practice. Whenever a program uses some
+constant as an array dimension or buffer size, it is best to associate a name with
+it via a #define declaration, and then use this name consistently, rather than
+the numeric value. That way, if an occasion ever arises to change the value, it
+can be done by simply modifying the #define declaration.) The code in Figure
+3.37(a) computes element i, k of the product of arrays A and B—that is, the
+inner productof row i from A and column k from B. This product is given by
+the formula 0≤j <N ai,j . bj,k . Gcc generates code that we then recoded into
+C, shown as function fix_prod_ele_opt in Figure 3.37(b). This code contains
+a number of clever optimizations. It removes the integer index j and converts all
+array references to pointer dereferences. This involves (1) generating a pointer,
+which we have named Aptr, that points to successive elements in row i of A,
+(2) generating a pointer, which we have named Bptr, that points to successive
+elements in column k of B, and (3) generating a pointer, which we have named
+Bend, that equals the value Bptr will have when it is time to terminate the loop.
+The initial value for Aptr is the address of the first element of row i of A, given
+by the C expression &A[i][0]. The initial value for Bptr is the address of the first
+element of column k of B, given by the C expression &B[0][k]. The value for Bend
+is the index of what would be the (n + 1)st element in column j of B, given by the
+C expression &B[N][k].
+
+Section 3.8
+
+Array Allocation and Access
+
+(a) Original C code
+
+/* Compute i,k of fixed matrix product */
+int fix_prod_ele (fix_matrix A, fix_matrix B, long i, long k) {
+long j;
+int result = 0;
+for (j = 0; j < N; j++)
+result += A[i][j] * B[j][k];
+return result;
+}
+(b) Optimized C code
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+
+/* Compute i,k of fixed matrix product */
+int fix_prod_ele_opt(fix_matrix A, fix_matrix B, long i, long k) {
+int *Aptr = &A[i][0];
+/* Points to elements in row i of A
+*/
+int *Bptr = &B[0][k];
+/* Points to elements in column k of B */
+int *Bend = &B[N][k];
+/* Marks stopping point for Bptr
+*/
+int result = 0;
+do {
+/* No need for initial test */
+result += *Aptr * *Bptr; /* Add next product to sum */
+Aptr ++;
+/* Move Aptr to next column */
+Bptr += N;
+/* Move Bptr to next row
+*/
+} while (Bptr != Bend);
+/* Test for stopping point */
+return result;
+}
+
+Figure 3.37 Original and optimized code to compute element i, k of matrix product
+for fixed-length arrays. The compiler performs these optimizations automatically.
+
+The following is the actual assembly code generated by gcc for function fix_
+prod_ele. We see that four registers are used as follows: %eax holds result, %rdi
+holds Aptr, %rcx holds Bptr, and %rsi holds Bend.
+int fix_prod_ele_opt(fix_matrix A, fix_matrix B, long i, long k)
+A in %rdi, B in %rsi, i in %rdx, k in %rcx
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+
+fix_prod_ele:
+salq
+$6, %rdx
+Compute 64 * i
+addq
+%rdx, %rdi
+Compute Aptr = xA + 64i = &A[i][0]
+leaq
+(%rsi,%rcx,4), %rcx
+Compute Bptr = xB + 4k = &B[0][k]
+leaq
+1024(%rcx), %rsi
+Compute Bend = xB + 4k + 1024 = &B[N][k]
+movl
+$0, %eax
+Set result = 0
+.L7:
+loop:
+movl
+(%rdi), %edx
+Read *Aptr
+imull
+(%rcx), %edx
+Multiply by *Bptr
+addl
+%edx, %eax
+Add to result
+
+297
+
+298
+
+Chapter 3
+
+Machine-Level Representation of Programs
+11
+12
+13
+14
+15
+
+addq
+$4, %rdi
+addq
+$64, %rcx
+cmpq
+%rsi, %rcx
+jne
+.L7
+rep; ret
+
+Increment Aptr ++
+Increment Bptr += N
+Compare Bptr:Bend
+If !=, goto loop
+Return
+
+Practice Problem 3.39 (solution page 378)
+Use Equation 3.1 to explain how the computations of the initial values for Aptr,
+Bptr, and Bend in the C code of Figure 3.37(b) (lines 3–5) correctly describe their
+computations in the assembly code generated for fix_prod_ele (lines 3–5).
+
+Practice Problem 3.40 (solution page 378)
+The following C code sets the diagonal elements of one of our fixed-size arrays to
+val:
+/* Set all diagonal elements to val */
+void fix_set_diag(fix_matrix A, int val) {
+long i;
+for (i = 0; i < N; i++)
+A[i][i] = val;
+}
+
+When compiled with optimization level -O1, gcc generates the following
+assembly code:
+1
+
+fix_set_diag:
+void fix_set_diag(fix_matrix A, int val)
+A in %rdi, val in %rsi
+
+2
+3
+4
+5
+6
+7
+8
+
+movl
+$0, %eax
+.L13:
+movl
+%esi, (%rdi,%rax)
+addq
+$68, %rax
+cmpq
+$1088, %rax
+jne
+.L13
+rep; ret
+
+Create a C code program fix_set_diag_opt that uses optimizations similar
+to those in the assembly code, in the same style as the code in Figure 3.37(b). Use
+expressions involving the parameter N rather than integer constants, so that your
+code will work correctly if N is redefined.
+
+3.8.5 Variable-Size Arrays
+Historically, C only supported multidimensional arrays where the sizes (with the
+possible exception of the first dimension) could be determined at compile time.
+
+Section 3.8
+
+Array Allocation and Access
+
+Programmers requiring variable-size arrays had to allocate storage for these arrays
+using functions such as malloc or calloc, and they had to explicitly encode the
+mapping of multidimensional arrays into single-dimension ones via row-major indexing, as expressed in Equation 3.1. ISO C99 introduced the capability of having
+array dimension expressions that are computed as the array is being allocated.
+In the C version of variable-size arrays, we can declare an array
+int A[expr1][expr2]
+
+either as a local variable or as an argument to a function, and then the dimensions
+of the array are determined by evaluating the expressions expr1 and expr2 at the
+time the declaration is encountered. So, for example, we can write a function to
+access element i, j of an n × n array as follows:
+int var_ele(long n, int A[n][n], long i, long j) {
+return A[i][j];
+}
+
+The parameter n must precede the parameter A[n][n], so that the function can
+compute the array dimensions as the parameter is encountered.
+Gcc generates code for this referencing function as
+int var_ele(long n, int A[n][n], long i, long j)
+n in %rdi, A in %rsi, i in %rdx, j in %rcx
+1
+2
+3
+4
+5
+
+var_ele:
+imulq
+leaq
+movl
+ret
+
+%rdx, %rdi
+(%rsi,%rdi,4), %rax
+(%rax,%rcx,4), %eax
+
+Compute n . i
+Compute xA + 4(n . i
+Read from M[xA + 4(n . i) + 4j ]
+
+As the annotations show, this code computes the address of element i, j as xA +
+4(n . i) + 4j = xA + 4(n . i + j ). The address computation is similar to that of the
+fixed-size array (Section 3.8.3), except that (1) the register usage changes due to
+added parameter n, and (2) a multiply instruction is used (line 2) to compute n . i,
+rather than an leaq instruction to compute 3i. We see therefore that referencing
+variable-size arrays requires only a slight generalization over fixed-size ones. The
+dynamic version must use a multiplication instruction to scale i by n, rather than
+a series of shifts and adds. In some processors, this multiplication can incur a
+significant performance penalty, but it is unavoidable in this case.
+When variable-size arrays are referenced within a loop, the compiler can often
+optimize the index computations by exploiting the regularity of the access patterns.
+For example, Figure 3.38(a) shows C code to compute element i, k of the product
+of two n × n arrays A and B. Gcc generates assembly code, which we have recast
+into C (Figure 3.38(b)). This code follows a different style from the optimized
+code for the fixed-size array (Figure 3.37), but that is more an artifact of the choices
+made by the compiler, rather than a fundamental requirement for the two different
+functions. The code of Figure 3.38(b) retains loop variable j, both to detect when
+
+299
+
+300
+
+Chapter 3
+
+Machine-Level Representation of Programs
+
+(a) Original C code
+1
+2
+3
+4
+
+/* Compute i,k of variable matrix product */
+int var_prod_ele(long n, int A[n][n], int B[n][n], long i, long k) {
+long j;
+int result = 0;
+
+5
+
+for (j = 0; j < n; j++)
+result += A[i][j] * B[j][k];
+
+6
+7
+8
+
+return result;
+
+9
+10
+
+}
+
+(b) Optimized C code
+
+/* Compute i,k of variable matrix product */
+int var_prod_ele_opt(long n, int A[n][n], int B[n][n], long i, long k) {
+int *Arow = A[i];
+int *Bptr = &B[0][k];
+int result = 0;
+long j;
+for (j = 0; j < n; j++) {
+result += Arow[j] * *Bptr;
+Bptr += n;
+}
+return result;
+}
+Figure 3.38 Original and optimized code to compute element i, k of matrix product for variable-size
+arrays. The compiler performs these optimizations automatically.
+
+the loop has terminated and to index into an array consisting of the elements of
+row i of A.
+The following is the assembly code for the loop of var_prod_ele:
+
+1
+2
+3
+4
+5
+6
+7
+8
+
+Registers: n in %rdi, Arow in %rsi, Bptr in %rcx
+4n in %r9, result in %eax, j in %edx
+.L24:
+loop:
+movl
+(%rsi,%rdx,4), %r8d
+Read Arow[j]
+imull
+(%rcx), %r8d
+Multiply by *Bptr
+addl
+%r8d, %eax
+Add to result
+addq
+$1, %rdx
+j++
+addq
+%r9, %rcx
+Bptr += n
+cmpq
+%rdi, %rdx
+Compare j:n
+jne
+.L24
+If !=, goto loop
+
+We see that the program makes use of both a scaled value 4n (register %r9) for
+incrementing Bptr as well as the value of n (register %rdi) to check the loop
+
+Section 3.9
+
+Heterogeneous Data Structures
+
+bounds. The need for two values does not show up in the C code, due to the scaling
+of pointer arithmetic.
+We have seen that, with optimizations enabled, gcc is able to recognize patterns that arise when a program steps through the elements of a multidimensional
+array. It can then generate code that avoids the multiplication that would result
+from a direct application of Equation 3.1. Whether it generates the pointer-based
+code of Figure 3.37(b) or the array-based code of Figure 3.38(b), these optimizations will significantly improve program performance.
+
+3.9 Heterogeneous Data Structures
+C provides two mechanisms for creating data types by combining objects of different types: structures, declared using the keyword struct, aggregate multiple
+objects into a single unit; unions, declared using the keyword union, allow an
+object to be referenced using several different types.
+
+3.9.1 Structures
+The C struct declaration creates a data type that groups objects of possibly
+different types into a single object. The different components of a structure are
+referenced by names. The implementation of structures is similar to that of arrays
+in that all of the components of a structure are stored in a contiguous region of
+memory and a pointer to a structure is the address of its first byte. The compiler
+maintains information about each structure type indicating the byte offset of
+each field. It generates references to structure elements using these offsets as
+displacements in memory referencing instructions.
+As an example, consider the following structure declaration:
+struct rec {
+int i;
+int j;
+int a[2];
+int *p;
+};
+
+This structure contains four fields: two 4-byte values of type int, a two-element
+array of type int, and an 8-byte integer pointer, giving a total of 24 bytes:
+Offset
+Contents
+
+0
+
+4
+
+i
+
+8
+
+j
+
+16
+
+a[0]
+
+a[1]
+
+24
+
+p
+
+Observe that array a is embedded within the structure. The numbers along
+the top of the diagram give the byte offsets of the fields from the beginning of the
+structure.
+To access the fields of a structure, the compiler generates code that adds the
+appropriate offset to the address of the structure. For example, suppose variable r
+
+301
+
+302
+
+Chapter 3
+
+Machine-Level Representation of Programs
+
+New to C?
+
+Representing an object as a struct
+
+The struct data type constructor is the closest thing C provides to the objects of C++ and Java. It allows
+the programmer to keep information about some entity in a single data structure and to reference that
+information with names.
+For example, a graphics program might represent a rectangle as a structure:
+struct rect {
+long llx;
+/* X coordinate of lower-left corner */
+long lly;
+/* Y coordinate of lower-left corner */
+unsigned long width; /* Width (in pixels)
+unsigned long height; /* Height (in pixels)
+unsigned color;
+/* Coding of color
+};
+
+*/
+*/
+*/
+
+We can declare a variable r of type struct rect and set its field values as follows:
+struct rect r;
+r.llx = r.lly = 0;
+r.color = 0xFF00FF;
+r.width = 10;
+r.height = 20;
+where the expression r.llx selects field llx of structure r.
+Alternatively, we can both declare the variable and initialize its fields with a single statement:
+struct rect r = { 0, 0, 0xFF00FF, 10, 20 };
+It is common to pass pointers to structures from one place to another rather than copying them.
+For example, the following function computes the area of a rectangle, where a pointer to the rectangle
+struct is passed to the function:
+long area(struct rect *rp) {
+return (*rp).width * (*rp).height;
+}
+The expression (*rp).width dereferences the pointer and selects the width field of the resulting
+structure. Parentheses are required, because the compiler would interpret the expression *rp.width as
+*(rp.width), which is not valid. This combination of dereferencing and field selection is so common
+that C provides an alternative notation using ->. That is, rp->width is equivalent to the expression
+(*rp).width. For example, we can write a function that rotates a rectangle counterclockwise by 90
+degrees as
+void rotate_left(struct rect *rp) {
+/* Exchange width and height */
+long t = rp->height;
+rp->height = rp->width;
+rp->width = t;
+/* Shift to new lower-left corner */
+rp->llx
+-= t;
+}
+
+Section 3.9
+
+New to C?
+
+Heterogeneous Data Structures
+
+303
+
+Representing an object as a struct (continued)
+
+The objects of C++ and Java are more elaborate than structures in C, in that they also associate
+a set of methods with an object that can be invoked to perform computation. In C, we would simply
+write these as ordinary functions, such as the functions area and rotate_left shown previously.
+
+of type struct rec * is in register %rdi. Then the following code copies element
+r->i to element r->j:
+Registers: r in %rdi
+1
+2
+
+movl
+movl
+
+(%rdi), %eax
+%eax, 4(%rdi)
+
+Get r->i
+Store in r->j
+
+Since the offset of field i is 0, the address of this field is simply the value of r. To
+store into field j, the code adds offset 4 to the address of r.
+To generate a pointer to an object within a structure, we can simply add the
+field’s offset to the structure address. For example, we can generate the pointer
+&(r->a[1]) by adding offset 8 + 4 . 1 = 12. For pointer r in register %rdi and long
+integer variable i in register %rsi, we can generate the pointer value &(r->a[i])
+with the single instruction
+Registers: r in %rdi, i %rsi
+1
+
+leaq
+
+8(%rdi,%rsi,4), %rax
+
+Set %rax to &r->a[i]
+
+As a final example, the following code implements the statement
+r->p = &r->a[r->i + r->j];
+
+starting with r in register %rdi:
+Registers: r in %rdi
+1
+2
+3
+4
+5
+
+movl
+addl
+cltq
+leaq
+movq
+
+4(%rdi), %eax
+(%rdi), %eax
+8(%rdi,%rax,4), %rax
+%rax, 16(%rdi)
+
+Get r->j
+Add r->i
+Extend to 8 bytes
+Compute &r->a[r->i + r->j]
+Store in r->p
+
+As these examples show, the selection of the different fields of a structure is
+handled completely at compile time. The machine code contains no information
+about the field declarations or the names of the fields.
+
+

@@ -370,7 +370,7 @@ export const chapter11: Chapter = {
         const y = top + (row - 1) * dy;
         for (let i = 0; i < row; i++) {
           const x = cx + (i - (row - 1) / 2) * dx;
-          out += `<circle cx="${x}" cy="${y}" r="${r}" fill="#f59e0b" stroke="#b45309" stroke-width="1.4"/>`;
+          out += `<circle cx="${x}" cy="${y}" r="${r}" fill="#d97706" stroke="#d97706" stroke-width="1.4"/>`;
         }
       }
     });
@@ -721,22 +721,22 @@ export const chapter11: Chapter = {
       const x = x0 + sq * j;
       const isBought = j === n; // the fifth square's fresh right edge
       const isSeed = j === 0;
-      out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="${isBought ? '#0d9488' : 'currentColor'}" stroke-width="${isSeed || isBought ? 2 : 1.2}"${isSeed || isBought ? '' : ' stroke-dasharray="4 3"'}/>`;
+      out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="${isBought ? '#059669' : 'currentColor'}" stroke-width="${isSeed || isBought ? 2 : 1.2}"${isSeed || isBought ? '' : ' stroke-dasharray="4 3"'}/>`;
     }
     [y0, y0 + sq].forEach((y) => {
       for (let k = 1; k <= n; k++) {
         const x1 = x0 + sq * (k - 1), x2 = x0 + sq * k;
         if (k === 1) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="1.8"/>`;
-        else if (k === n) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#0d9488" stroke-width="1.8"/>`;
+        else if (k === n) out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="#059669" stroke-width="1.8"/>`;
         else out += `<line x1="${x1}" y1="${y}" x2="${x2}" y2="${y}" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3"/>`;
       }
     });
     const tagCx = x0 + sq * n - sq / 2;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tagCx}" y="${y0 - 14}" font-size="12.5" font-weight="700" fill="#0d9488" text-anchor="middle">+3</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tagCx}" y="${y0 - 14}" font-size="12.5" font-weight="700" fill="#059669" text-anchor="middle">+3</text>`;
     counts.forEach((c, i) => {
       const ccx = x0 + sq * i + sq / 2;
       const last = c === 16;
-      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ccx}" y="${y0 + sq + 26}" font-size="14" font-weight="${last ? '700' : '500'}" fill="${last ? '#0d9488' : 'currentColor'}" text-anchor="middle">${c}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${ccx}" y="${y0 + sq + 26}" font-size="14" font-weight="${last ? '700' : '500'}" fill="${last ? '#059669' : 'currentColor'}" text-anchor="middle">${c}</text>`;
     });
     return out;
   })()}
@@ -768,8 +768,8 @@ export const chapter11: Chapter = {
     vals.forEach((v, i) => {
       const px = x(v);
       const isGap = v === 17, isFirst = v === 2;
-      out += `<line x1="${px}" y1="${y - 8}" x2="${px}" y2="${y + 8}" stroke="${isGap ? '#0d9488' : 'currentColor'}" stroke-width="${isGap ? 2 : 2}"/>`;
-      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${y + 32}" font-size="13" font-weight="${isGap || isFirst ? '700' : '500'}" fill="${isGap ? '#0d9488' : 'currentColor'}" text-anchor="middle">${v}</text>`;
+      out += `<line x1="${px}" y1="${y - 8}" x2="${px}" y2="${y + 8}" stroke="${isGap ? '#059669' : 'currentColor'}" stroke-width="${isGap ? 2 : 2}"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px}" y="${y + 32}" font-size="13" font-weight="${isGap || isFirst ? '700' : '500'}" fill="${isGap ? '#059669' : 'currentColor'}" text-anchor="middle">${v}</text>`;
       void i;
     });
     vals.slice(0, -1).forEach((v, i) => {
@@ -815,7 +815,7 @@ export const chapter11: Chapter = {
         const newRow = fifth && row === k; // the fresh bottom row of 5
         for (let i = 0; i < row; i++) {
           const x = cx + (i - (row - 1) / 2) * dx;
-          out += `<circle cx="${x}" cy="${y}" r="${r}" fill="${newRow ? '#0d9488' : '#f59e0b'}" stroke="${newRow ? '#0f766e' : '#b45309'}" stroke-width="1.4"/>`;
+          out += `<circle cx="${x}" cy="${y}" r="${r}" fill="${newRow ? '#059669' : '#d97706'}" stroke="${newRow ? '#334155' : '#d97706'}" stroke-width="1.4"/>`;
         }
       }
     });
@@ -823,7 +823,7 @@ export const chapter11: Chapter = {
     out += `<polygon points="467,140 455,134 455,146" fill="currentColor"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="128" font-size="11.5" font-weight="700" fill="currentColor" text-anchor="middle">+5 new dots</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="190" y="224" font-size="13" font-weight="600" fill="currentColor" text-anchor="middle">10 dots</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="224" font-size="13" font-weight="700" fill="#0d9488" text-anchor="middle">15 dots</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="224" font-size="13" font-weight="700" fill="#059669" text-anchor="middle">15 dots</text>`;
     return out;
   })()}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="246" font-size="12" fill="currentColor" text-anchor="middle">the five-guest handshake graph is this same fifth triangle \u2014 every pair a dot, every arrival a new row</text>
@@ -875,7 +875,7 @@ export const chapter11: Chapter = {
     }
     angles.forEach((deg, i) => {
       const p = pt(i);
-      out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.5"/>`;
+      out += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="5" fill="#d97706" stroke="#d97706" stroke-width="1.5"/>`;
       const lx = cx + 232 * Math.cos(rad(deg)), ly = cy - 232 * Math.sin(rad(deg)) + 4;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">P${i + 1}</text>`;
     });
@@ -929,12 +929,12 @@ export const chapter11: Chapter = {
       for (let i = 0; i < n; i++) {
         for (let j = i + 1; j < n; j++) {
           const isNewcomer = j === n - 1; // edges from the newest guest
-          out += `<line x1="${dot[i][0].toFixed(1)}" y1="${dot[i][1].toFixed(1)}" x2="${dot[j][0].toFixed(1)}" y2="${dot[j][1].toFixed(1)}" stroke="${isNewcomer ? '#0d9488' : 'currentColor'}" stroke-width="${isNewcomer ? 1.8 : 1}"${isNewcomer ? '' : ' opacity="0.75"'}/>`;
+          out += `<line x1="${dot[i][0].toFixed(1)}" y1="${dot[i][1].toFixed(1)}" x2="${dot[j][0].toFixed(1)}" y2="${dot[j][1].toFixed(1)}" stroke="${isNewcomer ? '#059669' : 'currentColor'}" stroke-width="${isNewcomer ? 1.8 : 1}"${isNewcomer ? '' : ' opacity="0.75"'}/>`;
         }
       }
       dot.forEach(([px, py], i) => {
         const isNew = i === n - 1;
-        out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${isNew ? '#0d9488' : '#f59e0b'}" stroke="${isNew ? '#0f766e' : '#b45309'}" stroke-width="1.3"/>`;
+        out += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4.5" fill="${isNew ? '#059669' : '#d97706'}" stroke="${isNew ? '#334155' : '#d97706'}" stroke-width="1.3"/>`;
       });
       const edges = (n * (n - 1)) / 2;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${cy + r + 34}" font-size="12.5" font-weight="600" fill="currentColor" text-anchor="middle">${n} guests · ${edges} handshakes</text>`;
@@ -973,7 +973,7 @@ export const chapter11: Chapter = {
     nodes.forEach((v, i) => {
       const cx = 70 + i * 120 + w / 2;
       const last = i === nodes.length - 1;
-      out += `<rect x="${cx - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="8" fill="${last ? '#ccfbf1' : '#fef3c7'}" stroke="${last ? '#0f766e' : '#f59e0b'}" stroke-width="1.6"/>`;
+      out += `<rect x="${cx - w / 2}" y="${y - h / 2}" width="${w}" height="${h}" rx="8" fill="${last ? '#e2e8f0' : '#e2e8f0'}" stroke="${last ? '#334155' : '#d97706'}" stroke-width="1.6"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${y + 5}" font-size="15" font-weight="700" fill="currentColor" text-anchor="middle">${v}</text>`;
       if (i < nodes.length - 1) {
         const x1 = cx + w / 2 + 5, x2 = cx + 120 - w / 2 - 5; // 5px clear of each box edge
@@ -1013,7 +1013,7 @@ export const chapter11: Chapter = {
       for (let cc = 1; cc <= n; cc++) {
         const k = Math.max(r, cc); // the L this cell belongs to
         const op = (0.05 + 0.055 * k).toFixed(3);
-        out += `<rect x="${x0 + (cc - 1) * c}" y="${y0 + (r - 1) * c}" width="${c}" height="${c}" fill="#f59e0b" fill-opacity="${op}" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55"/>`;
+        out += `<rect x="${x0 + (cc - 1) * c}" y="${y0 + (r - 1) * c}" width="${c}" height="${c}" fill="#d97706" fill-opacity="${op}" stroke="currentColor" stroke-width="0.7" stroke-opacity="0.55"/>`;
       }
     }
     for (let k = 1; k <= n; k++) {
@@ -1372,12 +1372,12 @@ export const chapter11: Chapter = {
       const tx = cx + (R + 30) * Math.cos(ang(k)), ty = cy + (R + 30) * Math.sin(ang(k));
       out += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="currentColor" fill-opacity="0.08" stroke="currentColor" stroke-width="2"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" font-size="13" fill="currentColor" text-anchor="middle">${k}</text>`;
-      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="${(ty + 4.5).toFixed(1)}" font-size="12.5" fill="#166534" font-weight="600" text-anchor="middle">+${k - 1}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${tx.toFixed(1)}" y="${(ty + 4.5).toFixed(1)}" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="middle">+${k - 1}</text>`;
     }
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="120" font-size="13.5" fill="currentColor" text-anchor="middle">arrival k adds k − 1 handshakes</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="164" font-size="13.5" fill="currentColor" text-anchor="middle">5 friends: 0+1+2+3+4 = 10 = (5 × 4)/2</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="208" font-size="13.5" fill="currentColor" text-anchor="middle">N friends: 1+2+⋯+(N − 1) = N(N − 1)/2</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="252" font-size="13.5" fill="#166534" font-weight="600" text-anchor="middle">N = 30: (30 × 29)/2 = 435</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="252" font-size="13.5" fill="#1e293b" font-weight="600" text-anchor="middle">N = 30: (30 × 29)/2 = 435</text>`;
     return out;
   })()}
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="296" font-size="12" fill="currentColor" text-anchor="middle" opacity="0.75">ten lines for five friends — one line per pair of people, none repeated</text>
@@ -1414,11 +1414,11 @@ export const chapter11: Chapter = {
     const bw = 110, bh = 44, xs = [130, 335, 540];
     let out = '';
     const box = (label: string, x: number, y: number, ink = false) => {
-      out += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="currentColor" fill-opacity="0.06" stroke="${ink ? '#166534' : 'currentColor'}" stroke-width="1.6"/>`;
+      out += `<rect x="${x}" y="${y}" width="${bw}" height="${bh}" rx="9" fill="currentColor" fill-opacity="0.06" stroke="${ink ? '#1e293b' : 'currentColor'}" stroke-width="1.6"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + bw / 2}" y="${y + bh / 2 + 5}" font-size="14.5" fill="currentColor" text-anchor="middle">${label}</text>`;
     };
     const arrow = (xa: number, xb: number, y: number, label: string, green: boolean) => {
-      const col = green ? '#166534' : 'currentColor';
+      const col = green ? '#1e293b' : 'currentColor';
       out += `<line x1="${xa}" y1="${y}" x2="${xb - 8}" y2="${y}" stroke="${col}" stroke-width="1.6"/>`;
       out += `<polygon points="${xb - 1},${y} ${xb - 9},${y - 4.5} ${xb - 9},${y + 4.5}" fill="${col}"/>`;
       out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(xa + xb) / 2}" y="${y - 10}" font-size="12.5" fill="${col}" font-weight="600" text-anchor="middle">${label}</text>`;
@@ -1429,7 +1429,7 @@ export const chapter11: Chapter = {
     arrow(xs[0] + bw, xs[1], 80, '× 5', false);
     arrow(xs[1] + bw, xs[2], 80, '− 1', false);
     // lane 2 — the undo, backwards (reverse order, green ink)
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="154" font-size="12.5" fill="#166534" font-weight="600" text-anchor="middle">the undo, backwards — last step first</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="154" font-size="12.5" fill="#1e293b" font-weight="600" text-anchor="middle">the undo, backwards — last step first</text>`;
     box('99', xs[0], 168, true); box('100', xs[1], 168, true); box('20 = n', xs[2], 168, true);
     arrow(xs[0] + bw, xs[1], 190, '+ 1', true);
     arrow(xs[1] + bw, xs[2], 190, '÷ 5', true);
@@ -1697,20 +1697,20 @@ export const chapter11: Chapter = {
     for (let i = 1; i <= 40; i++) {
       const x = x0 + (i - 1) * pitch, h = i * scale;
       if (i <= 20)
-        out += `<rect x="${x}" y="${(yb - h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.1" stroke-dasharray="3 2"/>`;
+        out += `<rect x="${x}" y="${(yb - h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="#e2e8f0" stroke="#d97706" stroke-width="1.1" stroke-dasharray="3 2"/>`;
       else
         out += `<rect x="${x}" y="${(yb - h).toFixed(1)}" width="${bw}" height="${h.toFixed(1)}" fill="currentColor" fill-opacity="0.30"/>`;
     }
     // brackets under the two regions
     const b1a = x0, b1b = x0 + 19 * pitch + bw, b2a = x0 + 20 * pitch, b2b = x0 + 39 * pitch + bw;
-    out += `<path d="M ${b1a} 272 L ${b1a} 278 L ${b1b} 278 L ${b1b} 272" fill="none" stroke="#f59e0b" stroke-width="1.2"/>`;
+    out += `<path d="M ${b1a} 272 L ${b1a} 278 L ${b1b} 278 L ${b1b} 272" fill="none" stroke="#d97706" stroke-width="1.2"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(b1a + b1b) / 2}" y="294" font-size="12" fill="currentColor" text-anchor="middle">lifted off: the first 20 steps = 210</text>`;
     out += `<path d="M ${b2a} 272 L ${b2a} 278 L ${b2b} 278 L ${b2b} 272" fill="none" stroke="currentColor" stroke-width="1.2"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(b2a + b2b) / 2}" y="294" font-size="12" fill="currentColor" text-anchor="middle">kept: 21 + 22 + ⋯ + 40 = 610</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="105" font-size="12.5" fill="currentColor" text-anchor="middle">the arithmetic</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="140" font-size="13" fill="currentColor" text-anchor="middle">1 + ⋯ + 40 = 820</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="175" font-size="13" fill="#f59e0b" font-weight="600" text-anchor="middle">1 + ⋯ + 20 = 210</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="210" font-size="13" fill="#166534" font-weight="600" text-anchor="middle">820 − 210 = 610</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="175" font-size="13" fill="#d97706" font-weight="600" text-anchor="middle">1 + ⋯ + 20 = 210</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="210" font-size="13" fill="#1e293b" font-weight="600" text-anchor="middle">820 − 210 = 610</text>`;
     return out;
   })()}
 </svg>`,
@@ -2246,19 +2246,19 @@ export const chapter11: Chapter = {
   ${(() => {
     const sq = 50, n = 10, x0 = 140, y0 = 92;
     let out = '';
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="72" font-size="12" fill="#166534" font-weight="600" text-anchor="middle">each square adds 3 sticks — ${n} squares bring ${3 * n}</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="72" font-size="12" fill="#1e293b" font-weight="600" text-anchor="middle">each square adds 3 sticks — ${n} squares bring ${3 * n}</text>`;
     for (let k = 0; k <= n; k++) {
       const x = x0 + sq * k;
-      if (k === 0) out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="#f59e0b" stroke-width="1.8"/>`;
+      if (k === 0) out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="#d97706" stroke-width="1.8"/>`;
       else out += `<line x1="${x}" y1="${y0}" x2="${x}" y2="${y0 + sq}" stroke="currentColor" stroke-width="2"/>`;
     }
     [y0, y0 + sq].forEach((y) => {
       for (let k = 1; k <= n; k++)
         out += `<line x1="${x0 + sq * (k - 1)}" y1="${y}" x2="${x0 + sq * k}" y2="${y}" stroke="currentColor" stroke-width="2"/>`;
     });
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 - 8}" y="${y0 + sq / 2 + 4}" font-size="11.5" fill="#b45309" text-anchor="end">the seed stick: 1</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 - 8}" y="${y0 + sq / 2 + 4}" font-size="11.5" fill="#d97706" text-anchor="end">the seed stick: 1</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${y0 + sq + 30}" font-size="12.5" fill="currentColor" text-anchor="middle">1 seed + ${3 * n} = ${3 * n + 1} sticks — the sentence is true at n = 10</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${y0 + sq + 58}" font-size="13" fill="#166534" font-weight="600" text-anchor="middle">the undo: 3n + 1 = 31 → 3n = 30 → n = 10</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${y0 + sq + 58}" font-size="13" fill="#1e293b" font-weight="600" text-anchor="middle">the undo: 3n + 1 = 31 → 3n = 30 → n = 10</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${y0 + sq + 84}" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.75">check: 3 × 10 + 1 = 31 ✓ — the row 11.1 counted square by square, now named by one letter</text>`;
     return out;
   })()}
@@ -2304,16 +2304,16 @@ export const chapter11: Chapter = {
     out += `<line x1="${x0}" y1="${y0 - 22}" x2="${x0}" y2="${y0 - 10}" stroke="currentColor" stroke-width="1.2"/>`;
     out += `<line x1="${x0 + wT}" y1="${y0 - 22}" x2="${x0 + wT}" y2="${y0 - 10}" stroke="currentColor" stroke-width="1.2"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + wT / 2}" y="${y0 - 26}" font-size="12.5" fill="currentColor" text-anchor="middle">the whole ribbon: 47 cm</text>`;
-    out += `<rect x="${x0}" y="${y0}" width="${wS}" height="${h}" fill="#fef3c7" stroke="currentColor" stroke-width="1.4"/>`;
+    out += `<rect x="${x0}" y="${y0}" width="${wS}" height="${h}" fill="#e2e8f0" stroke="currentColor" stroke-width="1.4"/>`;
     out += `<rect x="${x0 + wS}" y="${y0}" width="${wL}" height="${h}" fill="none" stroke="currentColor" stroke-width="1.4"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + wS / 2}" y="${y0 + h / 2 + 4.5}" font-size="13" fill="currentColor" text-anchor="middle">x = 18</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + wS + wL / 2}" y="${y0 + h / 2 + 4.5}" font-size="13" fill="currentColor" text-anchor="middle">x + 11 = 29</text>`;
     const dy = y0 + h + 18;
-    out += `<line x1="${x0 + wS}" y1="${dy}" x2="${x0 + wT}" y2="${dy}" stroke="#f59e0b" stroke-width="1.6"/>`;
-    out += `<line x1="${x0 + wS}" y1="${dy - 6}" x2="${x0 + wS}" y2="${dy + 6}" stroke="#f59e0b" stroke-width="1.6"/>`;
-    out += `<line x1="${x0 + wT}" y1="${dy - 6}" x2="${x0 + wT}" y2="${dy + 6}" stroke="#f59e0b" stroke-width="1.6"/>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + wS + wL / 2}" y="${dy + 24}" font-size="12" fill="#b45309" text-anchor="middle">29 − 18 = 11 — the promise about the longer piece</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${dy + 54}" font-size="13" fill="#166534" font-weight="600" text-anchor="middle">x + (x + 11) = 47 → 2x + 11 = 47 → x = 18</text>`;
+    out += `<line x1="${x0 + wS}" y1="${dy}" x2="${x0 + wT}" y2="${dy}" stroke="#d97706" stroke-width="1.6"/>`;
+    out += `<line x1="${x0 + wS}" y1="${dy - 6}" x2="${x0 + wS}" y2="${dy + 6}" stroke="#d97706" stroke-width="1.6"/>`;
+    out += `<line x1="${x0 + wT}" y1="${dy - 6}" x2="${x0 + wT}" y2="${dy + 6}" stroke="#d97706" stroke-width="1.6"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + wS + wL / 2}" y="${dy + 24}" font-size="12" fill="#d97706" text-anchor="middle">29 − 18 = 11 — the promise about the longer piece</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${dy + 54}" font-size="13" fill="#1e293b" font-weight="600" text-anchor="middle">x + (x + 11) = 47 → 2x + 11 = 47 → x = 18</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="${dy + 80}" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.75">both conditions checked: 18 + 29 = 47 ✓ and 29 − 18 = 11 ✓</text>`;
     return out;
   })()}
@@ -2343,9 +2343,9 @@ export const chapter11: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the rectangle at its answer — the perimeter walk collects six copies of x</text>
   ${(() => {
     const sc = 16, L = 12 * sc, W = 6 * sc, x0 = 150, y0 = 70;
-    const cx = x0 + L / 2, cy = y0 + W / 2, g = '#16a34a';
+    const cx = x0 + L / 2, cy = y0 + W / 2, g = '#2563eb';
     let out = '';
-    out += `<rect x="${x0}" y="${y0}" width="${L}" height="${W}" fill="#fef3c7" fill-opacity="0.55" stroke="currentColor" stroke-width="1.6"/>`;
+    out += `<rect x="${x0}" y="${y0}" width="${L}" height="${W}" fill="#e2e8f0" fill-opacity="0.55" stroke="currentColor" stroke-width="1.6"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${y0 - 14}" font-size="12.5" fill="currentColor" text-anchor="middle">2x = 12</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${cx}" y="${y0 + W + 22}" font-size="12.5" fill="currentColor" text-anchor="middle">2x = 12</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 - 10}" y="${cy + 4}" font-size="12.5" fill="currentColor" text-anchor="end">x = 6</text>`;
@@ -2356,7 +2356,7 @@ export const chapter11: Chapter = {
     out += `<path d="M ${x0 - 4} ${cy + 7} L ${x0 + 4} ${cy + 7} L ${x0} ${cy - 7} Z" fill="${g}"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="78" font-size="12.5" fill="currentColor" text-anchor="start">the walk: x + 2x + x + 2x</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="108" font-size="12.5" fill="currentColor" text-anchor="start">six copies of x collect to 6x = 36</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="138" font-size="13" fill="#166534" font-weight="600" text-anchor="start">x = 6 — the sides are 6 and 12</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="138" font-size="13" fill="#1e293b" font-weight="600" text-anchor="start">x = 6 — the sides are 6 and 12</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="168" font-size="12.5" fill="currentColor" text-anchor="start">perimeter 6 + 12 + 6 + 12 = 36 ✓</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="196" font-size="11.5" fill="currentColor" text-anchor="start" opacity="0.75">and 12 = 2 × 6 ✓ — proven twice</text>`;
     return out;
@@ -2398,7 +2398,7 @@ export const chapter11: Chapter = {
   ${(() => {
     const u = 46, bh = 40, x0 = 150;
     let out = '';
-    out += `<rect x="${x0}" y="72" width="${u}" height="${bh}" fill="#fef3c7" stroke="currentColor" stroke-width="1.5"/>`;
+    out += `<rect x="${x0}" y="72" width="${u}" height="${bh}" fill="#e2e8f0" stroke="currentColor" stroke-width="1.5"/>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + u / 2}" y="${72 + bh / 2 + 4.5}" font-size="13" fill="currentColor" text-anchor="middle">x</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + u + 14}" y="${72 + bh / 2 + 4.5}" font-size="12.5" fill="currentColor" text-anchor="start">son = x</text>`;
     out += `<rect x="${x0}" y="132" width="${4 * u}" height="${bh}" fill="none" stroke="currentColor" stroke-width="1.5"/>`;
@@ -2407,7 +2407,7 @@ export const chapter11: Chapter = {
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x0 + 4 * u + 14}" y="${132 + bh / 2 + 4.5}" font-size="12.5" fill="currentColor" text-anchor="start">father = 4x</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="86" font-size="12.5" fill="currentColor" text-anchor="start">collect the copies: 1 + 4 = 5</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="116" font-size="12.5" fill="currentColor" text-anchor="start">x + 4x = 5x = 50</text>`;
-    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="146" font-size="13" fill="#166534" font-weight="600" text-anchor="start">x = 10 — son 10, father 40</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="146" font-size="13" fill="#1e293b" font-weight="600" text-anchor="start">x = 10 — son 10, father 40</text>`;
     out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="176" font-size="11.5" fill="currentColor" text-anchor="start" opacity="0.75">10 + 40 = 50 ✓ and 40 = 4 × 10 ✓</text>`;
     return out;
   })()}

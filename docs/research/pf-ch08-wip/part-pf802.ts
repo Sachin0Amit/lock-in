@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cT = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cT = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fT = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8TSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -40,15 +40,15 @@ export const lessonPf802: Lesson = {
     { kind: 'figure', caption: 'Figure 1 — The bell-jar experiment: the electric bell hangs inside the jar, its hammer still swinging; as the pump withdraws the air, the ripple of the ring fades crossing the thinning air, and beyond the last air there is nothing to carry it — no air, no sound.', svg: pf8TSvg(720, 480, 'The bell-jar experiment. A glass bell jar sits on a base plate; inside it an electric bell hangs from a hanger, with a dashed red arc showing the hammer still swinging. Teal ripple arcs spread from the bell, cross the jar wall and fade with distance, with two fading arrows and a chip reading no air, no sound. A tube leads from the base to a pump labelled vacuum pump, withdraws air, with a teal arrow showing the air leaving. Labels read bell jar, the electric bell hangs inside, still striking, and a chip at the bottom reads sound is a mechanical wave — it needs matter to travel.', [
       pf8TTxt(360, 24, 'The bell-jar experiment: no air, no sound', 16, cT.tealInk, 'middle', '700'),
       pf8TTxt(360, 44, 'the bell rings inside; as the pump withdraws the air, the ring fades to silence', 10.5, cT.ink),
-      '<path d="M 210 330 L 210 240 Q 210 150 280 150 Q 350 150 350 240 L 350 330 Z" fill="#fffdf5" stroke="#166534" stroke-width="2.5"/>',
+      '<path d="M 210 330 L 210 240 Q 210 150 280 150 Q 350 150 350 240 L 350 330 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>',
       pf8TBox(185, 330, 190, 14, cT.panel2, cT.sep, 3),
       pf8TLine(280, 158, 280, 222, cT.ink, 2),
-      '<path d="M 262 268 L 298 268 L 292 236 Q 280 222 268 236 Z" fill="#d97706" stroke="#ea580c" stroke-width="2"/>',
+      '<path d="M 262 268 L 298 268 L 292 236 Q 280 222 268 236 Z" fill="#d97706" stroke="#7c3aed" stroke-width="2"/>',
       '<path d="M 268 272 Q 280 288 292 272" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="4 4"/>',
       pf8TCircle(280, 280, 3.5, cT.red),
-      '<path d="M 327.5 163.7 A 95 95 0 0 1 327.5 328.3" fill="none" stroke="#0d9488" stroke-width="2.5" opacity="0.55"/>',
-      '<path d="M 340 142.1 A 120 120 0 0 1 340 349.9" fill="none" stroke="#5eead4" stroke-width="2.5" opacity="0.32"/>',
-      '<path d="M 352.5 120.4 A 145 145 0 0 1 352.5 371.6" fill="none" stroke="#5eead4" stroke-width="2.5" opacity="0.14"/>',
+      '<path d="M 327.5 163.7 A 95 95 0 0 1 327.5 328.3" fill="none" stroke="#059669" stroke-width="2.5" opacity="0.55"/>',
+      '<path d="M 340 142.1 A 120 120 0 0 1 340 349.9" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.32"/>',
+      '<path d="M 352.5 120.4 A 145 145 0 0 1 352.5 371.6" fill="none" stroke="#94a3b8" stroke-width="2.5" opacity="0.14"/>',
       pf8TArrow(358, 246, 404, 246, cT.teal, 2.5),
       pf8TArrow(410, 246, 442, 246, cT.faint, 2.5),
       pf8TBox(456, 228, 148, 36, cT.panel, cT.sep, 18),

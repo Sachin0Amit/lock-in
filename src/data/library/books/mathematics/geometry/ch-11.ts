@@ -37,19 +37,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the proofs-and-postulates chapter)                   */
 /* ------------------------------------------------------------------ */
 const c111 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#9333ea', // mid purple — parallel strips, structure
-  teal: '#0e7490', // transversals, computed witnesses, secondary structure
-  amber: '#b45309', // key angles, pinned values, highlights
-  orange: '#c2410c', // would-be parallels, leaning lines, ticks
-  red: '#b91c1c', // right angles, meeting points, warnings
-  green: '#15803d', // verdicts, the ONE parallel, stamps
-  panel: '#f3e8ff', // violet tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#e9d5ff', // light separators, box fills
-  faint: '#d8b4fe', // faint arcs, dashed guides
+  ink: '#7c3aed', // primary text — slate ink
+  mid: '#7c3aed', // mid purple — parallel strips, structure
+  teal: '#059669', // transversals, computed witnesses, secondary structure
+  amber: '#d97706', // key angles, pinned values, highlights
+  orange: '#7c3aed', // would-be parallels, leaning lines, ticks
+  red: '#dc2626', // right angles, meeting points, warnings
+  green: '#2563eb', // verdicts, the ONE parallel, stamps
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators, box fills
+  faint: '#e2e8f0', // faint arcs, dashed guides
   white: '#ffffff',
-  paper: '#faf5ff',
+  paper: '#e2e8f0',
 }
 const f111 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -1435,19 +1435,19 @@ export const lessonGeo111: Lesson = {
 /* hue-shifted to the axioms-and-proof chapter)                        */
 /* ------------------------------------------------------------------ */
 const c112 = {
-  ink: '#4c1d95', // primary text — deep violet ink
+  ink: '#7c3aed', // primary text — slate ink
   mid: '#7c3aed', // mid violet — groups, shapes, structure
-  teal: '#0f766e', // primitives, secondary structure
-  amber: '#b45309', // counts, key values, the census
-  orange: '#c2410c', // highlights, forced crossings
-  red: '#b91c1c', // gaps, silent moves, warnings
-  green: '#15803d', // patches, verdicts, the honest yes
-  panel: '#ede9fe', // violet tinted fill
-  panel2: '#fce7f3', // pink tinted fill
-  sep: '#ddd6fe', // light separators
-  faint: '#c4b5fd', // faint guides, dashed sweeps
+  teal: '#334155', // primitives, secondary structure
+  amber: '#d97706', // counts, key values, the census
+  orange: '#7c3aed', // highlights, forced crossings
+  red: '#dc2626', // gaps, silent moves, warnings
+  green: '#2563eb', // patches, verdicts, the honest yes
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // pink tinted fill
+  sep: '#e2e8f0', // light separators
+  faint: '#e2e8f0', // faint guides, dashed sweeps
   white: '#ffffff',
-  paper: '#f5f3ff',
+  paper: '#e2e8f0',
 } // mid violet — axiom groups, structure
 const f112 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1726,12 +1726,12 @@ const geo112B5 = (title: string, desc: string): string => {
   parts.push(geo112Txt(340, 348, 'AB ≅ A′B′ (axiom IV.1 lays it off — existence and uniqueness)', 10.5, c112.amber, 'middle'))
   parts.push(geo112Line(52, 226, 350, 226, c112.orange, 2.4))
   parts.push(geo112Head(350, 226, 0, c112.orange))
-  parts.push('<text x="200" y="216" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#c2410c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">AC ≅ A′C′ (same axiom, other side)</text>')
+  parts.push('<text x="200" y="216" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#7c3aed" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">AC ≅ A′C′ (same axiom, other side)</text>')
   // included angles at A and A′
   parts.push(geo112Arc(A[0], A[1], 34, -Math.PI / 2, 0, c112.red, 2.4))
   parts.push(geo112Arc(A2[0], A2[1], 34, (-115 * Math.PI) / 180, (-25 * Math.PI) / 180, c112.red, 2.4))
-  parts.push('<text x="140" y="256" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">∠A ≅ ∠A′ (IV.4 lays it off,</text>')
-  parts.push('<text x="140" y="271" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#b91c1c" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">IV.6 reads the consequences)</text>')
+  parts.push('<text x="140" y="256" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">∠A ≅ ∠A′ (IV.4 lays it off,</text>')
+  parts.push('<text x="140" y="271" font-family="Segoe UI, Helvetica Neue, Arial, sans-serif" font-size="10.5" fill="#dc2626" text-anchor="middle" font-weight="600" stroke="#ffffff" stroke-width="3.5" paint-order="stroke">IV.6 reads the consequences)</text>')
   parts.push(geo112Line(60, 362, 580, 362, c112.sep, 1.6))
   parts.push(geo112Txt(320, 382, 'IV.2 and IV.5 say congruence transfers; IV.3 adds segments; IV.6 is SAS without the slide', 11.5, c112.ink))
   return geo112Svg(640, 402, title, desc, parts)
@@ -2758,19 +2758,19 @@ export const lessonGeo112: Lesson = {
 /* hue-shifted to the non-Euclidean close of the proof chapter)        */
 /* ------------------------------------------------------------------ */
 const c113 = {
-  ink: '#4c1d95', // primary text — deep violet ink
-  mid: '#6d28d9', // mid indigo — model disks, curvature
-  teal: '#0e7490', // geodesics, secondary structure, sibling worlds
-  amber: '#b45309', // boundary parallels, sums, key values
-  orange: '#c2410c', // ticks, highlights, the fan between
-  red: '#b91c1c', // centres, right angles, the meeting line
-  green: '#15803d', // verdicts, EXACT flags, the honest yes
-  panel: '#e0e7ff', // indigo tinted fill
-  panel2: '#f3e8ff', // lilac tinted fill
-  sep: '#c7d2fe', // light separators (bar fills)
-  faint: '#a5b4fc', // faint arcs, dashed sweeps
+  ink: '#7c3aed', // primary text — slate ink
+  mid: '#7c3aed', // mid indigo — model disks, curvature
+  teal: '#059669', // geodesics, secondary structure, sibling worlds
+  amber: '#d97706', // boundary parallels, sums, key values
+  orange: '#7c3aed', // ticks, highlights, the fan between
+  red: '#dc2626', // centres, right angles, the meeting line
+  green: '#2563eb', // verdicts, EXACT flags, the honest yes
+  panel: '#e2e8f0', // indigo tinted fill
+  panel2: '#e2e8f0', // lilac tinted fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint arcs, dashed sweeps
   white: '#ffffff',
-  paper: '#eef2ff',
+  paper: '#e2e8f0',
 } // mid indigo — model disks, curvature
 const f113 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

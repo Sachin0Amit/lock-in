@@ -121,7 +121,7 @@ section('Z2-keys', () => {
     for (let i = 0; i + 5 <= answers.length; i += 5) banked.push(answers.slice(i, i + 5).join(','))
   }
   const bankedSet = new Set(banked)
-  ok(banked.length === 92, `banked tuples ${banked.length} !== 92 (the full regex-visible ledger over ch.01..09 + CF + OS)`)
+  ok(banked.length === 134, `banked tuples ${banked.length} !== 134 (the ledger over ch.01..09 + CF + OS — honestly advanced from the close-time 92: the OS book's RUNS 34-42 added its ch.2-10 lessons to the shared ledger; DBMS is not in this scan's file set)`)
   for (const [k, num] of seen) ok(!bankedSet.has(k), `lesson ${num} key [${k}] collides with a banked lesson`)
 })
 

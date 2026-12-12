@@ -40,19 +40,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* c41's blueprint family hue-shifted to the rigid-motion family)      */
 /* ------------------------------------------------------------------ */
 const c51 = {
-  ink: '#0f766e', // primary text — deep teal ink
-  mid: '#0d9488', // mid teal — axes, preimage strokes
-  teal: '#0891b2', // cyan — captions, light strokes, secondary structure
+  ink: '#334155', // primary text — deep slate ink
+  mid: '#059669', // mid teal — axes, preimage strokes
+  teal: '#059669', // cyan — captions, light strokes, secondary structure
   amber: '#d97706', // connectors, vectors, motion arrows
-  orange: '#ea580c', // accent — images, highlights, key values
+  orange: '#7c3aed', // accent — images, highlights, key values
   red: '#dc2626', // refusal / centres / marked points
-  green: '#16a34a', // structure strokes — polygons, verdicts
-  panel: '#ccfbf1', // teal tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#99f6e4', // light separators (bar fills)
-  faint: '#5eead4', // faint dots, grids
+  green: '#2563eb', // structure strokes — polygons, verdicts
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#94a3b8', // faint dots, grids
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f51 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1287,18 +1287,18 @@ export const lessonGeo501: Lesson = {
 /* family, hue-shifted one step off c51's)                              */
 /* ------------------------------------------------------------------ */
 const c52 = {
-  ink: '#115e59', // primary text — deep emerald ink
-  mid: '#0f766e', // mid text — teal
+  ink: '#059669', // primary text — deep emerald ink
+  mid: '#334155', // mid text — teal
   amber: '#d97706', // connectors, ticks, hop arrows
-  orange: '#ea580c', // accent — key values, images, verdicts
+  orange: '#7c3aed', // accent — key values, images, verdicts
   red: '#dc2626', // refusal / wrong-order / non-isometry
-  green: '#16a34a', // mirrors, axes, structure strokes
-  panel: '#d1fae5', // emerald tinted fill
-  panel2: '#fef3c7', // sky tinted fill
-  sep: '#a7f3d0', // light separators
-  faint: '#6ee7b7', // faint dots, grids
+  green: '#2563eb', // mirrors, axes, structure strokes
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // sky tinted fill
+  sep: '#e2e8f0', // light separators
+  faint: '#e2e8f0', // faint dots, grids
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f52 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2549,19 +2549,19 @@ export const lessonGeo502: Lesson = {
 /* hue-shifted to the symmetry family, cyan ink)                       */
 /* ------------------------------------------------------------------ */
 const c53 = {
-  ink: '#155e75', // primary text — deep cyan ink
-  mid: '#0e7490', // mid text — cyan
-  teal: '#0891b2', // captions, light strokes, secondary structure
+  ink: '#059669', // primary text — deep cyan ink
+  mid: '#059669', // mid text — cyan
+  teal: '#059669', // captions, light strokes, secondary structure
   amber: '#d97706', // mirror lines, connectors, ticks
-  orange: '#ea580c', // accent — highlights, key values
+  orange: '#7c3aed', // accent — highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // surviving structure strokes
-  panel: '#cffafe', // cyan tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  sep: '#a5f3fc', // light separators
-  faint: '#67e8f9', // faint candidate lines, grids
+  green: '#2563eb', // surviving structure strokes
+  panel: '#e2e8f0', // cyan tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators
+  faint: '#e2e8f0', // faint candidate lines, grids
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f53 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -3876,19 +3876,19 @@ export const lessonGeo503: Lesson = {
 /* hue-shifted to the dilation/emerald family)                         */
 /* ------------------------------------------------------------------ */
 const c54 = {
-  ink: '#065f46', // primary text — deep emerald ink
+  ink: '#059669', // primary text — deep emerald ink
   mid: '#059669', // mid text — emerald
-  teal: '#0d9488', // captions, secondary structure
+  teal: '#059669', // captions, secondary structure
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#0f766e', // structure strokes — axes, polygons
-  panel: '#d1fae5', // emerald tinted fill
-  panel2: '#fce7f3', // pink tinted fill
-  sep: '#a7f3d0', // light separators (bar fills)
-  faint: '#6ee7b7', // faint dots, grids, unpicked borders
+  green: '#334155', // structure strokes — axes, polygons
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // pink tinted fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint dots, grids, unpicked borders
   white: '#ffffff',
-  paper: '#f0fdfa',
+  paper: '#e2e8f0',
 }
 const f54 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

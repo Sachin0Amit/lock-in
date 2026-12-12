@@ -43,7 +43,7 @@ import type { Chapter, Lesson, Block } from '../../../types'
 /* ================================================================== */
 /* lesson 4.1 — from docs/research/wh-ch04-wip/part-wh401.ts            */
 /* ================================================================== */
-const c41 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c41 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f41 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh4ASvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -501,7 +501,7 @@ export const lessonWh401: Lesson = {
 /* ================================================================== */
 /* lesson 4.2 — from docs/research/wh-ch04-wip/part-wh402.ts            */
 /* ================================================================== */
-const c42 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c42 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f42 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh4BSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -959,7 +959,7 @@ export const lessonWh402: Lesson = {
 /* ================================================================== */
 /* lesson 4.3 — from docs/research/wh-ch04-wip/part-wh403.ts (RUN 6 bank) */
 /* ================================================================== */
-const c43 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c43 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f43 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh4CSvg = (w: number, h: number, label: string, body: string | string[]): string =>
@@ -1401,7 +1401,7 @@ export const lessonWh403: Lesson = {
 /* part-wh404 — seat 4.4 'The Land and Sea Route Comparison' (HSS RUN 7, task 7-d)
  * Staged saves: helpers + figures first, then body sections, quiz, exercises. */
 
-const c44 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c44 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f44 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const wh4DSvg = (w: number, h: number, label: string, body: string | string[]): string =>

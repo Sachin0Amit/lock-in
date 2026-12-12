@@ -683,10 +683,10 @@ export const chapter06: Chapter = {
                       caption:
                         '45 : 60 through the HCF 15 — both bars are built from the same 15-block: three blocks against four, which is exactly 3 : 4. The read-back (3 × 15 = 45, 4 × 15 = 60) sits beside each bar.',
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two bars built from 15-blocks: the 45 bar is three blocks and the 60 bar is four blocks, showing 45 : 60 = 3 : 4">
-  <rect x="60" y="30" width="220" height="36" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="170" y="53" font-size="13" fill="#1c1917" text-anchor="middle">the common stock: HCF = 15</text>
+  <rect x="60" y="30" width="220" height="36" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="170" y="53" font-size="13" fill="#1e293b" text-anchor="middle">the common stock: HCF = 15</text>
   <text x="92" y="122" font-size="13" fill="currentColor" text-anchor="end">45</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="100" y="96" width="100" height="50"/>
     <rect x="200" y="96" width="100" height="50"/>
     <rect x="300" y="96" width="100" height="50"/>
@@ -703,7 +703,7 @@ export const chapter06: Chapter = {
   </g>
   <text x="420" y="126" font-size="13" fill="currentColor">= 3 × 15 → 3 parts</text>
   <text x="92" y="202" font-size="13" fill="currentColor" text-anchor="end">60</text>
-  <g fill="#ffedd5">
+  <g fill="#e2e8f0">
     <rect x="100" y="176" width="100" height="50"/>
     <rect x="200" y="176" width="100" height="50"/>
     <rect x="300" y="176" width="100" height="50"/>
@@ -756,11 +756,11 @@ export const chapter06: Chapter = {
                         '3 weeks against 18 days, measured on one ground: the week boxes expand at 7 days each into the 21-dot row, drawn above the given 18-dot row. Same kind, same unit — 21 : 18 — and the shared 3 leaves 7 : 6.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three week boxes each expand into seven day dots making a row of 21 dots, drawn above a row of 18 day dots, showing 21 : 18 = 7 : 6">
   <g>
-    <rect x="162" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-    <rect x="344" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-    <rect x="526" y="30" width="72" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="162" y="30" width="72" height="36" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+    <rect x="344" y="30" width="72" height="36" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+    <rect x="526" y="30" width="72" height="36" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
   </g>
-  <g font-size="12" fill="#1c1917" text-anchor="middle">
+  <g font-size="12" fill="#1e293b" text-anchor="middle">
     <text x="198" y="53">1 week</text>
     <text x="380" y="53">1 week</text>
     <text x="562" y="53">1 week</text>
@@ -776,14 +776,14 @@ export const chapter06: Chapter = {
     <polygon points="562,100 558,90 566,90"/>
   </g>
   <text x="396" y="86" font-size="12" fill="currentColor">× 7 days each</text>
-  <g fill="#f59e0b">
+  <g fill="#d97706">
     <circle cx="120" cy="112" r="5"/><circle cx="146" cy="112" r="5"/><circle cx="172" cy="112" r="5"/><circle cx="198" cy="112" r="5"/><circle cx="224" cy="112" r="5"/><circle cx="250" cy="112" r="5"/><circle cx="276" cy="112" r="5"/>
     <circle cx="302" cy="112" r="5"/><circle cx="328" cy="112" r="5"/><circle cx="354" cy="112" r="5"/><circle cx="380" cy="112" r="5"/><circle cx="406" cy="112" r="5"/><circle cx="432" cy="112" r="5"/><circle cx="458" cy="112" r="5"/>
     <circle cx="484" cy="112" r="5"/><circle cx="510" cy="112" r="5"/><circle cx="536" cy="112" r="5"/><circle cx="562" cy="112" r="5"/><circle cx="588" cy="112" r="5"/><circle cx="614" cy="112" r="5"/><circle cx="640" cy="112" r="5"/>
   </g>
   <path d="M 120 130 L 120 136 L 640 136 L 640 130" stroke="currentColor" stroke-width="1" fill="none"/>
   <text x="380" y="154" font-size="13" fill="currentColor" text-anchor="middle">21 days</text>
-  <g fill="#0f766e">
+  <g fill="#334155">
     <circle cx="120" cy="200" r="5"/><circle cx="146" cy="200" r="5"/><circle cx="172" cy="200" r="5"/><circle cx="198" cy="200" r="5"/><circle cx="224" cy="200" r="5"/><circle cx="250" cy="200" r="5"/><circle cx="276" cy="200" r="5"/><circle cx="302" cy="200" r="5"/><circle cx="328" cy="200" r="5"/>
     <circle cx="354" cy="200" r="5"/><circle cx="380" cy="200" r="5"/><circle cx="406" cy="200" r="5"/><circle cx="432" cy="200" r="5"/><circle cx="458" cy="200" r="5"/><circle cx="484" cy="200" r="5"/><circle cx="510" cy="200" r="5"/><circle cx="536" cy="200" r="5"/><circle cx="562" cy="200" r="5"/>
   </g>
@@ -828,8 +828,8 @@ export const chapter06: Chapter = {
     <text x="204" y="62">friend A — 4 parts = Rs 400</text>
     <text x="528" y="62">friend B — 5 parts = Rs 500</text>
   </g>
-  <rect x="60" y="88" width="288" height="60" fill="#f59e0b" opacity="0.3"/>
-  <rect x="348" y="88" width="360" height="60" fill="#ffedd5"/>
+  <rect x="60" y="88" width="288" height="60" fill="#d97706" opacity="0.3"/>
+  <rect x="348" y="88" width="360" height="60" fill="#e2e8f0"/>
   <g stroke="currentColor" stroke-width="1" opacity="0.6">
     <line x1="132" y1="88" x2="132" y2="148"/>
     <line x1="204" y1="88" x2="204" y2="148"/>
@@ -915,15 +915,15 @@ export const chapter06: Chapter = {
     <polygon points="588,184 577.5,186.4 578.7,178.5"/>
     <polygon points="492,184 484.1,176.7 491.3,173.3"/>
   </g>
-  <rect x="90" y="190" width="260" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="220" y="217" font-size="14" fill="#1c1917" text-anchor="middle">5 × 56 = 280</text>
-  <rect x="410" y="190" width="260" height="42" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="540" y="217" font-size="14" fill="#1c1917" text-anchor="middle">8 × 35 = 280</text>
+  <rect x="90" y="190" width="260" height="42" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="220" y="217" font-size="14" fill="#1e293b" text-anchor="middle">5 × 56 = 280</text>
+  <rect x="410" y="190" width="260" height="42" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="540" y="217" font-size="14" fill="#1e293b" text-anchor="middle">8 × 35 = 280</text>
   <g font-size="11" fill="currentColor" text-anchor="middle">
     <text x="220" y="250">the outer terms</text>
     <text x="540" y="250">the inner terms</text>
   </g>
-  <text x="380" y="284" font-size="13" fill="#166534" text-anchor="middle">280 = 280 — the cross-test passes: 5 : 8 = 35 : 56, so the blank is 8 × 7 = 56</text>
+  <text x="380" y="284" font-size="13" fill="#1e293b" text-anchor="middle">280 = 280 — the cross-test passes: 5 : 8 = 35 : 56, so the blank is 8 × 7 = 56</text>
 </svg>`,
                     },
                   ],
@@ -947,7 +947,7 @@ export const chapter06: Chapter = {
                         'The 2 : 3 : 4 triangle built to its own numbers: one part is 180° ÷ 9 = 20°, and the amber arcs at the corners open to exactly 40°, 60° and 80° — nine parts of 20° rebuilding the straight 180° of every triangle.',
                       svg: `<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A triangle whose corner arcs open to 40, 60 and 80 degrees, labelled 2 parts, 3 parts and 4 parts of 20 degrees each">
   <path d="M 120 340 L 520 340 L 468.4 47.6 Z" stroke="currentColor" stroke-width="1.6" fill="none"/>
-  <g stroke="#f59e0b" stroke-width="2.5" fill="none">
+  <g stroke="#d97706" stroke-width="2.5" fill="none">
     <path d="M 166 340 A 46 46 0 0 0 155.2 310.4"/>
     <path d="M 474 340 A 46 46 0 0 1 512 294.7"/>
     <path d="M 437.8 73.3 A 40 40 0 0 0 475.4 87.0"/>
@@ -1005,10 +1005,10 @@ export const chapter06: Chapter = {
                       caption:
                         'The splice, then the share: B is renamed to the LCM 6 so A : B = 4 : 6 meets B : C = 6 : 7, giving A : B : C = 4 : 6 : 7; the bar below deals Rs 1,020 as 17 parts of Rs 60 — Rs 240, Rs 360 and Rs 420.',
                       svg: `<svg viewBox="0 0 760 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A splice map renaming B to 6 gives the continued ratio 4 : 6 : 7, and a bar of 17 cells deals one thousand twenty rupees as 240, 360 and 420">
-  <rect x="60" y="36" width="240" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="180" y="63" font-size="14" fill="#1c1917" text-anchor="middle">A : B = 2 : 3</text>
-  <rect x="460" y="36" width="240" height="44" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
-  <text x="580" y="63" font-size="14" fill="#1c1917" text-anchor="middle">B : C = 6 : 7</text>
+  <rect x="60" y="36" width="240" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="180" y="63" font-size="14" fill="#1e293b" text-anchor="middle">A : B = 2 : 3</text>
+  <rect x="460" y="36" width="240" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>
+  <text x="580" y="63" font-size="14" fill="#1e293b" text-anchor="middle">B : C = 6 : 7</text>
   <g stroke="currentColor" stroke-width="1.2" fill="none">
     <line x1="180" y1="80" x2="180" y2="142"/>
     <line x1="580" y1="80" x2="580" y2="142"/>
@@ -1021,8 +1021,8 @@ export const chapter06: Chapter = {
     <text x="380" y="108">B wears 3 and 6 — rename B to the LCM 6</text>
     <text x="380" y="128">scale the first ratio by 2 → A : B = 4 : 6</text>
   </g>
-  <rect x="130" y="148" width="500" height="44" rx="8" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="380" y="176" font-size="15" fill="#1c1917" text-anchor="middle">A : B : C = 4 : 6 : 7</text>
+  <rect x="130" y="148" width="500" height="44" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="380" y="176" font-size="15" fill="#1e293b" text-anchor="middle">A : B : C = 4 : 6 : 7</text>
   <g stroke="currentColor" stroke-width="1" fill="none">
     <path d="M 56 220 L 56 214 L 208 214 L 208 220"/>
     <path d="M 208 220 L 208 214 L 436 214 L 436 220"/>
@@ -1033,9 +1033,9 @@ export const chapter06: Chapter = {
     <text x="322" y="236">B — 6 parts = Rs 360</text>
     <text x="569" y="236">C — 7 parts = Rs 420</text>
   </g>
-  <rect x="56" y="246" width="152" height="50" fill="#f59e0b" opacity="0.3"/>
-  <rect x="208" y="246" width="228" height="50" fill="#ffedd5"/>
-  <rect x="436" y="246" width="266" height="50" fill="#0f766e" opacity="0.15"/>
+  <rect x="56" y="246" width="152" height="50" fill="#d97706" opacity="0.3"/>
+  <rect x="208" y="246" width="228" height="50" fill="#e2e8f0"/>
+  <rect x="436" y="246" width="266" height="50" fill="#334155" opacity="0.15"/>
   <g stroke="currentColor" stroke-width="1" opacity="0.5">
     <line x1="94" y1="246" x2="94" y2="296"/>
     <line x1="132" y1="246" x2="132" y2="296"/>
@@ -1573,7 +1573,7 @@ export const chapter06: Chapter = {
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Rs 240 ribbon roll drawn as eight equal metre cells of thirty rupees each, with a total bracket and the division and read-back below">
   <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">one roll, eight equal metres — Rs 240 in all</text>
   <text x="92" y="126" font-size="13" fill="currentColor" text-anchor="end">8 m</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="100" y="96" width="70" height="50"/>
     <rect x="170" y="96" width="70" height="50"/>
     <rect x="240" y="96" width="70" height="50"/>
@@ -1651,7 +1651,7 @@ export const chapter06: Chapter = {
                       svg: `<svg viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The two-pedal unit-rate engine: a bar of six pens at fifteen rupees each totals ninety rupees; dividing to one pen gives Rs 15 per pen, and Rs 210 divided by 15 buys a bar of fourteen pens">
   <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">two pedals: divide to the unit, divide again to count</text>
   <text x="92" y="107" font-size="13" fill="currentColor" text-anchor="end">6 pens</text>
-  <g fill="#ffedd5">
+  <g fill="#e2e8f0">
     <rect x="100" y="80" width="60" height="44"/>
     <rect x="160" y="80" width="60" height="44"/>
     <rect x="220" y="80" width="60" height="44"/>
@@ -1681,7 +1681,7 @@ export const chapter06: Chapter = {
   <text x="398" y="172" font-size="12" fill="currentColor">÷ 6 → one pen costs Rs 15</text>
   <text x="398" y="196" font-size="12" fill="currentColor">then Rs 210 ÷ 15 = 14 pens</text>
   <text x="92" y="267" font-size="13" fill="currentColor" text-anchor="end">14 pens</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="100" y="240" width="40" height="44"/>
     <rect x="140" y="240" width="40" height="44"/>
     <rect x="180" y="240" width="40" height="44"/>
@@ -1760,13 +1760,13 @@ export const chapter06: Chapter = {
   </g>
   <text x="540" y="76" font-size="12" fill="currentColor" text-anchor="middle">+3 h more → +180 km</text>
   <text x="92" y="130" font-size="13" fill="currentColor" text-anchor="end">bus</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="100" y="100" width="80" height="50"/>
     <rect x="180" y="100" width="80" height="50"/>
     <rect x="260" y="100" width="80" height="50"/>
     <rect x="340" y="100" width="80" height="50"/>
   </g>
-  <g fill="#16a34a" opacity="0.14">
+  <g fill="#2563eb" opacity="0.14">
     <rect x="420" y="100" width="80" height="50"/>
     <rect x="500" y="100" width="80" height="50"/>
     <rect x="580" y="100" width="80" height="50"/>
@@ -1780,7 +1780,7 @@ export const chapter06: Chapter = {
     <line x1="500" y1="100" x2="500" y2="150"/>
     <line x1="580" y1="100" x2="580" y2="150"/>
   </g>
-  <g stroke="#16a34a" stroke-width="1.2" fill="none" stroke-dasharray="5 4">
+  <g stroke="#2563eb" stroke-width="1.2" fill="none" stroke-dasharray="5 4">
     <rect x="420" y="100" width="240" height="50"/>
     <line x1="500" y1="100" x2="500" y2="150"/>
     <line x1="580" y1="100" x2="580" y2="150"/>
@@ -1841,12 +1841,12 @@ export const chapter06: Chapter = {
                         'The 5/18 bridge between the two dresses of one speed: multiplying 54 km/h by 5/18 (54 × 5 = 270, then 270 ÷ 18) lands on 15 m/s, and the return arrow multiplies by 3.6 — 15 × 3.6 = 54 — proving nothing was lost in the change of clothes.',
                       svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A conversion bridge between two plates: fifty-four kilometres per hour converts down to fifteen metres per second by multiplying by five-eighteenths, and the read-back multiplies fifteen by three point six to return fifty-four">
   <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">the same speed in two dresses — km/h and m/s</text>
-  <rect x="120" y="95" width="170" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="205" y="131" font-size="16" font-weight="bold" fill="#1c1917" text-anchor="middle">54 km/h</text>
-  <text x="205" y="149" font-size="11" fill="#1c1917" text-anchor="middle">the road's dress</text>
-  <rect x="470" y="95" width="170" height="64" rx="10" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4"/>
-  <text x="555" y="131" font-size="16" font-weight="bold" fill="#1c1917" text-anchor="middle">15 m/s</text>
-  <text x="555" y="149" font-size="11" fill="#1c1917" text-anchor="middle">the scientist's dress</text>
+  <rect x="120" y="95" width="170" height="64" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="205" y="131" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">54 km/h</text>
+  <text x="205" y="149" font-size="11" fill="#1e293b" text-anchor="middle">the road's dress</text>
+  <rect x="470" y="95" width="170" height="64" rx="10" fill="#e2e8f0" stroke="#d97706" stroke-width="1.4"/>
+  <text x="555" y="131" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle">15 m/s</text>
+  <text x="555" y="149" font-size="11" fill="#1e293b" text-anchor="middle">the scientist's dress</text>
   <g stroke="currentColor" stroke-width="1.4" fill="none">
     <line x1="296" y1="112" x2="454" y2="112"/>
     <polygon points="464,112 452,106 452,118" fill="currentColor" stroke="none"/>
@@ -1904,12 +1904,12 @@ export const chapter06: Chapter = {
   <text x="380" y="34" font-size="13" fill="currentColor" text-anchor="middle">two legs of unequal time: 270 km in 5 h</text>
   <text x="235" y="68" font-size="12" fill="currentColor" text-anchor="middle">leg 1 — 3 h at 50 km/h</text>
   <text x="460" y="68" font-size="12" fill="currentColor" text-anchor="middle">leg 2 — 2 h at 60 km/h</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="100" y="80" width="90" height="46"/>
     <rect x="190" y="80" width="90" height="46"/>
     <rect x="280" y="80" width="90" height="46"/>
   </g>
-  <g fill="#ffedd5">
+  <g fill="#e2e8f0">
     <rect x="370" y="80" width="90" height="46"/>
     <rect x="460" y="80" width="90" height="46"/>
   </g>
@@ -1931,12 +1931,12 @@ export const chapter06: Chapter = {
     <line x1="550" y1="144" x2="550" y2="156"/>
   </g>
   <text x="325" y="176" font-size="13" fill="currentColor" text-anchor="middle">the whole journey: 150 + 120 = 270 km in 3 + 2 = 5 h</text>
-  <rect x="100" y="200" width="300" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="250" y="222" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">honest average: 270 ÷ 5</text>
-  <text x="250" y="242" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">= 54 km/h</text>
-  <rect x="430" y="200" width="260" height="52" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="560" y="222" font-size="12" fill="#7f1d1d" text-anchor="middle">plain mean: (50 + 60) ÷ 2 = 55</text>
-  <text x="560" y="242" font-size="12" fill="#7f1d1d" text-anchor="middle">55 × 5 h = 275 km — never driven</text>
+  <rect x="100" y="200" width="300" height="52" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="250" y="222" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">honest average: 270 ÷ 5</text>
+  <text x="250" y="242" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">= 54 km/h</text>
+  <rect x="430" y="200" width="260" height="52" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="560" y="222" font-size="12" fill="#dc2626" text-anchor="middle">plain mean: (50 + 60) ÷ 2 = 55</text>
+  <text x="560" y="242" font-size="12" fill="#dc2626" text-anchor="middle">55 × 5 h = 275 km — never driven</text>
   <text x="380" y="288" font-size="12" fill="currentColor" text-anchor="middle">the weights are the times, not the speeds — average over the whole</text>
 </svg>`,
                     },
@@ -1983,8 +1983,8 @@ export const chapter06: Chapter = {
     <line x1="340" y1="84" x2="340" y2="92"/>
     <line x1="460" y1="84" x2="460" y2="92"/>
   </g>
-  <rect x="100" y="90" width="240" height="50" fill="#fef3c7"/>
-  <rect x="340" y="90" width="120" height="50" fill="#ffedd5"/>
+  <rect x="100" y="90" width="240" height="50" fill="#e2e8f0"/>
+  <rect x="340" y="90" width="120" height="50" fill="#e2e8f0"/>
   <g stroke="currentColor" stroke-width="1.2" fill="none">
     <rect x="100" y="90" width="360" height="50"/>
     <line x1="340" y1="90" x2="340" y2="140"/>
@@ -1995,12 +1995,12 @@ export const chapter06: Chapter = {
   <text x="400" y="130" font-size="11" fill="currentColor" text-anchor="middle">1 h</text>
   <text x="220" y="162" font-size="12" fill="currentColor" text-anchor="middle">120 km</text>
   <text x="400" y="162" font-size="12" fill="currentColor" text-anchor="middle">90 km</text>
-  <rect x="100" y="196" width="300" height="52" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="250" y="218" font-size="13" font-weight="bold" fill="#1c1917" text-anchor="middle">honest average: 210 ÷ 3</text>
-  <text x="250" y="238" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">= 70 km/h</text>
-  <rect x="430" y="196" width="280" height="52" rx="10" fill="#fef3c7" stroke="#dc2626" stroke-width="1.4"/>
-  <text x="570" y="218" font-size="12" fill="#7f1d1d" text-anchor="middle">plain mean: (60 + 90) ÷ 2 = 75</text>
-  <text x="570" y="238" font-size="12" fill="#7f1d1d" text-anchor="middle">75 × 3 h = 225 km — never driven</text>
+  <rect x="100" y="196" width="300" height="52" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="250" y="218" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">honest average: 210 ÷ 3</text>
+  <text x="250" y="238" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">= 70 km/h</text>
+  <rect x="430" y="196" width="280" height="52" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="570" y="218" font-size="12" fill="#dc2626" text-anchor="middle">plain mean: (60 + 90) ÷ 2 = 75</text>
+  <text x="570" y="238" font-size="12" fill="#dc2626" text-anchor="middle">75 × 3 h = 225 km — never driven</text>
   <text x="380" y="288" font-size="12" fill="currentColor" text-anchor="middle">the journey spent twice as long at 60 — the average rides the times</text>
 </svg>`,
                     },
@@ -2532,11 +2532,11 @@ export const chapter06: Chapter = {
     <text x="598" y="118" font-size="19">28</text>
     <text x="380" y="204" font-size="13">the means — the inner pair (8, 21)</text>
   </g>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="60" y="214" width="280" height="48" rx="10" />
     <rect x="420" y="214" width="280" height="48" rx="10" />
   </g>
-  <g font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">
+  <g font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">
     <text x="200" y="244">extremes: 6 × 28 = 168</text>
     <text x="560" y="244">means: 8 × 21 = 168</text>
     <text x="380" y="294">168 = 168 — in proportion (both ratios are 3 : 4)</text>
@@ -2606,11 +2606,11 @@ export const chapter06: Chapter = {
     <text x="598" y="130" font-size="10">fourth</text>
     <text x="380" y="204" font-size="13">means — the inner pair: 15 and 24</text>
   </g>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="110" y="214" width="540" height="48" rx="10" />
   </g>
-  <text x="380" y="244" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">9 × 40 = 360  and  15 × 24 = 360 — the products agree</text>
-  <text x="380" y="294" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">verified: 9 : 15 :: 24 : 40 — and both ratios reduce to 3 : 5</text>
+  <text x="380" y="244" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">9 × 40 = 360  and  15 × 24 = 360 — the products agree</text>
+  <text x="380" y="294" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">verified: 9 : 15 :: 24 : 40 — and both ratios reduce to 3 : 5</text>
 </svg>`,
                     },
                   ],
@@ -2634,7 +2634,7 @@ export const chapter06: Chapter = {
                         'Filling the fourth seat, drawn: the unknown x waits in the amber seat, the cross law hands the equation 12 × x = 336, one division lands x on 28, and the green plate records the fourth term the check confirms.',
                       svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Filling the fourth seat of twelve is to sixteen as twenty-one is to x: the amber fourth seat holds x, the cross law gives twelve times x equals three hundred thirty-six, dividing by twelve lands on twenty-eight">
   <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">filling the fourth seat: 12 : 16 = 21 : x</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="540" y="70" width="116" height="56" />
   </g>
   <g stroke="currentColor" fill="none" stroke-width="1">
@@ -2656,10 +2656,10 @@ export const chapter06: Chapter = {
     <text x="380" y="178" font-size="14">the cross law: 12 × x = 16 × 21 = 336</text>
     <text x="380" y="208" font-size="14" font-weight="bold">so x = 336 ÷ 12 = 28</text>
   </g>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="230" y="228" width="300" height="48" rx="10" />
   </g>
-  <text x="380" y="258" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">the fourth term is 28</text>
+  <text x="380" y="258" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">the fourth term is 28</text>
   <text x="380" y="304" font-size="12" fill="currentColor" text-anchor="middle">the check: 12 : 16 = 3 : 4 and 21 : 28 = 3 : 4</text>
 </svg>`,
                     },
@@ -2693,7 +2693,7 @@ export const chapter06: Chapter = {
                         'The continued proportion with its mean found: the amber middle seat is occupied by the same b twice, the cross law collapses the chain to b² = 7 × 63 = 441, the square root hands over b = 21, and the chain closes with both ratios at 1 : 3.',
                       svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mean proportional between seven and sixty-three: the chain seven is to b as b is to sixty-three with the same b in both amber mean seats, b squared equals four hundred forty-one, b equals twenty-one">
   <text x="380" y="28" font-size="13" fill="currentColor" text-anchor="middle">the mean proportional sits in both mean seats: 7 : b :: b : 63</text>
-  <g fill="#f59e0b" opacity="0.3">
+  <g fill="#d97706" opacity="0.3">
     <rect x="220" y="70" width="116" height="56" />
     <rect x="380" y="70" width="116" height="56" />
   </g>
@@ -2715,10 +2715,10 @@ export const chapter06: Chapter = {
     <text x="380" y="204" font-size="13">the same b twice — one number in both mean seats</text>
     <text x="380" y="240" font-size="14">b² = 7 × 63 = 441,  so  b = √441 = 21</text>
   </g>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="180" y="256" width="400" height="48" rx="10" />
   </g>
-  <text x="380" y="286" font-size="14" font-weight="bold" fill="#166534" text-anchor="middle">the mean proportional is 21</text>
+  <text x="380" y="286" font-size="14" font-weight="bold" fill="#1e293b" text-anchor="middle">the mean proportional is 21</text>
   <text x="380" y="326" font-size="12" fill="currentColor" text-anchor="middle">the chain closes: 7 : 21 = 1 : 3 = 21 : 63</text>
 </svg>`,
                     },
@@ -2780,10 +2780,10 @@ export const chapter06: Chapter = {
   </g>
   <polygon points="380,168 375,158 385,158" fill="currentColor" />
   <text x="396" y="150" font-size="12" fill="currentColor" text-anchor="start">both columns scale × 7/3 (14 ÷ 6)</text>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="130" y="254" width="500" height="48" rx="10" />
   </g>
-  <text x="380" y="284" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">the per-person engine agrees: 9 ÷ 6 = 1.5 cups each, and 1.5 × 14 = 21</text>
+  <text x="380" y="284" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">the per-person engine agrees: 9 ÷ 6 = 1.5 cups each, and 1.5 × 14 = 21</text>
   <text x="380" y="334" font-size="12" fill="currentColor" text-anchor="middle">the cross law reads it: 14 : 6 = x : 9, so 6x = 126 and x = 21</text>
 </svg>`,
                     },
@@ -2855,10 +2855,10 @@ export const chapter06: Chapter = {
     <text x="598" y="248" font-size="19">10</text>
     <text x="380" y="296" font-size="13">the products cannot tell: 3 × 10 = 30 and 5 × 6 = 30, again 3 × 10 = 30 and 6 × 5 = 30</text>
   </g>
-  <g fill="#fef3c7" stroke="#16a34a" stroke-width="1.4">
+  <g fill="#e2e8f0" stroke="#2563eb" stroke-width="1.4">
     <rect x="130" y="312" width="500" height="44" rx="10" />
   </g>
-  <text x="380" y="340" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">both claims are true — and both sides reduce to 1 : 2</text>
+  <text x="380" y="340" font-size="13" font-weight="bold" fill="#1e293b" text-anchor="middle">both claims are true — and both sides reduce to 1 : 2</text>
 </svg>`,
                     },
                   ],
@@ -3393,12 +3393,12 @@ export const chapter06: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">the rate line of this solution: 5 kg : Rs 325 :: 8 kg : Rs 520</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="128">5 kg — Rs 325</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="62">8 kg — Rs 520</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="276" fill="#0f766e">325 ÷ 5 = 65</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="276" fill="#0f766e">one rate</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="276" fill="#0f766e">520 ÷ 8 = 65</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="230" y="276" fill="#334155">325 ÷ 5 = 65</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="276" fill="#334155">one rate</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="530" y="276" fill="#334155">520 ÷ 8 = 65</text>
   </g>
-  <rect x="150" y="140" width="160" height="110" fill="#f59e0b" />
-  <rect x="450" y="74" width="160" height="176" fill="#f59e0b" />
+  <rect x="150" y="140" width="160" height="110" fill="#d97706" />
+  <rect x="450" y="74" width="160" height="176" fill="#d97706" />
   <line x1="60" y1="250" x2="700" y2="250" stroke="currentColor" stroke-width="1" />
 </svg>`,
                     },
@@ -3438,12 +3438,12 @@ export const chapter06: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="160">120 km/h</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="288" y="196" text-anchor="end">4 h</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="726" y="204" text-anchor="end">3 h</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="252" fill="#166534">= 360 km</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="252" fill="#166534">= 360 km</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#0f766e">90 × 4 = 120 × 3 = 360 — the fixed thing is the area</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="177" y="252" fill="#1e293b">= 360 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="576" y="252" fill="#1e293b">= 360 km</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#334155">90 × 4 = 120 × 3 = 360 — the fixed thing is the area</text>
   </g>
-  <rect x="60" y="150" width="234" height="80" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
-  <rect x="420" y="170" width="312" height="60" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
+  <rect x="60" y="150" width="234" height="80" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <rect x="420" y="170" width="312" height="60" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
   <line x1="50" y1="230" x2="740" y2="230" stroke="currentColor" stroke-width="1" />
   <line x1="302" y1="190" x2="404" y2="190" stroke="currentColor" stroke-width="1.5" />
   <polygon points="414,190 402,185 402,195" fill="currentColor" />
@@ -3469,15 +3469,15 @@ export const chapter06: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144" y="56">8 workers × 15 days</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="476" y="136">12 workers × 10 days</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="720" y="90" text-anchor="end">both grids tile exactly 120 cells</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="338" fill="#0f766e">8 × 15 = 12 × 10 = 120 worker-days</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="338" fill="#334155">8 × 15 = 12 × 10 = 120 worker-days</text>
   </g>
-  <rect x="80" y="70" width="128" height="240" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
-  <g stroke="#f59e0b" stroke-width="1">
+  <rect x="80" y="70" width="128" height="240" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <g stroke="#d97706" stroke-width="1">
     <line x1="80" y1="86" x2="208" y2="86" /><line x1="80" y1="102" x2="208" y2="102" /><line x1="80" y1="118" x2="208" y2="118" /><line x1="80" y1="134" x2="208" y2="134" /><line x1="80" y1="150" x2="208" y2="150" /><line x1="80" y1="166" x2="208" y2="166" /><line x1="80" y1="182" x2="208" y2="182" /><line x1="80" y1="198" x2="208" y2="198" /><line x1="80" y1="214" x2="208" y2="214" /><line x1="80" y1="230" x2="208" y2="230" /><line x1="80" y1="246" x2="208" y2="246" /><line x1="80" y1="262" x2="208" y2="262" /><line x1="80" y1="278" x2="208" y2="278" /><line x1="80" y1="294" x2="208" y2="294" />
     <line x1="96" y1="70" x2="96" y2="310" /><line x1="112" y1="70" x2="112" y2="310" /><line x1="128" y1="70" x2="128" y2="310" /><line x1="144" y1="70" x2="144" y2="310" /><line x1="160" y1="70" x2="160" y2="310" /><line x1="176" y1="70" x2="176" y2="310" /><line x1="192" y1="70" x2="192" y2="310" />
   </g>
-  <rect x="380" y="150" width="192" height="160" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
-  <g stroke="#f59e0b" stroke-width="1">
+  <rect x="380" y="150" width="192" height="160" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <g stroke="#d97706" stroke-width="1">
     <line x1="380" y1="166" x2="572" y2="166" /><line x1="380" y1="182" x2="572" y2="182" /><line x1="380" y1="198" x2="572" y2="198" /><line x1="380" y1="214" x2="572" y2="214" /><line x1="380" y1="230" x2="572" y2="230" /><line x1="380" y1="246" x2="572" y2="246" /><line x1="380" y1="262" x2="572" y2="262" /><line x1="380" y1="278" x2="572" y2="278" /><line x1="380" y1="294" x2="572" y2="294" />
     <line x1="396" y1="150" x2="396" y2="310" /><line x1="412" y1="150" x2="412" y2="310" /><line x1="428" y1="150" x2="428" y2="310" /><line x1="444" y1="150" x2="444" y2="310" /><line x1="460" y1="150" x2="460" y2="310" /><line x1="476" y1="150" x2="476" y2="310" /><line x1="492" y1="150" x2="492" y2="310" /><line x1="508" y1="150" x2="508" y2="310" /><line x1="524" y1="150" x2="524" y2="310" /><line x1="540" y1="150" x2="540" y2="310" /><line x1="556" y1="150" x2="556" y2="310" />
   </g>
@@ -3516,16 +3516,16 @@ export const chapter06: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">one batch — 300 bottles, two packings, one shelf length</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="68">25 boxes × 12 bottles</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252">15 boxes × 20 bottles</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#0f766e">25 × 12 = 15 × 20 = 300 — the batch never moved</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="282" fill="#334155">25 × 12 = 15 × 20 = 300 — the batch never moved</text>
   </g>
-  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1">
+  <g fill="#e2e8f0" stroke="#d97706" stroke-width="1">
     <rect x="80" y="80" width="22" height="36" /><rect x="104" y="80" width="22" height="36" /><rect x="128" y="80" width="22" height="36" /><rect x="152" y="80" width="22" height="36" /><rect x="176" y="80" width="22" height="36" /><rect x="200" y="80" width="22" height="36" /><rect x="224" y="80" width="22" height="36" /><rect x="248" y="80" width="22" height="36" /><rect x="272" y="80" width="22" height="36" /><rect x="296" y="80" width="22" height="36" /><rect x="320" y="80" width="22" height="36" /><rect x="344" y="80" width="22" height="36" /><rect x="368" y="80" width="22" height="36" /><rect x="392" y="80" width="22" height="36" /><rect x="416" y="80" width="22" height="36" /><rect x="440" y="80" width="22" height="36" /><rect x="464" y="80" width="22" height="36" /><rect x="488" y="80" width="22" height="36" /><rect x="512" y="80" width="22" height="36" /><rect x="536" y="80" width="22" height="36" /><rect x="560" y="80" width="22" height="36" /><rect x="584" y="80" width="22" height="36" /><rect x="608" y="80" width="22" height="36" /><rect x="632" y="80" width="22" height="36" /><rect x="656" y="80" width="22" height="36" />
   </g>
   <g font-size="10.5" fill="currentColor" text-anchor="middle">
     <text x="91" y="102">12</text><text x="115" y="102">12</text><text x="139" y="102">12</text><text x="163" y="102">12</text><text x="187" y="102">12</text><text x="211" y="102">12</text><text x="235" y="102">12</text><text x="259" y="102">12</text><text x="283" y="102">12</text><text x="307" y="102">12</text><text x="331" y="102">12</text><text x="355" y="102">12</text><text x="379" y="102">12</text><text x="403" y="102">12</text><text x="427" y="102">12</text><text x="451" y="102">12</text><text x="475" y="102">12</text><text x="499" y="102">12</text><text x="523" y="102">12</text><text x="547" y="102">12</text><text x="571" y="102">12</text><text x="595" y="102">12</text><text x="619" y="102">12</text><text x="643" y="102">12</text><text x="667" y="102">12</text>
   </g>
   <line x1="70" y1="116" x2="690" y2="116" stroke="currentColor" stroke-width="1" />
-  <g fill="#ffedd5" stroke="#f59e0b" stroke-width="1">
+  <g fill="#e2e8f0" stroke="#d97706" stroke-width="1">
     <rect x="80" y="190" width="38" height="36" /><rect x="120" y="190" width="38" height="36" /><rect x="160" y="190" width="38" height="36" /><rect x="200" y="190" width="38" height="36" /><rect x="240" y="190" width="38" height="36" /><rect x="280" y="190" width="38" height="36" /><rect x="320" y="190" width="38" height="36" /><rect x="360" y="190" width="38" height="36" /><rect x="400" y="190" width="38" height="36" /><rect x="440" y="190" width="38" height="36" /><rect x="480" y="190" width="38" height="36" /><rect x="520" y="190" width="38" height="36" /><rect x="560" y="190" width="38" height="36" /><rect x="600" y="190" width="38" height="36" /><rect x="640" y="190" width="38" height="36" />
   </g>
   <g font-size="10.5" fill="currentColor" text-anchor="middle">
@@ -3566,18 +3566,18 @@ export const chapter06: Chapter = {
   <g font-size="13" fill="currentColor" text-anchor="middle">
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-weight="bold">the school day is fixed: 360 minutes, two timetables</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="62">8 periods × 45 min</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" fill="#0f766e">8 × 45 = 360 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="142" fill="#334155">8 × 45 = 360 min</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="158">9 periods × 40 min</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" fill="#0f766e">9 × 40 = 360 min</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="266" fill="#0f766e">same day, shorter bell — more periods, each smaller</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="236" fill="#334155">9 × 40 = 360 min</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="266" fill="#334155">same day, shorter bell — more periods, each smaller</text>
   </g>
-  <g fill="#fef3c7" stroke="#f59e0b" stroke-width="1">
+  <g fill="#e2e8f0" stroke="#d97706" stroke-width="1">
     <rect x="56" y="76" width="79" height="44" /><rect x="137" y="76" width="79" height="44" /><rect x="218" y="76" width="79" height="44" /><rect x="299" y="76" width="79" height="44" /><rect x="380" y="76" width="79" height="44" /><rect x="461" y="76" width="79" height="44" /><rect x="542" y="76" width="79" height="44" /><rect x="623" y="76" width="79" height="44" />
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
     <text x="95.5" y="103">45</text><text x="176.5" y="103">45</text><text x="257.5" y="103">45</text><text x="338.5" y="103">45</text><text x="419.5" y="103">45</text><text x="500.5" y="103">45</text><text x="581.5" y="103">45</text><text x="662.5" y="103">45</text>
   </g>
-  <g fill="#ffedd5" stroke="#f59e0b" stroke-width="1">
+  <g fill="#e2e8f0" stroke="#d97706" stroke-width="1">
     <rect x="56" y="170" width="70" height="44" /><rect x="128" y="170" width="70" height="44" /><rect x="200" y="170" width="70" height="44" /><rect x="272" y="170" width="70" height="44" /><rect x="344" y="170" width="70" height="44" /><rect x="416" y="170" width="70" height="44" /><rect x="488" y="170" width="70" height="44" /><rect x="560" y="170" width="70" height="44" /><rect x="632" y="170" width="70" height="44" />
   </g>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
@@ -3615,11 +3615,11 @@ export const chapter06: Chapter = {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="132" text-anchor="end">2 cm at 20,000 times</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="730" y="212" text-anchor="end">5 cm at 50,000 times</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="394" y="196">×2/5</text>
-    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="282" text-anchor="middle" fill="#0f766e">20,000 × 0.0001 = 2;  50,000 × 0.0001 = 5 — the same body under both lenses</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="430" y="282" text-anchor="middle" fill="#334155">20,000 × 0.0001 = 2;  50,000 × 0.0001 = 5 — the same body under both lenses</text>
   </g>
-  <circle cx="130" cy="80" r="5" fill="#166534" />
-  <rect x="130" y="140" width="240" height="26" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
-  <rect x="130" y="220" width="600" height="26" fill="#f59e0b" />
+  <circle cx="130" cy="80" r="5" fill="#1e293b" />
+  <rect x="130" y="140" width="240" height="26" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <rect x="130" y="220" width="600" height="26" fill="#d97706" />
   <g stroke="currentColor" stroke-width="1.5">
     <line x1="122" y1="92" x2="122" y2="132" />
     <line x1="384" y1="214" x2="384" y2="178" />
@@ -4108,7 +4108,7 @@ export const chapter06: Chapter = {
     <text x="90" y="252" text-anchor="middle">0</text>
     <text x="230" y="252" text-anchor="middle">3.5 cm</text>
   </g>
-  <g font-size="11" fill="#1c1917" text-anchor="middle">
+  <g font-size="11" fill="#1e293b" text-anchor="middle">
     <text x="110" y="85">1 m</text>
     <text x="150" y="85">1 m</text>
     <text x="190" y="85">1 m</text>
@@ -4127,9 +4127,9 @@ export const chapter06: Chapter = {
     <line x1="330" y1="100" x2="210" y2="190" />
     <line x1="370" y1="100" x2="230" y2="190" />
   </g>
-  <g stroke="#f59e0b" stroke-width="1.2">
-    <rect x="90" y="60" width="280" height="40" fill="#fef3c7" />
-    <rect x="90" y="190" width="140" height="40" fill="#ffedd5" />
+  <g stroke="#d97706" stroke-width="1.2">
+    <rect x="90" y="60" width="280" height="40" fill="#e2e8f0" />
+    <rect x="90" y="190" width="140" height="40" fill="#e2e8f0" />
   </g>
   <g stroke="currentColor" stroke-width="1">
     <line x1="130" y1="60" x2="130" y2="100" />
@@ -4145,10 +4145,10 @@ export const chapter06: Chapter = {
     <line x1="190" y1="190" x2="190" y2="230" />
     <line x1="210" y1="190" x2="210" y2="230" />
   </g>
-  <g font-size="14" fill="#1c1917" text-anchor="middle">
-    <rect x="430" y="112" width="200" height="38" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <g font-size="14" fill="#1e293b" text-anchor="middle">
+    <rect x="430" y="112" width="200" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="530" y="137">7 ÷ 2 = 3.5</text>
-    <rect x="430" y="166" width="200" height="38" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="430" y="166" width="200" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="530" y="191">3.5 × 2 = 7 m</text>
   </g>
 </svg>`,
@@ -4186,26 +4186,26 @@ export const chapter06: Chapter = {
     <text x="88" y="92">6 heads</text>
     <text x="88" y="212">4 heads</text>
   </g>
-  <g font-size="12" fill="#1c1917" text-anchor="middle">
-    <rect x="96" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+  <g font-size="12" fill="#1e293b" text-anchor="middle">
+    <rect x="96" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="124" y="92">75 g</text>
-    <rect x="160" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="160" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="188" y="92">75 g</text>
-    <rect x="224" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="224" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="252" y="92">75 g</text>
-    <rect x="288" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="288" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="316" y="92">75 g</text>
-    <rect x="352" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="352" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="380" y="92">75 g</text>
-    <rect x="416" y="70" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="416" y="70" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="444" y="92">75 g</text>
-    <rect x="96" y="190" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="96" y="190" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="124" y="212">75 g</text>
-    <rect x="160" y="190" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="160" y="190" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="188" y="212">75 g</text>
-    <rect x="224" y="190" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="224" y="190" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="252" y="212">75 g</text>
-    <rect x="288" y="190" width="56" height="34" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="288" y="190" width="56" height="34" rx="6" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="316" y="212">75 g</text>
   </g>
   <g stroke="currentColor" stroke-width="1" fill="none">
@@ -4218,7 +4218,7 @@ export const chapter06: Chapter = {
   </g>
   <g font-size="12" fill="currentColor">
     <text x="222" y="168">× 2/3 on the heads</text>
-    <rect x="520" y="104" width="212" height="52" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="520" y="104" width="212" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="626" y="126" text-anchor="middle">the per-serving constant</text>
     <text x="626" y="146" text-anchor="middle">stays 75 g a head</text>
   </g>
@@ -4253,12 +4253,12 @@ export const chapter06: Chapter = {
                       caption:
                         'Bridge first, multiply second: the left chain dresses 2,00,000 cm as 2 km per map-cm; the right bars then pair every map block of the 8.4 cm bar with an equal-width ground block of the 16.8 km bar — one map centimetre and its two kilometres drawn the same width — 8.4 × 2 = 16.8.',
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left chain: 1 centimetre of map through the same-units bridge times 2,00,000 to 2,00,000 centimetres, divided to 2 kilometres per map centimetre; right: a map bar of 8.4 centimetres and a ground bar of 16.8 kilometres in equal paired blocks, with plate 8.4 times 2 equals 16.8">
-  <g font-size="12.5" fill="#1c1917" text-anchor="middle">
-    <rect x="50" y="48" width="210" height="38" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <g font-size="12.5" fill="#1e293b" text-anchor="middle">
+    <rect x="50" y="48" width="210" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="155" y="72">1 cm of map</text>
-    <rect x="50" y="124" width="210" height="38" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="50" y="124" width="210" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="155" y="148">2,00,000 cm of ground</text>
-    <rect x="50" y="200" width="210" height="38" rx="7" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
+    <rect x="50" y="200" width="210" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="155" y="224">2 km per map-cm</text>
   </g>
   <g stroke="currentColor" stroke-width="1.2" fill="none">
@@ -4276,8 +4276,8 @@ export const chapter06: Chapter = {
     <text x="330" y="142">16.8 km on the ground</text>
     <text x="330" y="212" font-size="11.5">each block: 1 cm ↔ 2 km</text>
   </g>
-  <rect x="330" y="60" width="168" height="30" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
-  <rect x="330" y="150" width="168" height="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <rect x="330" y="60" width="168" height="30" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
+  <rect x="330" y="150" width="168" height="30" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
   <g stroke="currentColor" stroke-width="1">
     <line x1="350" y1="60" x2="350" y2="90" />
     <line x1="370" y1="60" x2="370" y2="90" />
@@ -4306,8 +4306,8 @@ export const chapter06: Chapter = {
     <line x1="470" y1="90" x2="470" y2="150" />
     <line x1="490" y1="90" x2="490" y2="150" />
   </g>
-  <g font-size="14" fill="#1c1917" text-anchor="middle">
-    <rect x="540" y="102" width="170" height="38" rx="7" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" />
+  <g font-size="14" fill="#1e293b" text-anchor="middle">
+    <rect x="540" y="102" width="170" height="38" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
     <text x="625" y="127">8.4 × 2 = 16.8</text>
   </g>
 </svg>`,
@@ -4332,15 +4332,15 @@ export const chapter06: Chapter = {
                       caption:
                         'The two arrows that refuse to share a factor: the courtyard panel and the plan panel (each drawn at its own page scale) carry their true dimensions on the labels — the top arrow divides every LENGTH by 500, the bottom arrow divides every AREA by 500² = 2,50,000. Areas square what lengths halve.',
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left panel: the courtyard rectangle labelled 40 metres by 25 metres with area plate 1000 square metres; right panel: the tiny plan rectangle labelled 8 centimetres by 5 centimetres with area plate 40 square centimetres; between them an arrow dividing lengths by 500 and an arrow dividing areas by 2,50,000">
-  <rect x="60" y="80" width="200" height="125" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
-  <g font-size="13" fill="#1c1917" text-anchor="middle">
+  <rect x="60" y="80" width="200" height="125" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <g font-size="13" fill="#1e293b" text-anchor="middle">
     <text x="160" y="102">40 m</text>
   </g>
-  <g font-size="13" fill="#1c1917" text-anchor="end">
+  <g font-size="13" fill="#1e293b" text-anchor="end">
     <text x="54" y="147">25 m</text>
   </g>
-  <g font-size="12.5" fill="#1c1917" text-anchor="middle">
-    <rect x="115" y="132" width="90" height="32" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1" />
+  <g font-size="12.5" fill="#1e293b" text-anchor="middle">
+    <rect x="115" y="132" width="90" height="32" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1" />
     <text x="160" y="153">1000 m²</text>
   </g>
   <g stroke="currentColor" stroke-width="1.2" fill="none">
@@ -4354,14 +4354,14 @@ export const chapter06: Chapter = {
     <text x="344" y="180">areas ÷ 500²</text>
     <text x="344" y="198">= 2,50,000</text>
   </g>
-  <rect x="420" y="142" width="40" height="25" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
-  <g font-size="12" fill="#1c1917">
+  <rect x="420" y="142" width="40" height="25" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <g font-size="12" fill="#1e293b">
     <text x="440" y="134" text-anchor="middle">8 cm</text>
     <text x="466" y="159">5 cm</text>
   </g>
   <line x1="440" y1="167" x2="440" y2="196" stroke="currentColor" stroke-width="0.8" opacity="0.6" />
-  <g font-size="12.5" fill="#1c1917" text-anchor="middle">
-    <rect x="398" y="196" width="84" height="30" rx="6" fill="#ffffff" stroke="#f59e0b" stroke-width="1" />
+  <g font-size="12.5" fill="#1e293b" text-anchor="middle">
+    <rect x="398" y="196" width="84" height="30" rx="6" fill="#ffffff" stroke="#d97706" stroke-width="1" />
     <text x="440" y="216">40 cm²</text>
   </g>
   <g font-size="12" fill="currentColor">
@@ -4402,20 +4402,20 @@ export const chapter06: Chapter = {
                       caption:
                         'The enlargement drawn honestly: the 4 × 3 stamp sits centred inside its 20 × 15 print — every side of the print is exactly five times the stamp\'s side on both axes — and the plates total the areas: 300 cm² against 12 cm², exactly × 25.',
                       svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A print rectangle of 20 by 15 centimetres with the 4 by 3 stamp rectangle centred inside it at exactly one fifth of each side, dimension labels on both, and area plates 300 square centimetres and 12 square centimetres">
-  <rect x="90" y="60" width="240" height="180" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.5" />
-  <rect x="186" y="132" width="48" height="36" fill="#fef3c7" stroke="#0f766e" stroke-width="1.5" />
+  <rect x="90" y="60" width="240" height="180" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5" />
+  <rect x="186" y="132" width="48" height="36" fill="#e2e8f0" stroke="#334155" stroke-width="1.5" />
   <g font-size="13" fill="currentColor">
     <text x="210" y="48" text-anchor="middle">20 cm</text>
     <text x="338" y="155">15 cm</text>
   </g>
-  <g font-size="11" fill="#1c1917">
+  <g font-size="11" fill="#1e293b">
     <text x="210" y="126" text-anchor="middle">4 cm</text>
     <text x="180" y="155" text-anchor="end">3 cm</text>
   </g>
-  <g font-size="12.5" fill="#1c1917">
-    <rect x="400" y="84" width="160" height="38" rx="7" fill="#ffffff" stroke="#f59e0b" stroke-width="1" />
+  <g font-size="12.5" fill="#1e293b">
+    <rect x="400" y="84" width="160" height="38" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1" />
     <text x="480" y="108" text-anchor="middle">print: 300 cm²</text>
-    <rect x="400" y="144" width="160" height="38" rx="7" fill="#ffffff" stroke="#0f766e" stroke-width="1" />
+    <rect x="400" y="144" width="160" height="38" rx="7" fill="#ffffff" stroke="#334155" stroke-width="1" />
     <text x="480" y="168" text-anchor="middle">stamp: 12 cm²</text>
   </g>
   <g font-size="13" fill="currentColor" text-anchor="middle">
@@ -4473,9 +4473,9 @@ export const chapter06: Chapter = {
     <text x="222" y="190">6 cm</text>
     <text x="270" y="148" font-size="12">at 80%, every length × 0.8</text>
   </g>
-  <rect x="90" y="70" width="150" height="30" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
-  <rect x="90" y="170" width="120" height="30" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" />
-  <g fill="#166534">
+  <rect x="90" y="70" width="150" height="30" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
+  <rect x="90" y="170" width="120" height="30" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2" />
+  <g fill="#1e293b">
     <circle cx="90" cy="85" r="4" />
     <circle cx="240" cy="85" r="4" />
     <circle cx="90" cy="185" r="4" />
@@ -4487,11 +4487,11 @@ export const chapter06: Chapter = {
     <text x="90" y="218">town A</text>
     <text x="210" y="218">town B</text>
   </g>
-  <g font-size="12.5" fill="#1c1917" text-anchor="middle">
-    <rect x="460" y="70" width="252" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5" />
+  <g font-size="12.5" fill="#1e293b" text-anchor="middle">
+    <rect x="460" y="70" width="252" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5" />
     <text x="586" y="92">honest: 6 ÷ 0.8 = 7.5 cm of original</text>
     <text x="586" y="112" font-weight="bold">7.5 × 2 km/cm = 15 km</text>
-    <rect x="460" y="150" width="252" height="52" rx="8" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5" />
+    <rect x="460" y="150" width="252" height="52" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5" />
     <text x="586" y="172">the printed RF, unchanged, claims:</text>
     <text x="586" y="192" font-weight="bold" fill="#dc2626">6 × 2 = 12 km — 3 km short</text>
   </g>

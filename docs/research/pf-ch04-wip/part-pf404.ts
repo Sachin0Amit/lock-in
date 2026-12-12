@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cJ = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cJ = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fJ = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf4JSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -43,9 +43,9 @@ export const lessonPf404: Lesson = {
       pf4JTxt(320, 52, 'flat to the eye — but the surfaces meet only at scattered peaks', 11.5, cJ.ink, 'middle'),
       pf4JArrow(240, 78, 390, 78, cJ.tealInk, 3),
       pf4JTxt(402, 82, 'the drag shears the welds', 10.5, cJ.tealInk, 'start'),
-      `<polygon points="110,100 530,100 530,168 500,190 470,164 440,196 410,164 380,188 350,162 320,196 290,162 260,188 230,162 200,196 170,162 140,188 110,168" fill="#fef3c7" stroke="#0f766e" stroke-width="2.5"/>`,
+      `<polygon points="110,100 530,100 530,168 500,190 470,164 440,196 410,164 380,188 350,162 320,196 290,162 260,188 230,162 200,196 170,162 140,188 110,168" fill="#e2e8f0" stroke="#334155" stroke-width="2.5"/>`,
       pf4JTxt(320, 135, 'top plate', 11, cJ.ink, 'middle'),
-      `<polygon points="110,232 140,208 170,236 200,196 230,236 260,210 290,238 320,196 350,238 380,210 410,238 440,196 470,238 500,208 530,232 530,300 110,300" fill="#ffedd5" stroke="#166534" stroke-width="2.5"/>`,
+      `<polygon points="110,232 140,208 170,236 200,196 230,236 260,210 290,238 320,196 350,238 380,210 410,238 440,196 470,238 500,208 530,232 530,300 110,300" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>`,
       `<ellipse cx="200" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
       `<ellipse cx="320" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
       `<ellipse cx="440" cy="196" rx="15" ry="8" fill="#dc2626" opacity="0.3"/>`,
@@ -234,10 +234,10 @@ export const lessonPf404: Lesson = {
       { level: 'L5', questions: [
         { q: 'A block rests on a tilting plane with μₛ = 0.577 (= tan 30°). Up to what angle does it hold, and what is that angle called?', solution: ['Split: on an incline at angle θ the down-slope drive is $mg\\sin\\theta$ and the normal reaction is $N = mg\\cos\\theta$.', 'Take the verge: slipping impends when $mg\\sin\\theta = \\mu_s mg\\cos\\theta$.', 'Cancel the weight: $\\tan\\theta = \\mu_s = 0.577$.', 'So, $\\theta = 30°$ — the angle of repose.', 'Hence the block rests on every incline up to 30° and slides on anything steeper.'], answer: 'the angle of repose: 30°', figures: [{ caption: 'The component ledger at the verge on a 30° incline: friction f = mg sin 30° up the slope and N = mg cos 30° into it give tan 30° = μₛ = 0.577.', svg: pf4JSvg(560, 300, 'Block on a 30-degree incline at the angle of repose: up-slope friction balances the down-slope weight component and the normal force balances the perpendicular component, giving tan 30 degrees = 0.577', [
           pf4JTxt(280, 24, 'The angle of repose', 14, cJ.tealInk, 'middle', '700'),
-          `<polygon points="110,40 456,240 110,240" fill="#ffedd5" stroke="#166534" stroke-width="2.5"/>`,
+          `<polygon points="110,40 456,240 110,240" fill="#e2e8f0" stroke="#1e293b" stroke-width="2.5"/>`,
           pf4JLine(396, 240, 396.43, 232.17, cJ.amber, 1.5), pf4JLine(396.43, 232.17, 398.04, 224.47, cJ.amber, 1.5), pf4JLine(398.04, 224.47, 400.57, 217.04, cJ.amber, 1.5), pf4JLine(400.57, 217.04, 404.04, 210, cJ.amber, 1.5),
           pf4JTxt(376, 222, 'θ = 30°', 10.5, cJ.amber, 'middle'),
-          `<g transform="translate(290 121) rotate(30)"><rect x="-28" y="-20" width="56" height="40" rx="5" fill="#fef3c7" stroke="#166534" stroke-width="2"/></g>`,
+          `<g transform="translate(290 121) rotate(30)"><rect x="-28" y="-20" width="56" height="40" rx="5" fill="#e2e8f0" stroke="#1e293b" stroke-width="2"/></g>`,
           pf4JArrow(300, 103.7, 327.5, 56.1, cJ.tealInk, 2.5),
           pf4JTxt(336, 50, 'N = mg cos 30°', 10.5, cJ.tealInk, 'start'),
           pf4JArrow(265.8, 107, 218.2, 79.5, cJ.orange, 2.5),

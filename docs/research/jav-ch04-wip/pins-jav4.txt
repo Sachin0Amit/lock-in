@@ -1,0 +1,48 @@
+[OK] 01 A01 the Guide census: 2 of 5 members are Guides (Asha, Esha - the tier-G subclass)
+[OK] 02 A02 the chain law: Guide(...) calls super(...) FIRST - the parent fields are set before the child body runs (the ch.3 ladder gains its parent rungs)
+[OK] 03 A03 the constructor chain walk: new Guide("Asha", 34, "Pune", 2400, 412) -> super("Asha", 34, "Pune", 'G', 2400, 412) -> the Guide body adds leadCount 3
+[OK] 04 A04 the overriding walk: the Guide discount is 20 percent on the annual fee - 2,400 x 0.8 = 1,920 (Asha and Esha both)
+[OK] 05 A05 the dispatch verdict: Member m = new Guide(...); m.annualFee() runs the GUIDE override (1,920), not the parent 2,400 - dynamic dispatch on the ACTUAL object
+[OK] 06 A06 overriding vs overloading: SAME signature = override (the parent contract re-priced), DIFFERENT signature = overload (a new door in the census)
+[OK] 07 A07 the @Override annotation: asks the compiler to verify you are truly overriding (a typo becomes a compile error, not a silent new method)
+[OK] 08 A08 the abstract walk: abstract class Trip declares abstract int cost(); DayTrip computes fee x seats (Kalsubai 500 x 12 = 6,000); Expedition adds the 2,500 base (Harishchandragad 450 x 10 + 2,500 = 7,000)
+[OK] 09 A09 the instanceof walk: g instanceof Guide true; instanceof Guide false for Bala; the cast Guide g = (Guide) m checked before the downcast (the ClassCastException refusal priced)
+[OK] 10 A10 the equals inheritance craft: Guide.equals calls super.equals FIRST (the parent fields compared), then adds the Guide fields - the contract kept down the hierarchy
+[OK] 11 A11 the protected level: visible to the subclass AND the package (the ch.3 four-level census gains its reason)
+[OK] 12 B01 the interface census: TWO contracts for the club - Permitted (boolean canLead()) and Refundable (the refund policy)
+[OK] 13 B02 the implements walk: class Guide extends Member implements Permitted - ONE bloodline, MANY contracts (the ch.1 diamond bet cashed)
+[OK] 14 B03 the default method: interface Refundable { default int refundPercent(int days) { return days > 7 ? 100 : 50; } } - refundPercent(8) = 100 (full), refundPercent(3) = 50 (half)
+[OK] 15 B04 the diamond of defaults: two interfaces BOTH default refundPercent -> the implementing class MUST override (the compiler refuses the ambiguity; the class picks, or delegates as InterfaceName.super)
+[OK] 16 B05 the functional interface census: exactly ONE abstract method - Runnable, Comparator, the club's own Permitted; the annotation @FunctionalInterface verifies
+[OK] 17 B06 the abstract class vs interface census: abstract class carries STATE + partial implementation, one bloodline; interface carries NO state, many contracts, defaults since Java 8
+[OK] 18 B07 the sealed walk (Java 17): sealed interface Permitted permits Guide, Trekker - the subtypes enumerated, the surprise subclass refused at compile time
+[OK] 19 B08 the constant census: interface fields are implicitly public static final - the club's MAX_SEATS = 24 declared in the contract
+[OK] 20 B09 the default-method history: the Java 8 evolution problem (adding a method to a published interface would break every implementor) solved by the default keyword
+[OK] 21 B10 the implements census on the roster: Guide implements Permitted + Refundable (2 contracts); the ordinary Trekker implements Refundable only
+[OK] 22 C01 the parameterized world: an ArrayList of Trail holds 3 trails; an ArrayList of Member holds 5 members - the compiler knows the difference
+[OK] 23 C02 THE ERASURE VERDICT: at RUNTIME both print the same class - java.util.ArrayList - the type argument is erased; the JVM never sees the Trail-ness
+[OK] 24 C03 the two-sided honesty: the COMPILER adds the checks (adding a Member to a List of Trail is a compile error); the JVM forgets the parameter (the erased class carries Object)
+[OK] 25 C04 the compile-time refusal: list.add(member) on an ArrayList of Trail never compiles - the error message names the type at the line
+[OK] 26 C05 the raw type: List raw = new ArrayList(); compiles with a WARNING - the pre-generics 2004 form; every add accepted, every read needs a cast
+[OK] 27 C06 the cast at the boundary: the erased get returns Object; the compiler inserts the cast for you - Trail t = trails.get(0) compiles to a checked cast
+[OK] 28 C07 the wildcards: List of ? extends Trip accepts a List of DayTrip AND a List of Expedition (the producer side); List of ? super DayTrip writes (the consumer side) - the PECS mnemonic
+[OK] 29 C08 the generic method: <T> T firstOf(List of T) - the type parameter declared before the return; called with the List of Trail it returns a Trail without a cast
+[OK] 30 C09 the heap pollution honesty: a cast (List of Trail) rawList lies to the compiler - the pollution surfaces LATER at an unrelated read (the ClassCastException away from the crime)
+[OK] 31 C10 the erasure census: erasure keeps the FIRST bound (List of T extends Trip erases to List of Trip); the bridge method named for the overriding generics
+[OK] 32 D01 the unit census: 3 content seats + review = 4 lessons; the arc: the chain -> the contracts -> the type parameters
+[OK] 33 D02 the chain recited: super first, the Guide discount 1,920 both guides, the dispatch verdict, the abstract Trip census (DayTrip 6,000 / Expedition 7,000)
+[OK] 34 D03 the contracts recited: 2 interfaces, refundPercent(8) = 100 and (3) = 50, the diamond of defaults must be overridden, the functional census (one abstract method), sealed permits
+[OK] 35 D04 the erasure recited: the compiler checks + the JVM forgets, the raw-type warning, the wildcard PECS census, the generic method
+[OK] 36 D05 the doorstep: ch.5 Exceptions, IO and Annotations - the checked/unchecked debate priced both ways, try-with-resources, the annotation wiring layer
+[OK] 37 E01 the 4 pinned tuples are pairwise distinct
+[OK] 38 E02-4.1 pinned 4.1 uses digits 0-4 only
+[OK] 39 E02-4.2 pinned 4.2 uses digits 0-4 only
+[OK] 40 E02-4.3 pinned 4.3 uses digits 0-4 only
+[OK] 41 E02-4.R pinned 4.R uses digits 0-4 only
+[OK] 42 E10 banked tuples 163 (OS + CF + DLD + DBMS + jav ch.1-3 = the 163-tuple ledger)
+[OK] 43 E11-4.1 pinned 4.1 collides with a banked tuple
+[OK] 44 E11-4.2 pinned 4.2 collides with a banked tuple
+[OK] 45 E11-4.3 pinned 4.3 collides with a banked tuple
+[OK] 46 E11-4.R pinned 4.R collides with a banked tuple
+
+pins_jav4.py — 46/46 ALL GREEN

@@ -34,19 +34,19 @@ import type { Chapter, Lesson } from '../../../types'
 
 /* palette (vivid set; never blue/indigo) */
 const c101 = {
-  struct: '#16a34a', // structure strokes/axes/boxes
-  ink: '#166534', // primary text
-  mid: '#65a30d', // mid text/formulas
-  teal: '#0d9488', // teal strokes
-  tealInk: '#0f766e', // teal ink
+  struct: '#2563eb', // structure strokes/axes/boxes
+  ink: '#1e293b', // primary text
+  mid: '#64748b', // mid text/formulas
+  teal: '#059669', // teal strokes
+  tealInk: '#334155', // slate ink
   conn: '#d97706', // connectors/ticks
-  accent: '#ea580c', // accent/arrows/highlights
+  accent: '#7c3aed', // accent/arrows/highlights
   warn: '#dc2626', // warning
-  panelA: '#ffedd5', // tinted panel
-  panelB: '#fef3c7', // tinted panel
-  faint: '#5eead4', // faint grids/dots
+  panelA: '#e2e8f0', // tinted panel
+  panelB: '#e2e8f0', // tinted panel
+  faint: '#94a3b8', // faint grids/dots
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f101 = 'ui-sans-serif, system-ui, sans-serif'
 
@@ -671,25 +671,25 @@ export const lessonGeo101: Lesson = {
 /* vivid palette + font                                                */
 /* ------------------------------------------------------------------ */
 const c102 = {
-  ink: '#166534',
-  slate: '#0f766e',
-  blue: '#16a34a',
-  blueDeep: '#0f766e',
-  teal: '#0D9488',
-  purple: '#ea580c',
+  ink: '#1e293b',
+  slate: '#334155',
+  blue: '#2563eb',
+  blueDeep: '#334155',
+  teal: '#059669',
+  purple: '#7c3aed',
   red: '#DC2626',
   amber: '#D97706',
   amberVivid: '#d97706',
-  green: '#16a34a',
+  green: '#2563eb',
   pink: '#dc2626',
-  blueSoft: '#ffedd5',
-  tealSoft: '#5eead4',
-  purpleSoft: '#fef3c7',
-  redSoft: '#ffedd5',
-  amberSoft: '#FEF3C7',
-  greenSoft: '#fef3c7',
-  slateSoft: '#fcd34d',
-  paper: '#fffdf5',
+  blueSoft: '#e2e8f0',
+  tealSoft: '#94a3b8',
+  purpleSoft: '#e2e8f0',
+  redSoft: '#e2e8f0',
+  amberSoft: '#e2e8f0',
+  greenSoft: '#e2e8f0',
+  slateSoft: '#94a3b8',
+  paper: '#ffffff',
 }
 const f102 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1527,20 +1527,20 @@ export const lessonGeo102: Lesson = {
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c103 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes — boxes, axes, node circles
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, unpicked borders
+  green: '#2563eb', // structure strokes — boxes, axes, node circles
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f103 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2515,20 +2515,20 @@ export const lessonGeo103: Lesson = {
 
 /* palette (vivid set; never blue/indigo) */
 const c104 = {
-  struct: '#16a34a', // structure strokes/axes/boxes
-  ink: '#166534', // primary text
-  mid: '#65a30d', // mid text/formulas
-  teal: '#0d9488', // teal strokes
-  tealInk: '#0f766e', // teal ink
+  struct: '#2563eb', // structure strokes/axes/boxes
+  ink: '#1e293b', // primary text
+  mid: '#64748b', // mid text/formulas
+  teal: '#059669', // teal strokes
+  tealInk: '#334155', // slate ink
   conn: '#d97706', // connectors/ticks
-  accent: '#ea580c', // accent/arrows/highlights
+  accent: '#7c3aed', // accent/arrows/highlights
   warn: '#dc2626', // warning
-  panelA: '#ffedd5', // tinted panel
-  panelB: '#fef3c7', // tinted panel
-  faint: '#5eead4', // faint grids/dots
-  mist: '#a8a29e', // de-emphasised strokes
+  panelA: '#e2e8f0', // tinted panel
+  panelB: '#e2e8f0', // tinted panel
+  faint: '#94a3b8', // faint grids/dots
+  mist: '#94a3b8', // de-emphasised strokes
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f104 = 'ui-sans-serif, system-ui, sans-serif'
 

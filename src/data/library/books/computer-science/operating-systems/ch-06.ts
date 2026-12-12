@@ -42,38 +42,38 @@ function os61RelocationPanelSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const mapped = (y: number, logical: string, guard: string, physical: string): string =>
-    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>` +
-    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">${logical}</text>` +
-    `<text x="250" y="${y + 4}" text-anchor="middle" fill="#65a30d" font-size="12.5">${guard}</text>` +
-    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#166534" font-size="12.5">+ 4,096</text>` +
-    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<text x="540" y="${y + 5}" text-anchor="middle" fill="#ea580c" font-size="14" font-weight="700">${physical}</text>`
+    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">${logical}</text>` +
+    `<text x="250" y="${y + 4}" text-anchor="middle" fill="#64748b" font-size="12.5">${guard}</text>` +
+    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#1e293b" font-size="12.5">+ 4,096</text>` +
+    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text x="540" y="${y + 5}" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">${physical}</text>`
   const trapped = (y: number, logical: string, guard: string): string =>
-    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>` +
-    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">${logical}</text>` +
+    `<rect x="40" y="${y - 17}" width="130" height="34" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="105" y="${y + 5}" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">${logical}</text>` +
     `<text x="250" y="${y + 4}" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">${guard}</text>` +
-    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#65a30d" font-size="12.5">(never reached)</text>` +
-    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>` +
+    `<text x="385" y="${y + 4}" text-anchor="middle" fill="#64748b" font-size="12.5">(never reached)</text>` +
+    `<rect x="460" y="${y - 17}" width="160" height="34" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>` +
     `<text x="540" y="${y + 5}" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">TRAP — fatal error</text>`
   const xOf = (addr: number): number => 40 + ((addr - 4096) / 1024) * 580
   return `<svg viewBox="0 0 660 408" role="img" aria-label="The relocation panel: with base register 4,096 and limit register 1,024, the MMU maps logical 730 to physical 4,826 and logical 500 to 4,596, while logical 1,024 and logical 1,500 fail the strict guard and trap as fatal addressing errors; the process legal window runs from 4,096 to 5,119." ${font}>
-<text x="330" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the simplest MMU — the base adds, the limit guards</text>
-<text x="330" y="44" text-anchor="middle" fill="#65a30d" font-size="12">relocation (base) register = 4,096 · limit register = 1,024</text>
-<text x="105" y="70" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">logical</text>
-<text x="250" y="70" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">the guard</text>
-<text x="385" y="70" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">the adder</text>
-<text x="540" y="70" text-anchor="middle" fill="#0f766e" font-size="12" font-weight="700">physical</text>
+<text x="330" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the simplest MMU — the base adds, the limit guards</text>
+<text x="330" y="44" text-anchor="middle" fill="#64748b" font-size="12">relocation (base) register = 4,096 · limit register = 1,024</text>
+<text x="105" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">logical</text>
+<text x="250" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">the guard</text>
+<text x="385" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">the adder</text>
+<text x="540" y="70" text-anchor="middle" fill="#334155" font-size="12" font-weight="700">physical</text>
 ${mapped(104, '730', '730 &lt; 1,024 — pass', '4,826')}
 ${mapped(168, '500', '500 &lt; 1,024 — pass', '4,596')}
 ${trapped(232, '1,024', '1,024 &lt; 1,024 — NO')}
 ${trapped(296, '1,500', '1,500 &lt; 1,024 — NO')}
-<rect x="40" y="336" width="580" height="30" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
+<rect x="40" y="336" width="580" height="30" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
 <line x1="${xOf(4596).toFixed(1)}" y1="336" x2="${xOf(4596).toFixed(1)}" y2="366" stroke="#d97706" stroke-width="1.5"/>
 <line x1="${xOf(4826).toFixed(1)}" y1="336" x2="${xOf(4826).toFixed(1)}" y2="366" stroke="#d97706" stroke-width="1.5"/>
-<text x="50" y="357" fill="#0f766e" font-size="10.5" ${halo}>4,096 — the base</text>
-<text x="610" y="357" text-anchor="end" fill="#0f766e" font-size="10.5" ${halo}>5,119 — last legal</text>
-<text x="${xOf(4596).toFixed(1)}" y="357" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>4,596</text>
-<text x="${xOf(4826).toFixed(1)}" y="357" text-anchor="middle" fill="#166534" font-size="11" font-weight="700" ${halo}>4,826</text>
+<text x="50" y="357" fill="#334155" font-size="10.5" ${halo}>4,096 — the base</text>
+<text x="610" y="357" text-anchor="end" fill="#334155" font-size="10.5" ${halo}>5,119 — last legal</text>
+<text x="${xOf(4596).toFixed(1)}" y="357" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>4,596</text>
+<text x="${xOf(4826).toFixed(1)}" y="357" text-anchor="middle" fill="#1e293b" font-size="11" font-weight="700" ${halo}>4,826</text>
 <text x="330" y="390" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">the legal range is logical 0 through 1,023 — both landings fall inside; the refusals never reach memory</text>
 </svg>`
 }
@@ -85,71 +85,71 @@ function os61HoleLedgerSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const used = (x: number, w: number): string =>
-    `<rect x="${x}" y="54" width="${w}" height="36" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1"/>`
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1"/>`
   const hole = (x: number, w: number): string =>
-    `<rect x="${x}" y="54" width="${w}" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>`
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
   const mapText = (x: number, text: string, fill: string, size: number): string =>
     `<text x="${x}" y="76" text-anchor="middle" fill="${fill}" font-size="${size}" ${halo}>${text}</text>`
   const tick = (x: number, label: string): string =>
-    `<line x1="${x}" y1="90" x2="${x}" y2="97" stroke="#fcd34d" stroke-width="1"/>` +
-    `<text x="${x}" y="110" text-anchor="middle" fill="#65a30d" font-size="10.5">${label}</text>`
+    `<line x1="${x}" y1="90" x2="${x}" y2="97" stroke="#94a3b8" stroke-width="1"/>` +
+    `<text x="${x}" y="110" text-anchor="middle" fill="#64748b" font-size="10.5">${label}</text>`
   const skipped = (x: number, w: number, yBar: number, note: string, noteFill: string): string =>
-    `<rect x="${x}" y="${yBar}" width="${w}" height="22" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>` +
+    `<rect x="${x}" y="${yBar}" width="${w}" height="22" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>` +
     `<text x="${x + w / 2}" y="${yBar + 15}" text-anchor="middle" fill="${noteFill}" font-size="10.5"${noteFill === '#dc2626' ? ' font-weight="700"' : ''} ${halo}>${note}</text>`
   const picked = (x: number, yBar: number, carveW: number, leftW: number, leftLabel: string): string =>
-    `<rect x="${x}" y="${yBar}" width="${carveW}" height="22" fill="#ea580c" stroke="#ea580c" stroke-width="1.2"/>` +
+    `<rect x="${x}" y="${yBar}" width="${carveW}" height="22" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2"/>` +
     `<text x="${x + carveW / 2}" y="${yBar + 15}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">55 KB</text>` +
-    `<rect x="${x + carveW}" y="${yBar}" width="${leftW}" height="22" fill="#fcd34d" stroke="#d97706" stroke-width="1.2"/>` +
-    (leftLabel === '' ? '' : `<text x="${x + carveW + leftW / 2}" y="${yBar + 15}" text-anchor="middle" fill="#166534" font-size="10" ${halo}>${leftLabel}</text>`)
+    `<rect x="${x + carveW}" y="${yBar}" width="${leftW}" height="22" fill="#94a3b8" stroke="#d97706" stroke-width="1.2"/>` +
+    (leftLabel === '' ? '' : `<text x="${x + carveW + leftW / 2}" y="${yBar + 15}" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>${leftLabel}</text>`)
   const under = (yU: number): string =>
-    `<text x="70" y="${yU}" text-anchor="middle" fill="#0f766e" font-size="10.5">at 100 · 50 KB</text>` +
-    `<text x="212" y="${yU}" text-anchor="middle" fill="#0f766e" font-size="10.5">at 180 · 80 KB</text>` +
-    `<text x="364" y="${yU}" text-anchor="middle" fill="#0f766e" font-size="10.5">at 270 · 60 KB</text>`
+    `<text x="70" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 100 · 50 KB</text>` +
+    `<text x="212" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 180 · 80 KB</text>` +
+    `<text x="364" y="${yU}" text-anchor="middle" fill="#334155" font-size="10.5">at 270 · 60 KB</text>`
   return `<svg viewBox="0 0 660 428" role="img" aria-label="The hole ledger: a memory map with free holes at offsets 100, 180 and 270 of 50, 80 and 60 KB between used blocks of 100, 30 and 10 KB; a 55-KB request is placed three ways — first fit takes the hole at 180 with 25 KB left, best fit takes the hole at 270 with 5 KB left, worst fit takes the hole at 180 with 25 KB left." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the hole ledger — one map, one 55-KB request, three readings</text>
-${used(20, 180)}${mapText(110, 'used · 100 KB', '#0f766e', 11.5)}
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the hole ledger — one map, one 55-KB request, three readings</text>
+${used(20, 180)}${mapText(110, 'used · 100 KB', '#334155', 11.5)}
 ${hole(200, 90)}${mapText(245, 'hole · 50 KB', '#d97706', 11.5)}
-${used(290, 54)}${mapText(317, 'used · 30', '#0f766e', 10)}
+${used(290, 54)}${mapText(317, 'used · 30', '#334155', 10)}
 ${hole(344, 144)}${mapText(416, 'hole · 80 KB', '#d97706', 11.5)}
 ${used(488, 18)}
 ${hole(506, 108)}${mapText(560, 'hole · 60 KB', '#d97706', 11.5)}
 ${tick(20, '0')}${tick(200, '100')}${tick(344, '180')}${tick(506, '270')}${tick(614, '330')}
-<text x="614" y="126" text-anchor="end" fill="#0d9488" font-size="10.5">offsets in KB</text>
-<text x="330" y="136" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700">the request: 55 KB — one contiguous block</text>
-<text x="20" y="156" fill="#166534" font-size="13" font-weight="700">first fit</text>
-<text x="88" y="156" fill="#65a30d" font-size="12">take the FIRST hole that is big enough</text>
+<text x="614" y="126" text-anchor="end" fill="#059669" font-size="10.5">offsets in KB</text>
+<text x="330" y="136" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the request: 55 KB — one contiguous block</text>
+<text x="20" y="156" fill="#1e293b" font-size="13" font-weight="700">first fit</text>
+<text x="88" y="156" fill="#64748b" font-size="12">take the FIRST hole that is big enough</text>
 ${skipped(20, 100, 164, '50 &lt; 55', '#dc2626')}
 ${picked(132, 164, 110, 50, '25 left')}
-${skipped(304, 120, 164, 'not reached', '#65a30d')}
+${skipped(304, 120, 164, 'not reached', '#64748b')}
 ${under(196)}
-<text x="440" y="166" fill="#166534" font-size="11.5">scan in offset order: 50 fails,</text>
-<text x="440" y="182" fill="#166534" font-size="11.5">180 is the first ≥ 55 — take it</text>
-<text x="440" y="198" fill="#166534" font-size="11.5">leftover: 80 − 55 = 25 KB</text>
-<line x1="20" y1="210" x2="644" y2="210" stroke="#fcd34d" stroke-width="1"/>
-<text x="20" y="232" fill="#166534" font-size="13" font-weight="700">best fit</text>
-<text x="88" y="232" fill="#65a30d" font-size="12">take the SMALLEST hole that is big enough</text>
+<text x="440" y="166" fill="#1e293b" font-size="11.5">scan in offset order: 50 fails,</text>
+<text x="440" y="182" fill="#1e293b" font-size="11.5">180 is the first ≥ 55 — take it</text>
+<text x="440" y="198" fill="#1e293b" font-size="11.5">leftover: 80 − 55 = 25 KB</text>
+<line x1="20" y1="210" x2="644" y2="210" stroke="#94a3b8" stroke-width="1"/>
+<text x="20" y="232" fill="#1e293b" font-size="13" font-weight="700">best fit</text>
+<text x="88" y="232" fill="#64748b" font-size="12">take the SMALLEST hole that is big enough</text>
 ${skipped(20, 100, 240, '50 &lt; 55', '#dc2626')}
-${skipped(132, 160, 240, 'not smallest — skipped', '#65a30d')}
+${skipped(132, 160, 240, 'not smallest — skipped', '#64748b')}
 ${picked(304, 240, 110, 10, '')}
 ${under(272)}
 <line x1="419" y1="264" x2="419" y2="280" stroke="#dc2626" stroke-width="1"/>
 <text x="419" y="292" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">5 KB left — a sliver</text>
-<text x="440" y="242" fill="#166534" font-size="11.5">candidates ≥ 55: 80 and 60</text>
-<text x="440" y="258" fill="#166534" font-size="11.5">60 is the smaller — take 270</text>
-<text x="440" y="274" fill="#166534" font-size="11.5">leftover: 60 − 55 = 5 KB</text>
-<line x1="20" y1="302" x2="644" y2="302" stroke="#fcd34d" stroke-width="1"/>
-<text x="20" y="324" fill="#166534" font-size="13" font-weight="700">worst fit</text>
-<text x="88" y="324" fill="#65a30d" font-size="12">take the LARGEST hole</text>
-${skipped(20, 100, 332, 'not largest', '#65a30d')}
+<text x="440" y="242" fill="#1e293b" font-size="11.5">candidates ≥ 55: 80 and 60</text>
+<text x="440" y="258" fill="#1e293b" font-size="11.5">60 is the smaller — take 270</text>
+<text x="440" y="274" fill="#1e293b" font-size="11.5">leftover: 60 − 55 = 5 KB</text>
+<line x1="20" y1="302" x2="644" y2="302" stroke="#94a3b8" stroke-width="1"/>
+<text x="20" y="324" fill="#1e293b" font-size="13" font-weight="700">worst fit</text>
+<text x="88" y="324" fill="#64748b" font-size="12">take the LARGEST hole</text>
+${skipped(20, 100, 332, 'not largest', '#64748b')}
 ${picked(132, 332, 110, 50, '25 left')}
-${skipped(304, 120, 332, 'not largest', '#65a30d')}
+${skipped(304, 120, 332, 'not largest', '#64748b')}
 ${under(364)}
-<text x="440" y="334" fill="#166534" font-size="11.5">the largest hole: 80 at 180</text>
-<text x="440" y="350" fill="#166534" font-size="11.5">take it — the biggest leftover</text>
-<text x="440" y="366" fill="#166534" font-size="11.5">may be the most useful one</text>
-<text x="440" y="382" fill="#166534" font-size="11.5">(80 − 55 = 25 KB left)</text>
-<text x="330" y="400" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">the same hole list, read three ways</text>
-<text x="330" y="416" text-anchor="middle" fill="#65a30d" font-size="11.5">first scans in order · best minimizes the leftover · worst maximizes it</text>
+<text x="440" y="334" fill="#1e293b" font-size="11.5">the largest hole: 80 at 180</text>
+<text x="440" y="350" fill="#1e293b" font-size="11.5">take it — the biggest leftover</text>
+<text x="440" y="366" fill="#1e293b" font-size="11.5">may be the most useful one</text>
+<text x="440" y="382" fill="#1e293b" font-size="11.5">(80 − 55 = 25 KB left)</text>
+<text x="330" y="400" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">the same hole list, read three ways</text>
+<text x="330" y="416" text-anchor="middle" fill="#64748b" font-size="11.5">first scans in order · best minimizes the leftover · worst maximizes it</text>
 </svg>`
 }
 
@@ -336,40 +336,40 @@ function os61FragmentationWitnessSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
   const halo = `paint-order="stroke" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"`
   const used = (x: number, w: number): string =>
-    `<rect x="${x}" y="54" width="${w}" height="36" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1"/>`
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1"/>`
   const hole = (x: number, w: number): string =>
-    `<rect x="${x}" y="54" width="${w}" height="36" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>`
+    `<rect x="${x}" y="54" width="${w}" height="36" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
   const mapText = (x: number, text: string, fill: string, size: number): string =>
     `<text x="${x}" y="76" text-anchor="middle" fill="${fill}" font-size="${size}" ${halo}>${text}</text>`
   const tick = (x: number, label: string): string =>
-    `<line x1="${x}" y1="90" x2="${x}" y2="97" stroke="#fcd34d" stroke-width="1"/>` +
-    `<text x="${x}" y="110" text-anchor="middle" fill="#65a30d" font-size="10.5">${label}</text>`
+    `<line x1="${x}" y1="90" x2="${x}" y2="97" stroke="#94a3b8" stroke-width="1"/>` +
+    `<text x="${x}" y="110" text-anchor="middle" fill="#64748b" font-size="10.5">${label}</text>`
   const refuse = (x: number, title: string, l1: string, l2: string): string =>
-    `<rect x="${x}" y="168" width="200" height="86" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>` +
-    `<text x="${x + 100}" y="190" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">${title}</text>` +
-    `<text x="${x + 100}" y="210" text-anchor="middle" fill="#166534" font-size="11.5">${l1}</text>` +
+    `<rect x="${x}" y="168" width="200" height="86" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<text x="${x + 100}" y="190" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">${title}</text>` +
+    `<text x="${x + 100}" y="210" text-anchor="middle" fill="#1e293b" font-size="11.5">${l1}</text>` +
     `<text x="${x + 100}" y="227" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">${l2}</text>` +
     `<text x="${x + 100}" y="248" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">REFUSED</text>`
   return `<svg viewBox="0 0 660 376" role="img" aria-label="The external-fragmentation witness: the memory map holds free holes of 50, 80 and 60 KB totalling 190 KB, yet a 100-KB request is refused by first fit, best fit and worst fit alike, because the largest single hole is 80 KB — the memory is there, the contiguity is not." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the witness — 190 KB of free memory, one refused request</text>
-${used(20, 180)}${mapText(110, 'used · 100 KB', '#0f766e', 11.5)}
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the witness — 190 KB of free memory, one refused request</text>
+${used(20, 180)}${mapText(110, 'used · 100 KB', '#334155', 11.5)}
 ${hole(200, 90)}${mapText(245, 'hole · 50 KB', '#d97706', 11.5)}
-${used(290, 54)}${mapText(317, 'used · 30', '#0f766e', 10)}
+${used(290, 54)}${mapText(317, 'used · 30', '#334155', 10)}
 ${hole(344, 144)}${mapText(416, 'hole · 80 KB', '#d97706', 11.5)}
 ${used(488, 18)}
 ${hole(506, 108)}${mapText(560, 'hole · 60 KB', '#d97706', 11.5)}
 ${tick(20, '0')}${tick(200, '100')}${tick(344, '180')}${tick(506, '270')}${tick(614, '330')}
-<text x="614" y="126" text-anchor="end" fill="#0d9488" font-size="10.5">offsets in KB</text>
-<rect x="195" y="126" width="270" height="30" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="330" y="146" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700">the request: 100 KB — one contiguous block</text>
+<text x="614" y="126" text-anchor="end" fill="#059669" font-size="10.5">offsets in KB</text>
+<rect x="195" y="126" width="270" height="30" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="330" y="146" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the request: 100 KB — one contiguous block</text>
 ${refuse(20, 'first fit', 'scans 50, 80, 60 —', 'no hole ≥ 100 KB')}
 ${refuse(230, 'best fit', 'needs the smallest ≥ 100 —', 'no fitting hole exists')}
 ${refuse(440, 'worst fit', 'the largest hole: 80 KB', '80 &lt; 100 KB')}
-<rect x="20" y="272" width="300" height="52" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="170" y="292" text-anchor="middle" fill="#166534" font-size="11.5">the sum of the free holes:</text>
-<text x="170" y="313" text-anchor="middle" fill="#ea580c" font-size="13" font-weight="700">50 + 80 + 60 = 190 KB free</text>
-<rect x="340" y="272" width="300" height="52" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-<text x="490" y="292" text-anchor="middle" fill="#166534" font-size="11.5">the largest single hole:</text>
+<rect x="20" y="272" width="300" height="52" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="170" y="292" text-anchor="middle" fill="#1e293b" font-size="11.5">the sum of the free holes:</text>
+<text x="170" y="313" text-anchor="middle" fill="#7c3aed" font-size="13" font-weight="700">50 + 80 + 60 = 190 KB free</text>
+<rect x="340" y="272" width="300" height="52" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<text x="490" y="292" text-anchor="middle" fill="#1e293b" font-size="11.5">the largest single hole:</text>
 <text x="490" y="313" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="700">80 KB &lt; 100 KB — too small</text>
 <text x="330" y="356" text-anchor="middle" fill="#dc2626" font-size="13.5" font-weight="700">the memory is there — the contiguity is not: external fragmentation</text>
 </svg>`
@@ -501,35 +501,35 @@ function os61CompactionPanelSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   const used = (x: number, w: number, y0: number): string =>
-    `<rect x="${x}" y="${y0}" width="${w}" height="32" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1"/>`
+    `<rect x="${x}" y="${y0}" width="${w}" height="32" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1"/>`
   const hole = (x: number, w: number, y0: number): string =>
-    `<rect x="${x}" y="${y0}" width="${w}" height="32" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>`
+    `<rect x="${x}" y="${y0}" width="${w}" height="32" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>`
   const barText = (x: number, y0: number, text: string, fill: string, size: number): string =>
     `<text x="${x}" y="${y0 + 20}" text-anchor="middle" fill="${fill}" font-size="${size}" ${halo}>${text}</text>`
   return `<svg viewBox="0 0 660 282" role="img" aria-label="The compaction panel: before, the used blocks A, B and C are separated by holes of 50, 80 and 60 KB; after sliding B and C to the floor, the used blocks pack 0 through 140 and one 190-KB hole remains, hosting the 100-KB request with 90 KB left — B and C merely get rewritten relocation registers, possible only because the base is added at run time, at the cost of copying 40 KB of used blocks." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">compaction — slide the used blocks to the floor, rebuild one hole</text>
-<text x="20" y="52" fill="#0f766e" font-size="12" font-weight="700">before — three scattered holes, the 100-KB request waiting</text>
-${used(20, 180, 58)}${barText(110, 58, 'A · 100 KB', '#0f766e', 11)}
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">compaction — slide the used blocks to the floor, rebuild one hole</text>
+<text x="20" y="52" fill="#334155" font-size="12" font-weight="700">before — three scattered holes, the 100-KB request waiting</text>
+${used(20, 180, 58)}${barText(110, 58, 'A · 100 KB', '#334155', 11)}
 ${hole(200, 90, 58)}${barText(245, 58, 'hole 50', '#d97706', 11)}
-${used(290, 54, 58)}${barText(317, 58, 'B · 30', '#0f766e', 10.5)}
+${used(290, 54, 58)}${barText(317, 58, 'B · 30', '#334155', 10.5)}
 ${hole(344, 144, 58)}${barText(416, 58, 'hole 80', '#d97706', 11)}
-${used(488, 18, 58)}${barText(497, 58, 'C', '#0f766e', 10)}
+${used(488, 18, 58)}${barText(497, 58, 'C', '#334155', 10)}
 ${hole(506, 108, 58)}${barText(560, 58, 'hole 60', '#d97706', 11)}
-<line x1="317" y1="96" x2="235" y2="144" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(227, 150, -0.857, 0.514, '#ea580c')}
-<line x1="497" y1="96" x2="271" y2="144" stroke="#ea580c" stroke-width="2" stroke-dasharray="6,4"/>
-${head(263, 150, -0.974, 0.225, '#ea580c')}
-<text x="20" y="132" fill="#65a30d" font-size="11">A never moves — already at the floor</text>
-<text x="20" y="168" fill="#0f766e" font-size="12" font-weight="700">after — the used blocks packed at the floor, one 190-KB hole</text>
-${used(20, 180, 172)}${barText(110, 172, 'A · 100 KB', '#0f766e', 11)}
-${used(200, 54, 172)}${barText(227, 172, 'B · 30', '#0f766e', 10.5)}
-${used(254, 18, 172)}${barText(263, 172, 'C', '#0f766e', 10)}
+<line x1="317" y1="96" x2="235" y2="144" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(227, 150, -0.857, 0.514, '#7c3aed')}
+<line x1="497" y1="96" x2="271" y2="144" stroke="#7c3aed" stroke-width="2" stroke-dasharray="6,4"/>
+${head(263, 150, -0.974, 0.225, '#7c3aed')}
+<text x="20" y="132" fill="#64748b" font-size="11">A never moves — already at the floor</text>
+<text x="20" y="168" fill="#334155" font-size="12" font-weight="700">after — the used blocks packed at the floor, one 190-KB hole</text>
+${used(20, 180, 172)}${barText(110, 172, 'A · 100 KB', '#334155', 11)}
+${used(200, 54, 172)}${barText(227, 172, 'B · 30', '#334155', 10.5)}
+${used(254, 18, 172)}${barText(263, 172, 'C', '#334155', 10)}
 ${hole(272, 342, 172)}
-<rect x="272" y="172" width="180" height="32" fill="#ea580c" stroke="#ea580c" stroke-width="1.2"/>
+<rect x="272" y="172" width="180" height="32" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2"/>
 <text x="362" y="192" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">the 100-KB request — placed</text>
-<rect x="452" y="172" width="162" height="32" fill="#fcd34d" stroke="#d97706" stroke-width="1.2"/>
-<text x="533" y="192" text-anchor="middle" fill="#166534" font-size="11" ${halo}>90 KB left</text>
-<text x="20" y="226" fill="#166534" font-size="12">B slides from offset 150 to 100, C from 260 to 130 — each needs only a rewritten base register</text>
+<rect x="452" y="172" width="162" height="32" fill="#94a3b8" stroke="#d97706" stroke-width="1.2"/>
+<text x="533" y="192" text-anchor="middle" fill="#1e293b" font-size="11" ${halo}>90 KB left</text>
+<text x="20" y="226" fill="#1e293b" font-size="12">B slides from offset 150 to 100, C from 260 to 130 — each needs only a rewritten base register</text>
 <text x="20" y="246" fill="#d97706" font-size="12">legal only because the base is added at run time — no address is burned into the code</text>
 <text x="20" y="268" fill="#dc2626" font-size="12.5" font-weight="700">the honest cost: 30 + 10 = 40 KB of used blocks copied, to recover one 190-KB hole</text>
 </svg>`
@@ -545,37 +545,37 @@ function os61ComparisonSvg(): string {
   const line = (x: number, y: number, text: string, fill: string, size: number, bold = false): string =>
     `<text x="${x}" y="${y}" text-anchor="middle" fill="${fill}" font-size="${size}"${bold ? ' font-weight="700"' : ''}>${text}</text>`
   return `<svg viewBox="0 0 660 352" role="img" aria-label="The comparison: external fragmentation — three holes of 50, 80 and 60 KB totalling 190 KB free yet refusing a 100-KB request, the waste living between the blocks, cured by compaction; internal fragmentation — an 80-KB fixed partition hosting a 55-KB process wastes 25 KB inside the allocation, untouched and invisible to other processes, cured only by smaller units; external is a disease of placement, internal of granularity." ${font}>
-<text x="330" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the two faces of the waste — between allocations, and inside one</text>
-<rect x="20" y="44" width="300" height="252" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-${line(170, 68, 'EXTERNAL', '#166534', 14, true)}
-${line(170, 86, 'the holes exist, but scattered', '#65a30d', 12)}
-<rect x="36" y="102" width="66" height="24" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+<text x="330" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the two faces of the waste — between allocations, and inside one</text>
+<rect x="20" y="44" width="300" height="252" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+${line(170, 68, 'EXTERNAL', '#1e293b', 14, true)}
+${line(170, 86, 'the holes exist, but scattered', '#64748b', 12)}
+<rect x="36" y="102" width="66" height="24" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
 <text x="69" y="119" text-anchor="middle" fill="#d97706" font-size="11" ${halo}>50</text>
-<rect x="110" y="102" width="106" height="24" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+<rect x="110" y="102" width="106" height="24" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
 <text x="163" y="119" text-anchor="middle" fill="#d97706" font-size="11" ${halo}>80</text>
-<rect x="224" y="102" width="80" height="24" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
+<rect x="224" y="102" width="80" height="24" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
 <text x="264" y="119" text-anchor="middle" fill="#d97706" font-size="11" ${halo}>60</text>
-${line(170, 150, 'sum: 50 + 80 + 60 = 190 KB free', '#166534', 12)}
+${line(170, 150, 'sum: 50 + 80 + 60 = 190 KB free', '#1e293b', 12)}
 ${line(170, 170, 'the request: 100 KB — refused', '#dc2626', 12, true)}
 ${line(170, 190, 'the waste lives BETWEEN the', '#d97706', 11.5)}
 ${line(170, 206, 'allocated blocks — in the holes', '#d97706', 11.5)}
-${line(170, 232, 'cure here: compaction — or stop', '#65a30d', 11.5)}
-${line(170, 248, 'demanding contiguity (6.2’s frames)', '#65a30d', 11.5)}
-<rect x="340" y="44" width="300" height="252" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.5"/>
-${line(490, 68, 'INTERNAL', '#166534', 14, true)}
-${line(490, 86, 'the partition outsizes the process', '#65a30d', 12)}
-<rect x="366" y="102" width="248" height="24" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
-<rect x="366" y="102" width="165" height="24" fill="#ea580c" stroke="#ea580c" stroke-width="1.2"/>
+${line(170, 232, 'cure here: compaction — or stop', '#64748b', 11.5)}
+${line(170, 248, 'demanding contiguity (6.2’s frames)', '#64748b', 11.5)}
+<rect x="340" y="44" width="300" height="252" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+${line(490, 68, 'INTERNAL', '#1e293b', 14, true)}
+${line(490, 86, 'the partition outsizes the process', '#64748b', 12)}
+<rect x="366" y="102" width="248" height="24" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>
+<rect x="366" y="102" width="165" height="24" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.2"/>
 <text x="448" y="119" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">the 55-KB process</text>
-<rect x="531" y="102" width="83" height="24" fill="#fcd34d" stroke="#d97706" stroke-width="1.2"/>
-<text x="572" y="119" text-anchor="middle" fill="#166534" font-size="10" ${halo}>25 KB unused</text>
-${line(490, 150, 'one 80-KB fixed partition', '#166534', 12)}
+<rect x="531" y="102" width="83" height="24" fill="#94a3b8" stroke="#d97706" stroke-width="1.2"/>
+<text x="572" y="119" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>25 KB unused</text>
+${line(490, 150, 'one 80-KB fixed partition', '#1e293b', 12)}
 ${line(490, 170, '80 − 55 = 25 KB lost INSIDE', '#dc2626', 12, true)}
 ${line(490, 190, 'allocated, owned — never touched,', '#d97706', 11.5)}
 ${line(490, 206, 'invisible to every other process', '#d97706', 11.5)}
-${line(490, 232, 'cure here: none at this level —', '#65a30d', 11.5)}
-${line(490, 248, 'only smaller allocation units', '#65a30d', 11.5)}
-<text x="330" y="336" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">external is a disease of PLACEMENT — internal is a disease of GRANULARITY</text>
+${line(490, 232, 'cure here: none at this level —', '#64748b', 11.5)}
+${line(490, 248, 'only smaller allocation units', '#64748b', 11.5)}
+<text x="330" y="336" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">external is a disease of PLACEMENT — internal is a disease of GRANULARITY</text>
 </svg>`
 }
 
@@ -828,52 +828,52 @@ function os62TranslationWalkSvg(): string {
   ): string => {
     const chipTop = 66 + dy
     return `
-<text x="18" y="${78 + dy}" fill="#0d9488" font-size="11" font-weight="600">${walkLabel}</text>
-<rect x="16" y="${88 + dy}" width="104" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="68" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">logical</text>
-<text x="68" y="${129 + dy}" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">${logical}</text>
+<text x="18" y="${78 + dy}" fill="#059669" font-size="11" font-weight="600">${walkLabel}</text>
+<rect x="16" y="${88 + dy}" width="104" height="54" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="68" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">logical</text>
+<text x="68" y="${129 + dy}" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">${logical}</text>
 <line x1="124" y1="${115 + dy}" x2="136" y2="${115 + dy}" stroke="#d97706" stroke-width="2"/>
 ${head(140, 115 + dy, 1, 0, '#d97706')}
-<rect x="142" y="${88 + dy}" width="62" height="54" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="173" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">page</text>
-<text x="173" y="${129 + dy}" text-anchor="middle" fill="#ea580c" font-size="14" font-weight="700">${pVal}</text>
-<rect x="210" y="${88 + dy}" width="84" height="54" rx="6" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-<text x="252" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">offset</text>
-<text x="252" y="${129 + dy}" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">${dVal}</text>
-<polyline points="173,${86 + dy} 173,${elbowY} 381,${elbowY} 381,${chipTop - 6}" fill="none" stroke="#ea580c" stroke-width="1.5"/>
-${head(381, chipTop - 3, 0, 1, '#ea580c')}
+<rect x="142" y="${88 + dy}" width="62" height="54" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="173" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">page</text>
+<text x="173" y="${129 + dy}" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">${pVal}</text>
+<rect x="210" y="${88 + dy}" width="84" height="54" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+<text x="252" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">offset</text>
+<text x="252" y="${129 + dy}" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">${dVal}</text>
+<polyline points="173,${86 + dy} 173,${elbowY} 381,${elbowY} 381,${chipTop - 6}" fill="none" stroke="#7c3aed" stroke-width="1.5"/>
+${head(381, chipTop - 3, 0, 1, '#7c3aed')}
 <text x="279" y="${elbowY - 6}" text-anchor="middle" fill="#d97706" font-size="10.5">index p</text>
-<rect x="322" y="${chipTop}" width="118" height="96" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="381" y="${84 + dy}" text-anchor="middle" fill="#166534" font-size="10.5" font-weight="600">${chipHead}</text>
-<line x1="330" y1="${92 + dy}" x2="432" y2="${92 + dy}" stroke="#fcd34d" stroke-width="1"/>
-<text x="381" y="${107 + dy}" text-anchor="middle" fill="#5eead4" font-size="12">· · ·</text>
-<rect x="326" y="${112 + dy}" width="110" height="24" fill="#ffedd5"/>
-<text x="381" y="${129 + dy}" text-anchor="middle" fill="#ea580c" font-size="14" font-weight="700">${entry}</text>
-<text x="381" y="${157 + dy}" text-anchor="middle" fill="#5eead4" font-size="12">· · ·</text>
-<line x1="442" y1="${124 + dy}" x2="448" y2="${124 + dy}" stroke="#ea580c" stroke-width="2"/>
-${head(452, 124 + dy, 1, 0, '#ea580c')}
-<rect x="456" y="${88 + dy}" width="62" height="54" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="487" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">frame</text>
-<text x="487" y="${129 + dy}" text-anchor="middle" fill="#ea580c" font-size="14" font-weight="700">${fVal}</text>
-<rect x="524" y="${88 + dy}" width="84" height="54" rx="6" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-<text x="566" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">offset</text>
-<text x="566" y="${129 + dy}" text-anchor="middle" fill="#0f766e" font-size="14" font-weight="700">${d2Val}</text>
+<rect x="322" y="${chipTop}" width="118" height="96" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="381" y="${84 + dy}" text-anchor="middle" fill="#1e293b" font-size="10.5" font-weight="600">${chipHead}</text>
+<line x1="330" y1="${92 + dy}" x2="432" y2="${92 + dy}" stroke="#94a3b8" stroke-width="1"/>
+<text x="381" y="${107 + dy}" text-anchor="middle" fill="#94a3b8" font-size="12">· · ·</text>
+<rect x="326" y="${112 + dy}" width="110" height="24" fill="#e2e8f0"/>
+<text x="381" y="${129 + dy}" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">${entry}</text>
+<text x="381" y="${157 + dy}" text-anchor="middle" fill="#94a3b8" font-size="12">· · ·</text>
+<line x1="442" y1="${124 + dy}" x2="448" y2="${124 + dy}" stroke="#7c3aed" stroke-width="2"/>
+${head(452, 124 + dy, 1, 0, '#7c3aed')}
+<rect x="456" y="${88 + dy}" width="62" height="54" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="487" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">frame</text>
+<text x="487" y="${129 + dy}" text-anchor="middle" fill="#7c3aed" font-size="14" font-weight="700">${fVal}</text>
+<rect x="524" y="${88 + dy}" width="84" height="54" rx="6" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+<text x="566" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">offset</text>
+<text x="566" y="${129 + dy}" text-anchor="middle" fill="#334155" font-size="14" font-weight="700">${d2Val}</text>
 <line x1="612" y1="${115 + dy}" x2="624" y2="${115 + dy}" stroke="#d97706" stroke-width="2"/>
 ${head(628, 115 + dy, 1, 0, '#d97706')}
-<rect x="632" y="${88 + dy}" width="120" height="54" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="692" y="${106 + dy}" text-anchor="middle" fill="#0d9488" font-size="10.5">physical</text>
-<text x="692" y="${129 + dy}" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">${phys}</text>
-<path d="M252,${146 + dy} C320,${190 + dy} 500,${190 + dy} 566,${146 + dy}" fill="none" stroke="#0d9488" stroke-width="2"/>
-<text x="409" y="${184 + dy}" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="600" ${halo}>${arcLabel}</text>`
+<rect x="632" y="${88 + dy}" width="120" height="54" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="692" y="${106 + dy}" text-anchor="middle" fill="#059669" font-size="10.5">physical</text>
+<text x="692" y="${129 + dy}" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">${phys}</text>
+<path d="M252,${146 + dy} C320,${190 + dy} 500,${190 + dy} 566,${146 + dy}" fill="none" stroke="#059669" stroke-width="2"/>
+<text x="409" y="${184 + dy}" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="600" ${halo}>${arcLabel}</text>`
   }
   return `<svg viewBox="0 0 780 448" role="img" aria-label="The translation walk on our 16-page machine, both witnesses. Walk one: logical 5,243 splits into page 5 and offset 123; the page table says page 5 lives in frame 2; the offset bypasses the table unchanged and the re-glue builds 2 times 1,024 plus 123, physical 2,171. Walk two: logical 9,828 splits into page 9 and offset 900; page 9 lives in frame 4; physical 4 times 1,024 plus 900 equals 4,996. The offset never changes." ${font}>
-<text x="390" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the translation walk — split · look up · re-glue</text>
+<text x="390" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the translation walk — split · look up · re-glue</text>
 ${lane(0, 52, 'walk 1', '5,243', 'p = 5', '123', 'page table — 16 rows', '5 → 2', 'f = 2', '123', '2,171', 'the offset never changes')}
 ${lane(140, 198, 'walk 2', '9,828', 'p = 9', '900', 'the same table', '9 → 4', 'f = 4', '900', '4,996', 'd = 900 — unchanged')}
-<rect x="16" y="340" width="748" height="88" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="390" y="362" text-anchor="middle" fill="#166534" font-size="12.5">walk 1 — logical 5,243 = 5 × 1,024 + 123 · page 5, offset 123 · frame 2 → physical 2 × 1,024 + 123 = 2,171</text>
-<text x="390" y="386" text-anchor="middle" fill="#166534" font-size="12.5">walk 2 — logical 9,828 · page 9, offset 900 · frame 4 → physical 4 × 1,024 + 900 = 4,996</text>
-<text x="390" y="414" text-anchor="middle" fill="#ea580c" font-size="12.5" font-weight="700">the offset never changes — split, look up, re-glue the SAME offset onto a DIFFERENT frame</text>
+<rect x="16" y="340" width="748" height="88" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="362" text-anchor="middle" fill="#1e293b" font-size="12.5">walk 1 — logical 5,243 = 5 × 1,024 + 123 · page 5, offset 123 · frame 2 → physical 2 × 1,024 + 123 = 2,171</text>
+<text x="390" y="386" text-anchor="middle" fill="#1e293b" font-size="12.5">walk 2 — logical 9,828 · page 9, offset 900 · frame 4 → physical 4 × 1,024 + 900 = 4,996</text>
+<text x="390" y="414" text-anchor="middle" fill="#7c3aed" font-size="12.5" font-weight="700">the offset never changes — split, look up, re-glue the SAME offset onto a DIFFERENT frame</text>
 </svg>`
 }
 
@@ -1052,46 +1052,46 @@ function os62TlbLedgerSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 780 492" role="img" aria-label="The TLB ledger. The CPU presents a logical address to the TLB, a 20-nanosecond lookup. A hit costs 20 plus 100, that is 120 nanoseconds, one memory access — the data itself. A miss costs 20 plus 100 plus 100, that is 220 nanoseconds, two memory accesses — the page-table entry, then the data. The effective access time is h times 120 plus (1 minus h) times 220: 130 nanoseconds at a 90% hit ratio, 121 nanoseconds at 99%, against 100 nanoseconds unpaged." ${font}>
-<text x="390" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the TLB ledger — what one memory reference costs</text>
-<rect x="40" y="56" width="120" height="56" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="100" y="78" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">CPU</text>
-<text x="100" y="98" text-anchor="middle" fill="#0d9488" font-size="11">a logical address</text>
+<text x="390" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the TLB ledger — what one memory reference costs</text>
+<rect x="40" y="56" width="120" height="56" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="100" y="78" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">CPU</text>
+<text x="100" y="98" text-anchor="middle" fill="#059669" font-size="11">a logical address</text>
 <line x1="164" y1="86" x2="228" y2="86" stroke="#d97706" stroke-width="2"/>
 ${head(232, 86, 1, 0, '#d97706')}
-<rect x="236" y="48" width="160" height="76" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="316" y="70" text-anchor="middle" fill="#ea580c" font-size="15" font-weight="700">TLB</text>
-<text x="316" y="88" text-anchor="middle" fill="#0d9488" font-size="10.5">the cache of TRANSLATIONS</text>
-<text x="316" y="106" text-anchor="middle" fill="#65a30d" font-size="11">lookup: 20 ns</text>
-<line x1="400" y1="78" x2="458" y2="78" stroke="#16a34a" stroke-width="2"/>
-${head(462, 78, 1, 0, '#16a34a')}
-<text x="432" y="68" text-anchor="middle" fill="#166534" font-size="11.5" font-weight="700" ${halo}>hit — h</text>
-<rect x="468" y="44" width="288" height="104" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="612" y="68" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">HIT — the page number is already there</text>
-<text x="612" y="94" text-anchor="middle" fill="#ea580c" font-size="15" font-weight="700">20 + 100 = 120 ns</text>
-<text x="612" y="118" text-anchor="middle" fill="#0d9488" font-size="11">one memory access — the data itself</text>
+<rect x="236" y="48" width="160" height="76" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="316" y="70" text-anchor="middle" fill="#7c3aed" font-size="15" font-weight="700">TLB</text>
+<text x="316" y="88" text-anchor="middle" fill="#059669" font-size="10.5">the cache of TRANSLATIONS</text>
+<text x="316" y="106" text-anchor="middle" fill="#64748b" font-size="11">lookup: 20 ns</text>
+<line x1="400" y1="78" x2="458" y2="78" stroke="#2563eb" stroke-width="2"/>
+${head(462, 78, 1, 0, '#2563eb')}
+<text x="432" y="68" text-anchor="middle" fill="#1e293b" font-size="11.5" font-weight="700" ${halo}>hit — h</text>
+<rect x="468" y="44" width="288" height="104" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="612" y="68" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">HIT — the page number is already there</text>
+<text x="612" y="94" text-anchor="middle" fill="#7c3aed" font-size="15" font-weight="700">20 + 100 = 120 ns</text>
+<text x="612" y="118" text-anchor="middle" fill="#059669" font-size="11">one memory access — the data itself</text>
 <line x1="400" y1="96" x2="460" y2="198" stroke="#dc2626" stroke-width="2"/>
 ${head(465, 202, 0.524, 0.852, '#dc2626')}
 <text x="398" y="160" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="700" ${halo}>miss — 1 − h</text>
-<rect x="468" y="170" width="288" height="122" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>
+<rect x="468" y="170" width="288" height="122" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>
 <text x="612" y="194" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="700">MISS — walk the page table, then fetch</text>
-<text x="612" y="222" text-anchor="middle" fill="#ea580c" font-size="15" font-weight="700">20 + 100 + 100 = 220 ns</text>
-<text x="612" y="246" text-anchor="middle" fill="#0d9488" font-size="11">two memory accesses — the PTE, then the data</text>
-<text x="612" y="268" text-anchor="middle" fill="#65a30d" font-size="10.5">the pair is then installed in the TLB</text>
-<line x1="40" y1="312" x2="740" y2="312" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="390" y="340" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">EAT = h × 120 + (1 − h) × 220 ns</text>
-<text x="390" y="358" text-anchor="middle" fill="#0d9488" font-size="11">our pinned timing — TLB 20 ns, memory 100 ns</text>
-<text x="44" y="388" fill="#166534" font-size="11.5">unpaged</text>
-<rect x="150" y="372" width="150" height="24" fill="none" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="308" y="388" fill="#0f766e" font-size="11.5">100 ns</text>
-<text x="44" y="420" fill="#166534" font-size="11.5">h = 90%</text>
+<text x="612" y="222" text-anchor="middle" fill="#7c3aed" font-size="15" font-weight="700">20 + 100 + 100 = 220 ns</text>
+<text x="612" y="246" text-anchor="middle" fill="#059669" font-size="11">two memory accesses — the PTE, then the data</text>
+<text x="612" y="268" text-anchor="middle" fill="#64748b" font-size="10.5">the pair is then installed in the TLB</text>
+<line x1="40" y1="312" x2="740" y2="312" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="390" y="340" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">EAT = h × 120 + (1 − h) × 220 ns</text>
+<text x="390" y="358" text-anchor="middle" fill="#059669" font-size="11">our pinned timing — TLB 20 ns, memory 100 ns</text>
+<text x="44" y="388" fill="#1e293b" font-size="11.5">unpaged</text>
+<rect x="150" y="372" width="150" height="24" fill="none" stroke="#059669" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="308" y="388" fill="#334155" font-size="11.5">100 ns</text>
+<text x="44" y="420" fill="#1e293b" font-size="11.5">h = 90%</text>
 <rect x="150" y="404" width="195" height="24" fill="#d97706"/>
 <text x="158" y="420" fill="#ffffff" font-size="12" font-weight="700">130 ns — the pinned walk</text>
-<text x="353" y="420" fill="#65a30d" font-size="11">= 0.9 × 120 + 0.1 × 220</text>
-<text x="44" y="452" fill="#166534" font-size="11.5">h = 99%</text>
-<rect x="150" y="436" width="182" height="24" fill="#16a34a"/>
+<text x="353" y="420" fill="#64748b" font-size="11">= 0.9 × 120 + 0.1 × 220</text>
+<text x="44" y="452" fill="#1e293b" font-size="11.5">h = 99%</text>
+<rect x="150" y="436" width="182" height="24" fill="#2563eb"/>
 <text x="158" y="452" fill="#ffffff" font-size="12" font-weight="700">121 ns — locality at work</text>
-<text x="341" y="452" fill="#65a30d" font-size="11">= 0.99 × 120 + 0.01 × 220</text>
-<text x="390" y="478" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">nine points of hit ratio bought nine nanoseconds — the hit ratio is the whole game</text>
+<text x="341" y="452" fill="#64748b" font-size="11">= 0.99 × 120 + 0.01 × 220</text>
+<text x="390" y="478" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700">nine points of hit ratio bought nine nanoseconds — the hit ratio is the whole game</text>
 </svg>`
 }
 
@@ -1110,36 +1110,36 @@ function os62TwoLevelTreeSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 780 450" role="img" aria-label="The two-level split of a 32-bit address space with 4-KB pages. The address cuts three ways: p one, 10 bits, indexes the outer page; p two, 10 bits, indexes within an inner table; d, 12 bits, is the offset. The outer page holds 1,024 entries in 4 KB; each inner table holds 1,024 entries in 4 KB. Outer entry 0 points at inner table A, present; outer entry 1 is invalid, so its inner table is absent — never allocated — the sparse win." ${font}>
-<text x="390" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the two-level split — page the page table</text>
-<text x="90" y="40" fill="#0d9488" font-size="11">a 32-bit logical address</text>
-<rect x="90" y="48" width="188" height="40" fill="#ea580c"/>
+<text x="390" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the two-level split — page the page table</text>
+<text x="90" y="40" fill="#059669" font-size="11">a 32-bit logical address</text>
+<rect x="90" y="48" width="188" height="40" fill="#7c3aed"/>
 <rect x="278" y="48" width="187" height="40" fill="#d97706"/>
-<rect x="465" y="48" width="225" height="40" fill="#0d9488"/>
+<rect x="465" y="48" width="225" height="40" fill="#059669"/>
 <text x="184" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">p₁ — 10 bits</text>
 <text x="371" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">p₂ — 10 bits</text>
 <text x="577" y="72" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">d — 12 bits</text>
-<text x="577" y="106" text-anchor="middle" fill="#0d9488" font-size="10.5">d — the offset, unchanged</text>
+<text x="577" y="106" text-anchor="middle" fill="#059669" font-size="10.5">d — the offset, unchanged</text>
 <line x1="184" y1="88" x2="184" y2="124" stroke="#d97706" stroke-width="1.5"/>
 ${head(184, 127, 0, 1, '#d97706')}
 <text x="196" y="110" fill="#d97706" font-size="10.5">p₁ picks</text>
 <polyline points="371,88 371,132 500,132 500,144" fill="none" stroke="#d97706" stroke-width="1.5"/>
 ${head(500, 147, 0, 1, '#d97706')}
 <text x="435" y="126" text-anchor="middle" fill="#d97706" font-size="10.5" ${halo}>p₂ indexes within</text>
-<rect x="90" y="130" width="240" height="140" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="210" y="152" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">outer page — 1,024 entries — 4 KB</text>
-<line x1="98" y1="160" x2="322" y2="160" stroke="#fcd34d" stroke-width="1"/>
-<rect x="96" y="168" width="228" height="24" fill="#ffedd5"/>
-<text x="210" y="185" text-anchor="middle" fill="#166534" font-size="12">0 → inner table A</text>
+<rect x="90" y="130" width="240" height="140" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="210" y="152" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">outer page — 1,024 entries — 4 KB</text>
+<line x1="98" y1="160" x2="322" y2="160" stroke="#94a3b8" stroke-width="1"/>
+<rect x="96" y="168" width="228" height="24" fill="#e2e8f0"/>
+<text x="210" y="185" text-anchor="middle" fill="#1e293b" font-size="12">0 → inner table A</text>
 <text x="210" y="213" text-anchor="middle" fill="#dc2626" font-size="12">1 → ABSENT</text>
-<text x="210" y="237" text-anchor="middle" fill="#5eead4" font-size="12">· · ·</text>
-<text x="210" y="259" text-anchor="middle" fill="#5eead4" font-size="12">1,023 → ·</text>
-<rect x="430" y="150" width="180" height="120" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="520" y="170" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">inner table A</text>
-<text x="520" y="186" text-anchor="middle" fill="#65a30d" font-size="10.5">1,024 entries — 4 KB</text>
-<line x1="438" y1="194" x2="602" y2="194" stroke="#fcd34d" stroke-width="1"/>
-<text x="520" y="212" text-anchor="middle" fill="#0d9488" font-size="10.5">page → frame</text>
-<text x="520" y="232" text-anchor="middle" fill="#166534" font-size="11">0 → ·</text>
-<text x="520" y="252" text-anchor="middle" fill="#166534" font-size="11">1,023 → ·</text>
+<text x="210" y="237" text-anchor="middle" fill="#94a3b8" font-size="12">· · ·</text>
+<text x="210" y="259" text-anchor="middle" fill="#94a3b8" font-size="12">1,023 → ·</text>
+<rect x="430" y="150" width="180" height="120" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="520" y="170" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">inner table A</text>
+<text x="520" y="186" text-anchor="middle" fill="#64748b" font-size="10.5">1,024 entries — 4 KB</text>
+<line x1="438" y1="194" x2="602" y2="194" stroke="#94a3b8" stroke-width="1"/>
+<text x="520" y="212" text-anchor="middle" fill="#059669" font-size="10.5">page → frame</text>
+<text x="520" y="232" text-anchor="middle" fill="#1e293b" font-size="11">0 → ·</text>
+<text x="520" y="252" text-anchor="middle" fill="#1e293b" font-size="11">1,023 → ·</text>
 <line x1="324" y1="180" x2="424" y2="190" stroke="#d97706" stroke-width="1.5"/>
 ${head(427, 190, 1, 0.098, '#d97706')}
 <text x="375" y="170" text-anchor="middle" fill="#d97706" font-size="10.5" ${halo}>points at</text>
@@ -1149,11 +1149,11 @@ ${head(632, 238, 0.759, -0.651, '#dc2626')}
 <rect x="630" y="170" width="140" height="110" rx="6" fill="none" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="7,5"/>
 <text x="700" y="196" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">inner table B</text>
 <text x="700" y="214" text-anchor="middle" fill="#dc2626" font-size="12" font-weight="700">ABSENT —</text>
-<text x="700" y="232" text-anchor="middle" fill="#0d9488" font-size="10.5">never allocated</text>
-<text x="700" y="252" text-anchor="middle" fill="#166534" font-size="10.5">the sparse win</text>
-<rect x="90" y="352" width="680" height="68" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="430" y="374" text-anchor="middle" fill="#166534" font-size="12">the census: 2²⁰ = 1,048,576 entries × 4 B = 4 MB — one flat map per process, too big to hold</text>
-<text x="430" y="398" text-anchor="middle" fill="#0d9488" font-size="11.5">the walk: p₁ picks the outer entry · p₂ indexes the inner table it points at · d rides along unchanged</text>
+<text x="700" y="232" text-anchor="middle" fill="#059669" font-size="10.5">never allocated</text>
+<text x="700" y="252" text-anchor="middle" fill="#1e293b" font-size="10.5">the sparse win</text>
+<rect x="90" y="352" width="680" height="68" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="430" y="374" text-anchor="middle" fill="#1e293b" font-size="12">the census: 2²⁰ = 1,048,576 entries × 4 B = 4 MB — one flat map per process, too big to hold</text>
+<text x="430" y="398" text-anchor="middle" fill="#059669" font-size="11.5">the walk: p₁ picks the outer entry · p₂ indexes the inner table it points at · d rides along unchanged</text>
 </svg>`
 }
 
@@ -1347,37 +1347,37 @@ function os62SizeCensusSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   return `<svg viewBox="0 0 760 430" role="img" aria-label="The page-size census for a 32-bit address space with 4-KB pages and 4-byte entries. Two to the thirty-two bytes of space divided by two to the twelve bytes per page gives two to the twenty, 1,048,576 entries. Multiplied by 4 bytes per entry, the single-level table is 4 MB. The two-level answer: an outer page of 1,024 entries in 4 KB pointing at inner tables of 1,024 entries, 4 KB each; most of them stay absent for a sparse process." ${font}>
-<text x="380" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">the page-size census — from a 32-bit space to a 4-MB map</text>
-<rect x="30" y="56" width="180" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="78" text-anchor="middle" fill="#0d9488" font-size="11">32-bit logical space</text>
-<text x="120" y="104" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">2³² bytes</text>
-<text x="233" y="102" text-anchor="middle" fill="#ea580c" font-size="20" font-weight="700">÷</text>
-<rect x="256" y="56" width="150" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="331" y="78" text-anchor="middle" fill="#0d9488" font-size="11">page size</text>
-<text x="331" y="104" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">4 KB = 2¹² B</text>
-<text x="431" y="102" text-anchor="middle" fill="#ea580c" font-size="20" font-weight="700">=</text>
-<rect x="456" y="56" width="220" height="64" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="566" y="78" text-anchor="middle" fill="#0d9488" font-size="11">page-table entries</text>
-<text x="566" y="104" text-anchor="middle" fill="#ea580c" font-size="16" font-weight="700">2²⁰ = 1,048,576</text>
-<polyline points="470,120 470,138 120,138 120,148" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="4,4"/>
-${head(120, 151, 0, 1, '#5eead4')}
-<rect x="30" y="152" width="180" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="120" y="174" text-anchor="middle" fill="#0d9488" font-size="11">the entry count</text>
-<text x="120" y="200" text-anchor="middle" fill="#166534" font-size="14" font-weight="700">1,048,576 entries</text>
-<text x="233" y="198" text-anchor="middle" fill="#ea580c" font-size="20" font-weight="700">×</text>
-<rect x="256" y="152" width="150" height="64" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="331" y="174" text-anchor="middle" fill="#0d9488" font-size="11">per entry</text>
-<text x="331" y="200" text-anchor="middle" fill="#166534" font-size="15" font-weight="700">4 B</text>
-<text x="431" y="198" text-anchor="middle" fill="#ea580c" font-size="20" font-weight="700">=</text>
-<rect x="456" y="152" width="220" height="64" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="566" y="174" text-anchor="middle" fill="#0d9488" font-size="11">the single-level table</text>
-<text x="566" y="200" text-anchor="middle" fill="#ea580c" font-size="16" font-weight="700">4 MB</text>
-<rect x="30" y="248" width="700" height="160" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="50" y="276" fill="#166534" font-size="13" font-weight="700">the two-level answer</text>
-<text x="50" y="302" fill="#166534" font-size="12.5">2²⁰ = 2¹⁰ × 2¹⁰ — an outer page of 1,024 entries (1,024 × 4 B = 4 KB)</text>
-<text x="50" y="326" fill="#166534" font-size="12.5">pointing at inner tables of 1,024 entries — 4 KB each</text>
-<text x="50" y="350" fill="#0d9488" font-size="12">check: each inner table maps 1,024 × 4 KB = 4 MB of the space; 1,024 of them span all 4 GB</text>
-<text x="50" y="378" fill="#ea580c" font-size="12">a sparse process leaves most inner tables ABSENT — the map shrinks to what is used</text>
+<text x="380" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">the page-size census — from a 32-bit space to a 4-MB map</text>
+<rect x="30" y="56" width="180" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="78" text-anchor="middle" fill="#059669" font-size="11">32-bit logical space</text>
+<text x="120" y="104" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">2³² bytes</text>
+<text x="233" y="102" text-anchor="middle" fill="#7c3aed" font-size="20" font-weight="700">÷</text>
+<rect x="256" y="56" width="150" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="331" y="78" text-anchor="middle" fill="#059669" font-size="11">page size</text>
+<text x="331" y="104" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">4 KB = 2¹² B</text>
+<text x="431" y="102" text-anchor="middle" fill="#7c3aed" font-size="20" font-weight="700">=</text>
+<rect x="456" y="56" width="220" height="64" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="566" y="78" text-anchor="middle" fill="#059669" font-size="11">page-table entries</text>
+<text x="566" y="104" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="700">2²⁰ = 1,048,576</text>
+<polyline points="470,120 470,138 120,138 120,148" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4"/>
+${head(120, 151, 0, 1, '#94a3b8')}
+<rect x="30" y="152" width="180" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="120" y="174" text-anchor="middle" fill="#059669" font-size="11">the entry count</text>
+<text x="120" y="200" text-anchor="middle" fill="#1e293b" font-size="14" font-weight="700">1,048,576 entries</text>
+<text x="233" y="198" text-anchor="middle" fill="#7c3aed" font-size="20" font-weight="700">×</text>
+<rect x="256" y="152" width="150" height="64" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="331" y="174" text-anchor="middle" fill="#059669" font-size="11">per entry</text>
+<text x="331" y="200" text-anchor="middle" fill="#1e293b" font-size="15" font-weight="700">4 B</text>
+<text x="431" y="198" text-anchor="middle" fill="#7c3aed" font-size="20" font-weight="700">=</text>
+<rect x="456" y="152" width="220" height="64" rx="6" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="566" y="174" text-anchor="middle" fill="#059669" font-size="11">the single-level table</text>
+<text x="566" y="200" text-anchor="middle" fill="#7c3aed" font-size="16" font-weight="700">4 MB</text>
+<rect x="30" y="248" width="700" height="160" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="50" y="276" fill="#1e293b" font-size="13" font-weight="700">the two-level answer</text>
+<text x="50" y="302" fill="#1e293b" font-size="12.5">2²⁰ = 2¹⁰ × 2¹⁰ — an outer page of 1,024 entries (1,024 × 4 B = 4 KB)</text>
+<text x="50" y="326" fill="#1e293b" font-size="12.5">pointing at inner tables of 1,024 entries — 4 KB each</text>
+<text x="50" y="350" fill="#059669" font-size="12">check: each inner table maps 1,024 × 4 KB = 4 MB of the space; 1,024 of them span all 4 GB</text>
+<text x="50" y="378" fill="#7c3aed" font-size="12">a sparse process leaves most inner tables ABSENT — the map shrinks to what is used</text>
 </svg>`
 }
 
@@ -1394,35 +1394,35 @@ function os62SegmentPageSvg(): string {
     return `<polygon points="${x},${y} ${(bx + px * W).toFixed(1)},${(by + py * W).toFixed(1)} ${(bx - px * W).toFixed(1)},${(by - py * W).toFixed(1)}" fill="${color}"/>`
   }
   const strip = (top: number, label: string): string =>
-    `<rect x="430" y="${top}" width="100" height="32" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="480" y="${top + 20}" text-anchor="middle" fill="#166534" font-size="11">${label}</text>`
+    `<rect x="430" y="${top}" width="100" height="32" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="480" y="${top + 20}" text-anchor="middle" fill="#1e293b" font-size="11">${label}</text>`
   const slot = (top: number, label: string, hot: boolean): string =>
-    `<rect x="610" y="${top}" width="100" height="24" ${hot ? 'fill="#ffedd5" stroke="#ea580c"' : 'fill="none" stroke="#16a34a"'} stroke-width="1.5"/>
-<text x="660" y="${top + 16}" text-anchor="middle" fill="${hot ? '#ea580c' : '#5eead4'}" font-size="${hot ? '11' : '12'}" ${hot ? 'font-weight="700"' : ''}>${label}</text>`
+    `<rect x="610" y="${top}" width="100" height="24" ${hot ? 'fill="#e2e8f0" stroke="#7c3aed"' : 'fill="none" stroke="#2563eb"'} stroke-width="1.5"/>
+<text x="660" y="${top + 16}" text-anchor="middle" fill="${hot ? '#7c3aed' : '#94a3b8'}" font-size="${hot ? '11' : '12'}" ${hot ? 'font-weight="700"' : ''}>${label}</text>`
   const hop = (py: number, sy: number, color: string, dashed: boolean, ux: number, uy: number): string =>
     `<line x1="534" y1="${py}" x2="598" y2="${sy}" stroke="${color}" stroke-width="${dashed ? 1.5 : 2}"${dashed ? ' stroke-dasharray="5,4"' : ''}/>
 ${head(602, sy - uy * 4, ux, uy, color)}`
   return `<svg viewBox="0 0 760 470" role="img" aria-label="Two ways to divide one address space. Left — segmentation, division by meaning: variable-height logical units, code, heap and stack, each with its own base and limit pair. Right — paging, division by the frame: equal-size pages mapped to any free frame, with our own pair page five to frame two numbered. Below — the paged-segment hybrid: the segment table points at page tables, which point at any free frames." ${font}>
-<text x="380" y="22" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="600">two ways to divide one address space</text>
-<rect x="30" y="56" width="330" height="270" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="195" y="76" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">segmentation — division by MEANING</text>
-<text x="195" y="90" text-anchor="middle" fill="#0d9488" font-size="10.5">the units are the logical ones — code, heap, stack —</text>
-<text x="195" y="104" text-anchor="middle" fill="#0d9488" font-size="10.5">one base + limit pair each, and the sizes vary</text>
-<rect x="70" y="112" width="130" height="52" rx="4" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="135" y="132" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">code</text>
-<text x="135" y="148" text-anchor="middle" fill="#0d9488" font-size="10">read-only</text>
-<rect x="70" y="180" width="130" height="70" rx="4" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="135" y="205" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">heap</text>
-<text x="135" y="221" text-anchor="middle" fill="#0d9488" font-size="10">grows</text>
-<rect x="70" y="268" width="130" height="48" rx="4" fill="#ffedd5" stroke="#16a34a" stroke-width="1.5"/>
-<text x="135" y="288" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">stack</text>
-<text x="135" y="304" text-anchor="middle" fill="#0d9488" font-size="10">grows down</text>
-<text x="208" y="142" fill="#0d9488" font-size="10.5">base₁ + limit₁</text>
-<text x="208" y="219" fill="#0d9488" font-size="10.5">base₂ + limit₂</text>
-<text x="208" y="295" fill="#0d9488" font-size="10.5">base₃ + limit₃</text>
-<rect x="400" y="56" width="330" height="270" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="565" y="76" text-anchor="middle" fill="#166534" font-size="12.5" font-weight="700">paging — division by the FRAME</text>
-<text x="565" y="90" text-anchor="middle" fill="#0d9488" font-size="10.5">one fixed size — the page — invisible to the programmer</text>
+<text x="380" y="22" text-anchor="middle" fill="#059669" font-size="13" font-weight="600">two ways to divide one address space</text>
+<rect x="30" y="56" width="330" height="270" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="195" y="76" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">segmentation — division by MEANING</text>
+<text x="195" y="90" text-anchor="middle" fill="#059669" font-size="10.5">the units are the logical ones — code, heap, stack —</text>
+<text x="195" y="104" text-anchor="middle" fill="#059669" font-size="10.5">one base + limit pair each, and the sizes vary</text>
+<rect x="70" y="112" width="130" height="52" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="135" y="132" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">code</text>
+<text x="135" y="148" text-anchor="middle" fill="#059669" font-size="10">read-only</text>
+<rect x="70" y="180" width="130" height="70" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="135" y="205" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">heap</text>
+<text x="135" y="221" text-anchor="middle" fill="#059669" font-size="10">grows</text>
+<rect x="70" y="268" width="130" height="48" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="135" y="288" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">stack</text>
+<text x="135" y="304" text-anchor="middle" fill="#059669" font-size="10">grows down</text>
+<text x="208" y="142" fill="#059669" font-size="10.5">base₁ + limit₁</text>
+<text x="208" y="219" fill="#059669" font-size="10.5">base₂ + limit₂</text>
+<text x="208" y="295" fill="#059669" font-size="10.5">base₃ + limit₃</text>
+<rect x="400" y="56" width="330" height="270" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="565" y="76" text-anchor="middle" fill="#1e293b" font-size="12.5" font-weight="700">paging — division by the FRAME</text>
+<text x="565" y="90" text-anchor="middle" fill="#059669" font-size="10.5">one fixed size — the page — invisible to the programmer</text>
 ${strip(96, 'page 0')}
 ${strip(128, 'page 1')}
 ${strip(160, 'page 2')}
@@ -1437,27 +1437,27 @@ ${slot(192, '·', false)}
 ${slot(216, '·', false)}
 ${slot(240, '·', false)}
 ${slot(264, '·', false)}
-${hop(112, 108, '#0d9488', true, 0.998, -0.06)}
-${hop(144, 132, '#0d9488', true, 0.984, -0.179)}
-${hop(176, 180, '#0d9488', true, 0.998, 0.06)}
-${hop(208, 204, '#0d9488', true, 0.998, -0.06)}
-${hop(240, 228, '#0d9488', true, 0.984, -0.179)}
-${hop(272, 160, '#ea580c', false, 0.494, -0.869)}
-<text x="565" y="304" text-anchor="middle" fill="#0d9488" font-size="10.5">any page fits any frame</text>
-<text x="565" y="318" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700">the numbered pair is ours: page 5 → frame 2</text>
-<rect x="30" y="352" width="700" height="76" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-width="1.5"/>
-<text x="380" y="374" text-anchor="middle" fill="#166534" font-size="12" font-weight="700">the paged-segment hybrid — the segment table points at page tables:</text>
-<rect x="90" y="386" width="130" height="24" rx="4" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="155" y="402" text-anchor="middle" fill="#ea580c" font-size="11" font-weight="700">segment table</text>
+${hop(112, 108, '#059669', true, 0.998, -0.06)}
+${hop(144, 132, '#059669', true, 0.984, -0.179)}
+${hop(176, 180, '#059669', true, 0.998, 0.06)}
+${hop(208, 204, '#059669', true, 0.998, -0.06)}
+${hop(240, 228, '#059669', true, 0.984, -0.179)}
+${hop(272, 160, '#7c3aed', false, 0.494, -0.869)}
+<text x="565" y="304" text-anchor="middle" fill="#059669" font-size="10.5">any page fits any frame</text>
+<text x="565" y="318" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700">the numbered pair is ours: page 5 → frame 2</text>
+<rect x="30" y="352" width="700" height="76" rx="6" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="380" y="374" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700">the paged-segment hybrid — the segment table points at page tables:</text>
+<rect x="90" y="386" width="130" height="24" rx="4" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="155" y="402" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700">segment table</text>
 <line x1="224" y1="398" x2="272" y2="398" stroke="#d97706" stroke-width="2"/>
 ${head(276, 398, 1, 0, '#d97706')}
-<rect x="280" y="386" width="180" height="24" rx="4" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>
-<text x="370" y="402" text-anchor="middle" fill="#166534" font-size="11">each segment\u2019s page table</text>
+<rect x="280" y="386" width="180" height="24" rx="4" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="370" y="402" text-anchor="middle" fill="#1e293b" font-size="11">each segment\u2019s page table</text>
 <line x1="464" y1="398" x2="492" y2="398" stroke="#d97706" stroke-width="2"/>
 ${head(496, 398, 1, 0, '#d97706')}
-<rect x="500" y="386" width="170" height="24" rx="4" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-<text x="585" y="402" text-anchor="middle" fill="#0f766e" font-size="11">any free frame</text>
-<text x="380" y="448" text-anchor="middle" fill="#ea580c" font-size="12" font-weight="700">segments give the shape — meaning, protection, growth · pages give the placement — any frame</text>
+<rect x="500" y="386" width="170" height="24" rx="4" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+<text x="585" y="402" text-anchor="middle" fill="#334155" font-size="11">any free frame</text>
+<text x="380" y="448" text-anchor="middle" fill="#7c3aed" font-size="12" font-weight="700">segments give the shape — meaning, protection, growth · pages give the placement — any frame</text>
 </svg>`
 }
 
@@ -1688,10 +1688,10 @@ export const blocks62c: Block[] = [
 // ==================== seat 63 — part-os63-a.ts ====================
 
 // Seat 6.3 — part a: SVG builders used in this file + the FIRST third of the lesson.
-// House palette (vivid warm only): structure strokes #16a34a, primary ink #166534,
-// mid text #65a30d, captions/teals #0d9488 / #0f766e, connectors/ticks #d97706,
-// accents #ea580c, warning #dc2626, panels #fef3c7 / #ffedd5, separators #fcd34d,
-// faint grids #5eead4; white only inside filled shapes.
+// House palette (vivid warm only): structure strokes #2563eb, primary ink #1e293b,
+// mid text #64748b, captions/teals #059669 / #334155, connectors/ticks #d97706,
+// accents #7c3aed, warning #dc2626, panels #e2e8f0 / #e2e8f0, separators #94a3b8,
+// faint grids #94a3b8; white only inside filled shapes.
 
 function os63FaultWalkSvg(): string {
   const steps: { n: number; t: string; d: string }[] = [
@@ -1708,9 +1708,9 @@ function os63FaultWalkSvg(): string {
     '<svg viewBox="0 0 780 412" role="img" aria-label="Seven-step page-fault walk: the CPU presents an address whose PTE is invalid; the MMU traps to the kernel; the OS checks and finds the page legitimate but resident nowhere; a free frame is found or a victim chosen; the disk read fills the frame; the PTE is updated valid with the frame number; the instruction restarts and its second run succeeds.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="390" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#166534">THE SEVEN-STEP PAGE-FAULT WALK</text>'
+    '<text x="390" y="24" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">THE SEVEN-STEP PAGE-FAULT WALK</text>'
   s +=
-    '<text x="390" y="42" text-anchor="middle" font-size="11.5" fill="#0f766e">from the invalid reference to the restart — the instruction that faulted runs a second time and succeeds</text>'
+    '<text x="390" y="42" text-anchor="middle" font-size="11.5" fill="#334155">from the invalid reference to the restart — the instruction that faulted runs a second time and succeeds</text>'
   const rail = centers.map((c) => `${c.x},${c.y}`).join(' ')
   s += `<polyline points="${rail}" fill="none" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4 3"/>`
   for (let i = 0; i < steps.length; i++) {
@@ -1720,15 +1720,15 @@ function os63FaultWalkSvg(): string {
     const pw = 748 - i * 9
     const last = i === 6
     s += `<rect x="${px}" y="${y}" width="${pw}" height="40" rx="8" fill="${
-      last ? '#ffedd5' : i % 2 === 0 ? '#fef3c7' : '#ffedd5'
-    }" stroke="${last ? '#ea580c' : '#16a34a'}" stroke-width="${last ? 1.8 : 1.5}"/>`
-    s += `<circle cx="${px + 22}" cy="${y + 20}" r="11.5" fill="#ea580c"/>`
+      last ? '#e2e8f0' : i % 2 === 0 ? '#e2e8f0' : '#e2e8f0'
+    }" stroke="${last ? '#7c3aed' : '#2563eb'}" stroke-width="${last ? 1.8 : 1.5}"/>`
+    s += `<circle cx="${px + 22}" cy="${y + 20}" r="11.5" fill="#7c3aed"/>`
     s += `<text x="${px + 22}" y="${y + 24}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${st.n}</text>`
-    s += `<text x="${px + 42}" y="${y + 24}" font-size="12.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.t}</text>`
-    s += `<text x="${px + 230}" y="${y + 24}" font-size="11.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.d}</text>`
+    s += `<text x="${px + 42}" y="${y + 24}" font-size="12.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.t}</text>`
+    s += `<text x="${px + 230}" y="${y + 24}" font-size="11.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${st.d}</text>`
   }
   s +=
-    '<text x="390" y="398" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0f766e">the fault costs roughly a disk access — milliseconds against the nanoseconds of an ordinary memory reference</text>'
+    '<text x="390" y="398" text-anchor="middle" font-size="11.5" font-style="italic" fill="#334155">the fault costs roughly a disk access — milliseconds against the nanoseconds of an ordinary memory reference</text>'
   s += '</g></svg>'
   return s
 }
@@ -1924,9 +1924,9 @@ export const blocks63a: Block[] = [
 // ==================== seat 63 — part-os63-b.ts ====================
 
 // Seat 6.3 — part b: SVG builders used in this file (copy-on-write panel, census table)
-// + the MIDDLE third of the lesson. House palette (vivid warm only): #16a34a, #166534,
-// #65a30d, #0d9488, #0f766e, #d97706, #ea580c, #dc2626, panels #fef3c7 / #ffedd5,
-// separators #fcd34d, faint grids #5eead4; white only inside filled shapes.
+// + the MIDDLE third of the lesson. House palette (vivid warm only): #2563eb, #1e293b,
+// #64748b, #059669, #334155, #d97706, #7c3aed, #dc2626, panels #e2e8f0 / #e2e8f0,
+// separators #94a3b8, faint grids #94a3b8; white only inside filled shapes.
 
 function os63Arrow(
   x1: number,
@@ -1955,14 +1955,14 @@ function os63CopyOnWriteSvg(): string {
     '<svg viewBox="0 0 780 436" role="img" aria-label="Copy-on-write diagram: before the first write, the child’s page table maps the same read-only frames as the parent and nothing is copied at fork; after the child writes one page, that page is copied to a new writable frame while every other page stays shared.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="390" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">COPY-ON-WRITE — SHARE AT fork(), COPY ON THE FIRST WRITE</text>'
+    '<text x="390" y="24" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">COPY-ON-WRITE — SHARE AT fork(), COPY ON THE FIRST WRITE</text>'
   s +=
-    '<text x="190" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">BEFORE: the child shares the parent’s read-only pages</text>'
+    '<text x="190" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">BEFORE: the child shares the parent’s read-only pages</text>'
   s +=
-    '<text x="588" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">AFTER: the first write traps — one page is copied</text>'
+    '<text x="588" y="56" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">AFTER: the first write traps — one page is copied</text>'
   s +=
     '<text x="674" y="68" text-anchor="middle" font-size="10.5" font-weight="700" fill="#dc2626">the child writes p5: protection trap</text>'
-  s += '<line x1="385" y1="44" x2="385" y2="404" stroke="#fcd34d" stroke-width="1.5" stroke-dasharray="5 4"/>'
+  s += '<line x1="385" y1="44" x2="385" y2="404" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>'
 
   const table = (
     x: number,
@@ -1971,10 +1971,10 @@ function os63CopyOnWriteSvg(): string {
     e2: string,
     hotSecond: boolean,
   ): string => {
-    let t = `<rect x="${x}" y="70" width="140" height="76" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    t += `<text x="${x + 8}" y="88" font-size="11.5" font-weight="700" fill="#166534" paint-order="stroke" stroke="#ffffff" stroke-width="3">${who}</text>`
-    t += `<text x="${x + 8}" y="108" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${e1}</text>`
-    t += `<text x="${x + 8}" y="126" font-size="11" fill="${hotSecond ? '#ea580c' : '#0f766e'}" font-weight="${hotSecond ? 700 : 400}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${e2}</text>`
+    let t = `<rect x="${x}" y="70" width="140" height="76" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    t += `<text x="${x + 8}" y="88" font-size="11.5" font-weight="700" fill="#1e293b" paint-order="stroke" stroke="#ffffff" stroke-width="3">${who}</text>`
+    t += `<text x="${x + 8}" y="108" font-size="11" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${e1}</text>`
+    t += `<text x="${x + 8}" y="126" font-size="11" fill="${hotSecond ? '#7c3aed' : '#334155'}" font-weight="${hotSecond ? 700 : 400}" paint-order="stroke" stroke="#ffffff" stroke-width="3">${e2}</text>`
     return t
   }
   s += table(36, 'PARENT · table', 'p2 → f5 · R/O', 'p5 → f9 · R/O', false)
@@ -1990,9 +1990,9 @@ function os63CopyOnWriteSvg(): string {
     sub: string,
     hot: boolean,
   ): string => {
-    let t = `<rect x="${x}" y="${y}" width="${w}" height="64" rx="8" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#16a34a'}" stroke-width="${hot ? 1.8 : 1.5}"/>`
-    t += `<text x="${x + 8}" y="${y + 22}" font-size="11.5" font-weight="700" fill="${hot ? '#ea580c' : '#166534'}"} paint-order="stroke" stroke="#ffffff" stroke-width="3">${title}</text>`
-    t += `<text x="${x + 8}" y="${y + 42}" font-size="10.5" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">${sub}</text>`
+    let t = `<rect x="${x}" y="${y}" width="${w}" height="64" rx="8" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#2563eb'}" stroke-width="${hot ? 1.8 : 1.5}"/>`
+    t += `<text x="${x + 8}" y="${y + 22}" font-size="11.5" font-weight="700" fill="${hot ? '#7c3aed' : '#1e293b'}"} paint-order="stroke" stroke="#ffffff" stroke-width="3">${title}</text>`
+    t += `<text x="${x + 8}" y="${y + 42}" font-size="10.5" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">${sub}</text>`
     return t
   }
   s += frame(36, 240, 140, 'frame f5', 'shared · read-only', false)
@@ -2002,30 +2002,30 @@ function os63CopyOnWriteSvg(): string {
   s += frame(604, 336, 140, 'frame f21 — the copy', 'R/W · one page copied', true)
 
   // left: both tables point at both frames — sharing
-  s += os63Arrow(76, 146, 76, 234, '#16a34a')
+  s += os63Arrow(76, 146, 76, 234, '#2563eb')
   s += os63Arrow(224, 146, 140, 234, '#d97706')
-  s += os63Arrow(156, 146, 268, 234, '#16a34a')
+  s += os63Arrow(156, 146, 268, 234, '#2563eb')
   s += os63Arrow(284, 146, 284, 234, '#d97706')
   s +=
-    '<text x="190" y="330" text-anchor="middle" font-size="11" fill="#0f766e">fork builds the tables — no frame is copied</text>'
+    '<text x="190" y="330" text-anchor="middle" font-size="11" fill="#334155">fork builds the tables — no frame is copied</text>'
 
   // right: the written page alone is duplicated
-  s += os63Arrow(476, 146, 476, 234, '#16a34a')
+  s += os63Arrow(476, 146, 476, 234, '#2563eb')
   s += os63Arrow(614, 146, 520, 234, '#d97706')
-  s += os63Arrow(556, 146, 610, 234, '#16a34a')
+  s += os63Arrow(556, 146, 610, 234, '#2563eb')
   s += os63Arrow(700, 146, 700, 330, '#d97706')
   s += os63Arrow(612, 304, 636, 332, '#d97706', true)
   s +=
     '<text x="598" y="324" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706">the one written page is copied</text>'
 
-  s += '<line x1="16" y1="392" x2="40" y2="392" stroke="#16a34a" stroke-width="1.8"/>'
+  s += '<line x1="16" y1="392" x2="40" y2="392" stroke="#2563eb" stroke-width="1.8"/>'
   s +=
-    '<text x="46" y="396" font-size="10.5" fill="#0f766e">the parent’s mapping</text>'
+    '<text x="46" y="396" font-size="10.5" fill="#334155">the parent’s mapping</text>'
   s += '<line x1="16" y1="408" x2="40" y2="408" stroke="#d97706" stroke-width="1.8"/>'
   s +=
-    '<text x="46" y="412" font-size="10.5" fill="#0f766e">the child’s mapping</text>'
+    '<text x="46" y="412" font-size="10.5" fill="#334155">the child’s mapping</text>'
   s +=
-    '<text x="390" y="424" text-anchor="middle" font-size="11.5" font-style="italic" fill="#0f766e">a fork of a 1-GB address space that writes one page copies one page — not a gigabyte</text>'
+    '<text x="390" y="424" text-anchor="middle" font-size="11.5" font-style="italic" fill="#334155">a fork of a 1-GB address space that writes one page copies one page — not a gigabyte</text>'
   s += '</g></svg>'
   return s
 }
@@ -2083,34 +2083,34 @@ function os63CensusTableSvg(): string {
     '<svg viewBox="0 0 620 510" role="img" aria-label="Replacement census on reference string 2,5,3,1,4,2,5,1,3,4,1,2,3,5,4,2 with three frames: complete frame-row walks for FIFO with 12 faults, LRU with 15 faults, and clock with 15 faults, newly loaded pages highlighted and fault marks dotted under each column.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="310" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE REPLACEMENT CENSUS — OUR STRING, THREE FRAMES</text>'
+    '<text x="310" y="20" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE REPLACEMENT CENSUS — OUR STRING, THREE FRAMES</text>'
   s +=
-    '<text x="310" y="38" text-anchor="middle" font-size="11" fill="#0f766e">reference string 2 · 5 · 3 · 1 · 4 · 2 · 5 · 1 · 3 · 4 · 1 · 2 · 3 · 5 · 4 · 2</text>'
+    '<text x="310" y="38" text-anchor="middle" font-size="11" fill="#334155">reference string 2 · 5 · 3 · 1 · 4 · 2 · 5 · 1 · 3 · 4 · 1 · 2 · 3 · 5 · 4 · 2</text>'
   let top = 46
   for (const w of walks) {
-    s += `<text x="8" y="${top + 18}" font-size="12.5" font-weight="700" fill="#166534">${w.name}</text>`
-    s += `<rect x="498" y="${top + 4}" width="112" height="20" rx="6" fill="${w.good ? '#fef3c7' : '#ffedd5'}" stroke="${w.good ? '#16a34a' : '#dc2626'}" stroke-width="1.5"/>`
-    s += `<text x="554" y="${top + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${w.good ? '#166534' : '#dc2626'}">${w.count} faults</text>`
+    s += `<text x="8" y="${top + 18}" font-size="12.5" font-weight="700" fill="#1e293b">${w.name}</text>`
+    s += `<rect x="498" y="${top + 4}" width="112" height="20" rx="6" fill="${w.good ? '#e2e8f0' : '#e2e8f0'}" stroke="${w.good ? '#2563eb' : '#dc2626'}" stroke-width="1.5"/>`
+    s += `<text x="554" y="${top + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${w.good ? '#1e293b' : '#dc2626'}">${w.count} faults</text>`
     const refY = top + 28
     for (let j = 0; j < 16; j++) {
       const cx = x0 + j * cw
-      s += `<rect x="${cx}" y="${refY}" width="${cw}" height="22" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>`
-      s += `<text x="${cx + 13.5}" y="${refY + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">${refs[j]}</text>`
+      s += `<rect x="${cx}" y="${refY}" width="${cw}" height="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>`
+      s += `<text x="${cx + 13.5}" y="${refY + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${refs[j]}</text>`
     }
-    s += `<text x="56" y="${refY + 15}" text-anchor="end" font-size="10.5" fill="#0f766e">reference</text>`
+    s += `<text x="56" y="${refY + 15}" text-anchor="end" font-size="10.5" fill="#334155">reference</text>`
     for (let r = 0; r < 3; r++) {
       const fy = top + 50 + r * 22
-      s += `<text x="56" y="${fy + 15}" text-anchor="end" font-size="10.5" fill="#0f766e">frame ${r + 1}</text>`
+      s += `<text x="56" y="${fy + 15}" text-anchor="end" font-size="10.5" fill="#334155">frame ${r + 1}</text>`
       for (let j = 0; j < 16; j++) {
         const cx = x0 + j * cw
         const v = w.frames[r][j]
         const isNew = w.news[j] === r
-        s += `<rect x="${cx}" y="${fy}" width="${cw}" height="22" fill="${isNew ? '#ffedd5' : 'none'}" stroke="#fcd34d" stroke-width="1"/>`
+        s += `<rect x="${cx}" y="${fy}" width="${cw}" height="22" fill="${isNew ? '#e2e8f0' : 'none'}" stroke="#94a3b8" stroke-width="1"/>`
         if (v > 0) {
           if (isNew) {
-            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
+            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
           } else {
-            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11" fill="#166534">${v}</text>`
+            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11" fill="#1e293b">${v}</text>`
           }
         }
       }
@@ -2121,13 +2121,13 @@ function os63CensusTableSvg(): string {
         s += `<circle cx="${x0 + j * cw + 13.5}" cy="${fcy}" r="3.5" fill="#dc2626"/>`
       }
     }
-    s += `<text x="56" y="${fcy + 3.5}" text-anchor="end" font-size="10.5" fill="#0f766e">faults</text>`
+    s += `<text x="56" y="${fcy + 3.5}" text-anchor="end" font-size="10.5" fill="#334155">faults</text>`
     top += 142
   }
   s +=
-    '<text x="310" y="484" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">the census: FIFO 12 · LRU 15 · clock 15 faults — and LRU on 4 frames falls to 12</text>'
+    '<text x="310" y="484" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">the census: FIFO 12 · LRU 15 · clock 15 faults — and LRU on 4 frames falls to 12</text>'
   s +=
-    '<text x="310" y="500" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0d9488">orange cells are newly loaded pages · dots mark faults · empty cells are unfilled frames</text>'
+    '<text x="310" y="500" text-anchor="middle" font-size="10.5" font-style="italic" fill="#059669">orange cells are newly loaded pages · dots mark faults · empty cells are unfilled frames</text>'
   s += '</g></svg>'
   return s
 }
@@ -2297,9 +2297,9 @@ export const blocks63b: Block[] = [
 
 // Seat 6.3 — part c: SVG builders used in this file (the Belady pair, the EAT curve)
 // + the LAST third of the lesson: Belady’s anomaly, the close, the quiz, the exercises.
-// House palette (vivid warm only): #16a34a, #166534, #65a30d, #0d9488, #0f766e,
-// #d97706, #ea580c, #dc2626, panels #fef3c7 / #ffedd5, separators #fcd34d,
-// faint grids #5eead4; white only inside filled shapes.
+// House palette (vivid warm only): #2563eb, #1e293b, #64748b, #059669, #334155,
+// #d97706, #7c3aed, #dc2626, panels #e2e8f0 / #e2e8f0, separators #94a3b8,
+// faint grids #94a3b8; white only inside filled shapes.
 
 function os63BeladyPairSvg(): string {
   const refs = [2, 4, 6, 8, 2, 4, 7, 2, 4, 6, 8, 7]
@@ -2343,9 +2343,9 @@ function os63BeladyPairSvg(): string {
     '<svg viewBox="0 0 560 422" role="img" aria-label="Belady pair: FIFO on the reference string 2,4,6,8,2,4,7,2,4,6,8,7 — the 3-frame walk faults 9 times, the 4-frame walk faults 10 times, and the banded reference 8 is where the small run hits while the large run, having evicted page 2, faults.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="280" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">BELADY’S ANOMALY — FIFO ON OUR SPACED STRING</text>'
+    '<text x="280" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">BELADY’S ANOMALY — FIFO ON OUR SPACED STRING</text>'
   s +=
-    '<text x="280" y="40" text-anchor="middle" font-size="11" fill="#0f766e">the same string under the same policy — only the frame count changes</text>'
+    '<text x="280" y="40" text-anchor="middle" font-size="11" fill="#334155">the same string under the same policy — only the frame count changes</text>'
   const tops = [50, 228]
   for (let b = 0; b < 2; b++) {
     const w = blocks[b]
@@ -2354,30 +2354,30 @@ function os63BeladyPairSvg(): string {
     const refY = top + 28
     // divergence band at reference 8 (0-based column 7)
     const fcy = top + 50 + nrows * 22 + 12
-    s += `<rect x="${x0 + 7 * cw - 0.5}" y="${refY - 1}" width="${cw + 1}" height="${fcy - refY + 7}" fill="#fcd34d" opacity="0.35"/>`
-    s += `<text x="8" y="${top + 18}" font-size="12.5" font-weight="700" fill="#166534">${w.name}</text>`
+    s += `<rect x="${x0 + 7 * cw - 0.5}" y="${refY - 1}" width="${cw + 1}" height="${fcy - refY + 7}" fill="#94a3b8" opacity="0.35"/>`
+    s += `<text x="8" y="${top + 18}" font-size="12.5" font-weight="700" fill="#1e293b">${w.name}</text>`
     const bw = w.worse ? 162 : 110
-    s += `<rect x="390" y="${top + 4}" width="${bw}" height="20" rx="6" fill="${w.worse ? '#ffedd5' : '#fef3c7'}" stroke="${w.worse ? '#dc2626' : '#16a34a'}" stroke-width="1.5"/>`
-    s += `<text x="${390 + bw / 2}" y="${top + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${w.worse ? '#dc2626' : '#166534'}">${w.count}</text>`
+    s += `<rect x="390" y="${top + 4}" width="${bw}" height="20" rx="6" fill="${w.worse ? '#e2e8f0' : '#e2e8f0'}" stroke="${w.worse ? '#dc2626' : '#2563eb'}" stroke-width="1.5"/>`
+    s += `<text x="${390 + bw / 2}" y="${top + 18}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${w.worse ? '#dc2626' : '#1e293b'}">${w.count}</text>`
     for (let j = 0; j < 12; j++) {
       const cx = x0 + j * cw
-      s += `<rect x="${cx}" y="${refY}" width="${cw}" height="22" fill="#fef3c7" stroke="#fcd34d" stroke-width="1"/>`
-      s += `<text x="${cx + 13.5}" y="${refY + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">${refs[j]}</text>`
+      s += `<rect x="${cx}" y="${refY}" width="${cw}" height="22" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1"/>`
+      s += `<text x="${cx + 13.5}" y="${refY + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">${refs[j]}</text>`
     }
-    s += `<text x="52" y="${refY + 15}" text-anchor="end" font-size="10.5" fill="#0f766e">reference</text>`
+    s += `<text x="52" y="${refY + 15}" text-anchor="end" font-size="10.5" fill="#334155">reference</text>`
     for (let r = 0; r < nrows; r++) {
       const fy = top + 50 + r * 22
-      s += `<text x="52" y="${fy + 15}" text-anchor="end" font-size="10.5" fill="#0f766e">frame ${r + 1}</text>`
+      s += `<text x="52" y="${fy + 15}" text-anchor="end" font-size="10.5" fill="#334155">frame ${r + 1}</text>`
       for (let j = 0; j < 12; j++) {
         const cx = x0 + j * cw
         const v = w.frames[r][j]
         const isNew = w.news[j] === r
-        s += `<rect x="${cx}" y="${fy}" width="${cw}" height="22" fill="${isNew ? '#ffedd5' : 'none'}" stroke="#fcd34d" stroke-width="1"/>`
+        s += `<rect x="${cx}" y="${fy}" width="${cw}" height="22" fill="${isNew ? '#e2e8f0' : 'none'}" stroke="#94a3b8" stroke-width="1"/>`
         if (v > 0) {
           if (isNew) {
-            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
+            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">${v}</text>`
           } else {
-            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11" fill="#166534">${v}</text>`
+            s += `<text x="${cx + 13.5}" y="${fy + 15}" text-anchor="middle" font-size="11" fill="#1e293b">${v}</text>`
           }
         }
       }
@@ -2387,16 +2387,16 @@ function os63BeladyPairSvg(): string {
         s += `<circle cx="${x0 + j * cw + 13.5}" cy="${fcy}" r="3.5" fill="#dc2626"/>`
       }
     }
-    s += `<text x="52" y="${fcy + 3.5}" text-anchor="end" font-size="10.5" fill="#0f766e">faults</text>`
+    s += `<text x="52" y="${fcy + 3.5}" text-anchor="end" font-size="10.5" fill="#334155">faults</text>`
   }
   s +=
     '<text x="280" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">at reference 8 — the second 2 — the 3-frame run hits</text>'
   s +=
     '<text x="280" y="210" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">but the 4-frame run evicted page 2 at reference 7 and must fault</text>'
   s +=
-    '<text x="280" y="398" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f766e">more frames made it worse: 10 faults against 9 — the anomaly belongs to FIFO</text>'
+    '<text x="280" y="398" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">more frames made it worse: 10 faults against 9 — the anomaly belongs to FIFO</text>'
   s +=
-    '<text x="280" y="414" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0d9488">orange cells are newly loaded pages · dots are faults · the band marks reference 8</text>'
+    '<text x="280" y="414" text-anchor="middle" font-size="10.5" font-style="italic" fill="#059669">orange cells are newly loaded pages · dots are faults · the band marks reference 8</text>'
   s += '</g></svg>'
   return s
 }
@@ -2416,13 +2416,13 @@ function os63EatCurveSvg(): string {
     '<svg viewBox="0 0 640 336" role="img" aria-label="Effective access time against the page-fault rate on log-log axes, memory at 100 ns and fault service at one flat millisecond: the curve reads 101 ns at one fault per million references, 110 ns at one per 100,000, 200 ns at one per 10,000, about 1,100 ns at one per thousand, and about 10,100 ns at one per hundred.">'
   s += '<g font-family="ui-sans-serif, system-ui, sans-serif">'
   s +=
-    '<text x="320" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">EFFECTIVE ACCESS TIME AGAINST THE FAULT RATE</text>'
+    '<text x="320" y="22" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">EFFECTIVE ACCESS TIME AGAINST THE FAULT RATE</text>'
   s +=
-    '<text x="320" y="40" text-anchor="middle" font-size="11" fill="#0f766e">memory access 100 ns · fault service granted at one flat millisecond — log–log axes</text>'
-  s += '<line x1="104" y1="60" x2="104" y2="252" stroke="#166534" stroke-width="1.5"/>'
-  s += '<line x1="104" y1="252" x2="556" y2="252" stroke="#166534" stroke-width="1.5"/>'
-  s += '<line x1="104" y1="166" x2="556" y2="166" stroke="#5eead4" stroke-width="1"/>'
-  s += '<line x1="104" y1="80" x2="556" y2="80" stroke="#5eead4" stroke-width="1"/>'
+    '<text x="320" y="40" text-anchor="middle" font-size="11" fill="#334155">memory access 100 ns · fault service granted at one flat millisecond — log–log axes</text>'
+  s += '<line x1="104" y1="60" x2="104" y2="252" stroke="#1e293b" stroke-width="1.5"/>'
+  s += '<line x1="104" y1="252" x2="556" y2="252" stroke="#1e293b" stroke-width="1.5"/>'
+  s += '<line x1="104" y1="166" x2="556" y2="166" stroke="#94a3b8" stroke-width="1"/>'
+  s += '<line x1="104" y1="80" x2="556" y2="80" stroke="#94a3b8" stroke-width="1"/>'
   s += '<line x1="104" y1="248.4" x2="556" y2="248.4" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>'
   s +=
     '<text x="556" y="243" text-anchor="end" font-size="10.5" font-weight="700" fill="#d97706">10% slowdown budget — 110 ns</text>'
@@ -2432,7 +2432,7 @@ function os63EatCurveSvg(): string {
     { y: 80, t: '10,000 ns' },
   ]
   for (const yl of yLabels) {
-    s += `<text x="98" y="${yl.y + 3.5}" text-anchor="end" font-size="10.5" fill="#0f766e">${yl.t}</text>`
+    s += `<text x="98" y="${yl.y + 3.5}" text-anchor="end" font-size="10.5" fill="#334155">${yl.t}</text>`
   }
   const xTicks = [
     { lg: -6, t: '10⁻⁶', sub: '1 per million' },
@@ -2443,25 +2443,25 @@ function os63EatCurveSvg(): string {
   ]
   for (const xt of xTicks) {
     const tx = px(xt.lg)
-    s += `<line x1="${tx}" y1="252" x2="${tx}" y2="256" stroke="#166534" stroke-width="1.5"/>`
-    s += `<text x="${tx}" y="270" text-anchor="middle" font-size="10.5" fill="#0f766e">${xt.t}</text>`
-    s += `<text x="${tx}" y="284" text-anchor="middle" font-size="10" fill="#0d9488">${xt.sub}</text>`
+    s += `<line x1="${tx}" y1="252" x2="${tx}" y2="256" stroke="#1e293b" stroke-width="1.5"/>`
+    s += `<text x="${tx}" y="270" text-anchor="middle" font-size="10.5" fill="#334155">${xt.t}</text>`
+    s += `<text x="${tx}" y="284" text-anchor="middle" font-size="10" fill="#059669">${xt.sub}</text>`
   }
   s +=
-    '<text x="330" y="302" text-anchor="middle" font-size="11.5" fill="#0f766e">page-fault rate p (log scale)</text>'
-  s += '<text x="104" y="58" font-size="11" fill="#0f766e">EAT (ns, log scale)</text>'
+    '<text x="330" y="302" text-anchor="middle" font-size="11.5" fill="#334155">page-fault rate p (log scale)</text>'
+  s += '<text x="104" y="58" font-size="11" fill="#334155">EAT (ns, log scale)</text>'
   const curve = pts.map((pt) => `${px(Math.log10(pt.p))},${py(pt.eat)}`).join(' ')
-  s += `<polyline points="${curve}" fill="none" stroke="#ea580c" stroke-width="2" stroke-linejoin="round"/>`
+  s += `<polyline points="${curve}" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linejoin="round"/>`
   for (let i = 0; i < pts.length; i++) {
     const cx = px(Math.log10(pts[i].p))
     const cy = py(pts[i].eat)
-    s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#ea580c" stroke="#ffffff" stroke-width="1"/>`
+    s += `<circle cx="${cx}" cy="${cy}" r="3.5" fill="#7c3aed" stroke="#ffffff" stroke-width="1"/>`
     const lx = i === 4 ? cx - 12 : cx + 8
     const ly = i === 4 ? cy - 8 : cy - 5
-    s += `<text x="${lx}" y="${ly}" font-size="10.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">${pts[i].label}</text>`
+    s += `<text x="${lx}" y="${ly}" font-size="10.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">${pts[i].label}</text>`
   }
   s +=
-    '<text x="320" y="326" text-anchor="middle" font-size="11" font-style="italic" fill="#0f766e">even a tiny p destroys the average — the faulted fraction pays the whole millisecond</text>'
+    '<text x="320" y="326" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">even a tiny p destroys the average — the faulted fraction pays the whole millisecond</text>'
   s += '</g></svg>'
   return s
 }
@@ -2737,9 +2737,9 @@ export const blocks63c: Block[] = [
 // Pinned ground: pins-os6.txt §D (the frame-allocation census — equal: simple, ignores
 // need; proportional: by size, still ignores locality; the working-set model: actual
 // demand — the honest ladder). House palette (vivid warm only): structure strokes
-// #16a34a, primary ink #166534, mid text #65a30d, captions/teals #0d9488 / #0f766e,
-// connectors/ticks #d97706, accents #ea580c, warning #dc2626, panels #fef3c7 / #ffedd5,
-// separators #fcd34d, faint grids #5eead4; white only inside filled shapes.
+// #2563eb, primary ink #1e293b, mid text #64748b, captions/teals #059669 / #334155,
+// connectors/ticks #d97706, accents #7c3aed, warning #dc2626, panels #e2e8f0 / #e2e8f0,
+// separators #94a3b8, faint grids #94a3b8; white only inside filled shapes.
 
 function os64AllocationLadderSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
@@ -2768,25 +2768,25 @@ function os64AllocationLadderSvg(): string {
     verdict: string,
     verdictFill: string,
   ): string =>
-    `<rect x="${x}" y="${y}" width="216" height="124" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>` +
-    `<circle cx="${x + 24}" cy="${y + 24}" r="12" fill="#ea580c"/>` +
+    `<rect x="${x}" y="${y}" width="216" height="124" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>` +
+    `<circle cx="${x + 24}" cy="${y + 24}" r="12" fill="#7c3aed"/>` +
     `<text x="${x + 24}" y="${y + 28.5}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">${n}</text>` +
-    `<text x="${x + 44}" y="${y + 29}" font-size="12" font-weight="700" fill="#166534" ${halo}>${title}</text>` +
-    `<text x="${x + 14}" y="${y + 56}" font-size="11.5" fill="#0f766e" ${halo}>${b1}</text>` +
-    `<text x="${x + 14}" y="${y + 74}" font-size="11.5" fill="#0f766e" ${halo}>${b2}</text>` +
-    `<text x="${x + 14}" y="${y + 98}" font-size="11.5" font-weight="700" fill="#0f766e" ${halo}>${knows}</text>` +
+    `<text x="${x + 44}" y="${y + 29}" font-size="12" font-weight="700" fill="#1e293b" ${halo}>${title}</text>` +
+    `<text x="${x + 14}" y="${y + 56}" font-size="11.5" fill="#334155" ${halo}>${b1}</text>` +
+    `<text x="${x + 14}" y="${y + 74}" font-size="11.5" fill="#334155" ${halo}>${b2}</text>` +
+    `<text x="${x + 14}" y="${y + 98}" font-size="11.5" font-weight="700" fill="#334155" ${halo}>${knows}</text>` +
     `<text x="${x + 14}" y="${y + 116}" font-size="11.5" font-weight="700" fill="${verdictFill}" ${halo}>${verdict}</text>`
   return `<svg viewBox="0 0 780 396" role="img" aria-label="The allocation ladder with three rungs: equal allocation gives every process the same share, m over n frames, and ignores need; proportional allocation divides by declared size and still ignores locality; the working-set model divides by measured demand WSS, the pages actually in use — the honest rung." ${font}>
-<text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">THE ALLOCATION LADDER — WHO GETS HOW MANY FRAMES?</text>
-<text x="390" y="45" text-anchor="middle" font-size="11.5" fill="#0f766e">three ways to divide a fixed pile of m frames among n processes — each rung knows more than the one below</text>
+<text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE ALLOCATION LADDER — WHO GETS HOW MANY FRAMES?</text>
+<text x="390" y="45" text-anchor="middle" font-size="11.5" fill="#334155">three ways to divide a fixed pile of m frames among n processes — each rung knows more than the one below</text>
 ${rung(28, 232, '1', 'EQUAL ALLOCATION', 'every process receives the same', 'count: m / n frames', 'KNOWS: the head-count (n)', 'IGNORES: need entirely', '#dc2626')}
 ${arrow(246, 257, 278, 257, '#d97706')}
 ${rung(282, 158, '2', 'PROPORTIONAL ALLOCATION', 'shares follow the declared', 'size sᵢ: aᵢ = m · sᵢ / Σ sᵢ', 'KNOWS: the declared size', 'IGNORES: locality', '#dc2626')}
 ${arrow(500, 183, 532, 183, '#d97706')}
-${rung(536, 84, '3', 'THE WORKING-SET MODEL', 'shares follow the measured', 'demand: WSSᵢ — pages in use', 'KNOWS: the measured demand', 'IGNORES: nothing it can see', '#166534')}
-<rect x="560" y="62" width="140" height="20" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
-<text x="630" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c">the honest rung</text>
-<text x="390" y="384" text-anchor="middle" font-size="11" font-style="italic" fill="#0f766e">the ladder climbs from counting heads to weighing declarations to measuring use — only the top rung sees the process</text>
+${rung(536, 84, '3', 'THE WORKING-SET MODEL', 'shares follow the measured', 'demand: WSSᵢ — pages in use', 'KNOWS: the measured demand', 'IGNORES: nothing it can see', '#1e293b')}
+<rect x="560" y="62" width="140" height="20" rx="10" fill="#e2e8f0" stroke="#7c3aed" stroke-width="1.5"/>
+<text x="630" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed">the honest rung</text>
+<text x="390" y="384" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">the ladder climbs from counting heads to weighing declarations to measuring use — only the top rung sees the process</text>
 </svg>`
 }
 
@@ -2916,9 +2916,9 @@ export const blocks64a: Block[] = [
 // Pinned ground: pins-os6.txt §D (the thrashing census — a process thrashes when it
 // spends more time paging than executing; the causal chain; the working-set walk —
 // Δ = 10 over the 20-reference trace, {1,2,3,4} at t = 9, {1,2,3,4,5} at t = 13,
-// peak 5; D = Σ WSSᵢ, suspend on shortage). House palette (vivid warm only): #16a34a,
-// #166534, #65a30d, #0d9488, #0f766e, #d97706, #ea580c, #dc2626, panels #fef3c7 /
-// #ffedd5, separators #fcd34d, faint grids #5eead4; white only inside filled shapes.
+// peak 5; D = Σ WSSᵢ, suspend on shortage). House palette (vivid warm only): #2563eb,
+// #1e293b, #64748b, #059669, #334155, #d97706, #7c3aed, #dc2626, panels #e2e8f0 /
+// #e2e8f0, separators #94a3b8, faint grids #94a3b8; white only inside filled shapes.
 
 function os64ThrashingSpiralSvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
@@ -2938,16 +2938,16 @@ function os64ThrashingSpiralSvg(): string {
     )
   }
   const box = (x: number, y: number, t1: string, t2: string, hot: 'none' | 'storm' | 'fatal'): string => {
-    const stroke = hot === 'none' ? '#16a34a' : hot === 'storm' ? '#ea580c' : '#dc2626'
+    const stroke = hot === 'none' ? '#2563eb' : hot === 'storm' ? '#7c3aed' : '#dc2626'
     return (
-      `<rect x="${x}" y="${y}" width="200" height="58" rx="9" fill="${hot === 'none' ? '#fef3c7' : '#ffedd5'}" stroke="${stroke}" stroke-width="${hot === 'none' ? 1.5 : 1.8}"/>` +
-      `<text x="${x + 14}" y="${y + 24}" font-size="11.5" font-weight="700" fill="#166534" ${halo}>${t1}</text>` +
-      `<text x="${x + 14}" y="${y + 43}" font-size="10.5" fill="#0f766e" ${halo}>${t2}</text>`
+      `<rect x="${x}" y="${y}" width="200" height="58" rx="9" fill="${hot === 'none' ? '#e2e8f0' : '#e2e8f0'}" stroke="${stroke}" stroke-width="${hot === 'none' ? 1.5 : 1.8}"/>` +
+      `<text x="${x + 14}" y="${y + 24}" font-size="11.5" font-weight="700" fill="#1e293b" ${halo}>${t1}</text>` +
+      `<text x="${x + 14}" y="${y + 43}" font-size="10.5" fill="#334155" ${halo}>${t2}</text>`
     )
   }
   return `<svg viewBox="0 0 780 396" role="img" aria-label="The thrashing feedback loop with seven links: the multiprogramming degree climbs too high; frames per process go thin; every process falls below its working set; every reference faults; the ready queue empties; CPU utilization collapses; and the scheduler, reading idle CPU as spare capacity, admits more processes, so the loop tightens and gets worse. A process thrashes when it spends more time paging than executing; the break is the working-set cure — suspend a process rather than starve everyone." ${font}>
-<text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#166534">THE DEADLY FEEDBACK — THE CHAIN THAT FEEDS ITSELF</text>
-<text x="390" y="45" text-anchor="middle" font-size="11" fill="#0f766e">seven links in a loop: each fault blocks its process for a disk service — and the response to the symptom deepens the cause</text>
+<text x="390" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#1e293b">THE DEADLY FEEDBACK — THE CHAIN THAT FEEDS ITSELF</text>
+<text x="390" y="45" text-anchor="middle" font-size="11" fill="#334155">seven links in a loop: each fault blocks its process for a disk service — and the response to the symptom deepens the cause</text>
 ${box(36, 64, '1 · THE DEGREE CLIMBS', 'too many processes resident', 'none')}
 ${arrow(238, 93, 286, 93, '#d97706')}
 ${box(290, 64, '2 · FRAMES GO THIN', 'shares shrink with the count', 'none')}
@@ -2964,14 +2964,14 @@ ${box(36, 288, '7 · ADMIT MORE PROCESSES', 'the degree rises again — worse', 
 ${arrow(136, 288, 136, 128, '#dc2626', true)}
 <text x="146" y="196" font-size="10.5" font-weight="700" fill="#dc2626" ${halo}>worse —</text>
 <text x="146" y="213" font-size="10.5" font-weight="700" fill="#dc2626" ${halo}>the loop tightens</text>
-<rect x="252" y="150" width="256" height="112" rx="10" fill="#ffedd5" stroke="#dc2626" stroke-width="1.8"/>
+<rect x="252" y="150" width="256" height="112" rx="10" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.8"/>
 <text x="380" y="174" text-anchor="middle" font-size="13" font-weight="700" fill="#dc2626">A PROCESS THRASHES</text>
-<text x="380" y="194" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>when it spends more time</text>
-<text x="380" y="211" text-anchor="middle" font-size="11.5" fill="#166534" ${halo}>paging than executing</text>
+<text x="380" y="194" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>when it spends more time</text>
+<text x="380" y="211" text-anchor="middle" font-size="11.5" fill="#1e293b" ${halo}>paging than executing</text>
 <text x="380" y="233" text-anchor="middle" font-size="10.5" fill="#d97706" ${halo}>each reference pays a full disk service</text>
-<text x="380" y="251" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e" ${halo}>the machine runs busy doing nothing</text>
-<text x="390" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">the break: the working-set cure — suspend a process, or refuse the admission, rather than starve everyone</text>
-<text x="390" y="384" text-anchor="middle" font-size="10.5" font-style="italic" fill="#0f766e">the paging disk runs at full tilt while the CPU idles — the storm’s signature, visible from outside</text>
+<text x="380" y="251" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155" ${halo}>the machine runs busy doing nothing</text>
+<text x="390" y="366" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">the break: the working-set cure — suspend a process, or refuse the admission, rather than starve everyone</text>
+<text x="390" y="384" text-anchor="middle" font-size="10.5" font-style="italic" fill="#334155">the paging disk runs at full tilt while the CPU idles — the storm’s signature, visible from outside</text>
 </svg>`
 }
 
@@ -2987,35 +2987,35 @@ function os64WorkingSetWindowSvg(): string {
   let s =
     '<svg viewBox="0 0 780 320" role="img" aria-label="The working-set walk with a window of ten references over the trace 1,2,1,3,1,2,4,1,2,3,1,2,5,1,2,3,4,1,2,3: the size strip grows to four pages at t=7 when page 4 enters, and to five pages at t=13 when page 5 enters; the window at t=9 reads the set {1,2,3,4} with four pages, and the window at t=13 reads {1,2,3,4,5} with five pages; the peak working set is five pages — the frame count the process needs or it thrashes." '
   s += font + '>'
-  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE WORKING-SET WALK — Δ = 10 OVER TWENTY REFERENCES</text>'
-  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#0f766e">the trace 1 2 1 3 1 2 4 1 2 3 1 2 5 1 2 3 4 1 2 3 — the window slides; the working set is the distinct pages it holds</text>'
+  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE WORKING-SET WALK — Δ = 10 OVER TWENTY REFERENCES</text>'
+  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#334155">the trace 1 2 1 3 1 2 4 1 2 3 1 2 5 1 2 3 4 1 2 3 — the window slides; the working set is the distinct pages it holds</text>'
   for (let t = 1; t <= 20; t++) {
-    s += `<text x="${cx(t)}" y="58" text-anchor="middle" font-size="10" fill="#0d9488">t=${t}</text>`
+    s += `<text x="${cx(t)}" y="58" text-anchor="middle" font-size="10" fill="#059669">t=${t}</text>`
     const hot = firsts.includes(t)
-    s += `<rect x="${x0 + (t - 1) * cw}" y="62" width="${cw}" height="30" fill="${hot ? '#ffedd5' : '#fef3c7'}" stroke="${hot ? '#ea580c' : '#fcd34d'}" stroke-width="${hot ? 1.5 : 1}"/>`
-    s += `<text x="${cx(t)}" y="82.5" text-anchor="middle" font-size="13" font-weight="700" fill="${hot ? '#ea580c' : '#166534'}" ${halo}>${refs[t - 1]}</text>`
+    s += `<rect x="${x0 + (t - 1) * cw}" y="62" width="${cw}" height="30" fill="${hot ? '#e2e8f0' : '#e2e8f0'}" stroke="${hot ? '#7c3aed' : '#94a3b8'}" stroke-width="${hot ? 1.5 : 1}"/>`
+    s += `<text x="${cx(t)}" y="82.5" text-anchor="middle" font-size="13" font-weight="700" fill="${hot ? '#7c3aed' : '#1e293b'}" ${halo}>${refs[t - 1]}</text>`
   }
-  s += '<text x="68" y="81" text-anchor="end" font-size="10.5" fill="#0f766e">reference</text>'
-  s += '<text x="8" y="138" font-size="10" fill="#0f766e">working-set</text>'
-  s += '<text x="8" y="152" font-size="10" fill="#0f766e">size</text>'
+  s += '<text x="68" y="81" text-anchor="end" font-size="10.5" fill="#334155">reference</text>'
+  s += '<text x="8" y="138" font-size="10" fill="#334155">working-set</text>'
+  s += '<text x="8" y="152" font-size="10" fill="#334155">size</text>'
   for (let t = 1; t <= 20; t++) {
     const h = sizes[t - 1] * 9
-    s += `<rect x="${x0 + (t - 1) * cw + 4}" y="${162 - h}" width="24" height="${h}" fill="#0d9488" fill-opacity="0.2" stroke="#0d9488" stroke-width="1"/>`
+    s += `<rect x="${x0 + (t - 1) * cw + 4}" y="${162 - h}" width="24" height="${h}" fill="#059669" fill-opacity="0.2" stroke="#059669" stroke-width="1"/>`
   }
-  s += '<line x1="76" y1="162" x2="716" y2="162" stroke="#fcd34d" stroke-width="1"/>'
-  s += '<text x="292" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">4 pages from t = 7</text>'
-  s += '<text x="524" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ea580c" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 pages from t = 13</text>'
+  s += '<line x1="76" y1="162" x2="716" y2="162" stroke="#94a3b8" stroke-width="1"/>'
+  s += '<text x="292" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">4 pages from t = 7</text>'
+  s += '<text x="524" y="112" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7c3aed" paint-order="stroke" stroke="#ffffff" stroke-width="3">5 pages from t = 13</text>'
   s += '<line x1="76" y1="186" x2="76" y2="180" stroke="#d97706" stroke-width="1.6"/>'
   s += '<line x1="364" y1="186" x2="364" y2="180" stroke="#d97706" stroke-width="1.6"/>'
   s += '<line x1="76" y1="186" x2="364" y2="186" stroke="#d97706" stroke-width="1.6"/>'
-  s += '<text x="76" y="204" font-size="11" fill="#0f766e">the window at t = 9 — every reference so far: the set {1, 2, 3, 4} · 4 pages</text>'
-  s += '<line x1="172" y1="228" x2="172" y2="222" stroke="#ea580c" stroke-width="1.6"/>'
-  s += '<line x1="492" y1="228" x2="492" y2="222" stroke="#ea580c" stroke-width="1.6"/>'
-  s += '<line x1="172" y1="228" x2="492" y2="228" stroke="#ea580c" stroke-width="1.6"/>'
-  s += '<text x="172" y="246" font-size="11" fill="#0f766e">the window at t = 13 — the last ten (t = 4 … t = 13): the set {1, 2, 3, 4, 5} · 5 pages</text>'
-  s += '<rect x="76" y="262" width="640" height="44" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="396" y="282" text-anchor="middle" font-size="12.5" font-weight="700" fill="#166534">the PEAK working set is 5 — the process needs five frames or it thrashes</text>'
-  s += '<text x="396" y="298" text-anchor="middle" font-size="10.5" fill="#0f766e">demand D = Σ WSSᵢ across processes must fit the frame supply — if it does not, suspend a process</text>'
+  s += '<text x="76" y="204" font-size="11" fill="#334155">the window at t = 9 — every reference so far: the set {1, 2, 3, 4} · 4 pages</text>'
+  s += '<line x1="172" y1="228" x2="172" y2="222" stroke="#7c3aed" stroke-width="1.6"/>'
+  s += '<line x1="492" y1="228" x2="492" y2="222" stroke="#7c3aed" stroke-width="1.6"/>'
+  s += '<line x1="172" y1="228" x2="492" y2="228" stroke="#7c3aed" stroke-width="1.6"/>'
+  s += '<text x="172" y="246" font-size="11" fill="#334155">the window at t = 13 — the last ten (t = 4 … t = 13): the set {1, 2, 3, 4, 5} · 5 pages</text>'
+  s += '<rect x="76" y="262" width="640" height="44" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="396" y="282" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">the PEAK working set is 5 — the process needs five frames or it thrashes</text>'
+  s += '<text x="396" y="298" text-anchor="middle" font-size="10.5" fill="#334155">demand D = Σ WSSᵢ across processes must fit the frame supply — if it does not, suspend a process</text>'
   s += '</svg>'
   return s
 }
@@ -3231,9 +3231,9 @@ export const blocks64b: Block[] = [
 // ledger, the quiz, the exercises.
 // Pinned ground: pins-os6.txt §D (the demand ledger D = Σ WSSᵢ — suspend on shortage;
 // the PFF control loop — above the upper threshold give frames, below the lower take
-// them away). Quiz keys pinned [0, 2, 3, 4, 1]. House palette (vivid warm only): #16a34a,
-// #166534, #65a30d, #0d9488, #0f766e, #d97706, #ea580c, #dc2626, panels #fef3c7 /
-// #ffedd5, separators #fcd34d, faint grids #5eead4; white only inside filled shapes.
+// them away). Quiz keys pinned [0, 2, 3, 4, 1]. House palette (vivid warm only): #2563eb,
+// #1e293b, #64748b, #059669, #334155, #d97706, #7c3aed, #dc2626, panels #e2e8f0 /
+// #e2e8f0, separators #94a3b8, faint grids #94a3b8; white only inside filled shapes.
 
 function os64DemandSupplySvg(): string {
   const font = `font-family="ui-sans-serif, system-ui, sans-serif"`
@@ -3241,34 +3241,34 @@ function os64DemandSupplySvg(): string {
   let s =
     '<svg viewBox="0 0 780 360" role="img" aria-label="The demand ledger: a supply of 14 shareable frames tiled exactly by process A with working-set size 5, process B with 4 and process C with 5, so demand equals supply; an arriving process D with working-set size 5 would push demand to 19, which exceeds the supply of 14 — the census prescribes suspending a process rather than starving everyone, and only a WSS-5 suspension restores the exact fit of 14." '
   s += font + '>'
-  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE DEMAND LEDGER — D = Σ WSSᵢ AGAINST THE FRAME SUPPLY</text>'
-  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#0f766e">three processes on the pinned trace — two at its peak (WSS 5), one at its t = 9 phase (WSS 4)</text>'
-  s += '<rect x="40" y="64" width="560" height="36" rx="6" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
+  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE DEMAND LEDGER — D = Σ WSSᵢ AGAINST THE FRAME SUPPLY</text>'
+  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#334155">three processes on the pinned trace — two at its peak (WSS 5), one at its t = 9 phase (WSS 4)</text>'
+  s += '<rect x="40" y="64" width="560" height="36" rx="6" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
   for (let k = 1; k <= 13; k++) {
-    s += `<line x1="${40 + k * 40}" y1="64" x2="${40 + k * 40}" y2="100" stroke="#fcd34d" stroke-width="1"/>`
+    s += `<line x1="${40 + k * 40}" y1="64" x2="${40 + k * 40}" y2="100" stroke="#94a3b8" stroke-width="1"/>`
   }
-  s += '<text x="320" y="86" text-anchor="middle" font-size="11" fill="#0f766e" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shareable frames — supply = 14</text>'
-  s += '<rect x="40" y="124" width="200" height="36" rx="4" fill="#16a34a"/>'
+  s += '<text x="320" y="86" text-anchor="middle" font-size="11" fill="#334155" paint-order="stroke" stroke="#ffffff" stroke-width="3">the shareable frames — supply = 14</text>'
+  s += '<rect x="40" y="124" width="200" height="36" rx="4" fill="#2563eb"/>'
   s += '<text x="140" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">process A · WSS 5</text>'
-  s += '<rect x="240" y="124" width="160" height="36" rx="4" fill="#0d9488"/>'
+  s += '<rect x="240" y="124" width="160" height="36" rx="4" fill="#059669"/>'
   s += '<text x="320" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">process B · WSS 4</text>'
-  s += '<rect x="400" y="124" width="200" height="36" rx="4" fill="#ea580c"/>'
+  s += '<rect x="400" y="124" width="200" height="36" rx="4" fill="#7c3aed"/>'
   s += '<text x="500" y="146" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">process C · WSS 5</text>'
-  s += '<text x="320" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">demand D = 5 + 4 + 5 = 14 — the exact fit: every working set fits</text>'
+  s += '<text x="320" y="182" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">demand D = 5 + 4 + 5 = 14 — the exact fit: every working set fits</text>'
   s += '<line x1="40" y1="192" x2="40" y2="186" stroke="#d97706" stroke-width="1.4"/>'
   s += '<line x1="600" y1="192" x2="600" y2="186" stroke="#d97706" stroke-width="1.4"/>'
   s += '<line x1="40" y1="192" x2="600" y2="192" stroke="#d97706" stroke-width="1.4"/>'
-  s += '<rect x="40" y="214" width="200" height="36" rx="6" fill="none" stroke="#ea580c" stroke-width="1.6" stroke-dasharray="6 4"/>'
-  s += '<text x="140" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#ea580c" ' + halo + '>arrives · WSS 5</text>'
-  s += '<rect x="260" y="214" width="200" height="36" rx="6" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>'
+  s += '<rect x="40" y="214" width="200" height="36" rx="6" fill="none" stroke="#7c3aed" stroke-width="1.6" stroke-dasharray="6 4"/>'
+  s += '<text x="140" y="236" text-anchor="middle" font-size="11" font-weight="700" fill="#7c3aed" ' + halo + '>arrives · WSS 5</text>'
+  s += '<rect x="260" y="214" width="200" height="36" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>'
   s += '<text x="360" y="236" text-anchor="middle" font-size="12" font-weight="700" fill="#dc2626">14 + 5 = 19 &gt; 14</text>'
-  s += '<rect x="476" y="214" width="284" height="36" rx="6" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>'
+  s += '<rect x="476" y="214" width="284" height="36" rx="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>'
   s += '<text x="618" y="228" text-anchor="middle" font-size="10.5" fill="#dc2626">admit anyway and every process</text>'
   s += '<text x="618" y="243" text-anchor="middle" font-size="10.5" fill="#dc2626">falls below its working set</text>'
-  s += '<rect x="40" y="272" width="560" height="48" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="320" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#166534">the census prescribes: SUSPEND a process rather than starve everyone</text>'
-  s += '<text x="320" y="308" text-anchor="middle" font-size="10.5" fill="#0f766e">suspend a WSS-5 process — demand returns to 4 + 5 + 5 = 14, the exact fit again</text>'
-  s += '<text x="390" y="344" text-anchor="middle" font-size="11" font-style="italic" fill="#0f766e">demand is honest only when measured — the working set, never the declaration</text>'
+  s += '<rect x="40" y="272" width="560" height="48" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="320" y="291" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">the census prescribes: SUSPEND a process rather than starve everyone</text>'
+  s += '<text x="320" y="308" text-anchor="middle" font-size="10.5" fill="#334155">suspend a WSS-5 process — demand returns to 4 + 5 + 5 = 14, the exact fit again</text>'
+  s += '<text x="390" y="344" text-anchor="middle" font-size="11" font-style="italic" fill="#334155">demand is honest only when measured — the working set, never the declaration</text>'
   s += '</svg>'
   return s
 }
@@ -3292,48 +3292,48 @@ function os64PffLoopSvg(): string {
   let s =
     '<svg viewBox="0 0 780 320" role="img" aria-label="The PFF control loop: a fault-rate gauge with a lower and an upper bound; a reading below the lower bound takes frames away, a reading inside the band holds the allocation, a reading above the upper bound gives frames from the free pool; below the gauge, the measure, decide, act loop closes with negative feedback, steering the rate back into the band." '
   s += font + '>'
-  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#166534">THE PFF CONTROL LOOP — A THERMOSTAT FOR PAGE FAULTS</text>'
-  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#0f766e">the kernel counts each process’s fault rate and steers it back into the band</text>'
-  s += '<rect x="70" y="76" width="180" height="40" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>'
+  s += '<text x="390" y="24" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">THE PFF CONTROL LOOP — A THERMOSTAT FOR PAGE FAULTS</text>'
+  s += '<text x="390" y="42" text-anchor="middle" font-size="11" fill="#334155">the kernel counts each process’s fault rate and steers it back into the band</text>'
+  s += '<rect x="70" y="76" width="180" height="40" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>'
   s += '<text x="160" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#d97706">BELOW THE LOWER BOUND</text>'
-  s += '<text x="160" y="106" text-anchor="middle" font-size="10" fill="#0f766e">over-provisioned — frames idle</text>'
-  s += '<rect x="250" y="76" width="220" height="40" fill="#16a34a" fill-opacity="0.12" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="360" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">THE BAND</text>'
-  s += '<text x="360" y="106" text-anchor="middle" font-size="10" fill="#0f766e">healthy — hold the allocation</text>'
-  s += '<rect x="470" y="76" width="180" height="40" fill="#fef3c7" stroke="#dc2626" stroke-width="1.5"/>'
+  s += '<text x="160" y="106" text-anchor="middle" font-size="10" fill="#334155">over-provisioned — frames idle</text>'
+  s += '<rect x="250" y="76" width="220" height="40" fill="#2563eb" fill-opacity="0.12" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="360" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#1e293b">THE BAND</text>'
+  s += '<text x="360" y="106" text-anchor="middle" font-size="10" fill="#334155">healthy — hold the allocation</text>'
+  s += '<rect x="470" y="76" width="180" height="40" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>'
   s += '<text x="560" y="92" text-anchor="middle" font-size="10" font-weight="700" fill="#dc2626">ABOVE THE UPPER BOUND</text>'
-  s += '<text x="560" y="106" text-anchor="middle" font-size="10" fill="#0f766e">starving — faults cost disk reads</text>'
-  s += '<line x1="250" y1="70" x2="250" y2="122" stroke="#166534" stroke-width="1.2" stroke-dasharray="4 3"/>'
-  s += '<line x1="470" y1="70" x2="470" y2="122" stroke="#166534" stroke-width="1.2" stroke-dasharray="4 3"/>'
-  s += '<text x="250" y="136" text-anchor="middle" font-size="10" fill="#0f766e">the lower bound</text>'
-  s += '<text x="470" y="136" text-anchor="middle" font-size="10" fill="#0f766e">the upper bound</text>'
-  s += '<text x="650" y="136" text-anchor="end" font-size="10" fill="#0d9488">the fault rate →</text>'
+  s += '<text x="560" y="106" text-anchor="middle" font-size="10" fill="#334155">starving — faults cost disk reads</text>'
+  s += '<line x1="250" y1="70" x2="250" y2="122" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="4 3"/>'
+  s += '<line x1="470" y1="70" x2="470" y2="122" stroke="#1e293b" stroke-width="1.2" stroke-dasharray="4 3"/>'
+  s += '<text x="250" y="136" text-anchor="middle" font-size="10" fill="#334155">the lower bound</text>'
+  s += '<text x="470" y="136" text-anchor="middle" font-size="10" fill="#334155">the upper bound</text>'
+  s += '<text x="650" y="136" text-anchor="end" font-size="10" fill="#059669">the fault rate →</text>'
   s += '<polygon points="134,62 146,62 140,72" fill="#d97706"/>'
-  s += '<polygon points="354,62 366,62 360,72" fill="#16a34a"/>'
+  s += '<polygon points="354,62 366,62 360,72" fill="#2563eb"/>'
   s += '<polygon points="554,62 566,62 560,72" fill="#dc2626"/>'
   s += arrow(140, 116, 140, 148, '#d97706')
-  s += arrow(360, 116, 360, 148, '#16a34a')
+  s += arrow(360, 116, 360, 148, '#2563eb')
   s += arrow(560, 116, 560, 148, '#dc2626')
-  s += '<rect x="70" y="150" width="210" height="36" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>'
+  s += '<rect x="70" y="150" width="210" height="36" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.5"/>'
   s += '<text x="175" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#d97706">TAKE FRAMES — back to the pool</text>'
-  s += '<rect x="310" y="150" width="160" height="36" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="390" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#166534">HOLD — nothing to do</text>'
-  s += '<rect x="500" y="150" width="240" height="36" rx="8" fill="#ffedd5" stroke="#dc2626" stroke-width="1.5"/>'
+  s += '<rect x="310" y="150" width="160" height="36" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="390" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">HOLD — nothing to do</text>'
+  s += '<rect x="500" y="150" width="240" height="36" rx="8" fill="#e2e8f0" stroke="#dc2626" stroke-width="1.5"/>'
   s += '<text x="620" y="172" text-anchor="middle" font-size="11" font-weight="700" fill="#dc2626">GIVE FRAMES — the set is too small</text>'
-  s += '<rect x="70" y="210" width="200" height="52" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="170" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">MEASURE</text>'
-  s += '<text x="170" y="248" text-anchor="middle" font-size="10" fill="#0f766e">counts the faults per reference</text>'
-  s += '<rect x="300" y="210" width="200" height="52" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="400" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">DECIDE</text>'
-  s += '<text x="400" y="248" text-anchor="middle" font-size="10" fill="#0f766e">give · hold · take</text>'
-  s += '<rect x="530" y="210" width="200" height="52" rx="9" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>'
-  s += '<text x="630" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#166534">ACT</text>'
-  s += '<text x="630" y="248" text-anchor="middle" font-size="10" fill="#0f766e">frames move to or from the process</text>'
-  s += arrow(272, 236, 296, 236, '#16a34a')
-  s += arrow(502, 236, 526, 236, '#16a34a')
-  s += '<path d="M 630 262 L 630 282 L 170 282 L 170 268" fill="none" stroke="#16a34a" stroke-width="1.6"/>'
-  s += '<polygon points="170,262 164,272 176,272" fill="#16a34a"/>'
-  s += '<text x="400" y="298" text-anchor="middle" font-size="10.5" fill="#0f766e" ' + halo + '>the loop closes — the rate returns toward the band: negative feedback</text>'
+  s += '<rect x="70" y="210" width="200" height="52" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="170" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">MEASURE</text>'
+  s += '<text x="170" y="248" text-anchor="middle" font-size="10" fill="#334155">counts the faults per reference</text>'
+  s += '<rect x="300" y="210" width="200" height="52" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="400" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">DECIDE</text>'
+  s += '<text x="400" y="248" text-anchor="middle" font-size="10" fill="#334155">give · hold · take</text>'
+  s += '<rect x="530" y="210" width="200" height="52" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>'
+  s += '<text x="630" y="232" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e293b">ACT</text>'
+  s += '<text x="630" y="248" text-anchor="middle" font-size="10" fill="#334155">frames move to or from the process</text>'
+  s += arrow(272, 236, 296, 236, '#2563eb')
+  s += arrow(502, 236, 526, 236, '#2563eb')
+  s += '<path d="M 630 262 L 630 282 L 170 282 L 170 268" fill="none" stroke="#2563eb" stroke-width="1.6"/>'
+  s += '<polygon points="170,262 164,272 176,272" fill="#2563eb"/>'
+  s += '<text x="400" y="298" text-anchor="middle" font-size="10.5" fill="#334155" ' + halo + '>the loop closes — the rate returns toward the band: negative feedback</text>'
   s += '</svg>'
   return s
 }
@@ -3608,8 +3608,8 @@ function os6RUnitMapSvg(): string {
     `<line x1="${x1 + 4}" y1="${y}" x2="${x2 - 9}" y2="${y}" stroke="#d97706" stroke-width="1.8"/>` +
     `<polygon points="${x2},${y} ${x2 - 10},${y - 4.5} ${x2 - 10},${y + 4.5}" fill="#d97706"/>`
   const bridge = (cx: number, yTop: number, l1: string, l2: string): string =>
-    `<text x="${cx}" y="${yTop}" text-anchor="middle" fill="#166534" font-size="10" font-weight="700" ${halo}>${l1}</text>` +
-    `<text x="${cx}" y="${yTop + 13}" text-anchor="middle" fill="#166534" font-size="10" font-weight="700" ${halo}>${l2}</text>`
+    `<text x="${cx}" y="${yTop}" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700" ${halo}>${l1}</text>` +
+    `<text x="${cx}" y="${yTop + 13}" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700" ${halo}>${l2}</text>`
   const island = (
     x: number,
     fill: string,
@@ -3617,34 +3617,34 @@ function os6RUnitMapSvg(): string {
     lines: string[],
     stamp: string,
   ): string => {
-    let s = `<rect x="${x}" y="92" width="252" height="288" rx="10" fill="${fill}" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${x + 126}" y="116" text-anchor="middle" fill="#166534" font-size="12" font-weight="700" ${halo}>${title}</text>`
-    s += `<line x1="${x + 12}" y1="128" x2="${x + 240}" y2="128" stroke="#fcd34d" stroke-width="1"/>`
+    let s = `<rect x="${x}" y="92" width="252" height="288" rx="10" fill="${fill}" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${x + 126}" y="116" text-anchor="middle" fill="#1e293b" font-size="12" font-weight="700" ${halo}>${title}</text>`
+    s += `<line x1="${x + 12}" y1="128" x2="${x + 240}" y2="128" stroke="#94a3b8" stroke-width="1"/>`
     lines.forEach((ln, i) => {
-      s += `<text x="${x + 126}" y="${148 + i * 18}" text-anchor="middle" fill="#166534" font-size="10" ${halo}>${ln}</text>`
+      s += `<text x="${x + 126}" y="${148 + i * 18}" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>${ln}</text>`
     })
-    s += `<text x="${x + 126}" y="${152 + lines.length * 18}" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700" ${halo}>${stamp}</text>`
+    s += `<text x="${x + 126}" y="${152 + lines.length * 18}" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700" ${halo}>${stamp}</text>`
     return s
   }
   return `<svg viewBox="0 0 1500 500" role="img" aria-label="Unit 6 as one chain: chapter 2's address-space promise and chapter 5's priced resources enter at seat 6.1, the contiguous disease; the demand-removed bridge carries 6.1 to seat 6.2, the translation walked; the trap-inherited bridge carries 6.2 to seat 6.3, the replacement census; the frames-contested bridge carries 6.3 to seat 6.4, thrashing; and the backing store comes due in chapter 7, File Systems and I/O. Island numbers: 6.1 relocation 730 to 4,826 and 500 to 4,596, the 55-KB request first 180 best 270 worst 180, 190 KB free against a 100-KB refusal, compaction moves 40 KB; 6.2 the two walks 5,243 to 2,171 and 9,828 to 4,996, the census of 1,048,576 entries in 4 MB, the TLB at 130 and 121 ns; 6.3 the string on three frames FIFO 12 LRU 15 clock 15, LRU 12 on four, Belady 9 versus 10, copy-on-write; 6.4 the working-set peak of 5 on the Δ = 10 trace, the deadly feedback, the admission sum, PFF." ${font}>
-  <g fill="#5eead4" opacity="0.3">
+  <g fill="#94a3b8" opacity="0.3">
     <circle cx="70" cy="60" r="2"/><circle cx="220" cy="430" r="2"/><circle cx="470" cy="66" r="2"/><circle cx="700" cy="452" r="2"/><circle cx="960" cy="58" r="2"/><circle cx="1180" cy="446" r="2"/><circle cx="1460" cy="70" r="2"/><circle cx="1300" cy="60" r="2"/><circle cx="340" cy="452" r="2"/><circle cx="860" cy="60" r="2"/><circle cx="600" cy="450" r="2"/><circle cx="1100" cy="456" r="2"/>
   </g>
-  <text x="750" y="26" text-anchor="middle" fill="#0d9488" font-size="13.5" font-weight="700">unit 6 as one chain — four seats, the bridges named, the handoff ahead</text>
-  <text x="750" y="46" text-anchor="middle" fill="#65a30d" font-size="11.5">every number on this map is engine-verified: recite the chain, then rebuild each flagship cold</text>
-  <rect x="16" y="150" width="140" height="180" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="86" y="172" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" ${halo}>the inheritance</text>
-  <line x1="26" y1="182" x2="146" y2="182" stroke="#fcd34d" stroke-width="1"/>
-  <text x="86" y="204" text-anchor="middle" fill="#166534" font-size="10" ${halo}>ch. 2 promised</text>
-  <text x="86" y="222" text-anchor="middle" fill="#166534" font-size="10" ${halo}>each process a</text>
-  <text x="86" y="240" text-anchor="middle" fill="#166534" font-size="10" ${halo}>private flat space</text>
-  <text x="86" y="262" text-anchor="middle" fill="#166534" font-size="10" ${halo}>ch. 5 priced</text>
-  <text x="86" y="280" text-anchor="middle" fill="#166534" font-size="10" ${halo}>every grant —</text>
-  <text x="86" y="298" text-anchor="middle" fill="#166534" font-size="10" ${halo}>memory is next,</text>
-  <text x="86" y="316" text-anchor="middle" fill="#166534" font-size="10" ${halo}>and ch. 3 watches</text>
+  <text x="750" y="26" text-anchor="middle" fill="#059669" font-size="13.5" font-weight="700">unit 6 as one chain — four seats, the bridges named, the handoff ahead</text>
+  <text x="750" y="46" text-anchor="middle" fill="#64748b" font-size="11.5">every number on this map is engine-verified: recite the chain, then rebuild each flagship cold</text>
+  <rect x="16" y="150" width="140" height="180" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="86" y="172" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" ${halo}>the inheritance</text>
+  <line x1="26" y1="182" x2="146" y2="182" stroke="#94a3b8" stroke-width="1"/>
+  <text x="86" y="204" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>ch. 2 promised</text>
+  <text x="86" y="222" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>each process a</text>
+  <text x="86" y="240" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>private flat space</text>
+  <text x="86" y="262" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>ch. 5 priced</text>
+  <text x="86" y="280" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>every grant —</text>
+  <text x="86" y="298" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>memory is next,</text>
+  <text x="86" y="316" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>and ch. 3 watches</text>
   ${gapArrow(156, 236, 236)}
   ${bridge(196, 206, 'the promise', 'priced')}
-  ${island(236, '#fef3c7', '6.1 · the contiguous disease', [
+  ${island(236, '#e2e8f0', '6.1 · the contiguous disease', [
     'the adder and the guard:',
     'base 4,096 · limit 1,024',
     '730 → 4,826 · 500 → 4,596',
@@ -3654,7 +3654,7 @@ function os6RUnitMapSvg(): string {
   ], 'memory was there — the run was not')}
   ${gapArrow(488, 568, 236)}
   ${bridge(528, 206, 'the demand', 'removed')}
-  ${island(568, '#ffedd5', '6.2 · the translation walked', [
+  ${island(568, '#e2e8f0', '6.2 · the translation walked', [
     'split · look up · re-glue',
     '5,243 → p 5, d 123 → f 2 → 2,171',
     '9,828 → p 9, d 900 → f 4 → 4,996',
@@ -3664,7 +3664,7 @@ function os6RUnitMapSvg(): string {
   ], 'the offset never changes')}
   ${gapArrow(820, 900, 236)}
   ${bridge(860, 206, 'the trap', 'inherited')}
-  ${island(900, '#fef3c7', '6.3 · the replacement census', [
+  ${island(900, '#e2e8f0', '6.3 · the replacement census', [
     'the string: 2,5,3,1,4,2,5,1,3,4,',
     '1,2,3,5,4,2 — on three frames',
     'FIFO 12 · LRU 15 · clock 15',
@@ -3674,7 +3674,7 @@ function os6RUnitMapSvg(): string {
   ], 'the walk ends in a restart')}
   ${gapArrow(1152, 1232, 236)}
   ${bridge(1192, 206, 'the frames', 'contested')}
-  ${island(1232, '#ffedd5', '6.4 · thrashing', [
+  ${island(1232, '#e2e8f0', '6.4 · thrashing', [
     'the working-set census: Δ = 10,',
     'the demand peaks at 5 pages',
     'the deadly feedback: utilization',
@@ -3685,12 +3685,12 @@ function os6RUnitMapSvg(): string {
   ], 'govern the sum, or the loop bites')}
   <line x1="1358" y1="380" x2="1358" y2="396" stroke="#d97706" stroke-width="1.8"/>
   <polygon points="1358,404 1353.5,394 1362.5,394" fill="#d97706"/>
-  <rect x="1232" y="404" width="252" height="84" rx="10" fill="#fef3c7" stroke="#0d9488" stroke-width="1.5"/>
-  <text x="1358" y="426" text-anchor="middle" fill="#0f766e" font-size="11.5" font-weight="700" ${halo}>ch. 7 · File Systems and I/O</text>
-  <text x="1358" y="446" text-anchor="middle" fill="#166534" font-size="10" ${halo}>the backing store comes due:</text>
-  <text x="1358" y="462" text-anchor="middle" fill="#166534" font-size="10" ${halo}>swap space · written-back pages ·</text>
-  <text x="1358" y="478" text-anchor="middle" fill="#166534" font-size="10" ${halo}>the file side of every page</text>
-  <text x="16" y="478" fill="#0f766e" font-size="11" font-style="italic">read left to right: the disease, the walk, the census, the loop — one unit, four flagships</text>
+  <rect x="1232" y="404" width="252" height="84" rx="10" fill="#e2e8f0" stroke="#059669" stroke-width="1.5"/>
+  <text x="1358" y="426" text-anchor="middle" fill="#334155" font-size="11.5" font-weight="700" ${halo}>ch. 7 · File Systems and I/O</text>
+  <text x="1358" y="446" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>the backing store comes due:</text>
+  <text x="1358" y="462" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>swap space · written-back pages ·</text>
+  <text x="1358" y="478" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>the file side of every page</text>
+  <text x="16" y="478" fill="#334155" font-size="11" font-style="italic">read left to right: the disease, the walk, the census, the loop — one unit, four flagships</text>
 </svg>`
 }
 
@@ -3909,40 +3909,40 @@ function os6RBloodlinesSvg(): string {
   const link = (col: number, y: number, stroke: string): string =>
     `<line x1="${colX[col] + 190}" y1="${y + 56}" x2="${colX[col + 1]}" y2="${y + 56}" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="3 3"/>`
   const rows = [
-    { y: 88, label: 'TRANSLATION', sub: 'maps every access', ink: '#166534', stroke: '#16a34a', fill: '#fef3c7' },
-    { y: 208, label: 'ILLUSION', sub: 'keeps the promise', ink: '#0f766e', stroke: '#0d9488', fill: '#ffedd5' },
-    { y: 328, label: 'CONTROL', sub: 'budgets the frames', ink: '#166534', stroke: '#d97706', fill: '#fef3c7' },
+    { y: 88, label: 'TRANSLATION', sub: 'maps every access', ink: '#1e293b', stroke: '#2563eb', fill: '#e2e8f0' },
+    { y: 208, label: 'ILLUSION', sub: 'keeps the promise', ink: '#334155', stroke: '#059669', fill: '#e2e8f0' },
+    { y: 328, label: 'CONTROL', sub: 'budgets the frames', ink: '#1e293b', stroke: '#d97706', fill: '#e2e8f0' },
   ]
   let grid = ''
   rows.forEach((r) => {
     grid += `<text x="66" y="${r.y + 50}" text-anchor="middle" fill="${r.ink}" font-size="11" font-weight="700" ${halo}>${r.label}</text>`
-    grid += `<text x="66" y="${r.y + 66}" text-anchor="middle" fill="#65a30d" font-size="9.5" ${halo}>${r.sub}</text>`
+    grid += `<text x="66" y="${r.y + 66}" text-anchor="middle" fill="#64748b" font-size="9.5" ${halo}>${r.sub}</text>`
     for (let c = 0; c < 3; c++) grid += link(c, r.y, r.stroke)
   })
   return `<svg viewBox="0 0 930 496" role="img" aria-label="The three bloodlines as a grid: four seat columns — 6.1 contiguous, 6.2 paging, 6.3 virtual memory, 6.4 thrashing — crossed by three rows. The TRANSLATION row runs the adder and the guard, the split-look-up-re-glue walks, the fault's interruption and restart, and policy's refusal to touch the walk. The ILLUSION row runs the failed unbroken run, the scattered private world, the resident set with copy-on-write, and the overcommit that breaks the promise. The CONTROL row runs the one hole list read three ways, the free-frame list, the eviction census FIFO 12 LRU 15 clock 15 with Belady 9 versus 10, and the working set with the admission sum and PFF." ${font}>
-  <text x="465" y="26" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the three bloodlines — three lines across four seats</text>
-  <text x="465" y="44" text-anchor="middle" fill="#65a30d" font-size="11">TRANSLATION maps every access · ILLUSION keeps the private world · CONTROL budgets the frames</text>
+  <text x="465" y="26" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the three bloodlines — three lines across four seats</text>
+  <text x="465" y="44" text-anchor="middle" fill="#64748b" font-size="11">TRANSLATION maps every access · ILLUSION keeps the private world · CONTROL budgets the frames</text>
   ${heads
     .map(
       (h, i) =>
-        `<text x="${colCx[i]}" y="74" text-anchor="middle" fill="#0f766e" font-size="11" font-weight="700" ${halo}>${h}</text>`,
+        `<text x="${colCx[i]}" y="74" text-anchor="middle" fill="#334155" font-size="11" font-weight="700" ${halo}>${h}</text>`,
     )
     .join('')}
   ${grid}
-  ${chip(0, 88, '#fef3c7', '#16a34a', '#166534', ['the adder and the guard', 'base 4,096 · limit 1,024', '730 → 4,826 · 500 → 4,596'])}
-  ${chip(1, 88, '#fef3c7', '#16a34a', '#166534', ['split · look up · re-glue', '5,243 → 2,171 · 9,828 → 4,996', 'two levels · TLB 130 / 121 ns'])}
-  ${chip(2, 88, '#fef3c7', '#16a34a', '#166534', ['the walk never changes', 'the fault interrupts it —', 'the restart resumes it'])}
-  ${chip(3, 88, '#fef3c7', '#16a34a', '#166534', ['policy never touches it', 'it only decides which pages', 'sit in frames at all'])}
-  ${chip(0, 208, '#ffedd5', '#0d9488', '#0f766e', ['one unbroken run —', 'the promise that failed', 'the 190-KB witness'])}
-  ${chip(1, 208, '#ffedd5', '#0d9488', '#0f766e', ['the private world, scattered', 'any frame holds any page', 'sharing made affordable'])}
-  ${chip(2, 208, '#ffedd5', '#0d9488', '#0f766e', ['the resident set shrinks', 'absence is serviced, not fatal', 'copy-on-write bills the change'])}
-  ${chip(3, 208, '#ffedd5', '#0d9488', '#0f766e', ['the promise must stay cheap', 'overcommit breaks it —', 'the feedback feeds itself'])}
-  ${chip(0, 328, '#fef3c7', '#d97706', '#166534', ['one hole list, three readings', 'first 180 · best 270 · worst 180', 'then the 100-KB refusal'])}
-  ${chip(1, 328, '#fef3c7', '#d97706', '#166534', ['the free-frame list', 'take the next frame', 'placement becomes bookkeeping'])}
-  ${chip(2, 328, '#fef3c7', '#d97706', '#166534', ['the eviction census', 'FIFO 12 · LRU 15 · clock 15', 'LRU 12 on four · Belady 9 vs 10'])}
-  ${chip(3, 328, '#fef3c7', '#d97706', '#166534', ['the working set: peak 5 (Δ = 10)', 'the admission sum vs the frames', 'PFF — the fault-rate governor'])}
-  <text x="465" y="462" text-anchor="middle" fill="#166534" font-size="11.5" ${halo}>trace any one line across the four columns and the unit reads as one story</text>
-  <text x="465" y="478" text-anchor="middle" fill="#65a30d" font-size="11">the numbers on every chip are the census you must recite cold</text>
+  ${chip(0, 88, '#e2e8f0', '#2563eb', '#1e293b', ['the adder and the guard', 'base 4,096 · limit 1,024', '730 → 4,826 · 500 → 4,596'])}
+  ${chip(1, 88, '#e2e8f0', '#2563eb', '#1e293b', ['split · look up · re-glue', '5,243 → 2,171 · 9,828 → 4,996', 'two levels · TLB 130 / 121 ns'])}
+  ${chip(2, 88, '#e2e8f0', '#2563eb', '#1e293b', ['the walk never changes', 'the fault interrupts it —', 'the restart resumes it'])}
+  ${chip(3, 88, '#e2e8f0', '#2563eb', '#1e293b', ['policy never touches it', 'it only decides which pages', 'sit in frames at all'])}
+  ${chip(0, 208, '#e2e8f0', '#059669', '#334155', ['one unbroken run —', 'the promise that failed', 'the 190-KB witness'])}
+  ${chip(1, 208, '#e2e8f0', '#059669', '#334155', ['the private world, scattered', 'any frame holds any page', 'sharing made affordable'])}
+  ${chip(2, 208, '#e2e8f0', '#059669', '#334155', ['the resident set shrinks', 'absence is serviced, not fatal', 'copy-on-write bills the change'])}
+  ${chip(3, 208, '#e2e8f0', '#059669', '#334155', ['the promise must stay cheap', 'overcommit breaks it —', 'the feedback feeds itself'])}
+  ${chip(0, 328, '#e2e8f0', '#d97706', '#1e293b', ['one hole list, three readings', 'first 180 · best 270 · worst 180', 'then the 100-KB refusal'])}
+  ${chip(1, 328, '#e2e8f0', '#d97706', '#1e293b', ['the free-frame list', 'take the next frame', 'placement becomes bookkeeping'])}
+  ${chip(2, 328, '#e2e8f0', '#d97706', '#1e293b', ['the eviction census', 'FIFO 12 · LRU 15 · clock 15', 'LRU 12 on four · Belady 9 vs 10'])}
+  ${chip(3, 328, '#e2e8f0', '#d97706', '#1e293b', ['the working set: peak 5 (Δ = 10)', 'the admission sum vs the frames', 'PFF — the fault-rate governor'])}
+  <text x="465" y="462" text-anchor="middle" fill="#1e293b" font-size="11.5" ${halo}>trace any one line across the four columns and the unit reads as one story</text>
+  <text x="465" y="478" text-anchor="middle" fill="#64748b" font-size="11">the numbers on every chip are the census you must recite cold</text>
 </svg>`
 }
 
@@ -3957,26 +3957,26 @@ function os6RTradesQuadrantSvg(): string {
     deal: string[],
     bill: string[],
   ): string => {
-    let s = `<rect x="${x}" y="${y}" width="408" height="240" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="1.5"/>`
-    s += `<text x="${x + 16}" y="${y + 26}" fill="#166534" font-size="12.5" font-weight="700" ${halo}>${title}</text>`
-    s += `<text x="${x + 392}" y="${y + 26}" text-anchor="end" fill="#0f766e" font-size="10.5" ${halo}>${tag}</text>`
-    s += `<rect x="${x + 12}" y="${y + 40}" width="188" height="186" rx="8" fill="#ffedd5" stroke="#16a34a" stroke-width="1.2"/>`
-    s += `<text x="${x + 106}" y="${y + 60}" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>you get</text>`
-    s += `<rect x="${x + 208}" y="${y + 40}" width="188" height="186" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.2"/>`
-    s += `<text x="${x + 302}" y="${y + 60}" text-anchor="middle" fill="#ea580c" font-size="10.5" font-weight="700" ${halo}>you pay</text>`
+    let s = `<rect x="${x}" y="${y}" width="408" height="240" rx="10" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.5"/>`
+    s += `<text x="${x + 16}" y="${y + 26}" fill="#1e293b" font-size="12.5" font-weight="700" ${halo}>${title}</text>`
+    s += `<text x="${x + 392}" y="${y + 26}" text-anchor="end" fill="#334155" font-size="10.5" ${halo}>${tag}</text>`
+    s += `<rect x="${x + 12}" y="${y + 40}" width="188" height="186" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.2"/>`
+    s += `<text x="${x + 106}" y="${y + 60}" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>you get</text>`
+    s += `<rect x="${x + 208}" y="${y + 40}" width="188" height="186" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.2"/>`
+    s += `<text x="${x + 302}" y="${y + 60}" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700" ${halo}>you pay</text>`
     deal.forEach((ln, i) => {
       if (ln !== '')
-        s += `<text x="${x + 106}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#166534" font-size="10" ${halo}>${ln}</text>`
+        s += `<text x="${x + 106}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>${ln}</text>`
     })
     bill.forEach((ln, i) => {
       if (ln !== '')
-        s += `<text x="${x + 302}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#166534" font-size="10" ${halo}>${ln}</text>`
+        s += `<text x="${x + 302}" y="${y + 82 + i * 16.5}" text-anchor="middle" fill="#1e293b" font-size="10" ${halo}>${ln}</text>`
     })
     return s
   }
   return `<svg viewBox="0 0 880 600" role="img" aria-label="The honest trades recap as four cards, each with a deal panel and a bill panel. The placement trade, seats 6.1 to 6.2: you get any-free-frame-fits and compaction made unnecessary; you pay translation on every access. The translation trade, seat 6.2: you get the two-level split and the TLB at 130 ns and 121 ns; you pay a flat census of 1,048,576 entries and a 220-ns miss lane. The laziness trade, seat 6.3: you get pages priced by touch, the 1-GB fork that writes one page copies one page; you pay a fault that costs a disk access. The degree trade, seat 6.4: you get higher utilization while every working set fits, peak 5 on Δ = 10; you pay the deadly feedback past the admission sum, governed by admission and PFF." ${font}>
-  <text x="440" y="26" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the honest trades recap — what each seat paid, and what it bought</text>
-  <text x="440" y="44" text-anchor="middle" fill="#65a30d" font-size="11">four trades, none of them free — recite the deal beside the bill</text>
+  <text x="440" y="26" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the honest trades recap — what each seat paid, and what it bought</text>
+  <text x="440" y="44" text-anchor="middle" fill="#64748b" font-size="11">four trades, none of them free — recite the deal beside the bill</text>
   ${card(20, 64, 'THE PLACEMENT TRADE', 'seats 6.1 → 6.2', [
     'any free frame fits any page',
     '— external fragmentation',
@@ -4040,7 +4040,7 @@ function os6RTradesQuadrantSvg(): string {
     '',
     'cures: admission · PFF',
   ])}
-  <text x="440" y="586" text-anchor="middle" fill="#0f766e" font-size="11.5" font-style="italic">every trade has a flip condition — know it, and you know when to take the other side</text>
+  <text x="440" y="586" text-anchor="middle" fill="#334155" font-size="11.5" font-style="italic">every trade has a flip condition — know it, and you know when to take the other side</text>
 </svg>`
 }
 
@@ -4157,31 +4157,31 @@ function os6RSelfTestLedgerSvg(): string {
     { q: 9, rung: 'L3', seat: '6.3', text: 'copy-on-write defended: the 1-GB fork that copies one page', bar: 'defended' },
     { q: 10, rung: 'L3', seat: 'unit', text: 'the unit\u2019s most load-bearing trade, chosen and defended', bar: 'defended' },
   ]
-  const rungInk = (r: string): string => (r === 'L1' ? '#0f766e' : r === 'L2' ? '#d97706' : '#ea580c')
-  const rungFill = (r: string): string => (r === 'L2' ? '#ffedd5' : '#fef3c7')
+  const rungInk = (r: string): string => (r === 'L1' ? '#334155' : r === 'L2' ? '#d97706' : '#7c3aed')
+  const rungFill = (r: string): string => (r === 'L2' ? '#e2e8f0' : '#e2e8f0')
   let body = ''
   rows.forEach((r, i) => {
     const y = 78 + i * 40
-    body += `<rect x="24" y="${y}" width="832" height="36" rx="6" fill="${rungFill(r.rung)}" stroke="#fcd34d" stroke-width="1"/>`
-    body += `<circle cx="42" cy="${y + 18}" r="10" fill="#ea580c"/>`
+    body += `<rect x="24" y="${y}" width="832" height="36" rx="6" fill="${rungFill(r.rung)}" stroke="#94a3b8" stroke-width="1"/>`
+    body += `<circle cx="42" cy="${y + 18}" r="10" fill="#7c3aed"/>`
     body += `<text x="42" y="${y + 22}" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="700">${r.q}</text>`
     body += `<text x="80" y="${y + 22}" text-anchor="middle" fill="${rungInk(r.rung)}" font-size="10.5" font-weight="700" ${halo}>${r.rung}</text>`
-    body += `<text x="152" y="${y + 22}" text-anchor="middle" fill="#0f766e" font-size="10.5" ${halo}>${r.seat}</text>`
-    body += `<text x="210" y="${y + 22}" fill="#166534" font-size="10.5" ${halo}>${r.text}</text>`
-    body += `<rect x="724" y="${y + 8}" width="120" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="${rungInk(r.rung)}" stroke-width="1.2"/>`
+    body += `<text x="152" y="${y + 22}" text-anchor="middle" fill="#334155" font-size="10.5" ${halo}>${r.seat}</text>`
+    body += `<text x="210" y="${y + 22}" fill="#1e293b" font-size="10.5" ${halo}>${r.text}</text>`
+    body += `<rect x="724" y="${y + 8}" width="120" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="${rungInk(r.rung)}" stroke-width="1.2"/>`
     body += `<text x="784" y="${y + 22}" text-anchor="middle" fill="${rungInk(r.rung)}" font-size="10" font-weight="700" ${halo}>${r.bar}</text>`
   })
   return `<svg viewBox="0 0 880 540" role="img" aria-label="The self-test ledger: ten rows — four L1 recall questions on the relocation walk, the table census, the seven-step fault walk and the working set; four L2 cold-walk questions on the 55-KB placement, the TLB effective access time, the Belady audit and the deadly feedback; two L3 defenses on copy-on-write and the unit's most load-bearing trade — each row tagged to its seat, with the bar on the right: L1 verbatim, L2 cold walk, L3 defended." ${font}>
-  <text x="440" y="24" text-anchor="middle" fill="#0d9488" font-size="13" font-weight="700">the self-test ledger — ten questions, three rungs, one bar</text>
-  <text x="440" y="42" text-anchor="middle" fill="#65a30d" font-size="11">four L1 recalls · four L2 cold walks · two L3 defenses — every question tagged to its seat</text>
-  <text x="42" y="66" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>Q</text>
-  <text x="80" y="66" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>rung</text>
-  <text x="152" y="66" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>seat</text>
-  <text x="210" y="66" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>the question, in one line</text>
-  <text x="784" y="66" text-anchor="middle" fill="#0f766e" font-size="10.5" font-weight="700" ${halo}>the bar</text>
+  <text x="440" y="24" text-anchor="middle" fill="#059669" font-size="13" font-weight="700">the self-test ledger — ten questions, three rungs, one bar</text>
+  <text x="440" y="42" text-anchor="middle" fill="#64748b" font-size="11">four L1 recalls · four L2 cold walks · two L3 defenses — every question tagged to its seat</text>
+  <text x="42" y="66" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>Q</text>
+  <text x="80" y="66" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>rung</text>
+  <text x="152" y="66" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>seat</text>
+  <text x="210" y="66" fill="#334155" font-size="10.5" font-weight="700" ${halo}>the question, in one line</text>
+  <text x="784" y="66" text-anchor="middle" fill="#334155" font-size="10.5" font-weight="700" ${halo}>the bar</text>
   ${body}
-  <text x="440" y="500" text-anchor="middle" fill="#166534" font-size="11.5" ${halo}>the bar: L1 verbatim or not at all · L2 walked cold, every state named · L3 defended in full sentences</text>
-  <text x="440" y="518" text-anchor="middle" fill="#65a30d" font-size="11">a failure is not a grade — it is an address: the seat to return to</text>
+  <text x="440" y="500" text-anchor="middle" fill="#1e293b" font-size="11.5" ${halo}>the bar: L1 verbatim or not at all · L2 walked cold, every state named · L3 defended in full sentences</text>
+  <text x="440" y="518" text-anchor="middle" fill="#64748b" font-size="11">a failure is not a grade — it is an address: the seat to return to</text>
 </svg>`
 }
 
@@ -4201,30 +4201,30 @@ function os6RWeekPlanSvg(): string {
   days.forEach((d, i) => {
     const x = 18 + i * 104
     const cx = x + 49
-    const fill = d.keeper ? '#fef3c7' : '#ffedd5'
-    const chipStroke = d.keeper ? '#0f766e' : '#d97706'
+    const fill = d.keeper ? '#e2e8f0' : '#e2e8f0'
+    const chipStroke = d.keeper ? '#334155' : '#d97706'
     const chipText = d.keeper ? 'KEEPER' : 'FORGETTABLE'
     body += `
-  <rect x="${x}" y="70" width="98" height="210" rx="10" fill="${fill}" stroke="#16a34a" stroke-width="1.4"/>
-  <text x="${cx}" y="92" font-size="12" font-weight="700" fill="#166534" text-anchor="middle" ${halo}>${d.title}</text>
-  <g font-size="10" fill="#0f766e" text-anchor="middle" ${halo}>
+  <rect x="${x}" y="70" width="98" height="210" rx="10" fill="${fill}" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="${cx}" y="92" font-size="12" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>${d.title}</text>
+  <g font-size="10" fill="#334155" text-anchor="middle" ${halo}>
     <text x="${cx}" y="118">${d.lines[0]}</text>
     <text x="${cx}" y="134">${d.lines[1]}</text>
     <text x="${cx}" y="150">${d.lines[2]}</text>
     <text x="${cx}" y="166">${d.lines[3]}</text>
     <text x="${cx}" y="182">${d.lines[4]}</text>
   </g>
-  <rect x="${x + 12}" y="240" width="74" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
+  <rect x="${x + 12}" y="240" width="74" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="${chipStroke}" stroke-width="1.2"/>
   <text x="${cx}" y="254" font-size="10" font-weight="700" fill="${chipStroke}" text-anchor="middle" ${halo}>${chipText}</text>`
   })
   return `<svg viewBox="0 0 770 360" role="img" aria-label="The one-week drill calendar: seven day cards — day 1 the translation walks cold with the EAT arithmetic; day 2 the fit census with the 190-KB refusal; day 3 the vocabulary drill; day 4 the replacement census with the Belady pair; day 5 the fault-family names; day 6 the working set with the admission sum and the deadly feedback; day 7 the full ten-question ladder. Keepers are re-derived cold; forgettables are drilled by name once." ${font}>
-  <text x="385" y="44" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
-  <rect x="60" y="312" width="90" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#0f766e" stroke-width="1.2"/>
-  <text x="105" y="326" font-size="10" font-weight="700" fill="#0f766e" text-anchor="middle" ${halo}>KEEPER</text>
-  <text x="162" y="326" font-size="10.5" fill="#166534" ${halo}>re-derive it cold, from nothing</text>
-  <rect x="400" y="312" width="110" height="20" rx="10" fill="#fcd34d" fill-opacity="0.45" stroke="#d97706" stroke-width="1.2"/>
+  <text x="385" y="44" font-size="12.5" font-weight="700" fill="#1e293b" text-anchor="middle" ${halo}>THE ONE-WEEK DRILL — keepers re-derived, forgettables only re-named</text>${body}
+  <rect x="60" y="312" width="90" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#334155" stroke-width="1.2"/>
+  <text x="105" y="326" font-size="10" font-weight="700" fill="#334155" text-anchor="middle" ${halo}>KEEPER</text>
+  <text x="162" y="326" font-size="10.5" fill="#1e293b" ${halo}>re-derive it cold, from nothing</text>
+  <rect x="400" y="312" width="110" height="20" rx="10" fill="#94a3b8" fill-opacity="0.45" stroke="#d97706" stroke-width="1.2"/>
   <text x="455" y="326" font-size="10" font-weight="700" fill="#d97706" text-anchor="middle" ${halo}>FORGETTABLE</text>
-  <text x="522" y="326" font-size="10.5" fill="#166534" ${halo}>drill the name once, then look it up freely</text>
+  <text x="522" y="326" font-size="10.5" fill="#1e293b" ${halo}>drill the name once, then look it up freely</text>
 </svg>`
 }
 

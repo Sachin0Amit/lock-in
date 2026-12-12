@@ -426,34 +426,34 @@ function meanNeighbourhoodSvg(): string {
   const G = px(4)
   const Am = px(5)
   const ticks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    .map((t) => `<line x1="${px(t)}" y1="170" x2="${px(t)}" y2="178" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="191" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`)
+    .map((t) => `<line x1="${px(t)}" y1="170" x2="${px(t)}" y2="178" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="191" font-size="10" text-anchor="middle" fill="#334155">${t}</text>`)
     .join('')
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The mean neighbourhood of the pair 2 and 8 on a number line from 0 to 10. The pair sits as two orange dots at 2 and 8. The three means sit as green dots between them: the harmonic mean at 3.2, the geometric mean at 4 and the arithmetic mean at 5, each with a labelled stem. Brackets below the line price the gaps: G minus H equals 0.8 and A minus G equals 1. A footer line states the certificate: A minus G equals the square of root 8 minus root 2, all over 2, which equals 1 — the gap is half a square. At the equal pair 5 and 5 the three means would collapse onto one point.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the mean neighbourhood of the pair (2, 8)</text>
-  <line x1="60" y1="170" x2="690" y2="170" stroke="#0d9488" stroke-width="2"/>
+  <line x1="60" y1="170" x2="690" y2="170" stroke="#059669" stroke-width="2"/>
   ${ticks}
-  <circle cx="${px(2)}" cy="170" r="7" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#ea580c">a = 2</text>
-  <circle cx="${px(8)}" cy="170" r="7" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#ea580c">b = 8</text>
-  <line x1="${H}" y1="163" x2="${H}" y2="128" stroke="#65a30d" stroke-width="1.2"/>
-  <circle cx="${H}" cy="170" r="6" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${H}" y="120" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">H = 3.2</text>
-  <line x1="${G}" y1="163" x2="${G}" y2="102" stroke="#65a30d" stroke-width="1.2"/>
-  <circle cx="${G}" cy="170" r="6" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${G}" y="94" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">G = 4</text>
-  <line x1="${Am}" y1="163" x2="${Am}" y2="128" stroke="#65a30d" stroke-width="1.2"/>
-  <circle cx="${Am}" cy="170" r="6" fill="#16a34a"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Am}" y="120" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">A = 5</text>
+  <circle cx="${px(2)}" cy="170" r="7" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#7c3aed">a = 2</text>
+  <circle cx="${px(8)}" cy="170" r="7" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="142" font-size="12" font-weight="700" text-anchor="middle" fill="#7c3aed">b = 8</text>
+  <line x1="${H}" y1="163" x2="${H}" y2="128" stroke="#64748b" stroke-width="1.2"/>
+  <circle cx="${H}" cy="170" r="6" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${H}" y="120" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">H = 3.2</text>
+  <line x1="${G}" y1="163" x2="${G}" y2="102" stroke="#64748b" stroke-width="1.2"/>
+  <circle cx="${G}" cy="170" r="6" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${G}" y="94" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">G = 4</text>
+  <line x1="${Am}" y1="163" x2="${Am}" y2="128" stroke="#64748b" stroke-width="1.2"/>
+  <circle cx="${Am}" cy="170" r="6" fill="#2563eb"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Am}" y="120" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">A = 5</text>
   <line x1="${H}" y1="214" x2="${G}" y2="214" stroke="#d97706" stroke-width="1.4"/>
   <line x1="${H}" y1="209" x2="${H}" y2="219" stroke="#d97706" stroke-width="1.4"/>
   <line x1="${G}" y1="209" x2="${G}" y2="219" stroke="#d97706" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(H + G) / 2}" y="232" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">G−H = 0.8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(H + G) / 2}" y="232" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">G−H = 0.8</text>
   <line x1="${G}" y1="214" x2="${Am}" y2="214" stroke="#d97706" stroke-width="1.4"/>
   <line x1="${Am}" y1="209" x2="${Am}" y2="219" stroke="#d97706" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(G + Am) / 2}" y="232" font-size="9.5" font-weight="700" text-anchor="middle" fill="#166534">A−G = 1</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="10.5" text-anchor="middle" fill="#0f766e">A − G = (√8 − √2)²/2 = 1 and G − H = 0.8 — both gaps are squares in disguise</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="280" font-size="10.5" text-anchor="middle" fill="#0f766e">at the equal pair (5, 5) the three means collapse onto the single point 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(G + Am) / 2}" y="232" font-size="9.5" font-weight="700" text-anchor="middle" fill="#1e293b">A−G = 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="10.5" text-anchor="middle" fill="#334155">A − G = (√8 − √2)²/2 = 1 and G − H = 0.8 — both gaps are squares in disguise</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="280" font-size="10.5" text-anchor="middle" fill="#334155">at the equal pair (5, 5) the three means collapse onto the single point 5</text>
 </svg>`
 }
 
@@ -465,34 +465,34 @@ function fixedSumProductSvg(): string {
   const px = (v: number): number => 70 + 63 * v
   const py = (p: number): number => 300 - 10.4 * p
   const grid = [5, 10, 15, 20, 25]
-    .map((p) => `<line x1="70" y1="${py(p)}" x2="700" y2="${py(p)}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="3 4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="${py(p) + 4}" font-size="9.5" text-anchor="end" fill="#0f766e">${p}</text>`)
+    .map((p) => `<line x1="70" y1="${py(p)}" x2="700" y2="${py(p)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="3 4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="62" y="${py(p) + 4}" font-size="9.5" text-anchor="end" fill="#334155">${p}</text>`)
     .join('')
   const census = [1, 2, 3, 4, 5, 6, 7, 8, 9]
-    .map((v) => `<circle cx="${px(v)}" cy="${py(v * (10 - v))}" r="4.5" fill="#16a34a"/>`)
+    .map((v) => `<circle cx="${px(v)}" cy="${py(v * (10 - v))}" r="4.5" fill="#2563eb"/>`)
     .join('')
   const ticks = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
-    .map((t) => `<line x1="${px(t)}" y1="300" x2="${px(t)}" y2="306" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="320" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`)
+    .map((t) => `<line x1="${px(t)}" y1="300" x2="${px(t)}" y2="306" stroke="#d97706" stroke-width="1.4"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(t)}" y="320" font-size="10" text-anchor="middle" fill="#334155">${t}</text>`)
     .join('')
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The fixed-sum discipline as a curve. The product of the two halves of a fixed sum 10, that is x times the quantity 10 minus x, plotted for x between 0 and 10 as a green parabola-shaped arc. Nine green census dots mark the integer splits 1 through 9 with products 9, 16, 21, 24, 25, 24, 21, 16 and 9 — symmetric partners sharing one product, joined for the pair 2 and 8 by a dashed amber line. The vertex of the arc is the equal split 5 plus 5, whose product 25 is the maximum, marked by an orange dot with dashed guides at product 25 and split 5. A note reads: AM-GM prices x times 10 minus x as at most 25, with the peak riding the equal split.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="22" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the fixed-sum discipline: the product x(10 − x) on the split 10</text>
   ${grid}
-  <line x1="40" y1="300" x2="706" y2="300" stroke="#0d9488" stroke-width="2"/>
-  <line x1="70" y1="312" x2="70" y2="40" stroke="#0d9488" stroke-width="2"/>
+  <line x1="40" y1="300" x2="706" y2="300" stroke="#059669" stroke-width="2"/>
+  <line x1="70" y1="312" x2="70" y2="40" stroke="#059669" stroke-width="2"/>
   ${ticks}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="336" font-size="10" text-anchor="middle" fill="#0f766e">one side of the 10-split</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="58" font-size="10.5" fill="#0f766e">AM–GM: x(10 − x) ≤ 25</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="74" font-size="10" fill="#0f766e">the peak rides the equal split</text>
-  <path d="M70,300 Q385,-220 700,300" fill="none" stroke="#16a34a" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="336" font-size="10" text-anchor="middle" fill="#334155">one side of the 10-split</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="58" font-size="10.5" fill="#334155">AM–GM: x(10 − x) ≤ 25</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="84" y="74" font-size="10" fill="#334155">the peak rides the equal split</text>
+  <path d="M70,300 Q385,-220 700,300" fill="none" stroke="#2563eb" stroke-width="1.8"/>
   ${census}
   <line x1="${px(2)}" y1="${py(16)}" x2="${px(8)}" y2="${py(16)}" stroke="#d97706" stroke-width="1.2" stroke-dasharray="3 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(2)}" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(8)}" y="121" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">8</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="385" y="152" font-size="9.5" text-anchor="middle" fill="#d97706">symmetric partners: 2 + 8 and 8 + 2 share the product 16</text>
   <line x1="70" y1="${py(25)}" x2="${px(5)}" y2="${py(25)}" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
   <line x1="${px(5)}" y1="${py(25)}" x2="${px(5)}" y2="120" stroke="#d97706" stroke-width="1.4" stroke-dasharray="6 4"/>
-  <circle cx="${px(5)}" cy="${py(25)}" r="6" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="397" y="86" font-size="11" font-weight="700" fill="#166534">the equal split</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="397" y="100" font-size="11" font-weight="700" fill="#166534">5 + 5 → product 25</text>
+  <circle cx="${px(5)}" cy="${py(25)}" r="6" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="397" y="86" font-size="11" font-weight="700" fill="#1e293b">the equal split</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="397" y="100" font-size="11" font-weight="700" fill="#1e293b">5 + 5 → product 25</text>
 </svg>`
 }
 
@@ -828,30 +828,30 @@ function weightReplicationSvg(): string {
   // right: the same facts read as weighted means (two bars)
   const boxes = [4, 4, 4, 9, 9].map((v, i) => {
     const x = 34 + i * 62
-    return `<rect x="${x}" y="86" width="52" height="44" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 26}" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#166534">${v}</text>`
+    return `<rect x="${x}" y="86" width="52" height="44" rx="7" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 26}" y="114" font-size="16" font-weight="700" text-anchor="middle" fill="#1e293b">${v}</text>`
   }).join('')
   const brace = (x1: number, x2: number, y: number, label: string, ly: number): string =>
-    `<path d="M${x1},${y - 14} q6,10 14,10 h${x2 - x1 - 28} q8,0 14,-10" fill="none" stroke="#16a34a" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="${ly}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0f766e">${label}</text>`
+    `<path d="M${x1},${y - 14} q6,10 14,10 h${x2 - x1 - 28} q8,0 14,-10" fill="none" stroke="#2563eb" stroke-width="1.6"/><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${(x1 + x2) / 2}" y="${ly}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#334155">${label}</text>`
   const bar = (y: number, len: number, color: string, label: string, val: string): string =>
-    `<rect x="428" y="${y}" width="${len}" height="24" rx="4" fill="${color}"/><text x="440" y="${y + 17}" font-size="12" font-weight="700" fill="#ffffff">${label}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${428 + len + 10}" y="${y + 17}" font-size="12" font-weight="700" fill="#166534">${val}</text>`
+    `<rect x="428" y="${y}" width="${len}" height="24" rx="4" fill="${color}"/><text x="440" y="${y + 17}" font-size="12" font-weight="700" fill="#ffffff">${label}</text><text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${428 + len + 10}" y="${y + 17}" font-size="12" font-weight="700" fill="#1e293b">${val}</text>`
   return `<svg viewBox="0 0 780 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about weights as repetitions. Left panel: the weights three and two on the pair four and nine drawn as the plain five-entry list four, four, four, nine, nine — a green brace under the three fours labelled weight 3 on x, x repeated 3 times, and under the two nines labelled weight 2 on y, y repeated 2 times; below, the plain arithmetic mean of the list is 6 and the plain geometric mean is the fifth root of four cubed times nine squared, about 5.53. Right panel: the same facts read as weighted means — the amber bar A weighted equals 6 against the orange bar G weighted about 5.53, with the verdict the weighted law is the plain law on the longer list.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the replication engine — weights (3, 2) on (4, 9)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the same engine, read as weights</text>
-  <line x1="360" y1="44" x2="360" y2="316" stroke="#fcd34d" stroke-width="1.4"/>
+  <line x1="360" y1="44" x2="360" y2="316" stroke="#94a3b8" stroke-width="1.4"/>
   ${boxes}
   ${brace(34, 148, 148, 'weight 3 on x — x repeated 3 times', 178)}
   ${brace(220, 334, 148, 'weight 2 on y — y repeated 2 times', 178)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">the plain A of [4, 4, 4, 9, 9] = (12 + 18)/5 = 6</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="238" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">the plain G = ⁵√(4³ · 9²) ≈ 5.53</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="272" font-size="10.5" text-anchor="middle" fill="#0d9488">the list has 3 + 2 = 5 entries — 4.1\u2019s plain law runs on it</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="290" font-size="10.5" text-anchor="middle" fill="#0d9488">and THAT is the whole proof of the weighted law</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="216" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">the plain A of [4, 4, 4, 9, 9] = (12 + 18)/5 = 6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="238" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748b">the plain G = ⁵√(4³ · 9²) ≈ 5.53</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="272" font-size="10.5" text-anchor="middle" fill="#059669">the list has 3 + 2 = 5 entries — 4.1\u2019s plain law runs on it</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="184" y="290" font-size="10.5" text-anchor="middle" fill="#059669">and THAT is the whole proof of the weighted law</text>
   ${bar(116, 228, '#d97706', 'A', '= (3·4 + 2·9)/5 = 6')}
-  ${bar(160, 210, '#ea580c', 'G', '= (4³ · 9²)^(1/5) ≈ 5.53')}
-  <line x1="428" y1="208" x2="428" y2="96" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="228" font-size="10.5" text-anchor="middle" fill="#0f766e">the weighted law A ≥ G, visible as bar lengths</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="252" font-size="10.5" text-anchor="middle" fill="#0f766e">equality exactly when 4 = 9 — never here</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#0d9488">the weighted AM-GM is the plain law,</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="318" font-size="11" font-weight="700" text-anchor="middle" fill="#0d9488">read on the replicated list</text>
+  ${bar(160, 210, '#7c3aed', 'G', '= (4³ · 9²)^(1/5) ≈ 5.53')}
+  <line x1="428" y1="208" x2="428" y2="96" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="228" font-size="10.5" text-anchor="middle" fill="#334155">the weighted law A ≥ G, visible as bar lengths</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="252" font-size="10.5" text-anchor="middle" fill="#334155">equality exactly when 4 = 9 — never here</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="300" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">the weighted AM-GM is the plain law,</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="318" font-size="11" font-weight="700" text-anchor="middle" fill="#059669">read on the replicated list</text>
 </svg>`
 }
 
@@ -867,21 +867,21 @@ function powerLadderSvg(): string {
   }
   const left = (v: number, label: string): string => {
     const y = y0 - U * v
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="end" fill="#166534">${label}</text>`
+    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="240" y="${(y + 4).toFixed(1)}" font-size="12" font-weight="700" text-anchor="end" fill="#1e293b">${label}</text>`
   }
   const right = (v: number, val: string): string => {
     const y = y0 - U * v
-    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" text-anchor="end" fill="#0f766e">${val}</text>`
+    return `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="${(y + 4).toFixed(1)}" font-size="11.5" font-weight="700" text-anchor="end" fill="#334155">${val}</text>`
   }
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The power-mean ladder of the tuple one, two, six. Two green rails; a teal baseline at zero; five rungs bottom to top: the harmonic rung r equals minus one reading nine fifths, one point eight; the geometric rung r equals zero reading twelve to the one third, about two point two eight nine, marked as the honest limit case; a dashed fractional rung r equals one half at about two point six two eight; the arithmetic rung r equals one reading exactly three; the quadratic rung r equals two reading the square root of forty one thirds, about three point six nine seven. The annotation says climb the order and the mean climbs; the rungs meet only at an all-equal tuple.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the power-mean ladder of (1, 2, 6) — the mean climbs as the order climbs</text>
-  <line x1="250" y1="60" x2="250" y2="314" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="470" y1="60" x2="470" y2="314" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="240" y1="310" x2="480" y2="310" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="10.5" text-anchor="middle" fill="#0f766e">the order r runs up the rails; 55 px = one unit of mean</text>
+  <line x1="250" y1="60" x2="250" y2="314" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="470" y1="60" x2="470" y2="314" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="240" y1="310" x2="480" y2="310" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="330" font-size="10.5" text-anchor="middle" fill="#334155">the order r runs up the rails; 55 px = one unit of mean</text>
   ${rung(1.8, '#d97706', '', 1.8)}
   ${rung(2.289, '#d97706', '', 1.8)}
-  ${rung(2.628, '#65a30d', ' stroke-dasharray="8 5"', 1.8)}
+  ${rung(2.628, '#64748b', ' stroke-dasharray="8 5"', 1.8)}
   ${rung(3, '#d97706', '', 1.8)}
   ${rung(3.697, '#d97706', '', 1.8)}
   ${left(1.8, 'r = −1 · M = H')}
@@ -894,14 +894,14 @@ function powerLadderSvg(): string {
   ${right(2.628, '≈ 2.628')}
   ${right(3, '3')}
   ${right(3.697, '√(41/3) ≈ 3.697')}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ea580c">r = 0 is the honest LIMIT rung</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="112" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ea580c">(r → 0; chapter 9 computes it)</text>
-  <line x1="500" y1="${(y0 - U * 2.289).toFixed(1)}" x2="640" y2="${(y0 - U * 2.289).toFixed(1)}" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="150" font-size="10.5" text-anchor="middle" fill="#0d9488">the fractional rung r = ½ (dashed)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="168" font-size="10.5" text-anchor="middle" fill="#0d9488">sits between G and A — the family</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="186" font-size="10.5" text-anchor="middle" fill="#0d9488">does not stop at the named seats</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="286" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">all rungs meet only at the</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="302" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">all-equal tuple (c, c, c, …)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="96" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7c3aed">r = 0 is the honest LIMIT rung</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="112" font-size="10.5" font-weight="700" text-anchor="middle" fill="#7c3aed">(r → 0; chapter 9 computes it)</text>
+  <line x1="500" y1="${(y0 - U * 2.289).toFixed(1)}" x2="640" y2="${(y0 - U * 2.289).toFixed(1)}" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="150" font-size="10.5" text-anchor="middle" fill="#059669">the fractional rung r = ½ (dashed)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="168" font-size="10.5" text-anchor="middle" fill="#059669">sits between G and A — the family</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="186" font-size="10.5" text-anchor="middle" fill="#059669">does not stop at the named seats</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="286" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">all rungs meet only at the</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="302" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">all-equal tuple (c, c, c, …)</text>
 </svg>`
 }
 
@@ -1242,31 +1242,31 @@ function csDiscriminantSvg(): string {
     let out = ''
     for (const t of [-4, -3, -2, -1, 0]) {
       const x = base + (t + 4.5) * 64
-      out += `<line x1="${x}" y1="${AX}" x2="${x}" y2="${AX + 6}" stroke="#0d9488" stroke-width="1.4"/>`
-      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${AX + 18}" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`
+      out += `<line x1="${x}" y1="${AX}" x2="${x}" y2="${AX + 6}" stroke="#059669" stroke-width="1.4"/>`
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${AX + 18}" font-size="10" text-anchor="middle" fill="#334155">${t}</text>`
     }
     return out
   }
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The discriminant engine proving Cauchy-Schwarz, drawn as two parabolas in t. Left panel, the strict case: for the lists a equals one two three and b equals four five six, the never-negative quadratic f of t equals fourteen t squared plus sixty-four t plus seventy-seven floats above the t-axis, discriminant minus two hundred sixteen, minimum twenty-seven sevenths at t equals minus sixteen sevenths. Right panel, the equality case: for a equals one two three and b equals two four six, the quadratic f of t equals fourteen times the square of t plus two touches the axis at t zero equals minus two — the proportionality point. Strict floats, proportional touches.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the discriminant engine — f(t) = Σ(aᵢt + bᵢ)² ≥ 0 for every real t</text>
-  <line x1="360" y1="40" x2="360" y2="316" stroke="#fcd34d" stroke-width="1.4"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="52" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">strict — a = (1,2,3), b = (4,5,6)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="70" font-size="11.5" text-anchor="middle" fill="#65a30d">f(t) = 14t² + 64t + 77</text>
-  <line x1="20" y1="${AX}" x2="340" y2="${AX}" stroke="#0d9488" stroke-width="2"/>
+  <line x1="360" y1="40" x2="360" y2="316" stroke="#94a3b8" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="52" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">strict — a = (1,2,3), b = (4,5,6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="70" font-size="11.5" text-anchor="middle" fill="#64748b">f(t) = 14t² + 64t + 77</text>
+  <line x1="20" y1="${AX}" x2="340" y2="${AX}" stroke="#059669" stroke-width="2"/>
   ${tick(20)}
-  <path d="M20,155 Q180,465 340,75" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <circle cx="162" cy="292" r="5.5" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="282" font-size="10" font-weight="700" text-anchor="middle" fill="#166534">vertex (−16/7, 27/7)</text>
+  <path d="M20,155 Q180,465 340,75" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="162" cy="292" r="5.5" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="282" font-size="10" font-weight="700" text-anchor="middle" fill="#1e293b">vertex (−16/7, 27/7)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#dc2626">D = −216 &lt; 0 — floats: strict, gap 54</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="52" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">equality — a = (1,2,3), b = (2,4,6)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="70" font-size="11.5" text-anchor="middle" fill="#65a30d">f(t) = 14(t + 2)²</text>
-  <line x1="380" y1="${AX}" x2="700" y2="${AX}" stroke="#0d9488" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="52" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">equality — a = (1,2,3), b = (2,4,6)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="70" font-size="11.5" text-anchor="middle" fill="#64748b">f(t) = 14(t + 2)²</text>
+  <line x1="380" y1="${AX}" x2="700" y2="${AX}" stroke="#059669" stroke-width="2"/>
   ${tick(380)}
-  <path d="M380,125 Q540,475 700,125" fill="none" stroke="#16a34a" stroke-width="1.8"/>
-  <circle cx="540" cy="${AX}" r="6" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="262" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">touches at t₀ = −2</text>
+  <path d="M380,125 Q540,475 700,125" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+  <circle cx="540" cy="${AX}" r="6" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="262" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">touches at t₀ = −2</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="278" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">b = 2a — proportional</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#16a34a">D = 0 — it touches at t₀ = −λ: the tie</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="336" font-size="10.5" font-weight="700" text-anchor="middle" fill="#2563eb">D = 0 — it touches at t₀ = −λ: the tie</text>
 </svg>`
 }
 
@@ -1275,14 +1275,14 @@ function engelMachineSvg(): string {
   // running through: split → square → sum → divide → the floor 25/3,
   // checked against the true value 17/2
   const box = (x: number, stage: string, line1: string, line2: string, val: string): string => {
-    return `<rect x="${x}" y="56" width="156" height="92" rx="8" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">${stage}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="97" font-size="9.5" text-anchor="middle" fill="#0f766e">${line1}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="111" font-size="9.5" text-anchor="middle" fill="#0f766e">${line2}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="136" font-size="11.5" font-weight="700" text-anchor="middle" fill="#65a30d">${val}</text>`
+    return `<rect x="${x}" y="56" width="156" height="92" rx="8" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="76" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">${stage}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="97" font-size="9.5" text-anchor="middle" fill="#334155">${line1}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="111" font-size="9.5" text-anchor="middle" fill="#334155">${line2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 78}" y="136" font-size="11.5" font-weight="700" text-anchor="middle" fill="#64748b">${val}</text>`
   }
   const arrow = (x1: number): string =>
-    `<line x1="${x1}" y1="102" x2="${x1 + 14}" y2="102" stroke="#ea580c" stroke-width="2"/><polygon points="${x1 + 14},97 ${x1 + 24},102 ${x1 + 14},107" fill="#ea580c"/>`
+    `<line x1="${x1}" y1="102" x2="${x1 + 14}" y2="102" stroke="#7c3aed" stroke-width="2"/><polygon points="${x1 + 14},97 ${x1 + 24},102 ${x1 + 14},107" fill="#7c3aed"/>`
   return `<svg viewBox="0 0 720 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The Engel machine — the fraction-sum floor in four stages. Stage one, split the sum into terms with positive bottoms: four over one plus nine over two. Stage two, read every top as a square: two squared over one plus three squared over two. Stage three, sum the tops to five and the bottoms to three. Stage four, divide: the floor is the square of five over three, twenty-five thirds. The verdict strip checks it: the true value seventeen halves is at least twenty-five thirds, strict because the ratio two over one differs from three over two.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the Engel machine — split → square → sum → divide</text>
   ${box(20, '1 · SPLIT', 'the sum into terms,', 'each with a positive bottom', '4/1 + 9/2')}
@@ -1292,12 +1292,12 @@ function engelMachineSvg(): string {
   ${box(372, '3 · SUM', 'the tops: 2 + 3 = 5', 'the bottoms: 1 + 2 = 3', '5 and 3')}
   ${arrow(528)}
   ${box(548, '4 · DIVIDE', 'the squared top-sum', 'over the bottom-sum', '(2+3)²/(1+2) = 25/3')}
-  <rect x="20" y="168" width="684" height="50" rx="8" fill="#ffedd5" stroke="#d97706" stroke-width="1.6"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">check: 4/1 + 9/2 = 17/2 = 8.5 ≥ 25/3 ≈ 8.33 — the machine\u2019s floor</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" font-size="10.5" text-anchor="middle" fill="#0f766e">tight exactly when 2/1 = 3/2 — here 2 ≠ 1.5, so the floor is strict</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="12" font-weight="700" text-anchor="middle" fill="#166534">Engel\u2019s form · Titu\u2019s lemma:  Σ aᵢ²/bᵢ ≥ (Σaᵢ)²/Σbᵢ  for positive bottoms bᵢ</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="10.5" text-anchor="middle" fill="#0f766e">equality iff aᵢ/bᵢ is constant — the fraction-sum speed tool of the training banks</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="284" font-size="10.5" text-anchor="middle" fill="#65a30d">names it also carries: Bergström\u2019s inequality · Sedrakyan\u2019s inequality</text>
+  <rect x="20" y="168" width="684" height="50" rx="8" fill="#e2e8f0" stroke="#d97706" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="188" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">check: 4/1 + 9/2 = 17/2 = 8.5 ≥ 25/3 ≈ 8.33 — the machine\u2019s floor</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="207" font-size="10.5" text-anchor="middle" fill="#334155">tight exactly when 2/1 = 3/2 — here 2 ≠ 1.5, so the floor is strict</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="240" font-size="12" font-weight="700" text-anchor="middle" fill="#1e293b">Engel\u2019s form · Titu\u2019s lemma:  Σ aᵢ²/bᵢ ≥ (Σaᵢ)²/Σbᵢ  for positive bottoms bᵢ</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="262" font-size="10.5" text-anchor="middle" fill="#334155">equality iff aᵢ/bᵢ is constant — the fraction-sum speed tool of the training banks</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="284" font-size="10.5" text-anchor="middle" fill="#64748b">names it also carries: Bergström\u2019s inequality · Sedrakyan\u2019s inequality</text>
 </svg>`
 }
 
@@ -1652,43 +1652,43 @@ function engelMachineSvg(): string {
 }
 
 /* figures for lesson 4.4 — the swap certificate and the pairing bars; vivid  */
-/* palette only (structure #16a34a, ink #166534, lime #65a30d, teal #0d9488, */
-/* amber #d97706, orange #ea580c, red #dc2626, fills #fef3c7/#ffedd5)         */
+/* palette only (structure #2563eb, ink #1e293b, lime #64748b, teal #059669, */
+/* amber #d97706, orange #7c3aed, red #dc2626, fills #e2e8f0/#e2e8f0)         */
 
 function swapDiagramSvg(): string {
   // left: the crossed pairing (an inversion) — a_i = 2 at the lower seat,
   // a_j = 5 above, b-values 10 (upper) and 6 (lower): lines cross; right:
   // the uncrossed pairing — parallel lines, the gain annotated
   const node = (x: number, y: number, label: string, fill: string, lx: number, ly: number): string =>
-    `<circle cx="${x}" cy="${y}" r="8" fill="${fill}" stroke="#16a34a" stroke-width="2"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ly}" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">${label}</text>`
+    `<circle cx="${x}" cy="${y}" r="8" fill="${fill}" stroke="#2563eb" stroke-width="2"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ly}" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">${label}</text>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels about the exchange certificate. Left panel, the crossed pairing, an inversion: the a-list entries 2 and 5 sit at the lower and upper seats of the left column, the b-values 10 and 6 at the upper and lower seats of the right column, and the pairing lines cross in the middle — the smaller a holds the larger b — paying the crossed sum 2 times 10 plus 5 times 6 equals 50. Right panel, the uncrossed pairing: the same four values paired in order with parallel lines, paying 2 times 6 plus 5 times 10 equals 62. The certificate between them: the gain is the product of the two order gaps, 5 minus 2 times 10 minus 6 equals 12, exactly the difference 62 minus 50.">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the crossed pairing — an inversion</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">the smaller a holds the larger b</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#166534">the uncrossed — the exchange</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="46" font-size="10.5" text-anchor="middle" fill="#0f766e">both lists agree in order</text>
-  <line x1="355" y1="40" x2="355" y2="300" stroke="#fcd34d" stroke-width="1.4"/>
-  <line x1="30" y1="180" x2="330" y2="180" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5"/>
-  <line x1="410" y1="180" x2="710" y2="180" stroke="#5eead4" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">the crossed pairing — an inversion</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="46" font-size="10.5" text-anchor="middle" fill="#334155">the smaller a holds the larger b</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="26" font-size="13" font-weight="700" text-anchor="middle" fill="#1e293b">the uncrossed — the exchange</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="46" font-size="10.5" text-anchor="middle" fill="#334155">both lists agree in order</text>
+  <line x1="355" y1="40" x2="355" y2="300" stroke="#94a3b8" stroke-width="1.4"/>
+  <line x1="30" y1="180" x2="330" y2="180" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 5"/>
+  <line x1="410" y1="180" x2="710" y2="180" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4 5"/>
   <line x1="80" y1="250" x2="280" y2="110" stroke="#dc2626" stroke-width="1.8"/>
   <line x1="80" y1="110" x2="280" y2="250" stroke="#dc2626" stroke-width="1.8"/>
-  <circle cx="180" cy="180" r="6" fill="#fef3c7" stroke="#dc2626" stroke-width="2"/>
-  ${node(80, 250, '2', '#fef3c7', 52, 255)}
-  ${node(80, 110, '5', '#fef3c7', 52, 115)}
-  ${node(280, 110, '10', '#ffedd5', 308, 115)}
-  ${node(280, 250, '6', '#ffedd5', 308, 255)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">the a-list (ascending)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">the b-values</text>
-  <line x1="440" y1="250" x2="640" y2="250" stroke="#16a34a" stroke-width="1.8"/>
-  <line x1="440" y1="110" x2="640" y2="110" stroke="#16a34a" stroke-width="1.8"/>
-  ${node(440, 250, '2', '#fef3c7', 412, 255)}
-  ${node(440, 110, '5', '#fef3c7', 412, 115)}
-  ${node(640, 110, '10', '#ffedd5', 668, 115)}
-  ${node(640, 250, '6', '#ffedd5', 668, 255)}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#0d9488">uncrossing: the parallel pairing</text>
+  <circle cx="180" cy="180" r="6" fill="#e2e8f0" stroke="#dc2626" stroke-width="2"/>
+  ${node(80, 250, '2', '#e2e8f0', 52, 255)}
+  ${node(80, 110, '5', '#e2e8f0', 52, 115)}
+  ${node(280, 110, '10', '#e2e8f0', 308, 115)}
+  ${node(280, 250, '6', '#e2e8f0', 308, 255)}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">the a-list (ascending)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">the b-values</text>
+  <line x1="440" y1="250" x2="640" y2="250" stroke="#2563eb" stroke-width="1.8"/>
+  <line x1="440" y1="110" x2="640" y2="110" stroke="#2563eb" stroke-width="1.8"/>
+  ${node(440, 250, '2', '#e2e8f0', 412, 255)}
+  ${node(440, 110, '5', '#e2e8f0', 412, 115)}
+  ${node(640, 110, '10', '#e2e8f0', 668, 115)}
+  ${node(640, 250, '6', '#e2e8f0', 668, 255)}
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="290" font-size="10.5" font-weight="700" text-anchor="middle" fill="#059669">uncrossing: the parallel pairing</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="322" font-size="12.5" font-weight="700" text-anchor="middle" fill="#dc2626">crossed sum: 2·10 + 5·6 = 50</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="312" font-size="12.5" font-weight="700" text-anchor="middle" fill="#16a34a">uncrossed sum: 2·6 + 5·10 = 62</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="330" font-size="12.5" font-weight="700" text-anchor="middle" fill="#ea580c">the certificate: (5−2)(10−6) = 12 = 62 − 50</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="312" font-size="12.5" font-weight="700" text-anchor="middle" fill="#2563eb">uncrossed sum: 2·6 + 5·10 = 62</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="540" y="330" font-size="12.5" font-weight="700" text-anchor="middle" fill="#7c3aed">the certificate: (5−2)(10−6) = 12 = 62 − 50</text>
 </svg>`
 }
 
@@ -1699,15 +1699,15 @@ function pairingBarsSvg(): string {
   const bar = (x: number, y: number, h: number, fill: string, value: string, vy: number, label: string, ly: number, verdict: string, vy2: number): string =>
     `<rect x="${x}" y="${y}" width="130" height="${h}" fill="${fill}"/>` +
     `<text x="${x + 65}" y="${vy}" font-size="17" font-weight="700" text-anchor="middle" fill="#ffffff">${value}</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 65}" y="${ly}" font-size="11" font-weight="700" text-anchor="middle" fill="#166534">${label}</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 65}" y="${vy2}" font-size="10.5" text-anchor="middle" fill="#0f766e">${verdict}</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 65}" y="${ly}" font-size="11" font-weight="700" text-anchor="middle" fill="#1e293b">${label}</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 65}" y="${vy2}" font-size="10.5" text-anchor="middle" fill="#334155">${verdict}</text>`
   return `<svg viewBox="0 0 720 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The pairing bar chart for the lists 1, 2, 3 and 10, 20, 30 under three pairings. Three bars rise from one baseline: the sorted pairing 1 times 10 plus 2 times 20 plus 3 times 30 pays 140 and is the tallest bar, labelled the maximum; a scattered middle pairing 1 times 10 plus 2 times 30 plus 3 times 20 pays 130, labelled a middle seat; the reversed pairing 1 times 30 plus 2 times 20 plus 3 times 10 pays 100 and is the shortest bar, labelled the minimum. The caption line reads: the choice of pairing alone is worth 40, the number no earlier engine priced.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="24" font-size="13" font-weight="700" text-anchor="middle" fill="currentColor">the same two lists, three pairings</text>
-  ${bar(80, 68, 224, '#16a34a', '140', 96, 'sorted: 1·10 + 2·20 + 3·30', 58, 'the maximum', 312)}
+  ${bar(80, 68, 224, '#2563eb', '140', 96, 'sorted: 1·10 + 2·20 + 3·30', 58, 'the maximum', 312)}
   ${bar(290, 84, 208, '#d97706', '130', 112, 'scattered: 1·10 + 2·30 + 3·20', 74, 'a middle seat', 312)}
-  ${bar(500, 132, 160, '#ea580c', '100', 160, 'reversed: 1·30 + 2·20 + 3·10', 122, 'the minimum', 312)}
-  <line x1="40" y1="292" x2="690" y2="292" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="335" font-size="11.5" font-weight="700" text-anchor="middle" fill="#ea580c">the choice of pairing alone is worth 40 — the number no earlier engine priced</text>
+  ${bar(500, 132, 160, '#7c3aed', '100', 160, 'reversed: 1·30 + 2·20 + 3·10', 122, 'the minimum', 312)}
+  <line x1="40" y1="292" x2="690" y2="292" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="335" font-size="11.5" font-weight="700" text-anchor="middle" fill="#7c3aed">the choice of pairing alone is worth 40 — the number no earlier engine priced</text>
 </svg>`
 }
 
@@ -1748,10 +1748,10 @@ function chordAboveCurveSvg(): string {
   <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
     <path d="M40 ${py(0)}H620 M${px(0)} 292V20"/>
   </g>
-  <path d="M40 ${py(0)}H620" stroke="#0d9488" stroke-width="2"/>
-  <path d="M${px(0)} 292V20" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="${py(0) + 4}" font-size="11" font-weight="700" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="24" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">y</text>
+  <path d="M40 ${py(0)}H620" stroke="#059669" stroke-width="2"/>
+  <path d="M${px(0)} 292V20" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="${py(0) + 4}" font-size="11" font-weight="700" fill="#334155">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="24" font-size="11" font-weight="700" fill="#334155" text-anchor="end">y</text>
   <g stroke="#d97706" stroke-width="1.3">
     <path d="M${px(1)} ${py(0) + 2}V${py(0) + 8} M${px(2)} ${py(0) + 2}V${py(0) + 8} M${px(3)} ${py(0) + 2}V${py(0) + 8} M${px(4)} ${py(0) + 2}V${py(0) + 8}"/>
   </g>
@@ -1770,26 +1770,26 @@ function chordAboveCurveSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${py(12) + 4}">12</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${py(16) + 4}">16</text>
   </g>
-  <polyline points="${pts.join(' ')}" fill="none" stroke="#166534" stroke-width="2"/>
+  <polyline points="${pts.join(' ')}" fill="none" stroke="#1e293b" stroke-width="2"/>
   <line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#d97706" stroke-width="2"/>
-  <line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#ea580c" stroke-width="2"/>
-  <line x1="${M[0]}" y1="${M[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.85"/>
-  <line x1="${N[0]}" y1="${N[1]}" x2="${C[0] + 14}" y2="${C[1]}" stroke="#0d9488" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
-  <circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="#16a34a"/>
+  <line x1="${P[0]}" y1="${P[1]}" x2="${Q[0]}" y2="${Q[1]}" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="${M[0]}" y1="${M[1]}" x2="${C[0]}" y2="${C[1]}" stroke="#059669" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.85"/>
+  <line x1="${N[0]}" y1="${N[1]}" x2="${C[0] + 14}" y2="${C[1]}" stroke="#059669" stroke-width="1.2" stroke-dasharray="3 4" opacity="0.7"/>
+  <circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="#2563eb"/>
   <circle cx="${M[0]}" cy="${M[1]}" r="4.5" fill="#d97706"/>
-  <circle cx="${C[0]}" cy="${C[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${Q[0]}" cy="${Q[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${N[0]}" cy="${N[1]}" r="4.5" fill="#ea580c"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="40" font-size="11.5" font-weight="700" fill="#166534">y = x²</text>
+  <circle cx="${C[0]}" cy="${C[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${Q[0]}" cy="${Q[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${N[0]}" cy="${N[1]}" r="4.5" fill="#7c3aed"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="40" font-size="11.5" font-weight="700" fill="#1e293b">y = x²</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="404" y="108" font-size="11.5" font-weight="700" fill="#d97706">the chord (0, 0) → (4, 16)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="176" font-size="11.5" font-weight="700" fill="#ea580c">the second chord (1, 1) → (3, 9)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="348" y="176" font-size="11.5" font-weight="700" fill="#7c3aed">the second chord (1, 1) → (3, 9)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${M[0] + 12}" y="${M[1] - 6}" font-size="11" font-weight="700" fill="#d97706">M (2, 8)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${N[0] - 12}" y="${N[1] - 6}" font-size="11" font-weight="700" fill="#ea580c" text-anchor="end">N (2, 5)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] + 16}" font-size="11" font-weight="700" fill="#166534">C (2, 4)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] - 10}" font-size="10" font-weight="700" fill="#0f766e">drop = 4</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="312" font-size="10.5" text-anchor="middle" fill="#0d9488">both midpoints sit below their chords — the drops are (x−y)²/4 = 4 and 1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${N[0] - 12}" y="${N[1] - 6}" font-size="11" font-weight="700" fill="#7c3aed" text-anchor="end">N (2, 5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] + 16}" font-size="11" font-weight="700" fill="#1e293b">C (2, 4)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${C[0] + 12}" y="${C[1] - 10}" font-size="10" font-weight="700" fill="#334155">drop = 4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="312" font-size="10.5" text-anchor="middle" fill="#059669">both midpoints sit below their chords — the drops are (x−y)²/4 = 4 and 1</text>
 </svg>`
 }
 
@@ -1815,10 +1815,10 @@ function sineCapCentroidSvg(): string {
   <g stroke="currentColor" stroke-width="0.8" opacity="0.5">
     <path d="M40 ${py(0)}H620 M${px(0)} 278V32"/>
   </g>
-  <path d="M40 ${py(0)}H620" stroke="#0d9488" stroke-width="2"/>
-  <path d="M${px(0)} 278V32" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="${py(0) + 4}" font-size="11" font-weight="700" fill="#0f766e">x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="36" font-size="11" font-weight="700" fill="#0f766e" text-anchor="end">y</text>
+  <path d="M40 ${py(0)}H620" stroke="#059669" stroke-width="2"/>
+  <path d="M${px(0)} 278V32" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="622" y="${py(0) + 4}" font-size="11" font-weight="700" fill="#334155">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 8}" y="36" font-size="11" font-weight="700" fill="#334155" text-anchor="end">y</text>
   <g stroke="#d97706" stroke-width="1.3">
     <path d="M${px(90)} ${py(0) + 2}V${py(0) + 8} M${px(180)} ${py(0) + 2}V${py(0) + 8} M${px(0) - 2} ${py(0.5)}H${px(0) - 8} M${px(0) - 2} ${py(1)}H${px(0) - 8}"/>
   </g>
@@ -1831,25 +1831,25 @@ function sineCapCentroidSvg(): string {
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${py(0.5) + 4}">0.5</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${px(0) - 12}" y="${py(1) + 4}">1</text>
   </g>
-  <polyline points="${pts.join(' ')}" fill="none" stroke="#166534" stroke-width="2"/>
+  <polyline points="${pts.join(' ')}" fill="none" stroke="#1e293b" stroke-width="2"/>
   <g stroke="#d97706" stroke-width="2" fill="none">
     <path d="M${P[0]} ${P[1]}L${Q[0]} ${Q[1]}L${R[0]} ${R[1]}Z"/>
   </g>
-  <line x1="${E[0]}" y1="${E[1]}" x2="${D[0]}" y2="${D[1] - 14}" stroke="#0d9488" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.9"/>
-  <circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${Q[0]}" cy="${Q[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${R[0]}" cy="${R[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${D[0]}" cy="${D[1]}" r="4.5" fill="#16a34a"/>
-  <circle cx="${G[0]}" cy="${G[1]}" r="4.5" fill="#ea580c"/>
+  <line x1="${E[0]}" y1="${E[1]}" x2="${D[0]}" y2="${D[1] - 14}" stroke="#059669" stroke-width="1.4" stroke-dasharray="4 5" opacity="0.9"/>
+  <circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${Q[0]}" cy="${Q[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${R[0]}" cy="${R[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${D[0]}" cy="${D[1]}" r="4.5" fill="#2563eb"/>
+  <circle cx="${G[0]}" cy="${G[1]}" r="4.5" fill="#7c3aed"/>
   <circle cx="${E[0]}" cy="${E[1]}" r="3.2" fill="#d97706"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="62" font-size="11.5" font-weight="700" fill="#166534">y = sin x</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${P[0] - 12}" y="${P[1] + 4}" font-size="11" font-weight="700" fill="#16a34a" text-anchor="end">P (35°)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Q[0] - 12}" y="${Q[1] - 4}" font-size="11" font-weight="700" fill="#166534" text-anchor="end">Q (65°)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${R[0] + 12}" y="${R[1] - 2}" font-size="11" font-weight="700" fill="#166534">R (80°)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${D[0] + 12}" y="${D[1] - 4}" font-size="11" font-weight="700" fill="#166534">D — the curve at 60°</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${G[0] + 12}" y="${G[1] + 4}" font-size="11" font-weight="700" fill="#ea580c">G — the centroid (0.822)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="360" y="62" font-size="11.5" font-weight="700" fill="#1e293b">y = sin x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${P[0] - 12}" y="${P[1] + 4}" font-size="11" font-weight="700" fill="#2563eb" text-anchor="end">P (35°)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${Q[0] - 12}" y="${Q[1] - 4}" font-size="11" font-weight="700" fill="#1e293b" text-anchor="end">Q (65°)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${R[0] + 12}" y="${R[1] - 2}" font-size="11" font-weight="700" fill="#1e293b">R (80°)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${D[0] + 12}" y="${D[1] - 4}" font-size="11" font-weight="700" fill="#1e293b">D — the curve at 60°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${G[0] + 12}" y="${G[1] + 4}" font-size="11" font-weight="700" fill="#7c3aed">G — the centroid (0.822)</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${E[0] + 12}" y="${E[1] - 8}" font-size="11" font-weight="700" fill="#d97706">E</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="292" font-size="10.5" text-anchor="middle" fill="#0d9488">DE = 0.866 exceeds GE = 0.822 — the curve at the average abscissa tops the average of the values</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="292" font-size="10.5" text-anchor="middle" fill="#059669">DE = 0.866 exceeds GE = 0.822 — the curve at the average abscissa tops the average of the values</text>
 </svg>`
 }
 
@@ -2547,65 +2547,65 @@ function sameDirectionPlateSvg(): string {
   // strict tax). Scale: x ∈ [−3, 6] → px 240 + 60x.
   const X = (x: number): number => 240 + 60 * x
   const axis = (y: number): string =>
-    `<line x1="48" y1="${y}" x2="612" y2="${y}" stroke="#0d9488" stroke-width="2"/>` +
-    `<polygon points="624,${y} 612,${y - 6} 612,${y + 6}" fill="#0d9488"/>` +
-    `<polygon points="36,${y} 48,${y - 6} 48,${y + 6}" fill="#0d9488"/>`
+    `<line x1="48" y1="${y}" x2="612" y2="${y}" stroke="#059669" stroke-width="2"/>` +
+    `<polygon points="624,${y} 612,${y - 6} 612,${y + 6}" fill="#059669"/>` +
+    `<polygon points="36,${y} 48,${y - 6} 48,${y + 6}" fill="#059669"/>`
   const ticks = (y: number): string =>
     [-2, -1, 0, 1, 2, 3, 4, 5, 6]
       .map(
         (t) =>
-          `<line x1="${X(t)}" y1="${y}" x2="${X(t)}" y2="${y + 6}" stroke="#0d9488" stroke-width="1.3"/>` +
-          `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(t)}" y="${y + 20}" font-size="10" text-anchor="middle" fill="#0f766e">${t}</text>`
+          `<line x1="${X(t)}" y1="${y}" x2="${X(t)}" y2="${y + 6}" stroke="#059669" stroke-width="1.3"/>` +
+          `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(t)}" y="${y + 20}" font-size="10" text-anchor="middle" fill="#334155">${t}</text>`
       )
       .join('')
   const dot = (x: number, y: number, r: number, fill: string): string =>
     `<circle cx="${X(x)}" cy="${y}" r="${r}" fill="${fill}"/>`
   // panel A — same direction
   const panelA =
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">same direction (ab ≥ 0): the arms tile the direct gap — equality</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">same direction (ab ≥ 0): the arms tile the direct gap — equality</text>` +
     axis(100) +
     `<line x1="${X(0)}" y1="112" x2="${X(3)}" y2="112" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<line x1="${X(3)}" y1="112" x2="${X(5)}" y2="112" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(3)}" y1="112" x2="${X(5)}" y2="112" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(100) +
-    `<line x1="${X(0)}" y1="80" x2="${X(5)}" y2="80" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<line x1="${X(0)}" y1="74" x2="${X(0)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<line x1="${X(5)}" y1="74" x2="${X(5)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2.5)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a + b| = 5</text>` +
+    `<line x1="${X(0)}" y1="80" x2="${X(5)}" y2="80" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(0)}" y1="74" x2="${X(0)}" y2="86" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<line x1="${X(5)}" y1="74" x2="${X(5)}" y2="86" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2.5)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">the direct gap |a + b| = 5</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1.5)}" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|a| = 3</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|b| = 2</text>` +
-    dot(2, 100, 6, '#ea580c') +
-    dot(3, 100, 6, '#ea580c') +
-    dot(5, 100, 6, '#ea580c') +
-    dot(0, 100, 4.5, '#16a34a') +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(3)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a + b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#16a34a">|3 + 2| = 5 = 3 + 2 — EQUALITY: ab = 6 ≥ 0, no retrace</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">|b| = 2</text>` +
+    dot(2, 100, 6, '#7c3aed') +
+    dot(3, 100, 6, '#7c3aed') +
+    dot(5, 100, 6, '#7c3aed') +
+    dot(0, 100, 4.5, '#2563eb') +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(3)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a + b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2563eb">|3 + 2| = 5 = 3 + 2 — EQUALITY: ab = 6 ≥ 0, no retrace</text>`
   // panel B — opposite directions, the arms retrace
   const panelB =
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">opposite directions (ab &lt; 0): the arms retrace — the tax</text>` +
-    `<rect x="${X(1)}" y="256" width="${60 * 2}" height="40" fill="#fef3c7"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">opposite directions (ab &lt; 0): the arms retrace — the tax</text>` +
+    `<rect x="${X(1)}" y="256" width="${60 * 2}" height="40" fill="#e2e8f0"/>` +
     axis(250) +
-    `<line x1="${X(3)}" y1="264" x2="${X(1)}" y2="264" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<polygon points="${X(1) - 7},264 ${X(1) + 5},258 ${X(1) + 5},270" fill="#65a30d"/>` +
+    `<line x1="${X(3)}" y1="264" x2="${X(1)}" y2="264" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<polygon points="${X(1) - 7},264 ${X(1) + 5},258 ${X(1) + 5},270" fill="#64748b"/>` +
     `<line x1="${X(0)}" y1="292" x2="${X(3)}" y2="292" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(250) +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a + b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(3)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(-2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|b| = 2, walked backward</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a + b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(3)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(-2)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2)}" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">|b| = 2, walked backward</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1.5)}" y="307" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|a| = 3</text>` +
-    `<line x1="${X(0)}" y1="250" x2="${X(1)}" y2="250" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(0.5)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">|a + b| = 1</text>` +
-    dot(-2, 250, 6, '#ea580c') +
-    dot(1, 250, 6, '#ea580c') +
-    dot(3, 250, 6, '#ea580c') +
-    dot(0, 250, 4.5, '#16a34a') +
+    `<line x1="${X(0)}" y1="250" x2="${X(1)}" y2="250" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(0.5)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">|a + b| = 1</text>` +
+    dot(-2, 250, 6, '#7c3aed') +
+    dot(1, 250, 6, '#7c3aed') +
+    dot(3, 250, 6, '#7c3aed') +
+    dot(0, 250, 4.5, '#2563eb') +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="332" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">|3 + (−2)| = 1 &lt; 3 + 2 = 5 — STRICT: the tax (ab = −6 &lt; 0) collects 4</text>`
   return `<svg viewBox="0 0 720 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The triangle inequality on the number line, two cases on one plate. Top number line, same direction: a equals 3 and b equals 2, both right of zero; the amber arm of length 3 from zero to a and the lime arm of length 2 from a to a plus b tile the direct orange gap of length 5 from zero to a plus b, and the verdict is equality since ab equals six is non-negative. Bottom number line, opposite directions: a equals 3 rightward and b equals minus 2 leftward; the lime arm of length 2 is walked backward from a, retracing part of the amber arm of length 3 shown below the line, while the direct orange gap collapses to length 1; the verdict is strict, the tax, since ab is negative.">
   ${panelA}
   ${panelB}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="348" font-size="10.5" text-anchor="middle" fill="#0f766e">the triangle inequality on the line: |a + b| ≤ |a| + |b| — equality exactly when a and b point the same way</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330" y="348" font-size="10.5" text-anchor="middle" fill="#334155">the triangle inequality on the line: |a + b| ≤ |a| + |b| — equality exactly when a and b point the same way</text>
 </svg>`
 }
 
@@ -2616,66 +2616,66 @@ function detourTaxSvg(): string {
   // Scale: x ∈ [−1, 10] → px 70 + 55x.
   const X = (x: number): number => 70 + 55 * x
   const axis = (y: number): string =>
-    `<line x1="58" y1="${y}" x2="632" y2="${y}" stroke="#0d9488" stroke-width="2"/>` +
-    `<polygon points="644,${y} 632,${y - 6} 632,${y + 6}" fill="#0d9488"/>` +
-    `<polygon points="46,${y} 58,${y - 6} 58,${y + 6}" fill="#0d9488"/>`
+    `<line x1="58" y1="${y}" x2="632" y2="${y}" stroke="#059669" stroke-width="2"/>` +
+    `<polygon points="644,${y} 632,${y - 6} 632,${y + 6}" fill="#059669"/>` +
+    `<polygon points="46,${y} 58,${y - 6} 58,${y + 6}" fill="#059669"/>`
   const ticks = (y: number): string =>
     [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
       .map(
         (t) =>
-          `<line x1="${X(t)}" y1="${y}" x2="${X(t)}" y2="${y + 6}" stroke="#0d9488" stroke-width="1.3"/>` +
-          `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(t)}" y="${y + 20}" font-size="9.5" text-anchor="middle" fill="#0f766e">${t}</text>`
+          `<line x1="${X(t)}" y1="${y}" x2="${X(t)}" y2="${y + 6}" stroke="#059669" stroke-width="1.3"/>` +
+          `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(t)}" y="${y + 20}" font-size="9.5" text-anchor="middle" fill="#334155">${t}</text>`
       )
       .join('')
   const dot = (x: number, y: number, r: number, fill: string): string =>
     `<circle cx="${X(x)}" cy="${y}" r="${r}" fill="${fill}"/>`
   // panel A — x between a and b: the arms tile the gap
   const panelA =
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">x between a and b (a = 1, b = 7, x = 4): the two arms tile the gap — equality</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="30" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">x between a and b (a = 1, b = 7, x = 4): the two arms tile the gap — equality</text>` +
     axis(100) +
     `<line x1="${X(1)}" y1="112" x2="${X(4)}" y2="112" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<line x1="${X(4)}" y1="112" x2="${X(7)}" y2="112" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(4)}" y1="112" x2="${X(7)}" y2="112" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(100) +
-    `<line x1="${X(1)}" y1="80" x2="${X(7)}" y2="80" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<line x1="${X(1)}" y1="74" x2="${X(1)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<line x1="${X(7)}" y1="74" x2="${X(7)}" y2="86" stroke="#ea580c" stroke-width="1.5"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a − b| = 6</text>` +
+    `<line x1="${X(1)}" y1="80" x2="${X(7)}" y2="80" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<line x1="${X(1)}" y1="74" x2="${X(1)}" y2="86" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<line x1="${X(7)}" y1="74" x2="${X(7)}" y2="86" stroke="#7c3aed" stroke-width="1.5"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="68" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">the direct gap |a − b| = 6</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(2.5)}" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|x − a| = 3</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5.5)}" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|x − b| = 3</text>` +
-    dot(1, 100, 6, '#ea580c') +
-    dot(4, 100, 6, '#ea580c') +
-    dot(7, 100, 6, '#ea580c') +
-    dot(0, 100, 4.5, '#16a34a') +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">x</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(7)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#16a34a">3 + 3 = 6 — EQUALITY: every x on [a, b] pays exactly the direct gap</text>`
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5.5)}" y="127" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">|x − b| = 3</text>` +
+    dot(1, 100, 6, '#7c3aed') +
+    dot(4, 100, 6, '#7c3aed') +
+    dot(7, 100, 6, '#7c3aed') +
+    dot(0, 100, 4.5, '#2563eb') +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">x</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(7)}" y="95" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="152" font-size="11.5" font-weight="700" text-anchor="middle" fill="#2563eb">3 + 3 = 6 — EQUALITY: every x on [a, b] pays exactly the direct gap</text>`
   // panel B — x outside the segment: the overshoot priced twice
   const panelB =
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">x outside [a, b] (x = 9): the arms overshoot — the tax</text>` +
-    `<rect x="${X(7)}" y="256" width="${55 * 2}" height="44" fill="#fef3c7"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="192" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">x outside [a, b] (x = 9): the arms overshoot — the tax</text>` +
+    `<rect x="${X(7)}" y="256" width="${55 * 2}" height="44" fill="#e2e8f0"/>` +
     axis(250) +
     `<line x1="${X(1)}" y1="264" x2="${X(9)}" y2="264" stroke="#d97706" stroke-width="1.8" stroke-linecap="round"/>` +
     ticks(250) +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(8)}" y="253" font-size="9.5" font-weight="700" text-anchor="middle" fill="#d97706">the overshoot</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">a</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(7)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">b</text>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(9)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">x</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(1)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">a</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(7)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">b</text>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(9)}" y="231" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">x</text>` +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(5)}" y="287" font-size="10.5" font-weight="700" text-anchor="middle" fill="#d97706">|x − a| = 8</text>` +
-    `<line x1="${X(7)}" y1="292" x2="${X(9)}" y2="292" stroke="#65a30d" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<polygon points="${X(9) + 7},292 ${X(9) - 5},286 ${X(9) - 5},298" fill="#65a30d"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(8)}" y="307" font-size="10.5" font-weight="700" text-anchor="middle" fill="#65a30d">|x − b| = 2</text>` +
-    `<line x1="${X(1)}" y1="250" x2="${X(7)}" y2="250" stroke="#ea580c" stroke-width="1.8" stroke-linecap="round"/>` +
-    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#ea580c">the direct gap |a − b| = 6</text>` +
-    dot(1, 250, 6, '#ea580c') +
-    dot(7, 250, 6, '#ea580c') +
-    dot(9, 250, 6, '#ea580c') +
-    dot(0, 250, 4.5, '#16a34a') +
+    `<line x1="${X(7)}" y1="292" x2="${X(9)}" y2="292" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<polygon points="${X(9) + 7},292 ${X(9) - 5},286 ${X(9) - 5},298" fill="#64748b"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(8)}" y="307" font-size="10.5" font-weight="700" text-anchor="middle" fill="#64748b">|x − b| = 2</text>` +
+    `<line x1="${X(1)}" y1="250" x2="${X(7)}" y2="250" stroke="#7c3aed" stroke-width="1.8" stroke-linecap="round"/>` +
+    `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X(4)}" y="240" font-size="11" font-weight="700" text-anchor="middle" fill="#7c3aed">the direct gap |a − b| = 6</text>` +
+    dot(1, 250, 6, '#7c3aed') +
+    dot(7, 250, 6, '#7c3aed') +
+    dot(9, 250, 6, '#7c3aed') +
+    dot(0, 250, 4.5, '#2563eb') +
     `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="332" font-size="11.5" font-weight="700" text-anchor="middle" fill="#dc2626">8 + 2 = 10 &gt; 6 — the outside seat pays the gap plus the overshoot twice</text>`
   return `<svg viewBox="0 0 720 352" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The detour tax on the number line with a equal to one and b equal to seven. Top number line, x equal to four between them: the amber arm from a to x of length three and the lime arm from x to b of length three tile the direct orange gap of length six from a to b, and the cost equals the gap — equality. Bottom number line, x equal to nine outside the segment: the amber arm from a to x of length eight runs past b, the lime arm of length two counts the overshoot beyond b again, and the cost of ten exceeds the direct gap of six — the strict tax, with the overshoot region shaded.">
   ${panelA}
   ${panelB}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="348" font-size="10.5" text-anchor="middle" fill="#0f766e">the detour tax |x − a| + |x − b| ≥ |a − b| — equality exactly on the segment between a and b</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345" y="348" font-size="10.5" text-anchor="middle" fill="#334155">the detour tax |x − a| + |x − b| ≥ |a − b| — equality exactly on the segment between a and b</text>
 </svg>`
 }
 
@@ -2722,16 +2722,16 @@ function engineMapSvg(): string {
   // the decision diagram: the exhibit you face → six engines → the order
   // ground underneath (the Real Number System and Inequalities line).
   const box = (x: number, y: number, w: number, h: number, title: string, l1: string, l2: string, l3: string): string => `
-  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#fef3c7" stroke="#16a34a" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 20}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">${title}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 38}" font-size="10" text-anchor="middle" fill="#65a30d">${l1}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 53}" font-size="10" text-anchor="middle" fill="#65a30d">${l2}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 68}" font-size="10" text-anchor="middle" fill="#0f766e">${l3}</text>`
+  <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="7" fill="#e2e8f0" stroke="#2563eb" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 20}" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">${title}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 38}" font-size="10" text-anchor="middle" fill="#64748b">${l1}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 53}" font-size="10" text-anchor="middle" fill="#64748b">${l2}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + w / 2}" y="${y + 68}" font-size="10" text-anchor="middle" fill="#334155">${l3}</text>`
   return `<svg viewBox="0 0 900 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The engine map decision diagram. One question at the top — the exhibit you face — routes by its shape to one of six engine boxes: AM-GM for a fixed sum with a symmetric product, the weighted AM-GM for an asymmetric product, Cauchy-Schwarz and Engel for dot products and fraction sums, rearrangement and Chebyshev for sorted lists and pairing choice, Jensen for curved shape, and the triangle family for distance bounds. Under all six boxes runs the ground bar — the ordered real-number system, the Real Number System and Inequalities line — whose trichotomy and sign laws every engine stands on.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="24" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the engine map — the shape you face routes to its engine</text>
-  <rect x="330" y="40" width="240" height="52" rx="9" fill="#ffedd5" stroke="#16a34a" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#166534">the exhibit you face</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="80" font-size="10" text-anchor="middle" fill="#0f766e">name the shape first, reach second</text>
+  <rect x="330" y="40" width="240" height="52" rx="9" fill="#e2e8f0" stroke="#2563eb" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="62" font-size="12.5" font-weight="700" text-anchor="middle" fill="#1e293b">the exhibit you face</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="80" font-size="10" text-anchor="middle" fill="#334155">name the shape first, reach second</text>
   <g stroke="#d97706" stroke-width="1.6" fill="none">
     <path d="M400 92 C 340 118, 260 128, 172 150"/>
     <path d="M450 92 C 450 120, 172 118, 172 262"/>
@@ -2748,7 +2748,7 @@ function engineMapSvg(): string {
     <polygon points="172,374 165,364 179,364"/>
     <polygon points="728,374 721,364 735,364"/>
   </g>
-  <g stroke="#0d9488" stroke-width="1.3" stroke-dasharray="5 5" fill="none">
+  <g stroke="#059669" stroke-width="1.3" stroke-dasharray="5 5" fill="none">
     <path d="M172 460 V 480"/>
     <path d="M728 460 V 480"/>
   </g>
@@ -2758,10 +2758,10 @@ function engineMapSvg(): string {
   ${box(595, 150, 265, 86, 'Cauchy-Schwarz + Engel (4.3)', 'dot product → the list-sizes', 'fraction sum → the floor', 'ties at proportional lists')}
   ${box(595, 262, 265, 86, 'rearrangement + Chebyshev (4.4)', 'sorted lists, a pairing to choose', 'the sorted pairing is the max', 'the direction follows the sort')}
   ${box(595, 374, 265, 86, 'the triangle family (4.6)', 'distance bound → the band', 'the verdicts |f| &lt; g, |f| &gt; g', 'the detour tax: |x−a| + |x−b|')}
-  <rect x="40" y="480" width="820" height="62" rx="9" fill="#ffedd5" stroke="#0d9488" stroke-width="1.8"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="503" font-size="12" font-weight="700" text-anchor="middle" fill="#0f766e">the ordered real-number system — the ground: the Real Number System and Inequalities line</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="522" font-size="10" text-anchor="middle" fill="#0f766e">trichotomy · the sign discipline · a strike by a negative flips · a real square is never negative</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="538" font-size="9.5" text-anchor="middle" fill="#65a30d">every engine box above stands on this ground — no certificate in the room is read without it</text>
+  <rect x="40" y="480" width="820" height="62" rx="9" fill="#e2e8f0" stroke="#059669" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="503" font-size="12" font-weight="700" text-anchor="middle" fill="#334155">the ordered real-number system — the ground: the Real Number System and Inequalities line</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="522" font-size="10" text-anchor="middle" fill="#334155">trichotomy · the sign discipline · a strike by a negative flips · a real square is never negative</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="538" font-size="9.5" text-anchor="middle" fill="#64748b">every engine box above stands on this ground — no certificate in the room is read without it</text>
 </svg>`
 }
 
@@ -2769,10 +2769,10 @@ function reunionLadderSvg(): string {
   // the power-mean ladder of the tuple (1, 2, 3): four rungs, three engines
   // meeting on them, M0 marked as the honest limit rung.
   const bars: { label: string; sub: string; val: string; inner: string; h: number; fill: string }[] = [
-    { label: 'H = 18/11', sub: '≈ 1.64', val: 'r = −1', inner: '≈ 1.64', h: 87, fill: '#16a34a' },
+    { label: 'H = 18/11', sub: '≈ 1.64', val: 'r = −1', inner: '≈ 1.64', h: 87, fill: '#2563eb' },
     { label: 'G = ∛6', sub: '≈ 1.82 · the limit rung', val: 'r = 0', inner: '≈ 1.82', h: 123, fill: '#d97706' },
-    { label: 'A = 2', sub: 'the equal split', val: 'r = 1', inner: '2', h: 160, fill: '#16a34a' },
-    { label: 'Q = √(14/3)', sub: '≈ 2.16', val: 'r = 2', inner: '≈ 2.16', h: 192, fill: '#16a34a' },
+    { label: 'A = 2', sub: 'the equal split', val: 'r = 1', inner: '2', h: 160, fill: '#2563eb' },
+    { label: 'Q = √(14/3)', sub: '≈ 2.16', val: 'r = 2', inner: '≈ 2.16', h: 192, fill: '#2563eb' },
   ]
   const xs = [95, 245, 395, 545]
   let inner = ''
@@ -2782,22 +2782,22 @@ function reunionLadderSvg(): string {
     const top = 280 - b.h
     inner += `
   <rect x="${x}" y="${top}" width="92" height="${b.h}" rx="4" fill="${b.fill}" opacity="0.92"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="${top - 26}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#166534">${b.label}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="${top - 11}" font-size="9.5" text-anchor="middle" fill="#0f766e">${b.sub}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="${top - 26}" font-size="11.5" font-weight="700" text-anchor="middle" fill="#1e293b">${b.label}</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="${top - 11}" font-size="9.5" text-anchor="middle" fill="#334155">${b.sub}</text>
   <text x="${x + 46}" y="${top + 18}" font-size="10.5" font-weight="700" text-anchor="middle" fill="#ffffff">${b.inner}</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="298" font-size="10.5" font-weight="700" text-anchor="middle" fill="#166534">${b.val}</text>`
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + 46}" y="298" font-size="10.5" font-weight="700" text-anchor="middle" fill="#1e293b">${b.val}</text>`
   }
   return `<svg viewBox="0 0 700 372" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The reunion ladder: the power-mean ladder of the tuple one, two, three at four rungs — the harmonic mean eighteen elevenths about one point six four, the geometric mean the cube root of six about one point eight two marked as the honest limit rung, the arithmetic mean two, and the quadratic mean the square root of fourteen thirds about two point one six. Climb the order r and the mean climbs — one monotone law; three different engines prove its rungs, and all four rungs meet only at an all-equal tuple.">
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="24" font-size="13.5" font-weight="700" text-anchor="middle" fill="currentColor">the reunion ladder — the tuple (1, 2, 3) at four rungs</text>
-  <path d="M141 186 C 260 130, 420 110, 591 76" stroke="#ea580c" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
-  <polygon points="591,76 578,72 583,85" fill="#ea580c"/>
+  <path d="M141 186 C 260 130, 420 110, 591 76" stroke="#7c3aed" stroke-width="2" fill="none" stroke-dasharray="7 6"/>
+  <polygon points="591,76 578,72 583,85" fill="#7c3aed"/>
   ${inner}
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="74" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="middle">climb the order r and the mean climbs — one monotone law</text>
-  <path d="M60 280 H 660" stroke="#0d9488" stroke-width="2"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="296" font-size="10" font-weight="700" text-anchor="end" fill="#0f766e">the order r</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="322" font-size="9.5" text-anchor="middle" fill="#0f766e">M(−1) ≤ M(0) by reciprocals (4.1) · M(0) ≤ M(1) is AM-GM itself · M(1) ≤ M(2) by the variance square (4.2), the all-ones Cauchy read (4.3), and Jensen on x² (4.5)</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="340" font-size="9.5" text-anchor="middle" fill="#0f766e">the r = 0 rung is read honestly as the limit — the logarithm of chapter 9 certifies it in one line</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="358" font-size="9.5" text-anchor="middle" fill="#65a30d">at the all-equal tuple every rung reads the same value — the rungs meet only there</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="74" font-size="10.5" font-weight="700" fill="#7c3aed" text-anchor="middle">climb the order r and the mean climbs — one monotone law</text>
+  <path d="M60 280 H 660" stroke="#059669" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="660" y="296" font-size="10" font-weight="700" text-anchor="end" fill="#334155">the order r</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="322" font-size="9.5" text-anchor="middle" fill="#334155">M(−1) ≤ M(0) by reciprocals (4.1) · M(0) ≤ M(1) is AM-GM itself · M(1) ≤ M(2) by the variance square (4.2), the all-ones Cauchy read (4.3), and Jensen on x² (4.5)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="340" font-size="9.5" text-anchor="middle" fill="#334155">the r = 0 rung is read honestly as the limit — the logarithm of chapter 9 certifies it in one line</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="350" y="358" font-size="9.5" text-anchor="middle" fill="#64748b">at the all-equal tuple every rung reads the same value — the rungs meet only there</text>
 </svg>`
 }
 

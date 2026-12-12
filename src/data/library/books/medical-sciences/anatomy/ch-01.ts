@@ -39,21 +39,21 @@ import type { Chapter, Lesson } from '../../../types'
    ================================================================ */
 
 const anat1APAL = {
-  structure: '#16a34a', // structure strokes
-  ink: '#166534', // primary text
-  mid: '#65a30d', // mid text
-  teal: '#0d9488', // teal captions/strokes
-  tealInk: '#0f766e', // teal ink
+  structure: '#2563eb', // structure strokes
+  ink: '#1e293b', // primary text
+  mid: '#64748b', // mid text
+  teal: '#059669', // teal captions/strokes
+  tealInk: '#334155', // slate ink
   conn: '#d97706', // connectors/ticks
-  accent: '#ea580c', // accent arrows/highlights
+  accent: '#7c3aed', // accent arrows/highlights
   warn: '#dc2626', // red refusal/warning
-  tintA: '#fef3c7', // tinted panel fill A
-  tintB: '#ffedd5', // tinted panel fill B
-  sep: '#fcd34d', // light separators
-  grid: '#5eead4', // faint grids/dots
+  tintA: '#e2e8f0', // tinted panel fill A
+  tintB: '#e2e8f0', // tinted panel fill B
+  sep: '#94a3b8', // light separators
+  grid: '#94a3b8', // faint grids/dots
   white: '#ffffff',
-  inkOnPaper: '#1c1917',
-  paper: '#fffdf5',
+  inkOnPaper: '#1e293b',
+  paper: '#ffffff',
 } as const
 
 const anat1AFONT = 'system-ui, sans-serif'
@@ -450,21 +450,21 @@ function anat1ASol4({ aria }: { aria: string }): string {
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c1B = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / warning
-  green: '#16a34a', // structure strokes
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, secondary fills
+  green: '#2563eb', // structure strokes
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, secondary fills
   white: '#ffffff',
-  paper: '#fffdf5',
-  inkOnPaper: '#1c1917',
+  paper: '#ffffff',
+  inkOnPaper: '#1e293b',
 }
 const f1B = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -683,21 +683,21 @@ const anat1BSF3 = ({ aria }: { aria: string }): string => {
  */
 
 const c1C = {
-  ink: '#166534',
-  mid: '#65a30d',
-  teal: '#0d9488',
-  tealInk: '#0f766e',
+  ink: '#1e293b',
+  mid: '#64748b',
+  teal: '#059669',
+  tealInk: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  green: '#16a34a',
-  panel: '#fef3c7',
-  panel2: '#ffedd5',
-  sep: '#fcd34d',
-  faint: '#5eead4',
+  green: '#2563eb',
+  panel: '#e2e8f0',
+  panel2: '#e2e8f0',
+  sep: '#94a3b8',
+  faint: '#94a3b8',
   white: '#ffffff',
-  paper: '#fffdf5',
-  inkOnPaper: '#1c1917',
+  paper: '#ffffff',
+  inkOnPaper: '#1e293b',
 }
 const f1C = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -877,21 +877,21 @@ const anat1CSF3 = ({ aria }: { aria: string }): string => {
  * ===================================================================== */
 
 const c1D = {
-  green: '#16a34a',
-  pine: '#166534',
-  lime: '#65a30d',
-  teal: '#0d9488',
-  deep: '#0f766e',
+  green: '#2563eb',
+  pine: '#1e293b',
+  lime: '#64748b',
+  teal: '#059669',
+  deep: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  cream: '#fef3c7',
-  peach: '#ffedd5',
-  gold: '#fcd34d',
-  mint: '#5eead4',
+  cream: '#e2e8f0',
+  peach: '#e2e8f0',
+  gold: '#94a3b8',
+  mint: '#94a3b8',
   white: '#ffffff',
-  ink: '#1c1917',
-  paper: '#fffdf5',
+  ink: '#1e293b',
+  paper: '#ffffff',
 };
 
 const f1D = 'Georgia, serif';

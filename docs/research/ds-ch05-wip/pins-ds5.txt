@@ -1,0 +1,71 @@
+[OK] 01 A01 the zone tree census: 1 root (HQ), 3 zones, 8 stations = 12 nodes; every node except HQ has exactly one parent (11 parent links = 11 edges, one fewer than nodes — the tree law)
+[OK] 02 A02 THE TREE LAW: a tree with n nodes has exactly n − 1 edges (no cycles, one parent each) — the honest difference from the graph (ch.8’s doorstep named)
+[OK] 03 A03 THE PREORDER: HQ first, then each zone before its stations — HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi
+[OK] 04 A04 THE POSTORDER: the stations first, zones after their children, HQ last — Ambavane, Bhorgiri, Cheladi, West, Dhamane, Ekveera, East, Fagane, Ghodegoan, Hadshi, North, HQ
+[OK] 05 A05 THE LEVEL ORDER: breadth first, level by level — HQ, then the three zones, then the eight stations (the queue’s discipline, ch.4’s ring at work)
+[OK] 06 A06 the vocabulary census: root, parent, child, leaf, sibling, depth (root-to-node), height (longest root-to-leaf path) — the zone tree’s height 2 (HQ -> zone -> station), the stations at depth 2, the zones at depth 1
+[OK] 07 A07 the inorder honesty: the inorder walk is a BINARY-tree census (the left child before the node, the right after) — the general tree carries pre/post/level; the inorder arrives with 5.2’s binary trees
+[OK] 08 A08 the recursive census: a tree is a node and zero or more subtrees — the preorder IS the recursion read aloud (visit, then recurse over children in order)
+[OK] 09 A09 the GATE S4 lens: traversal traces (list the preorder/postorder of a drawn tree) are standing MCQ families
+[OK] 10 B01 the level census: level i holds at most 2ⁱ nodes — levels 0/1/2/3 hold at most 1/2/4/8
+[OK] 11 B02 the perfect tree of height 3 holds 2⁴ − 1 = 15 nodes — exactly the roster’s size (the 15-passenger perfect tree: 1 + 2 + 4 + 8)
+[OK] 12 B03 the height law: a binary tree with n nodes has height at least ⌈log₂(n + 1)⌉ − 1 — for n = 15: ⌈log₂ 16⌉ − 1 = 4 − 1 = 3; for n = 8 stations: ⌈log₂ 9⌉ − 1 = 3
+[OK] 13 B04 the minimum-height witness: 15 nodes force height at least 3 (14 nodes fit in levels 0-2: 1 + 2 + 4 = 7 < 14 ≤ 15 = 7 + 8 — the third level is needed)
+[OK] 14 B05 the leaf census: a binary tree of height h holds at most 2ʰ leaves — height 3: at most 8; the perfect 15-node tree holds exactly 8 (every leaf at level 3)
+[OK] 15 B06 the full/complete census: FULL = every node 0 or 2 children; COMPLETE = all levels filled except possibly the last, filled left to right (the array representation’s shape) — the perfect tree is both
+[OK] 16 B07 THE ARRAY REPRESENTATION: the complete tree lives in an array — node i’s parent at ⌊i/2⌋, children at 2i and 2i + 1: node 4’s children at 8 and 9, node 9’s parent at 4 (the heap’s address, ch.6’s doorstep named)
+[OK] 17 B08 the skew witness: a tree of n nodes in one chain (every node one child) has height n − 1 — the binary tree’s worst case IS the linked list (the balance problem’s seed)
+[OK] 18 B09 the binary-tree traversals: pre/in/post walk (node, left, right), (left, node, right), (left, right, node) — the same recursion with the visit moved; all three O(n)
+[OK] 19 B10 the GATE S4 lens: node-count and height properties are standing MCQ families
+[OK] 20 C01 THE DEGENERATE WITNESS: inserting the 15 PNRs in sorted order builds a right spine of 15 nodes — height 14, every node one right child: the binary search tree degenerates into the linked list (search Kiran 47187 costs 11 hops — the honest failure of the naive build)
+[OK] 21 C02 THE BALANCED WITNESS: inserting the same 15 PNRs median-first (45264, 42640, 47828, 41538, 43952, 46546, 49110, ...) builds a tree of height 3 — the minimum (B04’s law honoured); search Kiran 47187 costs 4 hops
+[OK] 22 C03 THE INORDER LAW: the inorder walk of BOTH trees returns the identical sorted 15-roster — the BST’s definition itself (left < node < right, recursively)
+[OK] 23 C04 THE SEARCH PATH: Kiran 47187 in the balanced tree walks 45264 (too small) -> 47828 (too large) -> 46546 (too small) -> 47187 (found): four probes, the binary search of ch.1 standing upright as a structure
+[OK] 24 C05 the absent walk: PNR 46000 in the balanced tree walks 45264 -> 47828 -> 46546 -> 45905 -> the null right link of 45905: 4 probes, not found (the gap verdict again)
+[OK] 25 C06 the insert discipline: a new PNR walks the same path the search walks and grafts at the null link — insert 46000 (a cancelled booking) lands as 45905’s right child; the tree’s height stays 3
+[OK] 26 C07 the delete census: three cases — the leaf (detach), the one-child node (splice, the child takes the node’s place), the two-child node (replace with the INORDER SUCCESSOR — the right subtree’s leftmost — then delete it there)
+[OK] 27 C08 the delete witness: deleting Harsh 45264 (the balanced root, two children) swaps in the successor 45905 (Indrayani, the right subtree’s leftmost) — the inorder stays the sorted roster minus 45264
+[OK] 28 C09 the BST law recited: left subtree < node < right subtree, recursively — the structure IS the binary search of ch.1 made standing (the sorted manifest grown into a shape)
+[OK] 29 C10 the GATE S4 lens: BST insert/search/delete traces and the degenerate-tree honesty are standing families
+[OK] 30 D01 THE BALANCE PROBLEM: the sorted 3-key insertion 41207 -> 43952 -> 46546 builds a right spine (height 2, the root’s balance factor − 2 — the AVL violation: |BF| must stay ≤ 1)
+[OK] 31 D02 THE RR ROTATION: the left rotation at 41207 promotes 43952 to the root (41206 left, 46546 right) — height 1, every BF 0; the census: three nodes, two links re-directed, one head change (the ch.3 reversal’s cousin)
+[OK] 32 D03 the four cases pinned: LL (right rotation), RR (left rotation), LR (left then right at the child), RL (right then left at the child) — the case read from the TWO steps of imbalance (node -> child -> grandchild direction)
+[OK] 33 D04 the BF census: BF = height(left) − height(right), legal in −1, 0, +1; the AVL tree keeps |BF| ≤ 1 at EVERY node — the height stays within 1.44·log₂(n + 2) (the bound named, the proof not needed here)
+[OK] 34 D05 the AVL witness: the degenerate 15-key spine of C01, inserted into an AVL tree, keeps the height at 4 (the engine’s own AVL build — 1.44 x log2(16) ≈ 5.75, the honest AVL bound beats the spine’s 14)
+[OK] 35 D06 the rotation census: every rotation is O(1) — pointer re-directions, no data moves (the ch.3 craft at work again)
+[OK] 36 D07 the red-black hand-off: the exam register’s other balanced tree (the red-black) lives in the Algorithms book (the shelf’s no-duplication contract) — cross-referenced, never duplicated
+[OK] 37 D08 the GATE S4 lens: rotation identification (which case, which rotation) and after-state traces are standing families
+[OK] 38 E01 the null-link census: a binary tree with n nodes has n + 1 null links — the balanced 15-node tree carries 16 nulls (the wasted pointers named)
+[OK] 39 E02 THE THREAD IDEA: convert the null links to threads — the null right link points to the INORDER SUCCESSOR, the null left to the predecessor; the 16 nulls become 16 threads (n + 1 of them riding)
+[OK] 40 E03 the stackless walk: the inorder traversal rides the threads with NO stack and NO recursion (the successor always one hop away) — the census that recursion’s walk cost is replaced by the threads’ memory
+[OK] 41 E04 the thread vs child census: every node carries a tag per link (child or thread) — the representation cost named honestly (2 bits per node in the classic encoding)
+[OK] 42 E05 the GATE S4 lens: threaded-tree identification (which links are threads, where a thread points) is a named family (the CUET/UGC register carried it in the 2026-11-15 audit — the ledger’s own routing)
+[OK] 43 F01 the disk demand: memory trees ride pointers (one probe per hop); DISK reads blocks — the tree must fan out to keep the probe count low (the valley’s reservation archive on disk: 1,000,000 bookings; a binary tree’s height ⌈log₂ 1,000,001⌉ ≈ 20 disk reads; a 100-way B-tree’s height 3 (100³ = 1,000,000)
+[OK] 44 F02 the B-tree census (CLRS 18): minimum degree t ≥ 2 — every node holds between t − 1 and 2t − 1 keys, every internal node between t and 2t children — t = 2: the 2-3-4 tree (1 to 3 keys, 2 to 4 children)
+[OK] 45 F03 the height law: a B-tree of n keys and degree t has height at most ⌈logₜ((n + 1)/2)⌉ — n = 1,000,000, t = 100: ⌈log₁₀₀(500,000.5)⌉ = 3 (the 3-probe archive)
+[OK] 46 F04 the B+ variant: ALL data in the leaves, the internals pure index — the leaf chain linked for range walks (the fare-archive’s between-dates query walks the leaf chain once)
+[OK] 47 F05 the B* variant: nodes kept at least 2/3 full (against the B-tree’s 1/2) — more keys per node, fewer nodes, shallower tree; the census named honestly
+[OK] 48 F06 the DBMS hand-off: the disk-scale structures (B+ trees as indexes) are Database Management Systems’ subject — cross-referenced, never duplicated (the shelf’s no-duplication contract)
+[OK] 49 F07 the GATE S4 lens: B-tree order/height arithmetic is a standing family (the node-count census walked)
+[OK] 50 R01 the unit census: 6 content seats (the tree idea, binary trees, BST, AVL, threaded, external) + the review = 7 lessons — the book’s biggest chapter; the world rides: the zone tree, the roster BSTs, the AVL rotations
+[OK] 51 R02 the witnesses re-run: the 12-node zone tree’s three traversals; the perfect 15; the height laws; the degenerate spine (height 14, Kiran at 11 hops) against the median-first tree (height 3, Kiran at 4); the inorder law (both trees, one sorted roster); the RR rotation; the null census 16 = 15 + 1; the 3-probe archive; the t-census
+[OK] 52 R03 the concept map: the idea (hierarchy) -> the binary census (properties) -> the search structure (BST) -> the balance (AVL) -> the threads -> the disk (B-family) — six stations, five named edges
+[OK] 53 R04 the doorstep: ch.6 heaps and priority queues — the waitlist’s O(n) scan from 4.2 finally improved to O(log n); the complete tree’s array representation (B07) is the heap’s address
+[OK] 54 I01 the 7 pinned tuples are pairwise distinct
+[OK] 55 I02-5.1 pinned 5.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 56 I02-5.2 pinned 5.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 57 I02-5.3 pinned 5.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 58 I02-5.4 pinned 5.4 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 59 I02-5.5 pinned 5.5 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 60 I02-5.6 pinned 5.6 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 61 I02-5.R pinned 5.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 62 I10 banked tuples 211 === 211 (the five shipped books + the DS ch.1-4 ledger)
+[OK] 63 I11-5.1 pinned 5.1 collides with a banked tuple
+[OK] 64 I11-5.2 pinned 5.2 collides with a banked tuple
+[OK] 65 I11-5.3 pinned 5.3 collides with a banked tuple
+[OK] 66 I11-5.4 pinned 5.4 collides with a banked tuple
+[OK] 67 I11-5.5 pinned 5.5 collides with a banked tuple
+[OK] 68 I11-5.6 pinned 5.6 collides with a banked tuple
+[OK] 69 I11-5.R pinned 5.R collides with a banked tuple
+
+pins_ds5.py — 69/69 ALL GREEN

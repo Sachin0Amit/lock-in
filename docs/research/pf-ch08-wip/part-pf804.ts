@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cV = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cV = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fV = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf8VSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -142,11 +142,11 @@ export const lessonPf804: Lesson = {
     ], answer: 'the sea floor sits 3000 m down' },
     { kind: 'para', text: 'The two worked examples are worth setting side by side, because they show the same rule paying out in different registers. In the naval register the clock is fine — 0.90 s, a swipe of a stopwatch — and the answer is a tactical number: how far the contact stands off. In the depth register the clock is long — 4 s of patient waiting — and the answer is a geographical one: how deep the water is under the keel. The rule, the halving and the check are identical in both; only the numbers change. That is the pleasure of the echo rangefinder: once the halving is second nature, every sonar question in an examination paper is the same question wearing different numbers.' },
     { kind: 'figure', caption: 'Figure 2 — The SONAR panel: the hull’s transmitter sends the ultrasonic pulse down (teal) and the receiver times the echo (orange dashed); at 0.90 s and 1530 m/s in seawater, 2d = v × t puts the submarine at 688.5 m.', svg: pf8VSvg(760, 434, 'A SONAR panel. A ship rides the sea surface with a transmitter and receiver in its hull; below, a submarine hangs in the dark water and the sea floor runs along the bottom of the picture. A teal arrow carries the ultrasonic pulse down to the submarine; an orange dashed arrow carries the echo back up. A clock chip reads echo at 0.90 s, a formula chip reads 2d = v × t, a result chip works d = 1530 × 0.45 = 688.5 m, and a bottom note adds the depth register: 4 s at 1500 m/s for 3000 m to the floor.', [
-      '<polygon points="40,118 720,118 720,410 40,410" fill="#5eead4" opacity="0.18"/>',
+      '<polygon points="40,118 720,118 720,410 40,410" fill="#94a3b8" opacity="0.18"/>',
       pf8VTxt(380, 22, 'SONAR — the echo tape-measure pointed under water', 15, cV.tealInk, 'middle', '700'),
       pf8VTxt(380, 44, 'the hull sends an ultrasonic pulse; the receiver times the echo — 2d = v × t', 10.5, cV.ink),
       pf8VLine(40, 118, 720, 118, cV.tealInk, 3),
-      '<polygon points="120,98 300,98 282,118 138,118" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+      '<polygon points="120,98 300,98 282,118 138,118" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>',
       pf8VBox(170, 76, 44, 22, cV.paper, cV.ink, 4),
       pf8VLine(192, 76, 192, 60, cV.ink, 2),
       pf8VTxt(430, 80, 'the ship: transmitter and receiver in the hull', 10, cV.ink, 'start'),
@@ -156,7 +156,7 @@ export const lessonPf804: Lesson = {
       pf8VTxt(648, 300, 'submarine', 10.5, cV.tealInk),
       pf8VArrow(250, 126, 598, 244, cV.teal, 3),
       pf8VLine(584, 270, 236, 130, cV.orange, 3, '9 7'),
-      '<circle cx="236" cy="130" r="3.5" fill="#ea580c"/>',
+      '<circle cx="236" cy="130" r="3.5" fill="#7c3aed"/>',
       pf8VTxt(400, 320, 'teal — the pulse down · orange dashed — the echo up', 10, cV.ink),
       pf8VBox(52, 150, 166, 30, cV.panel, cV.sep, 8),
       pf8VTxt(135, 169, 'clock: echo at 0.90 s', 10.5, cV.ink),
@@ -165,7 +165,7 @@ export const lessonPf804: Lesson = {
       pf8VBox(52, 250, 204, 46, cV.panel, cV.sep, 8),
       pf8VTxt(154, 269, 'd = 1530 × 0.45', 11, cV.ink),
       pf8VTxt(154, 289, '= 688.5 m', 13, cV.tealInk, 'middle', '700'),
-      '<polyline points="40,366 120,358 200,364 280,356 360,362 440,354 520,360 600,352 680,364 720,360" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+      '<polyline points="40,366 120,358 200,364 280,356 360,362 440,354 520,360 600,352 680,364 720,360" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
       pf8VTxt(400, 392, 'the sea floor', 10.5, cV.ink),
       pf8VTxt(400, 420, 'the depth register: a 4 s return at 1500 m/s puts the floor 3000 m down', 10.5, cV.ink),
     ]) },
@@ -286,7 +286,7 @@ export const lessonPf804: Lesson = {
           pf8VCircle(350, 147, 6, cV.amber),
           pf8VTxt(350, 120, 'the object', 10, cV.ink),
           pf8VLine(350, 156, 70, 156, cV.orange, 3, '9 7'),
-          '<circle cx="70" cy="156" r="3.5" fill="#ea580c"/>',
+          '<circle cx="70" cy="156" r="3.5" fill="#7c3aed"/>',
           pf8VTxt(190, 172, 'back: 0.45 s', 10.5, cV.orange, 'middle', '700'),
           pf8VArrow(56, 188, 646, 188, cV.ink, 2.5),
           pf8VLine(70, 188, 70, 196, cV.ink, 2),
@@ -315,19 +315,19 @@ export const lessonPf804: Lesson = {
           'So, the longer the wait, the deeper the reading: 1.2 s prices 900 m, 6 s prices 4440 m — and the depth ladder in the figure anchors the rungs with the classic 4 s at 1500 m/s, which sits at 3000 m between them.',
           'Check: (a) 900 × 2 = 1800 m and 1800 ÷ 1500 = 1.2 s; (b) 4440 × 2 = 8880 m and 8880 ÷ 1480 = 6 s. Both books balance.',
         ], answer: '(a) 900 m; (b) 4440 m', figures: [{ caption: 'The depth ladder at honest scale: the 4 s round trip at 1500 m/s puts the floor at 3000 m; the same ladder prices 1.2 s at 900 m (a shoal) and 6 s at 1480 m/s for 4440 m.', svg: pf8VSvg(640, 400, 'A depth ladder at honest scale. A small ship rides the sea surface; a dashed level at 900 m marks a shoal reading from a 1.2 s return; the sea floor lies 3000 m down, annotated 4 s at 1500 m/s. A teal arrow sends the pulse down and an orange dashed arrow brings the echo up; the bottom note adds that the same ladder prices 1.2 s at 1500 m/s as 900 m and 6 s at 1480 m/s as 4440 m.', [
-          '<polygon points="60,78 580,78 580,350 60,350" fill="#5eead4" opacity="0.16"/>',
+          '<polygon points="60,78 580,78 580,350 60,350" fill="#94a3b8" opacity="0.16"/>',
           pf8VTxt(320, 20, 'The SONAR depth ladder', 13, cV.tealInk, 'middle', '700'),
           pf8VTxt(320, 40, '2d = v × t prices every return — the longer the wait, the deeper the reading', 10.5, cV.ink),
           pf8VLine(60, 78, 580, 78, cV.tealInk, 3),
-          '<polygon points="90,64 170,64 158,78 102,78" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>',
+          '<polygon points="90,64 170,64 158,78 102,78" fill="#e2e8f0" stroke="#d97706" stroke-width="2"/>',
           pf8VBox(120, 50, 24, 14, cV.paper, cV.ink, 3),
           pf8VTxt(350, 62, 'every echo times the depth', 10, cV.ink),
           pf8VArrow(110, 82, 150, 336, cV.teal, 3),
           pf8VLine(185, 336, 225, 82, cV.orange, 3, '9 7'),
-          '<circle cx="225" cy="82" r="3.5" fill="#ea580c"/>',
+          '<circle cx="225" cy="82" r="3.5" fill="#7c3aed"/>',
           pf8VLine(200, 157, 560, 157, cV.sep, 2, '7 6'),
           pf8VTxt(555, 144, '1.2 s → 900 m (a shoal)', 10, cV.ink, 'end'),
-          '<polyline points="60,344 140,338 220,346 300,340 380,346 460,338 540,344 580,340" fill="none" stroke="#166534" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+          '<polyline points="60,344 140,338 220,346 300,340 380,346 460,338 540,344 580,340" fill="none" stroke="#1e293b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
           pf8VBox(390, 292, 178, 36, cV.panel, cV.sep, 8),
           pf8VTxt(479, 308, '4 s at 1500 m/s', 10.5, cV.ink),
           pf8VTxt(479, 324, '= 3000 m to the floor', 11, cV.tealInk, 'middle', '700'),

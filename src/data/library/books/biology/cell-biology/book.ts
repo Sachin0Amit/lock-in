@@ -3,11 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Cell Biology — the second book of the Biology shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 3, 2026-11-30) — ch.1 'The
- * Theory and the Tools' COMPLETE (4 written lessons — the biology
- * shelf's FIRST written lessons); chapters 2-9 planned (41 planned
- * lessons). Lesson ids use the `cell-` prefix (verified unused across
- * all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane run 11, 2026-12-11) — ch.1 'The
+ * Theory and the Tools' COMPLETE (4 written lessons, run 3) and ch.2
+ * 'The Prokaryotic Architecture' COMPLETE (4 written lessons: 2.1-2.4,
+ * with the wall-and-Gram expansion recorded in the ch-02 header);
+ * chapters 3-9 planned. Lesson ids use the `cell-` prefix.
  *
  * POSITIONING (no-duplication contract): Cell Biology owns the general register of cell structure and division. The metabolism itself (glycolysis through oxidative phosphorylation) belongs to the chemistry shelf’s biochemistry book; the central dogma machinery (replication, transcription, translation) belongs to molecular-biology; the bacterial cell’s deep physiology belongs to microbiology; cytokinesis specifics of plants are cross-referenced from plant-anatomy; NEET’s cell-division unit is priced here.
  *
@@ -17,23 +17,11 @@ import type { Book, Chapter } from '../../../types'
  * - Alberts’ Molecular Biology of the Cell named as the university pole (the endomembrane and cytoskeleton registers).
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'prokaryote-architecture',
-    title: 'The Prokaryotic Architecture',
-    summary:
-      'The small cell\u2019s honest completeness: the nucleoid as the gene region without a membrane; the ribosomes as the protein factories in their 70S size; the cell wall-and-peptidoglycan craft with the Gram stain as the physician\u2019s oldest quick test; the capsule, the fimbriae and the flagellum as the attachment-and-motion register; the plasmid as the small extra circle that carries resistance — the clinical and biotechnological consequences deferred to their owning books; and the endospore as survival\u2019s hardest form.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Nucleoid and the Ribosomes',
-      'Attachment and Motion',
-      'The Plasmid and the Endospore',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'membranes-and-transport',

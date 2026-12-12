@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-09",
+  "updated": "2026-12-12",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 589,
-    "figureTotal": 1853,
+    "lessonsWithFigures": 777,
+    "figureTotal": 2515,
     "done": 79,
-    "pending": 510
+    "pending": 698
   },
   "items": [
     {
@@ -275,7 +275,7 @@
       "lessonId": "fm-adding-subtracting-integers",
       "bookId": "foundation-mathematics",
       "chapter": 7,
-      "figures": 9,
+      "figures": 2,
       "status": "done",
       "lastAudited": "2026-12-09",
       "note": "figures lane run 29 (job 557902): Pass A 2/2 body clean (DOM 0 + VLM light/dark), Pass B raster shipped first attempt 5/5 (flat vector slot 0, walk-road landscape), Pass C +6 solution SVGs all first-pass PASS (L1Q1 fight, L2Q1 crossing, L3Q1 flip-climb, L4Q1 dive profile 0.6 px/m, L5Q2 four stations 8 px/deg, L6Q2 interval dots); DOM 0 over all 8 expanded SVGs; values 38/38 incl. quiz keys [0,1,2,0,3] re-verified live 5/5 perfect"
@@ -286,8 +286,8 @@
       "chapter": 7,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-09",
+      "note": "run 30 (job 557902, 00:05 +08:00 slot): Pass A body 2/2 clean (DOM 0 + VLM light+dark, 19th consecutive clean Pass A); Pass B raster SHIPPED FIRST ATTEMPT 5/5 (slot 1 ink sketch watercolor, the staircase as a landscape); Pass C +6 solution SVGs all first-pass PASS (L1Q1 the eight-leg walk, L2Q1 the sign-vote plates, L3Q2 the parity annihilation, L4Q1 the five-hour step profile, L5Q1 the distributive factoring, L6Q1 the derivation flow); one glyph fix ((-6)->(−6) hyphen->minus) caught by VLM and re-audited PASS; DOM 0 over all 8 expanded SVGs (fig73-audit-expanded.mjs); verify-fm-73-figures.py 54/54"
     },
     {
       "lessonId": "fm-absolute-value-as-distance",
@@ -295,8 +295,8 @@
       "chapter": 7,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-10",
+      "note": "run 31 (job 557902, 06:35 IST slot, fired 06:05 +08:00): full three-pass enrichment — Pass A 2/2 body clean (DOM 0 + VLM light/dark, dot-landing contacts = intended design; twentieth consecutive clean Pass A); Pass B raster SHIPPED attempt-2 5/5 (slot 2 soft storybook watercolor — one zero-pole, two measuring tapes diverge valley-left/hilltop-right; attempt 1 scene-rejected: the two-tape composition missing; webp q88 223,640 bytes; in-context light+dark PASS, naturalWidth 895 after scroll-priming); Pass C +6 solution SVGs ALL FIRST-PASS DOM 0 (L1Q1 the 15-step brace; L2Q1 two-route 27=27 convergence; L3Q1 the mirror-pair braces; L4Q1 the vertical shaft 340+160=500 at 0.44 px/m; L5Q1 the doubling-back walk + proportional 8-vs-4 bars; L6Q1 the four-box derivation flow cashed at (−5,8)); VLM light PASS on all six + dark verified by pixel probe (html.dark, cream card rgb(255,253,245), ink rgb(28,25,23) — the light-plate-in-dark pattern); verify-fm-74-figures.py 25/25 incl. quiz keys [2,1,0,1,3] + all 12 exercise answers; quiz re-driven live 'You scored 5/5 · perfect' on picks [2,1,0,1,3]"
     },
     {
       "lessonId": "fm-points-lines-and-planes",
@@ -304,8 +304,8 @@
       "chapter": 8,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-10",
+      "note": "figures lane run 32 (job 557902): Pass A 2/2 body re-audited (DOM 0 + VLM light PASS + dark PASS with both VLM claims refuted by close crops); Pass B raster SKIPPED per protocol (9 rejects across 2 scene families — board-fill clipping, road bend, pin-count drift); Pass C +6 solution SVGs (L1Q2 seven-step bracket, L2Q2 two opposite rays, L3Q1 four-lines pooling, L4Q2 parallel-vs-intersecting, L5Q2 380 m shaft bracket, L6Q2 three pairwise meetings) — DOM 0 over all 8 expanded SVGs, VLM light PASS on all six, dark pixel-probe PASS + one S-label reposition fix re-audited to PASS; verify-fm-81-figures.py 107/107; quiz keys [3,1,1,2,3] re-verified live 5/5 perfect"
     },
     {
       "lessonId": "fm-angles-and-their-measurement",
@@ -313,8 +313,8 @@
       "chapter": 8,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-11",
+      "note": "figures lane run 33: Pass A 2/2 body SVGs clean (DOM 0 + VLM light+dark, 2 nits refuted by computation); Pass B raster added (paper-cut collage scissors, first-attempt 5/5, in-context light+dark PASS); Pass C +6 solution SVGs (L1Q1 naming; L2Q2 two clocks; L3Q2 25-min sweeps; L4Q1 60/30 split; L5Q1 five-ray census redesigned after the rings-merge VLM catch — five amber arcs on distinct radii + swatch legend; L5Q2 2:30 face); DOM 0 over all 8 expanded SVGs; verify-fm-82-figures.py 126/126; E2E GREEN 3 modes; raster + 6 SVG figures now ride with the lesson"
     },
     {
       "lessonId": "fm-parallel-lines-and-transversals",
@@ -322,8 +322,8 @@
       "chapter": 8,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-11",
+      "note": "figures lane run 34 (job 557902, 09:35 IST slot, fired 12:05 +08): Pass A 2 body re-audited clean (DOM 0 + VLM light+dark); Pass B raster fm-8-3-zebra-crossing.webp added FIRST-ATTEMPT 5/5 (retro screen-print slot 5); Pass C +7 solution SVGs computed (3 real catches fixed at the generator: S1 viewBox clip, S7 rings-merge, S5 mirrored transversal) — DOM 0 over all 9 expanded SVGs; verify-fm-83-figures.py 106/106; E2E 8/8; quiz keys [1,2,1,0,2] untouched"
     },
     {
       "lessonId": "fm-triangles-and-the-angle-sum",
@@ -331,8 +331,8 @@
       "chapter": 8,
       "figures": 3,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "fire 3 (524541, 06:40 IST): layer1 0 issues + layer1.5 CLEAN + VLM strict PASS (light; dark on first lesson); fig1 of scaling carried the library-wide escape-eaten LaTeX repair (\\times) and re-audited PASS"
+      "lastAudited": "2026-12-12",
+      "note": "run 35 (figures lane, 06:05 +08 fire): Pass A 3 body re-audited clean (DOM 0 + VLM light+dark; 2 premise errors + 1 dark-capture claim refuted by measurement); Pass B raster SKIPPED per protocol (4 rejects, 2 scene families); Pass C +6 solution SVGs (S2 census catch twelve->fifteen fixed; S4 label strike-through + missing mirror dot fixed; S6 VLM claim refuted by pixel census then junction decluttered); DOM 0 over all 9 expanded SVGs; verify-fm-84-figures 102/102; E2E 33/33"
     },
     {
       "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
@@ -1913,6 +1913,41 @@
       "status": "pending"
     },
     {
+      "lessonId": "cg-line-slope-and-the-forms-of-its-equation",
+      "bookId": "coordinate-geometry",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-angles-distances-and-concurrency",
+      "bookId": "coordinate-geometry",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-the-family-of-lines",
+      "bookId": "coordinate-geometry",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-shifting-the-axes-to-the-origin",
+      "bookId": "coordinate-geometry",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cg-rotation-of-axes-and-the-invariants",
+      "bookId": "coordinate-geometry",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
       "lessonId": "stat-populations-samples-data-types",
       "bookId": "statistics",
       "chapter": 1,
@@ -1951,6 +1986,34 @@
       "lessonId": "stat-the-empirical-relation-and-combined-means",
       "bookId": "statistics",
       "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-range-quartiles-and-box-plots",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-mean-deviation",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-variance-and-standard-deviation-derived",
+      "bookId": "statistics",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "stat-the-coefficient-of-variation",
+      "bookId": "statistics",
+      "chapter": 3,
       "figures": 4,
       "status": "pending"
     },
@@ -2585,6 +2648,118 @@
       "status": "pending"
     },
     {
+      "lessonId": "ds-why-organisation-beats-brute-force",
+      "bookId": "data-structures",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-abstract-data-type-idea",
+      "bookId": "data-structures",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-complexity-contract-borrowed",
+      "bookId": "data-structures",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-1-completion-review",
+      "bookId": "data-structures",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-arrays-contiguous-contract",
+      "bookId": "data-structures",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-address-arithmetic",
+      "bookId": "data-structures",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-strings-as-structures",
+      "bookId": "data-structures",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-2-completion-review",
+      "bookId": "data-structures",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-the-linked-idea",
+      "bookId": "data-structures",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-pointer-craft",
+      "bookId": "data-structures",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-application-census",
+      "bookId": "data-structures",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-3-completion-review",
+      "bookId": "data-structures",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-the-stack-lifo-push-pop",
+      "bookId": "data-structures",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-the-queue-family",
+      "bookId": "data-structures",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-expressions-infix-prefix-postfix",
+      "bookId": "data-structures",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-4-completion-review",
+      "bookId": "data-structures",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
       "lessonId": "os-the-manager-layer-and-its-illusions",
       "bookId": "operating-systems",
       "chapter": 1,
@@ -2718,6 +2893,608 @@
       "status": "pending"
     },
     {
+      "lessonId": "os-the-four-conditions-derived",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-resource-allocation-graph",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-the-bankers-algorithm-worked",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-detection-and-recovery",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-5-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-contiguous-allocation-disease",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-paging-translation-walked",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-virtual-memory-replacement-census",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-thrashing-working-sets",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-6-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 6,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-files-metadata-inode-census",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-allocation-methods-directories",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-write-path-disk-scheduling",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-durability-journaling-recovery",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-7-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 7,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-hierarchy-and-shell-lever",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-devices-as-files",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-signals-local-ipc-census",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-windows-pole",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-8-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-protection-domains-access-matrices",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-security-mechanism-census",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-virtual-machines-manager-managed",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-9-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-manager-on-one-page",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-craft-census",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-doorsteps-distributed-cloud",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "os-unit-10-book-completion-review",
+      "bookId": "operating-systems",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-why-files-stop-being-enough",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-schemas-instances-data-models",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-three-schema-data-independence",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-enhanced-model-census",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-engine-census",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-unit-1-completion-review",
+      "bookId": "database-management-systems",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-relations-tuples-keys",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-relational-algebra-proved",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-relational-calculus",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-identification-craft",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-codd-twelve-rules",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-unit-2-completion-review",
+      "bookId": "database-management-systems",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-basic-structure-walked",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-ddl-dml-census",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-function-census",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-aggregation-grouping-subqueries",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-views-constraints-authorization",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-procedures-triggers-injection",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-craft-census-queries-written",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "db-unit-3-completion-review",
+      "bookId": "database-management-systems",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-the-jvm-contract",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-design-bets-priced",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-first-program-toolchain",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-1-completion-review",
+      "bookId": "java-programming",
+      "chapter": 1,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-primitives-versus-references",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-selection-iteration-census",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-string-immutability",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-arrays-io-census",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-search-sort-recursion",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-2-completion-review",
+      "bookId": "java-programming",
+      "chapter": 2,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-constructor-census",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-equals-hashcode-inseparable",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-records-package-census",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-3-completion-review",
+      "bookId": "java-programming",
+      "chapter": 3,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-constructor-chain-traced",
+      "bookId": "java-programming",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-interfaces-default-methods",
+      "bookId": "java-programming",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-generics-type-erasure",
+      "bookId": "java-programming",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-4-completion-review",
+      "bookId": "java-programming",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-checked-unchecked-priced",
+      "bookId": "java-programming",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-try-with-resources-io-census",
+      "bookId": "java-programming",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-annotations-wiring-layer",
+      "bookId": "java-programming",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-5-completion-review",
+      "bookId": "java-programming",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-collections-census-costs",
+      "bookId": "java-programming",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-streams-declarative-pipelines",
+      "bookId": "java-programming",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-optional-named-honestly",
+      "bookId": "java-programming",
+      "chapter": 6,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-6-completion-review",
+      "bookId": "java-programming",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-atomicity-visibility",
+      "bookId": "java-programming",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-happens-before",
+      "bookId": "java-programming",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-immutability-safe-publication",
+      "bookId": "java-programming",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-executors-concurrent-census",
+      "bookId": "java-programming",
+      "chapter": 7,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-7-completion-review",
+      "bookId": "java-programming",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-creation-idioms",
+      "bookId": "java-programming",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-immutability-playbook",
+      "bookId": "java-programming",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-pitfalls-census-ecosystem",
+      "bookId": "java-programming",
+      "chapter": 8,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-8-completion-review",
+      "bookId": "java-programming",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-platform-one-page",
+      "bookId": "java-programming",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-craft-census",
+      "bookId": "java-programming",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "jav-unit-9-completion-review",
+      "bookId": "java-programming",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
       "lessonId": "mech-the-free-body-diagram-the-engineers-first-instrument",
       "bookId": "engineering-mechanics",
       "chapter": 1,
@@ -2771,6 +3548,55 @@
       "bookId": "engineering-mechanics",
       "chapter": 3,
       "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-dry-friction-tipping-versus-sliding",
+      "bookId": "engineering-mechanics",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-wedges-and-the-screw-jack",
+      "bookId": "engineering-mechanics",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-belt-pulley-systems-and-brake-clutch-friction",
+      "bookId": "engineering-mechanics",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-rolling-resistance-priced",
+      "bookId": "engineering-mechanics",
+      "chapter": 4,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-systems-boundaries-properties",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-zeroth-law-temperature",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-processes-and-cycles",
+      "bookId": "thermodynamics",
+      "chapter": 1,
+      "figures": 6,
       "status": "pending"
     },
     {
@@ -2900,6 +3726,83 @@
       "status": "pending"
     },
     {
+      "lessonId": "wh-enlightenment-and-its-ideas",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-america-and-france",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-abolition-wave-and-the-echoes",
+      "bookId": "world-history",
+      "chapter": 6,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-why-britain-first",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-factory-world-and-its-cities",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-capitalism-socialism-debate",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-industrial-military-engine",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-nation-state-and-its-engines",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-unifications-italy-germany",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-scramble-and-age-of-imperialism",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 7,
+      "status": "pending"
+    },
+    {
+      "lessonId": "wh-colonised-world-responds",
+      "bookId": "world-history",
+      "chapter": 7,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "pol-power-and-its-faces",
       "bookId": "political-science",
       "chapter": 1,
@@ -2987,6 +3890,62 @@
       "lessonId": "eng-first-drills-craft",
       "bookId": "english",
       "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-modals-register",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-conditional-ladder",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-reported-speech-tags",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "eng-article-preposition-craft",
+      "bookId": "english",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-vowels-and-their-matras",
+      "bookId": "hindi",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-consonant-vargas",
+      "bookId": "hindi",
+      "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-conjuncts-and-nasals",
+      "bookId": "hindi",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-first-reading-weeks",
+      "bookId": "hindi",
+      "chapter": 1,
       "figures": 4,
       "status": "pending"
     },
@@ -3324,6 +4283,160 @@
       "bookId": "foundation-physics",
       "chapter": 8,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-reflection-and-plane-mirrors",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-images-in-spherical-mirrors",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-refraction-and-the-refractive-index",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-lenses-and-the-lens-formula",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-prisms-dispersion-and-the-human-eye",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-light-register",
+      "bookId": "foundation-physics",
+      "chapter": 9,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-charge-current-and-voltage",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-resistance-arithmetic",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-series-and-parallel-grouping",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-heating-and-power-in-circuits",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-magnetic-taster",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pf-the-electricity-register",
+      "bookId": "foundation-physics",
+      "chapter": 10,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-derivative-definitions",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-graphs-slope-area",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-deriving-the-equations",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-variable-acceleration",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-acceleration-due-to-gravity",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-the-kinematics-register",
+      "bookId": "mechanics",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-the-classical-failure",
+      "bookId": "modern-physics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-plancks-postulate",
+      "bookId": "modern-physics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-the-radiation-laws",
+      "bookId": "modern-physics",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mod-the-curves-read",
+      "bookId": "modern-physics",
+      "chapter": 1,
+      "figures": 4,
       "status": "pending"
     },
     {
@@ -4090,6 +5203,41 @@
       "status": "pending"
     },
     {
+      "lessonId": "macro-mon-measures-census",
+      "bookId": "macroeconomics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-mon-demand-trio",
+      "bookId": "macroeconomics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-mon-lm-groundwork",
+      "bookId": "macroeconomics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-mon-rate-ladder",
+      "bookId": "macroeconomics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "macro-mon-ncert-money-banking",
+      "bookId": "macroeconomics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "fchem-the-classification",
       "bookId": "foundation-chemistry",
       "chapter": 1,
@@ -4223,6 +5371,118 @@
       "status": "pending"
     },
     {
+      "lessonId": "fchem-periodic-map-history",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-groups-periods",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-first-trends",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-family-census",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-4-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 4,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-octet-rule",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-ionic-dress",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-covalent-ledger",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-metallic-sea",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-hydrogen-glue",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "fchem-unit-5-review",
+      "bookId": "foundation-chemistry",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "qchem-the-crisis-registers",
+      "bookId": "quantum-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "qchem-bohrs-chemical-seed",
+      "bookId": "quantum-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "qchem-the-wave-honesty",
+      "bookId": "quantum-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "qchem-the-dual-register",
+      "bookId": "quantum-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "qchem-bohr-experimental-facts",
+      "bookId": "quantum-chemistry",
+      "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "cell-the-doctrines-arc",
       "bookId": "cell-biology",
       "chapter": 1,
@@ -4251,6 +5511,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "cell-the-nucleoid-and-the-ribosomes",
+      "bookId": "cell-biology",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-the-wall-and-the-gram-stain",
+      "bookId": "cell-biology",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-attachment-and-motion",
+      "bookId": "cell-biology",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "cell-the-plasmid-and-the-endospore",
+      "bookId": "cell-biology",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "anat-the-position-and-the-terms-by-drill",
       "bookId": "anatomy",
       "chapter": 1,
@@ -4276,6 +5564,34 @@
       "bookId": "anatomy",
       "chapter": 1,
       "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-plexus-walked-once",
+      "bookId": "anatomy",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-compartment-and-territory-honesty",
+      "bookId": "anatomy",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-nerve-injury-registers-priced",
+      "bookId": "anatomy",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-vascular-register-named",
+      "bookId": "anatomy",
+      "chapter": 2,
+      "figures": 5,
       "status": "pending"
     }
   ]

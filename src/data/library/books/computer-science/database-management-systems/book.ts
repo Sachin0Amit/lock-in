@@ -1,10 +1,19 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 /**
  * Database Management Systems — the tenth book of the Computer Science
  * shelf.
  *
- * STATUS: PLANNED (CS full-shelf planning pass, 2026-11-15) — 10 chapters /
+ * STATUS: IN PROGRESS — ch.1 'The Database Idea', ch.2 'The Relational
+ *   Model' and ch.3 'SQL: the Standard Voice' COMPLETE (CS RUN 44, 2026-12-10, whole-chapter 6-of-6: the
+ *   film club, the algebra proved, the calculus mirror, the identification
+ *   craft, the Codd audit, the unit review). Chapters 3-10 planned
+ *   (SQL, E-R design, normalization, storage and indexing, query
+ *   processing, transactions, concurrency control, recovery, the
+ *   synthesis).
  * 40 planned lessons, zero written. Lesson ids will use the `db-` prefix
  * (verified unused across all existing lesson ids).
  *
@@ -34,56 +43,9 @@ import type { Book, Chapter } from '../../../types'
  *   scripts/verify-cs-exam-coverage.ts.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-database-idea',
-    title: 'The Database Idea',
-    summary:
-      'Why files stop being enough (the redundancy, inconsistency and isolation census priced on a spreadsheet that grew), the database\u2019s contract, schemas and instances, the three-schema architecture and data independence priced (external/conceptual/internal — what each insulates), data models as the census (relational named as this book\u2019s spine; the enhanced models named — temporal, multimedia, deductive, mobile and spatial/GIS with the distributed echo cross-referenced to Distributed Systems and the XML/internet arc to Big Data Engineering), centralized and client/server architectures, and the engine census — the components a real system owns.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Why Files Stop Being Enough',
-      'Schemas, Instances and Data Models',
-      'The Three-Schema Architecture and Data Independence',
-      'The Enhanced-Model Census: Temporal, Deductive, Spatial',
-      'The Engine Census',
-    ],
-  },
-  {
-    number: 2,
-    slug: 'the-relational-model',
-    title: 'The Relational Model',
-    summary:
-      'Tables as mathematics: relations, tuples and attributes with the domain discipline, keys (super/candidate/primary/alternate/foreign — the identification craft), schema diagrams, the relational algebra PROVED as the query mathematics (selection, projection, union, set difference, cartesian product, joins — the Set Theory cross-reference made explicit), the relational calculus named as algebra\u2019s declarative twin (tuple and domain flavors), and Codd\u2019s twelve rules audited as the model\u2019s compliance census.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Relations, Tuples and Keys',
-      'The Relational Algebra, Proved',
-      'Relational Calculus: the Tuple and Domain Flavors',
-      'The Identification Craft: Superkeys to Foreign Keys',
-      'Codd\u2019s Twelve Rules, Audited',
-    ],
-  },
-  {
-    number: 3,
-    slug: 'sql-the-standard-voice',
-    title: 'SQL: the Standard Voice',
-    summary:
-      'The industry\u2019s language from data definition to the query craft: basic structure (select-from-where walked honestly), the DDL/DML/DQL split priced on MySQL (CREATE TABLE, DROP, ALTER with the data-type census; INSERT, UPDATE, DELETE), the function census (math, text, date and the aggregates — GROUP BY, HAVING, ORDER BY), joins, set operations, null values\u2019 three-valued discipline, nested subqueries (correlated and not), views, integrity constraints and authorization, stored procedures, functions and triggers with the SQL-injection risk named (Cybersecurity cross-referenced), and indexes declared in SQL.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Basic Structure Walked',
-      'DDL and DML: CREATE, ALTER, DROP, INSERT, UPDATE, DELETE',
-      'The Function Census: Math, Text, Date, Aggregates',
-      'Aggregation, Grouping and Subqueries',
-      'Views, Constraints and Authorization',
-      'Stored Procedures, Triggers and the SQL-Injection Risk',
-      'The Craft Census: Queries Written',
-    ],
-  },
+  chapter1,
+  chapter2,
+  chapter3,
   {
     number: 4,
     slug: 'database-design-and-er-modeling',
@@ -194,7 +156,7 @@ export const databaseManagementSystems: Book = {
   level: 'First database course → the internals doorstep',
   description:
     'The Silberschatz-Korth arc on the shelf. The database idea and its engine census; the relational model with the algebra PROVED; SQL from the basic structure through aggregation, subqueries, views and authorization with a query-writing craft census; E-R modeling and the reduction craft; normalization — the anomaly census, FD closure with Armstrong\u2019s axioms, the normal-form ladder and the when-to-stop honesty; storage and indexing with B+ trees traced and the height arithmetic; query processing — join algorithms compared and the optimizer\u2019s transformations; transactions — ACID priced, serializability, two-phase locking PROVED, isolation levels; recovery — the write-ahead log traced through a worked crash, two-phase commit named. Cross-references Set Theory and Mathematical Logic (the algebra\u2019s mathematics); hands off to Big Data Engineering and Backend Engineering.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#0e7490', '#155e75'],
   chapters,
 }

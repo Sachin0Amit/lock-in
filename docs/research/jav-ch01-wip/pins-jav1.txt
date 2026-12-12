@@ -1,0 +1,56 @@
+[OK] 01 A01 the charter census: 5 members, 3 trails, founded 2016, the club year 2026
+[OK] 02 A02 the banner line: 40 chars, printed identically on every machine
+[OK] 03 A03 the compile-run walk: WelcomeStc.java -> javac -> WelcomeStc.class -> java -> the banner (1 source, 1 class file, 1 output line)
+[OK] 04 A04 write-once-run-anywhere: compiled ONCE, the same .class bytes run on 3 machines (Linux x64, Windows x64, Linux ARM) -> 3 runs, 1 identical output
+[OK] 05 A05 the JVM runtime-services census: 5 services (class loading + verification, garbage collection, JIT compilation, thread scheduling, security)
+[OK] 06 A06 the class-file magic number 0xCAFEBABE occupies the first 4 bytes of every .class file (JVM spec section 4.1)
+[OK] 07 A07 the JIT tier census: 3 tiers (interpreter -> C1 -> C2), hot methods promoted
+[OK] 08 A08 the bytecode machine: stack-oriented (an operand stack), not register-oriented - javap -c shows getstatic / ldc / invokevirtual for the banner walk
+[OK] 09 A09 javac is the COMPILER (source -> bytecode); java is the LAUNCHER (spins one JVM instance, loads the main class, calls main)
+[OK] 10 A10 the .class file carries NO machine code - architecture-neutrality: the JIT translates per machine at load/run time
+[OK] 11 A11 the contract sides: the compiler PROMISES only bytecode; the JVM PROMISES to run any valid class file, the verifier checking it before the first instruction executes
+[OK] 12 A12 the trail census: Kalsubai 1,646 m the highest, Rajgad 1,318 m the lowest, the spread 328 m
+[OK] 13 A13 the 2026 season: 12 trips over 3 trails -> the honest even average 4 per trail (the mean as a first pin; real rosters are not even)
+[OK] 14 B01 the white-paper census: 11 buzzwords (the 1995 Sun white paper, the Horstmann order)
+[OK] 15 B02 the simple bet: 6 removals priced against C++ (pointers, overloading, unsigned, goto, headers, malloc/free)
+[OK] 16 B03 the GC bet: C manual malloc/free vs the collector - the leak ledger priced: a club ledger of 12 trip records with 3 abandoned needs NO free calls, the collector reclaims
+[OK] 17 B04 the single-inheritance bet: one superclass, many interfaces - interfaces carry no state, so the diamond of state cannot form
+[OK] 18 B05 the one sanctioned overloading exception: + on String concatenates ("Kalsubai" + " trail" -> "Kalsubai trail")
+[OK] 19 B06 the checked-exceptions bet priced both ways: the compiler DEMANDS a recovery list (checked), RuntimeException and Error are the unchecked escape (the debate walked, verdict at ch.5)
+[OK] 20 B07 the threads bet: concurrency built into the language and library (the club booking counter race named as the ch.7 preview)
+[OK] 21 B08 the history line: Oak 1991 (James Gosling, Sun Microsystems), renamed Java, the 1995 SunWorld launch
+[OK] 22 B09 the cadence: since 2018 a release every six months (March and September); Java 9 (2017) was the module-system break
+[OK] 23 B10 the LTS line: 8, 11, 17, 21, 25 - every third release designated long-term support; Java 25 (September 2025) is the current LTS in December 2026
+[OK] 24 B11 every bet has TWO columns: the problem it solved and the price it charged (the honesty ledger - e.g. GC solves leaks, charges pauses)
+[OK] 25 B12 the historical honesty: the applet bet DIED with the browser plug-ins (the 1995 launcher), the platform bets (bytecode, GC, safety) stayed - the census keeps them apart
+[OK] 26 C01 the class-file law: the public class WelcomeStc lives in WelcomeStc.java - the names match exactly (case included)
+[OK] 27 C02 the main signature: public static void main(String[] args) - 4 priced keywords (public: the JVM calls from outside; static: no object first; void: nothing returns; the String[] args: the command line)
+[OK] 28 C03 System.out.println prints AND terminates the line - the banner census: 1 statement, 1 line of output
+[OK] 29 C04 the toolchain census: 6 tools (javac the compiler, java the launcher, javadoc the doc generator, jar the packager, jshell the REPL, jdb the debugger)
+[OK] 30 C05 the two-command walk: javac WelcomeStc.java -> 1 .class file; java WelcomeStc -> the banner
+[OK] 31 C06 the single-file launch (Java 11+): java WelcomeStc.java compiles in memory and runs - no .class file left in the directory
+[OK] 32 C07 the case law: welcomestc.java is a DIFFERENT file name on every mainstream OS (case-sensitive naming); a class WelcomeStc inside it refuses to compile as public
+[OK] 33 C08 NoClassDefFoundError: java welcomestc (wrong case) - the JVM cannot find the class; the classpath miss priced
+[OK] 34 C09 the semicolon law: deleting 1 semicolon from the banner statement yields exactly 1 compile-time error, and the diagnostic points at the NEXT line (the honest walk of javac diagnostics)
+[OK] 35 C10 jshell: the REPL - no class shell needed; 2 + 2 evaluates to 4, /exit closes the session (Java 9+)
+[OK] 36 C11 the args reach: java WelcomeStc kalsubai -> args[0] is the string kalsubai; args.length is 1
+[OK] 37 C12 the club program census: 1 class, 1 method (main), 1 statement - the smallest honest Java program
+[OK] 38 D01 the unit census: 3 content seats + the review = 4 lessons; the map: source -> bytecode -> JVM -> output
+[OK] 39 D02 the map edges recited: javac, .class, the verifier, the class loader, the JIT, the GC, main, println - 8 edges
+[OK] 40 D03 the bets recited: the 6 removals + the 3 platform additions (GC, interfaces, checked exceptions)
+[OK] 41 D04 the toolchain recited: 6 tools
+[OK] 42 D05 the cadence recited: six months, the 8/11/17/21/25 LTS line
+[OK] 43 D06 the doorstep: ch.2 the fundamental structures - types, operators, control flow, strings, arrays, the AP CS A ground
+[OK] 44 D07 the week plan: one seat per day (4 days), the map redrawn from memory on day 5, the doorstep on day 6
+[OK] 45 E01 the 4 pinned tuples are pairwise distinct
+[OK] 46 E02-1.1 pinned 1.1 uses digits 0-4 only
+[OK] 47 E02-1.2 pinned 1.2 uses digits 0-4 only
+[OK] 48 E02-1.3 pinned 1.3 uses digits 0-4 only
+[OK] 49 E02-1.R pinned 1.R uses digits 0-4 only
+[OK] 50 E10 banked tuples 149 (OS ch.1-10 + CF + DLD + DBMS ch.1-2 = the 149-tuple ledger; the 120-permutation pool is exhausted - the Java census law honestly admits repeat-digit tuples)
+[OK] 51 E11-1.1 pinned 1.1 collides with a banked tuple
+[OK] 52 E11-1.2 pinned 1.2 collides with a banked tuple
+[OK] 53 E11-1.3 pinned 1.3 collides with a banked tuple
+[OK] 54 E11-1.R pinned 1.R collides with a banked tuple
+
+pins_jav1.py — 54/54 ALL GREEN

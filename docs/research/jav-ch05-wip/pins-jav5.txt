@@ -1,0 +1,55 @@
+[OK] 01 A01 the hierarchy census: Throwable splits into Error and Exception; Exception splits into RuntimeException and the checked rest - 4 names, one tree
+[OK] 02 A02 the unchecked verdict: Error + RuntimeException are UNCHECKED (the compiler never demands a handler); every other Exception is CHECKED (catch or declare)
+[OK] 03 A03 the club's own checked exception: class RefundDeniedException extends Exception - a recoverable condition (the member can rebook); the catch-or-declare rule priced
+[OK] 04 A04 the club's own unchecked exception: class RatingBugException extends RuntimeException - a programming error (the fix is code, not a handler)
+[OK] 05 A05 the refund walk on a Kalsubai seat (500): 8 days before departure -> 100 percent -> 500 back; 3 days -> 50 percent -> 250 back
+[OK] 06 A06 the refusal: refund(0) - the day of departure - throws RefundDeniedException (checked): the van leaves, the seat is released, no rupees back
+[OK] 07 A07 the throws declaration: public int refund(int daysBefore) throws RefundDeniedException - the header advertises the failure door beside the return type
+[OK] 08 A08 the compiler census: an unhandled CHECKED exception is a compile error (catch or declare); an unhandled UNCHECKED exception compiles and dies at run time
+[OK] 09 A09 the multi-catch: catch (RefundDeniedException | RatingBugException e) - ONE handler, TWO unrelated types, the pipe never a hierarchy
+[OK] 10 A10 the unchecked witness on the roster: ratings length 5, the walk asks for index 5 -> ArrayIndexOutOfBoundsException: Index 5 out of bounds for length 5 (your fault - the test was yours to write)
+[OK] 11 A11 the ratings census: 5 guide ratings {4, 5, 4, 5, 3} - sum 21, the honest mean 4.2 (the ch.2 mean craft rides)
+[OK] 12 A12 the EJ verdicts: item 69 exceptions only for exceptional conditions; item 70 checked for recoverable, runtime for programming errors; item 72 favor the standard exceptions; item 75 failure-capture information in the message; item 77 never ignore (the empty catch block priced)
+[OK] 13 A13 the standard exceptions census: IllegalArgumentException, IllegalStateException, NullPointerException, IndexOutOfBoundsException, UnsupportedOperationException - the five doors EJ says to reach for before inventing
+[OK] 14 A14 the exception chaining: the RefundDeniedException wraps its cause - new RefundDeniedException("seat 500 lost: the van is full", cause) - getCause() carries the layered story
+[OK] 15 B01 the roster file: roster.txt carries 5 lines, one per member - Asha 34 Pune G 2400 / Bala 28 Nashik T 1800 / Chetan 41 Pune M 2000 / Divya 25 Delhi T 1800 / Esha 31 Delhi G 2400
+[OK] 16 B02 the read-back census: the 5 fees sum to 10,400 (the ch.3 pin riding the file) and the honest mean is 2,080
+[OK] 17 B03 the IO census table: the BYTE doors (InputStream / OutputStream - raw 8-bit, binary) vs the CHARACTER doors (Reader / Writer - text, the charset applied) - 2 families, 4 abstract roots
+[OK] 18 B04 the IOException verdict: IOException is CHECKED - every file door declares it; FileNotFoundException is its subclass (a missing roster.txt caught by the FileNotFoundException arm first)
+[OK] 19 B05 the old way priced: try { open } finally { close } - the close can be forgotten, the close itself throws, and two resources need two nested try blocks (the leak walked honestly)
+[OK] 20 B06 the try-with-resources walk: try (var in = new Scanner(Path.of("roster.txt"))) { ... } - the resource declared in the header, the close called AUTOMATICALLY (even on exception)
+[OK] 21 B07 the close-order law: resources opened A then B then C are closed C then B then A - the REVERSE of creation, the innermost released last... no: FIRST
+[OK] 22 B08 the suppressed exception: the body throws the primary (say IOException on the read) and the close throws too - the close's exception rides ALONGSIDE as suppressed; ex.getSuppressed()[0] carries it (not lost, not the primary)
+[OK] 23 B09 the modern short doors: Files.readString(Path.of("roster.txt")) returns the WHOLE file as one String; Files.writeString writes it back; Files.lines streams it lazily (the ch.6 streams doorstep)
+[OK] 24 B10 the Path verdict: Path.of("data/roster.txt") is the modern name (the File class is the legacy 1996 door); Files.exists checks; the NIO package carries them
+[OK] 25 B11 the Scanner cashed from ch.2: new Scanner(Path.of("roster.txt")) reads text; hasNextLine / nextLine / nextInt walk the file; the default delimiter is whitespace
+[OK] 26 B12 the printf cashed from ch.2: System.out.printf("the fee census %,d%n", 10400) - the format specifier census rides the IO close
+[OK] 27 C01 the standing census cashed: @Override (ch.4 - the typo-catcher), @FunctionalInterface (4.2 - the one-abstract-method verifier), @SuppressWarnings (4.3 - the raw-type silencer), @Deprecated (the sunset marker) - 4 standing annotations
+[OK] 28 C02 the declaration form: @interface LedCapable { int maxSeats() default 24; } - the annotation TYPE declared like an interface with an @; the elements look like methods with defaults
+[OK] 29 C03 the wiring walk: @LedCapable(maxSeats = 24) on class Guide - the roster tool reads it by REFLECTION: Guide.class.isAnnotationPresent(LedCapable.class) is true; the ordinary Trekker is false
+[OK] 30 C04 the reflection read: LedCapable led = Guide.class.getAnnotation(LedCapable.class); led.maxSeats() == 24 - the wiring layer in one line
+[OK] 31 C05 the retention census: SOURCE (discarded after the compile - @Override), CLASS (in the .class but invisible to reflection - the rare default), RUNTIME (readable by the tools - @LedCapable) - 3 levels
+[OK] 32 C06 the @Override retention: SOURCE-retention - the compiler checks it and throws it away; nothing of it rides into the .class file
+[OK] 33 C07 the targets census: @Target({ElementType.METHOD, ElementType.TYPE}) - where the annotation may land (methods, types, fields, parameters); the misplaced use is a compile error
+[OK] 34 C08 the EJ item 39 walk: prefer annotations to NAMING PATTERNS - the old convention (any method spelled leadXxx means lead-capable) priced against the annotation: the typo leadKalsubai silently fails; @LedCapable either compiles on the right class or does not
+[OK] 35 C09 the naming-pattern census: the old roster had 3 methods spelled lead-something (leadKalsubai, leadRajgad, leadCleanup) but only 2 marked true intent - the convention LIES (leadCleanup is housekeeping, not leading)
+[OK] 36 C10 the EJ item 40 verdict: consistently use @Override - every override carries it, the typo becomes a compile error (the ch.4 lesson cashed into law)
+[OK] 37 C11 the EJ item 41 verdict: marker interfaces (Serializable) define TYPES the compiler can check; annotations mark METADATA the tools read - both keep their jobs
+[OK] 38 C12 the ecosystem wiring named: JUnit's @Test, the @Entity / @Table of the persistence world, Spring's @Component family - the metadata-driven wiring this lesson teaches, named as doorsteps only
+[OK] 39 D01 the unit census: 3 content seats + review = 4 lessons; the arc: the failure doors -> the resource discipline -> the wiring layer
+[OK] 40 D02 the exceptions recited: the hierarchy (Throwable -> Error + Exception -> RuntimeException), the checked RefundDeniedException vs the unchecked RatingBugException, the refund walk 500 / 250 / refused-at-zero, the multi-catch, the ratings census 21 / 4.2
+[OK] 41 D03 the IO recited: the roster file 5 lines, the fee sum 10,400, the mean 2,080, the byte/character door census, the reverse close order, the suppressed exception, the modern Files short doors
+[OK] 42 D04 the annotations recited: the 4 standing annotations, @interface LedCapable with maxSeats 24, the reflection read isAnnotationPresent / getAnnotation, the SOURCE/CLASS/RUNTIME retention census, the naming-pattern lie (3 spelled, 2 meant)
+[OK] 43 D05 the doorstep: ch.6 The Collections and Streams - the List/Set/Map census with cost tables, iterators and the fail-fast discipline, streams as declarative pipelines, Optional named honestly
+[OK] 44 E01 the 4 pinned tuples are pairwise distinct
+[OK] 45 E02-5.1 pinned 5.1 uses digits 0-4 only
+[OK] 46 E02-5.2 pinned 5.2 uses digits 0-4 only
+[OK] 47 E02-5.3 pinned 5.3 uses digits 0-4 only
+[OK] 48 E02-5.R pinned 5.R uses digits 0-4 only
+[OK] 49 E10 banked tuples 167 (OS + CF + DLD + DBMS + jav ch.1-4 = the 167-tuple ledger)
+[OK] 50 E11-5.1 pinned 5.1 collides with a banked tuple
+[OK] 51 E11-5.2 pinned 5.2 collides with a banked tuple
+[OK] 52 E11-5.3 pinned 5.3 collides with a banked tuple
+[OK] 53 E11-5.R pinned 5.R collides with a banked tuple
+
+pins_jav5.py — 53/53 ALL GREEN

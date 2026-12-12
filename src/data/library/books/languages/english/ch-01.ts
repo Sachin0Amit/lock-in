@@ -44,7 +44,7 @@
  * ================================================================== */
 import type { Block, Chapter, Lesson } from '../../../types'
 
-const c11 = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c11 = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const T = (x: number, y: number, s: string, size = 13, color = c11.ink, anchor = 'middle', weight = '600'): string =>
   `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${y}" font-family="${f11}" font-size="${size}" fill="${color}" text-anchor="${anchor}" font-weight="${weight}">${s}</text>`
@@ -592,20 +592,20 @@ export const lessonEng101: Lesson = {
 /* palette + font \u2014 the exact 14-hex house palette of seat 1.1         */
 /* ------------------------------------------------------------------ */
 const c11b = {
-  ink: '#166534',
-  mid: '#65a30d',
-  teal: '#0d9488',
-  tealInk: '#0f766e',
+  ink: '#1e293b',
+  mid: '#64748b',
+  teal: '#059669',
+  tealInk: '#334155',
   amber: '#d97706',
-  orange: '#ea580c',
+  orange: '#7c3aed',
   red: '#dc2626',
-  green: '#16a34a',
-  panel: '#fef3c7',
-  panel2: '#ffedd5',
-  sep: '#fcd34d',
-  faint: '#5eead4',
+  green: '#2563eb',
+  panel: '#e2e8f0',
+  panel2: '#e2e8f0',
+  sep: '#94a3b8',
+  faint: '#94a3b8',
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f11b = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1226,7 +1226,7 @@ export const lessonEng102: Lesson = {
  * ================================================================== */
 
 /* house palette + font (same 14 hexes as seat 1.1) */
-const c11c = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c11c = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f11c = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 const eng1CTxt = (x: number, y: number, s: string, size = 13, color = c11c.ink, anchor = 'middle', weight = '600'): string =>
@@ -1846,7 +1846,7 @@ export const lessonEng103: Lesson = {
  * ================================================================== */
 
 /* ---- house palette + font (same 14 hexes as seat 1.1) ---- */
-const c11d = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const c11d = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const f11d = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
 /* ---- svg helpers (house shapes, seat-1.4 suffix) ---- */

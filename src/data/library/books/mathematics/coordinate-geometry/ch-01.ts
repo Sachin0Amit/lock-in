@@ -57,21 +57,21 @@ import type { Chapter, Lesson } from '../../../types'
 /* family, the cg101 address-ground hue family per the master plan)    */
 /* ------------------------------------------------------------------ */
 const c101 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // bright lime — second-level labels, computed values
-  green: '#16a34a', // vivid green — structure strokes, the axes themselves
-  teal: '#0d9488', // vivid teal — drops, feet, secondary structure
-  tealInk: '#0f766e', // teal ink — teal primary text, captions
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // slate — second-level labels, computed values
+  green: '#2563eb', // blue — structure strokes, the axes themselves
+  teal: '#059669', // emerald — drops, feet, secondary structure
+  tealInk: '#334155', // slate ink — teal primary text, captions
   amber: '#d97706', // bright amber — connectors, key pinned values
-  orange: '#ea580c', // vivid orange — accent, mirrors, moving points
+  orange: '#7c3aed', // violet — accent, mirrors, moving points
   red: '#dc2626', // vivid red — right angles, warnings, verdicts
-  panel: '#d1fae5', // emerald tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  panel3: '#ffedd5', // orange tinted fill
-  sep: '#ccfbf1', // teal-100 separators, quarter-plane fills
-  faint: '#5eead4', // teal-300 faint grids, dashed guides
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // teal-100 separators, quarter-plane fills
+  faint: '#94a3b8', // teal-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f101 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -135,7 +135,7 @@ const cg101Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg101Badge = (x: number, y: number, s: string, ring = c101.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c101.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f101}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f101}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg101RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c101.red,
@@ -741,19 +741,19 @@ const cg101S4 = (): string => {
 /* metric family, the cg102 hue family per the master plan)            */
 /* ------------------------------------------------------------------ */
 const c102 = {
-  ink: '#7c2d12', // primary text — deep umber ink
-  mid: '#c2410c', // burnt orange — second-level labels, computed values
+  ink: '#7c3aed', // primary text — deep umber ink
+  mid: '#7c3aed', // burnt orange — second-level labels, computed values
   amber: '#d97706', // bright amber — key pinned values, connectors
-  gold: '#b45309', // dark amber — structure strokes, the axes themselves
-  orange: '#ea580c', // vivid orange — points, moving elements, accents
+  gold: '#d97706', // dark amber — structure strokes, the axes themselves
+  orange: '#7c3aed', // violet — points, moving elements, accents
   red: '#dc2626', // vivid red — right angles, warnings, verdicts
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  panel3: '#fff7ed', // palest orange fill — negative/subtracted strips
-  sep: '#fde68a', // amber-200 separators
-  faint: '#fcd34d', // amber-300 faint grids, dashed guides
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // palest orange fill — negative/subtracted strips
+  sep: '#e2e8f0', // amber-200 separators
+  faint: '#94a3b8', // amber-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f102 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -820,7 +820,7 @@ const cg102Arc = (
 /** colour carried by the RING, never by the glyph                      */
 const cg102Badge = (x: number, y: number, s: string, ring = c102.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c102.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f102}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f102}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg102RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c102.red,
@@ -1512,22 +1512,22 @@ const cg102S5 = (): string => {
 /* ------------------------------------------------------------------ */
 
 const c103 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#84cc16', // bright lime — tick numerals, computed values
-  green: '#16a34a', // vivid green — triangle sides, structure strokes
-  teal: '#0d9488', // vivid teal — circles, centres, secondary structure
-  tealInk: '#0f766e', // teal ink — teal primary text, captions
-  deepTeal: '#115e59', // deep teal — altitudes, heavy secondary strokes
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // slate — tick numerals, computed values
+  green: '#2563eb', // blue — triangle sides, structure strokes
+  teal: '#059669', // emerald — circles, centres, secondary structure
+  tealInk: '#334155', // slate ink — teal primary text, captions
+  deepTeal: '#059669', // deep teal — altitudes, heavy secondary strokes
   amber: '#d97706', // bright amber — radii, pinned values, key labels
-  orange: '#ea580c', // vivid orange — points of interest, the Euler line
+  orange: '#7c3aed', // violet — points of interest, the Euler line
   red: '#dc2626', // vivid red — right angles, outside verdicts
-  panel: '#d1fae5', // emerald tinted fill
-  panel2: '#ccfbf1', // teal tinted fill
-  panel3: '#fef9c3', // lemon tinted fill
-  sep: '#a7f3d0', // separators, faint fills
-  faint: '#6ee7b7', // faint guides, dashed bisectors
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // lemon tinted fill
+  sep: '#e2e8f0', // separators, faint fills
+  faint: '#e2e8f0', // faint guides, dashed bisectors
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f103 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -1584,7 +1584,7 @@ const cg103Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg103Badge = (x: number, y: number, s: string, ring = c103.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c103.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f103}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f103}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg103RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c103.red,
@@ -2202,22 +2202,22 @@ const cg103S4 = (title: string, desc: string): string => {
 /* ------------------------------------------------------------------ */
 
 const c104 = {
-  ink: '#9a3412', // primary text — deep burnt-orange ink
-  mid: '#ea580c', // vivid orange — computed values, second-level labels
-  orange: '#f97316', // bright orange — structure strokes, rays
-  teal: '#0d9488', // vivid teal — circles, secondary structure
-  tealInk: '#0f766e', // teal ink — teal primary text, captions
-  deepTeal: '#115e59', // deep teal — heavy secondary strokes, distance chords
+  ink: '#7c3aed', // primary text — deep burnt-orange ink
+  mid: '#7c3aed', // violet — computed values, second-level labels
+  orange: '#7c3aed', // bright orange — structure strokes, rays
+  teal: '#059669', // emerald — circles, secondary structure
+  tealInk: '#334155', // slate ink — teal primary text, captions
+  deepTeal: '#059669', // deep teal — heavy secondary strokes, distance chords
   amber: '#d97706', // bright amber — angle arcs, pinned values
-  lime: '#65a30d', // bright lime — tick numerals, footprint labels
+  lime: '#64748b', // slate — tick numerals, footprint labels
   red: '#dc2626', // vivid red — right angles, warnings
-  panel: '#ffedd5', // orange tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  panel3: '#ccfbf1', // teal tinted fill
-  sep: '#fed7aa', // separators, faint fills
-  faint: '#5eead4', // faint grids, dashed guides
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // separators, faint fills
+  faint: '#94a3b8', // faint grids, dashed guides
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f104 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -2274,7 +2274,7 @@ const cg104Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg104Badge = (x: number, y: number, s: string, ring = c104.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c104.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f104}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f104}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg104RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c104.red,
@@ -2661,22 +2661,22 @@ const cg104S3 = (title: string, desc: string): string => {
 /* family, the cg105 locus-curve hue family per the master plan)       */
 /* ------------------------------------------------------------------ */
 const c105 = {
-  ink: '#4c1d95', // primary text — deep violet ink
+  ink: '#7c3aed', // primary text — slate ink
   violet: '#7c3aed', // vivid violet — locus curves, structure strokes
-  mid: '#9333ea', // mid purple — moving points, secondary structure
-  teal: '#0e7490', // teal — witnesses, computed values, machines
-  tealInk: '#155e75', // deep teal ink — teal text, captions
-  amber: '#b45309', // amber — key pinned values, equal marks, highlights
-  orange: '#c2410c', // orange — refused points, accents, would-be members
-  red: '#b91c1c', // red — warnings, forbidden, right angles
-  green: '#15803d', // green — verdicts, stamps, the ONE verdict line
-  panel: '#ede9fe', // violet tinted fill
-  panel2: '#fef9c3', // amber tinted fill
-  panel3: '#cffafe', // cyan tinted fill
-  sep: '#ddd6fe', // violet-100 separators, box fills
-  faint: '#c4b5fd', // violet-300 faint grids, dashed guides
+  mid: '#7c3aed', // mid purple — moving points, secondary structure
+  teal: '#059669', // teal — witnesses, computed values, machines
+  tealInk: '#059669', // deep slate ink — teal text, captions
+  amber: '#d97706', // amber — key pinned values, equal marks, highlights
+  orange: '#7c3aed', // orange — refused points, accents, would-be members
+  red: '#dc2626', // red — warnings, forbidden, right angles
+  green: '#2563eb', // green — verdicts, stamps, the ONE verdict line
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // cyan tinted fill
+  sep: '#e2e8f0', // violet-100 separators, box fills
+  faint: '#e2e8f0', // violet-300 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#faf5ff',
+  paper: '#e2e8f0',
 }
 const f105 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -2773,7 +2773,7 @@ const cg105Arrow = (
 /** colour carried by the RING, never by the digit                       */
 const cg105Badge = (x: number, y: number, s: string, ring = c105.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c105.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f105}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f105}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 /** single equal-length tick across a segment at fraction t of the way  */
 const cg105Tick = (
@@ -3391,19 +3391,19 @@ const cg105S4 = (): string => {
 /* the cg106 shift+slope hue family per the master plan)               */
 /* ------------------------------------------------------------------ */
 const c106 = {
-  ink: '#991b1b', // primary text — deep red ink
+  ink: '#dc2626', // primary text — deep red ink
   red: '#dc2626', // vivid red — structure strokes, key curves, verdicts
   amber: '#d97706', // bright amber — connectors, key pinned values
-  orange: '#ea580c', // vivid orange — accent, second lines, moving parts
-  rose: '#e11d48', // vivid rose — highlights, witnesses
-  teal: '#0d9488', // teal accent — the NEW frame, dashed guides (sparing)
-  tealInk: '#0f766e', // teal ink — teal-primary labels
-  panel: '#fee2e2', // red tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  panel3: '#ffedd5', // orange tinted fill
-  faint: '#fecaca', // red-200 faint grids, dashed guides
+  orange: '#7c3aed', // violet — accent, second lines, moving parts
+  rose: '#dc2626', // vivid rose — highlights, witnesses
+  teal: '#059669', // teal accent — the NEW frame, dashed guides (sparing)
+  tealInk: '#334155', // slate ink — teal-primary labels
+  panel: '#e2e8f0', // red tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  panel3: '#e2e8f0', // light slate fill
+  faint: '#e2e8f0', // red-200 faint grids, dashed guides
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f106 = 'Segoe UI, Helvetica Neue, Arial, sans-serif'
 
@@ -3467,7 +3467,7 @@ const cg106Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg106Badge = (x: number, y: number, s: string, ring = c106.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${c106.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f106}" font-size="11.5" fill="#1c1917" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${f106}" font-size="11.5" fill="#1e293b" text-anchor="middle" font-weight="700">${s}</text>`
 
 const cg106RA = (
   cx: number, cy: number, ux: number, uy: number, vx: number, vy: number, s = 13, color = c106.red,

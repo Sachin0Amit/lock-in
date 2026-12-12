@@ -1,0 +1,39 @@
+pins_os10.py — CS RUN 42 engine (verify-first, OS ch.10 'The Synthesis and the Doorstep' — the book's FINAL chapter). ALL GREEN 48/48 BEFORE any prose. Every number below is engine-checked; every roster, figure, quiz item and exercise in the chapter is OUR OWN (STUDY-NEVER-REPRODUCE absolute).
+
+A. THE MANAGER ON ONE PAGE (seat 10.1 ground — the book's own ch.1-9 + OSC 10e ch.20 'The Linux System', banked osc-ch20-linux-ref.txt)
+============================================================================
+OK   the one-page ladder (engine-checked): TEN chapters, each named with its flagship mechanism — ch.1 the mode bit and the trap census, ch.2 fork/exec/wait and the PCB census, ch.3 the Gantt trace and the criteria panel, ch.4 Peterson/semaphores/monitors, ch.5 the four conditions and the Banker walk, ch.6 the page-table walk and the TLB arithmetic, ch.7 the inode reach ladder and the journal replay, ch.8 the single tree and the permissions arithmetic, ch.9 the access matrix and the hypervisor ladder, ch.10 the synthesis itself
+OK   the arc census (engine-checked): TEN stations — boot -> process -> schedule -> synchronize -> deadlock -> memory -> file -> practice -> guard -> synthesis (from the machine's first tap to the manager managed)
+OK   the Linux case-study census (banked OSC ch.20 ground): development began 1991, Linus Torvalds, a small self-contained kernel for the 80386 — the first true 32-bit Intel processor; the first release had NO networking, ran only on 80386-compatible Intel processors; the loadable-kernel-module discipline (ch.1's LKM census) is here the case study; the task_struct/PCB echo, the CFS scheduling echo, the ext-family journaling echo — the whole book's arc mapped onto the living system
+OK   the synthesis honesty: every mechanism the book built IS Linux's actual machinery under different names — the census is the payoff of the whole book
+
+B. THE CRAFT CENSUS (seat 10.2 ground — the book's own engines repriced on OUR OWN NEW cousin numbers at gate-exam level)
+============================================================================
+OK   the Gantt cousin (OUR OWN, engine-checked): workload W 10 / X 4 / Y 16 / Z 8, all arrive 0 — FCFS order W,X,Y,Z: waits [0, 10, 14, 30], turnarounds [10, 14, 30, 38], avg wait 13.5, avg turnaround 23; SJF order X,Z,W,Y: waits [0, 4, 12, 22], turnarounds [4, 12, 22, 38], avg wait 9.5, avg turnaround 19 — SJF saves 16 wait-seconds total, the avg-wait gap 4.0
+OK   the Banker's cousin (OUR OWN, engine-checked): 3 processes, 2 resource types — Alloc P1 (0,1) P2 (2,0) P3 (3,3); Max P1 (7,5) P2 (3,2) P3 (4,4); Need P1 (7,4) P2 (1,2) P3 (1,1); Available (3,3); the safety walk P2 -> P3 -> P1 (each Need <= Available as it completes; after P2 Available (5,3), after P3 (8,6), after P1 (8,7) == the system total (3,3) + (5,4) alloc sum) — SAFE; the unsafe cousin: Available (0,1) leaves NO first candidate — the stuck state, no process can run
+OK   the EAT cousin (OUR OWN, engine-checked): TLB 20 ns, memory 100 ns, hit rate 80% — EAT = 0.8 x (20+100) + 0.2 x (20+200) = 96 + 44 = 140 ns
+OK   the fork-count cousin (OUR OWN, engine-checked): 4 forks -> 2^4 = 16 processes, 15 children + the 1 original
+OK   the craft census: the four named GATE numerical types (Gantt traces, banker's tables, fault arithmetic, fork counting) — the book's ch.3/5/6/2 engines repriced cold
+
+C. THE DOORSTEPS: DISTRIBUTED AND CLOUD (seat 10.3 ground — OSC 10e ch.19 'Networks and Distributed Systems', banked osc-ch19-distributed-ref.txt)
+============================================================================
+OK   the definition census (banked 19.1): a distributed system = a collection of LOOSELY COUPLED nodes interconnected by a communication network; from any node's view the rest are REMOTE, its own LOCAL; the node-configuration census: client-server, peer-to-peer, hybrid
+OK   the advantages census (banked 19.1.1-19.1.3, THREE named subsections): resource sharing (files at remote sites, distributed databases, remote specialized hardware), computation speedup (partitioned subcomputations run concurrently + LOAD BALANCING the named cousin), reliability (one site fails, the rest continue — with redundancy in hardware and data)
+OK   the network-structure census (banked 19.2): LAN vs WAN (the local area against the wide area, the Ethernet family against the routed long haul)
+OK   the communication-structure census (banked 19.3): naming/routing/connections; the transport census (19.3.4): UDP the connectionless fire-and-forget against TCP the connection-oriented reliable stream
+OK   the network-vs-distributed-OS census (banked 19.4): remote login (ssh), remote file transfer (FTP/scp), cloud storage (Dropbox/Google Drive named); the migration trio: data migration, computation migration, process migration
+OK   the design-issues census (banked 19.5, FIVE): failure detection, reconfiguration, recovery from failure, transparency (the distributed system should look like a conventional centralized one), scalability
+OK   the DFS line (banked 19.6): the distributed file system — the ch.7 file systems meet the network
+OK   the five-nines ladder (OUR OWN arithmetic, engine-checked): 525,600 minutes per year — two nines 99% = 5,256 min = 3.65 DAYS down per year; three nines 99.9% = 525.6 min = 8.76 hours; four nines 99.99% = 52.56 min; five nines 99.999% = 5.256 min — the ladder spans a 1,000x difference between two and five nines
+OK   the doorstep census (the book's contract): Distributed Systems networks the managers; Cloud Computing rents them at scale (the IaaS/PaaS/SaaS theory belongs to the Cloud Computing book — the cross-reference declared, not duplicated); the case studies continue on the Drive
+
+D. THE BOOK-COMPLETION CENSUS (seat 10.R ground — the OS book's final shape)
+============================================================================
+OK   the final shape (engine-checked): the OS book CLOSES COMPLETE at 10 of 10 chapters, 47 lessons (5+5+4+5+5+5+5+5+4+4 — the two four-seat chapters are ch.3 and ch.9 by design, ch.10 the third)
+OK   the 10.R review doubles as the BOOK-completion review: the unit census (three seats: the one-page ladder, the craft census, the doorsteps), the book bloodlines recalled, the shelf doorsteps named (Distributed Systems, Cloud Computing next on the shelf per the index)
+
+E. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+OK   the four pinned keys are pairwise distinct within the chapter: 10.1 [0,1,4,3,2], 10.2 [0,3,2,1,4], 10.3 [0,4,1,2,3], 10.R [2,1,0,3,4]
+OK   each pinned key is a permutation of 0..4 (5 items, 5 options, exactly one correct each)
+OK   the pinned keys are disjoint from the 133 banked CS tuples (OS ch.1-9 + CF + DLD) — banked 133, collisions []

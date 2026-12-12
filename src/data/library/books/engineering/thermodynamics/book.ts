@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: PLANNED (Engineering full-shelf planning pass, 2026-11-16) — 11 chapters /
- * 57 planned lessons, zero written. Lesson ids will use the `therm-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 7, 2026-12-10) — ch.1 'The Energy
+ * Worldview' COMPLETE (3/3 lessons, the ALL-SUBJECTS rotation slot 7, the
+ * book's first written chapter). Chapters 2-11 planned. Lesson ids use the
+ * `therm-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Thermodynamics owns the state-and-cycle science. Heat Transfer owns the rate science (its conduction/convection/radiation engines presuppose this book’s property census); Fluid Mechanics owns the flow science (compressible-flow basics live here for the nozzle arcs, cross-referenced both ways); Renewable Energy prices its cycles here; the Mathematics shelf’s Mathematical Methods for Engineering owns the partial-derivative machinery of property relations.
  *
@@ -27,20 +29,7 @@ import type { Book, Chapter } from '../../../types'
  *   its gas-dynamics depth to Fluid Mechanics.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-energy-worldview',
-    title: 'The Energy Worldview',
-    summary:
-      'Systems and their boundaries (closed, open, isolated); state, process and cycle; extensive versus intensive properties; the zeroth law and temperature scales; pressure, specific volume and the honest unit census; and the continuum idea priced for engineering work.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Systems, Boundaries, Properties',
-      'The Zeroth Law and Temperature',
-      'Processes and Cycles',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'first-law-closed-systems',
@@ -194,7 +183,7 @@ export const thermodynamics: Book = {
   discipline: 'engineering',
   level: 'First thermodynamics course → power, refrigeration and IC-engine readiness',
   description: 'The energy discipline: systems, processes and the zeroth law; the first law for closed systems with work and heat as path functions; properties of pure substances read from tables and charts (the T-v and P-v census, quality, the ideal-gas honest limits); control volumes at steady state — nozzles, turbines, compressors, pumps, heat exchangers, throttles — and unsteady fills; the second law as the direction law (Kelvin-Planck and Clausius, reversibility, the Carnot ceiling); entropy with the Clausius inequality, the TdS relations and isentropic processes; exergy and irreversibility; gas power cycles — Otto, Diesel, dual and Brayton with regeneration and reheat; vapour power and refrigeration cycles (Rankine and its improvements, vapour-compression refrigeration and heat pumps); gas mixtures and psychrometry with the psychrometric chart\u2019s honest processes; air-standard engines and compressors; compressible flow through nozzles; and the thermodynamic property relations that close the science. Cross-references Mathematical Methods for Engineering, Heat Transfer (the rate science to this book\u2019s state science) and hands off to Fluid Mechanics and Renewable Energy.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#dc2626', '#7f1d1d'],
   chapters,
 }

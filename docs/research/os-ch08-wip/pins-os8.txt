@@ -1,0 +1,41 @@
+pins_os8.py — CS RUN 40 engine (verify-first, OS ch.8 The Linux Practice Pole).
+
+A. THE HIERARCHY AND THE SHELL LEVER (seat 8.1 ground — HLW ch.2, banked)
+============================================================================
+OK   the FHS census (banked HLW ch.2): 8 top directories with their honest one-liners — /bin the binaries, /etc the configuration, /home the users, /var the variable data, /usr the bulk, /tmp the scratch, /proc the live kernel view, /dev the devices
+OK   the single-root honesty (banked HLW ch.2): ONE tree for everything (against Windows's drive letters — the pole comparison of 8.4); mount grafts a new filesystem INTO the tree at a mount point; a path is resolved from the root down, . the current entry, .. the parent, the resolution walked in OUR OWN example: /var/log/syslog = the root, var, its log child, the syslog file
+OK   the dot-dot walk (OUR OWN): from /home/ash/bin going .. twice lands at /home then / — the resolution rule (.. at the root stays the root) walked on a three-deep path
+OK   the PATH resolution walk (OUR OWN, model-walked): the PATH /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin — ls resolves at /usr/bin (the first matching directory in the list), ifconfig at /usr/sbin, useradd at /usr/sbin — the FIRST match wins, which is why a fake earlier entry shadows the real command (the shadow attack named honestly)
+OK   the chmod arithmetic (OUR OWN, engine-checked): r=4, w=2, x=1 per class — 755 = rwxr-xr-x (755), 644 = rw-r--r--, 700 = rwx------; the three classes read user, group, other left to right
+OK   the shell-lever census (banked): the shell is a REPL — read the line, expand the words (glob, variable, quote), resolve the command through PATH, fork (ch.2's fork/exec — the same machinery), exec the binary in the child, wait for the exit status; the pipeline | wires stdout to stdin through the pipe of 8.3
+
+B. DEVICES AS FILES (seat 8.2 ground — HLW ch.3, banked)
+============================================================================
+OK   the device-file census (banked HLW ch.3): a device file is an entry in /dev that LOOKS like a file but whose read/write the kernel routes to a DEVICE DRIVER, not to disk storage; the two kinds — block devices (random-access, buffered: disks /dev/sda) and character devices (streams: terminals /dev/tty, the null sink /dev/null)
+OK   the major-minor census (banked HLW ch.3): the device file carries a MAJOR number (which driver: e.g. 8 for sd the SCSI disk family) and a MINOR number (which instance/partition: sda1 vs sda2 differ in minor) — ls -l shows them where a file size would be
+OK   the dd honesty (banked HLW ch.3): dd if=/dev/zero of=/dev/sdz reads from the zero character device and writes raw to the target — the classic destructive joke (never run it on a real disk) — dd as the honest tool that moves bytes device-to-device without asking what they mean
+OK   the mount census (banked HLW ch.3 + ch.4 echo): mount grafts a filesystem onto the single tree at a mount point; /etc/fstab records what mounts where with what options; umount flushes; the /proc/mounts live view
+OK   the udev census (banked HLW ch.3): the /dev of old was a static pile of every device that might ever exist; udev builds /dev dynamically at runtime from the devices the kernel actually sees (hotplug events) — the /dev tree is now a live view, the same philosophy as /proc
+
+C. SIGNALS AND THE LOCAL IPC CENSUS (seat 8.3 ground — HLW ch.8 + the TLPI arc, banked)
+============================================================================
+OK   the signal census (OUR OWN table, engine-checked): 5 signals with their honest one-liners — 2 SIGINT the Ctrl-C interrupt (catchable), 9 SIGKILL the uncatchable kill, 15 SIGTERM the polite default of kill(1), 18/19 SIGCONT/SIGSTOP the resume/stop pair (with Ctrl-Z as the catchable SIGTSTP cousin)
+OK   the disposition census: each signal has a DEFAULT ACTION (terminate, core dump, stop, continue, ignore), can be CAUGHT (a handler runs — the cleanup chance), BLOCKED (delayed while the mask holds), or IGNORED — with the two exceptions SIGKILL and SIGSTOP that take none of it
+OK   the kill walk (OUR OWN narration): kill -15 4321 asks the kernel to deliver SIGTERM to process 4321 — if the process has no handler, it terminates; if it has a handler, the handler runs (the cleanup-and-exit pattern); kill -9 4321 skips all of that — the kernel removes the process, no handler consulted
+OK   the local IPC census (banked): 3 families — the pipe (the anonymous one-way byte stream wired by |), the FIFO (a pipe with a name, openable by any process), the unix domain socket (bidirectional, the local family of the socket API); the honest line: ch.2's thread-IPC ground returns as the user-space craft
+OK   the pipeline trace (OUR OWN, engine-priced): cat data.txt | grep -c word — the shell creates the pipe, forks both children, wires cat's stdout to the write end and grep's stdin to the read end; a 4,096-byte data file flows through the kernel buffer in 1 pipe write (fits the ~64-KB capacity); grep counts 7 matches, prints 7 to ITS stdout, exits 0; the pipeline's exit status is the LAST command's (the shell honesty)
+
+D. THE WINDOWS POLE (seat 8.4 ground — OSC 10e ch.21, banked)
+============================================================================
+OK   the design-principles census (banked 21.2): the Windows layers — the HAL (hardware abstraction), the kernel, the executive (the object manager, process manager, VM manager, I/O manager, security reference monitor), the environment subsystems; the hybrid honesty (a microkernel-inspired layering, a monolithic delivery)
+OK   the registry census (banked 21.2/21.4): the registry is the centralised configuration store — the tree with the five roots (HKEY_CLASSES_ROOT, HKEY_CURRENT_USER, HKEY_LOCAL_MACHINE, HKEY_USERS, HKEY_CURRENT_CONFIG), keys and values, against the Unix answer of scattered text files in /etc (the two-pole contrast of 8.1's single tree)
+OK   the NTFS census (banked 21.4 + the 7.4 bridge): NTFS is a journaling filesystem — the Master File Table (MFT) as the inode census's cousin, one row per file with the small-file win (the record holds the data directly when it fits); the metadata journaling and the recoverability bridge back to 7.4's durability ledger
+OK   the terminal-services census (banked 21.6): Windows Terminal Services / fast user switching — the session-based architecture; against the Unix multi-seat honesty; the remote-desktop line
+OK   the two-pole ledger (OUR OWN recap): Unix — everything is a file, the single tree, text configuration, small tools piped; Windows — the object namespace, the registry, the graphical subsystem, the API surface — TWO disciplined answers to the same manager problems, priced as the syllabus's other pole
+
+E. QUIZ KEYS (pinned, banked-disjoint)
+============================================================================
+OK   the five pinned keys are pairwise distinct within the chapter: 8.1 [2,0,1,4,3], 8.2 [3,0,4,2,1], 8.3 [1,0,2,4,3], 8.4 [4,1,2,0,3], 8.R [0,1,2,3,4]
+OK   the pinned keys are disjoint from the 124 banked CS tuples (OS ch.1-7 + CF + DLD) — banked 124, collisions []
+
+ALL GREEN

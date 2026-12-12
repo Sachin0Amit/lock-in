@@ -1,0 +1,2522 @@
+1.4
+
+ANALYSIS OF ALGORITHMS
+
+AS people gain experience using computers, they use them to solve difficult problems or to process large amounts of data and are invariably led to questions like these:
+How long will my program take?
+Why does my program run out of memory?
+You certainly have asked yourself these questions, perhaps when rebuilding a music or
+photo library, installing a new application, working with a large document, or working with a large amount of experimental data. The questions are much too vague to
+be answered precisely—the answers depend on many factors such as properties of the
+particular computer being used, the particular data being processed, and the particular
+program that is doing the job (which implements some algorithm). All of these factors
+leave us with a daunting amount of information to analyze.
+Despite these challenges, the path to developing useful answers to these basic questions is often remarkably straightforward, as you will see in this section. This process is
+based on the scientific method, the commonly accepted body of techniques used by scientists to develop knowledge about the natural world. We apply mathematical analysis
+to develop concise models of costs and do experimental studies to validate these models.
+
+Scientific method
+
+The very same approach that scientists use to understand the
+natural world is effective for studying the running time of programs:
+■ Observe some feature of the natural world, generally with precise measurements.
+■ Hypothesize a model that is consistent with the observations.
+■ Predict events using the hypothesis.
+■ Verify the predictions by making further observations.
+■ Validate by repeating until the hypothesis and observations agree.
+One of the key tenets of the scientific method is that the experiments we design must
+be reproducible, so that others can convince themselves of the validity of the hypothesis.
+Hypotheses must also be falsifiable, so that we can know for sure when a given hypothesis is wrong (and thus needs revision). As Einstein famously is reported to have said
+(“No amount of experimentation can ever prove me right; a single experiment can prove
+me wrong”), we can never know for sure that any hypothesis is absolutely correct; we
+can only validate that it is consistent with our observations.
+
+172
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+173
+
+Observations Our first challenge is to determine how to make quantitative measurements of the running time of our programs. This task is far easier than in the natural sciences. We do not have to send a rocket to Mars or kill laboratory animals or split
+an atom—we can simply run the program. Indeed, every time you run a program, you
+are performing a scientific experiment that relates the program to the natural world
+and answers one of our core questions: How long will my program take?
+Our first qualitative observation about most programs is that there is a problem size
+that characterizes the difficulty of the computational task. Normally, the problem size
+is either the size of the input or the value of a command-line argument. Intuitively, the
+running time should increase with problem size, but the question of by how much it
+increases naturally comes up every time we develop and run a program.
+Another qualitative observation for many programs is that the running time is relatively insensitive to the input itself; it depends primarily on the problem size. If this
+relationship does not hold, we need to take steps to better understand and perhaps
+better control the running time’s sensitivity to the input. But it does often hold, so we
+now focus on the goal of better quantifying the relationship between problem size and
+running time.
+Example. As a running example, we will work with the program ThreeSum shown
+here, which counts the number of triples in a file of N integers that sum to 0 (assuming that overflow plays no role). This
+computation may seem contrived to you,
+public class ThreeSum
+but it is deeply related to numerous fun{
+damental computational tasks (for exampublic static int count(int[] a)
+ple, see Exercise 1.4.26). As a test input,
+{ // Count triples that sum to 0.
+int N = a.length;
+consider the file 1Mints.txt from the
+int cnt = 0;
+booksite, which contains 1 million ranfor (int i = 0; i < N; i++)
+domly generated int values. The second,
+for (int j = i+1; j < N; j++)
+for (int k = j+1; k < N; k++)
+eighth, and tenth entries in 1Mints.txt
+if (a[i] + a[j] + a[k] == 0)
+sum to 0. How many more such triples
+cnt++;
+are there in the file? ThreeSum can tell us,
+return cnt;
+}
+but can it do so in a reasonable amount
+public static void main(String[] args)
+of time? What is the relationship between
+{
+the problem size N and running time
+int[] a = In.readInts(args[0]);
+for ThreeSum? As a first experiment, try
+StdOut.println(count(a));
+}
+running ThreeSum on your computer
+}
+for the files 1Kints.txt, 2Kints.txt,
+4Kints.txt, and 8Kints.txt on the
+Given N, how long will this program take?
+
+174
+
+CHAPTER 1
+
+% more 1Mints.txt
+324110
+-442472
+626686
+-157678
+508681
+123414
+-77867
+155091
+129801
+287381
+604242
+686904
+-247109
+77867
+982455
+-210707
+-922943
+-738817
+85168
+855430
+...
+
+■
+
+Fundamentals
+
+booksite that contain the first 1,000, 2,000, 4,000, and 8,000 integers
+from 1Mints.txt, respectively. You can quickly determine that there are
+70 triples that sum to 0 in 1Kints.txt and that there are 528 triples that
+sum to 0 in 2Kints.txt. The program takes substantially more time
+to determine that there are 4,039 triples that sum to 0 in 4Kints.txt,
+and as you wait for the program to finish for 8Kints.txt, you will find
+yourself asking the question How long will my program take ? As you will
+see, answering this question for this program turns out to be easy. Indeed, you can often come up with
+a fairly accurate prediction while % java ThreeSum 1000 1Kints.txt
+the program is running.
+
+Stopwatch. Reliably measuring
+the exact running time of a given
+program can be difficult. Fortunately, we are usually happy with
+estimates. We want to be able to
+distinguish programs that will
+finish in a few seconds or a few
+minutes from those that might
+require a few days or a few months or more, and
+we want to know when one program is twice as
+fast as another for the same task. Still, we need
+accurate measurements to generate experimental
+data that we can use to formulate and to check
+the validity of hypotheses about the relationship
+between running time and problem size. For this
+purpose, we use the Stopwatch data type shown
+on the facing page. Its elapsedTime() method
+returns the elapsed time since it was created, in
+seconds. The implementation is based on using
+the Java system’s currentTimeMillis() method,
+which gives the current time in milliseconds, to
+save the time when the constructor is invoked,
+then uses it again to compute the elapsed time
+when elapsedTime() is invoked.
+
+tick tick tick
+
+70
+% java ThreeSum 2000 2Kints.txt
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+
+528
+% java ThreeSum 4000 4Kints.txt
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+tick tick tick tick tick tick tick tick
+
+4039
+Observing the running time of a program
+
+1.4
+
+API
+
+■
+
+Analysis of Algorithms
+
+public class Stopwatch
+
+double
+
+Stopwatch()
+
+create a stopwatch
+
+elapsedTime()
+
+return elapsed time since creation
+
+typical client
+
+public static void main(String[] args)
+{
+int N = Integer.parseInt(args[0]);
+int[] a = new int[N];
+for (int i = 0; i < N; i++)
+a[i] = StdRandom.uniform(-1000000, 1000000);
+Stopwatch timer = new Stopwatch();
+int cnt = ThreeSum.count(a);
+double time = timer.elapsedTime();
+StdOut.println(cnt + " triples " + time);
+}
+
+application
+
+% java Stopwatch 1000
+51 triples 0.488 seconds
+% java Stopwatch 2000
+516 triples 3.855 seconds
+
+implementation
+
+public class Stopwatch
+{
+private final long start;
+public Stopwatch()
+{ start = System.currentTimeMillis();
+
+}
+
+public double elapsedTime()
+{
+long now = System.currentTimeMillis();
+return (now - start) / 1000.0;
+}
+}
+
+An abstract data type for a stopwatch
+
+175
+
+176
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Analysis of experimental data. The program DoublingTest on the facing page is a
+more sophisticated Stopwatch client that produces experimental data for ThreeSum. It
+generates a sequence of random input arrays, doubling the array size at each step, and
+prints the running times of ThreeSum.count() for each input size. These experiments
+are certainly reproducible—you can also run them on your own computer, as many
+times as you like. When you run DoublingTest, you will find yourself in a predictionverification cycle: it prints several lines very quickly, but then slows down considerably.
+Each time it prints a line, you find yourself wondering how long it will be until it prints
+the next line. Of course, since you have a different computer from ours, the actual running times that you get are likely to be different from those shown for our computer.
+Indeed, if your computer is twice as fast as ours, your running times will be about half
+ours, which leads immediately to the well-founded hypothesis that running times on
+different computers are likely to differ by a constant factor. Still, you will find yourself
+asking the more detailed question How long will my program take, as a function of the
+input size? To help answer this question, we plot the data. The diagrams at the bottom of
+the facing page show the result of plotting the data, both on a normal and on a log-log
+scale, with the problem size N on the x-axis and the running time T(N ) on the y-axis.
+The log-log plot immediately leads to a hypothesis about the running time—the data
+fits a straight line of slope 3 on the log-log plot. The equation of such a line is
+lg(T(N )) = 3 lg N + lg a
+(where a is a constant) which is equivalent to
+T(N ) = a N 3
+the running time, as a function of the input size, as desired. We can use one of our data
+points to solve for a—for example, T(8000) = 51.1 = a 8000 3, so a = 9.9810 –11—and
+then use the equation
+T(N ) = 9.9810 –11 N 3
+to predict running times for large N. Informally, we are checking the hypothesis
+that the data points on the log-log plot fall close to this line. Statistical methods are
+available for doing a more careful analysis to find estimates of a and the exponent
+b, but our quick calculations suffice to estimate running time for most purposes. For
+example, we can estimate the running time on our computer for N = 16,000 to be
+about 9.9810 –11 16000 3 = 408.8 seconds, or about 6.8 minutes (the actual time was
+409.3 seconds). While waiting for your computer to print the line for N = 16,000 in
+DoublingTest, you might use this method to predict when it will finish, then check the
+result by waiting to see if your prediction is true.
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+program to perform experiments
+
+177
+
+results of experiments
+
+public class DoublingTest
+{
+public static double timeTrial(int N)
+{ // Time ThreeSum.count() for N random 6-digit ints.
+int MAX = 1000000;
+int[] a = new int[N];
+for (int i = 0; i < N; i++)
+a[i] = StdRandom.uniform(-MAX, MAX);
+Stopwatch timer = new Stopwatch();
+int cnt = ThreeSum.count(a);
+return timer.elapsedTime();
+}
+
+% java DoublingTest
+250
+0.0
+500
+0.0
+1000
+0.1
+2000
+0.8
+4000
+6.4
+8000 51.1
+...
+
+public static void main(String[] args)
+{ // Print table of running times.
+for (int N = 250; true; N += N)
+{ // Print time for problem size N.
+double time = timeTrial(N);
+StdOut.printf("%7d %5.1f\n", N, time);
+}
+}
+}
+
+standard plot
+
+log-log plot
+
+50
+
+51.2
+25.6
+12.8
+6.4
+
+lg(T(N))
+
+running time T(N)
+
+40
+
+straight line
+of slope 3
+
+30
+
+20
+
+3.2
+1.6
+.8
+.4
+
+10
+
+.2
+.1
+
+1K
+
+2K
+
+4K
+problem size N
+
+8K
+
+Analysis of experimental data (the running time of ThreeSum.count())
+
+1K
+
+2K 4K
+lgN
+
+8K
+
+178
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+So far, this process mirrors the process scientists use when trying to understand
+properties of the real world. A straight line in a log-log plot is equivalent to the hypothesis that the data fits the equation T(N ) = a N b . Such a fit is known as a power law.
+A great many natural and synthetic phenomena are described by power laws, and it is
+reasonable to hypothesize that the running time of a program does, as well. Indeed, for
+the analysis of algorithms, we have mathematical models that strongly support this and
+similar hypotheses, to which we now turn.
+
+Mathematical models In the early days of computer science, D. E. Knuth postulated that, despite all of the complicating factors in understanding the running times of
+our programs, it is possible, in principle, to build a mathematical model to describe the
+running time of any program. Knuth’s basic insight is simple: the total running time of
+a program is determined by two primary factors:
+■ The cost of executing each statement
+■ The frequency of execution of each statement
+The former is a property of the computer, the Java compiler and the operating system;
+the latter is a property of the program and the input. If we know both for all instructions in the program, we can multiply them together and sum for all instructions in the
+program to get the running time.
+The primary challenge is to determine the frequency of execution of the statements.
+Some statements are easy to analyze: for example, the statement that sets cnt to 0 in
+ThreeSum.count() is executed exactly once. Others require higher-level reasoning: for
+example, the if statement in ThreeSum.count() is executed precisely
+N (N1)(N2)/6
+times (the number of ways to pick three different numbers from the input array—see
+Exercise 1.4.1). Others depend on the input data: for example the number of times the
+instruction cnt++ in ThreeSum.count() is executed is precisely the number of triples
+that sum to 0 in the input, which could range from 0 of them to all of them. In the case
+of DoublingTest, where we generate the numbers randomly, it is possible to do a probabilistic analysis to determine the expected value of this quantity (see Exercise 1.4.40).
+
+Tilde approximations. Frequency analyses of this sort can lead to complicated and
+lengthy mathematical expressions. For example, consider the count just considered of
+the number of times the if statement in ThreeSum is executed:
+N (N1)(N2)/6 = N 3/6  N 2/2  N/3
+
+1.4
+
+As is typical in such expressions, the terms after
+the leading term are relatively small (for example, when N = 1,000 the value of  N 2/2  N/3
+499,667 is certainly insignificant by comparison with N 3/6  166,666,667). To allow us
+to ignore insignificant terms and therefore substantially simplify the mathematical formulas
+that we work with, we often use a mathematical device known as the tilde notation (~). This
+notation allows us to work with tilde approximations, where we throw away low-order terms
+that complicate formulas and represent a negligible contribution to values of interest:
+Definition. We write ~f (N ) to represent
+
+any function that, when divided by f (N ),
+approaches 1 as N grows, and we write
+g(N ) ~ f (N ) to indicate that g(N )/f (N )
+approaches 1 as N grows.
+
+order of growth
+description
+
+function
+
+constant
+
+1
+
+logarithmic
+
+log N
+
+linear
+
+N
+
+linearithmic
+
+N log N
+
+quadratic
+
+N2
+
+cubic
+
+N3
+
+exponential
+
+2N
+
+Commonly encountered
+order-of-growth functions
+
+■
+
+179
+
+Analysis of Algorithms
+
+N 3/6
+
+N (N 1)(N 2)/6
+
+166,666,667
+
+166,167,000
+N
+
+1,000
+Leading-term approximation
+
+function
+
+tilde
+approximation
+
+order
+of growth
+
+N 3/6  N 2/2  N/3
+
+~ N 3/6
+
+N3
+
+N 2/2  N/2
+
+~ N 2/2
+
+N2
+
+lg N + 1
+
+~ lg N
+
+lg N
+
+3
+
+~3
+
+1
+
+Typical tilde approximations
+
+For example, we use the approximation ~N 3/6 to describe the number of times the if statement in
+ThreeSum is executed, since N 3/6  N 2/2  N/3 divided by N 3/6 approaches 1 as N grows. Most often, we work with tilde approximations of the form
+g (N) ~af (N ) where f (N ) = N b (log N ) c with a, b, and c
+constants and refer to f (N ) as the order of growth of g (N ).
+When using the logarithm in the order of growth, we generally do not specify the base, since the constant a can absorb
+that detail. This usage covers the relatively few functions
+that are commonly encountered in studying the order of
+growth of a program’s running time shown in the table at
+left (with the exception of the exponential, which we defer
+to CONTEXT). We will describe these functions in more detail and briefly discuss why they appear in the analysis of
+algorithms after we complete our treatment of ThreeSum.
+
+180
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Approximate running time. To follow through on Knuth’s approach to develop a
+mathematical expression for the total running time of a Java program, we can (in principle) study our Java compiler to find the number of machine instructions corresponding to each Java instruction and study our machine specifications to find the time of
+execution of each of the machine instructions, to produce a grand total. This process,
+for ThreeSum, is briefly summarized on the facing page. We classify blocks of Java statements by their frequency of execution, develop leading-term approximations for the
+frequencies, determine the cost of each statement, and then compute a total. Note that
+some frequencies may depend on the input. In this case, the number of times cnt++
+is executed certainly depends on the input—it is the number of triples that sum to 0,
+and could range from 0 to ~N 3/6. We stop short of exhibiting the details (values of the
+constants) for any particular system, except to highlight that by using constant values t0,
+t1, t2, ... for the time taken by the blocks of statements, we are assuming that each block
+of Java statements corresponds to machine instructions that require a specified fixed
+amount of time. A key observation from this exercise is to note that only the instructions that are executed the most frequently play a role in the final total—we refer to
+these instructions as the inner loop of the program. For ThreeSum, the inner loop is the
+statements that increment k and test that it is less than N and the statements that test
+whether the sum of three given numbers is 0 (and possibly the statement that implements the count, depending on the input). This behavior is typical: the running times
+of a great many programs depend only on a small subset of their instructions.
+Order-of-growth hypothesis. In summary, the experiments on page 177 and the mathematical model on page 181 both support the following hypothesis:
+Property A. The order of growth of the running time of ThreeSum (to compute the
+
+number of triples that sum to 0 among N numbers) is N 3.
+Evidence: Let T(N ) be the running time of ThreeSum for N numbers. The math-
+
+ematical model just described suggests that T(N ) ~ aN 3 for some machine-dependent constant a; experiments on many computers (including yours and ours)
+validate that approximation.
+Throughout this book, we use the term property to refer to a hypothesis that needs to
+be validated through experimentation. The end result of our mathematical analysis is
+precisely the same as the end result of our experimental analysis—the running time
+of ThreeSum is ~ a N 3 for a machine-dependent constant a. This match validates both
+the experiments and the mathematical model and also exhibits more insight about the
+
+■
+
+Analysis of Algorithms
+
+public class ThreeSum
+{
+public static int count(int[] a)
+{
+A
+int N = a.length;
+int cnt = 0;
+1
+
+for (int i = 0; i < N; i++ )
+
+B
+
+for (int j = i+1; j < N; j++ )
+
+C
+D
+E
+
+N
+
+for (int k = j+1; k < N; k++ )
+
+~N 2/ 2
+
+if (a[i] + a[j] + a[k] == 0)
+cnt++;
+
+~N 3/ 6
+x
+
+frequencies of execution
+
+blocks of statements
+
+1.4
+
+return cnt;
+}
+public static void main(String[] args)
+{
+int[] a = In.readInts(args[0]);
+StdOut.println(count(a));
+}
+
+inner
+loop
+
+}
+
+Anatomy of a program’s statement execution frequencies
+
+statement
+block
+
+time in
+seconds
+
+frequency
+
+total time
+
+E
+
+t0
+
+x (depends on input)
+
+t0 x
+
+D
+
+t1
+
+N 3/6  N 2/2  N/3
+
+t1 (N 3/6  N 2/2  N/3)
+
+C
+
+N 2/2  N/2
+
+B
+
+t2
+t3
+
+N
+
+t2 (N 2/2  N/2)
+t3 N
+
+A
+
+t4
+
+1
+
+t4
+
+grand total
+
+tilde approximation
+order of growth
+
+(t1/6) N 3
+ (t2/2  t1/2) N 2
+ (t1/3  t2/2  t3) N
+ t4  t0 x
+~ (t1 / 6) N 3 (assuming x is small)
+N3
+
+Analyzing the running time of a program (example)
+
+181
+
+182
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+program because it does not require experimentation to determine the exponent. With
+some effort, we could validate the value of a on a particular system as well, though that
+activity is generally reserved for experts in situations where performance is critical.
+
+Analysis of algorithms. Hypotheses such as Property A are significant because they
+relate the abstract world of a Java program to the real world of a computer running it.
+Working with the order of growth allows us to take one further step: to separate a program from the algorithm it implements. The idea that the order of growth of the running time of ThreeSum is N 3 does not depend on the fact that it is implemented in Java
+or that it is running on your laptop or someone else’s cellphone or a supercomputer; it
+depends primarily on the fact that it examines all the different triples of numbers in the
+input. The algorithm that you are using (and sometimes the input model) determines
+the order of growth. Separating the algorithm from the implementation on a particular
+computer is a powerful concept because it allows us to develop knowledge about the
+performance of algorithms and then apply that knowledge to any computer. For example, we might say that ThreeSum is an implementation of the brute-force algorithm
+“compute the sum of all different triples, counting those that sum to 0”—we expect that an
+implementation of this algorithm in any programming language on any computer will
+lead to a running time that is proportional to N 3. In
+fact, much of the knowledge about the performance
+3-sum cost model. When
+of classic algorithms was developed decades ago, but
+studying algorithms to
+that knowledge is still relevant to today’s computers.
+solve the 3-sum problem,
+we count array accesses
+Cost model. We focus attention on properties of al(the number of times an
+gorithms by articulating a cost model that defines the
+array entry is accessed, for
+basic operations used by the algorithms we are studyread or write).
+ing to solve the problem at hand. For example, an appropriate cost model for the 3-sum problem, shown
+at right, is the number of times we access an array
+entry. With this cost model, we can make precise mathematical statements about properties of an algorithm, not just a particular implementation, as follows:
+Proposition B. The brute-force 3-sum algorithm uses ~N 3/2 array accesses to
+
+compute the number of triples that sum to 0 among N numbers.
+Proof: The algorithm accesses each of the 3 numbers for each of the ~N 3/6 triples.
+
+We use the term proposition to refer to mathematical truths about algorithms in terms
+of a cost model. Throughout this book, we study the algorithms that we consider within
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+the framework of a specific cost model. Our intent is to articulate cost models such that
+the order of growth of the running time for a given implementation is the same as the
+order of growth of the cost of the underlying algorithm (in other words, the cost model
+should include operations that fall within the inner loop). We seek precise mathematical results about algorithms (propositions) and also hypotheses about performance
+of implementations (properties) that you can check through experimentation. In this
+case, Proposition B is a mathematical truth that supports the hypothesis stated in
+Property A, which we have validated with experiments, in accordance with the scientific method.
+
+183
+
+184
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Summary. For many programs, developing a mathematical model of running time
+reduces to the following steps:
+■ Develop an input model, including a definition of the problem size.
+■ Identify the inner loop.
+■ Define a cost model that includes operations in the inner loop.
+■ Determine the frequency of execution of those operations for the given input.
+Doing so might require mathematical analysis—we will consider some examples
+in the context of specific fundamental algorithms later in the book.
+If a program is defined in terms of multiple methods, we normally consider the
+methods separately. As an example, consider our example program of Section 1.1,
+BinarySearch.
+Binary search. The input model is the array a[] of size N; the inner loop is the
+statements in the single while loop; the cost model is the compare operation
+(compare the values of two array entries); and the analysis, discussed in Section
+1.1 and given in full detail in Proposition B in Section 3.1, shows that the number of compares is at most lg N  1.
+Whitelist. The input model is the N numbers in the whitelist and the M numbers
+on standard input where we assume M >> N; the inner loop is the statements in
+the single while loop; the cost model is the compare operation (inherited from
+binary search); and the analysis is immediate given the analysis of binary search—
+the number of compares is at most M (lg N  1).
+Thus, we draw the conclusion that the order of growth of the running time of the
+whitelist computation is at most M lg N , subject to the following considerations:
+■ If N is small, the input-output cost might dominate.
+■ The number of compares depends on the input—it lies between ~M and ~M
+lg N, depending on how many of the numbers on standard input are in the
+whitelist and on how long the binary search takes to find the ones that are (typically it is ~M lg N ).
+■ We are assuming that the cost of Arrays.sort() is small compared to M lg N.
+Arrays.sort() implements the mergesort algorithm, and in Section 2.2, we
+will see that the order of growth of the running time of mergesort is N log N
+(see Proposition G in chapter 2), so this assumption is justified.
+Thus, the model supports our hypothesis from Section 1.1 that the binary search algorithm makes the computation feasible when M and N are large. If we double the length
+of the standard input stream, then we can expect the running time to double; if we
+double the size of the whitelist, then we can expect the running time to increase only
+slightly.
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+Developing MATHEMATICal models for the analysis of algorithms is a fruitful area
+of research that is somewhat beyond the scope of this book. Still, as you will see with
+binary search, mergesort, and many other algorithms, understanding certain mathematical models is critical to understanding the efficiency of fundamental algorithms,
+so we often present details and/or quote the results of classic studies. When doing so, we
+encounter various functions and approximations that are widely used in mathematical analysis. For reference, we summarize some of this information in the tables below.
+description
+
+notation
+
+definition
+
+floor
+
+⎣x⎦
+
+largest integer not greater than x
+
+ceiling
+
+⎡x⎤
+
+smallest integer not smaller than x
+
+natural logarithm
+
+ln N
+
+log e N (x such that e x = N)
+
+binary logarithm
+
+lg N
+
+log 2 N (x such that 2x = N)
+
+integer
+binary logarithm
+
+⎣lg N⎦
+
+harmonic numbers
+
+HN
+
+1  1/2  1/3  1/4  . . .  1/N
+
+factorial
+
+N!
+
+1234... N
+
+largest integer not greater than lg N
+(# bits in binary representation of N ) – 1
+
+Commonly encountered functions in the analysis of algorithms
+
+description
+
+approximation
+
+harmonic sum
+
+HN = 1  1/2  1/3  1/4  . . .  1/N ~ ln N
+
+triangular sum
+
+1  2  3  4  . . .  N ~ N 2/2
+
+geometric sum
+
+1  2  4  8  . . .  N = 2N – 1 ~ 2N when N = 2n
+
+Stirling’s
+approximation
+
+lg N ! = lg 1  lg 2  lg 3  lg 4  . . .  lg N ~ N lg N
+
+binomial
+coefficients
+
+( Nk ) ~ N /k! when k is a small constant
+
+exponential
+
+(1 – 1/x) x ~ 1/e
+
+k
+
+Useful approximations for the analysis of algorithms
+
+185
+
+186
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Order-of-growth classifications We use just a few structural primitives (statements, conditionals, loops, nesting, and method calls) to implement algorithms, so very
+often the order of growth of the cost is one of just a few functions of the problem size N.
+These functions are summarized in the table on the facing page, along with the names
+that we use to refer to them, typical code that leads to each function, and examples.
+Constant. A program whose running time’s order of growth is constant executes a
+fixed number of operations to finish its job; consequently its running time does not
+depend on N. Most Java operations take constant time.
+Logarithmic. A program whose running time’s order of growth is logarithmic is barely
+slower than a constant-time program. The classic example of a program whose running
+time is logarithmic in the problem size is binary search (see BinarySearch on page 47).
+The base of the logarithm is not relevant with respect to the order of growth (since all
+logarithms with a constant base are related by a constant factor), so we use log N when
+referring to order of growth.
+Linear. Programs that spend a constant amount of time processing each piece of input
+data, or that are based on a single for loop, are quite common. The order of growth of
+such a program is said to be linear —its running time is proportional to N.
+Linearithmic. We use the term linearithmic to describe programs whose running time
+for a problem of size N has order of growth N log N. Again, the base of the logarithm
+is not relevant with respect to the order of growth. The prototypical examples of linearithmic algorithms are Merge.sort() (see Algorithm 2.4) and Quick.sort() (see
+Algorithm 2.5).
+Quadratic. A typical program whose running time has order of growth N 2 has
+two nested for loops, used for some calculation involving all pairs of N elements.
+The elementary sorting algorithms Selection.sort() (see Algorithm 2.1) and
+Insertion.sort() (see Algorithm 2.2) are prototypes of the programs in this
+classification.
+Cubic. A typical program whose running time has order of growth N 3 has three nested
+for loops, used for some calculation involving all triples of N elements. Our example
+for this section, ThreeSum, is a prototype.
+Exponential. In ChAPter 6 (but not until then!) we will consider programs whose
+running times are proportional to 2N or higher. Generally, we use the term exponential
+to refer to algorithms whose order of growth is b N for any constant b > 1, even though
+different values of b lead to vastly different running times. Exponential algorithms are
+extremely slow—you will never run one of them to completion for a large problem.
+Still, exponential algorithms play a critical role in the theory of algorithms because
+
+1.4
+
+description
+
+order of
+growth
+
+constant
+
+1
+
+logarithmic
+
+log N
+
+linear
+
+N
+
+linearithmic
+
+N log N
+
+quadratic
+
+N2
+
+■
+
+typical code framework
+
+a = b + c;
+
+[ see page 47 ]
+
+double max = a[0];
+for (int i = 1; i < N; i++)
+if (a[i] > max) max = a[i];
+
+[ see Algorithm 2.4 ]
+
+for (int i = 0; i < N; i++)
+for (int j = i+1; j < N; j++)
+if (a[i] + a[j] == 0)
+cnt++;
+
+Analysis of Algorithms
+
+description
+
+example
+
+statement
+
+add two
+numbers
+
+divide in
+half
+
+binary
+search
+
+loop
+
+find the
+maximum
+
+divide and
+conquer
+
+mergesort
+
+double
+loop
+
+check all
+pairs
+
+triple loop
+
+check all
+triples
+
+exhasutive
+search
+
+check all
+subsets
+
+for (int i = 0; i < N; i++)
+for (int j = i+1; j < N; j++)
+
+cubic
+
+N3
+
+exponential
+
+2N
+
+for (int k = j+1; k < N; k++)
+if (a[i] + a[j] + a[k] == 0)
+cnt++;
+
+[ see chapter 6 ]
+
+Summary of common order-of-growth hypotheses
+
+187
+
+188
+
+CHAPTER 1
+
+Fundamentals
+
+■
+
+there exists a large class of problems for which it seems that an exponential algorithm
+is the best possible choice.
+
+rit
+
+ea
+
+lin
+
+ea
+
+lin
+
+r
+
+hm
+
+ic
+
+tic
+
+dra
+
+time
+
+qua
+
+cubi
+
+c
+
+exponential
+
+time
+
+lin
+ea
+
+rit
+h
+lin mic
+ea
+r
+
+These classifications are the most common, but certainly not a complete set. The
+order of growth of an algorithm’s cost might be N 2 log N or N 3/2 or some similar function. Indeed, the detailed analysis of algorithms
+standard plot
+can require the full gamut of mathematical tools
+exponential
+500T
+cubic
+that have been developed over the centuries.
+quadratic
+A great many of the algorithms that we consider have straightforward performance characteristics that can be accurately described by one
+of the orders of growth that we have considered.
+Accordingly, we can usually work with specific
+propositions with a cost model, such as mergesort
+200T
+uses between ½ N lg N and N lg N compares that
+immediately imply hypotheses (properties) such
+as the order of growth of mergesort’s running time
+100T
+logarithmic
+constant is linearithmic. For economy, we abbreviate such
+a statement to just say mergesort is linearithmic.
+The plots at left indicate the importance of
+100K
+200K
+500K
+problem size
+the order of growth in practice. The x-axis is
+log-log plot
+the problem size; the y-axis is the running time.
+512T
+These charts make plain that quadratic and cubic
+algorithms are not feasible for use on large problems. As it turns out, several important problems have natural solutions that are quadratic
+64T
+but clever algorithms that are linearithmic. Such
+algorithms (including mergesort) are critically
+important in practice because they enable us to
+address problem sizes far larger than could be
+8T
+addressed with quadratic solutions. Naturally, we
+4T
+therefore focus in this book on developing loga2T
+rithmic, linear, and linearithmic algorithms for
+logarithmic
+T
+fundamental problems.
+constant
+1K
+
+2K
+
+4K
+
+8K
+problem size
+
+Typical orders of growth
+
+512K
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+189
+
+Designing faster algorithms
+
+One of the primary reasons to study the order of
+growth of a program is to help design a faster algorithm to solve the same problem. To
+illustrate this point, we consider next a faster algorithm for the 3-sum problem. How
+can we devise a faster algorithm, before even embarking on the study of algorithms?
+The answer to this question is that we have discussed and used two classic algorithms,
+mergesort and binary search, have introduced the facts that the mergesort is linearithmic and binary search is logarithmic. How can we take advantage of these algorithms
+to solve the 3-sum problem?
+
+Warmup: 2-sum. Consider the easier problem of determining the number of pairs of
+integers in an input file that sum to 0. To simplify the discussion, assume also that the
+integers are distinct. This problem is easily solved in quadratic time by deleting the k
+loop and a[k] from ThreeSum.count(), leaving a double loop that examines all pairs,
+as shown in the quadratic entry in the table on page 187 (we refer to such an implementation as TwoSum). The implementation below shows how mergesort and binary search
+(see page 47) can serve as a basis for a linearithmic solution to the 2-sum problem. The
+improved algorithm is based on the fact that an entry a[i] is one of a pair that sums to
+0 if and only if the value -a[i] is in the array (and a[i] is not zero). To solve the problem, we sort the array (to enable binary search) and then, for every entry a[i] in the array, do a binary search for -a[i] with rank() in BinarySearch. If the result is an index
+j with j > i, we increment the count.
+This succinct test covers three cases:
+import java.util.Arrays;
+■ An unsuccessful binary search republic class TwoSumFast
+{
+turns -1, so we do not increment
+public static int count(int[] a)
+the count.
+{ // Count pairs that sum to 0.
+■ If the binary search reArrays.sort(a);
+int N = a.length;
+turns j > i, we have
+int cnt = 0;
+a[i] + a[j] = 0, so we increfor (int i = 0; i < N; i++)
+ment the count.
+if (BinarySearch.rank(-a[i], a) > i)
+■ If the binary search returns j
+cnt++;
+return cnt;
+between 0 and i, we also have
+}
+a[i] + a[j] = 0 but do not
+public static void main(String[] args)
+increment the count, to avoid
+{
+double counting.
+int[] a = In.readInts(args[0]);
+StdOut.println(count(a));
+The result of the computation is precise}
+ly the same as the result of the quadratic
+}
+algorithm, but it takes much less time.
+The running time of the mergesort is Linearithmic solution to the 2-sum problem
+
+190
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+proportional to N log N, and the N binary searches each take time proportional to log
+N, so the running time of the whole algorithm is proportional to N log N. Developing
+a faster algorithm like this is not merely an academic exercise—the faster algorithm
+enables us to address much larger problems. For example, you are likely to be able to
+solve the 2-sum problem for 1 million integers (1Mints.txt) in a reasonable amount
+of time on your computer, but you would have to wait quite a long time to do it with
+the quadratic algorithm (see Exercise 1.4.41).
+
+Fast algorithm for 3-sum. The very same idea is effective for the 3-sum problem.
+Again, assume also that the integers are distinct. A pair a[i] and a[j] is part of a triple
+that sums to 0 if and only if the value -(a[i] + a[j]) is in the array (and not a[i] or
+a[j]). The code below sorts the array, then does N (N1)/ 2 binary searches that each
+take time proportional to log N, for a total running time proportional to N 2 log N. Note
+that in this case the cost of the sort is insignificant. Again, this solution enables us to address much larger problems (see Exercise 1.4.42). The plots in the figure at the bottom
+of the next page show the disparity in costs among these four algorithms for problem
+sizes in the range we have considered. Such differences certainly motivate the search for
+faster algorithms.
+Lower bounds. The table on page 191 summarizes the discussion of this section. An interesting question immediately arises: Can we find algorithms for the 2-sum and 3-sum
+problems that are substantially
+faster than TwoSumFast and
+import java.util.Arrays;
+ThreeSumFast
+? Is there a linear
+public class ThreeSumFast
+{
+algorithm for 2-sum or a lineapublic static int count(int[] a)
+rithmic algorithm for 3-sum?
+{ // Count triples that sum to 0.
+The answer to this question is no
+Arrays.sort(a);
+int N = a.length;
+for 2-sum (under a model that
+int cnt = 0;
+counts and allows only comparifor (int i = 0; i < N; i++)
+sons of linear or quadratic funcfor (int j = i+1; j < N; j++)
+if (BinarySearch.rank(-a[i]-a[j], a) > j)
+tions of the numbers) and no one
+cnt++;
+knows for 3-sum, though experts
+return cnt;
+believe that the best possible al}
+gorithm for 3-sum is quadratic.
+public static void main(String[] args)
+The idea of a lower bound on the
+{
+int[] a = In.readInts(args[0]);
+order of growth of the worst-case
+StdOut.println(count(a));
+running time for all possible al}
+}
+gorithms to solve a problem is a
+very powerful one, which we will
+N 2 lg N solution to the 3-sum problem
+
+1.4
+
+■
+
+revisit in detail in Section 2.2 in the context of sorting. Nontrivial lower bounds are difficult to establish, but very helpful
+in guiding our search for efficient algorithms.
+
+191
+
+Analysis of Algorithms
+
+algorithm
+
+order of growth
+of running time
+
+TwoSum
+
+N2
+
+TwoSumFast
+N log N
+The examples in this section set the stage for our treatThreeSum
+ment of algorithms in this book. Throughout the book, our
+N3
+strategy for addressing new problems is the following:
+ThreeSumFast
+N 2 log N
+■ Implement and analyze a straighforward solution to
+Summary of running times
+the problem. We usually refer to such solutions, like
+ThreeSum and TwoSum, as the brute-force solution.
+■ Examine algorithmic improvements, usually designed
+to reduce the order of growth of the running time, such as TwoSumFast and
+ThreeSumFast.
+■ Run experiments to validate the hypotheses that the new algorithms are faster.
+In many cases, we examine several algorithms for the same problem, because running
+time is only one consideration when choosing an algorithm for a practical problem. We
+will develop this idea in detail in the context of fundamental problems throughout the
+book.
+
+N2
+
+100
+
+N 3/2
+
+1000
+
+N 2 lgN
+
+80
+
+60
+
+TwoSum
+40
+
+20
+
+array accesses (millions)
+
+array accesses (thousands)
+
+ThreeSum
+800
+
+600
+
+400
+
+200
+
+ThreeSumFast
+
+TwoSumFast
+4N lgN
+1K
+
+2K
+
+4K
+problem size N
+
+8K
+
+1K
+
+2K
+
+4K
+problem size N
+
+Costs of algorithms to solve the 2-sum and 3-sum problems
+
+8K
+
+192
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Doubling ratio experiments The following is a simple and effective shortcut for
+predicting performance and for determining the approximate order of growth of the
+running time of any program:
+■ Develop an input generator that produces inputs that model the inputs expected
+in practice (such as the random integers in timeTrial() in DoublingTest.
+■ Run the program DoublingRatio given below, a modification of DoublingTest
+that calculates the ratio of each running time with the previous.
+■ Run until the ratios approach a limit 2b.
+This test is not effective if the ratios do not approach a limiting value, but they do for
+many, many programs, implying the following conclusions:
+■ The order of growth of the running time is approximately N b.
+■ To predict running times, multiply the last observed running time by 2b and
+double N, continuing as long as desired. If you want to predict for an input size
+that is not a power of 2 times N, you can adjust ratios accordingly (see Exercise
+1.4.9).
+As illustrated below, the ratio for ThreeSum is about 8 and we can predict the running
+times for N = 16,000, 32,000, 64,000 to be 408.8, 3270.4, 26163.2 seconds, respectively,
+just by successively multiplying the last time for 8,000 (51.1) by 8.
+
+program to perform experiments
+public class DoublingRatio
+{
+public static double timeTrial(int N)
+// same as for DoublingTest (page 177)
+public static void main(String[] args)
+{
+double prev = timeTrial(125);
+for (int N = 250; true; N += N)
+{
+double time = timeTrial(N);
+StdOut.printf("%6d %7.1f ", N, time);
+StdOut.printf("%5.1f\n", time/prev);
+prev = time;
+}
+}
+}
+
+results of experiments
+% java DoublingRatio
+250
+0.0
+2.7
+500
+0.0
+4.8
+1000
+0.1
+6.9
+2000
+0.8
+7.7
+4000
+6.4
+8.0
+8000
+51.1
+8.0
+
+predictions
+16000
+408.8
+32000 3270.4
+64000 26163.2
+
+8.0
+8.0
+8.0
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+This test is roughly equivalent to the process described on page 176 (run experiments,
+plot values on a log-log plot to develop the hypothesis that the running time is aN b,
+determine the value of b from the slope of the line, then solve for a), but it is simpler to apply. Indeed, you can accurately predict preformance by hand when you run
+DoublingRatio. As the ratio approaches a limit, just multiply by that ratio to fill in later
+values in the table. Your approximate model of the order of growth is a power law with
+the binary logarithm of that ratio as the power.
+Why does the ratio approach a constant? A simple mathematical calculation shows
+that to be the case for all of the common orders of growth just discussed (except
+exponential):
+Proposition C. (Doubling ratio) If T(N) ~ a N b lg N then T(2N)/T(N) ~ 2b .
+Proof: Immediate from the following calculation:
+
+T(2N)/T(N) = a (2N )b lg (2N ) / a N b lg N
+= 2b (1 + lg 2 / lg N )
+~ 2b
+Generally, the logarithmic factor cannot be ignored when developing a mathematical
+model, but it plays a less important role in predicting performance with a doubling
+hypothesis.
+You should consider running doubling ratio experiments for every program that
+you write where performance matters—doing so is a very simple way to estimate the
+order of growth of the running time, perhaps revealing a performance bug where a
+program may turn out to be not as efficient as you might think. More generally, we can
+use hypotheses about the order of growth of the running time of programs to predict
+performance in one of the following ways:
+
+Estimating the feasibility of solving large problems. You need to be able to answer
+this basic question for every program that you write: Will the program be able to process
+this given input data in a reasonable amount of time? To address such questions for a
+large amount of data, we extrapolate by a much larger factor than for doubling, say 10,
+as shown in the fourth column in the table at the bottom of the next page. Whether it is
+an investment banker running daily financial models or a scientist running a program
+to analyze experimental data or an engineer running simulations to test a design, it is
+not unusual for people to regularly run programs that take several hours to complete,
+
+193
+
+194
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+so the table focuses on that situation. Knowing the order of growth of the running time
+of an algorithm provides precisely the information that you need to understand limitations on the size of the problems that you can solve. Developing such understanding is
+the most important reason to study performance. Without it, you are likely have no idea
+how much time a program will consume; with it, you can make a back-of-the-envelope
+calculation to estimate costs and proceed accordingly.
+
+Estimating the value of using a faster computer. You also may be faced with this basic
+question, periodically: How much faster can I solve the problem if I get a faster computer?
+Generally, if the new computer is x times faster than the old one, you can improve your
+running time by a factor of x. But it is usually the case that you can address larger problems with your new computer. How will that change affect the running time? Again, the
+order of growth is precisely the information needed to answer that question.
+A famous rule of thumb known as Moore’s Law implies that you can expect to have a
+computer with about double the speed and double the memory 18 months from now,
+or a computer with about 10 times the speed and 10 times the memory in about 5 years.
+The table below demonstrates that you cannot keep pace with Moore’s Law if you are
+using a quadratic or a cubic algorithm, and you can quickly determine whether that is
+the case by doing a doubling ratio test and checking that the ratio of running times as
+the input size doubles approaches 2, not 4 or 8.
+
+order of growth of time
+
+for a program that takes a few hours for input of size N
+
+description
+
+function
+
+2x
+factor
+
+10x
+factor
+
+predicted time for 10N
+
+predicted time for10N
+on a 10x faster computer
+
+linear
+
+N
+
+2
+
+10
+
+a day
+
+a few hours
+
+linearithmic
+
+N log N
+
+2
+
+10
+
+a day
+
+a few hours
+
+quadratic
+
+N2
+
+4
+
+100
+
+a few weeks
+
+a day
+
+cubic
+
+N3
+
+8
+
+1,000
+
+several months
+
+a few weeks
+
+exponential
+
+2N
+
+2N
+
+2 9N
+
+never
+
+never
+
+Predictions on the basis of order-of-growth function
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+Caveats
+
+There are many reasons that you might get inconsistent or misleading results when trying to analyze program performance in detail. All of them have to do with
+the idea that one or more of the basic assumptions underlying our hypotheses might be
+not quite correct. We can develop new hypotheses based on new assumptions, but the
+more details that we need to take into account, the more care is required in the analysis.
+
+Large constants. With leading-term approximations, we ignore constant coefficients
+in lower-order terms, which may not be justifed. For example, when we approximate
+the function 2 N 2 + c N by ~2 N 2, we are assuming that c is small. If that is not the case
+(suppose that c is 10 3 or 10 6) the approximation is misleading. Thus, we have to be
+sensitive to the possibility of large constants.
+Nondominant inner loop. The assumption that the inner loop dominates may not
+always be correct. The cost model might miss the true inner loop, or the problem size
+N might not be sufficiently large to make the leading term in the mathematical description of the frequency of execution of instructions in the inner loop so much larger
+than lower-order terms that we can ignore them. Some programs have a significant
+amount of code outside the inner loop that needs to be taken into consideration. In
+other words, the cost model may need to be refined.
+Instruction time. The assumption that each instruction always takes the same amount
+of time is not always correct. For example, most modern computer systems use a technique known as caching to organize memory, in which case accessing elements in huge
+arrays can take much longer if they are not close together in the array. You might observe the effect of caching for ThreeSum by letting DoublingTest run for a while. After
+seeming to converge to 8, the ratio of running times may jump to a larger value for large
+arrays because of caching.
+System considerations. Typically, there are many, many things going on in your computer. Java is one application of many competing for resources, and Java itself has many
+options and controls that significantly affect performance. A garbage collector or a justin-time compiler or a download from the internet might drastically affect the results
+of experiments. Such considerations can interfere with the bedrock principle of the
+scientific method that experiments should be reproducible, since what is happening at
+this moment in your computer will never be reproduced again. Whatever else is going
+on in your system should in principle be negligible or possible to control.
+Too close to call. Often, when we compare two different programs for the same task,
+one might be faster in some situations, and slower in others. One or more of the considerations just mentioned could make the difference. There is a natural tendency among
+
+195
+
+196
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+some programmers (and some students) to devote an extreme amount of energy running races to find the “best” implementation, but such work is best left for experts.
+
+Strong dependence on inputs. One of the first assumptions that we made in order to
+determine the order of growth of the program’s running time of a program was that the
+running time should be relatively insensitive to the inputs. When that is not the case, we
+may get inconsistent results or be unable to validate our hypotheses. For example, suppose that we modify ThreeSum to answer the question Does the input have a triple that
+sums to 0 ? by changing it to return a boolean value, replacing cnt++ by return true
+and adding return false as the last statement. The order of growth of the running
+time of this program is constant if the first three integers sum to 0 and cubic if there are
+no such triples in the input.
+Multiple problem parameters. We have been focusing on measuring performance as a
+function of a single parameter, generally the value of a command-line argument or the
+size of the input. However, it is not unusual to have several parameters. A typical example arises when an algorithm involves building a data structure and then performing
+a sequence of operations that use that data structure. Both the size of the data structure
+and the number of operations are parameters for such applications. We have already
+seen an example of this in our analysis of the problem of whitelisting using binary
+search, where we have N numbers in the whitelist and M numbers on standard input
+and a typical running time proportional to M log N.
+Despite all these caveats, understanding the order of growth of the running time of
+each program is valuable knowledge for any programmer, and the methods that we
+have described are powerful and broadly applicable. Knuth’s insight was that we can
+carry these methods through to the last detail in principle to make detailed, accurate
+predictions. Typical computer systems are extremely complex and close analysis is best
+left for experts, but the same methods are effective for developing approximate estimates of the running time of any program. A rocket scientist needs to have some idea
+of whether a test flight will land in the ocean or in a city; a medical researcher needs to
+know whether a drug trial will kill or cure all the subjects; and any scientist or engineer
+using a computer program needs to have some idea of whether it will run for a second
+or for a year.
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+Coping with dependence on inputs For many problems, one of the most significant of the caveats just mentioned is the dependence on inputs, because running
+times can vary widely. The running time of the modification of ThreeSum mentioned
+on the facing page ranges from constant to cubic, depending on the input, so a closer
+analysis is required if we want to predict performance. We briefly consider here some of
+the approaches that are effective and that we will consider for specific algorithms later
+in the book.
+
+Input models. One approach is to more carefully model the kind of input to be processed in the problems that we need to solve. For example, we might assume that the
+numbers in the input to ThreeSum are random int values. This approach is challenging
+for two reasons:
+■ The model may be unrealistic.
+■ The analysis may be extremely difficult, requiring mathematical skills quite beyond those of the typical student or programmer.
+The first of these is the more significant, often because the goal of a computation is to
+discover characteristics of the input. For example, if we are writing a program to process
+a genome, how can we estimate its performance on a different genome? A good model
+describing the genomes found in nature is precisely what scientists seek, so estimating
+the running time of our programs on data found in nature actually amounts to contributing to that model! The second challenge leads to a focus on mathematical results
+only for our most important algorithms. We will see several examples where a simple
+and tractable input model, in conjunction with classical mathematical analysis, helps
+us predict performance.
+Worst-case performance guarantees. Some applications demand that the running
+time of a program be less than a certain bound, no matter what the input. To provide
+such performance guarantees, theoreticians take an extremely pessimistic view of the
+performance of algorithms: what would the running time be in the worst case? For
+example, such a conservative approach might be appropriate for the software that runs
+a nuclear reactor or a pacemaker or the brakes in your car. We want to guarantee that
+such software completes its job within the bounds that we set because the result could
+be catastrophic if it does not. Scientists normally do not contemplate the worst case
+when studying the natural world: in biology, the worst case might be the extinction
+of the human race; in physics, the worst case might be the end of the universe. But the
+worst case can be a very real concern in computer systems, where the input may be
+generated by another (potentially malicious) user, rather than by nature. For example,
+websites that do not use algorithms with performance guarantees are subject to denialof-service attacks, where hackers flood them with pathological requests that make them
+
+197
+
+198
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+run much more slowly than planned. Accordingly, many of our algorithms are designed
+to provide performance guarantees, such as the following:
+Proposition D. In the linked-list implementations of Bag (Algorithm 1.4), Stack
+
+(Algorithm 1.2), and Queue (Algorithm 1.3), all operations take constant time
+in the worst case.
+Proof: Immediate from the code. The number of instructions executed for each
+
+operation is bounded by a small constant. Caveat : This argument depends upon
+the (reasonable) assumption that the Java system creates a new Node in constant
+time.
+
+Randomized algorithms. One important way to provide a performance guarantee is
+to introduce randomness. For example, the quicksort algorithm for sorting that we
+study in Section 2.3 (perhaps the most widely used sorting algorithm) is quadratic in
+the worst case, but randomly ordering the input gives a probabilistic guarantee that its
+running time is linearithmic. Every time you run the algorithm, it will take a different
+amount of time, but the chance that the time will not be linearithmic is so small as to be
+negligible. Similarly, the hashing algorithms for symbol tables that we study in Section
+3.4 (again, perhaps the most widely used approach) are linear-time in the worst case,
+but constant-time under a probabilistic guarantee. These guarantees are not absolute,
+but the chance that they are invalid is less than the chance your computer will be struck
+by lightning. Thus, such guarantees are as useful in practice as worst-case guarantees.
+Sequences of operations. For many applications, the algorithm “input” might be
+not just data, but the sequence of operations performed by the client. For example, a
+pushdown stack where the client pushes N values, then pops them all, may have quite
+different performance characteristics from one where the client issues an alternating
+sequence N of push and pop operations. Our analysis has to take both situations into
+account (or to include a reasonable model of the sequence of operations).
+Amortized analysis. Accordingly, another way to provide a performance guarantee is
+to amortize the cost, by keeping track of the total cost of all operations, divided by the
+number of operations. In this setting, we can allow some expensive operations, while
+keeping the average cost of operations low. The prototypical example of this type of
+analysis is the study of the resizing array data structure for Stack that we considered in
+Section 1.3 (Algorithm 1.1 on page 141). For simplicity, suppose that N is a power of 2.
+Starting with an empty structure, how many array entries are accessed for N consecutive calls to push()? This quantity is easy to calculate: the number of array accesses is
+
+1.4
+
+Analysis of Algorithms
+
+199
+
+256
+cost (array references)
+
+N + 4 + 8 + 16 + ... + 2N = 5N  4
+
+■
+
+The first term accounts for the array access
+one gray dot
+128
+for each operation
+within each of the N calls to push(); the sub64
+sequent terms account for the array accesses to
+red dots give cumulative average
+initialize the data structure each time it doubles
+in size. Thus the average number of array access0
+number of add() operations
+es per operation is constant, even though the last
+0
+128
+operation takes linear time. This is known as an
+Amortized cost of adding to a RandomBag
+“amortized” analysis because we spread the cost
+of the few expensive operations, by assigning a
+portion of it to each of a large number of inexpensive operations. VisualAccumulator
+provides an easy way to illustrate the process, shown above.
+Proposition E. In the resizing array implementation of Stack (Algorithm 1.1),
+
+the average number of array accesses for any sequence of operations starting from
+an empty data structure is constant in the worst case.
+Proof sketch: For each push() that causes the array to grow ( say from size N to
+
+size 2N), consider the N/2  1 push() operations that most recently caused the
+stack size to grow to k, for k from N/2 + 2 to N. Averaging the 4N array accesses to
+grow the array with N/2 array accesses (one for each push), we get an average cost
+of 9 array accesses per operation. Proving that the number of array accesses used by
+any sequence of M operations is proportional to M is more intricate (see Exercise
+1.4.32)
+This kind of analysis is widely applicable. In particular, we use resizing arrays as the
+underlying data structure for several algorithms that we consider later in this book.
+It is the task of the algorithm analyst to discover as much relevant information
+about an algorithm as possible, and it is the task of the applications programmer to
+apply that knowledge to develop programs that effectively solve the problems at hand.
+Ideally, we want algorithms that lead to clear and compact code that provides both a
+good guarantee and good performance on input values of interest. Many of the classic
+algorithms that we consider in this chapter are important for a broad variety of applications precisely because they have these properties. Using them as models, you can
+develop good solutions yourself for typical problems that you face while programming.
+
+5
+
+200
+
+CHAPTER 1
+
+Memory
+
+■
+
+Fundamentals
+
+As with running time, a program’s memory usage connects directly to the
+physical world: a substantial amount of your computer’s circuitry enables your program to store values and later retrieve them. The more values you need to have stored
+at any given instant, the more circuitry you need. You probably are aware of limits on
+memory usage on your computer (even more so than for time) because you probably
+have paid extra money to get more memory.
+Memory usage is well-defined for Java on your computer (every value requires precisely the same amount of memory each time that you run your program), but Java is
+implemented on a very wide range of computational devices, and memory consumption is implementation-dependent. For economy, we use the word typical to signal that
+values are subject to machine dependencies.
+One of Java’s most significant features is its memory allocation system,
+type
+bytes
+which is supposed to relieve you from having to worry about memory.
+boolean
+1
+Certainly, you are well-advised to take advantage of this feature when apbyte
+1
+propriate. Still, it is your responsibility to know, at least approximately,
+char
+when a program’s memory requirements will prevent you from solving a
+2
+given problem.
+int
+4
+Analyzing memory usage is much easier than analyzing running time,
+float
+4
+primarily because not as many program statements are involved (just declong
+8
+larations) and because the analysis reduces complex objects to the primidouble
+8
+tive types, whose memory usage is well-defined and simple to understand:
+Typical memory
+we can count up the number of variables and weight them by the number
+requirements for
+of bytes according to their type. For example, since the Java int data type
+primitive types
+is the set of integer values between2,147,483,648 and 2,147,483,647, a
+grand total of 232 different values, typical Java implementations use 32 bits
+to represent int values. Similar considerations hold for other primitive types: typical
+Java implementations use 8-bit bytes, representing each char value with 2 bytes (16
+bits), each int value with 4 bytes (32 bits), each double and each long value with 8
+bytes (64 bits), and each boolean value with 1 byte (since computers typically access
+memory one byte at a time). Combined with knowledge of the amount of memory
+available, you can calculate limitations from these values. For example, if you have 1GB
+of memory on your computer (1 billion bytes), you cannot fit more than about 32 million int values or 16 million double values in memory at any one time.
+On the other hand, analyzing memory usage is subject to various differences in machine hardware and in Java implementations, so you should consider the specific examples that we give as indicative of how you might go about determining memory
+usage when warranted, not the final word for your computer. For example, many data
+structures involve representation of machine addresses, and the amount of memory
+
+1.4
+
+needed for a machine address varies from machine to
+machine. For consistency, we assume that 8 bytes are
+needed to represent addresses, as is typical for 64-bit
+architectures that are now widely used, recognizing
+that many older machines use a 32-bit architecture that
+would involve just 4 bytes per machine address.
+
+Objects. To determine the memory usage of an object,
+we add the amount of memory used by each instance
+variable to the overhead associated with each object,
+typically 16 bytes. The overhead includes a reference to
+the object’s class, garbage collection information, and
+synchronization information. Moreover, the memory
+usage is typically padded to be a multiple of 8 bytes
+(machine words, on a 64-bit machine). For example,
+an Integer object uses 24 bytes (16 bytes of overhead,
+4 bytes for its int instance variable, and 4 bytes of
+padding). Similarly, a Date (page 91) object also uses 32
+bytes: 16 bytes of overhead, 4 bytes for each of its three
+int instance variables, and 4 bytes of padding. A reference to an object typically is a memory address and
+thus uses 8 bytes of memory. For example, a Counter
+(page 89) object uses 32 bytes: 16 bytes of overhead, 8
+bytes for its String instance variable (a reference), 4
+bytes for its int instance variable, and 4 bytes of padding. When we account for the memory for a reference,
+we account separately for the memory for the object
+itself, so this total does not count the memory for the
+String value.
+
+■
+
+201
+
+Analysis of Algorithms
+
+integer wrapper object
+public class Integer
+{
+private int x;
+...
+}
+
+24 bytes
+object
+overhead
+x
+padding
+
+date object
+public class Date
+{
+private int day;
+private int month;
+private int year;
+...
+}
+
+counter object
+public class Counter
+{
+private String name;
+private int count;
+...
+}
+
+node object (inner class)
+public class Node
+{
+private Item item;
+private Node next;
+...
+}
+
+int
+
+value
+
+32 bytes
+
+object
+overhead
+day
+month
+year
+padding
+
+int
+
+values
+
+32 bytes
+
+object
+overhead
+String
+name
+
+reference
+
+count
+padding
+
+value
+
+int
+
+40 bytes
+
+object
+overhead
+extra
+overhead
+item
+
+references
+next
+
+Typical object memory requirements
+Linked lists. A nested non-static (inner) class such
+as our Node class (page 142) requires an extra 8 bytes of
+overhead (for a reference to the enclosing instance). Thus, a Node object uses 40 bytes
+(16 bytes of object overhead, 8 bytes each for the references to the Item and Node objects, and 8 bytes for the extra overhead). Thus, since an Integer object uses 24 bytes, a
+stack with N integers built with a linked-list representation (Algorithm 1.2) uses 32 +
+64N bytes, the usual 16 for object overhead for Stack, 8 for its reference instance variable, 4 for its int instance variable, 4 for padding, and 64 for each entry, 40 for a Node
+and 24 for an Integer.
+
+202
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Arrays. Typical memory requirements for various types of arrays in Java are summarized in the diagrams on the facing page. Arrays in Java are implemented as objects,
+typically with extra overhead for the length. An array of primitive-type values typically
+requires 24 bytes of header information (16 bytes of object overhead, 4 bytes for the
+length, and 4 bytes of padding) plus the memory needed to store the values. For example, an array of N int values uses 24  4N bytes (rounded up to be a multiple of
+8), and an array of N double values uses 24  8N bytes. An array of objects is an array
+of references to the objects, so we need to add the space for the references to the space
+required for the objects. For example, an array of N Date objects (page 91) uses 24 bytes
+(array overhead) plus 8N bytes (references) plus 32 bytes for each object and 4 bytes of
+padding, for a grand total of 24 + 40N bytes. A two-dimensional array is an array of arrays (each array is an object). For example, a two-dimensional M-by-N array of double
+values uses 24 bytes (overhead for the array of arrays) plus 8 M bytes (references to the
+row arrays) plus M times 16 bytes (overhead from the row arrays) plus M times N times
+8 bytes (for the N double values in each of the M rows) for a grand total of 8NM 
+32M  24 ~ 8NM bytes. When array entries are objects, a similar accounting leads to a
+total of 8NM  32M  24 ~ 8NM bytes for the array of arrays filled with references to
+objects, plus the memory for the objects themselves.
+String objects. We account for memory in Java’s String objects in the same way as
+for any other object, except that aliasing is common for strings. The standard String
+implementation has four instance variables: a reference to a character array (8 bytes)
+and three int values (4 bytes each). The first int value is an offset into the character array; the second is a count (the string length). In terms of the instance variable names in
+the drawing on the facing page, the string that is represented consists of the characters
+value[offset] through value[offset + count - 1]. The third int value in String
+objects is a hash code that saves recomputation in certain circumstances that need not
+concern us now. Therefore, each String object uses a total of 40 bytes (16 bytes for
+object overhead plus 4 bytes for each of the three int instance variables plus 8 bytes for
+the array reference plus 4 bytes of padding). This space requirement is in addition to
+the space needed for the characters themselves, which are in the array. The space needed
+for the characters is accounted for separately because the char array is often shared
+among strings. Since String objects are immutable, this arrangement allows the implementation to save memory when String objects have the same underlying value[].
+String values and substrings. A String of length N typically uses 40 bytes (for the
+String object) plus 24  2N bytes (for the array that contains the characters) for a
+total of 64 + 2N bytes. But it is typical in string processing to work with substrings, and
+Java’s representation is meant to allow us to do so without having to make copies of
+
+1.4
+
+■
+
+203
+
+Analysis of Algorithms
+
+array of double values
+
+array of int values
+int[] a = new int[N];
+
+double[] c = new double[N];
+
+a
+
+c
+object
+overhead
+
+int value
+
+(4 bytes)
+
+16 bytes
+
+object
+overhead
+
+N
+padding
+
+int value
+
+(4 bytes)
+
+16 bytes
+
+N
+padding
+
+N int values
+(4N bytes)
+
+N double values
+(8N bytes)
+
+Total: 24 + 4N (N even)
+
+24 + 8N bytes
+object
+overhead
+
+16 bytes
+
+N
+padding
+
+4 bytes
+
+Total: 24 + 8N
+
+array of objects
+
+32 bytes
+
+array of arrays (two-dimensional array)
+
+t
+
+16 bytes
+int value
+
+d
+
+(4 bytes)
+
+object
+overhead
+
+12 bytes
+int value
+
+(4 bytes)
+
+N double
+values
+(8N bytes)
+
+double[][] t;
+t = new double[M][N];
+
+Date[] d;
+d = new Date[N];
+for (int k = 0; k < N; k++)
+{
+...
+a[k] = new Date (...);
+}
+
+object
+overhead
+M
+padding
+
+length
+padding
+
+object
+overhead
+N
+padding
+
+M references
+(8M bytes)
+N references
+(8N bytes)
+.
+.
+.
+
+Total: 24 + 8N + N32 = 24 + 40N
+
+summary
+type
+
+bytes
+
+int[]
+
+~4N
+
+double[]
+
+~8N
+
+Date[]
+
+~40N
+
+double[][]
+
+~8NM
+
+.
+.
+.
+
+object
+overhead
+object
+overhead
+
+day
+month
+year
+padding
+
+N
+padding
+
+Total: 24 + 8M + M(24 + 8N ) = 24 + 32M + 8MN
+
+Typical memory requirements for arrays of int values, double values, objects, and arrays
+
+204
+
+CHAPTER 1
+
+■
+
+String object (Java library)
+
+Fundamentals
+
+40 bytes
+
+public class String
+{
+private char[] value;
+private int offset;
+private int count;
+private int hash;
+...
+}
+
+object
+overhead
+
+value
+
+reference
+
+offset
+count
+hash
+padding
+
+values
+
+int
+
+substring example
+String genome = "CGCCTGGCGTCTGTAC";
+String codon = genome.substring(6, 3);
+genome
+
+40 bytes
+
+object
+overhead
+
+the string’s characters. When you use the substring()
+method, you create a new String object (40 bytes)
+but reuse the same value[] array, so a substring of an
+existing string takes just 40 bytes. The character array
+containing the original string is aliased in the object for
+the substring; the offset and length fields identify the
+substring. In other words, a substring takes constant extra memory and forming a substring takes constant time,
+even when the lengths of the string and the substring
+are huge. A naive representation that requires copying
+characters to make substrings would take linear time
+and space. The ability to create a substring using space
+(and time) independent of its length is the key to efficiency in many basic string-processing algorithms.
+
+value
+0
+16
+
+object
+overhead
+
+hash
+padding
+
+16
+C G
+C C
+T G
+G C
+G T
+C T
+G T
+A C
+padding
+
+These basic mechanisms are effective for estimating the memory usage of a great many programs,
+but there are numerous complicating factors that can
+codon
+make the task significantly more difficult. We have
+. char
+.
+. values
+already noted the potential effect of aliasing. Moreobject
+overhead
+over, memory consumption is a complicated dynamic
+process when function calls are involved because the
+36 bytes
+value
+system memory allocation mechanism plays a more
+6
+important role, with more system dependencies. For
+3
+hash
+example, when your program calls a method, the syspadding
+40 bytes
+tem allocates the memory needed for the method (for
+its local variables) from a special area of memory called
+A String and a substring
+the stack (a system pushdown stack), and when the
+method returns to the caller, the memory is returned
+to the stack. For this reason, creating arrays or other large objects in recursive programs
+is dangerous, since each recursive call implies significant memory usage. When you
+create an object with new, the system allocates the memory needed for the object from
+another special area of memory known as the heap (not the same as the binary heap
+data structure we consider in Section 2.4), and you must remember that every object
+lives until no references to it remain, at which point a system process known as garbage
+collection reclaims its memory for the heap. Such dynamics can make the task of precisely estimating memory usage of a program challenging.
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+Perspective Good performance is important. An impossibly slow program is almost as useless as an incorrect one, so it is certainly worthwhile to pay attention to the
+cost at the outset, to have some idea of which kinds of problems you might feasibly
+address. In particular, it is always wise to have some idea of which code constitutes the
+inner loop of your programs.
+Perhaps the most common mistake made in programming is to pay too much attention to performance characteristics. Your first priority is to make your code clear
+and correct. Modifying a program for the sole purpose of speeding it up is best left for
+experts. Indeed, doing so is often counterproductive, as it tends to create code that is
+complicated and difficult to understand. C. A. R. Hoare (the inventor of quicksort and
+a leading proponent of writing clear and correct code) once summarized this idea by
+saying that “premature optimization is the root of all evil, ” to which Knuth added the
+qualifier “(or at least most of it) in programming.” Beyond that, improving the running
+time is not worthwhile if the available cost benefits are insignificant. For example, improving the running time of a program by a factor of 10 is inconsequential if the running time is only an instant. Even when a program takes a few minutes to run, the total
+time required to implement and debug an improved algorithm might be substantially
+more than the time required simply to run a slightly slower one—you may as well let
+the computer do the work. Worse, you might spend a considerable amount of time and
+effort implementing ideas that should in theory improve a program but do not do so
+in practice.
+Perhaps the second most common mistake made in programming is to ignore performance characteristics. Faster algorithms are often more complicated than bruteforce ones, so you might be tempted to accept a slower algorithm to avoid having to
+deal with more complicated code. However, you can sometimes reap huge savings with
+just a few lines of good code. Users of a surprising number of computer systems lose
+substantial time unknowingly waiting for brute-force quadratic algorithms to finish
+solving a problem, when linear or linearithmic algorithms are available that could solve
+the problem in a fraction of the time. When we are dealing with huge problem sizes, we
+often have no choice but to seek better algorithms.
+We generally take as implicit the methodology described in this section to estimate
+memory usage and to develop an order-of-growth hypothesis of the running time from
+a tilde approximation resulting from a mathematical analysis within a cost model, and
+to check those hypotheses with experiments. Improving a program to make it more
+clear, efficient, and elegant should be your goal every time that you work on it. If you
+pay attention to the cost all the way through the development of a program, you will
+reap the benefits every time you use it.
+
+205
+
+206
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+Q&A
+Q. Why not use StdRandom to generate random values instead of maintaining the file
+1Mints.txt ?
+A. It is easier to debug code in development and to reproduce experiments. StdRandom
+produces different values each time it is called, so running a program after fixing a bug
+may not test the fix! You could use the initialize() method in StdRandom to address
+this problem, but a reference file such as 1Mints.txt makes it easier to add test cases
+while debugging. Also, different programmers can compare performance on different
+computers, without worrying about the input model. Once you have debugged a program and have a good idea of how it performs, it is certainly worthwhile to test it on
+random data. For example, DoublingTest and DoublingRatio take this approach.
+Q. I ran DoublingRatio on my computer, but the results were not as consistent as in
+the book. Some of the ratios were not close to 8. Why?
+A. That is why we discussed “caveats” on page 195. Most likely, your computer’s operating
+system decided to do something else during the experiment. One way to mitigate such
+problems is to invest more time in more experiments. For example, you could change
+DoublingTest to run the experiments 1,000 times for each N, giving a much more accurate estimate for the running time for each size (see Exercise 1.4.39).
+Q. What, exactly, does “as N grows” mean in the definition of the tilde notation?
+A. The formal definition of f(N) ~ g(N) is limN→∞ f (N )/g (N ) = 1.
+Q. I’ve seen other notations for describing order of growth. What’s the story?
+A. The “big-Oh” notation is widely used: we say that f (N ) is O(g (N )) if there exist
+constants c and N0 such that | f (N )| < c g (N ) for all N > N0. This notation is very useful in providing asymptotic upper bounds on the performance of algorithms, which is
+important in the theory of algorithms. But it is not useful for predicting performance
+or for comparing algorithms.
+Q. Why not?
+A. The primary reason is that it describes only an upper bound on the running time.
+Actual performance might be much better. The running time of an algorithm might
+be both O (N 2) and ~ a N log N. As a result, it cannot be used to justify tests like our
+doubling ratio test (see Proposition C on page 193).
+
+1.4
+
+■
+
+Analysis of Algorithms
+
+Q. So why is the big-Oh notation so widely used?
+A. It facilitates development of bounds on the order of growth, even for complicated
+algorithms for which more precise analysis might not be feasible. Moreover, it is compatible with the “big-Omega” and “big-Theta” notations that theoretical computer scientists use to classify algorithms by bounding their worst-case performance. We say
+that f (N ) is (g (N )) if there exist constants c and N0 such that | f (N )| > c g (N ) for N
+> N0; and if f (N ) is O(g (N )) and (g (N )), we say that f (N ) is (g (N )). The “bigOmega” notation is typically used to describe a lower bound on the worst case, and the
+“big-Theta” notation is typically used to describe the performance of algorithms that
+are optimal in the sense that no algorithm can have better asymptotic worst-case order
+of growth. Optimal algorithms are certainly worth considering in practical applications, but there are many other considerations, as you will see.
+Q. Aren’t upper bounds on asymptotic performance important?
+A. Yes, but we prefer to discuss precise results in terms of frequency of statement exceution with respect to cost models, because they provide more information about
+algorithm performance and because deriving such results is feasible for the algorithms
+that we discuss. For example, we say “ThreeSum uses ~N 3/2 array accesses” and “the
+number of times cnt++ is executed in ThreeSum is ~N 3/6 in the worst case,” which is a
+bit more verbose but much more informative than the statement “the running time of
+ThreeSum is O (N 3).”
+Q. When the order of growth of the running time of an algorithm is N log N, the doubling test will lead to the hypothesis that the running time is ~ a N for a constant a. Isn’t
+that a problem?
+A. We have to be careful not to try to infer that the experimental data implies a particular mathematical model, but when we are just predicting performance, this is not
+really a problem. For example, when N is between 16,000 and 32,000, the plots of 14N
+and N lg N are very close to one another. The data fits both curves. As N increases, the
+curves become closer together. It actually requires some care to experimentally check
+the hypothesis that an algorithm’s running time is linearithmic but not linear.
+Q. Does int[] a = new int[N] count as N array accesses (to initialize entries to 0)?
+A. Most likely yes, so we make that assumption in this book, though a sophisticated
+compiler implementation might try to avoid this cost for huge sparse arrays.
+
+207
+
+208
+
+CHAPTER 1
+
+■
+
+Fundamentals
+
+EXERCISES
+1.4.1 Show that the number of different triples that can be chosen from N items is
+precisely N (N1)(N2)/6. Hint : Use mathematical induction.
+1.4.2 Modify ThreeSum to work properly even when the int values are so large that
+adding two of them might cause overflow.
+1.4.3 Modify DoublingTest to use StdDraw to produce plots like the standard and
+log-log plots in the text, rescaling as necessary so that the plot always fills a substantial
+portion of the window.
+1.4.4 Develop a table like the one on page 181 for TwoSum.
+1.4.5 Give tilde approximations for the following quantities:
+
+a. N  1
+b. 1  1/N
+c. (1  1/N )(1  2/N )
+d. 2N 3 15 N 2  N
+e.
+
+lg(2N )/lg N
+
+f.
+
+lg(N 2 + 1) / lg N
+
+g.
+
+N 100 / 2N
+
+1.4.6 Give the order of growth (as a function of N ) of the running times of each of the
+following code fragments:
+
+a.
+
+int sum = 0;
+for (int n = N; n > 0; n /= 2)
+for(int i = 0; i < n; i++)
+sum++;
+
+b.
+
+int sum = 0;
+for (int i = 1 i < N; i *= 2)
+for (int j = 0; j < i; j++)
+sum++;
+
+

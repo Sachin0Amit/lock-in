@@ -43,19 +43,19 @@ import type { Chapter, Lesson } from '../../../types'
 /* hue-shifted to the areas chapter)                                   */
 /* ------------------------------------------------------------------ */
 const c91 = {
-  ink: '#166534', // primary text — deep blue ink
-  mid: '#0d9488', // mid blue — axes, shapes, structure
-  teal: '#0e7490', // captions, secondary structure, parallels
+  ink: '#1e293b', // primary text — deep blue ink
+  mid: '#059669', // mid blue — axes, shapes, structure
+  teal: '#059669', // captions, secondary structure, parallels
   amber: '#d97706', // heights, moved pieces, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // right angles, the stalled case
-  green: '#16a34a', // verdicts, equal-area certificates
-  panel: '#fef3c7', // blue tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#fcd34d', // faint grids, arcs
+  green: '#2563eb', // verdicts, equal-area certificates
+  panel: '#e2e8f0', // blue tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint grids, arcs
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f91 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1094,19 +1094,19 @@ export const lessonGeo901: Lesson = {
 /* hue-shifted to the Heron lesson)                                    */
 /* ------------------------------------------------------------------ */
 const c92 = {
-  ink: '#881337', // primary text — deep rose ink
-  mid: '#e11d48', // mid rose — axes, shapes, structure
-  teal: '#0f766e', // captions, secondary structure, parallels
+  ink: '#dc2626', // primary text — deep rose ink
+  mid: '#dc2626', // mid rose — axes, shapes, structure
+  teal: '#334155', // captions, secondary structure, parallels
   amber: '#d97706', // heights, moved pieces, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // right angles, the stalled case
-  green: '#16a34a', // verdicts, reconciled routes
-  panel: '#ffe4e6', // rose tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fecdd3', // light separators (bar fills)
-  faint: '#fda4af', // faint grids, arcs
+  green: '#2563eb', // verdicts, reconciled routes
+  panel: '#e2e8f0', // rose tinted fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#e2e8f0', // light separators (bar fills)
+  faint: '#e2e8f0', // faint grids, arcs
   white: '#ffffff',
-  paper: '#fff1f2',
+  paper: '#e2e8f0',
 }
 const f92 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -2116,19 +2116,19 @@ export const lessonGeo902: Lesson = {
 /* hue-shifted to the circle-and-composites chapter)                   */
 /* ------------------------------------------------------------------ */
 const c93 = {
-  ink: '#14532d', // primary text — deep violet ink
-  mid: '#16a34a', // mid violet — circles, arcs, axes
-  teal: '#0f766e', // captions, chords, secondary structure
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#2563eb', // mid violet — circles, arcs, axes
+  teal: '#334155', // captions, chords, secondary structure
   amber: '#d97706', // arcs, moved pieces, connectors
-  orange: '#ea580c', // ticks, highlights, key values
+  orange: '#7c3aed', // ticks, highlights, key values
   red: '#dc2626', // centres, right angles, the honest ✗
-  green: '#16a34a', // verdicts, additivity certificates
-  panel: '#ffedd5', // violet tinted fill
-  panel2: '#fef3c7', // amber tinted fill
-  sep: '#fcd34d', // light separators (bar fills)
-  faint: '#fcd34d', // faint arcs, grids
+  green: '#2563eb', // verdicts, additivity certificates
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators (bar fills)
+  faint: '#94a3b8', // faint arcs, grids
   white: '#ffffff',
-  paper: '#ffedd5',
+  paper: '#e2e8f0',
 }
 const f93 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

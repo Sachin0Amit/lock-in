@@ -59,20 +59,20 @@ import type { Chapter, Lesson } from '../../../types'
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c11 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes, verdicts that hold
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators
-  faint: '#5eead4', // faint dots, unpicked borders
+  green: '#2563eb', // structure strokes, verdicts that hold
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators
+  faint: '#94a3b8', // faint dots, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f11 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -477,20 +477,20 @@ const cell1AS3 = (o: { aria: string }): string => {
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c12 = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / merged verdict
-  green: '#16a34a', // structure strokes, verdicts that hold
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators, discs
-  faint: '#5eead4', // faint dots, secondary fills
+  green: '#2563eb', // structure strokes, verdicts that hold
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators, discs
+  faint: '#94a3b8', // faint dots, secondary fills
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f12 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -597,8 +597,8 @@ const cell1BFig1 = (): string => {
 
 /* ellipse used only by F1 (condenser + objective lenses) */
 function cell1BEll(): string {
-  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#0d9488'}" stroke-width="2"/>`
-  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#ea580c'}" stroke-width="2"/>`
+  const a = `<ellipse cx="490" cy="392" rx="64" ry="12" fill="${'#ffffff'}" stroke="${'#059669'}" stroke-width="2"/>`
+  const b = `<ellipse cx="490" cy="340" rx="60" ry="13" fill="${'#ffffff'}" stroke="${'#7c3aed'}" stroke-width="2"/>`
   return a + b
 }
 
@@ -666,7 +666,7 @@ const cell1BFig3 = (): string => {
 
 /* oil drop ellipse used only by F3 */
 function cell1BEll2(): string {
-  return `<ellipse cx="720" cy="362" rx="42" ry="10" fill="${'#5eead4'}" stroke="${'#0f766e'}" stroke-width="1.8"/>`
+  return `<ellipse cx="720" cy="362" rx="42" ry="10" fill="${'#94a3b8'}" stroke="${'#334155'}" stroke-width="1.8"/>`
 }
 
 /* ------------------------------------------------------------------ */
@@ -786,20 +786,20 @@ const cell1BSol3 = (): string => {
 /* vivid palette + font (BOOK_FORMAT vivid table — warm hues only)     */
 /* ------------------------------------------------------------------ */
 const c1c = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, light strokes, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, light strokes, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // refusal / negative verdict
-  green: '#16a34a', // structure strokes, verdicts that hold
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators, specimen slabs
-  faint: '#5eead4', // faint dots, unpicked borders
+  green: '#2563eb', // structure strokes, verdicts that hold
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators, specimen slabs
+  faint: '#94a3b8', // faint dots, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f1c = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 
@@ -1194,20 +1194,20 @@ const cell1CS4 = (o: { aria: string }): string => {
 /* vivid palette + font (allowed hexes only — warm hues, cold hues excluded) */
 /* ------------------------------------------------------------------ */
 const c1d = {
-  ink: '#166534', // primary text — rich green ink
-  mid: '#65a30d', // mid text — bright lime
-  teal: '#0d9488', // captions, secondary structure
-  tealInk: '#0f766e', // teal ink text
+  ink: '#1e293b', // primary text — slate ink
+  mid: '#64748b', // mid text — slate secondary
+  teal: '#059669', // captions, secondary structure
+  tealInk: '#334155', // slate ink text
   amber: '#d97706', // connectors, ticks, operand text
-  orange: '#ea580c', // accent — arrows, highlights, key values
+  orange: '#7c3aed', // accent — arrows, highlights, key values
   red: '#dc2626', // warnings, harsh-treatment traces
-  green: '#16a34a', // structure strokes, verdicts that hold
-  panel: '#fef3c7', // amber tinted fill
-  panel2: '#ffedd5', // orange tinted fill
-  sep: '#fcd34d', // light separators, gradient strata
-  faint: '#5eead4', // faint fills, unpicked borders
+  green: '#2563eb', // structure strokes, verdicts that hold
+  panel: '#e2e8f0', // light slate fill
+  panel2: '#e2e8f0', // light slate fill
+  sep: '#94a3b8', // light separators, gradient strata
+  faint: '#94a3b8', // faint fills, unpicked borders
   white: '#ffffff',
-  paper: '#fffdf5',
+  paper: '#ffffff',
 }
 const f1d = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 

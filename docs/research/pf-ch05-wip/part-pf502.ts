@@ -1,6 +1,6 @@
 import type { Lesson } from '../../../src/data/library/types'
 
-const cN = { ink: '#166534', mid: '#65a30d', teal: '#0d9488', tealInk: '#0f766e', amber: '#d97706', orange: '#ea580c', red: '#dc2626', green: '#16a34a', panel: '#fef3c7', panel2: '#ffedd5', sep: '#fcd34d', faint: '#5eead4', white: '#ffffff', paper: '#fffdf5' }
+const cN = { ink: '#1e293b', mid: '#64748b', teal: '#059669', tealInk: '#334155', amber: '#d97706', orange: '#7c3aed', red: '#dc2626', green: '#2563eb', panel: '#e2e8f0', panel2: '#e2e8f0', sep: '#94a3b8', faint: '#94a3b8', white: '#ffffff', paper: '#ffffff' }
 const fN = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"
 const pf5NSvg = (w: number, h: number, label: string, body: string | string[]): string =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${Array.isArray(body) ? body.join('') : body}</svg>`
@@ -152,12 +152,12 @@ export const lessonPf502: Lesson = {
       pf5NBox(345, 200, 325, 132, cN.paper, cN.sep, 10),
       pf5NTxt(517, 220, 'SPRING BALANCE — MEASURES WEIGHT (N)', 10.5, cN.tealInk, 'middle', '700'),
       pf5NLine(430, 232, 430, 240, cN.ink, 2),
-      `<path d="M 430 240 l 7 4 l -14 5 l 14 5 l -14 5 l 14 5 l -7 4" fill="none" stroke="#166534" stroke-width="2"/>`,
+      `<path d="M 430 240 l 7 4 l -14 5 l 14 5 l -14 5 l 14 5 l -7 4" fill="none" stroke="#1e293b" stroke-width="2"/>`,
       pf5NBox(404, 268, 52, 34, cN.paper, cN.ink, 6),
       pf5NTxt(430, 290, '588 N', 11, cN.red, 'middle', '700'),
       pf5NTxt(430, 322, 'on Earth', 9.5, cN.ink),
       pf5NLine(604, 232, 604, 240, cN.ink, 2),
-      `<path d="M 604 240 l 6 1 l -12 1 l 12 1 l -6 2" fill="none" stroke="#166534" stroke-width="2"/>`,
+      `<path d="M 604 240 l 6 1 l -12 1 l 12 1 l -6 2" fill="none" stroke="#1e293b" stroke-width="2"/>`,
       pf5NBox(571, 245, 66, 34, cN.paper, cN.ink, 6),
       pf5NTxt(604, 267, '≈ 100 N', 11, cN.red, 'middle', '700'),
       pf5NTxt(604, 322, 'on the moon', 9.5, cN.ink),

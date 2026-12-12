@@ -78,6 +78,10 @@ server.log
 !/scripts/audit-svg-overlaps.page.js
 # exception: one-shot patcher that fixed the six overlapping figures (2026-11-03, historical record)
 !/scripts/fix-figure-overlaps.py
+# exception: the maths-lane verify-first pin engines (committed every bank)
+!/scripts/pins_cg2.py
+# exception: the maths-lane e2e rider battery (the RUN 149 debt, run 150)
+!/scripts/e2e-cg150-rider.sh
 # exception: one-shot migration of exercise solutions to the worked-step format (2026-11-03, historical record)
 !/scripts/convert-solutions-to-steps.py
 # exception: Drive folder listing + file download tools (run 14 style study; reusable)
@@ -915,6 +919,8 @@ server.log
 # ENG RUN 4 (2026-11-29): engineering-mechanics ch.3 close — verifier, assembler, e2e pairs, VLM sweep/audit, ledger writer
 !/scripts/verify-eng-mech-ch03.ts
 !/scripts/assemble_eng3.py
+!/scripts/verify-eng-mech-ch04.ts
+!/scripts/assemble_eng4.py
 !/scripts/gen-eng3-e2e.py
 !/scripts/e2e-mech-31.sh
 !/scripts/e2e-mech-31.page.js
@@ -931,7 +937,6 @@ server.log
 !/scripts/gen-cs15-e2e.py
 !/scripts/sweep_vlm_cs15.sh
 !/scripts/probe_cs15_census.sh
-!/scripts/gen-cs15-e2e.py
 !/scripts/e2e-cf-81.sh
 !/scripts/e2e-cf-81.page.js
 !/scripts/e2e-cf-82.sh
@@ -940,7 +945,6 @@ server.log
 !/scripts/e2e-cf-83.page.js
 !/scripts/e2e-cf-8R.sh
 !/scripts/e2e-cf-8R.page.js
-!/scripts/sweep_vlm_cs15.sh
 !/scripts/audit_vlm_cs15.sh
 
 # exam-gap lane run 1 (statistics ch.1) — whitelisted 2026-11-29
@@ -1155,7 +1159,6 @@ server.log
 !/scripts/gen_fchem3_harnesses.py
 !/scripts/assemble_fchem3.py
 !/scripts/verify-book-fchem3.ts
-!/scripts/e2e-fchem3.sh
 
 # MATHS RUN 142 (2026-12-02): geometry ch.10 close — assembler + chapter verifier + e2e/VLM battery
 !/scripts/assemble_run141.py
@@ -1323,8 +1326,6 @@ server.log
 !/scripts/pins_os3.py
 !/scripts/assemble_cs35.py
 !/scripts/verify-cs-os-ch03.ts
-
-# PHYSICS RUN 11 (ch.8 Waves and Sound at First Pass) — the pf8 tooling whitelist
 !/scripts/pin_check_pf8.py
 !/scripts/gen_harnesses_pf8.py
 !/scripts/assemble_pf8.py
@@ -1339,14 +1340,10 @@ server.log
 !/scripts/e2e-pf-84.page.js
 !/scripts/e2e-pf-85.page.js
 !/scripts/e2e-pf-86.page.js
-
-# CS RUN 36 (OS ch.4 Synchronization) — the cs36 tooling whitelist (the union law)
 !/scripts/pins_os4.py
 !/scripts/assemble_cs36.py
 !/scripts/verify-cs-os-ch04.ts
 !/scripts/e2e-cs36.sh
-
-# MATHS RUN 148 (coordinate-geometry ch.1) — the cg148 tooling whitelist (the union law)
 !/scripts/pin_check_cg148.py
 !/scripts/cg148_key_census.ts
 !/scripts/cg148_key_census2.ts
@@ -1356,58 +1353,389 @@ server.log
 !/scripts/e2e-cg148.sh
 !/scripts/audit_vlm_cg148.sh
 !/scripts/capture_cg148_figures.mjs
-
-# EXAM-GAP RUN 5 (macroeconomics ch.1): the verify-first infrastructure
 !/docs/research/macroeconomics-ch01-wip/
 !/scripts/assemble_macro1.py
 !/scripts/verify-macro-ch01.ts
-
-# EXAM-GAP RUN 6 (political-science ch.1 bank): the verify-first infrastructure
 !/docs/research/pol-ch01-wip/
 !/scripts/e2e-macro1.sh
 !/scripts/e2e-macro-11.page.js
 !/scripts/e2e-macro-12.page.js
 !/scripts/e2e-macro-13.page.js
 !/scripts/e2e-macro-14.page.js
-
-# FIGURES LANE RUN 28 (fm 7.1): the audit/capture/e2e toolchain + the pre-draw verifier
 !/scripts/fig71-capture.mjs
 !/scripts/fig71-audit-expanded.mjs
 !/scripts/fig71-domprobe.mjs
 !/scripts/fig71-e2e.mjs
 !/scripts/fig71-retry-capture.sh
 !/scripts/verify-fm-71-figures.py
-
-# EXAM-GAP RUN 6 RESUME (political-science ch.1 close): the assembler + verifier + E2E grid
+!/scripts/fig73-audit-expanded.mjs
+!/scripts/fig73-capture-retry.sh
+!/scripts/fig73-e2e.mjs
+!/scripts/fig73-e2e-retry.sh
+!/scripts/fig73-imgprobe.mjs
+!/scripts/verify-fm-73-figures.py
 !/scripts/assemble_pol1.py
 !/scripts/verify-pol-ch01.ts
 !/scripts/e2e-pol1.sh
 !/scripts/e2e-pol-lesson.page.js
-
-# CS RUN 36 reconcile ledger batch (the dual-close record)
 !/scripts/ledger_cs36_reconcile.py
-
-# CS RUN 37 (OS ch.5 Deadlocks) — the bank whitelist
 !/scripts/pins_os5.py
-
-# CS RUN 37 (OS ch.5 Deadlocks) — the tooling whitelist
 !/scripts/assemble_cs37.py
 !/scripts/verify-cs-os-ch05.ts
 !/scripts/e2e-cs37.sh
 !/scripts/probe-ch05.ts
 !/scripts/ledger_cs37.py
-!/scripts/ledger_cs36_reconcile.py
-
-# CS RUN 38 (OS ch.6 Memory Management) — the bank whitelist
 !/scripts/pins_os6.py
-
-# CS RUN 38 (OS ch.6 Memory Management) — the tooling whitelist
 !/scripts/assemble_cs38.py
 !/scripts/verify-cs-os-ch06.ts
 !/scripts/e2e-cs38.sh
 !/scripts/probe-ch06.ts
 !/scripts/ledger_cs38.py
-
-# CS RUN 39 (OS ch.7 File Systems and I/O) — the bank whitelist
 !/scripts/pins_os7.py
 !/scripts/pins_alg1.py
+!/scripts/assemble_cs39.py
+!/scripts/verify-cs-os-ch07.ts
+!/scripts/e2e-cs39.sh
+!/scripts/probe-ch07.ts
+!/scripts/pins_os8.py
+!/scripts/assemble_cs40.py
+!/scripts/gen_assemble_cs40.py
+!/scripts/verify-cs-os-ch08.ts
+!/scripts/e2e-cs40.sh
+!/scripts/probe-ch08.ts
+!/scripts/pins_os9.py
+!/scripts/assemble_cs41.py
+!/scripts/verify-cs-os-ch09.ts
+!/scripts/e2e-cs41.sh
+!/scripts/probe-ch09.ts
+!/scripts/pins_os10.py
+!/scripts/assemble_cs42.py
+!/scripts/verify-cs-os-ch10.ts
+!/scripts/e2e-cs42.sh
+!/scripts/probe-ch10.ts
+!/scripts/pins_db1.py
+!/scripts/migrate_palette_to_dld.py
+!/scripts/assemble_cs43.py
+!/scripts/fix_db1_collisions.py
+!/scripts/verify-cs-db-ch01.ts
+!/scripts/probe-db1.ts
+!/scripts/e2e-cs43.sh
+!/tsconfig.db-ch01.json
+!/scripts/ledger_cs43.py
+!/scripts/pins_db2.py
+!/scripts/pin_check_pf9.py
+!/scripts/gen_harnesses_pf9.py
+!/scripts/assemble_pf9.py
+!/scripts/verify-pf-ch09.ts
+!/scripts/e2e-pf9-direct.mjs
+!/scripts/e2e-pf-91.page.js
+!/scripts/e2e-pf-92.page.js
+!/scripts/e2e-pf-93.page.js
+!/scripts/e2e-pf-94.page.js
+!/scripts/e2e-pf-95.page.js
+!/scripts/e2e-pf-9R.page.js
+!/tsconfig.pf-ch09.json
+!/scripts/e2e-pf9-overlaps-expanded.mjs
+!/scripts/ledger_pf12.py
+!/scripts/check-eng304-seat.ts
+!/scripts/assemble_eng3_close.py
+!/scripts/verify-english-ch03.ts
+!/scripts/assemble_thermo1.py
+!/scripts/verify-thermo-ch01.ts
+!/scripts/e2e-thermo1.sh
+!/scripts/e2e-thermo-lesson.page.js
+
+# EXAM-GAP RUN 7 (thermodynamics ch.1): the verify-first infrastructure
+!/docs/research/thermodynamics-ch01-wip/
+!/scripts/assemble_mod1.py
+!/scripts/verify-mod-ch01.ts
+!/scripts/e2e-mod1.sh
+!/scripts/e2e-mod-lesson.page.js
+
+# EXAM-GAP RUN 8 (modern-physics ch.1): the verify-first infrastructure
+!/docs/research/mod-ch01-wip/
+
+# EXAM-GAP RUN 9 (chemistry/quantum-chemistry ch.1): the verify-first infrastructure
+!/docs/research/qchem-ch01-wip/
+!/scripts/assemble_qchem1.py
+!/scripts/verify-qchem-ch01.ts
+!/scripts/e2e-qchem1.sh
+!/scripts/e2e-qchem-lesson.page.js
+!/scripts/verify-fm-81-figures.py
+!/scripts/fig81-e2e.mjs
+!/scripts/gen-fm81-figures.py
+!/scripts/patch-fm81-figures.py
+
+# PHYSICS RUN 13 (foundation-physics ch.10): the verify-first infrastructure
+!/scripts/pin_check_pf10.py
+!/scripts/gen_harnesses_pf10.py
+!/scripts/ncert_fetch_pf10.py
+!/scripts/assemble_pf10.py
+!/scripts/verify-pf-ch10.ts
+!/scripts/e2e-pf10.sh
+!/docs/research/pf-ch10-wip/
+docs/research/pf-ch10-wip/*.pdf
+# CS RUN 44 (DBMS ch.2 the Relational Model): the whole-chapter tooling
+!/scripts/assemble_cs44.py
+!/scripts/verify-cs-db-ch02.ts
+!/scripts/e2e-cs44.sh
+!/scripts/ledger_cs44.py
+!/tsconfig.db-ch02.json
+
+# CS RUN 45 (DBMS ch.3 SQL): the verify-first bank tooling
+!/scripts/pins_db3.py
+!/scripts/ledger_cs45bank.py
+!/scripts/pins_jav1.py
+!/scripts/assemble_cs46.py
+!/scripts/verify-cs-jav-ch01.ts
+!/scripts/e2e-cs46.sh
+!/tsconfig.jav-ch01.json
+!/scripts/pins_jav2.py
+!/scripts/assemble_cs47.py
+!/scripts/verify-cs-jav-ch02.ts
+!/scripts/e2e-cs47.sh
+!/tsconfig.jav-ch02.json
+!/scripts/pins_jav3.py
+!/scripts/assemble_cs48.py
+!/scripts/verify-cs-jav-ch03.ts
+!/scripts/e2e-cs48.sh
+!/tsconfig.jav-ch03.json
+!/scripts/pins_jav4.py
+# exception: the chemistry ch.4 assembler + chapter verifier (committed every ship, RUN 9)
+!/scripts/assemble_fchem4.py
+!/scripts/verify-book-fchem4.ts
+# exception: the physics ch.10 assembler + chapter verifier (committed every ship, RUN 14)
+
+# exam-gap lane run 10 (statistics ch.3) — whitelisted 2026-12-11
+!/scripts/assemble_stat3.py
+!/scripts/verify-stat-ch03.ts
+!/scripts/e2e-stat3.sh
+!/scripts/e2e-stat-31.page.js
+!/scripts/e2e-stat-32.page.js
+!/scripts/e2e-stat-33.page.js
+!/scripts/e2e-stat-34.page.js
+
+# figures lane run 33 (fm-angles-and-their-measurement) — whitelisted 2026-12-11
+!/scripts/gen-fm-82-solution-figures.py
+!/scripts/embed-fm-82-figures.py
+!/scripts/verify-fm-82-figures.py
+!/scripts/e2e-fm-82.sh
+!/scripts/e2e-fm-82.page.js
+!/scripts/selfheal.sh
+# exam-gap lane run 11 (cell-biology ch.2) — whitelisted 2026-12-11
+!/scripts/assemble_cellbio2.py
+!/scripts/verify-cellbio-ch02.ts
+!/scripts/e2e-cellbio2.sh
+!/scripts/e2e-cell-21.page.js
+!/scripts/e2e-cell-22.page.js
+!/scripts/e2e-cell-23.page.js
+!/scripts/e2e-cell-24.page.js
+!/scripts/dump_quiz_keys_cell2.ts
+
+# CHEMISTRY RUN 10 (2026-12-11): the ch.4 debt-first riders — e2e battery generator + driver + five per-lesson probes, and the chemistry SVG overlap-audit driver
+!/scripts/gen_fchem4_e2e.py
+!/scripts/e2e-fchem4.sh
+!/scripts/e2e-fchem-41.page.js
+!/scripts/e2e-fchem-42.page.js
+!/scripts/e2e-fchem-43.page.js
+!/scripts/e2e-fchem-44.page.js
+!/scripts/e2e-fchem-4R.page.js
+!/scripts/audit-fchem-svg.sh
+
+# CHEMISTRY RUN 10 verify-first: the ch.5 library-wide quiz-key census
+!/scripts/fchem5_key_census.ts
+!/scripts/pins_jav5.py
+# exam-gap lane run 12 (anatomy ch.2) — whitelisted 2026-12-11
+!/scripts/assemble_anat2.py
+!/scripts/verify-anat-ch02.ts
+!/scripts/e2e-anat2.sh
+!/scripts/e2e-anat-21.page.js
+!/scripts/e2e-anat-22.page.js
+!/scripts/e2e-anat-23.page.js
+!/scripts/e2e-anat-24.page.js
+!/scripts/scan_cs50.py
+!/scripts/assemble_cs50.py
+!/scripts/verify-cs-jav-ch05.ts
+!/scripts/e2e-cs50.sh
+!/tsconfig.jav-ch05.json
+
+# CHEMISTRY RUN 10: the ch.5 Commons raster pipeline (the route died this fire; rides RUN 11)
+!/scripts/fetch_fchem5_rasters.py
+!/scripts/pins_jav6.py
+!/scripts/scan_cs51.py
+!/scripts/assemble_cs51.py
+!/scripts/verify-cs-jav-ch06.ts
+!/scripts/e2e-cs51.sh
+!/tsconfig.jav-ch06.json
+!/scripts/pins_jav7.py
+!/scripts/scan_cs52.py
+!/scripts/assemble_cs52.py
+!/scripts/verify-cs-jav-ch07.ts
+!/scripts/e2e-cs52.sh
+!/tsconfig.jav-ch07.json
+!/scripts/pins_jav8.py
+!/scripts/scan_cs53.py
+!/scripts/assemble_cs53.py
+!/scripts/verify-cs-jav-ch08.ts
+!/scripts/e2e-cs53.sh
+!/tsconfig.jav-ch08.json
+!/scripts/pins_jav9.py
+!/scripts/scan_cs54.py
+!/scripts/assemble_cs54.py
+!/scripts/verify-cs-jav-ch09.ts
+!/scripts/e2e-cs54.sh
+!/tsconfig.jav-ch09.json
+
+# figures lane run 34 (fm-parallel-lines-and-transversals) — whitelisted 2026-12-11
+!/scripts/gen_fig83_svgs.py
+!/scripts/insert_fig83.py
+!/scripts/capture_fig83.sh
+!/scripts/verify-fm-83-figures.py
+!/scripts/e2e-fm83.sh
+
+# cs lane run 55 (dbms ch.3) — whitelisted 2026-12-11
+!/scripts/assemble_db3.py
+!/scripts/verify-cs-db-ch03.ts
+!/scripts/wordcheck-db3.ts
+
+!/scripts/pins_ds1.py
+!/scripts/scan_cs56.py
+!/scripts/wordcheck-ds1.ts
+!/scripts/assemble_ds1.py
+!/scripts/verify-cs-ds-ch01.ts
+!/scripts/e2e-cs56.sh
+!/tsconfig.ds-ch01.json
+!/scripts/pins_ds2.py
+!/scripts/scan_cs57.py
+!/scripts/wordcheck-ds2.ts
+!/scripts/assemble_ds2.py
+!/scripts/verify-cs-ds-ch02.ts
+!/scripts/e2e-cs57.sh
+!/tsconfig.ds-ch02.json
+!/scripts/pins_ds3.py
+!/scripts/scan_cs58.py
+!/scripts/wordcheck-ds3.ts
+!/scripts/assemble_ds3.py
+!/scripts/verify-cs-ds-ch03.ts
+!/scripts/e2e-cs58.sh
+!/tsconfig.ds-ch03.json
+!/scripts/pins_ds4.py
+!/scripts/scan_cs59.py
+!/scripts/wordcheck-ds4.ts
+!/scripts/assemble_ds4.py
+!/scripts/verify-cs-ds-ch04.ts
+!/scripts/e2e-cs59.sh
+!/tsconfig.ds-ch04.json
+!/scripts/pins_ds5.py
+
+# LANG RUN 8 (english ch.3 riders + ch.2 crop sweep, 2026-12-12): e2e generator + probes + driver + live census + overlap audit + vlm sweep/audit + ledger writer
+!/scripts/gen-eng-ch3-e2e.py
+!/scripts/e2e-eng-31.page.js
+!/scripts/e2e-eng-32.page.js
+!/scripts/e2e-eng-33.page.js
+!/scripts/e2e-eng-34.page.js
+!/scripts/e2e-eng-ch3.sh
+!/scripts/census-eng-ch3.sh
+!/scripts/audit-eng-ch3-svg.sh
+!/scripts/sweep_vlm_engch3.sh
+!/scripts/audit_vlm_engch3.sh
+!/scripts/log_lang8.py
+
+# PHYSICS RUN 15 (2026-12-12): the ch.10 debt-first riders (e2e battery + overlap audit + VLM sweep, prod-standalone server script) + mechanics ch.1 open (pin checker + key census + assembler + verifier)
+!/scripts/gen_pf10_e2e.py
+!/scripts/e2e-pf10-1.page.js
+!/scripts/e2e-pf10-2.page.js
+!/scripts/e2e-pf10-3.page.js
+!/scripts/e2e-pf10-4.page.js
+!/scripts/e2e-pf10-5.page.js
+!/scripts/e2e-pf10-6.page.js
+!/scripts/e2e-pf10.sh
+!/scripts/e2e-pf10-server.sh
+!/scripts/audit-pf10-svg.sh
+!/scripts/sweep_vlm_pf10.sh
+!/scripts/audit_vlm_pf10.sh
+!/scripts/mech1_key_census.ts
+!/scripts/pin_check_mech1.py
+!/scripts/assemble_mech1.py
+!/scripts/verify-mech-ch01.ts
+# exam-gap RUN 13: macroeconomics ch.2 tooling (whitelisted run 13)
+!/scripts/assemble_macro2.py
+!/scripts/verify-macro-ch02.ts
+!/scripts/e2e-macro2.sh
+!/scripts/e2e-macro-21.page.js
+!/scripts/e2e-macro-22.page.js
+!/scripts/e2e-macro-23.page.js
+!/scripts/e2e-macro-24.page.js
+!/scripts/e2e-macro-25.page.js
+!/scripts/sweep_vlm_pf10b.sh
+!/scripts/verify-fm-84-figures.py
+!/scripts/e2e-fm-84.sh
+!/scripts/e2e-fm-84.page.js
+!/scripts/gen_fm84_figures.py
+!/scripts/verify_fm84_values.py
+
+# CHEMISTRY RUN 12 (2026-12-12): ch.5 close chain (harness generator + assembler + verifier + e2e battery + the TeX-escape repair + the word-floor expansion tools)
+!/scripts/gen_fchem5_harnesses.py
+!/scripts/assemble_fchem5.py
+!/scripts/verify-book-fchem5.ts
+!/scripts/gen_fchem5_e2e.py
+!/scripts/e2e-fchem5.sh
+!/scripts/e2e-fchem5-server.sh
+!/scripts/e2e-fchem-51.page.js
+!/scripts/e2e-fchem-52.page.js
+!/scripts/e2e-fchem-53.page.js
+!/scripts/e2e-fchem-54.page.js
+!/scripts/e2e-fchem-55.page.js
+!/scripts/e2e-fchem-5R.page.js
+!/scripts/fix_fchem5_tex.py
+!/scripts/expand_fchem5_floors.py
+!/scripts/expand_fchem5_floors2.py
+!/scripts/expand_fchem5_floors3.py
+
+!/scripts/ship_fchem5_ledgers.py
+!/scripts/assemble_hin1.py
+!/scripts/verify-hindi-ch01.ts
+!/scripts/e2e-hin-ch1.sh
+!/scripts/e2e-hin-11.page.js
+!/scripts/e2e-hin-12.page.js
+!/scripts/e2e-hin-13.page.js
+!/scripts/e2e-hin-14.page.js
+!/scripts/scan_cs60.py
+!/scripts/wordcheck-ds5.ts
+!/scripts/assemble_ds5.py
+!/scripts/verify-cs-ds-ch05.ts
+!/scripts/e2e-cs60.sh
+!/tsconfig.ds-ch05.json
+!/scripts/ledger_cs60.py
+!/scripts/pins_ds6.py
+!/scripts/fix_pins_ds6.py
+!/scripts/scan_cs61.py
+!/scripts/wordcheck-ds6.ts
+!/scripts/assemble_ds6.py
+!/scripts/verify-cs-ds-ch06.ts
+!/scripts/e2e-cs61.sh
+!/tsconfig.ds-ch06.json
+!/scripts/ledger_cs61.py
+!/scripts/pins_ds7.py
+!/scripts/scan_cs62.py
+!/scripts/wordcheck-ds7.ts
+!/scripts/assemble_ds7.py
+!/scripts/verify-cs-ds-ch07.ts
+!/scripts/e2e-cs62.sh
+!/tsconfig.ds-ch07.json
+!/scripts/pins_ds8.py
+!/scripts/wordcheck-ds8.ts
+!/scripts/scan_cs63.py
+!/scripts/wordcheck-ds8.ts
+!/scripts/assemble_ds8.py
+!/scripts/verify-cs-ds-ch08.ts
+!/scripts/e2e-cs63.sh
+!/tsconfig.ds-ch08.json
+!/scripts/pins_ds9.py
+!/scripts/wordcheck-ds9.ts
+!/scripts/scan_cs64.py
+!/scripts/wordcheck-ds9.ts
+!/scripts/assemble_ds9.py
+!/scripts/verify-cs-ds-ch09.ts
+!/scripts/e2e-cs64.sh
+!/tsconfig.ds-ch09.json

@@ -755,6 +755,50 @@ export const chapter08: Chapter = {
                     'Hence $7$ — and the reversed order $|2 - 9| = 7$ agrees, as the formula promised.',
                   ],
                   answer: '$7$',
+                    figures: [
+                      {
+                        caption:
+                          'The segment from 2 to 9 on the number line: the amber dots wear the two coordinates, the bracket spans the seven steps between them, and the read-out restates the length this solution cashed — |9 − 2| = |7| = 7, with the reversed order |2 − 9| giving the same 7.',
+                        svg: `<svg viewBox="0 0 760 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from 0 to 10 with amber dots at 2 and 9 and a bracket spanning the seven steps between them, labelled length equals 7">
+  <line x1="40" y1="95" x2="720" y2="95" stroke="currentColor" stroke-width="2"/>
+  <polygon points="40.0,95.0 52.0,91.0 52.0,99.0" fill="currentColor"/>
+  <polygon points="720.0,95.0 708.0,99.0 708.0,91.0" fill="currentColor"/>
+  <g stroke="currentColor" stroke-width="1.5">
+    <line x1="120" y1="87" x2="120" y2="103"/>
+    <line x1="170" y1="87" x2="170" y2="103"/>
+    <line x1="220" y1="87" x2="220" y2="103"/>
+    <line x1="270" y1="87" x2="270" y2="103"/>
+    <line x1="320" y1="87" x2="320" y2="103"/>
+    <line x1="370" y1="87" x2="370" y2="103"/>
+    <line x1="420" y1="87" x2="420" y2="103"/>
+    <line x1="470" y1="87" x2="470" y2="103"/>
+    <line x1="520" y1="87" x2="520" y2="103"/>
+    <line x1="570" y1="87" x2="570" y2="103"/>
+    <line x1="620" y1="87" x2="620" y2="103"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="120" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">0</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="370" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="420" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="470" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="520" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="620" y="81" font-size="11.5" fill="currentColor" text-anchor="middle">10</text>
+  <circle cx="220" cy="95" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="570" cy="95" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <g stroke="#d97706" stroke-width="2" fill="none">
+    <line x1="220" y1="117" x2="220" y2="131"/>
+    <line x1="220" y1="124" x2="570" y2="124"/>
+    <line x1="570" y1="117" x2="570" y2="131"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="152" font-size="12.5" fill="currentColor" text-anchor="middle">the seven steps from 2 to 9</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="395" y="178" font-size="13.5" fill="currentColor" text-anchor="middle">length = |9 − 2| = |7| = 7</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -769,6 +813,25 @@ export const chapter08: Chapter = {
                     'Hence exactly $2$: ray $\\overrightarrow{AB}$ and ray $\\overrightarrow{BA}$.',
                   ],
                   answer: 'two — $\\overrightarrow{AB}$ and $\\overrightarrow{BA}$',
+                    figures: [
+                      {
+                        caption:
+                          'The two rays the pair A, B determines: the teal ray starts at A and runs through B forever; the amber ray starts at B and runs through A forever — different endpoints, opposite directions, so ray AB ≠ ray BA, and exactly these two rays carry the pair’s names.',
+                        svg: `<svg viewBox="0 0 760 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A horizontal path with point A and point B: an amber ray starts at B and runs left through A forever, and a teal ray starts at A and runs right through B forever — two different rays from the same two points">
+  <line x1="510" y1="90" x2="60" y2="90" stroke="#d97706" stroke-width="2.5"/>
+  <polygon points="60.0,90.0 72.0,86.0 72.0,94.0" fill="#d97706"/>
+  <line x1="250" y1="90" x2="700" y2="90" stroke="#0f766e" stroke-width="2.5"/>
+  <polygon points="700.0,90.0 688.0,94.0 688.0,86.0" fill="#0f766e"/>
+  <circle cx="250" cy="90" r="5.5" fill="currentColor"/>
+  <circle cx="510" cy="90" r="5.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="250" y="118" font-size="14" fill="currentColor" text-anchor="middle">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="118" font-size="14" fill="currentColor" text-anchor="middle">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="480" y="52" font-size="12.5" fill="#0f766e" text-anchor="middle">ray AB — starts at A, runs through B forever</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="146" font-size="12.5" fill="#b45309" text-anchor="middle">ray BA — starts at B, runs through A forever</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="176" font-size="12.5" fill="currentColor" text-anchor="middle">between A and B the two rays share the same piece — beyond it they part forever</text>
+</svg>`,
+                      },
+                    ],
                 },
                 {
                   q: 'Four points lie in a plane, no three collinear. How many segments do they determine? How many lines?',
@@ -793,6 +856,36 @@ export const chapter08: Chapter = {
                     'Hence $1 + 3 = 4$ lines — six pairs, pooled into four.',
                   ],
                   answer: '$4$ lines',
+                    figures: [
+                      {
+                        caption:
+                          'Why six pairs give only four lines here: P, Q, R sit on one straight line (drawn horizontally), so their three pairs PQ, QR, PR pool into that single line; the pairs PS, QS, RS each own a fresh line through S — 1 + 3 = 4, the pool having absorbed the two duplicate names.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four points: P, Q and R sit on one straight line while S sits off it; that one pooled line plus three fresh lines through S to P, to Q and to R make exactly four lines from six pairs">
+  <line x1="368.5" y1="54.5" x2="121.5" y2="275.5" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="368.5,54.5 362.2,65.5 356.9,59.5" fill="#0f766e"/>
+  <polygon points="121.5,275.5 127.8,264.5 133.1,270.5" fill="#0f766e"/>
+  <line x1="346.0" y1="54.5" x2="294.0" y2="275.5" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="346.0,54.5 347.1,67.1 339.4,65.3" fill="#d97706"/>
+  <polygon points="294.0,275.5 292.9,262.9 300.6,264.7" fill="#d97706"/>
+  <line x1="323.5" y1="54.5" x2="466.5" y2="275.5" stroke="#166534" stroke-width="1.8"/>
+  <polygon points="323.5,54.5 333.4,62.4 326.7,66.7" fill="#166534"/>
+  <polygon points="466.5,275.5 456.6,267.6 463.3,263.3" fill="#166534"/>
+  <line x1="90" y1="250" x2="590" y2="250" stroke="currentColor" stroke-width="2"/>
+  <polygon points="90.0,250.0 102.0,246.0 102.0,254.0" fill="currentColor"/>
+  <polygon points="590.0,250.0 578.0,254.0 578.0,246.0" fill="currentColor"/>
+  <circle cx="150" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150" y="276" font-size="14" fill="currentColor" text-anchor="middle">P</text>
+  <circle cx="300" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300" y="276" font-size="14" fill="currentColor" text-anchor="middle">Q</text>
+  <circle cx="450" cy="250" r="5.5" fill="currentColor" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="450" y="276" font-size="14" fill="currentColor" text-anchor="middle">R</text>
+  <circle cx="340" cy="80" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="84" font-size="14" fill="currentColor" text-anchor="middle">S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="180" y="56" font-size="12.5" fill="currentColor" text-anchor="middle">three fresh lines, all through S</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="500" y="306" font-size="12.5" fill="currentColor" text-anchor="middle">the one line through P, Q, R</text>
+</svg>`,
+                      },
+                    ],
                 },
                 {
                   q: 'Three lines in a plane, no two parallel and not all through one point: what is the greatest number of intersection points they can have? What is the arrangement called if all three DO pass through one point?',
@@ -827,6 +920,29 @@ export const chapter08: Chapter = {
                     'Hence $l \\parallel m$ (parallel); $m$ and $n$ intersecting.',
                   ],
                   answer: '$l$ and $m$ parallel; $m$ and $n$ intersecting',
+                    figures: [
+                      {
+                        caption:
+                          'The two verdicts of this solution side by side: l and m keep the same lean with a constant gap — no common point, parallel; m and n cross at exactly one point, P — intersecting. (The window crops n before it could reach l; the named pair is m and n.)',
+                        svg: `<svg viewBox="0 0 760 270" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallel lines l and m with a constant gap and no common point, and a third line n crossing m at exactly one labelled point P">
+  <line x1="80" y1="150" x2="620" y2="90" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="80.0,150.0 91.5,144.7 92.4,152.7" fill="currentColor"/>
+  <polygon points="620.0,90.0 608.5,95.3 607.6,87.3" fill="currentColor"/>
+  <line x1="80" y1="230" x2="620" y2="170" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="80.0,230.0 91.5,224.7 92.4,232.7" fill="currentColor"/>
+  <polygon points="620.0,170.0 608.5,175.3 607.6,167.3" fill="currentColor"/>
+  <line x1="270" y1="200" x2="450" y2="20" stroke="#0f766e" stroke-width="2"/>
+  <polygon points="270.0,200.0 275.7,188.7 281.3,194.3" fill="#0f766e"/>
+  <polygon points="450.0,20.0 444.3,31.3 438.7,25.7" fill="#0f766e"/>
+  <circle cx="350" cy="120" r="5.5" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="366" y="148" font-size="13.5" fill="currentColor" text-anchor="middle">P</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="96" font-size="14" fill="currentColor" text-anchor="start">m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="176" font-size="14" fill="currentColor" text-anchor="start">l</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="460" y="30" font-size="14" fill="#0f766e" text-anchor="start">n</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">l and m: no common point — parallel;  m and n: exactly one common point, P — intersecting</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -851,6 +967,28 @@ export const chapter08: Chapter = {
                     'Hence $380$ m — the shaft measured once, direction discarded.',
                   ],
                   answer: '$380$ m',
+                    figures: [
+                      {
+                        caption:
+                          'The mineral shaft as a vertical segment: the platform at +260 m and the working at −120 m wear their signed names, the zero level sits between them — 234 px above the working’s side, 108 px below the platform’s, the 260:120 ratio kept at 0.9 px per metre — and the bracket spans the whole segment: |260 − (−120)| = |380| = 380 m.',
+                        svg: `<svg viewBox="0 0 560 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A vertical segment for the mineral shaft: the platform at plus 260 metres on top, the working at minus 120 metres at the bottom, the zero level marked between them, and a bracket spanning the whole segment labelled 380 metres">
+  <line x1="200" y1="70" x2="200" y2="412" stroke="currentColor" stroke-width="2.5"/>
+  <circle cx="200" cy="70" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <circle cx="200" cy="412" r="6" fill="#d97706" stroke="#ffffff" stroke-width="1.5"/>
+  <line x1="192" y1="304" x2="208" y2="304" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="76" font-size="12.5" fill="currentColor" text-anchor="end">+260 m — the platform</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="186" y="418" font-size="12.5" fill="currentColor" text-anchor="end">−120 m — the working</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="214" y="308" font-size="12.5" fill="currentColor" text-anchor="start">0</text>
+  <g stroke="#d97706" stroke-width="2" fill="none">
+    <line x1="208" y1="70" x2="260" y2="70"/>
+    <line x1="260" y1="70" x2="260" y2="412"/>
+    <line x1="208" y1="412" x2="260" y2="412"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="228" font-size="12.5" fill="currentColor" text-anchor="start">the shaft’s length</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="278" y="252" font-size="13.5" fill="#b45309" text-anchor="start">|260 − (−120)| = |380| = 380 m</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -877,6 +1015,30 @@ export const chapter08: Chapter = {
                     'Hence exactly three lines, pairwise meetings exactly at the three points — the triangle\u2019s sides were there all along, waiting for the cap.',
                   ],
                   answer: 'exactly $3$ lines; they meet pairwise exactly at $A$, $B$, $C$',
+                    figures: [
+                      {
+                        caption:
+                          'The three lines this solution counts: one through A and B, one through B and C, one through C and A — exactly three, since a fourth would have to hold all three points; and each pair of lines shares exactly one of the three points, so the pairwise meetings land exactly at A, B and C.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three non-collinear points A, B and C with exactly three straight lines through the pairs AB, BC and CA, each pair of lines meeting exactly at one of the three points">
+  <line x1="146.0" y1="87.0" x2="614.0" y2="113.0" stroke="#d97706" stroke-width="1.8"/>
+  <polygon points="146.0,87.0 158.2,83.7 157.8,91.7" fill="#d97706"/>
+  <polygon points="614.0,113.0 601.8,116.3 602.2,108.3" fill="#d97706"/>
+  <line x1="587.0" y1="87.5" x2="353.0" y2="282.5" stroke="#0f766e" stroke-width="1.8"/>
+  <polygon points="587.0,87.5 580.3,98.3 575.2,92.1" fill="#0f766e"/>
+  <polygon points="353.0,282.5 359.7,271.7 364.8,277.9" fill="#0f766e"/>
+  <line x1="407.0" y1="285.5" x2="173.0" y2="64.5" stroke="#166534" stroke-width="1.8"/>
+  <polygon points="407.0,285.5 395.5,280.2 401.0,274.4" fill="#166534"/>
+  <polygon points="173.0,64.5 184.5,69.8 179.0,75.6" fill="#166534"/>
+  <circle cx="200" cy="90" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="68" font-size="14" fill="currentColor" text-anchor="middle">A</text>
+  <circle cx="560" cy="110" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560" y="140" font-size="14" fill="currentColor" text-anchor="middle">B</text>
+  <circle cx="380" cy="260" r="6" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="296" font-size="14" fill="currentColor" text-anchor="middle">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="40" font-size="12.5" fill="currentColor" text-anchor="middle">exactly three lines — one through each pair — and their pairwise meetings land exactly at A, B and C</text>
+</svg>`,
+                      },
+                    ],
                 },
               ],
             },
@@ -1049,6 +1211,17 @@ export const chapter08: Chapter = {
           tone: 'insight',
           title: 'Which of the two angles?',
           text: 'Two rays always make *two* turns: one of measure $\u005ctheta$ and one of measure $360^\u005ccirc - \u005ctheta$ (walk from arm to arm the short way, or the long way). Unqualified, \u201cthe angle between two rays\u201d means the smaller of the two — the reflex measure is named explicitly when it is wanted. The clock at 9:00 shows the convention: the direct sweep from the minute hand to the hour hand is $270^\u005ccirc$, but the angle between the hands is read as $360 - 270 = 90^\u005ccirc$.',
+        },
+        {
+          kind: 'para',
+          text: 'The five names earn their keep on ordinary objects, and the first witness of the table above deserves a picture of its own. A pair of scissors half closed is the angle idea made physical: the two blades are the two **arms**, the pivot screw is the **vertex**, and the opening between the blades — the amount one blade has turned away from the other — is the angle itself. Half closed, the opening is plainly less than the right angle that the door-frame or the page corner carries, so the scissors witness the **acute** class; open the blades wider and the same vertex walks through obtuse, straight and beyond, which is why the five sizes are one idea at five amounts of turn, not five different ideas.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-8-2-angle-witnesses.webp',
+          alt: 'A paper-cut layered collage of a large pair of scissors lying half open: two flat blades, one burnt orange and one deep teal, spread in a wide V from a single round pivot screw, two rounded handle rings below the pivot, the scissors resting on stacked torn-paper layers of cream and warm amber on a plain cream paper background.',
+          caption:
+            'The lesson\u2019s first everyday witness, cut from paper. Two blades spread from one pivot screw — arms and vertex, exactly as the definition above says — and the opening between the blades is the angle the eye compares without being taught. Half closed as drawn, the opening is under the right angle: an acute angle, the table\u2019s first witness. Open the blades wider and the same pivot walks through every size below. The picture carries no numerals — the measuring stays with the degree ledger above.',
         },
         { kind: 'heading', text: 'The protractor: measuring any angle' },
         {
@@ -1340,6 +1513,23 @@ export const chapter08: Chapter = {
                     'Hence vertex $M$, arms $\u005coverrightarrow{ML}$ and $\u005coverrightarrow{MN}$; the same angle is $\u005cangle NML$, or simply $\u005cangle M$.',
                   ],
                   answer: 'vertex $M$; arms $\u005coverrightarrow{ML}$, $\u005coverrightarrow{MN}$; also $\u005cangle NML = \u005cangle M$',
+                  figures: [
+                    {
+                      caption:
+                        'The naming rule drawn: the vertex M sits in the middle of ∠LMN, one arm runs through L, the other through N — and the outer letters commute, which is why ∠NML names the very same two arms.',
+                      svg: `<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Angle LMN: two rays from vertex M running through L and N, the middle letter naming the vertex, with the arc between the arms">
+  <line x1="185" y1="250" x2="105.51" y2="122.79" stroke="currentColor" stroke-width="2"/>
+  <line x1="185" y1="250" x2="277.35" y2="131.8" stroke="currentColor" stroke-width="2"/>
+  <polygon points="105.51,122.79 114.2,129.15 107.42,133.39" fill="currentColor"/>
+  <polygon points="277.35,131.8 274.34,142.14 268.04,137.22" fill="currentColor"/>
+  <path d="M 209.63 218.48 A 40 40 0 0 0 163.8 216.08" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <circle cx="185" cy="250" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="94" y="108" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">L</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="289" y="118" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">N</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="272" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">M</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Classify each measure by size: $23^\u005ccirc$, $90^\u005ccirc$, $164^\u005ccirc$, $180^\u005ccirc$, $205^\u005ccirc$.',
@@ -1373,6 +1563,52 @@ export const chapter08: Chapter = {
                     'Hence $90^\u005ccirc$ at both hours — a right angle each time, by two different routes.',
                   ],
                   answer: '$90^\u005ccirc$ at 3:00 and $90^\u005ccirc$ at 9:00',
+                  figures: [
+                    {
+                      caption:
+                        'Both clocks drawn to the solution\u2019s own counts: at 3:00 the hour hand stands 3 × 30° = 90° from the minute hand at 12; at 9:00 the direct sweep is 9 × 30° = 270° (dashed, outside the face), but the angle between two rays is read as the smaller turn — 90° again. The square-corner mark certifies both right angles.',
+                      svg: `<svg viewBox="0 0 760 335" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two clocks at 3:00 and 9:00, each minute hand at 12 and hour hand three hours from it: 90 degrees either way, the 9:00 direct sweep of 270 degrees shown dashed outside the face">
+  <line x1="210" y1="76" x2="210" y2="62" stroke="currentColor" stroke-width="2"/>
+  <line x1="260.5" y1="84.53" x2="265" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="297.47" y1="121.5" x2="305.26" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="306" y1="172" x2="320" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="297.47" y1="222.5" x2="305.26" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="260.5" y1="259.47" x2="265" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="268" x2="210" y2="282" stroke="currentColor" stroke-width="2"/>
+  <line x1="159.5" y1="259.47" x2="155" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="122.53" y1="222.5" x2="114.74" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="114" y1="172" x2="100" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="122.53" y1="121.5" x2="114.74" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="159.5" y1="84.53" x2="155" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="172" x2="210" y2="77" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="210" y1="172" x2="272" y2="172" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="210" cy="172" r="5" fill="currentColor"/>
+  <path d="M 210 148 L 234 148 L 234 172" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="248.89" y="137.11" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">90°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="316" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">3:00</text>
+  <line x1="550" y1="76" x2="550" y2="62" stroke="currentColor" stroke-width="2"/>
+  <line x1="600.5" y1="84.53" x2="605" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="637.47" y1="121.5" x2="645.26" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="646" y1="172" x2="660" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="637.47" y1="222.5" x2="645.26" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="600.5" y1="259.47" x2="605" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="550" y1="268" x2="550" y2="282" stroke="currentColor" stroke-width="2"/>
+  <line x1="499.5" y1="259.47" x2="495" y2="267.26" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="462.53" y1="222.5" x2="454.74" y2="227" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="454" y1="172" x2="440" y2="172" stroke="currentColor" stroke-width="2"/>
+  <line x1="462.53" y1="121.5" x2="454.74" y2="117" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="499.5" y1="84.53" x2="495" y2="76.74" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="550" y1="172" x2="550" y2="77" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="550" y1="172" x2="488" y2="172" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="550" cy="172" r="5" fill="currentColor"/>
+  <path d="M 550 148 L 526 148 L 526 172" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="511.11" y="137.11" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">90°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550" y="316" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">9:00</text>
+  <path d="M 550 50 A 122 122 0 1 1 428 172" fill="none" stroke="#f59e0b" stroke-width="1.8" stroke-dasharray="5 5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="646.99" y="274.99" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">270°</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1398,6 +1634,35 @@ export const chapter08: Chapter = {
                     'Hence $150^\u005ccirc$ and $12.5^\u005ccirc$.',
                   ],
                   answer: 'minute hand $150^\u005ccirc$; hour hand $12.5^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The 25-minute walk on one face, sweeps drawn true: the minute hand turns 25 × 6° = 150° and lands on the 5 tick; the hour hand manages 25 × 0.5° = 12.5°. The two arcs ride different radii so both sweeps fit one face — the turns themselves live in the labels.',
+                      svg: `<svg viewBox="0 0 430 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clock 25 minutes past twelve with both sweeps drawn true: the minute hand has turned 150 degrees onto the 5 tick, the hour hand 12.5 degrees from the top">
+  <line x1="210" y1="79" x2="210" y2="67" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="93.2" x2="269" y2="82.81" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="132" x2="312.19" y2="126" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="316" y1="185" x2="328" y2="185" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="238" x2="312.19" y2="244" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="260" y1="271.6" x2="269" y2="287.19" stroke="currentColor" stroke-width="2"/>
+  <line x1="210" y1="291" x2="210" y2="303" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="276.8" x2="151" y2="287.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="238" x2="107.81" y2="244" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="104" y1="185" x2="92" y2="185" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="132" x2="107.81" y2="126" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="93.2" x2="151" y2="82.81" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 210 99 A 86 86 0 0 1 253 259.48" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 210 145 A 40 40 0 0 1 218.66 145.95" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="210" y1="185" x2="260" y2="271.6" stroke="#0f766e" stroke-width="3.5"/>
+  <line x1="210" y1="185" x2="222.55" y2="128.37" stroke="#f59e0b" stroke-width="6"/>
+  <circle cx="210" cy="185" r="5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275.68" y="171.4" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">150°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="150" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">12.5°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="275" y="295" font-size="12" fill="currentColor" text-anchor="middle">minute hand</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="256" y="120" font-size="12" fill="currentColor" text-anchor="middle">hour hand</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1413,6 +1678,25 @@ export const chapter08: Chapter = {
                     'Hence $60^\u005ccirc$.',
                   ],
                   answer: '$60^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The right angle split exactly as the equation demands: the angle 2x = 60° beside its complement x = 30°, one ray between them — and the two gaps close the square corner: 60 + 30 = 90, with 60 = 2 × 30.',
+                      svg: `<svg viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A right angle split by one ray into 60 degrees and 30 degrees: the angle twice its complement, the two gaps summing to the square corner">
+  <line x1="80" y1="240" x2="360" y2="240" stroke="currentColor" stroke-width="2"/>
+  <polygon points="360,240 350,244 350,236" fill="currentColor"/>
+  <line x1="80" y1="240" x2="80" y2="60" stroke="currentColor" stroke-width="2"/>
+  <polygon points="80,60 84,70 76,70" fill="currentColor"/>
+  <line x1="80" y1="240" x2="185" y2="58.13" stroke="currentColor" stroke-width="2"/>
+  <polygon points="185,58.13 183.46,68.79 176.54,64.79" fill="currentColor"/>
+  <path d="M 132 240 A 52 52 0 0 0 106 194.97" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 106 194.97 A 52 52 0 0 0 80 188" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <circle cx="80" cy="240" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="144.1" y="203" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">60°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="96" y="172" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">30°</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Two complementary angles differ by $16^\u005ccirc$. Find both.',
@@ -1437,6 +1721,40 @@ export const chapter08: Chapter = {
                     'Hence $10$ angles.',
                   ],
                   answer: '$10$ angles',
+                  figures: [
+                    {
+                      caption:
+                        'The five-ray census drawn: 5 adjacent angles of 72° each (teal arcs, close to the point) and 5 skip-one angles of 144° each (amber arcs, every one on its own radius) — 5 + 5 = 10 = (5 × 4) ÷ 2 angles in all, as the legend below the figure reads.',
+                      svg: `<svg viewBox="0 0 480 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Five rays from one point O with all ten of their angles drawn as discrete arcs: five teal adjacent arcs of 72 degrees close to the point and five amber skip-one arcs of 144 degrees each on its own radius, with a colour legend below">
+  <line x1="240" y1="225" x2="430" y2="225" stroke="currentColor" stroke-width="2"/>
+  <polygon points="430,225 420,229 420,221" fill="currentColor"/>
+  <line x1="240" y1="225" x2="298.71" y2="44.3" stroke="currentColor" stroke-width="2"/>
+  <polygon points="298.71,44.3 299.43,55.05 291.82,52.57" fill="currentColor"/>
+  <line x1="240" y1="225" x2="86.29" y2="113.32" stroke="currentColor" stroke-width="2"/>
+  <polygon points="86.29,113.32 96.73,115.96 92.03,122.43" fill="currentColor"/>
+  <line x1="240" y1="225" x2="86.29" y2="336.68" stroke="currentColor" stroke-width="2"/>
+  <polygon points="86.29,336.68 92.03,327.57 96.73,334.04" fill="currentColor"/>
+  <line x1="240" y1="225" x2="298.71" y2="405.7" stroke="currentColor" stroke-width="2"/>
+  <polygon points="298.71,405.7 291.82,397.43 299.43,394.95" fill="currentColor"/>
+  <path d="M 287.64 219.15 A 48 48 0 0 0 260.29 181.5" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 249.16 177.88 A 48 48 0 0 0 204.9 192.26" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 198.02 201.73 A 48 48 0 0 0 198.02 248.27" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 204.9 257.74 A 48 48 0 0 0 249.16 272.12" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 260.29 268.5 A 48 48 0 0 0 287.64 230.85" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 309.14 214.05 A 70 70 0 0 0 190.5 175.5" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 254.39 134.13 A 92 92 0 0 0 158.03 266.77" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 138.43 173.25 A 114 114 0 0 0 257.83 337.6" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 143.83 321.17 A 136 136 0 0 0 374.33 246.28" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M 311.73 365.78 A 158 158 0 0 0 311.73 84.22" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="240" cy="225" r="4.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="236" y="252" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">O</text>
+  <line x1="100" y1="430" x2="132" y2="430" stroke="#0f766e" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="434" font-size="12.5" fill="currentColor" text-anchor="start">5 adjacent angles of 72° each</text>
+  <line x1="100" y1="452" x2="132" y2="452" stroke="#f59e0b" stroke-width="3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="140" y="456" font-size="12.5" fill="currentColor" text-anchor="start">5 skip-one angles of 144° each</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Find the angle between the hands of a clock at 2:30, and the reflex angle between them.',
@@ -1447,6 +1765,34 @@ export const chapter08: Chapter = {
                     'Hence $105^\u005ccirc$, with reflex partner $255^\u005ccirc$.',
                   ],
                   answer: '$105^\u005ccirc$; reflex $255^\u005ccirc$',
+                  figures: [
+                    {
+                      caption:
+                        'The 2:30 face with both hands where the arithmetic puts them: the hour hand at 2 × 30° + 30 × 0.5° = 75° past 12, the minute hand at 180° — the gap between the hands is 105° (amber arc) and the reflex turn the long way round is 255° (teal arc).',
+                      svg: `<svg viewBox="0 0 420 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Clock at 2:30 with the hour hand at 75 degrees past 12 and the minute hand at 180: the gap between the hands 105 degrees, the reflex turn the long way round 255 degrees">
+  <line x1="210" y1="94" x2="210" y2="82" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="108.2" x2="269" y2="97.81" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="147" x2="312.19" y2="141" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="316" y1="200" x2="328" y2="200" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="301.8" y1="253" x2="312.19" y2="259" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="263" y1="291.8" x2="269" y2="302.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="210" y1="300" x2="210" y2="318" stroke="currentColor" stroke-width="2"/>
+  <line x1="157" y1="291.8" x2="151" y2="302.19" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="253" x2="107.81" y2="259" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="104" y1="200" x2="92" y2="200" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="118.2" y1="147" x2="107.81" y2="141" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="157" y1="108.2" x2="151" y2="97.81" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 210 292 A 92 92 0 1 1 298.87 176.19" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M 266.02 184.99 A 58 58 0 0 1 210 258" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+  <line x1="210" y1="200" x2="269.89" y2="183.95" stroke="#f59e0b" stroke-width="6"/>
+  <line x1="210" y1="200" x2="210" y2="300" stroke="#0f766e" stroke-width="3.5"/>
+  <circle cx="210" cy="200" r="5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="270.29" y="250.27" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">105°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="160.5" y="154.5" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">255°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="210" y="344" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">2:30</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1861,6 +2207,17 @@ export const chapter08: Chapter = {
             note: 'the three tests are biconditionals \u2014 each equivalent to parallelism itself. The script swept both directions over five slopes for the second line: each condition held exactly when the slopes agreed, and never otherwise.',
           },
           {
+            kind: 'para',
+            text: 'The tests also explain why the scene feels familiar before it is ever taught. Paint a zebra crossing: the two kerbs run parallel, and every painted stripe crosses both of them at the same slant — each stripe is a **transversal**, and the stripes come out parallel to one another precisely because each makes the same corresponding angles with both kerbs. Read any one stripe against one kerb and every other stripe is already determined: equal corresponding angles and parallel lines are two descriptions of one situation, and the street is the axiom painted at full scale.',
+          },
+          {
+            kind: 'image',
+            src: '/figures/foundation-mathematics/fm-8-3-zebra-crossing.webp',
+            alt: 'A retro screen-print view of a pedestrian zebra crossing: two long parallel curbs with bold cream stripes crossing both at the same slant angle, warm amber sidewalks and a deep teal road, grainy halftone texture.',
+            caption:
+              'The transversal scene painted at full scale: the two kerbs run parallel, and every zebra stripe cuts both at the same slant — a family of parallel transversals. Each stripe meets the two kerbs with the same corresponding angles (the F pattern at every stripe), which is exactly why all the stripes are parallel to one another. The picture carries no numerals — the angle ledger stays with the figures and tests above.',
+          },
+          {
             kind: 'callout',
             tone: 'insight',
             title: 'Exactly one parallel through a point',
@@ -2044,6 +2401,41 @@ export const chapter08: Chapter = {
                       'Hence interior $\\{3,4,5,6\\}$; exterior $\\{1,2,7,8\\}$ \u2014 four and four, as the figure\u2019s tinted band shows.',
                     ],
                     answer: 'interior $\\{3,4,5,6\\}$; exterior $\\{1,2,7,8\\}$',
+                    figures: [
+                      {
+                        caption:
+                          'The census answered on the numbered scene itself: the interior angles 3, 4, 5, 6 ride green-ringed discs inside the tinted band, while the exterior angles 1, 2, 7, 8 sit outside it — four and four, exactly as the solution lists them.',
+                        svg: `
+<svg viewBox="0 0 760 380" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The numbered transversal scene with interior angles 3, 4, 5, 6 marked on discs inside the tinted band and exterior angles 1, 2, 7, 8 outside it">
+  <rect x="90" y="120" width="580" height="160" fill="#f59e0b" opacity="0.16"/>
+  <line x1="90" y1="120" x2="670" y2="120" stroke="currentColor" stroke-width="2"/>
+<polygon points="90,120 95,117.25 95,122.75" fill="currentColor"/>
+<polygon points="670,120 665,122.75 665,117.25" fill="currentColor"/>
+  <line x1="90" y1="280" x2="670" y2="280" stroke="currentColor" stroke-width="2"/>
+<polygon points="90,280 95,277.25 95,282.75" fill="currentColor"/>
+<polygon points="670,280 665,282.75 665,277.25" fill="currentColor"/>
+  <line x1="193.93" y1="13.93" x2="523.64" y2="343.64" stroke="currentColor" stroke-width="2"/>
+<polygon points="523.64,343.64 518.16,342.05 522.05,338.16" fill="currentColor"/>
+<polygon points="193.93,13.93 199.41,15.52 195.52,19.41" fill="currentColor"/>
+  <circle cx="330.49" cy="132.63" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="330.49" y="136.83" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">3</text>
+  <circle cx="287.37" cy="150.49" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="287.37" y="154.69" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">4</text>
+  <circle cx="429.51" cy="267.37" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="429.51" y="271.57" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">5</text>
+  <circle cx="472.63" cy="249.51" r="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472.63" y="253.71" font-size="12" font-weight="bold" fill="#166534" text-anchor="middle">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="269.51" y="111.57" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="312.63" y="93.71" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="490.49" y="296.83" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="447.37" y="314.69" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="598" y="204" font-size="12" fill="currentColor" text-anchor="middle">interior</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="84" font-size="12" fill="currentColor" text-anchor="middle">exterior</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="608" y="318" font-size="12" fill="currentColor" text-anchor="middle">exterior</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                   {
                     q: 'At a single crossing, one angle measures $118^\\circ$. Find the angle vertically opposite it, and both linear partners.',
@@ -2053,6 +2445,28 @@ export const chapter08: Chapter = {
                       'Hence $118^\\circ$, $62^\\circ$, $62^\\circ$ \u2014 checks: $118 + 62 = 180$ along each of the two lines.',
                     ],
                     answer: '$118^\\circ$; linear partners $62^\\circ$ and $62^\\circ$',
+                    figures: [
+                      {
+                        caption:
+                          'The $118^\\circ$ crossing solved, drawn to scale: the vertically opposite partner of the given $118^\\circ$ angle reads $118^\\circ$, and both linear partners read $180^\\circ - 118^\\circ = 62^\\circ$ — every adjacent pair on the two lines sums to $180^\\circ$. The amber arc marks the given angle, the teal arc one linear partner.',
+                        svg: `
+<svg viewBox="0 0 620 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two crossing lines with all four angle values labelled: the two opposite sectors read 118 degrees and the two linear partners read 62 degrees; an amber arc marks the given angle and a teal arc one linear partner">
+  <line x1="60" y1="200" x2="560" y2="200" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,200 65,197.25 65,202.75" fill="currentColor"/>
+<polygon points="560,200 555,202.75 555,197.25" fill="currentColor"/>
+  <line x1="281.41" y1="14.58" x2="473.89" y2="376.59" stroke="currentColor" stroke-width="2"/>
+<polygon points="473.89,376.59 469.12,373.47 473.98,370.88" fill="currentColor"/>
+<polygon points="281.41,14.58 286.19,17.7 281.33,20.29" fill="currentColor"/>
+  <path d="M 367.79 177.04 A 26 26 0 0 1 406 200" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <path d="M 394 200 A 14 14 0 0 1 386.57 212.36" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400.6" y="169.71" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">118°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="359.4" y="238.29" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">118°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="345.71" y="183.4" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">62°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="414.29" y="224.6" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">62°</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -2068,6 +2482,46 @@ export const chapter08: Chapter = {
                       'Hence $35^\\circ, 145^\\circ, 35^\\circ, 145^\\circ$ \u2014 the two-family fold; check: every adjacent sum is $180^\\circ$.',
                     ],
                     answer: '$\\angle 5 = 35^\\circ$, $\\angle 6 = 145^\\circ$, $\\angle 7 = 35^\\circ$, $\\angle 8 = 145^\\circ$',
+                    figures: [
+                      {
+                        caption:
+                          'All eight angles read from $\\angle 1 = 35^\\circ$, drawn to scale with the transversal at $35^\\circ$ to the parallels: the acute family $\\{1, 3, 5, 7\\}$ reads $35^\\circ$ and the obtuse family $\\{2, 4, 6, 8\\}$ reads $145^\\circ$ — the two-family fold, every adjacent sum $180^\\circ$. The arcs mark the corresponding pairs the axiom carries: $\\angle 1 = \\angle 5$ (teal) and $\\angle 2 = \\angle 6$ (amber).',
+                        svg: `
+<svg viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallel lines cut by a transversal at 35 degrees with all eight numbered angles labelled: 1, 3, 5, 7 read 35 degrees and 2, 4, 6, 8 read 145 degrees">
+  <rect x="60" y="170" width="660" height="130" fill="#f59e0b" opacity="0.10"/>
+  <line x1="60" y1="170" x2="720" y2="170" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,170 65,167.25 65,172.75" fill="currentColor"/>
+<polygon points="720,170 715,172.75 715,167.25" fill="currentColor"/>
+  <line x1="60" y1="300" x2="720" y2="300" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,300 65,297.25 65,302.75" fill="currentColor"/>
+<polygon points="720,300 715,302.75 715,297.25" fill="currentColor"/>
+  <line x1="216.17" y1="55.28" x2="635.29" y2="348.75" stroke="currentColor" stroke-width="2"/>
+<polygon points="635.29,348.75 629.61,348.14 632.77,343.63" fill="currentColor"/>
+<polygon points="216.17,55.28 221.84,55.9 218.69,60.41" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="343.76" y="162.57" font-size="12" fill="currentColor" text-anchor="middle">1</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320.87" y="155.36" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">35°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="391.43" y="137.76" font-size="12" fill="currentColor" text-anchor="middle">2</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398.64" y="114.87" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">145°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="416.24" y="185.43" font-size="12" fill="currentColor" text-anchor="middle">3</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="439.13" y="192.64" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">35°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="368.57" y="210.24" font-size="12" fill="currentColor" text-anchor="middle">4</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="361.36" y="233.13" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">145°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="529.42" y="292.57" font-size="12" fill="currentColor" text-anchor="middle">5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="506.53" y="285.36" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">35°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="577.09" y="267.76" font-size="12" fill="currentColor" text-anchor="middle">6</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="584.3" y="244.87" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">145°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="601.9" y="315.43" font-size="12" fill="currentColor" text-anchor="middle">7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="624.79" y="322.64" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">35°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="554.23" y="340.24" font-size="12" fill="currentColor" text-anchor="middle">8</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="547.02" y="363.13" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">145°</text>
+  <path d="M 360 170 A 20 20 0 0 1 363.62 158.53" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <path d="M 543.66 300 A 22 22 0 0 1 547.64 287.38" fill="none" stroke="#0f766e" stroke-width="1.8"/>
+  <path d="M 361.98 157.38 A 22 22 0 0 1 402 170" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <path d="M 549.28 288.53 A 20 20 0 0 1 585.66 300" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+</svg>
+`,
+                      },
+                    ],
                   },
                   {
                     q: 'With $l \\parallel m$, $\\angle 3 = 76^\\circ$. Find its alternate partner, its co-interior partner, and its linear partner.',
@@ -2103,6 +2557,30 @@ export const chapter08: Chapter = {
                       'Hence $x = 40$; the angles $95^\\circ$ and $85^\\circ$.',
                     ],
                     answer: '$x = 40$; $95^\\circ$ and $85^\\circ$',
+                    figures: [
+                      {
+                        caption:
+                          'The co-interior pair of this solution in the C pattern, drawn to scale: $(2x + 15)^\\circ + (x + 45)^\\circ = 95^\\circ + 85^\\circ = 180^\\circ$ — both inside the band, on the same side of the transversal, filling the straight angle between them.',
+                        svg: `
+<svg viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallel lines cut by a near-perpendicular transversal with the co-interior pair on the same side marked: 85 degrees at the upper crossing and 95 degrees at the lower crossing">
+  <rect x="80" y="140" width="460" height="180" fill="#f59e0b" opacity="0.10"/>
+  <line x1="80" y1="140" x2="540" y2="140" stroke="currentColor" stroke-width="2"/>
+<polygon points="80,140 85,137.25 85,142.75" fill="currentColor"/>
+<polygon points="540,140 535,142.75 535,137.25" fill="currentColor"/>
+  <line x1="80" y1="320" x2="540" y2="320" stroke="currentColor" stroke-width="2"/>
+<polygon points="80,320 85,317.25 85,322.75" fill="currentColor"/>
+<polygon points="540,320 535,322.75 535,317.25" fill="currentColor"/>
+  <line x1="349.54" y1="20.46" x2="382.72" y2="399.7" stroke="currentColor" stroke-width="2"/>
+<polygon points="382.72,399.7 379.55,394.95 385.02,394.47" fill="currentColor"/>
+<polygon points="349.54,20.46 352.72,25.2 347.24,25.68" fill="currentColor"/>
+  <path d="M 375 140 A 15 15 0 0 1 361.31 154.94" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="382.12" y="164.27" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">85°</text>
+  <path d="M 374.44 305.06 A 15 15 0 0 1 390.75 320" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="396.02" y="301.88" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">95°</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -2118,6 +2596,30 @@ export const chapter08: Chapter = {
                       'Hence $x = 40$, both angles $110^\\circ$, and the lines parallel by test (i).',
                     ],
                     answer: '$x = 40$; both angles $110^\\circ$; the lines are parallel',
+                    figures: [
+                      {
+                        caption:
+                          'The corresponding pair of this solution in the F pattern, drawn to scale: both angles measure $110^\\circ$ ($2 \\times 40 + 30 = 3 \\times 40 - 10$), one at each crossing in the same position — and equal corresponding angles are the first parallel test, so the lines are parallel.',
+                        svg: `
+<svg viewBox="0 0 620 440" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallel lines cut by a transversal at 70 degrees with the corresponding pair marked 110 degrees at each crossing in the same position">
+  <rect x="80" y="140" width="460" height="180" fill="#f59e0b" opacity="0.10"/>
+  <line x1="80" y1="140" x2="540" y2="140" stroke="currentColor" stroke-width="2"/>
+<polygon points="80,140 85,137.25 85,142.75" fill="currentColor"/>
+<polygon points="540,140 535,142.75 535,137.25" fill="currentColor"/>
+  <line x1="80" y1="320" x2="540" y2="320" stroke="currentColor" stroke-width="2"/>
+<polygon points="80,320 85,317.25 85,322.75" fill="currentColor"/>
+<polygon points="540,320 535,322.75 535,317.25" fill="currentColor"/>
+  <line x1="318.96" y1="27.24" x2="452.88" y2="395.18" stroke="currentColor" stroke-width="2"/>
+<polygon points="452.88,395.18 448.58,391.42 453.75,389.54" fill="currentColor"/>
+<polygon points="318.96,27.24 323.25,30.99 318.08,32.88" fill="currentColor"/>
+  <path d="M 354.87 125.9 A 15 15 0 0 1 375 140" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="377.21" y="119.43" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">110°</text>
+  <path d="M 420.38 305.9 A 15 15 0 0 1 440.51 320" fill="none" stroke="#f59e0b" stroke-width="1.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="442.72" y="299.43" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">110°</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                   {
                     q: 'At one crossing of a parallel-transversal scene, one angle is three times its linear partner. Find all eight angles of the scene.',
@@ -2143,6 +2645,43 @@ export const chapter08: Chapter = {
                       'Hence $12$ angles and exactly $2$ distinct measures: the two-line fold carried to three parallels.',
                     ],
                     answer: '$12$ angles; $2$ distinct measures',
+                    figures: [
+                      {
+                        caption:
+                          'Three parallel lines cut by one transversal, drawn to scale at $40^\\circ$: $3$ crossings $\\times\\ 4$ angles $= 12$ angles, every acute sector $40^\\circ$ (teal) and every obtuse sector $140^\\circ$ (amber) — so the scene holds exactly $2$ distinct measures, the two-line fold carried to three parallels.',
+                        svg: `
+<svg viewBox="0 0 760 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three parallel horizontal lines cut by one transversal at 40 degrees: twelve angles in two families, 40 degrees acute and 140 degrees obtuse, with three sectors labelled">
+  <line x1="60" y1="120" x2="720" y2="120" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,120 65,117.25 65,122.75" fill="currentColor"/>
+<polygon points="720,120 715,122.75 715,117.25" fill="currentColor"/>
+  <line x1="60" y1="240" x2="720" y2="240" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,240 65,237.25 65,242.75" fill="currentColor"/>
+<polygon points="720,240 715,242.75 715,237.25" fill="currentColor"/>
+  <line x1="60" y1="360" x2="720" y2="360" stroke="currentColor" stroke-width="2"/>
+<polygon points="60,360 65,357.25 65,362.75" fill="currentColor"/>
+<polygon points="720,360 715,362.75 715,357.25" fill="currentColor"/>
+  <line x1="172.72" y1="49.29" x2="615.78" y2="421.06" stroke="currentColor" stroke-width="2"/>
+<polygon points="615.78,421.06 610.19,419.96 613.72,415.74" fill="currentColor"/>
+<polygon points="172.72,49.29 178.32,50.4 174.79,54.61" fill="currentColor"/>
+  <path d="M 243.99 120 A 13 13 0 0 1 247.03 111.64" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 247.03 111.64 A 13 13 0 0 1 269.99 120" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 269.99 120 A 13 13 0 0 1 266.95 128.36" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 266.95 128.36 A 13 13 0 0 1 243.99 120" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="267.93" y="93.93" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">140°</text>
+  <path d="M 387 240 A 13 13 0 0 1 390.04 231.64" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 390.04 231.64 A 13 13 0 0 1 413 240" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 413 240 A 13 13 0 0 1 409.96 248.36" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 409.96 248.36 A 13 13 0 0 1 387 240" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="369.93" y="233.06" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">40°</text>
+  <path d="M 530.01 360 A 13 13 0 0 1 533.05 351.64" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 533.05 351.64 A 13 13 0 0 1 556.01 360" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <path d="M 556.01 360 A 13 13 0 0 1 552.97 368.36" fill="none" stroke="#0f766e" stroke-width="1.5"/>
+  <path d="M 552.97 368.36 A 13 13 0 0 1 530.01 360" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="573.08" y="374.94" font-size="12.5" font-weight="bold" fill="currentColor" text-anchor="middle">40°</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                   {
                     q: 'Co-interior angles measure $70^\\circ$ and $\\left(\\frac{x}{2} + 65\\right)^\\circ$. Find $x$ and the second angle.',
@@ -2168,6 +2707,34 @@ export const chapter08: Chapter = {
                       'Hence by the converse axiom \u2014 equal corresponding angles force parallels \u2014 the lines are parallel: one linear pair, one cancellation, one crossing theorem, one axiom.',
                     ],
                     answer: 'co-int supp $\\Rightarrow$ $\\angle 3 = \\angle 5$ (supplements of $\\angle 6$) $\\Rightarrow$ $\\angle 1 = \\angle 5$ (VO) $\\Rightarrow$ $l \\parallel m$ (converse axiom)',
+                    figures: [
+                      {
+                        caption:
+                          'The proof of this solution as a chain of four links: the linear pair at the lower crossing, the supplement cancellation that frees $\\angle 3 = \\angle 5$, the vertically-opposite step that frees $\\angle 1 = \\angle 5$, and the converse axiom — from supplementary co-interior angles to $l \\parallel m$.',
+                        svg: `
+<svg viewBox="0 0 560 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Four-step proof chain diagram: linear pair gives 180, supplements give angle 3 equals angle 5, vertically opposite gives angle 1 equals angle 5, converse axiom gives the lines parallel">
+  <rect x="136" y="16" width="288" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="none" x="280" y="40" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">∠5 + ∠6 = 180°</text>
+  <text stroke="none" x="280" y="59" font-size="11.5" fill="#166534" text-anchor="middle">(linear pair at the lower crossing)</text>
+  <line x1="280" y1="76" x2="280" y2="112" stroke="currentColor" stroke-width="2"/>
+  <polygon points="280,112 277.25,107 282.75,107" fill="currentColor"/>
+  <rect x="175.6" y="116" width="208.8" height="56" rx="10" fill="#ffedd5" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="none" x="280" y="140" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">∠3 = ∠5</text>
+  <text stroke="none" x="280" y="159" font-size="11.5" fill="#166534" text-anchor="middle">(both supplements of ∠6)</text>
+  <line x1="280" y1="176" x2="280" y2="212" stroke="currentColor" stroke-width="2"/>
+  <polygon points="280,212 277.25,207 282.75,207" fill="currentColor"/>
+  <rect x="154" y="216" width="252" height="56" rx="10" fill="#fef3c7" stroke="#16a34a" stroke-width="2"/>
+  <text stroke="none" x="280" y="240" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">∠1 = ∠5</text>
+  <text stroke="none" x="280" y="259" font-size="11.5" fill="#166534" text-anchor="middle">(∠1 = ∠3, vertically opposite)</text>
+  <line x1="280" y1="276" x2="280" y2="312" stroke="currentColor" stroke-width="2"/>
+  <polygon points="280,312 277.25,307 282.75,307" fill="currentColor"/>
+  <rect x="190" y="316" width="180" height="56" rx="10" fill="#ffedd5" stroke="#166534" stroke-width="2"/>
+  <text stroke="none" x="280" y="340" font-size="13" font-weight="bold" fill="#166534" text-anchor="middle">l ∥ m</text>
+  <text stroke="none" x="280" y="359" font-size="11.5" fill="#166534" text-anchor="middle">(the converse axiom)</text>
+</svg>
+`,
+                      },
+                    ],
                   },
                   {
                     q: 'A transversal cuts two lines, and a pair of co-exterior angles measures $96^\\circ$ and $84^\\circ$. Are the lines parallel? If so, read all eight angles.',
@@ -2699,6 +3266,25 @@ export const chapter08: Chapter = {
                       'Hence the third angle is $57^\\circ$.',
                     ],
                     answer: '$57^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The angle-sum ledger drawn for this solution: the straight angle at O split into the given 71° and 52° and the computed 57° (teal), the three arcs composing one unbroken line — and 71 + 52 + 57 re-sums to 180.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Straight angle on a line at O split into three consecutive arcs of 71, 52 and 57 degrees which sum to 180">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">the angle-sum ledger for 71°, 52° and the unknown third angle</text>
+  <line x1="60" y1="250" x2="700" y2="250" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="380" y1="250" x2="350.05" y2="163.01" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <line x1="380" y1="250" x2="430.11" y2="172.84" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3"/>
+  <path d="M 336.00 250.00 A 44 44 0 0 1 365.68 208.40" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="323.01" y="213.35" font-size="13" fill="currentColor" text-anchor="middle" font-weight="normal">71°</text>
+  <path d="M 365.68 208.40 A 44 44 0 0 1 403.96 213.10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388.53" y="184.52" font-size="13" fill="currentColor" text-anchor="middle" font-weight="normal">52°</text>
+  <path d="M 403.96 213.10 A 44 44 0 0 1 424.00 250.00" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="441.52" y="220.60" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">57°</text>
+  <circle cx="380" cy="250" r="4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="302" font-size="12.5" fill="currentColor" text-anchor="middle">71° + 52° + 57° = 180° — the ledger closes on the straight angle</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A right triangle has one acute angle of $28^\\circ$. Find the other acute angle.',
@@ -2724,6 +3310,42 @@ export const chapter08: Chapter = {
                       'Hence $36^\\circ$, $60^\\circ$, $84^\\circ$; an acute triangle.',
                     ],
                     answer: '$36^\\circ$, $60^\\circ$, $84^\\circ$; acute',
+                    figures: [
+                      {
+                        caption: 'The 15-part budget drawn to scale: each part x = 12°, the groups 3x, 5x and 7x measuring 36°, 60° and 84°, and the bar re-sums to the full 180° — all three acute.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The 180 degree angle budget as a bar of 15 equal parts grouped 3, 5 and 7 giving 36, 60 and 84 degrees">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">fifteen equal parts x share the 180° budget: groups 3x, 5x and 7x</text>
+  <rect x="60.00" y="150" width="128.00" height="48" fill="#fef3c7" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 64.00 136 L 64.00 140 L 124.00 140 L 124.00 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 184.00 136 L 184.00 140 L 124.00 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="124.00" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">3x = 36°</text>
+  <rect x="188.00" y="150" width="213.33" height="48" fill="#ffedd5" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 192.00 136 L 192.00 140 L 294.67 140 L 294.67 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 397.33 136 L 397.33 140 L 294.67 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="294.67" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">5x = 60°</text>
+  <rect x="401.33" y="150" width="298.67" height="48" fill="#fef3c7" stroke="#166534" stroke-width="1.2"/>
+  <path d="M 405.33 136 L 405.33 140 L 550.67 140 L 550.67 134" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <path d="M 696.00 136 L 696.00 140 L 550.67 140" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="550.67" y="128" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">7x = 84°</text>
+  <line x1="102.67" y1="190" x2="102.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="145.33" y1="190" x2="145.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="188.00" y1="190" x2="188.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="230.67" y1="190" x2="230.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="273.33" y1="190" x2="273.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="316.00" y1="190" x2="316.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="358.67" y1="190" x2="358.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="401.33" y1="190" x2="401.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="444.00" y1="190" x2="444.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="486.67" y1="190" x2="486.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="529.33" y1="190" x2="529.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="572.00" y1="190" x2="572.00" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="614.67" y1="190" x2="614.67" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <line x1="657.33" y1="190" x2="657.33" y2="198" stroke="#166534" stroke-width="0.8"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="234" font-size="12.5" fill="currentColor" text-anchor="middle">15x = 180° → one part x = 12° → 3x = 36°, 5x = 60°, 7x = 84°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="258" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="bold">36° + 60° + 84° = 180° — all acute (largest 84°)</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'An exterior angle at $B$ of a triangle measures $134^\\circ$, and a remote interior angle at $A$ measures $41^\\circ$. Find the interior angles.',
@@ -2734,6 +3356,33 @@ export const chapter08: Chapter = {
                       'Hence the interior angles are $41^\\circ$, $46^\\circ$, $93^\\circ$.',
                     ],
                     answer: '$41^\\circ$, $46^\\circ$, $93^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The chase drawn to scale: the exterior 134° at B (teal) collects the remote pair 41° at A and 93° at C, and its linear-pair mate ∠B takes the leftover 46° — both routes land on the same triple.',
+                        svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle with exterior angle 134 degrees at B equal to the remote interiors 41 at A and 93 at C, the adjacent interior B measuring 46">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">the exterior-angle chase: 41° + 93° = 134°, so ∠B = 180° − 134° = 46°</text>
+  <line x1="470.0" y1="250.0" x2="30" y2="250.0" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="30,250.0 41,254.5 41,245.5" fill="currentColor"/>
+  <line x1="470.0" y1="250.0" x2="296.42" y2="99.11" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="150.0" y1="250.0" x2="296.42" y2="99.11" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="470.00" cy="250.00" r="4" fill="currentColor"/>
+  <circle cx="150.00" cy="250.00" r="4" fill="currentColor"/>
+  <circle cx="296.42" cy="99.11" r="4" fill="currentColor"/>
+  <path d="M 173.68 225.60 A 34 34 0 0 0 116.00 250.00" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="127.40" y="200.58" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">134°</text>
+  <path d="M 440.00 250.00 A 30 30 0 0 1 447.36 230.32" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="423.17" y="236.49" font-size="13" fill="currentColor" text-anchor="middle">41°</text>
+  <path d="M 180.00 250.00 A 30 30 0 0 0 170.89 228.47" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196.05" y="234.52" font-size="13" fill="currentColor" text-anchor="middle">46°</text>
+  <path d="M 275.53 120.64 A 30 30 0 0 0 319.06 118.79" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="298.54" y="153.06" font-size="13" fill="currentColor" text-anchor="middle">93°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="486.0" y="274.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="276.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280.42" y="87.11" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="310" font-size="12.5" fill="currentColor" text-anchor="middle">remote pair 41° + 93° = 134° (teal) — the linear-pair mate ∠B takes what the exterior leaves: 46°</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -2784,6 +3433,39 @@ export const chapter08: Chapter = {
                       'Hence $(5, 7, 12)$: no (degenerate); $(5, 7, 11)$: yes.',
                     ],
                     answer: '$(5,7,12)$ no; $(5,7,11)$ yes',
+                    figures: [
+                      {
+                        caption: 'The two-circle hunt drawn to scale with c = 12 and c = 11: at equality the circles touch at one point ON the line (red) — collinear, no triangle; one unit of slack and they cross at C and its mirror below (hollow) — the triangle exists. Radii follow the alphabetical dress: a = 5 at B, b = 7 at A.',
+                        svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-circle existence test: circles of radii 5 and 7 around A and B touch on the line for lengths 5, 7, 12 giving no triangle, and cross off the line for 5, 7, 11 giving a triangle">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="40" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">(5, 7, 12)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="40" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">(5, 7, 11)</text>
+  <circle cx="126.0" cy="150.0" r="105.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <circle cx="306.0" cy="150.0" r="75.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="126.0" y1="150.0" x2="306.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="231" cy="150" r="4" fill="#dc2626"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="152" y="106" font-size="12.5" fill="currentColor" text-anchor="middle">r = 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="286" y="116" font-size="12.5" fill="currentColor" text-anchor="middle">r = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="172" font-size="12.5" fill="currentColor" text-anchor="middle">c = 12</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="112.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <circle cx="486.0" cy="150.0" r="105.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <circle cx="651.0" cy="150.0" r="75.0" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="5 4"/>
+  <line x1="486.0" y1="150.0" x2="651.0" y2="150.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="486.0" y1="150.0" x2="584.86" y2="114.63" stroke="#16a34a" stroke-width="1.8"/>
+  <line x1="651.0" y1="150.0" x2="584.86" y2="114.63" stroke="#16a34a" stroke-width="1.8"/>
+  <circle cx="584.86" cy="114.63" r="4" fill="#16a34a"/>
+  <circle cx="584.86" cy="185.37" r="4" fill="none" stroke="#16a34a" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="512" y="106" font-size="12.5" fill="currentColor" text-anchor="middle">r = 7</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="632" y="116" font-size="12.5" fill="currentColor" text-anchor="middle">r = 5</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568.5" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">c = 11</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560.86" y="108.63" font-size="14" fill="#166534" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="472.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="665.0" y="174.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="216" y="300" font-size="12.5" fill="#dc2626" text-anchor="middle">5 + 7 = 12 — the circles touch on the line: collinear, NO triangle</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="568" y="300" font-size="12.5" fill="#166534" text-anchor="middle">5 + 7 = 12 &gt; 11 — the circles cross: triangle YES</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'In a triangle, an exterior angle measures $(2x + 20)^\\circ$ and the two remote interior angles measure $x^\\circ$ and $50^\\circ$. Find $x$, the exterior angle, and the third interior angle.',
@@ -2819,6 +3501,29 @@ export const chapter08: Chapter = {
                       'Hence $36^\\circ$ and $54^\\circ$.',
                     ],
                     answer: '$36^\\circ$ and $54^\\circ$',
+                    figures: [
+                      {
+                        caption: 'The right triangle drawn to scale: the right angle at C (square mark), the acute pair standing in ratio 2 : 3 as 36° and 54°, and 36 + 54 re-fills the right angle.',
+                        svg: `<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Right triangle with the right angle at C, acute angles 54 at A and 36 at B, the acute pair summing to 90">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="12.5" fill="currentColor" text-anchor="middle">the acute pair shares the right angle: 36° + 54° = 90°</text>
+  <line x1="170.0" y1="290.0" x2="472.8" y2="290.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="170.0" y1="290.0" x2="170.0" y2="70.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="170.0" y1="70.0" x2="472.8" y2="290.0" stroke="currentColor" stroke-width="1.8"/>
+  <polyline points="186.0,290.0 186.0,274.0 170.0,274.0" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <circle cx="170.0" cy="70.0" r="4" fill="currentColor"/>
+  <circle cx="472.8" cy="290.0" r="4" fill="currentColor"/>
+  <circle cx="170.0" cy="290.0" r="4" fill="currentColor"/>
+  <path d="M 445.29 270.02 A 34 34 0 0 0 438.80 290.00" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="417.64" y="276.08" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">36°</text>
+  <path d="M 170.00 104.00 A 34 34 0 0 0 197.51 89.98" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="196.33" y="125.68" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">54°</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="60.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="492.8" y="314.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="150.0" y="314.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="330" font-size="12.5" fill="#0f766e" text-anchor="middle" font-weight="bold">2x + 3x = 90 → x = 18 → 36° and 54° (ratio 2 : 3 held)</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -2834,6 +3539,34 @@ export const chapter08: Chapter = {
                       'Hence $\\angle ACD = \\angle A + \\angle B$; and since each remote angle is a positive part of the sum, $\\angle ACD > \\angle A$ and $\\angle ACD > \\angle B$ — Euclid I.16\u2019s inequality rides free.',
                     ],
                     answer: '$\\angle ACD = 180^\\circ - \\angle ACB$ (linear pair) $= 180^\\circ - (180^\\circ - \\angle A - \\angle B)$ (tag 1) $= \\angle A + \\angle B$',
+                    figures: [
+                      {
+                        caption: 'The proof as a picture: BC produced past C to D, the exterior angle ∠ACD (teal) opening between the produced ray and CA, the two remote interiors ∠A and ∠B marked — the chain at the bottom is the derivation itself: linear pair, angle sum, substitute.',
+                        svg: `<svg viewBox="0 0 760 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Proof figure: triangle ABC with BC produced past C to D, the exterior angle ACD in teal equal to the two remote interior angles at A and B marked in amber">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" text-anchor="middle">BC produced past C to D: the exterior angle collects the two remote interiors</text>
+  <line x1="120.0" y1="300.0" x2="680.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <polygon points="680.0,300.0 669.0,304.5 669.0,295.5" fill="currentColor"/>
+  <line x1="300.0" y1="80.0" x2="120.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="300.0" y1="80.0" x2="560.0" y2="300.0" stroke="currentColor" stroke-width="1.8"/>
+  <circle cx="300.0" cy="80.0" r="4" fill="currentColor"/>
+  <circle cx="120.0" cy="300.0" r="4" fill="currentColor"/>
+  <circle cx="560.0" cy="300.0" r="4" fill="currentColor"/>
+  <path d="M 277.23 107.88 A 36 36 0 0 0 327.48 103.26" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="305.50" y="143.75" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠A</text>
+  <path d="M 156.00 300.00 A 36 36 0 0 0 142.80 272.14" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="174.22" y="278.31" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠B</text>
+  <path d="M 540.15 283.21 A 26 26 0 0 0 534.00 300.00" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="518.68" y="288.87" font-size="13" fill="currentColor" text-anchor="middle" font-weight="bold">∠C</text>
+  <path d="M 602.00 300.00 A 42 42 0 0 0 527.94 272.87" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="584.08" y="238.27" font-size="13" fill="#0f766e" text-anchor="middle" font-weight="bold">∠ACD</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="300.0" y="68.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">A</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="106.0" y="320.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">B</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="560.0" y="318.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">C</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="686.0" y="288.0" font-size="14" fill="currentColor" text-anchor="middle" font-weight="bold">D</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="334" font-size="12.5" fill="currentColor" text-anchor="middle">linear pair: ∠ACD = 180° − ∠ACB; angle sum: ∠ACB = 180° − ∠A − ∠B; hence ∠ACD = ∠A + ∠B</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'An isosceles triangle has apex angle $40^\\circ$ at $A$, with the side $BC$ produced past $C$ to $D$. Find the exterior angle at $C$ twice — once by the exterior angle property, once by the linear pair — and reconcile the two answers.',
@@ -2882,6 +3615,19 @@ export const chapter08: Chapter = {
           {
             kind: 'para',
             text: 'The method is the chapter\u2019s method, one last time. Each formula is *derived*, not asserted: the perimeter of the rectangle from the walk itself, the area of the rectangle from counting tiles, the area of the triangle from the rectangle, the circumference and area of the circle from the single number that measures roundness. Every derivation spends only tools already earned, and every number that appears below was recomputed by script before it was written here. Two Caution boxes guard the classic frauds — the perimeter\u2013area mix-up and the square-unit conversion trap — and the closing historical note tells the story of \u03c0, the only new number this lesson must introduce.',
+          },
+          {
+            kind: 'para',
+            text:
+              'The two questions are easiest to hold apart on a real plot of ground, so take one before the formulas arrive. In the sketch below, the fence is the walk — one complete trip along the boundary, priced in metres of fence — and the dense rows of crops inside are the fill, counted in square metres exactly the way the unit square counts them. The same rectangle answers both questions with different numbers, different units and different frauds, and the picture is worth keeping in the head for the rest of the lesson: every perimeter below is a fence walk, every area below is a crop count.',
+          },
+          {
+            kind: 'image',
+            src: '/figures/foundation-mathematics/fm-8-5-walk-and-fill.webp',
+            alt:
+              'A hand-drawn ink sketch with warm watercolor wash seen from above: a rectangular garden plot whose low wooden fence forms a closed loop around dense parallel rows of vegetable crops, a watering can and wicker basket resting outside the fence.',
+            caption:
+              'The walk and the fill on one plot of ground: the fence is the perimeter — one complete trip along the boundary, metres of fence — and the rows of crops inside are the area, the surface counted in square units. Same shape, two different questions with two different answers, units and frauds.',
           },
           { kind: 'heading', text: 'Perimeter — the walk around' },
           {
@@ -3190,17 +3936,17 @@ export const chapter08: Chapter = {
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the parallelogram and the rhombus — two borrowed fills</text>
   <polygon points="80,270 360,270 410,150 130,150" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
   <rect x="80" y="150" width="280" height="120" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.6"/>
-  <polygon points="360,150 410,150 360,270" fill="#f59e0b" opacity="0.2" stroke="#f59e0b" stroke-width="1.4"/>
-  <polygon points="80,150 130,150 80,270" fill="none" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="4 3"/>
-  <path d="M 410 135 Q 265 85 100 135" fill="none" stroke="#f59e0b" stroke-width="1.3"/>
-  <polygon points="100,135 109,131 109,139" fill="#f59e0b"/>
+  <polygon points="360,150 410,150 360,270" fill="#d97706" opacity="0.2" stroke="#d97706" stroke-width="1.4"/>
+  <polygon points="80,150 130,150 80,270" fill="none" stroke="#d97706" stroke-width="1.4" stroke-dasharray="4 3"/>
+  <path d="M 410 135 Q 265 85 100 135" fill="none" stroke="#d97706" stroke-width="1.3"/>
+  <polygon points="100,135 109,131 109,139" fill="#d97706"/>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="292" font-size="12" fill="currentColor" text-anchor="middle">base b</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="215" font-size="12" fill="currentColor" text-anchor="end">height h</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="220" y="310" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.85">(a) the shear</text>
   <polygon points="460,200 560,140 660,200 560,260" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
   <line x1="460" y1="200" x2="660" y2="200" stroke="currentColor" stroke-width="1.4"/>
   <line x1="560" y1="140" x2="560" y2="260" stroke="currentColor" stroke-width="1.4"/>
-  <polygon points="560,200 660,200 560,260" fill="#f59e0b" opacity="0.15"/>
+  <polygon points="560,200 660,200 560,260" fill="#d97706" opacity="0.15"/>
   <path d="M 568 200 L 568 208 L 560 208" fill="none" stroke="currentColor" stroke-width="1"/>
   <circle cx="560" cy="200" r="2.5" fill="currentColor"/>
   <line x1="460" y1="205" x2="460" y2="301" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
@@ -3549,6 +4295,28 @@ export const chapter08: Chapter = {
                       'Hence perimeter $26$ cm, area $36$ cm$^2$; same fill, and the square walks shorter.',
                     ],
                     answer: '$P = 26$ cm; $A = 36$ cm$^2$ (same area as Ex. 1, longer walk)',
+                    figures: [
+                      {
+                        caption:
+                          'The two fills drawn to one scale: the 6 × 6 square and the 9 × 4 rectangle both tile to 36 cm², but the square walks 24 cm while the rectangle walks 26 — the comparison this exercise asks for, drawn to scale.',
+                        svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 6 by 6 square and a 9 by 4 rectangle drawn to the same scale, both filled 36 square centimetres, the square walking 24 centimetres and the rectangle 26">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">same fill, different walk — 6 × 6 against 9 × 4</text>
+  <rect x="70" y="50" width="144" height="144" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="330" y="74" width="216" height="96" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="272" y1="40" x2="272" y2="220" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="40" font-size="12.5" fill="currentColor" text-anchor="middle">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="126" font-size="12.5" fill="currentColor" text-anchor="end">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="130" font-size="12.5" fill="currentColor" text-anchor="middle">A = 36 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">P = 24 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="236" font-size="12.5" fill="currentColor" text-anchor="middle">the square — the short walk</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="64" font-size="12.5" fill="currentColor" text-anchor="middle">9 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="126" font-size="12.5" fill="currentColor" text-anchor="end">4 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="126" font-size="12.5" fill="currentColor" text-anchor="middle">A = 36 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">P = 26 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="236" font-size="12.5" fill="currentColor" text-anchor="middle">the rectangle — longer walk, same fill</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -3563,6 +4331,25 @@ export const chapter08: Chapter = {
                       'Hence the pennant covers $30$ cm$^2$.',
                     ],
                     answer: '$30$ cm$^2$',
+                    figures: [
+                      {
+                        caption:
+                          'The pennant drawn to scale: base 12 cm, height 5 cm, the dashed altitude meeting the base at a right angle — A = ½ × 12 × 5 = 30 cm², the fill tag 3 prices.',
+                        svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A triangular pennant drawn to scale with base 12 centimetres and height 5 centimetres, the dashed altitude meeting the base at a right angle, area 30 square centimetres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the pennant to scale — base 12, height 5, fill 30</text>
+  <polygon points="188,210 572,210 380,50" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="380" y1="50" x2="380" y2="210" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 380 198 L 392 198 L 392 210" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="380" cy="210" r="2.5" fill="currentColor"/>
+  <line x1="188" y1="224" x2="572" y2="224" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+  <polygon points="188,224 196,220.6 196,227.4" fill="currentColor"/>
+  <polygon points="572,224 564,220.6 564,227.4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" font-size="12.5" fill="currentColor" text-anchor="middle">base = 12 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="134" font-size="12" fill="currentColor" text-anchor="start">h = 5 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250" font-size="12.5" fill="currentColor" text-anchor="middle">A = ½ × 12 × 5 = 30 cm²</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A circle has diameter $14$ cm (take $\\pi = \\frac{22}{7}$). Find its circumference.',
@@ -3582,6 +4369,32 @@ export const chapter08: Chapter = {
                       'Hence $120$ cm$^2$ — and the slide changes nothing but the lean.',
                     ],
                     answer: '$120$ cm$^2$; the shear never changes the fill',
+                    figures: [
+                      {
+                        caption:
+                          'The shear of the second question, drawn: the base stays 15 cm and the height stays 8 cm while the top edge slides 6 cm along — the overhang grows, the fill never moves: 120 cm² before, 120 cm² after.',
+                        svg: `<svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallelograms of the same base 15 and height 8: before the slide the top edge overhangs by 3 centimetres, after the top edge slides 6 centimetres along the base it overhangs by 9, and both fill 120 square centimetres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the slide is a shear — same base, same height, same fill</text>
+  <polygon points="50,236 260,236 302,124 92,124" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="92" y1="124" x2="92" y2="236" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 92 224 L 104 224 L 104 236" fill="none" stroke="currentColor" stroke-width="1"/>
+  <polygon points="410,236 620,236 746,124 536,124" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="536" y1="124" x2="536" y2="236" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 536 224 L 524 224 L 524 236" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 330 180 Q 364 172 396 180" fill="none" stroke="#d97706" stroke-width="1.4"/>
+  <polygon points="396,180 387,175.4 388.4,183.8" fill="#d97706"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="158" font-size="11.5" fill="#d97706" text-anchor="middle">the top edge slides 6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="184" font-size="12" fill="currentColor" text-anchor="end">h = 8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="258" font-size="12.5" fill="currentColor" text-anchor="middle">b = 15 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="200" font-size="12.5" fill="currentColor" text-anchor="middle">A = 120 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="276" font-size="11.5" fill="currentColor" text-anchor="middle">(a) before the slide</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="188" font-size="12" fill="currentColor" text-anchor="start">h = 8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="258" font-size="12.5" fill="currentColor" text-anchor="middle">b = 15 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="196" font-size="12.5" fill="currentColor" text-anchor="end">A = 120 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="276" font-size="11.5" fill="currentColor" text-anchor="middle">(b) after — same fill</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -3597,6 +4410,44 @@ export const chapter08: Chapter = {
                       'Hence the area check agrees: $24$ m$^2$ $= 2{,}40{,}000$ cm$^2$, one tile $1{,}600$ cm$^2$, and $2{,}40{,}000 \\div 1{,}600 = 150$.',
                     ],
                     answer: '$150$ tiles',
+                    figures: [
+                      {
+                        caption:
+                          'The hall floor of the first question tiled: 600 cm ÷ 40 cm = 15 tiles along and 400 cm ÷ 40 cm = 10 down — a 15 × 10 grid carrying 150 tiles, one of them highlighted.',
+                        svg: `<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A hall floor 600 by 400 centimetres tiled by a 15 by 10 grid of 40 centimetre squares, 150 tiles, one corner tile highlighted">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="28" font-size="12.5" fill="currentColor" text-anchor="middle">the hall floor tiled — 15 tiles along, 10 down</text>
+  <rect x="100" y="40" width="450" height="300" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="130" y1="40" x2="130" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="160" y1="40" x2="160" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="190" y1="40" x2="190" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="220" y1="40" x2="220" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="250" y1="40" x2="250" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="280" y1="40" x2="280" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="310" y1="40" x2="310" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="340" y1="40" x2="340" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="370" y1="40" x2="370" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="400" y1="40" x2="400" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="430" y1="40" x2="430" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="460" y1="40" x2="460" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="490" y1="40" x2="490" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="520" y1="40" x2="520" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="70" x2="550" y2="70" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="100" x2="550" y2="100" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="130" x2="550" y2="130" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="160" x2="550" y2="160" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="190" x2="550" y2="190" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="220" x2="550" y2="220" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="250" x2="550" y2="250" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="280" x2="550" y2="280" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="310" x2="550" y2="310" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <rect x="520" y="310" width="30" height="30" fill="#f59e0b" opacity="0.3" stroke="#f59e0b" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="190" font-size="12.5" fill="currentColor" text-anchor="end">400 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="208" font-size="11.5" fill="currentColor" text-anchor="end">10 tiles</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="354" font-size="12.5" fill="currentColor" text-anchor="middle">15 × 10 = 150 tiles</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="356" font-size="11.5" fill="currentColor" text-anchor="middle">40 cm</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A circle has radius $10$ cm (take $\\pi = 3.14$). Find its circumference and its area.',
@@ -3639,6 +4490,27 @@ export const chapter08: Chapter = {
                       'Hence $96$ cm$^2$; the second diagonal $12$ cm — the identity closed.',
                     ],
                     answer: '$96$ cm$^2$; the second diagonal is $12$ cm — the same rhombus read backwards',
+                    figures: [
+                      {
+                        caption:
+                          'The rhombus of the third question: diagonals 16 cm and 12 cm crossing at right angles cut four right triangles — A = ½ × 16 × 12 = 96 cm²; read backwards, 96 = ½ × 16 × d₂ returns d₂ = 12: the same rhombus.',
+                        svg: `<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rhombus with diagonals 16 and 12 centimetres crossing at right angles into four right triangles, filling 96 square centimetres, the reverse computation returning diagonal 12">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the rhombus from its diagonals — fill 96, and the round-trip</text>
+  <polygon points="240,170 400,50 560,170 400,290" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
+  <polygon points="400,170 400,50 560,170" fill="#f59e0b" opacity="0.15"/>
+  <polygon points="400,170 400,290 240,170" fill="#f59e0b" opacity="0.15"/>
+  <line x1="240" y1="170" x2="560" y2="170" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="400" y1="50" x2="400" y2="290" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 400 158 L 412 158 L 412 170" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="400" cy="170" r="2.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="574" y="174" font-size="12.5" fill="currentColor" text-anchor="start">d₁ = 16 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="44" font-size="12.5" fill="currentColor" text-anchor="middle">d₂ = 12 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="156" font-size="11.5" fill="currentColor" text-anchor="middle">8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="232" font-size="11.5" fill="currentColor" text-anchor="end">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="332" font-size="12.5" fill="currentColor" text-anchor="middle">backwards: 96 = ½ × 16 × d₂ gives d₂ = 12 — the same rhombus read backwards</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -3735,6 +4607,38 @@ export const chapter08: Chapter = {
                       'Hence the formula for every triangle, spending only the straight angle, the rectangle\u2019s tiling and distributivity.',
                     ],
                     answer: '$A = \\frac{1}{2} \\times b \\times h$ for every triangle (two-copy tiling + the altitude split whose $x$ cancels)',
+                    figures: [
+                      {
+                        caption:
+                          'The proof in one picture: two half-turn copies of a right triangle tile the p × q rectangle (left), and the altitude split whose x cancels (right) — ½xh + ½(b − x)h = ½bh, any side the base.',
+                        svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels: two copies of a right triangle tiling a p by q rectangle along the shared diagonal, and a triangle split by the altitude h into two right triangles of bases x and b minus x">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">why every triangle fills half its box</text>
+  <polygon points="70,60 330,60 330,270" fill="currentColor" opacity="0.10"/>
+  <polygon points="70,60 330,270 70,270" fill="#f59e0b" opacity="0.15"/>
+  <rect x="70" y="60" width="260" height="210" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="70" y1="60" x2="330" y2="270" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M 318 60 L 318 72 L 330 72" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 70 258 L 82 258 L 82 270" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 356 110 Q 386 165 356 220" fill="none" stroke="#d97706" stroke-width="1.3"/>
+  <polygon points="356,220 350.4,211.6 360.6,212.6" fill="#d97706"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="174" font-size="11" fill="#d97706" text-anchor="middle">half-turn</text>
+  <polygon points="560,90 560,270 450,270" fill="#0f766e" opacity="0.12"/>
+  <polygon points="560,90 560,270 690,270" fill="#f59e0b" opacity="0.12"/>
+  <polygon points="560,90 450,270 690,270" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="560" y1="90" x2="560" y2="270" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 560 258 L 572 258 L 572 270" fill="none" stroke="currentColor" stroke-width="1"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="52" font-size="13" fill="currentColor" text-anchor="middle">p</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="344" y="170" font-size="13" fill="currentColor" text-anchor="start">q</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="294" font-size="13" fill="currentColor" text-anchor="middle">p</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="170" font-size="13" fill="currentColor" text-anchor="end">q</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="318" font-size="12" fill="currentColor" text-anchor="middle">two copies tile the p × q box — each copy ½pq</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="184" font-size="13" fill="currentColor" text-anchor="end">h</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="292" font-size="12.5" fill="currentColor" text-anchor="middle">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="292" font-size="12.5" fill="currentColor" text-anchor="middle">b − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="318" font-size="12" fill="currentColor" text-anchor="middle">the altitude split — the x cancels: ½xh + ½(b − x)h = ½bh</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'The 3-4-5 right triangle: compute its area three ways (leg-base twice, hypotenuse-base once), refuse the fraud $\\frac{1}{2} \\times 4 \\times 5 = 10$, and reconcile the answers with its perimeter of $12$.',

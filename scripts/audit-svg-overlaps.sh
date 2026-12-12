@@ -40,6 +40,14 @@ for L in "${LESSONS[@]}"; do
     mech-*) BOOK_BASE="http://localhost:3000/book/engineering-mechanics/lesson" ;;
     wh-*) BOOK_BASE="http://localhost:3000/book/world-history/lesson" ;;
     stat-*) BOOK_BASE="http://localhost:3000/book/statistics/lesson" ;;
+    mod-*) BOOK_BASE="http://localhost:3000/book/modern-physics/lesson" ;;
+    cell-*) BOOK_BASE="http://localhost:3000/book/cell-biology/lesson" ;;
+    anat-*) BOOK_BASE="http://localhost:3000/book/anatomy/lesson" ;;
+    macro-*) BOOK_BASE="http://localhost:3000/book/macroeconomics/lesson" ;;
+    hin-*) BOOK_BASE="http://localhost:3000/book/hindi/lesson" ;;
+    pol-*) BOOK_BASE="http://localhost:3000/book/political-science/lesson" ;;
+    thermo-*) BOOK_BASE="http://localhost:3000/book/thermodynamics/lesson" ;;
+    qchem-*) BOOK_BASE="http://localhost:3000/book/quantum-chemistry/lesson" ;;
     *) BOOK_BASE="$BASE" ;;
   esac
   agent-browser open "$BOOK_BASE/$L" >/dev/null 2>&1
