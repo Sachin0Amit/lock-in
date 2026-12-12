@@ -67,17 +67,6 @@ directive: same or higher depth, never thinned to fit the run):
 
 - **Opening motivation** (`para`): why this object exists — the failure or the question that
   forces it. No lesson starts at the definition.
-- **The plain-reader bar (owner directive 2026-12-12 — RUN_PROTOCOL amendment
-  17a + `BOOK_FORMAT.md` House style):** a NORMAL reader with NO background must
-  be able to follow the theory cold. Three checks, made at authoring time:
-  the opening stretch carries a **prerequisite warm-up** (one or two plain
-  sentences quietly establishing every tool or idea the lesson builds on,
-  before its first use); every concept gets a **small example at the moment
-  it is defined** (a 3-6 line para/list/callout with real numbers or
-  everyday objects — never deferred to the exercises); every technical term
-  gets a **plain-language gloss at first use** ("X — in everyday words, …"),
-  with the register a deliberate mix of complex and simpler language, and
-  compressed steps speaking their why (add, never replace).
 - **Formal core**: `definition` callouts for every named object; `theorem` callouts for every
   named result; at least one `derivation` where a result has a proof the shelf-level reader
   can own (prove it — do not cite it — unless the lesson is explicitly a cross-reference).
