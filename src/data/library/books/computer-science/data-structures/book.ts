@@ -1,3 +1,4 @@
+import { chapter9 } from './ch-09'
 import { chapter8 } from './ch-08'
 import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
@@ -11,12 +12,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-8 COMPLETE ('The Organisation of Data', 'Arrays
- *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees', 'Heaps and
- *   Priority Queues', 'Hash Tables', 'Graphs and Sets' — CS RUN 63, 2026-12-12,
- *   whole-chapter 5-of-5, the connectivity chapter flown through four
- *   recycles). Chapter 9 planned. Lesson ids use the `ds-` prefix (verified
- *   unused across all existing lesson ids).
+ * STATUS: COMPLETE — all 9 chapters, 40 lessons ('The Organisation of Data'
+ *   through 'The Synthesis and the Doorstep' — CS RUN 64, 2026-12-12, the
+ *   book closed under the owner directive 'pause dbms and start authoring
+ *   data structure book and finish it completely'). Lesson ids use the `ds-`
+ *   prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Discrete Mathematics (Rosen 8e) owns sets/relations/graph theory as
@@ -57,21 +57,7 @@ const chapters: Chapter[] = [
   chapter6,
   chapter7,
   chapter8,
-  {
-    number: 9,
-    slug: 'the-synthesis-and-the-doorstep',
-    title: 'The Synthesis and the Doorstep',
-    summary:
-      'The structure map (one page from array to union-find with the costs beside), the craft census (tracing questions at gate-exam level — infix-to-postfix conversions, rotations, probing, searching and sorting traced on the structures), and the doorstep — Algorithms rides these structures into its families, and Database Management Systems grows them onto disk.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Structure Map with Costs',
-      'The Craft Census',
-      'The Doorstep: Algorithms Rides the Structures',
-      'Unit 9 Completion Review',
-    ],
-  },
+  chapter9,
 ]
 
 export const dataStructures: Book = {
@@ -82,7 +68,7 @@ export const dataStructures: Book = {
   level: 'First data-structures course → structure-choice fluency',
   description:
     'The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL\u2019s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs\u2019 representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.',
-  status: 'in-progress',
+  status: 'complete',
   accent: ['#7c3aed', '#5b21b6'],
   chapters,
 }

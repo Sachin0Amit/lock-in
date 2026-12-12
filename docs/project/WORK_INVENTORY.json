@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 15:56:27 (Asia/Kolkata)",
+  "generated": "2026-12-12 16:51:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28789,9 +28789,9 @@
         "discipline": "computer-science",
         "level": "First data-structures course → structure-choice fluency",
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
-        "status": "in-progress",
+        "status": "complete",
         "chaptersPlanned": 9,
-        "chaptersWritten": 8,
+        "chaptersWritten": 9,
         "chapters": [
           {
             "number": 1,
@@ -31118,15 +31118,252 @@
             "slug": "the-synthesis-and-the-doorstep",
             "title": "The Synthesis and the Doorstep",
             "summary": "The structure map (one page from array to union-find with the costs beside), the craft census (tracing questions at gate-exam level — infix-to-postfix conversions, rotations, probing, searching and sorting traced on the structures), and the doorstep — Algorithms rides these structures into its families, and Database Management Systems grows them onto disk.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Structure Map with Costs",
-              "The Craft Census",
-              "The Doorstep: Algorithms Rides the Structures"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-structure-map-costs",
+                "number": "9.1",
+                "title": "The Structure Map with Costs",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12192,
+                "readMins": 61,
+                "concepts": [
+                  "THE COST PLATE: every structure re-priced with its own shipped witnesses",
+                  "THE TWO PRICES named honestly: the array buys its berth with the ripple, the list buys its insert with the walk",
+                  "THE CHOICE TABLE: given the workload, name the structure — the nine-row census",
+                  "The growth census: the logarithm as the book’s second most-purchased price",
+                  "The synthesis law: every number a shipped witness — the book priced on one plate"
+                ],
+                "objectives": [
+                  "Re-price the array: the O(1) berth at base + 144, the 67-shift ripple",
+                  "Re-price the list: the O(1) head insert, the 4-hop access",
+                  "Re-price the BST: the spine 14 against the median-first 3, Kiran 11 vs 4",
+                  "Re-price the heap and the hash: the 2-swap serve, the one-probe promise",
+                  "Read the choice table: the workload names the structure"
+                ],
+                "prerequisites": [
+                  "ds-unit-8-completion-review"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "table": 3,
+                  "terms": 1,
+                  "callout": 6,
+                  "figure": 2,
+                  "example": 6,
+                  "derivation": 1,
+                  "equation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-craft-census",
+                "number": "9.2",
+                "title": "The Craft Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10553,
+                "readMins": 53,
+                "concepts": [
+                  "THE TRACE FAMILIES re-censed by family with their chapter of origin",
+                  "THE FRESH DRILLS LAW: the census names the family, the exercises drilled it",
+                  "THE WEEK PLAN: the four-week revision ladder",
+                  "The university-implementation register named alongside the GATE traces",
+                  "The two registers as one census: the multiple-choice face and the laboratory face"
+                ],
+                "objectives": [
+                  "Census the founding crafts: the search walk, the address arithmetic, the pointer walks, the ring",
+                  "Census the branching crafts: the traversals, the BST walks, the rotations, the heapify traces",
+                  "Census the later crafts: the hash censuses, the probe ledgers, the BFS/DFS orders, the union ledger",
+                  "Walk the four-week revision ladder",
+                  "Read the two registers: the GATE traces and the implementation sets"
+                ],
+                "prerequisites": [
+                  "ds-structure-map-costs"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 29,
+                  "callout": 6,
+                  "terms": 1,
+                  "figure": 2,
+                  "table": 2,
+                  "derivation": 1,
+                  "example": 4,
+                  "equation": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "historical": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 6
+              },
+              {
+                "id": "ds-the-doorstep-algorithms",
+                "number": "9.3",
+                "title": "The Doorstep: Algorithms Rides the Structures",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11256,
+                "readMins": 56,
+                "concepts": [
+                  "THE DOORSTEP NAMED: heapsort, the array sorts, Dijkstra’s frontier, Kruskal’s refusal, the red-black cousin — cross-referenced, never duplicated",
+                  "The cross-shelf hand-offs re-cited: Discrete Mathematics, DBMS, Operating Systems, CS:APP",
+                  "THE ENGINEERING CENSUS: the nine-chapter arc recited as one sentence",
+                  "The quietest exam family: which structure does algorithm X ride?",
+                  "The book’s close: the doorstep stands open — Algorithms rides these structures"
+                ],
+                "objectives": [
+                  "Name the riders: what each structure lends its family in the Algorithms book",
+                  "Walk the four cross-shelf doors: the graph theory, the B+ on disk, the scheduler, the machine’s memory",
+                  "Recite the arc: organisation through the doorstep",
+                  "Answer the door-step family: the rider of each named algorithm",
+                  "Close the book: the doorstep stands open"
+                ],
+                "prerequisites": [
+                  "ds-craft-census"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 6,
+                  "callout": 5,
+                  "figure": 2,
+                  "algorithm": 1,
+                  "terms": 1,
+                  "table": 2,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "ds-unit-9-completion-review",
+                "number": "9.R",
+                "title": "Unit 9 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15995,
+                "readMins": 80,
+                "concepts": [
+                  "The unit recited: 3 + 1 = 4 — the book’s closing chapter",
+                  "THE CONCEPT MAP OF THE WHOLE BOOK: nine stations, eight named edges",
+                  "THE BOOK CENSUS re-run: every flagship witness from the 9-probe walk to the union ledger",
+                  "THE CRAFT CENSUS at book scale and THE CLOSE: the status flips to complete",
+                  "The final review census: twelve families, the whole arc, the doorstep handed over"
+                ],
+                "objectives": [
+                  "Re-run the whole book’s flagship witnesses on the synthesis plate",
+                  "Walk the whole-book concept map: nine stations, eight edges",
+                  "Census the twelve trace families by chapter",
+                  "Name the riders and the cross-shelf doors one last time",
+                  "Close the book: the doorstep stands open — Algorithms rides these structures"
+                ],
+                "prerequisites": [
+                  "ds-structure-map-costs",
+                  "ds-craft-census",
+                  "ds-the-doorstep-algorithms"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 21,
+                  "terms": 1,
+                  "table": 4,
+                  "callout": 5,
+                  "example": 5,
+                  "figure": 2,
+                  "formula": 2,
+                  "list": 1,
+                  "algorithm": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 3
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 18
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 49996
           }
         ]
       },
@@ -89821,14 +90058,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 647,
-      "totalLines": 644933,
+      "srcFilesTracked": 648,
+      "totalLines": 650506,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 602186,
+        "src/data/library (content model + books)": 607759,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -166204,35 +166441,269 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "2856c33e89d507eea14647df11dca67b81d0d114",
+      "short": "2856c33e",
+      "date": "2026-12-12 10:26",
+      "message": "cs-author: ds ch.8 'Graphs and Sets' CLOSED COMPLETE 5-of-5 — the connectivity chapter, flown through FOUR sandbox recycles, the book stands 8 of 9 — 8.1 The Graph Idea and Its Vocabulary (9,111 words — the handshake 22 = 2E with the parity corollary, the ring of five with the cycle rank E-V+1 = 4, the one-component union ledger 7 merges + 4 refusals, the Discrete Math cross-reference), 8.2 Representations: Matrix versus List (10,944 words — the matrix 64/22/42 built cell by cell, the eight pinned chains totalling 22 entries, the space price 64 vs 30 with the dense counterfactual tie, the queries priced, the choice table), 8.3 Traversals as Structure Discipline (10,176 words — the BFS order with the frontier levels 1/3/4, the DFS dive, the order honesty, both O(V+E)), 8.4 Disjoint Sets: Union-Find (10,909 words — the flood's four severed tracks, the 6+1 union ledger with the refused ring track Ambavane-Fagane, the East-pair after-state, path compression and union by rank, the inverse-Ackermann bound, the Kruskal doorstep), 8.R the Unit 8 Completion Review (15,278 words, 13 exercises — every witness re-run, the eleven-structure cost table, the ch.9 doorstep); quiz keys [0,1,0,2,4]/[1,3,0,4,0]/[2,1,0,0,3]/[3,0,2,0,4]/[4,3,0,1,0] banked-disjoint near-permutations against the 226-tuple ledger; verify-cs-ds-ch08 3841/0 ALL GREEN (Z4: 22 SVGs / 2,532 hex calls all DLD slate), scan_cs63 ALL CLEAN (15 files), scoped tsc 0, lint 0, lib:pack PASS 797 lessons (+5 exactly), exam-coverage 770/770 (shelf census 1,269 held), e2e-cs63 ALL PASS 5 light + 2 dark on prod-standalone with the live quiz 5/5 on all five seats; THE FOUR-RECYCLE RIDE: the tenth and eleventh destroyed the first swarms' untracked parts (the project's first content loss) — THE SHELTER-COMMIT LAW invented in answer (every seat pushes the moment it lands: 4a3dc01b/6cdc789f/4823ea1b/d1914a17), seat 81's last third orchestrator-written with the quiz re-seated to the pinned indices; pointer -> RUN 64 ds ch.9 'The Synthesis and the Doorstep' + THE BOOK CLOSE",
+      "filesChanged": 14,
+      "insertions": 7176,
+      "deletions": 65,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 19,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 686,
+          "del": 34
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds81-c.ts",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/assemble_ds8.py",
+          "add": 242,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs63.sh",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs63.py",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch08.ts",
+          "add": 297,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 7,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-08.ts",
+          "add": 5585,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch08.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3a9a3aff8468c6e41c47dcca72664d90db6a14d0",
+      "short": "3a9a3aff",
+      "date": "2026-12-12 10:28",
+      "message": "cs: RUN 64 bank — ds ch.9 'The Synthesis and the Doorstep' (THE BOOK'S CLOSING CHAPTER): pins_ds9.py 28/28 ALL GREEN (the synthesis witnesses: the whole book re-priced on one plate — the array's base+144 and the 67 shifts, the list's 4-hop walk, the ring's (7+1) mod 8 = 0, the fares 104/64, the spine 14 against the median-first 3 with Kiran 11-vs-4, the AVL height-4 build under the 1.44 bound, the heap's 2-swap serve, the 49,752-slot waste, the probe ledgers 2.0 vs 1.53, the handshake 22 = 2E, the flood's 6+1 unions; the craft census by trace family with chapter origins; the four-week revision ladder; the doorstep: heapsort, Dijkstra's priority queue, Kruskal's union-find, the red-black — cross-referenced, never duplicated; the cross-shelf hand-offs re-cited; the engineering census as the one-sentence arc); the four quiz keys [0,0,1,3,2]/[1,0,3,2,0]/[2,0,0,1,4]/[4,0,0,1,3] near-permutations re-pinned after two first-guess collisions, banked-disjoint against the 231-tuple ledger; COMMON_SPEC + four seat specs (9.1 the structure map, 9.2 the craft census, 9.3 the doorstep, 9.R the review); book.ts ch.9 TOC repaired (Unit 9 Completion Review appended, shelf census 1,269 -> 1,270, exam-coverage 770/770 on the bumped pin)",
+      "filesChanged": 10,
+      "insertions": 242,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/pins-ds9.txt",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/spec-ds91.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/spec-ds92.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/spec-ds93.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/spec-ds9R.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds9.py",
+          "add": 109,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "92ba3b051b3b9cf0340fdab6188320002e9bc6d9",
+      "short": "92ba3b05",
+      "date": "2026-12-12 10:54",
+      "message": "cs: RUN 64 shelter — seats 91 (12,192 words, the cost plate with every shipped witness re-priced, the two prices, the nine-row choice table, the growth census) and 92 (10,553 words, the trace families re-censed by chapter of origin, the fresh drills law, the four-week plan, the two registers) landed green",
+      "filesChanged": 8,
+      "insertions": 1961,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds91-a.ts",
+          "add": 551,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds91-b.ts",
+          "add": 145,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds91-c.ts",
+          "add": 308,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds92-a.ts",
+          "add": 534,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds92-b.ts",
+          "add": 171,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds92-c.ts",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds9.ts",
+          "add": 17,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "95da5e625973a7fb138e347d2adea4ff4ec974d4",
+      "short": "95da5e62",
+      "date": "2026-12-12 11:15",
+      "message": "cs: RUN 64 shelter — seats 93 (11,256 words, the doorstep: the five riders named, the four cross-shelf doors, the engineering census as the one-sentence arc) and 9R (15,995 words, THE BOOK'S FINAL LESSON: the whole-book concept map, every flagship witness re-run, the craft census, THE CLOSE) landed green — the swarm is complete",
+      "filesChanged": 6,
+      "insertions": 1824,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds93-a.ts",
+          "add": 375,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds93-b.ts",
+          "add": 110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds93-c.ts",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds9R-a.ts",
+          "add": 481,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds9R-b.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch09-wip/part-ds9R-c.ts",
+          "add": 381,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 171,
+    "chaptersWritten": 172,
     "chaptersInProgress": 0,
-    "lessonsWritten": 797,
-    "wordsAuthored": 6011583,
-    "termsDefined": 7773,
-    "quizItems": 3985,
-    "exerciseQuestions": 8765,
+    "lessonsWritten": 801,
+    "wordsAuthored": 6061579,
+    "termsDefined": 7812,
+    "quizItems": 4005,
+    "exerciseQuestions": 8797,
     "blockTotals": {
-      "para": 18647,
-      "callout": 5259,
-      "heading": 5333,
-      "list": 835,
-      "terms": 1163,
+      "para": 18743,
+      "callout": 5281,
+      "heading": 5356,
+      "list": 837,
+      "terms": 1167,
       "image": 75,
-      "equation": 1049,
-      "figure": 2559,
-      "derivation": 1356,
-      "table": 1776,
-      "example": 3150,
-      "quiz": 797,
-      "exercises": 801,
-      "formula": 2428,
-      "algorithm": 526,
+      "equation": 1051,
+      "figure": 2567,
+      "derivation": 1359,
+      "table": 1787,
+      "example": 3169,
+      "quiz": 801,
+      "exercises": 805,
+      "formula": 2432,
+      "algorithm": 529,
       "glossary": 2,
       "definition": 2
     }
