@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-12 (RUN 14: rotation slot 5 languages OPENED — the shelf's first written book: hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4 of 4 — 26,604 words; the lang-lane collision resolved by the STATE-time re-derivation the why-text named (the sibling holds english through ch.4-5, so hindi — the highest exam-demand NON-colliding book — opened instead; the standingBook english slot rejoins when the lang lane closes the english book); pointer -> slot 6 humanities/political-science ch.2, hss-lane check named at STATE time)",
+ "updated": "2026-12-13 (RUN 15: rotation slot 6's second visit — political-science ch.2 'The Concepts of Political Theory' CLOSED COMPLETE 4 of 4 — 30,276 words; the hss-lane collision check NEGATIVE at STATE time (they hold world-history ch.9 planning, pol third in their registry); the registry-debris title left with the shipped chapter, the HSS run-13 precedent; pointer -> slot 7 engineering/thermodynamics ch.2, eng-lane check named at STATE time)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -85,13 +85,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "political-science",
+  "book": "thermodynamics",
   "chapter": 2,
-  "title": "(re-derive at STATE time — the pol book's ch.2 plan; ch.1 'The Concepts of Political Theory' closed COMPLETE in run 6-resume)",
-  "discipline": "humanities (rotation slot 6)",
-  "why": "The ALL-SUBJECTS cycle reaches slot 6 of cycle 2; the pol book advances one chapter per visit (ch.1's five lessons shipped run 6-resume at 31,164 words); UPSC polity + CUET political science + UGC-NET PS ground; the hss-lane sibling check is NAMED at STATE time (they hold world-history ch.7-8 as of run 14 — skip-and-log if they reach or plan political-science)",
-  "plannedLessons": "per src/data/library/books/humanities/political-science/book.ts's ch.2 plan at STATE time (assemble_pol1.py + verify-pol-ch01.ts are the established harnesses)",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the gateway record) -> assemble_pol2.py on the assemble_pol1/assemble_hin1 pattern -> verify-pol-ch02.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh already carries the pol- route."
+  "title": "The First Law for Closed Systems",
+  "discipline": "engineering (rotation slot 7)",
+  "why": "The ALL-SUBJECTS cycle reaches slot 7 of cycle 2; the thermo book advances one chapter per visit (ch.1 closed COMPLETE in run 7); GATE ME core + JEE physics-chemistry bridge ground + university thermodynamics papers; the eng-lane sibling check is NAMED at STATE time (the run-2 snapshot holds them on engineering-mechanics ch.4+ — skip-and-log only if they have reached or plan thermodynamics)",
+  "plannedLessons": "per src/data/library/books/engineering/thermodynamics/book.ts's ch.2 plan at STATE time (assemble_pol2.py + verify-pol-ch02.ts are the established harnesses; the thermo chapter mirrors them on the assemble-<book> pattern)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (the wave-2/3 relaunch ladder per the run-15 gateway record) -> assemble_thermo2.py on the assemble_pol2 pattern -> verify-thermo-ch02.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh carries the pol- routes; add the thermo- routes to the page probe if absent."
  },
  "queue": [
   {
@@ -109,14 +109,6 @@
    "chapter": 3,
    "title": "The Thorax (see the book plan)",
    "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances (ch.2 The Upper Limb closed in run 12)"
-  },
-  {
-   "rotationSlot": 6,
-   "discipline": "humanities",
-   "book": "political-science",
-   "chapter": 2,
-   "title": "(see the book plan)",
-   "note": "UPSC/CUET/IB Global Politics ground - the pol book advances (ch.1 closed in run 6-resume); hss-lane collision check at STATE time"
   },
   {
    "rotationSlot": 7,
@@ -220,6 +212,7 @@
    "run": 14,
    "date": "2026-12-12",
    "what": "STEP 0 pull-first: local behind 95 (c21510be ancestor of cf2199a7; 280 stale strays stashed) -> reset --hard onto origin/main; the payload's stale RUN-3 shape superseded by the live pointer. STATE: slot 5 languages — the lang-lane sibling HOLDS english (ch.4 next) -> the STATE-time re-derivation the why-text named -> the hindi book OPENED (the languages shelf's first written book; english rejoins when the lang lane closes it). THE UNIT: hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words (1.1 6,018w 76/76; 1.2 6,039w 63/63; 1.3 8,501w 107/107 — seat C green FIRST-TRY through the wall; 1.4 6,046w 74/74 — A/B/D orchestrator-written after 6 empty deaths, the amendment-5 ladder). pin_check_hin101.py 131/131 pre-prose (the ORIGINAL graded passage: 16 words / 33 akshara / 8-8-8-9; the four keys library-fresh repeated-digit tuples vs the live 767-key census). assemble_hin1.py -> ch-01.ts 266,584 chars + book.ts swap (planned -> in-progress, the shelf's first). verify-hindi-ch01.ts 85/85; gates: lint 0, tsc 0 repo-wide, pack v3 771 written (+4 exactly), routes 200 x4 + book (PROD-STANDALONE after two dev-OOM deaths), SVG audit 19 figures 0 issues after the 8-finding cycle (incl. a real 'SPOKEN: itr]' truncation typo caught in seat C's figure), e2e-hin-ch1 192 PASS / 0 FAIL (x3 viewports, quiz 5/5 live x12, Devanagari render verified visually light+dark — the Noto Sans Devanagari font installed into the sandbox for the gate), coverage 847/847, toc 4023/4023; the CAPTION-LAW catch: the reader auto-numbers 'Figure N —' so the data captions ship PLAIN (the runs 10-13 'Figure N' data prefixes render DOUBLED — logged as enhancement-lane debt). RESEARCH DUTY: the languages flagship verification from OFFICIAL sources — cuet-ug's language-test row verbatim + cbse-boards ADDED researched (the Hindi Aadhaar 302 PDF) + ntse-inspire upgraded (NCERT NTSE postponed-since-2021 named honestly + DST INSPIRE-SHE top-1% verbatim); 65 exams / 54 researched. NEXT: rotation slot 6 humanities/political-science ch.2 (hss check at STATE time)"
-  }
+  },
+  "RUN 15 (2026-12-13): slot 6's second visit — political-science ch.2 CLOSED COMPLETE 4/4 (30,276 words; the four keys 22401/03024/13104/40223 library-fresh; verify-pol-ch02 38/38; e2e 192/192; svg audit 20/0 after two pol2D fixes; coverage 857/857; toc 4023/4023; ugc-net + cuet-ug pol rows extended from the official syllabi) -> slot 7 thermodynamics ch.2."
  ]
 }

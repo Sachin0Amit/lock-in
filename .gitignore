@@ -1785,3 +1785,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/docs/research/mech-ch05-wip/spec-504.md
 !/docs/research/mech-ch05-wip/part-mech501.ts
 !/docs/research/mech-ch05-wip/part-mech502.ts
+# exception: the exam-gap lane RUN 15 pol-ch02 harnesses (the per-run pattern)
+!/scripts/assemble_pol2.py
+!/scripts/verify-pol-ch02.ts
+!/scripts/e2e-pol-ch2.sh
+!/scripts/e2e-pol-21.page.js
+!/scripts/e2e-pol-22.page.js
+!/scripts/e2e-pol-23.page.js
+!/scripts/e2e-pol-24.page.js
+!/tsconfig.pol-ch02.json

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 02:29:31 (Asia/Kolkata)",
+  "generated": "2026-12-13 02:31:14 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52301,7 +52301,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -52623,17 +52623,294 @@
             "number": 2,
             "slug": "the-concepts-of-theory",
             "title": "The Concepts of Political Theory",
-            "summary": "The theory core as contested concepts (the NCERT arc): freedom’s negative and positive readings (Berlin’s two concepts, Gandhi’s freedom as swaraj); equality’s kinds — formal, substantive, of opportunity against outcome; social justice from Rawls’s veil to Ambedkar’s annihilation; rights’ classifications and the rights-duties dialectic; citizenship from the polis to the diaspora; secularism’s western and Indian models; nationalism from Herder to the anti-colonial register — every concept taught as a live argument.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Freedom: Negative and Positive",
-              "Rights and Citizenship",
-              "Secularism and Nationalism",
-              "I 4. Political Organization and Social Control"
+            "summary": "The theory core as contested concepts (the NCERT arc), taught in four lessons: freedom’s two readings (Berlin’s 31 October 1958 lecture — the negative open-doors concept on the 10-gate campus census 6+2+2 with 8/10 usable, the positive who-decides concept with its three-stop self ladder, MacCallum’s 1967 triad, Pettit’s 1997 non-domination on the kind master, Gandhi’s swaraj from Hind Swaraj 13–22 November 1909 to the Dandi walk 12 March–6 April 1930 with 78 marchers over 387 km); equality and social justice (Aristotle’s like-cases rule broken on the two-ladder census, Rawls’s 1971 veil with the maximin/average divergence W1 (10,10,10) against W2 (30,10,2), Nozick’s 1974 entitlement chain priced on the ₹80,00,000 stadium pool, the difference principle as a three-plan test, Ambedkar’s 1936 annihilation and the Poona Pact’s 71→148 seats, Sen’s capability gap); rights and citizenship (Hohfeld’s 1913 eight jural relations, Vasak’s November 1977 three generations, the UDHR’s 48–0–8 of 56 voting, the two Covenants’ 1976 entry-into-force, the Indian census — Part III’s 24 articles, Article 19’s six freedoms with eight grounds, Article 32’s five writs, Part II’s seven articles with five acquisition modes, Marshall’s three centuries); and secularism and nationalism (the 16-word establishment clause against the 1905/2004 laïcité laws and Bhargava’s principled distance with Articles 25–28, the theorists from Herder’s Volksgeist through Renan’s 1882 daily plebiscite to Gellner’s and Anderson’s 1983 registers, the anti-colonial civic nation from the INC’s 72 delegates of 28 December 1885 to Tagore’s 1917 critique) — every concept taught as a live argument with our own censuses as the witnesses.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-freedom-negative-positive",
+                "number": "2.1",
+                "title": "Freedom: Negative and Positive",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7483,
+                "readMins": 37,
+                "concepts": [
+                  "freedom as the absence of external constraint",
+                  "Berlin’s two concepts",
+                  "the open-doors reading",
+                  "self-mastery and its two selves",
+                  "MacCallum’s triad",
+                  "the harm principle",
+                  "republican non-domination",
+                  "swaraj as self-rule"
+                ],
+                "objectives": [
+                  "State Berlin’s two concepts with their 1958 date and their question-split",
+                  "Apply the negative reading to a named constraint census",
+                  "Run the positive reading’s who-decides test on a real case",
+                  "Instantiate MacCallum’s triad on a fresh situation",
+                  "Distinguish non-interference from non-domination and price the difference on the kind-master case"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-authority-and-legitimacy"
+                ],
+                "sources": [
+                  "berlin-1958",
+                  "heywood-politics",
+                  "ncert-political-theory",
+                  "hind-swaraj-1909",
+                  "dandi-1930"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "callout": 9,
+                  "example": 4,
+                  "figure": 5,
+                  "table": 2,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-equality-social-justice",
+                "number": "2.2",
+                "title": "Equality and Social Justice",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7403,
+                "readMins": 37,
+                "concepts": [
+                  "treating like cases alike",
+                  "equality’s four registers",
+                  "of opportunity versus of outcome",
+                  "the veil of ignorance",
+                  "the difference principle",
+                  "the entitlement chain",
+                  "capability versus resources",
+                  "constitutional justice"
+                ],
+                "objectives": [
+                  "State the formal-equality rule and name its flaw with the two-ladder census",
+                  "Distinguish equality’s registers (legal, political, social, economic) and of-opportunity from of-outcome",
+                  "Run Rawls’s veil and the maximin on a fresh distribution pair",
+                  "Price the Nozickean entitlement chain on the stadium census",
+                  "Apply the difference principle as a three-plan test and argue Ambedkar’s annihilation case"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-freedom-negative-positive"
+                ],
+                "sources": [
+                  "rawls-1971",
+                  "nozick-1974",
+                  "ambedkar-aoc-1936",
+                  "poona-pact-1932",
+                  "ncert-political-theory",
+                  "heywood-politics"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 5,
+                  "callout": 7,
+                  "example": 3,
+                  "figure": 5,
+                  "terms": 1,
+                  "table": 2,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-rights-and-citizenship",
+                "number": "2.3",
+                "title": "Rights and Citizenship",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7499,
+                "readMins": 37,
+                "concepts": [
+                  "a right and its correlative duty",
+                  "Hohfeld’s eight jural relations",
+                  "natural versus conventional rights",
+                  "the three generations",
+                  "the UDHR’s 48−0−8",
+                  "the six freedoms and their eight grounds",
+                  "the five writs",
+                  "citizenship’s five modes and three traditions"
+                ],
+                "objectives": [
+                  "analyse a right into its Hohfeldian correlatives on a fresh case",
+                  "place ten named rights into Vasak’s three generations with their 1977 date",
+                  "recount the UDHR’s adoption census and the two Covenants’ entry-into-force dates",
+                  "complete the Article 19(1)/19(2)/32 census of the Indian Constitution",
+                  "classify a citizenship claim into the five acquisition modes and Marshall’s three traditions"
+                ],
+                "prerequisites": [
+                  "pol-state-and-sovereignty",
+                  "pol-freedom-negative-positive"
+                ],
+                "sources": [
+                  "hohfeld-1913",
+                  "vasak-1977",
+                  "udhr-1948",
+                  "india-constitution",
+                  "marshall-1950"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "callout": 8,
+                  "figure": 5,
+                  "example": 3,
+                  "table": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "historical": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-secularism-nationalism",
+                "number": "2.4",
+                "title": "Secularism and Nationalism",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7891,
+                "readMins": 39,
+                "concepts": [
+                  "the wall versus principled distance",
+                  "the 1905 verbs of refusal: recognise, salary, subsidise",
+                  "Articles 25–28: the conscience census",
+                  "the daily plebiscite (Renan 1882)",
+                  "the imagined community and print-capitalism",
+                  "the congruence principle (Gellner 1983)",
+                  "the Volksgeist (Herder)",
+                  "the anti-colonial civic nation"
+                ],
+                "objectives": [
+                  "Contrast strict-separation and principled-distance secularism on the four-scenario ledger",
+                  "Complete the Articles 25–28 census and the 42nd Amendment’s Preamble insertion",
+                  "Run Renan’s daily-plebiscite test and Anderson’s imagined-community census on fresh material",
+                  "Place Herder, Gellner, Anderson and Smith in nationalism’s-theory register",
+                  "Recount the INC founding census and argue the anti-colonial civic nation against Tagore’s critique"
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy",
+                  "pol-state-and-sovereignty"
+                ],
+                "sources": [
+                  "us-first-amendment",
+                  "france-laicite",
+                  "bhargava-principled-distance",
+                  "india-constitution",
+                  "renan-1882",
+                  "gellner-1983",
+                  "anderson-1983",
+                  "herder-volksgeist",
+                  "tagore-1917"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "callout": 7,
+                  "example": 2,
+                  "figure": 5,
+                  "table": 2,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "historical": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30276
           },
           {
             "number": 3,
@@ -90426,14 +90703,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 652,
-      "totalLines": 658402,
+      "srcFilesTracked": 653,
+      "totalLines": 662123,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 613779,
+        "src/data/library (content model + books)": 617500,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -168439,33 +168716,74 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "06c6cca39a4abafdaf1d7f151f0a9ec18d576625",
+      "short": "06c6cca3",
+      "date": "2026-12-12 20:59",
+      "message": "ENG RUN 8 ship & log: ledgers + pointer re-pointed to RUN 9 (the 5.3/5.4 wave on the banked specs first, then assemble_eng5 + verify-eng-mech-ch05 + the book.ts swap + the close battery — do not defer the battery unless the 35-minute law binds); PROGRESS +engRun8; SOURCE_LOG +eng-mech-ground-ch05 (Beer 9e ch.9 register re-read + NPTEL 112103108 M6 fetched live + Hibbeler 14e + the Drive scan: no statics text); DETAILED_LOG +the run; WORK_INVENTORY regenerated; no token anywhere",
+      "filesChanged": 6,
+      "insertions": 5646,
+      "deletions": 4836,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4828,
+          "del": 4823
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 784,
+          "del": 8
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 173,
+    "chaptersWritten": 174,
     "chaptersInProgress": 0,
-    "lessonsWritten": 807,
-    "wordsAuthored": 6105000,
-    "termsDefined": 7812,
-    "quizItems": 4035,
-    "exerciseQuestions": 8833,
+    "lessonsWritten": 811,
+    "wordsAuthored": 6135276,
+    "termsDefined": 7844,
+    "quizItems": 4055,
+    "exerciseQuestions": 8893,
     "blockTotals": {
-      "para": 18957,
-      "callout": 5320,
-      "heading": 5391,
-      "list": 837,
-      "terms": 1167,
+      "para": 19044,
+      "callout": 5351,
+      "heading": 5416,
+      "list": 842,
+      "terms": 1171,
       "image": 81,
       "equation": 1051,
-      "figure": 2585,
+      "figure": 2605,
       "derivation": 1359,
-      "table": 1798,
-      "example": 3182,
-      "quiz": 807,
-      "exercises": 811,
+      "table": 1807,
+      "example": 3194,
+      "quiz": 811,
+      "exercises": 815,
       "formula": 2432,
       "algorithm": 529,
       "glossary": 2,
