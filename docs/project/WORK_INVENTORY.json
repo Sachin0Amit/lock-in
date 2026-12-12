@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 01:26:16 (Asia/Kolkata)",
+  "generated": "2026-12-13 02:29:31 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -90426,14 +90426,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 651,
-      "totalLines": 656276,
+      "srcFilesTracked": 652,
+      "totalLines": 658402,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 611653,
+        "src/data/library (content model + books)": 613779,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -90669,12 +90669,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -167661,6 +168023,420 @@
           "path": "WORKLOG.md",
           "add": 1,
           "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "d649e7c1432978d09f67f4ec73b5a047afc48c1e",
+      "short": "d649e7c1",
+      "date": "2026-12-12 19:56",
+      "message": "chemistry: RUN 13 — physical-chemistry ch.1 'Chemical Thermodynamics' OPENED AND CLOSED COMPLETE 6-of-6 — THE SHELF'S SECOND BOOK GOES ON THE SHELF IN ONE FIRE — step-0 pull 4ad99f0a->52c08173 clean (two stale crashed-session ch.4 drafts backed up zero-loss; the merge landed over them); the step-(a) trim folded the two leak lines at the chapter open; REFERENCE-SCAN-FIRST ground = NCERT class 11 kech105 'Thermodynamics' (the real book, downloaded + pdftotext-extracted; kech106 honestly re-filed as Equilibrium) + LibreTexts standard-molar-entropy table + the Lange dGf register via Wikipedia + Chemguide's limestone corroboration + web cross-checks (ethanol dCH -1366.8, O=O 498, O-H 463) — SOURCE_LOG fphys-ch01-ground; pin_check_fphys1.py 98/98 ALL GREEN BEFORE any prose (the engine caught its own author's 2NH3 pin slip: -198.1 not -198.4); THE SIX-SEAT SWARM: 1.1 The Enthalpy Ledger (7,438 words, key [3,0,3,1,0]), 1.2 Hess's Craft (7,243, [1,2,2,3,1] — its agent caught the orchestrator's benzene sign slip pre-prose: engine wins, dHf(C6H6,l) = +48.51 ENDOTHERMIC, the CRC-consistent truth), 1.3 Entropy's Direction (7,623, [0,3,0,3,1]), 1.4 The Gibbs Engine (6,555, [2,1,0,3,0]), 1.5 Thermochemistry: Heat Capacities and Reaction Enthalpies (9,010, [0,3,3,1,2]), 1.R Unit 1 Completion Review (5,552, [3,2,3,0,1]) — 43,421 chapter words, keys banked-disjoint near-permutations on the live 488-distinct census; three empty-response deaths on the first flight (1.1/1.3/1.R) relaunched solo green per v9.1; THE TEX-ESCAPE WALL: the seats' single-backslash TeX eaten by JS string parsing ('imes'/'Delta' live on the page) — fixed AT THE PART SOURCES by fix_fphys1_tex3.py (a real TS tokenizer; 377 lone backslashes doubled; two broken intermediate fixers recovered by reverse-assembling the parts from the untouched ch-01.ts byte-pass-through); six instrument-(b) z-ai rasters through the DOUBLE NO-WATERMARK GATE (orchestrator corner-zoom composites + the z-ai vision strict sweep 6/6 PASS); assemble_fphys1.py -> ch-01.ts 373,284 chars + book.ts ch.1 swap + the book STATUS PLANNED -> IN-PROGRESS + the book-level status flip; verify-book-fphys1 102/102 ALL GREEN (ENGINES x6 + PASS-THROUGH x6 + the CLOSED Z census); gates: scoped tsc 0 (tsconfig.fphys-ch01.json), lint 0 errors, lib:pack v38 PASS 807 written (+6 exactly), routes 200 x8, e2e-fphys1.sh 306 PASS / 0 FAIL (all six lessons light+mobile-390+dark, quiz 5/5 LIVE on every pinned key, KaTeX floors exceeded, rasters loaded, zero console errors), the amendment-16 SVG overlap audit 0 issues x6 after the FIVE-LABEL-DEFECT fix cycle (the 109.9 bar-label crossing pair in 1.3 + two SMUDGE/SELF-HALO white-on-white labels on 1.4's saturated red bar — all fixed at the part sources, the red-bar labels rebuilt no-halo via a concatenation helper after the template-literal form tripped the assembler's byte-naive caret mask); ledgers WORKLOG + SOURCE_LOG + DETAILED_LOG + PROGRESS chemistryRun13 + WORK_INVENTORY regenerated + the pointer re-pointed to RUN 14 (physical-chemistry ch.2 'Thermodynamics Advanced (the fold)'); the PAT lived only inside the one-time push URL — never in any file, config, log, commit or message",
+      "filesChanged": 55,
+      "insertions": 8666,
+      "deletions": 67,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1026,
+          "del": 38
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/SPEC_CORE.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys101.ts",
+          "add": 303,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys102.ts",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys103.ts",
+          "add": 316,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys104.ts",
+          "add": 337,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys105.ts",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys1R.ts",
+          "add": 354,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/pin_check_fphys1.py",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/source_log_entry.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys101.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys102.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys103.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys104.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys105.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys1R.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys101.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys102.ts",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys103.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys104.ts",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys105.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys1R.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-1-steam.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-2-mountain.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-3-inkdrop.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-4-rust.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-5-calorimeter.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1R-tea.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys1.py",
+          "add": 448,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-11.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-12.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-13.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-14.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-15.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-1R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys1-server.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys1.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex.py",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex2.py",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex3.py",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys1_key_census.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys1_e2e.py",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys1_rasters.py",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys1_ledgers.py",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys1.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm_composites_fphys1.py",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-01.ts",
+          "add": 2125,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1da271d12d6bf9a03aead100e218240c7b9c6f2f",
+      "short": "1da271d1",
+      "date": "2026-12-12 19:57",
+      "message": "WORKLOG: CHEMISTRY RUN 13 push record — 52c08173..d649e7c1 synced, ls-remote verified d649e7c1 == remote main == HEAD, tree clean (except the pre-existing stale fchem4-rasters scratch dir left as found), pointer -> RUN 14 (physical-chemistry ch.2); the record commit rides the same push so the close leaves remote == local with nothing unpushed",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c7cd4392a1ac3102eeca9489002a7b886fa99638",
+      "short": "c7cd4392",
+      "date": "2026-12-12 20:57",
+      "message": "ENG RUN 8 rider: the ch.4 chapter-close gate battery paid — prod-standalone build + boot, four lesson routes 200, live KaTeX-error probe 0, e2e x3 viewports (desktop-1280/mobile-390/dark) ALL PASS 165/0 with quiz 5/5 live on the four pinned keys, no rasters, console 0 — the runner + four page probes REBUILT from the e2e-mech-21/31 pattern (the recycle ate the gitignored gen-eng4-e2e.py outputs); the amendment-16 P17 sweep found 7 residual label collisions in the shipped ch.4 body figures and ALL were fixed at the part sources (401 incline-verge caption + ladder F_floor/theta-min nudge, 402 W/N1 label re-seats, 403 rope T label off the drum path) and re-audited to 0 issues at the served page (pack v80 + rebuild); lib:pack verify PASS 269 books / 807 written; no token anywhere",
+      "filesChanged": 9,
+      "insertions": 326,
+      "deletions": 11,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/part-mech401.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch04-wip/part-mech402.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/e2e-mech-41.page.js",
+          "add": 50,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-42.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-43.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-44.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-ch4.sh",
+          "add": 98,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-04.ts",
+          "add": 6,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "c9f3259bf811c3ba329ce9ab8f08bd9f75e7606b",
+      "short": "c9f3259b",
+      "date": "2026-12-12 20:58",
+      "message": "ENG RUN 8 bank: ch.5 'Centroids, Centre of Gravity and Moments of Inertia' opens — pin_check_mech5.py 167/167 ALL GREEN BEFORE any prose (composite centroids / Pappus-Guldinus / parallel-axis / products-principal-axes, numeric grid cross-checks; the engine caught 58 first-draft hand slips, all fixed from computed truth incl. the T-section double-count: the flange shift rides the centroid distance 185 not the edge 170; truth: ybar 5145/37 = 139.054054, Ix_base 254930000 exact, Ic 40300067.568, k 151.547483/60.254765); MECH_CH05_MASTER_PLAN.md (the four-seat arc on the live FOUR-line plannedLessons shape verified at book.ts 51-62 — no duplicate this run; reference-scan: Beer 9e ch.9 register re-read from the RUN 7 live block + NPTEL 112103108 M6 fetched live + Hibbeler 14e ch.9 register; Drive inventory scanned: no statics text — books-internet pair = Beer + NPTEL/Hibbeler); the four staged specs banked with quiz keys [2,3,1,2,0]/[3,1,0,2,2]/[1,3,2,0,3]/[0,2,3,1,3] banked-disjoint against the 201-tuple live census, pairwise spread >= 4; THE WAVE LANDED FIRST TRY AFTER ELEVEN WALL DEATHS: seats 5.1 mech-centroids-by-composite-parts (part-mech501.ts, 620 lines, 6760 words, 8 SVGs, 13 exercises L1-L6) and 5.2 mech-pappus-guldinus-theorems (part-mech502.ts, ~7500 words, 8 SVGs, 14 exercises) both staged-saved in three stages, scoped tsc 0 errors (tsconfig.mech-ch05-wip.json), palette scan 0 stray hexes (DLD slate direct per 2284c81f), quiz keys confirmed, titles exact; seats 5.3/5.4 + assembly + the close battery defer to RUN 9 per the time-budget law; no token anywhere",
+      "filesChanged": 9,
+      "insertions": 1826,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/MECH_CH05_MASTER_PLAN.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/part-mech501.ts",
+          "add": 619,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/part-mech502.ts",
+          "add": 630,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/spec-501.md",
+          "add": 43,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/spec-502.md",
+          "add": 38,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/spec-503.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/spec-504.md",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech5.py",
+          "add": 340,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch05-wip.json",
+          "add": 12,
+          "del": 0
         }
       ]
     }
