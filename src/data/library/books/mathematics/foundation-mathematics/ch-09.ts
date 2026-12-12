@@ -628,6 +628,70 @@ export const chapter09: Chapter = {
                     'Hence every measurement in the shop and the timetable is a number of chunks — no exceptions.',
                   ],
                   answer: '(i) mass · kg · 2; (ii) pages · page · 150; (iii) duration · minute · 90; (iv) volume · mL · 350',
+                  figures: [
+                    {
+                      caption:
+                        'The three-part reading board for this solution: each printed measurement splits into its number chip (amber), its unit chip (orange) and its quantity tag (teal) — 2 · kg · mass, 150 · page · pages, 90 · minute · duration, 350 · mL · volume, exactly the four readings the solution cashes.',
+                      svg: `<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A reading board with four rows: 2 kg of tomatoes, a 150-page notebook, a 90-minute film and 350 mL of juice, each split into a number chip, a unit chip and a quantity tag">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">the three-part reading board — every measurement is a number of chunks</text>
+  <g font-size="12" fill="currentColor" text-anchor="middle">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="50">as printed</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50">number n</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="510" y="50">unit u</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="50">quantity</text>
+  </g>
+  <g>
+    <rect x="24" y="62" width="276" height="40" fill="none" stroke="currentColor" stroke-width="1.2" rx="6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="87" font-size="12.5" fill="currentColor" text-anchor="middle">2 kg of tomatoes</text>
+    <line x1="304" y1="82" x2="332" y2="82" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="338,82 328,78 328,86" fill="currentColor"/>
+    <rect x="342" y="62" width="76" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="380" y="87" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">n = 2</text>
+    <rect x="452" y="62" width="116" height="40" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="510" y="87" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">u = kg</text>
+    <rect x="600" y="62" width="136" height="40" fill="#0f766e" stroke="#0f766e" stroke-width="1.2" rx="20"/>
+    <text x="668" y="87" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">mass</text>
+  </g>
+  <g>
+    <rect x="24" y="126" width="276" height="40" fill="none" stroke="currentColor" stroke-width="1.2" rx="6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="151" font-size="12.5" fill="currentColor" text-anchor="middle">a 150-page notebook</text>
+    <line x1="304" y1="146" x2="332" y2="146" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="338,146 328,142 328,150" fill="currentColor"/>
+    <rect x="342" y="126" width="76" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="380" y="151" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">n = 150</text>
+    <rect x="452" y="126" width="116" height="40" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="510" y="151" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">u = 1 page</text>
+    <rect x="600" y="126" width="136" height="40" fill="#0f766e" stroke="#0f766e" stroke-width="1.2" rx="20"/>
+    <text x="668" y="151" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">pages</text>
+  </g>
+  <g>
+    <rect x="24" y="190" width="276" height="40" fill="none" stroke="currentColor" stroke-width="1.2" rx="6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="215" font-size="12.5" fill="currentColor" text-anchor="middle">a 90-minute film</text>
+    <line x1="304" y1="210" x2="332" y2="210" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="338,210 328,206 328,214" fill="currentColor"/>
+    <rect x="342" y="190" width="76" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="380" y="215" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">n = 90</text>
+    <rect x="452" y="190" width="116" height="40" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="510" y="215" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">u = minute</text>
+    <rect x="600" y="190" width="136" height="40" fill="#0f766e" stroke="#0f766e" stroke-width="1.2" rx="20"/>
+    <text x="668" y="215" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">duration</text>
+  </g>
+  <g>
+    <rect x="24" y="254" width="276" height="40" fill="none" stroke="currentColor" stroke-width="1.2" rx="6"/>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="162" y="279" font-size="12.5" fill="currentColor" text-anchor="middle">350 mL of juice</text>
+    <line x1="304" y1="274" x2="332" y2="274" stroke="currentColor" stroke-width="1.2"/>
+    <polygon points="338,274 328,270 328,278" fill="currentColor"/>
+    <rect x="342" y="254" width="76" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="380" y="279" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">n = 350</text>
+    <rect x="452" y="254" width="116" height="40" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2" rx="6"/>
+    <text x="510" y="279" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">u = mL</text>
+    <rect x="600" y="254" width="136" height="40" fill="#0f766e" stroke="#0f766e" stroke-width="1.2" rx="20"/>
+    <text x="668" y="279" font-size="12.5" font-weight="bold" fill="#ffffff" text-anchor="middle">volume</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="312" font-size="12.5" font-style="italic" fill="currentColor" text-anchor="middle">n × u — the count of the chunk, the chunk named — no exceptions</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Name the SI base unit of (i) length, (ii) mass, (iii) time.',
@@ -647,11 +711,43 @@ export const chapter09: Chapter = {
                   q: 'A corridor measured in paces gives 40 paces for the father and 44 for the son. Give the reason the counts differ, and name the thing that stays the same.',
                   solution: [
                     'Now, the counts differ because the units differ: the son\u2019s pace is shorter, so more of them fit the corridor.',
-                    'So at a 0.7 m pace the father reads $40 \\times 0.7 = 28$ m and the son $44 \\times 0.7 = 30.8$ m — each honest for his own chunk.',
+                    'So if the father\u2019s pace is 0.7 m, the corridor reads $40 \\times 0.7 = 28$ m — and the son\u2019s 44 paces of the same corridor make his pace $28 \\div 44 \\approx 0.636$ m; each tally honest for its own chunk.',
                     'And the corridor stays one corridor: one quantity, two tallies — exactly the desk-and-handspans situation.',
                     'Hence the fault is invariability\u2019s absence, not anyone\u2019s counting; the swap law $40 \\times 70 \\text{ cm} \\ne 44 \\times 70 \\text{ cm}$ betrays the two chunks.',
                   ],
                   answer: 'The pace (unit) differs from person to person; the corridor’s length stays the same.',
+                  figures: [
+                    {
+                      caption:
+                        'The one corridor walked by two paces, drawn to one scale (20 px per metre): the corridor reads 40 × 0.7 = 28 m with the father’s pace, so the son’s 44 paces of the same 28 m make his pace 28 ÷ 44 ≈ 0.636 m — sparser ticks against denser ticks over one unchanged extent, which is the whole invariability failure.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One corridor bar of 28 m drawn once: 40 amber pace ticks of 0.7 m and 44 teal pace ticks of about 0.636 m over the same extent, both rows labelled">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">one corridor, two paces — 40 × 0.7 = 28 m and 44 × 0.636… ≈ 28 m</text>
+  <rect x="100" y="42" width="560" height="12" fill="currentColor" opacity="0.18"/>
+  <line x1="100" y1="42" x2="660" y2="42" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="100" y1="54" x2="660" y2="54" stroke="currentColor" stroke-width="1.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="38" font-size="12" fill="currentColor" text-anchor="middle">the corridor — one fixed extent, 28 m drawn once</text>
+  <g stroke="#f59e0b" stroke-width="1.6">
+    <line x1="100" y1="96" x2="660" y2="96"/>
+    <line x1="100" y1="88" x2="100" y2="104"/><line x1="170" y1="90" x2="170" y2="102"/><line x1="240" y1="90" x2="240" y2="102"/><line x1="310" y1="90" x2="310" y2="102"/><line x1="380" y1="90" x2="380" y2="102"/><line x1="450" y1="90" x2="450" y2="102"/><line x1="520" y1="90" x2="520" y2="102"/><line x1="590" y1="90" x2="590" y2="102"/><line x1="660" y1="88" x2="660" y2="104"/>
+    <line x1="114" y1="92" x2="114" y2="100"/><line x1="128" y1="92" x2="128" y2="100"/><line x1="142" y1="92" x2="142" y2="100"/><line x1="156" y1="92" x2="156" y2="100"/><line x1="184" y1="92" x2="184" y2="100"/><line x1="198" y1="92" x2="198" y2="100"/><line x1="212" y1="92" x2="212" y2="100"/><line x1="226" y1="92" x2="226" y2="100"/><line x1="254" y1="92" x2="254" y2="100"/><line x1="268" y1="92" x2="268" y2="100"/><line x1="282" y1="92" x2="282" y2="100"/><line x1="296" y1="92" x2="296" y2="100"/><line x1="324" y1="92" x2="324" y2="100"/><line x1="338" y1="92" x2="338" y2="100"/><line x1="352" y1="92" x2="352" y2="100"/><line x1="366" y1="92" x2="366" y2="100"/><line x1="394" y1="92" x2="394" y2="100"/><line x1="408" y1="92" x2="408" y2="100"/><line x1="422" y1="92" x2="422" y2="100"/><line x1="436" y1="92" x2="436" y2="100"/><line x1="464" y1="92" x2="464" y2="100"/><line x1="478" y1="92" x2="478" y2="100"/><line x1="492" y1="92" x2="492" y2="100"/><line x1="506" y1="92" x2="506" y2="100"/><line x1="534" y1="92" x2="534" y2="100"/><line x1="548" y1="92" x2="548" y2="100"/><line x1="562" y1="92" x2="562" y2="100"/><line x1="576" y1="92" x2="576" y2="100"/><line x1="604" y1="92" x2="604" y2="100"/><line x1="618" y1="92" x2="618" y2="100"/><line x1="632" y1="92" x2="632" y2="100"/><line x1="646" y1="92" x2="646" y2="100"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="100" font-size="12.5" fill="currentColor">40 paces</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="80" font-size="12" fill="currentColor">father — pace 0.7 m</text>
+  <g stroke="#0f766e" stroke-width="1.4">
+    <line x1="100" y1="156" x2="660" y2="156"/>
+    <line x1="100" y1="148" x2="100" y2="164"/><line x1="163.64" y1="148" x2="163.64" y2="164"/><line x1="227.27" y1="148" x2="227.27" y2="164"/><line x1="290.91" y1="148" x2="290.91" y2="164"/><line x1="354.55" y1="148" x2="354.55" y2="164"/><line x1="418.18" y1="148" x2="418.18" y2="164"/><line x1="481.82" y1="148" x2="481.82" y2="164"/><line x1="545.45" y1="148" x2="545.45" y2="164"/><line x1="609.09" y1="148" x2="609.09" y2="164"/><line x1="660" y1="148" x2="660" y2="164"/>
+    <line x1="112.73" y1="152" x2="112.73" y2="160"/><line x1="125.45" y1="152" x2="125.45" y2="160"/><line x1="138.18" y1="152" x2="138.18" y2="160"/><line x1="150.91" y1="152" x2="150.91" y2="160"/><line x1="176.36" y1="152" x2="176.36" y2="160"/><line x1="189.09" y1="152" x2="189.09" y2="160"/><line x1="201.82" y1="152" x2="201.82" y2="160"/><line x1="214.55" y1="152" x2="214.55" y2="160"/><line x1="240" y1="152" x2="240" y2="160"/><line x1="252.73" y1="152" x2="252.73" y2="160"/><line x1="265.45" y1="152" x2="265.45" y2="160"/><line x1="278.18" y1="152" x2="278.18" y2="160"/><line x1="303.64" y1="152" x2="303.64" y2="160"/><line x1="316.36" y1="152" x2="316.36" y2="160"/><line x1="329.09" y1="152" x2="329.09" y2="160"/><line x1="341.82" y1="152" x2="341.82" y2="160"/><line x1="367.27" y1="152" x2="367.27" y2="160"/><line x1="380" y1="152" x2="380" y2="160"/><line x1="392.73" y1="152" x2="392.73" y2="160"/><line x1="405.45" y1="152" x2="405.45" y2="160"/><line x1="430.91" y1="152" x2="430.91" y2="160"/><line x1="443.64" y1="152" x2="443.64" y2="160"/><line x1="456.36" y1="152" x2="456.36" y2="160"/><line x1="469.09" y1="152" x2="469.09" y2="160"/><line x1="494.55" y1="152" x2="494.55" y2="160"/><line x1="507.27" y1="152" x2="507.27" y2="160"/><line x1="520" y1="152" x2="520" y2="160"/><line x1="532.73" y1="152" x2="532.73" y2="160"/><line x1="558.18" y1="152" x2="558.18" y2="160"/><line x1="570.91" y1="152" x2="570.91" y2="160"/><line x1="583.64" y1="152" x2="583.64" y2="160"/><line x1="596.36" y1="152" x2="596.36" y2="160"/><line x1="621.82" y1="152" x2="621.82" y2="160"/><line x1="634.55" y1="152" x2="634.55" y2="160"/><line x1="647.27" y1="152" x2="647.27" y2="160"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="668" y="160" font-size="12.5" fill="currentColor">44 paces</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="100" y="140" font-size="12" fill="currentColor">son — pace 28 ÷ 44 ≈ 0.636 m</text>
+  <line x1="100" y1="192" x2="660" y2="192" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+  <line x1="100" y1="186" x2="100" y2="198" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+  <line x1="660" y1="186" x2="660" y2="198" stroke="currentColor" stroke-width="0.8" opacity="0.4"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="216" font-size="12.5" fill="currentColor" text-anchor="middle">both walks cover the same 560 drawn units — the chunk moved, the corridor did not</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="240" font-size="12.5" font-style="italic" fill="currentColor" text-anchor="middle">sparser ticks or denser ticks — the tallies disagree because the chunks disagree</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A ribbon is 2.5 m long. Express the same ribbon in centimetres, and check the two readings against the swap law.',
@@ -677,6 +773,34 @@ export const chapter09: Chapter = {
                     'Hence 1500 mL; the count grew (unit ÷1000), the juice did not.',
                   ],
                   answer: '$1500$ mL — the count grew, the juice stayed 1.5 L',
+                  figures: [
+                    {
+                      caption:
+                        'The same bottle of juice at one unchanged fill level, read in the litre dress (n = 1.5 of the 1 L unit) and in the millilitre dress (n = 1500 of the 1 mL unit): the unit shrank 1000 times, the count grew 1000 times, and the swap law’s product 1.5 × 1 L = 1500 × 1 mL never moved.',
+                      svg: `<svg viewBox="0 0 760 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One juice bottle drawn once with a fixed fill level, labelled in litres as 1.5 of the litre unit on the left and in millilitres as 1500 of the millilitre unit on the right, with the product 1.5 times 1 litre equals 1500 times 1 millilitre">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">one bottle of juice — two unit dresses, one unchanged level</text>
+  <rect x="330" y="52" width="100" height="128" rx="10" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="356" y="30" width="48" height="22" rx="4" fill="none" stroke="currentColor" stroke-width="2"/>
+  <rect x="333" y="122" width="94" height="55" rx="8" fill="#fef3c7" opacity="0.85"/>
+  <line x1="330" y1="122" x2="430" y2="122" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="440" y="118" font-size="12" fill="currentColor">the juice — one level</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="316" y="80" font-size="12.5" fill="currentColor" text-anchor="end">litre dress: n = 1.5, u = 1 L</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="444" y="80" font-size="12.5" fill="currentColor">mL dress: n = 1500, u = 1 mL</text>
+  <g stroke="#0f766e" stroke-width="1.8" fill="#0f766e">
+    <line x1="252" y1="100" x2="252" y2="150"/>
+    <polygon points="252,158 247,146 257,146"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="252" y="176" font-size="12" fill="currentColor" text-anchor="middle">unit ÷ 1000</text>
+  <g stroke="#16a34a" stroke-width="1.8" fill="#16a34a">
+    <line x1="640" y1="150" x2="640" y2="100"/>
+    <polygon points="640,92 635,104 645,104"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="640" y="176" font-size="12" fill="currentColor" text-anchor="middle">count × 1000</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="212" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">1.5 × 1 L = 1500 × 1 mL = 1.5 L — the products agree</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="238" font-size="12.5" font-style="italic" fill="currentColor" text-anchor="middle">the count grew ×1000 (1500 mL), the juice itself never moved</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A 3 m rope is cut into pieces of 30 cm each. How many pieces?',
@@ -687,6 +811,43 @@ export const chapter09: Chapter = {
                     'Hence 10 pieces.',
                   ],
                   answer: '$10$ pieces',
+                  figures: [
+                    {
+                      caption:
+                        'The 3 m rope re-dressed as 300 cm and cut into 10 equal pieces of 30 cm (two drawn units per centimetre): the ten numbered cells re-fill the rope exactly — 10 × 30 = 300 cm, the check this solution runs.',
+                      svg: `<svg viewBox="0 0 760 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rope bar labelled 3 m equals 300 cm, divided by dashed cut lines into ten numbered pieces of 30 cm each, with the bracket 10 pieces times 30 cm equals 300 cm">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">the 3 m rope, cut into 30 cm pieces</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="50" font-size="12" fill="currentColor" text-anchor="middle">3 m = 300 cm — one rope, the centimetre dress</text>
+  <g>
+    <rect x="80" y="62" width="60" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="140" y="62" width="60" height="24" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="200" y="62" width="60" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="260" y="62" width="60" height="24" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="320" y="62" width="60" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="380" y="62" width="60" height="24" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="440" y="62" width="60" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="500" y="62" width="60" height="24" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="560" y="62" width="60" height="24" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <rect x="620" y="62" width="60" height="24" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+  </g>
+  <g font-size="11.5" font-weight="bold" fill="#1a1611" text-anchor="middle">
+    <text x="110" y="78">1</text><text x="170" y="78">2</text><text x="230" y="78">3</text><text x="290" y="78">4</text><text x="350" y="78">5</text>
+    <text x="410" y="78">6</text><text x="470" y="78">7</text><text x="530" y="78">8</text><text x="590" y="78">9</text><text x="650" y="78">10</text>
+  </g>
+  <g stroke="#f59e0b" stroke-width="1">
+    <line x1="110" y1="88" x2="110" y2="98"/><line x1="170" y1="88" x2="170" y2="98"/><line x1="230" y1="88" x2="230" y2="98"/><line x1="290" y1="88" x2="290" y2="98"/><line x1="350" y1="88" x2="350" y2="98"/><line x1="410" y1="88" x2="410" y2="98"/><line x1="470" y1="88" x2="470" y2="98"/><line x1="530" y1="88" x2="530" y2="98"/><line x1="590" y1="88" x2="590" y2="98"/><line x1="650" y1="88" x2="650" y2="98"/>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="110" y="112" font-size="11.5" fill="currentColor" text-anchor="middle">30 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="650" y="112" font-size="11.5" fill="currentColor" text-anchor="middle">30 cm</text>
+  <line x1="80" y1="132" x2="680" y2="132" stroke="currentColor" stroke-width="0.9"/>
+  <line x1="80" y1="126" x2="80" y2="138" stroke="currentColor" stroke-width="0.9"/>
+  <line x1="680" y1="126" x2="680" y2="138" stroke="currentColor" stroke-width="0.9"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="156" font-size="13" font-weight="bold" fill="currentColor" text-anchor="middle">10 pieces × 30 cm = 300 cm ✓ — the re-build check</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="186" font-size="12.5" font-style="italic" fill="currentColor" text-anchor="middle">300 ÷ 30 = 10 — count the chunk, then let the chunks re-fill the rope</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="208" font-size="12" fill="currentColor" text-anchor="middle">each cut is a dashed boundary; every cell is one 30 cm piece</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -712,6 +873,39 @@ export const chapter09: Chapter = {
                     'Hence $12 \\text{ m}^2$; the 2 is the recipe length × length, written on the unit\u2019s sleeve.',
                   ],
                   answer: '(i) $12$ m²; (ii) area = length × length, so the unit is m × m = m²',
+                  figures: [
+                    {
+                      caption:
+                        'The 4 m × 3 m carpet as the count of its own unit squares: twelve numbered squares of side 1 m fill it exactly (area 12 m²), the right panel spells the recipe the exponent 2 names — m × m = m² — and re-dresses the count in the smaller area-unit, 12 m² = 120,000 cm².',
+                      svg: `<svg viewBox="0 0 760 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 4 by 3 grid of twelve numbered unit squares labelled 12 m squared, with a right panel spelling m times m equals m squared and 12 m squared equals 120,000 cm squared">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">the carpet as a count of unit squares — 4 × 3 = 12</text>
+  <g stroke="#f59e0b" stroke-width="1.2">
+    <rect x="110" y="56" width="72" height="72" fill="#fef3c7"/><rect x="182" y="56" width="72" height="72" fill="#ffedd5"/><rect x="254" y="56" width="72" height="72" fill="#fef3c7"/><rect x="326" y="56" width="72" height="72" fill="#ffedd5"/>
+    <rect x="110" y="128" width="72" height="72" fill="#ffedd5"/><rect x="182" y="128" width="72" height="72" fill="#fef3c7"/><rect x="254" y="128" width="72" height="72" fill="#ffedd5"/><rect x="326" y="128" width="72" height="72" fill="#fef3c7"/>
+    <rect x="110" y="200" width="72" height="72" fill="#fef3c7"/><rect x="182" y="200" width="72" height="72" fill="#ffedd5"/><rect x="254" y="200" width="72" height="72" fill="#fef3c7"/><rect x="326" y="200" width="72" height="72" fill="#ffedd5"/>
+  </g>
+  <g font-size="12" font-weight="bold" fill="#1a1611" text-anchor="middle">
+    <text x="146" y="96">1</text><text x="218" y="96">2</text><text x="290" y="96">3</text><text x="362" y="96">4</text>
+    <text x="146" y="168">5</text><text x="218" y="168">6</text><text x="290" y="168">7</text><text x="362" y="168">8</text>
+    <text x="146" y="240">9</text><text x="218" y="240">10</text><text x="290" y="240">11</text><text x="362" y="240">12</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="254" y="46" font-size="12" fill="currentColor" text-anchor="middle">4 m — four squares of side 1 m</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="406" y="164" font-size="12" fill="currentColor">3 m — three rows of 1 m</text>
+  <g font-size="12.5" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="86">area = 4 × 3 = 12 squares</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="112">each square of side 1 m is one m²</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="150">the exponent 2 spells the recipe:</text>
+  </g>
+  <text x="452" y="180" font-size="15" font-weight="bold" fill="#166534">m × m = m²</text>
+  <g font-size="12.5" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="218">in the smaller area-unit:</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="452" y="242">1 m² = 10,000 cm²</text>
+  </g>
+  <text x="452" y="270" font-size="13" font-weight="bold" fill="#166534">12 m² = 120,000 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="294" font-size="12" font-style="italic" fill="currentColor" text-anchor="middle">the count climbs ×10,000 as the area-unit shrinks — the inverse law, squared</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -762,6 +956,37 @@ export const chapter09: Chapter = {
                     'Hence two packets — the unit turns the ambiguous "250" into a countable chunk and the swap law does the shopping.',
                   ],
                   answer: '250 g = 0.25 kg per packet; the recipe’s 0.5 kg = 500 g needs 500 ÷ 250 = 2 packets — impossible to decide from the bare "250"',
+                  figures: [
+                    {
+                      caption:
+                        'The bare "250" against the unit that repairs it: left, the same stamped number read two ways lands 250 g and 62.5 kg — quantities a factor of 250 apart, unrecoverable; right, the restored unit makes each packet 250 g = 0.25 kg, and the recipe’s 0.5 kg = 500 g takes 500 ÷ 250 = 2 packets exactly.',
+                      svg: `<svg viewBox="0 0 760 290" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left panel: a packet stamped 250 with two contradictory readings, 250 grams and 62.5 kilograms. Right panel: two packets of 250 grams each bracketed as 500 grams, equal to 0.5 kilograms, taking two packets for the recipe">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="24" font-size="13" fill="currentColor" text-anchor="middle">the bare number cannot shop — the unit can</text>
+  <line x1="368" y1="40" x2="368" y2="248" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" opacity="0.4"/>
+  <rect x="70" y="56" width="230" height="52" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="6 3" rx="8"/>
+  <text x="185" y="89" font-size="19" font-weight="bold" fill="#1a1611" text-anchor="middle">250</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="185" y="128" font-size="11.5" fill="currentColor" text-anchor="middle">the stamp says "250" — and nothing else</text>
+  <g font-size="12" fill="currentColor">
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="158">read as grams: 250 g = 0.25 kg — a small packet</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="184">read as quarter-kg: 250 × 250 g = 62.5 kg</text>
+  </g>
+  <text x="52" y="212" font-size="12" font-weight="bold" fill="#dc2626">two quantities, a factor of 250 apart</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="52" y="236" font-size="12" font-style="italic" fill="currentColor">no u — no way to rebuild n × u</text>
+  <rect x="408" y="56" width="120" height="52" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4" rx="8"/>
+  <text x="468" y="88" font-size="13.5" font-weight="bold" fill="#1a1611" text-anchor="middle">250 g</text>
+  <rect x="548" y="56" width="120" height="52" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.4" rx="8"/>
+  <text x="608" y="88" font-size="13.5" font-weight="bold" fill="#1a1611" text-anchor="middle">250 g</text>
+  <line x1="408" y1="124" x2="668" y2="124" stroke="currentColor" stroke-width="0.9"/>
+  <line x1="408" y1="118" x2="408" y2="130" stroke="currentColor" stroke-width="0.9"/>
+  <line x1="668" y1="118" x2="668" y2="130" stroke="currentColor" stroke-width="0.9"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="538" y="148" font-size="12.5" fill="currentColor" text-anchor="middle">250 g + 250 g = 500 g = 0.5 kg — the unit restored</text>
+  <text x="398" y="184" font-size="12.5" font-weight="bold" fill="#166534">recipe needs 0.5 kg = 500 g:</text>
+  <text x="398" y="210" font-size="13" font-weight="bold" fill="#166534">500 ÷ 250 = 2 packets ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="238" font-size="12" fill="currentColor">the unit turns "250" into a countable chunk</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="272" font-size="12.5" font-style="italic" fill="currentColor" text-anchor="middle">n is only ever a tally of u — with u named, the swap law does the shopping</text>
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

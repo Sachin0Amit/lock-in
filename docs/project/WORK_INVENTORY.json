@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 02:31:14 (Asia/Kolkata)",
+  "generated": "2026-12-13 04:31:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2631,8 +2631,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 5501,
-                "readMins": 28,
+                "words": 5850,
+                "readMins": 29,
                 "concepts": [
                   "Measurement as a count of units",
                   "Quantity, unit, number — the three roles",
@@ -2906,7 +2906,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 19888
+            "words": 20237
           },
           {
             "number": 10,
@@ -90704,13 +90704,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 653,
-      "totalLines": 662123,
+      "totalLines": 662348,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 617500,
+        "src/data/library (content model + books)": 617725,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -90946,374 +90946,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -168718,6 +168356,203 @@
       ]
     },
     {
+      "sha": "b4859463999fa7c2490705b14fb6340940960e9d",
+      "short": "b4859463",
+      "date": "2026-12-12 20:57",
+      "message": "exam-gap RUN 15 run-end: humanities/political-science ch.2 'The Concepts of Political Theory' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 6's second visit (the hss-lane collision check NEGATIVE at STATE time: they hold world-history ch.9 planning, pol is third in their registry) — step-0 pull-first: 0 ahead/128 behind, strays backed up, reset --hard to 52c08173 (the remote carried runs 11-14 of this lane + five sibling lanes' lines) — 2.1 'Freedom: Negative and Positive' 7,483 words engine 35/35 (the 10-gate campus 6+2+2 with 8/10 = 80%, the 200-seat harm-principle hall, the three-stop self ladder, MacCallum's 1967 triad on the curfew case, Pettit's 1997 kind master, the 6x3 freedom ledger, Hind Swaraj's 10 writing days + the Dandi census 78 marchers/387 km/24 marching nights; key [2,2,4,0,1]); 2.2 'Equality and Social Justice' 7,403 words 37/37 (the two-ladder flaw 8-vs-5 rungs, the veil divergence maximin-W1 vs average-W2 on W1 (10,10,10) / W2 (30,10,2), the stadium entitlement pool 8 x 40,000 x 25 = 80,00,000, the Poona Pact ladder 71->148 = +77, the three-plan difference-principle test 2,100/2,400/2,300 -> B, Sen's capability gap; key [0,3,0,2,4]); 2.3 'Rights and Citizenship' 7,499 words 44/44 (the correlative fan, the 8-cell Hohfeld square, Vasak's November 1977 generations, the UDHR's 48-0-8 of 56 on 10 December 1948, the Covenants' 1976 entry dates, Part III's 24 articles with Article 19's six freedoms/eight grounds and Article 32's five writs, Part II's seven articles/five acquisition modes, Marshall's three centuries; key [1,3,1,0,4]); 2.4 'Secularism and Nationalism' 7,891 words 49/49 (the 16-word establishment clause ratified 15 December 1791 against the 9 December 1905 / 15 March 2004 laicite laws, Bhargava's principled distance with Articles 25-28, the 42nd Amendment's 18 December 1976 Preamble insertion, the theorists register Herder -> Renan 1882 -> Gellner/Anderson 1983 -> Smith, the morning-paper census 10/8/1, the 6-renewal plebiscite ledger, the INC's 72 delegates of 28 December 1885, Tagore's 1917 critique; key [4,0,2,2,3]) — 30,276 chapter words; the SWARM: wave 1 all four seats died empty at the gateway wall, wave 2 landed A + D first-try green (B + C died empty again), wave 3 landed B + C green — zero orchestrator-writes; pin_check_pol2.py 79/79 GREEN pre-prose, the four keys library-fresh near-permutations against the live 488-tuple census; assemble_pol2.py -> ch-02.ts 336,100 chars byte-pass-through + book.ts swap (the registry-debris title left with the shipped chapter, the HSS run-13 precedent); verify-pol-ch02.ts 38/38 ALL GREEN (the whole-book 9-key distinctness incl.); gates: lint 0, scoped tsc 0 (the repo-wide tsc OOM-killed at the cgroup wall — tsconfig.pol-ch02.json the narrow-config remedy), pack v2 805 written (+4 exactly) + lib:check PASS, routes 200 x5 prod-standalone, SVG audit 20 figures 0 issues after two pol2D Fig1 fixes at source (the STATE-disc spokes re-rooted, the bottom captions raised) + the pol2C 5-tuple-arity pair fixed at source, e2e-pol-ch2 192 PASS / 0 FAIL (quiz 5/5 LIVE x12, 390+1280+dark), coverage 857/857, toc 4023/4023, the VLM sweep 5 screenshots 0 defects after the fixes; RESEARCH DUTY: ugc-net + cuet-ug political-science rows extended from the OFFICIAL syllabi (the ugcnetonline.in PS paper-II unit-1 concepts register verbatim; the cuet.nta.nic.in CUET(UG)-2026 Domain-34 page); 65 exams / 54 researched; ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun15) + SOURCE_LOG (+pol-ch02-ground, both copies) + the pointer -> slot 7 engineering/thermodynamics ch.2 'The First Law for Closed Systems' (the eng-lane check named at STATE time) + WORK_INVENTORY regenerated; no token anywhere",
+      "filesChanged": 33,
+      "insertions": 9938,
+      "deletions": 76,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 18,
+          "del": 6
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 9,
+          "del": 16
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 9,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 13,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 610,
+          "del": 31
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/SPEC_CORE.md",
+          "add": 157,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/part-pol2A.ts",
+          "add": 883,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/part-pol2B.ts",
+          "add": 936,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/part-pol2C.ts",
+          "add": 969,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/part-pol2D.ts",
+          "add": 883,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/pin_check_pol2.py",
+          "add": 231,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/spec-pol2A.md",
+          "add": 39,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/spec-pol2B.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/spec-pol2C.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/spec-pol2D.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/v-pol2A.ts",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/v-pol2B.ts",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/v-pol2C.ts",
+          "add": 183,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch02-wip/v-pol2D.ts",
+          "add": 149,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_pol2.py",
+          "add": 197,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-23.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-24.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-pol-ch2.sh",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-pol-ch02.ts",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/book.ts",
+          "add": 8,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/humanities/political-science/ch-02.ts",
+          "add": 3731,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.pol-ch02.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a5ea014026f5b815c277a5c5e30c0d2b25683cb6",
+      "short": "a5ea0140",
+      "date": "2026-12-12 20:59",
+      "message": "exam-gap RUN 15 push record — 1da271d1..b4859463 synced (the first attempt rejected by the CHEMISTRY RUN 13 line landing; FIRST-SHIPPED-STANDS rebase + the five shared-ledger conflicts union-resolved on the remote base; re-gated on the merged line: pack 811 written (+4 exactly), verify-pol-ch02 38/38, coverage 857/857, toc 4023/4023, lib:check PASS; ls-remote == HEAD == b4859463; no token)",
+      "filesChanged": 2,
+      "insertions": 4,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "06c6cca39a4abafdaf1d7f151f0a9ec18d576625",
       "short": "06c6cca3",
       "date": "2026-12-12 20:59",
@@ -168757,6 +168592,32 @@
           "del": 8
         }
       ]
+    },
+    {
+      "sha": "dcf5e6150aa4e486f0edf4185e1f609ef968e907",
+      "short": "dcf5e615",
+      "date": "2026-12-12 21:01",
+      "message": "Merge remote-tracking branch 'origin/main'",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "c7deda3feb804cfea5ad07ffc7dac6cd918597d6",
+      "short": "c7deda3f",
+      "date": "2026-12-12 21:02",
+      "message": "ENG RUN 8 push record — a5ea0140..dcf5e615 synced (attempt 1 rejected by the exam-gap RUN 15 line; FIRST-SHIPPED-STANDS merge, the five shared-ledger conflicts union-resolved, re-gated on the merged tree: pins 167/0, scoped tsc 0, pack 811 written; ls-remote == HEAD == dcf5e615); the VLM-sweep fallback pair logged; pointer -> RUN 9; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -168766,7 +168627,7 @@
     "chaptersWritten": 174,
     "chaptersInProgress": 0,
     "lessonsWritten": 811,
-    "wordsAuthored": 6135276,
+    "wordsAuthored": 6135625,
     "termsDefined": 7844,
     "quizItems": 4055,
     "exerciseQuestions": 8893,

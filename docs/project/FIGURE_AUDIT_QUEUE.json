@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 777,
-    "figureTotal": 2515,
+    "lessonsWithFigures": 811,
+    "figureTotal": 2605,
     "done": 79,
-    "pending": 698
+    "pending": 732
   },
   "items": [
     {
@@ -2760,6 +2760,174 @@
       "status": "pending"
     },
     {
+      "lessonId": "ds-tree-idea-traversal-census",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-binary-trees-properties",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-bst-search-as-structure",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-avl-balance-problem",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-threaded-binary-tree",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-external-balance-b-trees",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-5-completion-review",
+      "bookId": "data-structures",
+      "chapter": 5,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-heap-property-array-encoding",
+      "bookId": "data-structures",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-sift-up-down-build-heap",
+      "bookId": "data-structures",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-priority-queue-practice",
+      "bookId": "data-structures",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-6-completion-review",
+      "bookId": "data-structures",
+      "chapter": 6,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-hash-functions-direct-address",
+      "bookId": "data-structures",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-collision-resolution-chaining-probing",
+      "bookId": "data-structures",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-load-factor-arithmetic-rehashing",
+      "bookId": "data-structures",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-7-completion-review",
+      "bookId": "data-structures",
+      "chapter": 7,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-graph-idea-vocabulary",
+      "bookId": "data-structures",
+      "chapter": 8,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-representations-matrix-list",
+      "bookId": "data-structures",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-traversals-structure-discipline",
+      "bookId": "data-structures",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-disjoint-sets-union-find",
+      "bookId": "data-structures",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-8-completion-review",
+      "bookId": "data-structures",
+      "chapter": 8,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-structure-map-costs",
+      "bookId": "data-structures",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-craft-census",
+      "bookId": "data-structures",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-the-doorstep-algorithms",
+      "bookId": "data-structures",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "ds-unit-9-completion-review",
+      "bookId": "data-structures",
+      "chapter": 9,
+      "figures": 2,
+      "status": "pending"
+    },
+    {
       "lessonId": "os-the-manager-layer-and-its-illusions",
       "bookId": "operating-systems",
       "chapter": 1,
@@ -3834,6 +4002,34 @@
       "lessonId": "pol-research-methods",
       "bookId": "political-science",
       "chapter": 1,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-freedom-negative-positive",
+      "bookId": "political-science",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-equality-social-justice",
+      "bookId": "political-science",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-rights-and-citizenship",
+      "bookId": "political-science",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pol-secularism-nationalism",
+      "bookId": "political-science",
+      "chapter": 2,
       "figures": 5,
       "status": "pending"
     },
@@ -5445,6 +5641,48 @@
       "bookId": "foundation-chemistry",
       "chapter": 5,
       "figures": 2,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-enthalpy-ledger",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-hesss-craft",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-entropys-direction",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-the-gibbs-engine",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-thermochemistry-ledger",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-unit-1-review",
+      "bookId": "physical-chemistry",
+      "chapter": 1,
+      "figures": 3,
       "status": "pending"
     },
     {
