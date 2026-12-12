@@ -1835,3 +1835,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/assemble_mech2.py
 !/scripts/verify-mech-ch02.ts
 !/tsconfig.mech-ch02.json
+!/scripts/sweep_vlm_mech2.sh

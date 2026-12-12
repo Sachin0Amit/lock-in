@@ -278,7 +278,7 @@ export const lessonMech20R: Lesson = {
       mech2RTxt(58, 82, '60', 10.5, mech2RC.mid, 'end'),
       mech2RTxt(58, 364, '0', 10.5, mech2RC.mid, 'end'),
       mech2RTxt(66, 44, 'y (m)', 11, mech2RC.mid, 'end'),
-      mech2RTxt(752, 400, 'x (m)', 11, mech2RC.mid, 'end'),
+      mech2RTxt(752, 340, 'x (m)', 11, mech2RC.mid, 'end'),
       mech2RLine(70, 360, 750, 360, mech2RC.ink, 2.5),
       mech2RLine(70, 360, 70, 50, mech2RC.ink, 2.5),
       mech2RTxt(179.7, 378, '10', 10.5, mech2RC.mid),

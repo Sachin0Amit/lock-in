@@ -2,7 +2,11 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
+<<<<<<< HEAD
   "generated": "2026-12-13 04:33:07 (Asia/Kolkata)",
+=======
+  "generated": "2026-12-13 05:05:33 (Asia/Kolkata)",
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -63212,7 +63216,11 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
+<<<<<<< HEAD
                 "words": 6111,
+=======
+                "words": 6118,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
                 "readMins": 31,
                 "concepts": [
                   "the reverse problem",
@@ -63240,7 +63248,11 @@
                   "mechanics-ch01-calculus-spine"
                 ],
                 "blockCounts": {
+<<<<<<< HEAD
                   "heading": 10,
+=======
+                  "heading": 7,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
                   "para": 26,
                   "figure": 4,
                   "table": 1,
@@ -63319,7 +63331,11 @@
                 "termsDefined": 7
               }
             ],
+<<<<<<< HEAD
             "words": 43950
+=======
+            "words": 43957
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           },
           {
             "number": 3,
@@ -91175,13 +91191,21 @@
     ],
     "codebase": {
       "srcFilesTracked": 655,
+<<<<<<< HEAD
       "totalLines": 666902,
+=======
+      "totalLines": 666601,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
+<<<<<<< HEAD
         "src/data/library (content model + books)": 622279,
+=======
+        "src/data/library (content model + books)": 621978,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -169091,6 +169115,7 @@
       ]
     },
     {
+<<<<<<< HEAD
       "sha": "fc3aa099a8a3e382d7a5ef4c93d7a5d85ec3becc",
       "short": "fc3aa099",
       "date": "2026-12-12 23:01",
@@ -169102,10 +169127,29 @@
         {
           "path": "SOURCE_LOG.md",
           "add": 7,
+=======
+      "sha": "2f49f123eec8546fd1fca99335a29bf70cbe3ad6",
+      "short": "2f49f123",
+      "date": "2026-12-12 22:33",
+      "message": "exam-gap RUN 16 run-end: engineering/thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 — 16,361 chapter words (2.1 therm-work-heat-path-functions 8,984w engine 51/51 key [0,0,1,3,4]; 2.2 therm-closed-system-energy-balance 7,377w engine 54/54 key [1,1,0,2,3]; both keys library-fresh near-permutations vs the live 498-tuple census, spread 5) — step-0 pull-first: 0 ahead/137 behind, 438 strays backed up zero-loss to /home/z/strays-backup-run16, reset --hard to c7deda3f (the remote carried runs 11-15 of this lane + five sibling lanes' lines); the payload's stale RUN 3 shape superseded by the pointer (the run-5 precedent, sixth application — the statistics ch.2 E2E-grid rider debt was ALREADY PAID in run 10 at 144/144 + the VLM sweep audits); the eng-lane collision check NEGATIVE at STATE time (they hold engineering-mechanics ch.5's 5.3/5.4 wave) — pin_check_thermo2.py 50/50 GREEN pre-prose (the engine caught the orchestrator's mRT-ln2 slip 34.8155->34.8133); the two-seat swarm landed FIRST TRY (5 body + 3 solution figures / 4 body + 3 solution figures, 15-exercise 2/3/3/3/2/2 census with steps-array solutions each); assemble_thermo2.py -> ch-02.ts 169,430 chars byte-pass-through + book.ts swap (the apostrophe bug class fixed at source, U+2019); verify-thermo-ch02.ts 33/33 ALL GREEN (the whole-book 5-key distinctness incl.); gates: lint 0, scoped tsc 0 (tsconfig.thermo-ch02.json), pack 813 written (+2 exactly) + lib:check PASS, routes 200 x3, SVG audit 9 figures 0 issues after two at-source label fixes (the state-2 re-seat + the P-axis flip), e2e 96 PASS / 0 FAIL on the PROD-STANDALONE remedy (the dev server OOM-died 3x under the battery; quiz 5/5 LIVE x6 viewports, KaTeX 0, console 0, no overflow 390+1280, dark), coverage 857/857, toc 4023/4023, the VLM sweep 2.2's crops 7/8 CLEAN with the garbled-U+222E defect caught and fixed at source (2.1's adjudication 429-blocked — logged, rides the next fire); RESEARCH DUTY: gate-me + fe-mechanical rows extended with the written ch.2 mapping from the run-7 verbatim banks; cengel-a2-air-heat-capacities + joule-1849-mechanical-equivalent ground banked (three independent A-2 copies; Phil. Trans. 140 (1850) 61-82, 772.692 vs 778.169 ft-lbf/Btu); the adjacent-upgrade pool EXHAUSTED — row-extensions are the duty now (the mht-cet state-cets extension deferred on the image-only PDF + the 429 wall); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun16) + SOURCE_LOG (both copies per the never-fork law) + the pointer -> slot 8 computer-science/dbms ch.1 RE-DERIVE at STATE time (the cs-lane check NAMED; skip -> anatomy ch.3 'The Thorax'); WORK_INVENTORY regenerated; no token anywhere",
+      "filesChanged": 29,
+      "insertions": 11099,
+      "deletions": 5273,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 0
         },
         {
           "path": "WORKLOG.md",
+<<<<<<< HEAD
           "add": 21,
           "del": 0
         },
@@ -169127,20 +169171,43 @@
         {
           "path": "docs/project/PROGRESS.json",
           "add": 4861,
+=======
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 15,
+          "del": 18
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4849,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 4840
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
+<<<<<<< HEAD
           "add": 7,
           "del": 0
         },
         {
           "path": "docs/project/WORKLOG.md",
           "add": 21,
+=======
+          "add": 8,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 0
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
+<<<<<<< HEAD
           "add": 234,
           "del": 373
         },
@@ -169155,6 +169222,455 @@
           "del": 0
         }
       ]
+=======
+          "add": 391,
+          "del": 397
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/MASTER_PLAN.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/part-therm2A.ts",
+          "add": 1068,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/part-therm2B.ts",
+          "add": 948,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/pin_check_thermo2.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/spec-therm2A.md",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/spec-therm2B.md",
+          "add": 148,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/v-therm2A.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/v-therm2B.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo2.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_thermo2.sh",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "scripts/backup_strays_run16.py",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo2.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_run16.py",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_thermo2.sh",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-thermo-ch02.ts",
+          "add": 153,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 8,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-02.ts",
+          "add": 2069,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.thermo-ch02.json",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dd259b5f5e5398fd166fa3ccb25ea56c20a35404",
+      "short": "dd259b5f",
+      "date": "2026-12-12 22:34",
+      "message": "exam-gap RUN 16 push record — c7deda3f..2f49f123 synced first-try (ls-remote == HEAD == 2f49f123); the PAT lived only inside the one-time push URL; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "73dba2f2ea023d429f082ca64dc0f5b98e340352",
+      "short": "73dba2f2",
+      "date": "2026-12-12 22:51",
+      "message": "physics: RUN 16 mid-run bank — mech ch.1 debt paid (e2e 306/0 on the prod-standalone, the KaTeX floor corrected to the honest 11; the VLM capture instrument HEALED, sweeps run) + MECHANICS ch.2 assembled: six seats (2.3/2.R agent-green first-try; 2.1/2.2/2.4/2.5 orchestrator-written after double empty deaths per the ladder), pin engine 95/95 (3 slips + the World H table + R(40) caught pre-prose), harnesses 38x6 ALL GREEN, ch-02.ts 390,945 chars, verify-mech-ch02 83/83 ALL GREEN, book.ts swapped (10 planned remain, fold-out title rides ch.10), two gated rasters (waterarc + ferry, no-watermark gate passed twice over), pack v40 817 written (+6 exactly)",
+      "filesChanged": 53,
+      "insertions": 11434,
+      "deletions": 4341,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/SPEC_CORE.md",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/check-mech203.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/gen_harnesses_mech2.py",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/keph103.txt",
+          "add": 2439,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 331,
+          "del": 1437
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech202.ts",
+          "add": 316,
+          "del": 1262
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech203.ts",
+          "add": 571,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech204.ts",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech205.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech20R.ts",
+          "add": 596,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/pin_check_mech201.py",
+          "add": 0,
+          "del": 420
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech201.md",
+          "add": 73,
+          "del": 59
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech202.md",
+          "add": 71,
+          "del": 55
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech203.md",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech204.md",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech205.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech20R.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech201.ts",
+          "add": 101,
+          "del": 497
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech202.ts",
+          "add": 101,
+          "del": 588
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech203.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech204.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech205.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech20R.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech2-1-waterarc.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech2-4-ferry.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mech2.py",
+          "add": 419,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-mech2-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-11.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-12.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-12only.sh",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-13.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-14.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-15.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-1R.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-21.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-22.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-23.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-24.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-25.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-2R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech1_e2e.py",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech2_e2e.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech2_rasters.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/mech2_key_census.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech2.py",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_mech1.sh",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mech-ch02.ts",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 7,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-02.ts",
+          "add": 2508,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch02.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "76be72d795dcb3693386894a2dbaf9e155d963be",
+      "short": "76be72d7",
+      "date": "2026-12-12 22:59",
+      "message": "physics: RUN 16 audit fixes — the amendment-16 detector's first pass on ch.2 caught 47 defects across four lessons (2.1's x=0 label on the 36 m dimension line; 2.3's gap labels on the train rects — moved inside the gaps; 2.4's boat/walk/umbrella labels; 2.5's three figures remapped with honest compressed scales and re-placed labels; 2.R's x-axis label + the double-register title overlap) — all fixed at the part sources per the RUN 44 law, re-assembled, verify 83/83 ALL GREEN again, harnesses 38x6 green",
+      "filesChanged": 7,
+      "insertions": 176,
+      "deletions": 313,
+      "files": [
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech203.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech204.ts",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech205.ts",
+          "add": 75,
+          "del": 146
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech20R.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/assemble_mech2.py",
+          "add": 12,
+          "del": 7
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-02.ts",
+          "add": 82,
+          "del": 153
+        }
+      ]
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
     }
   ],
   "totals": {
@@ -169164,14 +169680,22 @@
     "chaptersWritten": 176,
     "chaptersInProgress": 0,
     "lessonsWritten": 819,
+<<<<<<< HEAD
     "wordsAuthored": 6195936,
+=======
+    "wordsAuthored": 6195594,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
     "termsDefined": 7877,
     "quizItems": 4095,
     "exerciseQuestions": 8995,
     "blockTotals": {
       "para": 19268,
       "callout": 5371,
+<<<<<<< HEAD
       "heading": 5490,
+=======
+      "heading": 5487,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
       "list": 846,
       "terms": 1174,
       "image": 83,

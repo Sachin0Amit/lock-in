@@ -73,3 +73,16 @@ The unit: 16,361 words — 2.1 'Work and Heat as Path Functions' 8,984w engine 5
 pin_check_thermo2.py 50/50 pre-prose; assemble_thermo2.py → ch-02.ts 169,430 chars + book.ts swap; verify-thermo-ch02 33/33. Gates: lint 0; scoped tsc 0; pack 813 written (+2) + lib:check PASS; routes 200 ×3; svg-audit 9/0 after two at-source fixes; e2e 96/96 on the PROD-STANDALONE remedy (dev OOM-died 3× under the battery); VLM sweep 7/8 CLEAN on 2.2's crops with the garbled-∮ caught and fixed at source; 2.1's adjudication 429-blocked (logged, rides the next fire).
 
 Research duty: gate-me + fe-mechanical rows extended (the ch.2 mapping); cengel-a2-air + joule-1849 ground banked; the adjacent-upgrade pool EXHAUSTED — row-extensions are the duty now. Pointer → slot 8 cs/dbms re-derive at STATE time (skip → anatomy ch.3).
+
+
+## PHYSICS RUN 16 (2026-12-13, 02:35 IST) — mechanics ch.2 'Kinematics in Two Dimensions' closed whole; the ch.1 debt paid
+
+- Fire: the 02:35 IST physics lane (job 557872). Step-0 pull-first honored (c7deda3f after the chemistry-debris backup dance); one mid-run sibling push (exam-gap RUN 16) ridden per FIRST-SHIPPED-STANDS (rebase + gitignore union + re-gate + retry).
+- Riders: mech ch.1 e2e battery 306/0 (the gen_mech1_e2e.py pattern; 1.2's KaTeX floor corrected to the honest live 11); the VLM capture instrument healed (76/76 real ch.1 crops + the deferred ch.10 sweep); audit-pf10-svg skipped per the pointer's law.
+- Chapter: the 9-title pool trimmed at the open to the six-seat spine (the fold-out rides ch.10's pool); pin_check_mech2.py 95/95 (three slips caught pre-prose; the World H three-height register + R(40) = 39.39 pinned after the 2.R agent's honest corrections); keys [0,0,0,1,3]/[0,0,2,1,0]/[0,0,3,2,1]/[0,1,1,3,0]/[0,1,3,3,0]/[0,2,1,1,1] banked-disjoint vs 498; keph103 + OpenStax UP1 + LibreTexts logged.
+- Swarm: 2.3 (8,743w) and 2.R (10,679w) agent-green first-try; 2.1 (6,091w) / 2.2 (6,110w) / 2.4 (6,216w) / 2.5 (6,111w) orchestrator-written after eight empty deaths across two generations each — the RUN 14/15 ladder held. Harnesses 38x6 ALL GREEN.
+- Rasters: two z-ai generations (waterarc + ferry), the no-watermark gate passed twice over (corner-zoom composites + the z-ai strict sweep 2/2).
+- Assembly: ch-02.ts 390,945 chars byte-pass-through; book.ts swapped (10 planned remain; the fold-out rides ch.10); verify-mech-ch02 83/83 ALL GREEN; lint 0; scoped tsc 0 on this run's files; pack v41-v44 (819 written on the merged tree).
+- Audit: 47 amendment-16 defects caught and ALL fixed at source (the details in WORKLOG); re-audited 0 over all six lessons. Two standing traps documented: touch-after-assemble before the build; lib:pack before the build.
+- Live gates: routes 200; the e2e battery re-run on the final content 306/0; the VLM sweep captured the ch.2 figure crops with the z-ai strict audit riding the run-end chain.
+- Push: mid-run bank 15fccbbf -> rebased 73dba2f2 synced; the run-end push record in WORKLOG (ls-remote verified).

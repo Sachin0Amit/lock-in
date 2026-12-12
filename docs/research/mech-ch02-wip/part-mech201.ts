@@ -101,7 +101,7 @@ export const lessonMech201: Lesson = {
       mech2AArrow(130, 76, 190, 76, mech2AC.green, 3),
       mech2ATxt(160, 64, 'u = 12', 10, mech2AC.green),
       mech2ALine(130, 76, 130, 300, mech2AC.amber, 1.5, '5 3'),
-      mech2ATxt(106, 292, 'x = 0', 9.5, mech2AC.mid, 'end'),
+      mech2ATxt(60, 318, 'x = 0', 9.5, mech2AC.mid, 'end'),
       mech2ALine(130, 76, 157, 78, mech2AC.teal, 3),
       mech2ALine(157, 78, 184, 84, mech2AC.teal, 3),
       mech2ALine(184, 84, 211, 95, mech2AC.teal, 3),

@@ -55,7 +55,7 @@ export const lessonMech204: Lesson = {
       mech2DArrow(90, 130, 90, 180, mech2DC.mid, 1.5),
       mech2DTxt(78, 120, '60 m', 9.5, mech2DC.mid, 'end'),
       mech2DArrow(180, 168, 180, 94, mech2DC.green, 3),
-      mech2DTxt(210, 104, 'boat 5 (north)', 9.5, mech2DC.green, 'start'),
+      mech2DTxt(168, 104, 'boat 5 (north)', 9.5, mech2DC.green, 'end'),
       mech2DArrow(180, 168, 230, 168, mech2DC.amber, 3),
       mech2DTxt(240, 172, 'current 4 (east)', 9.5, mech2DC.amber, 'start'),
       mech2DArrow(180, 168, 234, 101, mech2DC.red, 3),

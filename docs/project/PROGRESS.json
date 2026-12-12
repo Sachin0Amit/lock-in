@@ -4874,6 +4874,7 @@
   "research": "gate-me + fe-mechanical rows extended (the ch.2 mapping); cengel-a2-air + joule-1849 ground banked; mht-cet state-cets extension deferred (image-only PDF, vision 429)",
   "next": "rotation slot 8: computer-science/dbms ch.1 re-derive at STATE time (the cs-lane collision check NAMED); skip -> anatomy ch.3 'The Thorax'"
  },
+<<<<<<< HEAD
  "figuresLaneRun37": {
   "date": "2026-12-13",
   "lessonId": "fm-units-as-agreements",
@@ -4894,5 +4895,45 @@
   "e2e": "burst battery 3 modes: desktop 1280 light 10/10, desktop-dark 9/10+dark engaged (assertion-typo), mobile 390 10/10 — quiz 5/5 LIVE on the pinned keys in all three, KaTeX 196/0, console 0, overflow 0",
   "vlmNote": "layer-2 VLM light+dark on the six NEW solution figures deferred (OOM churn blanked every late-phase capture, run-36 compensating precedent); live DOM detector is the geometry gate this run; re-check scheduled at run 38's opening",
   "gates": "scoped tsc (tsconfig.fm-ch09.json) 0, lint 0 errors, pack verify PASS 811 written, route 200"
+=======
+ "physicsRun16": {
+  "run": 16,
+  "date": "2026-12-13",
+  "fire": "02:35 IST (job 557872, trace cron-agent-loop-202612130505)",
+  "ridersPaid": [
+   "mech ch.1 e2e battery (the RUN 15 debt): 306 PASS / 0 FAIL on the prod-standalone server — gen_mech1_e2e.py emitted the six probes + driver on the gen_fphys1_e2e.py pattern (keys re-verified from shipped ch-01.ts: [0,0,0,1,2]/[0,0,1,3,3]/[0,0,3,1,2]/[0,1,0,3,3]/[0,1,3,1,2]/[0,2,0,3,3]; floors from the source census: figs 3/4/3/4/4/3, svgAll 5/6/6/6/6/6, tables 0/1/1/1/0/7, KaTeX floors set from the body-zone $-pair census with lesson 1.2's corrected to the honest live 11; 12-exercise show floor; zero rasters); quiz 5/5 LIVE on the intended keys x18 passes, KaTeX 0 errors, no raw $, no overflow at 390 AND 1280, console 0",
+   "the VLM capture instrument HEALED (the RUN 15 wall did not recur): full-viewport AND element-targeted screenshots carry real content — sweep_vlm_mech1.sh captured all 76 mech ch.1 figure crops (light+dark) and sweep_vlm_pf10b.sh ran for ch.10's deferred sweep; the z-ai strict audits ride the run-end chain",
+   "rider (c) audit-pf10-svg.sh: skipped per the pointer's own law — no ch.10/ch.1 figure changed this run"
+  ],
+  "chapter": {
+   "book": "mechanics",
+   "chapter": 2,
+   "title": "Kinematics in Two Dimensions",
+   "status": "complete 6 of 6",
+   "trim": "the 9-title Drive-TOC pool trimmed AT THE OPEN to the honest 6-seat spine: 'Horizontal Projectile' + 'Calculation of Various Parameters' folded into 2.1, 'Radius of Curvature' folded into 2.2, 'Horizontal Range of the Escaping Liquid' folded OUT to the fluid-dynamics chapter (ch.10 pool carries it now)",
+   "seats": {
+    "2.1": "orchestrator-written after two empty deaths (default-tier monolith + fast-tier smaller-spec relaunch, per the RUN 14/15 ladder) — 6,091 words, the composite principle, World P's ladder (t_max 1 s, H 5 m, T 2 s, R 20sqrt3), World H's cliff (3 s, 36 m, sqrt1044 at 68.20 deg), the R(theta) curve, the twin 60-degree flight table, the velocity-space line, the air-honesty register",
+    "2.2": "orchestrator-written after two empty deaths — 6,110 words, the elimination, the parabola anatomy (vertex (17.32, 5), mirrored 30/-30 tangents), the osculating circles (rho_apex 30 m, rho_launch 46.19 m, the 46.19->33.83->30 ladder), the inverse-reading discriminant register, the two-knobs reading, the 45-degree standard curve",
+    "2.3": "agent seat FIRST-TRY GREEN — 8,743 words, the subtraction triangle (v_AB = (2,-4) at sqrt20), the deck-walker 3-4-5 at 53.13 deg, the closing-speeds time-lapse (93->83->73 at 5 m/s; 193->123->53 at 35 m/s), the wind triangle (203.96 m/s at 11.31 deg), the 9-12-15 ships",
+    "2.4": "orchestrator-written after two empty deaths — 6,216 words, World R register one (12 s, 48 m drift, sqrt41 at 38.66 deg) and register two (53.13 deg upstream, 3 m/s crossing, 20 s, zero drift), the general-aim drift ledger, the impossibility case (b=3 vs c=4: sin alpha = 4/3 > 1, T = 20 s, drift 80 m), World M's umbrella (sqrt116 at 21.80 deg), the variant sky (30/13.00/0 deg at 0/3/5 m/s), the combined river-rain register (sqrt241 at 14.93 deg)",
+    "2.5": "orchestrator-written after two empty deaths — 6,111 words, the envelope law u^2 >= g(y + sqrt(x^2+y^2)), World S's u_min = 30 m/s at the 71.57-degree bisector (unit-vector witness tan = 3), the kiss on the descent (apex (27, 40.5), target hit at 3.16 s), the two-angle world (u=35: tan 6.27 and 1.90), the scaling register (upright/lying/doubled 3-4-5 + 5-12-13), the killed-misreads census",
+    "2.R": "agent seat FIRST-TRY GREEN — 10,679 words, seven register tables (World P flight table, World H three-height register with the agent HONESTLY correcting the brief's own inconsistent sample values to sqrt544/sqrt1744 at 59.04/73.30 deg, the R(theta) equal-range pairs incl. R(40) = 39.39, river + rain + envelope registers), five re-derivation walks, the killed-misreads section, the carry-forward"
+   },
+   "chapterWords": 43950
+  },
+  "pins": "pin_check_mech2.py 95/95 ALL GREEN pre-prose (it caught three pin slips: the deck-walker angle 53.13 not 36.87, the variant-sky tilt 13.00, the NCERT cross-check speed 99.14; then the World H three-height register + R(40) = 39.39 engine-pinned after the 2.R agent's honest corrections); mech2_key_census.ts: 811 written lessons carried 498 banked keys at pick time, the six chosen ([0,0,0,1,3]/[0,0,2,1,0]/[0,0,3,2,1]/[0,1,1,3,0]/[0,1,3,3,0]/[0,2,1,1,1]) verified FREE and pairwise distinct",
+  "rasters": "TWO z-ai generations (instrument b): mech2-1-waterarc.webp (the fountain's parabolas, seat 2.1) + mech2-4-ferry.webp (the angled-upstream crossing, seat 2.4), 1344x768, NO text/math inside any raster; the NO-WATERMARK GATE passed twice over — orchestrator native-resolution + four-corner-zoom composites AND the z-ai vision strict sweep 2/2 PASS (no watermark/logo/credit/overlay)",
+  "gates": [
+   "six seat harnesses v-mech201..20R ALL GREEN (10 ENGINE + 28 PINS each = 38x6)",
+   "verify-mech-ch02.ts 83 PASS / 0 FAIL ALL GREEN (ENGINES x6 subprocess-green + PASS-THROUGH x6 + the Z census: identities, word floors 6000x6, chapter words >= 36000 (43,950 actual), keys pinned + pairwise distinct, 12-exercise censuses, figure floors [4,4,3,4,4,3] + solution >= 2, the two rasters on disk with teaching alt+caption, prereq chains resolved, sources exact, palette + escape laws, book integration: 10 planned chapters remain + the fold-out title rides ch.10's pool)",
+   "lint 0 errors; scoped tsc 0 on this run's files (tsconfig.mech-ch02.json; the chemistry lane's pre-existing glossary-churn errors not this run's files)",
+   "lib:pack v40 -> v41 (post-rebase re-gate: 819 written = the exam-gap lane's 813 +6 exactly) -> v42/v43/v44 on the audit-fix cycle — 269 books, 819 written, 9,536 planned, verify PASS every time",
+   "e2e battery 306 PASS / 0 FAIL (six lessons x desktop 1280 + mobile 390 + dark, quiz 5/5 LIVE x18, rasters loaded after scroll-into-view, console 0, no overflow 390+1280)",
+   "amendment-16 SVG overlap audit: 47 defects caught on the first pass (2.1's x=0 label, 2.3's gap labels, 2.4's boat/walk/umbrella labels, 2.5's three figure geometries, 2.R's x-axis label + double-register title) — ALL fixed at the part sources per the RUN 44 law, re-assembled, re-audited 0 issues over all six lessons",
+   "routes 200 (six pmech lesson routes + the mechanics book route) on the prod-standalone server"
+  ],
+  "collision": "one mid-run push rejection ridden per FIRST-SHIPPED-STANDS: the exam-gap lane's RUN 16 (engineering/thermodynamics ch.2, 2 lessons) landed mid-fire — anonymous fetch, rebase onto dd259b5f, the single .gitignore conflict union-resolved (both whitelist blocks kept), re-gated on the merged tree (verifier 83/83, pack 819), push synced",
+  "push": "mid-run bank 15fccbbf -> rebased 73dba2f2 synced; the run-end push record below (ls-remote verified)"
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
  }
 }
