@@ -1706,3 +1706,5 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs60.sh
 !/tsconfig.ds-ch05.json
 !/scripts/ledger_cs60.py
+!/scripts/pins_ds6.py
+!/scripts/fix_pins_ds6.py

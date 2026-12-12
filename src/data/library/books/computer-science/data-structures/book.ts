@@ -62,6 +62,7 @@ const chapters: Chapter[] = [
       'The Heap Property and Array Encoding',
       'Sift Up, Sift Down, Build-Heap',
       'The Priority Queue in Practice',
+      'Unit 6 Completion Review',
     ],
   },
   {

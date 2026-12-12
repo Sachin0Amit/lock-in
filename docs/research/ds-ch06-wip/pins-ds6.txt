@@ -1,0 +1,42 @@
+[OK] 01 A01 the monsoon waitlist census: 10 waitlisted passengers on the morning list, each with a priority score (higher = more urgent) — the arrival order Anaya 42, Bhaskar 87, Chinmay 19, Divya 65, Esha 8, Farid 53, Gauri 74, Harsh 31, Indrayani 96, Jayant 26
+[OK] 02 A02 THE ARRAY ENCODING (ch.5’s B07 doorstep kept): the complete binary tree lives in an array — node i’s parent at ⌊i/2⌋, children at 2i and 2i + 1: node 4’s children at 8 and 9, node 9’s parent at 4, node 5’s parent at 2
+[OK] 03 A03 THE HEAP PROPERTY (the max form): every node’s priority ≥ its children’s — the root holds the most urgent passenger; the min form mirrors (every node ≤ its children)
+[OK] 04 A04 the height law: a heap of n = 10 nodes has height ⌊log₂ 10⌋ = 3 — the same height law ch.5’s complete tree obeys
+[OK] 05 A05 the leaf census: the leaves live at indices ⌊n/2⌋ + 1 … n — on the 10-list: indices 6…10 hold the five leaves, indices 1…5 the internal nodes
+[OK] 06 A06 the level census on the 10-node heap: levels 0-2 full (1 + 2 + 4 = 7 nodes), level 3 holds the remaining 3, filled left to right — the complete shape the array demands
+[OK] 07 A07 the root is the maximum: the most urgent passenger sits at index 1, found in one read — O(1); the array after build-heap names it
+[OK] 08 A08 the GATE S4 lens: the array-representation arithmetic (parent/children of node k) and the heap-property check on a drawn array are standing MCQ families
+[OK] 09 B01 THE BUILD-HEAP WITNESS: the scrambled arrival order heapified bottom-up (i = ⌊10/2⌋ = 5 down to 1) costs exactly 7 swaps and lands the heap [Indrayani 96, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]
+[OK] 10 B02 the built array IS a max-heap (engine-verified: every parent ≥ its children)
+[OK] 11 B03 THE SIFT-UP WITNESS: Kiran 91 (a medical emergency booking the 11:40) joins at index 11 and rides exactly 2 swaps up — over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2) — stopping under Indrayani 96; the heap reads [96, 91, 74, 65, 87, 53, 19, 31, 42, 8, 26]
+[OK] 12 B03a (engine) Kiran’s sift up: 2 swaps, landing at index 2 beside Gauri at 3, under the root 96 — Jayant takes index 5, Kiran’s landing at 11
+[OK] 13 B04 THE EXTRACT-MAX WITNESS: serving the root Indrayani 96 moves the last passenger Jayant 26 to index 1 and sifts down exactly 2 swaps — with Kiran 91 (1 → 2), then with Bhaskar 87 (2 → 5) — landing the heap [Kiran 91, Bhaskar 87, Gauri 74, Divya 65, Jayant 26, Farid 53, Chinmay 19, Harsh 31, Anaya 42, Esha 8]: the pre-insert shape with Kiran at the root where Indrayani stood
+[OK] 14 B04a (engine) the extract-max walk: 2 swaps, Jayant 26 lands at index 5, the heap keeps the pre-insert shape with Kiran 91 at the root
+[OK] 15 B05 the honest O(n) build: the bottom-up build walks i = ⌊n/2⌋ … 1 once, each sift at most its height — the classic bound Σ ⌈n/2^(k+1)⌉ · O(k) = O(n) beats the naive one-by-one insert’s O(n log n); on the 10-list: 7 swaps (bottom-up) against the 8 the insert-each path would spend
+[OK] 16 B05a (engine) the naive one-by-one insert build on the same arrival order costs 8 sift-up swaps against the bottom-up 7 — and the gap grows with n (the honest linearity named)
+[OK] 17 B06 the heapsort hand-off: the heap laid sideways IS heapsort’s engine, but the sorting families are the Algorithms book’s subject — cross-referenced, never duplicated (the shelf’s no-duplication contract)
+[OK] 18 B07 the GATE S4 lens: heapify traces (the swap walk after one insert or one extract) and build-heap swap counts are standing families
+[OK] 19 C01 the ADT census: insert, extract-max, peek, isEmpty (and the change-priority verb) — the operations-named, representation-hidden contract of ch.1 riding a heap for the first time
+[OK] 20 C02 THE IMPROVEMENT PROMISE KEPT: 4.2’s waitlist scanned all n = 10 candidates per serve (the O(n) walk named then as ch.6’s debt); the heap serves the root in one read and repairs in at most ⌊log₂ 10⌋ = 3 levels — on Indrayani’s serve: the scan 10, the heap 2 swaps
+[OK] 21 C03 THE CHANGE-PRIORITY WITNESS: Harsh 31 at index 8 (condition worsens, re-scored 92) rides exactly 2 sift-up swaps — over Divya 65 (8 → 4), then over Bhaskar 87 (4 → 2) — landing under the root; the heap reads [96, 92, 74, 87, 26, 53, 19, 65, 42, 8]
+[OK] 22 C03a (engine) Harsh’s promotion: 2 swaps, index 8 → 4 → 2, landing under the root 96
+[OK] 23 C04 the scheduler cross-reference: the Operating Systems book’s ready queue rides a priority structure — the highest-priority process served first is the heap’s extract-max in another coat (cross-referenced, never duplicated)
+[OK] 24 C05 the Dijkstra cross-reference: the Algorithms book’s shortest-path walk rides the priority queue — the frontier’s nearest station first is extract-min on the min form (cross-referenced, never duplicated)
+[OK] 25 C06 the two dialects named honestly: the max form (this book’s waitlist) and the min form (schedulers’ deadlines, Dijkstra’s distances) — the same machinery, the comparison flipped
+[OK] 26 C07 the GATE S4 lens: the after-state census (what the array reads after one operation) is the standing exam register
+[OK] 27 R01 the unit census: 3 content seats (the heap property and array encoding, the sift discipline, the priority queue in practice) + the review = 4 lessons — the four-structure unit answering ch.2’s fixed-capacity and ch.4’s O(n) waitlist debt
+[OK] 28 R02 the witnesses re-run: the 10-passenger arrival census; the parent/children arithmetic at nodes 4, 5, 9; the build-heap 7 swaps with the final array; Kiran’s 2-swap insert; Indrayani’s 2-swap extract returning the same heap; Harsh’s 2-swap promotion; the naive-insert 8 against the bottom-up 7
+[OK] 29 R03 the concept map: the complete tree (ch.5’s shape) -> the array encoding (B07 kept) -> the heap property -> the sift discipline -> the priority queue riding it — four stations, three named edges
+[OK] 30 R04 the doorstep: ch.7 hash tables — the roster found in one probe, O(1) honest: the direct-address promise and the birthday collision problem; the heap’s log n against the hash’s one
+[OK] 31 I01 the 4 pinned tuples are pairwise distinct
+[OK] 32 I02-6.1 pinned 6.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 33 I02-6.2 pinned 6.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 34 I02-6.3 pinned 6.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 35 I02-6.R pinned 6.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 36 I10 banked tuples 218 === 218 (the five shipped books + the DS ch.1-5 ledger)
+[OK] 37 I11-6.1 pinned 6.1 collides with a banked tuple
+[OK] 38 I11-6.2 pinned 6.2 collides with a banked tuple
+[OK] 39 I11-6.3 pinned 6.3 collides with a banked tuple
+[OK] 40 I11-6.R pinned 6.R collides with a banked tuple
+
+pins_ds6.py — 40/40 ALL GREEN
