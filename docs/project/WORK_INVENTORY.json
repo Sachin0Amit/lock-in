@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 06:26:54 (Asia/Kolkata)",
+  "generated": "2026-12-12 10:27:25 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2550,8 +2550,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 7187,
-                "readMins": 36,
+                "words": 7594,
+                "readMins": 38,
                 "concepts": [
                   "Perimeter as the walk around",
                   "Area as the fill inside",
@@ -2579,7 +2579,8 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 21,
+                  "para": 22,
+                  "image": 1,
                   "heading": 9,
                   "callout": 10,
                   "list": 1,
@@ -2612,7 +2613,7 @@
                 "termsDefined": 14
               }
             ],
-            "words": 29068
+            "words": 29475
           },
           {
             "number": 9,
@@ -88596,13 +88597,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 644,
-      "totalLines": 629374,
+      "totalLines": 629545,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 586627,
+        "src/data/library (content model + books)": 586798,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -163904,6 +163905,173 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c759160523aeef665459dc0af44537cd15e8ebbc",
+      "short": "c7591605",
+      "date": "2026-12-12 00:55",
+      "message": "exam-gap RUN 14 run-end: languages/hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4 of 4 — the ALL-SUBJECTS rotation slot 5 OPENS THE LANGUAGES SHELF (its first written book; the lang-lane collision resolved by the STATE-time re-derivation the pointer's why-text named: the sibling holds english ch.4, so the highest exam-demand non-colliding book HINDI opened) — 1.1 'The Vowels and Their Matras' 6,018 words engine 76/76 (the school census 13 = 10+1+2, the ten matras with the pre-posed i, the five minimal pairs, the akshara census craft; key [2,0,0,1,2]); 1.2 'The Consonant Vargas' 6,039 words 63/63 (the varga wall as the mouth's map, the four-manner ladder, the three honest censuses 25+8=33 / +2+5=40 / 13+33=46, the seven aspiration pairs, the flaps and the nukta quintet; key [4,0,0,2,3]); 1.3 'The Conjuncts and the Nasals' 8,501 words 107/107 — seat C's FIRST-TRY green through the gateway wall (the halant joins, the conjunct dozen, the schwa ladder, the nasalisation trio; key [2,2,0,1,3]); 1.4 'The First Reading Weeks' 6,046 words 74/74 (the eight-week ladder, the IAST bridge, the twelve sight words, the ORIGINAL graded passage 16 words / 33 akshara with the 8-8-8-9 line census; key [3,2,2,0,4]) — seats A/B/D died empty twice (6 empty deaths) and were ORCHESTRATOR-WRITTEN per the amendment-5 ladder; pin_check_hin101.py 131/131 GREEN pre-prose (every count brute-forced incl. the passage's akshara-join map; the four keys library-fresh repeated-digit tuples vs the live 767-key census, 2,667 free); assemble_hin1.py -> ch-01.ts 266,584 chars + book.ts swap (planned -> in-progress); verify-hindi-ch01.ts 85/85 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v3 771 written (+4 exactly), lib:check PASS, routes 200 x4 + book (PROD-STANDALONE after two dev-OOM deaths), SVG audit 19 figures 0 issues after the 8-finding cycle (incl. the real 'SPOKEN: itr]' truncation typo caught in seat C's figure), e2e-hin-ch1 192 PASS / 0 FAIL (4 lessons x desktop 1280 + mobile 390 + dark; quiz 5/5 live x12 on the pinned keys; Devanagari render verified visually light+dark with Noto Sans Devanagari installed into the sandbox gate), coverage 857/857, toc 4023/4023; the CAPTION-LAW catch: the reader auto-numbers 'Figure N —' so data captions ship plain (the runs 10-13 prefixes render doubled — enhancement-lane debt logged, blocks.tsx shared no-touch); RESEARCH DUTY: the languages new-discipline flagship verification from OFFICIAL sources — cuet-ug + the NTA CUET(UG) 2026 bulletin language-test row verbatim, cbse-boards ADDED researched (the official Hindi Aadhaar 302 curriculum PDF verbatim), ntse-inspire upgraded adjacent->researched (the official NCERT NTSE page: postponed since 2021, named honestly + DST INSPIRE-SHE top-1% verbatim); 65 exams / 54 researched; ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun14) + SOURCE_LOG (+hin-ch01-ground) + the pointer -> slot 6 humanities/political-science ch.2 (hss check named at STATE time) + WORK_INVENTORY regenerated",
+      "filesChanged": 28,
+      "insertions": 9646,
+      "deletions": 802,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 18,
+          "del": 12
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 22,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 739,
+          "del": 726
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 535,
+          "del": 39
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/SPEC_CORE.md",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/part-hin101.ts",
+          "add": 675,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/part-hin102.ts",
+          "add": 656,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/part-hin103.ts",
+          "add": 1079,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/part-hin104.ts",
+          "add": 623,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/pin_check_hin101.py",
+          "add": 425,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/v-hin101.ts",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/v-hin102.ts",
+          "add": 198,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/v-hin103.ts",
+          "add": 299,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch01-wip/v-hin104.ts",
+          "add": 204,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin1.py",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-11.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-12.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-13.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-14.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-ch1.sh",
+          "add": 88,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch01.ts",
+          "add": 263,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 7,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-01.ts",
+          "add": 3078,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a666e16ecdb2d1292a1e3991198bed3b2339ab37",
+      "short": "a666e16e",
+      "date": "2026-12-12 01:00",
+      "message": "exam-gap RUN 14 push record — e02ef83d..c7591605 synced (the first attempt rejected by the chemistry RUN 12 ship line landing; FIRST-SHIPPED-STANDS rebase + the five shared-ledger conflicts union-resolved on the remote base; re-gated on the merged line: pack 777 written, verify-hindi-ch01 85/85, coverage 857/857, toc 4023/4023, lib:check PASS, tsc 0, lint 0; ls-remote == HEAD == c7591605; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -163913,17 +164081,17 @@
     "chaptersWritten": 167,
     "chaptersInProgress": 0,
     "lessonsWritten": 777,
-    "wordsAuthored": 5779788,
+    "wordsAuthored": 5780195,
     "termsDefined": 7562,
     "quizItems": 3885,
     "exerciseQuestions": 8612,
     "blockTotals": {
-      "para": 18164,
+      "para": 18165,
       "callout": 5127,
       "heading": 5222,
       "list": 817,
       "terms": 1133,
-      "image": 74,
+      "image": 75,
       "equation": 1037,
       "figure": 2515,
       "derivation": 1335,

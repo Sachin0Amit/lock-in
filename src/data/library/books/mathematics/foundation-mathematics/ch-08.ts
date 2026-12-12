@@ -3616,6 +3616,19 @@ export const chapter08: Chapter = {
             kind: 'para',
             text: 'The method is the chapter\u2019s method, one last time. Each formula is *derived*, not asserted: the perimeter of the rectangle from the walk itself, the area of the rectangle from counting tiles, the area of the triangle from the rectangle, the circumference and area of the circle from the single number that measures roundness. Every derivation spends only tools already earned, and every number that appears below was recomputed by script before it was written here. Two Caution boxes guard the classic frauds — the perimeter\u2013area mix-up and the square-unit conversion trap — and the closing historical note tells the story of \u03c0, the only new number this lesson must introduce.',
           },
+          {
+            kind: 'para',
+            text:
+              'The two questions are easiest to hold apart on a real plot of ground, so take one before the formulas arrive. In the sketch below, the fence is the walk — one complete trip along the boundary, priced in metres of fence — and the dense rows of crops inside are the fill, counted in square metres exactly the way the unit square counts them. The same rectangle answers both questions with different numbers, different units and different frauds, and the picture is worth keeping in the head for the rest of the lesson: every perimeter below is a fence walk, every area below is a crop count.',
+          },
+          {
+            kind: 'image',
+            src: '/figures/foundation-mathematics/fm-8-5-walk-and-fill.webp',
+            alt:
+              'A hand-drawn ink sketch with warm watercolor wash seen from above: a rectangular garden plot whose low wooden fence forms a closed loop around dense parallel rows of vegetable crops, a watering can and wicker basket resting outside the fence.',
+            caption:
+              'The walk and the fill on one plot of ground: the fence is the perimeter — one complete trip along the boundary, metres of fence — and the rows of crops inside are the area, the surface counted in square units. Same shape, two different questions with two different answers, units and frauds.',
+          },
           { kind: 'heading', text: 'Perimeter — the walk around' },
           {
             kind: 'para',
@@ -4282,6 +4295,28 @@ export const chapter08: Chapter = {
                       'Hence perimeter $26$ cm, area $36$ cm$^2$; same fill, and the square walks shorter.',
                     ],
                     answer: '$P = 26$ cm; $A = 36$ cm$^2$ (same area as Ex. 1, longer walk)',
+                    figures: [
+                      {
+                        caption:
+                          'The two fills drawn to one scale: the 6 × 6 square and the 9 × 4 rectangle both tile to 36 cm², but the square walks 24 cm while the rectangle walks 26 — the comparison this exercise asks for, drawn to scale.',
+                        svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A 6 by 6 square and a 9 by 4 rectangle drawn to the same scale, both filled 36 square centimetres, the square walking 24 centimetres and the rectangle 26">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">same fill, different walk — 6 × 6 against 9 × 4</text>
+  <rect x="70" y="50" width="144" height="144" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <rect x="330" y="74" width="216" height="96" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="272" y1="40" x2="272" y2="220" stroke="currentColor" stroke-width="1" stroke-dasharray="4 3" opacity="0.3"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="40" font-size="12.5" fill="currentColor" text-anchor="middle">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="126" font-size="12.5" fill="currentColor" text-anchor="end">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="130" font-size="12.5" fill="currentColor" text-anchor="middle">A = 36 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">P = 24 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="142" y="236" font-size="12.5" fill="currentColor" text-anchor="middle">the square — the short walk</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="64" font-size="12.5" fill="currentColor" text-anchor="middle">9 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="318" y="126" font-size="12.5" fill="currentColor" text-anchor="end">4 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="126" font-size="12.5" fill="currentColor" text-anchor="middle">A = 36 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="214" font-size="12.5" fill="currentColor" text-anchor="middle">P = 26 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="438" y="236" font-size="12.5" fill="currentColor" text-anchor="middle">the rectangle — longer walk, same fill</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -4296,6 +4331,25 @@ export const chapter08: Chapter = {
                       'Hence the pennant covers $30$ cm$^2$.',
                     ],
                     answer: '$30$ cm$^2$',
+                    figures: [
+                      {
+                        caption:
+                          'The pennant drawn to scale: base 12 cm, height 5 cm, the dashed altitude meeting the base at a right angle — A = ½ × 12 × 5 = 30 cm², the fill tag 3 prices.',
+                        svg: `<svg viewBox="0 0 760 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A triangular pennant drawn to scale with base 12 centimetres and height 5 centimetres, the dashed altitude meeting the base at a right angle, area 30 square centimetres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the pennant to scale — base 12, height 5, fill 30</text>
+  <polygon points="188,210 572,210 380,50" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="380" y1="50" x2="380" y2="210" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 380 198 L 392 198 L 392 210" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="380" cy="210" r="2.5" fill="currentColor"/>
+  <line x1="188" y1="224" x2="572" y2="224" stroke="currentColor" stroke-width="0.9" opacity="0.6"/>
+  <polygon points="188,224 196,220.6 196,227.4" fill="currentColor"/>
+  <polygon points="572,224 564,220.6 564,227.4" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="232" font-size="12.5" fill="currentColor" text-anchor="middle">base = 12 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="134" font-size="12" fill="currentColor" text-anchor="start">h = 5 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="250" font-size="12.5" fill="currentColor" text-anchor="middle">A = ½ × 12 × 5 = 30 cm²</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A circle has diameter $14$ cm (take $\\pi = \\frac{22}{7}$). Find its circumference.',
@@ -4315,6 +4369,32 @@ export const chapter08: Chapter = {
                       'Hence $120$ cm$^2$ — and the slide changes nothing but the lean.',
                     ],
                     answer: '$120$ cm$^2$; the shear never changes the fill',
+                    figures: [
+                      {
+                        caption:
+                          'The shear of the second question, drawn: the base stays 15 cm and the height stays 8 cm while the top edge slides 6 cm along — the overhang grows, the fill never moves: 120 cm² before, 120 cm² after.',
+                        svg: `<svg viewBox="0 0 760 284" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two parallelograms of the same base 15 and height 8: before the slide the top edge overhangs by 3 centimetres, after the top edge slides 6 centimetres along the base it overhangs by 9, and both fill 120 square centimetres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the slide is a shear — same base, same height, same fill</text>
+  <polygon points="50,236 260,236 302,124 92,124" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="92" y1="124" x2="92" y2="236" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 92 224 L 104 224 L 104 236" fill="none" stroke="currentColor" stroke-width="1"/>
+  <polygon points="410,236 620,236 746,124 536,124" fill="currentColor" opacity="0.06" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="536" y1="124" x2="536" y2="236" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 536 224 L 524 224 L 524 236" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 330 180 Q 364 172 396 180" fill="none" stroke="#d97706" stroke-width="1.4"/>
+  <polygon points="396,180 387,175.4 388.4,183.8" fill="#d97706"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="372" y="158" font-size="11.5" fill="#d97706" text-anchor="middle">the top edge slides 6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="80" y="184" font-size="12" fill="currentColor" text-anchor="end">h = 8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="258" font-size="12.5" fill="currentColor" text-anchor="middle">b = 15 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="168" y="200" font-size="12.5" fill="currentColor" text-anchor="middle">A = 120 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="155" y="276" font-size="11.5" fill="currentColor" text-anchor="middle">(a) before the slide</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="188" font-size="12" fill="currentColor" text-anchor="start">h = 8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="258" font-size="12.5" fill="currentColor" text-anchor="middle">b = 15 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="528" y="196" font-size="12.5" fill="currentColor" text-anchor="end">A = 120 cm²</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="515" y="276" font-size="11.5" fill="currentColor" text-anchor="middle">(b) after — same fill</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -4330,6 +4410,44 @@ export const chapter08: Chapter = {
                       'Hence the area check agrees: $24$ m$^2$ $= 2{,}40{,}000$ cm$^2$, one tile $1{,}600$ cm$^2$, and $2{,}40{,}000 \\div 1{,}600 = 150$.',
                     ],
                     answer: '$150$ tiles',
+                    figures: [
+                      {
+                        caption:
+                          'The hall floor of the first question tiled: 600 cm ÷ 40 cm = 15 tiles along and 400 cm ÷ 40 cm = 10 down — a 15 × 10 grid carrying 150 tiles, one of them highlighted.',
+                        svg: `<svg viewBox="0 0 760 364" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A hall floor 600 by 400 centimetres tiled by a 15 by 10 grid of 40 centimetre squares, 150 tiles, one corner tile highlighted">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="28" font-size="12.5" fill="currentColor" text-anchor="middle">the hall floor tiled — 15 tiles along, 10 down</text>
+  <rect x="100" y="40" width="450" height="300" fill="currentColor" opacity="0.04" stroke="currentColor" stroke-width="1.8"/>
+  <line x1="130" y1="40" x2="130" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="160" y1="40" x2="160" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="190" y1="40" x2="190" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="220" y1="40" x2="220" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="250" y1="40" x2="250" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="280" y1="40" x2="280" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="310" y1="40" x2="310" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="340" y1="40" x2="340" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="370" y1="40" x2="370" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="400" y1="40" x2="400" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="430" y1="40" x2="430" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="460" y1="40" x2="460" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="490" y1="40" x2="490" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="520" y1="40" x2="520" y2="340" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="70" x2="550" y2="70" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="100" x2="550" y2="100" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="130" x2="550" y2="130" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="160" x2="550" y2="160" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="190" x2="550" y2="190" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="220" x2="550" y2="220" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="250" x2="550" y2="250" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="280" x2="550" y2="280" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <line x1="100" y1="310" x2="550" y2="310" stroke="currentColor" stroke-width="0.7" opacity="0.35"/>
+  <rect x="520" y="310" width="30" height="30" fill="#f59e0b" opacity="0.3" stroke="#f59e0b" stroke-width="1.2"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="190" font-size="12.5" fill="currentColor" text-anchor="end">400 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="88" y="208" font-size="11.5" fill="currentColor" text-anchor="end">10 tiles</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="325" y="354" font-size="12.5" fill="currentColor" text-anchor="middle">15 × 10 = 150 tiles</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="535" y="356" font-size="11.5" fill="currentColor" text-anchor="middle">40 cm</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'A circle has radius $10$ cm (take $\\pi = 3.14$). Find its circumference and its area.',
@@ -4372,6 +4490,27 @@ export const chapter08: Chapter = {
                       'Hence $96$ cm$^2$; the second diagonal $12$ cm — the identity closed.',
                     ],
                     answer: '$96$ cm$^2$; the second diagonal is $12$ cm — the same rhombus read backwards',
+                    figures: [
+                      {
+                        caption:
+                          'The rhombus of the third question: diagonals 16 cm and 12 cm crossing at right angles cut four right triangles — A = ½ × 16 × 12 = 96 cm²; read backwards, 96 = ½ × 16 × d₂ returns d₂ = 12: the same rhombus.',
+                        svg: `<svg viewBox="0 0 760 344" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A rhombus with diagonals 16 and 12 centimetres crossing at right angles into four right triangles, filling 96 square centimetres, the reverse computation returning diagonal 12">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the rhombus from its diagonals — fill 96, and the round-trip</text>
+  <polygon points="240,170 400,50 560,170 400,290" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.6"/>
+  <polygon points="400,170 400,50 560,170" fill="#f59e0b" opacity="0.15"/>
+  <polygon points="400,170 400,290 240,170" fill="#f59e0b" opacity="0.15"/>
+  <line x1="240" y1="170" x2="560" y2="170" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="400" y1="50" x2="400" y2="290" stroke="currentColor" stroke-width="1.4"/>
+  <path d="M 400 158 L 412 158 L 412 170" fill="none" stroke="currentColor" stroke-width="1"/>
+  <circle cx="400" cy="170" r="2.5" fill="currentColor"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="574" y="174" font-size="12.5" fill="currentColor" text-anchor="start">d₁ = 16 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="44" font-size="12.5" fill="currentColor" text-anchor="middle">d₂ = 12 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="320" y="156" font-size="11.5" fill="currentColor" text-anchor="middle">8 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="388" y="232" font-size="11.5" fill="currentColor" text-anchor="end">6 cm</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="332" font-size="12.5" fill="currentColor" text-anchor="middle">backwards: 96 = ½ × 16 × d₂ gives d₂ = 12 — the same rhombus read backwards</text>
+</svg>`,
+                      },
+                    ],
                   },
                 ],
               },
@@ -4468,6 +4607,38 @@ export const chapter08: Chapter = {
                       'Hence the formula for every triangle, spending only the straight angle, the rectangle\u2019s tiling and distributivity.',
                     ],
                     answer: '$A = \\frac{1}{2} \\times b \\times h$ for every triangle (two-copy tiling + the altitude split whose $x$ cancels)',
+                    figures: [
+                      {
+                        caption:
+                          'The proof in one picture: two half-turn copies of a right triangle tile the p × q rectangle (left), and the altitude split whose x cancels (right) — ½xh + ½(b − x)h = ½bh, any side the base.',
+                        svg: `<svg viewBox="0 0 760 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two panels: two copies of a right triangle tiling a p by q rectangle along the shared diagonal, and a triangle split by the altitude h into two right triangles of bases x and b minus x">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">why every triangle fills half its box</text>
+  <polygon points="70,60 330,60 330,270" fill="currentColor" opacity="0.10"/>
+  <polygon points="70,60 330,270 70,270" fill="#f59e0b" opacity="0.15"/>
+  <rect x="70" y="60" width="260" height="210" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <line x1="70" y1="60" x2="330" y2="270" stroke="currentColor" stroke-width="1.6"/>
+  <path d="M 318 60 L 318 72 L 330 72" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 70 258 L 82 258 L 82 270" fill="none" stroke="currentColor" stroke-width="1"/>
+  <path d="M 356 110 Q 386 165 356 220" fill="none" stroke="#d97706" stroke-width="1.3"/>
+  <polygon points="356,220 350.4,211.6 360.6,212.6" fill="#d97706"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="392" y="174" font-size="11" fill="#d97706" text-anchor="middle">half-turn</text>
+  <polygon points="560,90 560,270 450,270" fill="#0f766e" opacity="0.12"/>
+  <polygon points="560,90 560,270 690,270" fill="#f59e0b" opacity="0.12"/>
+  <polygon points="560,90 450,270 690,270" fill="none" stroke="currentColor" stroke-width="1.6"/>
+  <line x1="560" y1="90" x2="560" y2="270" stroke="currentColor" stroke-width="1.1" stroke-dasharray="3 3" opacity="0.75"/>
+  <path d="M 560 258 L 572 258 L 572 270" fill="none" stroke="currentColor" stroke-width="1"/>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="52" font-size="13" fill="currentColor" text-anchor="middle">p</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="344" y="170" font-size="13" fill="currentColor" text-anchor="start">q</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="294" font-size="13" fill="currentColor" text-anchor="middle">p</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="56" y="170" font-size="13" fill="currentColor" text-anchor="end">q</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="200" y="318" font-size="12" fill="currentColor" text-anchor="middle">two copies tile the p × q box — each copy ½pq</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="548" y="184" font-size="13" fill="currentColor" text-anchor="end">h</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="505" y="292" font-size="12.5" fill="currentColor" text-anchor="middle">x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="625" y="292" font-size="12.5" fill="currentColor" text-anchor="middle">b − x</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="570" y="318" font-size="12" fill="currentColor" text-anchor="middle">the altitude split — the x cancels: ½xh + ½(b − x)h = ½bh</text>
+</svg>`,
+                      },
+                    ],
                   },
                   {
                     q: 'The 3-4-5 right triangle: compute its area three ways (leg-base twice, hypotenuse-base once), refuse the fraud $\\frac{1}{2} \\times 4 \\times 5 = 10$, and reconcile the answers with its perimeter of $12$.',

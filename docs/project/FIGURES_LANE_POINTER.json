@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-12 (run 35 done — fm-triangles-and-the-angle-sum 8.4, enriched: Pass A 3/3 body clean (DOM 0 + VLM light+dark; 2 VLM premise errors + 1 dark-capture claim refuted by measurement — twenty-fourth consecutive clean Pass A), Pass B raster SKIPPED per protocol (4 rejects across 2 scene families: torn-corners x3 — corners never composed along the ruler into the straight angle; Gauss mountain-triangulation pivot x1 — sight lines never closed a triangle; cursor advanced anyway), Pass C +6 solution SVGs (L1Q1 the 71/52/57 straight-angle ledger; L2Q1 the 15-part budget bar 36/60/84 — the 'twelve equal parts' census catch fixed pre-ship; L2Q2 the exterior chase 134/41/93/46 drawn to scale from its own angles; L4Q1 the two-circle existence test touch-vs-cross with the mirror intersection added and the 'c = 11' ring strike-through fixed; L5Q2 the right triangle 36/54 drawn to scale via CA/tan36; L6Q1 the proof figure whose 'arc crosses CA' VLM claim was REFUTED BY PIXEL CENSUS — 0 teal px left of CA — then the junction decluttered r26/r42); DOM 0 over all 9 expanded SVGs; verify-fm-84-figures.py 102/102 incl. quiz keys [1,2,1,1,2] untouched; gates: scoped tsc 0 (repo-wide tsc OOM — the known churn), lint 0, pack verify PASS 761 (pack v3), route 200, E2E 33/33 (1280 light+dark + 390, quiz 5/5 live); one lesson this fire per the 35-minute law; styleCursor advances to slot 1 (ink sketch wash))",
+ "updated": "2026-12-12 (run 36 done — fm-perimeter-and-area-rectangles-triangles-circles 8.5, enriched: Pass A 8/8 DOM 0 on the live expanded page incl. the §12 checks (twenty-fifth consecutive clean Pass A; the VLM light pass ran on halo-stripped local renders after 34 kernel OOM-kills blanked every full-page capture — the live DOM detector is the geometry gate), Pass B raster ADDED at attempt 4 (birdseye fenced plot, ink sketch wash slot 1; 3 rejects across 2 scene families), Pass C +6 solution SVGs (L1Q2 same-fill two-walks; L2Q1 pennant to scale; L2Q3 the 6-cm slide drawn honestly 3→9 cm overhang — 1 redesign cycle: arrow direction + label-line crossing; L3Q1 the 15×10 tile grid; L4Q3 the rhombus round-trip — 1 d₁/d₂ re-seat; L6Q1 the two-copy proof + altitude split — 1 label separation); verify-fm-85-values.py 40/40; DOM 0 over all 14 expanded SVGs; gates: scoped tsc (tsconfig.fm-ch08.json) 0, lint 0, pack verify PASS 777, route 200, E2E banked (webp naturalWidth 895, no overflow 1280+390, dark engages, quiz renders on the pinned keys [1,2,3,1,2] — the live click-through scoring pass was OOM-blocked, compensating checks in WORKLOG); one lesson this fire; styleCursor advances to slot 2 (storybook watercolor))",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "foundation-mathematics",
   "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
-  "chapter": 8,
-  "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
-  "lessonTitle": "Perimeter and Area of Rectangles, Triangles and Circles",
+  "chapter": 9,
+  "lessonId": "fm-units-as-agreements",
+  "lessonTitle": "Units as Agreements",
   "status": "pending",
-  "statusNote": "run 36 target; 8.4 enriched in run 35 (3/3 body clean, raster skipped per protocol, 6 solution SVGs with the S2 census catch + S4 strike-through fixed pre-ship; the S6 pixel-census refutation banked); styleCursor carries slot 1 (ink sketch wash)"
+  "statusNote": "run 37 target; 8.5 enriched in run 36 (8/8 DOM 0, raster added at attempt 4 — birdseye fenced plot, ink sketch wash slot 1, 6 solution SVGs with three generator catches fixed pre-ship); styleCursor carries slot 2 (storybook watercolor)"
  },
  "order": [
   {
@@ -54,8 +54,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 1,
- "styleCursorNote": "run 35 carried slot 0 (flat vector) but the raster was SKIPPED per protocol after 4 rejects across 2 scene families (the torn-corners family could not compose the three corners along the ruler; the Gauss triangulation pivot never closed its triangle) — the cursor advanced anyway per the run-27 precedent. Run 36 carries slot 1 (hand-drawn ink sketch with warm watercolor wash).",
+ "styleCursor": 2,
+ "styleCursorNote": "run 36 carried slot 1 (hand-drawn ink sketch with warm watercolor wash) and shipped the raster at attempt 4 after 3 rejects (sparse interior; circular fence; tailor tape across the interior). Run 37 carries slot 2 (soft storybook watercolor scene).",
  "accuracyCatches": [
   {
    "run": 18,
@@ -78,10 +78,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "fm-triangles-and-the-angle-sum",
+  "lessonId": "fm-perimeter-and-area-rectangles-triangles-circles",
   "date": "2026-12-12",
-  "run": "figures lane run 35 (job 557902, 06:05 +08 fire)",
-  "summary": "Step-0: anonymous fetch clean 52df6060..aa349cb6 (126 commits, LOCAL-BEHIND), fast-forwarded clean; the stale uncommitted worktree hash-classified first (17 modified + 157 untracked byte-identical to origin, 0 local-only) and archived to a stash un-popped. Pass A: body 3/3 — DOM 0 all; VLM light+dark PASS all (2 premise errors + 1 dark-capture claim refuted; 1 cosmetic nit logged) — twenty-fourth consecutive clean Pass A. Pass B: raster SKIPPED per protocol (4 rejects, 2 scene families; cursor advanced anyway). Pass C: +6 solution SVGs, values code-verified first (25/25); two real generator catches fixed pre-ship (S2 twelve->fifteen census; S4 label strike-through + missing mirror dot); one VLM claim refuted by pixel census then killed by redesign (S6); the mirrored-direction bug class (raw screen dy vs math-up) caught pre-insertion by assert gates. DOM 0 over all 9 expanded SVGs; verify-fm-84-figures.py 102/102 incl. quiz keys [1,2,1,1,2]; gates scoped tsc 0 / lint 0 / pack verify PASS 761 (pack v3) / route 200 / E2E 33/33 (1280 light+dark + 390, quiz 5/5 live on the pinned keys, selfheal rider for the dev churn); one lesson this fire per the 35-minute law; no token anywhere."
+  "run": "figures lane run 36 (job 557902, 12:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch clean 52df6060..a666e16e (138 commits, LOCAL-BEHIND), stash-danced clean (346 stale uncommitted strays — every sampled file byte-identical to or older than origin — archived to a stash un-popped). The sandbox OOM-killed next-server 34 times this fire (Turbopack + Chromium in 4 GB): a respawn watchdog kept the run alive, captures moved to per-SVG element screenshots then to halo-stripped local cairosvg renders, and one live DOM-detector burst banked the geometry gate before the churn resumed. Pass A: 8/8 DOM 0 live (twenty-fifth consecutive clean Pass A). Pass B: raster SHIPPED at attempt 4 (ink sketch wash slot 1; birdseye fenced plot). Pass C: +6 solution SVGs, values code-verified first (40/40 incl. quiz keys [1,2,3,1,2]); three real generator catches fixed pre-ship (L2Q3 arrow direction + dashed-line-through-label; L4Q3 d₁/d₂ mis-seated; L6Q1 q × half-turn graze); the census misses sub-8-px grazes — separation asserts added. Gates: scoped tsc 0, lint 0, pack verify PASS 777, route 200, E2E banked (14 SVGs live, webp 895 px, no overflow 1280+390, dark engages, KaTeX 0 observed); the live quiz scoring pass was OOM-blocked — keys pinned in source + verifier + pack verify as compensation; no token anywhere."
  },
  "history": [
   {
@@ -342,6 +342,13 @@
    "lesson": "fm-triangles-and-the-angle-sum",
    "verdict": "done",
    "figures": "3 body re-audited clean (twenty-fourth consecutive clean Pass A) + raster SKIPPED per protocol (4 rejects, 2 scene families; cursor advanced) + 6 solution SVGs added (2 real catches fixed pre-ship: S2 census, S4 strike-through + mirror dot; 1 VLM claim refuted by pixel census: S6)"
+  },
+  {
+   "run": 36,
+   "date": "2026-12-12",
+   "lesson": "fm-perimeter-and-area-rectangles-triangles-circles",
+   "verdict": "done",
+   "figures": "8 body+solution re-audited (0 fixes — twenty-fifth consecutive clean Pass A; DOM 0 live) + 1 raster added attempt-4 5/5 (ink sketch wash birdseye fenced plot, slot 1) + 6 solution SVGs added (3 real catches fixed at the generator: L2Q3 arrow+line-crossing, L4Q3 d₁/d₂ re-seat, L6Q1 label separation; 40/40 value checks incl. quiz keys)"
   }
  ]
 }
