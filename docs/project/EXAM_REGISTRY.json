@@ -1,7 +1,7 @@
 {
  "target": "50+ major examinations: >=10 Indian, >=20 international; incl. government recruitment, university entrance, professional licensing, olympiads",
  "status": "research pass complete (2026-11-10, owner directive: cover the top exams of the world to maximum level, from basic engineering to the world's competitive exams)",
- "updated": "2026-12-11 (exam-gap lane run 12: the anatomy coverage census (mcat / fmge / usmle-step1) extended to the four WRITTEN ch.2 lessons; no new exams this fire — the authoring unit did not close early, so the adjacent-entry upgrades (state-pscs, ioi, ntse-inspire) ride the next fire; 64 exams / 50 researched)",
+ "updated": "2026-12-12 (exam-gap lane run 14: the languages shelf opened with the HINDI book ch.1 — the new-discipline flagship verification done from OFFICIAL sources: the NTA CUET(UG) 2026 bulletin's language-test row read verbatim into cuet-ug, CBSE-BOARDS ADDED researched from the official Hindi Aadhaar 302 curriculum PDF, and ntse-inspire upgraded adjacent->researched from the official NCERT NTSE page + DST INSPIRE portals (the NTSE-postponed status named honestly, INSPIRE-SHE's top-1% eligibility verbatim); 65 exams / 54 researched)",
  "howToUse": "One entry per examination. mathUnits carry the mathematics scope researched from official/authoritative sources (research date + source in the 'researched' field). coverageMap lists the shelf books (ids as registered in src/data/library/index.ts) whose planned layouts carry that scope. 'not-applicable' = no mathematics section; 'adjacent' = the shelf serves it as tools or the scope mirrors a researched sibling. PRESET COVERAGE (2026-11-15, owner directive: \"make sure different exams topics are also covered\"): 26 of the 30 researched-maths ids below are served by the Practice hub's 27 registry-backed presets (src/data/exams/presets.ts); the four whose mathematics is entirely unwritten (iit-jam-math, ap, putnam, fe-ncees) sit in the NOT_YET_SERVED ledger of scripts/verify-exam-coverage.ts with reasons and ship presets as soon as their units land in writing; not-applicable and adjacent entries are accounted for as such. The completeness check re-runs on every pass. CS COVERAGE (2026-11-15, owner directive: \"make sure those exams topics are to be covered in the books see if any topics is missing in cs books\"): the seven entries whose computer-science sections are researched (gate, ugc-net, ioi, cuet-ug, ib, a-levels, ap) carry csUnits + CS-extended coverageMaps; the 251-topic ledger and its zero-gap guarantee live in docs/research/CS_EXAM_TOPIC_LEDGER.md, pinned by scripts/verify-cs-exam-coverage.ts (re-runs on every pass).",
  "verification": "scripts/verify_topic_coverage.ts section I re-checks this file: every coverageMap book id exists on the shelf, every math-researched exam carries a coverage map, and the 50+/10-Indian/20-international targets hold.",
  "exams": [
@@ -256,7 +256,7 @@
    "category": "university-entrance",
    "conductor": "NTA",
    "status": "researched",
-   "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) — the pol ch.1 ground",
+   "researched": "cuet.nta.nic.in 2026 syllabus; Mathematics (319/319 Applied Mathematics PDF: algebra/calculus units) (web-checked 2026-11-10) + NTA CUET(UG) 308 Computer Science/Information Practices syllabus PDF (cuet.nta.nic.in / cdnbbsr.s3waas.gov.in; web-checked 2026-11-15) | exam-gap RUN 5: CUET-UG economics domain scope-noted - the macro section opens on national income and the circular flow (NCERT class-12 macro spine) | exam-gap RUN 6: CUET-UG political-science domain scope-noted (polity + the concepts register) — the pol ch.1 ground | exam-gap RUN 14 (2026-12-12): the NTA CUET(UG) 2026 Information Bulletin (cuet.nta.nic.in, the official PDF) read verbatim — 37 subjects = 13 languages + 23 domain + 01 General Aptitude Test; Hindi is language #2; LANGUAGE SUBJECTS are tested 'through reading comprehension (based on different types of passages — Factual, Literary, and Narrative), Literary Aptitude and Vocabulary' (bulletin wording); 50 questions per test paper, 60 minutes, +5 correct / -1 wrong, CBT; the exam-gap hindi book's reading-ladder ground (ch.1) serves this paper",
    "mathSection": "Section II Domain: Mathematics / Applied Mathematics",
    "mathUnits": [
     "algebra: matrices, determinants, linear equations",
@@ -286,7 +286,8 @@
     "data-science",
     "cybersecurity",
     "frontend-engineering",
-    "computer-fundamentals"
+    "computer-fundamentals",
+    "hindi"
    ],
    "csSection": "Section II Domain: Computer Science / Informatics Practices (308)",
    "csUnits": [
@@ -1477,8 +1478,8 @@
    "region": "India",
    "category": "olympiad",
    "conductor": "NCERT/DST",
-   "status": "adjacent",
-   "researched": "2026-11-10 — NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSIPRE-SHE rides board marks (no separate math paper)",
+   "status": "researched",
+   "researched": "exam-gap RUN 14 (2026-12-12): NCERT's official NTSE page (ncert.nic.in/national-talent-examination.php) shows the scheme POSTPONED — the verbatim notice titles 'NTSE 2021-22 postponed' and 'NTSE 2021 examination postponed' stand; the last held stage-II ran 24/10/21 and no new NTSE has been conducted since; scholarship-distribution contacts remain on the page. The surviving talent route is DST's INSPIRE-SHE (online-inspire.gov.in): B.Sc./B.S. (Hons.) students within the TOP 1 PERCENT of their State/Central education board (the official implementation guidelines' verbatim eligibility line); the SHE-2025 application call is open till 14 Dec 2026 (official home notice). | prior note 2026-11-10 — NTSE's MAT/SAT papers carry school-level mathematical aptitude; INSPIRE-SHE rides board marks",
    "mathSection": "MAT/SAT (NTSE)",
    "mathUnits": [
     "school-level mathematical aptitude",
@@ -1489,7 +1490,8 @@
     "arithmetic-and-number-systems",
     "elementary-algebra",
     "geometry",
-    "statistics"
+    "statistics",
+    "hindi"
    ]
   },
   {
@@ -1713,6 +1715,20 @@
    "researched": "2026-12-10 — exam-gap RUN 9 NEW-DISCIPLINE addition, researched from the OFFICIAL source: the CSIR HRDG 'Proposed Syllabus for Chemical Science' PDF (csirhrdg.res.in/SiteContent/ManagedContent/ContentFiles/20201221135711180chemical_science_syllabus.pdf) fetched and transcribed this fire. VERBATIM Physical Chemistry ground: '1. Basic principles of quantum mechanics: Postulates; operator algebra; exactly-solvable systems: particle-in-a-box, harmonic oscillator and the hydrogen atom, including shapes of atomic orbitals; orbital and spin angular momenta; tunneling.' VERBATIM: '3. Atomic structure and spectroscopy; term symbols; many-electron systems and antisymmetry principle.' — the Part-B/Part-C quantum register this book's quantum-chemistry shelf serves: ch.1 opens the register (the crisis registers, Bohr's ladder, the wave honesty, the dual register, the experimental verdicts), ch.2 carries the postulates-and-operators craft, ch.3 the exactly-solvable systems the syllabus names item for item (box/oscillator/rotor), ch.4 the hydrogen atom's orbitals.",
    "coverageMap": [
     "quantum-chemistry"
+   ]
+  },
+  {
+   "id": "cbse-boards",
+   "name": "CBSE Boards (Hindi)",
+   "region": "India",
+   "category": "school-board",
+   "conductor": "CBSE",
+   "status": "researched",
+   "researched": "exam-gap RUN 14 (2026-12-12): the OFFICIAL CBSE curriculum PDF 'Hindi (Aadhaar), subject code 302, classes 11-12 (2025-26)' (cbseacademic.nic.in) read verbatim — the class-11 paper runs three sections: KHAND-K unreach literature (apathit gadyansh ~250 words + padyansh ~100 words, comprehension/thinking/analysis) 18 marks, KHAND-KH expression and medium (AbhivYakti aur Madhyam textbook: creative writing ~120 words 6 marks, formal letter 5 marks, text questions) 22 marks, KHAND-G on the AROH bhag-1 and VITAN bhag-1 textbooks 40 marks, plus LISTENING-SPEAKING (shravan-vachan) 5 + PROJECT 5 = 20 internal; total 100 (80 written + 20 internal), 3 hours. Class 12 mirrors the structure on AROH/VITAN bhag-2 (the same 18/22/40 + 20). Prescribed texts verbatim: Aroh-1/2 and Vitan-1/2 (NCERT), AbhivYakti aur Madhyam (NCERT); the class-12 Aroh poetry/prose list read verbatim (Kabir baad, Meera baad, and others). The varn-vichchhed (akshara-splitting) grammar ground of the class 6-10 ladder is the exam-gap hindi book ch.1's direct service area",
+   "mathSection": "",
+   "mathUnits": [],
+   "coverageMap": [
+    "hindi"
    ]
   }
  ],

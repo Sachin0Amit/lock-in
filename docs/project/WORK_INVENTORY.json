@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 06:23:17 (Asia/Kolkata)",
+  "generated": "2026-12-12 06:26:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -54450,25 +54450,279 @@
         "discipline": "languages",
         "level": "Absolute beginner → senior secondary Hindi + the government/competitive Hindi register",
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "devanagari-phonetics",
             "title": "The Devanagari and the Sounds",
             "summary": "The script’s celebrated door: the twelve vowels and their matras (the a-aa-i-ii-u-uu census with the long-short’s phonemic weight); the consonants’ census (the five vargas by the articulation’s place — the ka-varga to the pa-varga, the aspirated’s bh-b pairs, the nasals, the semivowels and the sibilants, the special sets); the akshara’s genius (the one-sound-one-letter honesty — the reader’s luck priced against English’s chaos); the conjuncts’ craft (the ligatures’ census with the reading’s common ones drilled); the nasalisation’s anusvara and the visarga’s chandrabindu; and the Romanisation’s Hindi-ness (the IAST-style transliteration for the learner’s first weeks).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Vowels and Their Matras",
-              "The Consonant Vargas",
-              "The Conjuncts and the Nasals",
-              "The First Reading Weeks"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-vowels-and-their-matras",
+                "number": "1.1",
+                "title": "The Vowels and Their Matras",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6003,
+                "readMins": 30,
+                "concepts": [
+                  "Devanagari akshara",
+                  "the inherent vowel अ",
+                  "the ten working vowels",
+                  "the ten matra signs",
+                  "the school census of 13",
+                  "the pre-posed ि",
+                  "long–short minimal pairs",
+                  "the akshara census"
+                ],
+                "objectives": [
+                  "name the ten working vowels of Hindi in varnamala order with their IAST forms",
+                  "attach each of the ten matra signs to a host consonant and read the result aloud",
+                  "state why ऋ is marginal and why the school register counts 13 vowels",
+                  "read the pre-posed ि correctly in real words despite its reversed written position",
+                  "count the akshara of a short word and defend the count against the letter count",
+                  "distinguish five minimal pairs where vowel length alone flips the meaning"
+                ],
+                "prerequisites": [],
+                "sources": [
+                  "hin-ch01-ground"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "callout": 6,
+                  "figure": 5,
+                  "heading": 7,
+                  "table": 2,
+                  "formula": 1,
+                  "example": 2,
+                  "list": 1,
+                  "derivation": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "historical": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-consonant-vargas",
+                "number": "1.2",
+                "title": "The Consonant Vargas",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6024,
+                "readMins": 30,
+                "concepts": [
+                  "the five vargas",
+                  "the four-manner ladder",
+                  "aspiration and its puff",
+                  "the nasal column",
+                  "the core census of 33",
+                  "the flaps ड़ ढ़",
+                  "the nukta quintet",
+                  "dental versus retroflex"
+                ],
+                "objectives": [
+                  "recite the five vargas in order with the place of articulation each occupies",
+                  "run the four-manner ladder (soft, breathed, voiced, breathed-voiced) on any varga row",
+                  "explain aspiration with the paper test and read the seven contrast pairs aloud",
+                  "count the consonant census three ways — core 33, extended 40, school-wall 46 — and say what each counts",
+                  "place the flaps ड़ ढ़ and the nukta quintet in the loan register honestly",
+                  "distinguish dental त from retroflex ट and hear the Indian-English interference"
+                ],
+                "prerequisites": [
+                  "hin-vowels-and-their-matras"
+                ],
+                "sources": [
+                  "hin-ch01-ground"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "callout": 5,
+                  "figure": 5,
+                  "heading": 4,
+                  "table": 2,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-conjuncts-and-nasals",
+                "number": "1.3",
+                "title": "The Conjuncts and the Nasals",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8489,
+                "readMins": 42,
+                "concepts": [
+                  "the halant ् (virama): the akshara’s off-switch",
+                  "संयुक्ताक्षर: the conjunct dozen and its witnesses",
+                  "the three join classes: vertical-merge, half-form, stacked",
+                  "the one-akshara census: a conjunct counts once",
+                  "schwa deletion: the word-final अ drops in speech",
+                  "the varga nasals and their conjunct partners (न्द, न्ध, न्न, म्प)",
+                  "the nasalisation trio: ं anusvara, ँ chandrabindu, ः visarga",
+                  "है/हैं: the phonemic witness — one sign flips the number"
+                ],
+                "objectives": [
+                  "Explain what the halant ् does and rebuild the taught conjunct dozen from its parts (क् + ष = क्ष, त् + र = त्र, ज् + ञ = ज्ञ, द् + व = द्व, न् + द = न्द)",
+                  "Classify joins into the three classes — vertical-merge, half-form, stacked — using क्ष, त्र and ज्ञ as the taught witnesses",
+                  "Run the one-akshara census honestly: रक्षा, पत्र, ज्ञान, स्वच्छ, स्पष्ट, द्वार, श्रम and मित्र each count their conjunct exactly once",
+                  "Apply the schwa-deletion ladder: कमल → [kəməl], नगर → [nəgər], मित्र → [mitr] — spoken syllables sit below written akshara",
+                  "Distinguish the nasalisation trio — ं anusvara, ँ chandrabindu, ः visarga — apply the अ आ उ ऊ rule-of-thumb, and read the है/हैं pair as evidence that one sign flips meaning"
+                ],
+                "prerequisites": [
+                  "hin-consonant-vargas"
+                ],
+                "sources": [
+                  "hin-ch01-ground"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 32,
+                  "callout": 6,
+                  "terms": 2,
+                  "example": 3,
+                  "derivation": 2,
+                  "formula": 3,
+                  "figure": 4,
+                  "table": 3,
+                  "equation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-first-reading-weeks",
+                "number": "1.4",
+                "title": "The First Reading Weeks",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6034,
+                "readMins": 30,
+                "concepts": [
+                  "the eight-week ladder",
+                  "the IAST bridge",
+                  "the twelve sight words",
+                  "the graded passage",
+                  "the akshara census as a drill",
+                  "fluency measured honestly",
+                  "the chapter’s close"
+                ],
+                "objectives": [
+                  "follow the eight-week ladder and know what each fortnight drills",
+                  "transliterate any chapter-1 word through the IAST bridge and defend each mark",
+                  "read the twelve sight words at sight, without sounding",
+                  "read the graded passage aloud and census its 33 akshara line by line",
+                  "measure reading fluency honestly (words per minute, errors counted) and repeat the measure",
+                  "name the doors ahead: the nominal system of chapter 2 and the Sanskrit book’s shared script"
+                ],
+                "prerequisites": [
+                  "hin-conjuncts-and-nasals"
+                ],
+                "sources": [
+                  "hin-ch01-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "callout": 5,
+                  "figure": 4,
+                  "heading": 5,
+                  "table": 3,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 26550
           },
           {
             "number": 2,
@@ -88341,14 +88595,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 642,
-      "totalLines": 624352,
+      "srcFilesTracked": 644,
+      "totalLines": 629374,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 581605,
+        "src/data/library (content model + books)": 586627,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -88629,12 +88883,12 @@
     "examRegistry": {
       "file": "docs/project/EXAM_REGISTRY.json",
       "target": "50+ examinations (≥10 Indian, ≥20 international)",
-      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 52 researched with mathUnits + coverage maps, 1 adjacent, 11 not-applicable",
-      "entries": 64,
-      "researched": 52,
-      "adjacent": 1,
+      "status": "research pass complete (2026-11-10 topic-inclusion guarantee pass): 54 researched with mathUnits + coverage maps, 0 adjacent, 11 not-applicable",
+      "entries": 65,
+      "researched": 54,
+      "adjacent": 0,
       "notApplicable": 11,
-      "india": 26,
+      "india": 27,
       "intl": 38,
       "gate": "scripts/verify_topic_coverage.ts section I (standing gate — must stay green on every ship)"
     }
@@ -163408,34 +163662,276 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "efe0688b2418bbd4ea09c4fc935e907ad5a36137",
+      "short": "efe0688b",
+      "date": "2026-12-12 00:53",
+      "message": "CHEMISTRY RUN 12 run-end — foundation-chemistry ch.5 'Chemical Bonding at First Pass' CLOSED COMPLETE 6 of 6: THE RASTER WALL BROKEN on both instruments (z-ai generation alive first time in the lane's history — five scene rasters; the real Chemists' Club Lewis portrait via the Science History Institute after the one-pass Commons 429 negative; NO-WATERMARK GATE passed twice: native-res + corner-zoom composite + VLM sweep 6/6); gen_fchem5_harnesses.py all green with the word-floor law catching 5.2/5.4/5.5/5.R under the pinned floors — all four expanded at source with pinned-number teaching sections (6,202/6,103/6,027/4,795; ~37,400 chapter words); assemble_fchem5.py -> ch-05.ts 332,025 chars byte-pass-through (fcC/fcD/fcE/fcF/fcG/fcH disjoint), book.ts swap (chs 6-10 planned); verify-book-fchem5 101/101; TWO LIVE-GATE CATCHES fixed at source (the TeX-escape bug class: 23 raw \\frac/\\tfrac/\\mathrm/\\times escapes JS-mangled — doubled per the ch-02/ch-03 convention, KaTeX live 0 errors after; the amendment-16 detector's 4 label defects — re-audited 0); gates: lint 0, scoped tsc 0 shipped, lib:pack v34 773 written (+6 exactly), routes 200 x6+, e2e 306 PASS / 0 FAIL (quiz 5/5 x18), VLM 6/6; ledgers WORKLOG + PROGRESS chemistryRun12 + SOURCE_LOG run-12 provenance + DETAILED_LOG + WORK_INVENTORY regenerated + pointer -> RUN 13 (physical-chemistry ch.1 opens whole; the next-chapter open honestly declined inside the remaining budget); tree clean, no lesson in flight",
+      "filesChanged": 43,
+      "insertions": 5934,
+      "deletions": 787,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 732,
+          "del": 723
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 437,
+          "del": 29
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem502.ts",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem503.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem504.ts",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem505.ts",
+          "add": 32,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/part-fchem5R.ts",
+          "add": 8,
+          "del": 1
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem501.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem502.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem503.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem504.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem505.ts",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fchem-ch05-wip/v-fchem5R.ts",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5-1-lewis.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5-2-halite.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5-3-diamond.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5-4-copper.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5-5-strider.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/foundation-chemistry/fchem-5R-specimens.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fchem5.py",
+          "add": 446,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-51.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-52.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-53.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-54.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-55.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem-5R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem5-server.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fchem5.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/expand_fchem5_floors.py",
+          "add": 116,
+          "del": 0
+        },
+        {
+          "path": "scripts/expand_fchem5_floors2.py",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/expand_fchem5_floors3.py",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fchem5_tex.py",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem5_e2e.py",
+          "add": 234,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fchem5_harnesses.py",
+          "add": 240,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fchem5_ledgers.py",
+          "add": 113,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fchem5.ts",
+          "add": 261,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/book.ts",
+          "add": 2,
+          "del": 16
+        },
+        {
+          "path": "src/data/library/books/chemistry/foundation-chemistry/ch-05.ts",
+          "add": 1954,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e02ef83da350fbb8b0b80129aa10163d9b24bdff",
+      "short": "e02ef83d",
+      "date": "2026-12-12 00:54",
+      "message": "chemistry: RUN 12 push record — efe0688b synced (ls-remote == HEAD == remote main; run ends tree clean, no lesson in flight; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 166,
+    "chaptersWritten": 167,
     "chaptersInProgress": 0,
-    "lessonsWritten": 773,
-    "wordsAuthored": 5753238,
-    "termsDefined": 7531,
-    "quizItems": 3865,
-    "exerciseQuestions": 8552,
+    "lessonsWritten": 777,
+    "wordsAuthored": 5779788,
+    "termsDefined": 7562,
+    "quizItems": 3885,
+    "exerciseQuestions": 8612,
     "blockTotals": {
-      "para": 18077,
-      "callout": 5105,
-      "heading": 5196,
-      "list": 815,
-      "terms": 1128,
+      "para": 18164,
+      "callout": 5127,
+      "heading": 5222,
+      "list": 817,
+      "terms": 1133,
       "image": 74,
-      "equation": 1036,
-      "figure": 2497,
-      "derivation": 1330,
-      "table": 1680,
-      "example": 3035,
-      "quiz": 773,
-      "exercises": 777,
-      "formula": 2383,
+      "equation": 1037,
+      "figure": 2515,
+      "derivation": 1335,
+      "table": 1690,
+      "example": 3043,
+      "quiz": 777,
+      "exercises": 781,
+      "formula": 2389,
       "algorithm": 486,
       "glossary": 2,
       "definition": 2

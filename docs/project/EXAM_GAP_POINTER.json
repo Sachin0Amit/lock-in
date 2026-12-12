@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-12 (RUN 13: rotation slot 4 economics-commerce/macroeconomics ch.2 'Money and the Economy: The Macro View' CLOSED COMPLETE 5 of 5 — 33,918 words; the DEBT-FIRST RIDER closed first (the anatomy 2.2/2.4 zero-overlap audit 37 findings -> 0, re-audited live, e2e re-ridden); the book stands 9 written / ch.3-10 planned; pointer -> slot 5 languages (the shelf's books are all planned — open the highest exam-demand book's ch.1 at STATE time, collision-check the lang-lane sibling))",
+ "updated": "2026-12-12 (RUN 14: rotation slot 5 languages OPENED — the shelf's first written book: hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4 of 4 — 26,604 words; the lang-lane collision resolved by the STATE-time re-derivation the why-text named (the sibling holds english through ch.4-5, so hindi — the highest exam-demand NON-colliding book — opened instead; the standingBook english slot rejoins when the lang lane closes the english book); pointer -> slot 6 humanities/political-science ch.2, hss-lane check named at STATE time)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -37,7 +37,8 @@
    "discipline": "languages",
    "standingBook": "english",
    "examDrivers": "IELTS, TOEFL, Cambridge B2 First/C1 Advanced, Duolingo English Test, CBSE English core",
-   "collisionCheck": "no dedicated languages lane exists; the english book's structure is resolved from its book plan at STATE time"
+   "collisionCheck": "no dedicated languages lane exists; the english book's structure is resolved from its book plan at STATE time",
+   "note": "the shelf's first written book is HINDI (opened run 14, 2026-12-12 — the STATE-time re-derivation per this slot's why-text: the lang-lane sibling holds english, so the highest exam-demand non-colliding book opened); each languages visit advances the hindi book (ch.2 'The Nominal System' next) until the lang lane closes english, then english rejoins per the standingBook"
   },
   {
    "slot": 6,
@@ -84,13 +85,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "(re-derive at STATE time — the languages shelf's books are ALL planned)",
-  "chapter": 1,
-  "title": "(re-derive at STATE time — the chosen book's ch.1)",
-  "discipline": "languages (rotation slot 5 — the shelf's first exam-gap visit)",
-  "why": "The ALL-SUBJECTS cycle reaches its fifth shelf; every languages book is still planned, so this slot OPENS a book: CUET/UGC-NET/board-exam ground for hindi (or the shelf's first book per the registry order); the run-7 lang-lane collision precedent means the sibling check is NAMED at STATE time",
-  "plannedLessons": "per the chosen book's ch.1 plan (check src/data/library/books/languages/<book>/book.ts at STATE time; author the WHOLE ch.1 whole-chapter swarm per the protocol)",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (the lang-lane sibling named; skip-and-log if it holds the same book) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the gateway record) -> assemble -> verify-<book>-chNN.ts -> the full gate battery -> research duty (ntse-inspire remains adjacent; keep the registry growing) -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh must know the chosen book route — extend its prefix-case list if missing."
+  "book": "political-science",
+  "chapter": 2,
+  "title": "(re-derive at STATE time — the pol book's ch.2 plan; ch.1 'The Concepts of Political Theory' closed COMPLETE in run 6-resume)",
+  "discipline": "humanities (rotation slot 6)",
+  "why": "The ALL-SUBJECTS cycle reaches slot 6 of cycle 2; the pol book advances one chapter per visit (ch.1's five lessons shipped run 6-resume at 31,164 words); UPSC polity + CUET political science + UGC-NET PS ground; the hss-lane sibling check is NAMED at STATE time (they hold world-history ch.7-8 as of run 14 — skip-and-log if they reach or plan political-science)",
+  "plannedLessons": "per src/data/library/books/humanities/political-science/book.ts's ch.2 plan at STATE time (assemble_pol1.py + verify-pol-ch01.ts are the established harnesses)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (orchestrator-solo fallback per the gateway record) -> assemble_pol2.py on the assemble_pol1/assemble_hin1 pattern -> verify-pol-ch02.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh already carries the pol- route."
  },
  "queue": [
   {
@@ -105,9 +106,9 @@
    "rotationSlot": 3,
    "discipline": "medical-sciences",
    "book": "anatomy",
-   "chapter": 2,
-   "title": "(see the book plan)",
-   "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances one chapter per visit"
+   "chapter": 3,
+   "title": "The Thorax (see the book plan)",
+   "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances (ch.2 The Upper Limb closed in run 12)"
   },
   {
    "rotationSlot": 6,
@@ -214,6 +215,11 @@
    "run": 13,
    "date": "2026-12-12",
    "what": "STEP 0: local behind (c21510be ancestor of b92bf90a) -> strays backed up to /tmp/strays-run13-555249 + reset --hard onto origin/main; runs 11-12 were already ON the remote (pushed by their own fires from another sandbox); the payload's stale RUN-3 shape superseded by the live pointer (the run-5 precedent). STATE: slot-4 collision checks NEGATIVE (no dedicated econ lane). THE RIDER FIRST: the anatomy 2.2/2.4 zero-overlap audit DEBT (37 findings on 9 figures) cleared at source in part-anat202/part-anat204 (labels re-homed, leaders re-anchored, the chip6 three-line stack living inside the shade half, the 2.4 vStops dot columns separated, the corridor/footer bands re-spaced) — re-assembled via assemble_anat2.py, lib:pack, the PROD standalone served (the dev OOM ride: two dev-server deaths -> the run-10/12 precedent), the live audit re-run: 19 anatomy figures 0 issues; engines re-green (81/81, 54/54); verify-anat-ch02 80/80; e2e-anat2 12 passes 0 FAIL. THE UNIT: economics-commerce/macroeconomics ch.2 'Money and the Economy: The Macro View' CLOSED COMPLETE 5 of 5 — pin_check_macro201.py 82/82 GREEN pre-prose (the five quiz keys library-fresh repeated-digit tuples — zero free distinct-digit permutations remain library-wide; 752 banked keys censused live); 2.1 'The Measures Census' (6,340w, engine 85/85, M1-M4 census 760/785/1,200/1,235, high-powered money 450, multiplier 2.5, key [0,0,2,1,1]); 2.2 'The Money-Demand Trio' (6,808w, 96/96, bond-price law 100/80/125/200, the speculative schedule to the 4% trap floor, Baumol-Tobin n*=5/holdings 2,000/costs 200+200, key [1,0,4,0,4]); 2.3 'The LM Groundwork' (6,018w, 78/78, ORCHESTRATOR-WRITTEN per the amendment-5 ladder after THREE empty seat deaths — the run-5 macro-ch.1 precedent; LM pairs (2000,0)..(2600,6), slope k/h = 0.01, the +200/−400 shift arithmetic, the adjustment map, key [3,0,0,0,1]); 2.4 'The Rate Ladder Previewed' (6,717w, 114/114, the 4% ±2% CPI target, the six-member MPC, the 50 bp corridor, CRR/SLR arithmetic 400/1,800/7,800, key [1,4,4,0,4]); 2.5 'Introductory Macroeconomics: Money and Banking' (7,035w, 99/99, the credit-creation ladder to 10,000, the leakage multiplier 4, the five central-bank functions, the review witnesses, key [1,4,3,1,3]); 33,918 chapter words; the swarm record: wave 1 five empty deaths, wave 2 three green (13-a/13-b/13-e) + two empty, wave 3 13-d green + 13-c empty-third -> orchestrator-writes; assemble_macro2.py -> ch-02.ts 367,554 bytes + book.ts swap (9 written / ch.3-10 planned); verify-macro-ch02 94/94 ALL GREEN; the PACK-LAW catch re-learned live (the audit read the STALE pack until lib:pack ran — the served page reads the Prisma contentPack, not ch-02.ts); gates: lint 0 (the v-macro205 '/* global */' comment caught and reworded), tsc 0 repo-wide, pack v4 757 written (+5 exactly), lib:check PASS, routes 200 x5 (prod standalone), the SVG audit cycled to 0: 19 findings on the first live audit (F2 dot-labels, the two SF paper-rect CLIPs, F5's probe layout, the seats' three figure slips), all fixed at source, the re-audit 25 figures 0 issues; e2e-macro2 (5 page.js written on the anat pattern) 225 PASS / 0 FAIL (quiz 5/5 live x15 on the pinned keys, KaTeX 0 errors, no overflow 390+1280, dark clean); coverage 826/826, toc 4023/4023; RESEARCH DUTY: state-pscs + ioi upgraded adjacent->researched from OFFICIAL sources (the UPPSC papers portal named verbatim + the IOI 2025 syllabus PDF AL3b read verbatim: stacks/queues/graphs/heaps/union-find/BSTs in, link/cut trees out — the cs-ds book sits inside the census), 64 exams / 52 researched; the ntse-inspire upgrade rides run 14; NEXT: rotation slot 5 languages (the shelf opens)"
+  },
+  {
+   "run": 14,
+   "date": "2026-12-12",
+   "what": "STEP 0 pull-first: local behind 95 (c21510be ancestor of cf2199a7; 280 stale strays stashed) -> reset --hard onto origin/main; the payload's stale RUN-3 shape superseded by the live pointer. STATE: slot 5 languages — the lang-lane sibling HOLDS english (ch.4 next) -> the STATE-time re-derivation the why-text named -> the hindi book OPENED (the languages shelf's first written book; english rejoins when the lang lane closes it). THE UNIT: hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words (1.1 6,018w 76/76; 1.2 6,039w 63/63; 1.3 8,501w 107/107 — seat C green FIRST-TRY through the wall; 1.4 6,046w 74/74 — A/B/D orchestrator-written after 6 empty deaths, the amendment-5 ladder). pin_check_hin101.py 131/131 pre-prose (the ORIGINAL graded passage: 16 words / 33 akshara / 8-8-8-9; the four keys library-fresh repeated-digit tuples vs the live 767-key census). assemble_hin1.py -> ch-01.ts 266,584 chars + book.ts swap (planned -> in-progress, the shelf's first). verify-hindi-ch01.ts 85/85; gates: lint 0, tsc 0 repo-wide, pack v3 771 written (+4 exactly), routes 200 x4 + book (PROD-STANDALONE after two dev-OOM deaths), SVG audit 19 figures 0 issues after the 8-finding cycle (incl. a real 'SPOKEN: itr]' truncation typo caught in seat C's figure), e2e-hin-ch1 192 PASS / 0 FAIL (x3 viewports, quiz 5/5 live x12, Devanagari render verified visually light+dark — the Noto Sans Devanagari font installed into the sandbox for the gate), coverage 847/847, toc 4023/4023; the CAPTION-LAW catch: the reader auto-numbers 'Figure N —' so the data captions ship PLAIN (the runs 10-13 'Figure N' data prefixes render DOUBLED — logged as enhancement-lane debt). RESEARCH DUTY: the languages flagship verification from OFFICIAL sources — cuet-ug's language-test row verbatim + cbse-boards ADDED researched (the Hindi Aadhaar 302 PDF) + ntse-inspire upgraded (NCERT NTSE postponed-since-2021 named honestly + DST INSPIRE-SHE top-1% verbatim); 65 exams / 54 researched. NEXT: rotation slot 6 humanities/political-science ch.2 (hss check at STATE time)"
   }
  ]
 }

@@ -44,6 +44,7 @@ for L in "${LESSONS[@]}"; do
     cell-*) BOOK_BASE="http://localhost:3000/book/cell-biology/lesson" ;;
     anat-*) BOOK_BASE="http://localhost:3000/book/anatomy/lesson" ;;
     macro-*) BOOK_BASE="http://localhost:3000/book/macroeconomics/lesson" ;;
+    hin-*) BOOK_BASE="http://localhost:3000/book/hindi/lesson" ;;
     pol-*) BOOK_BASE="http://localhost:3000/book/political-science/lesson" ;;
     thermo-*) BOOK_BASE="http://localhost:3000/book/thermodynamics/lesson" ;;
     qchem-*) BOOK_BASE="http://localhost:3000/book/quantum-chemistry/lesson" ;;
