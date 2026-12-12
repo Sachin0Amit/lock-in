@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 12:12:44 (Asia/Kolkata)",
+  "generated": "2026-12-12 15:56:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28791,7 +28791,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 7,
+        "chaptersWritten": 8,
         "chapters": [
           {
             "number": 1,
@@ -30801,16 +30801,317 @@
             "slug": "graphs-and-sets",
             "title": "Graphs and Sets",
             "summary": "The graph idea with its vocabulary (cross-referenced to Discrete Mathematics’ theory), the representation census (adjacency matrix versus list priced on space and degree queries), depth-first and breadth-first traversals as structure discipline, and the disjoint-set/union-find structure with its near-constant craft.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Graph Idea and Its Vocabulary",
-              "Representations: Matrix versus List",
-              "Traversals as Structure Discipline",
-              "Disjoint Sets: Union-Find"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-graph-idea-vocabulary",
+                "number": "8.1",
+                "title": "The Graph Idea and Its Vocabulary",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9111,
+                "readMins": 46,
+                "concepts": [
+                  "The network arrives: the 8 stations as vertices, the 11 tracks as edges — the map IS the drawing",
+                  "The vocabulary census: vertex, edge, degree, adjacency, path, cycle, connected, component",
+                  "THE HANDSHAKE: the degree census sums to 22 = 2E — six odd stations, two even",
+                  "THE CYCLE WITNESS: the ring of five — the loop the tree forbids; the cycle rank E − V + 1 = 4",
+                  "The connectivity census: one component — 7 merging unions, 4 refused",
+                  "The Discrete Mathematics cross-reference: the theory owned across the shelf"
+                ],
+                "objectives": [
+                  "Recite the station and track census: 8 vertices, 11 edges",
+                  "Build the degree census from the register and sum it: 22 = 2 × 11",
+                  "Walk the ring of five and name the cycle rank 4",
+                  "Read the union ledger: 7 merges bring 8 islands to 1, 4 refused",
+                  "Refuse the impossible censuses: odd degree sums, five odd vertices"
+                ],
+                "prerequisites": [
+                  "ds-unit-7-completion-review"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "figure": 4,
+                  "terms": 2,
+                  "table": 4,
+                  "example": 4,
+                  "callout": 7,
+                  "algorithm": 1,
+                  "formula": 1,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 14
+              },
+              {
+                "id": "ds-representations-matrix-list",
+                "number": "8.2",
+                "title": "Representations: Matrix versus List",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10944,
+                "readMins": 55,
+                "concepts": [
+                  "THE MATRIX: the 8 × 8 adjacency matrix — 64 cells, 22 non-zero, 42 zero, the diagonal empty",
+                  "THE LIST: the adjacency list — 22 entries, the eight pinned chains, ch.3’s pointer craft riding",
+                  "THE SPACE PRICE: the dense V² = 64 against the sparse V + 2E = 30 — the list wins on the sparse map",
+                  "THE QUERIES PRICED: the edge query one cell read against the degree walk; the degree query the list’s length",
+                  "The choice table: the two storages priced on space and both queries"
+                ],
+                "objectives": [
+                  "Build the matrix cell by cell: 64 cells, 22 non-zero mirrored pairs",
+                  "Build the lists entry by entry: the eight pinned chains totalling 22",
+                  "Price the space: 64 against 30 on the sparse map, the tie on the dense counterfactual",
+                  "Price the edge query: one cell read against the 3-entry walk",
+                  "Choose the storage from the workload with the one-plate table"
+                ],
+                "prerequisites": [
+                  "ds-graph-idea-vocabulary"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 20,
+                  "list": 1,
+                  "terms": 1,
+                  "callout": 5,
+                  "figure": 2,
+                  "table": 4,
+                  "algorithm": 3,
+                  "example": 6,
+                  "derivation": 2,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-traversals-structure-discipline",
+                "number": "8.3",
+                "title": "Traversals as Structure Discipline",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10176,
+                "readMins": 51,
+                "concepts": [
+                  "THE BFS: the queue’s discipline — from Ambavane the pinned order with the frontier levels 1/3/4",
+                  "THE DFS: the stack’s discipline — from Ambavane the pinned deepest-first order",
+                  "The order honesty: both walks visit all 8 — the same reachability, two disciplines",
+                  "Both O(V + E): every station and every track touched once",
+                  "The traversals as structure discipline: BFS’s frontier IS the level census, DFS’s walk IS the recursion"
+                ],
+                "objectives": [
+                  "Trace the BFS from Ambavane: the queue trace and the frontier levels",
+                  "Trace the DFS from Ambavane: the deepest-first order with the dive and the back-outs",
+                  "Compare the two orders on one plate: the same 8 stations, two disciplines",
+                  "Price both walks at O(V + E): every station and track once",
+                  "Read the level census off a BFS trace — the GATE register"
+                ],
+                "prerequisites": [
+                  "ds-representations-matrix-list"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 5,
+                  "callout": 7,
+                  "terms": 1,
+                  "algorithm": 2,
+                  "table": 3,
+                  "figure": 2,
+                  "equation": 1,
+                  "example": 3,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 2,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-disjoint-sets-union-find",
+                "number": "8.4",
+                "title": "Disjoint Sets: Union-Find",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10909,
+                "readMins": 55,
+                "concepts": [
+                  "THE FLOOD: 4 cross-zone tracks severed, 7 survive — the connectivity question named",
+                  "THE UNION-FIND: FIND and UNION — each station starts its own component",
+                  "THE CONNECTIVITY WITNESS: 6 merging unions and 1 REFUSED — the ring’s closing track",
+                  "THE COMPONENT CENSUS: the East pair isolated, the six-station West+North one",
+                  "The craft: path compression and union by rank — the inverse-Ackermann bound named honestly; the Kruskal doorstep"
+                ],
+                "objectives": [
+                  "Name the flood’s four severed tracks and the seven survivors",
+                  "Walk the union ledger: six merges and one refusal named",
+                  "Read the after-state: two components, the East pair isolated",
+                  "Walk a FIND with path compression on a concrete chain",
+                  "Name the Kruskal doorstep: the union-find is the MST engine — cross-referenced"
+                ],
+                "prerequisites": [
+                  "ds-traversals-structure-discipline"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 5,
+                  "figure": 2,
+                  "table": 4,
+                  "example": 4,
+                  "callout": 7,
+                  "terms": 1,
+                  "algorithm": 4,
+                  "derivation": 1,
+                  "formula": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "ds-unit-8-completion-review",
+                "number": "8.R",
+                "title": "Unit 8 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15278,
+                "readMins": 76,
+                "concepts": [
+                  "The unit recited: 4 content seats + the review — the connectivity unit",
+                  "The concept map: the idea → the representation → the walk → the connectivity question",
+                  "The witnesses re-run: every engine-pinned number walked again",
+                  "The craft census: order censuses, representation arithmetic, after-state unions",
+                  "The cost table updated: eleven structures priced, array through graph"
+                ],
+                "objectives": [
+                  "Re-run the handshake census and the cycle rank",
+                  "Re-run the matrix and list censuses with the queries priced",
+                  "Re-run both walks: the BFS levels and the DFS order",
+                  "Re-run the flood: the union ledger and the after-state",
+                  "Name the ch.9 doorstep: the synthesis — the structure map with costs, the Algorithms families"
+                ],
+                "prerequisites": [
+                  "ds-graph-idea-vocabulary",
+                  "ds-representations-matrix-list",
+                  "ds-traversals-structure-discipline",
+                  "ds-disjoint-sets-union-find"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "terms": 1,
+                  "table": 7,
+                  "callout": 6,
+                  "example": 11,
+                  "figure": 2,
+                  "formula": 1,
+                  "algorithm": 2,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 5,
+                  "L3": 3
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 18
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 56418
           },
           {
             "number": 9,
@@ -89520,14 +89821,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 646,
-      "totalLines": 640819,
+      "srcFilesTracked": 647,
+      "totalLines": 644933,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 598072,
+        "src/data/library (content model + books)": 602186,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -165552,35 +165853,386 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "8a3e7ef93f20a9eaf65e4fe9c7b1829ed30bc2bf",
+      "short": "8a3e7ef9",
+      "date": "2026-12-12 06:42",
+      "message": "cs-author: ds ch.7 'Hash Tables' CLOSED COMPLETE 4-of-4 — the O(1)-honest chapter: the roster found in one probe, the book stands 7 of 9 — 7.1 Hash Functions: the Direct-Address Growth (11,128 words — the 49,752-slot waste priced, the division census on m = 7 with the chains of three and Kiran third in slot 0, the power-of-two trap with Anaya and Omkar's invisible 8,544 gap, the multiplication method at 0.618, the birthday census 23 at 50.7% with the 253-pair arithmetic), 7.2 Collision Resolution: Chaining versus Probing (10,919 words — the chained seven-slot table, THE OPEN-ADDRESSING REFUSAL with Harsh probing forever past the seventh fill, the linear ledger on m = 31 averaging 2.0 with Omkar's 5-probe bill and the primary cluster of 6, quadratic named honestly, the double-hash ledger averaging 1.53 with the coprime-step argument), 7.3 The Load-Factor Arithmetic and Rehashing (10,997 words — alpha = 15/31 = 0.48, the 1/(1-alpha) = 1.94 bound with the witnesses riding it, the chaining bill 3.14/1.48, REHASHING 7 -> 31 with the honest slot-25 chain of three still standing and the fated-pairs arithmetic 651 = 93 x 7 = 21 x 31, the amortized doubling ladder), 7.R the Unit 7 Completion Review (15,158 words, 13 exercises — every witness re-run, the ten-structure cost table, the ch.8 doorstep); quiz keys [0,1,0,3,4]/[1,2,0,4,0]/[2,0,3,0,4]/[3,1,4,0,0] banked-disjoint near-permutations against the 222-tuple ledger; verify-cs-ds-ch07 3334/0 ALL GREEN (Z4: 16 SVGs / 1,624 hex calls all DLD slate), scan_cs62 ALL CLEAN after THE BMOD CATCH (two single-backslash escapes doubled at the part source), scoped tsc 0, lint 0, lib:pack PASS 792 lessons (+4 exactly), exam-coverage 770/770 (shelf census 1,268 held), e2e-cs62 ALL PASS 4 light + 2 dark on prod-standalone with the live quiz 5/5 on all four seats; all four agent seats ALL GREEN FIRST-TRY; pointer -> RUN 63 ds ch.8 'Graphs and Sets' (the CLRS ch.22 extract needed; the Sedgewick union-find extract already banked)",
+      "filesChanged": 26,
+      "insertions": 9493,
+      "deletions": 58,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 488,
+          "del": 33
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds71-a.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds71-b.ts",
+          "add": 138,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds71-c.ts",
+          "add": 454,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds72-a.ts",
+          "add": 573,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds72-b.ts",
+          "add": 218,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds72-c.ts",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds73-a.ts",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds73-b.ts",
+          "add": 134,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds73-c.ts",
+          "add": 572,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds7R-a.ts",
+          "add": 475,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds7R-b.ts",
+          "add": 322,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/part-ds7R-c.ts",
+          "add": 379,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds7.py",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs62.sh",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs62.py",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch07.ts",
+          "add": 295,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds7.ts",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 6,
+          "del": 19
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-07.ts",
+          "add": 4126,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5fa890cc6a0ddcadee17f13d775d96e649cbadaa",
+      "short": "5fa890cc",
+      "date": "2026-12-12 06:46",
+      "message": "cs: RUN 63 bank — ds ch.8 'Graphs and Sets' (the connectivity chapter): the CLRS ch.22.1-22.3 extract banked (printed pp. 589-612 = PDF 610-633, 1,053 lines — the page range verified from the PDF's own TOC) + the Sedgewick 1.5 union-find extract re-banked alongside (1,109 lines); pins_ds8.py 42/42 ALL GREEN with OUR OWN monsoon maintenance map (the 8 stations as vertices, the 11 tracks as edges: THE HANDSHAKE degree census summing 22 = 2E; THE CYCLE RING of five tracks Ambavane-Cheladi-Hadshi-Ghodegoan-Fagane; the matrix 64 cells / 22 non-zero / 42 zero against the list's 22 entries; the space and query prices; THE BFS ORDER from Ambavane with the frontier levels 1/3/4 — the whole network within two hops; THE DFS ORDER with the deepest-first discipline; THE FLOOD: four severed cross-zone tracks leaving 7 survivors — 6 merging unions and 1 REFUSED (the ring's closing track Ambavane-Fagane finds both ends already connected), the after-state census: the East pair isolated, the six-station West+North one component; the path-compression and union-by-rank craft with the inverse-Ackermann bound named honestly; the Kruskal doorstep to Algorithms); the five quiz keys [0,1,0,2,4]/[1,3,0,4,0]/[2,1,0,0,3]/[3,0,2,0,4]/[4,3,0,1,0] near-permutations re-pinned after one first-guess collision (8.3), banked-disjoint against the 226-tuple ledger; COMMON_SPEC + five seat specs (8.1 the idea, 8.2 representations, 8.3 traversals, 8.4 union-find, 8.R the review); book.ts ch.8 TOC repaired (Unit 8 Completion Review appended, shelf census 1,268 -> 1,269, exam-coverage 770/770 on the bumped pin)",
+      "filesChanged": 14,
+      "insertions": 3588,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip-tmp.txt",
+          "add": 1054,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/clrs3e-ch22-graphs.txt",
+          "add": 1054,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/pins-ds8.txt",
+          "add": 44,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/sedgewick4e-15-union-find.txt",
+          "add": 1110,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/spec-ds81.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/spec-ds82.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/spec-ds83.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/spec-ds84.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/spec-ds8R.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds8.py",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4a3dc01b9d8a69031bf2de2441edd8dca3442856",
+      "short": "4a3dc01b",
+      "date": "2026-12-12 08:53",
+      "message": "cs: RUN 63 recycle shelter — seats 83 (10,176 words) and 8R (15,278 words) staged early after the tenth and eleventh recycles destroyed the swarm's untracked parts (the 81/82/84 seats to be re-flown; the bank 5fa890cc already pushed and restored clean)",
+      "filesChanged": 8,
+      "insertions": 2189,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds83-a.ts",
+          "add": 634,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds83-b.ts",
+          "add": 154,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds83-c.ts",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds8R-a.ts",
+          "add": 472,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds8R-b.ts",
+          "add": 323,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds8R-c.ts",
+          "add": 362,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds8.ts",
+          "add": 17,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6cdc789fe9a09a687df6c9135addd9b049b832dc",
+      "short": "6cdc789f",
+      "date": "2026-12-12 09:27",
+      "message": "cs: RUN 63 recycle shelter 2 — seat 81 complete (parts a+b by the third flight, part-c orchestrator-written after it died at the deadline: the cycle witness E-V+1 = 4, the union ledger 7 merges + 4 refusals, the Discrete Math cross-ref, quiz [0,1,0,2,4], six exercises)",
+      "filesChanged": 3,
+      "insertions": 1094,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds81-a.ts",
+          "add": 635,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds81-b.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds81-c.ts",
+          "add": 299,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4823ea1b396444e8bff3de7cf6508d029995c37c",
+      "short": "4823ea1b",
+      "date": "2026-12-12 09:50",
+      "message": "cs: RUN 63 recycle shelter 3 — seat 82 re-flown green (10,944 words, quiz [1,3,0,4,0]; the matrix 64/22/42, the lists 22 entries, the space price, the queries priced, the choice table)",
+      "filesChanged": 3,
+      "insertions": 1058,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds82-a.ts",
+          "add": 585,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds82-b.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds82-c.ts",
+          "add": 310,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d1914a1730cfa963f3a06590dabbfcbc241935cd",
+      "short": "d1914a17",
+      "date": "2026-12-12 10:20",
+      "message": "cs: RUN 63 recycle shelter 4 — seat 84 complete (10,909 words, quiz [3,0,2,0,4]; the flood's 4 severed tracks, the 6+1 union ledger with the refused ring track, the 2-component after-state, path compression and union by rank, the inverse-Ackermann bound, the Kruskal doorstep) — THE CHAPTER'S SWARM IS COMPLETE (all five seats banked through four recycles)",
+      "filesChanged": 3,
+      "insertions": 1095,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds84-a.ts",
+          "add": 305,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds84-b.ts",
+          "add": 275,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch08-wip/part-ds84-c.ts",
+          "add": 515,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 170,
+    "chaptersWritten": 171,
     "chaptersInProgress": 0,
-    "lessonsWritten": 792,
-    "wordsAuthored": 5955165,
-    "termsDefined": 7718,
-    "quizItems": 3960,
-    "exerciseQuestions": 8726,
+    "lessonsWritten": 797,
+    "wordsAuthored": 6011583,
+    "termsDefined": 7773,
+    "quizItems": 3985,
+    "exerciseQuestions": 8765,
     "blockTotals": {
-      "para": 18535,
-      "callout": 5227,
-      "heading": 5306,
-      "list": 832,
-      "terms": 1157,
+      "para": 18647,
+      "callout": 5259,
+      "heading": 5333,
+      "list": 835,
+      "terms": 1163,
       "image": 75,
-      "equation": 1048,
-      "figure": 2547,
-      "derivation": 1350,
-      "table": 1754,
-      "example": 3122,
-      "quiz": 792,
-      "exercises": 796,
-      "formula": 2423,
-      "algorithm": 514,
+      "equation": 1049,
+      "figure": 2559,
+      "derivation": 1356,
+      "table": 1776,
+      "example": 3150,
+      "quiz": 797,
+      "exercises": 801,
+      "formula": 2428,
+      "algorithm": 526,
       "glossary": 2,
       "definition": 2
     }

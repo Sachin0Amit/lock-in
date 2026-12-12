@@ -1,3 +1,4 @@
+import { chapter8 } from './ch-08'
 import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 import { chapter5 } from './ch-05'
@@ -10,12 +11,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-7 COMPLETE ('The Organisation of Data', 'Arrays
+ * STATUS: IN PROGRESS — ch.1-8 COMPLETE ('The Organisation of Data', 'Arrays
  *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees', 'Heaps and
- *   Priority Queues', 'Hash Tables' — CS RUN 62, 2026-12-12, whole-chapter
- *   4-of-4, the O(1)-honest chapter: the roster found in one probe). Chapters
- *   8-9 planned. Lesson ids use the `ds-` prefix (verified unused across all
- *   existing lesson ids).
+ *   Priority Queues', 'Hash Tables', 'Graphs and Sets' — CS RUN 63, 2026-12-12,
+ *   whole-chapter 5-of-5, the connectivity chapter flown through four
+ *   recycles). Chapter 9 planned. Lesson ids use the `ds-` prefix (verified
+ *   unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Discrete Mathematics (Rosen 8e) owns sets/relations/graph theory as
@@ -55,22 +56,7 @@ const chapters: Chapter[] = [
   chapter5,
   chapter6,
   chapter7,
-  {
-    number: 8,
-    slug: 'graphs-and-sets',
-    title: 'Graphs and Sets',
-    summary:
-      'The graph idea with its vocabulary (cross-referenced to Discrete Mathematics\u2019 theory), the representation census (adjacency matrix versus list priced on space and degree queries), depth-first and breadth-first traversals as structure discipline, and the disjoint-set/union-find structure with its near-constant craft.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Graph Idea and Its Vocabulary',
-      'Representations: Matrix versus List',
-      'Traversals as Structure Discipline',
-      'Disjoint Sets: Union-Find',
-      'Unit 8 Completion Review',
-    ],
-  },
+  chapter8,
   {
     number: 9,
     slug: 'the-synthesis-and-the-doorstep',
