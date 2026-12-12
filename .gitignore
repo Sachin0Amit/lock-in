@@ -1722,3 +1722,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-ds-ch07.ts
 !/scripts/e2e-cs62.sh
 !/tsconfig.ds-ch07.json
+!/scripts/pins_ds8.py

@@ -1,0 +1,44 @@
+[OK] 01 A01 the network census: 8 stations (the vertices), 11 tracks (the edges) — the Amba Valley track network as the graph; the maintenance map IS the drawing
+[OK] 02 A02 THE HANDSHAKE: the degree census sums to 2E — the engine: Ambavane 3, Bhorgiri 2, Cheladi 3, Dhamane 3, Ekveera 3, Fagane 3, Ghodegoan 3, Hadshi 2; the sum 22 = 2 × 11
+[OK] 03 A03 the vocabulary census: vertex, edge, degree, adjacency, path, cycle, connected, component — every term defined at first use; the tree-vs-graph honesty: ch.5’s tree law n − 1 (11 edges on 12 nodes) against the graph’s freedom (11 edges on 8 stations — the cycles named)
+[OK] 04 A04 THE CYCLE WITNESS: the ring Ambavane → Cheladi → Hadshi → Ghodegoan → Fagane → Ambavane — five tracks closing a loop (the walk the tree forbids)
+[OK] 05 A05 the connectivity census: the whole network is one component (the engine’s union-find over all 11 tracks: 7 merging unions — 8 stations joined by 7 tracks — and 4 refused as redundant)
+[OK] 06 A06 the cross-reference honesty: the Mathematics shelf’s Discrete Mathematics owns the graph THEORY (isomorphism, the theorems) — cross-referenced, never duplicated; this book owns the engineering (the representations and the walks)
+[OK] 07 A07 the GATE S4 lens: degree and edge-count arithmetic (the handshake) is a standing family
+[OK] 08 B01 THE MATRIX: the 8 × 8 adjacency matrix — 64 cells, 22 non-zero (2 × 11, the symmetric pairs), 42 zero; the diagonal empty (no self-tracks)
+[OK] 09 B02 THE LIST: the adjacency list — 22 entries (11 tracks × 2 directions; undirected storage named honestly): Ambavane’s list [Bhorgiri, Cheladi, Fagane], Bhorgiri’s [Ambavane, Dhamane], Cheladi’s [Ambavane, Ekveera, Hadshi] …
+[OK] 10 B03 THE SPACE PRICE: the dense matrix V² = 64 cells whatever the tracks; the sparse list 2E = 22 entries riding the tracks — on the sparse maintenance map the list wins the space census 22 against 64; on a dense network (every pair tracked) the matrix’s 64 would carry 56 trackless zeros as honest structure
+[OK] 11 B04 THE DEGREE QUERY: the matrix answers with a row walk (O(V) — 8 cells scanned for Ambavane’s row, 3 hits); the list answers by its length (O(1) once the head is in hand — the count IS the length)
+[OK] 12 B05 THE EDGE QUERY: the matrix answers “is there a track Ambavane–Fagane?” in one cell read O(1); the list walks Ambavane’s 3 entries — the matrix wins the membership query
+[OK] 13 B06 the choice table: the matrix (V² space, O(1) edge test, O(V) degree) against the list (V + 2E space, O(degree) edge test, O(1) degree) — the census on one plate
+[OK] 14 B07 the GATE S4 lens: the representation census (cells, entries, the queries priced) is a standing family
+[OK] 15 C01 THE BFS ORDER from Ambavane: the queue’s discipline (ch.4’s ring at work) — Ambavane, Bhorgiri, Cheladi, Fagane, Dhamane, Ekveera, Hadshi, Ghodegoan
+[OK] 16 C02 THE BFS LEVELS: the frontier census — level 0: Ambavane; level 1: Bhorgiri, Cheladi, Fagane; level 2: Dhamane, Ekveera, Ghodegoan, Hadshi (the whole network within two hops of Ambavane)
+[OK] 17 C03 THE DFS ORDER from Ambavane: the stack’s discipline (the deepest first) — Ambavane, Bhorgiri, Dhamane, Ekveera, Cheladi, Hadshi, Ghodegoan, Fagane
+[OK] 18 C04 the order honesty: both walks visit all 8 stations — the same reachability, two disciplines (the queue’s breadth against the stack’s depth); both O(V + E) — every station and every track touched once
+[OK] 19 C05 the discipline census: BFS’s frontier IS the level census (C02); DFS’s walk IS the recursive go (the ch.5 recursion at work on the graph) — the traversals named as structure discipline, not bookkeeping
+[OK] 20 C06 the GATE S4 lens: BFS/DFS order and level censuses on a drawn graph are standing families
+[OK] 21 D01 THE FLOOD: the monsoon severs 4 cross-zone tracks (Bhorgiri–Dhamane, Cheladi–Ekveera, Ekveera–Fagane, Dhamane–Ghodegoan) — 7 tracks survive
+[OK] 22 D02 THE CONNECTIVITY WITNESS: the union-find over the 7 surviving tracks — 6 merging unions and 1 REFUSED: Ambavane–Fagane, the ring’s closing track, finds both ends already connected (the cycle from A04 refused as redundant)
+[OK] 23 D03 THE COMPONENT CENSUS after the flood: two components — the East pair [Dhamane, Ekveera] isolated, the six-station West+North [Ambavane, Bhorgiri, Cheladi, Fagane, Ghodegoan, Hadshi] still one — the answer to “can the parcels still reach Ambavane?”
+[OK] 24 D04 the craft: FIND with path compression (the walked path re-pointed at the root) and UNION by rank (the shorter tree under the taller) — the near-constant bound named honestly: the inverse Ackermann α(n), effectively constant for any addressable n (the proof not needed here)
+[OK] 25 D05 the Kruskal doorstep: the union-find is the engine the Algorithms book’s minimum-spanning-tree ride — cross-referenced, never duplicated (the shelf’s no-duplication contract)
+[OK] 26 D06 the GATE S4 lens: after-state censuses (the components after named unions) and the refused-union identification are standing families
+[OK] 27 R01 the unit census: 4 content seats (the idea, the representations, the traversals, the union-find) + the review = 5 lessons — the connectivity unit
+[OK] 28 R02 the witnesses re-run: the 8-station/11-track census with the handshake 22 = 2E; the cycle ring of five; the matrix 64/22/42 against the list 22; the degree census; the BFS order and levels; the DFS order; the flood’s 6+1 unions with the refused ring track; the 2-component after-state
+[OK] 29 R03 the concept map: the idea (the network) -> the representation (matrix against list) -> the walk (BFS/DFS) -> the connectivity question (union-find) — four stations, three named edges
+[OK] 30 R04 the doorstep: ch.9 the synthesis and the doorstep — the structure map with costs (every structure of the book on one plate), the craft census (the gate-exam traces), and the doorstep to Algorithms; the graph’s V + E against the earlier structures’ n named in the fold
+[OK] 31 I01 the 5 pinned tuples are pairwise distinct
+[OK] 32 I02-8.1 pinned 8.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 33 I02-8.2 pinned 8.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 34 I02-8.3 pinned 8.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 35 I02-8.4 pinned 8.4 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 36 I02-8.R pinned 8.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 37 I10 banked tuples 226 === 226 (the five shipped books + the DS ch.1-7 ledger)
+[OK] 38 I11-8.1 pinned 8.1 collides with a banked tuple
+[OK] 39 I11-8.2 pinned 8.2 collides with a banked tuple
+[OK] 40 I11-8.3 pinned 8.3 collides with a banked tuple
+[OK] 41 I11-8.4 pinned 8.4 collides with a banked tuple
+[OK] 42 I11-8.R pinned 8.R collides with a banked tuple
+
+pins_ds8.py — 42/42 ALL GREEN

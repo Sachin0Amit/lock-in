@@ -68,6 +68,7 @@ const chapters: Chapter[] = [
       'Representations: Matrix versus List',
       'Traversals as Structure Discipline',
       'Disjoint Sets: Union-Find',
+      'Unit 8 Completion Review',
     ],
   },
   {
