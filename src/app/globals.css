@@ -1034,6 +1034,87 @@ mark.hl-flash {
   animation: hl-flash-kf 1.2s ease-out 2;
 }
 
+/* ------------------------------------------------------------------ */
+/* The folded pin — a note at rest (owner directive 2026-12-12: "it     */
+/* should automatically get minimised... minimised icon should be       */
+/* samall and there only when i hover over it it should show or get     */
+/* opened"). The pin is a small coloured square at the note's own       */
+/* anchor spot; hover it (or tap it / jump to it from the panel) and    */
+/* the note unfolds in place, folding back when the pointer or the      */
+/* focus leaves it.                                                    */
+/* ------------------------------------------------------------------ */
+
+.sn-chip {
+  position: absolute;
+  width: 26px; /* the hit area — the visible pin is 14px of it */
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.sn-chip::after {
+  content: '';
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  background: oklch(0.93 0.08 95);
+  border: 1px solid oklch(0 0 0 / 0.22);
+  /* a bottom lip so the little square reads as a folded note, not a dot */
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.30), inset 0 -3px 0 oklch(0 0 0 / 0.10);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.sn-chip:hover::after,
+.sn-chip:focus-visible::after {
+  transform: translateY(-1px) scale(1.18);
+  box-shadow: 0 3px 9px oklch(0 0 0 / 0.35), inset 0 -3px 0 oklch(0 0 0 / 0.10);
+}
+.sn-chip:focus-visible {
+  outline: 2px solid oklch(0.62 0.15 60 / 0.8);
+  outline-offset: 2px;
+  border-radius: 9px;
+}
+
+/* the pin wears the note's paper — the header strength (not the paper
+ * strength) so a 14px square still reads as a coloured note */
+.sn-chip.sn-yellow::after { background: oklch(0.93 0.08 95); }
+.sn-chip.sn-green::after  { background: oklch(0.92 0.06 150); }
+.sn-chip.sn-blue::after   { background: oklch(0.92 0.05 240); }
+.sn-chip.sn-pink::after   { background: oklch(0.92 0.06 350); }
+.sn-chip.sn-purple::after { background: oklch(0.92 0.055 300); }
+.sn-chip.sn-orange::after { background: oklch(0.92 0.07 70); }
+
+.dark .sn-chip.sn-yellow::after { background: oklch(0.37 0.05 95); }
+.dark .sn-chip.sn-green::after  { background: oklch(0.37 0.045 150); }
+.dark .sn-chip.sn-blue::after   { background: oklch(0.37 0.04 240); }
+.dark .sn-chip.sn-pink::after   { background: oklch(0.37 0.05 350); }
+.dark .sn-chip.sn-purple::after { background: oklch(0.37 0.045 300); }
+.dark .sn-chip.sn-orange::after { background: oklch(0.37 0.05 70); }
+.dark .sn-chip::after {
+  border-color: oklch(1 0 0 / 0.28);
+  box-shadow: 0 1px 3px oklch(0 0 0 / 0.55), inset 0 -3px 0 oklch(0 0 0 / 0.30);
+}
+
+/* the unfold — a card mounting under the pointer pops open, the same
+ * life the pin's hover growth has */
+@keyframes sn-pop-kf {
+  from { transform: scale(0.9); opacity: 0.35; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.sn-note.sn-pop {
+  animation: sn-pop-kf 140ms ease-out;
+}
+
+/* the panel's jump pulse works on the pin too */
+.sn-chip.sn-flash {
+  animation: hl-flash-kf 1.2s ease-out 2;
+}
+
 /* while a note is being dragged or resized: no text selection fighting
  * the gesture (the same law the box moves follow) */
 .lesson-body.hl-sn-moving,

@@ -1740,3 +1740,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs64.sh
 !/tsconfig.ds-ch09.json
 !/scripts/scan_cs65.py
+# exception: the sticky-notes fold-to-pin e2e harnesses (owner directive 2026-12-12 follow-up)
+!/scripts/e2e-sticky-fold.sh
+!/scripts/e2e-sticky-leave.sh
+!/tsconfig.sticky.json
