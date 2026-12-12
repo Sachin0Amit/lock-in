@@ -160,7 +160,7 @@ const mech2CFigClose = (): string => {
     p.push(mech2CLine(xA + 34, yT - 28, xA + 34, yT + 10, mech2CC.sep, 1.2, '3 4'))
     p.push(mech2CLine(xB, yT - 28, xB, yT + 10, mech2CC.sep, 1.2, '3 4'))
     const gapPx = xB - (xA + 34)
-    p.push(mech2CTxt((xA + 34 + xB) / 2, yT + 24, `${(gapPx / 2).toFixed(0)} m`, 11, mech2CC.orange, 'middle', '700'))
+    p.push(mech2CTxt((xA + 34 + xB) / 2, yT - 14, `${(gapPx / 2).toFixed(0)} m`, 11, mech2CC.orange, 'middle', '700'))
     p.push(mech2CTxt(8, yT - 12, `t = ${t} s`, 10.5, mech2CC.mid, 'start', '400'))
   }
   p.push(mech2CTxt(330, 22, 'Closing speeds on parallel tracks', 14, mech2CC.tealInk, 'middle', '700'))

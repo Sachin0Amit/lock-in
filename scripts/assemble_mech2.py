@@ -354,7 +354,7 @@ function runCensus(): void {
   const caretNodes = svgTextNodes.filter((n) => /\^/.test(n))
   chk('Z14 no caret inside any svg text node (amendment 15)', caretNodes.length === 0, caretNodes.slice(0, 2).join(' | '))
   // ...and no raw $ inside any svg
-  const svgBlocks = chapterSrc.match(/`<svg[\s\S]*?<\/svg>`/g) ?? []
+  const svgBlocks = (chapterSrc.match(/`<svg[\s\S]*?<\/svg>`/g) ?? []).map((s) => s.replace(/\$\{[^}]*\}/g, ''))
   const svgDollar = svgBlocks.filter((s) => s.includes('$'))
   chk('Z15 no raw $ inside any svg (dollar law)', svgDollar.length === 0, `${svgDollar.length}`)
 
@@ -387,13 +387,18 @@ def swap_book() -> None:
         r"  \{\n    number: 2,\n    slug: 'kinematics-two-dimensions',.*?\n  \},\n",
         re.S)
     m = planned_pat.search(src)
-    assert m, "planned ch.2 object not found in book.ts"
-    src = src[: m.start()] + "  chapter2,\n\n" + src[m.end():]
+    if m:
+        src = src[: m.start()] + "  chapter2,\n\n" + src[m.end():]
+    else:
+        assert "  chapter2,\n" in src, "neither planned ch.2 nor shipped chapter2 found in book.ts"
+        print("book.ts already swapped \u2014 swap skipped (idempotent)")
     # fold the trim's escape-liquid title into ch.10's pool
-    assert "'Horizontal Range of the Escaping Liquid'" not in src
-    src = src.replace(
-        "    plannedLessons: [\n      'Streamlines and Continuity',",
-        "    plannedLessons: [\n      'Horizontal Range of the Escaping Liquid',\n      'Streamlines and Continuity',")
+    if "'Horizontal Range of the Escaping Liquid'" not in src:
+        src = src.replace(
+            "    plannedLessons: [\n      'Streamlines and Continuity',",
+            "    plannedLessons: [\n      'Horizontal Range of the Escaping Liquid',\n      'Streamlines and Continuity',")
+    else:
+        print("fold-out title already in ch.10 pool \u2014 skipped (idempotent)")
     # refresh the STATUS header note
     src = src.replace(
         " * STATUS: IN-PROGRESS (PHYSICS RUN 15, 2026-12-12 — ch.1 'Kinematics in One",
