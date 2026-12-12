@@ -120,7 +120,7 @@ const mech4AF3 = (): string => {
   b.push(mech4AArc(390, 240, 46, 0, (19.29 * Math.PI) / 180, c41.orange, 1.6))
   /* labels: block centre, cone note right of the cone lines, the verge read below */
   b.push(mech4ATxt(475, 180, 'W', 12.5, c41.ink, 'middle', '700'))
-  b.push(mech4ATxt(390, 380, 'at the verge the total reaction R stands on the cone surface and tan θ = μ', 11.5, c41.ink, 'middle'))
+  b.push(mech4ATxt(390, 148, 'at the verge the total reaction R stands on the cone surface and tan θ = μ', 11.5, c41.ink, 'middle'))
   b.push(mech4ATxt(110, 368, 'the friction cone: tan \u03c6 = \u03bc = 0.35, \u03c6 = 19.290046\u00b0', 11.5, c41.orange, 'start', '600'))
   b.push(mech4ATxt(110, 388, '15\u00b0 < 19.29\u00b0 \u21d2 the block holds', 11.5, c41.teal, 'start', '600'))
   b.push(mech4ATxt(110, 408, 'FOS = tan \u03c6 / tan \u03b8 = 1.306218', 11.5, c41.teal, 'start'))
@@ -166,13 +166,13 @@ const mech4AF5 = (): string => {
   /* labels: each force named, placed off its arrow's head */
   b.push(mech4ATxt(452, 58, 'N_wall', 11.5, c41.teal, 'middle', '700'))
   b.push(mech4ATxt(172, 228, 'N_floor', 11.5, c41.teal, 'start', '700'))
-  b.push(mech4ATxt(252, 406, 'F_floor ≤ μN', 11.5, c41.red, 'start', '700'))
+  b.push(mech4ATxt(252, 398, 'F_floor ≤ μN', 11.5, c41.red, 'start', '700'))
   b.push(mech4ATxt(388, 262, 'W_L = 200 N', 11.5, c41.ink, 'start', '700'))
   /* the geometry notes: the angle at the foot and the theta_min pill */
   b.push(mech4AArc(150, 340, 46, 0, 60, c41.amber, 1.6))
   b.push(mech4ATxt(212, 322, 'θ', 12, c41.amber, 'middle', '700'))
   
-  b.push(mech4ATxt(370, 412, 'θ_min = arctan 1/(2μ) = 51.340192° without the climber', 12, c41.ink, 'middle', '600'))
+  b.push(mech4ATxt(370, 416, 'θ_min = arctan 1/(2μ) = 51.340192° without the climber', 12, c41.ink, 'middle', '600'))
   b.push(mech4ATxt(370, 432, 'with 600 N at the top: tan θ_min = 35/16 → 65.432829°; at 60° he climbs 75.7% up', 12, c41.teal, 'middle', '600'))
   return mech4ASvg(740, 456, 'The ladder free body diagram: the smooth wall reaction, the floor normal, the floor friction limit and the ladder weight, with the minimum angle arithmetic', b.join(''))
 }

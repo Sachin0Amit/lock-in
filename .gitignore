@@ -1765,3 +1765,23 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fphys-1R.page.js
 !/scripts/ship_fphys1_ledgers.py
 !/scripts/wm_composites_fphys1.py
+
+# ENG RUN 8 (2026-12-13): the ch.4 gate-battery rider rebuilt after the recycle ate the gen-eng4 outputs (the four page probes + the chapter-wide runner) + the ch.5 bank (the pin engine + the master plan + the four staged specs + the two wave seats; tsconfig on the mech-ch04 pattern)
+!/scripts/e2e-mech-41.sh
+!/scripts/e2e-mech-41.page.js
+!/scripts/e2e-mech-42.sh
+!/scripts/e2e-mech-42.page.js
+!/scripts/e2e-mech-43.sh
+!/scripts/e2e-mech-43.page.js
+!/scripts/e2e-mech-44.sh
+!/scripts/e2e-mech-44.page.js
+!/scripts/e2e-mech-ch4.sh
+!/scripts/pin_check_mech5.py
+!/tsconfig.mech-ch05-wip.json
+!/docs/research/MECH_CH05_MASTER_PLAN.md
+!/docs/research/mech-ch05-wip/spec-501.md
+!/docs/research/mech-ch05-wip/spec-502.md
+!/docs/research/mech-ch05-wip/spec-503.md
+!/docs/research/mech-ch05-wip/spec-504.md
+!/docs/research/mech-ch05-wip/part-mech501.ts
+!/docs/research/mech-ch05-wip/part-mech502.ts
