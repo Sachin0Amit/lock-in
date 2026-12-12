@@ -1,70 +1,84 @@
-# SPEC mech201 — lesson 2.1 "Moments, Couples and Their Algebra" (ENG RUN 3, engineering-mechanics ch.2)
+# SEAT SPEC 2.1 — The Projectile Composite (mech2A)
 
-You are authoring agent mech201 for the LockIn Library. Your ONLY deliverables:
-1. `docs/research/mech-ch02-wip/v-mech201.ts` — the verify-first ENGINE + PIN harness, ALL GREEN
-2. `docs/research/mech-ch02-wip/part-mech201.ts` — the lesson object, >= 6,000 words (target 9,000+)
+You write ONE file: `/home/z/my-project/lock-in/docs/research/mech-ch02-wip/part-mech201.ts`
+exporting `lessonMech201: Lesson`. Read `SPEC_CORE.md` beside this brief FIRST — every law there
+(file anatomy, helper family `mech2A`, word floor, dollar/caret/palette laws, quiz/exercise shapes)
+binds you exactly as written. This brief adds only what is specific to YOUR lesson.
 
-Report (final message): file paths, engine score X/X GREEN, word count, quiz key (5 indices), figure counts (body + solution).
+- `id`: `pmech-projectile-composite` · `number`: `'2.1'` · `title`: `The Projectile Composite`
+- `prerequisites`: `['pmech-deriving-the-equations']`
+- `sources`: `['ncert-class11-motion-in-a-plane', 'openstax-up1-motion-two-dimensions', 'jeemain-2026-kinematics-unit', 'mechanics-ch01-calculus-spine']`
 
-## WORKING DISCIPLINE (v9.1 staged law — BINDING)
-- Hard working window: ~35 minutes from now. ENGINE FIRST (`v-mech201.ts` ALL GREEN before any prose). Then `part-mech201.ts` SECTION BY SECTION (skeleton first, append as you draft); SAVE OFTEN — a partial file can be salvaged, an empty one cannot.
-- Run command: `cd /home/z/my-project/lock-in && bun run docs/research/mech-ch02-wip/v-mech201.ts`
+## Teaching arc (the composite idea carried by World P and World H)
 
-## READ FIRST (in this order)
-- `/home/z/my-project/lock-in/docs/project/BOOK_FORMAT.md`
-- `/home/z/my-project/lock-in/docs/research/MECH_CH02_MASTER_PLAN.md` (arc + THE PIN REGISTER — every number below is engine-verified there, 96/96 GREEN)
-- `/home/z/my-project/lock-in/docs/research/mech-ch02-wip/pin_check_mech201.py`
-- `/home/z/my-project/lock-in/src/data/library/types.ts`
-- `/home/z/my-project/lock-in/docs/research/mech-ch01-wip/part-mech103.ts` + `v-mech103.ts` (exemplars — house voice, harness contract, palette/helper conventions)
+1. Open from ch.1: one dimension is behind; the plane asks one question — what survives when
+   motion happens in two directions at once? Galileo's answer: the two motions DO NOT TALK.
+   The composite principle: horizontal and vertical motions run independently, sharing only time.
+2. The independence principle stated honestly: gravity points straight down, so it can only
+   touch the vertical component; no horizontal force means constant u_x (with the honest
+   air-resistance disclaimer of the whole idealised register).
+3. **World P** (the recurring worked world of the chapter): u = 20 m/s at 30° above horizontal,
+   g = 10 m/s² — resolve u_x = 10√3 ≈ 17.32 m/s, u_y = 10 m/s; then the whole ladder:
+   t_max = 1 s, H = 5 m, T = 2 s, R = 20√3 ≈ 34.64 m, impact at speed 20 m/s and −30°.
+   Give the ladder its honesty note: g = 10 keeps the arithmetic transparent; the real 9.8
+   rescales every g-quotient (name it, do not hide it).
+4. **The horizontal launch folded in (World H)**: the special case u_y = 0 — cliff h = 45 m,
+   u = 12 m/s: T = √(2h/g) = 3 s, x = 36 m, impact speed √1044 ≈ 32.31 m/s at 68.20° below
+   horizontal; trajectory y = −x²/28.8. Name the fold: 'Horizontal Projectile' from the chapter
+   pool lives HERE as the special launch, not as its own seat.
+5. **The parameter ladder folded in**: time of flight T = 2u sinθ/g, max height
+   H = u²sin²θ/(2g), range R = u²sin2θ/g — each derived FROM the composite (not quoted),
+   each checked against World P. Name the fold: 'Calculation of Various Parameters in
+   Projectile Motion' lives HERE as the ladder. R_max = u²/g at 45°; the 45° result stated
+   and witnessed in World C (R(30°) = R(60°) = 20√3).
+6. Mid-flight sampling: at t = 0.5 s the body sits at (8.66, 3.75) moving at √325 ≈ 18.03 m/s —
+   the velocity VECTOR shrinks toward the apex and regrows symmetrically; the x-component never
+   blinks. This is the composite made visible.
+7. The photograph beside a late section (the orchestrator splices it): long-exposure water-arc
+   imagery as the real-world anchor — reference it in ONE sentence of prose generically
+   ("the photograph beside this paragraph catches the same parabola in mid-air") — no kind:'image'
+   block from you.
 
-## REFERENCE GROUND (v9.2 amendment 9 — author AGAINST these, never memory alone)
-- Beer & Johnston 9e ch.3 sections 3.3-3.8, 3.11-3.21 + ch.4 sections 4.2-4.9 (section register re-verified live at catdir.loc.gov): principle of transmissibility; moment of a force about a point; Varignon's theorem; rectangular components of the moment; moment about a given axis; moment of a couple; equivalent couples; addition of couples; resolution of a force into a force and a couple; reduction of a system to one force and one couple; equivalent systems; the wrench; then rigid-body equilibrium, supports and connections census, statically indeterminate reactions, two-force and three-force bodies, equilibrium in three dimensions. OUR OWN words throughout.
-- Hibbeler 14e ch.4 'Force System Resultants' register (banked + live web): moment formulations, couples, simplification of force systems, distributed loads. Hibbeler 14e ch.5: rigid-body equilibrium.
-- NPTEL IIT Madras NOC (K. Ramesh), weeks 1-2: Force Systems I/II (moment of a force, Varignon, moment of a couple, resolution of a force into a force and a couple) → Equilibrium of Rigid Bodies I/II.
-- Sibling cross-reference: engineering-mechanics ch.1 IS WRITTEN — 1.2's cross product and 1.3's equilibrium equations are the direct prerequisite machinery; cite lesson ids in `prerequisites`.
+## Figure plan (4 body figures, all code-computed SVG, all from pinned numbers)
 
-## LESSON OBJECT (pinned — verbatim)
-- `id: 'mech-moments-couples-and-their-algebra'`, `number: '2.1'`, `title: 'Moments, Couples and Their Algebra'`
-- `concepts` (5-8): moment, moment arm, Varignon's theorem, couple, equivalent systems, rigid-body equilibrium, two-force member, statically determinate
-- `prerequisites: ['mech-equilibrium-of-a-particle-2d-and-3d']`
-- `sources: ['beer-johnston-9e-toc', 'hibbeler-14e-statics', 'nptel-noc-engmech']`
-- quiz key PINNED: [3,1,0,2,3].
+- Figure 1: the composite split — one projectile, two stacked registers: horizontal strip
+  (u_x arrows equal length at t = 0, 1, 2) above vertical strip (u_y arrows shrinking 10 → 5 → 0
+  → −5 → −10), time ticks aligned; caption names the independence principle.
+- Figure 2: the World P trajectory — parabola plotted point-by-point from x = 0 to 34.64
+  (y = 0.5774x − x²/60; sample every 2 m honestly), apex marked (17.32, 5), landing marked
+  (34.64, 0), velocity vectors drawn at t = 0, 0.5, 1, 1.5, 2 at their true angles
+  (30°, 16.99°... compute: atan2(u_y − gt, u_x)), the x-components all equal length.
+- Figure 3: World H cliff diagram — 45 m cliff drawn to scale, launch arrow 12 m/s horizontal,
+  landing point 36 m out, impact vector at 68.20° below horizontal with its 12/30 components,
+  the parabolic arc y = −x²/28.8 sampled honestly.
+- Figure 4: the R(θ) curve for u = 20 — R = 40 sin2θ sampled every 5°, peak 40 m at 45° marked,
+  the 30°/60° pair ringed at 34.64 m each (World C's equal-range witness).
 
-## CONTENT OUTLINE (pinned — EVERY number engine-verified in pin_check_mech201.py)
-1. **Opening motivation**: the wrench — 200 N on a 0.25 m handle. Perpendicular push: 50 N·m; the same push at 60°: only 43.301270 N·m (arm shrinks to 0.216506 m). The moment measures TURNING EFFECT — the quantity the chapter builds the whole rigid-body world on.
-2. **Moment of a force about a point** (formal): M_O = Fd with d the perpendicular distance; the sign convention (CCW +, CW −); the vector form M_O = r × F, |M| = |r||F|sinθ; derivation of the determinant form from the cross product (1.2's machinery). The witness: r = (3, 4) m, F = (200, 150) N → M_z = 3·150 − 4·200 = **−350 N·m** (CW); r×F = (0, 0, −350); the check |r||F|sinθ = 5·250·sinθ = 350 with θ = 16.260205° (cosθ = 1200/1250 = 0.96). Figure F1 (the wrench two-panel: ⊥ vs 60°).
-3. **Varignon's theorem** (the moments-of-components theorem, with derivation): M_O of a force = sum of the moments of its components. The exact witness: F = 500 N along (4/5, 3/5) at A = (6, 2): components (400, 300); M_O = 6·300 − 2·400 = **1000 N·m** CCW; the direct read: arm d = |6·(3/5) − 2·(4/5)| = 2 m exactly, F·d = 1000 — AGREES. Bracket witness: 260 N along (−5, 12)/13 at (7, 1) → (−100, 240); M = 7·240 + 100 = **1780 N·m**; arm 89/13 m. Figure F2 (the Varignon decomposition).
-4. **Principle of transmissibility** (a force slides along its line of action without changing the external effect on a RIGID body — the honest caveat: internal effects change; that is Strength of Materials' problem, cross-referenced as a future book).
-5. **Moment about an axis** (the scalar triple product): M_a = u_a·(r × F); derivation from the projection of the moment. Witness: r = (2, 3, 5) m, F = (30, −20, 60) N → r×F = (280, 30, −130); about u = (2, 1, 2)/3 → **M_a = 110 N·m exact**. The door: 40 N at 0.9 m perpendicular to the door plane → 36 N·m about the hinge axis; at 30° off perpendicular → 31.176915 N·m.
-6. **Couples**: definition (two equal, opposite, non-collinear forces); the couple moment M = Fd is a FREE VECTOR — same about every point. The witness: (0, 120) N at (0.4, 0) + (0, −120) N at (0.9, 0): M = **−60 N·m about O, about P = (2, 1), AND about Q = (−3, 5)** — all three computed. Equivalent-couples register: 120×0.5 = 60×1.0 = 240×0.25 = 60 N·m. Couple algebra (they just add, sign-carried): +45 − 60 = −15 N·m. Figure F3 (the couple register).
-7. **Moving a force (the force–couple trade)**: transferring F to a parallel line at offset: F at A = (0, 400) N at (3, 0) → (0, 400) at O + couple **1200 N·m** CCW; the receipt: both systems give moment 800 about P = (1, 5). Figure F4 (the transport).
-8. **Reduction of a system to a resultant + couple, and the single-resultant line**: witness: (300, 0) at (0, 2) + (0, −400) at (3, 1) + couple −50 → R = (300, −400) N (|R| = 500, the 3-4-5 family), M_O = **−1850 N·m**; the equivalent single resultant cuts the x-axis at **x = 4.625 m** (receipt 4.625·(−400) = −1850). The wrench (force + collinear couple) named honestly as the general 3D case, one paragraph, no overclaim.
-9. **Rigid-body equilibrium** (the chapter's turn): the necessary-and-sufficient set ΣF = 0 AND ΣM_O = 0; the 2D three-equation form ΣFx = ΣFy = ΣM_O = 0 (derivation: why moments about ANY point work and one point suffices). The support census: roller (1 unknown ⊥), pin/hinge (2), fixed (3) — and the 3D census: ball-and-socket (3), journal bearing (2 radial), thrust bearing (3); the determinacy census: unknowns = 3 determinate, > 3 indeterminate (two pins = 4 → degree 1), < 3 partial constraint; improper constraints (parallel reactions) named. Figure F5 (the support census panels).
-10. **The worked beam witness**: 6 m span, pin A, roller B, 1200 N at 2 m → R_B = 1200·2/6 = **400 N**, R_A = **800 N**, ΣM_B cross-check 800·6 − 1200·4 = 0. The lever: 600 N child at 2 m ↔ 750 N adult at 1.6 m. The crank: cable through (0.4, 0.6) along (4, 3)/5 carries T with arm 0.24 m = 6/25; ΣM about the pin: T = 900·0.25/0.24 = **937.5 N**. The cantilever plate: 600 N at 1.2 m → fixed moment **720 N·m**.
-11. **Two-force and three-force members** (structural derivations): two-force member → equal, opposite, COLLINEAR; three-force member → concurrent or parallel. The ladder witness: A = (0, 0), top contact B = (4, 3), W = 400 N at (2, 1.5); the concurrency point (2, 3) forces N_A along (2, 3): N_A = (800/3, 400) N, |N_A| = **480.740170 N**; N_B = 800/3 = **266.666667 N**; ΣM_A receipt (800/3)·3 − 800 = 0.
-12. **Equilibrium in three dimensions**: six equations; the boom witness (the lesson's signature): O ball-and-socket at the origin, boom along +y to A = (0, 4, 0) m, anchors B = (2, 0, 4), C = (−2, 0, 4), cables |AB| = |AC| = 6 m (units (1, −2, 2)/3 and (−1, −2, 2)/3), W = 1500 N down at A (152.957432 kg at g = 9.80665). ΣM_x: −6000 + 2·(8T/3) = 0 → **T = 1125 N per cable** (forces (375, −750, 750) and (−375, −750, 750)); reaction O = (0, **1500**, 0) — the receipt: everything at A sums to (0, −1500, 0), ALONG the boom: pure axial compression, the two-force-member close. Full force + moment sums zero to 1e-9 (per-piece moments (−6000, 0, 0), (3000, 0, −1500), (3000, 0, 1500)). The honest note: the anchors sit ABOVE the tip — cables pulling below the tip could not balance the load. Figure F6 (the 3D boom cage). Then the shaft witness: belt tensions 300 N + 100 N on a 0.12 m pulley → couple **48 N·m** about the shaft axis + net force (0, 200, 0); bearings at x = 0 and x = 0.8 m: By = 80/0.8 = **100 N**, Ay = **100 N**; the honesty: the bearings CANNOT supply the axial couple — the resisting 48 N·m comes from the machine the shaft drives.
-13. **Worked Illustrations** (>= 3, >= 4 steps each): (a) the Varignon bracket solve end to end; (b) the system reduction to the single resultant at 4.625 m; (c) the 3D boom solve with the axial-compression receipt; (d) the three-force ladder by concurrency.
-14. **Exam callout** (tone 'exam'): take moments about the point where unknowns cross (the pin trick — the crank witness); check the determinacy census BEFORE solving; the two-force-member shortcut; never sum moments about two points as if independent (the second equation is a combination — say why honestly).
-15. **Quiz** (5 MCQs, key [3,1,0,2,3]) + **Exercises** (15, L1-L6, full Cengage step solutions; >= 3 solutions carry SVG figures — the beam FBD, the ladder concurrency, the shaft-belt couple, the crank arm).
+## Quiz (key [0,0,0,1,3] — the five answers in order are options 0,0,0,1,3)
 
-**The exercise register (pinned answers; engine-verify each):** Ex1: 150 N ⊥ at 0.4 m → 60 N·m. Ex2: 200 N at 30° on 0.5 m → 200·0.5·sin30° = 50 N·m. Ex3: r = (5, 2), F = (100, −250) → M = 5·(−250) − 2·100 = −1450 N·m (CW). Ex4: the bracket witness → 1780 N·m. Ex5: (0, 300) N at x = 4: about O = 1200 N·m, about P = (6, 0) = (4−6)·300 = −600 N·m (the point-dependence read). Ex6: couple algebra +45 − 60 = −15 N·m. Ex7: the transport → couple 1200 N·m. Ex8: the reduction → resultant (300, −400) cutting x at 4.625 m. Ex9: the beam witness → R_A = 800, R_B = 400. Ex10: the crank → T = 937.5 N. Ex11: the lever → 750 N. Ex12: the ladder → N_A = (800/3, 400), |N_A| = 480.740170 N, N_B = 266.666667 N. Ex13: the boom → T = 1125 N, O = (0, 1500, 0). Ex14: the shaft → couple 48 N·m, Ay = By = 100 N. Ex15: the axis witness → r×F = (280, 30, −130), M_a = 110 N·m about (2, 1, 2)/3.
+Five questions ON the composite: (1) which component does gravity touch; (2) World P t_max;
+(3) World P range 20√3; (4) World H flight time 3 s; (5) which angle maximises R on flat ground.
+Every explain >= 60 chars, every wrong option a tempting honest near-miss (e.g. 40 m — the R_max
+of the SAME speed — as a distractor for the 30° range).
 
-## FIGURE PLAN (v9.2 amendments 10-11)
->= 4 body figures (F1 wrench two-panel, F2 Varignon decomposition, F3 couple register, F4 force transport, F5 support census, F6 3D boom cage) + >= 3 solution figures (the beam FBD, the ladder concurrency diagram, the shaft-belt couple, the crank arm). ALL computed SVG; vivid palette; SVG text PLAIN (minus = U+2212, never a hyphen-minus before a digit); aria-labels; captions teach; true-to-scale geometry recomputed in code. NO AI rasters.
+## Exercises (12 questions, L1..L6 × 2, all on pinned/derivable numbers; >= 2 carry solution figures)
 
-## FORMAT LAW (binding)
-Cengage voice; formal definitions + symbolic restatement; result math in `$...$` clause-wise; no `\qquad` in `$...$`; no `$$`; headings plain; `terms` (5-8); `formula` cards (M_O = Fd; M_O = r × F; Varignon; M_a = u·(r×F); the couple law; ΣF = ΣM = 0; the 2D set; the determinacy census); >= 3 `example` blocks >= 4 steps; >= 2 `derivation` blocks; >= 6,000 words; palette `const c21 = {...}` (the c11 values from the exemplar — rich green ink #166534, lime #65a30d, teal #0d9488/#0f766e, amber #d97706, orange #ea580c, red #dc2626, green #16a34a, panel #fef3c7, panel2 #ffedd5, sep #fcd34d, faint #5eead4, white #ffffff, paper #fffdf5), font `const f21 = "'Segoe UI', 'Helvetica Neue', Arial, sans-serif"`, helpers prefixed `mech2A`; export `export const lessonMech201: Lesson`; import line EXACT: `import type { Lesson } from '../../../src/data/library/types'`. The part file defines the palette c21 + f21 at its top (the assembler keeps it once, from part-mech201).
+- L1: resolve 20 m/s at 60° (u_x = 10, u_y = 10√3 ≈ 17.32); World P T from the ladder.
+- L2: World H x when h = 20 m, u = 10 (T = 2 s, x = 20 m); World P H check.
+- L3: R for u = 15 at 45° (22.5 m at g = 10); complementary witness R(30°) = R(60°) for u = 15.
+- L4: impact state of World P at t = 1.5 (position (25.98, 1.25), v = (17.32, −5), speed √325);
+  World H impact angle.
+- L5: a ball kicked 25 m/s at 37° — T, H, R honest at g = 10 (sin37° = 3/5, cos37° = 4/5:
+  T = 3 s, H = 11.25 m, R = 60 m — the 3-4-5 kick); compare R against R_max = 62.5 m.
+- L6: two launches of the same speed at complementary angles — prove equal ranges from the
+  sin2θ identity, then compute the shared R for u = 10 (8.66 m) and the H-pair (1.25 m vs 11.25 m).
+- Solution figures: (a) the 3-4-5 kick velocity triangle + parabola with T/H/R marked (L5);
+  (b) the complementary-angle overlay for L6 (two parabolas sharing the same R, different apexes).
 
-## ENGINE LAW (verify-first)
-`v-mech201.ts` starts with EXACTLY:
-```
-import { countLessonWords } from '../../../src/data/library/types'
-import type { Lesson } from '../../../src/data/library/types'
-```
-then `export {}`, Chk + collectors + helpers (copy v-mech103.ts), then the ENGINE section (NO part import): recompute EVERY pin above — the wrench pair (50, 43.301270, arm 0.216506); the −350 witness (exact integer arithmetic; r×F = (0,0,−350); |r||F|sinθ agreement; θ = 16.260205°); Varignon (1000 exact by Fractions-free integer math, arm 2, F·d agreement; bracket 1780, arm 89/13); the axis witness (r×F = (280,30,−130); M_a = 110 exact; door 36 and 31.176915); the couple invariance (−60 about O, P=(2,1) AND Q=(−3,5) — three separate computations); the equivalent register; the transport (1200; the P=(1,5) receipt 800 = 800); the reduction (R = (300,−400), |R| = 500; M_O = −1850; x-intercept 4.625 with receipt); the beam (400/800 with ΣM_B = 0); the lever 750; the crank (arm 0.24; T = 937.5); the cantilever 720; the ladder (N_A = (800/3, 400); |N_A| = 480.740170; N_B = 266.666667; ΣM_A receipt); the boom (T = 1125 integer; cable vectors; O = (0,1500,0); full force + moment sums to 1e-9; per-piece moments); the shaft (couple 48; By = 100, Ay = 100); every exercise witness Ex1..Ex15; quiz-key self-check. Then `async function runPins()` (with `mod = await import('./part-mech201')`) auditing: identity fields exact; word floor >= 6,000; quiz key [3,1,0,2,3]; 15 exercises L1-L6 with full steps solutions; >= 4 body + >= 3 solution figures; terms + formula blocks; >= 3 examples >= 4 steps; >= 2 derivations; hygiene scans (no `\qquad`, no `$$`, no raw TeX outside math, headings plain, no `words` field, SVG text has no `$`, no hyphen-minus before a digit inside SVG text). End with EXACTLY:
-```
-/* ------------------------------------------------------------------ */
-/* bottom harness                                                      */
-/* ------------------------------------------------------------------ */
-```
-plus the report/exit harness copied from v-mech103.ts. ENGINE wins over prose — where they disagree, fix the prose and flag the catch in your report.
+## Voice
+
+Rich narrative prose (mechanics ch.1 register), every section >= 150 words, headings carry the
+arc: the plane as new territory / the independence principle / World P's ladder / the horizontal
+launch / the parameter formulas earned / sampling mid-flight / the photograph's parabola. Word
+floor 6,000 — write full paragraphs, not bullets; define every term on first use (component,
+resolution, time of flight, apex).

@@ -1794,3 +1794,44 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol-23.page.js
 !/scripts/e2e-pol-24.page.js
 !/tsconfig.pol-ch02.json
+# exception: the exam-gap lane RUN 16 thermo-ch02 harnesses (the per-run pattern)
+!/scripts/assemble_thermo2.py
+!/scripts/verify-thermo-ch02.ts
+!/scripts/e2e-thermo2.sh
+!/scripts/e2e-therm-21.page.js
+!/scripts/e2e-therm-22.page.js
+!/scripts/sweep_vlm_thermo2.sh
+!/scripts/audit_vlm_thermo2.sh
+!/scripts/ship_run16.py
+!/scripts/backup_strays_run16.py
+!/tsconfig.thermo-ch02.json
+# the run-16 wip register (the pol-ch02 pattern: pins + specs + engines + parts tracked)
+!/docs/research/thermodynamics-ch02-wip/
+
+
+# PHYSICS RUN 16 (2026-12-13): mechanics ch.2 close-chain — the e2e batteries (ch.1 debt rider + ch.2 close), the VLM sweep, the raster pipeline, the audit, the pin engine, the assembler/verifier/key-census, the scoped tsconfig
+!/scripts/gen_mech1_e2e.py
+!/scripts/e2e-mech1-11.page.js
+!/scripts/e2e-mech1-12.page.js
+!/scripts/e2e-mech1-13.page.js
+!/scripts/e2e-mech1-14.page.js
+!/scripts/e2e-mech1-15.page.js
+!/scripts/e2e-mech1-1R.page.js
+!/scripts/e2e-mech1.sh
+!/scripts/e2e-mech1-12only.sh
+!/scripts/sweep_vlm_mech1.sh
+!/scripts/pin_check_mech2.py
+!/scripts/mech2_key_census.ts
+!/scripts/gen_mech2_rasters.py
+!/scripts/gen_mech2_e2e.py
+!/scripts/e2e-mech2-21.page.js
+!/scripts/e2e-mech2-22.page.js
+!/scripts/e2e-mech2-23.page.js
+!/scripts/e2e-mech2-24.page.js
+!/scripts/e2e-mech2-25.page.js
+!/scripts/e2e-mech2-2R.page.js
+!/scripts/e2e-mech2.sh
+!/scripts/audit-mech2-svg.sh
+!/scripts/assemble_mech2.py
+!/scripts/verify-mech-ch02.ts
+!/tsconfig.mech-ch02.json

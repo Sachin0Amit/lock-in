@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 04:31:18 (Asia/Kolkata)",
+  "generated": "2026-12-13 04:33:07 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -44521,7 +44521,7 @@
         "description": "The energy discipline: systems, processes and the zeroth law; the first law for closed systems with work and heat as path functions; properties of pure substances read from tables and charts (the T-v and P-v census, quality, the ideal-gas honest limits); control volumes at steady state — nozzles, turbines, compressors, pumps, heat exchangers, throttles — and unsteady fills; the second law as the direction law (Kelvin-Planck and Clausius, reversibility, the Carnot ceiling); entropy with the Clausius inequality, the TdS relations and isentropic processes; exergy and irreversibility; gas power cycles — Otto, Diesel, dual and Brayton with regeneration and reheat; vapour power and refrigeration cycles (Rankine and its improvements, vapour-compression refrigeration and heat pumps); gas mixtures and psychrometry with the psychrometric chart’s honest processes; air-standard engines and compressors; compressible flow through nozzles; and the thermodynamic property relations that close the science. Cross-references Mathematical Methods for Engineering, Heat Transfer (the rate science to this book’s state science) and hands off to Fluid Mechanics and Renewable Energy.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -44740,15 +44740,148 @@
             "number": 2,
             "slug": "first-law-closed-systems",
             "title": "The First Law for Closed Systems",
-            "summary": "Work and heat as path functions with their sign conventions; kinetic and potential energy bookkeeping; internal energy and the closed-system energy balance; enthalpy defined honestly; specific heats and their relations; and cyclic processes reading back to the energy-conservation law.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Work and Heat as Path Functions",
-              "The Closed-System Energy Balance"
+            "summary": "The first law as the closed system’s ledger, taught in two lessons: work and heat as path functions (the ∫P dV boundary work on the piston–cylinder, the three-path proof 16.0 vs 8.79 vs 4.0 kJ between the same states, the polytropic dial with the −13.75 kJ / 606.29 kPa / 454.72 K compression census, the useful-work split 4.0 of 5.0 kJ with the atmosphere’s 1.0 kJ tax, the four work modes and three heat modes, Joule’s 1849 paddle wheel — 98.1 J stirring 400 g of water 0.0586 K warmer, his 772.692 ft·lbf/Btu within 0.7% of the modern 778.169 — and the sign-convention ledger’s 12 verdict cells); and the closed-system energy balance (E2 − E1 = Q − W with the two conventions translated, the KE 375 kJ / PE 313.92 kJ bookkeeping, the constant-pressure trio’s EXACT consistency 201.0 = 143.6 + 57.4 kJ with ΔU = m·cv·ΔT confirmed, air’s Table A-2 register cp 1.005 / cv 0.718 / R 0.2870 kJ/kg·K with cp − cv = R derived from h = u + Pv, the three-process cycle’s −25 kJ area read with ∆dE = 0, the stirred-tank 69.64 K rise, the brake census 174.10 K, and the adiabatic −78.34 K expansion — the gas pays for the work from u).",
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "therm-work-heat-path-functions",
+                "number": "2.1",
+                "title": "Work and Heat as Path Functions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8984,
+                "readMins": 45,
+                "concepts": [
+                  "boundary work",
+                  "path functions",
+                  "quasi-equilibrium",
+                  "sign conventions",
+                  "heat transfer modes",
+                  "the mechanical equivalent of heat"
+                ],
+                "objectives": [
+                  "compute boundary work as the area under the process curve, using the quasi-equilibrium licence and the 1 kPa·m³ = 1 kJ bridge",
+                  "prove that work is a path function by pricing three different paths between one fixed pair of states",
+                  "evaluate the polytropic work formula for any exponent, including the compression and expansion cases and their temperatures",
+                  "name the work modes and the heat-transfer modes, and read the sign ledger of six situations without losing a sign",
+                  "reproduce Joule’s mechanical equivalent of heat at bench scale and say exactly what the paddle-wheel replication disproved"
+                ],
+                "prerequisites": [
+                  "therm-systems-boundaries-properties",
+                  "therm-zeroth-law-temperature",
+                  "therm-processes-and-cycles"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-a2-air-heat-capacities",
+                  "joule-1849-mechanical-equivalent"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 24,
+                  "callout": 10,
+                  "terms": 1,
+                  "figure": 5,
+                  "equation": 2,
+                  "derivation": 2,
+                  "example": 4,
+                  "table": 2,
+                  "list": 1,
+                  "formula": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "insight": 2,
+                  "warn": 4,
+                  "theorem": 1,
+                  "definition": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 14
+              },
+              {
+                "id": "therm-closed-system-energy-balance",
+                "number": "2.2",
+                "title": "The Closed-System Energy Balance",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7377,
+                "readMins": 37,
+                "concepts": [
+                  "the energy balance",
+                  "internal energy",
+                  "enthalpy",
+                  "specific heats",
+                  "ideal-gas relations",
+                  "cyclic processes"
+                ],
+                "objectives": [
+                  "write the closed-system energy balance E2 − E1 = Q − W, collapse it for the stationary system, and translate it between the two sign conventions without losing a joule",
+                  "price the three energy stores — U, KE = mV²/2 and PE = mgz — and decide when the mechanical stores may be dropped from the balance",
+                  "run the constant-pressure trio and read Q = ΔH = m·cp·ΔT, explaining why ΔH − ΔU is exactly the boundary work",
+                  "derive and apply Mayer’s relation cp − cv = R and the ratio k = cp/cv against the 300 K air register",
+                  "close cyclic processes with ∮dE = 0 and Q_net = W_net, pricing the loop’s area for size and its direction for sign"
+                ],
+                "prerequisites": [
+                  "therm-work-heat-path-functions",
+                  "therm-systems-boundaries-properties",
+                  "therm-processes-and-cycles"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-a2-air-heat-capacities",
+                  "joule-1849-mechanical-equivalent"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 24,
+                  "callout": 4,
+                  "figure": 4,
+                  "terms": 1,
+                  "example": 5,
+                  "table": 2,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 8
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "warn": 2,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 16361
           },
           {
             "number": 3,
@@ -62459,7 +62592,7 @@
         "description": "The heart of the shelf: motion described with calculus, forces resolved with the full free-body craft, energy and momentum as the solvers’ twin engines, rotation and gravitation at orbit depth, the folded fluid register, and the Lagrangian-Hamiltonian doorstep.",
         "status": "planned",
         "chaptersPlanned": 12,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -62834,22 +62967,359 @@
             "number": 2,
             "slug": "kinematics-two-dimensions",
             "title": "Kinematics in Two Dimensions",
-            "summary": "The vector resolution of motion: projectiles as the composite of two independent one-dimensional motions, the trajectory equation derived and read; relative velocity with the river-boat and rain-man registers.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Projectile Composite",
-              "The Trajectory Equation",
-              "Relative Velocity Craft",
-              "River-Boat and Rain-Man Registers",
-              "Horizontal Projectile",
-              "Minimum Velocity and Angle to Hit a Given Point",
-              "Calculation of Various Parameters in Projectile Motion",
-              "Horizontal Range of the Escaping Liquid",
-              "Radius of Curvature"
+            "summary": "The vector resolution of motion: projectiles as the composite of two independent one-dimensional motions, the trajectory equation derived and read with its parabola anatomy, curvature and symmetry; relative velocity as subtraction, run on the river-boat and rain-man registers; and the reverse problem — the least speed that still reaches a chosen point, and the bisector angle that gets there.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pmech-projectile-composite",
+                "number": "2.1",
+                "title": "The Projectile Composite",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6091,
+                "readMins": 30,
+                "concepts": [
+                  "motion in two independent directions",
+                  "the composite principle",
+                  "resolving velocity into components",
+                  "time of flight and maximum height",
+                  "the horizontal range formula",
+                  "horizontal launch as the special case",
+                  "the parameter ladder"
+                ],
+                "objectives": [
+                  "State and use the composite principle: a projectile’s horizontal and vertical motions run independently and share only the clock, so gravity touches v_y and never u_x — World P keeps u_x = 10√3 ≈ 17.32 m/s constant for the whole flight",
+                  "Resolve the launch and build the ladder: u = 20 m/s at 30° gives u_y = 10 m/s, t_max = 1 s, H = 5 m, T = 2 s and R = 20√3 ≈ 34.64 m, each formula derived from the composite and checked against the same world",
+                  "Read the horizontal launch (World H: cliff 45 m, u = 12 m/s) as the special case u_y = 0: flight time 3 s, landing 36 m out, impact speed √1044 ≈ 32.31 m/s at 68.20° below horizontal",
+                  "Witness the 45° law and the complementary pairs: R_max = u²/g = 40 m at 45°, and R(30°) = R(60°) = 20√3 ≈ 34.64 m — the equal-range symmetry Galileo named",
+                  "Sample the flight honestly: at t = 0.5 s the body sits at (8.66, 3.75) m moving at √325 ≈ 18.03 m/s, the vertical component already cut to 5 m/s while the horizontal never blinks"
+                ],
+                "prerequisites": [
+                  "pmech-deriving-the-equations"
+                ],
+                "sources": [
+                  "ncert-class11-motion-in-a-plane",
+                  "openstax-up1-motion-two-dimensions",
+                  "jeemain-2026-kinematics-unit",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 28,
+                  "table": 2,
+                  "figure": 4,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-trajectory-equation",
+                "number": "2.2",
+                "title": "The Trajectory Equation",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6110,
+                "readMins": 31,
+                "concepts": [
+                  "eliminating time between the reels",
+                  "the trajectory equation of a projectile",
+                  "the parabola and its anatomy",
+                  "vertex, axis and roots",
+                  "slope as the direction of velocity",
+                  "the radius of curvature",
+                  "symmetry of the two branches"
+                ],
+                "objectives": [
+                  "Eliminate t between x = u_x t and y = u_y t − g t²/2 to earn y = x tan θ − g x²/(2u² cos²θ), and read World P’s version y = 0.5774x − x²/60 with roots 0 and 34.64 m",
+                  "Locate the parabola’s anatomy on World P: vertex at (17.32, 5) — exactly halfway in x between the roots — vertical axis of symmetry, mirrored launch and landing angles of +30° and −30°",
+                  "Connect calculus to physics through dy/dx = v_y/v_x: the slope of the path at any point is the direction of the velocity there, zero exactly at the apex (World P slopes 0.2887, 0, −0.2887 at t = 0.5, 1, 1.5 s)",
+                  "Read the osculating circle: curvature radius ρ(t) = v³/(u_x g), giving ρ_apex = u_x²/g = 30 m and ρ_launch = u²/(g cos 30°) ≈ 46.19 m on World P’s parabola — the Radius of Curvature title folded into this seat",
+                  "Solve the curve’s inverse readings: where y = 3.75 m (x = 8.66 up and 25.98 down — the symmetry’s two roots), and where World H’s y = −x²/28.8 crosses y = −20 m (x = 24 m at t = 2 s)"
+                ],
+                "prerequisites": [
+                  "pmech-projectile-composite"
+                ],
+                "sources": [
+                  "ncert-class11-motion-in-a-plane",
+                  "openstax-up1-motion-two-dimensions",
+                  "libretexts-projectile-motion",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 29,
+                  "figure": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-relative-velocity-craft",
+                "number": "2.3",
+                "title": "Relative Velocity Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8743,
+                "readMins": 44,
+                "concepts": [
+                  "frame of reference",
+                  "relative velocity v_AB = v_A − v_B",
+                  "the subtraction triangle",
+                  "nose-to-tail composition of frames",
+                  "the 3-4-5 deck-walker triangle",
+                  "closing speeds in one dimension",
+                  "no relative acceleration in free fall",
+                  "the ground, air and water trio"
+                ],
+                "objectives": [
+                  "Define frame of reference and relative velocity, and compute the deck-walker’s ground velocity honestly: 3 m/s east across a deck steaming 4 m/s north is 5 m/s at 53.13° north of east — never the 3 + 4 = 7 of scalar addition",
+                  "Wield the subtraction law v_AB = v_A − v_B component by component: for the witness pair A = (5, 0) and B = (3, 4) m/s, obtain v_AB = (2, −4) with magnitude √20 ≈ 4.47 m/s at 63.43° south of east, and read it nose-to-tail off the subtraction triangle",
+                  "Price one-dimensional closing speeds by signed subtraction — 20 m/s overtaking 15 m/s drains the gap at 5 m/s, head-on it closes at 35 m/s — and state why opposite senses turn subtraction into addition",
+                  "Differentiate relative position: r_AB = r_A − r_B gives v_AB, and one more derivative gives a_AB = a_A − a_B; conclude the honest limit that free bodies sharing g = 10 m/s² have zero relative acceleration, so a co-falling observer sees straight-line drift",
+                  "Carry the craft across the trio of frames — deck and shore, aircraft and wind (200 m/s north plus 40 m/s east gives 203.96 m/s at 11.31°), boat and river — and verify every subtraction with the mirror law v_BA = −v_AB"
+                ],
+                "prerequisites": [
+                  "pmech-trajectory-equation"
+                ],
+                "sources": [
+                  "ncert-class11-motion-straight-line",
+                  "openstax-up1-relative-motion",
+                  "jeemain-2026-kinematics-unit",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "callout": 6,
+                  "list": 2,
+                  "table": 2,
+                  "figure": 3,
+                  "formula": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "historical": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-river-boat-rain-man",
+                "number": "2.4",
+                "title": "River-Boat and Rain-Man Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6216,
+                "readMins": 31,
+                "concepts": [
+                  "the river-crossing problem",
+                  "shortest time versus shortest path",
+                  "the cancellation craft",
+                  "the impossibility register",
+                  "apparent velocity of rain",
+                  "the umbrella angle",
+                  "the moving-sky variant"
+                ],
+                "objectives": [
+                  "Run World R’s shortest-time register: current 4 m/s, boat 5 m/s, width 60 m — aim straight across for T = 12 s and take the 48 m downstream drift, ground speed √41 ≈ 6.40 m/s at 38.66° east of north",
+                  "Run World R’s shortest-path register: aim 53.13° upstream (sin α = 4/5) so the current cancels, cross at 3 m/s for T = 20 s and land straight across — and name the trade: 12 s plus a 48 m walk-back versus 20 s landing dry at the mark",
+                  "State the cancellation condition honestly: a straight-across landing needs boat speed b greater than current c (sin α = c/b must have a solution), and run the impossibility case (b = 3, c = 4) where drift is unavoidable but shortest time is still well-defined",
+                  "Read the rain-man register: rain 10 m/s vertical and man 4 m/s east make apparent rain √116 ≈ 10.77 m/s from 21.80° ahead of vertical — the umbrella tilts 21.80° forward",
+                  "Master the moving-sky variant: rain actually falling at 30° from vertical (5 east, 8.66 down) turns vertical for the man running 5 m/s east, and shows 13.00° of tilt for the man walking 3 m/s — your motion re-writes the sky’s geometry"
+                ],
+                "prerequisites": [
+                  "pmech-relative-velocity-craft"
+                ],
+                "sources": [
+                  "openstax-up1-relative-motion",
+                  "ncert-class11-motion-in-a-plane",
+                  "jeemain-2026-kinematics-unit",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 29,
+                  "figure": 4,
+                  "image": 1,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-minimum-velocity-target",
+                "number": "2.5",
+                "title": "Minimum Velocity and Angle to Hit a Given Point",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6111,
+                "readMins": 31,
+                "concepts": [
+                  "the reverse problem",
+                  "the reach condition as a discriminant",
+                  "the envelope law",
+                  "the minimum launch speed",
+                  "the bisector angle",
+                  "the double root",
+                  "reachable and unreachable sky"
+                ],
+                "objectives": [
+                  "Run the reverse problem: the target (d, h) = (30, 40) m is fixed and the launch is asked — write the trajectory equation as a quadratic in tan θ and read reachability from its discriminant",
+                  "Earn the envelope law u² ≥ g(y + ⨋(x² + y²)): World S’s sight line is exactly 50 m (the 3-4-5 register), so the reach threshold is u² ≥ 10(40 + 50) = 900 and u_min = 30 m/s exactly",
+                  "Name the minimum-speed angle as the bisector: tan θ = (y + ⨋(x²+y²))/x = 90/30 = 3 → θ = 71.57°, splitting the sight-line angle (53.13°) and the vertical (90°) — witnessed by the unit-vector sum (0.6, 1.8)",
+                  "Read the kiss honestly: at u = 30 the trajectory y = 3x − x²/18 passes (30, 40) exactly on the DESCENT (apex (27, 40.5) a hair above the target, t_hit ≈ 3.68 s > t_apex = 2.85 s)",
+                  "Police the boundary: u = 29 fails the envelope test (841 < 900 — unreachable), u = 35 clears it with margin and buys TWO honest angles (tan θ ≈ 6.27 and 1.90) through the same target"
+                ],
+                "prerequisites": [
+                  "pmech-trajectory-equation"
+                ],
+                "sources": [
+                  "ncert-class11-motion-in-a-plane",
+                  "openstax-up1-motion-two-dimensions",
+                  "jeemain-2026-kinematics-unit",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 10,
+                  "para": 26,
+                  "figure": 4,
+                  "table": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 0
+              },
+              {
+                "id": "pmech-the-projectile-register",
+                "number": "2.R",
+                "title": "The Projectile Registers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10679,
+                "readMins": 53,
+                "concepts": [
+                  "the composite principle: two independent books, one landing",
+                  "the parameter ladder T, H, R with the World P values 2 s, 5 m and 20√3 ≈ 34.64 m",
+                  "the trajectory equation y = x tan θ − gx²/2u²cos²θ and the slope-equals-direction identity",
+                  "the equal-range law R(θ) = R(90° − θ) and the 45° peak R_max = u²/g",
+                  "the horizontal-launch register: T = √(2h/g) and x = u√(2h/g)",
+                  "the river and rain registers: vector subtraction as a way of life",
+                  "the envelope law u² ≥ g(h + √(h² + d²)) and the bisector angle"
+                ],
+                "objectives": [
+                  "Re-walk the composite principle on World P: resolve u = 20 m/s at 30° into u_x = 10√3 ≈ 17.32 m/s and u_y = 10 m/s, and re-derive the ladder T = 2 s, H = 5 m, R = 20√3 ≈ 34.64 m from the two books alone",
+                  "Re-read the flight table half-second by half-second and name what each column proves: v_x frozen at 17.32 m/s, x marching in even 8.66 m strips, y folding symmetrically through the 5 m apex, speed dipping to 17.32 m/s and climbing back to 20 m/s at −30°",
+                  "Re-price the horizontal register: T = √(2h/g) and x = u√(2h/g) on cliffs of 20, 45 and 80 m at u = 12 m/s — 2/3/4 s, 24/36/48 m, impact speeds √544 ≈ 23.32, √1044 ≈ 32.31, √1744 ≈ 41.76 m/s at 59.04°, 68.20° and 73.30° below horizontal — and say why no sin 2θ row can live there",
+                  "Re-walk the equal-range register R(θ) = R(90° − θ) at u = 20 m/s — 13.68, 25.71, 34.64 and 39.39 m for the 10°/80°, 20°/70°, 30°/60° and 40°/50° pairs, with R_max = u²/g = 40 m at 45° and the height trade 5 m against 15 m at World C’s pair",
+                  "Re-run the river, rain and envelope registers: 12 s against 20 s with 48 m of drift for World R; the umbrella at 21.80° and the three-walker table 30.00°, 13.00°, 0° for World M; the reach test 841, 900, 1225 against 900 for World S with the verdicts short, graze, clear",
+                  "Kill the four expensive misreads with witnesses from the tables, and carry the register forward: Newton’s chapter inherits the moving body, the per-axis books, and the constant g that every row above assumed"
+                ],
+                "prerequisites": [
+                  "pmech-minimum-velocity-target"
+                ],
+                "sources": [
+                  "ncert-class11-motion-in-a-plane",
+                  "openstax-up1-motion-two-dimensions",
+                  "libretexts-projectile-motion",
+                  "mechanics-ch01-calculus-spine"
+                ],
+                "blockCounts": {
+                  "heading": 11,
+                  "para": 34,
+                  "figure": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "table": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 12,
+                "termsDefined": 7
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43950
           },
           {
             "number": 3,
@@ -63020,6 +63490,7 @@
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
+              "Horizontal Range of the Escaping Liquid",
               "Streamlines and Continuity",
               "Bernoulli Derived and Applied",
               "Torricelli and Venturi",
@@ -90703,14 +91174,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 653,
-      "totalLines": 662348,
+      "srcFilesTracked": 655,
+      "totalLines": 666902,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 617725,
+        "src/data/library (content model + books)": 622279,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -168618,34 +169089,100 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "fc3aa099a8a3e382d7a5ef4c93d7a5d85ec3becc",
+      "short": "fc3aa099",
+      "date": "2026-12-12 23:01",
+      "message": "figures lane: run 37 — fm-units-as-agreements 9.1 enriched: Pass A 2/2 DOM 0 (twenty-sixth consecutive clean); ONE ACCURACY CATCH fixed at source (L2Q1 step-2 30.8 m two-corridor slip -> 28 m corridor, son's pace 28/44 = 0.636 m; answer+keys untouched, re-pinned, logged); Pass C +6 solution SVGs (reading board / corridor two-pace walk at 20 px/m / juice two dresses / rope 10x30 / carpet 12 unit squares / the bare-250 failure-vs-repair panels) with two generator fixes (corridor tick arithmetic recomputed programmatically; the juice figure's live TEXT/LINE catch re-seated with recomputed coordinates) — DOM 0 over all 8 expanded SVGs live; verify-fm-91-values.py 158/158 incl. quiz keys [0,1,2,2,2] and all 12 answers; gates: scoped tsc 0, lint 0, pack verify PASS 811, route 200, KaTeX 0, burst-E2E 3 modes green (quiz 5/5 LIVE x3, overflow 0 at 1280+390, console 0, dark engaged); Pass B raster SKIPPED per protocol (6 generations, 2 scene families, best audit 3/5; provenance in SOURCE_LOG both copies; cursor advanced to slot 3); the six new figures' layer-2 VLM pass deferred to run 38's opening per the run-36 OOM-churn precedent; ledgers + pointer -> 9.2 (VLM re-check note); no token anywhere",
+      "filesChanged": 11,
+      "insertions": 5662,
+      "deletions": 5227,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 24,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 241,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4861,
+          "del": 4840
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 234,
+          "del": 373
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 226,
+          "del": 1
+        },
+        {
+          "path": "tsconfig.fm-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 174,
+    "chaptersWritten": 176,
     "chaptersInProgress": 0,
-    "lessonsWritten": 811,
-    "wordsAuthored": 6135625,
-    "termsDefined": 7844,
-    "quizItems": 4055,
-    "exerciseQuestions": 8893,
+    "lessonsWritten": 819,
+    "wordsAuthored": 6195936,
+    "termsDefined": 7877,
+    "quizItems": 4095,
+    "exerciseQuestions": 8995,
     "blockTotals": {
-      "para": 19044,
-      "callout": 5351,
-      "heading": 5416,
-      "list": 842,
-      "terms": 1171,
-      "image": 81,
-      "equation": 1051,
-      "figure": 2605,
-      "derivation": 1359,
-      "table": 1807,
-      "example": 3194,
-      "quiz": 811,
-      "exercises": 815,
-      "formula": 2432,
+      "para": 19268,
+      "callout": 5371,
+      "heading": 5490,
+      "list": 846,
+      "terms": 1174,
+      "image": 83,
+      "equation": 1053,
+      "figure": 2636,
+      "derivation": 1363,
+      "table": 1825,
+      "example": 3203,
+      "quiz": 819,
+      "exercises": 823,
+      "formula": 2447,
       "algorithm": 529,
       "glossary": 2,
       "definition": 2

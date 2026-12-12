@@ -1,11 +1,12 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Mechanics — the second book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 15, 2026-12-12 — ch.1 'Kinematics in One
- * Dimension' OPENED: the 11-title Drive-TOC pool trimmed at the open to the
+ * STATUS: IN-PROGRESS (PHYSICS RUN 16, 2026-12-13 — ch.2 'Kinematics in Two Dimensions' CLOSED COMPLETE 6 of 6 (~40k chapter words, the trim banked at the open, two gated rasters); ch.1 'Kinematics in One
+ * Dimension' CLOSED COMPLETE by PHYSICS RUN 15; 10 chapters planned remain; the chapter pools beyond ch.2 untouched apart from the ch.2 trim's fold-out riding ch.10 — the honest spine it carried: 1.1 The Derivative Definitions (the
  * honest 6-lesson calculus spine — 1.1 The Derivative Definitions (the
  * position/velocity/acceleration derivative register with the sign-convention
  * discipline folded in from 'Four Quadrants and Sign Conventions' and the
@@ -20,7 +21,7 @@ import { chapter1 } from './ch-01'
  * Velocity' folded OUT to the rotational and fluid chapters where they
  * honestly live; the remaining chapter pools untouched) — CLOSED COMPLETE
  * 6 of 6 by PHYSICS RUN 15 (2026-12-12): the six-seat swarm at
- * ~45,000 chapter words, verify-mech-ch01 ALL GREEN — eleven chapters
+ * ~45,000 chapter words, verify-mech-ch01 ALL GREEN — ten chapters
  * planned remain.
  *
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
@@ -33,26 +34,8 @@ import { chapter1 } from './ch-01'
 const chapters: Chapter[] = [
   chapter1,
 
-  {
-    number: 2,
-    slug: 'kinematics-two-dimensions',
-    title: 'Kinematics in Two Dimensions',
-    summary:
-      'The vector resolution of motion: projectiles as the composite of two independent one-dimensional motions, the trajectory equation derived and read; relative velocity with the river-boat and rain-man registers.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Projectile Composite',
-      'The Trajectory Equation',
-      'Relative Velocity Craft',
-      'River-Boat and Rain-Man Registers',
-      'Horizontal Projectile',
-      'Minimum Velocity and Angle to Hit a Given Point',
-      'Calculation of Various Parameters in Projectile Motion',
-      'Horizontal Range of the Escaping Liquid',
-      'Radius of Curvature',
-    ],
-  },
+  chapter2,
+
   {
     number: 3,
     slug: 'newtons-laws-deep',
@@ -216,6 +199,7 @@ const chapters: Chapter[] = [
     status: 'planned',
     lessons: [],
     plannedLessons: [
+      'Horizontal Range of the Escaping Liquid',
       'Streamlines and Continuity',
       'Bernoulli Derived and Applied',
       'Torricelli and Venturi',

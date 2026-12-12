@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-13 (RUN 15: rotation slot 6's second visit — political-science ch.2 'The Concepts of Political Theory' CLOSED COMPLETE 4 of 4 — 30,276 words; the hss-lane collision check NEGATIVE at STATE time (they hold world-history ch.9 planning, pol third in their registry); the registry-debris title left with the shipped chapter, the HSS run-13 precedent; pointer -> slot 7 engineering/thermodynamics ch.2, eng-lane check named at STATE time)",
+ "updated": "2026-12-13 (RUN 16: rotation slot 7's second visit — engineering/thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 — 16,361 chapter words; the eng-lane collision check NEGATIVE at STATE time (they hold engineering-mechanics ch.5's 5.3/5.4 wave); the statistics ch.2 E2E-grid rider debt found ALREADY PAID (run 10's 144/144 + the VLM sweep audits) — the payload's stale RUN 3 shape superseded by the pointer (the run-5 precedent, sixth application); pointer -> slot 8 computer-science/dbms re-derive at STATE time)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -80,28 +80,20 @@
   "lastRun": 4,
   "date": "2026-11-29",
   "verdict": "the PLANNED shelf TOCs have zero hard topic gaps against the 35 researched exams (the 2026-11-10 guarantee held under the fresh 2025-26 re-check); the real gap is WRITTEN coverage - the rotation above exists to close it shelf by shelf",
-  "registryGrowth": "run 4: mcat scope-noted (AAMC-corroborated) + fmge ADDED researched (NBEMS two-paper pattern, Anatomy pre-clinical) + usmle-step1 ADDED researched (NBME/usmle.org integrated content outline); 59 examinations / 40 researched",
+  "registryGrowth": "run 16: gate-me + fe-mechanical rows extended with the written ch.2 mapping (the run-15 row-extension class); cengel-a2-air-heat-capacities + joule-1849-mechanical-equivalent ground banked; every adjacent entry in the old remainingResearch list is researched — the per-fire duty is now ROW EXTENSIONS from official sources (the mht-cet state-cets extension deferred on the image-only PDF + the 429 wall)",
   "remainingResearch": "the adjacent entries still un-researched (clat, cds, ibps-po, sbi-po, state-pscs, state-cets, ipho, icho, ibio, ioi, ntse-inspire) - one or two per fire, only when a fire's authoring unit closes early; plus re-verify passes each quarter; the all-subjects law adds per-rotation duty: when a slot opens a NEW discipline, the researching fire first verifies that discipline's flagship exams in the registry (upgrade or add from official sources, logged in SOURCE_LOG.md)",
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "thermodynamics",
-  "chapter": 2,
-  "title": "The First Law for Closed Systems",
-  "discipline": "engineering (rotation slot 7)",
-  "why": "The ALL-SUBJECTS cycle reaches slot 7 of cycle 2; the thermo book advances one chapter per visit (ch.1 closed COMPLETE in run 7); GATE ME core + JEE physics-chemistry bridge ground + university thermodynamics papers; the eng-lane sibling check is NAMED at STATE time (the run-2 snapshot holds them on engineering-mechanics ch.4+ — skip-and-log only if they have reached or plan thermodynamics)",
-  "plannedLessons": "per src/data/library/books/engineering/thermodynamics/book.ts's ch.2 plan at STATE time (assemble_pol2.py + verify-pol-ch02.ts are the established harnesses; the thermo chapter mirrors them on the assemble-<book> pattern)",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm (the wave-2/3 relaunch ladder per the run-15 gateway record) -> assemble_thermo2.py on the assemble_pol2 pattern -> verify-thermo-ch02.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh carries the pol- routes; add the thermo- routes to the page probe if absent."
+  "book": "database-management-systems",
+  "chapter": 1,
+  "title": "(re-derive at STATE time — the cs lane authors the DBMS book themselves; CS RUN 44 pointed at ch.2 'The Relational Model' per the queue note)",
+  "discipline": "computer-science (rotation slot 8)",
+  "why": "SKIPPED in run 8 on the STATE-time collision; rejoins its place next cycle per the allSubjectsLaw — the collision check re-runs then, and if the cs lane has closed ch.1-ch.2 the slot re-derives to the next UNWRITTEN DBMS chapter NOT in the cs lane's plan, or skips again",
+  "plannedLessons": "per src/data/library/books/computer-science/database-management-systems/book.ts's plan at STATE time (assemble_thermo2.py + verify-thermo-ch02.ts are the established harnesses)",
+  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (the cs lane's pointer re-read FIRST; skip-and-log on any collision) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm -> assemble_<book>.py on the assemble_pol2/thermo2 pattern -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh now carries the therm- routes (run 16)."
  },
  "queue": [
-  {
-   "rotationSlot": 8,
-   "discipline": "computer-science",
-   "book": "database-management-systems",
-   "chapter": 1,
-   "title": "(re-derive at STATE time — the cs lane is authoring the DBMS book themselves: CS RUN 43 closed ch.1, CS RUN 44 pointed at ch.2 'The Relational Model')",
-   "note": "SKIPPED in run 8 on the STATE-time collision; rejoins its place next cycle per the allSubjectsLaw — the collision check re-runs then, and if the cs lane has closed ch.1-ch.2 the slot re-derives to the next UNWRITTEN DBMS chapter NOT in the cs lane's plan, or skips again"
-  },
   {
    "rotationSlot": 3,
    "discipline": "medical-sciences",
@@ -213,6 +205,11 @@
    "date": "2026-12-12",
    "what": "STEP 0 pull-first: local behind 95 (c21510be ancestor of cf2199a7; 280 stale strays stashed) -> reset --hard onto origin/main; the payload's stale RUN-3 shape superseded by the live pointer. STATE: slot 5 languages — the lang-lane sibling HOLDS english (ch.4 next) -> the STATE-time re-derivation the why-text named -> the hindi book OPENED (the languages shelf's first written book; english rejoins when the lang lane closes it). THE UNIT: hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words (1.1 6,018w 76/76; 1.2 6,039w 63/63; 1.3 8,501w 107/107 — seat C green FIRST-TRY through the wall; 1.4 6,046w 74/74 — A/B/D orchestrator-written after 6 empty deaths, the amendment-5 ladder). pin_check_hin101.py 131/131 pre-prose (the ORIGINAL graded passage: 16 words / 33 akshara / 8-8-8-9; the four keys library-fresh repeated-digit tuples vs the live 767-key census). assemble_hin1.py -> ch-01.ts 266,584 chars + book.ts swap (planned -> in-progress, the shelf's first). verify-hindi-ch01.ts 85/85; gates: lint 0, tsc 0 repo-wide, pack v3 771 written (+4 exactly), routes 200 x4 + book (PROD-STANDALONE after two dev-OOM deaths), SVG audit 19 figures 0 issues after the 8-finding cycle (incl. a real 'SPOKEN: itr]' truncation typo caught in seat C's figure), e2e-hin-ch1 192 PASS / 0 FAIL (x3 viewports, quiz 5/5 live x12, Devanagari render verified visually light+dark — the Noto Sans Devanagari font installed into the sandbox for the gate), coverage 847/847, toc 4023/4023; the CAPTION-LAW catch: the reader auto-numbers 'Figure N —' so the data captions ship PLAIN (the runs 10-13 'Figure N' data prefixes render DOUBLED — logged as enhancement-lane debt). RESEARCH DUTY: the languages flagship verification from OFFICIAL sources — cuet-ug's language-test row verbatim + cbse-boards ADDED researched (the Hindi Aadhaar 302 PDF) + ntse-inspire upgraded (NCERT NTSE postponed-since-2021 named honestly + DST INSPIRE-SHE top-1% verbatim); 65 exams / 54 researched. NEXT: rotation slot 6 humanities/political-science ch.2 (hss check at STATE time)"
   },
-  "RUN 15 (2026-12-13): slot 6's second visit — political-science ch.2 CLOSED COMPLETE 4/4 (30,276 words; the four keys 22401/03024/13104/40223 library-fresh; verify-pol-ch02 38/38; e2e 192/192; svg audit 20/0 after two pol2D fixes; coverage 857/857; toc 4023/4023; ugc-net + cuet-ug pol rows extended from the official syllabi) -> slot 7 thermodynamics ch.2."
+  "RUN 15 (2026-12-13): slot 6's second visit — political-science ch.2 CLOSED COMPLETE 4/4 (30,276 words; the four keys 22401/03024/13104/40223 library-fresh; verify-pol-ch02 38/38; e2e 192/192; svg audit 20/0 after two pol2D fixes; coverage 857/857; toc 4023/4023; ugc-net + cuet-ug pol rows extended from the official syllabi) -> slot 7 thermodynamics ch.2.",
+  {
+   "run": 16,
+   "date": "2026-12-13",
+   "what": "slot 7's second visit — thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 (16,361 words; 2.1 therm-work-heat-path-functions 8,984 words engine 51/51 key [0,0,1,3,4]; 2.2 therm-closed-system-energy-balance 7,377 words engine 54/54 key [1,1,0,2,3]; both keys library-fresh near-permutations vs the live 498-tuple census) -> slot 8 computer-science/dbms re-derive at STATE time."
+  }
  ]
 }
