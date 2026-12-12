@@ -1715,3 +1715,4 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-cs61.sh
 !/tsconfig.ds-ch06.json
 !/scripts/ledger_cs61.py
+!/scripts/pins_ds7.py

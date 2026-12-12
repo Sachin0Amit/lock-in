@@ -65,6 +65,7 @@ const chapters: Chapter[] = [
       'Hash Functions: the Direct-Address Growth',
       'Collision Resolution: Chaining versus Probing',
       'The Load-Factor Arithmetic and Rehashing',
+      'Unit 7 Completion Review',
     ],
   },
   {

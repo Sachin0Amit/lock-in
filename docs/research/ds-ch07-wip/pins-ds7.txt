@@ -1,0 +1,37 @@
+[OK] 01 A01 THE DIRECT-ADDRESS WITNESS: the roster’s 15 PNRs run 41207 to 49751 — direct addressing demands an array of 49,752 slots to seat 15 passengers: the one-probe promise O(1) bought with a 49,752-slot waste (the honest cost)
+[OK] 02 A02 THE DIVISION METHOD h(k) = k mod 7 — the engine’s census: slots 0, 2 and 6 hold chains of three (Bhaskar-Chinmay-Kiran; Esha-Harsh-Omkar; Farid-Gauri-Indrayani), slots 3 and 5 hold pairs (Divya-Jayant; Anaya-Niraja), slots 1 and 4 hold lone keys (Mandar; Lalita) — 5 of 7 slots collide
+[OK] 03 A03 the chain census: the longest chain holds 3 of 15 keys; Kiran 47187 rides slot 0, third in a chain of three — the worst-case walk
+[OK] 04 A04 the multiplication method named honestly: hash by the fractional multiply (the constant A ≈ 0.618, the golden-ratio neighbour) — the division practice’s partner, named with a light walk
+[OK] 05 A05 THE BIRTHDAY CENSUS: 23 people among 365 days share a birthday at 50.7% — the collision promise computed (the engine: 1 − ∏(1 − i/365) = 0.5073); hashing is the same arithmetic on keys and slots
+[OK] 06 A06 the good-modulus honesty: the division method prefers a prime not close to a power of two (a power-of-two modulus keeps only the low bits — the PNR’s leading digits would vanish); 7 and 31 are the chapter’s honest witnesses
+[OK] 07 A07 the GATE S4 lens: hash-function identification (which slot a named key takes) and the modulus-choice trap are standing families
+[OK] 08 B01 SEPARATE CHAINING on the seven-slot table: every slot owns a linked chain (A02’s census); the worst search walks the longest chain of 3; the average walks 1 + α with α = 15/7 ≈ 2.14 — the over-full census named honestly (chaining tolerates α > 1; open addressing cannot)
+[OK] 09 B02 THE OPEN-ADDRESSING REFUSAL: the 15 keys into 7 slots — the table fills at the seventh insert and the eighth probes forever: open addressing demands α < 1, and 15 > 7 is the refusal witnessed
+[OK] 10 B03 LINEAR PROBING on m = 31 (the grown table): the engine’s probe census — Anaya 1, Bhaskar 1, Chinmay 2, Divya 1, Esha 1, Farid 1, Gauri 2, Harsh 2, Indrayani 3, Jayant 2, Kiran 2, Lalita 3, Mandar 2, Niraja 2, Omkar 5 — the average 2.0 probes
+[OK] 11 B04 THE PRIMARY CLUSTER: after the fifteen inserts the linear table’s longest run of consecutive occupied cells is 6 — the clustering disease named (Omkar’s 5-probe walk is the cluster’s bill)
+[OK] 12 B05 QUADRATIC PROBING named honestly: the c·i + d·i² step scatters the immediate neighbourhood but leaves the second clustering (keys sharing a home share the whole walk) — named, the trade stated
+[OK] 13 B06 DOUBLE HASHING on the same m = 31, the same 15 keys: the engine’s probe census — Anaya 1, Bhaskar 1, Chinmay 3, Divya 1, Esha 1, Farid 1, Gauri 3, Harsh 3, Indrayani 2, Jayant 2, Kiran 1, Lalita 1, Mandar 1, Niraja 1, Omkar 1 — the average 1.53 probes; the second hash’s step spreads the walk
+[OK] 14 B07 the comparison census on one plate: chaining (the chains of 3 on the seven-slot table), linear probing (average 2.0, the 6-cluster), double hashing (average 1.53) — the same roster, three disciplines, the costs named
+[OK] 15 B08 the GATE S4 lens: probe-sequence traces (where a named key lands after each discipline) are standing families
+[OK] 16 C01 THE LOAD FACTOR: α = n/m — the thirty-one-slot table holds 15 keys at α = 15/31 ≈ 0.48 (the honest half-full register)
+[OK] 17 C02 THE PROBE-COST FORMULA: open addressing’s unsuccessful search costs at most 1/(1 − α) ≈ 1.94 at α = 0.48 — the witnesses ride the bound (linear 2.0 with its clustering, double 1.53)
+[OK] 18 C03 the chaining formula: the successful search costs 1 + α — on the seven-slot table 1 + 2.14 ≈ 3.14 (the honest over-full bill), on the grown table 1 + 0.48 ≈ 1.48
+[OK] 19 C04 REHASHING: the table grown 7 -> 31, every key re-seated by the same division hash (the O(n) census named honestly — 15 re-seats, once) — the load factor falls 2.14 -> 0.48; the engine’s honest census: 10 of 31 slots used, 6 lone keys, 4 colliding slots, and the longest direct-hash chain still 3 (slot 25) — the birthday honesty again: the guarantees are on average, not per slot
+[OK] 20 C05 the growth law: the amortized honesty — the O(n) rehash charged across the inserts that caused it keeps every insert O(1) on average (the doubling ladder named, the arithmetic light)
+[OK] 21 C06 the GATE S4 lens: the α arithmetic (given n and m, the expected probes) is a standing family
+[OK] 22 R01 the unit census: 3 content seats (hash functions, collision resolution, the load-factor arithmetic) + the review = 4 lessons — the O(1)-honest unit closing the book’s second act
+[OK] 23 R02 the witnesses re-run: the 49,752-slot direct-address waste; the m = 7 census with the chains of three; the birthday 50.7%; the open-addressing refusal; the linear census 2.0 with the 6-cluster; the double census 1.53; the load factor 0.48; the rehash 7 → 31
+[OK] 24 R03 the concept map: the direct-address promise -> the hash function -> the collision discipline -> the load-factor law -> the growth — five stations, four named edges
+[OK] 25 R04 the doorstep: ch.8 graphs and sets — the adjacency matrix against the list, the DFS/BFS traversals as structure discipline, the disjoint-set/union-find with its near-constant craft; the hash’s O(1) against the graph’s O(V+E) named forward
+[OK] 26 I01 the 4 pinned tuples are pairwise distinct
+[OK] 27 I02-7.1 pinned 7.1 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 28 I02-7.2 pinned 7.2 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 29 I02-7.3 pinned 7.3 is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 30 I02-7.R pinned 7.R is a near-permutation (>= 4 distinct values, all in 0..4)
+[OK] 31 I10 banked tuples 222 === 222 (the five shipped books + the DS ch.1-6 ledger)
+[OK] 32 I11-7.1 pinned 7.1 collides with a banked tuple
+[OK] 33 I11-7.2 pinned 7.2 collides with a banked tuple
+[OK] 34 I11-7.3 pinned 7.3 collides with a banked tuple
+[OK] 35 I11-7.R pinned 7.R collides with a banked tuple
+
+pins_ds7.py — 35/35 ALL GREEN
