@@ -1739,3 +1739,5 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-cs-ds-ch09.ts
 !/scripts/e2e-cs64.sh
 !/tsconfig.ds-ch09.json
+!/scripts/elab-gate.py
+!/scripts/build_elab_pointer.py

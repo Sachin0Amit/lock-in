@@ -115,6 +115,33 @@ joins so prose breaks carry the line.
 ## House style (from the master instruction §5–7)
 
 - **Depth**: explain from zero; intuitive → formal; no unexplained symbols.
+- **The plain-reader bar (owner directive 2026-12-12 — RUN_PROTOCOL
+  amendment 17a; binding on every lesson authored after that date):** the
+  theory is written so that a NORMAL reader — not a topper, with NO
+  background in the subject — can follow it cold, while keeping the mature,
+  precise voice of the series (a deliberate MIX of complex and simpler
+  language: technical terms and longer reasoned sentences, anchored at
+  every step by plain restatement). Four authoring rules, checked at
+  authoring time:
+  - **Prerequisite warm-up** — the lesson's opening stretch quietly
+    establishes, in one or two plain sentences, every tool or idea it
+    builds on (an arithmetic fact, a prior definition, a piece of
+    notation). The reader is never asked to already know something the
+    lesson could teach in a line. The `prerequisites` id chips remain the
+    machine handoffs; this prose is the human side of the same promise.
+  - **A small example for every small concept** — the moment a concept is
+    defined (definition callout, `terms` entry or first use in prose), a
+    tiny concrete instance lands IMMEDIATELY beside it: a 3-6 line `para`,
+    `list` or `insight` callout carrying real numbers or everyday
+    objects. Never deferred to the end-of-lesson exercises; no
+    definition stands alone for long.
+  - **Glossed vocabulary** — every technical term carries a plain-language
+    decoding at FIRST USE ("X — in everyday words, …"); after the gloss
+    the term is used confidently without re-glossing. Sentence rhythm
+    mixes longer explanatory flows with short plain ones.
+  - **Elaboration over compression** — every compressed step speaks its
+    "why": reasoned walks, not bare assertions. Additions, never
+    replacements — depth never thins to make room.
 - **Superscript notation law (owner directive 2026-12-03: "here in svg the
   power is shown using ^ symbol i want it to be shown up without symbol ^
   like in superscript or subscript do this change everywhere")**: a power
@@ -239,6 +266,11 @@ joins so prose breaks carry the line.
 ## Verification checklist per chapter
 
 - [ ] All math recomputed by script or by hand (no copy-paste errors)
+- [ ] The plain-reader bar holds on every lesson (amendment 17a): each
+      lesson opens with its prerequisite warm-up; every concept carries an
+      immediate small example; every technical term is glossed at first
+      use; compressed steps speak their why — a zero-background reader can
+      follow the theory cold
 - [ ] Every figure label appears in the prose terminology
 - [ ] Every raster (AI or internet) is watermark-free, provenance-logged in
       `SOURCE_LOG.md`, and embedded as `kind: 'image'` with teaching alt + caption
