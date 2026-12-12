@@ -17,6 +17,11 @@
 **The dev-server memory law, learned twice:** the 4GB sandbox OOM-kills `next dev` the moment the lesson page compiles `/api/library/index` (all 800 lessons, ~2.9GB anon-rss) — twice, mid-e2e, even with a temporary `turbopackMemoryLimit` (tried, reverted, never committed). The suite runs against the **production standalone build** instead (the lanes' own e2e law); the e2e script's header says so.
 
 
+## 2026-12-12 — STICKY NOTES OWNER SESSION push record (token carried by the owner in chat)
+
+**Push verified:** the feature commit shipped after a clean FIRST-SHIPPED-STANDS reconcile — the first push attempt bounced (the remote had moved in flight: the elab lane's amendment-17 bank and its owner-directed revert, cs RUN 65's algorithms ch.1 bank with its own 191-commit parallel-era merge — 6 commits), the anonymous fetch found **local 1 / remote 6**, and the single feature commit **rebased clean onto d68df2be with ZERO conflicts** (the WORKLOG append auto-merged; the four library files byte-identical to the gated original, eslint re-run 0/0 on the reconciled tree). Push landed first-try: **d68df2be..02baab6b synced** — the feature commit plus all 257 in-flight unpushed lane commits (OS ch.7-10, the Java book, the DS book, DBMS ch.1-3, physics/economics/DLD and the rest of the parallel era) went up together per the push-all law. Post-push anonymous ls-remote verified refs/heads/main == **02baab6bc72b502e6395bcbfce1478e4de54d212** == local HEAD, and the stale origin/main tracking ref was updated to the fetched tip so `git status` reads truthfully. **SYNCED.** The PAT (carried by the owner in chat) lived only inside the single-use HTTPS URLs of the pushes (never written to any repo file, config, git remote, log or message, never echoed); origin stays token-free. Tree clean at push; this record rides its own commit.
+
+
 ## 2026-12-08 — PUSH+PULL SYNC OWNER SESSION push record (token carried by the owner in chat)
 
 **Owner directive (verbatim):** *"push and pull"*
