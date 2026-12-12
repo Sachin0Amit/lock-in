@@ -1794,3 +1794,16 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-pol-23.page.js
 !/scripts/e2e-pol-24.page.js
 !/tsconfig.pol-ch02.json
+# exception: the exam-gap lane RUN 16 thermo-ch02 harnesses (the per-run pattern)
+!/scripts/assemble_thermo2.py
+!/scripts/verify-thermo-ch02.ts
+!/scripts/e2e-thermo2.sh
+!/scripts/e2e-therm-21.page.js
+!/scripts/e2e-therm-22.page.js
+!/scripts/sweep_vlm_thermo2.sh
+!/scripts/audit_vlm_thermo2.sh
+!/scripts/ship_run16.py
+!/scripts/backup_strays_run16.py
+!/tsconfig.thermo-ch02.json
+# the run-16 wip register (the pol-ch02 pattern: pins + specs + engines + parts tracked)
+!/docs/research/thermodynamics-ch02-wip/

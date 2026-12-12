@@ -1,13 +1,16 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Thermodynamics — the fifth book of the Engineering shelf (Mechanical branch).
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 7, 2026-12-10) — ch.1 'The Energy
- * Worldview' COMPLETE (3/3 lessons, the ALL-SUBJECTS rotation slot 7, the
- * book's first written chapter). Chapters 2-11 planned. Lesson ids use the
- * `therm-` prefix (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane RUN 16, 2026-12-13) — ch.1 'The Energy
+ * Worldview' COMPLETE 3/3 (run 7) + ch.2 'The First Law for Closed Systems'
+ * COMPLETE 2/2 (RUN 16, the ALL-SUBJECTS rotation slot 7's second visit; the
+ * eng-lane collision check NEGATIVE at STATE time). Chapters 3-11 planned.
+ * Lesson ids use the `therm-` prefix (verified unused across all existing
+ * lesson ids).
  *
  * POSITIONING (no-duplication contract): Thermodynamics owns the state-and-cycle science. Heat Transfer owns the rate science (its conduction/convection/radiation engines presuppose this book’s property census); Fluid Mechanics owns the flow science (compressible-flow basics live here for the nozzle arcs, cross-referenced both ways); Renewable Energy prices its cycles here; the Mathematics shelf’s Mathematical Methods for Engineering owns the partial-derivative machinery of property relations.
  *
@@ -30,19 +33,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'first-law-closed-systems',
-    title: 'The First Law for Closed Systems',
-    summary:
-      'Work and heat as path functions with their sign conventions; kinetic and potential energy bookkeeping; internal energy and the closed-system energy balance; enthalpy defined honestly; specific heats and their relations; and cyclic processes reading back to the energy-conservation law.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Work and Heat as Path Functions',
-      'The Closed-System Energy Balance',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'pure-substances',
