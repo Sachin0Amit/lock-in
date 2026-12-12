@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 10:27:25 (Asia/Kolkata)",
+  "generated": "2026-12-12 10:48:38 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28791,7 +28791,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -29828,19 +29828,455 @@
             "slug": "trees",
             "title": "Trees",
             "summary": "The tree idea and its vocabulary (root, height, depth, the traversal census pre/in/post/level), binary trees and their properties (the threaded variant named — threads replacing null pointers for predecessor/successor walks), the binary search tree — search organised as structure with the deletion craft, the balance problem that AVL answers (red-black hands off to Algorithms), and the external balance the disk demands — B, B+ and B* trees (Database Management Systems grows them onto disk).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Tree Idea and the Traversal Census",
-              "Binary Trees and Their Properties",
-              "BST: Search Organised as Structure",
-              "The Balance Problem: AVL",
-              "The Threaded Binary Tree, Named",
-              "External Balance: B, B+ and B* Trees",
-              "Unit 5 Completion Review"
+            "status": "complete",
+            "lessonsWritten": 7,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-tree-idea-traversal-census",
+                "number": "5.1",
+                "title": "The Tree Idea and the Traversal Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10553,
+                "readMins": 53,
+                "concepts": [
+                  "The branching idea: a node may own many children — the hierarchy arrives",
+                  "The tree law: n nodes carry exactly n − 1 edges (one parent each, no cycles)",
+                  "The vocabulary census: root, parent, child, leaf, sibling, depth, height",
+                  "The three general-tree traversals: preorder, postorder, level order",
+                  "The recursive census: a tree is a node and zero or more subtrees",
+                  "The inorder honesty: the inorder walk is a binary-tree census (5.2’s arrival)"
+                ],
+                "objectives": [
+                  "Recite the zone census: 1 HQ, 3 zones, 8 stations = 12 nodes, 11 edges",
+                  "Walk the preorder: HQ, West, Ambavane, Bhorgiri, Cheladi, East, Dhamane, Ekveera, North, Fagane, Ghodegoan, Hadshi",
+                  "Walk the postorder: stations first, zones after their children, HQ last",
+                  "Walk the level order breadth first on chapter 4’s queue ring",
+                  "Read height and depth off the zone tree: height 2, the stations at depth 2"
+                ],
+                "prerequisites": [
+                  "ds-unit-4-completion-review"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "terms": 1,
+                  "callout": 7,
+                  "figure": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "example": 4,
+                  "table": 2,
+                  "algorithm": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 11
+              },
+              {
+                "id": "ds-binary-trees-properties",
+                "number": "5.2",
+                "title": "Binary Trees and Their Properties",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10314,
+                "readMins": 52,
+                "concepts": [
+                  "The binary constraint: at most two named children, left and right",
+                  "The level census: level i holds at most 2ⁱ nodes (1/2/4/8)",
+                  "The perfect tree: height 3 holds 2⁴ − 1 = 15 nodes (1+2+4+8)",
+                  "The height law: n nodes force height at least ⌈log₂(n+1)⌉ − 1",
+                  "The full/complete census: the complete tree’s shape is the array representation’s",
+                  "The skew witness: a chain of n nodes has height n − 1 — the linked list in disguise"
+                ],
+                "objectives": [
+                  "Count the levels: 1/2/4/8 at levels 0-3",
+                  "Seat the roster: the perfect 15-node tree = 1+2+4+8",
+                  "Apply the height law: 15 nodes force height 3; the 8 stations force 3",
+                  "Map the array representation: parent ⌊i/2⌋, children 2i and 2i+1 (node 4 to 8 and 9)",
+                  "Walk pre/in/post on a binary tree: the same recursion, the visit moved"
+                ],
+                "prerequisites": [
+                  "ds-tree-idea-traversal-census"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "terms": 2,
+                  "callout": 10,
+                  "example": 5,
+                  "equation": 1,
+                  "formula": 4,
+                  "figure": 2,
+                  "table": 3,
+                  "derivation": 1,
+                  "list": 1,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "theorem": 3,
+                  "insight": 2,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 12
+              },
+              {
+                "id": "ds-bst-search-as-structure",
+                "number": "5.3",
+                "title": "BST: Search Organised as Structure",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 12340,
+                "readMins": 62,
+                "concepts": [
+                  "The BST law: left < node < right, recursively — ch.1’s binary search standing upright",
+                  "The degenerate witness: sorted insertion builds a right spine (height 14, Kiran at 11 hops)",
+                  "The balanced witness: median-first insertion builds height 3 (Kiran at 4 hops)",
+                  "The search path: too small / too large / found, hop by hop",
+                  "The inorder law: both trees’ inorder = the identical sorted roster",
+                  "The delete census: leaf detach, one-child splice, two-children successor swap"
+                ],
+                "objectives": [
+                  "Trace the degenerate build: the 15 sorted PNRs build the height-14 spine",
+                  "Trace the median-first build: 45264, 42640, 47828, … height 3",
+                  "Walk the search: Kiran 47187 through 45264 → 47828 → 46546 → found",
+                  "Walk the absent case: 46000 to 45905’s null right link, 4 probes",
+                  "Run the delete census: Harsh 45264’s cancellation swaps in Indrayani 45905"
+                ],
+                "prerequisites": [
+                  "ds-binary-trees-properties"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 29,
+                  "terms": 2,
+                  "callout": 5,
+                  "example": 7,
+                  "table": 7,
+                  "derivation": 1,
+                  "figure": 4,
+                  "formula": 2,
+                  "equation": 1,
+                  "algorithm": 3,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 13
+              },
+              {
+                "id": "ds-avl-balance-problem",
+                "number": "5.4",
+                "title": "The Balance Problem: AVL",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9737,
+                "readMins": 49,
+                "concepts": [
+                  "The balance problem: the degenerate spine is the linked list",
+                  "The balance factor census: height(left) − height(right), legal −1/0/+1",
+                  "The rotation witness: 41207 → 43952 → 46546 and the RR left rotation",
+                  "The four cases: LL, RR, LR, RL — read from the two steps of imbalance",
+                  "The AVL law: |BF| ≤ 1 at every node, height within 1.44·log₂(n+2)",
+                  "The red-black hand-off: the exam’s other balanced tree lives in Algorithms"
+                ],
+                "objectives": [
+                  "Read the BF census at every node of a drawn tree",
+                  "Run the RR rotation: 43952 promoted, height 1, every BF 0",
+                  "Identify the four cases from the node → child → grandchild directions",
+                  "Price the AVL build: the sorted 15-key spine keeps height 4 (against the spine’s 14)",
+                  "Price every rotation O(1): pointer re-directions, no data moves"
+                ],
+                "prerequisites": [
+                  "ds-bst-search-as-structure"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 21,
+                  "terms": 1,
+                  "callout": 8,
+                  "table": 4,
+                  "example": 3,
+                  "figure": 2,
+                  "algorithm": 2,
+                  "equation": 1,
+                  "formula": 2,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "ds-threaded-binary-tree",
+                "number": "5.5",
+                "title": "The Threaded Binary Tree, Named",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10586,
+                "readMins": 53,
+                "concepts": [
+                  "The null-link census: a binary tree with n nodes carries n + 1 null links",
+                  "The thread idea: null right → inorder successor, null left → predecessor",
+                  "The stackless walk: the inorder traversal rides the threads, no stack, no recursion",
+                  "The tag census: child-or-thread per link, 2 bits per node",
+                  "The representation cost named honestly: memory against the recursion’s walk cost"
+                ],
+                "objectives": [
+                  "Count the nulls on the balanced 15-node tree: 16 = 15 + 1",
+                  "Convert the 16 nulls to 16 threads",
+                  "Walk the threaded inorder hop by hop: the successor always one hop away",
+                  "Read the tags: which links are children, which are threads",
+                  "Identify threaded trees on the exam register: where each thread points"
+                ],
+                "prerequisites": [
+                  "ds-avl-balance-problem"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 5,
+                  "derivation": 1,
+                  "callout": 8,
+                  "terms": 3,
+                  "figure": 2,
+                  "example": 4,
+                  "formula": 1,
+                  "table": 3,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "theorem": 1,
+                  "insight": 2,
+                  "warn": 2,
+                  "definition": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "ds-external-balance-b-trees",
+                "number": "5.6",
+                "title": "External Balance: B, B+ and B* Trees",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10420,
+                "readMins": 52,
+                "concepts": [
+                  "The disk demand: disk reads blocks, the tree must fan out (the 3-probe archive)",
+                  "The B-tree census: degree t, t−1..2t−1 keys, t..2t children per node",
+                  "The height law: height at most ⌈logₜ((n+1)/2)⌉",
+                  "The B+ variant: all data in the linked leaves, pure-index internals",
+                  "The B* variant: nodes at least 2/3 full — shallower trees",
+                  "The DBMS hand-off: B+ trees as indexes are the DBMS book’s subject"
+                ],
+                "objectives": [
+                  "Price the binary tree on disk: 1,000,000 bookings ≈ 20 reads",
+                  "Price the 100-way B-tree: height 3 (100³ = 1,000,000)",
+                  "Run the t-census: t = 2 is the 2-3-4 tree (1-3 keys, 2-4 children)",
+                  "Walk the between-dates query along the B+ leaf chain once",
+                  "Do the order/height arithmetic the GATE register demands"
+                ],
+                "prerequisites": [
+                  "ds-threaded-binary-tree"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 22,
+                  "terms": 4,
+                  "figure": 2,
+                  "callout": 7,
+                  "example": 4,
+                  "table": 3,
+                  "algorithm": 2,
+                  "derivation": 1,
+                  "formula": 2,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 18
+              },
+              {
+                "id": "ds-unit-5-completion-review",
+                "number": "5.R",
+                "title": "Unit 5 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14393,
+                "readMins": 72,
+                "concepts": [
+                  "The unit recited: six content seats + the review, the book’s biggest chapter",
+                  "The concept map: idea → binary census → BST → AVL → threads → disk",
+                  "The witnesses re-run: every engine-pinned number walked again",
+                  "The craft census: traversal traces, BST walks, rotation identification, B-tree arithmetic",
+                  "The cost table: every structure priced so far"
+                ],
+                "objectives": [
+                  "Re-run the zone tree’s three traversals",
+                  "Re-run the height laws: the perfect 15 and the 8 stations at 3",
+                  "Re-run the two BST builds: Kiran at 11 hops against 4",
+                  "Re-run the RR rotation and the null census 16 = 15 + 1",
+                  "Re-run the 3-probe archive and the t-census",
+                  "Name the ch.6 doorstep: heaps — the waitlist’s O(n) scan improved to O(log n)"
+                ],
+                "prerequisites": [
+                  "ds-tree-idea-traversal-census",
+                  "ds-binary-trees-properties",
+                  "ds-bst-search-as-structure",
+                  "ds-avl-balance-problem",
+                  "ds-threaded-binary-tree",
+                  "ds-external-balance-b-trees"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 26,
+                  "table": 6,
+                  "callout": 6,
+                  "example": 7,
+                  "figure": 2,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "formula": 3,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 4,
+                  "L2": 5,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 78343
           },
           {
             "number": 6,
@@ -88597,13 +89033,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 644,
-      "totalLines": 629545,
+      "totalLines": 629530,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 586798,
+        "src/data/library (content model + books)": 586783,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -164072,35 +164508,112 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "f8967fce664af3bf02f0d0b52389e51b18ad80d4",
+      "short": "f8967fce",
+      "date": "2026-12-12 04:59",
+      "message": "figures lane: run 36 — fm-perimeter-and-area-rectangles-triangles-circles 8.5 enriched (Pass A 8/8 DOM 0 live; Pass B ink-sketch-wash raster shipped at attempt 4; Pass C +6 solution SVGs with 3 generator catches fixed pre-ship; values 40/40; DOM 0 over all 14 expanded SVGs; scoped tsc 0, lint 0, pack verify PASS 777; pointer -> 9.1, cursor slot 2)",
+      "filesChanged": 10,
+      "insertions": 5984,
+      "deletions": 5507,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 17,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 5597,
+          "del": 5485
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 178,
+          "del": 10
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-8-5-walk-and-fill.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-08.ts",
+          "add": 171,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "fdd5c5c4f2c93b80659d24d5eda3e08f471a3246",
+      "short": "fdd5c5c4",
+      "date": "2026-12-12 05:00",
+      "message": "figures lane: run 36 push record (ls-remote == HEAD == f8967fce, tree clean)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 167,
+    "chaptersWritten": 168,
     "chaptersInProgress": 0,
-    "lessonsWritten": 777,
-    "wordsAuthored": 5780195,
-    "termsDefined": 7562,
-    "quizItems": 3885,
-    "exerciseQuestions": 8612,
+    "lessonsWritten": 784,
+    "wordsAuthored": 5858538,
+    "termsDefined": 7638,
+    "quizItems": 3920,
+    "exerciseQuestions": 8662,
     "blockTotals": {
-      "para": 18165,
-      "callout": 5127,
-      "heading": 5222,
-      "list": 817,
-      "terms": 1133,
+      "para": 18342,
+      "callout": 5178,
+      "heading": 5263,
+      "list": 824,
+      "terms": 1146,
       "image": 75,
-      "equation": 1037,
-      "figure": 2515,
-      "derivation": 1335,
-      "table": 1690,
-      "example": 3043,
-      "quiz": 777,
-      "exercises": 781,
-      "formula": 2389,
-      "algorithm": 486,
+      "equation": 1042,
+      "figure": 2531,
+      "derivation": 1342,
+      "table": 1718,
+      "example": 3077,
+      "quiz": 784,
+      "exercises": 788,
+      "formula": 2404,
+      "algorithm": 498,
       "glossary": 2,
       "definition": 2
     }

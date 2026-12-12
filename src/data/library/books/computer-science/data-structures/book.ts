@@ -1,3 +1,4 @@
+import { chapter5 } from './ch-05'
 import { chapter4 } from './ch-04'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
@@ -7,9 +8,10 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1 'The Organisation of Data' and ch.2 'Arrays and
- *   Strings' COMPLETE (CS RUN 57, 2026-12-11, whole-chapter 4-of-4 — the
- *   first structure on the table). Chapters 3-9 planned. Lesson ids use
+ * STATUS: IN PROGRESS — ch.1-5 COMPLETE ('The Organisation of Data', 'Arrays
+ *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees' — CS RUN 60,
+ *   2026-12-12, whole-chapter 7-of-7, the book's biggest chapter — the stale
+ *   header repaired at the ch.5 close). Chapters 6-9 planned. Lesson ids use
  *   the `ds-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
@@ -47,24 +49,7 @@ const chapters: Chapter[] = [
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'trees',
-    title: 'Trees',
-    summary:
-      'The tree idea and its vocabulary (root, height, depth, the traversal census pre/in/post/level), binary trees and their properties (the threaded variant named — threads replacing null pointers for predecessor/successor walks), the binary search tree — search organised as structure with the deletion craft, the balance problem that AVL answers (red-black hands off to Algorithms), and the external balance the disk demands — B, B+ and B* trees (Database Management Systems grows them onto disk).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Tree Idea and the Traversal Census',
-      'Binary Trees and Their Properties',
-      'BST: Search Organised as Structure',
-      'The Balance Problem: AVL',
-      'The Threaded Binary Tree, Named',
-      'External Balance: B, B+ and B* Trees',
-      'Unit 5 Completion Review',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'heaps-and-priority-queues',

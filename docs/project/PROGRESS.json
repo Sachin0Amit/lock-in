@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-12 (figures lane run 36 enriched foundation-mathematics 8.5 — 1 raster + 6 solution SVGs; Pass A 8/8 DOM 0; the earlier date notes follow) 2026-12-12 (two runs landed back-to-back on the merged line: CHEMISTRY RUN 12 closed foundation-chemistry ch.5 'Chemical Bonding at First Pass' 6/6 — see chemistryRun12; EXAM-GAP RUN 14 OPENED THE LANGUAGES SHELF with hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words, the shelf's first written book (see examGapRun14))",
+ "updated": "2026-12-12 (CS RUN 60: data-structures ch.5 'Trees' CLOSED COMPLETE 7-of-7 — the seven-seat chapter, 78,343 words; see csRun60) 2026-12-12 (figures lane run 36 enriched foundation-mathematics 8.5 — 1 raster + 6 solution SVGs; Pass A 8/8 DOM 0; the earlier date notes follow) 2026-12-12 (two runs landed back-to-back on the merged line: CHEMISTRY RUN 12 closed foundation-chemistry ch.5 'Chemical Bonding at First Pass' 6/6 — see chemistryRun12; EXAM-GAP RUN 14 OPENED THE LANGUAGES SHELF with hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words, the shelf's first written book (see examGapRun14))",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -2130,7 +2130,7 @@
   "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
   "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
  },
- "lastCompleted": "exam-gap RUN 9: chemistry/quantum-chemistry ch.1 CLOSED COMPLETE 5/5 (32,222 words; verify 51/51; e2e 180/180; coverage 807/807)",
+ "lastCompleted": "CS RUN 60: data-structures ch.5 'Trees' CLOSED COMPLETE 7/7 (78,343 words; verify 4924/0; e2e ALL PASS; coverage 770/770)",
  "run55Extras": {
   "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
   "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -4759,5 +4759,24 @@
   "captionLaw": "the reader auto-numbers 'Figure N —' (blocks.tsx) — the chapter's data captions ship PLAIN per BOOK_FORMAT and the stat ch-01 exemplar (the runs 10-13 chapters' 'Figure N' data prefixes render DOUBLED — logged as cosmetic debt for the enhancement lane; blocks.tsx is shared, no-touch by this lane)",
   "research": "the languages NEW-DISCIPLINE flagship verification from OFFICIAL sources: NTA CUET(UG) 2026 bulletin language-test row verbatim into cuet-ug + coverageMap 'hindi-language'; cbse-boards ADDED researched (the official Hindi Aadhaar 302 curriculum PDF verbatim); ntse-inspire upgraded adjacent->researched (the official NCERT NTSE page: the scheme postponed since 2021, named honestly + DST INSPIRE-SHE top-1% verbatim, SHE-2025 open till 14 Dec 2026); 65 exams / 54 researched",
   "next": "rotation slot 6 humanities/political-science ch.2 (the pol book advances — ch.1 closed in run 6-resume; hss-lane collision check at STATE time; they hold world-history ch.8 today)"
+ },
+ "csRun60": {
+  "date": "2026-12-12",
+  "fire": "owner-directed: 'pause dbms and start authoring data structure book and finish it completely'",
+  "chapter": "data-structures ch.5 'Trees' — WHOLE-CHAPTER CLOSE 7-of-7 (THE SEVEN-SEAT CHAPTER, the book's biggest)",
+  "bank": "dded2e53 (pins-ds5.txt 69 witnesses ALL GREEN, COMMON_SPEC + 7 seat specs); pushed clean before the swarm",
+  "seats": {
+   "5.1": "SHIPPED — 10,553 words (agent seat first-try; the tree idea: the zone tree 12/11, the three traversals pinned, the recursive census)",
+   "5.2": "SHIPPED — 10,314 words (agent seat first-try; binary trees: the perfect 15, the height law, the array representation, the skew witness)",
+   "5.3": "SHIPPED — 12,340 words (seat restarted at part-c after a context deadline; the finisher wrote the last third against the standing a+b; the BST: the two witnesses, the search paths, the inorder law, the delete census, the 46000-height honesty)",
+   "5.4": "SHIPPED — 9,737 words (agent seat first-try; the AVL: the RR rotation, the four cases, the 1.44 bound, the height-4 witness)",
+   "5.5": "SHIPPED — 10,586 words (agent seat first-try; the threads: the null census 16, the stackless walk, the tag census)",
+   "5.6": "SHIPPED — 10,420 words (seat died past its report; the files verified complete by the orchestrator's wordcheck+scan; the B-family: the 3-probe archive, the t-census, B+/B*, the DBMS hand-off)",
+   "5.R": "SHIPPED — 14,393 words (agent seat first-try; the unit recited, every witness re-run, the cost table, the ch.6 doorstep)"
+  },
+  "quizKeys": "5.1 [0,0,2,4,3] / 5.2 [0,3,1,4,1] / 5.3 [1,2,0,2,3] / 5.4 [2,3,0,0,1] / 5.5 [3,2,4,3,1] / 5.6 [4,2,3,1,1] / 5.R [4,4,1,0,3] — near-permutations, banked-disjoint against the 211-tuple ledger",
+  "gates": "verify-cs-ds-ch05 4924/0 ALL GREEN; scan_cs60 ALL CLEAN; scoped tsc 0; lint 0; pack 784 (+7); exam-coverage 770/770; routes 200 x8; live quiz 5/5 x7; overflow 0 at 390+1280; dark engages",
+  "state": "the DS book stands 5 of 9 chapters, 23 lessons, 234,843 words; DBMS stands paused at 3 of 10 per the owner directive",
+  "recycle": "THE NINTH recycle ridden mid-swarm ZERO-LOSS — the git store rolled back (the tracked bank files vanished); anonymous fetch + reset --hard FETCH_HEAD restored them; all 21 untracked parts survived; node_modules re-installed; seats 53/56 hit context deadlines and were finished/verified by the orchestrator"
  }
 }

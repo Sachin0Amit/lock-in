@@ -1699,3 +1699,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-hin-12.page.js
 !/scripts/e2e-hin-13.page.js
 !/scripts/e2e-hin-14.page.js
+!/scripts/scan_cs60.py
+!/scripts/wordcheck-ds5.ts
+!/scripts/assemble_ds5.py
+!/scripts/verify-cs-ds-ch05.ts
+!/scripts/e2e-cs60.sh
+!/tsconfig.ds-ch05.json
+!/scripts/ledger_cs60.py
