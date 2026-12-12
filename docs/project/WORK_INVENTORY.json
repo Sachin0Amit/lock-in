@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 11:38:07 (Asia/Kolkata)",
+  "generated": "2026-12-12 12:12:44 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28791,7 +28791,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -30543,15 +30543,258 @@
             "slug": "hash-tables",
             "title": "Hash Tables",
             "summary": "Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Hash Functions: the Direct-Address Growth",
-              "Collision Resolution: Chaining versus Probing",
-              "The Load-Factor Arithmetic and Rehashing"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-hash-functions-direct-address",
+                "number": "7.1",
+                "title": "Hash Functions: the Direct-Address Growth",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11128,
+                "readMins": 56,
+                "concepts": [
+                  "The direct-address promise: the key as the index — one read, O(1)",
+                  "THE DIRECT-ADDRESS WITNESS: 49,752 slots for 15 passengers — the honest waste priced",
+                  "THE DIVISION METHOD h(k) = k mod 7 — the engine census: chains of three at slots 0/2/6, pairs at 3/5, lone keys at 1/4 — 5 of 7 collide",
+                  "The multiplication method named honestly (A ≈ 0.618)",
+                  "The good-modulus honesty: a prime not close to a power of two",
+                  "THE BIRTHDAY CENSUS: 23 people, 365 days — 50.7%"
+                ],
+                "objectives": [
+                  "Price the direct-address promise and its waste on the 15-PNR roster",
+                  "Walk the division method key by key and name the slot census",
+                  "Name the chain census: the longest chain 3, Kiran third in slot 0",
+                  "Choose the honest modulus: a prime away from the powers of two",
+                  "Compute the birthday census at 23 people: 50.7%"
+                ],
+                "prerequisites": [
+                  "ds-unit-6-completion-review"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "terms": 3,
+                  "figure": 2,
+                  "example": 5,
+                  "callout": 8,
+                  "table": 2,
+                  "formula": 2,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "derivation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 2,
+                  "theorem": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 15
+              },
+              {
+                "id": "ds-collision-resolution-chaining-probing",
+                "number": "7.2",
+                "title": "Collision Resolution: Chaining versus Probing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10919,
+                "readMins": 55,
+                "concepts": [
+                  "SEPARATE CHAINING on the seven-slot table — the worst walk 3, the average 1 + α",
+                  "THE OPEN-ADDRESSING REFUSAL: the eighth key probes forever — the α < 1 law witnessed",
+                  "LINEAR PROBING on m = 31 — the probe census averaging 2.0 with Omkar’s 5-probe bill",
+                  "THE PRIMARY CLUSTER of 6 — the clustering disease named; quadratic probing named honestly",
+                  "DOUBLE HASHING on the same table — the census averaging 1.53"
+                ],
+                "objectives": [
+                  "Walk the chains on the seven-slot table: Kiran’s worst-case 3-probe walk",
+                  "Witness the refusal: 15 keys into 7 slots — the eighth probes forever",
+                  "Trace the linear probe ledger on m = 31: the census, the cluster, the bill",
+                  "Trace the double-hash ledger: the same keys averaging 1.53",
+                  "Compare the disciplines on one plate: chaining, linear, double"
+                ],
+                "prerequisites": [
+                  "ds-hash-functions-direct-address"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 25,
+                  "terms": 1,
+                  "callout": 5,
+                  "figure": 2,
+                  "table": 6,
+                  "algorithm": 3,
+                  "derivation": 1,
+                  "formula": 3,
+                  "example": 5,
+                  "equation": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-load-factor-arithmetic-rehashing",
+                "number": "7.3",
+                "title": "The Load-Factor Arithmetic and Rehashing",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10997,
+                "readMins": 55,
+                "concepts": [
+                  "THE LOAD FACTOR α = n/m — 15/31 ≈ 0.48, the honest half-full register",
+                  "THE PROBE-COST FORMULA 1/(1 − α) ≈ 1.94 — the witnesses ride the bound",
+                  "The chaining bill 1 + α — 3.14 over-full, 1.48 grown",
+                  "REHASHING 7 → 31 — every key re-seated once, the honest slot-25 census",
+                  "The growth law: the amortized honesty keeps every insert O(1) on average"
+                ],
+                "objectives": [
+                  "Compute the load factor on both tables: 15/7 ≈ 2.14 and 15/31 ≈ 0.48",
+                  "Price the unsuccessful search at the bound 1/(1 − α) ≈ 1.94",
+                  "Walk the rehash: 15 re-seats, the census before and after",
+                  "Name the honest census: 10 of 31 slots used, the longest chain still 3",
+                  "Charge the rehash amortized across the inserts that caused it"
+                ],
+                "prerequisites": [
+                  "ds-collision-resolution-chaining-probing"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 5,
+                  "formula": 1,
+                  "callout": 8,
+                  "figure": 2,
+                  "terms": 1,
+                  "example": 4,
+                  "equation": 2,
+                  "derivation": 1,
+                  "table": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "warn": 1,
+                  "theorem": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 7
+              },
+              {
+                "id": "ds-unit-7-completion-review",
+                "number": "7.R",
+                "title": "Unit 7 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15158,
+                "readMins": 76,
+                "concepts": [
+                  "The unit recited: 3 content seats + the review — the O(1)-honest unit",
+                  "The concept map: the promise → the hash function → the collision discipline → the load-factor law → the growth",
+                  "The witnesses re-run: every engine-pinned number walked again",
+                  "The craft census: hash-function identification, probe traces, the α arithmetic",
+                  "The cost table updated: ten structures priced, array through hash"
+                ],
+                "objectives": [
+                  "Re-run the direct-address waste and the m = 7 census",
+                  "Re-run the birthday census and the open-addressing refusal",
+                  "Re-run both probe ledgers: the 2.0 cluster against the 1.53 spread",
+                  "Re-run the α arithmetic and the rehash walk",
+                  "Name the ch.8 doorstep: graphs — the matrix against the list, DFS/BFS, union-find"
+                ],
+                "prerequisites": [
+                  "ds-hash-functions-direct-address",
+                  "ds-collision-resolution-chaining-probing",
+                  "ds-load-factor-arithmetic-rehashing"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 27,
+                  "terms": 1,
+                  "table": 6,
+                  "callout": 4,
+                  "example": 10,
+                  "figure": 2,
+                  "formula": 5,
+                  "algorithm": 3,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 4,
+                  "L3": 4
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 14
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 48202
           },
           {
             "number": 8,
@@ -89277,14 +89520,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 645,
-      "totalLines": 636649,
+      "srcFilesTracked": 646,
+      "totalLines": 640819,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 593902,
+        "src/data/library (content model + books)": 598072,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -165097,35 +165340,247 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "75f17ca35934b5b3cbd31af14b5275071166735b",
+      "short": "75f17ca3",
+      "date": "2026-12-12 06:08",
+      "message": "cs-author: ds ch.6 'Heaps and Priority Queues' CLOSED COMPLETE 4-of-4 — the debt-paying chapter: ch.4's O(n) waitlist promise kept, the book stands 6 of 9 — 6.1 The Heap Property and Array Encoding (10,229 words — the monsoon waitlist census with Indrayani 96 at the emergency, the heap property both dialects with the five-family audit, the array encoding kept from ch.5's B07, the leaf band 6..10, the height law), 6.2 Sift Up, Sift Down, Build-Heap (11,261 words — Kiran 91's 2-swap insert over Jayant and Bhaskar, Indrayani 96's serve with Jayant to the root and Kiran landing where she stood, the 7-swap bottom-up build against the naive 8, the honest O(n) derivation, the heapsort hand-off to Algorithms), 6.3 The Priority Queue in Practice (11,725 words — the ADT census with change-priority, the scan-10-against-2-swaps improvement census, Harsh 31-to-92's 2-swap promotion, the OS ready-queue and Dijkstra cross-references, the after-state register), 6.R the Unit 6 Completion Review (15,210 words, 14 exercises — every witness re-run, the nine-structure cost table with the O(n) debt paid, the ch.7 birthday doorstep); quiz keys [0,0,1,2,4]/[1,0,0,2,3]/[2,0,0,1,3]/[4,0,0,1,2] banked-disjoint near-permutations against the 218-tuple ledger (the first chapter on one-repeat keys — no free full permutations remain in the banked set); verify-cs-ds-ch06 2937/0 ALL GREEN (Z4: 16 SVGs / 1,579 hex calls all DLD slate), scan_cs61 ALL CLEAN, scoped tsc 0 (three TS2554 arity errors in seat 6R's insert-drill builder caught and fixed at the part source), lint 0, lib:pack PASS 788 lessons (+4 exactly; the OOM'd first attempt re-run clean — the pack-law catch: the e2e that rode the stale database failed wholesale until the fresh pack landed), exam-coverage 770/770 (shelf census 1,267 held), e2e-cs61 ALL PASS 4 light + 2 dark on prod-standalone with the live quiz 5/5 on all four seats; all four agent seats ALL GREEN FIRST-TRY; pointer -> RUN 62 ds ch.7 'Hash Tables' (the CLRS ch.11 extract already banked)",
+      "filesChanged": 27,
+      "insertions": 9738,
+      "deletions": 59,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 17,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 545,
+          "del": 33
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds61-a.ts",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds61-b.ts",
+          "add": 189,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds61-c.ts",
+          "add": 373,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds62-a.ts",
+          "add": 565,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds62-b.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds62-c.ts",
+          "add": 323,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds63-a.ts",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds63-b.ts",
+          "add": 270,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds63-c.ts",
+          "add": 440,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds6R-a.ts",
+          "add": 525,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds6R-b.ts",
+          "add": 264,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/part-ds6R-c.ts",
+          "add": 408,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds6.py",
+          "add": 227,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs61.sh",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs61.py",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs61.py",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch06.ts",
+          "add": 296,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds6.ts",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 8,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-06.ts",
+          "add": 4181,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch06.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "84e78f558f2317aaea648d183302632cc9eab020",
+      "short": "84e78f55",
+      "date": "2026-12-12 06:11",
+      "message": "cs: RUN 62 bank — ds ch.7 'Hash Tables' (the O(1)-honest chapter): the CLRS ch.11 extract moved into the ch.7 bank (printed 257-285 = PDF 277-305, 1,316 lines); pins_ds7.py 35/35 ALL GREEN with OUR OWN hash simulators on the PNR roster (THE DIRECT-ADDRESS WITNESS: 49,752 slots for 15 passengers — the one-probe promise priced with its waste; THE DIVISION CENSUS on m = 7: slots 0/2/6 hold chains of three, slots 3/5 pairs, slots 1/4 lone keys — 5 of 7 collide, Kiran third in slot 0; THE BIRTHDAY CENSUS: 23 people at 50.7%; THE OPEN-ADDRESSING REFUSAL: 15 keys into 7 slots probes forever past the seventh — the alpha < 1 law witnessed; THE LINEAR PROBE LEDGER on m = 31: the census averaging 2.0 with Omkar's 5-probe bill and THE PRIMARY CLUSTER of 6; THE DOUBLE-HASH LEDGER: the same 15 keys averaging 1.53; the load factor 15/31 = 0.48 with the probe-cost bound 1/(1-alpha) = 1.94; REHASHING 7 -> 31 with the honest slot-25 chain of three still standing — the birthday honesty: the guarantees are on average, not per slot); the four quiz keys [0,1,0,3,4]/[1,2,0,4,0]/[2,0,3,0,4]/[3,1,4,0,0] near-permutations banked-disjoint against the 222-tuple ledger; COMMON_SPEC + four seat specs (7.1 hash functions, 7.2 collision resolution, 7.3 the load-factor arithmetic, 7.R the review); book.ts ch.7 TOC repaired (Unit 7 Completion Review appended, shelf census 1,267 -> 1,268, exam-coverage 770/770 on the bumped pin)",
+      "filesChanged": 11,
+      "insertions": 1641,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/clrs3e-ch11-hash-tables.txt",
+          "add": 1317,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/pins-ds7.txt",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/spec-ds71.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/spec-ds72.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/spec-ds73.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch07-wip/spec-ds7R.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds7.py",
+          "add": 184,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 169,
+    "chaptersWritten": 170,
     "chaptersInProgress": 0,
-    "lessonsWritten": 788,
-    "wordsAuthored": 5906963,
-    "termsDefined": 7674,
-    "quizItems": 3940,
-    "exerciseQuestions": 8695,
+    "lessonsWritten": 792,
+    "wordsAuthored": 5955165,
+    "termsDefined": 7718,
+    "quizItems": 3960,
+    "exerciseQuestions": 8726,
     "blockTotals": {
-      "para": 18439,
-      "callout": 5202,
-      "heading": 5284,
-      "list": 829,
-      "terms": 1151,
+      "para": 18535,
+      "callout": 5227,
+      "heading": 5306,
+      "list": 832,
+      "terms": 1157,
       "image": 75,
-      "equation": 1044,
-      "figure": 2539,
-      "derivation": 1346,
-      "table": 1737,
-      "example": 3098,
-      "quiz": 788,
-      "exercises": 792,
-      "formula": 2412,
-      "algorithm": 506,
+      "equation": 1048,
+      "figure": 2547,
+      "derivation": 1350,
+      "table": 1754,
+      "example": 3122,
+      "quiz": 792,
+      "exercises": 796,
+      "formula": 2423,
+      "algorithm": 514,
       "glossary": 2,
       "definition": 2
     }

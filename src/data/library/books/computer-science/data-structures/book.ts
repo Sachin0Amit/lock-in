@@ -1,3 +1,4 @@
+import { chapter7 } from './ch-07'
 import { chapter6 } from './ch-06'
 import { chapter5 } from './ch-05'
 import { chapter4 } from './ch-04'
@@ -9,11 +10,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-6 COMPLETE ('The Organisation of Data', 'Arrays
+ * STATUS: IN PROGRESS — ch.1-7 COMPLETE ('The Organisation of Data', 'Arrays
  *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees', 'Heaps and
- *   Priority Queues' — CS RUN 61, 2026-12-12, whole-chapter 4-of-4, the
- *   debt-paying chapter: ch.4's O(n) waitlist promise kept). Chapters 7-9
- *   planned. Lesson ids use the `ds-` prefix (verified unused across all
+ *   Priority Queues', 'Hash Tables' — CS RUN 62, 2026-12-12, whole-chapter
+ *   4-of-4, the O(1)-honest chapter: the roster found in one probe). Chapters
+ *   8-9 planned. Lesson ids use the `ds-` prefix (verified unused across all
  *   existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
@@ -53,21 +54,7 @@ const chapters: Chapter[] = [
   chapter4,
   chapter5,
   chapter6,
-  {
-    number: 7,
-    slug: 'hash-tables',
-    title: 'Hash Tables',
-    summary:
-      'Direct addressing grown up: hash functions and the division/multiplication practice, collision resolution (separate chaining versus open addressing — linear and quadratic probing, double hashing), the load-factor arithmetic with the probe-cost formulas, and rehashing as honest growth.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Hash Functions: the Direct-Address Growth',
-      'Collision Resolution: Chaining versus Probing',
-      'The Load-Factor Arithmetic and Rehashing',
-      'Unit 7 Completion Review',
-    ],
-  },
+  chapter7,
   {
     number: 8,
     slug: 'graphs-and-sets',

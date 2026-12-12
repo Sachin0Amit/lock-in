@@ -1716,3 +1716,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/tsconfig.ds-ch06.json
 !/scripts/ledger_cs61.py
 !/scripts/pins_ds7.py
+!/scripts/scan_cs62.py
+!/scripts/wordcheck-ds7.ts
+!/scripts/assemble_ds7.py
+!/scripts/verify-cs-ds-ch07.ts
+!/scripts/e2e-cs62.sh
+!/tsconfig.ds-ch07.json
