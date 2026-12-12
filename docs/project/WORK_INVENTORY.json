@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 16:51:18 (Asia/Kolkata)",
+  "generated": "2026-12-13 01:26:16 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -31390,7 +31390,8 @@
               "Correctness Reasoning: Induction and Invariants",
               "Computational Thinking: Decompose, Pattern, Abstract",
               "Modeling: from Story to Structure",
-              "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables"
+              "Expressing Algorithms: Pseudocode, Flowcharts, Trace Tables",
+              "Unit 1 Completion Review"
             ],
             "lessons": [],
             "words": 0
@@ -78006,28 +78007,395 @@
         "discipline": "chemistry",
         "level": "Class 11-12 + competitive → university doorway",
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 0,
+        "chaptersWritten": 1,
         "chapters": [
           {
             "number": 1,
             "slug": "thermochemical",
             "title": "Chemical Thermodynamics",
-            "summary": "The first law’s chemistry dress — internal energy, enthalpy and the reaction ledger; Hess’s law as the path independence of state functions; entropy introduced with the second law’s direction; Gibbs energy as the spontaneity engine — the free-energy arithmetic worked through.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Enthalpy Ledger",
-              "Hess’s Craft",
-              "Entropy’s Direction",
-              "The Gibbs Engine",
-              "Thermochemistry: Heat Capacities and Reaction Enthalpies",
-              "Thermodynamics",
-              "Reactivity 1.1 Measuring Enthalpy Change"
+            "summary": "The first law’s chemistry dress — the U/q/w ledger with its piston signatures and the ΔH–ΔU bridge; Hess’s path-independent craft worked through formation and combustion cycles; entropy as the direction bookkeeper with the phase and reaction censuses; Gibbs energy as the spontaneity engine with the limestone flip and the K bridge; and the heat-capacity register that sizes every heat in the first place.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-enthalpy-ledger",
+                "number": "1.1",
+                "title": "The Enthalpy Ledger",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7438,
+                "readMins": 37,
+                "concepts": [
+                  "first law of energetics",
+                  "system and surroundings",
+                  "internal energy",
+                  "heat and work as path entries",
+                  "expansion work",
+                  "reversible isothermal expansion",
+                  "enthalpy",
+                  "state functions",
+                  "standard state",
+                  "the ΔH–ΔU bridge",
+                  "calorimetry registers"
+                ],
+                "objectives": [
+                  "Post every energy change through the two-door ledger ΔU = q + w with the book’s sign conventions, and reproduce the pinned witness q = +701 J, w = −394 J → ΔU = +307 J",
+                  "Compute expansion work in all three registers — vacuum (w = 0), constant external pressure (w = −pₑₓ ΔV) and reversible isothermal (w = −2.303 nRT log(Vf/Vi)) — converting L·atm and L·bar to joules honestly",
+                  "Separate state functions (U, H, P, T) from path entries (q, w) and explain why the same volume change can bill three different works",
+                  "Define H = U + pV and use ΔH = qp at constant pressure as the chemist’s heat ledger, including standard states at 1 bar and 298 K",
+                  "Run the Δng census (gas moles only) across the ΔH–ΔU bridge and reproduce the pinned conversions 41.00 → 37.904, 44.01 → 41.53 and −742.7 → −743.9 kJ/mol",
+                  "Choose the measuring instrument honestly — bomb (ΔU) versus coffee-cup (ΔH) — and state what each actually reports"
+                ],
+                "prerequisites": [
+                  "fchem-mole-ledger",
+                  "fchem-octet-rule"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 39,
+                  "image": 1,
+                  "figure": 3,
+                  "callout": 6,
+                  "example": 3,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-hesss-craft",
+                "number": "1.2",
+                "title": "Hess’s Craft",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7243,
+                "readMins": 36,
+                "concepts": [
+                  "Hess’s law of constant heat summation",
+                  "path independence of enthalpy",
+                  "standard enthalpy of formation",
+                  "the zero census of elements in standard states",
+                  "enthalpy of combustion cycles",
+                  "bond enthalpy estimates and averages",
+                  "atomisation enthalpies",
+                  "flip-and-scale equation algebra"
+                ],
+                "objectives": [
+                  "State Hess’s law from the route-blindness of enthalpy and justify it as a corollary of the first law",
+                  "Run the formation register: define ΔfH, apply the zero census to elements in their standard states, and compute reaction enthalpies as the formation sums of products minus reactants",
+                  "Derive formation enthalpies the calorimeter cannot measure directly — benzene +48.51, methane −74.8, ethanol −277.69 kJ/mol — by cycling combustion data through Hess’s law",
+                  "Verify a register with the forward check: rebuild a combustion enthalpy from formation sums and confirm the exact match (−890.3 kJ/mol for methane)",
+                  "Price bonds honestly: estimate reaction enthalpies from average bond enthalpies (−241 vs the table’s −241.8 kJ/mol for steam formation) and extract average bond strengths from atomisation enthalpies (416.25 kJ/mol for C–H)",
+                  "Execute the four-step exam craft: write the target, arrange the data equations, flip-and-scale with sign discipline, sum and check"
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "fchem-covalent-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 38,
+                  "image": 1,
+                  "callout": 6,
+                  "table": 3,
+                  "example": 4,
+                  "figure": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 3,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-entropys-direction",
+                "number": "1.3",
+                "title": "Entropy’s Direction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7623,
+                "readMins": 38,
+                "concepts": [
+                  "entropy",
+                  "second law",
+                  "spontaneous change",
+                  "microstate census",
+                  "standard molar entropy",
+                  "phase-change entropy",
+                  "reaction entropy change",
+                  "surroundings share",
+                  "third law"
+                ],
+                "objectives": [
+                  "State the second law in its ledger form — a process runs only when the system-plus-surroundings census widens — and show why the first law alone cannot supply direction",
+                  "Read S° tables as particle censuses: predict the ordering diamond < graphite, H₂O(l) < H₂O(g), He < Ne, and the gas ladder H₂ < N₂ < O₂ from rigidity, phase, mass and complexity",
+                  "Compute phase entropies from ΔH/T at the transition temperature (fusion 6030/273 = 22.1, vapourisation 41000/373 = 109.9 J K⁻¹ mol⁻¹) and explain the five-fold census gap between them",
+                  "Compute reaction entropies ΔS_r = Σν·S(products) − Σν·S(reactants) for methane combustion (−242.8) and ammonia formation (−198.1) and connect each sign to the gas-mole census",
+                  "Run the universe ledger ΔS_total = ΔS_sys + ΔS_surr on the iron-oxidation witness and the reversible expansion, and preview ΔG = ΔH − TΔS as the ledger’s compressed form",
+                  "State the third law S(0 K, perfect crystal) = 0 and use it to explain why entropies are absolute while enthalpies are differences"
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "fchem-particulate-nature"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "image": 1,
+                  "para": 37,
+                  "callout": 7,
+                  "figure": 3,
+                  "table": 1,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 2,
+                  "definition": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-the-gibbs-engine",
+                "number": "1.4",
+                "title": "The Gibbs Engine",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6555,
+                "readMins": 33,
+                "concepts": [
+                  "Gibbs energy",
+                  "spontaneity",
+                  "the quadrant map",
+                  "flip temperature",
+                  "the equilibrium bridge",
+                  "standard formation Gibbs energy",
+                  "thermodynamics versus kinetics",
+                  "maximum non-expansion work"
+                ],
+                "objectives": [
+                  "Define Gibbs energy as the one temperature-tagged number that weighs the enthalpy and entropy drivers together, ΔG = ΔH − TΔS, and read its sign as a verdict",
+                  "Classify any reaction onto the quadrant map from the signs of ΔH and ΔS, and compute the flip temperature T = ΔH/ΔS for the two temperature-divided cards",
+                  "Work the limestone decomposition completely — ΔH +178.3 kJ mol⁻¹, ΔS +160.6 J K⁻¹ mol⁻¹, ΔG(298) +130.4 kJ mol⁻¹ by two agreeing routes, flip ≈ 1110 K",
+                  "Run the equilibrium bridge both directions: ΔG° = −2.303 RT log K, with the ozone witness (+163 kJ mol⁻¹ from Kp 2.47 × 10⁻²⁹) and the Problem 5.13 witness (K = 2.4 × 10² from ΔG° −13.6)",
+                  "Use the ΔfG° formation table honestly — elements carry zero, products minus reactants, and the result must agree with the ΔH − TΔS engine within table rounding",
+                  "Separate the two registers a ΔG verdict touches: direction (thermodynamics, settled once) and speed (kinetics, a different chapter entirely)"
+                ],
+                "prerequisites": [
+                  "pchem-hesss-craft",
+                  "pchem-entropys-direction"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 36,
+                  "callout": 7,
+                  "figure": 3,
+                  "table": 1,
+                  "image": 1,
+                  "example": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-thermochemistry-ledger",
+                "number": "1.5",
+                "title": "Thermochemistry: Heat Capacities and Reaction Enthalpies",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9010,
+                "readMins": 45,
+                "concepts": [
+                  "heat capacity",
+                  "molar and specific registers",
+                  "calorimetry",
+                  "coffee-cup versus bomb calorimeter",
+                  "ΔH and ΔU registers",
+                  "Cp − Cv = R bridge",
+                  "reaction enthalpy from formation sums",
+                  "the freezing path",
+                  "combustion enthalpies",
+                  "kJ per gram fuel census"
+                ],
+                "objectives": [
+                  "Read the two heat-capacity registers — molar J mol⁻¹ K⁻¹ and specific J g⁻¹ K⁻¹ — and convert between them through the molar mass (75.3 ÷ 18.015 = 4.18 for water)",
+                  "Run the calorimetry law both ways: $q = nC\\Delta T$ with molar registers (the aluminium 1067 J witness) and $q = mc\\Delta T$ with specific ones (the 250 g water 7845 J witness)",
+                  "Decide which calorimeter answers which question: the coffee-cup at constant pressure reads ΔH, the bomb at constant volume reads ΔU, and ΔH = ΔU + ΔngRT links the two",
+                  "Price a bomb-calorimeter measurement honestly: calibrate by C, scale per mole, and keep the toy arithmetic (−248.4 kJ/mol) clearly labelled apart from the real register (−393.5 kJ/mol, a 1.58 K rise on the same vessel)",
+                  "Use the bridge Cp − Cv = R = 8.314 J mol⁻¹ K⁻¹ for ideal gases and say WHY the constant-pressure register must be the bigger one",
+                  "Total multi-step enthalpy paths (the −7151 J freezing ladder) and convert combustion registers into kJ per gram for the fuel census (45.8, 29.7, 15.6)"
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 39,
+                  "table": 1,
+                  "callout": 8,
+                  "figure": 3,
+                  "image": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-unit-1-review",
+                "number": "1.R",
+                "title": "Unit 1 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 5552,
+                "readMins": 28,
+                "concepts": [
+                  "the five-station arc",
+                  "state functions versus path functions",
+                  "Hess additivity re-run",
+                  "entropy as direction",
+                  "the Gibbs flip temperature",
+                  "calorimetry receipts",
+                  "the craft census",
+                  "honest hand-offs"
+                ],
+                "objectives": [
+                  "Re-run the chapter’s flagship witnesses cold: $\\Delta U = 701 - 394 = +307$ J, the three expansion works (0 / −810.6 / −3988 J), $\\Delta_f H$(C₆H₆,l) = +48.51 kJ mol⁻¹ endothermic, $\\Delta_f H$(CH₄) = −74.8, the bond estimate −241 against −241.8, and the freezing path −7151 J",
+                  "Read the law table as a tool bench: for each law (first law, Hess, second law, Gibbs, Cp − Cv = R) state its formula, what it computes, and the honest caveat that trims it",
+                  "Re-run the Gibbs mini-cycle on pinned limestone numbers: ΔH +178.3, ΔS +160.6, ΔG(298) +130.4, flip 1110 K — and cross-check through the ΔfG table at +131.4",
+                  "Match exam question shapes to tools in the craft census — state function, route, direction, spontaneity, heat size — each with its pinned witness and its caveat",
+                  "Name the honest hand-offs: equilibrium owns the Q register, kinetics owns speed, and the advanced fold reopens the books at the graduate register"
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "pchem-hesss-craft",
+                  "pchem-entropys-direction",
+                  "pchem-the-gibbs-engine",
+                  "pchem-thermochemistry-ledger"
+                ],
+                "sources": [
+                  "ncert-class11-chem-thermo",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 25,
+                  "table": 3,
+                  "callout": 5,
+                  "figure": 3,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 2,
+                  "historical": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 43421
           },
           {
             "number": 2,
@@ -90058,21 +90426,25 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 648,
-      "totalLines": 650506,
+      "srcFilesTracked": 651,
+      "totalLines": 656276,
       "byArea": {
-        "src/app (routes, pages)": 2695,
+        "src/app (routes, pages)": 3001,
         "other": 16696,
-        "src/components/library (reader platform)": 7028,
+        "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 607759,
+        "src/data/library (content model + books)": 611653,
         "src/hooks": 214,
         "src/lib": 10669
       },
       "libraryComponents": [
         {
           "file": "highlight-layer.tsx",
-          "lines": 1625
+          "lines": 1630
+        },
+        {
+          "file": "sticky-layer.tsx",
+          "lines": 1336
         },
         {
           "file": "blocks.tsx",
@@ -90088,7 +90460,7 @@
         },
         {
           "file": "lesson-view.tsx",
-          "lines": 461
+          "lines": 475
         },
         {
           "file": "graph-it.tsx",
@@ -90117,6 +90489,10 @@
         {
           "file": "highlight-dom.ts",
           "lines": 226
+        },
+        {
+          "file": "sticky-store.ts",
+          "lines": 215
         },
         {
           "file": "glossary-view.tsx",
@@ -166675,33 +167051,645 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "7bff7ca325bfc4bbe9766c47900d2dc4912dafe6",
+      "short": "7bff7ca3",
+      "date": "2026-12-12 11:21",
+      "message": "cs-author: ds ch.9 'The Synthesis and the Doorstep' CLOSED COMPLETE 4-of-4 AND THE DATA STRUCTURES BOOK IS COMPLETE — 9 of 9 chapters, 40 lessons, 437,884 words, the status flipped to 'complete' — 9.1 The Structure Map with Costs (12,192 words — every shipped witness re-priced on the cost plate: the array's base+144 and 67 shifts, the list's 4-hop walk, the ring's (7+1) mod 8 = 0, the fares 104/64, the spine 14 against the median-first 3 with Kiran 11-vs-4, the AVL height-4 build under the 1.44 fence, the heap's 2-swap serve, the 49,752-slot waste, the ledgers 2.0/1.53, the handshake 22 = 2E; THE TWO PRICES theorem; the nine-row choice table; the growth census), 9.2 The Craft Census (10,553 words — the twelve trace families re-censed with chapter origins, the fresh drills law, the four-week revision ladder, the two registers), 9.3 The Doorstep: Algorithms Rides the Structures (11,256 words — heapsort as the serve repeated, Dijkstra's frontier, Kruskal's refusal as the flood's 6+1, the red-black cousin, the four cross-shelf doors, the engineering census as the one-sentence arc), 9.R the Unit 9 Completion Review — THE BOOK'S FINAL LESSON (15,995 words, 13 exercises — the whole-book concept map of nine stations and eight named edges, every flagship witness from the 9-probe walk to the union ledger re-run on the synthesis plate, THE CLOSE); quiz keys [0,0,1,3,2]/[1,0,3,2,0]/[2,0,0,1,4]/[4,0,0,1,3] banked-disjoint near-permutations against the 231-tuple ledger; verify-cs-ds-ch09 2492/0 ALL GREEN, scan_cs64 ALL CLEAN, scoped tsc 0, lint 0, lib:pack PASS 801 lessons (the book's 40 all served), exam-coverage 770/770 (shelf census 1,270 held), e2e-cs64 ALL PASS 4 light + 2 dark on prod-standalone with the live quiz 5/5 on all four seats; THE STORAGE LAW: the CLRS PDF deleted at the close; THE OWNER'S DIRECTIVE SERVED IN FULL: 'pause dbms and start authoring data structure book and finish it completely' — nine runs (56-64), ch.1 through the close, the whole book pushed chapter by chapter; pointer -> THE SHELF CONTINUES (resume DBMS at 3 of 10)",
+      "filesChanged": 13,
+      "insertions": 5291,
+      "deletions": 63,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 18,
+          "del": 2
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 505,
+          "del": 34
+        },
+        {
+          "path": "scripts/assemble_ds9.py",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs64.sh",
+          "add": 155,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs64.py",
+          "add": 136,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch09.ts",
+          "add": 291,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 8,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-09.ts",
+          "add": 3907,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "cab792d6051cc5e02ecec89ffe817a38e95d7cd6",
+      "short": "cab792d6",
+      "date": "2026-12-12 12:10",
+      "message": "cs: algorithms ch.1 bank — CLRS 3e ch.1-2 (the Drive census row cs-22 recorded honestly as the third edition) + Skiena 3e ch.1 extracted (pp.26-63 + pp.20-47, 3,925 lines banked), pins engine ALL GREEN 31/31 with OUR OWN shelf hunt (linear 16 versus halving 5), the two-laptop technology pricing (10^9-vs-10^8 steps/s, the four-orders-of-magnitude verdict), the witness-array insertion walk (12 comparisons / 10 shifts), the 30031 composite audit (59 x 509 — the honest N+1 wording lesson), the grid-city counterexample (optimal 46 versus nearest-neighbour 58, brute-forced over all 120 tours), the film festival (4-of-8 earliest-end against the 2-film longest trap), the exam-clash graph (two triangles, three slots forced) and the engine-generated trace table (best 88 at position 5), COMMON_SPEC + six seat specs (1.1 the algorithm idea, 1.2 correctness, 1.3 computational thinking, 1.4 modeling, 1.5 the expression layer, 1.R review); book.ts ch.1 TOC repaired (Unit 1 Completion Review appended); the quiz keys re-pinned after 7 first-guess collisions against the 119 banked + the 5 reserved OS ch.7 tuples (1.1 [0,3,2,1,4] / 1.2 [1,4,2,3,0] / 1.3 [2,3,0,1,4] / 1.4 [3,4,2,1,0] / 1.5 [4,1,2,0,3] / 1.R [2,4,3,1,0])",
+      "filesChanged": 14,
+      "insertions": 4433,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/COMMON_SPEC.md",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/clrs-ch1-2-ref.txt",
+          "add": 2504,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/pins-alg1.txt",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/skiena-ch1-ref.txt",
+          "add": 1423,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg11.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg12.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg13.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg14.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg15.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg1R.md",
+          "add": 23,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_alg1.py",
+          "add": 247,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/algorithms/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "da9f4460f6e724c0dccbdbf7625c1b70c0cacae1",
+      "short": "da9f4460",
+      "date": "2026-12-12 12:12",
+      "message": "merge: FIRST-SHIPPED-STANDS — the parallel fire's line (191 commits: OS ch.7-10 complete, DBMS ch.1-3 paused at 3/10, THE DATA STRUCTURES BOOK COMPLETE 9 chapters 40 lessons 437,884 words, plus the physics/eng/lang/hss/chemistry/exam-gap/figures lanes) merges with this lane's algorithms ch.1 bank (unpushed, local only); shared-ledger conflicts resolved by UNION",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "86f3d24e7db437181683bfe320fac482b722dcd8",
+      "short": "86f3d24e",
+      "date": "2026-12-12 12:14",
+      "message": "cs: RUN 65 algorithms ch.1 bank reconciled on the merged line — FIRST-SHIPPED-STANDS merge da9f4460 (the 191-commit parallel era: OS ch.7-10 COMPLETE, the JAVA BOOK COMPLETE 9 chapters 38 lessons RUNs 46-54, THE DATA STRUCTURES BOOK COMPLETE 9 chapters 40 lessons 437,884 words RUNs 56-64, DBMS paused at 3 of 10) landed over this lane's stale local store; the bank re-verified on the true tree: the quiz bank is now 235 tuples (CF 38 + DLD 52 + OS 47 + DS 40 + DBMS 20 + Java 38 — 233 distinct, the distinct-digit space EXHAUSTED, the near-permutation era opens) and all six keys RE-PINNED near-permutations after 5 collisions against the 119-only scan (1.1 [0,2,4,0,1] / 1.2 [1,0,2,4,0] / 1.3 [4,1,2,3,1] / 1.4 [3,4,0,2,3] / 1.5 [2,4,3,0,2] / 1.R [1,3,0,1,4]); pins_alg1 re-run ALL GREEN 31/31; the run honestly renumbered 40 -> 65 per the remote's sequence; exam-coverage census 1,270 -> 1,271 on the appended Unit 1 review (770/770); the CS pointer re-pointed: the ALGORITHMS BOOK is the active lane per the 2026-12-12 owner directive 'pause dbms and start authoring algorithm book and finish it completely', DBMS stays paused at 3 of 10",
+      "filesChanged": 11,
+      "insertions": 33,
+      "deletions": 35,
+      "files": [
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/COMMON_SPEC.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/pins-alg1.txt",
+          "add": 4,
+          "del": 5
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg11.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg12.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg13.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg14.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg15.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/spec-alg1R.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/pins_alg1.py",
+          "add": 16,
+          "del": 17
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "4e1fb76ac5ce64f5435bd21e5c055a00f318535f",
+      "short": "4e1fb76a",
+      "date": "2026-12-12 12:18",
+      "message": "elab: docs law banked FIRST (per the owner's 2026-12-12 directive) — RUN_PROTOCOL amendment 17 (the plain-reader law + the elaboration pass), the same bar into BOOK_FORMAT + TOC_LESSON_GUIDE, ELABORATION_POINTER.json seeded (29 written books / 172 chapters in registry order, fm ch.1 first) + the elab-gate/build_elab_pointer tools",
+      "filesChanged": 8,
+      "insertions": 757,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/BOOK_FORMAT.md",
+          "add": 32,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ELABORATION_POINTER.json",
+          "add": 374,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 16,
+          "del": 1
+        },
+        {
+          "path": "docs/project/TOC_LESSON_GUIDE.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/build_elab_pointer.py",
+          "add": 143,
+          "del": 0
+        },
+        {
+          "path": "scripts/elab-gate.py",
+          "add": 170,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5a83f3e764bfa8be0350db7c08ba9d6a0dde18e2",
+      "short": "5a83f3e7",
+      "date": "2026-12-12 12:22",
+      "message": "Revert \"elab: docs law banked FIRST (per the owner's 2026-12-12 directive) — RUN_PROTOCOL amendment 17 (the plain-reader law + the elaboration pass), the same bar into BOOK_FORMAT + TOC_LESSON_GUIDE, ELABORATION_POINTER.json seeded (29 written books / 172 chapters in registry order, fm ch.1 first) + the elab-gate/build_elab_pointer tools\"",
+      "filesChanged": 8,
+      "insertions": 1,
+      "deletions": 757,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 0,
+          "del": 2
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 0,
+          "del": 9
+        },
+        {
+          "path": "docs/project/BOOK_FORMAT.md",
+          "add": 0,
+          "del": 32
+        },
+        {
+          "path": "docs/project/ELABORATION_POINTER.json",
+          "add": 0,
+          "del": 374
+        },
+        {
+          "path": "docs/project/RUN_PROTOCOL.md",
+          "add": 1,
+          "del": 16
+        },
+        {
+          "path": "docs/project/TOC_LESSON_GUIDE.md",
+          "add": 0,
+          "del": 11
+        },
+        {
+          "path": "scripts/build_elab_pointer.py",
+          "add": 0,
+          "del": 143
+        },
+        {
+          "path": "scripts/elab-gate.py",
+          "add": 0,
+          "del": 170
+        }
+      ]
+    },
+    {
+      "sha": "d68df2be2524a8ec80ac2ef1c80d12cfa6f3ef51",
+      "short": "d68df2be",
+      "date": "2026-12-12 12:22",
+      "message": "elab: IDEA DROPPED by owner directive — the Phase A bank reverted in full (amendment 17, the plain-reader bar, ELABORATION_POINTER, the elab tools)",
+      "filesChanged": 1,
+      "insertions": 6,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 6,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "02baab6bc72b502e6395bcbfce1478e4de54d212",
+      "short": "02baab6b",
+      "date": "2026-12-12 12:31",
+      "message": "library: STICKY NOTES — Ctrl+S drops an editable, resizable, image-pasting note AT THE POINTER (owner directive 2026-12-12: 'create a sticky notes feature like where every my mouse pointer is in my books there i press ctrl + s and stricky notes box appear which can be resizes etcs , i can add text , copy paste text , paste image')",
+      "filesChanged": 10,
+      "insertions": 1942,
+      "deletions": 8,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-dropped-image.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-fresh-typed.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-image-pasted.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sticky-notes.sh",
+          "add": 402,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/highlight-layer.tsx",
+          "add": 11,
+          "del": 6
+        },
+        {
+          "path": "src/components/library/lesson-view.tsx",
+          "add": 16,
+          "del": 2
+        },
+        {
+          "path": "src/components/library/sticky-layer.tsx",
+          "add": 1055,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/sticky-store.ts",
+          "add": 214,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "3c0f05d55c69b027804f5719fa38119beea016f6",
+      "short": "3c0f05d5",
+      "date": "2026-12-12 12:32",
+      "message": "WORKLOG: sticky-notes owner session record (the feature, the gates, the dev-server memory law) + the push record — d68df2be..02baab6b synced, ls-remote verified 02baab6bc72b502e6395bcbfce1478e4de54d212, the reconcile rebased clean with zero conflicts",
+      "filesChanged": 1,
+      "insertions": 5,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 5,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1ce4c5c0012a02d96fff5cc0f6633e33499c2423",
+      "short": "1ce4c5c0",
+      "date": "2026-12-12 12:47",
+      "message": "cs: RUN 65 shelter — wave 1 of the algorithms ch.1 swarm landed green through a SIXTH sandbox recycle (the bank 86f3d24e was already on GitHub; the 9 part files survived untracked, the wip directory restored by the reset; recovery: fetch + reset --hard 3c0f05d5): seats 11 (esbuild 0, ~7,833 engine-honest words, quiz [0,2,4,0,1], 5 figures), 12 (esbuild 0, ~7,844 words, quiz [1,0,2,4,0], 7 figure placements), 13 (esbuild 0, ~8,050 words, quiz [4,1,2,3,1], 5 figures) — pins_alg1 re-run ALL GREEN on the recovered tree",
+      "filesChanged": 9,
+      "insertions": 2275,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg11-a.ts",
+          "add": 289,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg11-b.ts",
+          "add": 166,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg11-c.ts",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg12-a.ts",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg12-b.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg12-c.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-a.ts",
+          "add": 207,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-b.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg13-c.ts",
+          "add": 332,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5fc10604c5634df062035ab362a8bd88de5974c2",
+      "short": "5fc10604",
+      "date": "2026-12-12 13:20",
+      "message": "cs: RUN 65 shelter — wave 2 + the scan tool: seats 14 (esbuild 0, ~8,737 readable words, quiz [3,4,0,2,3], 5 figures: the objects shelf, the film timeline, the clash graph + 2 solution), 15 (esbuild 0, ~7,698 words, quiz [2,4,3,0,2], 6 SVGs: the FLOOD-PEAK flowchart, the trace table, the symbol gallery + 3) and 1.R (landed THROUGH the gateway deadline — the agent died at the close but all three files were already written: esbuild 0, ~8,100 words, quiz [1,3,0,1,4], 17 exercise questions, 5 builders; the report lost, the census verified here); scan_cs65.py written (the scan_cs64 pattern) and run: ALL CLEAN 18 files — six seats 7,920-10,117 words, six pinned keys exact, zero corruption findings",
+      "filesChanged": 11,
+      "insertions": 2482,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-a.ts",
+          "add": 278,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-b.ts",
+          "add": 238,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg14-c.ts",
+          "add": 357,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg15-a.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg15-b.ts",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg15-c.ts",
+          "add": 345,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg1R-a.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg1R-b.ts",
+          "add": 165,
+          "del": 0
+        },
+        {
+          "path": "docs/research/algo-ch01-wip/part-alg1R-c.ts",
+          "add": 423,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs65.py",
+          "add": 133,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e54acce076f1e162cdd7569b0662a569ef12bc41",
+      "short": "e54acce0",
+      "date": "2026-12-12 16:43",
+      "message": "library: sticky notes fold-to-pin — every note at rest is a small coloured pin at its own anchor spot (14 px paper square, 26 px hit box, reflow-riding like the card it folds from); hover the pin, tap it, panel-jump it or Ctrl+S it fresh and the card unfolds IN PLACE (140 ms pop); it folds itself back automatically — a written note folds the moment it loses focus to the page (the same blur that erases empty ones), the pointer leaving an unengaged card folds it after a 300 ms grace, and nothing folds while the pad is focused, a drag/resize rides or a tap/jump lease runs; a reload greets every note as the pin. presence rides bubbling pointerover/out with a relatedTarget containment check (a card mounting under a stationary pointer never gets an enter tracked, so React's leave would never fire — the pin's unfold seeds the presence instead); card blur moved to the card root so header-button focus counts as inside; a press-anywhere-in-card guard plus preventDefault on the header/grip keep a grab from reading as focus-lost-to-page (which would fold mid-gesture and erase an empty note under the grabbing hand); the panel jumps through a window sn-open event (owner directive 2026-12-12: 'it should automatically get minimised and should show when i hover over it minimised icon should be samall and there only when i hover over it it should show or get opened')",
+      "filesChanged": 7,
+      "insertions": 601,
+      "deletions": 11,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sticky-fold.sh",
+          "add": 130,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sticky-leave.sh",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "src/app/globals.css",
+          "add": 81,
+          "del": 0
+        },
+        {
+          "path": "src/components/library/sticky-layer.tsx",
+          "add": 291,
+          "del": 11
+        },
+        {
+          "path": "tsconfig.sticky.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "52c08173ec3f9cc247ffdca322ebbfe660f68664",
+      "short": "52c08173",
+      "date": "2026-12-12 16:57",
+      "message": "WORKLOG: fold-to-pin push record resolved — SYNCED 2026-12-13, one recycle after the BLOCKED note, by the owner re-sharing the PAT in chat: 5fc10604..e54acce0 pushed a clean fast-forward with zero overlap exactly as predicted, anonymous ls-remote verified e54acce076f1e162cdd7569b0662a569ef12bc41 == remote main == HEAD, tree clean, the origin/main tracking ref refreshed to HEAD; the PAT lived only inside the one-time push URL — no file, no config, no log carries it; this record commit rides the same push so the close leaves remote == local with nothing unpushed",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 172,
+    "chaptersWritten": 173,
     "chaptersInProgress": 0,
-    "lessonsWritten": 801,
-    "wordsAuthored": 6061579,
+    "lessonsWritten": 807,
+    "wordsAuthored": 6105000,
     "termsDefined": 7812,
-    "quizItems": 4005,
-    "exerciseQuestions": 8797,
+    "quizItems": 4035,
+    "exerciseQuestions": 8833,
     "blockTotals": {
-      "para": 18743,
-      "callout": 5281,
-      "heading": 5356,
+      "para": 18957,
+      "callout": 5320,
+      "heading": 5391,
       "list": 837,
       "terms": 1167,
-      "image": 75,
+      "image": 81,
       "equation": 1051,
-      "figure": 2567,
+      "figure": 2585,
       "derivation": 1359,
-      "table": 1787,
-      "example": 3169,
-      "quiz": 801,
-      "exercises": 805,
+      "table": 1798,
+      "example": 3182,
+      "quiz": 807,
+      "exercises": 811,
       "formula": 2432,
       "algorithm": 529,
       "glossary": 2,

@@ -4841,5 +4841,11 @@
   "gates": "verify-cs-ds-ch09 2492/0 ALL GREEN; scan_cs64 ALL CLEAN; scoped tsc 0; lint 0; pack 801 (+4); exam-coverage 770/770; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages",
   "state": "THE DATA STRUCTURES BOOK IS COMPLETE: 9 of 9 chapters, 40 lessons, 437,884 words, the status flipped to 'complete'",
   "bookClose": "the owner's 2026-12-11 directive served in full: 'pause dbms and start authoring data structure book and finish it completely' — the DS book opened at ch.1 on RUN 56 and closed at ch.9 on RUN 64, nine runs, five books' worth of banked quiz tuples kept disjoint (195 -> 231), the CLRS PDF deleted from temporary-references per the storage law"
+ },
+ "chemistryRun13": {
+  "date": "2026-12-13",
+  "fire": "23:35 IST chemistry lane (job 557871, trace cron-agent-loop-202612130205)",
+  "work": "CHEMISTRY RUN 13: physical-chemistry ch.1 'Chemical Thermodynamics' OPENED AND CLOSED COMPLETE 6 of 6 — the shelf's second book goes on the shelf in a single fire. Step-0 pull 4ad99f0a->52c08173 (two stale ch.4 drafts backed up zero-loss); step-(a) trim (two leak lines); reference-scan-first ground (NCERT kech105 real book + LibreTexts/Lange/Chemguide/web cross-checks, SOURCE_LOG fphys-ch01-ground); pin_check_fphys1 98/98 green pre-prose (one orchestrator pin slip caught); six-seat swarm (three empty-response deaths relaunched green; 43,421 chapter words; keys 30310/12231/03031/21030/03312/32301 banked-disjoint); the seat 1.2 agent caught the orchestrator's benzene sign slip (engine wins: +48.51 endothermic); THE TEX-ESCAPE WALL fixed at part sources (fix_fphys1_tex3.py: 377 lone backslashes doubled, the RUN 12 bug class caught by live e2e); six z-ai rasters through the double NO-WATERMARK GATE (orchestrator composites + VLM 6/6); assemble_fphys1.py -> ch-01.ts 373,284 chars + book.ts swap + STATUS IN-PROGRESS; verify-book-fphys1 102/102; gates: scoped tsc 0, lint 0 errors, pack v38 807 (+6), routes 200 x8, e2e 306 PASS/0 FAIL, SVG overlap audit 0 x6 after the five-label-defect fix cycle (the amendment-16 SMUDGE/crossing class).",
+  "pointer": "RUN 14: physical-chemistry ch.2 'Thermodynamics Advanced (the fold)' — partial molar quantities, chemical potential, activity, the phase rule."
  }
 }

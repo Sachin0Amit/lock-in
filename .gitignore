@@ -1744,3 +1744,24 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-sticky-fold.sh
 !/scripts/e2e-sticky-leave.sh
 !/tsconfig.sticky.json
+
+# CHEMISTRY RUN 13 tooling (physical-chemistry ch.1) — banked per the standing law
+!/scripts/assemble_fphys1.py
+!/scripts/verify-book-fphys1.ts
+!/scripts/fphys1_key_census.ts
+!/scripts/gen_fphys1_rasters.py
+!/scripts/wm_composites_fphys1.py
+!/scripts/fix_fphys1_tex3.py
+!/scripts/fix_fphys1_tex.py
+!/scripts/fix_fphys1_tex2.py
+!/scripts/gen_fphys1_e2e.py
+!/scripts/e2e-fphys1.sh
+!/scripts/e2e-fphys1-server.sh
+!/scripts/e2e-fphys-11.page.js
+!/scripts/e2e-fphys-12.page.js
+!/scripts/e2e-fphys-13.page.js
+!/scripts/e2e-fphys-14.page.js
+!/scripts/e2e-fphys-15.page.js
+!/scripts/e2e-fphys-1R.page.js
+!/scripts/ship_fphys1_ledgers.py
+!/scripts/wm_composites_fphys1.py

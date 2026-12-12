@@ -1,11 +1,13 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter1 } from './ch-01'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
  *
- * STATUS: PLANNED (Chemistry full-shelf planning pass, 2026-11-16) — 12 chapters /
- * 252 planned lessons, zero written. Lesson ids will use the `pchem-` prefix
- * (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13) — ch.1 'Chemical
+ * Thermodynamics' COMPLETE (6 written lessons — the RUN 13 six-seat swarm close, opened and
+ * closed in the same fire). Lesson ids use the `pchem-` prefix (verified unused across all
+ * existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
  *
@@ -15,24 +17,7 @@ import type { Book, Chapter } from '../../../types'
  * - The JEE Main + NEET 2026 syllabi (read this pass — Equilibrium, Thermodynamics, Solutions, Electrochemistry, Chemical Kinetics, States of Matter, Solid State units) as the school-competitive registers.
  */
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'thermochemical',
-    title: 'Chemical Thermodynamics',
-    summary:
-      'The first law\u2019s chemistry dress — internal energy, enthalpy and the reaction ledger; Hess\u2019s law as the path independence of state functions; entropy introduced with the second law\u2019s direction; Gibbs energy as the spontaneity engine — the free-energy arithmetic worked through.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Enthalpy Ledger',
-      'Hess\u2019s Craft',
-      'Entropy\u2019s Direction',
-      'The Gibbs Engine',
-      'Thermochemistry: Heat Capacities and Reaction Enthalpies',
-      'Thermodynamics',
-      'Reactivity 1.1 Measuring Enthalpy Change',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'thermodynamics-advanced',
@@ -240,7 +225,7 @@ export const physicalChemistry: Book = {
   discipline: 'chemistry',
   level: 'Class 11-12 + competitive → university doorway',
   description: 'The branch\u2019s full register: chemical thermodynamics with the laws\u2019 chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#4ade80', '#166534'],
   chapters,
 }
