@@ -1,7 +1,7 @@
 {
  "$schema": "./PROGRESS.schema.json",
  "project": "LockIn Library",
- "updated": "2026-12-12 (CS RUN 60: data-structures ch.5 'Trees' CLOSED COMPLETE 7-of-7 — the seven-seat chapter, 78,343 words; see csRun60) 2026-12-12 (figures lane run 36 enriched foundation-mathematics 8.5 — 1 raster + 6 solution SVGs; Pass A 8/8 DOM 0; the earlier date notes follow) 2026-12-12 (two runs landed back-to-back on the merged line: CHEMISTRY RUN 12 closed foundation-chemistry ch.5 'Chemical Bonding at First Pass' 6/6 — see chemistryRun12; EXAM-GAP RUN 14 OPENED THE LANGUAGES SHELF with hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words, the shelf's first written book (see examGapRun14))",
+ "updated": "2026-12-12 (CS RUN 61: data-structures ch.6 'Heaps and Priority Queues' CLOSED COMPLETE 4-of-4 — the debt-paying chapter, 48,425 words; see csRun61) 2026-12-12 (CS RUN 60: data-structures ch.5 'Trees' CLOSED COMPLETE 7-of-7 — the seven-seat chapter, 78,343 words; see csRun60) 2026-12-12 (figures lane run 36 enriched foundation-mathematics 8.5 — 1 raster + 6 solution SVGs; Pass A 8/8 DOM 0; the earlier date notes follow) 2026-12-12 (two runs landed back-to-back on the merged line: CHEMISTRY RUN 12 closed foundation-chemistry ch.5 'Chemical Bonding at First Pass' 6/6 — see chemistryRun12; EXAM-GAP RUN 14 OPENED THE LANGUAGES SHELF with hindi ch.1 'The Devanagari and the Sounds' CLOSED COMPLETE 4/4 — 26,604 words, the shelf's first written book (see examGapRun14))",
  "phase": "geometry ch.1-10 COMPLETE + ch.11 STAGED (three strays banked: part-geo111/112/113.ts bodies 100/80/92KB, harnesses missing — validate at RUN 144); RUN 143 (the 04:05 IST fire): six agents died at the gateway wall but banked first — ch.9 rider closed inline by the orchestrator (91-dark 8/8 PASS banked, four label/clip fixes in ch-09.ts, verify 304/0, 93 consolidated with 5 dark sites queued); ch.10 polish round 1 (R3 banked: 101 PASS both themes, 14 remaining sites enumerated in vlm-audit-142-re/, verify 568/0); ch.8 queue still rides (three dead attempts); cs lane per CS pointer; eng/hss/physics/chemistry/figures lanes per their pointers; exam-gap lane per EXAM_GAP_POINTER",
  "awaiting": "next maths fire (RUN 144): validate the three ch.11 strays (write the v-harnesses, repair to ALL GREEN), assemble ch-11.ts + book.ts swap + battery, then the debt-first riders (ch.8 queue INLINE, ch.10 polish round 2, ch.9 final visual pass + 93 queue) per RESUME_POINTER",
  "platform": {
@@ -2130,7 +2130,7 @@
   "completionReview": "BOOK_FORMAT checklist 7/7; exam corners 3/3; ids unique book-wide 48/48; ch-11 flipped complete + plannedLessons emptied; book.ts status → complete; totals recomputed by scripts/build_work_inventory.ts",
   "citationKeys": "NEW ncert-math7-gp-ch4 (gegp104) + ncert-math6-ch11 (matchstick charter) + ncert-math7-ch4 (Simple Equations, the balance-method charter); zero downloads"
  },
- "lastCompleted": "CS RUN 60: data-structures ch.5 'Trees' CLOSED COMPLETE 7/7 (78,343 words; verify 4924/0; e2e ALL PASS; coverage 770/770)",
+ "lastCompleted": "CS RUN 61: data-structures ch.6 'Heaps and Priority Queues' CLOSED COMPLETE 4/4 (48,425 words; verify 2937/0; e2e ALL PASS; coverage 770/770)",
  "run55Extras": {
   "fired": "2026-11-05 23:11 IST from job 504365 (the correct two-lesson job; job 498279 idle this window — no ninth fire logged)",
   "delivered": "ANS ch. 4 opens 2/4: 4.1 The Primes Never End: Euclid's Proof and the Sieve (5,233 words) + 4.2 The Fundamental Theorem of Arithmetic (5,117 words), verify-first with 167 checks (sections A–V)",
@@ -4778,5 +4778,20 @@
   "gates": "verify-cs-ds-ch05 4924/0 ALL GREEN; scan_cs60 ALL CLEAN; scoped tsc 0; lint 0; pack 784 (+7); exam-coverage 770/770; routes 200 x8; live quiz 5/5 x7; overflow 0 at 390+1280; dark engages",
   "state": "the DS book stands 5 of 9 chapters, 23 lessons, 234,843 words; DBMS stands paused at 3 of 10 per the owner directive",
   "recycle": "THE NINTH recycle ridden mid-swarm ZERO-LOSS — the git store rolled back (the tracked bank files vanished); anonymous fetch + reset --hard FETCH_HEAD restored them; all 21 untracked parts survived; node_modules re-installed; seats 53/56 hit context deadlines and were finished/verified by the orchestrator"
+ },
+ "csRun61": {
+  "date": "2026-12-12",
+  "fire": "owner-directed: 'pause dbms and start authoring data structure book and finish it completely'",
+  "chapter": "data-structures ch.6 'Heaps and Priority Queues' — WHOLE-CHAPTER CLOSE 4-of-4 (the debt-paying chapter: ch.4's O(n) waitlist promise kept)",
+  "bank": "ab1cb354 (pins-ds6.txt 40 witnesses ALL GREEN — OUR OWN heap simulator; COMMON_SPEC + 4 seat specs; the CLRS ch.6 + ch.11 extracts); pushed clean before the swarm",
+  "seats": {
+   "6.1": "SHIPPED — 10,229 words (agent seat first-try; the heap property and array encoding: the waitlist census, both dialects, the index arithmetic, the leaf band, the height law)",
+   "6.2": "SHIPPED — 11,261 words (agent seat first-try; the sift discipline: Kiran's 2-swap insert, Indrayani's serve with Kiran at the root, the 7-swap build against the naive 8, the honest O(n))",
+   "6.3": "SHIPPED — 11,725 words (agent seat first-try; the priority queue: the ADT census, the scan-10-vs-2-swaps improvement, Harsh's 2-swap promotion, the OS/Dijkstra cross-references)",
+   "6.R": "SHIPPED — 15,210 words (agent seat first-try; the unit recited, every witness re-run, the nine-structure cost table, the ch.7 doorstep)"
+  },
+  "quizKeys": "6.1 [0,0,1,2,4] / 6.2 [1,0,0,2,3] / 6.3 [2,0,0,1,3] / 6.R [4,0,0,1,2] — near-permutations (the first chapter on one-repeat keys: no free full permutations remain), banked-disjoint against the 218-tuple ledger",
+  "gates": "verify-cs-ds-ch06 2937/0 ALL GREEN; scan_cs61 ALL CLEAN; scoped tsc 0 (three TS2554 arity errors fixed at source); lint 0; pack 788 (+4; the OOM'd first attempt re-run); exam-coverage 770/770; routes 200 x5; live quiz 5/5 x4; overflow 0 at 390+1280; dark engages",
+  "state": "the DS book stands 6 of 9 chapters, 27 lessons, 283,268 words; DBMS stands paused at 3 of 10 per the owner directive"
  }
 }

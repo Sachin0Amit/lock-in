@@ -1708,3 +1708,10 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/ledger_cs60.py
 !/scripts/pins_ds6.py
 !/scripts/fix_pins_ds6.py
+!/scripts/scan_cs61.py
+!/scripts/wordcheck-ds6.ts
+!/scripts/assemble_ds6.py
+!/scripts/verify-cs-ds-ch06.ts
+!/scripts/e2e-cs61.sh
+!/tsconfig.ds-ch06.json
+!/scripts/ledger_cs61.py

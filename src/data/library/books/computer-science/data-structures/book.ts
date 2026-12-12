@@ -1,3 +1,4 @@
+import { chapter6 } from './ch-06'
 import { chapter5 } from './ch-05'
 import { chapter4 } from './ch-04'
 import { chapter1 } from './ch-01'
@@ -8,11 +9,12 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Data Structures — the fifth book of the Computer Science shelf.
  *
- * STATUS: IN PROGRESS — ch.1-5 COMPLETE ('The Organisation of Data', 'Arrays
- *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees' — CS RUN 60,
- *   2026-12-12, whole-chapter 7-of-7, the book's biggest chapter — the stale
- *   header repaired at the ch.5 close). Chapters 6-9 planned. Lesson ids use
- *   the `ds-` prefix (verified unused across all existing lesson ids).
+ * STATUS: IN PROGRESS — ch.1-6 COMPLETE ('The Organisation of Data', 'Arrays
+ *   and Strings', 'Linked Lists', 'Stacks and Queues', 'Trees', 'Heaps and
+ *   Priority Queues' — CS RUN 61, 2026-12-12, whole-chapter 4-of-4, the
+ *   debt-paying chapter: ch.4's O(n) waitlist promise kept). Chapters 7-9
+ *   planned. Lesson ids use the `ds-` prefix (verified unused across all
+ *   existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the Mathematics shelf's
  * Discrete Mathematics (Rosen 8e) owns sets/relations/graph theory as
@@ -50,21 +52,7 @@ const chapters: Chapter[] = [
   chapter3,
   chapter4,
   chapter5,
-  {
-    number: 6,
-    slug: 'heaps-and-priority-queues',
-    title: 'Heaps and Priority Queues',
-    summary:
-      'The heap property and its array encoding (the parent-child index arithmetic), insertion and extraction with their sift discipline, build-heap\u2019s honest linear cost, heapsort cross-referenced to Algorithms, and the priority queue as the structure every scheduler and Dijkstra ride.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Heap Property and Array Encoding',
-      'Sift Up, Sift Down, Build-Heap',
-      'The Priority Queue in Practice',
-      'Unit 6 Completion Review',
-    ],
-  },
+  chapter6,
   {
     number: 7,
     slug: 'hash-tables',

@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-12 10:48:38 (Asia/Kolkata)",
+  "generated": "2026-12-12 11:38:07 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28791,7 +28791,7 @@
         "description": "The engineering home for organising data in memory. The ADT contract; arrays and their address arithmetic; the linked idea with its pointer craft and the polynomial/sparse application census; the stack and queue families with expression/call/frontier applications; trees — traversals, BSTs, the deletion craft and AVL’s balance; heaps and priority queues with sift and build-heap; hash tables — functions, chaining versus probing, load-factor arithmetic; graphs’ representation census with DFS/BFS and union-find; and the synthesis map with costs. Cross-references Discrete Mathematics (the graph/set theory) and Algorithms (the families that ride these structures — red-black trees live there); hands off to Database Management Systems for the disk-scale structures.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -30283,15 +30283,260 @@
             "slug": "heaps-and-priority-queues",
             "title": "Heaps and Priority Queues",
             "summary": "The heap property and its array encoding (the parent-child index arithmetic), insertion and extraction with their sift discipline, build-heap’s honest linear cost, heapsort cross-referenced to Algorithms, and the priority queue as the structure every scheduler and Dijkstra ride.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Heap Property and Array Encoding",
-              "Sift Up, Sift Down, Build-Heap",
-              "The Priority Queue in Practice"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "ds-heap-property-array-encoding",
+                "number": "6.1",
+                "title": "The Heap Property and Array Encoding",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 10229,
+                "readMins": 51,
+                "concepts": [
+                  "The debt recited: ch.4’s priority waitlist scanned O(n) per serve — this chapter’s promise",
+                  "The monsoon waitlist census: 10 passengers with priorities, arrival order pinned",
+                  "THE HEAP PROPERTY (max form): every node ≥ its children — the root holds the most urgent; the min form mirrors",
+                  "THE ARRAY ENCODING (ch.5’s B07 kept): parent ⌊i/2⌋, children 2i and 2i + 1",
+                  "The leaf band ⌊n/2⌋ + 1 … n and the height law ⌊log₂ n⌋",
+                  "The root found in one read — O(1)"
+                ],
+                "objectives": [
+                  "Recite the waitlist census: 10 passengers, priorities 42/87/19/65/8/53/74/31/96/26 in arrival order",
+                  "Check the heap property on a drawn array, both dialects (max and min)",
+                  "Walk the index arithmetic: node 4’s children at 8 and 9, node 9’s parent at 4, node 5’s parent at 2",
+                  "Name the leaf band on the 10-list: indices 6..10 hold the five leaves",
+                  "Count the levels: 1 + 2 + 4 full, level 3 holds the remaining 3, left to right"
+                ],
+                "prerequisites": [
+                  "ds-unit-5-completion-review"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 22,
+                  "heading": 5,
+                  "terms": 2,
+                  "figure": 2,
+                  "example": 5,
+                  "callout": 6,
+                  "derivation": 1,
+                  "table": 2,
+                  "list": 1,
+                  "formula": 2,
+                  "algorithm": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 10
+              },
+              {
+                "id": "ds-sift-up-down-build-heap",
+                "number": "6.2",
+                "title": "Sift Up, Sift Down, Build-Heap",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11261,
+                "readMins": 56,
+                "concepts": [
+                  "THE SIFT-UP WITNESS: Kiran 91 rides 2 swaps up — over Jayant 26, then over Bhaskar 87 — stopping under Indrayani 96",
+                  "THE EXTRACT-MAX WITNESS: serving Indrayani 96 moves Jayant 26 to the root and sifts 2 swaps — Kiran landing at the root",
+                  "THE BUILD-HEAP WITNESS: the scrambled arrival heapified bottom-up costs exactly 7 swaps",
+                  "The honest O(n) build bound against the naive insert’s 8",
+                  "The heapsort hand-off: the sorting families live in the Algorithms book"
+                ],
+                "objectives": [
+                  "Trace Kiran 91’s insert: 2 swaps, over Jayant 26 (11 → 5), then over Bhaskar 87 (5 → 2)",
+                  "Trace Indrayani 96’s serve: Jayant 26 to the root, sifts with Kiran 91 then Bhaskar 87",
+                  "Run the bottom-up build: i = ⌊10/2⌋ = 5 down to 1, exactly 7 swaps, landing the pinned array",
+                  "Price the honest build: Σ ⌈n/2^(k+1)⌉ · O(k) = O(n) against the naive 8",
+                  "Read a heapify trace after one operation — the GATE register"
+                ],
+                "prerequisites": [
+                  "ds-heap-property-array-encoding"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "terms": 1,
+                  "callout": 6,
+                  "list": 1,
+                  "table": 5,
+                  "example": 4,
+                  "figure": 2,
+                  "algorithm": 3,
+                  "formula": 2,
+                  "derivation": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 2
+                },
+                "exerciseQuestions": 7,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-priority-queue-practice",
+                "number": "6.3",
+                "title": "The Priority Queue in Practice",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 11725,
+                "readMins": 59,
+                "concepts": [
+                  "The ADT census: insert, extract-max, peek, isEmpty — and the change-priority verb",
+                  "THE IMPROVEMENT PROMISE KEPT: the scan 10 against the heap’s 2 swaps on Indrayani’s serve",
+                  "THE CHANGE-PRIORITY WITNESS: Harsh 31 re-scored 92 rides 2 swaps to index 2",
+                  "The scheduler and Dijkstra cross-references (cross-referenced, never duplicated)",
+                  "The two dialects named honestly: max form and min form — the comparison flipped"
+                ],
+                "objectives": [
+                  "Price the verbs: peek O(1), insert/extract O(log n) at the height ⌊log₂ 10⌋ = 3",
+                  "Walk Harsh’s promotion: over Divya 65 (8 → 4), then over Bhaskar 87 (4 → 2)",
+                  "Read the after-state register: what the array reads after one operation",
+                  "Name the riders: the OS ready queue and Dijkstra’s frontier",
+                  "Answer the O(n) vs O(log n) census: the scan 10 against the serve’s 2 swaps"
+                ],
+                "prerequisites": [
+                  "ds-sift-up-down-build-heap"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 5,
+                  "callout": 7,
+                  "figure": 2,
+                  "terms": 1,
+                  "table": 5,
+                  "algorithm": 2,
+                  "example": 4,
+                  "derivation": 1,
+                  "formula": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 3,
+                  "warn": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 8
+              },
+              {
+                "id": "ds-unit-6-completion-review",
+                "number": "6.R",
+                "title": "Unit 6 Completion Review",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15210,
+                "readMins": 76,
+                "concepts": [
+                  "The unit recited: 3 content seats + the review — the debt-paying unit",
+                  "The concept map: the complete tree → the array encoding → the heap property → the sift discipline → the priority queue",
+                  "The witnesses re-run: every engine-pinned number walked again",
+                  "The craft census: the after-state register — the GATE S4 lens",
+                  "The cost table updated: every structure priced so far, the O(n) waitlist debt paid"
+                ],
+                "objectives": [
+                  "Re-run the arrival census and the index arithmetic at nodes 4, 5, 9",
+                  "Re-run the build: 7 swaps bottom-up against the naive 8",
+                  "Re-run Kiran’s insert and Indrayani’s serve — Kiran landing at the root",
+                  "Re-run Harsh’s promotion to 92",
+                  "Name the ch.7 doorstep: hash tables — the roster found in one probe, the birthday collision problem"
+                ],
+                "prerequisites": [
+                  "ds-heap-property-array-encoding",
+                  "ds-sift-up-down-build-heap",
+                  "ds-priority-queue-practice"
+                ],
+                "sources": [
+                  "cs-ds-clrs3e",
+                  "cs-ds-gate-s4"
+                ],
+                "blockCounts": {
+                  "heading": 5,
+                  "para": 28,
+                  "terms": 1,
+                  "table": 7,
+                  "callout": 5,
+                  "example": 8,
+                  "figure": 2,
+                  "formula": 3,
+                  "algorithm": 2,
+                  "derivation": 1,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1,
+                  "theorem": 1,
+                  "definition": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 5,
+                  "L2": 4,
+                  "L3": 5
+                },
+                "exerciseQuestions": 14,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 48425
           },
           {
             "number": 7,
@@ -89032,14 +89277,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 644,
-      "totalLines": 629530,
+      "srcFilesTracked": 645,
+      "totalLines": 636649,
       "byArea": {
         "src/app (routes, pages)": 2695,
         "other": 16696,
         "src/components/library (reader platform)": 7028,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 586783,
+        "src/data/library (content model + books)": 593902,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -164585,35 +164830,302 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "c8dc8980553e287e11cb0a6d77acd8527344f2fe",
+      "short": "c8dc8980",
+      "date": "2026-12-12 05:21",
+      "message": "cs-author: ds ch.5 'Trees' CLOSED COMPLETE 7-of-7 — THE SEVEN-SEAT CHAPTER, the book's biggest, the book stands 5 of 9 — 5.1 The Tree Idea and the Traversal Census (10,553 words — the zone tree 12 nodes/11 edges with the tree law n-1, the three traversals pinned exact on ch.4's queue ring, the recursive census with the 3-frame call stack), 5.2 Binary Trees and Their Properties (10,314 words — the perfect 15 = 1+2+4+8, the height law with the 8 stations at 3, the array representation parent i/2 children 2i/2i+1, the skew witness), 5.3 BST: Search Organised as Structure (12,340 words — the degenerate height-14 spine with Kiran at the spine's eleven against the median-first height-3 with the fourth-probe find, the absent 46000 walk, the inorder law, the delete census with the 45905 successor swap; THE 46000-HEIGHT HONESTY: 16 nodes force the new floor 3-to-4, the delete returns to fifteen at height 3), 5.4 The Balance Problem: AVL (9,737 words — the RR rotation 41207-43952-46546 with the BF census, the four cases, the 1.44 bound, the sorted 15-key spine kept at height 4), 5.5 The Threaded Binary Tree, Named (10,586 words — the null census 16 = 15+1, the 16 threads, the stackless walk with the 22-step pointer ledger, the tag census), 5.6 External Balance: B, B+ and B* Trees (10,420 words — the 3-probe archive 100-cubed = 1,000,000 against the binary tree's 20 reads, the t-census, the height law, the B+ leaf chain, the B* two-thirds census, the DBMS hand-off), 5.R the Unit 5 Completion Review (14,393 words, 13 exercises — every witness re-run, the cost table of nine structures, the ch.6 doorstep); quiz keys [0,0,2,4,3]/[0,3,1,4,1]/[1,2,0,2,3]/[2,3,0,0,1]/[3,2,4,3,1]/[4,2,3,1,1]/[4,4,1,0,3] banked-disjoint near-permutations against the 211-tuple ledger; verify-cs-ds-ch05 4924/0 ALL GREEN (Z4: 31 SVGs / 3,111 hex calls all DLD slate), scan_cs60 ALL CLEAN (the RichText-surface refinement: entity and dollar-parity checks now run on the blocks arrays only — the builders' legal entities and interpolations no longer false-flag), scoped tsc 0, lint 0, lib:pack PASS 784 lessons (+7 exactly), exam-coverage 770/770 (shelf census 1,266 held), e2e-cs60 ALL PASS 7 light + 2 dark on prod-standalone with the live quiz 5/5 on all seven seats; THE NINTH RECYCLE ridden mid-swarm ZERO-LOSS (the git store rolled back mid-run, the bank restored from the pushed remote line at fdd5c5c4, all 21 untracked parts survived, node_modules re-installed; seats 53 and 56 hit context deadlines — 53's finisher agent wrote part-c against the standing a+b, 56's files survived complete and were verified by the orchestrator's wordcheck + scan); the stale RUN-57-era book.ts header repaired at the close; pointer -> RUN 61 ds ch.6 'Heaps and Priority Queues'",
+      "filesChanged": 36,
+      "insertions": 15651,
+      "deletions": 67,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CS_AUTHORING_POINTER.json",
+          "add": 7,
+          "del": 7
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 22,
+          "del": 3
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 549,
+          "del": 36
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds51-a.ts",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds51-b.ts",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds51-c.ts",
+          "add": 440,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds52-a.ts",
+          "add": 225,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds52-b.ts",
+          "add": 279,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds52-c.ts",
+          "add": 388,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds53-a.ts",
+          "add": 309,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds53-b.ts",
+          "add": 261,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds53-c.ts",
+          "add": 645,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds54-a.ts",
+          "add": 218,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds54-b.ts",
+          "add": 221,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds54-c.ts",
+          "add": 386,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds55-a.ts",
+          "add": 219,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds55-b.ts",
+          "add": 332,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds55-c.ts",
+          "add": 466,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds56-a.ts",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds56-b.ts",
+          "add": 191,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds56-c.ts",
+          "add": 464,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds5R-a.ts",
+          "add": 460,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds5R-b.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch05-wip/part-ds5R-c.ts",
+          "add": 371,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_ds5.py",
+          "add": 273,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cs60.sh",
+          "add": 158,
+          "del": 0
+        },
+        {
+          "path": "scripts/ledger_cs60.py",
+          "add": 86,
+          "del": 0
+        },
+        {
+          "path": "scripts/scan_cs60.py",
+          "add": 141,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-ds-ch05.ts",
+          "add": 315,
+          "del": 0
+        },
+        {
+          "path": "scripts/wordcheck-ds5.ts",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 6,
+          "del": 21
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/ch-05.ts",
+          "add": 7129,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.ds-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ab1cb3546f4c1dfb3696b709d44c518765a8b4b2",
+      "short": "ab1cb354",
+      "date": "2026-12-12 05:29",
+      "message": "cs: RUN 61 bank — ds ch.6 'Heaps and Priority Queues' (the debt-paying chapter: ch.4's O(n) waitlist promise kept): the CLRS ch.6 extract re-banked (printed pp. 151-172 = PDF 171-192, 919 lines — the PDF re-downloaded from the Drive vault after the recycle wiped temporary-references) + the CLRS ch.11 hash-tables extract pre-banked for ch.7 (printed 257-285 = PDF 277-305, 1,316 lines); pins_ds6.py 40/40 ALL GREEN with OUR OWN heap simulator on the monsoon waitlist (the 10-passenger arrival list Anaya 42 / Bhaskar 87 / Chinmay 19 / Divya 65 / Esha 8 / Farid 53 / Gauri 74 / Harsh 31 / Indrayani 96 / Jayant 26; THE BUILD-HEAP WITNESS: 7 swaps bottom-up against the naive insert-path's 8 — the engine correcting three of my hand-computed landings: Jayant 26 takes index 5 with Esha 8 at 10; THE SIFT-UP: Kiran 91 rides over Jayant (11 to 5) then Bhaskar (5 to 2) stopping under Indrayani 96; THE EXTRACT-MAX: serving Indrayani moves Jayant to the root and sifts 2 swaps — Kiran landing at the root where Indrayani stood; THE CHANGE-PRIORITY: Harsh 31 re-scored 92 rides 2 swaps to index 2; the height law floor(log2 10) = 3; the leaf band 6..10); the four quiz keys [0,0,1,2,4]/[1,0,0,2,3]/[2,0,0,1,3]/[4,0,0,1,2] near-permutations re-pinned after ALL first-guess full-permutation collisions (no free full permutations remain in the 216-distinct-tuple banked set — the first chapter to need one-repeat keys), banked-disjoint against the 218-tuple ledger; COMMON_SPEC + four seat specs (6.1 the heap property and array encoding, 6.2 sift up/down/build-heap, 6.3 the priority queue in practice, 6.R the review); book.ts ch.6 TOC repaired (Unit 6 Completion Review appended, shelf census 1,266 -> 1,267, exam-coverage 770/770 on the bumped pin)",
+      "filesChanged": 13,
+      "insertions": 2612,
+      "deletions": 1,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/COMMON_SPEC.md",
+          "add": 60,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/clrs3e-ch11-hash-tables.txt",
+          "add": 1317,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/clrs3e-ch6-heaps.txt",
+          "add": 920,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/pins-ds6.txt",
+          "add": 42,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/spec-ds61.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/spec-ds62.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/spec-ds63.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/ds-ch06-wip/spec-ds6R.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_pins_ds6.py",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_ds6.py",
+          "add": 192,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-cs-exam-coverage.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "src/data/library/books/computer-science/data-structures/book.ts",
+          "add": 1,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 168,
+    "chaptersWritten": 169,
     "chaptersInProgress": 0,
-    "lessonsWritten": 784,
-    "wordsAuthored": 5858538,
-    "termsDefined": 7638,
-    "quizItems": 3920,
-    "exerciseQuestions": 8662,
+    "lessonsWritten": 788,
+    "wordsAuthored": 5906963,
+    "termsDefined": 7674,
+    "quizItems": 3940,
+    "exerciseQuestions": 8695,
     "blockTotals": {
-      "para": 18342,
-      "callout": 5178,
-      "heading": 5263,
-      "list": 824,
-      "terms": 1146,
+      "para": 18439,
+      "callout": 5202,
+      "heading": 5284,
+      "list": 829,
+      "terms": 1151,
       "image": 75,
-      "equation": 1042,
-      "figure": 2531,
-      "derivation": 1342,
-      "table": 1718,
-      "example": 3077,
-      "quiz": 784,
-      "exercises": 788,
-      "formula": 2404,
-      "algorithm": 498,
+      "equation": 1044,
+      "figure": 2539,
+      "derivation": 1346,
+      "table": 1737,
+      "example": 3098,
+      "quiz": 788,
+      "exercises": 792,
+      "formula": 2412,
+      "algorithm": 506,
       "glossary": 2,
       "definition": 2
     }
