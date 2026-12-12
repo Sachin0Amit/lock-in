@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "skipLibCheck": true
+  },
+  "include": [
+    "docs/research/mech-ch05-wip/part-mech501.ts",
+    "docs/research/mech-ch05-wip/part-mech502.ts",
+    "src/data/library/types.ts"
+  ]
+}
