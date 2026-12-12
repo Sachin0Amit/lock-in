@@ -842,3 +842,228 @@ mark.hl-flash {
   accent-color: #0f766e;
 }
 
+/* ------------------------------------------------------------------ */
+/* Sticky notes (owner directive 2026-12-12) — Ctrl+S (⌘S) drops a    */
+/* note AT THE POINTER: rich text, pasted/dropped images, drag the    */
+/* header to move, corner-grip to resize, six papers, device-local    */
+/* persistence. The card portals into the reading pane so it scrolls  */
+/* with the content it annotates.                                      */
+/* ------------------------------------------------------------------ */
+
+.sn-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9; /* above the box layer (5) and its lifted drags (7) */
+}
+
+.sn-note {
+  position: absolute;
+  pointer-events: auto;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid oklch(0 0 0 / 0.14);
+  box-shadow: 0 1px 2px oklch(0 0 0 / 0.10), 0 6px 18px oklch(0 0 0 / 0.13);
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 13px;
+  line-height: 1.55;
+  color: oklch(0.27 0.03 80);
+}
+.dark .sn-note {
+  border-color: oklch(1 0 0 / 0.16);
+  color: oklch(0.92 0.01 95);
+}
+
+/* the six papers — the highlighter's own palette, paper strength */
+.sn-yellow { background: oklch(0.97 0.05 95); }
+.sn-green  { background: oklch(0.96 0.04 150); }
+.sn-blue   { background: oklch(0.96 0.035 240); }
+.sn-pink   { background: oklch(0.96 0.045 350); }
+.sn-purple { background: oklch(0.96 0.04 300); }
+.sn-orange { background: oklch(0.96 0.05 70); }
+
+.sn-yellow .sn-head { background: oklch(0.93 0.08 95); }
+.sn-green  .sn-head { background: oklch(0.92 0.06 150); }
+.sn-blue   .sn-head { background: oklch(0.92 0.05 240); }
+.sn-pink   .sn-head { background: oklch(0.92 0.06 350); }
+.sn-purple .sn-head { background: oklch(0.92 0.055 300); }
+.sn-orange .sn-head { background: oklch(0.92 0.07 70); }
+
+.dark .sn-yellow { background: oklch(0.30 0.03 95); }
+.dark .sn-green  { background: oklch(0.30 0.03 150); }
+.dark .sn-blue   { background: oklch(0.30 0.03 240); }
+.dark .sn-pink   { background: oklch(0.30 0.03 350); }
+.dark .sn-purple { background: oklch(0.30 0.03 300); }
+.dark .sn-orange { background: oklch(0.30 0.03 70); }
+
+.dark .sn-yellow .sn-head { background: oklch(0.37 0.05 95); }
+.dark .sn-green  .sn-head { background: oklch(0.37 0.045 150); }
+.dark .sn-blue   .sn-head { background: oklch(0.37 0.045 240); }
+.dark .sn-pink   .sn-head { background: oklch(0.37 0.045 350); }
+.dark .sn-purple .sn-head { background: oklch(0.37 0.045 300); }
+.dark .sn-orange .sn-head { background: oklch(0.37 0.05 70); }
+
+/* the header — drag handle, date, colour cycle, erase */
+.sn-head {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 6px 4px 7px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+.sn-head:active {
+  cursor: grabbing;
+}
+.sn-grip {
+  opacity: 0.55;
+}
+.sn-date {
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.72;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.sn-spacer {
+  flex: 1;
+}
+.sn-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 21px;
+  height: 21px;
+  border-radius: 5px;
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.72;
+  transition: background 0.12s ease, opacity 0.12s ease;
+}
+.sn-btn:hover {
+  background: oklch(0 0 0 / 0.08);
+  opacity: 1;
+}
+.dark .sn-btn:hover {
+  background: oklch(1 0 0 / 0.12);
+}
+
+/* the pad — a rich-text contenteditable */
+.sn-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 10px 10px;
+  outline: none;
+  cursor: text;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+.sn-body:empty::before {
+  content: attr(data-placeholder);
+  color: oklch(0.5 0.02 80 / 0.6);
+  pointer-events: none;
+}
+.dark .sn-body:empty::before {
+  color: oklch(0.75 0.01 90 / 0.5);
+}
+.sn-body img.sn-img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+  margin: 3px 0;
+  border-radius: 5px;
+}
+
+/* the corner resize grip (bottom-right) — hover or mid-grip to see it */
+.sn-resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 22px;
+  height: 22px;
+  cursor: nwse-resize;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.sn-note:hover .sn-resize,
+.sn-note.sn-lifted .sn-resize {
+  opacity: 1;
+}
+.sn-resize::after {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid oklch(0 0 0 / 0.3);
+  border-bottom: 2px solid oklch(0 0 0 / 0.3);
+  border-radius: 0 0 2px 0;
+}
+.dark .sn-resize::after {
+  border-color: oklch(1 0 0 / 0.38);
+}
+
+/* a note riding the pointer in a move or resize: lifted, 1:1 tracking */
+.sn-note.sn-lifted {
+  box-shadow: 0 0 0 2px oklch(0 0 0 / 0.18), 0 14px 32px oklch(0 0 0 / 0.24);
+  transition: none;
+}
+.dark .sn-note.sn-lifted {
+  box-shadow: 0 0 0 2px oklch(1 0 0 / 0.22), 0 14px 32px oklch(0 0 0 / 0.5);
+}
+
+/* an image file hovering over this note's pad — the drop will feed it */
+.sn-note.sn-drop-ok {
+  outline: 2.5px dashed oklch(0.62 0.15 60 / 0.9);
+  outline-offset: -4px;
+}
+
+/* the panel's jump-to pulse — the same rhythm the marks and boxes wear */
+.sn-note.sn-flash {
+  animation: hl-flash-kf 1.2s ease-out 2;
+}
+
+/* while a note is being dragged or resized: no text selection fighting
+ * the gesture (the same law the box moves follow) */
+.lesson-body.hl-sn-moving,
+.lesson-body.hl-sn-moving * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* the storage-full toast — pasted images CAN overflow the ~5 MB device
+ * budget; the store swallows the throw and this says so honestly */
+.sn-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 26px;
+  transform: translateX(-50%);
+  z-index: 80;
+  max-width: min(520px, calc(100vw - 32px));
+  border-radius: 10px;
+  border: 1px solid oklch(0.62 0.2 25 / 0.4);
+  background: oklch(0.98 0.01 25 / 0.97);
+  color: oklch(0.42 0.12 25);
+  padding: 10px 16px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  box-shadow: 0 8px 30px oklch(0 0 0 / 0.22);
+}
+.dark .sn-toast {
+  border-color: oklch(0.7 0.15 25 / 0.5);
+  background: oklch(0.25 0.05 25 / 0.97);
+  color: oklch(0.85 0.08 25);
+}
+

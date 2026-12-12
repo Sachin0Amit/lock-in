@@ -112,17 +112,22 @@ const isText = (h: Highlight): h is TextHighlight => h.kind === 'text'
 const BOX_HANDLES = ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'] as const
 type BoxHandle = (typeof BOX_HANDLES)[number]
 
-/** the pane's direct block children — the box overlay layer excluded, so
- *  block indices stay stable whether or not the overlay is mounted */
-function paneBlocks(root: HTMLElement): HTMLElement[] {
+/** the pane's direct block children — the box overlay layer AND the
+ *  sticky-note layer excluded, so block indices stay stable no matter
+ *  which annotation layers are mounted */
+export function paneBlocks(root: HTMLElement): HTMLElement[] {
   return Array.from(root.children).filter(
-    (k): k is HTMLElement => k instanceof HTMLElement && !k.classList.contains('hl-box-layer'),
+    (k): k is HTMLElement =>
+      k instanceof HTMLElement &&
+      !k.classList.contains('hl-box-layer') &&
+      !k.classList.contains('sn-layer'),
   )
 }
 
 /** the direct pane child under a client point (nearest-by-rect fallback for
- *  points in margin gaps) — the anchor of a box highlight */
-function blockAt(
+ *  points in margin gaps) — the anchor of a box highlight; the sticky
+ *  notes borrow it for their own anchoring */
+export function blockAt(
   root: HTMLElement,
   clientX: number,
   clientY: number,

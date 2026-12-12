@@ -7,7 +7,8 @@
  * revision-ledger sync (completion feeds the spaced-repetition schedule
  * and the reader shows the next revision date).
  *
- * Keyboard: ← / → previous & next lesson · B bookmark · C mark complete.
+ * Keyboard: ← / → previous & next lesson · B bookmark · C mark complete ·
+ * Ctrl+S sticky note at the pointer.
  */
 import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
@@ -39,6 +40,7 @@ import { OnThisPage } from './on-this-page'
 import { useProgress } from './progress-store'
 import { ReadingProgress } from './reading-progress'
 import { HighlighterLayer, HighlightsPanel } from './highlight-layer'
+import { StickyLayer, StickyPanel } from './sticky-layer'
 import { useLedgerSync } from '@/components/revision/use-ledger-sync'
 import { formatDate } from '@/components/revision/mastery-bits'
 import type { EntryView } from '@/lib/revision/types'
@@ -273,6 +275,12 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               existing-mark popover (fixed-position, viewport-anchored) */}
           <HighlighterLayer lessonId={lesson.id} rootRef={bodyRef} />
 
+          {/* sticky notes — Ctrl+S drops an annotation card at the
+              pointer: rich text, pasted/dropped images, drag-to-move,
+              corner-grip resize, device-local persistence (owner
+              directive 2026-12-12) */}
+          <StickyLayer lessonId={lesson.id} rootRef={bodyRef} />
+
           {/* Sources */}
           {lesson.sources && lesson.sources.length > 0 && (
             <aside className="mt-10 rounded-lg border border-dashed px-5 py-4">
@@ -295,9 +303,10 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
 
           <Separator className="my-10" />
 
-          {/* Lesson footer: highlights, bookmark, completion, font scale */}
+          {/* Lesson footer: highlights, sticky notes, bookmark, completion, font scale */}
           <footer className="space-y-6">
             <HighlightsPanel lessonId={lesson.id} rootRef={bodyRef} />
+            <StickyPanel lessonId={lesson.id} rootRef={bodyRef} />
             <div className="flex flex-wrap items-center gap-3">
               <Button
                 onClick={handleToggleCompleted}
@@ -401,6 +410,11 @@ export function LessonView({ ref_, prev = null, next = null, prereqs = [] }: Pro
               <span className="inline-flex items-center gap-1.5">
                 <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
                 + drag — box highlighter
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">Ctrl</kbd>
+                + <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">S</kbd>
+                sticky note at the pointer
               </span>
             </p>
 
