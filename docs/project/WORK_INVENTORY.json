@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 01:26:16 (Asia/Kolkata)",
+  "generated": "2026-12-13 02:28:18 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -52301,7 +52301,7 @@
         "description": "The discipline in one arc. What politics is (power, authority, legitimacy, the state’s definitions) and the approaches; the political theory core — freedom, equality, social justice, rights, citizenship, secularism, nationalism as CONTESTED concepts each with their thinkers; the ideologies — liberalism, conservatism, socialism, nationalism, feminism, ecologism, with political economy and globalisation; democracy’s models and legitimacy, elections, representation, voting behaviour; constitutions, the rule of law, executives, legislatures, judiciaries and the separation of powers; then the Indian spine: the Constitution’s making, salient features, fundamental rights and duties, the federal structure, parliament, the executive and the judiciary, elections and the RPA, constitutional bodies; parties, pressure groups, political culture and identity politics; Indian political thought (Kautilya, Gandhi, Ambedkar, Aurobindo); the comparative glance; and the world-order pointer. Cross-references International Relations (the world-order depth), Public Administration (the governance machinery) and Law and Legal Studies (the constitutional-law depth) and hands off to the Humanities shelf’s Ethics for public-values register.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -52623,17 +52623,294 @@
             "number": 2,
             "slug": "the-concepts-of-theory",
             "title": "The Concepts of Political Theory",
-            "summary": "The theory core as contested concepts (the NCERT arc): freedom’s negative and positive readings (Berlin’s two concepts, Gandhi’s freedom as swaraj); equality’s kinds — formal, substantive, of opportunity against outcome; social justice from Rawls’s veil to Ambedkar’s annihilation; rights’ classifications and the rights-duties dialectic; citizenship from the polis to the diaspora; secularism’s western and Indian models; nationalism from Herder to the anti-colonial register — every concept taught as a live argument.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Freedom: Negative and Positive",
-              "Rights and Citizenship",
-              "Secularism and Nationalism",
-              "I 4. Political Organization and Social Control"
+            "summary": "The theory core as contested concepts (the NCERT arc), taught in four lessons: freedom’s two readings (Berlin’s 31 October 1958 lecture — the negative open-doors concept on the 10-gate campus census 6+2+2 with 8/10 usable, the positive who-decides concept with its three-stop self ladder, MacCallum’s 1967 triad, Pettit’s 1997 non-domination on the kind master, Gandhi’s swaraj from Hind Swaraj 13–22 November 1909 to the Dandi walk 12 March–6 April 1930 with 78 marchers over 387 km); equality and social justice (Aristotle’s like-cases rule broken on the two-ladder census, Rawls’s 1971 veil with the maximin/average divergence W1 (10,10,10) against W2 (30,10,2), Nozick’s 1974 entitlement chain priced on the ₹80,00,000 stadium pool, the difference principle as a three-plan test, Ambedkar’s 1936 annihilation and the Poona Pact’s 71→148 seats, Sen’s capability gap); rights and citizenship (Hohfeld’s 1913 eight jural relations, Vasak’s November 1977 three generations, the UDHR’s 48–0–8 of 56 voting, the two Covenants’ 1976 entry-into-force, the Indian census — Part III’s 24 articles, Article 19’s six freedoms with eight grounds, Article 32’s five writs, Part II’s seven articles with five acquisition modes, Marshall’s three centuries); and secularism and nationalism (the 16-word establishment clause against the 1905/2004 laïcité laws and Bhargava’s principled distance with Articles 25–28, the theorists from Herder’s Volksgeist through Renan’s 1882 daily plebiscite to Gellner’s and Anderson’s 1983 registers, the anti-colonial civic nation from the INC’s 72 delegates of 28 December 1885 to Tagore’s 1917 critique) — every concept taught as a live argument with our own censuses as the witnesses.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pol-freedom-negative-positive",
+                "number": "2.1",
+                "title": "Freedom: Negative and Positive",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7483,
+                "readMins": 37,
+                "concepts": [
+                  "freedom as the absence of external constraint",
+                  "Berlin’s two concepts",
+                  "the open-doors reading",
+                  "self-mastery and its two selves",
+                  "MacCallum’s triad",
+                  "the harm principle",
+                  "republican non-domination",
+                  "swaraj as self-rule"
+                ],
+                "objectives": [
+                  "State Berlin’s two concepts with their 1958 date and their question-split",
+                  "Apply the negative reading to a named constraint census",
+                  "Run the positive reading’s who-decides test on a real case",
+                  "Instantiate MacCallum’s triad on a fresh situation",
+                  "Distinguish non-interference from non-domination and price the difference on the kind-master case"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-authority-and-legitimacy"
+                ],
+                "sources": [
+                  "berlin-1958",
+                  "heywood-politics",
+                  "ncert-political-theory",
+                  "hind-swaraj-1909",
+                  "dandi-1930"
+                ],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 21,
+                  "callout": 9,
+                  "example": 4,
+                  "figure": 5,
+                  "table": 2,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 3,
+                  "warn": 2,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-equality-social-justice",
+                "number": "2.2",
+                "title": "Equality and Social Justice",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7403,
+                "readMins": 37,
+                "concepts": [
+                  "treating like cases alike",
+                  "equality’s four registers",
+                  "of opportunity versus of outcome",
+                  "the veil of ignorance",
+                  "the difference principle",
+                  "the entitlement chain",
+                  "capability versus resources",
+                  "constitutional justice"
+                ],
+                "objectives": [
+                  "State the formal-equality rule and name its flaw with the two-ladder census",
+                  "Distinguish equality’s registers (legal, political, social, economic) and of-opportunity from of-outcome",
+                  "Run Rawls’s veil and the maximin on a fresh distribution pair",
+                  "Price the Nozickean entitlement chain on the stadium census",
+                  "Apply the difference principle as a three-plan test and argue Ambedkar’s annihilation case"
+                ],
+                "prerequisites": [
+                  "pol-power-and-its-faces",
+                  "pol-freedom-negative-positive"
+                ],
+                "sources": [
+                  "rawls-1971",
+                  "nozick-1974",
+                  "ambedkar-aoc-1936",
+                  "poona-pact-1932",
+                  "ncert-political-theory",
+                  "heywood-politics"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 5,
+                  "callout": 7,
+                  "example": 3,
+                  "figure": 5,
+                  "terms": 1,
+                  "table": 2,
+                  "list": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "theorem": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-rights-and-citizenship",
+                "number": "2.3",
+                "title": "Rights and Citizenship",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7499,
+                "readMins": 37,
+                "concepts": [
+                  "a right and its correlative duty",
+                  "Hohfeld’s eight jural relations",
+                  "natural versus conventional rights",
+                  "the three generations",
+                  "the UDHR’s 48−0−8",
+                  "the six freedoms and their eight grounds",
+                  "the five writs",
+                  "citizenship’s five modes and three traditions"
+                ],
+                "objectives": [
+                  "analyse a right into its Hohfeldian correlatives on a fresh case",
+                  "place ten named rights into Vasak’s three generations with their 1977 date",
+                  "recount the UDHR’s adoption census and the two Covenants’ entry-into-force dates",
+                  "complete the Article 19(1)/19(2)/32 census of the Indian Constitution",
+                  "classify a citizenship claim into the five acquisition modes and Marshall’s three traditions"
+                ],
+                "prerequisites": [
+                  "pol-state-and-sovereignty",
+                  "pol-freedom-negative-positive"
+                ],
+                "sources": [
+                  "hohfeld-1913",
+                  "vasak-1977",
+                  "udhr-1948",
+                  "india-constitution",
+                  "marshall-1950"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 23,
+                  "callout": 8,
+                  "figure": 5,
+                  "example": 3,
+                  "table": 3,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "theorem": 1,
+                  "warn": 1,
+                  "historical": 2,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "pol-secularism-nationalism",
+                "number": "2.4",
+                "title": "Secularism and Nationalism",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7891,
+                "readMins": 39,
+                "concepts": [
+                  "the wall versus principled distance",
+                  "the 1905 verbs of refusal: recognise, salary, subsidise",
+                  "Articles 25–28: the conscience census",
+                  "the daily plebiscite (Renan 1882)",
+                  "the imagined community and print-capitalism",
+                  "the congruence principle (Gellner 1983)",
+                  "the Volksgeist (Herder)",
+                  "the anti-colonial civic nation"
+                ],
+                "objectives": [
+                  "Contrast strict-separation and principled-distance secularism on the four-scenario ledger",
+                  "Complete the Articles 25–28 census and the 42nd Amendment’s Preamble insertion",
+                  "Run Renan’s daily-plebiscite test and Anderson’s imagined-community census on fresh material",
+                  "Place Herder, Gellner, Anderson and Smith in nationalism’s-theory register",
+                  "Recount the INC founding census and argue the anti-colonial civic nation against Tagore’s critique"
+                ],
+                "prerequisites": [
+                  "pol-authority-and-legitimacy",
+                  "pol-state-and-sovereignty"
+                ],
+                "sources": [
+                  "us-first-amendment",
+                  "france-laicite",
+                  "bhargava-principled-distance",
+                  "india-constitution",
+                  "renan-1882",
+                  "gellner-1983",
+                  "anderson-1983",
+                  "herder-volksgeist",
+                  "tagore-1917"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 24,
+                  "callout": 7,
+                  "example": 2,
+                  "figure": 5,
+                  "table": 2,
+                  "terms": 1,
+                  "list": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "historical": 2,
+                  "theorem": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 30276
           },
           {
             "number": 3,
@@ -90426,14 +90703,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 651,
-      "totalLines": 656276,
+      "srcFilesTracked": 653,
+      "totalLines": 662123,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 611653,
+        "src/data/library (content model + books)": 617500,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -167663,33 +167940,335 @@
           "del": 1
         }
       ]
+    },
+    {
+      "sha": "d649e7c1432978d09f67f4ec73b5a047afc48c1e",
+      "short": "d649e7c1",
+      "date": "2026-12-12 19:56",
+      "message": "chemistry: RUN 13 — physical-chemistry ch.1 'Chemical Thermodynamics' OPENED AND CLOSED COMPLETE 6-of-6 — THE SHELF'S SECOND BOOK GOES ON THE SHELF IN ONE FIRE — step-0 pull 4ad99f0a->52c08173 clean (two stale crashed-session ch.4 drafts backed up zero-loss; the merge landed over them); the step-(a) trim folded the two leak lines at the chapter open; REFERENCE-SCAN-FIRST ground = NCERT class 11 kech105 'Thermodynamics' (the real book, downloaded + pdftotext-extracted; kech106 honestly re-filed as Equilibrium) + LibreTexts standard-molar-entropy table + the Lange dGf register via Wikipedia + Chemguide's limestone corroboration + web cross-checks (ethanol dCH -1366.8, O=O 498, O-H 463) — SOURCE_LOG fphys-ch01-ground; pin_check_fphys1.py 98/98 ALL GREEN BEFORE any prose (the engine caught its own author's 2NH3 pin slip: -198.1 not -198.4); THE SIX-SEAT SWARM: 1.1 The Enthalpy Ledger (7,438 words, key [3,0,3,1,0]), 1.2 Hess's Craft (7,243, [1,2,2,3,1] — its agent caught the orchestrator's benzene sign slip pre-prose: engine wins, dHf(C6H6,l) = +48.51 ENDOTHERMIC, the CRC-consistent truth), 1.3 Entropy's Direction (7,623, [0,3,0,3,1]), 1.4 The Gibbs Engine (6,555, [2,1,0,3,0]), 1.5 Thermochemistry: Heat Capacities and Reaction Enthalpies (9,010, [0,3,3,1,2]), 1.R Unit 1 Completion Review (5,552, [3,2,3,0,1]) — 43,421 chapter words, keys banked-disjoint near-permutations on the live 488-distinct census; three empty-response deaths on the first flight (1.1/1.3/1.R) relaunched solo green per v9.1; THE TEX-ESCAPE WALL: the seats' single-backslash TeX eaten by JS string parsing ('imes'/'Delta' live on the page) — fixed AT THE PART SOURCES by fix_fphys1_tex3.py (a real TS tokenizer; 377 lone backslashes doubled; two broken intermediate fixers recovered by reverse-assembling the parts from the untouched ch-01.ts byte-pass-through); six instrument-(b) z-ai rasters through the DOUBLE NO-WATERMARK GATE (orchestrator corner-zoom composites + the z-ai vision strict sweep 6/6 PASS); assemble_fphys1.py -> ch-01.ts 373,284 chars + book.ts ch.1 swap + the book STATUS PLANNED -> IN-PROGRESS + the book-level status flip; verify-book-fphys1 102/102 ALL GREEN (ENGINES x6 + PASS-THROUGH x6 + the CLOSED Z census); gates: scoped tsc 0 (tsconfig.fphys-ch01.json), lint 0 errors, lib:pack v38 PASS 807 written (+6 exactly), routes 200 x8, e2e-fphys1.sh 306 PASS / 0 FAIL (all six lessons light+mobile-390+dark, quiz 5/5 LIVE on every pinned key, KaTeX floors exceeded, rasters loaded, zero console errors), the amendment-16 SVG overlap audit 0 issues x6 after the FIVE-LABEL-DEFECT fix cycle (the 109.9 bar-label crossing pair in 1.3 + two SMUDGE/SELF-HALO white-on-white labels on 1.4's saturated red bar — all fixed at the part sources, the red-bar labels rebuilt no-halo via a concatenation helper after the template-literal form tripped the assembler's byte-naive caret mask); ledgers WORKLOG + SOURCE_LOG + DETAILED_LOG + PROGRESS chemistryRun13 + WORK_INVENTORY regenerated + the pointer re-pointed to RUN 14 (physical-chemistry ch.2 'Thermodynamics Advanced (the fold)'); the PAT lived only inside the one-time push URL — never in any file, config, log, commit or message",
+      "filesChanged": 55,
+      "insertions": 8666,
+      "deletions": 67,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 6,
+          "del": 6
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1026,
+          "del": 38
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/SPEC_CORE.md",
+          "add": 87,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys101.ts",
+          "add": 303,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys102.ts",
+          "add": 417,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys103.ts",
+          "add": 316,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys104.ts",
+          "add": 337,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys105.ts",
+          "add": 350,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/part-fphys1R.ts",
+          "add": 354,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/pin_check_fphys1.py",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/source_log_entry.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys101.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys102.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys103.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys104.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys105.md",
+          "add": 19,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/spec-fphys1R.md",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys101.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys102.ts",
+          "add": 159,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys103.ts",
+          "add": 163,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys104.ts",
+          "add": 174,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys105.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch01-wip/v-fphys1R.ts",
+          "add": 169,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-1-steam.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-2-mountain.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-3-inkdrop.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-4-rust.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1-5-calorimeter.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-1R-tea.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys1.py",
+          "add": 448,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-11.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-12.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-13.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-14.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-15.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-1R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys1-server.sh",
+          "add": 41,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys1.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex.py",
+          "add": 56,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex2.py",
+          "add": 91,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys1_tex3.py",
+          "add": 140,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys1_key_census.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys1_e2e.py",
+          "add": 235,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys1_rasters.py",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_fphys1_ledgers.py",
+          "add": 111,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys1.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm_composites_fphys1.py",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-01.ts",
+          "add": 2125,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "1da271d12d6bf9a03aead100e218240c7b9c6f2f",
+      "short": "1da271d1",
+      "date": "2026-12-12 19:57",
+      "message": "WORKLOG: CHEMISTRY RUN 13 push record — 52c08173..d649e7c1 synced, ls-remote verified d649e7c1 == remote main == HEAD, tree clean (except the pre-existing stale fchem4-rasters scratch dir left as found), pointer -> RUN 14 (physical-chemistry ch.2); the record commit rides the same push so the close leaves remote == local with nothing unpushed",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 173,
+    "chaptersWritten": 174,
     "chaptersInProgress": 0,
-    "lessonsWritten": 807,
-    "wordsAuthored": 6105000,
-    "termsDefined": 7812,
-    "quizItems": 4035,
-    "exerciseQuestions": 8833,
+    "lessonsWritten": 811,
+    "wordsAuthored": 6135276,
+    "termsDefined": 7844,
+    "quizItems": 4055,
+    "exerciseQuestions": 8893,
     "blockTotals": {
-      "para": 18957,
-      "callout": 5320,
-      "heading": 5391,
-      "list": 837,
-      "terms": 1167,
+      "para": 19044,
+      "callout": 5351,
+      "heading": 5416,
+      "list": 842,
+      "terms": 1171,
       "image": 81,
       "equation": 1051,
-      "figure": 2585,
+      "figure": 2605,
       "derivation": 1359,
-      "table": 1798,
-      "example": 3182,
-      "quiz": 807,
-      "exercises": 811,
+      "table": 1807,
+      "example": 3194,
+      "quiz": 811,
+      "exercises": 815,
       "formula": 2432,
       "algorithm": 529,
       "glossary": 2,

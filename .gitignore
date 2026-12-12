@@ -1765,3 +1765,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-fphys-1R.page.js
 !/scripts/ship_fphys1_ledgers.py
 !/scripts/wm_composites_fphys1.py
+# exception: the exam-gap lane RUN 15 pol-ch02 harnesses (the per-run pattern)
+!/scripts/assemble_pol2.py
+!/scripts/verify-pol-ch02.ts
+!/scripts/e2e-pol-ch2.sh
+!/scripts/e2e-pol-21.page.js
+!/scripts/e2e-pol-22.page.js
+!/scripts/e2e-pol-23.page.js
+!/scripts/e2e-pol-24.page.js
+!/tsconfig.pol-ch02.json

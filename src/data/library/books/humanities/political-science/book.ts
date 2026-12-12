@@ -1,13 +1,16 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Political Science — the first book of the Polity & Governance branch.
  *
-  * STATUS: IN-PROGRESS (exam-gap lane RUN 6 + resume, 2026-12-09) — ch.1 'What Is
- * Politics?' COMPLETE (5/5 lessons, the ALL-SUBJECTS rotation slot 6, the
- * humanities shelf's first written chapters). Chapters 2-10 planned. Lesson ids
- * use the `pol-` prefix (verified unused across all existing lesson ids).
+  * STATUS: IN-PROGRESS (exam-gap lane RUN 15, 2026-12-13) — ch.1 'What Is Politics?'
+ * COMPLETE 5/5 (run 6-resume) + ch.2 'The Concepts of Political Theory' COMPLETE
+ * 4/4 (RUN 15, the ALL-SUBJECTS rotation slot 6's second visit; the registry-debris
+ * title in the old ch.2 plan left with the shipped chapter, the HSS run-13
+ * precedent). Chapters 3-10 planned. Lesson ids use the `pol-` prefix (verified
+ * unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Political Science owns the theory-and-polity register. International Relations owns the inter-state order (Heywood’s world-order chapters are named here, priced there); Public Administration owns the administrative machinery (the Wilson-to-New-Public-Management arc); Law and Legal Studies owns the constitutional-law depth (this book’s constitutional chapters are the political reading of the same text — cross-referenced both ways); Ethics owns the public-values register; the Mathematics shelf’s statistics book owns the psephology’s statistical craft (cross-referenced).
  *
@@ -21,21 +24,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'the-concepts-of-theory',
-    title: 'The Concepts of Political Theory',
-    summary:
-      'The theory core as contested concepts (the NCERT arc): freedom\u2019s negative and positive readings (Berlin\u2019s two concepts, Gandhi\u2019s freedom as swaraj); equality\u2019s kinds — formal, substantive, of opportunity against outcome; social justice from Rawls\u2019s veil to Ambedkar\u2019s annihilation; rights\u2019 classifications and the rights-duties dialectic; citizenship from the polis to the diaspora; secularism\u2019s western and Indian models; nationalism from Herder to the anti-colonial register — every concept taught as a live argument.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Freedom: Negative and Positive',
-      'Rights and Citizenship',
-      'Secularism and Nationalism',
-      'I 4. Political Organization and Social Control',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'ideologies-and-the-economy',
