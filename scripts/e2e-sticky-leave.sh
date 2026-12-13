@@ -27,6 +27,16 @@ agent-browser wait --load networkidle >/dev/null 2>&1 || true
 agent-browser wait 2500 >/dev/null 2>&1 || true
 ck "page alive" "$(q "JSON.stringify({b:!!document.querySelector('.lesson-body'),c:document.querySelectorAll('.sn-chip').length})")" '"b":true'
 
+# clear the slate first — this battery counts pins exactly, and previous
+# batteries on the same profile leave persisted notes behind
+q "var b=Array.from(document.querySelectorAll('button')).find(function(x){return /Sticky notes/.test(x.textContent)});if(b){['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(ev){b.dispatchEvent(new MouseEvent(ev,{bubbles:true,cancelable:true,view:window}))})};'opened'" >/dev/null 2>&1
+agent-browser wait 300 >/dev/null 2>&1
+q "var b=Array.from(document.querySelectorAll('footer button')).find(function(x){return /Clear all/.test(x.textContent)});if(b){['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(ev){b.dispatchEvent(new MouseEvent(ev,{bubbles:true,cancelable:true,view:window}))})};'clear'" >/dev/null 2>&1
+agent-browser wait 200 >/dev/null 2>&1
+q "var b=Array.from(document.querySelectorAll('footer button')).find(function(x){return /erase all/.test(x.textContent)});if(b){['pointerdown','mousedown','pointerup','mouseup','click'].forEach(function(ev){b.dispatchEvent(new MouseEvent(ev,{bubbles:true,cancelable:true,view:window}))})};'erased'" >/dev/null 2>&1
+agent-browser wait 600 >/dev/null 2>&1
+ck "slate cleared" "$(q "JSON.stringify({c:document.querySelectorAll('.sn-chip').length,n:document.querySelectorAll('.sn-note').length})")" '"c":0'
+
 
 echo "== 0c. create + fill + blur one note =="
 q "document.body.dispatchEvent(new PointerEvent('pointermove',{clientX:430,clientY:300,bubbles:true}));window.dispatchEvent(new KeyboardEvent('keydown',{key:'s',ctrlKey:true,cancelable:true}));'sent'" >/dev/null 2>&1
@@ -42,7 +52,11 @@ CENTER=${CENTER//\"/}
 echo "  pin center: $CENTER"
 agent-browser mouse move $CENTER
 agent-browser wait 450 >/dev/null 2>&1
-OPEN=$(q "var n=document.querySelector('.sn-note');JSON.stringify({open:!!n,text:n?((n.querySelector('.sn-body')||{}).textContent||').slice(0,16):null})")
+OPEN=$(q "var n=document.querySelector('.sn-note');JSON.stringify({open:!!n,text:n?((n.querySelector('.sn-body')||{}).textContent||'').slice(0,16):null})")
+if [ -z "$OPEN" ]; then
+  agent-browser wait 400 >/dev/null 2>&1   # an agent-browser eval occasionally returns empty — retry once
+  OPEN=$(q "var n=document.querySelector('.sn-note');JSON.stringify({open:!!n,text:n?((n.querySelector('.sn-body')||{}).textContent||'').slice(0,16):null})")
+fi
 ck "mouse-on-pin unfolds" "$OPEN" '"open":true'
 
 echo "== 2. instrument the card, then move far off it =="

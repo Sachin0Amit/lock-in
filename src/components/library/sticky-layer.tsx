@@ -1,51 +1,73 @@
 'use client'
 
 /**
- * Sticky notes layer — the interactive half of the reader's sticky notes
- * (owner directive 2026-12-12).
+ * Sticky notes layer — the interactive half of the reader's sticky notes.
+ *
+ * Owner directives, verbatim:
+ *  - 2026-12-12: "create a sticky notes feature like where every my mouse
+ *    pointer is in my books there i press ctrl + s and stricky notes box
+ *    appear which can be resizes etcs , i can add text , copy paste text ,
+ *    paste image"
+ *  - 2026-12-12 follow-up: "it should automatically get minimised and
+ *    should show when i hover over it minimised icon should be samall
+ *    there only where mouse iss places and i can hove overv that location
+ *    and then it opens ans when i move curso very far away or scroll it
+ *    again get minimized"
+ *  - 2026-12-13 (THE rebuild directive): "stikey notes is not working
+ *    nicely make it again from m scratch" + "it does not minimizes
+ *    automaticaly when i click my mouse elses where or when i am done
+ *    pasting or reading it should minimize autmatically then and there
+ *    only in small dot icon and when i hover over it it should open there
+ *    only to show all the things"
  *
  * Owner-visible behaviour:
  *  - press Ctrl+S (⌘S on a Mac) ANYWHERE while a lesson is open and a
- *    sticky note appears AT THE MOUSE POINTER — wherever the pointer
- *    sits over the reading pane (clamped inside it). No button, no mode:
- *    the shortcut is the whole activation, the same law the box
- *    highlighter's Ctrl+drag follows.
+ *    sticky note appears AT THE MOUSE POINTER — wherever the pointer sits
+ *    over the reading pane (clamped inside it). No button, no mode.
  *  - the card is a rich-text pad: type, copy-paste text (native), and
- *    PASTE IMAGES with Ctrl+V — clipboard images are downscaled through
- *    a canvas (longest side 1000 px, JPEG when heavy) before landing in
- *    the note so device storage stays sane. Dropping image files onto a
- *    note feeds that note; dropping them anywhere else on the lesson
- *    creates a fresh note AT THE DROP POINT, sized to the image.
- *  - DRAG the header to move — the note rides the pointer (clamped to
- *    the pane) and re-anchors to the block under its centre on release,
- *    the same anchoring box highlights use, so font-scale and viewport
- *    reflows carry the note with the content it annotates.
- *  - RESIZE by the corner grip (bottom-right): min 160×110, the top-left
- *    anchor never moves. Ctrl+B/I/U type bold/italic/underline natively
- *    while the pad is focused.
- *  - the header cycles the paper through the highlighter's own six
- *    colours; the × erases; pressing a note raises it to the front
- *    (persisted). A note left EMPTY that loses focus to the page is
- *    erased for you (an accidental Ctrl+S leaves no litter).
- *  - the footer "Sticky notes" panel lists every note of the lesson
- *    with jump-to, erase, copy-all and clear-all, plus an Add-note
- *    button (the touch path to creation).
- *  - FOLD-TO-PIN (owner directive 2026-12-12, follow-up, verbatim:
- *    "it should automatically get minimised and should show when i
- *    hover over it minimised icon should be samall and there only when
- *    i hover over it it should show or get opened"): a note at rest is
- *    NOT a card — it is a small coloured pin (14 px) at the note's own
- *    anchor spot, staying right there. Hover the pin (or tap it, or
- *    jump to it from the panel) and the note unfolds IN PLACE. It folds
- *    itself back automatically: a fresh Ctrl+S note folds the moment
- *    it loses focus to the page (the same law that erases empty ones),
- *    an unfolded card folds shortly after the pointer leaves it, and
- *    nothing ever folds while the pad is focused (editing), while a
- *    drag/resize rides, or while a tap/jump lease still runs. A reload
- *    greets every note as the pin — the reading pane stays clean.
- *  - everything persists on the device (localStorage), like bookmarks
- *    and highlights — with a quota guard: if pasted images overflow the
- *    ~5 MB budget, a toast says so instead of the page crashing.
+ *    PASTE IMAGES with Ctrl+V — clipboard images are downscaled through a
+ *    canvas (longest side 1000 px, JPEG when heavy) before landing in the
+ *    note. Dropping image files onto a note feeds that note; dropping
+ *    them anywhere else on the lesson creates a fresh note AT THE DROP
+ *    POINT, sized to the image.
+ *  - DRAG the header to move (re-anchors to the block under the centre,
+ *    the box-highlighter's own anchoring); RESIZE by the corner grip
+ *    (160×110 floor, the anchor corner never moves); the palette button
+ *    cycles the six papers; the × erases; pressing raises to the front.
+ *
+ * THE FOLD ENGINE (the 2026-12-13 law, rebuilt from scratch). A note at
+ * rest is NOT a card — it is a small coloured pin (14 px) at the note's
+ * own anchor spot, staying right there. Hover the pin (tap it, jump to it
+ * from the panel, or Ctrl+S it fresh) and the card unfolds IN PLACE.
+ * Four signals fold an open card back to its pin, every one settling the
+ * note first (the pad is flushed to the store; an EMPTY note is erased —
+ * the no-litter law):
+ *   1. CLICK-AWAY — a pointerdown anywhere that is not on a note card or
+ *      pin folds every open card AT ONCE, focused or not. (The previous
+ *      engine relied on the pad's blur, which never fires when the page
+ *      text under the click cannot take focus — THE "it does not minimize
+ *      when i click my mouse elsewhere" bug this rebuild replaces.)
+ *   2. SCROLL — the reader's own scroll: a wheel turn outside the pad, or
+ *      a scrolling key (space, arrows, PgUp/Dn, Home/End) not aimed at a
+ *      field. Programmatic scrolls (the panel Jump's scrollIntoView) fire
+ *      no wheel/keydown and never fold — the jump lease holds that case.
+ *   3. POINTER-FAR — the pointer clearing the card's edge by more than
+ *      FAR_MARGIN folds it on the spot (a near-edge slip still gets the
+ *      FOLD_GRACE_MS grace, so slipping back in feels like one gesture).
+ *   4. DONE-EDITING — a pad that stops receiving input (keystroke, paste,
+ *      drop, press) for EDIT_PIN_MS with the pointer off the card folds
+ *      itself: "when i am done pasting or reading it should minimize
+ *      automatically then and there only in small dot icon". Continuous
+ *      typing keeps refreshing the pin, so an actively edited card never
+ *      folds out from under the reader.
+ * Nothing ever folds while the pointer sits on the card or while a
+ * drag/resize ride is live. A reload greets every note as its pin.
+ *
+ *  - the footer "Sticky notes" panel lists every note of the lesson with
+ *    jump-to (scroll + unfold + flash), erase, copy-all and clear-all,
+ *    plus an Add-note button (the touch path to creation).
+ *  - everything persists on the device (localStorage), like bookmarks and
+ *    highlights — with a quota guard that toasts instead of crashing.
  *
  * State lives in sticky-store.ts; block anchoring borrows the box
  * highlighter's own helpers (paneBlocks/blockAt) so both annotation
@@ -88,6 +110,8 @@ const NOTE_MIN_H = 110
 
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(v, hi))
 
+const nowMs = () => performance.now()
+
 /** plain-text preview of a note's html for the panel (+ emptiness test) */
 function notePreview(html: string): { text: string; hasImg: boolean } {
   if (typeof document === 'undefined') return { text: '', hasImg: false }
@@ -98,8 +122,8 @@ function notePreview(html: string): { text: string; hasImg: boolean } {
   return { text, hasImg }
 }
 
-/** an empty note (no text, no image) that lost focus gets erased — an
- *  accidental Ctrl+S must not litter the lesson */
+/** an empty note (no text, no image) that folds is erased — an accidental
+ *  Ctrl+S must not litter the lesson */
 function noteIsEmpty(html: string): boolean {
   const p = notePreview(html)
   return !p.hasImg && p.text === ''
@@ -107,6 +131,39 @@ function noteIsEmpty(html: string): boolean {
 
 const fmtDate = (ts: number) =>
   new Date(ts).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })
+
+/* ------------------------------------------------------------------ */
+/* The fold engine — reasons every open card can be told to fold        */
+/* ------------------------------------------------------------------ */
+
+/** 'click-away' and 'scroll' fold unconditionally (past a live ride);
+ *  'far' goes through the quiet gate and only fires when the pointer
+ *  truly cleared the card's edge + margin */
+type FoldReason = 'click-away' | 'scroll' | 'far'
+
+/** what an open card registers with the layer so the global signals can
+ *  reach it — `probe` is the live pointer position for the far-sweep */
+type FoldCmd = (reason: FoldReason, probe?: { x: number; y: number }) => void
+
+/** how long after the mouse leaves an open card before the quiet check
+ *  folds it — long enough to slip back in, short enough to feel like
+ *  part of the same gesture */
+const FOLD_GRACE_MS = 300
+/** how fresh the pad's last engagement (keystroke, paste, drop, press)
+ *  must be for editing to pin the card open while the pointer is
+ *  elsewhere — "when i am done pasting" is exactly this running out */
+const EDIT_PIN_MS = 3000
+/** a tap-opened pin (touch, where no hover holds the card open) keeps
+ *  the card unfolded this long unless something engages it */
+const TAP_LEASE_MS = 4000
+/** the panel's Jump keeps the card unfolded this long */
+const JUMP_LEASE_MS = 5000
+/** the pointer must clear the card's edge by this much before the
+ *  far-sweep folds it — a near-edge slip rides the grace instead */
+const FAR_MARGIN = 64
+/** the pin's hit box — the visible pin is 14 px inside it (small, but
+ *  comfortably hoverable; the owner asked for exactly that) */
+const PIN_BOX = 26
 
 /* ------------------------------------------------------------------ */
 /* The image pipeline — paste/drop → downscale → <img>                  */
@@ -274,28 +331,40 @@ interface CardProps {
   note: StickyNote
   pos: { left: number; top: number } | undefined
   live: { left: number; top: number; width: number; height: number } | null
+  /** the item owns the pad element — the fold engine reads and settles
+   *  it from outside the card */
+  bodyRef: React.RefObject<HTMLDivElement | null>
+  /** the birth-mount focus permit: true ONLY until the note's own
+   *  birth mount consumes it (the card's mount effect focuses the pad
+   * once, then clears it) — an unfold by hover must never steal focus
+   * or engage the edit pin, or a freshly-written note would pin itself
+   *  open for EDIT_PIN_MS on every hover */
+  autoFocusRef: React.RefObject<boolean>
   onDragStart: (e: React.PointerEvent<HTMLDivElement>, id: string) => void
   onResizeStart: (e: React.PointerEvent<HTMLDivElement>, id: string) => void
-  /** the pointer entered/left the card — the hover half of the fold law */
+  /** the pointer entered/left the card — the hover half of the engine */
   onPresence: (on: boolean, pointerType: string) => void
   /** focus entered/left the WHOLE card (pad, header buttons — anything) */
   onEngage: (on: boolean) => void
-  /** fold NOW: focus left the card for the page and the note is
-   *  written — the automatic minimise */
-  onFold: () => void
+  /** the pad received input (typed, pasted, dropped) — the edit pin */
+  onEdit: () => void
+  /** focus left the card for the page — fold NOW, no gates */
+  onFoldNow: () => void
 }
 
 const StickyNoteCard = memo(function StickyNoteCard({
   note,
   pos,
   live,
+  bodyRef,
+  autoFocusRef,
   onDragStart,
   onResizeStart,
   onPresence,
   onEngage,
-  onFold,
+  onEdit,
+  onFoldNow,
 }: CardProps) {
-  const bodyRef = useRef<HTMLDivElement>(null)
   const saveTimer = useRef<number | undefined>(undefined)
   const setContent = useStickyStore((s) => s.setContent)
   const cycleColor = useStickyStore((s) => s.cycleColor)
@@ -322,16 +391,19 @@ const StickyNoteCard = memo(function StickyNoteCard({
 
   /* uncontrolled contenteditable: innerHTML is written ONCE per note id
    * — the DOM owns the caret from there on, the store only receives
-   * debounced copies of what was typed. A just-created note (this
-   * mount is its birth) takes focus with the caret at the end, so
-   * Ctrl+S lands the reader straight in the pad. The cleanup flushes
-   * any still-debounced edit so a quick route-change cannot lose it. */
+   * debounced copies of what was typed. ONLY the note's birth mount
+   * takes focus with the caret at the end (the permit ref is consumed
+   * right there), so Ctrl+S lands the reader straight in the pad while
+   * an unfold by hover never steals focus. The cleanup flushes any
+   * still-debounced edit so a quick route-change (or a fold) cannot
+   * lose it. */
   useEffect(() => {
     const el = bodyRef.current
     if (!el) return
     const initialHtml = note.html
     el.innerHTML = initialHtml
-    if (Date.now() - note.createdAt < 1500) {
+    if (autoFocusRef.current) {
+      autoFocusRef.current = false
       el.focus()
       const range = document.createRange()
       range.selectNodeContents(el)
@@ -351,22 +423,23 @@ const StickyNoteCard = memo(function StickyNoteCard({
     window.clearTimeout(saveTimer.current)
     const el = bodyRef.current
     if (el) setContent(note.id, el.innerHTML)
-  }, [note.id, setContent])
+  }, [bodyRef, note.id, setContent])
 
   const onInput = () => {
+    onEdit()
     window.clearTimeout(saveTimer.current)
     saveTimer.current = window.setTimeout(flushSave, 450)
   }
 
   /* focus arriving anywhere in the card (the pad, a header button):
-   * the card is engaged — no fold may fire while it holds focus */
+   * the card is engaged — an engaged pad is protected by the edit pin,
+   * and the engine stamps the engagement as the freshest edit */
   const onRootFocus = () => onEngage(true)
 
-  /* focus leaving the WHOLE card (the pad, or a header button that held
-   * it): moving WITHIN the card (pad → colour button) changes nothing;
-   * leaving for the page flushes the pad, kills an empty note (the
-   * no-litter law, unchanged) and folds a written one to its pin — the
-   * automatic minimise */
+  /* focus leaving the WHOLE card: moving WITHIN the card (pad → colour
+   * button) changes nothing; leaving for the page flushes the pad and
+   * folds the card at once — the engine's settle keeps the no-litter
+   * law (an empty note is erased, a written one folds to its pin) */
   const onRootBlur = (e: React.FocusEvent<HTMLDivElement>) => {
     const rt = e.relatedTarget
     const inside =
@@ -374,16 +447,13 @@ const StickyNoteCard = memo(function StickyNoteCard({
     if (inside) return
     flushSave()
     onEngage(false)
-    if (noteIsEmpty(bodyRef.current?.innerHTML ?? '')) remove(note.id)
-    else onFold()
+    onFoldNow()
   }
-
-  /* pad keeps its own handlers for typing/pasting/dropping only; blur
-   * lives on the card root so header-button focus counts as inside */
 
   /* paste: images are ours (downscaled + inserted at the caret); text
    * and rich html paste natively — copy-paste is the native behaviour,
-   * the feature only adds the image half */
+   * the feature only adds the image half. Either way the edit pin is
+   * stamped: the paste is the freshest engagement. */
   const onPaste = (e: React.ClipboardEvent<HTMLDivElement>) => {
     const items = e.clipboardData?.items
     if (!items) return
@@ -397,11 +467,13 @@ const StickyNoteCard = memo(function StickyNoteCard({
     }
     if (!files.length) return
     e.preventDefault()
+    onEdit()
     void (async () => {
       for (const f of files) {
         const embed = await imageFileToEmbed(f)
         if (embed) insertHtmlAtCaret(bodyRef.current, embed.html)
       }
+      onEdit()
       flushSave()
     })()
   }
@@ -421,11 +493,13 @@ const StickyNoteCard = memo(function StickyNoteCard({
     if (!files.length) return
     if (e.cancelable) e.preventDefault()
     e.stopPropagation()
+    onEdit()
     void (async () => {
       for (const f of files) {
         const embed = await imageFileToEmbed(f)
         if (embed) insertHtmlAtCaret(bodyRef.current, embed.html)
       }
+      onEdit()
       flushSave()
     })()
   }
@@ -458,7 +532,8 @@ const StickyNoteCard = memo(function StickyNoteCard({
        * relatedTarget containment check, NOT enter/leave: a card that
        * mounts under a stationary pointer never gets an enter tracked,
        * so its leave would never fire — the pin's unfold seeds the
-       * presence, and the first out past the card's edge folds it */
+       * presence, and the first out past the card's edge arms the fold
+       * (the far-sweep catches anything the events miss) */
       onPointerOver={(e) => {
         const rt = e.nativeEvent.relatedTarget
         if (!(rt instanceof Node) || !cardRef.current?.contains(rt)) onPresence(true, e.pointerType)
@@ -528,21 +603,8 @@ const StickyNoteCard = memo(function StickyNoteCard({
 })
 
 /* ------------------------------------------------------------------ */
-/* One note — the pin at rest, the card on demand (fold-to-pin law)     */
+/* One note — the pin at rest, the card on demand; the fold engine      */
 /* ------------------------------------------------------------------ */
-
-/** how long after the mouse leaves an unfolded, unengaged card before
- *  it folds back — long enough to slip back in, short enough to feel
- *  like part of the same gesture */
-const FOLD_GRACE_MS = 300
-/** a tap-opened pin (touch, where no hover holds the card open) and a
- *  panel jump keep the card unfolded this long unless the pointer lands
- *  on it or the pad takes focus first */
-const TAP_LEASE_MS = 4000
-const JUMP_LEASE_MS = 5000
-/** the pin's hit box — the visible pin is 14 px inside it (small, but
- *  comfortably hoverable; the owner asked for exactly that) */
-const PIN_BOX = 26
 
 interface ItemProps {
   note: StickyNote
@@ -550,6 +612,8 @@ interface ItemProps {
   live: { left: number; top: number; width: number; height: number } | null
   /** the pane's inner size, for clamping the pin inside it */
   pane: { w: number; h: number }
+  /** the layer's registry of open cards — the global fold signals */
+  foldRegistry: React.RefObject<Set<FoldCmd>>
   onDragStart: (e: React.PointerEvent<HTMLDivElement>, id: string) => void
   onResizeStart: (e: React.PointerEvent<HTMLDivElement>, id: string) => void
 }
@@ -559,10 +623,12 @@ const StickyNoteItem = memo(function StickyNoteItem({
   pos,
   live,
   pane,
+  foldRegistry,
   onDragStart,
   onResizeStart,
 }: ItemProps) {
   const raise = useStickyStore((s) => s.raise)
+  const remove = useStickyStore((s) => s.remove)
 
   /* born UNFOLDED exactly when this mount is the note's birth — the
    * same 1.5 s window the card's take-focus-at-birth effect uses, so a
@@ -572,14 +638,22 @@ const StickyNoteItem = memo(function StickyNoteItem({
   const [born] = useState(() => Date.now() - note.createdAt < 1500)
   const [open, setOpen] = useState(born)
 
+  const bodyRef = useRef<HTMLDivElement>(null)
+
+  /* the birth-mount focus permit: born=true only on the note's own
+   * birth; the card's mount effect consumes it on that one mount, so
+   * an unfold-by-hover inside the birth window never re-focuses */
+  const autoFocusRef = useRef(born)
+
+  /* engine state — refs, consulted by timers long after renders */
   const pointerOn = useRef(born) // at birth the pointer IS the drop point
-  const editing = useRef(false)
+  const focusedRef = useRef(false)
+  const lastEditAt = useRef(born ? nowMs() : 0) // the drop counts as engagement
   const liveRef = useRef(false)
   const foldTimer = useRef<number | undefined>(undefined)
-  const leaseTimer = useRef<number | undefined>(undefined)
 
   /* mirror the live gesture into a ref (not during render) — fold
-   * timers consult it when they fire, long after this effect ran */
+   * checks consult it when they fire, long after this effect ran */
   useEffect(() => {
     liveRef.current = !!live
   }, [live])
@@ -587,94 +661,182 @@ const StickyNoteItem = memo(function StickyNoteItem({
   useEffect(
     () => () => {
       window.clearTimeout(foldTimer.current)
-      window.clearTimeout(leaseTimer.current)
     },
     [],
   )
 
   const fold = useCallback(() => {
     window.clearTimeout(foldTimer.current)
-    window.clearTimeout(leaseTimer.current)
     pointerOn.current = false
-    editing.current = false
+    focusedRef.current = false
     setOpen(false)
   }, [])
 
-  /** the one gate every fold path shares: never while hovered, engaged
-   *  by focus, or ridden by a gesture — checked when the timer fires */
-  const foldIfQuiet = useCallback(() => {
-    if (!pointerOn.current && !editing.current && !liveRef.current) fold()
-  }, [fold])
+  /** settle: the one funnel every fold path shares. The pad's content
+   *  is flushed by the card's unmount cleanup; an EMPTY note is erased
+   *  (the no-litter law); a written one folds to its pin AT ITS SPOT. */
+  const settle = useCallback(() => {
+    const el = bodyRef.current
+    if (el && noteIsEmpty(el.innerHTML)) {
+      remove(note.id) // the item unmounts with the note — nothing to fold
+      return
+    }
+    fold()
+  }, [fold, remove, note.id])
 
-  /** keep the card unfolded for ms — the hover-less paths (a tap, a
-   *  jump) need something to close it again */
-  const armLease = useCallback(
-    (ms: number) => {
-      window.clearTimeout(leaseTimer.current)
-      window.clearTimeout(foldTimer.current)
-      leaseTimer.current = window.setTimeout(foldIfQuiet, ms)
+  /** the quiet gate: nothing folds a card the pointer sits on, a pad
+   *  that is actively editing (engagement fresher than EDIT_PIN_MS), or
+   *  a drag/resize ride holds */
+  const isQuiet = useCallback(() => {
+    if (liveRef.current) return false
+    if (pointerOn.current) return false
+    if (focusedRef.current && nowMs() - lastEditAt.current < EDIT_PIN_MS) return false
+    return true
+  }, [])
+
+  /** arm the next quiet check — the timer consults the gate and RE-ARMS
+   *  itself at whatever horizon blocked it (the edit pin, a live ride),
+   *  so "done editing" always folds without a further signal. The ref
+   *  indirection breaks the arm/check cycle. */
+  const quietCheckRef = useRef<() => void>(() => {})
+  const armQuietCheck = useCallback((ms: number) => {
+    window.clearTimeout(foldTimer.current)
+    foldTimer.current = window.setTimeout(() => quietCheckRef.current(), ms)
+  }, [])
+  const quietCheck = useCallback(() => {
+    if (liveRef.current) {
+      armQuietCheck(400) // the ride will end — look again after it does
+      return
+    }
+    if (pointerOn.current) return // presence-out will re-arm
+    if (focusedRef.current) {
+      const hold = lastEditAt.current + EDIT_PIN_MS - nowMs()
+      if (hold > 0) {
+        armQuietCheck(hold + 40) // the done-editing horizon
+        return
+      }
+    }
+    settle()
+  }, [armQuietCheck, settle])
+  useEffect(() => {
+    quietCheckRef.current = quietCheck
+  }, [quietCheck])
+
+  /** the layer's global signals call this: click-away and scroll fold
+   *  unconditionally (a live ride still guards); far goes through the
+   *  quiet gate and only fires when the pointer truly cleared the
+   *  card's edge + margin */
+  const commandFold = useCallback<FoldCmd>(
+    (reason, probe) => {
+      if (liveRef.current) return // never fold under a grabbing hand
+      if (reason === 'far') {
+        const card = bodyRef.current?.closest('.sn-note')
+        if (!card) return
+        if (probe) {
+          const r = card.getBoundingClientRect()
+          const far =
+            probe.x <= r.left - FAR_MARGIN ||
+            probe.x >= r.right + FAR_MARGIN ||
+            probe.y <= r.top - FAR_MARGIN ||
+            probe.y >= r.bottom + FAR_MARGIN
+          if (!far) return // near the edge — the grace path owns it
+          /* ground truth: a pointer this far past the card's edge CANNOT
+           * be on it — a stale presence flag (the unfolded card never
+           * entered the browser's hover chain because the pin it
+           * replaced detached under a stationary pointer, so its
+           * pointerout never fires) dies here instead of pinning the
+           * card open forever */
+          pointerOn.current = false
+        }
+        if (!isQuiet()) return
+      }
+      settle()
     },
-    [foldIfQuiet],
+    [isQuiet, settle],
   )
 
+  /* an open card registers itself with the layer so the global signals
+   * (click-away, scroll, the far-sweep) can reach it */
+  useEffect(() => {
+    if (!open) return
+    foldRegistry.current.add(commandFold)
+    return () => {
+      foldRegistry.current.delete(commandFold)
+    }
+  }, [open, commandFold, foldRegistry])
+
   /** unfold: seed=true when the pointer is already on the spot (a
-   *  hover, a tap, a fresh drop), false when it is elsewhere (a jump) */
+   *  hover, a tap, a fresh drop), false when it is elsewhere (a jump);
+   * leaseMs arms the no-signal backstop (a tap lease, a jump lease) */
   const unfold = useCallback(
     (seed: boolean, leaseMs?: number) => {
       window.clearTimeout(foldTimer.current)
       if (seed) pointerOn.current = true
       raise(note.id) // the card must not unfold under another note's pin
       setOpen(true)
-      if (leaseMs) armLease(leaseMs)
+      if (leaseMs) armQuietCheck(leaseMs)
     },
-    [armLease, raise, note.id],
+    [armQuietCheck, raise, note.id],
   )
 
-  /* the panel's jump: the scroll happens there, this unfolds the pin
-   * so the reader actually sees the note land, held by a jump lease */
+  /* the panel's jump: the panel flashes whatever it found (the pin),
+   * scrolls it into view and unfolds the card — held by a jump lease;
+   * the card gets its own flash once it mounts (double rAF = the frame
+   * after React commits the unfold) */
   useEffect(() => {
     const onJumpOpen = (ev: Event) => {
       if ((ev as CustomEvent).detail?.id !== note.id) return
-      raise(note.id)
-      setOpen(true)
-      armLease(JUMP_LEASE_MS)
+      unfold(false, JUMP_LEASE_MS)
+      const flashCard = () => {
+        const card = bodyRef.current?.closest('.sn-note')
+        if (!card) return
+        card.classList.add('sn-flash')
+        window.setTimeout(() => card.classList.remove('sn-flash'), 2600)
+      }
+      window.requestAnimationFrame(() => window.requestAnimationFrame(flashCard))
     }
     window.addEventListener('sn-open', onJumpOpen)
     return () => window.removeEventListener('sn-open', onJumpOpen)
-  }, [note.id, raise, armLease])
+  }, [note.id, unfold])
 
-  /* the card's half of the law: entering cancels every pending fold;
-   * a mouse leaving folds after the grace; a touch/pen lift has no
-   * hover to hold the card — it rides the tap lease instead */
+  /* the card's presence half: entering cancels any pending check; a
+   * mouse leaving arms the grace; a touch/pen lift has no hover to
+   * hold the card — it rides the tap lease instead */
   const onPresence = useCallback(
     (on: boolean, pointerType: string) => {
       pointerOn.current = on
       if (on) {
         window.clearTimeout(foldTimer.current)
-        window.clearTimeout(leaseTimer.current)
         return
       }
-      if (pointerType === 'mouse') {
-        window.clearTimeout(foldTimer.current)
-        foldTimer.current = window.setTimeout(foldIfQuiet, FOLD_GRACE_MS)
-      } else {
-        armLease(TAP_LEASE_MS)
-      }
+      armQuietCheck(pointerType === 'mouse' ? FOLD_GRACE_MS : TAP_LEASE_MS)
     },
-    [foldIfQuiet, armLease],
+    [armQuietCheck],
   )
 
-  /* the card's focus half: engaged cancels every pending fold */
-  const onEngage = useCallback((on: boolean) => {
-    editing.current = on
-    if (on) {
-      window.clearTimeout(foldTimer.current)
-      window.clearTimeout(leaseTimer.current)
-    }
-  }, [])
+  /* the card's focus half: engaging stamps the freshest edit (a press
+   * into the pad IS intent to edit) and arms the done-editing horizon */
+  const onEngage = useCallback(
+    (on: boolean) => {
+      focusedRef.current = on
+      if (on) {
+        lastEditAt.current = nowMs()
+        armQuietCheck(EDIT_PIN_MS)
+      }
+    },
+    [armQuietCheck],
+  )
 
-  /* the card said so: focus left for the page — fold NOW, no grace */
-  const onFold = useCallback(() => fold(), [fold])
+  /* the card's edit heartbeat: every keystroke/paste/drop refreshes the
+   * edit pin; with the pointer already off the card, the horizon is
+   * re-armed so the fold lands EDIT_PIN_MS after the LAST input */
+  const onEdit = useCallback(() => {
+    lastEditAt.current = nowMs()
+    if (!pointerOn.current) armQuietCheck(EDIT_PIN_MS)
+  }, [armQuietCheck])
+
+  /* the card said focus left for the page — settle NOW, no gates */
+  const onFoldNow = useCallback(() => settle(), [settle])
 
   /* ---- the pin: a note at rest ---- */
   if (!open) {
@@ -707,17 +869,20 @@ const StickyNoteItem = memo(function StickyNoteItem({
       note={note}
       pos={pos}
       live={live}
+      bodyRef={bodyRef}
+      autoFocusRef={autoFocusRef}
       onDragStart={onDragStart}
       onResizeStart={onResizeStart}
       onPresence={onPresence}
       onEngage={onEngage}
-      onFold={onFold}
+      onEdit={onEdit}
+      onFoldNow={onFoldNow}
     />
   )
 })
 
 /* ------------------------------------------------------------------ */
-/* The layer — portal into the reading pane                             */
+/* The layer — portal into the reading pane + the global fold signals   */
 /* ------------------------------------------------------------------ */
 
 export function StickyLayer({
@@ -739,6 +904,111 @@ export function StickyLayer({
   useEffect(() => {
     setHost(rootRef.current)
   }, [rootRef])
+
+  /** every OPEN card registers its fold command here — the global
+   *  signals below reach the cards through this registry, never through
+   *  per-card listeners that re-mount with every fold */
+  const foldRegistry = useRef(new Set<FoldCmd>())
+  useEffect(
+    () => () => {
+      foldRegistry.current.clear()
+    },
+    [],
+  )
+
+  /* ---- SIGNAL 1 — CLICK-AWAY (owner directive 2026-12-13, verbatim:
+   *  "it does not minimizes automaticaly when i click my mouse elses
+   *  where … it should minimize autmatically then and there only in
+   *  small dot icon"). ANY pointerdown that is not on a note card or a
+   *  pin folds every open card at once — focused or not. This is the
+   *  rule the blur-only law could not express: clicking plain page
+   *  text (which cannot take focus) never blurs the pad, so the old
+   *  engine left the card hanging open. */
+  useEffect(() => {
+    const onDown = (e: PointerEvent) => {
+      if (!foldRegistry.current.size) return
+      const t = e.target as Element | null
+      if (t instanceof Element && t.closest('.sn-note, .sn-chip')) return
+      for (const cmd of Array.from(foldRegistry.current)) cmd('click-away')
+    }
+    window.addEventListener('pointerdown', onDown, true)
+    return () => window.removeEventListener('pointerdown', onDown, true)
+  }, [])
+
+  /* ---- SIGNAL 2 — SCROLL (owner directive 2026-12-12, verbatim:
+   *  "when i … scroll it again get minimized"). Only the READER's own
+   *  scrolls fold: a wheel turn outside the note's own pad, or a
+   *  scrolling key (space, arrows, PgUp/Dn, Home/End) not aimed at a
+   *  field — so the pad's caret keys never fold the card it edits.
+   *  Programmatic scrolls (the panel Jump's scrollIntoView, the e2e
+   *  helpers) fire no wheel/keydown and never fold. */
+  useEffect(() => {
+    const foldAll = () => {
+      if (!foldRegistry.current.size) return
+      for (const cmd of Array.from(foldRegistry.current)) cmd('scroll')
+    }
+    const onWheel = (e: WheelEvent) => {
+      const t = e.target as Element | null
+      if (t instanceof Element && t.closest('.sn-note')) return // the pad's own scroll
+      foldAll()
+    }
+    const SCROLL_KEYS = new Set([
+      ' ',
+      'PageUp',
+      'PageDown',
+      'Home',
+      'End',
+      'ArrowUp',
+      'ArrowDown',
+      'ArrowLeft',
+      'ArrowRight',
+    ])
+    const onKey = (e: KeyboardEvent) => {
+      if (!SCROLL_KEYS.has(e.key)) return
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const t = e.target as Element | null
+      if (t instanceof Element && t.closest('.sn-note, input, textarea, select, [contenteditable]'))
+        return
+      foldAll()
+    }
+    window.addEventListener('wheel', onWheel, { capture: true, passive: true })
+    window.addEventListener('keydown', onKey, true)
+    return () => {
+      window.removeEventListener('wheel', onWheel, { capture: true })
+      window.removeEventListener('keydown', onKey, true)
+    }
+  }, [])
+
+  /* ---- SIGNAL 3 — POINTER-FAR (owner directive 2026-12-12, verbatim:
+   *  "when i move curso very far away … it again get minimized"). The
+   *  mouse clearing every open card's edge + margin folds it on the
+   *  spot (rAF-throttled) — this also heals any pointerout a re-render
+   *  may have swallowed, so no card can hang open behind a missed
+   *  leave. Near-edge slips are left to the grace path. */
+  useEffect(() => {
+    let raf = 0
+    let px = 0
+    let py = 0
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse') return
+      px = e.clientX
+      py = e.clientY
+      if (raf) return
+      raf = window.requestAnimationFrame(() => {
+        raf = 0
+        if (!foldRegistry.current.size) return
+        for (const cmd of Array.from(foldRegistry.current)) cmd('far', { x: px, y: py })
+      })
+    }
+    window.addEventListener('pointermove', onMove, { passive: true })
+    return () => {
+      window.removeEventListener('pointermove', onMove)
+      if (raf) window.cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  /* ---- SIGNAL 4 (DONE-EDITING) lives inside each item as the edit
+   *  pin — see StickyNoteItem; no layer-level listener needed. ---- */
 
   /** id → pane-relative pixel position of the top-left corner, derived
    *  from each note's anchor block — the note's own w/h stay in px */
@@ -762,7 +1032,7 @@ export function StickyLayer({
 
   /* ---- Ctrl+S (⌘S) — THE gesture (owner directive 2026-12-12). The
    *  browser's save-dialog default dies here; auto-repeat does not
-   * stack notes; the command palette and any open dialog keep their
+   *  stack notes; the command palette and any open dialog keep their
    *  own keyboard (the target check mirrors the lesson-view shortcuts). */
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -1131,6 +1401,7 @@ export function StickyLayer({
                   pos={pos}
                   live={live}
                   pane={paneSize}
+                  foldRegistry={foldRegistry}
                   onDragStart={beginNoteDrag}
                   onResizeStart={beginNoteResize}
                 />
@@ -1221,8 +1492,9 @@ export function StickyPanel({
           <kbd className="rounded border bg-muted px-1.5 py-0.5 font-sans font-semibold">S</kbd>{' '}
           anywhere in this lesson and a sticky note appears at your pointer — type in it, paste
           text, paste or drop images, drag its header to move, drag the corner grip to resize.
-          Each note folds itself into a small pin at its spot; hover the pin and it opens again.
-          Or{' '}
+          The moment you click elsewhere, scroll, or move the pointer away and stop editing, it
+          minimises itself into a small pin at the same spot; hover that pin and the note opens
+          again right there. Or{' '}
           <button
             type="button"
             className="underline decoration-dotted underline-offset-2 hover:text-foreground"

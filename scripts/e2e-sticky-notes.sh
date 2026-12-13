@@ -198,7 +198,8 @@ reload_lesson() {
   agent-browser wait --load networkidle >/dev/null 2>&1 || true
   local want="${1:-1}"
   for i in $(seq 1 15); do
-    N=$(agent-browser eval "document.querySelectorAll(\".sn-note\").length" 2>/dev/null | python3 -c "import sys;print(sys.stdin.read().strip().strip('\"'))" 2>/dev/null)
+    # the reload greets every note as its PIN (.sn-chip) — count both forms
+    N=$(agent-browser eval "document.querySelectorAll(\".sn-chip,.sn-note\").length" 2>/dev/null | python3 -c "import sys;print(sys.stdin.read().strip().strip('\"'))" 2>/dev/null)
     [ "$N" = "$want" ] && break
     agent-browser wait 800 >/dev/null 2>&1
   done
@@ -259,6 +260,9 @@ agent-browser screenshot /home/z/my-project/download/sticky-notes-fresh-typed.pn
 agent-browser eval 'JSON.stringify((function(){var n=document.querySelector(".sn-note").getBoundingClientRect(); var p=document.querySelector(".lesson-body").getBoundingClientRect(); return {l: Math.round(n.left-p.left), t: Math.round(n.top-p.top)};})())' > "$OUT/c4pre" 2>/dev/null
 L4=$(jnum "$OUT/c4pre" l); T4=$(jnum "$OUT/c4pre" t)
 reload_lesson 1
+# the reload greets the note as its PIN — hover it open before asserting
+agent-browser hover ".sn-chip" >/dev/null 2>&1 || true
+agent-browser wait 700 >/dev/null 2>&1
 check "C4a reload → the note is back with its text" \
   'JSON.stringify({n: document.querySelectorAll(".sn-note").length, t: (document.querySelector(".sn-body").textContent||"").indexOf("place value repeats")>=0})' \
   "d['n']==1 and d['t']==True"
@@ -288,6 +292,9 @@ check "C6 the note grew +120/+90 (±6px)" \
 agent-browser eval 'JSON.stringify((function(){var n=document.querySelector(".sn-note").getBoundingClientRect(); var p=document.querySelector(".lesson-body").getBoundingClientRect(); return {l: Math.round(n.left-p.left), t: Math.round(n.top-p.top), w: Math.round(n.width), h: Math.round(n.height)};})())' > "$OUT/c7pre" 2>/dev/null
 L7=$(jnum "$OUT/c7pre" l); T7=$(jnum "$OUT/c7pre" t); W7=$(jnum "$OUT/c7pre" w); H7=$(jnum "$OUT/c7pre" h)
 reload_lesson 1
+# the reload greets the note as its PIN — hover it open before measuring
+agent-browser hover ".sn-chip" >/dev/null 2>&1 || true
+agent-browser wait 700 >/dev/null 2>&1
 check "C7 the moved+resized note persists (±6px each)" \
   'JSON.stringify((function(){var n=document.querySelector(".sn-note").getBoundingClientRect(); var p=document.querySelector(".lesson-body").getBoundingClientRect(); return {l: Math.round(n.left-p.left), t: Math.round(n.top-p.top), w: Math.round(n.width), h: Math.round(n.height)};})())' \
   "abs(d['l']-$L7)<=6 and abs(d['t']-$T7)<=6 and abs(d['w']-$W7)<=6 and abs(d['h']-$H7)<=6"
@@ -304,19 +311,20 @@ check "C8b green → blue" \
   'JSON.stringify({cls: document.querySelector(".sn-note").className})' \
   "'sn-blue' in d['cls'] and 'sn-green' not in d['cls']"
 
-# ---------- C9: a second note lands ON TOP ----------
+# ---------- C9: a second note lands ON TOP (the fold law: the older note
+# may already be a pin — the NEWEST must hold the top of the stack) ----------
 agent-browser eval 'window.__snCreate(0.3, 0.2)' >/dev/null 2>&1
 agent-browser wait 600 >/dev/null 2>&1
 check "C9 two notes, the newest strictly on top" \
-  'JSON.stringify((function(){var ns=[].slice.call(document.querySelectorAll(".sn-note")); return {n: ns.length, z0: ns[0]?ns[0].style.zIndex:"-1", z1: ns[1]?ns[1].style.zIndex:"-1"};})())' \
-  "d['n']==2 and int(d['z1'])>int(d['z0'])"
+  'JSON.stringify((function(){var els=[].slice.call(document.querySelectorAll(".sn-chip,.sn-note")); var zs=els.map(function(e){return parseInt(e.style.zIndex||"0",10)}); var top=zs.length?Math.max.apply(null,zs):-1; var card=document.querySelector(".sn-note"); return {total: els.length, n: document.querySelectorAll(".sn-note").length, topIsCard: !!card && parseInt(card.style.zIndex,10)===top};})())' \
+  "d['total']==2 and d['topIsCard']==True"
 
 # ---------- C10: an EMPTY note that loses focus is auto-erased ----------
 agent-browser eval 'document.activeElement.blur(); "blurred"' >/dev/null 2>&1
 agent-browser wait 600 >/dev/null 2>&1
 check "C10 the empty note vanished (accident cleanup), the typed one stayed" \
-  'JSON.stringify({n: document.querySelectorAll(".sn-note").length, t: (document.body.textContent||"").indexOf("place value repeats")>=0})' \
-  "d['n']==1 and d['t']==True"
+  'JSON.stringify({total: document.querySelectorAll(".sn-chip,.sn-note").length, t: (localStorage.getItem("lockin-sticky-notes")||"").indexOf("place value repeats")>=0})' \
+  "d['total']==1 and d['t']==True"
 
 # ---------- C11: the footer panel ----------
 agent-browser scroll down 6000 >/dev/null 2>&1
@@ -330,6 +338,7 @@ agent-browser wait 600 >/dev/null 2>&1
 if grep -q opened "$OUT/c11o"; then pass "C11b the panel section opens (trigger present)"; else fail "C11b panel trigger missing ($(cat "$OUT/c11o"))"; fi
 agent-browser eval 'var rows=[].slice.call(document.querySelectorAll("footer button")).filter(function(b){return b.textContent.indexOf("Jump")>=0;}); if(rows.length){rows[0].click(); "jumped"} else "no-row"' > "$OUT/c11j" 2>/dev/null
 if grep -q jumped "$OUT/c11j"; then pass "C11c Jump scrolls to the note (row present + clickable)"; else fail "C11c Jump row missing ($(cat "$OUT/c11j"))"; fi
+agent-browser wait 350 >/dev/null 2>&1   # the card flash lands a frame after the jump's unfold
 check "C11d the jump flashed the note" \
   'JSON.stringify({f: (document.querySelector(".sn-note")||{className:""}).className.indexOf("sn-flash")>=0})' \
   "d['f']==True"
@@ -367,9 +376,9 @@ check "C13 the 1200px PNG became a 1000px JPEG (the storage guard)" \
 # ---------- C14: image DROP on the lesson creates a note at the drop point ----------
 agent-browser eval 'window.__snDrop()' > "$OUT/c14d" 2>/dev/null
 agent-browser wait 2200 >/dev/null 2>&1
-check "C14a a fresh note appeared carrying the dropped image (3 notes now)" \
-  'JSON.stringify({n: document.querySelectorAll(".sn-note").length, imgs: document.querySelectorAll(".sn-note .sn-img").length})' \
-  "d['n']==3 and d['imgs']==3"
+check "C14a the drop created a fresh note (3 notes; older ones may rest as pins per the fold law)" \
+  'JSON.stringify((function(){var ns=[].slice.call(document.querySelectorAll(".sn-note")); var last=ns[ns.length-1]; return {total: document.querySelectorAll(".sn-chip,.sn-note").length, lastHasImg: !!(last && last.querySelector(".sn-img")), imgs: document.querySelectorAll(".sn-note .sn-img").length};})())' \
+  "d['total']==3 and d['lastHasImg']==True and d['imgs']>=1"
 check "C14b the dropped note is sized to its image (bigger than the default)" \
   'JSON.stringify((function(){var ns=[].slice.call(document.querySelectorAll(".sn-note")); var r=ns[ns.length-1].getBoundingClientRect(); return {w: Math.round(r.width), h: Math.round(r.height)};})())' \
   "d['w']>320 and d['h']>400"
