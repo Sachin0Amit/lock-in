@@ -1901,3 +1901,20 @@ docs/research/pf-ch10-wip/*.pdf
 # then xml-parse every one for the raw < and & escapes (the 67-SVG sweep law)
 !/scripts/svg_dump.ts
 !/scripts/svg_audit_json.py
+!/scripts/pin_check_mech3.py
+!/scripts/pmech3_key_census.ts
+!/scripts/assemble_mech3.py
+!/scripts/verify-mech-ch03.ts
+!/scripts/gen_pmech3_e2e.py
+!/scripts/gen_mech3_rasters.py
+!/scripts/e2e-mech3-31.page.js
+!/scripts/e2e-mech3-32.page.js
+!/scripts/e2e-mech3-33.page.js
+!/scripts/e2e-mech3-34.page.js
+!/scripts/e2e-mech3-35.page.js
+!/scripts/e2e-mech3-36.page.js
+!/scripts/e2e-mech3-3R.page.js
+!/scripts/e2e-mech3.sh
+!/scripts/audit-mech3-svg.sh
+!/scripts/sweep_vlm_mech3.sh
+!/scripts/wm_composites_mech3.py
