@@ -1807,6 +1807,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/docs/research/mech-ch05-wip/spec-504.md
 !/docs/research/mech-ch05-wip/part-mech501.ts
 !/docs/research/mech-ch05-wip/part-mech502.ts
+# ENG RUN 9 (2026-12-13): the ch.5 close — the two RUN 9 seats + the assembler + the verifier + the scoped tsconfig (the per-run pattern)
+!/docs/research/mech-ch05-wip/part-mech503.ts
+!/docs/research/mech-ch05-wip/part-mech504.ts
+!/scripts/assemble_eng5.py
+!/scripts/verify-eng-mech-ch05.ts
+!/tsconfig.mech-ch05.json
 # exception: the exam-gap lane RUN 15 pol-ch02 harnesses (the per-run pattern)
 !/scripts/assemble_pol2.py
 !/scripts/verify-pol-ch02.ts

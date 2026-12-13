@@ -3,18 +3,19 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 7, 2026-12-12 — chs 1-4 COMPLETE: ch.1
+ * STATUS: IN-PROGRESS (ENG RUN 9, 2026-12-13 — chs 1-5 COMPLETE: ch.1
  * 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and Rigid-Body
  * Equilibrium' 2/2 (20,068 words); ch.3 'Structural Analysis' 3/3
- * (31,752 words); ch.4 'Friction and Its Applications' CLOSED COMPLETE
- * 4 of 4 THIS RUN — 4.1 'Dry Friction: Tipping versus Sliding' (mech401,
- * 94/94), 4.2 'Wedges and the Screw Jack' (mech402, 95/95), 4.3
- * 'Belt-Pulley Systems and Brake/Clutch Friction' (mech403, 114/114),
- * 4.4 'Rolling Resistance Priced' (mech404, 89/89); verify-eng-mech-ch04
- * 4-section + CLOSED-Z census green; the 'Pulleys Connected with a Belt'
- * Drive-TOC duplicate line trimmed per the MECH_CH01 trim law — the
- * honest 4-lesson shape; the warm parts migrated to the DLD slate
- * palette (2284c81f); 6 chapters remain planned).
+ * (31,752 words); ch.4 'Friction and Its Applications' 4/4; ch.5
+ * 'Centroids, Centre of Gravity and Moments of Inertia' CLOSED
+ * COMPLETE 4 of 4 THIS RUN — 5.1 'Centroids by Composite Parts'
+ * (mech501, RUN 8), 5.2 'Theorems of Pappus-Guldinus' (mech502,
+ * RUN 8), 5.3 'Moments of Inertia and the Parallel-Axis Theorem'
+ * (mech503, RUN 9 orchestrator-writes after the wave seat died empty),
+ * 5.4 'Products of Inertia and Principal Axes' (mech504, RUN 9 agent
+ * seat); pin_check_mech5 167/167 with TWO banked-literal corrections
+ * (k_base 151.547572, quarter centroidal ...094007); verify-eng-mech-ch05
+ * 4-seat + CLOSED-Z census green; 5 chapters remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -35,6 +36,7 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -45,21 +47,8 @@ const chapters: Chapter[] = [
 
   chapter4,
 
-  {
-    number: 5,
-    slug: 'centroids-and-inertia',
-    title: 'Centroids, Centre of Gravity and Moments of Inertia',
-    summary:
-      'Centroids of lines, areas and volumes by integration and by composite parts; centres of gravity and mass; the theorems of Pappus-Guldinus; then area moments of inertia — rectangular and polar, parallel-axis and radius of gyration, products of inertia and Mohr-style principal axes — the geometric treasury every later beam, column and rotation analysis draws from.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Centroids by Composite Parts',
-      'Theorems of Pappus-Guldinus',
-      'Moments of Inertia and the Parallel-Axis Theorem',
-      'Products of Inertia and Principal Axes',
-    ],
-  },
+  chapter5,
+
   {
     number: 6,
     slug: 'virtual-work',
