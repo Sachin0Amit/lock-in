@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 07:12:37 (Asia/Kolkata)",
+  "generated": "2026-12-13 08:31:45 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -43097,7 +43097,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 4,
+        "chaptersWritten": 5,
         "chapters": [
           {
             "number": 1,
@@ -43955,16 +43955,263 @@
             "slug": "centroids-and-inertia",
             "title": "Centroids, Centre of Gravity and Moments of Inertia",
             "summary": "Centroids of lines, areas and volumes by integration and by composite parts; centres of gravity and mass; the theorems of Pappus-Guldinus; then area moments of inertia — rectangular and polar, parallel-axis and radius of gyration, products of inertia and Mohr-style principal axes — the geometric treasury every later beam, column and rotation analysis draws from.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Centroids by Composite Parts",
-              "Theorems of Pappus-Guldinus",
-              "Moments of Inertia and the Parallel-Axis Theorem",
-              "Products of Inertia and Principal Axes"
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-centroids-by-composite-parts",
+                "number": "5.1",
+                "title": "Centroids by Composite Parts",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6760,
+                "readMins": 34,
+                "concepts": [
+                  "first moment of area",
+                  "centroid",
+                  "composite parts",
+                  "centre of gravity",
+                  "symmetry law",
+                  "negative areas (cutouts)",
+                  "tabular solution"
+                ],
+                "objectives": [
+                  "Define the first moment of area Q_x (∫y dA, units mm³) and the centroid ȳ = Q_x/A, and price the triangle register: A = 5400 mm² with ȳ = h/3 = 30 mm for b = 120, h = 90",
+                  "Apply the symmetry (mirror) law — the T-section’s x̄ = 0 stated free — and carry both standard registers: areas at 4r/3π (semicircle 5654.866776 mm² at ȳ = 25.464791 mm for r = 60; quarter-circle 33.953055 mm at r = 80) and arcs at 2r/π (63.661977 mm at r = 100)",
+                  "Run the tabular composite solution on one common datum: the T-section’s A = 11100 mm², ȳ = 139.054054 mm (exact 5145/37), with the between-ness sanity check",
+                  "Price negative areas honestly: the crown plate at A = 16754.866776 mm², ȳ = 168.218190 mm drilled to A_net = 15498.229715 mm², ȳ_net = 163.208759 mm — minus on BOTH the area and the first moment",
+                  "Audit composites by two routes that must agree exactly: the 90 × 90 L-section with its 60 × 60 top-left cut landing on (x̄, ȳ) = (57, 33) mm by part-sum AND whole-minus-cut",
+                  "Extend the same table to weights: the CG register x̄ = Σwᵢxᵢ/Σwᵢ at 106/260 = 0.407692 m, with centroid versus centre of gravity distinguished for mixed materials"
+                ],
+                "prerequisites": [
+                  "mech-distributed-loads-and-their-resultants",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "callout": 2,
+                  "figure": 6,
+                  "heading": 7,
+                  "derivation": 2,
+                  "example": 5,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 9
+              },
+              {
+                "id": "mech-pappus-guldinus-theorems",
+                "number": "5.2",
+                "title": "Theorems of Pappus-Guldinus",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6434,
+                "readMins": 32,
+                "concepts": [
+                  "surface of revolution",
+                  "body of revolution",
+                  "theorem of Pappus (volume)",
+                  "theorem of Pappus (surface)",
+                  "centroid distance",
+                  "torus",
+                  "generation axis"
+                ],
+                "objectives": [
+                  "State both theorems with their honest restriction: A = 2πȳL for the curve swept (T1), V = 2πȳA for the area swept (T2), ȳ always the generating centroid’s distance from the AXIS OF REVOLUTION, and the no-cutting law with its touching exception",
+                  "Run the torus at one multiplication each: A_gen = 7853.981634 mm², L_gen = 314.159265 mm at ȳ = R = 120 give V = 5921762.639635 mm³ and A = 236870.505585 mm², cross-checked against 2π²Rr² and 4π²Rr",
+                  "Watch Pappus re-derive the classics: the cone’s (1/3)πr²h = 1017876.019763 mm³ from ȳ = r/3, the sphere’s (4/3)πr³ = 1767145.867644 mm³ from 4r/3π = 31.830989 and 4πr² = 70685.834706 mm² from 2r/π = 47.746483",
+                  "Price the touching-axis family: the bowl 2πr³/3 = 134041.286553 mm³ at r = 40 and the hemisphere shell 2πr² = 90477.868423 mm² at r = 120",
+                  "Split composites and sum: the machine part 226194.671058 + 42411.500823 = 268606.171881 mm³, each primitive with its own table centroid (r/2 for the rectangle, r/3 for the triangle)",
+                  "Judge the theorem’s edge: why an axis that cuts the generator kills the shortcut but not the geometry, why V/A = r/2 for every torus, and when the centroid table beats integration"
+                ],
+                "prerequisites": [
+                  "mech-centroids-by-composite-parts"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "callout": 2,
+                  "figure": 6,
+                  "heading": 6,
+                  "derivation": 2,
+                  "formula": 8,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 14,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-moments-of-inertia-parallel-axis",
+                "number": "5.3",
+                "title": "Moments of Inertia and the Parallel-Axis Theorem",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6080,
+                "readMins": 30,
+                "concepts": [
+                  "second moment of area",
+                  "moment of inertia",
+                  "parallel-axis theorem",
+                  "radius of gyration",
+                  "polar moment of inertia",
+                  "composite section",
+                  "centroidal axis"
+                ],
+                "objectives": [
+                  "Define the second moment of area $\\int y^2\\,dA$ (units mm⁴) and prove the rectangle’s two registers by strips: bh³/12 = 58,320,000 mm⁴ centroidal and bh³/3 = 233,280,000 mm⁴ about the base at b = 120, h = 180",
+                  "Derive the parallel-axis theorem I = Ī + A·d² with the middle term’s vanishing priced honestly, and run the walk both directions on R1: the shift A·d² = 21,600 × 90² = 174,960,000 mm⁴ exact",
+                  "Assemble the chapter T-section by parts — about the base 205,800,000 + 49,130,000 = 254,930,000 mm⁴ exact; about the centroid 40,300,067.568 mm⁴ with the cross-route audit agreeing to 1e-9 — and survive the double-count caution (d is centroid-to-axis, 185 never 170)",
+                  "Read the radius of gyration as the area’s self-distance: k = 151.547572 mm about the base and 60.254765 mm about the centroid, with k² = I/A = 22,966.667 and 3,630.637 mm²",
+                  "Quote the circular family at r = 70 — πr⁴/4 = 18,857,409.903173, J = πr⁴/2 = 37,714,819.806345, semicircle about the diameter 9,428,704.951586 mm⁴ — and the quarter-circle r = 90’s shift walk (12,882,493.375127 − 9,281,916.281119 → 3,600,577.094007)",
+                  "Apply the subtraction law where it is honest (the hollow box’s 17,920,000 and the annulus’s 46,621,234.979273 mm⁴) and the all-parts bh³/3 drill where every bottom edge rides the axis (47,520,000), closing on the I-beam’s 45,866,666.666667 mm⁴ at one third of the solid block’s area"
+                ],
+                "prerequisites": [
+                  "mech-centroids-by-composite-parts",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 15,
+                  "callout": 2,
+                  "figure": 6,
+                  "heading": 7,
+                  "derivation": 2,
+                  "example": 2,
+                  "terms": 1,
+                  "formula": 8,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-products-of-inertia-principal-axes",
+                "number": "5.4",
+                "title": "Products of Inertia and Principal Axes",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8243,
+                "readMins": 41,
+                "concepts": [
+                  "product of inertia",
+                  "symmetry law",
+                  "principal axes",
+                  "principal moments of inertia",
+                  "Mohr’s circle for inertia",
+                  "rotation of axes",
+                  "unequal-leg angle"
+                ],
+                "objectives": [
+                  "Define the product of inertia Ixy = ∫xy dA as the signed mixed second moment, derive the 100×80 rectangle’s corner value b²h²/4 = 16,000,000 mm⁴ by integration, and state the symmetry law that zeroes it on centroidal axes",
+                  "Apply the product-parallel-axis identity Ixy = Ixy_c + A·x̄·ȳ as the moving crew: 0 + 8000·50·40 = 16,000,000 mm⁴ for the rectangle, −1,620,000 + 5400·40·30 = 4,860,000 mm⁴ for the 120×90 triangle, and 8,201,250 − 29,160,000/π = −1,080,666.281119 mm⁴ for the r = 90 quarter circle",
+                  "Run the rotation trio at θ = 30° on the corner rectangle: Ix′ = 5,610,260.206116, Iy′ = 38,123,073.127218, Ixy′ = 3,843,078.061835 mm⁴, verified against the two invariants (sum fixed at 43,733,333.33 mm⁴, determinant fixed at 199,111,111,111,111 mm⁸)",
+                  "Solve tan 2θ = −2Ixy/(Ix−Iy) = 10/3 for the principal axes about the corner: 2θ = 73.300757°, θ₁ = 36.650378°, Imean = 21,866,666.666667, R = 16,704,490.414257, Imax = 38,571,157.080923 and Imin = 5,162,176.252410 mm⁴ — substituting to learn which root is which",
+                  "Read Mohr’s circle for inertia true to scale: centre Imean, radius R, the 2θ doubling law, and the 45° shortcut Ix′ = Imean − Ixy = 5,866,666.666667 mm⁴",
+                  "Composite the product: the unequal-leg angle pays 16,000,000 + 1200·120·95 = 29,680,000 mm⁴ part by part, while the Z-section proves a centre of symmetry is not an axis of symmetry (Ixy = 2,643,840 mm⁴ ≠ 0)"
+                ],
+                "prerequisites": [
+                  "mech-moments-of-inertia-parallel-axis",
+                  "mech-centroids-by-composite-parts"
+                ],
+                "sources": [
+                  "beer-johnston-9e-toc",
+                  "hibbeler-14e-statics",
+                  "nptel-noc-engmech"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "callout": 2,
+                  "figure": 6,
+                  "heading": 6,
+                  "derivation": 3,
+                  "formula": 10,
+                  "example": 3,
+                  "table": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 27517
           },
           {
             "number": 6,
@@ -91696,14 +91943,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 657,
-      "totalLines": 672624,
+      "srcFilesTracked": 658,
+      "totalLines": 675228,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 628001,
+        "src/data/library (content model + books)": 630605,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -91939,12 +92186,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -170580,13 +171189,13 @@
       ]
     },
     {
-      "sha": "0831c93b1b1bc9f22f40b7c1e5b6dc8031d07ccb",
-      "short": "0831c93b",
+      "sha": "29591c14f12f28543b151215a827e129107f77fc",
+      "short": "29591c14",
       "date": "2026-12-13 01:41",
       "message": "CHEMISTRY RUN 14 CLOSE: physical-chemistry ch.2 'Thermodynamics Advanced (the fold)' CLOSED COMPLETE 4 of 4 — the orchestrator-writes fire (5 empty-response deaths, the RUN 16 wall class) carried all four seats green: pin_check_fphys2 99/99 pre-prose (the inverted CC sign caught), keys banked-free [1,0,2,3,3]/[3,0,1,3,2]/[1,2,3,0,3]/[3,1,2,2,0]; ground = DeVoe (LibreTexts CC BY mirror) + NCERT kech105 re-downloaded + LibreTexts PC 24.7 + Wikipedia registers (SOURCE_LOG fphys-ch02-ground, both copies); seats 2.1 Partial Molar Quantities (65/65, 6,004 w), 2.2 The Chemical Potential (59/59, 6,128 w), 2.3 Activity Coefficients (59/59, 6,000 w), 2.4 The Phase Rule (64/64, 6,035 w) — 24,167 chapter words; four z-ai rasters through the double NO-WATERMARK GATE (composites + VLM 4/4); assemble_fphys2 -> ch-02.ts 212,429 chars byte-pass-through (G/H/I/J helpers disjoint); verify-book-fphys2 74/74; book.ts swapped (10 planned remain); gates: pack v45 823 written (+4 exactly), lib:check PASS, scoped tsc 0, lint 0 errors, routes 200 x4, amendment-16 audit 0 issues x4; the e2e battery PARTIAL on the OOM box (build 137 x2, dev half-death) — the full 12-pass battery rides RUN 15 as the debt-first rider; ledgers + WORK_INVENTORY regenerated; pointer -> RUN 15 (ch.3 'Chemical Equilibrium' whole, the rider named)",
       "filesChanged": 38,
-      "insertions": 6013,
-      "deletions": 4781,
+      "insertions": 10517,
+      "deletions": 9727,
       "files": [
         {
           "path": ".gitignore",
@@ -170605,7 +171214,7 @@
         },
         {
           "path": "WORKLOG.md",
-          "add": 15,
+          "add": 12,
           "del": 0
         },
         {
@@ -170615,8 +171224,8 @@
         },
         {
           "path": "docs/project/PROGRESS.json",
-          "add": 687,
-          "del": 0
+          "add": 4972,
+          "del": 4928
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
@@ -170625,8 +171234,8 @@
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-          "add": 282,
-          "del": 12
+          "add": 504,
+          "del": 30
         },
         {
           "path": "docs/research/fphys-ch02-wip/SPEC_CORE.md",
@@ -170779,34 +171388,133 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "b182136aea444d22a91c033d5982594955233470",
+      "short": "b182136a",
+      "date": "2026-12-13 01:46",
+      "message": "CHEMISTRY RUN 14 push record — 1d33e640..29591c14 synced (attempt 1 rejected non-ff by the exam-gap RUN 17 close; FIRST-SHIPPED-STANDS rebase, the six shared-ledger conflicts union-resolved never-fork with the legit mid-line marker quote protected, PROGRESS rebuilt as origin's tree + chemistryRun14 from the clean pre-rebase blob, WORK_INVENTORY regenerated on the merged tree, re-gated: pack 828 written, lib:check PASS); no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d942fc9170358a608e0b703476cbcc2116c383ef",
+      "short": "d942fc91",
+      "date": "2026-12-13 02:35",
+      "message": "ENG RUN 9 seat banked: 5.4 'Products of Inertia and Principal Axes' — 8,243 counted words (floor 6000), 6 body + 2 solution figures, quiz key [0,2,3,1,3] explains>=60, 13 exercises L1:3 L2:3 L3:2 L4:2 L5:2 L6:1 with full Sol. chains, c54/f54 DLD slate + mech5D family disjoint from 5A/5B, every number riding pin_check_mech5 167 GREEN (Mohr circle true-to-scale from engine numbers, both invariants quoted, the triangle sign flip told honestly); landed first try while the 5.3 seat died empty (the degraded-gateway law — 5.3 goes orchestrator-writes next per the pointer)",
+      "filesChanged": 1,
+      "insertions": 723,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch05-wip/part-mech504.ts",
+          "add": 723,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ca52af00c37c8dc3815a44462c19b17d7948a635",
+      "short": "ca52af00",
+      "date": "2026-12-13 02:47",
+      "message": "ENG RUN 9 seat banked: 5.3 'Moments of Inertia and the Parallel-Axis Theorem' — ORCHESTRATOR-WRITES after the wave seat died empty (the pointer's launch law, the mech402/404 pattern): 6,080 counted words (floor 6000), 6 body + 2 solution figures, quiz key [1,3,2,0,3] explains>=60, 13 exercises L1:3 L2:3 L3:2 L4:2 L5:2 L6:1 full Sol. chains, c53/f53 DLD slate + mech5C family disjoint from 5A/5B/5D; TWO BANKED-LITERAL CORRECTIONS at source (the honesty law): k_base 151.547483 -> 151.547572 (the true 6dp of sqrt(254930000/11100) — the hand-round slip the engine's RELATIVE tolerance let through) and the quarter-circle centroidal 3600577.094008 -> 3600577.094007 (true 6dp), engine re-run 167/167 GREEN after the pin fix, spec-503 annotated; every number rides pin_check_mech5",
+      "filesChanged": 3,
+      "insertions": 583,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "docs/research/mech-ch05-wip/part-mech503.ts",
+          "add": 579,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch05-wip/spec-503.md",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/pin_check_mech5.py",
+          "add": 2,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "15a3aa287245b9e43d5cbb200e96ffd4cf5accfb",
+      "short": "15a3aa28",
+      "date": "2026-12-13 02:52",
+      "message": "ENG RUN 9 assembly banked: ch-05.ts built from the four green parts (2,614 lines, 27,517 chapter words, byte-pass-through, c51..c54 value-identical DLD palettes + disjoint mech5A/5B/5C/5D families, section-const rename 502/503/504 + Block[] annotation pass); book.ts swapped (chapter5 import, planned object replaced, STATUS refreshed — 5 of 10 chapters complete); verify-eng-mech-ch05 126/126 ALL GREEN (PINS subprocess 167/167 + four seat sections re-deriving every witness in TS incl. the 5.4 rotation trio on the engine's own convention + Z census: identities, word floors 6760/6434/6080/8243, keys 23120/31022/13203/02313 pairwise distinct + disjoint from chs 1-4 twelve, prereq chains, DLD palette census, amendment-15 caret spot-check)",
+      "filesChanged": 6,
+      "insertions": 3131,
+      "deletions": 25,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_eng5.py",
+          "add": 212,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch05.ts",
+          "add": 273,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 14,
+          "del": 25
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-05.ts",
+          "add": 2614,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch05.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 178,
+    "chaptersWritten": 179,
     "chaptersInProgress": 0,
-    "lessonsWritten": 828,
-    "wordsAuthored": 6257566,
-    "termsDefined": 7936,
-    "quizItems": 4140,
-    "exerciseQuestions": 9094,
+    "lessonsWritten": 832,
+    "wordsAuthored": 6285083,
+    "termsDefined": 7975,
+    "quizItems": 4160,
+    "exerciseQuestions": 9147,
     "blockTotals": {
-      "para": 19502,
-      "callout": 5410,
-      "heading": 5549,
+      "para": 19579,
+      "callout": 5418,
+      "heading": 5575,
       "list": 846,
-      "terms": 1184,
+      "terms": 1188,
       "image": 87,
       "equation": 1053,
-      "figure": 2674,
-      "derivation": 1372,
-      "table": 1843,
-      "example": 3229,
-      "quiz": 828,
-      "exercises": 832,
-      "formula": 2458,
+      "figure": 2698,
+      "derivation": 1381,
+      "table": 1844,
+      "example": 3241,
+      "quiz": 832,
+      "exercises": 836,
+      "formula": 2490,
       "algorithm": 529,
       "glossary": 2,
       "definition": 2
