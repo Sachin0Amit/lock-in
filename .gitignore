@@ -1918,3 +1918,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/audit-mech3-svg.sh
 !/scripts/sweep_vlm_mech3.sh
 !/scripts/wm_composites_mech3.py
+
+# EXAM-GAP RUN 19 (2026-12-14): pol-sci ch.3 banked ground — the pin engine, the four seat specs + SPEC_CORE, seat A's orchestrator-written part + engine, the key probe (the run-16 wip register pattern)
+!/docs/research/pol-ch03-wip/
+!/scripts/pol3_key_probe.ts

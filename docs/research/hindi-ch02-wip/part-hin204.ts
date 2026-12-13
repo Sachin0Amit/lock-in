@@ -220,7 +220,7 @@ const hin2DFig3 = (label: string): string => {
   })
   p.push(hin2DLine(60, base, 640, base, hin2Dc.ink, 2.4))
   // the से arrow: राम clears श्याम
-  p.push(hin2DArrow(320, 152, 240, 166, hin2Dc.orange, 2.4))
+  p.push(hin2DArrow(296, 190, 214, 198, hin2Dc.orange, 2.4))
   p.push(hin2DTxt(200, 128, 'राम श्याम से लंबा है', 11.5, hin2Dc.orange, 'middle', '700'))
   p.push(hin2DTxt(200, 108, 'से marks the bar · 175 > 168', 10.5, hin2Dc.tealInk, 'middle'))
   // the max ring on हरि 182
