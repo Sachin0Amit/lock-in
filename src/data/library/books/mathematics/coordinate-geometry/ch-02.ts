@@ -11,7 +11,8 @@ import type { Chapter, Lesson } from '../../../types'
  * 32042 after the RUN 151 re-key); 2.2 'Angles, Distances and Concurrency'
  * (cg202 — 13,371 words, the angle machine, the distance drop derived by
  * the two-area computation, the foot/image lambda-walk, the sign census,
- * the concurrency determinant, the amplitude band, key 42311); 2.3 'The
+ * the concurrency determinant, the amplitude band, key 42321 after the
+ * RUN 153 re-key); 2.3 'The
  * Family of Lines' (cg203 — 13,980 words, the pencil L1 + lambda L2 through
  * I(3/5, 8/5), fixed-point extraction, the centroid identity, the farthest/
  * nearest sweep, the lambda-solver, ORCHESTRATOR-WRITTEN at RUN 152 after
@@ -23,8 +24,10 @@ import type { Chapter, Lesson } from '../../../types'
  * chapter synthesis, key 43121).
  *
  * Quiz keys re-keyed at RUN 151 (2026-12-11) FIRST-SHIPPED-STANDS after the
- * exam-gap lane's statistics ch.3 shipped the original four tuples: this
- * chapter carries 32042 / 42311 / 40113 / 43104 / 43121, all verified
+ * exam-gap lane's statistics ch.3 shipped the original four tuples, and
+ * 2.2 re-keyed AGAIN at RUN 153 (2026-12-13) FIRST-SHIPPED-STANDS after the
+ * cs lane's data-structures B-trees lesson shipped 42311: this chapter now
+ * carries 32042 / 42321 / 40113 / 43104 / 43121, all verified
  * library-free against the merged census, pairwise distinct. Harnesses at
  * close: v-cg151.ts 93/93 + v-cg204.ts 41/41 + v-cg203.ts 80/80 = 214/214.
  * Chapters 3-13 planned (ch.3 'Pair of Straight Lines' next per the
@@ -387,7 +390,7 @@ const cg201F5 = (title: string, desc: string): string => {
   p.push(cg201Line(OX, OY, X(1.44), Y(1.92), cg201C.amber, 3))
   p.push(cg201Dot(X(1.44), Y(1.92), cg201C.amber, 6))
   p.push(cg201Txt(X(1.44) + 12, Y(1.92) - 6, 'N (1.44, 1.92)', 12, cg201C.ink, 'start', '700'))
-  p.push(cg201Halo(X(1.44) - 14, Y(0) + 16, '1.44 = p·cos α', 10.5, cg201C.green, 'end', '700'))
+  p.push(cg201Halo(X(1) - 6, Y(0) + 40, '1.44 = p·cos α', 10.5, cg201C.green, 'end', '700'))
   p.push(cg201Txt(X(1.44) + 10, Y(0.96), '1.92 = p·sin α', 11.5, cg201C.green, 'start', '700'))
   p.push(cg201Halo(X(0.55), Y(1.45), 'p = 2.4', 11.5, cg201C.amber, 'end', '700'))
   // the angle α at O between X′OX and ON (screen: 0 to −53.13°)
@@ -439,8 +442,8 @@ const cg201F6 = (title: string, desc: string): string => {
   }
   // the whole line: from r = −6.2 to r = 6.2 about (2, 3)
   p.push(cg201Line(X(2 - 3.1), Y(3 - 5.3694), X(2 + 3.1), Y(3 + 5.3694), cg201C.blue, 3))
-  p.push(cg201Txt(620, 92, 'one line,', 12.5, cg201C.blue, 'middle', '700'))
-  p.push(cg201Txt(620, 110, 'two signed rays', 12.5, cg201C.blue, 'middle', '700'))
+  p.push(cg201Txt(270, 352, 'one line,', 12.5, cg201C.blue, 'middle', '700'))
+  p.push(cg201Txt(270, 370, 'two signed rays', 12.5, cg201C.blue, 'middle', '700'))
   // horizontal reference + the angle θ = 60° at P
   p.push(cg201Line(X(2), Y(3), X(2) + 190, Y(3), cg201C.light, 1.8, '5 4'))
   p.push(cg201Arc(X(2), Y(3), 56, 0, -60, cg201C.amber, 2, true))
@@ -457,15 +460,15 @@ const cg201F6 = (title: string, desc: string): string => {
   p.push(cg201Dot(X(-0.5), Y(3 - 4.3301), cg201C.amber, 5.5))
   p.push(cg201Txt(X(-0.5) - 12, Y(3 - 4.3301) + 4, 'r = −5 → (−0.5, −1.3301270)', 12, cg201C.ink, 'end', '700'))
   // badges
-  p.push(cg201Badge(620, 200, '1', cg201C.green))
-  p.push(cg201Txt(644, 206, 'x = 2 + r·cos θ', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(620, 240, '2', cg201C.green))
-  p.push(cg201Txt(644, 246, 'y = 3 + r·sin θ', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(620, 280, '3', cg201C.amber))
-  p.push(cg201Txt(644, 286, 'r > 0 forward, r < 0 back', 11.5, cg201C.ink, 'start', '700'))
-  // footnotes
-  p.push(cg201Txt(380, 502, 'the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r: one signed number r moves along the line, cos θ = 1/2, sin θ = √3/2', 10.5, cg201C.ink, 'middle'))
-  p.push(cg201Txt(380, 518, 'the two witnesses are 10 apart: 5 forward plus 5 backward — PQ = |r₁ − r₂| reads straight off the parameter', 10.5, cg201C.green, 'middle'))
+  p.push(cg201Badge(575, 200, '1', cg201C.green))
+  p.push(cg201Txt(599, 206, 'x = 2 + r·cos θ', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(575, 240, '2', cg201C.green))
+  p.push(cg201Txt(599, 246, 'y = 3 + r·sin θ', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(575, 296, '3', cg201C.amber))
+  p.push(cg201Txt(599, 302, 'r > 0 forward, r < 0 back', 11.5, cg201C.ink, 'start', '700'))
+  // footnotes (haloed: the line's lower reach passes behind them)
+  p.push(cg201Halo(380, 502, 'the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r: one signed number r moves along the line, cos θ = 1/2, sin θ = √3/2', 10.5, cg201C.ink, 'middle', '600'))
+  p.push(cg201Halo(380, 518, 'the two witnesses are 10 apart: 5 forward plus 5 backward — PQ = |r₁ − r₂| reads straight off the parameter', 10.5, cg201C.green, 'middle', '600'))
   return cg201Svg(760, 530, title, desc, p)
 }
 
@@ -507,12 +510,12 @@ const cg201F7 = (title: string, desc: string): string => {
   p.push(cg201Txt(X(1) + 14, Y(2) + 18, '(1, 2)', 12.5, cg201C.ink, 'start', '700'))
   p.push(cg201RA(X(1), Y(2), 0.8, 0.6, 0.6, -0.8, 11, cg201C.red))
   // badges
-  p.push(cg201Badge(600, 240, '1', cg201C.green))
-  p.push(cg201Txt(624, 246, 'parallel: ax + by + k = 0', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(600, 282, '2', cg201C.amber))
-  p.push(cg201Txt(624, 288, '⊥ member: bx − ay + k = 0', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(600, 324, '3', cg201C.red))
-  p.push(cg201Txt(624, 330, '(−3/4)·(4/3) = −1', 11.5, cg201C.ink, 'start', '700'))
+  p.push(cg201Badge(570, 240, '1', cg201C.green))
+  p.push(cg201Txt(594, 246, 'parallel: ax + by + k = 0', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(570, 282, '2', cg201C.amber))
+  p.push(cg201Txt(594, 288, '⊥ member: bx − ay + k = 0', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(570, 324, '3', cg201C.red))
+  p.push(cg201Txt(594, 330, '(−3/4)·(4/3) = −1', 11.5, cg201C.ink, 'start', '700'))
   // footnotes
   p.push(cg201Txt(380, 470, 'all three lines are first-degree sentences; the family question is which coefficients may change without changing the direction', 10.5, cg201C.ink, 'middle'))
   p.push(cg201Txt(380, 486, 'the perpendicular member through (1, 2) coincides with the point–slope construction of slope 4/3 — two machines, one line', 10.5, cg201C.green, 'middle'))
@@ -578,7 +581,7 @@ const cg201F8 = (title: string, desc: string): string => {
   // footnotes
   p.push(cg201Txt(380, 492, 'five sentences, one geometric fact: every form carries the same line, each carrying a different working handle', 10.5, cg201C.ink, 'middle'))
   p.push(cg201Txt(380, 508, 'the census line is its own y-flavoured cousin of L — same machinery, fresh coefficients, all values engine-checked', 10.5, cg201C.green, 'middle'))
-  return cg201Svg(760, 520, title, desc, p)
+  return cg201Svg(840, 520, title, desc, p)
 }
 
 /* ------------------------------------------------------------------ */
@@ -685,7 +688,7 @@ const cg201S3 = (title: string, desc: string): string => {
   p.push(cg201Dot(X(-2), Y(3), cg201C.violet, 5))
   p.push(cg201Txt(X(-2) - 12, Y(3) + 4, 'C (−2, 3)', 12, cg201C.ink, 'end', '700'))
   p.push(cg201Dot(X(0), Y(4), cg201C.amber, 6))
-  p.push(cg201Txt(X(0) + 12, Y(4) - 8, 'H (0, 4)', 12, cg201C.ink, 'start', '700'))
+  p.push(cg201Halo(X(0) + 12, Y(4) - 8, 'H (0, 4)', 12, cg201C.ink, 'start', '700'))
   p.push(cg201RA(X(0), Y(4), -0.8944, -0.4472, 0.4472, -0.8944, 9, cg201C.red))
   p.push(cg201Txt(380, 448, 'altitude slope = −1/(1/2) = −2; H solves 2x + y = 4 with x − 2y + 8 = 0 → H(0, 4), on the y-axis', 10.5, cg201C.ink, 'middle'))
   return cg201Svg(760, 460, title, desc, p)
@@ -1346,7 +1349,7 @@ export const lessonCg201: Lesson = {
     /* -------------------------------------------------------------- */
     {
       kind: 'quiz',
-      title: 'Checkpoint quiz — the forms under pressure',
+      title: 'Self-check quiz',
       items: [
         {
           q: 'The spine line L: 3x + 4y − 12 = 0 cuts the coordinate axes at which pair of points?',
@@ -1757,7 +1760,7 @@ const cg202Badge = (x: number, y: number, s: string, ring = cg202C.amber): strin
 const cg202Tag = (x: number, y: number, s: string, ring = cg202C.amber, size = 11.5): string => {
   const w = 16 + s.length * (size * 0.62)
   return `<rect x="${(x - w / 2).toFixed(1)}" y="${(y - 15).toFixed(1)}" width="${w.toFixed(1)}" height="30" rx="15" fill="${cg202C.white}" stroke="${ring}" stroke-width="3"/>` +
-    `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" font-family="${cg202F}" font-size="${size}" fill="${cg202C.ink}" text-anchor="middle" font-weight="700">${s}</text>`
+    `<text x="${x.toFixed(1)}" y="${(y + 4.5).toFixed(1)}" font-family="${cg202F}" font-size="${size}" fill="${cg202C.ink}" text-anchor="middle" font-weight="700" stroke="${cg202C.white}" stroke-width="3" paint-order="stroke">${s}</text>`
 }
 
 const cg202RA = (
@@ -1880,13 +1883,13 @@ const cg202F2 = (title: string, desc: string): string => {
   p.push(cg202Dot(P[0], P[1], cg202C.ink, 5.5))
   p.push(cg202Txt(P[0] - 14, P[1] + 8, 'P (1, 2)', 12.5, cg202C.ink, 'end', '700'))
   p.push(cg202Dot(M[0], M[1], cg202C.green, 5))
-  p.push(cg202Txt(M[0] + 40, M[1] - 12, 'M (1.12, 2.16) — the foot', 11, cg202C.green, 'start', '700'))
+  p.push(cg202Halo(M[0] + 40, M[1] - 12, 'M (1.12, 2.16) — the foot', 11, cg202C.green, 'start', '700'))
   // the two area readings
   p.push(cg202Halo(300, 262, 'AB = 5 — the 3-4-5 hypotenuse', 11.5, cg202C.mid, 'middle', '700'))
   p.push(cg202Halo(330, 288, 'Area = ½ · AB · PM = ½ · 5 · d', 11.5, cg202C.green, 'middle', '700'))
   p.push(cg202Halo(330, 306, 'shoelace Area = ½ |−4 + 3 + 0| = 0.5', 11.5, cg202C.violet, 'middle', '700'))
   p.push(cg202Halo(430, 180, 'PM = d = 1/5 = 0.2', 11.5, cg202C.amber, 'middle', '700'))
-  p.push(cg202Line(400, 186, 372, 206, cg202C.light, 1.4, '3 3'))
+  p.push(cg202Line(400, 186, 390, 200, cg202C.light, 1.4, '3 3'))
   p.push(cg202Halo(196, 196, 'L(P) = −1 < 0', 10.5, cg202C.red, 'middle', '700'))
   // footnotes
   p.push(cg202Txt(380, 432, 'the two area expressions of the SAME triangle ABP: ½·AB·d = ½·5·d and the shoelace 0.5 → ½·5·d = 0.5 → d = 1/5 = 0.2000000', 10.5, cg202C.ink, 'middle'))
@@ -1919,7 +1922,7 @@ const cg202F3 = (title: string, desc: string): string => {
   p.push(cg202Line(57, 94.3, 531.3, 450, cg202C.blue, 2.8))
   p.push(cg202Line(57, 233.8, 358.7, 460, cg202C.violet, 2.6))
   p.push(cg202Halo(430, 396, 'L: 3x + 4y = 12', 12, cg202C.blue, 'start', '700'))
-  p.push(cg202Halo(128, 452, 'L′: 3x + 4y = 3', 12, cg202C.violet, 'start', '700'))
+  p.push(cg202Halo(60, 430, 'L′: 3x + 4y = 3', 12, cg202C.violet, 'start', '700'))
   // the origin perpendicular to L (length 2.4) and to L′ (length 0.6)
   const FOOT_L: [number, number] = [X(1.44), Y(1.92)]
   const FOOT_P: [number, number] = [X(0.36), Y(0.48)]
@@ -1933,15 +1936,15 @@ const cg202F3 = (title: string, desc: string): string => {
   p.push(cg202Halo(255, 300, 'd(O, L) = 12/5 = 2.4', 11, cg202C.green, 'start', '700'))
   p.push(cg202Halo(178, 340, 'd(O, L′) = 3/5 = 0.6', 10.5, cg202C.green, 'start', '700'))
   p.push(cg202Halo(250, 262, 'gap = 9/5 = 1.8', 11.5, cg202C.amber, 'start', '700'))
-  p.push(cg202Halo(100, 380, 'the strip 3 ≤ 3x + 4y ≤ 12', 11, cg202C.mid, 'start', '700'))
+  p.push(cg202Halo(100, 394, 'the strip 3 ≤ 3x + 4y ≤ 12', 11, cg202C.mid, 'start', '700'))
   // unit ticks
   for (const k of [1, 2, 3, 4, 5, 6]) {
     p.push(cg202Line(OX + k * u, OY - 4, OX + k * u, OY + 4, cg202C.light, 1.5))
     p.push(cg202Txt(OX + k * u, OY + 20, `${k}`, 10.5, cg202C.light, 'middle'))
   }
   // footnotes
-  p.push(cg202Txt(380, 452, 'the c′ − c machine: same a and b on both lines, so the gap is |12 − 3|/√(3² + 4²) = 9/5 = 1.8000000 — Equation (2.9)', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 468, 'the ray check: d(O, L) = 2.4 and d(O, L′) = 0.6 along the SAME normal, and 2.4 − 0.6 = 1.8 — the machine agrees with the picture', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 452, 'the c′ − c machine: same a and b on both lines, so the gap is |12 − 3|/√(3² + 4²) = 9/5 = 1.8000000 — Equation (2.9)', 10.5, cg202C.ink, 'middle', '600'))
+  p.push(cg202Halo(380, 468, 'the ray check: d(O, L) = 2.4 and d(O, L′) = 0.6 along the SAME normal, and 2.4 − 0.6 = 1.8 — the machine agrees with the picture', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 484, 'the band between the parallels is where 3 ≤ 3x + 4y ≤ 12; every perpendicular walk across it costs exactly 9/5', 10.5, cg202C.green, 'middle'))
   return cg202Svg(760, 496, title, desc, p)
 }
@@ -1985,8 +1988,8 @@ const cg202F4 = (title: string, desc: string): string => {
   // step labels
   p.push(cg202Halo(150, 320, 'PM = 0.2', 11, cg202C.green, 'end', '700'))
   p.push(cg202Halo(252, 246, 'MQ = 0.2', 11, cg202C.violet, 'end', '700'))
-  p.push(cg202Tag(590, 150, 'λ = 1/25 = 0.04', cg202C.amber))
   p.push(cg202Line(560, 158, 330, 250, cg202C.light, 1.4, '3 3'))
+  p.push(cg202Tag(590, 150, 'λ = 1/25 = 0.04', cg202C.amber))
   // footnotes
   p.push(cg202Txt(380, 420, 'λ = −(3·1 + 4·2 − 12)/(3² + 4²) = −(−1)/25 = 1/25 = 0.04; the foot walk is λ(a, b) = (3/25, 4/25) = (0.12, 0.16) — Equation (2.10)', 10.5, cg202C.ink, 'middle'))
   p.push(cg202Txt(380, 436, 'the image doubles the step: Q = P + 2λ(a, b); the midpoint of P and Q is M — the mirror symmetry certificate', 10.5, cg202C.ink, 'middle'))
@@ -2024,15 +2027,15 @@ const cg202F5 = (title: string, desc: string): string => {
   p.push(cg202Tag(580, 150, 'L(3, 4) = −15', cg202C.blue))
   p.push(cg202Line(560, 160, 522, 128, cg202C.light, 1.4, '3 3'))
   p.push(cg202Dot(X(2), Y(-6), cg202C.ink, 5.5))
-  p.push(cg202Txt(X(2) + 12, Y(-6) - 6, 'P₂ (2, −6)', 12, cg202C.ink, 'start', '700'))
-  p.push(cg202Tag(600, 420, 'L(2, −6) = +22', cg202C.amber))
+  p.push(cg202Txt(X(2) + 12, Y(-6) - 18, 'P₂ (2, −6)', 12, cg202C.ink, 'start', '700'))
   p.push(cg202Line(576, 428, 546, 448, cg202C.light, 1.4, '3 3'))
+  p.push(cg202Tag(600, 420, 'L(2, −6) = +22', cg202C.amber))
   // region titles
   p.push(cg202Halo(160, 120, 'the L < 0 side — with O and P₁', 11.5, cg202C.blue, 'middle', '700'))
-  p.push(cg202Halo(620, 430, 'the L > 0 side', 11.5, cg202C.amber, 'middle', '700'))
+  p.push(cg202Halo(620, 396, 'the L > 0 side', 11.5, cg202C.amber, 'middle', '700'))
   // footnotes
-  p.push(cg202Txt(380, 452, 'the census: L(3, 4) = 9 − 16 − 8 = −15 and L(2, −6) = 6 + 24 − 8 = +22 — signs disagree, so P₁ and P₂ are on OPPOSITE sides (Equation (2.11))', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 468, 'the origin shares P₁’s side: L(0, 0) = −8 — every point off the line is on exactly one side, and the line itself is L = 0', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 452, 'the census: L(3, 4) = 9 − 16 − 8 = −15 and L(2, −6) = 6 + 24 − 8 = +22 — signs disagree, so P₁ and P₂ are on OPPOSITE sides (Equation (2.11))', 10.5, cg202C.ink, 'middle', '600'))
+  p.push(cg202Halo(380, 468, 'the origin shares P₁’s side: L(0, 0) = −8 — every point off the line is on exactly one side, and the line itself is L = 0', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 484, 'the above/below shortcut needs b > 0: for ax + by + c = 0 with b > 0, L > 0 means above; here b = −4 < 0 flips it — L > 0 is the BELOW side', 10.5, cg202C.amber, 'middle'))
   return cg202Svg(760, 496, title, desc, p)
 }
@@ -2066,7 +2069,7 @@ const cg202F6 = (title: string, desc: string): string => {
   p.push(cg202Halo(498, 392, 'L: 3x + 4y = 12 (the midline)', 11, cg202C.blue, 'start', '700'))
   // the true perpendicular width arrow between the boundaries
   p.push(cg202Arrow(X(3), Y(0.125), X(3.6), Y(0.925), cg202C.amber, 2.4, '', true))
-  p.push(cg202Halo(390, 300, 'width 5/5 = 1.0 (0.5 each side)', 10.5, cg202C.amber, 'start', '700'))
+  p.push(cg202Halo(390, 318, 'width 5/5 = 1.0 (0.5 each side)', 10.5, cg202C.amber, 'start', '700'))
   // witnesses
   p.push(cg202Dot(X(1), Y(2), cg202C.green, 5))
   p.push(cg202Halo(214, 232, 'P (1, 2): |L| = 1 < 2.5 — in', 11, cg202C.green, 'start', '700'))
@@ -2075,12 +2078,12 @@ const cg202F6 = (title: string, desc: string): string => {
   p.push(cg202Dot(X(4), Y(0), cg202C.blue, 5))
   p.push(cg202Halo(410, 364, '(4, 0): |L| = 0 — ON the midline', 10.5, cg202C.blue, 'start', '700'))
   p.push(cg202Dot(OX, OY, cg202C.red, 5))
-  p.push(cg202Halo(140, 386, 'O: |L| = 12 > 2.5 — out', 10.5, cg202C.red, 'end', '700'))
+  p.push(cg202Halo(140, 402, 'O: |L| = 12 > 2.5 — out', 10.5, cg202C.red, 'end', '700'))
   p.push(cg202Dot(X(5), Y(5), cg202C.red, 5))
   p.push(cg202Halo(472, 54, '(5, 5): |L| = 23 — out', 10.5, cg202C.red, 'start', '700'))
   // footnotes
-  p.push(cg202Txt(380, 448, 'membership is one substitution: |3·1 + 4·2 − 12| = 1 < 2.5 puts P inside; the origin reads 12 and is thrown out; (4, 0) reads 0 — ON the line itself', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 464, 'each boundary sits 2.5/√(3² + 4²) = 0.5 from the midline, so the band is 1.0 wide end to end: divide census slack by the coefficient length to get true widths', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 448, 'membership is one substitution: |3·1 + 4·2 − 12| = 1 < 2.5 puts P inside; the origin reads 12 and is thrown out; (4, 0) reads 0 — ON the line itself', 10.5, cg202C.ink, 'middle', '600'))
+  p.push(cg202Halo(380, 464, 'each boundary sits 2.5/√(3² + 4²) = 0.5 from the midline, so the band is 1.0 wide end to end', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 480, 'the engine pins this exact strip: |3x + 4y − 12| < 2.5 spans 3x + 4y = 9.5 to 3x + 4y = 14.5 — the boundaries are the midline constant plus and minus 2.5', 10.5, cg202C.amber, 'middle'))
   return cg202Svg(760, 492, title, desc, p)
 }
@@ -2108,9 +2111,9 @@ const cg202F7 = (title: string, desc: string): string => {
     p.push(cg202Txt(OX + k * u, OY + 20, `${k}`, 10.5, cg202C.light, 'middle'))
   }
   // the three lines
-  p.push(cg202Line(73.2, 150.8, 537.1, 460, cg202C.blue, 2.8))
+  p.push(cg202Line(73.2, 150.8, 495, 432, cg202C.blue, 2.8))
   p.push(cg202Line(12.4, 403.6, 376, 40, cg202C.green, 2.8))
-  p.push(cg202Line(92.4, 83.6, 343.3, 460, cg202C.violet, 2.8))
+  p.push(cg202Line(92.4, 83.6, 324.9, 432, cg202C.violet, 2.8))
   p.push(cg202Halo(452, 434, 'L₁: 2x + 3y = 6', 11.5, cg202C.blue, 'start', '700'))
   p.push(cg202Halo(330, 58, 'L₂: x − y = −1', 11.5, cg202C.green, 'start', '700'))
   p.push(cg202Halo(268, 386, 'L₃: 3x + 2y = 5', 11.5, cg202C.violet, 'start', '700'))
@@ -2123,7 +2126,7 @@ const cg202F7 = (title: string, desc: string): string => {
   p.push(cg202Dot(X(0.6), Y(1.6), cg202C.ink, 6))
   p.push(cg202Circ(X(0.6), Y(1.6), 12, cg202C.red, 2.2, '4 3'))
   p.push(cg202Halo(X(0.6) + 20, Y(1.6) - 10, 'I (3/5, 8/5)', 12, cg202C.ink, 'start', '700'))
-  p.push(cg202Tag(500, 200, 'L₃(I) = 0 — concurrent', cg202C.violet))
+  p.push(cg202Tag(450, 200, 'L₃(I) = 0 — concurrent', cg202C.violet))
   // the determinant census, on the right
   p.push(cg202Txt(620, 108, 'the determinant census', 11.5, cg202C.mid, 'middle', '700'))
   p.push(cg202Txt(620, 130, '| 2   3   −6 |', 12, cg202C.ink, 'middle', '700'))
@@ -2132,8 +2135,8 @@ const cg202F7 = (title: string, desc: string): string => {
   p.push(cg202Txt(620, 190, '= 2(5 − 2) − 3(−5 − 3)', 10.5, cg202C.mid, 'middle'))
   p.push(cg202Txt(620, 206, '− 6(2 + 3) = 6 + 24 − 30 = 0', 10.5, cg202C.mid, 'middle'))
   // footnotes
-  p.push(cg202Txt(380, 448, 'solve L₁ and L₂: (2x + 3y − 6) − 2(x − y + 1) = 5y − 8 = 0 → y = 8/5, then x = 3/5 — Equation (2.12)’s witness', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 464, 'substitute in L₃: 3·(3/5) + 2·(8/5) − 5 = (9 + 16 − 25)/5 = 0 — the third line passes through I, and the trio is concurrent', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 448, 'solve L₁ and L₂: (2x + 3y − 6) − 2(x − y + 1) = 5y − 8 = 0 → y = 8/5, then x = 3/5 — Equation (2.12)’s witness', 10.5, cg202C.ink, 'middle', '600'))
+  p.push(cg202Halo(380, 464, 'substitute in L₃: 3·(3/5) + 2·(8/5) − 5 = (9 + 16 − 25)/5 = 0 — the third line passes through I, and the trio is concurrent', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 480, 'the determinant says the same at a glance: 6 + 24 − 30 = 0 — concurrency (or all-parallel) declared algebraically', 10.5, cg202C.violet, 'middle'))
   return cg202Svg(760, 492, title, desc, p)
 }
@@ -2180,7 +2183,7 @@ const cg202F8 = (title: string, desc: string): string => {
   // the band annotation
   p.push(cg202Tag(620, 400, '3cos t + 4sin t ∈ [−5, 5]', cg202C.amber))
   // footnotes
-  p.push(cg202Txt(380, 448, 'the distance from (cos t, sin t) to L is |3cos t + 4sin t − 12|/5; writing 3cos t + 4sin t = 5cos(t − 53.1301024°) pins the range to [−5, 5] — amplitude √(3² + 4²) = 5', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 448, 'the distance from (cos t, sin t) to L is |3cos t + 4sin t − 12|/5; writing 3cos t + 4sin t = 5cos(t − 53.13°) pins the range [−5, 5] — amplitude 5', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 464, 'hence the distance band: |s − 12|/5 for s ∈ [−5, 5] runs over [7/5, 17/5] = [1.4, 3.4] — min at s = 5 (the near point), max at s = −5 (the far point)', 10.5, cg202C.ink, 'middle'))
   p.push(cg202Txt(380, 480, 'the wheel agrees by geometry: 2.4 − 1 = 1.4 on the near side and 2.4 + 1 = 3.4 on the far side — the circle subtracting and adding its own radius', 10.5, cg202C.green, 'middle'))
   return cg202Svg(760, 492, title, desc, p)
@@ -2219,7 +2222,7 @@ const cg202S1 = (): string => {
   p.push(cg202Dot(M[0], M[1], cg202C.green, 5))
   p.push(cg202Txt(M[0] + 12, M[1] + 14, 'M (4.8, 1.6) — the foot', 10.5, cg202C.green, 'start', '700'))
   p.push(cg202Halo(248, 246, 'PM = d = 3', 11, cg202C.amber, 'end', '700'))
-  p.push(cg202Halo(214, 236, 'L(P) = −15 < 0', 10.5, cg202C.red, 'end', '700'))
+  p.push(cg202Halo(214, 222, 'L(P) = −15 < 0', 10.5, cg202C.red, 'end', '700'))
   p.push(cg202Halo(500, 80, 'L: 3x − 4y − 8 = 0', 11, cg202C.blue, 'start', '700'))
   // footnotes
   p.push(cg202Txt(380, 424, 'λ = −(9 − 16 − 8)/25 = 15/25 = 0.6; the walk is λ(a, b) = (1.8, −2.4) from P(3, 4) to the foot M(4.8, 1.6) — on the line exactly', 10.5, cg202C.ink, 'middle'))
@@ -2250,9 +2253,9 @@ const cg202S2 = (): string => {
     p.push(cg202Txt(OX + k * u, OY + 18, `${k}`, 10.5, cg202C.light, 'middle'))
   }
   // the three lines
-  p.push(cg202Line(89.4, 162.3, 536, 460, cg202C.blue, 2.6))
+  p.push(cg202Line(89.4, 162.3, 493.9, 432, cg202C.blue, 2.6))
   p.push(cg202Line(27.4, 420.6, 408, 40, cg202C.green, 2.6))
-  p.push(cg202Line(108, 92, 353.3, 460, cg202C.violet, 2.6))
+  p.push(cg202Line(108, 92, 334.6, 432, cg202C.violet, 2.6))
   p.push(cg202Halo(452, 438, 'L₁: 2x + 3y − 6 = 0', 10.5, cg202C.blue, 'start', '700'))
   p.push(cg202Halo(350, 70, 'L₂: x − y + 1 = 0', 10.5, cg202C.green, 'start', '700'))
   p.push(cg202Halo(292, 392, 'L₃: 3x + 2y − 5 = 0', 10.5, cg202C.violet, 'start', '700'))
@@ -2268,8 +2271,8 @@ const cg202S2 = (): string => {
   p.push(cg202Tag(500, 190, 'L₃(I) = 0 — concurrent', cg202C.violet))
   p.push(cg202Line(468, 198, 226, 236, cg202C.light, 1.4, '3 3'))
   // footnotes
-  p.push(cg202Txt(380, 448, 'solving L₁ and L₂: (2x + 3y − 6) − 2(x − y + 1) = 5y − 8 = 0 → y = 8/5; then 2x = 6 − 24/5 = 6/5 → x = 3/5', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 464, 'substituting in L₃: 3(3/5) + 2(8/5) − 5 = (9 + 16 − 25)/5 = 0 — concurrent at I(0.6, 1.6)', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 448, 'solving L₁ and L₂: (2x + 3y − 6) − 2(x − y + 1) = 5y − 8 = 0 → y = 8/5; then 2x = 6 − 24/5 = 6/5 → x = 3/5', 10.5, cg202C.ink, 'middle', '600'))
+  p.push(cg202Halo(380, 464, 'substituting in L₃: 3(3/5) + 2(8/5) − 5 = (9 + 16 − 25)/5 = 0 — concurrent at I(0.6, 1.6)', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 480, 'determinant |2 3 −6; 1 −1 1; 3 2 −5| = 2(5 − 2) − 3(−5 − 3) − 6(2 + 3) = 6 + 24 − 30 = 0 — the certificate', 10.5, cg202C.violet, 'middle'))
   return cg202Svg(760, 492, 'The solved concurrency of the pinned trio', 'Three coloured lines meeting at the ringed point I(0.6, 1.6), dashed drops reading 0.6 and 1.6, a violet tag certifying the third line vanishes at I, and notes carrying the elimination, the substitution and the determinant.', p)
 }
@@ -2343,7 +2346,7 @@ const cg202S4 = (): string => {
   p.push(cg202Line(OX, OY, Q[0], Q[1], cg202C.violet, 2.2, '6 4'))
   // points
   p.push(cg202Dot(F[0], F[1], cg202C.green, 5))
-  p.push(cg202Txt(F[0] + 14, F[1] + 20, 'F (36/25, 48/25) — the foot', 10.5, cg202C.green, 'start', '700'))
+  p.push(cg202Halo(F[0] + 14, F[1] + 20, 'F (36/25, 48/25) — the foot', 10.5, cg202C.green, 'start', '700'))
   p.push(cg202Dot(Q[0], Q[1], cg202C.violet, 6))
   p.push(cg202Txt(Q[0] + 12, Q[1] - 6, 'Q (72/25, 96/25) — the image', 11, cg202C.violet, 'start', '700'))
   p.push(cg202Dot(A[0], A[1], cg202C.ink, 4.5))
@@ -2355,7 +2358,7 @@ const cg202S4 = (): string => {
   p.push(cg202Halo(170, 330, 'OQ = 24/5 = 4.8 = 2 × 2.4', 10.5, cg202C.violet, 'start', '700'))
   // footnotes
   p.push(cg202Txt(380, 452, 'λ = 12/25 for the origin: the foot is (36/25, 48/25) = (1.44, 1.92) and the image doubles the walk — Q = (72/25, 96/25) = (2.88, 3.84)', 10.5, cg202C.ink, 'middle'))
-  p.push(cg202Txt(380, 468, 'the mirror law in distances: OQ = 2·d(O, L) = 24/5 = 4.8, with O, F, Q collinear along the normal (3, 4)/5', 10.5, cg202C.ink, 'middle'))
+  p.push(cg202Halo(380, 468, 'the mirror law in distances: OQ = 2·d(O, L) = 24/5 = 4.8, with O, F, Q collinear along the normal (3, 4)/5', 10.5, cg202C.ink, 'middle', '600'))
   p.push(cg202Txt(380, 484, 'the shoelace on A(4, 0), Q(72/25, 96/25), B(0, 3): ½|4·(96/25 − 3) + (72/25)·3| = ½·(84 + 216)/25 = ½·12 = 6', 10.5, cg202C.amber, 'middle'))
   return cg202Svg(760, 496, 'The solved image of the origin and the triangle AQB of area 6', 'The blue spine line with intercepts A and B, the amber tinted triangle AQB, the violet dashed normal walk from the origin through the green foot F to the violet image Q, and notes carrying the λ computation, the doubled distance, and the shoelace area.', p)
 }
@@ -2967,13 +2970,13 @@ export const lessonCg202: Lesson = {
           q: 'In the image machinery, the image Q of P(x₁, y₁) in L: ax + by + c = 0 is',
           options: [
             'P + λ(a, b) — one walk of the foot step',
-            'P + 2λ(a, b) — the walk doubled, M the midpoint of P and Q',
             'P + (λ/2)(a, b) — half the foot step',
+            'P + 2λ(a, b) — the walk doubled, M the midpoint of P and Q',
             'P − λ(a, b) — the walk reversed',
             'P + λ(a² + b²)(a, b) — the walk scaled by the coefficient square',
           ],
-          answer: 1,
-          explain: 'A reflection walks from P to the mirror and then the same distance again: the foot M = P + λ(a, b) is reached by ONE step, and the image by TWO — Q = P + 2λ(a, b), with M exactly the midpoint of P and Q — option (b). The pinned witness doubles 1/25: (1, 2) + (6/25, 8/25) = (31/25, 58/25) = (1.2400, 2.3200). Option (a) is the FOOT, not the image. Option (c) stops halfway. Option (d) walks AWAY from the line back toward the census side P came from. Option (e) confuses the step count λ with the step length |λ|√(a² + b²): the walk is λ steps of vector (a, b), and multiplying by a² + b² again would overshoot by a factor of 25 here.',
+          answer: 2,
+          explain: 'A reflection walks from P to the mirror and then the same distance again: the foot M = P + λ(a, b) is reached by ONE step, and the image by TWO — Q = P + 2λ(a, b), with M exactly the midpoint of P and Q — option (c). The pinned witness doubles 1/25: (1, 2) + (6/25, 8/25) = (31/25, 58/25) = (1.2400, 2.3200). Option (a) is the FOOT, not the image. Option (b) stops halfway. Option (d) walks AWAY from the line back toward the census side P came from. Option (e) confuses the step count λ with the step length |λ|√(a² + b²): the walk is λ steps of vector (a, b), and multiplying by a² + b² again would overshoot by a factor of 25 here.',
         },
         {
           q: 'For the line 3x − 4y − 8 = 0, the points (3, 4) and (2, −6) satisfy L(3, 4) = −15 and L(2, −6) = +22. Which verdict is correct?',
@@ -3290,7 +3293,7 @@ const cg203Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg203Badge = (x: number, y: number, s: string, ring = cg203C.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${cg203C.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${cg203F}" font-size="11.5" fill="${cg203C.ink}" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${cg203F}" font-size="11.5" fill="${cg203C.ink}" text-anchor="middle" font-weight="700" stroke="${cg203C.white}" stroke-width="3" paint-order="stroke">${s}</text>`
 
 /** tag — the badge law for multi-character verdicts: pill h 30,         */
 /** dark digit >= 10.5, colour carried by the 3px ring, white fill       */
@@ -3376,7 +3379,7 @@ const cg203F1 = (title: string, desc: string): string => {
   p.push(cg203Halo(500, 78, 'x − y + 1 = 0 — the λ → ∞ limit (dashed)', 11, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'F(λ) = (2x + 3y − 6) + λ(x − y + 1) = 0 — every member passes I(3/5, 8/5) = (0.6, 1.6): substitute and both parents vanish', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'slopes m(λ) = −(2+λ)/(3−λ): λ=−2 → 0 (horizontal), λ=0 → −2/3, λ=1 → −3/2, λ=2 → −4, λ=3 → ∞ (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'slopes m(λ) = −(2+λ)/(3−λ): λ=−2 → 0 (horizontal), λ=0 → −2/3, λ=1 → −3/2, λ=2 → −4, λ=3 → ∞ (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the second parent x − y + 1 = 0 (dashed) is the λ → ∞ LIMIT, not a member — divide F(λ) by λ and let λ grow', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3421,11 +3424,11 @@ const cg203F2 = (title: string, desc: string): string => {
   // member labels
   p.push(cg203Halo(120, 95, 'x + y + 2 = 0', 11, cg203C.green, 'start'))
   p.push(cg203Halo(520, 415, '2x + 3y + 5 = 0', 11, cg203C.blue, 'start'))
-  p.push(cg203Halo(560, 240, '−x + 4y + 3 = 0', 11, cg203C.violet, 'start'))
+  p.push(cg203Halo(640, 240, '−x + 4y + 3 = 0', 11, cg203C.violet, 'start'))
   p.push(cg203Halo(180, 300, '3x − y + 2 = 0', 11, cg203C.mid, 'end'))
   // footnotes
   p.push(cg203Txt(380, 448, 'a(x + 1) + b(y + 1) = 0 expands to ax + by + (a + b) = 0 — collect by a and by b: x + 1 = 0 AND y + 1 = 0 force H(−1, −1)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'four members drawn: (1, 1) → x + y + 2 = 0; (2, 3) → 2x + 3y + 5 = 0; (−1, 4) → −x + 4y + 3 = 0; (3, −1) → 3x − y + 2 = 0', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'four members drawn: (1, 1) → x + y + 2 = 0; (2, 3) → 2x + 3y + 5 = 0; (−1, 4) → −x + 4y + 3 = 0; (3, −1) → 3x − y + 2 = 0', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'two free parameters (a, b), yet every member vanishes at ONE point — the fixed point is the family’s heart: Equation (2.14)', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3465,10 +3468,10 @@ const cg203F3 = (title: string, desc: string): string => {
   p.push(cg203Tag(150, 290, 'L(A) = +25', cg203C.green))
   p.push(cg203Tag(490, 300, 'L(B) = +42', cg203C.green))
   p.push(cg203Tag(330, 90, 'L(C) = −67', cg203C.red))
-  p.push(cg203Halo(560, 130, '16x − 31y + 40 = 0 — the member through G', 11, cg203C.amber, 'start'))
+  p.push(cg203Halo(560, 130, '16x − 31y + 40 = 0 — through G', 11, cg203C.amber, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'the identity L(A) + L(B) + L(C) = 3·L(G) on this member: +25 + 42 + (−67) = 0 = 3·L(G) with L(G) = 0 — Equation (2.15)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'the zero-sum reading: a line passes through G exactly when its signed census values at the vertices ADD TO ZERO — the algebraic balance', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'the zero-sum reading: a line passes through G exactly when its signed census values at the vertices ADD TO ZERO — the algebraic balance', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'G = ((1+4+3)/3, (1+2+5)/3) = (8/3, 8/3) = (2.6666667, 2.6666667) — the mean of the vertices, the balance point of the census', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3486,7 +3489,7 @@ const cg203F4 = (title: string, desc: string): string => {
   p.push(cg203Line(40, OY, 720, OY, cg203C.sec, 2))
   p.push(cg203Line(OX, 460, OX, 40, cg203C.sec, 2))
   p.push(cg203Txt(728, OY + 5, 'X', 12, cg203C.ink, 'start', '700'))
-  p.push(cg203Txt(126, 52, 'Y', 12, cg203C.ink, 'end', '700'))
+  p.push(cg203Txt(108, 52, 'Y', 12, cg203C.ink, 'end', '700'))
   p.push(cg203Dot(OX, OY, cg203C.ink, 4))
   p.push(cg203Txt(126, OY + 18, 'O', 12, cg203C.ink, 'end', '700'))
   // context: the λ=0 parent faint, the dashed λ→∞ limit
@@ -3510,7 +3513,7 @@ const cg203F4 = (title: string, desc: string): string => {
   p.push(cg203Halo(90, 130, 'λ = 0 parent (faint)', 10.5, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'd(Q, member) = |IQ|·|sin θ| — maximized at θ = 90°: the member ⊥ to IQ at I; the perpendicular FROM Q lands AT I, so the max distance IS |IQ|', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'λ = 37/24 from −(2+λ)/(3−λ) = −17/7: member 85x + 35y − 107 = 0 with slope −17/7 — the exact negative reciprocal of IQ’s slope 7/17', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'λ = 37/24 from −(2+λ)/(3−λ) = −17/7: member 85x + 35y − 107 = 0 with slope −17/7 — the exact negative reciprocal of IQ’s slope 7/17', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'check: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 = |IQ| — Equation (2.16) certified', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3552,8 +3555,8 @@ const cg203F5 = (title: string, desc: string): string => {
   p.push(cg203Halo(302, 80, 'λ = 3: x = 3/5 (vertical)', 11, cg203C.ink, 'start', '700'))
   p.push(cg203Halo(240, 120, 'λ = 1 (faint)', 10.5, cg203C.sec, 'end'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'one pencil, three snapshots: λ = −2 (horizontal y = 8/5), λ = 0 (the parent 2x + 3y − 6 = 0), λ = 3 (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'as λ grows from −2 to 3 the member sweeps a quarter turn — horizontal → steepening → vertical — pivoting about I throughout', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'one pencil, three snapshots: λ = −2 (horizontal y = 8/5), λ = 0 (the parent 2x + 3y − 6 = 0), λ = 3 (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'as λ grows from −2 to 3 the member sweeps a quarter turn — horizontal → steepening → vertical — pivoting about I throughout', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'λ is ANY real: the pencil is not a parametrized ray — the sweep continues past both snapshots (λ = 1/2, 8, −11/2, 37/24 all live here)', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3603,7 +3606,7 @@ const cg203F6 = (title: string, desc: string): string => {
   p.push(cg203Halo(330, 92, '5x + y = 12', 11, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, '1/a + 1/b = 1/2 with intercepts (a, b): x/a + y/b = 1 → bx + ay = ab = 2(a + b) → b(x − 2) + a(y − 2) = 0 — every member passes K(2, 2)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'five members: (3, 6) → 2x + y = 6; (4, 4) → x + y = 4; (6, 3) → x + 2y = 6; (12, 12/5) → x + 5y = 12; (12/5, 12) → 5x + y = 12', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'five members: (3, 6) → 2x + y = 6; (4, 4) → x + y = 4; (6, 3) → x + 2y = 6; (12, 12/5) → x + 5y = 12; (12/5, 12) → 5x + y = 12', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'two parameters under ONE constraint = a one-parameter family — and its fixed point (2, 2) survives every (a, b) choice', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3626,7 +3629,7 @@ const cg203F7 = (title: string, desc: string): string => {
   p.push(cg203Txt(136, OY + 18, 'O', 12, cg203C.ink, 'end', '700'))
   // the two extremal members
   p.push(cg203Line(40, 255, 562.1, 40, cg203C.green, 2.8)) // nearest: 7x − 17y + 23 = 0
-  p.push(cg203Line(150.3, 40, 323.2, 460, cg203C.violet, 2.8)) // farthest: 85x + 35y − 107 = 0
+  p.push(cg203Line(150.3, 40, 311.8, 432, cg203C.violet, 2.8)) // farthest: 85x + 35y − 107 = 0
   // the segment IQ
   p.push(cg203Arrow(210, 185, 550, 45, cg203C.amber, 2.6, '', true))
   // right angle at I
@@ -3642,8 +3645,8 @@ const cg203F7 = (title: string, desc: string): string => {
   p.push(cg203Halo(430, 150, '7x − 17y + 23 = 0 — the NEAREST (d = 0)', 11, cg203C.green, 'middle', '700'))
   p.push(cg203Halo(300, 430, '85x + 35y − 107 = 0 — the FARTHEST (d = 13√2/5)', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'the sweep: every member sits at d = |IQ|·|sin θ| from Q — the distances fill exactly [0, 13√2/5] = [0, 3.6769553] — Equation (2.16)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'nearest member: λ = −L₁(Q)/L₂(Q) = −11/2 — it passes THROUGH Q (d = 0); farthest: λ = 37/24, ⊥ to IQ at I (d = |IQ|)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'the sweep: every member sits at d = |IQ|·|sin θ| from Q — the distances fill exactly [0, 13√2/5] = [0, 3.6769553] — Equation (2.16)', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'nearest member: λ = −L₁(Q)/L₂(Q) = −11/2 — it passes THROUGH Q (d = 0); farthest: λ = 37/24, ⊥ to IQ at I (d = |IQ|)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the extremes are unique — one nearest, one farthest — and they are members of the SAME pencil through I', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3682,7 +3685,7 @@ const cg203F8 = (title: string, desc: string): string => {
   p.push(cg203Halo(170, 240, 'sum-zero (λ = −22/3): through G, +25 + 42 − 67 = 0', 11, cg203C.amber, 'middle', '700'))
   // footnotes
   p.push(cg203Txt(380, 448, 'the pencil census — three pinned properties, three members, ONE common point I(3/5, 8/5): every demand is one equation in λ', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'nearest member λ = −11/2 (through Q); farthest member λ = 37/24 (⊥ to IQ at I); sum-zero member λ = −22/3 (through G — the centroid identity)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'nearest member λ = −11/2 (through Q); farthest member λ = 37/24 (⊥ to IQ at I); sum-zero member λ = −22/3 (through G — the centroid identity)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the λ-solver for a point demand: λ = −L₁(P)/L₂(P) — Equation (2.17); slope and distance demands convert the same way', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -3718,8 +3721,8 @@ const cg203S1 = (): string => {
   p.push(cg203Halo(390, 168, 'IQ = √338/5 = 13√2/5 = 3.6769553', 11.5, cg203C.amber, 'middle', '700'))
   p.push(cg203Halo(360, 430, '(λ = 37/24): 85x + 35y − 107 = 0, slope −17/7', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'λ from −(2+λ)/(3−λ) = −17/7 → 24λ = 37 → λ = 37/24; member (85/24)x + (35/24)y − (107/24) = 0, i.e. 85x + 35y − 107 = 0', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'distance: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 — |IQ| = √((17/5)² + (7/5)²) exactly', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'λ from −(2+λ)/(3−λ) = −17/7 → 24λ = 37 → λ = 37/24; member (85/24)x + (35/24)y − (107/24) = 0, i.e. 85x + 35y − 107 = 0', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'distance: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 — |IQ| = √((17/5)² + (7/5)²) exactly', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'why equal: the farthest member is ⊥ to IQ at I, so the perpendicular from Q travels the WHOLE segment IQ — no longer route exists', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The farthest-member construction solved on the figure', 'Quiet axes, the faint parent, the violet farthest member through I perpendicular to the amber segment IQ, the right angle marked at I, the distance priced at 13 root 2 over 5, and three notes carrying the lambda computation, the distance arithmetic and the equality argument.', p)
 }
@@ -3762,8 +3765,8 @@ const cg203S2 = (): string => {
   p.push(cg203Halo(96, 268, 'λ = −5 − 4√3 = −11.9282032', 11, cg203C.blue, 'start', '700'))
   p.push(cg203Halo(252, 326, 'r = 1 — the unit circle is the d = 1 dial', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'demand: d(O, member) = 1 → |λ−6|/√((2+λ)² + (3−λ)²) = 1 → (λ−6)² = (2+λ)² + (3−λ)² → λ² + 10λ − 23 = 0 → λ = −5 ± 4√3', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'both members pass I (all members do) and both sit at distance EXACTLY 1 from O — each tangent to the unit circle, radius ⊥ member at T₁, T₂', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'demand: d(O, member) = 1 → |λ−6|/√((2+λ)² + (3−λ)²) = 1 → (λ−6)² = (2+λ)² + (3−λ)² → λ² + 10λ − 23 = 0 → λ = −5 ± 4√3', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'both members pass I (all members do) and both sit at distance EXACTLY 1 from O — each tangent to the unit circle, radius ⊥ member at T₁, T₂', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the surd identity: (11 ∓ 4√3)² = 169 ∓ 88√3 = (−3 ± 4√3)² + (8 ∓ 4√3)² — numerator squared EQUALS the coefficient square, so d = 1', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The two unit-distance members tangent to the unit circle', 'Quiet axes, the violet unit circle centred at the origin, two lines through I tangent to it at T1 and T2 with right angles marked, dashed radius segments, and notes carrying the lambda quadratic, the tangency reading and the surd identity.', p)
 }
@@ -3810,7 +3813,7 @@ const cg203S3 = (): string => {
   p.push(cg203Halo(330, 430, 'λ = 37/24: d = 13√2/5 (the ceiling)', 11, cg203C.violet, 'middle', '700'))
   // footnotes
   p.push(cg203Txt(380, 448, 'for any member M(λ), d(Q, M(λ)) = |IQ|·|sin θ(λ)| where θ(λ) is the angle at I between IQ and the member — sin θ sweeps [0, 1] as the member turns', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'd = 0 exactly when the member contains Q (θ = 0: λ = −11/2); d = |IQ| exactly when the member is ⊥ to IQ (θ = 90°: λ = 37/24) — both UNIQUE', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'd = 0 exactly when the member contains Q (θ = 0: λ = −11/2); d = |IQ| exactly when the member is ⊥ to IQ (θ = 90°: λ = 37/24) — both UNIQUE', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'every intermediate distance is attained TWICE (two symmetric members about IQ) — the interval [0, 13√2/5] is filled exactly, never exceeded', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The distance sweep from d = 0 to d = 13 root 2 over 5', 'Quiet axes, six faint pencil members fanning through I, the green nearest member through Q and the violet farthest member perpendicular to the amber segment IQ, and notes carrying the sine-sweep argument and the uniqueness of both extremes.', p)
 }
@@ -3842,12 +3845,12 @@ const cg203S4 = (): string => {
   p.push(cg203Dot(550, 75, cg203C.ink, 6))
   p.push(cg203Halo(562, 80, 'Q (4, 3)', 12, cg203C.ink, 'start', '700'))
   // labels
-  p.push(cg203Halo(430, 112, '7x − 17y + 23 = 0 (λ = −11/2) passes Q', 11, cg203C.green, 'middle', '700'))
+  p.push(cg203Halo(330, 112, '7x − 17y + 23 = 0 (λ = −11/2) passes Q', 11, cg203C.green, 'middle', '700'))
   p.push(cg203Halo(400, 168, 'λ = −L₁(Q)/L₂(Q) = −11/2', 11, cg203C.amber, 'middle', '700'))
   p.push(cg203Tag(550, 112, 'd(Q, M) = 0 — Q is ON the member', cg203C.green, 11))
   // footnotes
   p.push(cg203Txt(380, 448, 'the point demand: F(Q) = (2·4 + 3·3 − 6) + λ(4 − 3 + 1) = 11 + 2λ = 0 → λ = −11/2 — Equation (2.17) at work', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'member: (2 − 11/2)x + (3 + 11/2)y + (−11/2 − 6) = 0 → −7x/2 + 17y/2 − 23/2 = 0 → 7x − 17y + 23 = 0 (multiplied by −2)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'member: (2 − 11/2)x + (3 + 11/2)y + (−11/2 − 6) = 0 → −7x/2 + 17y/2 − 23/2 = 0 → 7x − 17y + 23 = 0 (multiplied by −2)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'verify: 7·4 − 17·3 + 23 = 28 − 51 + 23 = 0 — Q lies ON the member; the pencil’s distance sweep therefore bottoms at 0', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The member through Q solved on the figure', 'Quiet axes, the faint parent, the green member through I and Q with the lambda computation tagged, the amber segment IQ, and notes carrying the point-demand equation, the coefficient arithmetic and the on-line verification.', p)
 }
@@ -4836,9 +4839,9 @@ const cg204F1 = (title: string, desc: string): string => {
   parts.push(cg204Halo(212, 312, '+2 right, +3 up', 11.5, c204.amber, 'start', '700'))
   // frame tags
   parts.push(cg204Txt(600, 352, 'old frame — solid, letters x, y', 11, c204.structure, 'middle', '700'))
-  parts.push(cg204Txt(580, 222, 'new frame — dashed, letters X, Y', 11, c204.accent, 'middle', '700'))
+  parts.push(cg204Txt(580, 206, 'new frame — dashed, letters X, Y', 11, c204.accent, 'middle', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 440, 'the move: origin O → O′(2, 3), both axes carried PARALLEL to themselves, unit and positive directions unchanged', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 440, 'the move: origin O → O′(2, 3), both axes carried PARALLEL to themselves, unit and positive directions unchanged', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 456, 'two frames, one plane: every point of it is about to carry two addresses — (x, y) about O and (X, Y) about O′', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 470, title, desc, parts)
 }
@@ -4857,7 +4860,7 @@ const cg204F2 = (title: string, desc: string): string => {
   parts.push(cg204Txt(196, 42, 'PANEL A — the subtraction in quadrant I', 11.5, c204.ink, 'middle', '700'))
   parts.push(cg204Axes(AX, AY, uA, -1.6, 9.3, 1.1, 8.8, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(AX, AY, uA, [1, 2, 3, 4, 5, 6, 7, 8], true, c204.light, true))
-  parts.push(cg204Ticks(AX, AY, uA, [1, 2, 3, 4, 5, 6, 7], false, c204.light, false))
+  parts.push(cg204Ticks(AX, AY, uA, [1, 2, 4, 5, 6, 7], false, c204.light, false))
   // old-frame drops (secondary dashed)
   const Px = AX + 5 * uA, Py = AY - 7 * uA // (234, 120)
   parts.push(cg204Line(Px, Py, Px, AY, c204.secondary, 1.8, '4 3'))
@@ -4887,15 +4890,15 @@ const cg204F2 = (title: string, desc: string): string => {
   const BX = 452, BY = 330, uB = 30
   parts.push(cg204Txt(566, 42, 'PANEL B — the subtraction across signs', 11.5, c204.ink, 'middle', '700'))
   parts.push(cg204Axes(BX, BY, uB, -3.5, 4.7, 1.1, 4.5, c204.structure, '', 'x', 'y'))
-  parts.push(cg204Ticks(BX, BY, uB, [-3, -2, -1, 1, 2, 3, 4], true, c204.light, true))
-  parts.push(cg204Ticks(BX, BY, uB, [1, 2, 3, 4], false, c204.light, false))
+  parts.push(cg204Ticks(BX, BY, uB, [-3, -2, -1, 1, 2, 4], true, c204.light, true))
+  parts.push(cg204Ticks(BX, BY, uB, [1, 2, 4], false, c204.light, false))
   const Qx = BX - 1 * uB, Qy = BY - 1 * uB // (422, 300)
   parts.push(cg204Line(Qx, Qy, Qx, BY, c204.secondary, 1.8, '4 3'))
   parts.push(cg204Line(Qx, Qy, BX, Qy, c204.secondary, 1.8, '4 3'))
   parts.push(cg204RA(Qx, BY, -1, 0, 0, -1, 8))
   parts.push(cg204RA(BX, Qy, 1, 0, 0, 1, 8))
-  parts.push(cg204Txt(Qx, BY + 16, 'x = −1', 10.5, c204.secondary, 'middle', '700'))
-  parts.push(cg204Txt(BX - 6, Qy - 8, 'y = 1', 10.5, c204.secondary, 'end', '700'))
+  parts.push(cg204Halo(Qx, BY - 8, 'x = −1', 10.5, c204.secondary, 'middle', '700'))
+  parts.push(cg204Halo(Qx + 8, Qy - 8, 'y = 1', 10.5, c204.secondary, 'start', '700'))
   const nBX = BX + 2 * uB, nBY = BY - 3 * uB // O′ (512, 240)
   parts.push(cg204Axes(nBX, nBY, uB, -4.5, 3.7, 2.7, 4.7, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Line(Qx, Qy, Qx, nBY, c204.accent, 1.8, '4 3'))
@@ -4938,7 +4941,7 @@ const cg204F3 = (title: string, desc: string): string => {
   parts.push(cg204Halo(96, 180, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // old intercepts
   parts.push(cg204Dot(OX + 4 * u, OY, c204.amber, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 16, '(4, 0)', 11, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 32, '(4, 0)', 11, c204.ink, 'start', '700'))
   parts.push(cg204Dot(OX, OY - 3 * u, c204.amber, 5))
   parts.push(cg204Halo(OX + 10, OY - 3 * u - 8, '(0, 3)', 11, c204.ink, 'start', '700'))
   // new frame (dashed) + O′
@@ -4951,7 +4954,7 @@ const cg204F3 = (title: string, desc: string): string => {
   parts.push(cg204Badge(272, 206, '6', c204.amber))
   parts.push(cg204Halo(296, 210, 'ah + bk + c = 3·2 + 4·3 − 12 = 6', 11, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 500, 'the coefficients 3 and 4 survive the move untouched; only the constant is re-addressed: −12 becomes 6, and 6 = ah + bk + c is the badge', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 500, 'the coefficients 3 and 4 survive the move untouched; only the constant is re-addressed: −12 becomes 6, and 6 = ah + bk + c is the badge', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 516, 'every point of the line satisfies both equations — the equation is a statement about points, and no point has moved', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 530, title, desc, parts)
 }
@@ -4964,7 +4967,7 @@ const cg204F3 = (title: string, desc: string): string => {
 const cg204F4 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 170, OY = 330, u = 46
-  parts.push(cg204Txt(380, 18, 'THE CONSTANT-KILL CHOICE — PUT THE NEW ORIGIN ON THE LINE, AND THE CONSTANT DIES', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE CONSTANT-KILL CHOICE — NEW ORIGIN ON THE LINE, CONSTANT ZERO', 13, c204.ink, 'middle', '700'))
   // old frame + ticks
   parts.push(cg204Axes(OX, OY, u, -2.3, 11.3, 3.4, 6.0, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], true, c204.light, true))
@@ -4976,7 +4979,7 @@ const cg204F4 = (title: string, desc: string): string => {
   parts.push(cg204Halo(96, 122, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // chosen new origin (0, 3) — ON the line — with its dashed axes
   const kX = OX, kY = OY - 3 * u // (170, 192)
-  parts.push(cg204Axes(kX, kY, u, -3.1, 10.1, 2.8, 3.8, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Axes(kX, kY, u, -3.1, 10.1, 2.8, 2.2, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(kX, kY, c204.accent, 5))
   parts.push(cg204Halo(kX + 12, kY - 10, 'O′ (0, 3) — ON the line', 11.5, c204.accent, 'start', '700'))
   parts.push(cg204Halo(352, 244, '3X + 4Y = 0 — through the new origin now', 11.5, c204.accent, 'start', '700'))
@@ -4985,7 +4988,7 @@ const cg204F4 = (title: string, desc: string): string => {
   // second candidate (4, 0): also on the line; its X-axis lies along the old x-axis
   parts.push(cg204Line(OX + 4 * u, OY - 2.2 * u, OX + 4 * u, OY + 2.2 * u, c204.light, 1.8, '6 5'))
   parts.push(cg204Dot(OX + 4 * u, OY, c204.amber, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 20, '(4, 0) also lies on L: 12 − 12 = 0 — it kills the constant too', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 38, '(4, 0) also lies on L: 12 − 12 = 0 — it kills the constant too', 10.5, c204.ink, 'start', '700'))
   // old intercept reminders
   parts.push(cg204Dot(OX, OY - 3 * u, c204.amber, 4))
   // footnotes
@@ -5022,13 +5025,13 @@ const cg204F5 = (title: string, desc: string): string => {
   parts.push(cg204Line(nX, nY, fX, fY, c204.amber, 2.8))
   parts.push(cg204Dot(fX, fY, c204.ink, 4))
   parts.push(cg204RA(fX, fY, 0.8, 0.6, 0.6, -0.8, 9))
-  parts.push(cg204Halo(148, 258, 'd = 6/5 = 1.2000000', 11.5, c204.amber, 'middle', '700'))
+  parts.push(cg204Halo(148, 276, 'd = 6/5 = 1.2000000', 11.5, c204.amber, 'middle', '700'))
   parts.push(cg204Halo(fX + 12, fY + 16, 'foot F (1.28, 2.04) old = (−0.72, −0.96) new', 10.5, c204.ink, 'start', '700'))
   // badge
   parts.push(cg204Badge(322, 148, '6/5', c204.amber))
   parts.push(cg204Halo(346, 152, 'same number in both frames', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 492, 'the SAME perpendicular drop, priced twice: old frame |3·2 + 4·3 − 12|/5 = 6/5; new frame |3·0 + 4·0 + 6|/5 = 6/5', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 492, 'the SAME perpendicular drop, priced twice: old frame |3·2 + 4·3 − 12|/5 = 6/5; new frame |3·0 + 4·0 + 6|/5 = 6/5', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 508, 'distance between fixed points is an INVARIANT: 6/5 = 1.2000000 in both frames — only the description of the drop changed', 10.5, c204.ink, 'middle'))
   parts.push(cg204Txt(380, 524, 'but d(O, L) = 12/5 = 2.4 while d(O′, L) = 6/5 = 1.2 — a distance INVOLVING THE ORIGIN is frame-bound, and the constant term is its algebraic shadow', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 536, title, desc, parts)
@@ -5042,7 +5045,7 @@ const cg204F6 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 170, OY = 330, u = 46
   const nX = OX + 2 * u, nY = OY - 3 * u // O′ (262, 192)
-  parts.push(cg204Txt(380, 18, 'THE INTERCEPT RE-READ — 3X + 4Y + 6 = 0 CUTS THE NEW AXES AT (−2, 0) AND (0, −1.5)', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE INTERCEPT RE-READ — 3X + 4Y + 6 = 0 CUTS THE NEW AXES', 13, c204.ink, 'middle', '700'))
   // old frame (modest) + ticks
   parts.push(cg204Axes(OX, OY, u, -2.5, 9.8, 2.2, 5.0, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9], true, c204.light, true))
@@ -5050,8 +5053,8 @@ const cg204F6 = (title: string, desc: string): string => {
   parts.push(cg204Dot(OX, OY, c204.ink, 4.5))
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // new frame (emphasised) + ticks
-  parts.push(cg204Axes(nX, nY, u, -5.1, 10.1, 3.1, 3.9, c204.accent, '7 5', 'X', 'Y'))
-  parts.push(cg204Ticks(nX, nY, u, [-2, -1, 1, 2, 3, 4, 5], true, c204.light, false))
+  parts.push(cg204Axes(nX, nY, u, -5.1, 10.1, 3.1, 2.6, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Ticks(nX, nY, u, [-1, 1, 2, 3, 4, 5], true, c204.light, false))
   parts.push(cg204Ticks(nX, nY, u, [-2, -1, 1, 2, 3], false, c204.light, true))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
   parts.push(cg204Halo(nX - 12, nY + 20, 'O′ (2, 3)', 11.5, c204.accent, 'end', '700'))
@@ -5062,17 +5065,17 @@ const cg204F6 = (title: string, desc: string): string => {
   const iX = OX, iY = nY // (−2, 0) new = old (0, 3) at (170, 192)
   const jX = nX, jY = nY + 1.5 * u // (0, −1.5) new = old (2, 1.5) at (262, 261)
   parts.push(cg204Dot(iX, iY, c204.amber, 5.5))
-  parts.push(cg204Halo(iX, iY - 16, '(−2, 0) — on the new X-axis', 11, c204.ink, 'middle', '700'))
+  parts.push(cg204Halo(iX + 20, iY - 62, '(−2, 0) — on the new X-axis', 11, c204.ink, 'start', '700'))
   parts.push(cg204Dot(jX, jY, c204.amber, 5.5))
-  parts.push(cg204Halo(jX + 12, jY + 18, '(0, −1.5) — on the new Y-axis', 11, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(jX + 12, jY + 44, '(0, −1.5) — on the new Y-axis', 11, c204.ink, 'start', '700'))
   // the reading arrows along the new axes
   parts.push(cg204Arrow(nX - 6, nY, iX + 6, nY, c204.amber, 2.2))
-  parts.push(cg204Halo((nX + iX) / 2, nY - 8, 'X = −2', 11, c204.amber, 'middle'))
+  parts.push(cg204Halo((nX + iX) / 2, nY - 28, 'X = −2', 11, c204.amber, 'middle'))
   parts.push(cg204Arrow(nX, nY + 6, jX, jY - 6, c204.amber, 2.2))
   parts.push(cg204Halo(nX + 10, (nY + jY) / 2 + 4, 'Y = −1.5', 11, c204.amber, 'start'))
   // the old x-intercept, re-addressed but NOT a new intercept
   parts.push(cg204Dot(OX + 4 * u, OY, c204.light, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 20, 'old x-intercept (4, 0) reads (2, −3) new — on the line, on NO new axis', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 38, 'old x-intercept (4, 0) reads (2, −3) new — on the line, on NO new axis', 10.5, c204.ink, 'start', '700'))
   // footnotes
   parts.push(cg204Txt(380, 484, 'intercepts are read against whichever axes the frame owns: put Y = 0 → X = −2; put X = 0 → Y = −1.5 — Equation (2.19) with one entry zeroed', 10.5, c204.ink, 'middle'))
   parts.push(cg204Txt(380, 500, 'the new X-intercept (−2, 0) is the OLD y-intercept (0, 3): the new X-axis IS the old line y = 3, and it meets L exactly there', 10.5, c204.ink, 'middle'))
@@ -5088,15 +5091,15 @@ const cg204F7 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 150, OY = 300, u = 46
   const nX = OX + 2 * u, nY = OY - 3 * u // O′ (242, 162)
-  parts.push(cg204Txt(380, 18, 'THE INVARIANTS PANEL — ONE SLOPE TRIANGLE SERVES BOTH FRAMES: m = −3/4 EITHER WAY', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE INVARIANTS PANEL — ONE SLOPE TRIANGLE, BOTH FRAMES: m = −3/4', 13, c204.ink, 'middle', '700'))
   // old frame + ticks
   parts.push(cg204Axes(OX, OY, u, -2.5, 10.2, 3.4, 4.7, c204.structure, '', 'x', 'y'))
-  parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], true, c204.light, true))
+  parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 9, 10], true, c204.light, true))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4], false, c204.light, false))
   parts.push(cg204Dot(OX, OY, c204.ink, 4.5))
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // new frame dashed
-  parts.push(cg204Axes(nX, nY, u, -4.1, 9.1, 2.9, 3.0, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Axes(nX, nY, u, -4.1, 9.1, 2.9, 2.5, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
   parts.push(cg204Halo(nX - 10, nY + 20, 'O′ (2, 3)', 11.5, c204.accent, 'end', '700'))
   // the slope triangle: (4, 0) -> (8, 0) -> (8, −3)
@@ -5108,11 +5111,11 @@ const cg204F7 = (title: string, desc: string): string => {
   parts.push(cg204Line(OX - 0.5 * u, OY - 3.375 * u, OX + 9 * u, OY + 3.75 * u, c204.emerald, 3))
   parts.push(cg204RA(t2x, t2y, -1, 0, 0, 1, 10))
   // labels on the legs
-  parts.push(cg204Halo((t1x + t2x) / 2, t1y + 18, 'run: Δx = 4 = ΔX (the axes are parallel)', 11, c204.ink, 'middle', '700'))
+  parts.push(cg204Halo((t1x + t2x) / 2, t1y + 36, 'run: Δx = 4 = ΔX (the axes are parallel)', 11, c204.ink, 'middle', '700'))
   parts.push(cg204Halo(t2x + 10, (t2y + t3y) / 2, 'rise: Δy = −3 = ΔY', 11, c204.ink, 'start', '700'))
   parts.push(cg204Halo(440, 208, 'm = rise/run = −3/4 in BOTH frames', 11.5, c204.emerald, 'middle', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 480, 'translation carries the axes parallel to themselves: horizontal stays horizontal, so the run 4 is ΔX = 4 as well, and the rise −3 is ΔY = −3', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 480, 'translation carries the axes parallel to themselves: horizontal stays horizontal, so the run 4 is ΔX = 4 as well, and the rise −3 is ΔY = −3', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 496, 'the slope is a ratio of two invariants — every shifted line keeps its slope, and perpendicularity m₁m₂ = −1 rides along free', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 508, title, desc, parts)
 }
@@ -5141,8 +5144,8 @@ const cg204F8 = (title: string, desc: string): string => {
   parts.push(cg204Line(LX, LY, gX, gY, c204.amber, 2.4))
   parts.push(cg204Dot(gX, gY, c204.ink, 3.5))
   parts.push(cg204RA(gX, gY, 0.8, 0.6, -0.6, 0.8, 8))
-  parts.push(cg204Halo(96, 302, 'd(O, L) = 12/5 = 2.4', 11, c204.amber, 'end', '700'))
-  parts.push(cg204Txt(196, 388, 'the line avoids its origin: constant −12, distance 2.4', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(96, 264, 'd(O, L) = 12/5 = 2.4', 11, c204.amber, 'end', '700'))
+  parts.push(cg204Halo(196, 388, 'the line avoids its origin: constant −12, distance 2.4', 10.5, c204.ink, 'middle', '600'))
   // ---- right panel: AFTER ----
   const RX = 466, RY = 340, uR = 32
   parts.push(cg204Txt(566, 40, 'AFTER — about O′(0, 3)', 12, c204.ink, 'middle', '700'))
@@ -5154,14 +5157,14 @@ const cg204F8 = (title: string, desc: string): string => {
   const kX = RX, kY = RY - 3 * uR // (466, 244)
   parts.push(cg204Axes(kX, kY, uR, -2.9, 8.0, 2.4, 4.5, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(kX, kY, c204.accent, 5))
-  parts.push(cg204Halo(kX + 10, kY - 10, 'O′ (0, 3) — ON the line', 11, c204.accent, 'start', '700'))
+  parts.push(cg204Halo(kX + 26, kY + 4, 'O′ (0, 3) — ON the line', 11, c204.accent, 'start', '700'))
   // the line through the new origin
   parts.push(cg204Line(kX - 3 * uR, kY - 2.25 * uR, kX + 5.5 * uR, kY + 4.125 * uR, c204.emerald, 2.8))
   parts.push(cg204Badge(520, 206, '0', c204.emerald))
   parts.push(cg204Halo(544, 210, 'no constant term', 10.5, c204.ink, 'start', '700'))
-  parts.push(cg204Txt(566, 388, 'the same line now passes THROUGH its origin: constant 0', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(566, 388, 'the same line now passes THROUGH its origin: constant 0', 10.5, c204.ink, 'middle', '600'))
   // footnote
-  parts.push(cg204Txt(380, 422, 'the uses map: shift the frame until the equation confesses — the constant-kill is the line-specialist’s move, and the conic chapters will run the same play on circles and parabolas', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 422, 'the uses map: shift the frame until the equation confesses — the conic chapters run the same play', 10.5, c204.ink, 'middle', '600'))
   return cg204Svg(760, 434, title, desc, parts)
 }
 
@@ -5225,9 +5228,9 @@ const cg204S2 = (): string => {
   const c2x = OX + 4 * u, c2y = OY
   parts.push(cg204Line(c2x, c2y - 2.2 * u, c2x, c2y + 2.2 * u, c204.light, 1.8, '6 5'))
   parts.push(cg204Dot(c2x, c2y, c204.amber, 5.5))
-  parts.push(cg204Halo(c2x + 12, c2y + 22, 'origin (4, 0): 12 − 12 = 0 — its new X-axis IS the old x-axis', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(c2x + 12, c2y + 40, 'origin (4, 0): 12 − 12 = 0 — its new X-axis IS the old x-axis', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 434, 'both candidates satisfy 3x + 4y − 12 = 0, so both promotions give ah + bk + c = 0 and the constant-free form 3X + 4Y = 0 in their own frames', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 434, 'both candidates satisfy 3x + 4y − 12 = 0, so both promotions give ah + bk + c = 0 and the constant-free form 3X + 4Y = 0 in their own frames', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 450, 'the equation is unique; the frame is not — any point of L serves, and the intercept reading is traded away for the zero constant', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 462, 'The constant-kill witnesses: the origins (0, 3) and (4, 0) both on the line L, each yielding the constant-free equation 3X + 4Y = 0', 'Solid blue old axes with the emerald spine line, dashed violet new axes through (0, 3) on the line annotated with its zero left side and a badge marked 0, a light dashed vertical through (4, 0) also on the line annotated as the alternative origin, and notes on uniqueness and the cost in intercepts.', parts)
 }
@@ -5249,7 +5252,7 @@ const cg204S3 = (): string => {
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // the line
   parts.push(cg204Line(OX - 2.5 * u, OY - 4.875 * u, OX + 7.5 * u, OY + 2.625 * u, c204.emerald, 3))
-  parts.push(cg204Halo(66, 96, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
+  parts.push(cg204Halo(66, 78, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // new frame
   parts.push(cg204Axes(nX, nY, u, -4.2, 7.8, 2.6, 3.6, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
@@ -5260,11 +5263,11 @@ const cg204S3 = (): string => {
   parts.push(cg204Dot(fX, fY, c204.ink, 4))
   parts.push(cg204RA(fX, fY, 0.8, 0.6, -0.6, 0.8, 8))
   parts.push(cg204Dot(qx, qy, c204.amber, 5.5))
-  parts.push(cg204Halo(qx - 10, qy + 22, 'Q (−1, 1) = (−3, −2) new', 11, c204.ink, 'end', '700'))
+  parts.push(cg204Halo(qx + 12, qy + 22, 'Q (−1, 1) = (−3, −2) new', 11, c204.ink, 'start', '700'))
   parts.push(cg204Halo(96, 236, 'd = 11/5 = 2.2', 11.5, c204.amber, 'middle', '700'))
   parts.push(cg204Halo(fX + 10, fY + 18, 'foot (0.32, 2.76) old = (−1.68, −0.24) new', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 434, 'old frame: |3·(−1) + 4·1 − 12|/5 = 11/5 = 2.2; new frame: |3·(−3) + 4·(−2) + 6|/5 = 11/5 = 2.2 — the census keeping score', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 434, 'old frame: |3·(−1) + 4·1 − 12|/5 = 11/5 = 2.2; new frame: |3·(−3) + 4·(−2) + 6|/5 = 11/5 = 2.2 — the census keeping score', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 450, 'the witness did not move and the line did not move, so the distance could not — while Q’s origin distances √2 and √13 differ lawfully', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 462, 'The distance of Q from the line L computed as 11/5 = 2.2 in both frames, with the shared perpendicular foot marked', 'Solid old axes and dashed violet new axes through O′(2, 3), the emerald line, the amber point Q at (−1, 1) equal to (−3, −2), one amber perpendicular drop to the foot on the line with a right angle, the label 11/5 equals 2.2, and notes giving both computations.', parts)
 }
@@ -6336,7 +6339,7 @@ const cg205F2 = (title: string, desc: string): string => {
   parts.push(cg205Line(Px, Py, GX, GY, cg205c.amber, 2, '5 4'))
   parts.push(cg205Dot(FX, FY, cg205c.violet, 4.5))
   parts.push(cg205Dot(GX, GY, cg205c.violet, 4.5))
-  parts.push(cg205Halo(FX + 10, FY + 20, 'X = 4.4641016', 11, cg205c.violet, 'start', '700'))
+  parts.push(cg205Halo(FX + 22, FY + 30, 'X = 4.4641016', 11, cg205c.violet, 'start', '700'))
   parts.push(cg205Halo(GX - 6, GY + 26, 'Y = −0.2679492', 11, cg205c.violet, 'middle', '700'))
   // the point and the theta wedge
   parts.push(cg205Dot(Px, Py, cg205c.ink, 5.5))
@@ -6347,7 +6350,7 @@ const cg205F2 = (title: string, desc: string): string => {
   // right angles: between the projections and the new axes
   parts.push(cg205RA(FX, FY, -c, s, s, c, 9, cg205c.red))
   // footnotes
-  parts.push(cg205Txt(380, 402, 'the amber drops run PARALLEL to the new axes: one lands on the new X-axis at 4.4641016, the other on the new Y-axis at −0.2679492', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 402, 'the amber drops run PARALLEL to the new axes: one lands on the new X-axis at 4.4641016, the other on the new Y-axis at −0.2679492', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 418, 'round trip: X cos 30° − Y sin 30° = 4.4641016 × 0.8660254 + 0.2679492 × 0.5 = 4 — the old address returns exactly', 10.5, cg205c.ink, 'middle'))
   parts.push(cg205Txt(380, 434, 'the point never moved; the FRAME turned — the new address is a reading, not a relocation', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 446, title, desc, parts)
@@ -6383,7 +6386,7 @@ const cg205F3 = (title: string, desc: string): string => {
   // the witness (2, 2)
   const Px = OX + 2 * u, Py = OY - 2 * u // (312, 198)
   parts.push(cg205Dot(Px, Py, cg205c.amber, 5.5))
-  parts.push(cg205Line(Px, Py, 440, 226, cg205c.light, 1.2))
+  parts.push(cg205Line(Px, Py, 428, 223, cg205c.light, 1.2))
   parts.push(cg205Pill(530, 232, '(2, 2) reads (2.8284271, 0.0000000)', cg205c.amber, 11))
   parts.push(cg205Halo(Px - 14, Py - 10, '(2, 2)', 11.5, cg205c.ink, 'end', '700'))
   // footnotes
@@ -6424,7 +6427,7 @@ const cg205F4 = (title: string, desc: string): string => {
   parts.push(cg205Dot(FX, FY, cg205c.violet, 4.5))
   parts.push(cg205RA(FX, FY, -q, q, q, q, 9, cg205c.red))
   parts.push(cg205Pill(360, 220, 'X = 0.7071068 = 1/√2', cg205c.violet, 11))
-  parts.push(cg205Txt(262, 308, '45°', 11, cg205c.amber, 'middle', '700'))
+  parts.push(cg205Txt(290, 320, '45°', 11, cg205c.amber, 'middle', '700'))
   parts.push(cg205Arc(OX, OY, 40, 0, -45, cg205c.amber, 1.8, true))
   // old intercepts
   parts.push(cg205Dot(OX + u, OY, cg205c.green, 4.5))
@@ -6478,7 +6481,7 @@ const cg205F5 = (title: string, desc: string): string => {
   parts.push(cg205Dot(GX, GY, cg205c.violet, 4.5))
   parts.push(cg205Halo(GX + 14, GY - 4, 'B′ = 6.1096635', 11, cg205c.violet, 'start', '700'))
   // the invariant badge
-  parts.push(cg205Badge(322, 272, '25/144', cg205c.green))
+  parts.push(cg205Pill(322, 272, '25/144', cg205c.green, 11.5))
   parts.push(cg205Arc(OX, OY, 40, 0, -30, cg205c.amber, 1.8, true))
   parts.push(cg205Txt(304, 320, '30°', 11, cg205c.amber, 'middle', '700'))
   // footnotes
@@ -6500,7 +6503,7 @@ const cg205F6 = (title: string, desc: string): string => {
   parts.push(cg205Rect(30, 56, 330, 272, cg205c.panel, 0.25, cg205c.light, 1.4))
   parts.push(cg205Rect(400, 56, 330, 272, cg205c.panel, 0.25, cg205c.light, 1.4))
   parts.push(cg205Txt(195, 76, 'OLD FRAME — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
-  parts.push(cg205Txt(565, 76, 'NEW FRAME (TURNED 30°) — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
+  parts.push(cg205Txt(600, 76, 'NEW FRAME (30°) — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
   // left panel: O (150,240), u = 40
   const L1x = 90, L1y = 75, L2x = 342, L2y = 264
   const FOx = 150, FOy = 240, FFx = 207.6, FFy = 163.2
@@ -6571,9 +6574,9 @@ const cg205F7 = (title: string, desc: string): string => {
   // the sorting arrow between panels
   parts.push(cg205Arrow(366, 204, 394, 204, cg205c.amber, 2.2, '', true))
   // footnotes
-  parts.push(cg205Txt(380, 374, 'the census is the isometry theorem wearing a list: rotation preserves the dot product, so every dot-product quantity — length, angle, rightness — survives', 10.5, cg205c.ink, 'middle'))
-  parts.push(cg205Txt(380, 390, 'slopes and intercepts are ADDRESS readings: they belong to the frame, not to the line — one line, six equations, one geometry (the 2.1 lesson, now with its reason)', 10.5, cg205c.ink, 'middle'))
-  parts.push(cg205Txt(380, 406, 'the degree survives because the substitution is linear: a FIRST-degree equation can never grow an XY term under a rotation of axes — the conic ground is named, not taught', 10.5, cg205c.sub, 'middle'))
+  parts.push(cg205Txt(380, 374, 'the census is the isometry theorem wearing a list: rotation preserves the dot product, so length, angle and rightness all survive', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Txt(380, 390, 'slopes and intercepts are ADDRESS readings: they belong to the frame, not to the line — one line, six equations, one geometry', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Txt(380, 406, 'the degree survives because the substitution is linear: a FIRST-degree equation can never grow an XY term under a rotation', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 418, title, desc, parts)
 }
 
@@ -6609,7 +6612,7 @@ const cg205F8 = (title: string, desc: string): string => {
   parts.push(cg205Dot(120, 320, cg205c.ink, 3.5))
   parts.push(cg205Txt(110, 334, 'O', 11, cg205c.ink, 'end', '700'))
   parts.push(cg205Line(300.2, 353.2, 72.4, 182.3, cg205c.green, 3))
-  parts.push(cg205Halo(290, 196, 'L: 3x + 4y = 12', 11.5, cg205c.green, 'start', '700'))
+  parts.push(cg205Halo(310, 350, 'L: 3x + 4y = 12', 11.5, cg205c.green, 'start', '700'))
   // five readings, each tied to a point on L
   const rows: Array<{ y: number; c: string; t: string }> = [
     { y: 195, c: cg205c.blue, t: '2.1 — six forms: slope −3/4, intercepts (4, 0), (0, 3)' },
@@ -6686,7 +6689,7 @@ const cg205S2 = (): string => {
   parts.push(cg205Dot(OX, OY - 3 * u, cg205c.green, 4))
   parts.push(cg205Halo(OX - 10, OY - 3 * u - 8, '(0, 3)', 10.5, cg205c.ink, 'end', '700'))
   parts.push(cg205Pill(360, 172, 'X = 12/5 = 2.4 (B = 0)', cg205c.violet, 10.5))
-  parts.push(cg205Txt(380, 386, 'tan θ = 4/3 → sin θ = 4/5, cos θ = 3/5:  A = 3 × 3/5 + 4 × 4/5 = 5,  B = −3 × 4/5 + 4 × 3/5 = 0 — the Y-term dies', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 386, 'tan θ = 4/3 → sin θ = 4/5, cos θ = 3/5:  A = 3 × 3/5 + 4 × 4/5 = 5,  B = −3 × 4/5 + 4 × 3/5 = 0 — the Y-term dies', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 402, 'the line reads 5X = 12, that is X = 12/5 = 2.4 — the perpendicular reading, and 2.4 is exactly the origin distance', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 414, 'The frame with tan theta = 4/3 reads the spine line as X = 12/5 = 2.4', 'Blue old axes; dashed violet new axes tilted so the new X-axis points along the normal of L. The emerald spine line cuts the old axes at (4, 0) and (0, 3); an amber drop from the origin along the new X-direction meets it with a red right angle at X = 2.4; a pill names the reading and footnotes carry the coefficient arithmetic.', parts)
 }
@@ -6720,7 +6723,7 @@ const cg205S3 = (): string => {
   parts.push(cg205Badge(340, 210, '5/16', cg205c.green))
   parts.push(cg205Arc(OX, OY, 36, 0, -45, cg205c.amber, 1.6, true))
   parts.push(cg205Txt(278, 302, '45°', 10.5, cg205c.amber, 'middle', '700'))
-  parts.push(cg205Txt(380, 386, 'old: 1/16 + 1/4 = 5/16 = 0.3125;  new: 9/32 + 1/32 = 10/32 = 5/16 — the invariant on the rotated intercepts', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 386, 'old: 1/16 + 1/4 = 5/16 = 0.3125;  new: 9/32 + 1/32 = 10/32 = 5/16 — the invariant on the rotated intercepts', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 402, 'A′ = 4/(cos 45° + 2 sin 45°) = 4√2/3 = 1.8856181;  B′ = 4/(−sin 45° + 2 cos 45°) = 4√2 = 5.6568542', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 414, 'The line x + 2y = 4 at 45 degrees: rotated intercepts 4√2/3 and 4√2, invariant 5/16', 'Blue old axes and dashed violet new axes at 45 degrees. The emerald line cuts the old axes at (4, 0) and (0, 2) and the new axes at A-prime = 1.8856181 and B-prime = 5.6568542, each foot marked violet; a green badge reads 5/16 and footnotes verify the invariant in both frames.', parts)
 }

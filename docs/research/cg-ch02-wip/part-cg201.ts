@@ -356,7 +356,7 @@ const cg201F5 = (title: string, desc: string): string => {
   p.push(cg201Line(OX, OY, X(1.44), Y(1.92), cg201C.amber, 3))
   p.push(cg201Dot(X(1.44), Y(1.92), cg201C.amber, 6))
   p.push(cg201Txt(X(1.44) + 12, Y(1.92) - 6, 'N (1.44, 1.92)', 12, cg201C.ink, 'start', '700'))
-  p.push(cg201Halo(X(1.44) - 14, Y(0) + 16, '1.44 = p·cos α', 10.5, cg201C.green, 'end', '700'))
+  p.push(cg201Halo(X(1) - 6, Y(0) + 40, '1.44 = p·cos α', 10.5, cg201C.green, 'end', '700'))
   p.push(cg201Txt(X(1.44) + 10, Y(0.96), '1.92 = p·sin α', 11.5, cg201C.green, 'start', '700'))
   p.push(cg201Halo(X(0.55), Y(1.45), 'p = 2.4', 11.5, cg201C.amber, 'end', '700'))
   // the angle α at O between X′OX and ON (screen: 0 to −53.13°)
@@ -408,8 +408,8 @@ const cg201F6 = (title: string, desc: string): string => {
   }
   // the whole line: from r = −6.2 to r = 6.2 about (2, 3)
   p.push(cg201Line(X(2 - 3.1), Y(3 - 5.3694), X(2 + 3.1), Y(3 + 5.3694), cg201C.blue, 3))
-  p.push(cg201Txt(620, 92, 'one line,', 12.5, cg201C.blue, 'middle', '700'))
-  p.push(cg201Txt(620, 110, 'two signed rays', 12.5, cg201C.blue, 'middle', '700'))
+  p.push(cg201Txt(270, 352, 'one line,', 12.5, cg201C.blue, 'middle', '700'))
+  p.push(cg201Txt(270, 370, 'two signed rays', 12.5, cg201C.blue, 'middle', '700'))
   // horizontal reference + the angle θ = 60° at P
   p.push(cg201Line(X(2), Y(3), X(2) + 190, Y(3), cg201C.light, 1.8, '5 4'))
   p.push(cg201Arc(X(2), Y(3), 56, 0, -60, cg201C.amber, 2, true))
@@ -426,15 +426,15 @@ const cg201F6 = (title: string, desc: string): string => {
   p.push(cg201Dot(X(-0.5), Y(3 - 4.3301), cg201C.amber, 5.5))
   p.push(cg201Txt(X(-0.5) - 12, Y(3 - 4.3301) + 4, 'r = −5 → (−0.5, −1.3301270)', 12, cg201C.ink, 'end', '700'))
   // badges
-  p.push(cg201Badge(620, 200, '1', cg201C.green))
-  p.push(cg201Txt(644, 206, 'x = 2 + r·cos θ', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(620, 240, '2', cg201C.green))
-  p.push(cg201Txt(644, 246, 'y = 3 + r·sin θ', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(620, 280, '3', cg201C.amber))
-  p.push(cg201Txt(644, 286, 'r > 0 forward, r < 0 back', 11.5, cg201C.ink, 'start', '700'))
-  // footnotes
-  p.push(cg201Txt(380, 502, 'the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r: one signed number r moves along the line, cos θ = 1/2, sin θ = √3/2', 10.5, cg201C.ink, 'middle'))
-  p.push(cg201Txt(380, 518, 'the two witnesses are 10 apart: 5 forward plus 5 backward — PQ = |r₁ − r₂| reads straight off the parameter', 10.5, cg201C.green, 'middle'))
+  p.push(cg201Badge(575, 200, '1', cg201C.green))
+  p.push(cg201Txt(599, 206, 'x = 2 + r·cos θ', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(575, 240, '2', cg201C.green))
+  p.push(cg201Txt(599, 246, 'y = 3 + r·sin θ', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(575, 296, '3', cg201C.amber))
+  p.push(cg201Txt(599, 302, 'r > 0 forward, r < 0 back', 11.5, cg201C.ink, 'start', '700'))
+  // footnotes (haloed: the line's lower reach passes behind them)
+  p.push(cg201Halo(380, 502, 'the symmetric form (x − x₁)/cos θ = (y − y₁)/sin θ = r: one signed number r moves along the line, cos θ = 1/2, sin θ = √3/2', 10.5, cg201C.ink, 'middle', '600'))
+  p.push(cg201Halo(380, 518, 'the two witnesses are 10 apart: 5 forward plus 5 backward — PQ = |r₁ − r₂| reads straight off the parameter', 10.5, cg201C.green, 'middle', '600'))
   return cg201Svg(760, 530, title, desc, p)
 }
 
@@ -476,12 +476,12 @@ const cg201F7 = (title: string, desc: string): string => {
   p.push(cg201Txt(X(1) + 14, Y(2) + 18, '(1, 2)', 12.5, cg201C.ink, 'start', '700'))
   p.push(cg201RA(X(1), Y(2), 0.8, 0.6, 0.6, -0.8, 11, cg201C.red))
   // badges
-  p.push(cg201Badge(600, 240, '1', cg201C.green))
-  p.push(cg201Txt(624, 246, 'parallel: ax + by + k = 0', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(600, 282, '2', cg201C.amber))
-  p.push(cg201Txt(624, 288, '⊥ member: bx − ay + k = 0', 11.5, cg201C.ink, 'start', '600'))
-  p.push(cg201Badge(600, 324, '3', cg201C.red))
-  p.push(cg201Txt(624, 330, '(−3/4)·(4/3) = −1', 11.5, cg201C.ink, 'start', '700'))
+  p.push(cg201Badge(570, 240, '1', cg201C.green))
+  p.push(cg201Txt(594, 246, 'parallel: ax + by + k = 0', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(570, 282, '2', cg201C.amber))
+  p.push(cg201Txt(594, 288, '⊥ member: bx − ay + k = 0', 11.5, cg201C.ink, 'start', '600'))
+  p.push(cg201Badge(570, 324, '3', cg201C.red))
+  p.push(cg201Txt(594, 330, '(−3/4)·(4/3) = −1', 11.5, cg201C.ink, 'start', '700'))
   // footnotes
   p.push(cg201Txt(380, 470, 'all three lines are first-degree sentences; the family question is which coefficients may change without changing the direction', 10.5, cg201C.ink, 'middle'))
   p.push(cg201Txt(380, 486, 'the perpendicular member through (1, 2) coincides with the point–slope construction of slope 4/3 — two machines, one line', 10.5, cg201C.green, 'middle'))
@@ -547,7 +547,7 @@ const cg201F8 = (title: string, desc: string): string => {
   // footnotes
   p.push(cg201Txt(380, 492, 'five sentences, one geometric fact: every form carries the same line, each carrying a different working handle', 10.5, cg201C.ink, 'middle'))
   p.push(cg201Txt(380, 508, 'the census line is its own y-flavoured cousin of L — same machinery, fresh coefficients, all values engine-checked', 10.5, cg201C.green, 'middle'))
-  return cg201Svg(760, 520, title, desc, p)
+  return cg201Svg(840, 520, title, desc, p)
 }
 
 /* ------------------------------------------------------------------ */
@@ -654,7 +654,7 @@ const cg201S3 = (title: string, desc: string): string => {
   p.push(cg201Dot(X(-2), Y(3), cg201C.violet, 5))
   p.push(cg201Txt(X(-2) - 12, Y(3) + 4, 'C (−2, 3)', 12, cg201C.ink, 'end', '700'))
   p.push(cg201Dot(X(0), Y(4), cg201C.amber, 6))
-  p.push(cg201Txt(X(0) + 12, Y(4) - 8, 'H (0, 4)', 12, cg201C.ink, 'start', '700'))
+  p.push(cg201Halo(X(0) + 12, Y(4) - 8, 'H (0, 4)', 12, cg201C.ink, 'start', '700'))
   p.push(cg201RA(X(0), Y(4), -0.8944, -0.4472, 0.4472, -0.8944, 9, cg201C.red))
   p.push(cg201Txt(380, 448, 'altitude slope = −1/(1/2) = −2; H solves 2x + y = 4 with x − 2y + 8 = 0 → H(0, 4), on the y-axis', 10.5, cg201C.ink, 'middle'))
   return cg201Svg(760, 460, title, desc, p)
@@ -1315,7 +1315,7 @@ export const lessonCg201: Lesson = {
     /* -------------------------------------------------------------- */
     {
       kind: 'quiz',
-      title: 'Checkpoint quiz — the forms under pressure',
+      title: 'Self-check quiz',
       items: [
         {
           q: 'The spine line L: 3x + 4y − 12 = 0 cuts the coordinate axes at which pair of points?',

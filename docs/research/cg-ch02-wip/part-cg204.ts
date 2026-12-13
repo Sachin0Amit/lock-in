@@ -158,9 +158,9 @@ const cg204F1 = (title: string, desc: string): string => {
   parts.push(cg204Halo(212, 312, '+2 right, +3 up', 11.5, c204.amber, 'start', '700'))
   // frame tags
   parts.push(cg204Txt(600, 352, 'old frame — solid, letters x, y', 11, c204.structure, 'middle', '700'))
-  parts.push(cg204Txt(580, 222, 'new frame — dashed, letters X, Y', 11, c204.accent, 'middle', '700'))
+  parts.push(cg204Txt(580, 206, 'new frame — dashed, letters X, Y', 11, c204.accent, 'middle', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 440, 'the move: origin O → O′(2, 3), both axes carried PARALLEL to themselves, unit and positive directions unchanged', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 440, 'the move: origin O → O′(2, 3), both axes carried PARALLEL to themselves, unit and positive directions unchanged', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 456, 'two frames, one plane: every point of it is about to carry two addresses — (x, y) about O and (X, Y) about O′', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 470, title, desc, parts)
 }
@@ -179,7 +179,7 @@ const cg204F2 = (title: string, desc: string): string => {
   parts.push(cg204Txt(196, 42, 'PANEL A — the subtraction in quadrant I', 11.5, c204.ink, 'middle', '700'))
   parts.push(cg204Axes(AX, AY, uA, -1.6, 9.3, 1.1, 8.8, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(AX, AY, uA, [1, 2, 3, 4, 5, 6, 7, 8], true, c204.light, true))
-  parts.push(cg204Ticks(AX, AY, uA, [1, 2, 3, 4, 5, 6, 7], false, c204.light, false))
+  parts.push(cg204Ticks(AX, AY, uA, [1, 2, 4, 5, 6, 7], false, c204.light, false))
   // old-frame drops (secondary dashed)
   const Px = AX + 5 * uA, Py = AY - 7 * uA // (234, 120)
   parts.push(cg204Line(Px, Py, Px, AY, c204.secondary, 1.8, '4 3'))
@@ -209,15 +209,15 @@ const cg204F2 = (title: string, desc: string): string => {
   const BX = 452, BY = 330, uB = 30
   parts.push(cg204Txt(566, 42, 'PANEL B — the subtraction across signs', 11.5, c204.ink, 'middle', '700'))
   parts.push(cg204Axes(BX, BY, uB, -3.5, 4.7, 1.1, 4.5, c204.structure, '', 'x', 'y'))
-  parts.push(cg204Ticks(BX, BY, uB, [-3, -2, -1, 1, 2, 3, 4], true, c204.light, true))
-  parts.push(cg204Ticks(BX, BY, uB, [1, 2, 3, 4], false, c204.light, false))
+  parts.push(cg204Ticks(BX, BY, uB, [-3, -2, -1, 1, 2, 4], true, c204.light, true))
+  parts.push(cg204Ticks(BX, BY, uB, [1, 2, 4], false, c204.light, false))
   const Qx = BX - 1 * uB, Qy = BY - 1 * uB // (422, 300)
   parts.push(cg204Line(Qx, Qy, Qx, BY, c204.secondary, 1.8, '4 3'))
   parts.push(cg204Line(Qx, Qy, BX, Qy, c204.secondary, 1.8, '4 3'))
   parts.push(cg204RA(Qx, BY, -1, 0, 0, -1, 8))
   parts.push(cg204RA(BX, Qy, 1, 0, 0, 1, 8))
-  parts.push(cg204Txt(Qx, BY + 16, 'x = −1', 10.5, c204.secondary, 'middle', '700'))
-  parts.push(cg204Txt(BX - 6, Qy - 8, 'y = 1', 10.5, c204.secondary, 'end', '700'))
+  parts.push(cg204Halo(Qx, BY - 8, 'x = −1', 10.5, c204.secondary, 'middle', '700'))
+  parts.push(cg204Halo(Qx + 8, Qy - 8, 'y = 1', 10.5, c204.secondary, 'start', '700'))
   const nBX = BX + 2 * uB, nBY = BY - 3 * uB // O′ (512, 240)
   parts.push(cg204Axes(nBX, nBY, uB, -4.5, 3.7, 2.7, 4.7, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Line(Qx, Qy, Qx, nBY, c204.accent, 1.8, '4 3'))
@@ -260,7 +260,7 @@ const cg204F3 = (title: string, desc: string): string => {
   parts.push(cg204Halo(96, 180, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // old intercepts
   parts.push(cg204Dot(OX + 4 * u, OY, c204.amber, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 16, '(4, 0)', 11, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 32, '(4, 0)', 11, c204.ink, 'start', '700'))
   parts.push(cg204Dot(OX, OY - 3 * u, c204.amber, 5))
   parts.push(cg204Halo(OX + 10, OY - 3 * u - 8, '(0, 3)', 11, c204.ink, 'start', '700'))
   // new frame (dashed) + O′
@@ -273,7 +273,7 @@ const cg204F3 = (title: string, desc: string): string => {
   parts.push(cg204Badge(272, 206, '6', c204.amber))
   parts.push(cg204Halo(296, 210, 'ah + bk + c = 3·2 + 4·3 − 12 = 6', 11, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 500, 'the coefficients 3 and 4 survive the move untouched; only the constant is re-addressed: −12 becomes 6, and 6 = ah + bk + c is the badge', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 500, 'the coefficients 3 and 4 survive the move untouched; only the constant is re-addressed: −12 becomes 6, and 6 = ah + bk + c is the badge', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 516, 'every point of the line satisfies both equations — the equation is a statement about points, and no point has moved', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 530, title, desc, parts)
 }
@@ -286,7 +286,7 @@ const cg204F3 = (title: string, desc: string): string => {
 const cg204F4 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 170, OY = 330, u = 46
-  parts.push(cg204Txt(380, 18, 'THE CONSTANT-KILL CHOICE — PUT THE NEW ORIGIN ON THE LINE, AND THE CONSTANT DIES', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE CONSTANT-KILL CHOICE — NEW ORIGIN ON THE LINE, CONSTANT ZERO', 13, c204.ink, 'middle', '700'))
   // old frame + ticks
   parts.push(cg204Axes(OX, OY, u, -2.3, 11.3, 3.4, 6.0, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], true, c204.light, true))
@@ -298,7 +298,7 @@ const cg204F4 = (title: string, desc: string): string => {
   parts.push(cg204Halo(96, 122, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // chosen new origin (0, 3) — ON the line — with its dashed axes
   const kX = OX, kY = OY - 3 * u // (170, 192)
-  parts.push(cg204Axes(kX, kY, u, -3.1, 10.1, 2.8, 3.8, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Axes(kX, kY, u, -3.1, 10.1, 2.8, 2.2, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(kX, kY, c204.accent, 5))
   parts.push(cg204Halo(kX + 12, kY - 10, 'O′ (0, 3) — ON the line', 11.5, c204.accent, 'start', '700'))
   parts.push(cg204Halo(352, 244, '3X + 4Y = 0 — through the new origin now', 11.5, c204.accent, 'start', '700'))
@@ -307,7 +307,7 @@ const cg204F4 = (title: string, desc: string): string => {
   // second candidate (4, 0): also on the line; its X-axis lies along the old x-axis
   parts.push(cg204Line(OX + 4 * u, OY - 2.2 * u, OX + 4 * u, OY + 2.2 * u, c204.light, 1.8, '6 5'))
   parts.push(cg204Dot(OX + 4 * u, OY, c204.amber, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 20, '(4, 0) also lies on L: 12 − 12 = 0 — it kills the constant too', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 38, '(4, 0) also lies on L: 12 − 12 = 0 — it kills the constant too', 10.5, c204.ink, 'start', '700'))
   // old intercept reminders
   parts.push(cg204Dot(OX, OY - 3 * u, c204.amber, 4))
   // footnotes
@@ -344,13 +344,13 @@ const cg204F5 = (title: string, desc: string): string => {
   parts.push(cg204Line(nX, nY, fX, fY, c204.amber, 2.8))
   parts.push(cg204Dot(fX, fY, c204.ink, 4))
   parts.push(cg204RA(fX, fY, 0.8, 0.6, 0.6, -0.8, 9))
-  parts.push(cg204Halo(148, 258, 'd = 6/5 = 1.2000000', 11.5, c204.amber, 'middle', '700'))
+  parts.push(cg204Halo(148, 276, 'd = 6/5 = 1.2000000', 11.5, c204.amber, 'middle', '700'))
   parts.push(cg204Halo(fX + 12, fY + 16, 'foot F (1.28, 2.04) old = (−0.72, −0.96) new', 10.5, c204.ink, 'start', '700'))
   // badge
   parts.push(cg204Badge(322, 148, '6/5', c204.amber))
   parts.push(cg204Halo(346, 152, 'same number in both frames', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 492, 'the SAME perpendicular drop, priced twice: old frame |3·2 + 4·3 − 12|/5 = 6/5; new frame |3·0 + 4·0 + 6|/5 = 6/5', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 492, 'the SAME perpendicular drop, priced twice: old frame |3·2 + 4·3 − 12|/5 = 6/5; new frame |3·0 + 4·0 + 6|/5 = 6/5', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 508, 'distance between fixed points is an INVARIANT: 6/5 = 1.2000000 in both frames — only the description of the drop changed', 10.5, c204.ink, 'middle'))
   parts.push(cg204Txt(380, 524, 'but d(O, L) = 12/5 = 2.4 while d(O′, L) = 6/5 = 1.2 — a distance INVOLVING THE ORIGIN is frame-bound, and the constant term is its algebraic shadow', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 536, title, desc, parts)
@@ -364,7 +364,7 @@ const cg204F6 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 170, OY = 330, u = 46
   const nX = OX + 2 * u, nY = OY - 3 * u // O′ (262, 192)
-  parts.push(cg204Txt(380, 18, 'THE INTERCEPT RE-READ — 3X + 4Y + 6 = 0 CUTS THE NEW AXES AT (−2, 0) AND (0, −1.5)', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE INTERCEPT RE-READ — 3X + 4Y + 6 = 0 CUTS THE NEW AXES', 13, c204.ink, 'middle', '700'))
   // old frame (modest) + ticks
   parts.push(cg204Axes(OX, OY, u, -2.5, 9.8, 2.2, 5.0, c204.structure, '', 'x', 'y'))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9], true, c204.light, true))
@@ -372,8 +372,8 @@ const cg204F6 = (title: string, desc: string): string => {
   parts.push(cg204Dot(OX, OY, c204.ink, 4.5))
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // new frame (emphasised) + ticks
-  parts.push(cg204Axes(nX, nY, u, -5.1, 10.1, 3.1, 3.9, c204.accent, '7 5', 'X', 'Y'))
-  parts.push(cg204Ticks(nX, nY, u, [-2, -1, 1, 2, 3, 4, 5], true, c204.light, false))
+  parts.push(cg204Axes(nX, nY, u, -5.1, 10.1, 3.1, 2.6, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Ticks(nX, nY, u, [-1, 1, 2, 3, 4, 5], true, c204.light, false))
   parts.push(cg204Ticks(nX, nY, u, [-2, -1, 1, 2, 3], false, c204.light, true))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
   parts.push(cg204Halo(nX - 12, nY + 20, 'O′ (2, 3)', 11.5, c204.accent, 'end', '700'))
@@ -384,17 +384,17 @@ const cg204F6 = (title: string, desc: string): string => {
   const iX = OX, iY = nY // (−2, 0) new = old (0, 3) at (170, 192)
   const jX = nX, jY = nY + 1.5 * u // (0, −1.5) new = old (2, 1.5) at (262, 261)
   parts.push(cg204Dot(iX, iY, c204.amber, 5.5))
-  parts.push(cg204Halo(iX, iY - 16, '(−2, 0) — on the new X-axis', 11, c204.ink, 'middle', '700'))
+  parts.push(cg204Halo(iX + 20, iY - 62, '(−2, 0) — on the new X-axis', 11, c204.ink, 'start', '700'))
   parts.push(cg204Dot(jX, jY, c204.amber, 5.5))
-  parts.push(cg204Halo(jX + 12, jY + 18, '(0, −1.5) — on the new Y-axis', 11, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(jX + 12, jY + 44, '(0, −1.5) — on the new Y-axis', 11, c204.ink, 'start', '700'))
   // the reading arrows along the new axes
   parts.push(cg204Arrow(nX - 6, nY, iX + 6, nY, c204.amber, 2.2))
-  parts.push(cg204Halo((nX + iX) / 2, nY - 8, 'X = −2', 11, c204.amber, 'middle'))
+  parts.push(cg204Halo((nX + iX) / 2, nY - 28, 'X = −2', 11, c204.amber, 'middle'))
   parts.push(cg204Arrow(nX, nY + 6, jX, jY - 6, c204.amber, 2.2))
   parts.push(cg204Halo(nX + 10, (nY + jY) / 2 + 4, 'Y = −1.5', 11, c204.amber, 'start'))
   // the old x-intercept, re-addressed but NOT a new intercept
   parts.push(cg204Dot(OX + 4 * u, OY, c204.light, 5))
-  parts.push(cg204Halo(OX + 4 * u + 12, OY + 20, 'old x-intercept (4, 0) reads (2, −3) new — on the line, on NO new axis', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(OX + 4 * u + 12, OY + 38, 'old x-intercept (4, 0) reads (2, −3) new — on the line, on NO new axis', 10.5, c204.ink, 'start', '700'))
   // footnotes
   parts.push(cg204Txt(380, 484, 'intercepts are read against whichever axes the frame owns: put Y = 0 → X = −2; put X = 0 → Y = −1.5 — Equation (2.19) with one entry zeroed', 10.5, c204.ink, 'middle'))
   parts.push(cg204Txt(380, 500, 'the new X-intercept (−2, 0) is the OLD y-intercept (0, 3): the new X-axis IS the old line y = 3, and it meets L exactly there', 10.5, c204.ink, 'middle'))
@@ -410,15 +410,15 @@ const cg204F7 = (title: string, desc: string): string => {
   const parts: string[] = []
   const OX = 150, OY = 300, u = 46
   const nX = OX + 2 * u, nY = OY - 3 * u // O′ (242, 162)
-  parts.push(cg204Txt(380, 18, 'THE INVARIANTS PANEL — ONE SLOPE TRIANGLE SERVES BOTH FRAMES: m = −3/4 EITHER WAY', 13, c204.ink, 'middle', '700'))
+  parts.push(cg204Txt(380, 18, 'THE INVARIANTS PANEL — ONE SLOPE TRIANGLE, BOTH FRAMES: m = −3/4', 13, c204.ink, 'middle', '700'))
   // old frame + ticks
   parts.push(cg204Axes(OX, OY, u, -2.5, 10.2, 3.4, 4.7, c204.structure, '', 'x', 'y'))
-  parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], true, c204.light, true))
+  parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4, 5, 6, 7, 9, 10], true, c204.light, true))
   parts.push(cg204Ticks(OX, OY, u, [1, 2, 3, 4], false, c204.light, false))
   parts.push(cg204Dot(OX, OY, c204.ink, 4.5))
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // new frame dashed
-  parts.push(cg204Axes(nX, nY, u, -4.1, 9.1, 2.9, 3.0, c204.accent, '7 5', 'X', 'Y'))
+  parts.push(cg204Axes(nX, nY, u, -4.1, 9.1, 2.9, 2.5, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
   parts.push(cg204Halo(nX - 10, nY + 20, 'O′ (2, 3)', 11.5, c204.accent, 'end', '700'))
   // the slope triangle: (4, 0) -> (8, 0) -> (8, −3)
@@ -430,11 +430,11 @@ const cg204F7 = (title: string, desc: string): string => {
   parts.push(cg204Line(OX - 0.5 * u, OY - 3.375 * u, OX + 9 * u, OY + 3.75 * u, c204.emerald, 3))
   parts.push(cg204RA(t2x, t2y, -1, 0, 0, 1, 10))
   // labels on the legs
-  parts.push(cg204Halo((t1x + t2x) / 2, t1y + 18, 'run: Δx = 4 = ΔX (the axes are parallel)', 11, c204.ink, 'middle', '700'))
+  parts.push(cg204Halo((t1x + t2x) / 2, t1y + 36, 'run: Δx = 4 = ΔX (the axes are parallel)', 11, c204.ink, 'middle', '700'))
   parts.push(cg204Halo(t2x + 10, (t2y + t3y) / 2, 'rise: Δy = −3 = ΔY', 11, c204.ink, 'start', '700'))
   parts.push(cg204Halo(440, 208, 'm = rise/run = −3/4 in BOTH frames', 11.5, c204.emerald, 'middle', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 480, 'translation carries the axes parallel to themselves: horizontal stays horizontal, so the run 4 is ΔX = 4 as well, and the rise −3 is ΔY = −3', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 480, 'translation carries the axes parallel to themselves: horizontal stays horizontal, so the run 4 is ΔX = 4 as well, and the rise −3 is ΔY = −3', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 496, 'the slope is a ratio of two invariants — every shifted line keeps its slope, and perpendicularity m₁m₂ = −1 rides along free', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 508, title, desc, parts)
 }
@@ -463,8 +463,8 @@ const cg204F8 = (title: string, desc: string): string => {
   parts.push(cg204Line(LX, LY, gX, gY, c204.amber, 2.4))
   parts.push(cg204Dot(gX, gY, c204.ink, 3.5))
   parts.push(cg204RA(gX, gY, 0.8, 0.6, -0.6, 0.8, 8))
-  parts.push(cg204Halo(96, 302, 'd(O, L) = 12/5 = 2.4', 11, c204.amber, 'end', '700'))
-  parts.push(cg204Txt(196, 388, 'the line avoids its origin: constant −12, distance 2.4', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(96, 264, 'd(O, L) = 12/5 = 2.4', 11, c204.amber, 'end', '700'))
+  parts.push(cg204Halo(196, 388, 'the line avoids its origin: constant −12, distance 2.4', 10.5, c204.ink, 'middle', '600'))
   // ---- right panel: AFTER ----
   const RX = 466, RY = 340, uR = 32
   parts.push(cg204Txt(566, 40, 'AFTER — about O′(0, 3)', 12, c204.ink, 'middle', '700'))
@@ -476,14 +476,14 @@ const cg204F8 = (title: string, desc: string): string => {
   const kX = RX, kY = RY - 3 * uR // (466, 244)
   parts.push(cg204Axes(kX, kY, uR, -2.9, 8.0, 2.4, 4.5, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(kX, kY, c204.accent, 5))
-  parts.push(cg204Halo(kX + 10, kY - 10, 'O′ (0, 3) — ON the line', 11, c204.accent, 'start', '700'))
+  parts.push(cg204Halo(kX + 26, kY + 4, 'O′ (0, 3) — ON the line', 11, c204.accent, 'start', '700'))
   // the line through the new origin
   parts.push(cg204Line(kX - 3 * uR, kY - 2.25 * uR, kX + 5.5 * uR, kY + 4.125 * uR, c204.emerald, 2.8))
   parts.push(cg204Badge(520, 206, '0', c204.emerald))
   parts.push(cg204Halo(544, 210, 'no constant term', 10.5, c204.ink, 'start', '700'))
-  parts.push(cg204Txt(566, 388, 'the same line now passes THROUGH its origin: constant 0', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(566, 388, 'the same line now passes THROUGH its origin: constant 0', 10.5, c204.ink, 'middle', '600'))
   // footnote
-  parts.push(cg204Txt(380, 422, 'the uses map: shift the frame until the equation confesses — the constant-kill is the line-specialist’s move, and the conic chapters will run the same play on circles and parabolas', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 422, 'the uses map: shift the frame until the equation confesses — the conic chapters run the same play', 10.5, c204.ink, 'middle', '600'))
   return cg204Svg(760, 434, title, desc, parts)
 }
 
@@ -547,9 +547,9 @@ const cg204S2 = (): string => {
   const c2x = OX + 4 * u, c2y = OY
   parts.push(cg204Line(c2x, c2y - 2.2 * u, c2x, c2y + 2.2 * u, c204.light, 1.8, '6 5'))
   parts.push(cg204Dot(c2x, c2y, c204.amber, 5.5))
-  parts.push(cg204Halo(c2x + 12, c2y + 22, 'origin (4, 0): 12 − 12 = 0 — its new X-axis IS the old x-axis', 10.5, c204.ink, 'start', '700'))
+  parts.push(cg204Halo(c2x + 12, c2y + 40, 'origin (4, 0): 12 − 12 = 0 — its new X-axis IS the old x-axis', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 434, 'both candidates satisfy 3x + 4y − 12 = 0, so both promotions give ah + bk + c = 0 and the constant-free form 3X + 4Y = 0 in their own frames', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 434, 'both candidates satisfy 3x + 4y − 12 = 0, so both promotions give ah + bk + c = 0 and the constant-free form 3X + 4Y = 0 in their own frames', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 450, 'the equation is unique; the frame is not — any point of L serves, and the intercept reading is traded away for the zero constant', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 462, 'The constant-kill witnesses: the origins (0, 3) and (4, 0) both on the line L, each yielding the constant-free equation 3X + 4Y = 0', 'Solid blue old axes with the emerald spine line, dashed violet new axes through (0, 3) on the line annotated with its zero left side and a badge marked 0, a light dashed vertical through (4, 0) also on the line annotated as the alternative origin, and notes on uniqueness and the cost in intercepts.', parts)
 }
@@ -571,7 +571,7 @@ const cg204S3 = (): string => {
   parts.push(cg204Txt(OX - 10, OY + 18, 'O', 12.5, c204.ink, 'end', '700'))
   // the line
   parts.push(cg204Line(OX - 2.5 * u, OY - 4.875 * u, OX + 7.5 * u, OY + 2.625 * u, c204.emerald, 3))
-  parts.push(cg204Halo(66, 96, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
+  parts.push(cg204Halo(66, 78, 'L:  3x + 4y − 12 = 0', 11.5, c204.emerald, 'start', '700'))
   // new frame
   parts.push(cg204Axes(nX, nY, u, -4.2, 7.8, 2.6, 3.6, c204.accent, '7 5', 'X', 'Y'))
   parts.push(cg204Dot(nX, nY, c204.accent, 4.5))
@@ -582,11 +582,11 @@ const cg204S3 = (): string => {
   parts.push(cg204Dot(fX, fY, c204.ink, 4))
   parts.push(cg204RA(fX, fY, 0.8, 0.6, -0.6, 0.8, 8))
   parts.push(cg204Dot(qx, qy, c204.amber, 5.5))
-  parts.push(cg204Halo(qx - 10, qy + 22, 'Q (−1, 1) = (−3, −2) new', 11, c204.ink, 'end', '700'))
+  parts.push(cg204Halo(qx + 12, qy + 22, 'Q (−1, 1) = (−3, −2) new', 11, c204.ink, 'start', '700'))
   parts.push(cg204Halo(96, 236, 'd = 11/5 = 2.2', 11.5, c204.amber, 'middle', '700'))
   parts.push(cg204Halo(fX + 10, fY + 18, 'foot (0.32, 2.76) old = (−1.68, −0.24) new', 10.5, c204.ink, 'start', '700'))
   // footnotes
-  parts.push(cg204Txt(380, 434, 'old frame: |3·(−1) + 4·1 − 12|/5 = 11/5 = 2.2; new frame: |3·(−3) + 4·(−2) + 6|/5 = 11/5 = 2.2 — the census keeping score', 10.5, c204.ink, 'middle'))
+  parts.push(cg204Halo(380, 434, 'old frame: |3·(−1) + 4·1 − 12|/5 = 11/5 = 2.2; new frame: |3·(−3) + 4·(−2) + 6|/5 = 11/5 = 2.2 — the census keeping score', 10.5, c204.ink, 'middle', '600'))
   parts.push(cg204Txt(380, 450, 'the witness did not move and the line did not move, so the distance could not — while Q’s origin distances √2 and √13 differ lawfully', 10.5, c204.ink, 'middle'))
   return cg204Svg(760, 462, 'The distance of Q from the line L computed as 11/5 = 2.2 in both frames, with the shared perpendicular foot marked', 'Solid old axes and dashed violet new axes through O′(2, 3), the emerald line, the amber point Q at (−1, 1) equal to (−3, −2), one amber perpendicular drop to the foot on the line with a right angle, the label 11/5 equals 2.2, and notes giving both computations.', parts)
 }

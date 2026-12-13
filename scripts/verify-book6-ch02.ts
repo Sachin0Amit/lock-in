@@ -18,7 +18,8 @@ export {}
  *   (Z)  the shipped-chapter census + whole-library disjointness
  *
  * The RE-KEYED quiz keys (RUN 151, FIRST-SHIPPED-STANDS after the exam-gap
- * lane's statistics ch.3 shipped the originals): 32042 / 42311 / 40113 /
+ * lane's statistics ch.3 shipped the originals, 2.2 re-keyed again at RUN 153
+ * after the cs B-trees lesson took 42311): 32042 / 42321 / 40113 /
  * 43104 / 43121. The part harnesses (v-cg151 93/93 + v-cg204 41/41 +
  * v-cg203 80/80 = 214/214) validated the WIP parts; this verifier RE-READS
  * THE SHIPPED CHAPTER (ch-02.ts as assembled) and re-runs each seat's
@@ -93,7 +94,7 @@ console.log('S1 — 2.1 Slope and the Forms of a Line’s Equation (cg201)')
 
 console.log('S2 — 2.2 Angles, Distances and Concurrency (cg202)')
 {
-  const s = seatHead('S2', chapter2.lessons[1], 'cg-angles-distances-and-concurrency', '2.2', 'Angles, Distances and Concurrency', '42311')
+  const s = seatHead('S2', chapter2.lessons[1], 'cg-angles-distances-and-concurrency', '2.2', 'Angles, Distances and Concurrency', '42321')
   chk('S2 pin: tan 45° on slopes 2 and −3', s.includes('45°'))
   chk('S2 pin: d((1,2), L) = 1/5 = 0.2000000', s.includes('0.2000000'))
   chk('S2 pin: d((3,4), 3x−4y−8=0) = 3', s.includes('3x − 4y − 8 = 0'))
@@ -158,8 +159,8 @@ console.log('Z — the shipped-chapter census + whole-library disjointness')
   chk('Z chapter closes above 60,000 words', chapterWords > 60000, String(chapterWords))
   const keys = chapter2.lessons.map(quizKey)
   console.log(`  Z quiz keys: ${keys.join(' | ')}`)
-  chk('Z quiz keys RE-KEYED + pairwise distinct', JSON.stringify(keys) === JSON.stringify(['32042', '42311', '40113', '43104', '43121']) && new Set(keys).size === 5, keys.join(','))
-  const oldKeys = ['32041', '42310', '43012', '43102', '43120']
+  chk('Z quiz keys RE-KEYED + pairwise distinct', JSON.stringify(keys) === JSON.stringify(['32042', '42321', '40113', '43104', '43121']) && new Set(keys).size === 5, keys.join(','))
+  const oldKeys = ['32041', '42310', '43012', '43102', '43120', '42311']
   chk('Z the RETIRED original keys ship nowhere in this chapter', !keys.some((k) => oldKeys.includes(k)), keys.join(','))
   // whole-library disjointness: the five re-keyed keys vs EVERY other shipped quiz key
   const otherKeys: string[] = []

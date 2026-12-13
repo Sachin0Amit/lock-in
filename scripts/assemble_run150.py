@@ -5,7 +5,7 @@
 # Run: python3 scripts/assemble_run150.py   (idempotent; verifies output)
 import re, os, sys
 
-ROOT = '/home/z/my-project'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 WIP = f'{ROOT}/docs/research/cg-ch02-wip'
 CHDIR = f'{ROOT}/src/data/library/books/mathematics/coordinate-geometry'
 PARTS = ['part-cg201.ts', 'part-cg202.ts', 'part-cg203.ts', 'part-cg204.ts', 'part-cg205.ts']
@@ -24,7 +24,8 @@ HEADER = '''import type { Chapter, Lesson } from '../../../types'
  * 32042 after the RUN 151 re-key); 2.2 'Angles, Distances and Concurrency'
  * (cg202 — 13,371 words, the angle machine, the distance drop derived by
  * the two-area computation, the foot/image lambda-walk, the sign census,
- * the concurrency determinant, the amplitude band, key 42311); 2.3 'The
+ * the concurrency determinant, the amplitude band, key 42321 after the
+ * RUN 153 re-key); 2.3 'The
  * Family of Lines' (cg203 — 13,980 words, the pencil L1 + lambda L2 through
  * I(3/5, 8/5), fixed-point extraction, the centroid identity, the farthest/
  * nearest sweep, the lambda-solver, ORCHESTRATOR-WRITTEN at RUN 152 after
@@ -36,8 +37,10 @@ HEADER = '''import type { Chapter, Lesson } from '../../../types'
  * chapter synthesis, key 43121).
  *
  * Quiz keys re-keyed at RUN 151 (2026-12-11) FIRST-SHIPPED-STANDS after the
- * exam-gap lane's statistics ch.3 shipped the original four tuples: this
- * chapter carries 32042 / 42311 / 40113 / 43104 / 43121, all verified
+ * exam-gap lane's statistics ch.3 shipped the original four tuples, and
+ * 2.2 re-keyed AGAIN at RUN 153 (2026-12-13) FIRST-SHIPPED-STANDS after the
+ * cs lane's data-structures B-trees lesson shipped 42311: this chapter now
+ * carries 32042 / 42321 / 40113 / 43104 / 43121, all verified
  * library-free against the merged census, pairwise distinct. Harnesses at
  * close: v-cg151.ts 93/93 + v-cg204.ts 41/41 + v-cg203.ts 80/80 = 214/214.
  * Chapters 3-13 planned (ch.3 'Pair of Straight Lines' next per the
@@ -87,10 +90,12 @@ def main():
             "import { chapter1 } from './ch-01'",
             "import { chapter1 } from './ch-01'\nimport { chapter2 } from './ch-02'",
         )
-    # 2) the planned chapter2 object -> the shipped import
-    m = re.search(r'  \{\n    number: 2,\n    slug: \'straight-lines\'.*?\n  \},\n', book, re.S)
-    assert m, 'planned chapter2 object not found'
-    book = book[:m.start()] + '  chapter2,\n' + book[m.end():]
+    # 2) the planned chapter2 object -> the shipped import (idempotent: the
+    #    shipped swap from RUN 152 may already be in place)
+    if '  chapter2,\n' not in book:
+        m = re.search(r'  \{\n    number: 2,\n    slug: \'straight-lines\'.*?\n  \},\n', book, re.S)
+        assert m, 'planned chapter2 object not found'
+        book = book[:m.start()] + '  chapter2,\n' + book[m.end():]
     # 3) the STATUS comment refresh
     book = book.replace(
         " * STATUS: IN-PROGRESS (maths lane RUNS 148 + 149, 2026-12-08/09) — ch.1 'The\n * Coordinate System and the Locus Idea' COMPLETE (6/6 lessons, the whole-chapter\n * swarm). Chapters 2-13 planned.",

@@ -4,7 +4,8 @@
 # (protocol §10.1) mount and get their layer-1 audit too.
 # Usage: bash scripts/audit-svg-overlaps-expanded.sh <lessonId> [...]
 set -u
-PAGE_JS=$(cat /home/z/my-project/scripts/audit-svg-overlaps.page.js)
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PAGE_JS=$(cat "$SCRIPT_DIR/audit-svg-overlaps.page.js")
 OUT=/tmp/overlap-audit
 mkdir -p "$OUT"
 for L in "$@"; do
@@ -13,6 +14,7 @@ for L in "$@"; do
     al-*)  BB="http://localhost:3000/book/elementary-algebra/lesson" ;;
     aa-*)  BB="http://localhost:3000/book/advanced-algebra/lesson" ;;
     geo-*) BB="http://localhost:3000/book/geometry/lesson" ;;
+    cg-*)  BB="http://localhost:3000/book/coordinate-geometry/lesson" ;;
     *)     BB="http://localhost:3000/book/foundation-mathematics/lesson" ;;
   esac
   echo "== $L (solutions expanded) =="

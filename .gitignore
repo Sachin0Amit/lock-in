@@ -1869,9 +1869,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/verify-mech-ch02.ts
 !/tsconfig.mech-ch02.json
 !/scripts/sweep_vlm_mech2.sh
-
-# ENG RUN 10 whitelist (the ch.5 riders + the ch.6 banked ground)
-!scripts/audit-eng-ch5-svg.sh
-!scripts/collect_vlm_crops_mech5.sh
-!scripts/audit_vlm_mech5.sh
-!scripts/pin_check_mech6.py
+!/scripts/sweep_vlm_cg153.sh
+!/scripts/cg153-crops.mjs
+!/scripts/sweep_vlm_cg153.sh
+!/scripts/cg153-crops.mjs

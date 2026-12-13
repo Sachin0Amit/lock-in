@@ -78,7 +78,7 @@ const cg203Arc = (
 /** colour carried by the RING, never by the digit                       */
 const cg203Badge = (x: number, y: number, s: string, ring = cg203C.amber): string =>
   `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="17" fill="${cg203C.white}" stroke="${ring}" stroke-width="3"/>` +
-  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${cg203F}" font-size="11.5" fill="${cg203C.ink}" text-anchor="middle" font-weight="700">${s}</text>`
+  `<text x="${x.toFixed(1)}" y="${(y + 4).toFixed(1)}" font-family="${cg203F}" font-size="11.5" fill="${cg203C.ink}" text-anchor="middle" font-weight="700" stroke="${cg203C.white}" stroke-width="3" paint-order="stroke">${s}</text>`
 
 /** tag — the badge law for multi-character verdicts: pill h 30,         */
 /** dark digit >= 10.5, colour carried by the 3px ring, white fill       */
@@ -164,7 +164,7 @@ const cg203F1 = (title: string, desc: string): string => {
   p.push(cg203Halo(500, 78, 'x − y + 1 = 0 — the λ → ∞ limit (dashed)', 11, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'F(λ) = (2x + 3y − 6) + λ(x − y + 1) = 0 — every member passes I(3/5, 8/5) = (0.6, 1.6): substitute and both parents vanish', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'slopes m(λ) = −(2+λ)/(3−λ): λ=−2 → 0 (horizontal), λ=0 → −2/3, λ=1 → −3/2, λ=2 → −4, λ=3 → ∞ (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'slopes m(λ) = −(2+λ)/(3−λ): λ=−2 → 0 (horizontal), λ=0 → −2/3, λ=1 → −3/2, λ=2 → −4, λ=3 → ∞ (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the second parent x − y + 1 = 0 (dashed) is the λ → ∞ LIMIT, not a member — divide F(λ) by λ and let λ grow', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -209,11 +209,11 @@ const cg203F2 = (title: string, desc: string): string => {
   // member labels
   p.push(cg203Halo(120, 95, 'x + y + 2 = 0', 11, cg203C.green, 'start'))
   p.push(cg203Halo(520, 415, '2x + 3y + 5 = 0', 11, cg203C.blue, 'start'))
-  p.push(cg203Halo(560, 240, '−x + 4y + 3 = 0', 11, cg203C.violet, 'start'))
+  p.push(cg203Halo(640, 240, '−x + 4y + 3 = 0', 11, cg203C.violet, 'start'))
   p.push(cg203Halo(180, 300, '3x − y + 2 = 0', 11, cg203C.mid, 'end'))
   // footnotes
   p.push(cg203Txt(380, 448, 'a(x + 1) + b(y + 1) = 0 expands to ax + by + (a + b) = 0 — collect by a and by b: x + 1 = 0 AND y + 1 = 0 force H(−1, −1)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'four members drawn: (1, 1) → x + y + 2 = 0; (2, 3) → 2x + 3y + 5 = 0; (−1, 4) → −x + 4y + 3 = 0; (3, −1) → 3x − y + 2 = 0', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'four members drawn: (1, 1) → x + y + 2 = 0; (2, 3) → 2x + 3y + 5 = 0; (−1, 4) → −x + 4y + 3 = 0; (3, −1) → 3x − y + 2 = 0', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'two free parameters (a, b), yet every member vanishes at ONE point — the fixed point is the family’s heart: Equation (2.14)', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -253,10 +253,10 @@ const cg203F3 = (title: string, desc: string): string => {
   p.push(cg203Tag(150, 290, 'L(A) = +25', cg203C.green))
   p.push(cg203Tag(490, 300, 'L(B) = +42', cg203C.green))
   p.push(cg203Tag(330, 90, 'L(C) = −67', cg203C.red))
-  p.push(cg203Halo(560, 130, '16x − 31y + 40 = 0 — the member through G', 11, cg203C.amber, 'start'))
+  p.push(cg203Halo(560, 130, '16x − 31y + 40 = 0 — through G', 11, cg203C.amber, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'the identity L(A) + L(B) + L(C) = 3·L(G) on this member: +25 + 42 + (−67) = 0 = 3·L(G) with L(G) = 0 — Equation (2.15)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'the zero-sum reading: a line passes through G exactly when its signed census values at the vertices ADD TO ZERO — the algebraic balance', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'the zero-sum reading: a line passes through G exactly when its signed census values at the vertices ADD TO ZERO — the algebraic balance', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'G = ((1+4+3)/3, (1+2+5)/3) = (8/3, 8/3) = (2.6666667, 2.6666667) — the mean of the vertices, the balance point of the census', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -274,7 +274,7 @@ const cg203F4 = (title: string, desc: string): string => {
   p.push(cg203Line(40, OY, 720, OY, cg203C.sec, 2))
   p.push(cg203Line(OX, 460, OX, 40, cg203C.sec, 2))
   p.push(cg203Txt(728, OY + 5, 'X', 12, cg203C.ink, 'start', '700'))
-  p.push(cg203Txt(126, 52, 'Y', 12, cg203C.ink, 'end', '700'))
+  p.push(cg203Txt(108, 52, 'Y', 12, cg203C.ink, 'end', '700'))
   p.push(cg203Dot(OX, OY, cg203C.ink, 4))
   p.push(cg203Txt(126, OY + 18, 'O', 12, cg203C.ink, 'end', '700'))
   // context: the λ=0 parent faint, the dashed λ→∞ limit
@@ -298,7 +298,7 @@ const cg203F4 = (title: string, desc: string): string => {
   p.push(cg203Halo(90, 130, 'λ = 0 parent (faint)', 10.5, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, 'd(Q, member) = |IQ|·|sin θ| — maximized at θ = 90°: the member ⊥ to IQ at I; the perpendicular FROM Q lands AT I, so the max distance IS |IQ|', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'λ = 37/24 from −(2+λ)/(3−λ) = −17/7: member 85x + 35y − 107 = 0 with slope −17/7 — the exact negative reciprocal of IQ’s slope 7/17', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'λ = 37/24 from −(2+λ)/(3−λ) = −17/7: member 85x + 35y − 107 = 0 with slope −17/7 — the exact negative reciprocal of IQ’s slope 7/17', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'check: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 = |IQ| — Equation (2.16) certified', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -340,8 +340,8 @@ const cg203F5 = (title: string, desc: string): string => {
   p.push(cg203Halo(302, 80, 'λ = 3: x = 3/5 (vertical)', 11, cg203C.ink, 'start', '700'))
   p.push(cg203Halo(240, 120, 'λ = 1 (faint)', 10.5, cg203C.sec, 'end'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'one pencil, three snapshots: λ = −2 (horizontal y = 8/5), λ = 0 (the parent 2x + 3y − 6 = 0), λ = 3 (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'as λ grows from −2 to 3 the member sweeps a quarter turn — horizontal → steepening → vertical — pivoting about I throughout', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'one pencil, three snapshots: λ = −2 (horizontal y = 8/5), λ = 0 (the parent 2x + 3y − 6 = 0), λ = 3 (the vertical x = 3/5)', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'as λ grows from −2 to 3 the member sweeps a quarter turn — horizontal → steepening → vertical — pivoting about I throughout', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'λ is ANY real: the pencil is not a parametrized ray — the sweep continues past both snapshots (λ = 1/2, 8, −11/2, 37/24 all live here)', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -391,7 +391,7 @@ const cg203F6 = (title: string, desc: string): string => {
   p.push(cg203Halo(330, 92, '5x + y = 12', 11, cg203C.sec, 'start'))
   // footnotes
   p.push(cg203Txt(380, 448, '1/a + 1/b = 1/2 with intercepts (a, b): x/a + y/b = 1 → bx + ay = ab = 2(a + b) → b(x − 2) + a(y − 2) = 0 — every member passes K(2, 2)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'five members: (3, 6) → 2x + y = 6; (4, 4) → x + y = 4; (6, 3) → x + 2y = 6; (12, 12/5) → x + 5y = 12; (12/5, 12) → 5x + y = 12', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'five members: (3, 6) → 2x + y = 6; (4, 4) → x + y = 4; (6, 3) → x + 2y = 6; (12, 12/5) → x + 5y = 12; (12/5, 12) → 5x + y = 12', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'two parameters under ONE constraint = a one-parameter family — and its fixed point (2, 2) survives every (a, b) choice', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -414,7 +414,7 @@ const cg203F7 = (title: string, desc: string): string => {
   p.push(cg203Txt(136, OY + 18, 'O', 12, cg203C.ink, 'end', '700'))
   // the two extremal members
   p.push(cg203Line(40, 255, 562.1, 40, cg203C.green, 2.8)) // nearest: 7x − 17y + 23 = 0
-  p.push(cg203Line(150.3, 40, 323.2, 460, cg203C.violet, 2.8)) // farthest: 85x + 35y − 107 = 0
+  p.push(cg203Line(150.3, 40, 311.8, 432, cg203C.violet, 2.8)) // farthest: 85x + 35y − 107 = 0
   // the segment IQ
   p.push(cg203Arrow(210, 185, 550, 45, cg203C.amber, 2.6, '', true))
   // right angle at I
@@ -430,8 +430,8 @@ const cg203F7 = (title: string, desc: string): string => {
   p.push(cg203Halo(430, 150, '7x − 17y + 23 = 0 — the NEAREST (d = 0)', 11, cg203C.green, 'middle', '700'))
   p.push(cg203Halo(300, 430, '85x + 35y − 107 = 0 — the FARTHEST (d = 13√2/5)', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'the sweep: every member sits at d = |IQ|·|sin θ| from Q — the distances fill exactly [0, 13√2/5] = [0, 3.6769553] — Equation (2.16)', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'nearest member: λ = −L₁(Q)/L₂(Q) = −11/2 — it passes THROUGH Q (d = 0); farthest: λ = 37/24, ⊥ to IQ at I (d = |IQ|)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'the sweep: every member sits at d = |IQ|·|sin θ| from Q — the distances fill exactly [0, 13√2/5] = [0, 3.6769553] — Equation (2.16)', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'nearest member: λ = −L₁(Q)/L₂(Q) = −11/2 — it passes THROUGH Q (d = 0); farthest: λ = 37/24, ⊥ to IQ at I (d = |IQ|)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the extremes are unique — one nearest, one farthest — and they are members of the SAME pencil through I', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -470,7 +470,7 @@ const cg203F8 = (title: string, desc: string): string => {
   p.push(cg203Halo(170, 240, 'sum-zero (λ = −22/3): through G, +25 + 42 − 67 = 0', 11, cg203C.amber, 'middle', '700'))
   // footnotes
   p.push(cg203Txt(380, 448, 'the pencil census — three pinned properties, three members, ONE common point I(3/5, 8/5): every demand is one equation in λ', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'nearest member λ = −11/2 (through Q); farthest member λ = 37/24 (⊥ to IQ at I); sum-zero member λ = −22/3 (through G — the centroid identity)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'nearest member λ = −11/2 (through Q); farthest member λ = 37/24 (⊥ to IQ at I); sum-zero member λ = −22/3 (through G — the centroid identity)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the λ-solver for a point demand: λ = −L₁(P)/L₂(P) — Equation (2.17); slope and distance demands convert the same way', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, title, desc, p)
 }
@@ -506,8 +506,8 @@ const cg203S1 = (): string => {
   p.push(cg203Halo(390, 168, 'IQ = √338/5 = 13√2/5 = 3.6769553', 11.5, cg203C.amber, 'middle', '700'))
   p.push(cg203Halo(360, 430, '(λ = 37/24): 85x + 35y − 107 = 0, slope −17/7', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'λ from −(2+λ)/(3−λ) = −17/7 → 24λ = 37 → λ = 37/24; member (85/24)x + (35/24)y − (107/24) = 0, i.e. 85x + 35y − 107 = 0', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'distance: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 — |IQ| = √((17/5)² + (7/5)²) exactly', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'λ from −(2+λ)/(3−λ) = −17/7 → 24λ = 37 → λ = 37/24; member (85/24)x + (35/24)y − (107/24) = 0, i.e. 85x + 35y − 107 = 0', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'distance: |85·4 + 35·3 − 107|/√(85² + 35²) = 338/(5√338) = √338/5 = 13√2/5 = 3.6769553 — |IQ| = √((17/5)² + (7/5)²) exactly', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'why equal: the farthest member is ⊥ to IQ at I, so the perpendicular from Q travels the WHOLE segment IQ — no longer route exists', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The farthest-member construction solved on the figure', 'Quiet axes, the faint parent, the violet farthest member through I perpendicular to the amber segment IQ, the right angle marked at I, the distance priced at 13 root 2 over 5, and three notes carrying the lambda computation, the distance arithmetic and the equality argument.', p)
 }
@@ -550,8 +550,8 @@ const cg203S2 = (): string => {
   p.push(cg203Halo(96, 268, 'λ = −5 − 4√3 = −11.9282032', 11, cg203C.blue, 'start', '700'))
   p.push(cg203Halo(252, 326, 'r = 1 — the unit circle is the d = 1 dial', 11, cg203C.violet, 'middle', '700'))
   // footnotes
-  p.push(cg203Txt(380, 448, 'demand: d(O, member) = 1 → |λ−6|/√((2+λ)² + (3−λ)²) = 1 → (λ−6)² = (2+λ)² + (3−λ)² → λ² + 10λ − 23 = 0 → λ = −5 ± 4√3', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'both members pass I (all members do) and both sit at distance EXACTLY 1 from O — each tangent to the unit circle, radius ⊥ member at T₁, T₂', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 448, 'demand: d(O, member) = 1 → |λ−6|/√((2+λ)² + (3−λ)²) = 1 → (λ−6)² = (2+λ)² + (3−λ)² → λ² + 10λ − 23 = 0 → λ = −5 ± 4√3', 10.5, cg203C.ink, 'middle', '600'))
+  p.push(cg203Halo(380, 464, 'both members pass I (all members do) and both sit at distance EXACTLY 1 from O — each tangent to the unit circle, radius ⊥ member at T₁, T₂', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'the surd identity: (11 ∓ 4√3)² = 169 ∓ 88√3 = (−3 ± 4√3)² + (8 ∓ 4√3)² — numerator squared EQUALS the coefficient square, so d = 1', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The two unit-distance members tangent to the unit circle', 'Quiet axes, the violet unit circle centred at the origin, two lines through I tangent to it at T1 and T2 with right angles marked, dashed radius segments, and notes carrying the lambda quadratic, the tangency reading and the surd identity.', p)
 }
@@ -598,7 +598,7 @@ const cg203S3 = (): string => {
   p.push(cg203Halo(330, 430, 'λ = 37/24: d = 13√2/5 (the ceiling)', 11, cg203C.violet, 'middle', '700'))
   // footnotes
   p.push(cg203Txt(380, 448, 'for any member M(λ), d(Q, M(λ)) = |IQ|·|sin θ(λ)| where θ(λ) is the angle at I between IQ and the member — sin θ sweeps [0, 1] as the member turns', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'd = 0 exactly when the member contains Q (θ = 0: λ = −11/2); d = |IQ| exactly when the member is ⊥ to IQ (θ = 90°: λ = 37/24) — both UNIQUE', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'd = 0 exactly when the member contains Q (θ = 0: λ = −11/2); d = |IQ| exactly when the member is ⊥ to IQ (θ = 90°: λ = 37/24) — both UNIQUE', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'every intermediate distance is attained TWICE (two symmetric members about IQ) — the interval [0, 13√2/5] is filled exactly, never exceeded', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The distance sweep from d = 0 to d = 13 root 2 over 5', 'Quiet axes, six faint pencil members fanning through I, the green nearest member through Q and the violet farthest member perpendicular to the amber segment IQ, and notes carrying the sine-sweep argument and the uniqueness of both extremes.', p)
 }
@@ -630,12 +630,12 @@ const cg203S4 = (): string => {
   p.push(cg203Dot(550, 75, cg203C.ink, 6))
   p.push(cg203Halo(562, 80, 'Q (4, 3)', 12, cg203C.ink, 'start', '700'))
   // labels
-  p.push(cg203Halo(430, 112, '7x − 17y + 23 = 0 (λ = −11/2) passes Q', 11, cg203C.green, 'middle', '700'))
+  p.push(cg203Halo(330, 112, '7x − 17y + 23 = 0 (λ = −11/2) passes Q', 11, cg203C.green, 'middle', '700'))
   p.push(cg203Halo(400, 168, 'λ = −L₁(Q)/L₂(Q) = −11/2', 11, cg203C.amber, 'middle', '700'))
   p.push(cg203Tag(550, 112, 'd(Q, M) = 0 — Q is ON the member', cg203C.green, 11))
   // footnotes
   p.push(cg203Txt(380, 448, 'the point demand: F(Q) = (2·4 + 3·3 − 6) + λ(4 − 3 + 1) = 11 + 2λ = 0 → λ = −11/2 — Equation (2.17) at work', 10.5, cg203C.ink, 'middle'))
-  p.push(cg203Txt(380, 464, 'member: (2 − 11/2)x + (3 + 11/2)y + (−11/2 − 6) = 0 → −7x/2 + 17y/2 − 23/2 = 0 → 7x − 17y + 23 = 0 (multiplied by −2)', 10.5, cg203C.ink, 'middle'))
+  p.push(cg203Halo(380, 464, 'member: (2 − 11/2)x + (3 + 11/2)y + (−11/2 − 6) = 0 → −7x/2 + 17y/2 − 23/2 = 0 → 7x − 17y + 23 = 0 (multiplied by −2)', 10.5, cg203C.ink, 'middle', '600'))
   p.push(cg203Txt(380, 480, 'verify: 7·4 − 17·3 + 23 = 28 − 51 + 23 = 0 — Q lies ON the member; the pencil’s distance sweep therefore bottoms at 0', 10.5, cg203C.ink, 'middle'))
   return cg203Svg(760, 505, 'The member through Q solved on the figure', 'Quiet axes, the faint parent, the green member through I and Q with the lambda computation tagged, the amber segment IQ, and notes carrying the point-demand equation, the coefficient arithmetic and the on-line verification.', p)
 }

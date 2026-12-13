@@ -55,9 +55,9 @@ r.clicked=clicked;
 r.katex=Math.max(document.querySelectorAll('.katex').length,0);
 r.figSvgs=document.querySelectorAll('.lesson-body figure svg').length;
 r.overflowX=document.documentElement.scrollWidth>window.innerWidth+2;
-return JSON.stringify(r);"
+JSON.stringify(r);"
   local RES
-  RES=$(agent-browser eval "$JS" 2>/dev/null | tr -d '"')
+  RES=$(agent-browser eval "$JS" 2>/dev/null | sed 's/\\"/"/g' | sed 's/^"//;s/"$//')
   echo "$RES" > "$OUT/$TAG.eval.json"
   local HASBODY QUIZOK KATEX FIGS OF
   HASBODY=$(echo "$RES" | grep -o '"hasBody":true' | head -1)
@@ -68,7 +68,7 @@ return JSON.stringify(r);"
   OF=$(echo "$RES" | grep -o '"overflowX":true' | head -1)
   # quiz verdicts live
   local VERDICTS
-  VERDICTS=$(agent-browser eval "var ok=0,tot=0;document.querySelectorAll('.lesson-body').forEach(function(b){b.querySelectorAll('[class*=correct],[class*=verdict]').forEach(function(v){var t=(v.textContent||'').toLowerCase();if(/correct/.test(t)){ok++;}});});tot=document.querySelectorAll('.lesson-body [class*=quiz], .lesson-body').length;JSON.stringify({ok:ok});" 2>/dev/null | tr -d '"')
+  VERDICTS=$(agent-browser eval "var ok=0,tot=0;document.querySelectorAll('.lesson-body').forEach(function(b){b.querySelectorAll('[class*=correct],[class*=verdict]').forEach(function(v){var t=(v.textContent||'').toLowerCase();if(/correct/.test(t)){ok++;}});});tot=document.querySelectorAll('.lesson-body [class*=quiz], .lesson-body').length;JSON.stringify({ok:ok});" 2>/dev/null | sed 's/\\"/"/g' | sed 's/^"//;s/"$//')
   local SCORE
   SCORE=$(agent-browser eval "var t=(document.body.textContent||'');var m=t.match(/(\d+)\s*\/\s*(\d+)\s*(?:correct|correct!|correct)/i);m?m[1]+'/'+m[2]:'none';" 2>/dev/null | tr -d '"')
   local CONSOLE
@@ -100,7 +100,7 @@ for SLUG in cg-line-slope-and-the-forms-of-its-equation cg-angles-distances-and-
 done
 
 run_lesson cg-line-slope-and-the-forms-of-its-equation "2.1 Slope and the Forms" "3,2,0,4,2" light "2.1"
-run_lesson cg-angles-distances-and-concurrency "2.2 Angles Distances Concurrency" "4,2,3,1,1" light "2.2"
+run_lesson cg-angles-distances-and-concurrency "2.2 Angles Distances Concurrency" "4,2,3,2,1" light "2.2"
 run_lesson cg-the-family-of-lines "2.3 The Family of Lines" "4,0,1,1,3" light "2.3"
 run_lesson cg-shifting-the-axes-to-the-origin "2.4 Shifting the Axes" "4,3,1,0,4" light "2.4-light"
 run_lesson cg-shifting-the-axes-to-the-origin "2.4 Shifting the Axes (dark)" "4,3,1,0,4" dark "2.4-dark"

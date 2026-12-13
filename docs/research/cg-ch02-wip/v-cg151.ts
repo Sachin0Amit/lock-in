@@ -127,7 +127,7 @@ await seat(
   'cg-angles-distances-and-concurrency',
   '2.2',
   'Angles, Distances and Concurrency',
-  '42311',
+  '42321',
   ['cg-line-slope-and-the-forms-of-its-equation', 'cg-distance-section-and-the-area-of-a-polygon'],
   [
     ['angle 45° (m1=2, m2=-3)', ['45°']],

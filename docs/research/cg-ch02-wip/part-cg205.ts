@@ -189,7 +189,7 @@ const cg205F2 = (title: string, desc: string): string => {
   parts.push(cg205Line(Px, Py, GX, GY, cg205c.amber, 2, '5 4'))
   parts.push(cg205Dot(FX, FY, cg205c.violet, 4.5))
   parts.push(cg205Dot(GX, GY, cg205c.violet, 4.5))
-  parts.push(cg205Halo(FX + 10, FY + 20, 'X = 4.4641016', 11, cg205c.violet, 'start', '700'))
+  parts.push(cg205Halo(FX + 22, FY + 30, 'X = 4.4641016', 11, cg205c.violet, 'start', '700'))
   parts.push(cg205Halo(GX - 6, GY + 26, 'Y = −0.2679492', 11, cg205c.violet, 'middle', '700'))
   // the point and the theta wedge
   parts.push(cg205Dot(Px, Py, cg205c.ink, 5.5))
@@ -200,7 +200,7 @@ const cg205F2 = (title: string, desc: string): string => {
   // right angles: between the projections and the new axes
   parts.push(cg205RA(FX, FY, -c, s, s, c, 9, cg205c.red))
   // footnotes
-  parts.push(cg205Txt(380, 402, 'the amber drops run PARALLEL to the new axes: one lands on the new X-axis at 4.4641016, the other on the new Y-axis at −0.2679492', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 402, 'the amber drops run PARALLEL to the new axes: one lands on the new X-axis at 4.4641016, the other on the new Y-axis at −0.2679492', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 418, 'round trip: X cos 30° − Y sin 30° = 4.4641016 × 0.8660254 + 0.2679492 × 0.5 = 4 — the old address returns exactly', 10.5, cg205c.ink, 'middle'))
   parts.push(cg205Txt(380, 434, 'the point never moved; the FRAME turned — the new address is a reading, not a relocation', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 446, title, desc, parts)
@@ -236,7 +236,7 @@ const cg205F3 = (title: string, desc: string): string => {
   // the witness (2, 2)
   const Px = OX + 2 * u, Py = OY - 2 * u // (312, 198)
   parts.push(cg205Dot(Px, Py, cg205c.amber, 5.5))
-  parts.push(cg205Line(Px, Py, 440, 226, cg205c.light, 1.2))
+  parts.push(cg205Line(Px, Py, 428, 223, cg205c.light, 1.2))
   parts.push(cg205Pill(530, 232, '(2, 2) reads (2.8284271, 0.0000000)', cg205c.amber, 11))
   parts.push(cg205Halo(Px - 14, Py - 10, '(2, 2)', 11.5, cg205c.ink, 'end', '700'))
   // footnotes
@@ -277,7 +277,7 @@ const cg205F4 = (title: string, desc: string): string => {
   parts.push(cg205Dot(FX, FY, cg205c.violet, 4.5))
   parts.push(cg205RA(FX, FY, -q, q, q, q, 9, cg205c.red))
   parts.push(cg205Pill(360, 220, 'X = 0.7071068 = 1/√2', cg205c.violet, 11))
-  parts.push(cg205Txt(262, 308, '45°', 11, cg205c.amber, 'middle', '700'))
+  parts.push(cg205Txt(290, 320, '45°', 11, cg205c.amber, 'middle', '700'))
   parts.push(cg205Arc(OX, OY, 40, 0, -45, cg205c.amber, 1.8, true))
   // old intercepts
   parts.push(cg205Dot(OX + u, OY, cg205c.green, 4.5))
@@ -331,7 +331,7 @@ const cg205F5 = (title: string, desc: string): string => {
   parts.push(cg205Dot(GX, GY, cg205c.violet, 4.5))
   parts.push(cg205Halo(GX + 14, GY - 4, 'B′ = 6.1096635', 11, cg205c.violet, 'start', '700'))
   // the invariant badge
-  parts.push(cg205Badge(322, 272, '25/144', cg205c.green))
+  parts.push(cg205Pill(322, 272, '25/144', cg205c.green, 11.5))
   parts.push(cg205Arc(OX, OY, 40, 0, -30, cg205c.amber, 1.8, true))
   parts.push(cg205Txt(304, 320, '30°', 11, cg205c.amber, 'middle', '700'))
   // footnotes
@@ -353,7 +353,7 @@ const cg205F6 = (title: string, desc: string): string => {
   parts.push(cg205Rect(30, 56, 330, 272, cg205c.panel, 0.25, cg205c.light, 1.4))
   parts.push(cg205Rect(400, 56, 330, 272, cg205c.panel, 0.25, cg205c.light, 1.4))
   parts.push(cg205Txt(195, 76, 'OLD FRAME — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
-  parts.push(cg205Txt(565, 76, 'NEW FRAME (TURNED 30°) — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
+  parts.push(cg205Txt(600, 76, 'NEW FRAME (30°) — O READS 2.4', 11.5, cg205c.mid, 'middle', '700'))
   // left panel: O (150,240), u = 40
   const L1x = 90, L1y = 75, L2x = 342, L2y = 264
   const FOx = 150, FOy = 240, FFx = 207.6, FFy = 163.2
@@ -424,9 +424,9 @@ const cg205F7 = (title: string, desc: string): string => {
   // the sorting arrow between panels
   parts.push(cg205Arrow(366, 204, 394, 204, cg205c.amber, 2.2, '', true))
   // footnotes
-  parts.push(cg205Txt(380, 374, 'the census is the isometry theorem wearing a list: rotation preserves the dot product, so every dot-product quantity — length, angle, rightness — survives', 10.5, cg205c.ink, 'middle'))
-  parts.push(cg205Txt(380, 390, 'slopes and intercepts are ADDRESS readings: they belong to the frame, not to the line — one line, six equations, one geometry (the 2.1 lesson, now with its reason)', 10.5, cg205c.ink, 'middle'))
-  parts.push(cg205Txt(380, 406, 'the degree survives because the substitution is linear: a FIRST-degree equation can never grow an XY term under a rotation of axes — the conic ground is named, not taught', 10.5, cg205c.sub, 'middle'))
+  parts.push(cg205Txt(380, 374, 'the census is the isometry theorem wearing a list: rotation preserves the dot product, so length, angle and rightness all survive', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Txt(380, 390, 'slopes and intercepts are ADDRESS readings: they belong to the frame, not to the line — one line, six equations, one geometry', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Txt(380, 406, 'the degree survives because the substitution is linear: a FIRST-degree equation can never grow an XY term under a rotation', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 418, title, desc, parts)
 }
 
@@ -462,7 +462,7 @@ const cg205F8 = (title: string, desc: string): string => {
   parts.push(cg205Dot(120, 320, cg205c.ink, 3.5))
   parts.push(cg205Txt(110, 334, 'O', 11, cg205c.ink, 'end', '700'))
   parts.push(cg205Line(300.2, 353.2, 72.4, 182.3, cg205c.green, 3))
-  parts.push(cg205Halo(290, 196, 'L: 3x + 4y = 12', 11.5, cg205c.green, 'start', '700'))
+  parts.push(cg205Halo(310, 350, 'L: 3x + 4y = 12', 11.5, cg205c.green, 'start', '700'))
   // five readings, each tied to a point on L
   const rows: Array<{ y: number; c: string; t: string }> = [
     { y: 195, c: cg205c.blue, t: '2.1 — six forms: slope −3/4, intercepts (4, 0), (0, 3)' },
@@ -539,7 +539,7 @@ const cg205S2 = (): string => {
   parts.push(cg205Dot(OX, OY - 3 * u, cg205c.green, 4))
   parts.push(cg205Halo(OX - 10, OY - 3 * u - 8, '(0, 3)', 10.5, cg205c.ink, 'end', '700'))
   parts.push(cg205Pill(360, 172, 'X = 12/5 = 2.4 (B = 0)', cg205c.violet, 10.5))
-  parts.push(cg205Txt(380, 386, 'tan θ = 4/3 → sin θ = 4/5, cos θ = 3/5:  A = 3 × 3/5 + 4 × 4/5 = 5,  B = −3 × 4/5 + 4 × 3/5 = 0 — the Y-term dies', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 386, 'tan θ = 4/3 → sin θ = 4/5, cos θ = 3/5:  A = 3 × 3/5 + 4 × 4/5 = 5,  B = −3 × 4/5 + 4 × 3/5 = 0 — the Y-term dies', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 402, 'the line reads 5X = 12, that is X = 12/5 = 2.4 — the perpendicular reading, and 2.4 is exactly the origin distance', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 414, 'The frame with tan theta = 4/3 reads the spine line as X = 12/5 = 2.4', 'Blue old axes; dashed violet new axes tilted so the new X-axis points along the normal of L. The emerald spine line cuts the old axes at (4, 0) and (0, 3); an amber drop from the origin along the new X-direction meets it with a red right angle at X = 2.4; a pill names the reading and footnotes carry the coefficient arithmetic.', parts)
 }
@@ -573,7 +573,7 @@ const cg205S3 = (): string => {
   parts.push(cg205Badge(340, 210, '5/16', cg205c.green))
   parts.push(cg205Arc(OX, OY, 36, 0, -45, cg205c.amber, 1.6, true))
   parts.push(cg205Txt(278, 302, '45°', 10.5, cg205c.amber, 'middle', '700'))
-  parts.push(cg205Txt(380, 386, 'old: 1/16 + 1/4 = 5/16 = 0.3125;  new: 9/32 + 1/32 = 10/32 = 5/16 — the invariant on the rotated intercepts', 10.5, cg205c.ink, 'middle'))
+  parts.push(cg205Halo(380, 386, 'old: 1/16 + 1/4 = 5/16 = 0.3125;  new: 9/32 + 1/32 = 10/32 = 5/16 — the invariant on the rotated intercepts', 10.5, cg205c.ink, 'middle', '600'))
   parts.push(cg205Txt(380, 402, 'A′ = 4/(cos 45° + 2 sin 45°) = 4√2/3 = 1.8856181;  B′ = 4/(−sin 45° + 2 cos 45°) = 4√2 = 5.6568542', 10.5, cg205c.sub, 'middle'))
   return cg205Svg(760, 414, 'The line x + 2y = 4 at 45 degrees: rotated intercepts 4√2/3 and 4√2, invariant 5/16', 'Blue old axes and dashed violet new axes at 45 degrees. The emerald line cuts the old axes at (4, 0) and (0, 2) and the new axes at A-prime = 1.8856181 and B-prime = 5.6568542, each foot marked violet; a green badge reads 5/16 and footnotes verify the invariant in both frames.', parts)
 }
