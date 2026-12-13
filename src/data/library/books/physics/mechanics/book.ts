@@ -5,25 +5,19 @@ import { chapter2 } from './ch-02'
 /**
  * Mechanics — the second book of the Physics shelf.
  *
- * STATUS: IN-PROGRESS (PHYSICS RUN 16, 2026-12-13 — ch.2 'Kinematics in Two Dimensions' CLOSED COMPLETE 6 of 6 (~40k chapter words, the trim banked at the open, two gated rasters); ch.1 'Kinematics in One
- * Dimension' CLOSED COMPLETE by PHYSICS RUN 15; 10 chapters planned remain; the chapter pools beyond ch.2 untouched apart from the ch.2 trim's fold-out riding ch.10 — the honest spine it carried: 1.1 The Derivative Definitions (the
- * honest 6-lesson calculus spine — 1.1 The Derivative Definitions (the
- * position/velocity/acceleration derivative register with the sign-convention
- * discipline folded in from 'Four Quadrants and Sign Conventions' and the
- * position-reading fold from 'Position of a Point'), 1.2 Graphs by Slope and
- * Area (the x-t/v-t/a-t reading craft, folding 'Another Look at Constant
- * Acceleration' into the constant-a graph family), 1.3 Deriving the Equations
- * (the SUVAT set derived by integration, folding the 'Displacement of a
- * Particle in nth Second of its Motion' formula into the derivation ladder),
- * 1.4 Variable-Acceleration Problems, 1.5 Acceleration Due to Gravity,
- * 1.6 The Kinematics Register (the unit review); 'Combined Rotation and
- * Translation' and 'Liquid in a Vessel Rotating with Constant Angular
- * Velocity' folded OUT to the rotational and fluid chapters where they
- * honestly live; the remaining chapter pools untouched) — CLOSED COMPLETE
- * 6 of 6 by PHYSICS RUN 15 (2026-12-12): the six-seat swarm at
- * ~45,000 chapter words, verify-mech-ch01 ALL GREEN — ten chapters
- * planned remain.
- *
+ * STATUS: IN-PROGRESS (PHYSICS RUN 17, 2026-12-14 — ch.3 'Newton's Laws in Full'
+ * OPENED: the 8-title Drive-TOC pool trimmed at the open to the honest
+ * seven-seat spine — 3.1 Constraint Relations (Lami's Theorem folded IN as
+ * the three-force equilibrium register), 3.2 Pulleys and Wedges, 3.3
+ * Friction's Full Dress (the angle of repose riding the friction ladder),
+ * 3.4 Banking and Turning, 3.5 Two Blocks in Contact Moving on an Inclined
+ * Plane, 3.6 Friction Acting on Multiple Surfaces, 3.R The Force Registers
+ * (the unit review); 'Constraints on a Rod Having Combined Translational
+ * and Rotational Motion' folded OUT to the rotational-dynamics chapter
+ * (ch.7) where it honestly lives. ch.2 'Kinematics in Two Dimensions'
+ * CLOSED COMPLETE 6 of 6 (~44k chapter words, two gated rasters) by PHYSICS
+ * RUN 16 (2026-12-13); ch.1 'Kinematics in One Dimension' CLOSED COMPLETE
+ * 6 of 6 by PHYSICS RUN 15 (2026-12-12). Nine chapters planned remain.
  * POSITIONING (no-duplication contract): Mechanics owns the calculus-based classical register (the JEE units Kinematics, Laws of Motion, Work Power Energy, Rotational Motion, Gravitation; the GATE PH Classical Mechanics section incl. the Lagrangian/Hamiltonian formulations read this pass). The fluid-mechanics backlog line is FOLDED here (fluid statics + dynamics chapters) with the engineering shelf’s fluid-mechanics book cross-referenced for the thermo-fluids applied side; properties-of-matter owns the matter-side (viscosity and surface tension deep).
  *
  * RESEARCH PHASE (2026-11-16):
@@ -51,8 +45,7 @@ const chapters: Chapter[] = [
       'Banking and Turning',
       'Two Blocks in Contact Moving on an Inclined Plane',
       'Friction Acting on Multiple Surfaces',
-      'Constraints on a Rod Having Combined Translational and Rotational Motion',
-      'Lami\'s Theorem',
+      'The Force Registers',
     ],
   },
   {
@@ -125,6 +118,7 @@ const chapters: Chapter[] = [
     status: 'planned',
     lessons: [],
     plannedLessons: [
+      'Constraints on a Rod Having Combined Translational and Rotational Motion',
       'Torque and Inertia',
       'The Axis Theorems',
       'Rolling Craft',
