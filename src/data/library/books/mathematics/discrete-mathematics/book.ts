@@ -56,27 +56,14 @@ import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
+import { chapter5 } from './ch-05'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
   chapter4,
-  {
-    number: 5,
-    slug: 'relations-order-and-equivalence',
-    title: 'Relations: Order and Equivalence',
-    summary:
-      'Advanced Algebra chapter 1\u2019s set-of-pairs view, deepened: properties of relations (reflexive, symmetric, antisymmetric, transitive), closures, equivalence relations and partitions (the residue classes of Arithmetic and Number Systems revealed as THE canonical example), partial orderings, Hasse diagrams, maximal/minimal elements, and lattices named. The structure that reappears in topology, algebra and computer science alike. Representing relations — zero-one matrices and digraphs — the storage craft every database and graph algorithm runs on.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Properties and Closures',
-      'Equivalence Relations and Partitions',
-      'Partial Orderings and Hasse Diagrams',
-      'Topological Sorting: Order for the Algorithm',
-    ],
-  },
+  chapter5,
   {
     number: 6,
     slug: 'graphs',

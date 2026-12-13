@@ -1,5 +1,20 @@
 # DISCRETE MATHEMATICS — CHAPTER 5 MASTER PLAN (DM RUN 5, maths lane — the owner's whole-book directive)
 
+> CLOSED COMPLETE 2026-12-14 — DM RUN 5: all four seats landed and gated
+> on the union line. dm501 13,634 words (key 00143) and dm502 14,390 words
+> (key 00214) — re-authored after the second recycle wiped the first
+> completions; dm503 12,636 words (key 00231, orchestrator-completed with
+> the derivation, example and F5/F6/F7 attachments) and dm504 14,468 words
+> (key 00234) — recovered from the push after the first recycle. Chapter
+> total 55,128 words; 44 SVGs XML-audited clean; harness v-dm501.ts
+> 113/113; pins_dm5.py 40/40; scoped tsc 0; eslint 0; lib:pack +
+> lib:check PASS (859 lessons, 6,625,741 words, pack v2 — after killing a
+> 1.4GB leftover next-server); routes 200 ×3 with Kahn's A, B, C, D, F, E
+> rendering live. TWO sandbox recycles ridden: the fleet's FIRST-SHIPPED-
+> STANDS union line (d582fcb8) carries DM ch.1-4 + all scaffolding; the
+> seats ride it now. NEXT: DM RUN 6 — chapter 6 'Graphs: the Mathematics
+> of Connections' (specs to bank; the cadence continues).
+
 Relations: Order and Equivalence (slug `relations-order-and-equivalence`), the
 FIFTH chapter of the discrete-mathematics book. FOUR planned lessons (the
 last carries the chapter synthesis). Whole-chapter swarm, one authoring
