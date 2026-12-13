@@ -1564,4 +1564,4 @@ A parallel physics fire closed the SAME chapter concurrently and shipped first: 
 - **Ledgers:** PROGRESS +engRun9; SOURCE_LOG +the run-9 block (both copies); DETAILED_LOG +the run; WORK_INVENTORY regenerated; the pointer re-pointed (RUN 10 = the ch.5 riders FIRST, then ch.6 'Virtual Work' whole per the registry); .gitignore +the RUN 9 whitelist block.
 - **Run-end push:** seat 5.4 → d942fc91, seat 5.3 → ca52af00, assembly+verifier → 15a3aa28, all ls-remote-verified (below); the close commit rides this push.
 
-**ENG RUN 9 push record:** PUSHED CLEAN — the sync range and ls-remote sha are recorded in the final commit message (no token anywhere; the PAT lived only inside the single-use push URLs).
+**ENG RUN 9 push record:** PUSHED CLEAN — 15a3aa28..e5281a0c synced (HEAD -> main); anonymous ls-remote confirms refs/heads/main == e5281a0cf7ec7cc21db0ae958dcf7da377277568 == local HEAD (four pushes this run, each ls-remote-verified: d942fc91 seat 5.4, ca52af00 seat 5.3, 15a3aa28 assembly+verifier, e5281a0c the close). No token anywhere; the PAT lived only inside the single-use push URLs; origin stays token-free. Tree ends clean, no lesson in flight.
