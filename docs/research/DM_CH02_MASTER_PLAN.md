@@ -1,5 +1,19 @@
 # DISCRETE MATHEMATICS — CHAPTER 2 MASTER PLAN (DM RUN 2, maths lane — the owner's 2026-12-13 whole-book directive; REBUILT after the sandbox-recycle loss)
 
+> CLOSED COMPLETE 2026-12-14 — DM RUN 2: all three seats landed and gated.
+> dm201 15,481 words (key 01412, seat A); dm202 14,306 words (key 30242,
+> orchestrator-completed after the seat died mid-file — quiz, exercises,
+> cards, terms, close authored on the seat's body, 8+3 figures); dm203
+> 15,329 words (key 31242, seat C completing the surviving 675-line
+> partial). Chapter total 45,116 words; 33 SVGs XML-audited clean (33/33);
+> the eaten-latex sweep (zero single-backslash commands — dm201 needed 40
+> doublings, dm202 four, dm203 pre-fixed by seat C); harness v-dm201.ts
+> 94/94; pins 52/52; scoped tsc 0; eslint 0; lib:pack + lib:check PASS
+> (841 lessons, 6,416,798 words, pack v3); routes 200 ×3; the first push
+> on the working token (the 401 resolved) landed RUN 2 on origin/main.
+> NEXT: DM RUN 3 — chapter 3 'Recursion and Induction at Work' (specs to
+> bank on the ch.3 master plan; the cadence continues).
+
 Algorithms and Their Growth (slug `algorithms-and-their-growth`), the SECOND chapter of
 the discrete-mathematics book. Three planned lessons (the last carries the chapter
 synthesis). Whole-chapter swarm, one authoring agent per lesson, launched at most TWO

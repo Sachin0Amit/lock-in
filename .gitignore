@@ -1882,3 +1882,8 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/pins_dm1.py
 !/scripts/pins_dm2.py
 !/scripts/dm1_key_census.ts
+
+# DM RUN 2 (2026-12-14): rendered-SVG XML audit pair — dump lesson svgs via bun,
+# then xml-parse every one for the raw < and & escapes (the 67-SVG sweep law)
+!/scripts/svg_dump.ts
+!/scripts/svg_audit_json.py

@@ -6,7 +6,9 @@ import type { Book, Chapter } from '../../../types'
  * STATUS: IN-PROGRESS (maths lane DM RUN 1, 2026-12-13 — the owner's whole-book
  * directive) — ch.1 'The Discrete Viewpoint' COMPLETE (6/6 lessons, the
  * whole-chapter swarm; rebuilt after the sandbox-recycle loss, same pins
- * and keys, all gates green). Chapters 2-10 planned. Lesson ids will use the `dm-` prefix
+ * and keys, all gates green) and ch.2 'Algorithms and Their Growth'
+ * COMPLETE (DM RUN 2 closed 2026-12-14: the three-seat swarm, 45,116
+ * words, pins 52/52, harness 94/94). Chapters 3-10 planned. Lesson ids will use the `dm-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the book of finite structures,
@@ -51,23 +53,11 @@ import type { Book, Chapter } from '../../../types'
  *   computations and explorations) noted in the survey.
  */
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'algorithms-and-their-growth',
-    title: 'Algorithms and Their Growth',
-    summary:
-      'The computer-science doorstep: algorithms as discrete objects written in pseudocode, the growth of functions (big-O, big-Ω, big-Θ), the complexity census (constant through factorial), and the craft of counting an algorithm\u2019s steps — the ground every later algorithmic chapter (graph traversals, dynamic programming, network flows in Operations Research) stands on.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Algorithms as Objects',
-      'The Growth of Functions: Big-O and Its Kin',
-      'The Complexity Census',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'recursion-and-induction',
