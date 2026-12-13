@@ -1757,6 +1757,19 @@ docs/research/pf-ch10-wip/*.pdf
 # CHEMISTRY RUN 13 tooling (physical-chemistry ch.1) — banked per the standing law
 !/scripts/assemble_fphys1.py
 !/scripts/verify-book-fphys1.ts
+!/scripts/assemble_fphys2.py
+!/scripts/verify-book-fphys2.ts
+!/scripts/fphys2_key_census.ts
+!/scripts/gen_fphys2_harnesses.py
+!/scripts/gen_fphys2_e2e.py
+!/scripts/gen_fphys2_rasters.py
+!/scripts/wm_composites_fphys2.py
+!/scripts/fix_fphys2_tex.py
+!/scripts/e2e-fphys2.sh
+!/scripts/e2e-fphys-21.page.js
+!/scripts/e2e-fphys-22.page.js
+!/scripts/e2e-fphys-23.page.js
+!/scripts/e2e-fphys-24.page.js
 !/scripts/fphys1_key_census.ts
 !/scripts/gen_fphys1_rasters.py
 !/scripts/wm_composites_fphys1.py

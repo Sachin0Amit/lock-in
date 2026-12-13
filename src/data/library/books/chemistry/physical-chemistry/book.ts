@@ -1,13 +1,15 @@
 import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
+import { chapter2 } from './ch-02'
 
 /**
  * Physical Chemistry — the second book of the Chemistry shelf (the folds: Electrochemistry, Chemical Kinetics and Advanced Chemical Thermodynamics folded in).
  *
- * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13) — ch.1 'Chemical
- * Thermodynamics' COMPLETE (6 written lessons — the RUN 13 six-seat swarm close, opened and
- * closed in the same fire). Lesson ids use the `pchem-` prefix (verified unused across all
- * existing lesson ids).
+ * STATUS: IN-PROGRESS (the chemistry lane RUN 13 opened the book, 2026-12-13; RUN 14 closed
+ * ch.2, 2026-12-13) — ch.1 'Chemical Thermodynamics' COMPLETE (6 lessons, the RUN 13 six-seat
+ * close) and ch.2 'Thermodynamics Advanced (the fold)' COMPLETE (4 lessons, the RUN 14
+ * four-seat close — opened and closed in the same fire). Lesson ids use the `pchem-` prefix
+ * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Physical Chemistry owns the physical register — the THREE folds live here as full chapter sets: Electrochemistry (the Nernst-and-conductance arc), Chemical Kinetics (the rate-law arc) and Advanced Chemical Thermodynamics (the activity-and-partial-molar graduate register). The physics shelf’s heat-and-thermodynamics owns the pure-physics side; quantum-chemistry owns the quantum register; the mathematics shelf’s OR book owns the pure kinetics mathematics — cross-referenced honestly.
  *
@@ -18,22 +20,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'thermodynamics-advanced',
-    title: 'Thermodynamics Advanced (the fold)',
-    summary:
-      'The folded Advanced Chemical Thermodynamics line at the graduate register: partial molar quantities; the chemical potential as the transfer engine; activity and activity coefficients; the third law with absolute entropies; and the phase rule told honestly for one-component systems.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Partial Molar Quantities',
-      'The Chemical Potential',
-      'Activity Coefficients',
-      'The Phase Rule',
-      'Fields of advanced difficulty releasable only via the annual',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'chemical-equilibrium',

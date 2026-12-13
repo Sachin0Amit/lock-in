@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 05:51:10 (Asia/Kolkata)",
+  "generated": "2026-12-13 07:12:37 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -78757,7 +78757,7 @@
         "description": "The branch’s full register: chemical thermodynamics with the laws’ chemistry dress, chemical and ionic equilibrium with the pH machinery, the folded electrochemistry and chemical-kinetics arcs at full depth, the solid state and solutions registers, gaseous and surface chemistry, and the spectroscopy-and-advanced-thermodynamics doorway to the research register.",
         "status": "in-progress",
         "chaptersPlanned": 12,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -79149,18 +79149,249 @@
             "number": 2,
             "slug": "thermodynamics-advanced",
             "title": "Thermodynamics Advanced (the fold)",
-            "summary": "The folded Advanced Chemical Thermodynamics line at the graduate register: partial molar quantities; the chemical potential as the transfer engine; activity and activity coefficients; the third law with absolute entropies; and the phase rule told honestly for one-component systems.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Partial Molar Quantities",
-              "The Chemical Potential",
-              "Activity Coefficients",
-              "The Phase Rule",
-              "Fields of advanced difficulty releasable only via the annual"
+            "summary": "The graduate register of the thermodynamics fold — partial molar quantities measured by the method of intercepts and chained by Gibbs–Duhem; the chemical potential as the transfer engine with its ideal-gas ladder and equal-μ law; activity and activity coefficients as the honest ln-variables for real mixtures, priced down the Debye–Hückel ladder; and the phase rule counting freedoms across water’s and carbon dioxide’s maps with the Clapeyron equation drawing every boundary’s slope.",
+            "status": "complete",
+            "lessonsWritten": 4,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "pchem-partial-molar-quantities",
+                "number": "2.1",
+                "title": "Partial Molar Quantities",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6004,
+                "readMins": 30,
+                "concepts": [
+                  "partial molar quantity",
+                  "partial molar volume",
+                  "additivity rule",
+                  "Gibbs–Duhem equation",
+                  "method of intercepts",
+                  "excess volume",
+                  "conventional ionic volume"
+                ],
+                "objectives": [
+                  "Define the partial molar quantity X̄ᵢ as (∂X/∂nᵢ) at constant T, p and the amounts of every other species, and explain what it means physically.",
+                  "Use the additivity rule V = nₐ·V̄ₐ + n_b·V̄_b to predict the volume of a binary mixture from pinned partial molar volumes.",
+                  "Apply the Gibbs–Duhem equation to explain why V̄ₐ and V̄_b move in opposite directions as composition shifts.",
+                  "Read partial molar volumes off a V/n versus x_b plot using the method of intercepts.",
+                  "Explain negative partial molar volumes and the reference-ion convention behind conventional ionic volumes."
+                ],
+                "prerequisites": [
+                  "pchem-enthalpy-ledger",
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 34,
+                  "image": 1,
+                  "table": 3,
+                  "callout": 7,
+                  "example": 4,
+                  "figure": 4,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "warn": 2,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-chemical-potential",
+                "number": "2.2",
+                "title": "The Chemical Potential",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6128,
+                "readMins": 31,
+                "concepts": [
+                  "chemical potential",
+                  "escaping tendency",
+                  "fundamental equation of thermodynamics",
+                  "ideal gas chemical potential",
+                  "phase equilibrium condition",
+                  "Gibbs–Duhem equation",
+                  "intensity factor"
+                ],
+                "objectives": [
+                  "Define the chemical potential μᵢ as the partial molar Gibbs energy and justify its nickname, the escaping tendency.",
+                  "Extend the fundamental equation to open systems: dG = V dp − S dT + Σ μᵢ dnᵢ.",
+                  "Derive μ = μ° + RT ln(p/p°) for an ideal gas and compute μ-differences at pinned pressures.",
+                  "State the phase-equilibrium condition μ(α) = μ(β) and use it to predict the direction of transfer.",
+                  "Apply the Gibbs–Duhem see-saw Σ nᵢ dμᵢ = 0 to relate composition changes of the μ values."
+                ],
+                "prerequisites": [
+                  "pchem-partial-molar-quantities",
+                  "pchem-the-gibbs-engine"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "atkins-physical-chemistry"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 34,
+                  "image": 1,
+                  "callout": 4,
+                  "figure": 4,
+                  "table": 1,
+                  "example": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-activity-coefficients",
+                "number": "2.3",
+                "title": "Activity Coefficients",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6000,
+                "readMins": 30,
+                "concepts": [
+                  "activity",
+                  "activity coefficient",
+                  "Raoult’s law",
+                  "Henry’s law standard state",
+                  "mean ionic activity coefficient",
+                  "Debye–Hückel limiting law",
+                  "ionic strength",
+                  "azeotrope"
+                ],
+                "objectives": [
+                  "Explain why μA = μA* + RT ln xA fails for real mixtures and how replacing xA by the activity aA repairs it.",
+                  "Compute an activity and an activity coefficient from vapor-pressure data: aA = pA/p*A and γA = aA/xA.",
+                  "Compute ionic strength I = ½ Σ mᵢ zᵢ² and mean ionic activity coefficients from the Debye–Hückel limiting law.",
+                  "Connect positive deviations from Raoult’s law to the ethanol–water azeotrope and the wall it sets on fractionation.",
+                  "Write activities — not concentrations — into equilibrium constants and quotient expressions."
+                ],
+                "prerequisites": [
+                  "pchem-chemical-potential",
+                  "fchem-mole-ledger"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "ncert-class11-chem-thermo"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 37,
+                  "image": 1,
+                  "figure": 4,
+                  "table": 2,
+                  "example": 4,
+                  "callout": 3,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              },
+              {
+                "id": "pchem-phase-rule",
+                "number": "2.4",
+                "title": "The Phase Rule",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6035,
+                "readMins": 30,
+                "concepts": [
+                  "Gibbs phase rule",
+                  "degrees of freedom",
+                  "triple point",
+                  "critical point",
+                  "Clapeyron equation",
+                  "Clausius–Clapeyron equation",
+                  "one-component phase diagram",
+                  "absolute entropy"
+                ],
+                "objectives": [
+                  "Derive and apply the Gibbs phase rule F = 2 + C − P, and its one-component form F = 3 − P.",
+                  "Read water’s phase diagram from its pinned constants: the triple point, the critical point, and the negative solid–liquid slope.",
+                  "Derive the Clapeyron equation dp/dT = ΔtrsH/(T·ΔtrsV) from the equal-μ condition and apply it to the ice boundary.",
+                  "Use the integrated Clausius–Clapeyron equation to compute boiling-point shifts at pinned pressures.",
+                  "Connect absolute entropies and the third law to the phase-boundary register."
+                ],
+                "prerequisites": [
+                  "pchem-chemical-potential",
+                  "pchem-entropys-direction"
+                ],
+                "sources": [
+                  "devoe-thermodynamics-chemistry",
+                  "ncert-class11-chem-thermo"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 35,
+                  "figure": 4,
+                  "callout": 5,
+                  "table": 2,
+                  "example": 2,
+                  "image": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "historical": 2,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L3": 2,
+                  "L5": 2
+                },
+                "exerciseQuestions": 6,
+                "termsDefined": 0
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 24167
           },
           {
             "number": 3,
@@ -91465,14 +91696,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 656,
-      "totalLines": 671535,
+      "srcFilesTracked": 657,
+      "totalLines": 672624,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 626912,
+        "src/data/library (content model + books)": 628001,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -170305,33 +170536,276 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "3e15b32a814a18120af87c12303e3506dab07aa0",
+      "short": "3e15b32a",
+      "date": "2026-12-13 00:21",
+      "message": "exam-gap RUN 17 push-record prep — WORK_INVENTORY regenerated on the merged tree (the physics RUN 16 line absorbed: pack v3 carries their 6 mech ch.2 lessons + our 5 anat ch.3)",
+      "filesChanged": 1,
+      "insertions": 233,
+      "deletions": 406,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 233,
+          "del": 406
+        }
+      ]
+    },
+    {
+      "sha": "1d33e640cb98ae13507dd8125f1cbe603438832f",
+      "short": "1d33e640",
+      "date": "2026-12-13 00:22",
+      "message": "exam-gap RUN 17 push record — 38992ca5..3e15b32a synced (attempt 1 rejected non-ff by the physics RUN 16 close; FIRST-SHIPPED-STANDS rebase, shared ledgers union-resolved, PROGRESS rebuilt as origin's tree + examGapRun17 re-applied, the origin-side stray WORKLOG marker fixed forward, re-gated on the merged tree: verify-anat-ch03 95/95, pack v3 verify PASS, lib:check PASS; ls-remote == HEAD == 3e15b32a); no token anywhere",
+      "filesChanged": 3,
+      "insertions": 8,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0831c93b1b1bc9f22f40b7c1e5b6dc8031d07ccb",
+      "short": "0831c93b",
+      "date": "2026-12-13 01:41",
+      "message": "CHEMISTRY RUN 14 CLOSE: physical-chemistry ch.2 'Thermodynamics Advanced (the fold)' CLOSED COMPLETE 4 of 4 — the orchestrator-writes fire (5 empty-response deaths, the RUN 16 wall class) carried all four seats green: pin_check_fphys2 99/99 pre-prose (the inverted CC sign caught), keys banked-free [1,0,2,3,3]/[3,0,1,3,2]/[1,2,3,0,3]/[3,1,2,2,0]; ground = DeVoe (LibreTexts CC BY mirror) + NCERT kech105 re-downloaded + LibreTexts PC 24.7 + Wikipedia registers (SOURCE_LOG fphys-ch02-ground, both copies); seats 2.1 Partial Molar Quantities (65/65, 6,004 w), 2.2 The Chemical Potential (59/59, 6,128 w), 2.3 Activity Coefficients (59/59, 6,000 w), 2.4 The Phase Rule (64/64, 6,035 w) — 24,167 chapter words; four z-ai rasters through the double NO-WATERMARK GATE (composites + VLM 4/4); assemble_fphys2 -> ch-02.ts 212,429 chars byte-pass-through (G/H/I/J helpers disjoint); verify-book-fphys2 74/74; book.ts swapped (10 planned remain); gates: pack v45 823 written (+4 exactly), lib:check PASS, scoped tsc 0, lint 0 errors, routes 200 x4, amendment-16 audit 0 issues x4; the e2e battery PARTIAL on the OOM box (build 137 x2, dev half-death) — the full 12-pass battery rides RUN 15 as the debt-first rider; ledgers + WORK_INVENTORY regenerated; pointer -> RUN 15 (ch.3 'Chemical Equilibrium' whole, the rider named)",
+      "filesChanged": 38,
+      "insertions": 6013,
+      "deletions": 4781,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 687,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 14,
+          "del": 4747
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 282,
+          "del": 12
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/SPEC_CORE.md",
+          "add": 131,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/part-fphys201.ts",
+          "add": 281,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/part-fphys202.ts",
+          "add": 241,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/part-fphys203.ts",
+          "add": 263,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/part-fphys204.ts",
+          "add": 260,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/pin_check_fphys2.py",
+          "add": 222,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/v-fphys201.ts",
+          "add": 187,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/v-fphys202.ts",
+          "add": 180,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/v-fphys203.ts",
+          "add": 184,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch02-wip/v-fphys204.ts",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-2-1-mix.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-2-2-waterfall.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-2-3-still.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/physical-chemistry/fphys-2-4-dryice.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_fphys2.py",
+          "add": 430,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-21.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-22.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-23.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys-24.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys2.sh",
+          "add": 84,
+          "del": 0
+        },
+        {
+          "path": "scripts/fix_fphys2_tex.py",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/fphys2_key_census.ts",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys2_e2e.py",
+          "add": 226,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys2_harnesses.py",
+          "add": 398,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys2_rasters.py",
+          "add": 51,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book-fphys2.ts",
+          "add": 224,
+          "del": 0
+        },
+        {
+          "path": "scripts/wm_composites_fphys2.py",
+          "add": 31,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 7,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/ch-02.ts",
+          "add": 1101,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.fphys-ch02.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 177,
+    "chaptersWritten": 178,
     "chaptersInProgress": 0,
-    "lessonsWritten": 824,
-    "wordsAuthored": 6233399,
+    "lessonsWritten": 828,
+    "wordsAuthored": 6257566,
     "termsDefined": 7936,
-    "quizItems": 4120,
-    "exerciseQuestions": 9070,
+    "quizItems": 4140,
+    "exerciseQuestions": 9094,
     "blockTotals": {
-      "para": 19362,
-      "callout": 5391,
-      "heading": 5525,
+      "para": 19502,
+      "callout": 5410,
+      "heading": 5549,
       "list": 846,
       "terms": 1184,
-      "image": 83,
+      "image": 87,
       "equation": 1053,
-      "figure": 2658,
+      "figure": 2674,
       "derivation": 1372,
-      "table": 1835,
-      "example": 3212,
-      "quiz": 824,
-      "exercises": 828,
+      "table": 1843,
+      "example": 3229,
+      "quiz": 828,
+      "exercises": 832,
       "formula": 2458,
       "algorithm": 529,
       "glossary": 2,
