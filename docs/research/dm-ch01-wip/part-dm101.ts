@@ -247,7 +247,7 @@ const dm101F3 = (title: string, desc: string): string => {
   parts.push(dm101Line(rx(2 / 3), 146, rx(2 / 3), 158, dm101c.amber, 1.8))
   parts.push(dm101Line(rx(0.5), 158, rx(2 / 3), 158, dm101c.amber, 1.8))
   parts.push(dm101Txt((rx(0.5) + rx(2 / 3)) / 2, 176, '(1/2 + 2/3) ÷ 2 = 7/12 — the average, strictly between', 10.5, dm101c.tealInk, 'middle', '700'))
-  parts.push(dm101Txt((rx(0.5) + rx(2 / 3)) / 2, 192, 'check: 6/12 < 7/12 < 8/12, so the witness is strict', 10, dm101c.ink, 'middle'))
+  parts.push(dm101Txt((rx(0.5) + rx(2 / 3)) / 2, 192, 'check: 6/12 &lt; 7/12 &lt; 8/12, so the witness is strict', 10, dm101c.ink, 'middle'))
   // separator
   parts.push(dm101Line(40, 210, 720, 210, dm101c.sep, 2.2))
   // bottom block: the integers
@@ -266,8 +266,8 @@ const dm101F3 = (title: string, desc: string): string => {
   parts.push(dm101Txt(ix(2) - 10, 342, '2', 10.5, dm101c.ink, 'end', '700'))
   parts.push(dm101Txt(ix(5) + 10, 342, '5', 10.5, dm101c.ink, 'start', '700'))
   // footnotes
-  parts.push(dm101Txt(380, 366, 'top: the rationals pass the BETWEEN test at every scale — 6/12 < 7/12 < 8/12 pins the witness without decimals at all', 10.5, dm101c.ink, 'middle'))
-  parts.push(dm101Txt(380, 382, 'bottom: the integers fail it — consecutive integers touch shoulders, and no integer m satisfies 3 < m < 4', 10.5, dm101c.ink, 'middle'))
+  parts.push(dm101Txt(380, 366, 'top: the rationals pass the BETWEEN test at every scale — 6/12 &lt; 7/12 &lt; 8/12 pins the witness without decimals at all', 10.5, dm101c.ink, 'middle'))
+  parts.push(dm101Txt(380, 382, 'bottom: the integers fail it — consecutive integers touch shoulders, and no integer m satisfies 3 &lt; m &lt; 4', 10.5, dm101c.ink, 'middle'))
   parts.push(dm101Txt(380, 398, 'density is the rationals’ gift; the gap is the integers’ nature — both worlds live on the same line, and the census tells them apart', 10.5, dm101c.tealInk, 'middle'))
   return dm101Svg(760, 408, title, desc, parts)
 }
@@ -458,10 +458,10 @@ const dm101F8 = (title: string, desc: string): string => {
   parts.push(dm101Txt(380, 18, 'THE BOOK MAP — FOUR CONTINENTS ON ONE SPINE, THREE RAILS UNDERNEATH', 13, dm101c.ink, 'middle', '700'))
   const ST: Array<{ x: number; tag: string; ring: string; l1: string; l2: string; above: boolean }> = [
     { x: 105, tag: '1', ring: dm101c.orange, l1: 'THE DISCRETE VIEWPOINT', l2: 'chapter 1 — you are here', above: true },
-    { x: 245, tag: '5', ring: dm101c.teal, l1: 'SETS & RELATIONS', l2: 'ch. 5 — with 1.3 and 1.6', above: false },
-    { x: 390, tag: '2', ring: dm101c.amber, l1: 'COUNTING & RECURSION', l2: 'chapters 2–4 — algorithms', above: true },
-    { x: 535, tag: '6', ring: dm101c.green, l1: 'GRAPHS & TREES', l2: 'chapters 6–7 — connections', above: false },
-    { x: 665, tag: '8', ring: dm101c.tealInk, l1: 'BOOLEAN ALGEBRA', l2: '& MACHINES — ch. 8–9', above: true },
+    { x: 245, tag: '5', ring: dm101c.teal, l1: 'SETS &amp; RELATIONS', l2: 'ch. 5 — with 1.3 and 1.6', above: false },
+    { x: 390, tag: '2', ring: dm101c.amber, l1: 'COUNTING &amp; RECURSION', l2: 'chapters 2–4 — algorithms', above: true },
+    { x: 535, tag: '6', ring: dm101c.green, l1: 'GRAPHS &amp; TREES', l2: 'chapters 6–7 — connections', above: false },
+    { x: 665, tag: '8', ring: dm101c.tealInk, l1: 'BOOLEAN ALGEBRA', l2: '&amp; MACHINES — ch. 8–9', above: true },
   ]
   parts.push(dm101Line(56, 170, 704, 170, dm101c.green, 4))
   parts.push(dm101Head(710, 170, 1, 0, dm101c.green))
@@ -506,7 +506,7 @@ const dm101S1 = (): string => {
   parts.push(dm101Txt(380, 62, 'STEP 1 — common denominator: 1/2 = 3/6 and 2/3 = 4/6', 11.5, dm101c.ink, 'middle', '700'))
   parts.push(dm101Txt(380, 86, 'STEP 2 — add: 3/6 + 4/6 = 7/6', 11.5, dm101c.ink, 'middle', '700'))
   parts.push(dm101Txt(380, 110, 'STEP 3 — halve: (7/6) ÷ 2 = 7/12', 11.5, dm101c.ink, 'middle', '700'))
-  parts.push(dm101Txt(380, 134, 'CHECK — 6/12 < 7/12 < 8/12, and 7/12 = 0.5833333', 11.5, dm101c.tealInk, 'middle', '700'))
+  parts.push(dm101Txt(380, 134, 'CHECK — 6/12 &lt; 7/12 &lt; 8/12, and 7/12 = 0.5833333', 11.5, dm101c.tealInk, 'middle', '700'))
   // the line, scaled to [0.45, 0.72]
   const wx = (v: number): number => 70 + (v - 0.45) * 2444
   parts.push(dm101Line(60, 234, 700, 234, dm101c.green, 2.6))
@@ -537,7 +537,7 @@ const dm101S1 = (): string => {
   // footnotes
   parts.push(dm101Txt(380, 346, 'the supply never runs out: average the left endpoint with the new witness and a further rational appears — 13/24, then 27/48, then …', 10.5, dm101c.ink, 'middle'))
   parts.push(dm101Txt(380, 362, 'density is not a search: the average machine produces a strict between-witness at every scale, with zero cleverness', 10.5, dm101c.tealInk, 'middle'))
-  return dm101Svg(760, 374, 'The density midpoint computation drawn: the average of 1/2 and 2/3 computed step by step and marked as 7/12, then iterated to 13/24', 'An amber computation panel with four lines: common denominator, add, halve, check — producing 7/12 = 0.5833333 with the check 6/12 < 7/12 < 8/12. Below, a green number line with orange dots at 1/2 and 2/3, a white-ringed amber dot at 7/12 and a hollow teal dot at 13/24, with brackets marking the first and second averages. Footnotes state that the supply of between-witnesses never runs out and that the average machine needs no cleverness.', parts)
+  return dm101Svg(760, 374, 'The density midpoint computation drawn: the average of 1/2 and 2/3 computed step by step and marked as 7/12, then iterated to 13/24', 'An amber computation panel with four lines: common denominator, add, halve, check — producing 7/12 = 0.5833333 with the check 6/12 &lt; 7/12 &lt; 8/12. Below, a green number line with orange dots at 1/2 and 2/3, a white-ringed amber dot at 7/12 and a hollow teal dot at 13/24, with brackets marking the first and second averages. Footnotes state that the supply of between-witnesses never runs out and that the average machine needs no cleverness.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -551,7 +551,7 @@ const dm101S2 = (): string => {
   // the clause panel
   parts.push(dm101Rect(60, 34, 640, 88, dm101c.panel2, 0.5, dm101c.sep, 1.4))
   parts.push(dm101Txt(380, 56, 'the clause test at x = −2.7, candidate by candidate:', 11, dm101c.ink, 'middle', '700'))
-  parts.push(dm101Txt(380, 78, 'm = −3: −3 ≤ −2.7 < −2 — PASSES on both inequalities, so ⌊−2.7⌋ = −3', 11, dm101c.tealInk, 'middle', '700'))
+  parts.push(dm101Txt(380, 78, 'm = −3: −3 ≤ −2.7 &lt; −2 — PASSES on both inequalities, so ⌊−2.7⌋ = −3', 11, dm101c.tealInk, 'middle', '700'))
   parts.push(dm101Txt(380, 100, 'm = −2: −2 ≤ −2.7 is FALSE (−2 lies to the RIGHT of −2.7) — the trap dies', 11, dm101c.red, 'middle', '700'))
   // the number line
   const px = (v: number): number => 380 + v * 90
@@ -567,7 +567,7 @@ const dm101S2 = (): string => {
   parts.push(dm101Halo(px(-2.7), 182, 'x = −2.7', 11.5, dm101c.orange, 'middle', '700'))
   parts.push(dm101Line(px(-2.7), 194, px(-2.7), 142, dm101c.amber, 1.8, '5 4'))
   parts.push(dm101Line(px(-3), 142, px(-2), 142, dm101c.amber, 2))
-  parts.push(dm101Txt(px(-2.5), 130, 'the stair below: −3 ≤ −2.7 < −2', 10, dm101c.ink, 'middle', '700'))
+  parts.push(dm101Txt(px(-2.5), 130, 'the stair below: −3 ≤ −2.7 &lt; −2', 10, dm101c.ink, 'middle', '700'))
   parts.push(dm101Line(px(-2), 194, px(-2), 160, dm101c.red, 1.6, '4 3'))
   parts.push(dm101Txt(px(-2), 252, 'NOT the floor', 10, dm101c.red, 'middle', '700'))
   parts.push(dm101Line(px(-2), 240, px(-2), 244, dm101c.red, 1.4))
@@ -576,16 +576,16 @@ const dm101S2 = (): string => {
   parts.push(dm101Halo(px(2.7), 182, 'x = 2.7', 11.5, dm101c.orange, 'middle', '700'))
   parts.push(dm101Line(px(2.7), 194, px(2.7), 142, dm101c.teal, 1.8, '5 4'))
   parts.push(dm101Line(px(2), 142, px(3), 142, dm101c.teal, 2))
-  parts.push(dm101Txt(px(2.5), 130, 'the stair below: 2 ≤ 2.7 < 3', 10, dm101c.ink, 'middle', '700'))
+  parts.push(dm101Txt(px(2.5), 130, 'the stair below: 2 ≤ 2.7 &lt; 3', 10, dm101c.ink, 'middle', '700'))
   // the verdicts
   parts.push(dm101Txt(px(-2.7), 276, '⌊−2.7⌋ = −3 (DOWN three, away from zero)', 11, dm101c.amber, 'middle', '700'))
   parts.push(dm101Txt(px(-2.7), 294, '⌈−2.7⌉ = −2 (the stair above)', 11, dm101c.tealInk, 'middle', '700'))
   parts.push(dm101Txt(px(2.7), 276, '⌊2.7⌋ = 2', 11, dm101c.amber, 'middle', '700'))
   parts.push(dm101Txt(px(2.7), 294, '⌈2.7⌉ = 3', 11, dm101c.tealInk, 'middle', '700'))
   // footnotes
-  parts.push(dm101Txt(380, 322, 'the sandwich holds on both sides: ⌊x⌋ ≤ x ≤ ⌈x⌉ — here −3 ≤ −2.7 ≤ −2 and 2 ≤ 2.7 ≤ 3; DOWN is away from zero once x < 0', 10.5, dm101c.ink, 'middle'))
+  parts.push(dm101Txt(380, 322, 'the sandwich holds on both sides: ⌊x⌋ ≤ x ≤ ⌈x⌉ — here −3 ≤ −2.7 ≤ −2 and 2 ≤ 2.7 ≤ 3; DOWN is away from zero once x &lt; 0', 10.5, dm101c.ink, 'middle'))
   parts.push(dm101Txt(380, 338, 'the quartet completes: ⌊2.7⌋ = 2, ⌈2.7⌉ = 3 on the positive side — the same clauses, no trap', 10.5, dm101c.tealInk, 'middle'))
-  return dm101Svg(760, 352, 'The floor and ceiling quartet resolved on the negative side: the clause test at −2.7 passes m = −3, refuses m = −2, and the positive contrast at 2.7', 'A number line from −4 to 3 with an orange witness dot at −2.7 and another at 2.7. A clause panel above states that m = −3 passes −3 ≤ −2.7 < −2 and m = −2 fails because −2 ≤ −2.7 is false. Amber interval bars mark the stair below each witness, a red dashed mark at −2 stamps NOT the floor, and verdict labels give ⌊−2.7⌋ = −3, ⌈−2.7⌉ = −2, ⌊2.7⌋ = 2 and ⌈2.7⌉ = 3. Footnotes state the sandwich ⌊x⌋ ≤ x ≤ ⌈x⌉ and that down means away from zero on the negative side.', parts)
+  return dm101Svg(760, 352, 'The floor and ceiling quartet resolved on the negative side: the clause test at −2.7 passes m = −3, refuses m = −2, and the positive contrast at 2.7', 'A number line from −4 to 3 with an orange witness dot at −2.7 and another at 2.7. A clause panel above states that m = −3 passes −3 ≤ −2.7 &lt; −2 and m = −2 fails because −2 ≤ −2.7 is false. Amber interval bars mark the stair below each witness, a red dashed mark at −2 stamps NOT the floor, and verdict labels give ⌊−2.7⌋ = −3, ⌈−2.7⌉ = −2, ⌊2.7⌋ = 2 and ⌈2.7⌉ = 3. Footnotes state the sandwich ⌊x⌋ ≤ x ≤ ⌈x⌉ and that down means away from zero on the negative side.', parts)
 }
 
 /* ------------------------------------------------------------------ */
@@ -784,7 +784,7 @@ export const lessonDm101: Lesson = {
       caption: 'The density picture, computed and drawn to scale. Above: the rationals pass the BETWEEN test — 1/2 = 0.5 and 2/3 = 0.6666667 marked in orange on a line scaled 1550 pixels per unit, with the pinned witness 7/12 = 0.5833333 set in a white-ringed amber dot between them, the average bracket (1/2 + 2/3) ÷ 2 = 7/12 beneath, and the integer check 6/12 < 7/12 < 8/12 that proves strictness without a single decimal. Below: the integers fail the test — 2, 3, 4, 5 marked in teal with the interval from 3 to 4 drawn as an EMPTY white box with a dashed red border: no integer lives there. Density above, the gap below; the same line, one referee.',
       svg: dm101F3(
         'The density picture: between the rationals 1/2 and 2/3 the witness 7/12 = 0.5833333 is marked on a number line, and below, the gap between the integers 3 and 4 is shown empty',
-        'Two number lines stacked and separated by a gold rule. The upper line, scaled 1550 pixels per unit, carries a tinted band from 1/2 to 2/3 with orange dots at both ends and a larger amber dot ringed in white at 7/12 = 0.5833333 between them; a bracket below the line carries the average computation (1/2 + 2/3) ÷ 2 = 7/12 and the strictness check 6/12 < 7/12 < 8/12. The lower line carries teal dots at the integers 2, 3, 4 and 5, with the interval from 3 to 4 drawn as an empty white rectangle with a dashed red border stamped EMPTY. Footnotes state that the rationals pass the between test at every scale while the integers fail it between consecutive values.',
+        'Two number lines stacked and separated by a gold rule. The upper line, scaled 1550 pixels per unit, carries a tinted band from 1/2 to 2/3 with orange dots at both ends and a larger amber dot ringed in white at 7/12 = 0.5833333 between them; a bracket below the line carries the average computation (1/2 + 2/3) ÷ 2 = 7/12 and the strictness check 6/12 &lt; 7/12 &lt; 8/12. The lower line carries teal dots at the integers 2, 3, 4 and 5, with the interval from 3 to 4 drawn as an empty white rectangle with a dashed red border stamped EMPTY. Footnotes state that the rationals pass the between test at every scale while the integers fail it between consecutive values.',
       ),
     },
     {

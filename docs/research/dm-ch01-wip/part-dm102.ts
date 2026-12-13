@@ -520,7 +520,7 @@ const dm102S2 = (): string => {
     })
   })
   parts.push(dm102Chip(250, 232, 260, 36, `TRUE at exactly ${satCount} of 4 rows`, dm102c.panel, dm102c.green, dm102c.ink, 12.5))
-  parts.push(dm102Txt(380, 292, 'satisfiable — and not a tautology (2 < 4), not a contradiction (2 > 0): contingent, the honest middle of the field', 10.5, dm102c.ink, 'middle'))
+  parts.push(dm102Txt(380, 292, 'satisfiable — and not a tautology (2 &lt; 4), not a contradiction (2 &gt; 0): contingent, the honest middle of the field', 10.5, dm102c.ink, 'middle'))
   parts.push(dm102Txt(380, 310, '⊕ is T on the two mixed rows, and ∨ is T there too — the conjunction keeps exactly those 2 rows, tinted green', 10.5, dm102c.ink, 'middle'))
   parts.push(dm102Txt(380, 328, 'the costume is ⊕ itself: wherever ⊕ is true, ∨ adds nothing — the census sees through the disguise', 10.5, dm102c.tealInk, 'middle'))
   return dm102Svg(760, 342, 'The satisfiability census: the formula (p ⊕ q) ∧ (p ∨ q) evaluated over the four-row census and true at exactly two rows', 'A five-column table with columns p, q, p ⊕ q, p ∨ q and the conjunction, over four rows, with the two rows where the conjunction is true tinted green and a stamp reading TRUE at exactly 2 of 4 rows. Notes classify the formula as satisfiable and contingent, not a tautology and not a contradiction.', parts)
