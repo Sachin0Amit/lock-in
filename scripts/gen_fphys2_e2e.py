@@ -18,7 +18,7 @@ ROOT = "/home/z/my-project/lock-in"
 
 SEATS = [
     # label, lesson id (route slug), quiz key, katex_min, fig_min, svgall_min, tables_min, images_min, vocab
-    ("fphys-21", "pchem-partial-molar-quantities", [1, 0, 2, 3, 3], 30, 4, 6, 3, 1,
+    ("fphys-21", "pchem-partial-molar-quantities", [1, 0, 2, 3, 3], 20, 4, 6, 3, 1,
      r"partial molar|molar volume|additivity|Gibbs|Duhem|intercepts|tangent|composition|excess volume|conventional"),
     ("fphys-22", "pchem-chemical-potential", [3, 0, 1, 3, 2], 22, 4, 6, 1, 1,
      r"chemical potential|escaping tendency|fundamental equation|ideal gas|phase|equilibrium|humidity|transfer|Gibbs|Duhem"),

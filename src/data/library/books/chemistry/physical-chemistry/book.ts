@@ -34,9 +34,6 @@ const chapters: Chapter[] = [
       'The Quotient Teller',
       'Le Chatelier Priced',
       'van\u2019t Hoff Named',
-      'The Extent of Reaction: Equilibrium Constants',
-      'Calculations with the Equilibrium Constan',
-      'Chemical Equilibria',
     ],
   },
   {
