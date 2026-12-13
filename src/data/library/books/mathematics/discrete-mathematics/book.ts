@@ -3,8 +3,10 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Discrete Mathematics — the thirteenth book of the Mathematics shelf.
  *
- * STATUS: PLANNED (full-shelf planning pass, 2026-11-10) — 10 chapters /
- * 35 planned lessons, zero written. Lesson ids will use the `dm-` prefix
+ * STATUS: IN-PROGRESS (maths lane DM RUN 1, 2026-12-13 — the owner's whole-book
+ * directive) — ch.1 'The Discrete Viewpoint' COMPLETE (6/6 lessons, the
+ * whole-chapter swarm; rebuilt after the sandbox-recycle loss, same pins
+ * and keys, all gates green). Chapters 2-10 planned. Lesson ids will use the `dm-` prefix
  * (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): the book of finite structures,
@@ -48,24 +50,10 @@ import type { Book, Chapter } from '../../../types'
  *   Rosen's own exercise typology (regular, computer projects,
  *   computations and explorations) noted in the survey.
  */
+import { chapter1 } from './ch-01'
+
 const chapters: Chapter[] = [
-  {
-    number: 1,
-    slug: 'the-discrete-viewpoint',
-    title: 'The Discrete Viewpoint',
-    summary:
-      'What changes when the universe is finite or countable: the contrast with the continuous shelf (Foundation Mathematics through Calculus), the logic toolkit assembled in working form (truth tables, quantifiers, basic inference — cross-referenced to Mathematical Logic for the formal theory), sets and functions as WORKING objects (cross-referenced to Set Theory for the axiomatics), sequences and summations (Advanced Algebra\u2019s series ground recalled), and the book\u2019s map: structures, algorithms, proofs.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Continuous versus Discrete',
-      'The Logic Toolkit, Assembled',
-      'Sets, Functions and Sequences at Work',
-      'Implication, Contrapositive and Contradiction',
-      'Surjections, Injections, Inverses and Composition',
-      'Cartesian Products and Power Sets',
-    ],
-  },
+  chapter1,
   {
     number: 2,
     slug: 'algorithms-and-their-growth',
@@ -206,7 +194,7 @@ export const discreteMathematics: Book = {
   level: 'First-year university discrete mathematics \u2192 the CS doorstep',
   description:
     'The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.',
-  status: 'planned',
+  status: 'in-progress',
   accent: ['#57534e', '#44403c'],
   chapters,
 }

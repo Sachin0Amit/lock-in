@@ -5081,5 +5081,14 @@
     "verify": "v-cg151 93/93 + v-cg203 80/80 + v-cg204 41/41; verify-book6-ch02 104/104 on the re-keyed census; lib:pack + lib:check PASS",
     "deferred": "the ch.1 135-flag geometry pass + the ch.3 'Pair of Straight Lines' opening ride RUN 154",
     "next": "RUN 154: the ch.1 fix-at-source pass (docs/research/cg-ch01-wip/_audit151/) first, then ch.3 whole per the whole-chapter cadence"
+  },
+  "dmRun1Rebuilt": {
+    "date": "2026-12-13",
+    "fire": "the sandbox-recycle catastrophe's rebuild (same session): DM RUN 1 re-closed COMPLETE on the same pins, specs and keys",
+    "book": "discrete-mathematics (the Mathematics shelf)",
+    "chapter": "ch.1 'The Discrete Viewpoint' CLOSED COMPLETE 6 of 6 (the rebuilt swarm)",
+    "seats": "dm101 13,060 / dm102 13,162 (orchestrator-completed) / dm103 14,565 / dm104 17,286 / dm105 13,748 / dm106 14,302 = 86,123 words; 67 SVGs (48 body + 19 solution); 90 exercises; keys 03413/20412/24021/13243/40314/43241 (the one-repeat class, re-verified free pre-prose)",
+    "gates": "pins_dm1.py 107/107; v-dm101.ts 162/162; SVG XML audit 67/67 (nine escapes fixed at source); scoped tsc 0; eslint 0; lib:pack + lib:check PASS (838 lessons, pack v2); routes 200 x3 on dev before its OOM wall; the full standalone e2e + VLM sweep deferred honestly as riders",
+    "next": "DM RUN 2 rebuild: ch.2 'Algorithms and Their Growth' (dm201/dm202 stubs + the 675-line dm203 partial, specs banked, pins 52/52) — then ch.3 onward per the cadence"
   }
 }
