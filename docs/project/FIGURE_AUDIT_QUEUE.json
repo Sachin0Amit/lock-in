@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "protocol": "docs/project/FIGURE_VERIFICATION_PROTOCOL.md",
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 811,
-    "figureTotal": 2605,
+    "lessonsWithFigures": 832,
+    "figureTotal": 2698,
     "done": 79,
-    "pending": 732
+    "pending": 753
   },
   "items": [
     {
@@ -3747,6 +3747,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "mech-centroids-by-composite-parts",
+      "bookId": "engineering-mechanics",
+      "chapter": 5,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-pappus-guldinus-theorems",
+      "bookId": "engineering-mechanics",
+      "chapter": 5,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-moments-of-inertia-parallel-axis",
+      "bookId": "engineering-mechanics",
+      "chapter": 5,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-products-of-inertia-principal-axes",
+      "bookId": "engineering-mechanics",
+      "chapter": 5,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "therm-systems-boundaries-properties",
       "bookId": "thermodynamics",
       "chapter": 1,
@@ -3765,6 +3793,20 @@
       "bookId": "thermodynamics",
       "chapter": 1,
       "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-work-heat-path-functions",
+      "bookId": "thermodynamics",
+      "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "therm-closed-system-energy-balance",
+      "bookId": "thermodynamics",
+      "chapter": 2,
+      "figures": 4,
       "status": "pending"
     },
     {
@@ -4604,6 +4646,48 @@
       "lessonId": "pmech-the-kinematics-register",
       "bookId": "mechanics",
       "chapter": 1,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-projectile-composite",
+      "bookId": "mechanics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-trajectory-equation",
+      "bookId": "mechanics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-relative-velocity-craft",
+      "bookId": "mechanics",
+      "chapter": 2,
+      "figures": 3,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-river-boat-rain-man",
+      "bookId": "mechanics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-minimum-velocity-target",
+      "bookId": "mechanics",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pmech-the-projectile-register",
+      "bookId": "mechanics",
+      "chapter": 2,
       "figures": 3,
       "status": "pending"
     },
@@ -5686,6 +5770,34 @@
       "status": "pending"
     },
     {
+      "lessonId": "pchem-partial-molar-quantities",
+      "bookId": "physical-chemistry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-chemical-potential",
+      "bookId": "physical-chemistry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-activity-coefficients",
+      "bookId": "physical-chemistry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "pchem-phase-rule",
+      "bookId": "physical-chemistry",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
       "lessonId": "qchem-the-crisis-registers",
       "bookId": "quantum-chemistry",
       "chapter": 1,
@@ -5829,6 +5941,41 @@
       "lessonId": "anat-the-vascular-register-named",
       "bookId": "anatomy",
       "chapter": 2,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-wall-and-the-intercostal-plane",
+      "bookId": "anatomy",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-pleural-recess-and-its-consequences",
+      "bookId": "anatomy",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-mediastinal-map-held",
+      "bookId": "anatomy",
+      "chapter": 3,
+      "figures": 5,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-the-surface-anatomy-with-the-auscultation-points",
+      "bookId": "anatomy",
+      "chapter": 3,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "anat-veterinary-anatomy-four-divisions",
+      "bookId": "anatomy",
+      "chapter": 3,
       "figures": 5,
       "status": "pending"
     }
