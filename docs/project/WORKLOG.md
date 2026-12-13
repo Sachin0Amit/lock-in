@@ -9657,3 +9657,5 @@ Two pushes this run. The FIRST attempt (50e3b15a, the staged close) was rejected
 **FIGURES LANE RUN 38 push record:** 3f8d059c..b492b418 synced on the first attempt (single commit, the run's whole work); ls-remote check follows (no token anywhere).
 
 **FIGURES LANE RUN 38 sync verified:** anonymous-equivalent ls-remote confirms refs/heads/main == 52637785f091c70e27d6f098217c652aa903c85b == local HEAD. Tree clean, no lesson in flight, 9.3 rides run 39. The PAT lived only inside the single-use push/ls-remote URLs — never written to any file, config, log or commit, never echoed.
+
+**FIGURES LANE RUN 39 push record:** first push rejected non-ff (the physics lane's RUN 17 record landed mid-run: 5f3440b8..28419744) — FIRST-SHIPPED-STANDS rebase: PROGRESS unioned (physics line stands + the run-39 line appended), WORK_INVENTORY regenerated on the merged tree, pack verify PASS re-run green; synced `28419744..af60409e` on the retry, ls-remote == HEAD == af60409e889a2ee6eb891beefbfedcaeebe1f179 (no token anywhere; origin token-free)
