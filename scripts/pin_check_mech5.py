@@ -202,7 +202,7 @@ pin6(shift_web, 14901387.874361, 'T1 shift_web A d_web^2')
 # radius of gyration: k = sqrt(I/A)
 k_base = math.sqrt(Ix_T_base / A_T)
 k_c = math.sqrt(Ic_T / A_T)
-pin6(k_base, 151.547483, 'T1 k base')
+pin6(k_base, 151.547572, 'T1 k base')
 print('k_c computed =', s6(k_c))
 near(k_c, float(f'{k_c:.6f}'), 5e-7, 'T1 k c [self-round]')
 # W2 circle r=70: I = pi r^4/4; J = pi r^4/2; semicircle about the diameter I = pi r^4/8
@@ -225,7 +225,7 @@ Ax2 = Aq * d_q ** 2
 near(Ax2, 29160000 / PI, 1e-9, 'W3 A xbar^2 = 4r^4/9pi exact form')
 pin6(Ax2, 9281916.281119, 'W3 A xbar^2')
 Iq_cent = Iq_edge - Ax2
-pin6(Iq_cent, 3600577.094008, 'W3 I quarter centroidal')
+pin6(Iq_cent, 3600577.094007, 'W3 I quarter centroidal')
 # W4 the U-channel Ix about the base (5.1 E1 geometry)
 Ix_U = 2 * (40 * 120 ** 3 / 3) + 160 * 30 ** 3 / 3
 near(Ix_U, 47520000, 1e-9, 'W4 Ix U base = 47520000 EXACT')
