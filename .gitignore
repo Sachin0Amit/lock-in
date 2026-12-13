@@ -1873,3 +1873,12 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/cg153-crops.mjs
 !/scripts/sweep_vlm_cg153.sh
 !/scripts/cg153-crops.mjs
+
+# --- DM rebuild (the sandbox-recycle loss, 2026-12-13: the RUN 1+2 scaffolding re-banked) ---
+!/docs/research/DM_CH01_MASTER_PLAN.md
+!/docs/research/DM_CH02_MASTER_PLAN.md
+!/docs/research/dm-ch01-wip/
+!/docs/research/dm-ch02-wip/
+!/scripts/pins_dm1.py
+!/scripts/pins_dm2.py
+!/scripts/dm1_key_census.ts

@@ -1,0 +1,35 @@
+# SPEC dm203 — Discrete Mathematics 2.3 "The Complexity Census" (DM RUN 2, seat C — the chapter synthesis close; rebuilt after the recycle)
+
+**Deliverable (the ONLY file you write): `/home/z/my-project/docs/research/dm-ch02-wip/part-dm203.ts`** — NOTE: a PARTIAL draft of this file already exists (675 lines, 26 blocks, 3 figures — the pre-recycle seat's staged saves). READ IT FIRST, keep every good section that matches this spec, complete the rest per the spec, and drive the self-gates green. The file exports `export const lessonDm203: Lesson`.
+**At least 4 STAGED SAVES** (Edit-append each later section above the `    /* -- APPEND SECTIONS ABOVE THIS LINE -- */` marker before `  ],\n}`). Do NOT write any other file.
+
+READ FIRST: /home/z/my-project/docs/research/dm-ch02-wip/spec-dm203.md (this file); /home/z/my-project/docs/research/DM_CH02_MASTER_PLAN.md; /home/z/my-project/scripts/pins_dm2.py (the dm203 section — ALL GREEN, honor EVERY value); /home/z/my-project/docs/research/cg-ch01-wip/part-cg101.ts (THE FORMAT EXEMPLAR); /home/z/my-project/docs/research/dm-ch01-wip/part-dm101.ts (a DM sibling, if present); /home/z/my-project/src/data/library/types.ts.
+
+## 1. IDENTITY (verbatim)
+id 'dm-the-complexity-census', number '2.3', title 'The Complexity Census', concepts: ['the complexity classes', 'binary search', 'the doubling law', 'the quadratic census', 'the tractability wall', 'the algorithmic census table'], prerequisites ['dm-algorithms-as-objects', 'dm-the-growth-of-functions-big-o-and-its-kin'], sources ['dm-ch01-rosen-8e-scope', 'dm-ch01-web-ground'], 6 verb-led objectives 25–45 words.
+
+## 2. THE ENGINE — every pinned number in pins_dm2.py's `dm203` section MUST appear exactly
+The census carries **eight classes**: 1, log n, n, n log n, n², n³, 2ⁿ, n!. The step census: linear search Θ(n), the maximum Θ(n), the term-by-term sum Θ(n) — but the GAUSS FORMULA **n(n+1)/2 = 5050** computes the 1-to-100 sum in a fixed handful of operations = **O(1)**. Binary search worst-case probes = **⌊log₂ n⌋ + 1**: **n = 16 → 5**, **n = 100 → 7**, **n = 1000 → 10**, **n = 1,000,000 → 20**. Bubble sort: the pass register **[5, 2, 8, 1, 9]** sorts in **4 + 3 + 2 + 1 = 10 = n(n−1)/2** comparisons (n = 5); **45** for n = 10; **4,950** for n = 100 — the quadratic census. The doubling law: linear **100 → 200** doubles the work; quadratic **10² = 100 → 20² = 400** quadruples; logarithmic adds ONE probe (**⌈log₂ 100⌉ = 7 → ⌈log₂ 200⌉ = 8**); exponential squares (**2¹⁰⁰ → (2¹⁰⁰)² = 2²⁰⁰**). The tractability wall: **2⁵⁰ = 1,125,899,906,842,624**; 2⁵⁰ nanoseconds ≈ **13.0 days**; 2⁶⁰ ns ≈ **36.53 years**. The n = 50 census row: **log₂ 50 ≈ 5.64, n log n ≈ 282.19, n² = 2500, n³ = 125000**, and 2⁵⁰ dwarfs n³ by a factor of **~9 billion** (the exact floor quotient 9,007,199,254). The headline: **one million items: 20 binary probes vs 1,000,000 linear scans**.
+
+## 3. STRUCTURE (the chapter-synthesis close)
+(i) "The Census" — the eight classes each with its canonical algorithm from the chapter: O(1) the Gauss formula, O(log n) binary search, O(n) linear search/maximum, O(n log n) named (merge sort's home — the CS shelf by book name), O(n²) bubble sort, O(n³) named (naive matrix multiply), O(2ⁿ) named (subset enumeration — 2ⁿ, the ch.1 bit-string census), O(n!) named (permutation enumeration — the 3! = 6 of ch.1 grown); the reference TABLE.
+(ii) "Binary Search, Owned" — 2.1's halving chain now formal: the probe census ⌊log₂ n⌋ + 1, the four pinned values, the algorithm block, the halving argument; the sorted-input honesty (the precondition).
+(iii) "The Quadratic Census" — bubble sort on the pass register worked pass by pass (the 10 comparisons), the n(n−1)/2 law, 45/4950 witnesses; why sorting is harder than searching on an unsorted list — but binary search beats linear ONLY after the sort is paid (the trade priced honestly).
+(iv) "The Doubling Law" — the four pinned doublings as the reader's diagnostic instrument: double the input, watch the time (×2? linear. ×4? quadratic. +1 step? logarithmic. squares? exponential).
+(v) "The Tractability Wall" — 2⁵⁰ and 2⁶⁰ in days and years at one operation per nanosecond; P vs the exponential wall named honestly (the CS shelf's theory of computation owns the formal ground — book name); the exam callout (GATE CS complexity items — L5 exam-style).
+(vi) "The Chapter in One Page" — the synthesis census table (2.1 algorithms as objects, 2.2 the growth machine, 2.3 the census at work) + the book's map re-issued (ch.3 induction industrialized next — the proofs for the algorithms; ch.4 counting at depth).
+
+## 4. FIGURES — ≥ 8 BODY + ≥ 3 SOLUTION, code-computed SVG, viewBox 760, vivid palette EXACT hexes, helpers prefixed `dm203`, palette const `dm203c` (NOT `dm`), font const `f203`.
+REQUIRED: F1 the census tower (eight rungs, each labelled class + canonical algorithm); F2 the binary-search probe tree (16 elements, the 5-probe worst path highlighted); F3 the probe census chart (n = 16/100/1000/10⁶ vs their probe counts 5/7/10/20 — the flattening curve); F4 the bubble-sort pass register ([5,2,8,1,9] pass by pass to sorted); F5 the comparison census (n vs n(n−1)/2 curves); F6 the doubling-law dial (×2/×4/+1/squared as four gauges); F7 the tractability wall (2⁵⁰ ns = 13.0 days, 2⁶⁰ = 36.53 years as a calendar wall); F8 the chapter synthesis map (2.1 → 2.2 → 2.3 stations + the book ahead). Solution figures: the Gauss formula vs the accumulator census; a bubble pass counted; a probe count verified by halving.
+
+## 5. QUIZ (key [3,1,2,4,2] — PINNED 31242) — 5 × 5; explains refute with the pinned registers.
+
+## 6. EXERCISES — 15: L1x2 L2x2 L3x3 L4x3 L5x3 L6x2, steps-arrays, terminal answers, ≥ 3 solution figures; L4/L5 exam-style (GATE register: probe counts, complexity classing, doubling diagnosis); L6 research-flavoured (e.g. prove ⌊log₂ n⌋ + 1 probes suffice AND are necessary for binary search — the halving pigeonhole).
+
+## 7. LAWS — no carets in plain text (2ⁿ, 2⁵⁰, n², 10⁶ Unicode; general exponents in $...$); minus U+2212; formal definitions + Thus-lines; terms ≥ 8 (complexity class, binary search, the doubling law, the quadratic census, tractability, the census table, the probe census, the comparison census); formula cards 5–6 (the probe census ⌊log₂ n⌋ + 1, the comparison census n(n−1)/2, the Gauss formula, the doubling law quartet, the tractability conversions); ≥ 2 tables (the eight-class reference table REQUIRED); word floor ≥ 8,000 REAL (aim 9,000–12,000).
+
+## 8. SELF-GATES
+1. `cd /home/z/my-project && bunx tsc --noEmit --skipLibCheck --target es2020 --module esnext --moduleResolution bundler docs/research/dm-ch02-wip/part-dm203.ts` — exit 0.
+2. `cd /home/z/my-project && bun -e "const {lessonDm203} = await import('./docs/research/dm-ch02-wip/part-dm203.ts'); const {countLessonWords} = await import('./src/data/library/types.ts'); console.log('words:', countLessonWords(lessonDm203))"` — ≥ 8000.
+3. `grep -n 'TODO\|XXX\|【' docs/research/dm-ch02-wip/part-dm203.ts` — empty.
+Report: word count, body figures, solution figures, exercise census per level, quiz key, tsc result, pinned-number confirmation.
