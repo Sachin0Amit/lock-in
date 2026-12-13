@@ -12,8 +12,8 @@ for (const b of allBooks) {
 }
 const uniq = new Set(keys)
 console.log(`books: ${allBooks.length}, lessons with quiz: ${keys.length}, distinct keys: ${uniq.size}`)
-// THE PINNED KEYS — DM ch.1 (one-repeat class) + ch.2 + ch.3 + ch.4, verify against the LIVE registry
-const pinned = ['03413', '20412', '24021', '13243', '40314', '43241', '01412', '30242', '31242', '00213', '00324', '00341', '00241', '00314', '00342']
+// THE PINNED KEYS — DM ch.1 (one-repeat class) + ch.2 + ch.3 + ch.4 + ch.5, verify against the LIVE registry
+const pinned = ['03413', '20412', '24021', '13243', '40314', '43241', '01412', '30242', '31242', '00213', '00324', '00341', '00241', '00314', '00342', '00143', '00214', '00231', '00234']
 for (const k of pinned) console.log(`${k}: ${uniq.has(k) ? 'COLLISION' : 'free'} (repeat-class: ${new Set(k.split('')).size === 4 ? 'yes' : 'NO'})`)
 if (new Set(pinned).size !== pinned.length) console.log('PAIRWISE COLLISION AMONG PINNED!')
 // candidate scanner for future chapters
