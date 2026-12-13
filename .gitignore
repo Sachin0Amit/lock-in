@@ -1881,6 +1881,7 @@ docs/research/pf-ch10-wip/*.pdf
 !/docs/research/dm-ch02-wip/
 !/scripts/pins_dm1.py
 !/scripts/pins_dm2.py
+!/scripts/pins_dm3.py
 !/scripts/dm1_key_census.ts
 
 # DM RUN 2 (2026-12-14): rendered-SVG XML audit pair — dump lesson svgs via bun,
