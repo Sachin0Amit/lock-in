@@ -86,3 +86,6 @@ Research duty: gate-me + fe-mechanical rows extended (the ch.2 mapping); cengel-
 - Audit: 47 amendment-16 defects caught and ALL fixed at source (the details in WORKLOG); re-audited 0 over all six lessons. Two standing traps documented: touch-after-assemble before the build; lib:pack before the build.
 - Live gates: routes 200; the e2e battery re-run on the final content 306/0; the VLM sweep captured the ch.2 figure crops with the z-ai strict audit riding the run-end chain.
 - Push: mid-run bank 15fccbbf -> rebased 73dba2f2 synced; the run-end push record in WORKLOG (ls-remote verified).
+
+
+**RUN 16 final:** 5fbc2e9f..90a71a75 synced (ls-remote == HEAD == remote main); the VLM capture relapse logged honestly (healed for ch.1's sweep, relapsed for ch.2's; the fallback gates carried); tree ends clean, no lesson in flight.
