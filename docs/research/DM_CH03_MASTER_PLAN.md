@@ -1,5 +1,21 @@
 # DISCRETE MATHEMATICS — CHAPTER 3 MASTER PLAN (DM RUN 3, maths lane — the owner's whole-book directive)
 
+> CLOSED COMPLETE 2026-12-14 — DM RUN 3: all three seats landed and gated.
+> dm301 16,237 words (key 00213, seat A); dm302 15,019 words (key 00324,
+> seat B — both parallel seats died at the context deadline but the staged
+> saves held: complete files verified on the filesystem, all gates green
+> on first check); dm303 16,471 words (key 00341, seat C — the derivation
+> block added by the orchestrator to close the block census). Chapter total
+> 47,727 words; 33 SVGs XML-audited clean; eaten-latex clean; harness
+> v-dm301.ts 97/97; pins 51/51; scoped tsc 0; eslint 0; lib:pack +
+> lib:check PASS (844 lessons, 6,464,525 words, pack v4); routes 200 ×3
+> with the Fibonacci register and Hanoi rendering live; the ch-02
+> overwrite incident (assemble_dm3 output path) repaired in-session —
+> assemble_dm2 re-run byte-identical. Pushed on the working token.
+> NEXT: DM RUN 4 — chapter 4 'Advanced Counting' (specs to bank; the
+> pigeonhole at depth, generalized permutations, inclusion-exclusion,
+> linear recurrences; Combinatorics owns the generating functions).
+
 Recursion and Induction at Work (slug `recursion-and-induction`), the THIRD
 chapter of the discrete-mathematics book. Three planned lessons (the last
 carries the chapter synthesis). Whole-chapter swarm, one authoring agent per

@@ -54,24 +54,12 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'recursion-and-induction',
-    title: 'Recursion and Induction at Work',
-    summary:
-      'Advanced Algebra\u2019s domino principle, industrialized: recursive definitions (including structural induction on recursively-defined sets), strong induction and the well-ordering connection, recursive algorithms with their correctness proofs (program verification named), and the divide-and-conquer pattern met early. The proof method and the computation method revealed as the same idea read twice.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Recursive Definitions',
-      'Strong Induction, Well-Ordering and the Proof Census',
-      'Recursive Algorithms and Their Correctness',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'advanced-counting',
