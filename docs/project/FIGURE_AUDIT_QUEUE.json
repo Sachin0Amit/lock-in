@@ -4,10 +4,10 @@
   "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
   "cursor": 73,
   "stats": {
-    "lessonsWithFigures": 832,
-    "figureTotal": 2698,
+    "lessonsWithFigures": 859,
+    "figureTotal": 2888,
     "done": 79,
-    "pending": 753
+    "pending": 780
   },
   "items": [
     {
@@ -367,8 +367,8 @@
       "chapter": 9,
       "figures": 2,
       "status": "done",
-      "lastAudited": "2026-11-13",
-      "note": "job 527779 fire 1: both figs PASS; pass B added the return-pipeline solution figure (caption escape-repair: quadruple backslashes halved) — VLM PASS"
+      "lastAudited": "2026-12-14",
+      "note": "figures lane run 39: 3 existing figs re-audited (expanded-DOM 0 over all 9 SVGs — twenty-eighth consecutive clean Pass A) + 1 REAL catch: the 2026-11-13 return-pipeline solution figure VLM-FAILED both modes (opacity-fill boxes wash out in dark; 0.8-opacity direction note too faint; caption used inline \\frac against the house 'over' style) — fixed at source ch-09.ts (outlined fill:none boxes, full-strength note, 'over' caption), re-audited DOM 0 + VLM PASS light+dark; +1 paper-cut-collage hero raster (style slot 4, VLM 5-point PASS first attempt, webp q88 130 KB) + referencing para + kind:'image' embed; +6 solution SVGs (L1Q1 identity board, L1Q2 to-scale rails, L2Q2 time chain, L4Q1 m2 grid, L5Q2 verdict rows, L6Q2 5/18 pipeline) all DOM 0 first pass, all VLM PASS light+dark; values code-verified; quiz keys [0,1,2,2,1] re-verified live 5/5"
     },
     {
       "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
@@ -1944,6 +1944,139 @@
       "lessonId": "cg-rotation-of-axes-and-the-invariants",
       "bookId": "coordinate-geometry",
       "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-continuous-versus-discrete",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-the-logic-toolkit-assembled",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-sets-functions-and-sequences-at-work",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-implication-contrapositive-and-contradiction",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-surjections-injections-inverses-and-composition",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-cartesian-products-and-power-sets",
+      "bookId": "discrete-mathematics",
+      "chapter": 1,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-algorithms-as-objects",
+      "bookId": "discrete-mathematics",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-the-growth-of-functions-big-o-and-its-kin",
+      "bookId": "discrete-mathematics",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-the-complexity-census",
+      "bookId": "discrete-mathematics",
+      "chapter": 2,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-recursive-definitions",
+      "bookId": "discrete-mathematics",
+      "chapter": 3,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-strong-induction-well-ordering-and-the-proof-census",
+      "bookId": "discrete-mathematics",
+      "chapter": 3,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-recursive-algorithms-and-their-correctness",
+      "bookId": "discrete-mathematics",
+      "chapter": 3,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-the-pigeonhole-principle-at-depth",
+      "bookId": "discrete-mathematics",
+      "chapter": 4,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-inclusion-exclusion-and-derangements",
+      "bookId": "discrete-mathematics",
+      "chapter": 4,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-linear-recurrence-relations",
+      "bookId": "discrete-mathematics",
+      "chapter": 4,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-properties-and-closures",
+      "bookId": "discrete-mathematics",
+      "chapter": 5,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-equivalence-relations-and-partitions",
+      "bookId": "discrete-mathematics",
+      "chapter": 5,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-partial-orderings-and-hasse-diagrams",
+      "bookId": "discrete-mathematics",
+      "chapter": 5,
+      "figures": 8,
+      "status": "pending"
+    },
+    {
+      "lessonId": "dm-topological-sorting",
+      "bookId": "discrete-mathematics",
+      "chapter": 5,
       "figures": 8,
       "status": "pending"
     },
@@ -3775,6 +3908,27 @@
       "status": "pending"
     },
     {
+      "lessonId": "mech-virtual-work-principle",
+      "bookId": "engineering-mechanics",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-machines-linked-bodies-virtual-work",
+      "bookId": "engineering-mechanics",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
+      "lessonId": "mech-potential-energy-reading",
+      "bookId": "engineering-mechanics",
+      "chapter": 6,
+      "figures": 6,
+      "status": "pending"
+    },
+    {
       "lessonId": "therm-systems-boundaries-properties",
       "bookId": "thermodynamics",
       "chapter": 1,
@@ -4184,6 +4338,41 @@
       "lessonId": "hin-first-reading-weeks",
       "bookId": "hindi",
       "chapter": 1,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-genders-logic",
+      "bookId": "hindi",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-vibhakti-census",
+      "bookId": "hindi",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-pronouns-register",
+      "bookId": "hindi",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-adjectives-agreement",
+      "bookId": "hindi",
+      "chapter": 2,
+      "figures": 4,
+      "status": "pending"
+    },
+    {
+      "lessonId": "hin-cardinal-numbers",
+      "bookId": "hindi",
+      "chapter": 2,
       "figures": 4,
       "status": "pending"
     },

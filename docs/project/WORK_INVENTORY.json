@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 03:50:24 (Asia/Kolkata)",
+  "generated": "2026-12-14 04:38:54 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -2774,8 +2774,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 3450,
-                "readMins": 17,
+                "words": 4055,
+                "readMins": 20,
                 "concepts": [
                   "The conversion factor — 1 in disguise",
                   "Multiplying by one changes the dress, never the quantity",
@@ -2804,13 +2804,14 @@
                   "khattar-qa-4e"
                 ],
                 "blockCounts": {
-                  "para": 10,
+                  "para": 11,
                   "heading": 4,
                   "callout": 4,
                   "derivation": 3,
                   "equation": 3,
                   "figure": 2,
                   "table": 1,
+                  "image": 1,
                   "example": 2,
                   "formula": 3,
                   "terms": 1,
@@ -2907,7 +2908,7 @@
                 "termsDefined": 8
               }
             ],
-            "words": 20693
+            "words": 21298
           },
           {
             "number": 10,
@@ -93686,13 +93687,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 665,
-      "totalLines": 708276,
+      "totalLines": 708480,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 663381,
+        "src/data/library (content model + books)": 663585,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -174771,6 +174772,212 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "6d6d48a0d8e33bd4458b5029def039848d5eddb5",
+      "short": "6d6d48a0",
+      "date": "2026-12-13 22:18",
+      "message": "exam-gap RUN 19: BOTH LOGGED RIDERS PAID — the hindi ch.2 browser re-audit 0 issues (the one real finding, 2.4's se-arrow inside the '175 cm' label bbox, fixed at source in shipped ch-02.ts + the part-hin204 mirror with the arrow re-routed to the inter-bar clear band, verify-hindi-ch02 104/104 re-run green) and the e2e-hin-ch2.sh battery 240 PASS / 0 FAIL (5 lessons x desktop-1280/mobile-390/dark, quiz 5/5 LIVE on all five pinned keys, KaTeX 0, no overflow, console clean) — on the rebuilt PROD-STANDALONE (dev OOM'd twice, the standing wall; build exit 137 once, freed by PID); THEN political-science ch.3 ground banked: the two registry-debris titles stripped from the spine ('Chapter XII. Philosophical Liberalism', 'Chapter XXVII. Karl Marx'), the honest four-seat re-derivation, keys probed free [3,2,4,0,2]/[4,0,2,1,4]/[2,3,4,1,2]/[1,4,0,2,0] vs the live 538-census, pin_check_pol3.py 131/131 GREEN pre-prose (four hand-pin slips caught: 50/68/70/tolerance) with the web-verified census pins (World Bank 35.6%->10.0% poverty recompute + the 2026 .00 rebase honesty + the WTO official 166 members); THE SEAT WALL: six empty-seat deaths (default wave, compact relaunch, haiku probe — zero staged bytes), the ORCHESTRATOR-WRITES last resort carried seat 3.1 to a full green bank (part-pol3A 33 blocks, v-pol3A 68/68, 6000+ words, 15 exercises 2/3/3/3/2/2 with steps arrays, 4 body + 3 embedded solution figures, the DLD slate census clean, no carets/lone-backslashes/raw-dollar); seats 3.2-3.4 + assemble + verify + book.ts swap ride RUN 20 (the chemistry RUN 15 shape, no chapter stranded); standing gates green (coverage 857/857, toc 4023/4023, lint 0 errors, pack 852/6,549,279 unchanged); ledgers + pointer (stays slot 6 ch.3) + WORK_INVENTORY regenerated; run-19 wip register whitelisted",
+      "filesChanged": 18,
+      "insertions": 7072,
+      "deletions": 5535,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 5,
+          "del": 5
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5138,
+          "del": 5128
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 527,
+          "del": 400
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin204.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/SPEC_CORE.md",
+          "add": 124,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/part-pol3A.ts",
+          "add": 509,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/pin_check_pol3.py",
+          "add": 217,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/spec-pol3A.md",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/spec-pol3B.md",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/spec-pol3C.md",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/spec-pol3D.md",
+          "add": 112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pol-ch03-wip/v-pol3A.ts",
+          "add": 94,
+          "del": 0
+        },
+        {
+          "path": "scripts/pol3_key_probe.ts",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-02.ts",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "a8a9861096fad6ac4c2c91ebdec5a4eb3dccd329",
+      "short": "a8a98610",
+      "date": "2026-12-13 22:20",
+      "message": "exam-gap RUN 19 push record: 1d9b4882..6d6d48a0 synced — the physics RUN 17 mid-fire collision ridden by the FIRST-SHIPPED-STANDS stage-file rebase (four shared-ledger conflicts union-resolved; re-gated 857/857 + 4023/4023 + pin 131/131 + v-pol3A 68/68 on the merged line); ls-remote == HEAD == 6d6d48a0; no token",
+      "filesChanged": 2,
+      "insertions": 3,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "395c3d9dee90627976ff0f72042b829c7c7f6df4",
+      "short": "395c3d9d",
+      "date": "2026-12-13 22:36",
+      "message": "physics: RUN 17 seat 3.4 banked GREEN first-try (fast tier) — 'Banking and Turning' 6,344 words in 7 staged passes: the flat skid register (17.32 at sqrt(300)), the cyclist lean (11.31 deg), the 45-degree bank (v0 = 20 frictionless, v_max = 20*sqrt(3), v_min = 20/sqrt(3) with tan(theta+/-lambda) = 3 and 1/3), the parked-car honesty (1 > 0.5 fails); 4 body figures (skid+lean panels, true-45 cross-section, speed-band, the v0 design curve) + 2 solution figures, quiz on banked key [0,1,2,2,3], 12 exercises L1-L6, harness 38/38 ALL GREEN",
+      "filesChanged": 1,
+      "insertions": 309,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech304.ts",
+          "add": 309,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7c9e2e6ff6809582ec08e10ad24f755836cd8154",
+      "short": "7c9e2e6f",
+      "date": "2026-12-13 22:49",
+      "message": "physics: RUN 17 seat 3.3 banked ORCHESTRATOR-WRITTEN (two empty deaths — default wave + fast tier, zero staged bytes; the ladder's last resort) — 'Friction's Full Dress' ~6,030 words: the friction ladder (World C1's 40 N peak / 32 N shelf / 1.625 slide / 4 coast), the two angle registers (repose 26.565 / slide 21.801), World C2's 30-degree slide (1.536 m s^-2, 6.928 N), World C3's minimum-force optimum (35.777 N at 26.565 with the N-shrink witness), the braking budget (25/50/100/200 m); 4 body figures + 2 solution figures (the L3 incline FBD + the L4 optimum geometry), 2 teaching tables, quiz re-keyed at source to the banked [0,0,3,3,2] with the correct options seated at the pinned indices, 12 exercises L1-L6; harness 38/38 ALL GREEN",
+      "filesChanged": 1,
+      "insertions": 234,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch03-wip/part-mech303.ts",
+          "add": 234,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "c2f44f75641a6dd98d0b7b4d34254ee01d8acda8",
+      "short": "c2f44f75",
+      "date": "2026-12-13 22:51",
+      "message": "physics: RUN 17 run-end — ledgers + pointer: PROGRESS +physicsRun17 (four of seven seats banked, 19,450 chapter words, 78/78 pins, keys 7/7 banked-disjoint, the lane-wide seat wall recorded); SOURCE_LOG +mech-ch03-ground prepended (keph104 the rationalized-edition real-book ground + OpenStax UP1 6.2 + the JEE/Halliday poles); WORKLOG + DETAILED_LOG +the run (the honest deferral under the 35-minute law: seats 3.5/3.6/3.R + the close chain + the /tmp/vlm-mech1 wipe ride RUN 18 as named riders); pointer -> RUN 18 (the relaunch ladder named first, then the assemble/pack/e2e/audit/raster close chain; the reserved keys flagged do-not-recensus)",
+      "filesChanged": 5,
+      "insertions": 5187,
+      "deletions": 5141,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5159,
+          "del": 5138
+        }
+      ]
+    },
+    {
+      "sha": "28419744af6e7046190dd5f22567cca8022a8857",
+      "short": "28419744",
+      "date": "2026-12-13 22:51",
+      "message": "physics: RUN 17 push record appended — 7c9e2e6f..c2f44f75 synced, ls-remote == HEAD == c2f44f75641a; two mid-run non-ff rejections ridden by the FIRST-SHIPPED-STANDS rebase (the maths DM RUN 5 recovery line, then the exam-gap RUN 19 line); tree clean, no lesson in flight",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 1
+        }
+      ]
     }
   ],
   "totals": {
@@ -174780,17 +174987,17 @@
     "chaptersWritten": 186,
     "chaptersInProgress": 0,
     "lessonsWritten": 859,
-    "wordsAuthored": 6625741,
+    "wordsAuthored": 6626346,
     "termsDefined": 8250,
     "quizItems": 4295,
     "exerciseQuestions": 9546,
     "blockTotals": {
-      "para": 20203,
+      "para": 20204,
       "callout": 5673,
       "heading": 5736,
       "list": 855,
       "terms": 1215,
-      "image": 88,
+      "image": 89,
       "equation": 1109,
       "figure": 2888,
       "derivation": 1437,

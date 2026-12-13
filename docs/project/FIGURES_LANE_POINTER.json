@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-13 (run 38 done — rider PAID: 9.1's six solution figures 12/12 effective VLM PASS (3 dark flags refuted by source/pixels); fm-the-metric-system 9.2 enriched: Pass A 3/3 DOM 0 (twenty-seventh consecutive clean Pass A); Pass B raster shipped after 3 scene-family rejects (attempt 4 'decimal-counts' 5-point pre-ship PASS; post-ship style-split documented; slot 3 used, cursor advanced); Pass C +6 solution SVGs all DOM 0 first pass (rail/stations/bottle/truck/witness-notches/place-value), 3 figures' VLM FAIL claims refuted by computed source, 3 PASS both modes; verify-fm-92-values.py 30/30; gates: scoped tsc 0, lint 0, pack verify PASS 832 written, expanded-DOM 0 over all 9 SVGs, E2E quiz 5/5 LIVE x3 with KaTeX 0/overflow 0/console 0; the raster naturalWidth probe failed environmentally (legacy 8.2 control identical) — compensating evidence banked, prod-standalone re-verify rides a future run; NO accuracy catch this run)",
+ "updated": "2026-12-14 (run 39 done — fm-converting-units-without-memorising-tables 9.3 enriched: expanded-DOM 0 over all 9 SVGs (twenty-eighth consecutive clean Pass A); 1 REAL VLM catch on the 2026-11-13 return-pipeline solution figure — dark-wash opacity fills + faint note + inline-\\frac caption — fixed at source, re-audited DOM 0 + VLM PASS both modes; the stale-page trap documented (source edits need lib:pack before browser re-audit); Pass B raster shipped FIRST ATTEMPT 5/5 (paper-cut collage 'one crossing, two ways of hopping', slot 4 used, cursor advanced); Pass C +6 solution SVGs all DOM 0 first pass + VLM PASS light+dark, all values code-verified; gates: tsc 0 repo-wide, lint 0 errors, pack verify PASS 859 written, quiz keys [0,1,2,2,1] live 5/5, KaTeX 130 nodes 0 errors, console 0, no overflow 390/1280, dark legible; raster naturalWidth probe environmental-fail again (9.2 control identical, run-38 precedent), compensating evidence banked; NO accuracy catch this run)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "foundation-mathematics",
   "bookOrderNote": "first written book of the registry (the visual-upgrade precedent order of ENHANCEMENT_POINTER.json)",
   "chapter": 9,
-  "lessonId": "fm-converting-units-without-memorising-tables",
-  "lessonTitle": "Converting Units Without Memorising Tables",
+  "lessonId": "fm-precision-accuracy-and-rounding-in-measurement",
+  "lessonTitle": "Precision, Accuracy and Rounding in Measurement",
   "status": "pending",
-  "statusNote": "run 39 target; 9.2 enriched in run 38 (3/3 Pass A clean + 1 raster + 6 solution SVGs + the 9.1 rider paid) — no deferred VLM debt this time; styleCursor carries slot 4 (paper-cut layered collage)"
+  "statusNote": "run 40 target; 9.3 enriched in run 39 (3/3 existing re-audited + 1 real VLM fix on the return-pipeline solution figure + 1 raster first-attempt + 6 solution SVGs) — no deferrals; styleCursor carries slot 5 (retro screen-print)"
  },
  "order": [
   {
@@ -54,8 +54,8 @@
   "paper-cut layered collage",
   "retro screen-print with grain, limited warm palette"
  ],
- "styleCursor": 4,
- "styleCursorNote": "run 38 carried slot 3 (isometric miniature diorama) and shipped the decimal-counts diorama after 3 rejects (scene pivot). Run 39 carries slot 4 (paper-cut layered collage).",
+ "styleCursor": 5,
+ "styleCursorNote": "run 39 carried slot 4 (paper-cut layered collage) and shipped the unit-hops collage first-attempt 5/5. Run 40 carries slot 5 (retro screen-print with grain, limited warm palette).",
  "accuracyCatches": [
   {
    "run": 18,
@@ -85,10 +85,10 @@
   "Run-end push per RUN_PROTOCOL.md step 7: PAT lives ONLY in the cron job payload; one-time HTTPS URL form; push ALL unpushed local commits on main; verify with ls-remote and note the synced HEAD sha in WORKLOG.md; if the payload carries no PAT, commit locally, log the pending-push state in WORKLOG.md and end the run."
  ],
  "lastDone": {
-  "lessonId": "fm-the-metric-system",
-  "date": "2026-12-13",
-  "run": "figures lane run 38 (job 557902, 12:05 +08 fire)",
-  "summary": "Step-0: anonymous fetch, 0 ahead/196 behind, 1,259 stale strays (73 tracked mods + 1,186 colliding untracked, all verified older than origin) archived zero-loss to /home/z/strays-backup-20261213-1205, tree converged on origin 3f8d059c by FIRST-SHIPPED-STANDS. Rider: 9.1's six solution figures 12/12 effective VLM PASS (3 dark flags refuted). Pass A 3/3 DOM 0 (27th consecutive). Pass B: 1 raster shipped (attempt 4, scene pivot; slot 3; post-ship style-split documented). Pass C: +6 solution SVGs all DOM 0 first pass; 30/30 value checks; no accuracy catch. Gates: tsc 0, lint 0, pack 832 verify PASS, DOM 0 over 9 SVGs, E2E quiz 5/5 LIVE x3 (raster nw probe environmental, control-tested vs 8.2; compensating evidence banked). No token anywhere."
+  "lessonId": "fm-converting-units-without-memorising-tables",
+  "date": "2026-12-14",
+  "run": "figures lane run 39 (job 557902, 12-14 06:05 +08 fire)",
+  "summary": "Step-0: anonymous fetch, 0 ahead/232 behind; 73 tracked stale mods + 936 colliding untracked strays (a 12-13 morning snapshot) all verified older than origin (55/73 byte-identical, 2 mode-flips, 18 genuinely-different files' origin commits postdate local mtimes) — zero-loss checkout + ff-only merge, tree clean on 5f3440b8. Pass A: expanded-DOM 0 (28th consecutive clean); VLM caught the 2026-11-13 return-pipeline figure failing both modes (opacity-fill dark wash + faint note + inline-\\frac caption) — fixed at source, re-audited PASS. Pass B: raster first-attempt 5/5 (paper-cut collage, slot 4). Pass C: +6 solution SVGs (identity board / to-scale rails / time chain / m² grid / verdict rows / 5/18 pipeline), all DOM 0 first pass, all VLM PASS light+dark, values code-verified. Gates: tsc 0, lint 0, pack 859 verify PASS, quiz [0,1,2,2,1] live 5/5, KaTeX 0, console 0, no overflow 390/1280, dark legible; naturalWidth probe environmental (9.2 control identical), compensating evidence banked. No accuracy catch. No token anywhere."
  },
  "history": [
   {
@@ -370,6 +370,13 @@
    "lesson": "fm-the-metric-system",
    "verdict": "done (rider debt paid; no new deferrals)",
    "figures": "3 existing re-audited (0 fixes — twenty-seventh consecutive clean Pass A) + 1 raster added attempt-4 after 3 scene-family rejects (isometric diorama, slot 3; post-ship style-split documented) + 6 solution SVGs added (all DOM 0 first pass; 3 VLM PASS both modes, 3 VLM claims refuted by computed source; 30/30 value checks incl. quiz keys [0,2,1,2,3]) + 9.1 rider: 12/12 effective PASS"
+  },
+  {
+   "run": 39,
+   "date": "2026-12-14",
+   "lesson": "fm-converting-units-without-memorising-tables",
+   "verdict": "done",
+   "figures": "3 existing re-audited (1 REAL VLM fix: the return-pipeline solution figure — dark-wash opacity fills, faint note, inline-\\frac caption, fixed at source + re-audited PASS; twenty-eighth consecutive clean Pass A) + raster ADDED FIRST-ATTEMPT 5/5 (paper-cut collage unit-hops, slot 4) + 6 solution SVGs added (all first-pass DOM 0; all VLM PASS light+dark; values code-verified)"
   }
  ]
 }

@@ -1902,6 +1902,17 @@ export const chapter09: Chapter = {
         },
         {
           kind: 'para',
+          text: 'The chain is something you have crossed before, on foot. A stream can be taken in **one long leap** — the plank bridge, a single factor worn once — or as a **chain of hops** across the round stepping stones, one factor per hop. The picture below shows both crossings sharing one bank-to-bank span: however the hops are divided, the traveller lands on the same far bank — the crossing (the quantity) never changes, only the counting of the hops (the units) does.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/foundation-mathematics/fm-9-3-unit-hops.webp',
+          alt: 'A layered paper-cut collage on cream: warm amber and terracotta paper hills with a pale road sweeping through the valley, a teal paper stream crossed by two round cream stepping stones and one long arched plank bridge, and a small cream paper figure mid-leap above the bridge.',
+          caption:
+            'One crossing, two ways of hopping. The long plank bridge is the single direct factor worn once; the round stepping stones are the chained factors, one identity per hop — and both crossings span the same stream, the way both factor lines land on the same 250,000 cm. No numerals are drawn: the picture carries the chain law (each hop cancels one unit, the survivor unit carries on) that the line above cashes for km → m → cm.',
+        },
+        {
+          kind: 'para',
           text: 'One freedom worth noticing: the chain’s **order does not matter**. Multiplication has been commutative since chapter 2, so $2.5 \\times 1000 \\times 100 = 2.5 \\times 100 \\times 1000$ — the factors may wear in any sequence and the cancellations rearrange themselves around them. What is *not* free is the **matching**: every factor’s bottom unit must be a unit actually present in the product at that moment, or nothing cancels and the line drowns in orphan units. The safe habit is left to right — cancel what you have, name what you hold, reach for the next identity — but the algebra itself never cares.',
         },
         {
@@ -2164,6 +2175,63 @@ export const chapter09: Chapter = {
                     'Hence 600 cm, 9 kg, 3.5 L — three identities, three cancellations, zero tables.',
                   ],
                   answer: '(i) 600 cm; (ii) 9 kg; (iii) 3.5 L',
+                  figures: [
+                    {
+                      caption:
+                        'The three identities worn for THIS solution, one lane each: (i) 6 m × (100 cm over 1 m) = 600 cm — the count grows; (ii) 9000 g × (1 kg over 1000 g) = 9 kg — the count shrinks; (iii) 3500 mL × (1 L over 1000 mL) = 3.5 L — the count shrinks. Every lane wears the identity in the direction that cancels the unit in hand, and the direction tag on the right reads the verdict before the arithmetic.',
+                      svg: `<svg viewBox="0 0 780 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three conversion lanes: 6 metres times 100 centimetres per metre gives 600 centimetres with the count growing; 9000 grams times 1 kilogram per 1000 grams gives 9 kilograms with the count shrinking; 3500 millilitres times 1 litre per 1000 millilitres gives 3.5 litres with the count shrinking">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">three identities, three cancellations — zero tables</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="30" y="56" width="110" height="44" rx="6"/>
+    <rect x="185" y="50" width="150" height="56" rx="6"/>
+    <rect x="380" y="56" width="120" height="44" rx="6"/>
+    <rect x="30" y="150" width="110" height="44" rx="6"/>
+    <rect x="185" y="144" width="150" height="56" rx="6"/>
+    <rect x="380" y="150" width="120" height="44" rx="6"/>
+    <rect x="30" y="244" width="110" height="44" rx="6"/>
+    <rect x="185" y="238" width="150" height="56" rx="6"/>
+    <rect x="380" y="244" width="120" height="44" rx="6"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="currentColor">
+    <line x1="145" y1="78" x2="172" y2="78"/><polygon points="180,78 170,74 170,82" stroke="none"/>
+    <line x1="340" y1="78" x2="367" y2="78"/><polygon points="375,78 365,74 365,82" stroke="none"/>
+    <line x1="145" y1="172" x2="172" y2="172"/><polygon points="180,172 170,168 170,176" stroke="none"/>
+    <line x1="340" y1="172" x2="367" y2="172"/><polygon points="375,172 365,168 365,176" stroke="none"/>
+    <line x1="145" y1="266" x2="172" y2="266"/><polygon points="180,266 170,262 170,270" stroke="none"/>
+    <line x1="340" y1="266" x2="367" y2="266"/><polygon points="375,266 365,262 365,270" stroke="none"/>
+  </g>
+  <g font-size="13" fill="#1a1611" text-anchor="middle">
+    <rect x="42" y="62" width="86" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="85" y="83" font-weight="bold">6 m</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="73" fill="currentColor">× 100 cm</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="97" fill="currentColor">1 m</text>
+    <rect x="390" y="62" width="100" height="32" rx="16" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="440" y="83" font-weight="bold">600 cm</text>
+    <rect x="42" y="156" width="86" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="85" y="177" font-weight="bold">9000 g</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="167" fill="currentColor">× 1 kg</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="191" fill="currentColor">1000 g</text>
+    <rect x="390" y="156" width="100" height="32" rx="16" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="440" y="177" font-weight="bold">9 kg</text>
+    <rect x="42" y="250" width="86" height="32" rx="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="85" y="271" font-weight="bold">3500 mL</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="261" fill="currentColor">× 1 L</text>
+    <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="260" y="285" fill="currentColor">1000 mL</text>
+    <rect x="390" y="250" width="100" height="32" rx="16" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="440" y="271" font-weight="bold">3.5 L</text>
+  </g>
+  <g font-size="12.5" text-anchor="middle">
+    <rect x="560" y="60" width="190" height="36" rx="18" fill="#0f766e"/>
+    <text x="655" y="83" fill="#ffffff" font-weight="bold">count grows × 100</text>
+    <rect x="560" y="154" width="190" height="36" rx="18" fill="#0f766e"/>
+    <text x="655" y="177" fill="#ffffff" font-weight="bold">count shrinks ÷ 1000</text>
+    <rect x="560" y="248" width="190" height="36" rx="18" fill="#0f766e"/>
+    <text x="655" y="271" fill="#ffffff" font-weight="bold">count shrinks ÷ 1000</text>
+  </g>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="318" font-size="12.5" fill="currentColor" text-anchor="middle">the direction test reads all three: bigger count for the smaller unit (i); smaller counts for the bigger units (ii), (iii)</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Which is longer: 320 cm, or 3 m? By how much?',
@@ -2173,7 +2241,29 @@ export const chapter09: Chapter = {
                     'Hence 320 cm is longer, by 20 cm — the factor, then the subtraction.',
                   ],
                   answer: '320 cm, by 20 cm',
+                  figures: [
+                    {
+                      caption:
+                        'The two rails THIS solution compares, drawn to one scale: the 320 cm rail above, the 300 cm rail (= 3 m after the factor) below, and the dashed gap between their right ends measures 320 − 300 = 20 cm. Convert onto one rail first, then the gap reads directly — no unit juggling inside the subtraction.',
+                      svg: `<svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two horizontal rails on one scale: a 320 centimetre rail above and a 300 centimetre rail below, with a 20 centimetre gap between their right ends">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">one rail first: 3 m = 300 cm — then the gap reads directly</text>
+  <rect x="40" y="56" width="560" height="34" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="320" y="78" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">320 cm</text>
+  <rect x="40" y="126" width="525" height="34" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="302" y="148" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">300 cm  (= 3 m after the factor)</text>
+  <g stroke="#0f766e" stroke-width="1.2" fill="none">
+    <line x1="565" y1="160" x2="565" y2="188" stroke-dasharray="4 3"/>
+    <line x1="600" y1="90" x2="600" y2="188" stroke-dasharray="4 3"/>
+    <line x1="565" y1="182" x2="600" y2="182"/>
+  </g>
+  <text x="582" y="210" font-size="12.5" font-weight="bold" fill="#0f766e" text-anchor="middle">20 cm</text>
+  <text x="668" y="78" font-size="12.5" fill="currentColor" text-anchor="middle">the ribbon in hand</text>
+  <text x="668" y="148" font-size="12.5" fill="currentColor" text-anchor="middle">the ribbon converted</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="228" font-size="12.5" fill="currentColor" text-anchor="middle">the gap: 320 − 300 = 20 cm — the factor first, then the subtraction</text>
+</svg>`,
                 },
+              ],
+            },
               ],
             },
             {
@@ -2198,7 +2288,41 @@ export const chapter09: Chapter = {
                     'Hence 9000 s — two identities, one line.',
                   ],
                   answer: '9000 s',
+                  figures: [
+                    {
+                      caption:
+                        'The two-hop time chain THIS solution walks: 2.5 h × (60 min over 1 h) = 150 min — the h cancels — then 150 min × (60 s over 1 min) = 9000 s — the min cancels. The collapsed dress below the chain agrees: 2.5 × 3600 = 9000, the same two identities folded into one factor.',
+                      svg: `<svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A time chain of three stations: 2.5 hours times 60 gives 150 minutes, times 60 again gives 9000 seconds, with the collapsed dress 2.5 times 3600 equals 9000 below">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">hours → minutes → seconds: two identities, one line</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="40" y="80" width="110" height="48" rx="6"/>
+    <rect x="250" y="80" width="120" height="48" rx="6"/>
+    <rect x="470" y="80" width="120" height="48" rx="6"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="currentColor">
+    <line x1="155" y1="104" x2="237" y2="104"/><polygon points="245,104 235,100 235,108" stroke="none"/>
+    <line x1="375" y1="104" x2="457" y2="104"/><polygon points="465,104 455,100 455,108" stroke="none"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="95" y="109" font-weight="bold" fill="#1a1611">2.5 h</text>
+    <text x="196" y="96" fill="currentColor">× 60</text>
+    <text x="196" y="118" fill="currentColor">min / 1 h</text>
+    <text x="310" y="109" font-weight="bold" fill="#1a1611">150 min</text>
+    <text x="416" y="96" fill="currentColor">× 60</text>
+    <text x="416" y="118" fill="currentColor">s / 1 min</text>
+    <text x="530" y="109" font-weight="bold" fill="#1a1611">9000 s</text>
+  </g>
+  <g font-size="12.5" fill="#0f766e" text-anchor="middle">
+    <text x="95" y="148">h cancels</text>
+    <text x="310" y="148">min cancels</text>
+  </g>
+  <rect x="160" y="168" width="460" height="36" rx="6" fill="none" stroke="currentColor" stroke-width="1.2"/>
+  <text x="390" y="191" font-size="12.5" fill="currentColor" text-anchor="middle">the collapsed dress agrees: 2.5 × 60 × 60 = 2.5 × 3600 = 9000 s</text>
+  <text x="390" y="228" font-size="12.5" fill="#16a34a" text-anchor="middle">direction test ✓ seconds are smaller than hours — the count grows 2.5 → 9000</text>
+</svg>`,
                 },
+              ],
+            },
               ],
             },
             {
@@ -2226,21 +2350,21 @@ export const chapter09: Chapter = {
                   figures: [
                     {
                       caption:
-                        'The return pipeline for THIS solution — both factors flipped from the forward machine: $\\frac{3600\\text{ s}}{1\\text{ h}}$ first (the seconds cancel), then $\\frac{1\\text{ km}}{1000\\text{ m}}$ (the metres cancel), collapsing to $\\times 3.6$: the count grows, exactly as the direction test demands.',
+                        'The return pipeline for THIS solution — both factors flipped from the forward machine: (3600 s over 1 h) first (the seconds cancel), then (1 km over 1000 m) (the metres cancel), collapsing to × 3.6: the count grows, exactly as the direction test demands.',
                       svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="The return pipeline from 12 metres per second through two flipped factors to 43.2 kilometres per hour, stations connected by arrows">
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="20" font-size="12.5" fill="currentColor" text-anchor="middle">the return pipeline — m/s dressed back up to km/h, factors flipped</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="20" font-size="13" fill="currentColor" text-anchor="middle">the return pipeline — m/s dressed back up to km/h, factors flipped</text>
   <g font-size="12.5" fill="currentColor" text-anchor="middle">
-    <rect x="40" y="120" width="100" height="56" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="40" y="120" width="100" height="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="90" y="153">12 m/s</text>
-    <rect x="165" y="120" width="140" height="56" fill="currentColor" opacity="0.09" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="165" y="120" width="140" height="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="144">× 3600 s</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="235" y="166">1 h</text>
-    <rect x="330" y="120" width="140" height="56" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="330" y="120" width="140" height="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="400" y="153">43,200 m/h</text>
-    <rect x="495" y="120" width="140" height="56" fill="currentColor" opacity="0.09" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="495" y="120" width="140" height="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="144">× 1 km</text>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="565" y="166">1000 m</text>
-    <rect x="655" y="120" width="100" height="56" fill="currentColor" opacity="0.05" stroke="currentColor" stroke-width="1.5"/>
+    <rect x="655" y="120" width="100" height="56" fill="none" stroke="currentColor" stroke-width="1.2"/>
     <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="705" y="153" font-weight="bold">43.2 km/h</text>
   </g>
   <g stroke="currentColor" stroke-width="1.4" fill="currentColor">
@@ -2250,7 +2374,7 @@ export const chapter09: Chapter = {
     <line x1="635" y1="148" x2="652" y2="148"/><polygon points="654,148 647,145 647,151" stroke="none"/>
   </g>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="240" font-size="12.5" fill="currentColor" text-anchor="middle">the collapse: 3600 ÷ 1000 = 3.6, so 12 × 3.6 = 43.2</text>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="264" font-size="11.5" fill="currentColor" text-anchor="middle" opacity="0.8">the direction test: km/h is the bigger-dressed unit — the count grows 12 → 43.2 ✓</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="264" font-size="12.5" fill="currentColor" text-anchor="middle">the direction test: km/h is the bigger-dressed unit — the count grows 12 → 43.2 ✓</text>
 </svg>`,
                     },
                   ],
@@ -2269,6 +2393,33 @@ export const chapter09: Chapter = {
                     'Hence 35,000 cm² — the factor inherits the exponent.',
                   ],
                   answer: '35,000 cm² (not 350 — the factor squares)',
+                  figures: [
+                    {
+                      caption:
+                        'Why THIS solution squares the factor: the square on the left is one full m² — 1 m by 1 m, i.e. 100 cm by 100 cm — so it holds 100 × 100 = 10,000 cm² (the drawing shows a 10 × 10 grid of 10 cm cells for legibility; each drawn cell is 10 cm × 10 cm = 100 cm², and 100 of them already make 10,000 cm²). The stack on the right runs the solution\'s own arithmetic: 3.5 × 100 × 100 = 35,000 cm² — while "350" would use the length factor once for a two-length unit.',
+                      svg: `<svg viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="One square metre drawn as a 10 by 10 grid of 10 centimetre cells beside the arithmetic stack: 1 square metre equals 100 by 100 centimetres squared equals 10000 square centimetres, and 3.5 of them give 35000 square centimetres">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the length factor used twice: (100 cm)² = 10,000 cm² per m²</text>
+  <g stroke="currentColor" stroke-width="0.5" opacity="0.35">
+    <line x1="76" y1="66" x2="76" y2="226"/><line x1="92" y1="66" x2="92" y2="226"/><line x1="108" y1="66" x2="108" y2="226"/><line x1="124" y1="66" x2="124" y2="226"/><line x1="140" y1="66" x2="140" y2="226"/><line x1="156" y1="66" x2="156" y2="226"/><line x1="172" y1="66" x2="172" y2="226"/><line x1="188" y1="66" x2="188" y2="226"/><line x1="204" y1="66" x2="204" y2="226"/>
+    <line x1="60" y1="82" x2="220" y2="82"/><line x1="60" y1="98" x2="220" y2="98"/><line x1="60" y1="114" x2="220" y2="114"/><line x1="60" y1="130" x2="220" y2="130"/><line x1="60" y1="146" x2="220" y2="146"/><line x1="60" y1="162" x2="220" y2="162"/><line x1="60" y1="178" x2="220" y2="178"/><line x1="60" y1="194" x2="220" y2="194"/><line x1="60" y1="210" x2="220" y2="210"/>
+  </g>
+  <rect x="60" y="66" width="160" height="160" fill="none" stroke="currentColor" stroke-width="1.4"/>
+  <rect x="60" y="66" width="16" height="16" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="140" y="52" font-size="12.5" fill="currentColor" text-anchor="middle">1 m = 100 cm</text>
+  <text x="140" y="250" font-size="12.5" fill="currentColor" text-anchor="middle">each drawn cell: 10 cm × 10 cm = 100 cm²</text>
+  <text x="140" y="274" font-size="12.5" fill="currentColor" text-anchor="middle">100 such rows × 100 such columns in the full m²</text>
+  <g font-size="13" fill="currentColor">
+    <text x="300" y="86">1 m² = 1 m × 1 m</text>
+    <text x="300" y="120">= (100 cm) × (100 cm)</text>
+    <text x="300" y="154">= 100 × 100 cm² = 10,000 cm²</text>
+  </g>
+  <rect x="288" y="180" width="380" height="40" rx="6" fill="#ffedd5" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="478" y="205" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">the window: 3.5 × 10,000 = 35,000 cm²</text>
+  <text x="478" y="252" font-size="12.5" fill="currentColor" text-anchor="middle">"350" is the fraud — the length factor used once for a two-length unit</text>
+  <text x="478" y="278" font-size="12.5" fill="currentColor" text-anchor="middle">the factor inherits the exponent: ×100 once per length dimension</text>
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'A tank holds 4 m³ of water. Use the factor method (through cm³) to find its capacity in litres.',
@@ -2304,7 +2455,25 @@ export const chapter09: Chapter = {
                     'Hence 2.5 m — the units were the proofreader; the test read the verdict before the arithmetic even mattered.',
                   ],
                   answer: 'The factor was upside down (multiplied by 100); the correct conversion is 2.5 m',
+                  figures: [
+                    {
+                      caption:
+                        'The direction test reading THIS solution\'s verdict before the arithmetic: the wrong line (red) wears the identity upside down — 250 × 100 = 25,000, a count that GREW while moving to the bigger unit, convicted at once; the right line wears it so the given unit cancels — 250 × (1 m over 100 cm) = 2.5, a count that shrank, approved.',
+                      svg: `<svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two verdict rows: the wrong conversion 250 centimetres times 100 equals 25000 metres marked with a red cross because the count grew into a bigger unit, and the right conversion 250 centimetres divided by 100 gives 2.5 metres marked with a green tick because the count shrank">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">the direction test reads the verdict before the arithmetic matters</text>
+  <rect x="30" y="52" width="720" height="60" rx="6" fill="none" stroke="#dc2626" stroke-width="1.4"/>
+  <text x="60" y="78" font-size="13" font-weight="bold" fill="#dc2626">250 cm × 100 → 25,000 m  ✗</text>
+  <text x="60" y="100" font-size="12.5" fill="#dc2626">the count GREW into a bigger unit — convicted at once</text>
+  <text x="700" y="78" font-size="12.5" fill="#dc2626" text-anchor="end">the identity worn upside down</text>
+  <rect x="30" y="136" width="720" height="60" rx="6" fill="none" stroke="#16a34a" stroke-width="1.4"/>
+  <text x="60" y="162" font-size="13" font-weight="bold" fill="#16a34a">250 cm × (1 m / 100 cm) → 2.5 m  ✓</text>
+  <text x="60" y="184" font-size="12.5" fill="#16a34a">the count shrank into a bigger unit — approved</text>
+  <text x="700" y="162" font-size="12.5" fill="#16a34a" text-anchor="end">the given unit cancels</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="226" font-size="12.5" fill="currentColor" text-anchor="middle">the fault: multiplied by 100 where 100 ÷ was wanted — the units were the proofreader</text>
+</svg>`,
                 },
+              ],
+            },
               ],
             },
             {
@@ -2329,7 +2498,42 @@ export const chapter09: Chapter = {
                     'Hence 1 km/h = 5/18 m/s — the entire 6.2 conversion law, generated from two owned facts and the licence to multiply by one. That is the economy: six identities, one licence, every conversion.',
                   ],
                   answer: '1 km/h = 1000/3600 = 5/18 ≈ 0.278 m/s — derived from two identities',
+                  figures: [
+                    {
+                      caption:
+                        'The identity-economy derivation THIS solution runs, as a pipeline: 1 km/h dresses its kilometre (× 1000 m over 1 km) into 1000 m/h, then dresses its hour (× 1 h over 3600 s) — both original units cancel — and the survivor fraction 1000/3600 reduces by chapter 3\'s HCF 200 to 5/18 ≈ 0.278 m/s. Two owned facts, one licence, and the whole 6.2 conversion law falls out.',
+                      svg: `<svg viewBox="0 0 780 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A pipeline deriving one kilometre per hour: dressed by 1000 metres per kilometre into 1000 metres per hour, then by 1 hour per 3600 seconds into the fraction 1000 over 3600, which reduces to 5 over 18, about 0.278 metres per second">
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="24" font-size="13" fill="currentColor" text-anchor="middle">1 km/h dressed through both owned identities — both original units cancel</text>
+  <g stroke="currentColor" stroke-width="1.2" fill="none">
+    <rect x="36" y="72" width="96" height="48" rx="6"/>
+    <rect x="196" y="66" width="140" height="60" rx="6"/>
+    <rect x="400" y="72" width="110" height="48" rx="6"/>
+    <rect x="574" y="66" width="140" height="60" rx="6"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.2" fill="currentColor">
+    <line x1="137" y1="96" x2="184" y2="96"/><polygon points="192,96 182,92 182,100" stroke="none"/>
+    <line x1="341" y1="96" x2="388" y2="96"/><polygon points="396,96 386,92 386,100" stroke="none"/>
+    <line x1="515" y1="96" x2="562" y2="96"/><polygon points="570,96 560,92 560,100" stroke="none"/>
+  </g>
+  <g font-size="13" text-anchor="middle">
+    <text x="84" y="101" font-weight="bold" fill="#1a1611">1 km/h</text>
+    <text x="266" y="90" fill="currentColor">× 1000 m</text>
+    <text x="266" y="114" fill="currentColor">1 km</text>
+    <text x="455" y="101" font-weight="bold" fill="#1a1611">1000 m/h</text>
+    <text x="644" y="90" fill="currentColor">× 1 h</text>
+    <text x="644" y="114" fill="currentColor">3600 s</text>
+  </g>
+  <g font-size="12.5" fill="#0f766e" text-anchor="middle">
+    <text x="166" y="150">km cancels</text>
+    <text x="500" y="150">h cancels</text>
+  </g>
+  <rect x="150" y="168" width="480" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.2"/>
+  <text x="390" y="191" font-size="13" font-weight="bold" fill="#1a1611" text-anchor="middle">the survivor fraction: 1000/3600 = 5/18 ≈ 0.278 m/s (HCF 200)</text>
+  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="390" y="228" font-size="12.5" fill="currentColor" text-anchor="middle">two identities, one licence, and 6.2\'s law is derived — never memorised</text>
+</svg>`,
                 },
+              ],
+            },
               ],
             },
           ],
