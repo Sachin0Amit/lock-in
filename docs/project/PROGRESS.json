@@ -4950,6 +4950,7 @@
     "riders": "THE SVG-AUDIT DEBT (run 13 precedent — record honestly, the next fire pays first): the live audit over the five lessons' 23 SVGs reports 31 findings (3.1 svg1 8 + svg2 11 — the VAN label plates overlapping their chip rects and two genuine TEXT/TEXT label overlaps; 3.2 svg3 1; 3.3 svg0 3 + svg2 2 + svg3 1; 3.4 svg0 2 + svg2 2; 3.5 svg4 2) — the deterministic gates + verifier all green, the audit-fix pass + the e2e result recorded at close; fixes ride the next fire's opening AT SOURCE in the part files, then re-assemble + re-audit to 0",
     "researchDuty": "row-extensions: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 row-extension class); the veterinary-anatomy core-syllabus source (Gummery et al. 2023 PMC10734647) + the BVSc MSVE-2016 frame banked for 3.5; 65 exams registry total",
     "ledgers": "WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + WORK_INVENTORY regenerated + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied: anatomy ch.3 closed, the stale thermo-ch.2 entry dropped — it closed in run 16)",
-    "noToken": true
+    "noToken": true,
+    "push": "rejected non-ff first (the physics RUN 16 close landed mid-fire) -> FIRST-SHIPPED-STANDS rebase, ledgers union-resolved, PROGRESS rebuilt as origin's tree + examGapRun17 re-applied, the origin-side stray WORKLOG marker fixed forward, verify-anat-ch03 95/95 + pack v3 verify PASS + lib:check PASS re-gates on the merged tree -> retry synced 38992ca5..3e15b32a, ls-remote verified == local HEAD; no token anywhere"
   }
 }
