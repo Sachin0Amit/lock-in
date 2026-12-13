@@ -56,7 +56,7 @@ option an honest near-miss.
 - L1: World A1 reverse — find T given a = 6; the paired displacement when block 2 drops 4 m.
 - L2: a 3 kg table block + 5 kg hanging (a = 6.25, T = 18.75); World A2 tension check.
 - L3: the incline-pulley with hanging 1.5 kg (a = (15−10)/3.5 ≈ 1.429); the exact balance mass.
-- L4: World A1 with table friction μ = 0.2 (f = 8 N: a = (60−8)/10 = 5.2, T = 4·5.2 = 20.8).
+- L4: World A1 with table friction μ = 0.2 (f = 8 N: a = (60−8)/10 = 5.2, T = m₁a + f = 28.8 — the seat agent honestly corrected the brief pin: 20.8 is the net force m₁a, the tension both routes agree on is 28.8).
 - L5: Lami's lamp variant — W = 40 N at 45°/45° (T = T = 20√2 ≈ 28.28); verify by components.
 - L6: three-wire chandelier craft — derive T_left = W·cosβ/sin(α+β) from components and check
   the 60°/30° lamp (30 N / 17.32 N) through the general formula; prove Lami from the sine rule.
