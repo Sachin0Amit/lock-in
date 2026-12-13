@@ -3,10 +3,14 @@
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
 <<<<<<< HEAD
+<<<<<<< HEAD
   "generated": "2026-12-13 04:33:07 (Asia/Kolkata)",
 =======
   "generated": "2026-12-13 05:05:33 (Asia/Kolkata)",
 >>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+=======
+  "generated": "2026-12-13 05:48:36 (Asia/Kolkata)",
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -84983,7 +84987,7 @@
         "description": "The medical anatomical discipline: the language and planes first (the anatomical position, the directional terms, the planes and the imaging cross-sections); the regional register — the upper limb from the shoulder’s brachial plexus to the hand’s thenar eminence; the thorax with its walls, the pleural cavities, the mediastinum and the heart’s surface anatomy; the abdomen’s nine-region map with the peritoneal reflections and the retroperitoneal organs; the pelvis and lower limb with the pelvic diaphragm and the femoral triangle; the head and neck with the triangles, the cranial nerves’ exits and the cervical fascia; the neuroanatomy core (the spinal cord’s tracts, the brainstem’s levels, the basal ganglia, the ventricles and the cortical lobes with the internal capsule’s honesty); the embryological view cross-referenced for the congenital register; the sectional-and-imaging correlate (the CT and MRI planes read with the landmarks); and the living-and-clinical craft — the surface projections, the percussion-and-auscultation landmarks and the common nerve-injury registers priced for the ward.",
         "status": "in-progress",
         "chaptersPlanned": 8,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -85499,17 +85503,308 @@
             "slug": "thorax",
             "title": "The Thorax",
             "summary": "The chest’s register: the thoracic wall’s cage-and-muscles with the intercostal space’s neurovascular plane (the V-A-N honesty); the breast’s clinical anatomy (the quadrant map, the lymphatic drainage with the metastatic route); the pleural cavities with the costodiaphragmatic recess and the pneumothorax-and-effusion consequence; the mediastinal map (the superior-and-inferior divisions, the thymus, the trachea-and-oesophagus); the heart’s surface anatomy (the borders on the chest film, the valve-and-auscultation points with the radiological correlate); the lungs’ lobes-and-segments (the bronchopulmonary segments priced as the surgical unit); and the diaphragm’s openings (the T8-T12 honesty fixed by drill).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Wall and the Intercostal Plane",
-              "The Pleural Recess and Its Consequences",
-              "The Mediastinal Map Held",
-              "The Surface Anatomy with the Auscultation Points",
-              "Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "anat-the-wall-and-the-intercostal-plane",
+                "number": "3.1",
+                "title": "The Wall and the Intercostal Plane",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7434,
+                "readMins": 37,
+                "concepts": [
+                  "thoracic cage",
+                  "true false floating ribs",
+                  "sternal angle",
+                  "intercostal space",
+                  "VAN neurovascular bundle",
+                  "triangle of safety"
+                ],
+                "objectives": [
+                  "Count the thoracic cage aloud: 12 pairs sorted into true, false and floating classes, with the typical 3 to 9 and the atypical 5 named.",
+                  "Use the sternal angle at the T4/T5 disc as the rib-counting landmark and place the jugular notch at the T2/T3 disc.",
+                  "Build the intercostal space: 3 muscle layers, the VAN bundle seated in the costal groove between internal and innermost, and the collateral on the superior border of the rib below.",
+                  "Apply the needle law (enter just above the lower rib’s upper edge) and the triangle of safety to chest-wall procedures.",
+                  "Avoid the census traps: the two supply ladders, the segmental nerve count of 12, and the flail-chest definition of 2 or more fractures in 2 or more adjacent ribs."
+                ],
+                "prerequisites": [
+                  "anat-the-three-planes-with-the-imaging-correlate"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "callout": 4,
+                  "figure": 4,
+                  "terms": 2,
+                  "example": 2,
+                  "derivation": 2,
+                  "formula": 2,
+                  "table": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "definition": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-pleural-recess-and-its-consequences",
+                "number": "3.2",
+                "title": "The Pleural Recess and Its Consequences",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7363,
+                "readMins": 37,
+                "concepts": [
+                  "pleural cavity",
+                  "costodiaphragmatic recess",
+                  "costomediastinal recess",
+                  "pleural surface lines",
+                  "pneumothorax",
+                  "pleural effusion"
+                ],
+                "objectives": [
+                  "State the two pleural layers and say why the pleural cavity is a potential space, not an airspace.",
+                  "Name the 4 parts of the parietal pleura and the 3 crossings of each inferior line.",
+                  "Count the 2-rib overlap at every vertical line and price it as the costodiaphragmatic recess.",
+                  "Use the innervation honesty to localise pleural pain and to place a safe tap just above the rib’s upper edge.",
+                  "Avoid the consequence traps: the tension shift AWAY, the blunted angle first, and the cupula above the clavicle."
+                ],
+                "prerequisites": [
+                  "anat-the-wall-and-the-intercostal-plane"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 20,
+                  "callout": 4,
+                  "figure": 4,
+                  "terms": 2,
+                  "table": 2,
+                  "derivation": 1,
+                  "formula": 1,
+                  "example": 1,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-mediastinal-map-held",
+                "number": "3.3",
+                "title": "The Mediastinal Map Held",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7597,
+                "readMins": 38,
+                "concepts": [
+                  "mediastinum",
+                  "transverse thoracic plane",
+                  "superior mediastinum",
+                  "left recurrent laryngeal nerve",
+                  "carina",
+                  "oesophageal constrictions"
+                ],
+                "objectives": [
+                  "Hold the mediastinum as the central compartment between the two pleural sacs and name its 4 compartments against the transverse thoracic plane.",
+                  "Count the superior census of 8 named structures aloud, with the arch and its 3 branches and the SVC and the 2 brachiocephalic veins nested inside.",
+                  "Price the recurrent laryngeal hooks: the left loops under the arch beside the ligamentum arteriosum, the right hooks under the right subclavian.",
+                  "Use the carina at T4/T5 and the aspiration law (wider, shorter, more vertical) to predict where inhaled material settles.",
+                  "Avoid the classic traps: the middle-room bloat, the mirrored recurrent hook, and the miscounted oesophageal constrictions."
+                ],
+                "prerequisites": [
+                  "anat-the-pleural-recess-and-its-consequences"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 20,
+                  "callout": 4,
+                  "figure": 5,
+                  "terms": 2,
+                  "table": 2,
+                  "derivation": 1,
+                  "formula": 3,
+                  "example": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-the-surface-anatomy-with-the-auscultation-points",
+                "number": "3.4",
+                "title": "The Surface Anatomy with the Auscultation Points",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8365,
+                "readMins": 42,
+                "concepts": [
+                  "surface anatomy of the thorax",
+                  "the sternal angle and rib counting",
+                  "the apex beat",
+                  "APE To Man auscultation posts",
+                  "Erb’s point",
+                  "oblique and horizontal fissures",
+                  "cardiothoracic ratio"
+                ],
+                "objectives": [
+                  "Count the ribs from the sternal angle — the 2nd rib joins there — and place every landmark on the right counted space.",
+                  "Draw the heart’s 4 borders on the chest wall and mark the apex beat at the 5th left intercostal space, at or just medial to the midclavicular line.",
+                  "Use the 4 APE To Man posts and argue why each sits downstream of its valve’s anatomical seat — sound travels with flow.",
+                  "Project the oblique and horizontal fissures and predict which lobes sound anteriorly and which posteriorly.",
+                  "Read the film honestly: a cardiothoracic ratio under 0.5, the right dome one intercostal space higher, and the traps that corrupt the count."
+                ],
+                "prerequisites": [
+                  "anat-the-mediastinal-map-held"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 8,
+                  "para": 19,
+                  "callout": 4,
+                  "terms": 2,
+                  "figure": 4,
+                  "example": 2,
+                  "formula": 2,
+                  "derivation": 2,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "anat-veterinary-anatomy-four-divisions",
+                "number": "3.5",
+                "title": "Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6697,
+                "readMins": 33,
+                "concepts": [
+                  "veterinary anatomy branches",
+                  "splanchnology",
+                  "comparative lung lobation",
+                  "lung developmental stages",
+                  "alveolocapillary membrane",
+                  "interlobular septa marbling"
+                ],
+                "objectives": [
+                  "Count the 6 branches of veterinary anatomy aloud and derive the census from its 3 + 3 split",
+                  "Define splanchnology as the study of the splanchna across the thoracic, abdominal and pelvic cavities, by boundaries and topography",
+                  "Compare lung lobation in the horse, ox and dog, naming the accessory lobe, the cardiac notch and the horse’s absent right middle lobe",
+                  "Reproduce the 5 developmental stages of the lung from the foregut lung bud and price the alveolar window against the gestation table",
+                  "Distinguish the conducting from the respiratory zone and state what crosses the alveolocapillary membrane"
+                ],
+                "prerequisites": [
+                  "anat-the-surface-anatomy-with-the-auscultation-points"
+                ],
+                "sources": [],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 16,
+                  "figure": 5,
+                  "callout": 4,
+                  "derivation": 3,
+                  "formula": 3,
+                  "table": 2,
+                  "example": 2,
+                  "terms": 2,
+                  "exercises": 1,
+                  "quiz": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 37456
           },
           {
             "number": 4,
@@ -91192,20 +91487,28 @@
     "codebase": {
       "srcFilesTracked": 655,
 <<<<<<< HEAD
+<<<<<<< HEAD
       "totalLines": 666902,
 =======
       "totalLines": 666601,
 >>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+=======
+      "totalLines": 666889,
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8598,
         "src/components/ui (shadcn primitives)": 5445,
 <<<<<<< HEAD
+<<<<<<< HEAD
         "src/data/library (content model + books)": 622279,
 =======
         "src/data/library (content model + books)": 621978,
 >>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+=======
+        "src/data/library (content model + books)": 622266,
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -169116,17 +169419,7 @@
     },
     {
 <<<<<<< HEAD
-      "sha": "fc3aa099a8a3e382d7a5ef4c93d7a5d85ec3becc",
-      "short": "fc3aa099",
-      "date": "2026-12-12 23:01",
-      "message": "figures lane: run 37 — fm-units-as-agreements 9.1 enriched: Pass A 2/2 DOM 0 (twenty-sixth consecutive clean); ONE ACCURACY CATCH fixed at source (L2Q1 step-2 30.8 m two-corridor slip -> 28 m corridor, son's pace 28/44 = 0.636 m; answer+keys untouched, re-pinned, logged); Pass C +6 solution SVGs (reading board / corridor two-pace walk at 20 px/m / juice two dresses / rope 10x30 / carpet 12 unit squares / the bare-250 failure-vs-repair panels) with two generator fixes (corridor tick arithmetic recomputed programmatically; the juice figure's live TEXT/LINE catch re-seated with recomputed coordinates) — DOM 0 over all 8 expanded SVGs live; verify-fm-91-values.py 158/158 incl. quiz keys [0,1,2,2,2] and all 12 answers; gates: scoped tsc 0, lint 0, pack verify PASS 811, route 200, KaTeX 0, burst-E2E 3 modes green (quiz 5/5 LIVE x3, overflow 0 at 1280+390, console 0, dark engaged); Pass B raster SKIPPED per protocol (6 generations, 2 scene families, best audit 3/5; provenance in SOURCE_LOG both copies; cursor advanced to slot 3); the six new figures' layer-2 VLM pass deferred to run 38's opening per the run-36 OOM-churn precedent; ledgers + pointer -> 9.2 (VLM re-check note); no token anywhere",
-      "filesChanged": 11,
-      "insertions": 5662,
-      "deletions": 5227,
-      "files": [
-        {
-          "path": "SOURCE_LOG.md",
-          "add": 7,
+<<<<<<< HEAD
 =======
       "sha": "2f49f123eec8546fd1fca99335a29bf70cbe3ad6",
       "short": "2f49f123",
@@ -169144,34 +169437,10 @@
         {
           "path": "DETAILED_LOG.md",
           "add": 10,
->>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 0
         },
         {
           "path": "WORKLOG.md",
-<<<<<<< HEAD
-          "add": 21,
-          "del": 0
-        },
-        {
-          "path": "docs/project/FIGURES_LANE_POINTER.json",
-          "add": 24,
-          "del": 10
-        },
-        {
-          "path": "docs/project/FIGURE_AUDIT_LOG.md",
-          "add": 8,
-          "del": 0
-        },
-        {
-          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
-          "add": 241,
-          "del": 3
-        },
-        {
-          "path": "docs/project/PROGRESS.json",
-          "add": 4861,
-=======
           "add": 12,
           "del": 0
         },
@@ -169188,41 +169457,15 @@
         {
           "path": "docs/project/PROGRESS.json",
           "add": 4849,
->>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 4840
         },
         {
           "path": "docs/project/SOURCE_LOG.md",
-<<<<<<< HEAD
-          "add": 7,
-          "del": 0
-        },
-        {
-          "path": "docs/project/WORKLOG.md",
-          "add": 21,
-=======
           "add": 8,
->>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
           "del": 0
         },
         {
           "path": "docs/project/WORK_INVENTORY.json",
-<<<<<<< HEAD
-          "add": 234,
-          "del": 373
-        },
-        {
-          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
-          "add": 226,
-          "del": 1
-        },
-        {
-          "path": "tsconfig.fm-ch09.json",
-          "add": 12,
-          "del": 0
-        }
-      ]
-=======
           "add": 391,
           "del": 397
         },
@@ -169626,6 +169869,539 @@
       ]
     },
     {
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
+      "sha": "fc3aa099a8a3e382d7a5ef4c93d7a5d85ec3becc",
+      "short": "fc3aa099",
+      "date": "2026-12-12 23:01",
+      "message": "figures lane: run 37 — fm-units-as-agreements 9.1 enriched: Pass A 2/2 DOM 0 (twenty-sixth consecutive clean); ONE ACCURACY CATCH fixed at source (L2Q1 step-2 30.8 m two-corridor slip -> 28 m corridor, son's pace 28/44 = 0.636 m; answer+keys untouched, re-pinned, logged); Pass C +6 solution SVGs (reading board / corridor two-pace walk at 20 px/m / juice two dresses / rope 10x30 / carpet 12 unit squares / the bare-250 failure-vs-repair panels) with two generator fixes (corridor tick arithmetic recomputed programmatically; the juice figure's live TEXT/LINE catch re-seated with recomputed coordinates) — DOM 0 over all 8 expanded SVGs live; verify-fm-91-values.py 158/158 incl. quiz keys [0,1,2,2,2] and all 12 answers; gates: scoped tsc 0, lint 0, pack verify PASS 811, route 200, KaTeX 0, burst-E2E 3 modes green (quiz 5/5 LIVE x3, overflow 0 at 1280+390, console 0, dark engaged); Pass B raster SKIPPED per protocol (6 generations, 2 scene families, best audit 3/5; provenance in SOURCE_LOG both copies; cursor advanced to slot 3); the six new figures' layer-2 VLM pass deferred to run 38's opening per the run-36 OOM-churn precedent; ledgers + pointer -> 9.2 (VLM re-check note); no token anywhere",
+      "filesChanged": 11,
+      "insertions": 5662,
+      "deletions": 5227,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+=======
+      "sha": "2f49f123eec8546fd1fca99335a29bf70cbe3ad6",
+      "short": "2f49f123",
+      "date": "2026-12-12 22:33",
+      "message": "exam-gap RUN 16 run-end: engineering/thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 — 16,361 chapter words (2.1 therm-work-heat-path-functions 8,984w engine 51/51 key [0,0,1,3,4]; 2.2 therm-closed-system-energy-balance 7,377w engine 54/54 key [1,1,0,2,3]; both keys library-fresh near-permutations vs the live 498-tuple census, spread 5) — step-0 pull-first: 0 ahead/137 behind, 438 strays backed up zero-loss to /home/z/strays-backup-run16, reset --hard to c7deda3f (the remote carried runs 11-15 of this lane + five sibling lanes' lines); the payload's stale RUN 3 shape superseded by the pointer (the run-5 precedent, sixth application — the statistics ch.2 E2E-grid rider debt was ALREADY PAID in run 10 at 144/144 + the VLM sweep audits); the eng-lane collision check NEGATIVE at STATE time (they hold engineering-mechanics ch.5's 5.3/5.4 wave) — pin_check_thermo2.py 50/50 GREEN pre-prose (the engine caught the orchestrator's mRT-ln2 slip 34.8155->34.8133); the two-seat swarm landed FIRST TRY (5 body + 3 solution figures / 4 body + 3 solution figures, 15-exercise 2/3/3/3/2/2 census with steps-array solutions each); assemble_thermo2.py -> ch-02.ts 169,430 chars byte-pass-through + book.ts swap (the apostrophe bug class fixed at source, U+2019); verify-thermo-ch02.ts 33/33 ALL GREEN (the whole-book 5-key distinctness incl.); gates: lint 0, scoped tsc 0 (tsconfig.thermo-ch02.json), pack 813 written (+2 exactly) + lib:check PASS, routes 200 x3, SVG audit 9 figures 0 issues after two at-source label fixes (the state-2 re-seat + the P-axis flip), e2e 96 PASS / 0 FAIL on the PROD-STANDALONE remedy (the dev server OOM-died 3x under the battery; quiz 5/5 LIVE x6 viewports, KaTeX 0, console 0, no overflow 390+1280, dark), coverage 857/857, toc 4023/4023, the VLM sweep 2.2's crops 7/8 CLEAN with the garbled-U+222E defect caught and fixed at source (2.1's adjudication 429-blocked — logged, rides the next fire); RESEARCH DUTY: gate-me + fe-mechanical rows extended with the written ch.2 mapping from the run-7 verbatim banks; cengel-a2-air-heat-capacities + joule-1849-mechanical-equivalent ground banked (three independent A-2 copies; Phil. Trans. 140 (1850) 61-82, 772.692 vs 778.169 ft-lbf/Btu); the adjacent-upgrade pool EXHAUSTED — row-extensions are the duty now (the mht-cet state-cets extension deferred on the image-only PDF + the 429 wall); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun16) + SOURCE_LOG (both copies per the never-fork law) + the pointer -> slot 8 computer-science/dbms ch.1 RE-DERIVE at STATE time (the cs-lane check NAMED; skip -> anatomy ch.3 'The Thorax'); WORK_INVENTORY regenerated; no token anywhere",
+      "filesChanged": 29,
+      "insertions": 11099,
+      "deletions": 5273,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 10,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+<<<<<<< HEAD
+          "add": 21,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 24,
+          "del": 10
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 241,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4861,
+=======
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 15,
+          "del": 18
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 4849,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+          "del": 4840
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+<<<<<<< HEAD
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 21,
+=======
+          "add": 8,
+>>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+<<<<<<< HEAD
+          "add": 234,
+          "del": 373
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 226,
+          "del": 1
+        },
+        {
+          "path": "tsconfig.fm-ch09.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+<<<<<<< HEAD
+=======
+          "add": 391,
+          "del": 397
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/MASTER_PLAN.md",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/part-therm2A.ts",
+          "add": 1068,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/part-therm2B.ts",
+          "add": 948,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/pin_check_thermo2.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/spec-therm2A.md",
+          "add": 150,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/spec-therm2B.md",
+          "add": 148,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/v-therm2A.ts",
+          "add": 196,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch02-wip/v-therm2B.ts",
+          "add": 208,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo2.py",
+          "add": 182,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-svg-overlaps.sh",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_thermo2.sh",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "scripts/backup_strays_run16.py",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-21.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-therm-22.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-thermo2.sh",
+          "add": 95,
+          "del": 0
+        },
+        {
+          "path": "scripts/ship_run16.py",
+          "add": 115,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_thermo2.sh",
+          "add": 57,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-thermo-ch02.ts",
+          "add": 153,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 8,
+          "del": 17
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-02.ts",
+          "add": 2069,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.thermo-ch02.json",
+          "add": 16,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "dd259b5f5e5398fd166fa3ccb25ea56c20a35404",
+      "short": "dd259b5f",
+      "date": "2026-12-12 22:34",
+      "message": "exam-gap RUN 16 push record — c7deda3f..2f49f123 synced first-try (ls-remote == HEAD == 2f49f123); the PAT lived only inside the one-time push URL; no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+=======
+    },
+    {
+      "sha": "20a496d037fb3a4eb37f7c4c0ba42b261231c73f",
+      "short": "20a496d0",
+      "date": "2026-12-12 23:03",
+      "message": "merge: FIRST-SHIPPED-STANDS — the physics RUN 16 + exam-gap RUN 16 lines landed mid-fire; shared ledgers union-resolved (WORKLOG/SOURCE_LOG line-anchored both-blocks-kept; PROGRESS rebuilt as origin's tree + figuresLaneRun37 re-applied; WORK_INVENTORY regenerated on the merged tree)",
+      "filesChanged": 0,
+      "insertions": 0,
+      "deletions": 0,
+      "files": []
+    },
+    {
+      "sha": "5fbc2e9fc0a65f39aaaa9f69f380cc2ec23652bb",
+      "short": "5fbc2e9f",
+      "date": "2026-12-12 23:03",
+      "message": "figures lane: run 37 push record — 73dba2f2..20a496d0 synced (attempt 1 rejected non-ff by the physics+exam-gap landings; FIRST-SHIPPED-STANDS merge, shared ledgers union-resolved, re-gated on the merged tree: pack verify PASS, scoped tsc 0; ls-remote == HEAD == 20a496d0); no token anywhere",
+      "filesChanged": 2,
+      "insertions": 6,
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+<<<<<<< HEAD
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "73dba2f2ea023d429f082ca64dc0f5b98e340352",
+      "short": "73dba2f2",
+      "date": "2026-12-12 22:51",
+      "message": "physics: RUN 16 mid-run bank — mech ch.1 debt paid (e2e 306/0 on the prod-standalone, the KaTeX floor corrected to the honest 11; the VLM capture instrument HEALED, sweeps run) + MECHANICS ch.2 assembled: six seats (2.3/2.R agent-green first-try; 2.1/2.2/2.4/2.5 orchestrator-written after double empty deaths per the ladder), pin engine 95/95 (3 slips + the World H table + R(40) caught pre-prose), harnesses 38x6 ALL GREEN, ch-02.ts 390,945 chars, verify-mech-ch02 83/83 ALL GREEN, book.ts swapped (10 planned remain, fold-out title rides ch.10), two gated rasters (waterarc + ferry, no-watermark gate passed twice over), pack v40 817 written (+6 exactly)",
+      "filesChanged": 53,
+      "insertions": 11434,
+      "deletions": 4341,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/SPEC_CORE.md",
+          "add": 156,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/check-mech203.ts",
+          "add": 139,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/gen_harnesses_mech2.py",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/keph103.txt",
+          "add": 2439,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech201.ts",
+          "add": 331,
+          "del": 1437
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech202.ts",
+          "add": 316,
+          "del": 1262
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech203.ts",
+          "add": 571,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech204.ts",
+          "add": 276,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech205.ts",
+          "add": 333,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/part-mech20R.ts",
+          "add": 596,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/pin_check_mech201.py",
+          "add": 0,
+          "del": 420
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech201.md",
+          "add": 73,
+          "del": 59
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech202.md",
+          "add": 71,
+          "del": 55
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech203.md",
+          "add": 79,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech204.md",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech205.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/spec-mech20R.md",
+          "add": 92,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech201.ts",
+          "add": 101,
+          "del": 497
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech202.ts",
+          "add": 101,
+          "del": 588
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech203.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech204.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech205.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch02-wip/v-mech20R.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech2-1-waterarc.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/mechanics/mech2-4-ferry.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_mech2.py",
+          "add": 419,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-mech2-svg.sh",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-11.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-12.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-12only.sh",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-13.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-14.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-15.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1-1R.page.js",
+          "add": 52,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech1.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-21.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-22.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-23.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-24.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-25.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2-2R.page.js",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech2.sh",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech1_e2e.py",
+          "add": 185,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech2_e2e.py",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_mech2_rasters.py",
+          "add": 54,
+          "del": 0
+        },
+        {
+          "path": "scripts/mech2_key_census.ts",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech2.py",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "scripts/sweep_vlm_mech1.sh",
+          "add": 61,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-mech-ch02.ts",
+          "add": 228,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 7,
+          "del": 23
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/ch-02.ts",
+          "add": 2508,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch02.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
       "sha": "76be72d795dcb3693386894a2dbaf9e155d963be",
       "short": "76be72d7",
       "date": "2026-12-12 22:59",
@@ -169671,14 +170447,26 @@
         }
       ]
 >>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+=======
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 3,
+          "del": 0
+        }
+      ]
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 176,
+    "chaptersWritten": 177,
     "chaptersInProgress": 0,
+<<<<<<< HEAD
     "lessonsWritten": 819,
 <<<<<<< HEAD
     "wordsAuthored": 6195936,
@@ -169696,17 +170484,28 @@
 =======
       "heading": 5487,
 >>>>>>> 44137e4a (physics: RUN 16 run-end — ledgers + pointer: PROGRESS +physicsRun16 (43,950 chapter words, six seats, 95/95 pins, 83/83 verifier, 306/0 e2e x2, the 47-defect audit cycle, two gated rasters); SOURCE_LOG +mech-ch02-ground both copies (keph103 + OpenStax UP1 + LibreTexts + the pin engine as ground); WORKLOG + DETAILED_LOG +the run; the pointer -> RUN 17 mechanics ch.3 'Newton's Laws in Full' whole (the trim/pins/reference/swarm ladder named); WORK_INVENTORY regenerated; final e2e 306/0 on the shipped content; the sweep_vlm_mech2 whitelist entry)
+=======
+    "lessonsWritten": 824,
+    "wordsAuthored": 6233392,
+    "termsDefined": 7936,
+    "quizItems": 4120,
+    "exerciseQuestions": 9070,
+    "blockTotals": {
+      "para": 19362,
+      "callout": 5391,
+      "heading": 5528,
+>>>>>>> c748aa57 (exam-gap RUN 17 run-end: medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — 37,456 words (3.1 'The Wall and the Intercostal Plane' 7,434w engine 93/93 key [0,0,1,4,2]; 3.2 'The Pleural Recess and Its Consequences' 7,363w engine 178/178 key [0,1,2,1,4]; 3.3 'The Mediastinal Map Held' 7,597w engine 94/94 key [0,2,4,0,3]; 3.4 'The Surface Anatomy with the Auscultation Points' 8,365w engine 92/92 via the RESUMED relaunch on staged remains key [0,4,0,2,1]; 3.5 'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)' 6,697w engine 91/91 key [1,0,0,3,4] — the coverage-census lesson shipped with the verbatim planned title) — step-0 pull-first: 0 ahead/143 behind, 460 strays backed up zero-loss, reset --hard to 5fbc2e9f; the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application — the statistics ch.2 E2E-grid rider debt ALREADY PAID in run 10); the slot-8 DBMS skip carried on the cs-lane collision (DBMS paused 3 of 10, ch.4 the cs lane's resumption step, algorithms book active) — the queue head anatomy ch.3 took the fire per run 16's pre-named skip target — pin_check_anat301 82/82 GREEN pre-prose (the KEYS LAW EVOLVED: the all-120-permutations pool EXHAUSTED at 505 live keys — the five keys are NEAR-PERMUTATIONS library-fresh with the cs lane's in-flight alg-1 keys excluded by foresight); five-seat swarm in one message (A/B/C/E green first-try; seat D context-dead once, relaunched RESUMED on its staged remains); assemble_anat3.py -> ch-03.ts 395,511 bytes + book.ts swap (the strip-import law widened to the { Lesson, Block } form, Block imported at chapter head); verify-anat-ch03 95/95 ALL GREEN; gates: lint 0, tsc 0 repo-wide, pack v2 824 written (+5 exactly) + lib:check PASS after freeing the 1.4 GB dev-server OOM hog by PID, routes 200 x5 on the PROD-STANDALONE remedy (the dev server OOM-died on the 3.5 route), coverage 857/857, toc 4023/4023, e2e-anat3 225 PASS / 0 FAIL (quiz 5/5 LIVE x5 keys x desktop-1280/mobile-390/dark, KaTeX 0, console 0, overflow 0); THE SVG-AUDIT DEBT recorded honestly (31 findings across 9 of the 23 SVGs — the run-13 precedent: the next fire pays it FIRST at source in the part files, then re-assembles and re-audits to 0); RESEARCH DUTY: fmge + usmle-step1 rows extended with the written ch.3 mapping (the run-15/16 class) + the veterinary core-syllabus sources banked (Gummery 2023 PMC10734647, the VCI MSVE-2016 frame); ledgers WORKLOG + DETAILED_LOG + PROGRESS (+examGapRun17) + SOURCE_LOG (both copies) + the pointer -> slot 4 economics-commerce/microeconomics (the queue emptied — anatomy ch.3 closed, the stale thermo entry dropped) + WORK_INVENTORY regenerated; no token anywhere)
       "list": 846,
-      "terms": 1174,
+      "terms": 1184,
       "image": 83,
       "equation": 1053,
-      "figure": 2636,
-      "derivation": 1363,
-      "table": 1825,
-      "example": 3203,
-      "quiz": 819,
-      "exercises": 823,
-      "formula": 2447,
+      "figure": 2658,
+      "derivation": 1372,
+      "table": 1835,
+      "example": 3212,
+      "quiz": 824,
+      "exercises": 828,
+      "formula": 2458,
       "algorithm": 529,
       "glossary": 2,
       "definition": 2

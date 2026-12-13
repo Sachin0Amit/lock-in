@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-13 (RUN 16: rotation slot 7's second visit — engineering/thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 — 16,361 chapter words; the eng-lane collision check NEGATIVE at STATE time (they hold engineering-mechanics ch.5's 5.3/5.4 wave); the statistics ch.2 E2E-grid rider debt found ALREADY PAID (run 10's 144/144 + the VLM sweep audits) — the payload's stale RUN 3 shape superseded by the pointer (the run-5 precedent, sixth application); pointer -> slot 8 computer-science/dbms re-derive at STATE time)",
+ "updated": "2026-12-13 (run 17, the 555249 fire: rotation slot 3's second visit — medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application); the slot-8 DBMS current SKIPPED at STATE time on the cs-lane collision (the cs pointer pauses DBMS at 3 of 10 with ch.4 its named resumption step and runs the algorithms book per its RUN 65) exactly as run 16's run-end pre-named — the queue head anatomy ch.3 took the fire; five-seat swarm A/B/C/E green first-try, seat D relaunched RESUMED on its staged remains (the @@TAIL@@ marker the only gap) per the amendment-5 ladder; 37,456 chapter words; the five quiz keys NEAR-PERMUTATION library-fresh (the all-120-permutations pool exhausted at 505 live keys — the cs run-65 precedent — with the cs lane's in-flight alg-1 keys excluded by foresight); pack v2 824 written (+5 exactly); the pointer -> slot 4 economics-commerce/microeconomics)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -85,32 +85,15 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "database-management-systems",
+  "book": "microeconomics",
   "chapter": 1,
-  "title": "(re-derive at STATE time — the cs lane authors the DBMS book themselves; CS RUN 44 pointed at ch.2 'The Relational Model' per the queue note)",
-  "discipline": "computer-science (rotation slot 8)",
-  "why": "SKIPPED in run 8 on the STATE-time collision; rejoins its place next cycle per the allSubjectsLaw — the collision check re-runs then, and if the cs lane has closed ch.1-ch.2 the slot re-derives to the next UNWRITTEN DBMS chapter NOT in the cs lane's plan, or skips again",
-  "plannedLessons": "per src/data/library/books/computer-science/database-management-systems/book.ts's plan at STATE time (assemble_thermo2.py + verify-thermo-ch02.ts are the established harnesses)",
+  "title": "(re-derive at STATE time from src/data/library/books/economics-commerce/microeconomics/book.ts plan)",
+  "discipline": "economics-commerce (rotation slot 4)",
+  "why": "slot 4 opens its first exam-gap visit next fire per the allSubjectsLaw; the microeconomics book is unwritten by this lane (check the shelf plan at STATE time; no dedicated econ lane exists — zero sibling risk)",
+  "plannedLessons": "per src/data/library/books/economics-commerce/microeconomics/book.ts's plan at STATE time",
   "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (the cs lane's pointer re-read FIRST; skip-and-log on any collision) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm -> assemble_<book>.py on the assemble_pol2/thermo2 pattern -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh now carries the therm- routes (run 16)."
  },
- "queue": [
-  {
-   "rotationSlot": 3,
-   "discipline": "medical-sciences",
-   "book": "anatomy",
-   "chapter": 3,
-   "title": "The Thorax (see the book plan)",
-   "note": "NEET PG/USMLE ground - no dedicated medical lane; the anatomy book advances (ch.2 The Upper Limb closed in run 12)"
-  },
-  {
-   "rotationSlot": 7,
-   "discipline": "engineering",
-   "book": "thermodynamics",
-   "chapter": 2,
-   "title": "The First Law for Closed Systems",
-   "note": "the thermo book advances (ch.1 closed in run 7); eng-lane collision check at STATE time (they remain on engineering-mechanics)"
-  }
- ],
+ "queue": [],
  "enrichmentQueue": [
   "the written-coverage census upkeep: after every authored unit, re-run the registry coverage maps against the written-lesson set and record which exams' topics still lack a written owner (the rotation is re-derived from it at cycle boundaries)",
   "pre-written-lesson exam corners: where a written lesson's exam callout cites an exam whose scope moved (syllabus changes), update the callout add-only",

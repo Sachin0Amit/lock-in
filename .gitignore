@@ -1553,6 +1553,15 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-anat-22.page.js
 !/scripts/e2e-anat-23.page.js
 !/scripts/e2e-anat-24.page.js
+# exam-gap lane run 17 (anatomy ch.3, the 555249 fire) — whitelisted 2026-12-13
+!/scripts/assemble_anat3.py
+!/scripts/verify-anat-ch03.ts
+!/scripts/e2e-anat3.sh
+!/scripts/e2e-anat-31.page.js
+!/scripts/e2e-anat-32.page.js
+!/scripts/e2e-anat-33.page.js
+!/scripts/e2e-anat-34.page.js
+!/scripts/e2e-anat-35.page.js
 !/scripts/scan_cs50.py
 !/scripts/assemble_cs50.py
 !/scripts/verify-cs-jav-ch05.ts

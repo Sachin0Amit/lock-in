@@ -3,10 +3,11 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Anatomy — the first book of the Medical Sciences shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane run 12, 2026-12-11) — ch.1 'The
- * Language and the Planes' + ch.2 'The Upper Limb' COMPLETE (8 written
- * lessons in 2 written chapters); chapters 3-8 planned. Lesson ids use
- * the `anat-` prefix (verified unused across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane run 17, 2026-12-13) — ch.1 'The
+ * Language and the Planes' + ch.2 'The Upper Limb' + ch.3 'The Thorax'
+ * COMPLETE (13 written lessons in 3 written chapters); chapters 4-8
+ * planned. Lesson ids use the `anat-` prefix (verified unused across
+ * all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Anatomy owns the human regional-and-clinical register. The general-and-comparative architecture belongs to the biology shelf’s animal-anatomy (the sibling views — the general there, the human clinic here); the embryology’s full arc to developmental-biology with the congenital-abnormality register priced here for the clinic; the physiology belongs to medical-physiology; the histology to histology; the NEET-and-FMGE lines are priced here.
  *
@@ -17,26 +18,12 @@ import type { Book, Chapter } from '../../../types'
  */
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
+import { chapter3 } from './ch-03'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
-  {
-    number: 3,
-    slug: 'thorax',
-    title: 'The Thorax',
-    summary:
-      'The chest\u2019s register: the thoracic wall\u2019s cage-and-muscles with the intercostal space\u2019s neurovascular plane (the V-A-N honesty); the breast\u2019s clinical anatomy (the quadrant map, the lymphatic drainage with the metastatic route); the pleural cavities with the costodiaphragmatic recess and the pneumothorax-and-effusion consequence; the mediastinal map (the superior-and-inferior divisions, the thymus, the trachea-and-oesophagus); the heart\u2019s surface anatomy (the borders on the chest film, the valve-and-auscultation points with the radiological correlate); the lungs\u2019 lobes-and-segments (the bronchopulmonary segments priced as the surgical unit); and the diaphragm\u2019s openings (the T8-T12 honesty fixed by drill).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Wall and the Intercostal Plane',
-      'The Pleural Recess and Its Consequences',
-      'The Mediastinal Map Held',
-      'The Surface Anatomy with the Auscultation Points',
-      'Veterinary Anatomy (Gross Anatomy, Histology And Embryology, Splanchnology)',
-    ],
-  },
+  chapter3,
   {
     number: 4,
     slug: 'abdomen-pelvis',
