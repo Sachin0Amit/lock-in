@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 10:32:05 (Asia/Kolkata)",
+  "generated": "2026-12-13 15:26:27 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -91945,13 +91945,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 658,
-      "totalLines": 675394,
+      "totalLines": 675674,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
-        "src/components/library (reader platform)": 8598,
+        "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 630771,
+        "src/data/library (content model + books)": 630779,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -91962,7 +91962,7 @@
         },
         {
           "file": "sticky-layer.tsx",
-          "lines": 1336
+          "lines": 1608
         },
         {
           "file": "blocks.tsx",
@@ -92187,12 +92187,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -171221,6 +171583,195 @@
           "path": "WORKLOG.md",
           "add": 1,
           "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "b492b418a30b8ce8e6ac8f4fdd80ad770f5183a8",
+      "short": "b492b418",
+      "date": "2026-12-13 05:05",
+      "message": "figures lane: run 38 — 9.1 VLM rider debt paid (12/12 effective PASS, 3 dark flags refuted by source); fm-the-metric-system 9.2 enriched (27th consecutive clean Pass A 3/3 DOM 0; PASS B raster decimal-counts diorama after 3 scene rejects, slot 3, style-split documented; PASS C +6 solution SVGs all DOM 0 first pass — rail/stations/bottle/truck/witness/place-value, 3 VLM PASS both modes + 3 claims refuted by computed source; verify-fm-92-values 30/30; pack 832 verify PASS; E2E quiz 5/5 LIVE x3, KaTeX 0, overflow 0, console 0; raster nw probe environmental per 8.2 control, compensating evidence banked; ledgers + pointer -> 9.3, styleCursor 4; SOURCE_LOG debris line repaired)",
+      "filesChanged": 17,
+      "insertions": 1061,
+      "deletions": 391,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 16,
+          "del": 9
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 151,
+          "del": 4
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 1
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 112,
+          "del": 376
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-9-2-decimal-counts.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_fm91_rider.sh",
+          "add": 29,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_fm92.sh",
+          "add": 27,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_fm92b.sh",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-92.page.js",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm-92.sh",
+          "add": 67,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fm92-burst.page.js",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fm92_body_raster.py",
+          "add": 36,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fm92_solution_figures.py",
+          "add": 232,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-fm-92-values.py",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 167,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "52637785f091c70e27d6f098217c652aa903c85b",
+      "short": "52637785",
+      "date": "2026-12-13 05:05",
+      "message": "figures lane: run 38 push record",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "062fb164e1ad8671178f23d1e1ba1c7906d19620",
+      "short": "062fb164",
+      "date": "2026-12-13 05:05",
+      "message": "figures lane: run 38 sync verified — 52637785",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "08f00b8f84f01f78b04610d80c0a59b445c32916",
+      "short": "08f00b8f",
+      "date": "2026-12-13 05:09",
+      "message": "library: sticky notes fold engine REBUILT FROM SCRATCH — the owner's complaints become four signals (owner directive 2026-12-13: 'it does not minimizes automaticaly when i click my mouse elses where or when i am done pasting or reading it should minimize autmatically then and there only in small dot icon and when i hover over it it should open there only to show all the things'): CLICK-AWAY folds every open card on any pointerdown outside cards+pins (the blur-only law it replaces never fired on plain page text — unfocusable, so the contenteditable kept focus and the card hung open); SCROLL folds on the reader's own wheel/scroll-keys (the shipped fold had no scroll rule at all) while programmatic scrolls (the panel Jump's smooth scrollIntoView) never fold; POINTER-FAR is an rAF far-sweep whose probe is ground truth — it cures the hover-chain staleness where the unfolded card never enters the browser's hover chain (the pin it replaced detached under the stationary pointer, so the card's pointerout never fires) by overriding the stale presence flag past a 64px margin; DONE-EDITING is the edit pin — input fresher than 3s holds a focused card open with the pointer anywhere, and the re-arming quiet-check folds it exactly 3s after the last keystroke/paste, no blur needed. Only the note's own birth mount focuses the pad (a ref permit consumed at birth — an unfold-by-hover never steals focus). Every fold settles first: the pad flushes to the store, an EMPTY note is erased (the no-litter law). Tap 4s + Jump 5s leases backstop the no-signal paths; the jump flashes the card via double-rAF once it mounts. Gates: scoped tsc 0, eslint 0/0, prod build PASS; e2e-sticky-fold.sh REBUILT 20/20 (click-away on non-focusable text folds to the pin AT THE SAME SPOT; fresh typing survives pointer-far with focus held, then folds 3s after the last input; the pad's own caret keys never fold; a wheel folds then and there; PageDown minimises even an ENGAGED card; empty-note click-away erase; the jump lease); e2e-sticky-leave.sh 8/8 (its mouse-on-pin eval carried an unbalanced-quote syntax error since the previous session — the fold was working, the test wasn't; slate-clear preamble added so batteries stop polluting each other's localStorage); e2e-sticky-notes.sh 33/33 re-based onto the fold law (reload greets pins, hover-open before asserting; C9/C10/C14 count chips+cards and read the store). All 61 checks green on the prod-standalone server",
+      "filesChanged": 10,
+      "insertions": 567,
+      "deletions": 181,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "download/02-click-away-pin.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/03-hover-open.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-dropped-image.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-fresh-typed.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "download/sticky-notes-image-pasted.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-sticky-fold.sh",
+          "add": 113,
+          "del": 35
+        },
+        {
+          "path": "scripts/e2e-sticky-leave.sh",
+          "add": 15,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-sticky-notes.sh",
+          "add": 18,
+          "del": 9
+        },
+        {
+          "path": "src/components/library/sticky-layer.tsx",
+          "add": 408,
+          "del": 136
         }
       ]
     }

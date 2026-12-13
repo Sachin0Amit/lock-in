@@ -5,7 +5,7 @@ r.hasBody = !!body;
 
 var quizSection = Array.prototype.slice
   .call(document.querySelectorAll('section'))
-  .find(function (s) { return /check the duel|check yourself|self-check/i.test((s.querySelector('header') || {}).textContent || ''); });
+  .find(function (s) { return /check the .*5 questions|check the duel|check yourself|self-check/i.test((s.querySelector('header') || {}).textContent || ''); });
 
 var intended = [0, 2, 3, 1, 3];
 var clicked = 0;

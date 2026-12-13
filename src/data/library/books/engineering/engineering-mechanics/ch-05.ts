@@ -85,7 +85,7 @@ const mech5AHatch = (x1: number, y1: number, x2: number, y2: number, color = c51
   return out.join('')
 }
 /* axis-aligned dimension line with end ticks and a clear label */
-const mech5ADim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c51.mid, size = 10.5): string => {
+const mech5ADim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c51.mid, size = 10.5, side: 'right' | 'left' = 'right', dy = 0): string => {
   const hor = Math.abs(y2 - y1) < 0.5
   const t = 6
   const ticks = hor
@@ -94,7 +94,9 @@ const mech5ADim = (x1: number, y1: number, x2: number, y2: number, label: string
   const line = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.2"/>`
   const txt = hor
     ? mech5ATxt((x1 + x2) / 2, y1 - 6, label, size, color)
-    : mech5ATxt(x1 + 8, (y1 + y2) / 2 + 4, label, size, color, 'start')
+    : side === 'left'
+      ? mech5ATxt(x1 - 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'end')
+      : mech5ATxt(x1 + 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'start')
   return line + ticks + txt
 }
 /* amendment-16 badge: light disc, dark ink, the colour on the ring (r = 11 >= 10.5) */
@@ -122,18 +124,18 @@ const mech5AF1 = (): string => {
   b.push(mech5ARect(346, 108, 48, 272, c51.panel, c51.ink, 2))   /* web 30 × 170 */
   b.push(mech5ARect(210, 60, 320, 48, c51.panel, c51.ink, 2))    /* flange 200 × 30 */
   b.push(mech5ABadge(370, 84, '1', c51.amber))                   /* flange centroid at 185 */
-  b.push(mech5APill(392, 88, 'A₁ = 6000 mm², ȳ₁ = 185 mm', c51.amber))
+  b.push(mech5APill(420, 28, 'A₁ = 6000 mm², ȳ₁ = 185 mm', c51.amber))
   b.push(mech5ABadge(370, 244, '2', c51.amber))                  /* web centroid at 85 */
   b.push(mech5APill(394, 250, 'A₂ = 5100 mm², ȳ₂ = 85 mm', c51.amber))
   /* the composite centroid axis at 380 − 139.054054×1.6 = 157.5 */
   b.push(mech5ALine(150, 157.5, 590, 157.5, c51.teal, 2, '7 5'))
   b.push(mech5ADot(370, 157.5, c51.teal, 5))
-  b.push(mech5APill(58, 162, 'ȳ = 139.054054 mm', c51.teal, c51.tealInk))
-  b.push(mech5ABadge(150, 157.5, '3', c51.teal))
+  b.push(mech5APill(58, 136, 'ȳ = 139.054054 mm', c51.teal, c51.tealInk))
+  b.push(mech5ABadge(136, 157.5, '3', c51.teal))
   /* dimensions true to scale */
   b.push(mech5ADim(210, 44, 530, 44, '200 mm'))
   b.push(mech5ADim(560, 60, 560, 108, '30 mm'))
-  b.push(mech5ADim(322, 108, 322, 380, '170 mm'))
+  b.push(mech5ADim(322, 108, 322, 380, '170 mm', c51.mid, 10.5, 'left'))
   b.push(mech5ATxt(370, 418, 'x̄ = 0 by the mirror law — every part straddles the vertical axis of symmetry', 11.5, c51.ink, 'middle', '600'))
   return mech5ASvg(740, 440, 'The T-section composite plate: flange 200 by 30 millimetres on a web 30 by 170, areas 6000 and 5100 square millimetres, centroid 139.054054 millimetres above the base, x-bar zero by the mirror law', b.join(''))
 }
@@ -163,9 +165,9 @@ const mech5AF2 = (): string => {
   b.push(mech5ALine(514, 240, 706, 240, c51.mid, 1.4, '4 4'))
   b.push(mech5ADot(610, 182.7, c51.orange, 5))
   b.push(mech5ALine(610, 240, 610, 182.7, c51.orange, 1.4, '4 3'))
-  b.push(mech5ATxt(610, 118, 'ȳ = 2r/π = 63.661977 mm', 11.5, c51.orange, 'middle', '700'))
-  b.push(mech5ATxt(610, 136, 'L = πr = 314.159265 mm', 11.5, c51.ink, 'middle', '700'))
-  b.push(mech5ATxt(610, 154, 'r = 100 (drawn 0.9×)', 10.5, c51.mid, 'middle'))
+  b.push(mech5ATxt(610, 96, 'ȳ = 2r/π = 63.661977 mm', 11.5, c51.orange, 'middle', '700'))
+  b.push(mech5ATxt(610, 114, 'L = πr = 314.159265 mm', 11.5, c51.ink, 'middle', '700'))
+  b.push(mech5ATxt(610, 132, 'r = 100 (drawn 0.9×)', 10.5, c51.mid, 'middle'))
   b.push(mech5ATxt(610, 264, 'semicircular ARC', 11, c51.ink, 'middle', '700'))
   b.push(mech5ATxt(370, 296, 'the two registers: AREAS put the centroid 4r/(3π) above the flat, ARCS put it 2r/π above the centre — never mix them', 11.5, c51.ink, 'middle', '600'))
   return mech5ASvg(740, 310, 'The two standard centroid registers side by side: the semicircle area 5654.866776 square millimetres with centroid 25.464791 above the flat, the quarter-circle area with centroid 33.953055, and the semicircular arc with centroid 63.661977 above its centre', b.join(''))
@@ -204,7 +206,7 @@ const mech5AF4 = (): string => {
   /* the removed 60×60 ghost, top-left */
   b.push(mech5ARect(120, 92, 132, 132, c51.white, c51.red, 1.6))
   b.push(mech5ALine(120, 92, 252, 224, c51.red, 1.4, '6 5'))
-  b.push(mech5ATxt(186, 118, 'the 60 × 60 cut: 3600 mm² gone', 10.5, c51.red, 'middle', '600'))
+  b.push(mech5ATxt(186, 84, 'the 60 × 60 cut: 3600 mm² gone', 10.5, c51.red, 'middle', '600'))
   /* part centroids: A1 (45,15), A2 (75,60); whole (57,33) */
   b.push(mech5ADot(219, 257, c51.amber, 4.5))
   b.push(mech5ADot(285, 158, c51.amber, 4.5))
@@ -215,7 +217,7 @@ const mech5AF4 = (): string => {
   b.push(mech5APill(330, 160, 'route 2 — whole − cut', c51.green))
   b.push(mech5APill(330, 250, 'both land on x̄ = 57, ȳ = 33', c51.green, c51.tealInk))
   b.push(mech5ATxt(219, 312, 'A₁ = 2700 mm² at (45, 15)', 11, c51.ink, 'middle', '600'))
-  b.push(mech5ATxt(292, 76, 'A₂ = 1800 mm² at (75, 60)', 11, c51.ink, 'middle', '600'))
+  b.push(mech5ATxt(390, 76, 'A₂ = 1800 mm² at (75, 60)', 11, c51.ink, 'middle', '600'))
   b.push(mech5ADim(120, 66, 318, 66, '90 mm'))
   b.push(mech5ATxt(370, 330, 'two honest routes, one answer — the cheapest error-check in statics: if they disagree, hunt the sign', 11.5, c51.ink, 'middle', '600'))
   return mech5ASvg(740, 348, 'The L-section two-route audit: 90 by 90 outer square with the 60 by 60 cut at the top left, area 4500 square millimetres, part-sum and whole-minus-cut routes both giving x-bar 57 and y-bar 33 millimetres', b.join(''))
@@ -254,7 +256,7 @@ const mech5AF6 = (): string => {
   b.push(mech5ARect(416, 60, 72, 216, c51.panel, c51.ink, 2))    /* right web 40 × 120 */
   b.push(mech5ALine(160, 213, 520, 213, c51.teal, 2, '7 5'))
   b.push(mech5ADot(344, 213, c51.teal, 5))
-  b.push(mech5APill(28, 218, 'ȳ = 65 mm, A = 14400 mm²', c51.teal, c51.tealInk))
+  b.push(mech5APill(28, 196, 'ȳ = 65 mm, A = 14400 mm²', c51.teal, c51.tealInk))
   b.push(mech5ADot(236, 168, c51.amber, 4.5))
   b.push(mech5ADot(452, 168, c51.amber, 4.5))
   b.push(mech5ADot(344, 303, c51.amber, 4.5))
@@ -744,13 +746,13 @@ const mech5BF1 = (): string => {
   const ybA = (2 * r / Math.PI) * s /* 63.661977 mm -> px */
   b.push(mech5BDot(axL + ybA, cyL - ybA, c52.amber, 4.5))
   b.push(mech5BArrow(axL + 4, cyL - 34, axL + ybA - 6, cyL - ybA + 2, c52.amber, 1.8))
-  b.push(mech5BTxt(axL + 30, cyL - 62, '\u0233 = 2r/\u03c0 = 63.661977', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(axL + 85, cyL - 62, '\u0233 = 2r/\u03c0 = 63.661977', 11.5, c52.amber, 'start', '700'))
   b.push(mech5BCirc(axL, cyL, r * s, 'none', c52.faint, 1.3, '4 5'))
   b.push(mech5BArrow(axL - 26, cyL - 60, axL - 10, cyL - 78, c52.orange, 1.8))
   b.push(mech5BTxt(axL - 34, cyL - 84, 'revolve', 11, c52.orange, 'end'))
   b.push(mech5BTxt(axL, 60, 'T1 \u2014 the curve sweeps a SURFACE', 12.5, c52.ink, 'middle', '700'))
   b.push(mech5BTxt(axL, 82, 'L = \u03c0r/2 = 157.079633 mm', 11.5, c52.teal, 'middle', '600'))
-  b.push(mech5BTxt(axL, 430, 'A = 2\u03c0\u00b7\u0233\u00b7L = 62831.853072 mm\u00b2 = 2\u03c0r\u00b2', 12, c52.ink, 'middle', '600'))
+  b.push(mech5BTxt(axL, 446, 'A = 2\u03c0\u00b7\u0233\u00b7L = 62831.853072 mm\u00b2 = 2\u03c0r\u00b2', 12, c52.ink, 'middle', '600'))
   /* RIGHT panel — T2 volume: the quarter AREA (A = pi r squared over 4 = 7853.981634) about the same axis */
   b.push(mech5BLine(axR, 90, axR, 396, c52.tealInk, 2, '7 5'))
   b.push(mech5BPoly(`${axR},${cyR} ${axR},${cyR - r * s} ${axR + r * s},${cyR}`, c52.panel, c52.ink, 2))
@@ -758,7 +760,7 @@ const mech5BF1 = (): string => {
   const ybV = (4 * r / (3 * Math.PI)) * s /* 42.441318 mm -> px */
   b.push(mech5BDot(axR + ybV, cyR - ybV, c52.amber, 4.5))
   b.push(mech5BArrow(axR + 4, cyR - 30, axR + ybV - 5, cyR - ybV + 2, c52.amber, 1.8))
-  b.push(mech5BTxt(axR + 26, cyR - 58, '\u0233 = 4r/3\u03c0 = 42.441318', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(axR + 88, cyR - 58, '\u0233 = 4r/3\u03c0 = 42.441318', 11.5, c52.amber, 'start', '700'))
   b.push(mech5BArrow(axR - 26, cyR - 60, axR - 10, cyR - 78, c52.orange, 1.8))
   b.push(mech5BTxt(axR - 34, cyR - 84, 'revolve', 11, c52.orange, 'end'))
   b.push(mech5BTxt(axR, 60, 'T2 \u2014 the area sweeps a VOLUME', 12.5, c52.ink, 'middle', '700'))
@@ -785,11 +787,12 @@ const mech5BF2 = (): string => {
   b.push(mech5BArrow(ax, cy - 44, cx - r * s + 4, cy - 44, c52.amber, 1.8))
   b.push(mech5BTxt((ax + cx - r * s) / 2 + 6, cy - 56, 'R = 120', 11.5, c52.amber, 'middle', '700'))
   b.push(mech5BArrow(cx, cy, cx + r * s * Math.cos(Math.PI / 4), cy - r * s * Math.sin(Math.PI / 4), c52.ink, 1.6))
-  b.push(mech5BTxt(cx + 34, cy - 44, 'r = 50', 11.5, c52.ink, 'start', '700'))
+  b.push(mech5BLine(516, 166, cx + r * s * Math.cos(Math.PI / 4) + 4, cy - r * s * Math.sin(Math.PI / 4) - 2, c52.ink, 1.2, '3 3'))
+  b.push(mech5BTxt(520, 166, 'r = 50', 11.5, c52.ink, 'start', '700'))
   b.push(mech5BDot(cx, cy, c52.amber, 4.5))
-  b.push(mech5BTxt(ax, 60, 'the generating circle rides at \u0233 = R = 120 from the axis', 12.5, c52.ink, 'middle', '700'))
-  b.push(mech5BTxt(370, 400, 'V = 2\u03c0\u00b7\u0233\u00b7A_gen = 2\u03c0\u00b7120\u00b77853.981634 = 5921762.639635 mm\u00b3', 12, c52.ink, 'middle', '600'))
-  b.push(mech5BTxt(370, 420, 'A = 2\u03c0\u00b7\u0233\u00b7L_gen = 2\u03c0\u00b7120\u00b7314.159265 = 236870.505585 mm\u00b2', 12, c52.teal, 'middle', '600'))
+  b.push(mech5BTxt(ax, 20, 'the generating circle rides at \u0233 = R = 120 from the axis', 12.5, c52.ink, 'middle', '700'))
+  b.push(mech5BTxt(370, 406, 'V = 2\u03c0\u00b7\u0233\u00b7A_gen = 2\u03c0\u00b7120\u00b77853.981634 = 5921762.639635 mm\u00b3', 12, c52.ink, 'middle', '600'))
+  b.push(mech5BTxt(370, 426, 'A = 2\u03c0\u00b7\u0233\u00b7L_gen = 2\u03c0\u00b7120\u00b7314.159265 = 236870.505585 mm\u00b2', 12, c52.teal, 'middle', '600'))
   return mech5BSvg(740, 440, 'The torus generation: a circle of radius 50 millimetres centred 120 millimetres from the axis of revolution sweeps the ring, volume 5921762.639635 cubic millimetres and surface 236870.505585 square millimetres', b.join(''))
 }
 
@@ -809,9 +812,9 @@ const mech5BF3 = (): string => {
   const gx = ax + (rLeg / 3) * s /* 45 px */, gy = y0 + (2 * axLeg / 3) * s /* y0+120 px */
   b.push(mech5BDot(gx, gy, c52.amber, 4.5))
   b.push(mech5BArrow(ax + 4, gy - 24, gx - 5, gy - 4, c52.amber, 1.8))
-  b.push(mech5BTxt(ax + 14, gy - 40, '\u0233 = r/3 = 30 from the axis', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(ax + 68, gy - 40, '\u0233 = r/3 = 30 from the axis', 11.5, c52.amber, 'start', '700'))
   /* the leg labels */
-  b.push(mech5BTxt(ax - 12, y0 + H / 2, 'axis-leg 120', 11.5, c52.tealInk, 'end', '700'))
+  b.push(mech5BTxt(ax - 72, y0 + H / 2, 'axis-leg 120', 11.5, c52.tealInk, 'end', '700'))
   b.push(mech5BTxt(ax + W / 2, y0 + H + 22, 'radius-leg 90', 11.5, c52.teal, 'middle', '700'))
   b.push(mech5BTxt(370, 64, 'revolve the triangle about its axis-leg: the cone', 12.5, c52.ink, 'middle', '700'))
   b.push(mech5BTxt(370, 430, 'V = 2\u03c0\u00b730\u00b75400 = 1017876.019763 mm\u00b3 = (1/3)\u03c0\u00b790\u00b2\u00b7120 exactly', 12, c52.ink, 'middle', '600'))
@@ -868,8 +871,8 @@ const mech5BF5 = (): string => {
   b.push(mech5BDot(g2, yB - hn / 3, c52.orange, 4.5))
   b.push(mech5BArrow(ax + 4, yT + 24, g1 - 5, yT + hc / 2 - 4, c52.amber, 1.8))
   b.push(mech5BArrow(ax + 4, yM + 40, g2 - 5, yB - hn / 3 - 4, c52.orange, 1.8))
-  b.push(mech5BTxt(g1 + 12, yT + 20, '\u0233 = r/2 = 15', 11.5, c52.amber, 'start', '700'))
-  b.push(mech5BTxt(g2 + 12, yM + 26, '\u0233 = r/3 = 10', 11.5, c52.orange, 'start', '700'))
+  b.push(mech5BTxt(g1 + 38, yT + 20, '\u0233 = r/2 = 15', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(g2 + 76, yM + 26, '\u0233 = r/3 = 10', 11.5, c52.orange, 'start', '700'))
   /* badges carry the split bookkeeping */
   b.push(mech5BBadge(430, 128, '1', c52.amber))
   b.push(mech5BTxt(452, 124, 'cylinder: A = 80\u00d730/2 = 1200, V = 2\u03c0\u00b715\u00b71200', 11.5, c52.ink, 'start'))
@@ -896,8 +899,8 @@ const mech5BF6 = (): string => {
   /* the arc centroid: (2r/pi, 2r/pi) from the circle centre = 76.394373 mm from the axis */
   const g = (2 * r / Math.PI) * s /* 64.94 px */
   b.push(mech5BDot(ax + g, cy - g, c52.amber, 4.5))
-  b.push(mech5BArrow(ax + 4, cy - 34, ax + g - 6, cy - g + 2, c52.amber, 1.8))
-  b.push(mech5BTxt(ax + 18, cy - 56, '\u0233 = 2r/\u03c0 = 76.394373', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BArrow(ax + 24, cy - 108, ax + g - 6, cy - g + 2, c52.amber, 1.8))
+  b.push(mech5BTxt(ax + 20, cy - 120, '\u0233 = 2r/\u03c0 = 76.394373', 11.5, c52.amber, 'start', '700'))
   b.push(mech5BArrow(ax - 26, cy - 74, ax - 10, cy - 92, c52.orange, 1.8))
   b.push(mech5BTxt(ax - 34, cy - 98, 'revolve the arc pole-to-equator', 11, c52.orange, 'end'))
   b.push(mech5BTxt(430, 130, 'L = \u03c0r/2 = 188.495559 mm', 11.5, c52.teal, 'start', '700'))
@@ -924,9 +927,9 @@ const mech5BExRim = (): string => {
   const gx = ax + (25 / 3) * s, gy = cy - (80 / 3) * s
   b.push(mech5BDot(gx, gy, c52.amber, 4.5))
   b.push(mech5BArrow(ax + 4, gy - 26, gx - 5, gy - 4, c52.amber, 1.8))
-  b.push(mech5BTxt(ax + 14, gy - 42, '\u0233 = 25/3 = 8.333333', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(ax + 34, gy - 42, '\u0233 = 25/3 = 8.333333', 11.5, c52.amber, 'start', '700'))
   b.push(mech5BTxt(ax + W / 2 + 14, cy + 22, 'radial 25', 11.5, c52.teal, 'middle', '700'))
-  b.push(mech5BTxt(ax - 12, cy - H / 2, 'axial 80', 11.5, c52.tealInk, 'end', '700'))
+  b.push(mech5BTxt(ax - 27, cy - H / 2, 'axial 80', 11.5, c52.tealInk, 'end', '700'))
   b.push(mech5BTxt(320, 66, 'the E7 rim: one triangle, one centroid, one ring of metal', 12.5, c52.ink, 'middle', '700'))
   b.push(mech5BTxt(320, 396, 'A = 80\u00d725/2 = 1000 mm\u00b2, V = 2\u03c0\u00b7(25/3)\u00b71000 = 52359.877560 mm\u00b3', 12, c52.ink, 'middle', '600'))
   return mech5BSvg(640, 420, 'The E7 flywheel rim solution: a right triangle with radial leg 25 and axial leg 80 millimetres revolved about its corner axis, volume 52359.877560 cubic millimetres', b.join(''))
@@ -950,14 +953,14 @@ const mech5BExTank = (): string => {
   b.push(mech5BDot(g2, yM + hn / 3, c52.orange, 4.5))
   b.push(mech5BArrow(ax + 4, yT + 30, g1 - 5, yT + hc / 2 - 4, c52.amber, 1.8))
   b.push(mech5BArrow(ax + 4, yM + 34, g2 - 5, yM + hn / 3 - 4, c52.orange, 1.8))
-  b.push(mech5BTxt(g1 + 12, yT + 24, '\u0233 = 25', 11.5, c52.amber, 'start', '700'))
-  b.push(mech5BTxt(g2 + 12, yM + 22, '\u0233 = 50/3 = 16.666667', 11.5, c52.orange, 'start', '700'))
-  b.push(mech5BBadge(400, 150, '1', c52.amber))
-  b.push(mech5BTxt(422, 146, 'shell: A = 100\u00d750 = 5000, V = 2\u03c0\u00b725\u00b75000', 11.5, c52.ink, 'start'))
-  b.push(mech5BTxt(422, 164, '= 785398.163397 mm\u00b3', 11.5, c52.ink, 'start', '700'))
-  b.push(mech5BBadge(400, 210, '2', c52.orange))
-  b.push(mech5BTxt(422, 206, 'cone: A = 40\u00d750/2 = 1000, V = 2\u03c0\u00b7(50/3)\u00b71000', 11.5, c52.ink, 'start'))
-  b.push(mech5BTxt(422, 224, '= 104719.755120 mm\u00b3', 11.5, c52.orange, 'start', '700'))
+  b.push(mech5BTxt(ax + 79, yT + 24, '\u0233 = 25', 11.5, c52.amber, 'start', '700'))
+  b.push(mech5BTxt(g2 + 62, yM + 22, '\u0233 = 50/3 = 16.666667', 11.5, c52.orange, 'start', '700'))
+  b.push(mech5BBadge(352, 150, '1', c52.amber))
+  b.push(mech5BTxt(374, 146, 'shell: A = 100\u00d750 = 5000, V = 2\u03c0\u00b725\u00b75000', 11.5, c52.ink, 'start'))
+  b.push(mech5BTxt(374, 164, '= 785398.163397 mm\u00b3', 11.5, c52.ink, 'start', '700'))
+  b.push(mech5BBadge(352, 210, '2', c52.orange))
+  b.push(mech5BTxt(374, 206, 'cone: A = 40\u00d750/2 = 1000, V = 2\u03c0\u00b7(50/3)\u00b71000', 11.5, c52.ink, 'start'))
+  b.push(mech5BTxt(374, 224, '= 104719.755120 mm\u00b3', 11.5, c52.orange, 'start', '700'))
   b.push(mech5BPill(510, 262, 'tank 890117.918517 mm\u00b3', c52.teal, 10.5))
   b.push(mech5BTxt(320, 64, 'the E11 tank: shell plus cone bottom, each by its own centroid', 12.5, c52.ink, 'middle', '700'))
   b.push(mech5BTxt(320, 430, 'classic check: \u03c0\u00b750\u00b2\u00b7100 + (1/3)\u03c0\u00b750\u00b2\u00b740 = 890117.918517 mm\u00b3 \u2713', 11.5, c52.mid, 'middle'))
@@ -1338,7 +1341,7 @@ const mech5CArrow = (x1: number, y1: number, x2: number, y2: number, color = c53
   return `<line x1="${x1}" y1="${y1}" x2="${hx}" y2="${hy}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/><polygon points="${x2},${y2} ${p1} ${p2}" fill="${color}"/>`
 }
 /* axis-aligned dimension line with end ticks and a clear label */
-const mech5CDim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c53.mid, size = 10.5): string => {
+const mech5CDim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c53.mid, size = 10.5, side: 'right' | 'left' = 'right', dy = 0): string => {
   const hor = Math.abs(y2 - y1) < 0.5
   const t = 6
   const ticks = hor
@@ -1347,7 +1350,9 @@ const mech5CDim = (x1: number, y1: number, x2: number, y2: number, label: string
   const line = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.2"/>`
   const txt = hor
     ? mech5CTxt((x1 + x2) / 2, y1 - 6, label, size, color)
-    : mech5CTxt(x1 + 8, (y1 + y2) / 2 + 4, label, size, color, 'start')
+    : side === 'left'
+      ? mech5CTxt(x1 - 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'end')
+      : mech5CTxt(x1 + 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'start')
   return line + ticks + txt
 }
 /* amendment-16 badge: light disc, dark ink, the colour on the ring (r = 11 >= 10.5) */
@@ -1381,14 +1386,14 @@ const mech5CF1 = (): string => {
   /* the integration strip at y = 220 (mm-height 80 above the base): 14 px tall */
   b.push(mech5CRect(180, 208, 144, 14, c53.white, c53.teal, 1.6))
   b.push(mech5CHatch(184, 209, 320, 209, c53.teal, 9))
-  b.push(mech5CTxt(252, 219, 'dA = b·dy', 11.5, c53.tealInk))
+  b.push(mech5CTxt(252, 236, 'dA = b·dy', 11.5, c53.tealInk))
   /* the lever arm y from the base axis */
   b.push(mech5CLine(120, 316, 400, 316, c53.ink, 2.5))
   b.push(mech5CArrow(140, 316, 140, 215, c53.amber))
   b.push(mech5CTxt(148, 268, 'y', 13, c53.amber, 'start', '700'))
   b.push(mech5CDot(140, 316, c53.ink, 3))
   b.push(mech5CBadge(252, 132, '1', c53.amber))
-  b.push(mech5CPill(272, 136, 'every strip votes y²', c53.amber))
+  b.push(mech5CPill(150, 70, 'every strip votes y²', c53.amber))
   b.push(mech5CDim(324, 84, 468, 84, 'b = 120 mm'))
   b.push(mech5CDim(488, 100, 488, 316, 'h = 180 mm'))
   b.push(mech5CTxt(370, 360, 'Ix = ∫ y² dA — the strip at height y contributes y²·b·dy; integrate y from 0 to h', 11.5, c53.ink, 'middle', '600'))
@@ -1423,19 +1428,19 @@ const mech5CF3 = (): string => {
   b.push(mech5CRect(346, 108, 48, 272, c53.panel, c53.ink, 2))
   b.push(mech5CRect(210, 60, 320, 48, c53.panel, c53.ink, 2))
   b.push(mech5CBadge(370, 84, '1', c53.amber))
-  b.push(mech5CPill(396, 88, 'flange: 450,000 + 12,666,179.693207', c53.amber))
+  b.push(mech5CPill(396, 126, 'flange: 450,000 + 12,666,179.693207', c53.amber))
   b.push(mech5CBadge(370, 244, '2', c53.amber))
   b.push(mech5CPill(398, 250, 'web: 12,282,500 + 14,901,387.874361', c53.amber))
   /* the centroidal axis at 380 − 139.054054×1.6 = 157.5 */
   b.push(mech5CLine(150, 157.5, 330, 157.5, c53.teal, 2, '7 5'))
   b.push(mech5CDot(370, 157.5, c53.teal, 5))
-  b.push(mech5CPill(64, 162, 'ȳ = 139.054054 mm', c53.teal, c53.tealInk))
+  b.push(mech5CPill(64, 136, 'ȳ = 139.054054 mm', c53.teal, c53.tealInk))
   /* the base axis */
   b.push(mech5CLine(150, 380, 330, 380, c53.ink, 2.5))
   b.push(mech5CTxt(120, 384, 'base', 11.5, c53.ink, 'middle', '700'))
   b.push(mech5CDim(210, 44, 530, 44, '200 mm'))
   b.push(mech5CDim(556, 60, 556, 108, '30 mm'))
-  b.push(mech5CDim(322, 108, 322, 380, '170 mm'))
+  b.push(mech5CDim(322, 108, 322, 380, '170 mm', c53.mid, 10.5, 'left'))
   b.push(mech5CTxt(370, 418, 'row sums about the base: 205,800,000 + 49,130,000 = 254,930,000 mm⁴ — exact, no rounding anywhere', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(740, 440, 'The chapter T-section with each part inertia row annotated: the flange row 450000 plus 12666179.693207 and the web row 12282500 plus 14901387.874361, summing about the base to 254930000 mm to the fourth', b.join(''))
 }
@@ -1458,8 +1463,9 @@ const mech5CF4 = (): string => {
   /* the semicircle inset: about its diameter */
   b.push(mech5CArc(220, 330, 62, Math.PI, 2 * Math.PI, c53.ink, 2))
   b.push(mech5CLine(158, 330, 282, 330, c53.ink, 2.5))
-  b.push(mech5CPill(150, 356, 'semi: πr⁴/8', c53.orange, c53.tealInk))
-  b.push(mech5CTxt(370, 410, 'by the mirror law every diameter is a centroidal axis of equal standing: Ix = Iy, and the polar moment J sums them — J = π·70⁴/2 = 37,714,819.806345 mm⁴', 11.5, c53.ink, 'middle', '600'))
+  b.push(mech5CPill(100, 300, 'semi: πr⁴/8', c53.orange, c53.tealInk))
+  b.push(mech5CTxt(370, 410, 'by the mirror law every diameter is a centroidal axis of equal standing: Ix = Iy', 11.5, c53.ink, 'middle', '600'))
+  b.push(mech5CTxt(370, 426, 'and the polar moment J sums them — J = π·70⁴/2 = 37,714,819.806345 mm⁴', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(740, 436, 'A circle of radius 70 millimetres: by symmetry the second moment is the same about every diameter, Ix equals Iy equals pi r to the fourth over 4, and the polar moment J equals their sum, pi r to the fourth over 2; inset shows the semicircle about its diameter at pi r to the fourth over 8', b.join(''))
 }
 
@@ -1479,13 +1485,13 @@ const mech5CF5 = (): string => {
   /* the centroid at (4r/3π, 4r/3π) = (38.197186, 38.197186) mm → px (240+68.75, 356−68.75) */
   b.push(mech5CDot(308.8, 287.2, c53.teal, 5))
   b.push(mech5CArrow(308.8, 356, 308.8, 292, c53.amber))
-  b.push(mech5CPill(196, 322, 'x̄ = 4r/3π = 38.197186 mm', c53.amber, c53.tealInk))
+  b.push(mech5CPill(100, 322, 'x̄ = 4r/3π = 38.197186 mm', c53.amber, c53.tealInk))
   b.push(mech5CBadge(360, 230, '1', c53.amber))
   b.push(mech5CPill(380, 234, 'edge: πr⁴/16 = 12,882,493.375127', c53.amber))
   b.push(mech5CBadge(360, 262, '2', c53.teal))
   b.push(mech5CPill(380, 266, 'shift A·x̄² = 9,281,916.281119', c53.teal))
   b.push(mech5CBadge(360, 294, '3', c53.orange))
-  b.push(mech5CPill(380, 298, 'centroidal = 3,600,577.094007', c53.orange))
+  b.push(mech5CPill(394, 298, 'centroidal = 3,600,577.094007', c53.orange))
   b.push(mech5CTxt(370, 412, 'the edge-axis value splits into the centroidal part-sum plus the whole shift: subtract A·x̄² and 3,600,577.094007 mm⁴ remains', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(740, 436, 'A quarter circle of radius 90 millimetres sitting in the corner of two edge axes: its edge-axis second moment pi r to the fourth over 16 minus the shift term area times x-bar squared leaves the centroidal value 3600577.094007 mm to the fourth', b.join(''))
 }
@@ -1497,19 +1503,19 @@ const mech5CF6 = (): string => {
   b.push(mech5CRect(242, 122, 256, 192, c53.panel, c53.ink, 2))
   /* inner 192×128: x 274..466, y 154..282 */
   b.push(mech5CRect(274, 154, 192, 128, c53.white, c53.red, 2, 0))
-  b.push(mech5CLine(180, 218, 560, 218, c53.teal, 2, '7 5'))
-  b.push(mech5CTxt(572, 222, 'x̄', 12.5, c53.tealInk, 'start', '700'))
+  b.push(mech5CLine(240, 218, 520, 218, c53.teal, 2, '7 5'))
+  b.push(mech5CTxt(528, 240, 'x̄', 12.5, c53.tealInk, 'start', '700'))
   b.push(mech5CDot(370, 218, c53.teal, 5))
   b.push(mech5CBadge(260, 142, '1', c53.amber))
   b.push(mech5CPill(280, 146, 'outer: 160·120³/12 = 23,040,000', c53.amber))
   b.push(mech5CBadge(288, 270, '2', c53.red))
   b.push(mech5CPill(308, 274, 'inner: 120·80³/12 = 5,120,000', c53.red))
   b.push(mech5CBadge(452, 218, '3', c53.teal))
-  b.push(mech5CPill(472, 222, '= 17,920,000', c53.teal))
+  b.push(mech5CPill(500, 322, '= 17,920,000', c53.teal))
   b.push(mech5CDim(242, 100, 498, 100, '160 mm'))
   b.push(mech5CDim(520, 122, 520, 314, '120 mm'))
-  b.push(mech5CDim(274, 300, 466, 300, '120 mm'))
-  b.push(mech5CDim(262, 154, 262, 282, '80 mm'))
+  b.push(mech5CDim(274, 306, 466, 306, '120 mm'))
+  b.push(mech5CDim(196, 154, 196, 282, '80 mm'))
   b.push(mech5CTxt(370, 346, 'the subtraction law: same centroidal axes, so the hole row leaves WHOLE — subtract its full bh³/12, no shift terms anywhere', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(740, 382, 'A hollow rectangular box: the outer 160 by 120 rectangle minus the inner 120 by 80 rectangle about their shared centroidal axes, 23040000 minus 5120000 equals 17920000 mm to the fourth, no shift terms because the axes coincide', b.join(''))
 }
@@ -1615,14 +1621,14 @@ const mech5CEx4Fig = (): string => {
   b.push(mech5CRect(280, 99, 40, 221, c53.panel, c53.ink, 2))
   b.push(mech5CRect(170, 81, 260, 18, c53.panel, c53.ink, 2))
   b.push(mech5CBadge(300, 90, '1', c53.amber))
-  b.push(mech5CPill(324, 94, 'flange: 450,000 + 6,000·185²', c53.amber))
+  b.push(mech5CPill(324, 116, 'flange: 450,000 + 6,000·185²', c53.amber))
   b.push(mech5CBadge(300, 210, '2', c53.amber))
   b.push(mech5CPill(326, 216, 'web: 30·170³/3 = 49,130,000', c53.amber))
   b.push(mech5CLine(120, 320, 470, 320, c53.ink, 2.5))
   b.push(mech5CTxt(482, 324, 'base', 12, c53.ink, 'start', '700'))
   b.push(mech5CDim(170, 64, 430, 64, '200 mm'))
   b.push(mech5CDim(452, 81, 452, 99, '30 mm'))
-  b.push(mech5CDim(262, 99, 262, 320, '170 mm'))
+  b.push(mech5CDim(262, 99, 262, 320, '170 mm', c53.mid, 10.5, 'left'))
   b.push(mech5CTxt(300, 356, 'flange row 205,800,000 + web row 49,130,000 = 254,930,000 mm⁴ about the base — exact', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(620, 384, 'Exercise 4 solution: the T-section drawn true to scale with the flange row 450000 plus 6000 times 185 squared and the web row 49130000, summing to 254930000 mm to the fourth about the base axis', b.join(''))
 }
@@ -1636,13 +1642,13 @@ const mech5CEx3Fig = (): string => {
   b.push(mech5CBadge(200, 120, '1', c53.amber))
   b.push(mech5CPill(220, 124, 'outer: 160·120³/12 = 23,040,000', c53.amber))
   b.push(mech5CBadge(226, 238, '2', c53.red))
-  b.push(mech5CPill(246, 242, 'inner: 120·80³/12 = 5,120,000', c53.red))
-  b.push(mech5CBadge(392, 190, '3', c53.teal))
-  b.push(mech5CPill(412, 194, '= 17,920,000', c53.teal))
+  b.push(mech5CPill(233, 236, 'inner: 120·80³/12 = 5,120,000', c53.red))
+  b.push(mech5CBadge(392, 150, '3', c53.teal))
+  b.push(mech5CPill(434, 194, '= 17,920,000', c53.teal))
   b.push(mech5CDim(188, 88, 412, 88, '160 mm'))
-  b.push(mech5CDim(432, 106, 432, 274, '120 mm'))
-  b.push(mech5CDim(216, 262, 384, 262, '120 mm'))
-  b.push(mech5CDim(206, 134, 206, 246, '80 mm'))
+  b.push(mech5CDim(432, 106, 432, 274, '120 mm', c53.mid, 10.5, 'right', -90))
+  b.push(mech5CDim(216, 268, 384, 268, '120 mm'))
+  b.push(mech5CDim(140, 134, 140, 246, '80 mm'))
   b.push(mech5CTxt(300, 306, 'shared centroidal axes → the hole leaves whole: 23,040,000 − 5,120,000 = 17,920,000 mm⁴', 11.5, c53.ink, 'middle', '600'))
   return mech5CSvg(620, 336, 'Exercise 3 solution: the hollow rectangular box with outer 160 by 120 and inner 120 by 80, both about the same centroidal axes, 23040000 minus 5120000 equals 17920000 mm to the fourth', b.join(''))
 }
@@ -1933,7 +1939,7 @@ const mech5DHatch = (x1: number, y1: number, x2: number, y2: number, color = c54
   return out.join('')
 }
 /* axis-aligned dimension line with end ticks and a clear label */
-const mech5DDim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c54.mid, size = 10.5): string => {
+const mech5DDim = (x1: number, y1: number, x2: number, y2: number, label: string, color = c54.mid, size = 10.5, side: 'right' | 'left' = 'right', dy = 0): string => {
   const hor = Math.abs(y2 - y1) < 0.5
   const t = 6
   const ticks = hor
@@ -1942,7 +1948,9 @@ const mech5DDim = (x1: number, y1: number, x2: number, y2: number, label: string
   const line = `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="1.2"/>`
   const txt = hor
     ? mech5DTxt((x1 + x2) / 2, y1 - 6, label, size, color)
-    : mech5DTxt(x1 + 8, (y1 + y2) / 2 + 4, label, size, color, 'start')
+    : side === 'left'
+      ? mech5DTxt(x1 - 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'end')
+      : mech5DTxt(x1 + 8, (y1 + y2) / 2 + 4 + dy, label, size, color, 'start')
   return line + ticks + txt
 }
 /* amendment-16 badge: light disc, dark ink, the colour carried by the ring (r = 11 >= 10.5) */
@@ -1980,10 +1988,10 @@ const mech5DF1 = (): string => {
   b.push(mech5DLine(ex, oy, ex, ey + 9, c54.mid, 1.3, '5 4'))
   b.push(mech5DLine(ox, ey, ex - 9, ey, c54.mid, 1.3, '5 4'))
   b.push(mech5DRect(ex - 7, ey - 7, 14, 14, c54.amber, c54.ink, 1.2))
-  b.push(mech5DTxt(ex + 14, ey - 10, 'element dA at (x, y)', 11, c54.ink, 'start'))
+  b.push(mech5DTxt(ex - 14, ey - 10, 'element dA at (x, y)', 11, c54.ink, 'end'))
   b.push(mech5DTxt(ex + 14, ey + 8, 'pays x·y·dA', 11, c54.amber, 'start', '700'))
   b.push(mech5DTxt(ox - 12, oy + 6, 'O', 11.5, c54.ink, 'end'))
-  b.push(mech5DTxt(ex, oy + 20, 'x', 11.5, c54.tealInk, 'middle', '700'))
+  b.push(mech5DTxt(ex + 8, oy - 8, 'x', 11.5, c54.tealInk, 'middle', '700'))
   b.push(mech5DTxt(ox - 14, ey + 4, 'y', 11.5, c54.tealInk, 'end', '700'))
   b.push(mech5DDim(ox, oy + 26, ox + 200, oy + 26, 'b = 100 mm'))
   b.push(mech5DDim(ox + 216, oy, ox + 216, oy - 160, 'h = 80 mm'))
@@ -2016,8 +2024,8 @@ const mech5DF2 = (): string => {
   const px = cx + 60, py = cy - 50, qx = cx - 60
   b.push(mech5DRect(px - 6, py - 6, 12, 12, c54.amber, c54.ink, 1.2))
   b.push(mech5DRect(qx - 6, py - 6, 12, 12, c54.orange, c54.ink, 1.2))
-  b.push(mech5DTxt(px + 12, py + 4, '+xy dA', 11, c54.amber, 'start', '700'))
-  b.push(mech5DTxt(qx - 12, py + 4, '−xy dA', 11, c54.orange, 'end', '700'))
+  b.push(mech5DTxt(px + 42, py + 4, '+xy dA', 11, c54.amber, 'start', '700'))
+  b.push(mech5DTxt(qx - 62, py + 4, '−xy dA', 11, c54.orange, 'end', '700'))
   b.push(mech5DPill(cx, 120, 'every element has a mirror twin: +xy dA − xy dA = 0', c54.teal))
   /* the two axis choices, priced */
   b.push(mech5DPill(280, 376, 'centroidal axes: Ixy = 0 — the symmetry law', c54.teal))
@@ -2041,7 +2049,7 @@ const mech5DF3 = (): string => {
   b.push(mech5DPoly(`${ox1},${oy1} ${ox1 + 120 * s},${oy1} ${ox1},${oy1 - 90 * s}`, c54.panel, c54.ink, 2))
   const g1x = ox1 + 40 * s, g1y = oy1 - 30 * s /* centroid (40, 30) mm */
   b.push(mech5DDot(g1x, g1y, c54.amber, 4.5))
-  b.push(mech5DTxt(g1x + 12, g1y - 6, 'A = 5400, x̄ = 40, ȳ = 30', 10.5, c54.amber, 'start', '700'))
+  b.push(mech5DTxt(g1x + 74, g1y - 6, 'A = 5400, x̄ = 40, ȳ = 30', 10.5, c54.amber, 'start', '700'))
   b.push(mech5DDim(ox1, oy1 + 18, ox1 + 120 * s, oy1 + 18, 'b = 120 mm'))
   b.push(mech5DDim(ox1 - 16, oy1, ox1 - 16, oy1 - 90 * s, 'h = 90 mm'))
   b.push(mech5DTxt(198, 128, 'corner axes', 12, c54.ink, 'middle', '700'))
@@ -2052,12 +2060,12 @@ const mech5DF3 = (): string => {
   const g2x = ox2 + 40 * s, g2y = oy2 - 30 * s /* (502, 321) */
   b.push(mech5DPoly(`${ox2},${oy2} ${ox2 + 120 * s},${oy2} ${ox2},${oy2 - 90 * s}`, c54.white, c54.ink, 2))
   b.push(mech5DLine(390, g2y, 640, g2y, c54.tealInk, 2, '7 5'))
-  b.push(mech5DLine(g2x, 236, g2x, 402, c54.tealInk, 2, '7 5'))
+  b.push(mech5DLine(g2x, 236, g2x, 362, c54.tealInk, 2, '7 5'))
   b.push(mech5DDot(g2x, g2y, c54.amber, 4.5))
   b.push(mech5DTxt(528, 128, 'centroidal axes', 12, c54.ink, 'middle', '700'))
   b.push(mech5DTxt(528, 147, 'Ixy = −1,620,000 mm⁴', 11.5, c54.red, 'middle', '700'))
   b.push(mech5DTxt(528, 164, 'Ixy = −b²h²/72 — the sign flips', 10.5, c54.mid, 'middle'))
-  b.push(mech5DTxt(528, 340, 'the same triangle, axes moved to the centroid', 10.5, c54.mid, 'middle'))
+  b.push(mech5DTxt(528, 378, 'the same triangle, axes moved to the centroid', 10.5, c54.mid, 'middle'))
   b.push(mech5DTxt(380, 52, 'the right triangle: the sign flip told honestly', 13, c54.ink, 'middle', '700'))
   b.push(mech5DTxt(380, 74, 'legs 120 on x and 90 on y — the corner product is positive, the centroidal product is negative', 11.5, c54.teal, 'middle', '600'))
   b.push(mech5DTxt(380, 412, 'closure: −1,620,000 + 5400·40·30 = 4,860,000 mm⁴ — the product-PA explains the flip exactly', 12, c54.ink, 'middle', '600'))
@@ -2123,10 +2131,10 @@ const mech5DF5 = (): string => {
   b.push(mech5DArc(cx, cy, R, 1.86279, Math.PI, c54.red, 2.2, '5 4'))
   /* the plotted points */
   b.push(mech5DDot(cx, cy, c54.amber, 4.5))
-  b.push(mech5DBadge(x1, y1, '1', c54.amber))
-  b.push(mech5DBadge(304, 320, '2', c54.orange))
-  b.push(mech5DBadge(x30, y30, '3', c54.teal))
-  b.push(mech5DBadge(x45, y45, '4', c54.red))
+  b.push(mech5DBadge(247, 148, '1', c54.amber))
+  b.push(mech5DBadge(325, 314, '2', c54.orange))
+  b.push(mech5DBadge(225, 215, '3', c54.teal))
+  b.push(mech5DBadge(235, 262, '4', c54.red))
   b.push(mech5DDot(xImax, cy, c54.green, 5))
   b.push(mech5DDot(xImin, cy, c54.green, 5))
   b.push(mech5DTxt(xImax + 9, cy - 4, 'Imax', 10.5, c54.green, 'start', '700'))
@@ -2167,8 +2175,8 @@ const mech5DF6 = (): string => {
   b.push(mech5DRect(ox + 100 * s, oy - 110 * s, 40 * s, 30 * s, c54.white, c54.ink, 2))
   b.push(mech5DBadge(ox + 50 * s, oy - 40 * s, '1', c54.amber))
   b.push(mech5DBadge(ox + 120 * s, oy - 95 * s, '2', c54.orange))
-  b.push(mech5DDim(ox, oy + 16, ox + 100 * s, oy + 16, '100 mm'))
-  b.push(mech5DDim(ox + 112, oy, ox + 112, oy - 80 * s, '80 mm'))
+  b.push(mech5DDim(ox, oy + 18, ox + 100 * s, oy + 18, '100 mm'))
+  b.push(mech5DDim(ox + 150, oy, ox + 150, oy - 80 * s, '80 mm'))
   b.push(mech5DDim(ox + 100 * s, oy - 110 * s - 12, ox + 140 * s, oy - 110 * s - 12, '40 mm'))
   /* the ledger */
   b.push(mech5DBadge(512, 134, '1', c54.amber))
@@ -2182,7 +2190,7 @@ const mech5DF6 = (): string => {
   b.push(mech5DTxt(530, 290, 'Iy = 44,106,666.666667 mm⁴', 10.5, c54.ink, 'start'))
   b.push(mech5DTxt(370, 48, 'the unequal-leg angle: products add part by part', 13, c54.ink, 'middle', '700'))
   b.push(mech5DTxt(370, 70, 'corner axes; each rectangle owns zero product of its own — symmetry kills it, the shift revives it', 11.5, c54.teal, 'middle', '600'))
-  b.push(mech5DTxt(370, 452, '16,000,000 + 13,680,000 = 29,680,000 mm⁴ — the shift terms pay the whole product', 12, c54.ink, 'middle', '600'))
+  b.push(mech5DTxt(370, 467, '16,000,000 + 13,680,000 = 29,680,000 mm⁴ — the shift terms pay the whole product', 12, c54.ink, 'middle', '600'))
   return mech5DSvg(740, 470, 'The unequal-leg angle composite at corner axes: a 100 by 80 rectangle plus a 40 by 30 rectangle with centroids at 50 by 40 and 120 by 95 millimetres, products summing to 29,680,000 mm⁴', b.join(''))
 }
 
@@ -2207,7 +2215,7 @@ const mech5DExMohr = (): string => {
   b.push(mech5DLine(cx, cy, xa, ya, c54.ink, 1.8))
   b.push(mech5DLine(xa, ya, xa, cy, c54.red, 1.4, '4 4'))
   b.push(mech5DLine(xa, cy, cx, cy, c54.red, 1.4, '4 4'))
-  b.push(mech5DTxt(xa, ya - 18, 'Ixy = 16,000,000', 10.5, c54.red, 'middle', '700'))
+  b.push(mech5DTxt(242, ya - 20, 'Ixy = 16,000,000', 10.5, c54.red, 'end', '700'))
   b.push(mech5DTxt((xa + cx) / 2, cy + 16, 'Δ = 4,800,000', 10.5, c54.red, 'middle', '700'))
   b.push(mech5DDot(cx, cy, c54.amber, 4.5))
   b.push(mech5DDot(xa, ya, c54.amber, 5))
@@ -2237,7 +2245,7 @@ const mech5DExComp = (): string => {
   b.push(mech5DRect(ox + 100 * s, oy - 110 * s, 40 * s, 30 * s, c54.white, c54.ink, 2))
   b.push(mech5DBadge(ox + 50 * s, oy - 40 * s, '1', c54.amber))
   b.push(mech5DBadge(ox + 120 * s, oy - 95 * s, '2', c54.orange))
-  b.push(mech5DDim(ox, oy + 16, ox + 100 * s, oy + 16, '100 mm'))
+  b.push(mech5DDim(ox, oy + 22, ox + 100 * s, oy + 22, '100 mm'))
   b.push(mech5DDim(ox + 100 * s, oy - 110 * s - 12, ox + 140 * s, oy - 110 * s - 12, '40 mm'))
   b.push(mech5DBadge(500, 134, '1', c54.amber))
   b.push(mech5DTxt(518, 130, 'A = 8000, x̄·ȳ = 50·40', 10, c54.ink, 'start'))
@@ -2250,8 +2258,8 @@ const mech5DExComp = (): string => {
   b.push(mech5DTxt(518, 292, 'Iy = 44,106,666.666667', 10, c54.ink, 'start'))
   b.push(mech5DTxt(320, 44, 'Ex10 — the unequal-leg angle, priced part by part', 13, c54.ink, 'middle', '700'))
   b.push(mech5DTxt(320, 64, '1 px = 2 mm — corner axes; each part owns zero product, the shifts pay everything', 11.5, c54.teal, 'middle', '600'))
-  b.push(mech5DTxt(320, 414, '16,000,000 + 13,680,000 = 29,680,000 mm⁴; Ix = 27,986,666.666667, Iy = 44,106,666.666667 mm⁴', 11.5, c54.ink, 'middle', '600'))
-  return mech5DSvg(640, 430, 'The exercise unequal-leg angle composite at corner axes: part one pays 16,000,000 and part two 13,680,000 mm⁴ of product, summing to 29,680,000 with Ix 27,986,666.666667 and Iy 44,106,666.666667 mm⁴', b.join(''))
+  b.push(mech5DTxt(320, 432, '16,000,000 + 13,680,000 = 29,680,000 mm⁴; Ix = 27,986,666.666667, Iy = 44,106,666.666667 mm⁴', 11.5, c54.ink, 'middle', '600'))
+  return mech5DSvg(640, 444, 'The exercise unequal-leg angle composite at corner axes: part one pays 16,000,000 and part two 13,680,000 mm⁴ of product, summing to 29,680,000 with Ix 27,986,666.666667 and Iy 44,106,666.666667 mm⁴', b.join(''))
 }
 
 /* ================= OPENING ================= */
