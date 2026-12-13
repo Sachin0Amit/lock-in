@@ -3,19 +3,19 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 9, 2026-12-13 — chs 1-5 COMPLETE: ch.1
- * 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and Rigid-Body
- * Equilibrium' 2/2 (20,068 words); ch.3 'Structural Analysis' 3/3
- * (31,752 words); ch.4 'Friction and Its Applications' 4/4; ch.5
- * 'Centroids, Centre of Gravity and Moments of Inertia' CLOSED
- * COMPLETE 4 of 4 THIS RUN — 5.1 'Centroids by Composite Parts'
- * (mech501, RUN 8), 5.2 'Theorems of Pappus-Guldinus' (mech502,
- * RUN 8), 5.3 'Moments of Inertia and the Parallel-Axis Theorem'
- * (mech503, RUN 9 orchestrator-writes after the wave seat died empty),
- * 5.4 'Products of Inertia and Principal Axes' (mech504, RUN 9 agent
- * seat); pin_check_mech5 167/167 with TWO banked-literal corrections
- * (k_base 151.547572, quarter centroidal ...094007); verify-eng-mech-ch05
- * 4-seat + CLOSED-Z census green; 5 chapters remain planned).
+ * STATUS: IN-PROGRESS (ENG RUN 11, 2026-12-14 — chs 1-6 COMPLETE:
+ * ch.1 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and
+ * Rigid-Body Equilibrium' 2/2 (20,068 words); ch.3 'Structural
+ * Analysis' 3/3 (31,752 words); ch.4 'Friction and Its Applications'
+ * 4/4; ch.5 'Centroids, Centre of Gravity and Moments of Inertia'
+ * 4/4 (RUNS 8-9); ch.6 'Virtual Work' CLOSED COMPLETE 3 of 3 THIS
+ * RUN — 6.1 'The Principle Stated and First Applied' (mech601,
+ * 7,877 words, agent seat), 6.2 'Machines and Linked Bodies by
+ * Virtual Work' (mech602, 7,305 words, agent seat), 6.3 'The
+ * Potential-Energy Reading' (mech603, 6,152 words, orchestrator-
+ * writes after the wave seat died empty twice); pin_check_mech6
+ * 39/39 (extended pre-prose this run); verify-eng-mech-ch06 3-seat
+ * + CLOSED-Z census green; 4 chapters remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -37,6 +37,7 @@ import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
+import { chapter6 } from './ch-06'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -49,20 +50,8 @@ const chapters: Chapter[] = [
 
   chapter5,
 
-  {
-    number: 6,
-    slug: 'virtual-work',
-    title: 'Virtual Work',
-    summary:
-      'Statics without solving for reactions: the principle of virtual work stated honestly (a virtual displacement does no net work on an equilibrium system), applied to mechanisms, linked bodies and beams under moving loads, and the potential-energy stationarity reading — the elegant close of the statics half and the doorstep of analytical mechanics.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Principle Stated and First Applied',
-      'Machines and Linked Bodies by Virtual Work',
-      'The Potential-Energy Reading',
-    ],
-  },
+  chapter6,
+
   {
     number: 7,
     slug: 'kinematics-of-motion',

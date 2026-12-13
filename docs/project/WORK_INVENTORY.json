@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 02:27:57 (Asia/Kolkata)",
+  "generated": "2026-12-14 02:57:32 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19486,7 +19486,7 @@
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 3,
+        "chaptersWritten": 4,
         "chapters": [
           {
             "number": 1,
@@ -20338,15 +20338,213 @@
             "slug": "advanced-counting",
             "title": "Advanced Counting",
             "summary": "Beyond Advanced Algebra’s two principles: the pigeonhole principle at depth (the classic theorems priced on small cases), generalized permutations and combinations (with repetition and indistinguishable items), inclusion-exclusion fully derived with its applications (surjections, derangements), and linear recurrence relations solved by the characteristic-equation method — with generating functions named as the deeper machine Combinatorics owns.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Pigeonhole Principle at Depth",
-              "Inclusion–Exclusion and Derangements",
-              "Linear Recurrence Relations"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-the-pigeonhole-principle-at-depth",
+                "number": "4.1",
+                "title": "The Pigeonhole Principle at Depth",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14803,
+                "readMins": 74,
+                "concepts": [
+                  "the pigeonhole principle",
+                  "the generalized pigeonhole",
+                  "the divisibility theorem",
+                  "Ramsey R(3,3)",
+                  "the birthday census",
+                  "the odd-part write"
+                ],
+                "objectives": [
+                  "State the pigeonhole principle formally — place $n + 1$ objects into $n$ boxes and some box holds at least two — prove it by contradiction, and run the basics census warm: 13 people among 12 months, 4 socks among 3 colours, 367 people among 366 birthdays.",
+                  "Apply the generalized pigeonhole — $kn + 1$ objects into $n$ boxes force $k + 1$ together in some box — through the ceiling form, and price the card register: 13 cards among 4 suits guarantee 4 of a suit.",
+                  "Prove the divisibility theorem — any $n + 1$ chosen from $\\{1, \\ldots, 2n\\}$ contain a pair with one dividing the other — by the odd-part write $k = \\text{odd} \\cdot 2^{j}$, verifying the exhaustive witnesses at $n = 3$ and $n = 4$.",
+                  "Deploy the guarantee on geometry and friendship: 5 points in the unit square force two within $\\sqrt{2}/2 = 0.7071068$, and every 2-colouring of K₆ hides a monochromatic triangle while K₅ escapes.",
+                  "Run the birthday census by the complement method — 23 people give P(no shared) = 0.4927028, so P(shared) = 0.5072972 — and price the surprise honestly against the C(23,2) = 253 pairs the census actually asks about.",
+                  "Answer the exam register in both its voices — minimum guarantees by the generalized law, birthday-style complements by the product — and place the chapter arc: 4.2 the overlap corrections, 4.3 the recurrences."
+                ],
+                "prerequisites": [
+                  "dm-sets-functions-and-sequences-at-work",
+                  "aa-the-fundamental-principle-of-counting"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "heading": 6,
+                  "callout": 8,
+                  "derivation": 5,
+                  "figure": 8,
+                  "table": 4,
+                  "example": 3,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 1,
+                  "theorem": 3,
+                  "historical": 1,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-inclusion-exclusion-and-derangements",
+                "number": "4.2",
+                "title": "Inclusion–Exclusion and Derangements",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14845,
+                "readMins": 74,
+                "concepts": [
+                  "inclusion-exclusion",
+                  "the alternating census",
+                  "surjections",
+                  "derangements",
+                  "the hat-check problem",
+                  "Euler’s totient"
+                ],
+                "objectives": [
+                  "Derive the two-set law |A ∪ B| = |A| + |B| − |A ∩ B| from the double-counted overlap, and recall the chapter-one census 22 + 18 − 9 = 31 as the law’s anchor witness.",
+                  "Run the alternating census — singles − pairs + triple — and its n-set generalization, computing the engine-pinned registers: divisible by 3 or 5 in 1..100 gives 33 + 20 − 6 = 47, and by 2, 3 or 5 gives 74.",
+                  "Count surjections by inclusion–exclusion — nᵐ − C(n,1)(n−1)ᵐ + ⋯ — and verify the witness machine from a 6-set onto a 3-set: 3⁶ − 3·2⁶ + 3 = 729 − 192 + 3 = 540.",
+                  "Define the derangement as the fixed-point-free permutation, compute the register !3 = 2, !4 = 9, !5 = 44, !6 = 265 by the alternating formula, and tell the hat-check story at full width.",
+                  "Trace the hat-check proportion !6/6! = 0.3680556 toward its limit 1/e = 0.3678794, bounding the gap by the first omitted term and naming Real Analysis as the destination’s owner.",
+                  "Compute Euler’s totient by inclusion–exclusion as φ(n) = n times the product of (1 − 1/p) over the prime factors, verifying φ(12) = 4, φ(60) = 16 and φ(360) = 96 on the coprime reading."
+                ],
+                "prerequisites": [
+                  "dm-the-pigeonhole-principle-at-depth",
+                  "dm-sets-functions-and-sequences-at-work"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 24,
+                  "heading": 6,
+                  "callout": 14,
+                  "equation": 7,
+                  "derivation": 5,
+                  "figure": 8,
+                  "table": 5,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "warn": 3,
+                  "insight": 4,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-linear-recurrence-relations",
+                "number": "4.3",
+                "title": "Linear Recurrence Relations",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14756,
+                "readMins": 74,
+                "concepts": [
+                  "linear recurrence",
+                  "the characteristic equation",
+                  "distinct real roots",
+                  "the repeated root",
+                  "Binet's formula",
+                  "the closed form"
+                ],
+                "objectives": [
+                  "Define the linear recurrence relation — each term a fixed linear combination of its predecessors, anchored by initial conditions — and recite the method census: distinct real roots, the repeated root, the nonhomogeneous case.",
+                  "Solve the spine recurrence aₙ = 5aₙ₋₁ − 6aₙ₋₂ with a₀ = 1 and a₁ = 5 in full: run its register, write the characteristic, fit the constants, and verify the closed form at every station.",
+                  "Derive the closed form of the Fibonacci register — the characteristic r² = r + 1, the roots φ and ψ, Binet’s formula — and check it at F₁₀ = 55, explaining the 3.1 ratio convergence 55/34 = 1.6176471.",
+                  "Run the repeated-root recurrence aₙ = 4aₙ₋₁ − 4aₙ₋₂ with a₀ = 1 and a₁ = 4: show why the double root 2 demands the n-multiplied family, and verify aₙ = (1 + n)·2ⁿ.",
+                  "Close the Hanoi recurrence aₙ = 2aₙ₋₁ + 1 by the method — particular solution −1, closed form 2ⁿ − 1, n = 10 → 1023 — and place the divide-and-conquer family and generating functions in the wider census.",
+                  "Read the chapter off one page — 4.1 the guarantees, 4.2 the corrections, 4.3 the dynamics, each with its witnesses — and name what each station now carries into chapter 5’s relations."
+                ],
+                "prerequisites": [
+                  "dm-recursive-definitions",
+                  "dm-the-growth-of-functions-big-o-and-its-kin"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 32,
+                  "heading": 6,
+                  "callout": 8,
+                  "algorithm": 1,
+                  "figure": 8,
+                  "table": 4,
+                  "derivation": 2,
+                  "example": 1,
+                  "equation": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "theorem": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 44404
           },
           {
             "number": 5,
@@ -43895,7 +44093,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 5,
+        "chaptersWritten": 6,
         "chapters": [
           {
             "number": 1,
@@ -45016,15 +45214,195 @@
             "slug": "virtual-work",
             "title": "Virtual Work",
             "summary": "Statics without solving for reactions: the principle of virtual work stated honestly (a virtual displacement does no net work on an equilibrium system), applied to mechanisms, linked bodies and beams under moving loads, and the potential-energy stationarity reading — the elegant close of the statics half and the doorstep of analytical mechanics.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Principle Stated and First Applied",
-              "Machines and Linked Bodies by Virtual Work",
-              "The Potential-Energy Reading"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-virtual-work-principle",
+                "number": "6.1",
+                "title": "The Principle Stated and First Applied",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7877,
+                "readMins": 39,
+                "concepts": [
+                  "virtual displacement",
+                  "active force",
+                  "constraint reaction",
+                  "principle of virtual work",
+                  "couple work",
+                  "active-force diagram",
+                  "one-degree-of-freedom system"
+                ],
+                "objectives": [
+                  "State the principle of virtual work δU = ΣF·δr = 0 for particles and rigid bodies, and the couple form δU = M·δθ — priced at 45 N·m through 0.02 rad = 0.9 J, translation-free",
+                  "Draw the active-force diagram and prove the free ride: smooth, rolling, pinned and cable reactions do zero virtual work on any constraint-compatible move, so the bell crank’s pivot never enters the equation",
+                  "Run the four-step 1-DOF workflow (AFD → virtual move → relate the δs → δU = 0) on the bell crank: a = 80 mm, b = 120 mm, W = 600 N → P = bW/a = 900 N",
+                  "Derive the rod-on-smooth-wall effort both ways — trig expansion and coordinate calculus (y_C = (l/2)·sin θ, x_A = l·cos θ) — landing identically on P = (W/2)·cot θ = 57.735 N (57.735026918962596) for W = 200 N, θ = 60°, l = 2 m",
+                  "Read a ratio machine by virtual work alone: the scissor’s P/Q = (c/d)(1 + b/a) = (40/30)(1 + 180/60) = 16/3 = 5.333333, so Q = 90 N lifts on P = 480 N with no reaction priced",
+                  "Judge work signs at a glance — positive when force and displacement agree, negative when they oppose, zero for acquitted reactions — and audit any ideal machine’s books by the inverse displacement ratio"
+                ],
+                "prerequisites": [
+                  "mech-frames-and-machines-multi-force-members",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "boresi-schmidt-engineering-mechanics",
+                  "me101-iitg-virtual-work",
+                  "hibbeler-14e-statics"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "callout": 1,
+                  "heading": 6,
+                  "derivation": 1,
+                  "figure": 6,
+                  "example": 3,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-machines-linked-bodies-virtual-work",
+                "number": "6.2",
+                "title": "Machines and Linked Bodies by Virtual Work",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7305,
+                "readMins": 37,
+                "concepts": [
+                  "ideal machine law",
+                  "mechanical advantage",
+                  "pliers linkage",
+                  "pulley-crank",
+                  "screw jack",
+                  "screw efficiency",
+                  "linked-body chains",
+                  "couple and spring work"
+                ],
+                "objectives": [
+                  "State the ideal-machine law F·δ_f = W·δ_w from δU = 0 and read every machine as an exchange: F/W = δ_w/δ_f, with MA = VR ideally (pliers 3, register jack 157.08)",
+                  "Work linkage machines by virtual ratios: the pliers F = P·a/b = 150·180/60 = 450 N, and the pulley-crank P = W·δ₄/δ₁ = 400·0.5/2 = 100 lb on the δ₁ = 2 ft·δθ, δ₄ = 0.5 ft·δθ, ratio-0.25 cascade",
+                  "Price the screw jack P = W·p/(2πr) = 10000·6/(2π·150) = 63.661977 N (63.662 at 3dp) and close the work balance: 500 N × 6 mm = 3000 mJ = 3 J, and 60000 mJ per turn for the full 10 kN jack",
+                  "Compute the friction tax: λ = 0.365°, φ = 5.711°, e = tan λ/tan(λ + φ) = 0.060, actual effort = ideal/e = 1064.339557 N (a 16.7× tax) — and why self-locking is the same φ > λ reading",
+                  "Use linked-body chains: internal pin forces cancel pairwise at the same point (Newton’s third law), leaving only external work in δU = 0 — the three-link chain reduction and the scissor ratio P/Q = (c/d)(1 + b/a)",
+                  "Ride the couple and spring terms δU = M·δθ (45 N·m × 0.02 rad = 0.9 J) and δU = −k·x·δx with ½k·x² stored (2.5 N/mm at 30 mm banks 1.125 J), and judge when virtual work beats reaction-by-reaction"
+                ],
+                "prerequisites": [
+                  "mech-frames-and-machines-multi-force-members",
+                  "mech-wedges-and-the-screw-jack"
+                ],
+                "sources": [
+                  "boresi-schmidt-engineering-mechanics",
+                  "me101-iitg-virtual-work",
+                  "hibbeler-14e-statics"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 6,
+                  "figure": 6,
+                  "formula": 7,
+                  "example": 4,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {},
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              },
+              {
+                "id": "mech-potential-energy-reading",
+                "number": "6.3",
+                "title": "The Potential-Energy Reading",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6152,
+                "readMins": 31,
+                "concepts": [
+                  "conservative force",
+                  "potential energy",
+                  "equilibrium as stationarity",
+                  "second-derivative stability test",
+                  "spring-board witness",
+                  "quadratic well",
+                  "virtual work to energy gateway"
+                ],
+                "objectives": [
+                  "State the conservative-path law and its two registers: weight V = W·y (the 40 N collar at 0.6 m holds 24 J flat) and spring V = ½k·x² (13.281 mm at k = 4 N/mm stores 352.775 N·mm), with δU = −δV as the sign law",
+                  "Read equilibrium as stationarity: dV/dq = 0 is the calculus form of δU = 0 — the spring-board’s 90000q = 8000·cos(q) balance",
+                  "Build the spring-board’s V(q) = 45000q² − 8000·sin q term by term and bisect the equilibrium to q_eq = 0.088541 rad with the value register: spring +352.77547, weight −707.400451, V = −354.624981 N·mm",
+                  "Give the stability verdict by the second derivative: d²V = 90707.400451 > 0 stable (valley), the inverted seat’s −8000 N·mm unstable (crest), the rail’s flat 24 J neutral (dV/dq = 0 everywhere)",
+                  "Use the quadratic well V = ½·c·(q − q₀)² as the prototype valley (c = 12, q₀ = 0.4: dV(q₀) = 0, d²V = 12) and re-derive the spring seat s = W/(2k) = 4.0 in",
+                  "Weigh what the energy reading buys — no reaction-solving, direct position-finding, the drift direction from the slope’s sign — and name its doorway into analytical mechanics"
+                ],
+                "prerequisites": [
+                  "mech-centroids-by-composite-parts",
+                  "mech-moments-couples-and-their-algebra"
+                ],
+                "sources": [
+                  "boresi-schmidt-engineering-mechanics",
+                  "me101-iitg-virtual-work",
+                  "hibbeler-14e-statics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 30,
+                  "figure": 6,
+                  "callout": 2,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 7,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 1,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 21334
           },
           {
             "number": 7,
@@ -64691,8 +65069,7 @@
               "Banking and Turning",
               "Two Blocks in Contact Moving on an Inclined Plane",
               "Friction Acting on Multiple Surfaces",
-              "Constraints on a Rod Having Combined Translational and Rotational Motion",
-              "Lami's Theorem"
+              "The Force Registers"
             ],
             "lessons": [],
             "words": 0
@@ -64769,6 +65146,7 @@
             "status": "planned",
             "lessonsWritten": 0,
             "plannedLessons": [
+              "Constraints on a Rod Having Combined Translational and Rotational Motion",
               "Torque and Inertia",
               "The Axis Theorems",
               "Rolling Craft",
@@ -80760,10 +81138,7 @@
               "The Constant Arithmetic",
               "The Quotient Teller",
               "Le Chatelier Priced",
-              "van’t Hoff Named",
-              "The Extent of Reaction: Equilibrium Constants",
-              "Calculations with the Equilibrium Constan",
-              "Chemical Equilibria"
+              "van’t Hoff Named"
             ],
             "lessons": [],
             "words": 0
@@ -93052,14 +93427,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 661,
-      "totalLines": 692864,
+      "srcFilesTracked": 664,
+      "totalLines": 702763,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 647969,
+        "src/data/library (content model + books)": 657868,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -93295,12 +93670,374 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-03",
-      "rootFileCount": 0,
-      "subfolders": [],
+      "surveyed": "2026-11-27",
+      "rootFileCount": 85,
+      "subfolders": [
+        "_DPPs",
+        "CHEMISTRY",
+        "MATHS",
+        "PHYSICS"
+      ],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": []
+      "rootItems": [
+        {
+          "name": "_DPPs [folder]",
+          "size": ""
+        },
+        {
+          "name": "CHEMISTRY [folder]",
+          "size": ""
+        },
+        {
+          "name": "MATHS [folder]",
+          "size": ""
+        },
+        {
+          "name": "PHYSICS [folder]",
+          "size": ""
+        },
+        {
+          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
+          "size": ""
+        },
+        {
+          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
+          "size": ""
+        },
+        {
+          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
+          "size": ""
+        },
+        {
+          "name": "advanced-engineering-mathematics.pdf",
+          "size": ""
+        },
+        {
+          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
+          "size": ""
+        },
+        {
+          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
+          "size": ""
+        },
+        {
+          "name": "applied-physics-11th-edition - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
+          "size": ""
+        },
+        {
+          "name": "C++-Primer-5th-Edition-Lippman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-10th-edition-anton.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
+          "size": ""
+        },
+        {
+          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
+          "size": ""
+        },
+        {
+          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Campbell-Biology-11th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
+          "size": ""
+        },
+        {
+          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "computer-networks-tanenbaum-5th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Organization-Architecture-11th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
+          "size": ""
+        },
+        {
+          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
+          "size": ""
+        },
+        {
+          "name": "desktop.ini",
+          "size": ""
+        },
+        {
+          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
+          "size": ""
+        },
+        {
+          "name": "Digital-Logic-Computer-Design.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
+          "size": ""
+        },
+        {
+          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
+          "size": ""
+        },
+        {
+          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
+          "size": ""
+        },
+        {
+          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
+          "size": ""
+        },
+        {
+          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "Elementary-Algebra_text.pdf",
+          "size": ""
+        },
+        {
+          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
+          "size": ""
+        },
+        {
+          "name": "Genki-Elementary-Japanese-I.pdf",
+          "size": ""
+        },
+        {
+          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
+          "size": ""
+        },
+        {
+          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
+          "size": ""
+        },
+        {
+          "name": "Hammers-German-Grammar-and-Usage.pdf",
+          "size": ""
+        },
+        {
+          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
+          "size": ""
+        },
+        {
+          "name": "Higher Algebra - Hall _ Knight.pdf",
+          "size": ""
+        },
+        {
+          "name": "HigherAlgebra_10021865.pdf",
+          "size": ""
+        },
+        {
+          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
+          "size": ""
+        },
+        {
+          "name": "Indian-Polity-Laxmikanth.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-Algorithms-CLRS.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
+          "size": ""
+        },
+        {
+          "name": "Invoice order .pdf",
+          "size": ""
+        },
+        {
+          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
+          "size": ""
+        },
+        {
+          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
+          "size": ""
+        },
+        {
+          "name": "Microelectronic Circuits (8th Ed.).pdf",
+          "size": ""
+        },
+        {
+          "name": "microelectronic-circuits-8th-edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
+          "size": ""
+        },
+        {
+          "name": "physics-fundamental.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "prompt.tex",
+          "size": ""
+        },
+        {
+          "name": "Python-Crash-Course-2nd-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
+          "size": ""
+        },
+        {
+          "name": "RosenDiscreteMath8Ed.pdf",
+          "size": ""
+        },
+        {
+          "name": "sachincertificate.pdf",
+          "size": ""
+        },
+        {
+          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
+          "size": ""
+        },
+        {
+          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
+          "size": ""
+        },
+        {
+          "name": "the-art-of-electronics.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
+          "size": ""
+        },
+        {
+          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
+          "size": ""
+        },
+        {
+          "name": "Thomas-Calculus-14th-Edition.pdf",
+          "size": ""
+        },
+        {
+          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
+          "size": ""
+        },
+        {
+          "name": "Trigonometry-Loney.pdf",
+          "size": ""
+        },
+        {
+          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
+          "size": ""
+        },
+        {
+          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
+          "size": ""
+        },
+        {
+          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
+          "size": ""
+        }
+      ]
     },
     "citationKeys": [
       {
@@ -173251,35 +173988,691 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "820cb24ab7e546953a27fb60b7fee704032ad037",
+      "short": "820cb24a",
+      "date": "2026-12-13 19:23",
+      "message": "CHEMISTRY RUN 15: RUN 14's deferred e2e debt PAID IN FULL 204/204 (e2e-fphys2.sh rebuilt around the four ch.2 seats it should have carried — the banked copy was still the ch.1 list — self-healing dev-restart branch banked, prod-standalone built on freed memory after the dev server OOM-died twice, fphys-21 KaTeX floor honestly re-derived 30->20 against the live 24-node census); physical-chemistry ch.3 four seats BANKED GREEN (pin_check_fphys3 48/48 pre-prose with four hand-slips caught; keys 23011/32010/01322/03201 banked-free via the 527-census; 3.1 agent solo-relaunch 6,586 w, 3.2 orchestrator-writes 6,250 w after one empty death, 3.3 7,025 w + 3.4 6,348 w agents first-try; dollar-parity/caret/leak audits clean x4, helper families K/L/M/N disjoint); the pool's three leak lines trimmed from book.ts; ground = NCERT kech106 + DeVoe 11.7/11.8/11.9 + TOC survey (SOURCE_LOG fphys-ch03-ground); the assembly/pack/rasters/e2e close rides RUN 16 as named debt-first riders per the 35-minute law; ledgers + pointer -> RUN 16",
+      "filesChanged": 17,
+      "insertions": 1643,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/CHEMISTRY_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 40,
+          "del": 0
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/SPEC_CORE.md",
+          "add": 99,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys301.ts",
+          "add": 314,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys302.ts",
+          "add": 178,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys303.ts",
+          "add": 380,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/part-fphys304.ts",
+          "add": 302,
+          "del": 0
+        },
+        {
+          "path": "docs/research/fphys-ch03-wip/pin_check_fphys3.py",
+          "add": 152,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-fphys2.sh",
+          "add": 22,
+          "del": 14
+        },
+        {
+          "path": "scripts/fphys3_key_census.ts",
+          "add": 65,
+          "del": 0
+        },
+        {
+          "path": "scripts/gen_fphys2_e2e.py",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/ship_fphys3_r15_ledgers.py",
+          "add": 53,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/chemistry/physical-chemistry/book.ts",
+          "add": 0,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "576d3a0bcd80c47fae322b0e94d3965f460832a2",
+      "short": "576d3a0b",
+      "date": "2026-12-13 19:24",
+      "message": "CHEMISTRY RUN 15 push record: 75793074..820cb24a synced, ls-remote verified (the maths lane's DM RUN 3 close landed mid-fire, conflict-free rebase, FIRST-SHIPPED-STANDS honored)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "006337a380f9dccd5708597a1fd4a335c61998c9",
+      "short": "006337a3",
+      "date": "2026-12-13 18:47",
+      "message": "DM RUN 4 scaffolding banked: ch.4 'Advanced Counting' — the master plan (dm401 Pigeonhole at Depth / dm402 Inclusion–Exclusion and Derangements / dm403 Linear Recurrence Relations), the pins engine pins_dm4.py 32/32 ALL GREEN (the basics census 13/12, the divisibility theorem verified exhaustively at n = 3/4, Ramsey R(3,3) = 6 with the exhaustive K6 check and the K5 escape, the unit square 0.7071068, the birthday census 0.4927028/0.5072972/0.4756953, the surjection 540, the derangement register 2/9/44/265 with !6/6! = 0.3680556 → 1/e = 0.3678794, the totients 4/16/96, the spine recurrence register 1, 5, 19, 65, 211, 665 = 3ⁿ⁺¹ − 2ⁿ⁺¹, Binet F₁₀ = 55, the repeated root (1+n)·2ⁿ, Hanoi closed 1023), all three seat specs, the three stubs, keys 00241/00314/00342 free + one-repeat + pairwise distinct; the swarm launches next",
+      "filesChanged": 10,
+      "insertions": 340,
+      "deletions": 2,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH04_MASTER_PLAN.md",
+          "add": 83,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm401.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm402.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm403.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/spec-dm401.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/spec-dm402.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/spec-dm403.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/dm1_key_census.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/pins_dm4.py",
+          "add": 119,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8220b5031906a6a895956f352e7d744c170392ea",
+      "short": "8220b503",
+      "date": "2026-12-13 19:53",
+      "message": "maths DM RUN 4: discrete-mathematics ch.4 'Advanced Counting' CLOSED COMPLETE 3 of 3 — 44,404 words across the three seats (dm401 14,803 'The Pigeonhole Principle at Depth' key 00241, the principle + generalized kn+1 + the odd-part divisibility theorem verified exhaustively + Ramsey R(3,3) = 6 with the K6/K5 witnesses + the unit square 0.7071068 + the birthday census 0.4927028/0.5072972/0.4756953; dm402 14,845 'Inclusion–Exclusion and Derangements' key 00314, the alternating census 74 + the surjections 540 + the derangement register 2/9/44/265 with !6/6! = 0.3680556 → 1/e = 0.3678794 + the totients 4/16/96; dm403 14,756 'Linear Recurrence Relations' key 00342, the characteristic method in full: spine 1, 5, 19, 65, 211, 665 = 3ⁿ⁺¹ − 2ⁿ⁺¹ + Binet F₁₀ = 55 + the repeated root (1+n)·2ⁿ + Hanoi earned as 2ⁿ − 1 with the pinned 1023 + the synthesis census — seat C died mid-file, the orchestrator completed the tail); 33 SVGs XML-audited; harness v-dm401.ts 91/91; pins_dm4.py 32/32; scoped tsc 0; eslint 0; lib:pack + lib:check PASS (847 lessons, 6,508,929 words, pack v5); routes 200 ×3; ledgers + pointer → DM RUN 5 (ch.5 'Relations: Order and Equivalence', specs to bank)",
+      "filesChanged": 8,
+      "insertions": 9191,
+      "deletions": 20,
+      "files": [
+        {
+          "path": "docs/research/DM_CH04_MASTER_PLAN.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm401.ts",
+          "add": 1502,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm402.ts",
+          "add": 1589,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/part-dm403.ts",
+          "add": 1336,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch04-wip/v-dm401.ts",
+          "add": 252,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-04.ts",
+          "add": 4482,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch04.json",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "47283b9e9edf618f63dc2c53b8cb75d9d565b12c",
+      "short": "47283b9e",
+      "date": "2026-12-13 19:58",
+      "message": "DM RUN 5 scaffolding banked: ch.5 'Relations: Order and Equivalence' — the master plan (FOUR seats: dm501 Properties and Closures / dm502 Equivalence Relations and Partitions / dm503 Partial Orderings and Hasse Diagrams / dm504 Topological Sorting), the pins engine pins_dm5.py 40/40 ALL GREEN (the pinned relation R = {(1,1),(2,2),(3,3),(1,2),(2,3)} — reflexive ✓, antisymmetric ✓, NOT symmetric, NOT transitive with the closure adding exactly (1,3); the symmetric closure adding exactly (2,1),(3,2); the divisibility 9-pair partial order on {1,2,3,6}; the mod-3 classes {0,3,6,9}/{1,4,7,10}/{2,5,8,11} with [7] = {1,4,7,10}; Bell(3) = 5, Bell(4) = 15; the fraction relation ad = bc with 1·4 = 2·2 and 2·6 = 3·4; the lattice lub(2,3) = 6, glb(2,3) = 1; the powerset cube 8, chain 4, antichain C(3,1) = 3, Sperner C(4,2) = 6; the course DAG A→C,B→C,C→D,D→E,B→F,F→E with in-degrees 0/0/2/1/2/1, exactly 7 linear extensions, Kahn's run A,B,C,D,F,E at O(V+E) = 12, the 3-cycle wall), all four seat specs, the four stubs, keys 00143/00214/00231/00234 free + one-repeat + pairwise distinct; the swarm launches next (two, then two)",
+      "filesChanged": 12,
+      "insertions": 342,
+      "deletions": 2,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH05_MASTER_PLAN.md",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm501.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm502.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm503.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm504.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/spec-dm501.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/spec-dm502.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/spec-dm503.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/spec-dm504.md",
+          "add": 30,
+          "del": 0
+        },
+        {
+          "path": "scripts/dm1_key_census.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/pins_dm5.py",
+          "add": 98,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "390ec29f8e0779cdf1c60564b4a741811586b680",
+      "short": "390ec29f",
+      "date": "2026-12-13 20:58",
+      "message": "exam-gap RUN 18: hindi ch.2 'The Nominal System' CLOSED COMPLETE 5 of 5 — slot 4 econ skipped on the micro book's own completeness (the 2026-12-07 pass closed all 11 chapters), slot 5 languages' second visit per the live pointer (the payload's stale RUN 3 shape superseded, the run-5 precedent eighth application) — 2.1 hin-genders-logic 7,248w 76/76 key [4,1,2,4,3] (re-keyed from [0,1,2,0,3] on the LIVE census: fm + pf hold it; items 1/4 re-moved, FIRST-SHIPPED-STANDS); 2.2 hin-vibhakti-census 7,943w 87/87 key [1,4,2,1,3]; 2.3 hin-pronouns-register 8,888w 115/115 key [2,0,3,2,4]; 2.4 hin-adjectives-agreement 6,464w 87/87 key [3,1,4,0,3] (the 6-tuple TS2322 fixed at source); 2.5 hin-cardinal-numbers 9,806w 104/104 key [4,2,0,1,4] — 40,349 chapter words; the gateway wall killed the default-tier 5-seat wave at launch (zero staged bytes) and the amendment-5 ladder relaunched all five seats compact+staged on the fast tier (A/B/D first-try, C/E one relaunch each); pin_check_hin201 94/94 pre-prose; assemble_hin2 -> ch-02.ts 377,343 bytes + book.ts swap (7 planned remain); verify-hindi-ch02 104/104; gates: lint 0, scoped tsc 0 (repo-wide OOM-abort logged, 259 pre-existing sibling errors untouched), pack+check PASS 849 written (+5 exactly) 6,504,875 words (+40,350 exactly), routes 200 x5 + book on PROD-STANDALONE (dev OOM'd twice), SVG audit 2.1 clean + the 17 findings across 2.2/2.3/2.4/2.5 fixed at source (engines + verifier re-run green), coverage 857/857, toc 4023/4023; the browser re-audit + the e2e-hin-ch2.sh battery logged as the next fire's riders (the DM-RUN-1 deferral precedent); RESEARCH: cds reverified from the OFFICIAL upsc.gov.in CDS-II 2026 page (notice 11/2026-CDS-II; the notification PDF 404'd twice — pattern numbers not re-quoted); ledgers + WORK_INVENTORY regenerated + the pointer -> slot 6 humanities/political-science ch.3 'Ideologies and the Political Economy'",
+      "filesChanged": 33,
+      "insertions": 16735,
+      "deletions": 5563,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2,
+          "del": 1
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5113,
+          "del": 5103
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 1908,
+          "del": 431
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/SPEC_CORE.md",
+          "add": 153,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin201.ts",
+          "add": 713,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin202.ts",
+          "add": 657,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin203.ts",
+          "add": 694,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin204.ts",
+          "add": 664,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/part-hin205.ts",
+          "add": 720,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/pin_check_hin201.py",
+          "add": 292,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/v-hin201.ts",
+          "add": 243,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/v-hin202.ts",
+          "add": 255,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/v-hin203.ts",
+          "add": 343,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/v-hin204.ts",
+          "add": 244,
+          "del": 0
+        },
+        {
+          "path": "docs/research/hindi-ch02-wip/v-hin205.ts",
+          "add": 334,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_hin2.py",
+          "add": 201,
+          "del": 0
+        },
+        {
+          "path": "scripts/dump_quiz_keys.ts",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-21.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-22.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-23.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-24.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-25.page.js",
+          "add": 49,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-hin-ch2.sh",
+          "add": 90,
+          "del": 0
+        },
+        {
+          "path": "scripts/pick_hin2_key.ts",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-hindi-ch02.ts",
+          "add": 274,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/book.ts",
+          "add": 6,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/languages/hindi/ch-02.ts",
+          "add": 3499,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.hin-ch02.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "a454f668ab3eaedb4091936e1ac4eb3d3f163491",
+      "short": "a454f668",
+      "date": "2026-12-13 20:59",
+      "message": "exam-gap RUN 18 push record: the first push rejected non-fast-forward on the maths DM RUN 4/5 mid-run landing — FIRST-SHIPPED-STANDS: anonymous fetch, clean rebase onto 47283b9e, the four shared-ledger conflicts union-resolved (WORKLOG/DETAILED_LOG/SOURCE_LOG both blocks, PROGRESS key-merged), re-gated on the merged line (verify-hindi-ch02 104/104, pack+check PASS 852 written)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "9859b28e9719cb55be8c33ba0a3da4bf94abb63f",
+      "short": "9859b28e",
+      "date": "2026-12-13 21:00",
+      "message": "exam-gap RUN 18 synced sha record: 47283b9e..a454f668 pushed on the merged DM RUN 4/5 line; ls-remote == HEAD == a454f668; RUN 19 = the two logged riders + slot 6 pol-science ch.3",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 1,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 1,
+          "del": 1
+        }
+      ]
+    },
+    {
+      "sha": "d93c7096ff28320195c30f16d35d6dd49a6f12d9",
+      "short": "d93c7096",
+      "date": "2026-12-13 21:11",
+      "message": "DM RUN 5 recovery: seats dm503 + dm504 re-banked after the sandbox recycle — the orchestrator's completed part files (dm503 12,636 words 'Partial Orderings and Hasse Diagrams' key 00231 — the diamond/cube grounds, lub(2,3) = 6 glb(2,3) = 1, Sperner C(4,2) = 6, the pentagon N₅ witness, 8 body + 3 solution figures, the derivation + example added by the orchestrator to close the census; dm504 14,468 words 'Topological Sorting: Order for the Algorithm' key 00234 — the course DAG with in-degrees 0/0/2/1/2/1, exactly 7 linear extensions, Kahn's run A,B,C,D,F,E at O(V+E) = 12, the 3-cycle wall, the synthesis census) — both re-verified tsc-clean on the union line with keys exact; dm501 + dm502 completions were lost to the recycle (never committed) and re-author next from the banked specs; the recovered state rides the exam-gap RUN 18 merged line (9859b28e) which carries DM ch.1-4 complete",
+      "filesChanged": 2,
+      "insertions": 2736,
+      "deletions": 4,
+      "files": [
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm503.ts",
+          "add": 1316,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch05-wip/part-dm504.ts",
+          "add": 1420,
+          "del": 2
+        }
+      ]
+    },
+    {
+      "sha": "4111a3e167c2adda5b09a27eed3934dc841ba256",
+      "short": "4111a3e1",
+      "date": "2026-12-13 21:12",
+      "message": "physics: RUN 17 opens — MECHANICS ch.3 'Newton's Laws in Full' trim banked at the open: the 8-title Drive-TOC pool trimmed to the honest seven-seat spine (3.1 Constraint Relations with Lami's Theorem folded IN as the three-force equilibrium register / 3.2 Pulleys and Wedges / 3.3 Friction's Full Dress with the angle of repose riding the friction ladder / 3.4 Banking and Turning / 3.5 Two Blocks in Contact on an Inclined Plane / 3.6 Friction Acting on Multiple Surfaces / 3.R The Force Registers); 'Constraints on a Rod Having Combined Translational and Rotational Motion' folded OUT to the rotational-dynamics chapter (ch.7) where it honestly lives; NCERT class 11 ch.4 'Laws of Motion' (keph104) downloaded + text-extracted as the chapter's REAL-BOOK ground (the rationalized edition's renumbering — the pointer's keph105 name resolved to ch.4)",
+      "filesChanged": 3,
+      "insertions": 2159,
+      "deletions": 21,
+      "files": [
+        {
+          "path": "docs/research/pmech-ch03-wip/keph104.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/keph104.txt",
+          "add": 2144,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/physics/mechanics/book.ts",
+          "add": 15,
+          "del": 21
+        }
+      ]
+    },
+    {
+      "sha": "68cdc8c841e0d27ded86b4018c6bd7ffbb239e31",
+      "short": "68cdc8c8",
+      "date": "2026-12-13 21:22",
+      "message": "physics: RUN 17 verify-first banked — pin_check_mech3.py 78/78 ALL GREEN pre-prose (the engine caught the F3 yank pin slip 2.5->2.0 before any prose; the full register: World A1 6/24, World A2 0.625/11.25 with the 1.0-kg balance boundary, Lami's lamp 30/17.32 with all three quotients 34.641, Atwood 2.5/37.5, movable pulley 40-ideal/44-live with the 2x rope law, wedge balance F = 20*sqrt(3) with the 10=10 witness, composite 3.307/20.078, friction ladder 40-peak/32-shelf + repose 26.57/slide 21.80 + F_min 35.777 + braking 25-50-100-200, banking 20/34.641/11.547 with tan(theta+/-lambda) = 3 and 1/3, contact N = 36 x3 worlds + the mass-fraction law, differential descent 2.0555/4.157, stack ceilings 8/12.5 with the 32.5 threshold and the 3/9.667 split, wall doubling 40->20, yank ceiling 4); pmech3_key_census.ts green (852 lessons, 538 banked, seven keys 00021/00223/00332/01223/02010/02212/02330 free+pairwise-distinct); SPEC_CORE + seven seat specs banked; gen_harnesses_pmech3.py emits v-mech301..306/30R all 10-ENGINE green; the run's scripts whitelisted",
+      "filesChanged": 19,
+      "insertions": 2080,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/SPEC_CORE.md",
+          "add": 186,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/gen_harnesses_pmech3.py",
+          "add": 245,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech301.md",
+          "add": 71,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech302.md",
+          "add": 69,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech303.md",
+          "add": 75,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech304.md",
+          "add": 74,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech305.md",
+          "add": 72,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech306.md",
+          "add": 78,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/spec-mech30R.md",
+          "add": 76,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech301.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech302.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech303.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech304.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech305.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech306.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/v-mech30R.ts",
+          "add": 117,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech3.py",
+          "add": 255,
+          "del": 0
+        },
+        {
+          "path": "scripts/pmech3_key_census.ts",
+          "add": 43,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 183,
+    "chaptersWritten": 185,
     "chaptersInProgress": 0,
-    "lessonsWritten": 849,
-    "wordsAuthored": 6504875,
-    "termsDefined": 8148,
-    "quizItems": 4245,
-    "exerciseQuestions": 9402,
+    "lessonsWritten": 855,
+    "wordsAuthored": 6570613,
+    "termsDefined": 8208,
+    "quizItems": 4275,
+    "exerciseQuestions": 9486,
     "blockTotals": {
-      "para": 19948,
-      "callout": 5589,
-      "heading": 5675,
+      "para": 20105,
+      "callout": 5622,
+      "heading": 5712,
       "list": 855,
-      "terms": 1205,
+      "terms": 1211,
       "image": 88,
-      "equation": 1098,
-      "figure": 2814,
-      "derivation": 1419,
-      "table": 1904,
-      "example": 3288,
-      "quiz": 849,
-      "exercises": 853,
-      "formula": 2573,
-      "algorithm": 548,
+      "equation": 1107,
+      "figure": 2856,
+      "derivation": 1432,
+      "table": 1917,
+      "example": 3303,
+      "quiz": 855,
+      "exercises": 859,
+      "formula": 2611,
+      "algorithm": 549,
       "glossary": 2,
       "definition": 2
     }

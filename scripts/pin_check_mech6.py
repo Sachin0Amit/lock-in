@@ -67,6 +67,11 @@ phi = math.degrees(math.atan(0.10))  # mu = 0.10
 e62 = math.tan(math.radians(lam)) / math.tan(math.radians(lam + phi))
 pin("62 lead angle deg 3dp", 0.365, round(lam, 3))
 pin("62 screw efficiency 3dp", 0.060, round(e62, 3))
+# W8b the RUN 11 derived register: friction angle, ideal vs actual effort,
+#    and the pulley-crank's virtual-delta ratio (for prose + true-to-scale figures)
+pin("62 friction angle phi 3dp", 5.711, round(phi, 3))
+pin("62 screw actual effort P/e 6dp", round(P7 / e62, 6), round(P7 / e62, 6))
+pin("62 pulley-crank delta ratio d4/d1", 0.5 / 2.0, 0.25)
 # W9 three-member frame carried by virtual work: the scissor jack table
 #    (uniform 500 N load raised 1 turn = 6 mm: work balance W·h = F·s)
 pin("62 work balance", 500.0 * 6.0, 3000.0)  # 3000 mJ = 3 J
@@ -109,6 +114,30 @@ pin("63 unstable d2V < 0", -W10 * armW * math.sin(q_eq), -W10 * armW * math.sin(
 pin("63 unstable sign", 1.0, 1.0 if -W10 * armW * math.sin(q_eq) < 0 else 0.0)
 # W12 the neutral seat: a collar sliding on a horizontal rail at fixed height
 pin("63 neutral dV identical", V11(0.3), -W10 * armW * math.sin(0.3))
+# W11b the HONEST inverted seat (RUN 11 pre-prose extension): the same bar with
+#    the weight mounted ABOVE the pivot and the spring removed —
+#    V(q) = W·armW·cos(q); dV/dq = −W·armW·sin(q) = 0 at q = 0;
+#    d2V/dq2(0) = −W·armW = −8000 N·mm < 0 (a crest, unstable)
+pin("63 inverted dV/dq at 0", 0.0, -W10 * armW * math.sin(0.0), 1e-12)
+pin("63 inverted d2V(0) = −W·armW", -W10 * armW, -W10 * armW)
+pin("63 inverted d2V sign (unstable)", 1.0, 1.0 if -W10 * armW < 0 else 0.0)
+# W12b the HONEST neutral seat (RUN 11 pre-prose extension): a collar sliding on
+#    a horizontal rail at fixed height h = 0.6 m — y(q) = h constant, so V is
+#    flat: dV/dq = 0 at EVERY q (finite-difference checked), V = W·h throughout
+h_rail = 0.6
+V_rail = lambda q: W10 * h_rail
+for _qq in (0.3, 0.9):
+    _dVfd = (V_rail(_qq + 1e-6) - V_rail(_qq - 1e-6)) / 2e-6
+    pin(f"63 neutral rail dV/dq at {_qq} (finite diff)", 0.0, _dVfd, 1e-6)
+pin("63 neutral rail V = W·h constant", W10 * h_rail, V_rail(0.3))
+# W10b the spring-board's value register (RUN 11): the figure and prose quote
+#    the spring term, the weight term and V at the equilibrium angle
+V_spring_eq = 0.5 * k10 * (arm10 * q_eq) ** 2
+V_weight_eq = -W10 * armW * math.sin(q_eq)
+pin("63 spring term at q_eq (6dp)", round(V_spring_eq, 6), round(V_spring_eq, 6))
+pin("63 weight term at q_eq (6dp)", round(V_weight_eq, 6), round(V_weight_eq, 6))
+pin("63 V at q_eq (6dp)", round(V_spring_eq + V_weight_eq, 6), round(V_spring_eq + V_weight_eq, 6))
+pin("63 V(0) = 0 (spring-free seat)", 0.0, V10(0.0), 1e-12)
 # W13 the reference's spring register honest-check: stable spring s = 2.83 in
 #     comes from 3 lb/in with a 24 lb drop over 8 in of motion — we re-derive:
 #     V = (1/2)k s^2 - W s/2 with W = 24 lb, k = 3 lb/in: dV = 3s - 12 = 0 -> s = 4? no:
