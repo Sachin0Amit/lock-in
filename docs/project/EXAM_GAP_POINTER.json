@@ -1,7 +1,7 @@
 {
  "lane": "exam-gap (the eighth lane)",
  "created": "2026-11-29 (owner directive: research the world's examinations on the internet, find any topic of the books/lessons missing against them, INCLUDE the missing and AUTHOR those chapters/lessons; improve pre-written lessons where the research shows a gap; think of own enrichments)",
- "updated": "2026-12-13 (run 17, the 555249 fire: rotation slot 3's second visit — medical-sciences/anatomy ch.3 'The Thorax' CLOSED COMPLETE 5 of 5 — the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, SEVENTH application); the slot-8 DBMS current SKIPPED at STATE time on the cs-lane collision (the cs pointer pauses DBMS at 3 of 10 with ch.4 its named resumption step and runs the algorithms book per its RUN 65) exactly as run 16's run-end pre-named — the queue head anatomy ch.3 took the fire; five-seat swarm A/B/C/E green first-try, seat D relaunched RESUMED on its staged remains (the @@TAIL@@ marker the only gap) per the amendment-5 ladder; 37,456 chapter words; the five quiz keys NEAR-PERMUTATION library-fresh (the all-120-permutations pool exhausted at 505 live keys — the cs run-65 precedent — with the cs lane's in-flight alg-1 keys excluded by foresight); pack v2 824 written (+5 exactly); the pointer -> slot 4 economics-commerce/microeconomics)",
+ "updated": "2026-12-14 (run 18, the 555249 fire: rotation slot 5's second visit — languages/hindi ch.2 'The Nominal System' CLOSED COMPLETE 5 of 5; slot 4 economics/microeconomics SKIPPED at STATE time on the book's own COMPLETENESS — the shelf's 2026-12-07 pass closed all 11 chapters, nothing unwritten to close (logged, the entry stands); the payload's stale RUN 3 shape superseded by the live pointer (the run-5 precedent, EIGHTH application); the gateway wall killed the default-tier five-seat wave at launch (zero staged bytes) and the amendment-5 ladder relaunched all five seats small-spec on the fast tier — 76/87/115/87/104 engines, 40,349 chapter words, the 2.1 key re-keyed on the LIVE census (fm + pf hold [0,1,2,0,3]); pack 849 written (+5 exactly); the browser re-audit of the fix-at-source overlap round + the e2e battery logged as the next fire's riders; the pointer -> slot 6 humanities/political-science ch.3)",
  "mandate": "Three repeating duties: (1) RESEARCH - keep re-verifying the world's exam syllabi against the library (the registry is never done: new courses, new syllabi, un-researched 'adjacent' entries); (2) AUTHOR - close the highest exam-demand UNWRITTEN units, one complete chapter per fire, whole-chapter swarm per RUN_PROTOCOL; (3) ENRICH - where the research shows a gap inside ALREADY-WRITTEN lessons, add the missing ground add-only (quiz keys and answers untouched unless a real error is proven; never collide with the figures lane's in-flight lesson).",
  "allSubjectsLaw": "OWNER DIRECTIVE 2026-11-30, BINDING: this lane is NOT specific to any one subject - it serves ALL SUBJECTS. The rotation below cycles through every discipline of the library; CONSECUTIVE FIRES MUST AUTHOR UNITS OF DIFFERENT SUBJECTS; no subject may own two consecutive fires, and a full cycle touches every shelf before any shelf repeats. Within a cycle the discipline order is fixed (the queue below); at STATE time each fire collision-checks its queued unit against the seven sibling lanes' pointers (RESUME_POINTER / CS_ / ENG_ / HSS_ / PHYSICS_ / CHEMISTRY_AUTHORING_POINTER / FIGURES_LANE_POINTER): if the queued book or its opening chapter is a sibling lane's current or plausibly-next unit, SKIP that rotation slot this fire (log the swap, do not delete the entry) and take the NEXT rotation slot - the skipped slot rejoins its place next cycle. The standing law 'one unit of one subject at a time' is unchanged: each FIRE still authors exactly one unit of one subject.",
  "rotation": [
@@ -85,13 +85,13 @@
   "sourcesBlock": "SOURCE_LOG.md '2026-11-29 exam-gap lane run 1'"
  },
  "current": {
-  "book": "microeconomics",
-  "chapter": 1,
-  "title": "(re-derive at STATE time from src/data/library/books/economics-commerce/microeconomics/book.ts plan)",
-  "discipline": "economics-commerce (rotation slot 4)",
-  "why": "slot 4 opens its first exam-gap visit next fire per the allSubjectsLaw; the microeconomics book is unwritten by this lane (check the shelf plan at STATE time; no dedicated econ lane exists — zero sibling risk)",
-  "plannedLessons": "per src/data/library/books/economics-commerce/microeconomics/book.ts's plan at STATE time",
-  "method": "the standard fire shape: STEP 0 pull-first -> STATE collision-check (the cs lane's pointer re-read FIRST; skip-and-log on any collision) -> verify-first pin engine -> one self-contained SPEC per lesson -> the swarm -> assemble_<book>.py on the assemble_pol2/thermo2 pattern -> verify-<book>-chNN.ts -> the full gate battery -> research duty -> ship + push. PACK-LAW: lib:pack after every assembly. AUDIT-SCRIPT LAW: audit-svg-overlaps.sh now carries the therm- routes (run 16)."
+  "book": "political-science",
+  "chapter": 3,
+  "title": "Ideologies and the Political Economy (re-derive at STATE time from the book plan)",
+  "discipline": "humanities (rotation slot 6)",
+  "why": "slot 6's third visit: runs 15 closed ch.2, so ch.3 advances the lane's own opened book; the hss sibling holds world-history (HSS RUN 14 next per its pointer) — political-science is this lane's own shelf, zero sibling risk, the STATE-time collision check still runs",
+  "plannedLessons": "per src/data/library/books/humanities/political-science/book.ts's ch.3 plan at STATE time",
+  "riders": "THE NEXT FIRE OPENS WITH THE LOGGED RIDERS: (1) the browser re-audit of the ch.2 overlap fix-at-source round (rebuilt prod server, fresh sessions per lesson, 0 issues required); (2) the e2e-hin-ch2.sh battery (quiz 5/5 live on the pinned keys [4,1,2,4,3]/[1,4,2,1,3]/[2,0,3,2,4]/[3,1,4,0,3]/[4,2,0,1,4], dark mode, 390+1280) — the DM-RUN-1-rebuilt precedent; then the unit per RUN_PROTOCOL"
  },
  "queue": [],
  "enrichmentQueue": [
@@ -193,6 +193,11 @@
    "run": 16,
    "date": "2026-12-13",
    "what": "slot 7's second visit — thermodynamics ch.2 'The First Law for Closed Systems' CLOSED COMPLETE 2 of 2 (16,361 words; 2.1 therm-work-heat-path-functions 8,984 words engine 51/51 key [0,0,1,3,4]; 2.2 therm-closed-system-energy-balance 7,377 words engine 54/54 key [1,1,0,2,3]; both keys library-fresh near-permutations vs the live 498-tuple census) -> slot 8 computer-science/dbms re-derive at STATE time."
+  },
+  {
+   "run": 18,
+   "date": "2026-12-14",
+   "what": "slot 4 economics SKIPPED on the micro book's completeness; slot 5's second visit — hindi ch.2 'The Nominal System' CLOSED COMPLETE 5/5 (40,349 words; the fast-tier amendment-5 relaunch wave after the gateway wall; keys [4,1,2,4,3]/[1,4,2,1,3]/[2,0,3,2,4]/[3,1,4,0,3]/[4,2,0,1,4] library-fresh near-permutations vs the live 526-distinct census after the 2.1 re-key; verify-hindi-ch02 104/104; pack 849 (+5); routes 200 x5 prod-standalone; the svg fix-at-source round landed in-run with the browser re-audit + e2e battery logged as riders; coverage 857/857, toc 4023/4023; cds row reverified from upsc.gov.in) -> slot 6 political-science ch.3."
   }
  ]
 }

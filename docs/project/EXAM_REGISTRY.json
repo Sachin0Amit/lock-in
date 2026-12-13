@@ -430,7 +430,8 @@
    "sourceUrls": [
     "https://upsc.gov.in/exam/combined-defence-services"
    ],
-   "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)"
+   "note": "upgraded adjacent -> researched; the UPSC three-paper/two-paper split and the GK topic register corroborated against upsc.gov.in's notification pattern (pw.live/unacademy/byjus corroboration)",
+   "reverified": "exam-gap lane run 18 (2026-12-14, the languages rotation's fire): the row's live cycle re-verified against the OFFICIAL upsc.gov.in CDS page — Combined Defence Services Examination (II), 2026, Examination Notice No. 11/2026-CDS-II, date of notification 20 May 2026, date of commencement of examination 13 Sep 2026, duration one day; the notification PDF itself 404'd at fetch time (twice), so the row's pattern numbers (100/100/100, 2h papers, SSB 300/200, one-third negative) stand as researched in run 6 and were NOT re-quoted from a secondary source this fire"
   },
   {
    "id": "ssc-cgl",

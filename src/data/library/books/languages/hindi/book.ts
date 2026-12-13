@@ -1,13 +1,14 @@
 import type { Book, Chapter } from '../../../types'
+import { chapter2 } from './ch-02'
 import { chapter1 } from './ch-01'
 
 /**
  * Hindi — the second book of the Languages shelf.
  *
- * STATUS: IN-PROGRESS (exam-gap lane RUN 14, 2026-12-12) — ch.1 'The Devanagari
- * and the Sounds' COMPLETE (4 written lessons, the languages shelf's FIRST written
- * book); chapters 2-9 planned. Lesson ids use the `hin-` prefix (verified unused
- * across all existing lesson ids).
+ * STATUS: IN-PROGRESS (exam-gap lane, 2026-12-14) — ch.1 'The Devanagari and
+ * the Sounds' COMPLETE (4 written lessons, run 14) and ch.2 'The Nominal
+ * System' COMPLETE (5 written lessons, the run after 17); chapters 3-9 planned.
+ * Lesson ids use the `hin-` prefix (verified unused across all existing lesson ids).
  *
  * POSITIONING (no-duplication contract): Hindi owns the Hindi register (the standard Khari Boli line and its registers). Sanskrit owns the classical parent (the two share Devanagari — the script’s lessons cross-referenced; the tatsama vocabulary’s deep etymons live in the Sanskrit book); the Urdu register’s shared Khari Boli base is named honestly (the future Urdu book, if promoted, will cross-reference — the Hindustani’s one-spoken-two-written register priced); the Cultural Studies book’s Indian popular register cross-references for the media’s Hindi; the Indian History book’s culture thread names the Bhakti literature’s Hindi antecedents.
  *
@@ -19,22 +20,7 @@ import { chapter1 } from './ch-01'
  */
 const chapters: Chapter[] = [
   chapter1,
-  {
-    number: 2,
-    slug: 'nominal-system',
-    title: 'The Nominal System',
-    summary:
-      'The noun\u2019s engine: the gender\u2019s logic (the patterns that predict — the ending\u2019s census — with the honest exceptions drilled: the jagah and the chattri families); the number\u2019s craft (the plural\u2019s markers by gender and ending); the case\u2019s postpositional engine (the vibhakti census — the ne, ko, se, ka/ki/ke, mein, par, se, tak, kaa\u2019s eight families with the agreement\u2019s cascade in the genitive chain); the pronouns\u2019 census (the main, ham/tum/aap\u2019s three-tier register, the demonstratives\u2019 ye-vo-ye-ve sets, the interrogatives\u2019 kaun-kyaa-kahaa); the adjectives\u2019s agreement (the two families — the -a inflecting and the invariant); and the postpositions\u2019 own grammar (the kaa\u2019s genitive inflection — the one that agrees).',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Gender\u2019s Logic and Its Exceptions',
-      'The Postpositional Vibhakti Census',
-      'The Pronouns\u2019 Register',
-      'The Adjective\u2019s Agreement',
-      'Cardinal numbers',
-    ],
-  },
+  chapter2,
   {
     number: 3,
     slug: 'verbal-system',

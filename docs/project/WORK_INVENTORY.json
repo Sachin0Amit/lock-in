@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-13 15:26:27 (Asia/Kolkata)",
+  "generated": "2026-12-14 02:27:57 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -19484,57 +19484,854 @@
         "discipline": "mathematics",
         "level": "First-year university discrete mathematics → the CS doorstep",
         "description": "The book of finite structures. The discrete viewpoint against the continuous shelf; algorithms with their growth and complexity (big-O and the census); recursion and induction industrialized (strong induction, structural induction, program correctness); advanced counting — pigeonhole at depth, combinations with repetition, inclusion-exclusion with derangements, linear recurrences; relations deepened into order and equivalence (partitions, Hasse diagrams, lattices); graphs with isomorphism, connectivity, Euler and Hamilton paths and shortest paths; trees with traversals and spanning trees; and Boolean algebra wearing silicon — gates, circuits, Karnaugh maps. The overlaps with its neighbours are cross-referenced, never duplicated: logic to Mathematical Logic, sets to Set Theory, number theory to Number Theory, counting fundamentals to Advanced Algebra. Hands off to Combinatorics, Probability and the computer-science shelf.",
-        "status": "planned",
+        "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 0,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
             "slug": "the-discrete-viewpoint",
             "title": "The Discrete Viewpoint",
-            "summary": "What changes when the universe is finite or countable: the contrast with the continuous shelf (Foundation Mathematics through Calculus), the logic toolkit assembled in working form (truth tables, quantifiers, basic inference — cross-referenced to Mathematical Logic for the formal theory), sets and functions as WORKING objects (cross-referenced to Set Theory for the axiomatics), sequences and summations (Advanced Algebra’s series ground recalled), and the book’s map: structures, algorithms, proofs.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Continuous versus Discrete",
-              "The Logic Toolkit, Assembled",
-              "Sets, Functions and Sequences at Work",
-              "Implication, Contrapositive and Contradiction",
-              "Surjections, Injections, Inverses and Composition",
-              "Cartesian Products and Power Sets"
+            "summary": "What changes when the universe is finite or countable: the contrast with the continuous shelf, the logic toolkit assembled in working form (cross-referenced to Mathematical Logic for the formal theory), sets, functions and sequences as working objects, the three proof costumes (direct, contrapositive, contradiction), the function census with its counting laws, and the product and power-set machines that open the road to relations and Boolean algebra.",
+            "status": "complete",
+            "lessonsWritten": 6,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-continuous-versus-discrete",
+                "number": "1.1",
+                "title": "Continuous versus Discrete",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13060,
+                "readMins": 65,
+                "concepts": [
+                  "the discrete viewpoint",
+                  "counting versus measuring",
+                  "density of the rationals",
+                  "floor and ceiling functions",
+                  "bits and the powers-of-two census",
+                  "the discrete structures map"
+                ],
+                "objectives": [
+                  "Distinguish measuring from counting as mathematical acts: witness the temperature 24.7 °C against the class census of 31, meet the word BETWEEN as the referee, and state precisely why no 30.5 students can exist",
+                  "Survey the nested worlds ℕ ⊂ ℤ ⊂ ℚ: verify the density witness 7/12 = 0.5833333 strictly between 1/2 and 2/3, prove the integer gap empty between 3 and 4, and list ℤ countably as 0, 1, −1, 2, −2, ⋯",
+                  "Operate the bridge functions floor and ceiling from their formal definitions, run the pinned quartet ⌊2.7⌋ = 2, ⌈2.7⌉ = 3, ⌊−2.7⌋ = −3, ⌈−2.7⌉ = −2, and refuse the classic trap of rounding toward zero",
+                  "Compute the information census: n bits carry 2ⁿ patterns through the doubling ladder 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024, a byte carries 256 = 2⁸, and a screen carries 2,073,600 pixels",
+                  "Tell the book’s whole map in one breath — structures, algorithms, proofs — price the handshake teaser C(10,2) = 45 and the Gauss sum 1 + 2 + ⋯ + 100 = 5050, and place sampling at 44,100 against π = 3.1415927",
+                  "Classify quantities as continuous or discrete, cross-reference the continuous shelf Foundation Mathematics through Calculus by book name, and read the exam register this book trains: GATE CS plus the university course"
+                ],
+                "prerequisites": [
+                  "fm-numbers-digits-place-value",
+                  "ans-architecture-of-counting-successors-order"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 12,
+                  "figure": 8,
+                  "derivation": 2,
+                  "list": 1,
+                  "table": 4,
+                  "equation": 4,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 7,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "warn": 2,
+                  "theorem": 1,
+                  "insight": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-the-logic-toolkit-assembled",
+                "number": "1.2",
+                "title": "The Logic Toolkit, Assembled",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13162,
+                "readMins": 66,
+                "concepts": [
+                  "proposition",
+                  "truth table",
+                  "logical connectives",
+                  "implication and its anatomy",
+                  "tautology, satisfiability and contradiction",
+                  "quantifiers over finite domains"
+                ],
+                "objectives": [
+                  "Sort propositions from non-propositions by the truth-value test, separating declarative sentences from questions, commands and open sentences, and telling atomic propositions from the compounds that connectives build",
+                  "Build the truth tables of the six working connectives — negation, conjunction, disjunction, exclusive or, conditional and biconditional — on the four-row census of (p, q), with precedence settled and the row census priced at 2ⁿ rows",
+                  "Read the implication honestly: the lone false row (T, F), the vacuous truth of a false premise priced by the empty room, the disjunctive rewrite verified row by row, and the anatomy of converse, inverse and contrapositive",
+                  "Classify compound propositions as tautologies, contradictions or satisfiable formulas by exhaustive row census, certifying p ∨ ¬p, p ∧ ¬p and the satisfiability witness (p ⊕ q) ∧ (p ∨ q) at exactly two true rows",
+                  "Scan finite domains with the universal and existential quantifiers as honest loops, trade ∀ for ∃ under negation, and hunt witnesses on D = {1, 2, 3, 4, 5, 6} — x = 1 and x = 4 included",
+                  "Assemble the working toolkit: read definitions symbolically through even and odd, count the connective census of 16 binary and 4 unary truth functions, and carry the kit forward to the sets and sequences of lesson 1.3"
+                ],
+                "prerequisites": [
+                  "dm-continuous-versus-discrete"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "callout": 12,
+                  "heading": 6,
+                  "figure": 8,
+                  "table": 13,
+                  "equation": 5,
+                  "example": 3,
+                  "derivation": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "insight": 4,
+                  "definition": 5,
+                  "warn": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "dm-sets-functions-and-sequences-at-work",
+                "number": "1.3",
+                "title": "Sets, Functions and Sequences at Work",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14565,
+                "readMins": 73,
+                "concepts": [
+                  "roster and set-builder notation",
+                  "the algebra of sets",
+                  "cardinality and inclusion-exclusion for two sets",
+                  "functions as machines",
+                  "the function census",
+                  "arithmetic and geometric sequences",
+                  "sigma notation and telescoping"
+                ],
+                "objectives": [
+                  "Read and write sets in both notations: the roster that lists and the builder that gates, membership as the honest primitive, the empty set, and the universal set declared locally before any complement is taken",
+                  "Operate the algebra of sets — union, intersection, difference, complement and symmetric difference — with formal definitions, Thus-lines, De Morgan read back from 1.2, and the identity census checked on witnesses",
+                  "Derive and apply the first counting law |A ∪ B| = |A| + |B| − |A ∩ B|, run the 40-student census to its 31 and its 9, and extend the count to |A △ B| = |A| + |B| − 2|A ∩ B|",
+                  "Count functions between finite sets by the chain of choices nᵐ, list all eight machines from {a, b, c} to {0, 1} as the bit-string census, and run the membership-scan algorithm on rosters",
+                  "Run arithmetic and geometric sequences with their sum laws — the AP to a₁₀ = 39 and S₁₀ = 210, the GP to 2047 = 2¹¹ − 1 — and shift sigma indices without changing the sum",
+                  "Collapse telescoping sums by the split 1/(k(k+1)) = 1/k − 1/(k+1) to the pinned 4/5, recall the power sums 385 and 100, and place all five summation crafts in the exam register"
+                ],
+                "prerequisites": [
+                  "dm-continuous-versus-discrete",
+                  "dm-the-logic-toolkit-assembled",
+                  "aa-sigma-notation-and-the-classical-power-sums"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 18,
+                  "heading": 6,
+                  "callout": 20,
+                  "figure": 8,
+                  "table": 3,
+                  "derivation": 2,
+                  "algorithm": 1,
+                  "equation": 2,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 12,
+                  "warn": 1,
+                  "theorem": 2,
+                  "insight": 4,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-implication-contrapositive-and-contradiction",
+                "number": "1.4",
+                "title": "Implication, Contrapositive and Contradiction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 17286,
+                "readMins": 86,
+                "concepts": [
+                  "the contrapositive equivalence",
+                  "converse and inverse",
+                  "direct proof",
+                  "proof by contrapositive",
+                  "proof by contradiction",
+                  "the counterexample craft"
+                ],
+                "objectives": [
+                  "Run the four-way census: verify that p → q and its contrapositive ¬q → ¬p agree on every row, that the converse q → p matches the inverse ¬p → ¬q, and that the two classes part company exactly at (T, F) and (F, T)",
+                  "Choose a proof costume by reading the goal: direct for positive constructions, contrapositive when the premise is richer negated, contradiction when the goal is a negation — and justify each choice from the census, never from habit",
+                  "Prove the parity theorem by contrapositive: expand the odd-square lemma (2k+1)² = 4k² + 4k + 1 = 2(2k² + 2k) + 1, verify at k = 1, 4, 10 with the witness 81 = 2·40 + 1, and the even-square twin 144 = 2·72",
+                  "Reproduce the Euclid descent for √2: assume p/q in lowest terms, derive p² = 2q², run the descent step 4m² = 2q² → q² = 2m², meet the both-even contradiction, and bracket the value with 1.96 < 2 < 2.25",
+                  "Refute quantified claims with the witness economy: the law ¬∀x(P(x) → Q(x)) = ∃x(P(x) ∧ ¬Q(x)), the prime 2 killing “all primes are odd”, the vacuously true ∀x ∈ ∅ (x > 100), and the 66/34 census",
+                  "Recognize the exam register — contrapositive equivalence items, the √2 argument structure, counterexample items in GATE CS costume — and credit the Mathematical Logic book and the Domino Principle lesson with the neighbouring theory each borrows"
+                ],
+                "prerequisites": [
+                  "dm-the-logic-toolkit-assembled",
+                  "dm-sets-functions-and-sequences-at-work"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 21,
+                  "heading": 6,
+                  "callout": 17,
+                  "derivation": 4,
+                  "equation": 4,
+                  "table": 4,
+                  "figure": 8,
+                  "list": 1,
+                  "example": 4,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 8,
+                  "theorem": 3,
+                  "warn": 1,
+                  "insight": 3,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "dm-surjections-injections-inverses-and-composition",
+                "number": "1.5",
+                "title": "Surjections, Injections, Inverses and Composition",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 13748,
+                "readMins": 69,
+                "concepts": [
+                  "injective functions",
+                  "surjective functions",
+                  "bijections",
+                  "composition of functions",
+                  "inverse functions",
+                  "the counting census of functions",
+                  "the pigeonhole counting law"
+                ],
+                "objectives": [
+                  "Define injective, surjective and bijective functions from the formal clauses and the arrow readings, and classify the pinned machines: f(x) = 2x on ℤ, the parity map on {1, …, 6}, and f(x) = x + 1",
+                  "Argue the three finite cardinality laws from the pigeonhole counting law, running the pinned bounds ⌈4/3⌉ = 2 and ⌈10/3⌉ = 4, and state same size by bijection as the honest definition of equal size",
+                  "Compose functions in series, evaluate the pinned witnesses g∘f(3) = 16 against f∘g(3) = 10, verify associativity on the chain 2 → 3 → 9 → 27, and price the order trap",
+                  "State and prove the inverse existence law in both directions, verify the undo witnesses, and run the socks-and-shoes law (g∘f)⁻¹ = f⁻¹∘g⁻¹ on the register 5x + 15 at 55 ↔ 8",
+                  "Count the machine census — nᵐ functions, the falling chain n(n−1)⋯(n−m+1) injections, n! bijections — at the pinned registers 64, 60 and 6, and enumerate a full census by algorithm",
+                  "Read the computer-science doorstep: mod as the surjection machine at 17 mod 5 = 2, hashing and the pigeonhole bound as census facts, and the GATE CS register this lesson trains"
+                ],
+                "prerequisites": [
+                  "dm-sets-functions-and-sequences-at-work",
+                  "aa-one-one-and-onto-classifying-the-machines",
+                  "aa-composition-machines-in-series",
+                  "aa-inverse-functions-the-machine-undone"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "callout": 12,
+                  "figure": 8,
+                  "table": 3,
+                  "example": 3,
+                  "derivation": 3,
+                  "equation": 2,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 6,
+                  "warn": 2,
+                  "theorem": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-cartesian-products-and-power-sets",
+                "number": "1.6",
+                "title": "Cartesian Products and Power Sets",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14302,
+                "readMins": 72,
+                "concepts": [
+                  "ordered pair",
+                  "cartesian product",
+                  "tuples and coordinates",
+                  "relations as subsets of a product",
+                  "the power set",
+                  "the bit-string bijection",
+                  "the subset census 2ⁿ"
+                ],
+                "objectives": [
+                  "Define the ordered pair and the cartesian product from their formal clauses, list the six pairs of {1,2,3} × {x,y}, and enforce the order law (1,x) ≠ (x,1) against the set law {1,2} = {2,1}",
+                  "Run the product censuses: |A × B| = 6 = 3·2 at the pinned roster, the 9 = 3 + 6 diagonal split of A × A on {0,1,2}, and the outfit census 2·3·4 = 24 by the multiplication principle",
+                  "Read coordinates as addresses on grids — the chessboard’s 8×8 = 64 squares, the plane ℝ × ℝ — and connect the product census to the coordinate-geometry address machine cross-referenced by lesson name",
+                  "Define a relation from A to B as a subset of A × B, work the divisibility census of 18 pairs on {1,2,3,4,6,12} row by row, and price the extremes — the identity relation’s 3 and the full relation’s 9",
+                  "Build the power set ℘(A), list every roster up to |℘({1,2,3})| = 8, and argue the subset census |℘(A)| = 2ⁿ through the bit-string bijection {1,3} ↔ 101, ∅ ↔ 000",
+                  "Harvest the chapter: recite what lessons 1.1 through 1.6 installed, price the handshake contrast 30 versus 15, and name the book’s doors ahead — ch.2 algorithms through ch.8 Boolean algebra"
+                ],
+                "prerequisites": [
+                  "dm-sets-functions-and-sequences-at-work",
+                  "dm-surjections-injections-inverses-and-composition",
+                  "aa-the-fundamental-principle-of-counting"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "callout": 14,
+                  "equation": 6,
+                  "figure": 8,
+                  "derivation": 2,
+                  "table": 3,
+                  "list": 1,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 5,
+                  "historical": 1,
+                  "warn": 4,
+                  "insight": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 86123
           },
           {
             "number": 2,
             "slug": "algorithms-and-their-growth",
             "title": "Algorithms and Their Growth",
             "summary": "The computer-science doorstep: algorithms as discrete objects written in pseudocode, the growth of functions (big-O, big-Ω, big-Θ), the complexity census (constant through factorial), and the craft of counting an algorithm’s steps — the ground every later algorithmic chapter (graph traversals, dynamic programming, network flows in Operations Research) stands on.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Algorithms as Objects",
-              "The Growth of Functions: Big-O and Its Kin",
-              "The Complexity Census"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-algorithms-as-objects",
+                "number": "2.1",
+                "title": "Algorithms as Objects",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15481,
+                "readMins": 77,
+                "concepts": [
+                  "algorithm",
+                  "pseudocode",
+                  "linear search",
+                  "the maximum register",
+                  "step counting",
+                  "the halting question"
+                ],
+                "objectives": [
+                  "Define the algorithm as a mathematical object — a finite sequence of precise instructions — and run the five-properties census (input, output, definiteness, finiteness, effectiveness) on genuine algorithms and on recipe-like impostors alike",
+                  "Read the house pseudocode fluently — assignment, if/then/else, for, while, return — and trace any given fragment by hand, honouring its language-independent, machine-independent honesty and reporting outputs exactly",
+                  "Execute linear search by hand on the register [17, 23, 8, 41, 15, 29]: four comparisons to the 41 at position 4, six to the last-placed 29, and the full six that certifies 99 absent",
+                  "Run the maximum finder on [7, 12, 3, 19, 8] — the champion’s story 7 → 12 → 12 → 19 → 19 in n − 1 = 4 comparisons, final maximum 19 — and the accumulator on 3, 7, 11, …, 39 to its 210",
+                  "Count steps, not seconds: assemble the census of comparisons and additions as a function of the input size n, and meet the halving animal — 6 halvings of 64, 7 of 100, the Collatz path of 6 in 8 steps",
+                  "Answer the exam register honestly — trace pseudocode outputs, comparison censuses and halting questions in the GATE CS style — and place the chapter arc: 2.2 the growth machine, 2.3 the complexity census"
+                ],
+                "prerequisites": [
+                  "dm-continuous-versus-discrete",
+                  "dm-sets-functions-and-sequences-at-work"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 5,
+                  "list": 1,
+                  "figure": 8,
+                  "table": 3,
+                  "algorithm": 6,
+                  "example": 5,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              },
+              {
+                "id": "dm-the-growth-of-functions-big-o-and-its-kin",
+                "number": "2.2",
+                "title": "The Growth of Functions: Big-O and Its Kin",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 14326,
+                "readMins": 72,
+                "concepts": [
+                  "big-O",
+                  "big-Omega",
+                  "big-Theta",
+                  "witness constants C and k",
+                  "the growth hierarchy",
+                  "the leading-term law"
+                ],
+                "objectives": [
+                  "Define big-O formally and read it as a certificate carried by the two constants C and k, verifying that 3x² + 7x + 2 ≤ 12x² for all x ≥ 1 because 7x ≤ 7x² and 2 ≤ 2x²",
+                  "Define big-Ω and big-Θ with matching honesty, certify the sandwich 3x² ≤ 3x² + 7x + 2 ≤ 12x², and apply the theorem that Θ is exactly O together with Ω",
+                  "Recite the growth census 1 < log₂ n < √n < n < n log₂ n < n² < n³ < 2ⁿ < n!, evaluate it at the stations n = 10 and n = 20, and honour the 2.4% kilo note",
+                  "Compute the log ladder without a calculator — log₂(1024) = 10, log₂(1,048,576) = 20, log₂(50) = 5.6438562 — and use rung counting to price any power of two",
+                  "Run the arithmetic of growth: the sum rule with C = 24 = 12 + 12, the product rule x²·x³ = x⁵, and the leading-term law 7 + 2/n with its halving gap",
+                  "Classify polynomial growth by degree, refuse the O-means-equality trap, and read the GATE CS register: find O, Ω and Θ of a polynomial, order function lists, run the log tricks"
+                ],
+                "prerequisites": [
+                  "dm-algorithms-as-objects",
+                  "dm-sets-functions-and-sequences-at-work"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 23,
+                  "heading": 6,
+                  "list": 1,
+                  "callout": 10,
+                  "equation": 8,
+                  "figure": 8,
+                  "derivation": 3,
+                  "algorithm": 1,
+                  "table": 2,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 3,
+                  "warn": 2,
+                  "historical": 1,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-the-complexity-census",
+                "number": "2.3",
+                "title": "The Complexity Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15329,
+                "readMins": 77,
+                "concepts": [
+                  "the complexity classes",
+                  "binary search",
+                  "the doubling law",
+                  "the quadratic census",
+                  "the tractability wall",
+                  "the algorithmic census table"
+                ],
+                "objectives": [
+                  "Hang the chapter’s algorithms on one census wall, matching each of the eight classes — 1, log n, n, n log n, n², n³, 2ⁿ, n! — to its canonical algorithm, from the Gauss formula’s fixed handful of operations to permutation enumeration beyond the wall",
+                  "Own binary search formally: state the sorted-input precondition, run the algorithm block, and certify the worst-case probe census ⌊log₂ n⌋ + 1 with the four witnesses 16 → 5, 100 → 7, 1000 → 10 and 1,000,000 → 20 probes",
+                  "Count the quadratic census: trace bubble sort’s pass register [5, 2, 8, 1, 9] pass by pass through its 10 = 4 + 3 + 2 + 1 comparisons, derive the n(n−1)/2 law, and verify the 45 and 4,950 witnesses",
+                  "Run the doubling-law diagnostic on the pinned quartet — linear 100 → 200 doubles the work, quadratic 10² = 100 → 20² = 400 quadruples it, logarithmic ⌈log₂ 100⌉ = 7 → ⌈log₂ 200⌉ = 8 adds one probe, exponential 2¹⁰⁰ → 2²⁰⁰ squares it",
+                  "Price the tractability wall: convert 2⁵⁰ and 2⁶⁰ operations at one per nanosecond into 13.0 days and 36.53 years, witness 2⁵⁰ dwarfing n³ = 125,000 by roughly nine billion, and name the class P honestly",
+                  "Assemble the chapter synthesis in one census table — 2.1’s algorithms priced by 2.2’s asymptotic machine — and re-issue the book’s map: induction industrialised in chapter 3, counting at depth in chapter 4"
+                ],
+                "prerequisites": [
+                  "dm-algorithms-as-objects",
+                  "dm-the-growth-of-functions-big-o-and-its-kin"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 20,
+                  "heading": 6,
+                  "callout": 9,
+                  "figure": 8,
+                  "table": 4,
+                  "equation": 3,
+                  "example": 2,
+                  "algorithm": 2,
+                  "derivation": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "insight": 2,
+                  "warn": 1,
+                  "historical": 1,
+                  "exam": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 11
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 45136
           },
           {
             "number": 3,
             "slug": "recursion-and-induction",
             "title": "Recursion and Induction at Work",
             "summary": "Advanced Algebra’s domino principle, industrialized: recursive definitions (including structural induction on recursively-defined sets), strong induction and the well-ordering connection, recursive algorithms with their correctness proofs (program verification named), and the divide-and-conquer pattern met early. The proof method and the computation method revealed as the same idea read twice.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Recursive Definitions",
-              "Strong Induction, Well-Ordering and the Proof Census",
-              "Recursive Algorithms and Their Correctness"
+            "status": "complete",
+            "lessonsWritten": 3,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "dm-recursive-definitions",
+                "number": "3.1",
+                "title": "Recursive Definitions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16237,
+                "readMins": 81,
+                "concepts": [
+                  "recursion",
+                  "base case and recursive clause",
+                  "the factorial",
+                  "the Fibonacci register",
+                  "the Towers of Hanoi",
+                  "structural definition"
+                ],
+                "objectives": [
+                  "Define recursion precisely — the base case anchoring explicit values and the recursive clause building each later value from strictly earlier ones — and diagnose the two failure modes: the definition with no base and the circular clause reading later values",
+                  "Unpack the factorial by hand — 0! = 1 the base, (k+1)! = (k+1)·k! the clause, 5! = 120 = 5·4·3·2·1 — and price the empty product honestly, watching the recursion meet the closed forms it foreshadows: S(100) = 5050 and the bit-string census 1024",
+                  "Run the Fibonacci register — the double seed F1 = F2 = 1, the clause Fn = Fn−1 + Fn−2 — through its twelve values to F10 = 55 and F12 = 144, watching the ratio 55/34 = 1.6176471 tend to φ = 1.6180339887",
+                  "Trace the Towers of Hanoi on three disks — T(n) = 2T(n−1) + 1 from T(1) = 1 to 7 moves — and extend the law 2ⁿ − 1 to 10 disks = 1023 and 20 disks = 1,048,575, meeting 2.2’s exponential wall again",
+                  "Generate recursively defined sets by structural definition — the odds 1, 3, 5, 7, 9, 11 from 1 ∈ S and k ∈ S → k+2 ∈ S, the balanced parenthesis strings — and apply the smallest-set law to pin exactly which set the clauses name",
+                  "Answer the exam register in both its voices — trace recursive fragments, count the calls a definition makes, price Hanoi towers — and place the chapter arc: 3.2 proves the recurrences, 3.3 verifies the recursive algorithms"
+                ],
+                "prerequisites": [
+                  "dm-sets-functions-and-sequences-at-work",
+                  "dm-the-growth-of-functions-big-o-and-its-kin"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 25,
+                  "heading": 6,
+                  "callout": 8,
+                  "figure": 8,
+                  "derivation": 4,
+                  "example": 5,
+                  "table": 3,
+                  "algorithm": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 1,
+                  "insight": 2,
+                  "historical": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              },
+              {
+                "id": "dm-strong-induction-well-ordering-and-the-proof-census",
+                "number": "3.2",
+                "title": "Strong Induction, Well-Ordering and the Proof Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 15019,
+                "readMins": 75,
+                "concepts": [
+                  "strong induction",
+                  "well-ordering",
+                  "the minimal counterexample",
+                  "the postage register",
+                  "the first-n-odds law",
+                  "infinite descent"
+                ],
+                "objectives": [
+                  "Distinguish the two domino machines — weak induction tips each domino with its predecessor alone, strong induction tips it with every fallen domino behind it — and choose between them by asking what the step actually spends.",
+                  "Run the postage register in full: prove that 4- and 5-cent stamps pay every value n ≥ 12, through the base block 12 = 4+4+4, 13 = 4+4+5, 14 = 4+5+5, 15 = 5+5+5 and the step that pays n by paying n − 4 first.",
+                  "State the well-ordering principle — every nonempty set of nonnegative integers has a least element — and use it as the anchor for strong induction, naming the minimal-counterexample method and its infinite descent.",
+                  "Prove the first-n-odds law 1+3+5+⋯+(2n−1) = n² twice — by weak induction on the telescoping step, and directly by the Gauss-style pairing — with the stations 25 = 5² at n = 5 and 100 = 10² at n = 10.",
+                  "Prove the existence half of the Fundamental Theorem of Arithmetic by strong induction — the two-step decomposition 30 = 2·15, then 15 = 3·5 — and triangulate the n-gon into n − 2 triangles with interior angles (n−2)·180°.",
+                  "Read the proof census — direct, contrapositive, contradiction, weak induction, strong induction, minimal counterexample — and select the winning method for postage, Frobenius and base-block questions in the GATE CS register."
+                ],
+                "prerequisites": [
+                  "dm-recursive-definitions"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 26,
+                  "heading": 6,
+                  "equation": 8,
+                  "callout": 10,
+                  "table": 3,
+                  "figure": 8,
+                  "derivation": 5,
+                  "example": 3,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "insight": 3,
+                  "warn": 2,
+                  "historical": 2,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "dm-recursive-algorithms-and-their-correctness",
+                "number": "3.3",
+                "title": "Recursive Algorithms and Their Correctness",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 16471,
+                "readMins": 82,
+                "concepts": [
+                  "recursive algorithm",
+                  "correctness proof",
+                  "the invariant",
+                  "the variant (termination)",
+                  "divide and conquer",
+                  "program verification"
+                ],
+                "objectives": [
+                  "Define the recursive algorithm — a function that calls itself on a strictly smaller input, anchored at a base case — and trace fact(5) down its 5 nested calls to the base 0! = 1 and back up the multiplications to 120.",
+                  "Price the stack honestly: set the iterative factorial’s 4 multiplications for 5! = 120 — no stack, one accumulator — against the recursive machine’s 5 nested calls, and read the call tree as the recursion’s bookkeeping bill.",
+                  "Certify a recursive algorithm with the three-part pattern — precondition, invariant, variant — run all three on the factorial, and state the chapter thesis: a correctness proof is an induction proof wearing code.",
+                  "Prove the recursive linear search correct by induction on the register length — worst case 6 comparisons on [17, 23, 8, 41, 15, 29] — and the recursive maximum’s n − 1 = 4 comparisons on [7, 12, 3, 19, 8].",
+                  "Prove binary search’s interval invariant and its halving variant high − low + 1, closing 2.3’s probe census — 16 → 5, 100 → 7, 1,000,000 → 20 — as a theorem with the sorted precondition stated.",
+                  "Run merge sort’s comparison law T(n) = 2T(n/2) + (n−1) through T(2) = 1, T(4) = 5, T(8) = 17, T(16) = 49, T(32) = 129, T(64) = 321 to the closed form n·log₂ n − n + 1, and name partial against total correctness."
+                ],
+                "prerequisites": [
+                  "dm-recursive-definitions",
+                  "dm-strong-induction-well-ordering-and-the-proof-census"
+                ],
+                "sources": [
+                  "dm-ch01-rosen-8e-scope",
+                  "dm-ch01-web-ground"
+                ],
+                "blockCounts": {
+                  "para": 28,
+                  "heading": 6,
+                  "callout": 7,
+                  "algorithm": 6,
+                  "figure": 8,
+                  "example": 4,
+                  "equation": 3,
+                  "derivation": 1,
+                  "table": 2,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 6,
+                  "terms": 1
+                },
+                "calloutTones": {
+                  "definition": 3,
+                  "theorem": 1,
+                  "insight": 2,
+                  "warn": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 2,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 3,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 47727
           },
           {
             "number": 4,
@@ -56574,7 +57371,7 @@
         "description": "Hindi as a complete course for the learner who wants the real thing. The Devanagari script first (the vowels and consonants’ full census, the matras, the conjuncts — the script’s celebrated one-sound-one-letter honesty priced as the learner’s luck); the phonetics (the nasalisation, the aspirated’s pairs, the stress); the nominal system (the gender’s logic with its honest exceptions, the case’s postpositional engine — the vibhakti census, the pronouns’ forms, the adjectives’s agreement); the verbal system (the root and stem, the tense-aspect-mood census — the habitual, continuous, perfect family, the participles, the compound verbs’ craft); the sentence’s order (the SOV core, the negation and interrogation, the complex sentence’s conjunctive participle craft); the vocabulary’s registers (the tadbhava-tatsama-deshaja triad as Hindi’s own three-storey house, the synonyms’ craft, the idioms and proverbs’ census); the reading and writing (the story and essay’s craft, the letter and nibandh’s frames); the listening and speaking (the media’s Hindi, the conversation’s registers — the honorifics’ tum-tum-aap ladder); the literature’s survey (the Adi kal to the present — Kabir, Tulsidas, Premchand, the Nayi Kavita named); and the exam door (the boards, the competitive Hindi register). Cross-references Sanskrit (the parent’s script and the tatsama treasury) and hands off to the reader’s own Hindustani ear.",
         "status": "in-progress",
         "chaptersPlanned": 9,
-        "chaptersWritten": 1,
+        "chaptersWritten": 2,
         "chapters": [
           {
             "number": 1,
@@ -56851,17 +57648,328 @@
             "slug": "nominal-system",
             "title": "The Nominal System",
             "summary": "The noun’s engine: the gender’s logic (the patterns that predict — the ending’s census — with the honest exceptions drilled: the jagah and the chattri families); the number’s craft (the plural’s markers by gender and ending); the case’s postpositional engine (the vibhakti census — the ne, ko, se, ka/ki/ke, mein, par, se, tak, kaa’s eight families with the agreement’s cascade in the genitive chain); the pronouns’ census (the main, ham/tum/aap’s three-tier register, the demonstratives’ ye-vo-ye-ve sets, the interrogatives’ kaun-kyaa-kahaa); the adjectives’s agreement (the two families — the -a inflecting and the invariant); and the postpositions’ own grammar (the kaa’s genitive inflection — the one that agrees).",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Gender’s Logic and Its Exceptions",
-              "The Postpositional Vibhakti Census",
-              "The Pronouns’ Register",
-              "The Adjective’s Agreement",
-              "Cardinal numbers"
+            "status": "complete",
+            "lessonsWritten": 5,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "hin-genders-logic",
+                "number": "2.1",
+                "title": "The Gender's Logic and Its Exceptions",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7249,
+                "readMins": 36,
+                "concepts": [
+                  "the two genders (लिंग liṅg) of every Hindi noun",
+                  "the 4-step prediction ladder: ending, class, loan, dictionary",
+                  "the 14 matched pairs: 9 kinship + 5 professional",
+                  "the 17-word exception census in 4 honest classes",
+                  "the loan keepers that carry their home gender",
+                  "the agreement triplet: adjective, verb, genitive all echo"
+                ],
+                "objectives": [
+                  "Run the 4-step prediction ladder on any new noun and defend its verdict.",
+                  "Produce all 14 matched pairs on demand — 9 kinship and 5 professional.",
+                  "Recite the 17-word exception census in its 4 classes with the counts 3 + 2 + 5 + 7.",
+                  "Make adjective, verb and genitive echo a noun’s gender in full sentences."
+                ],
+                "prerequisites": [
+                  "hin-first-reading-weeks"
+                ],
+                "sources": [
+                  "hin-ch02-ground"
+                ],
+                "blockCounts": {
+                  "heading": 6,
+                  "para": 18,
+                  "callout": 7,
+                  "figure": 4,
+                  "list": 2,
+                  "table": 1,
+                  "formula": 1,
+                  "derivation": 1,
+                  "example": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "exam": 1,
+                  "warn": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 8
+              },
+              {
+                "id": "hin-vibhakti-census",
+                "number": "2.2",
+                "title": "The Postpositional Vibhakti Census",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7943,
+                "readMins": 40,
+                "concepts": [
+                  "the 7 postposition forms / 8 jobs census",
+                  "the direct → oblique shift",
+                  "the 4-cell oblique table",
+                  "the genitive cascade का के की",
+                  "the ने gate and its 3 windows",
+                  "the double-agreement surprise",
+                  "को and its 3 jobs"
+                ],
+                "objectives": [
+                  "take any Hindi noun from direct to oblique across all four gender–number cells",
+                  "name the 7 postposition forms and assign each of the 8 census jobs to its form",
+                  "choose का, के or की in a genitive chain by agreeing with the possessed thing, and mark every link",
+                  "decide when ने enters a sentence using the transitive + perfective gate, and echo the object in the verb",
+                  "parse a full postpositional sentence aloud, form by form, job by job"
+                ],
+                "prerequisites": [
+                  "hin-genders-logic"
+                ],
+                "sources": [
+                  "hin-ch02-ground"
+                ],
+                "blockCounts": {
+                  "para": 16,
+                  "callout": 7,
+                  "figure": 4,
+                  "heading": 5,
+                  "derivation": 1,
+                  "table": 2,
+                  "example": 1,
+                  "formula": 2,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "insight": 1,
+                  "theorem": 1,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "hin-pronouns-register",
+                "number": "2.3",
+                "title": "The Pronouns’ Register",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8888,
+                "readMins": 44,
+                "concepts": [
+                  "the 9-row × 4-case pronoun grid = 36 cells",
+                  "the four case forms: direct, को, ने, genitive",
+                  "the 3-tier politeness ladder: तू तुम आप",
+                  "the demonstrative axis: यह/ये near, वह/वे far",
+                  "the 7 interrogatives with exactly 2 inflecting",
+                  "the reflexive अपना pointing back to the subject",
+                  "fused and spaced case forms — the census, not computation"
+                ],
+                "objectives": [
+                  "pull any of the 9 pronoun rows through its four case forms on sight, from direct to को to ने to genitive",
+                  "choose the right rung of the politeness ladder for a given relationship and make the verb echo the rung",
+                  "operate the demonstrative axis and the seven interrogatives, knowing exactly which two interrogatives inflect",
+                  "deploy the reflexive अपना correctly and dodge the classic register traps that cost marks"
+                ],
+                "prerequisites": [
+                  "hin-vibhakti-census"
+                ],
+                "sources": [
+                  "hin-ch02-ground"
+                ],
+                "blockCounts": {
+                  "para": 11,
+                  "callout": 8,
+                  "heading": 5,
+                  "figure": 4,
+                  "table": 3,
+                  "derivation": 1,
+                  "formula": 3,
+                  "example": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 2,
+                  "warn": 3,
+                  "insight": 1,
+                  "exam": 1,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              },
+              {
+                "id": "hin-adjectives-agreement",
+                "number": "2.4",
+                "title": "The Adjective's Agreement",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6464,
+                "readMins": 32,
+                "concepts": [
+                  "the four-cell agreement grid",
+                  "the acchā four-way",
+                  "the -e oblique overlap",
+                  "the invariant five",
+                  "से the standard-marker",
+                  "सबसे the superlative ladder",
+                  "the genitive-chain echo"
+                ],
+                "objectives": [
+                  "apply the four-cell agreement grid to put any -ā class adjective before any noun with the right suffix",
+                  "name the three distinct suffixes (-ā, -ī, -e) and explain why four cells need only three forms",
+                  "spot the five everyday invariants ख़राब मुश्किल आसान ख़ुश स्मार्ट and leave them unchanged in all four cells",
+                  "build से comparisons and सबसे superlatives from measured heights without changing the adjective",
+                  "trace the two agreement echoes inside the genitive chain अच्छे लड़के की किताब"
+                ],
+                "prerequisites": [
+                  "hin-pronouns-register"
+                ],
+                "sources": [
+                  "hin-ch02-ground"
+                ],
+                "blockCounts": {
+                  "para": 17,
+                  "callout": 5,
+                  "heading": 4,
+                  "table": 2,
+                  "figure": 4,
+                  "derivation": 1,
+                  "formula": 2,
+                  "example": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "warn": 2,
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 9
+              },
+              {
+                "id": "hin-cardinal-numbers",
+                "number": "2.5",
+                "title": "Cardinal Numbers",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 9806,
+                "readMins": 49,
+                "concepts": [
+                  "the ones census: 11 atoms from शून्य (0) to दस (10)",
+                  "the teens: 10 wild words from 11 to 20",
+                  "the tens ladder: 9 rungs from बीस (20) to सौ (100)",
+                  "the un- minus-one family and its 2 breakers (89, 99)",
+                  "the Indian comma machine: last 3, then pairs of 2",
+                  "the lakh-crore tower: 10⁵ and 10⁷",
+                  "ordinals: the four rebels and the -vāṃ class"
+                ],
+                "objectives": [
+                  "produce any cardinal from 0 to 100 in Devanagari with IAST, from the 11 ones atoms, the 10 teens and the 9-rung tens ladder",
+                  "run the un- minus-one machine for 19/29/39/49/59/69/79 and catch its two breakers, 89 नवासी and 99 निन्यानवे",
+                  "format any number under the Indian comma law — last three, then pairs of two — and read it aloud with लाख and करोड़",
+                  "form the ordinals 1-10, deploying the four irregulars and the -vāṃ class with gender agreement (पाँचवाँ m / पाँचवी f)",
+                  "apply the number + nominal laws: plural nouns after 2+, and the measure-singular law (दस किलो चावल)"
+                ],
+                "prerequisites": [
+                  "hin-adjectives-agreement"
+                ],
+                "sources": [
+                  "hin-ch02-ground"
+                ],
+                "blockCounts": {
+                  "para": 19,
+                  "callout": 8,
+                  "heading": 8,
+                  "figure": 4,
+                  "table": 5,
+                  "derivation": 1,
+                  "formula": 2,
+                  "example": 1,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "definition": 1,
+                  "insight": 2,
+                  "historical": 1,
+                  "warn": 2,
+                  "theorem": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 10
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 40350
           },
           {
             "number": 3,
@@ -91944,14 +93052,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 658,
-      "totalLines": 675674,
+      "srcFilesTracked": 661,
+      "totalLines": 692864,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 630779,
+        "src/data/library (content model + books)": 647969,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -92187,374 +93295,12 @@
     "driveCollection": {
       "link": "https://drive.google.com/drive/folders/1NI-VN0d6bUt_wciV6k0UCLN8qiqoCRO1",
       "suppliedByOwner": "2026-11-03 (link-shared, works without login)",
-      "surveyed": "2026-11-27",
-      "rootFileCount": 85,
-      "subfolders": [
-        "_DPPs",
-        "CHEMISTRY",
-        "MATHS",
-        "PHYSICS"
-      ],
+      "surveyed": "2026-11-03",
+      "rootFileCount": 0,
+      "subfolders": [],
       "approxTotalSizeMB": 0,
       "fullMachineListing": "temporary-references/inventory.json (gitignored — survey metadata)",
-      "rootItems": [
-        {
-          "name": "_DPPs [folder]",
-          "size": ""
-        },
-        {
-          "name": "CHEMISTRY [folder]",
-          "size": ""
-        },
-        {
-          "name": "MATHS [folder]",
-          "size": ""
-        },
-        {
-          "name": "PHYSICS [folder]",
-          "size": ""
-        },
-        {
-          "name": "A-Brief-History-of-Modern-India-Spectrum.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-History-of-Western-Philosophy-Bertrand-Russell.pdf",
-          "size": ""
-        },
-        {
-          "name": "A-Tour-of-C++-2nd-Edition-Bjarne-Stroustrup.pdf",
-          "size": ""
-        },
-        {
-          "name": "Abraham-Silberschatz-Operating-System-Concepts-10th-2018.pdf",
-          "size": ""
-        },
-        {
-          "name": "advanced-engineering-mathematics.pdf",
-          "size": ""
-        },
-        {
-          "name": "Alfred-V.-Aho-Monica-S.-Lam-Ravi-Sethi-Jeffrey-D.-Ullman-Compilers-Principles-Techniques-and-Tools-Pearson_Addison-Wesley-2007.pdf",
-          "size": ""
-        },
-        {
-          "name": "Algorithms-4th-Edition-Sedgewick-Wayne.pdf",
-          "size": ""
-        },
-        {
-          "name": "applied-physics-11th-edition - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "atkins-physical-chemistry-12th-12nbsped-9780198847816_compress - Copy.pdf",
-          "size": ""
-        },
-        {
-          "name": "C++-Primer-5th-Edition-Lippman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus Early Transcendentals 9th Edition SOLUTIONS (James Stewart, Daniel K. Clegg etc.) (z-library.sk, 1lib.sk, z-lib.sk)-1.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-10th-edition-anton.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-11th-Edition-Larson-Edwards.pdf",
-          "size": ""
-        },
-        {
-          "name": "Calculus-Early-Transcendental-Functions-7th-Larson.pdf",
-          "size": ""
-        },
-        {
-          "name": "calculus-early-transcendentals-international-metric-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Campbell-Biology-11th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Chemistry-11th-Edition-Steven-Zumdahl.pdf",
-          "size": ""
-        },
-        {
-          "name": "Classical-Mechanics-3rd-Edition-Goldstein.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Networking-A-Top-Down-Approach-Kurose-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "computer-networks-tanenbaum-5th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Organization-Architecture-11th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Computer-Systems-A-Programmers-Perspective-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "core-java-volume-1-fundamental-volume-2-twelfth-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Database-System-Concepts-Silberschatz-Korth-7th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Deep-Learning-Ian-Goodfellow-MIT-Press.pdf",
-          "size": ""
-        },
-        {
-          "name": "Design-Patterns-Elements-of-Reusable-Object-Oriented-Software-GoF.pdf",
-          "size": ""
-        },
-        {
-          "name": "desktop.ini",
-          "size": ""
-        },
-        {
-          "name": "Digital Logic and Computer Design. (M. Morris Mano.) (Z-Library).pdf",
-          "size": ""
-        },
-        {
-          "name": "Digital-Logic-Computer-Design.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_atkins-physical-chemistry-12th-12nbsped-9780198847816.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_calculus-8thnbsped-1285740629-9781285740621.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_full-stack-web-development-the-comprehensive-guide-1159836532-1682920144-2023024562-9781493224371-9781493224388-9781493224395.epub",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-9781119460138-1119460131.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_javascript-the-definitive-guide-7nbsped-1491952024-9781491952023.pdf",
-          "size": ""
-        },
-        {
-          "name": "dokumen.pub_linear-algebra-done-right-4nbsped-3031410254-9783031410253-9783031410260.pdf",
-          "size": ""
-        },
-        {
-          "name": "Effective-Java-3rd-Edition-Bloch.pdf",
-          "size": ""
-        },
-        {
-          "name": "electric-circuits-12nbsped-9780137648375-0137648375-013764843x-9780137648436.pdf",
-          "size": ""
-        },
-        {
-          "name": "Electrical &amp; Electronic Technology Hughes 12th Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "Elementary-Algebra_text.pdf",
-          "size": ""
-        },
-        {
-          "name": "English-Grammar-in-Use-Raymond-Murphy.pdf",
-          "size": ""
-        },
-        {
-          "name": "Genki-Elementary-Japanese-I.pdf",
-          "size": ""
-        },
-        {
-          "name": "Grokking-Algorithms-Aditya-Bhargava.pdf",
-          "size": ""
-        },
-        {
-          "name": "halliday-amp-resnick-fundamentals-of-physics-11th-ed-extended-edition-.pdf",
-          "size": ""
-        },
-        {
-          "name": "Hammers-German-Grammar-and-Usage.pdf",
-          "size": ""
-        },
-        {
-          "name": "Head-First-Design-Patterns-2nd-Freeman.pdf",
-          "size": ""
-        },
-        {
-          "name": "Higher Algebra - Hall _ Knight.pdf",
-          "size": ""
-        },
-        {
-          "name": "HigherAlgebra_10021865.pdf",
-          "size": ""
-        },
-        {
-          "name": "How-Linux-Works-3rd-Edition-Brian-Ward.pdf",
-          "size": ""
-        },
-        {
-          "name": "Indian-Polity-Laxmikanth.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-Algorithms-CLRS.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Electrodynamics-Griffiths.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Linear-Algebra-Gilbert-Strang-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-to-Quantum-Mechanics-Griffiths-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "Introduction-To-The-Theory-Of-Computation-Michael-Sipser.pdf",
-          "size": ""
-        },
-        {
-          "name": "Invoice order .pdf",
-          "size": ""
-        },
-        {
-          "name": "Java-Concurrency-in-Practice-Goetz.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lee-JD-Concise-inorganic-Chemistry_lee-5ed.pdf_18-2-2022.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lehninger-Principles-of-Biochemistry-8th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Lin-Algebra-Schaum-6th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-4th-Strang.pdf",
-          "size": ""
-        },
-        {
-          "name": "Linear-Algebra-and-Its-Applications-Lay-5th.pdf",
-          "size": ""
-        },
-        {
-          "name": "Microelectronic Circuits (8th Ed.).pdf",
-          "size": ""
-        },
-        {
-          "name": "microelectronic-circuits-8th-edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "organic-chemistry-by-jonathan-clayden-nick-greeves-stuart-warren-z-lib.org_-847123c1.pdf",
-          "size": ""
-        },
-        {
-          "name": "physics-fundamental.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Economics-Mankiw-8th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Principles-of-Mathematical-Analysis-Rudin-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "prompt.tex",
-          "size": ""
-        },
-        {
-          "name": "Python-Crash-Course-2nd-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "Quantitative-Aptitude-Competitive-Examinations-Khattar.pdf",
-          "size": ""
-        },
-        {
-          "name": "RosenDiscreteMath8Ed.pdf",
-          "size": ""
-        },
-        {
-          "name": "sachincertificate.pdf",
-          "size": ""
-        },
-        {
-          "name": "Spring-in-Action-6th-Edition-Craig-Walls.pdf",
-          "size": ""
-        },
-        {
-          "name": "The Feynman Lectures on Physics, Vol. I,II,III The New Millennium Edition by Richard P. Feynman (z-lib.org).pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Algorithm-Design-Manual-Skiena-3rd.pdf",
-          "size": ""
-        },
-        {
-          "name": "the-art-of-electronics.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Elements-of-Style-4th-Strunk-White.pdf",
-          "size": ""
-        },
-        {
-          "name": "The-Linux-Programming-Interface-Kerrisk.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thinking-in-Java-4th-Edition-Bruce-Eckel.pdf",
-          "size": ""
-        },
-        {
-          "name": "Thomas-Calculus-14th-Edition.pdf",
-          "size": ""
-        },
-        {
-          "name": "toaz.info-jd-leepdf-pr_dcdf23d5207402daeb1e78917ebbb825.pdf",
-          "size": ""
-        },
-        {
-          "name": "Trigonometry-Loney.pdf",
-          "size": ""
-        },
-        {
-          "name": "University Physics with Modern Physics 15th Edition By Hugh D. Young_compressed.pdf",
-          "size": ""
-        },
-        {
-          "name": "University-Chemistry-by-Bruce-H.-Mahan.pdf",
-          "size": ""
-        },
-        {
-          "name": "Wileys Solomons, Fryhle  Snyder Organ... (iitjeebooks.com).pdf",
-          "size": ""
-        }
-      ]
+      "rootItems": []
     },
     "citationKeys": [
       {
@@ -171774,35 +172520,766 @@
           "del": 136
         }
       ]
+    },
+    {
+      "sha": "35e6ca1498164261bf395e609c7281c2fb04c196",
+      "short": "35e6ca14",
+      "date": "2026-12-13 09:57",
+      "message": "ENG RUN 10: engineering-mechanics ch.5 PAID-FIRST riders cleared in full — the deferred 12-pass e2e battery 180/180 ALL GREEN on the prod-standalone server (the banked probes' quiz-section regex never matched the live 'Check the table/theorems/register/machinery' headers — quizClicked 0 -> 5 on every pass after the robust /check the .*5 questions/ fix); the P17 amendment-16 zero-overlap sweep 104 -> 0 issues on ALL FOUR lessons (32 figures fixed at source with recomputed coordinates: side/dy params on the three dim helpers, pills/badges/annotations re-seated from the detector's own bbox+AT evidence, two CLIP captions wrapped, one viewBox grown; detector counters decoded); the VLM light+dark sample 18/18 ALL PASS (OVERALL PASS x4); scoped tsc 0, pack v84 + lib:check PASS; CH.6 GROUND BANKED honestly under the 35-minute law: pin_check_mech6.py 26/26 ALL GREEN (three hand-pin slips fixed at source: lead angle 0.365 deg, screw efficiency 0.060, spring-board q_eq 0.088541 rad) + MECH_CH06_MASTER_PLAN.md with the three self-contained seat specs; the ch.6 whole-chapter wave rides RUN 11; ledgers + engRun10 + pointer -> RUN 11",
+      "filesChanged": 18,
+      "insertions": 1855,
+      "deletions": 906,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 816,
+          "del": 811
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 560,
+          "del": 9
+        },
+        {
+          "path": "docs/research/MECH_CH06_MASTER_PLAN.md",
+          "add": 96,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-eng-ch5-svg.sh",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit_vlm_mech5.sh",
+          "add": 20,
+          "del": 0
+        },
+        {
+          "path": "scripts/collect_vlm_crops_mech5.sh",
+          "add": 55,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-51.page.js",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-mech-52.page.js",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-mech-53.page.js",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/e2e-mech-54.page.js",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/pin_check_mech6.py",
+          "add": 135,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-05.ts",
+          "add": 87,
+          "del": 79
+        }
+      ]
+    },
+    {
+      "sha": "40865febf17fe4ed5613514f6387d33d15b55bab",
+      "short": "40865feb",
+      "date": "2026-12-13 09:57",
+      "message": "ENG RUN 10 push record: 08f00b8f..35e6ca14 synced, ls-remote-verified (35e6ca1498164261bf395e609c7281c2fb04c196 == local HEAD); tree clean, no lesson in flight",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "0dee187b967194de8c3114f7891acab76e3e4128",
+      "short": "0dee187b",
+      "date": "2026-12-13 10:43",
+      "message": "maths RUN 153: the RUN 152 deferred rider battery PAID IN FULL — e2e-cg152 8/8 (agent-browser 0.45.0 expression-eval fixed, prod-standalone sandbox-nesting wired, the lib:pack deploy bridge discovered); 2.2 re-keyed 42321 FIRST-SHIPPED-STANDS (cs B-trees took 42311); the ch.2 SVG overlap audit 175→0 over four rounds at the part sources (~45 footnote halos, ~25 label re-seats, one viewBox widening, two haloed helpers, two order swaps, three trimmed lines); the VLM sweep through a Playwright crop collector (118 crops; the CDP blank-crop wall) with 5 real diagonal-footnote crossings fixed + re-verified CLEAR and the halo/dark classes refuted by focused probes; 2.1's quiz header unified; verify-book6-ch02 104/104 + 214 harness checks + pack PASS; ch.1's 135-flag pass + ch.3 defer to RUN 154",
+      "filesChanged": 19,
+      "insertions": 2132,
+      "deletions": 1931,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 4,
+          "del": 6
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 822,
+          "del": 812
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 844,
+          "del": 844
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg201.ts",
+          "add": 21,
+          "del": 21
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg202.ts",
+          "add": 33,
+          "del": 33
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg203.ts",
+          "add": 22,
+          "del": 22
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg204.ts",
+          "add": 36,
+          "del": 36
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/part-cg205.ts",
+          "add": 12,
+          "del": 12
+        },
+        {
+          "path": "docs/research/cg-ch02-wip/v-cg151.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/assemble_run150.py",
+          "add": 13,
+          "del": 8
+        },
+        {
+          "path": "scripts/audit-svg-overlaps-expanded.sh",
+          "add": 3,
+          "del": 1
+        },
+        {
+          "path": "scripts/cg153-crops.mjs",
+          "add": 77,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-cg152.sh",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "scripts/sweep_vlm_cg153.sh",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-book6-ch02.ts",
+          "add": 5,
+          "del": 4
+        },
+        {
+          "path": "src/data/library/books/mathematics/coordinate-geometry/ch-02.ts",
+          "add": 130,
+          "del": 127
+        }
+      ]
+    },
+    {
+      "sha": "cc4d7c72b89f75a71bcfade69cbfdc2c58bc4274",
+      "short": "cc4d7c72",
+      "date": "2026-12-13 10:44",
+      "message": "maths RUN 153 push record: 40865fe..0dee187 synced via FIRST-SHIPPED-STANDS rebase (eng RUN 10 landed mid-run; four shared ledgers union-resolved, re-gated 104/104 + lib:check PASS on the merged line); no token anywhere",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "8dca299bfc082e6827339d9dd88cd9c3f2a66473",
+      "short": "8dca299b",
+      "date": "2026-12-13 14:19",
+      "message": "environment catastrophe record: the sandbox recycled mid-DM-RUN-2 and the lockin-repo working tree (DM ch.1 COMPLETE + ch.2's two landed seats + all scaffolding, never pushed — the 401-rejected PAT) was lost; the repo recovered to the true cc4d7c7 line (origin re-pointed to HTTPS, fetch verified, reset --hard, tree clean); one partial survived (part-dm203.ts, 675 lines); the rebuild begun — scaffolding re-written from the orchestrator context, the swarm re-launch follows; standing law added: push after every run close whenever a working token exists",
+      "filesChanged": 1,
+      "insertions": 9,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 9,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6502a42dff7f3da8f838edd3152888c0638cdac1",
+      "short": "6502a42d",
+      "date": "2026-12-13 14:26",
+      "message": "DM rebuild, stage 1: the scaffolding RE-BANKED after the sandbox-recycle loss — both master plans, both pin engines (pins_dm1.py 107/107 + pins_dm2.py 52/52 re-run green), the key census (all nine one-repeat keys re-verified free: ch.1 03413/20412/24021/13243/40314/43241 + ch.2 01412/30242/31242), all nine seat specs (paths re-rooted to /home/z/my-project), the ch.1 stubs and the surviving dm203 partial (675 lines) back in place; the swarm re-launch follows",
+      "filesChanged": 24,
+      "insertions": 1583,
+      "deletions": 0,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH01_MASTER_PLAN.md",
+          "add": 80,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH02_MASTER_PLAN.md",
+          "add": 62,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm101.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm102.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm103.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm104.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm105.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm106.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm101.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm102.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm103.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm104.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm105.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/spec-dm106.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm201.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm202.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm203.ts",
+          "add": 675,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/spec-dm201.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/spec-dm202.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/spec-dm203.md",
+          "add": 35,
+          "del": 0
+        },
+        {
+          "path": "scripts/dm1_key_census.ts",
+          "add": 28,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dm1.py",
+          "add": 209,
+          "del": 0
+        },
+        {
+          "path": "scripts/pins_dm2.py",
+          "add": 141,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "468ec19453db06578b917f245c837e715af077ad",
+      "short": "468ec194",
+      "date": "2026-12-13 14:26",
+      "message": "pointer: the DM rebuild state banked (stage 1 scaffolding committed; the swarm re-launch next; push after every run close when a token works)",
+      "filesChanged": 1,
+      "insertions": 3,
+      "deletions": 3,
+      "files": [
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        }
+      ]
+    },
+    {
+      "sha": "e7ca9b9a4f1465b14dd4ced08735671d2d83918b",
+      "short": "e7ca9b9a",
+      "date": "2026-12-13 15:05",
+      "message": "DM rebuild, stage 2: dm101 + dm102 COMPLETE — dm101 13,060 words (key 03413, 8+3 figures, tsc clean); dm102 completed by the orchestrator after the seat died mid-file (13,162 words, key 20412 aligned semantically to the pinned indices, 8+3 figures, tsc clean; the seat's own S1-S3 solution figures found and attached, the orchestrator's duplicate block removed; quiz + 15-exercise ladder + 6 formula cards + 9 terms + the walked close authored in the house voice)",
+      "filesChanged": 2,
+      "insertions": 2996,
+      "deletions": 12,
+      "files": [
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm101.ts",
+          "add": 1447,
+          "del": 6
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm102.ts",
+          "add": 1549,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "1186d551ffa83ad5242226e001966e1c460d5c69",
+      "short": "1186d551",
+      "date": "2026-12-13 15:39",
+      "message": "DM rebuild, stage 3: dm103 + dm104 COMPLETE — dm103 14,565 words (key 24021, 8+3 figures); dm104 17,286 words (key 13243, 8+4 figures, the contrapositive + sqrt2 derivations as blocks); both tsc clean, both timed-out seats' files verified complete on the filesystem",
+      "filesChanged": 2,
+      "insertions": 2948,
+      "deletions": 12,
+      "files": [
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm103.ts",
+          "add": 1398,
+          "del": 6
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm104.ts",
+          "add": 1550,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "46592576ad3c22c230ddb290458323c1679b6a73",
+      "short": "46592576",
+      "date": "2026-12-13 16:07",
+      "message": "DM rebuild, stage 4: dm105 + dm106 COMPLETE — dm105 13,748 words (key 40314, 8+3); dm106 14,302 words (key 43241, 8+3, the chapter-synthesis table); both tsc clean and independently verified — ALL SIX ch.1 seats rebuilt",
+      "filesChanged": 2,
+      "insertions": 2746,
+      "deletions": 12,
+      "files": [
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm105.ts",
+          "add": 1330,
+          "del": 6
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm106.ts",
+          "add": 1416,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "de7295165310fed374818b450b4f780ec7e5fe94",
+      "short": "de729516",
+      "date": "2026-12-13 16:10",
+      "message": "DM rebuild, stage 5: the ch.1 harness v-dm101.ts 162/162 ALL GREEN + the SVG XML audit swept to 67/67 parse-clean (nine bare operator escapes fixed at source across dm101/dm102: < and & in SVG text/labels/descs)",
+      "filesChanged": 3,
+      "insertions": 315,
+      "deletions": 16,
+      "files": [
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm101.ts",
+          "add": 15,
+          "del": 15
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/part-dm102.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/dm-ch01-wip/v-dm101.ts",
+          "add": 299,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "e453c101c78f00eb6a5ddea0ca11c1759a47a399",
+      "short": "e453c101",
+      "date": "2026-12-13 16:13",
+      "message": "maths DM RUN 1 (REBUILT): discrete-mathematics ch.1 'The Discrete Viewpoint' CLOSED COMPLETE 6 of 6 — the sandbox-recycle loss repaired in-session on the same pins, specs and keys: 86,123 words across the six rebuilt seats (dm101 13,060 / dm102 13,162 orchestrator-completed / dm103 14,565 / dm104 17,286 / dm105 13,748 / dm106 14,302); 67 code-computed SVGs XML-audited clean (nine bare-operator escapes fixed at source); 90 exercises in the pinned ladder; keys 03413/20412/24021/13243/40314/43241 with semantic answer-index verification; harness v-dm101.ts 162/162; scoped tsc 0; eslint 0; lib:pack + lib:check PASS (838 lessons, pack v2 — after killing the 1.9GB next-dev that SIGKILLed the first pack); routes 200 x3; the standalone e2e + VLM sweep ride as riders; ledgers + pointer -> DM RUN 2 rebuild (ch.2, specs banked, pins 52/52, the dm203 partial waits)",
+      "filesChanged": 7,
+      "insertions": 8791,
+      "deletions": 23,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/RESUME_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 6,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 8,
+          "del": 20
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-01.ts",
+          "add": 8746,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "793ab6e14b69a7a49d3b19e35990c9a31fbc41bb",
+      "short": "793ab6e1",
+      "date": "2026-12-13 16:13",
+      "message": "DM RUN 1 (rebuilt) push record: the PAT still 401-rejected (bad credentials, confirmed at the API level); the clean 7-commit chain waits on a fresh token — one push fast-forwards origin to the rebuilt chapter",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4d4cbe31628550e05659709193d56c0a1ad40ce3",
+      "short": "4d4cbe31",
+      "date": "2026-12-13 17:37",
+      "message": "maths DM RUN 2: discrete-mathematics ch.2 'Algorithms and Their Growth' CLOSED COMPLETE 3 of 3 — 45,116 words across the three seats (dm201 15,481 'Algorithms as Objects' key 01412, the five-property census + the search register [17, 23, 8, 41, 15, 29] + the Collatz path of 6 + six algorithm blocks; dm202 14,306 'The Growth of Functions: Big-O and Its Kin' key 30242, the spine certificate 3x² + 7x + 2 ≤ 12x² C = 12 k = 1 + the sandwich + the census stations 10/20 with the factorial wall 20!/2²⁰ = 2,320,196,159,531 — orchestrator-completed after the seat died mid-file; dm203 15,329 'The Complexity Census' key 31242, the eight-class wall + the probe census ⌊log₂ n⌋ + 1 (16 → 5, 100 → 7, 1000 → 10, 10⁶ → 20) + bubble's 10/45/4,950 + the doubling quartet + the tractability wall 2⁵⁰ ≈ 13.0 days / 2⁶⁰ ≈ 36.53 years — seat C completing the surviving 675-line partial); 33 code-computed SVGs XML-audited clean; 45 exercises in the pinned ladder; the eaten-latex sweep landed (dm201 40 doublings, dm202 four after the harness caught the caret law); harness v-dm201.ts 94/94; pins_dm2.py 52/52; scoped tsc 0; eslint 0; lib:pack + lib:check PASS (841 lessons, 6,416,798 words, pack v3); routes 200 ×3; the audit tool pair svg_dump.ts + svg_audit_json.py whitelisted as standing gates; ledgers + pointer → DM RUN 3 (ch.3 'Recursion and Induction at Work', specs to bank)",
+      "filesChanged": 11,
+      "insertions": 7992,
+      "deletions": 35,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH02_MASTER_PLAN.md",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm201.ts",
+          "add": 1385,
+          "del": 6
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm202.ts",
+          "add": 1435,
+          "del": 6
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/part-dm203.ts",
+          "add": 657,
+          "del": 8
+        },
+        {
+          "path": "docs/research/dm-ch02-wip/v-dm201.ts",
+          "add": 255,
+          "del": 0
+        },
+        {
+          "path": "scripts/svg_audit_json.py",
+          "add": 17,
+          "del": 0
+        },
+        {
+          "path": "scripts/svg_dump.ts",
+          "add": 18,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 5,
+          "del": 15
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-02.ts",
+          "add": 4188,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch02.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "85cb04091f665850458ad6eaf90163b556370c3a",
+      "short": "85cb0409",
+      "date": "2026-12-13 17:42",
+      "message": "DM RUN 3 scaffolding banked: ch.3 'Recursion and Induction at Work' — the master plan (3 lessons dm301/dm302/dm303), the pins engine pins_dm3.py 51/51 ALL GREEN (the factorial 120, the Fibonacci register through F12 = 144 with 55/34 = 1.6176471, Hanoi 7/1023/1,048,575, the postage register with Frobenius 11, the first-n-odds 25/100, the FTA witnesses 30/60/360/97, the triangulation 3/8 with 540/1440, merge sort's comparison law 1/5/17/49/129/321 = n·log₂ n − n + 1), all three seat specs, the three stubs, keys 00213/00324/00341 added to the census (free + one-repeat + pairwise distinct against the live 841-lesson registry); the swarm launches next (two, then one)",
+      "filesChanged": 10,
+      "insertions": 353,
+      "deletions": 2,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 1,
+          "del": 0
+        },
+        {
+          "path": "docs/research/DM_CH03_MASTER_PLAN.md",
+          "add": 89,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm301.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm302.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm303.ts",
+          "add": 8,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/spec-dm301.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/spec-dm302.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/spec-dm303.md",
+          "add": 37,
+          "del": 0
+        },
+        {
+          "path": "scripts/dm1_key_census.ts",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "scripts/pins_dm3.py",
+          "add": 126,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "75793074367523eb8dad01cf297ad6e4b052fcac",
+      "short": "75793074",
+      "date": "2026-12-13 18:43",
+      "message": "maths DM RUN 3: discrete-mathematics ch.3 'Recursion and Induction at Work' CLOSED COMPLETE 3 of 3 — 47,727 words across the three seats (dm301 16,237 'Recursive Definitions' key 00213, the self-referential contract + the factorial 120 + the Fibonacci register through 144 with 55/34 = 1.6176471 + Hanoi 7/1023/1,048,575 + S(100) = 5050 + the odds set recursion + the Collatz honesty; dm302 15,019 'Strong Induction, Well-Ordering and the Proof Census' key 00324, the strong form + the postage register with Frobenius 11 + the first-n-odds 25/100 + the FTA witnesses 30/60/360/97 + the triangulation 3/8 with 540/1440 + the √2 descent + the proof census table; dm303 16,471 'Recursive Algorithms and Their Correctness' key 00341, six algorithm blocks + the three-part certificate precondition/invariant/variant + the probe census PROVED 16→5/100→7/10⁶→20 + merge sort's law 1/5/17/49/129/321 = n·log₂ n − n + 1 with the level-law derivation + program verification named + the synthesis census); the parallel wave died at the deadline but the staged-saves law held — both seats' files complete on the filesystem, all gates green on first verification; 33 SVGs XML-audited; eaten-latex clean; harness v-dm301.ts 97/97; pins_dm3.py 51/51; scoped tsc 0; eslint 0; lib:pack + lib:check PASS (844 lessons, 6,464,525 words, pack v4); routes 200 ×3; ledgers + pointer → DM RUN 4 (ch.4 'Advanced Counting', specs to bank)",
+      "filesChanged": 8,
+      "insertions": 8826,
+      "deletions": 20,
+      "files": [
+        {
+          "path": "docs/research/DM_CH03_MASTER_PLAN.md",
+          "add": 16,
+          "del": 0
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm301.ts",
+          "add": 1462,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm302.ts",
+          "add": 1460,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/part-dm303.ts",
+          "add": 1316,
+          "del": 2
+        },
+        {
+          "path": "docs/research/dm-ch03-wip/v-dm301.ts",
+          "add": 258,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/book.ts",
+          "add": 2,
+          "del": 14
+        },
+        {
+          "path": "src/data/library/books/mathematics/discrete-mathematics/ch-03.ts",
+          "add": 4298,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.dm-ch03.json",
+          "add": 14,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 179,
+    "chaptersWritten": 183,
     "chaptersInProgress": 0,
-    "lessonsWritten": 832,
-    "wordsAuthored": 6285539,
-    "termsDefined": 7975,
-    "quizItems": 4160,
-    "exerciseQuestions": 9147,
+    "lessonsWritten": 849,
+    "wordsAuthored": 6504875,
+    "termsDefined": 8148,
+    "quizItems": 4245,
+    "exerciseQuestions": 9402,
     "blockTotals": {
-      "para": 19580,
-      "callout": 5418,
-      "heading": 5575,
-      "list": 846,
-      "terms": 1188,
+      "para": 19948,
+      "callout": 5589,
+      "heading": 5675,
+      "list": 855,
+      "terms": 1205,
       "image": 88,
-      "equation": 1053,
-      "figure": 2698,
-      "derivation": 1381,
-      "table": 1844,
-      "example": 3241,
-      "quiz": 832,
-      "exercises": 836,
-      "formula": 2490,
-      "algorithm": 529,
+      "equation": 1098,
+      "figure": 2814,
+      "derivation": 1419,
+      "table": 1904,
+      "example": 3288,
+      "quiz": 849,
+      "exercises": 853,
+      "formula": 2573,
+      "algorithm": 548,
       "glossary": 2,
       "definition": 2
     }

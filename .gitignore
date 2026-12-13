@@ -1709,6 +1709,17 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/e2e-hin-12.page.js
 !/scripts/e2e-hin-13.page.js
 !/scripts/e2e-hin-14.page.js
+!/scripts/assemble_hin2.py
+!/scripts/verify-hindi-ch02.ts
+!/scripts/e2e-hin-ch2.sh
+!/scripts/e2e-hin-21.page.js
+!/scripts/e2e-hin-22.page.js
+!/scripts/e2e-hin-23.page.js
+!/scripts/e2e-hin-24.page.js
+!/scripts/e2e-hin-25.page.js
+!/scripts/dump_quiz_keys.ts
+!/scripts/pick_hin2_key.ts
+!/tsconfig.hin-ch02.json
 !/scripts/scan_cs60.py
 !/scripts/wordcheck-ds5.ts
 !/scripts/assemble_ds5.py
