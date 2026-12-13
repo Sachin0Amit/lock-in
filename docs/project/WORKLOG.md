@@ -9643,3 +9643,5 @@ Two pushes this run. The FIRST attempt (50e3b15a, the staged close) was rejected
 - **Run-end push:** ALL unpushed commits pushed; ls-remote verified below (no token anywhere).
 
 **FIGURES LANE RUN 38 push record:** 3f8d059c..b492b418 synced on the first attempt (single commit, the run's whole work); ls-remote check follows (no token anywhere).
+
+**FIGURES LANE RUN 38 sync verified:** anonymous-equivalent ls-remote confirms refs/heads/main == 52637785f091c70e27d6f098217c652aa903c85b == local HEAD. Tree clean, no lesson in flight, 9.3 rides run 39. The PAT lived only inside the single-use push/ls-remote URLs — never written to any file, config, log or commit, never echoed.
