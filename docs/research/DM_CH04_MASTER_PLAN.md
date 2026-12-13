@@ -1,5 +1,18 @@
 # DISCRETE MATHEMATICS — CHAPTER 4 MASTER PLAN (DM RUN 4, maths lane — the owner's whole-book directive)
 
+> CLOSED COMPLETE 2026-12-14 — DM RUN 4: all three seats landed and gated.
+> dm401 14,803 words (key 00241, seat A — reported green on return); dm402
+> 14,845 words (key 00314, seat B — died at the network layer mid-report,
+> the file complete on the filesystem, all gates green on first check);
+> dm403 14,756 words (key 00342, seat C died mid-file at the exercises —
+> the orchestrator completed the ladder, cards, terms and close; the
+> example block added to close the census). Chapter total 44,404 words;
+> 33 SVGs XML-audited clean; harness v-dm401.ts 91/91; pins 32/32; scoped
+> tsc 0; eslint 0; lib:pack + lib:check PASS (847 lessons, 6,508,929
+> words, pack v5); routes 200 ×3 with R(3,3) = 6 and the birthday census
+> rendering live. Pushed on the working token. NEXT: DM RUN 5 — chapter 5
+> 'Relations: Order and Equivalence' (specs to bank).
+
 Advanced Counting (slug `advanced-counting`), the FOURTH chapter of the
 discrete-mathematics book. Three planned lessons (the last carries the
 chapter synthesis). Whole-chapter swarm, one authoring agent per lesson,

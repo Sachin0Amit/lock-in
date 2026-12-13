@@ -55,25 +55,13 @@ import type { Book, Chapter } from '../../../types'
 import { chapter1 } from './ch-01'
 import { chapter2 } from './ch-02'
 import { chapter3 } from './ch-03'
+import { chapter4 } from './ch-04'
 
 const chapters: Chapter[] = [
   chapter1,
   chapter2,
   chapter3,
-  {
-    number: 4,
-    slug: 'advanced-counting',
-    title: 'Advanced Counting',
-    summary:
-      'Beyond Advanced Algebra\u2019s two principles: the pigeonhole principle at depth (the classic theorems priced on small cases), generalized permutations and combinations (with repetition and indistinguishable items), inclusion-exclusion fully derived with its applications (surjections, derangements), and linear recurrence relations solved by the characteristic-equation method — with generating functions named as the deeper machine Combinatorics owns.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'The Pigeonhole Principle at Depth',
-      'Inclusion\u2013Exclusion and Derangements',
-      'Linear Recurrence Relations',
-    ],
-  },
+  chapter4,
   {
     number: 5,
     slug: 'relations-order-and-equivalence',
