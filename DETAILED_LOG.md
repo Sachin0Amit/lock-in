@@ -126,4 +126,4 @@ unit: debris titles stripped from the ch.3 spine (plannedLessons 5 -> honest 4 s
 wall: 4-seat wave empty; compact relaunch empty; haiku probe empty (6 deaths); ORCHESTRATOR-WRITES (the RUN 16/14 last resort).
 bank: part-pol3A.ts 33 blocks + v-pol3A.ts 68/68 GREEN (6000+ words, key [3,2,4,0,2], census 2/3/3/3/2/2, 4+3 figures, slate census clean, pins swept).
 ship: lib:pack 852/6,549,279 (unchanged; bank rides WIP); .gitignore +run-19 register; ledgers written; pointer stays pol-sci ch.3 -> RUN 20 named riders (3.2/3.3/3.4 orchestrator-writes or the seat relaunch, assemble_pol3.py, verify-pol-sci-ch03.ts, book.ts swap + debris strip, the full gate battery).
-push: (recorded after the command)
+push: first push rejected non-FF (physics RUN 17 landed mid-fire, 4111a3e1->1d9b4882); stage-file union-rebase of WORKLOG/DETAILED_LOG/.gitignore/PROGRESS (key-merge) + WORK_INVENTORY regen; re-gated 857/857 + 4023/4023 + pin 131/131 + v-pol3A 68/68 on the merged line; retry pushed clean 1d9b4882..6d6d48a0, ls-remote verified (== HEAD), no token anywhere
