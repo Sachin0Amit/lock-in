@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-15 (run 41 done — ans-architecture-of-counting-successors-order 1.1 enriched: the walk advances to the SECOND book after foundation-mathematics closed 1.1-9.4 across runs 1-40; Pass A 0/5 after 2 real SMUDGE/SELF-HALO catches fixed at source on the pre-existing count figure; Pass B raster FIRST-ATTEMPT 5/5 — flat vector successor staircase, slot 0, the book's first raster; Pass C +6 solution SVGs (census / predecessor map / naming-is-compression / neighbours-touch / endpoint bookkeeping / strip-cancel), values code-verified, quiz keys [2,0,0,1,1] untouched; detector earned its keep: 3 real DOM catches on the new figures (TEXT/PATH, TINY/BADGE, SMUDGE x2) + 2 VLM redesigns + 2 dark-sheet claims refuted by measurement/close-crop; gates: scoped tsc 0 (ans-ch01), lint 0, pack v3 verify PASS 867, route 200, DOM 0/11, KaTeX 460/0, quiz LIVE 5/5 perfect, raster nw 895 scrolled, console 0, no overflow 390/1280; NO accuracy catch this run)",
+ "updated": "2026-12-15 (run 42 done — ans-induction-proving-for-every-number 1.2 enriched, the second lesson of the SECOND book: Pass A 0/5 after 1 real SMUDGE/SELF-HALO fix at source on the pre-existing floating-chain ✗ badge (halo dropped, bold white on the saturated disc per §12); Pass B ink-sketch-watercolor raster shipped attempt-2 + scene re-scope (attempt 1 photoreal FAIL; attempt 2 style-clean but no mid-fall tilt — re-scoped to the standing ready-row per the ≤2-regen law) 5/5 PASS, slot 1, +referencing para + push/spacing caption; Pass C +5 solution SVGs (step-at-k=4-as-area / widening-gap n-vs-2ⁿ / doubling-strip-at-k=5 / squares-stack-to-91 / climb-toward-1), values code-verified, one pre-flight layout fix (L1Q1 y-escape + collision) and one VLM caption shortening (L4Q2 edge clip), quiz keys and answers untouched; gates: tsc 0 REPO-WIDE (wh-ch03-wip closed by a sibling), lint 0, pack v4 verify PASS 871, route 200, DOM 0/10, KaTeX 415/0, quiz LIVE, raster nw 895 scrolled, console 0, no overflow 390/1280; NO accuracy catch this run)",
  "lane": "figures",
  "purpose": "The FIGURES authoring lane — the seventh scheduled job (owner directive 2026-11-29: 'clone this repo and run it then creat a corn job for image generation of diffrent style for already written theory start from first amd svgs imrovement with zero overlap and if there is need to add more svgs of theory for better undersstanding in theory or solutions of prsctice question you can also do that and make svg very clean no overlapping and it should be of very good quality'). Per fire: take the NEXT lesson of the ALREADY-WRITTEN books in registry order — foundation-mathematics first (the first written book), lesson 1.1 first — and run the three passes of FIGURE_VERIFICATION_PROTOCOL.md section 11: PASS A zero-overlap SVG improvement, PASS B different-style image generation for the theory, PASS C added teaching SVGs in theory or exercise solutions.",
  "current": {
   "book": "arithmetic-and-number-systems",
-  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1 through 9.4 COMPLETE across runs 1-40; ans 1.1 enriched run 41)",
+  "bookOrderNote": "second written book of the registry order (foundation-mathematics walked 1.1-9.4 COMPLETE across runs 1-40; ans 1.1 enriched run 41, ans 1.2 enriched run 42)",
   "chapter": 1,
-  "lessonId": "ans-induction-proving-for-every-number",
-  "lessonTitle": "Induction: Proving for Every Number at Once",
+  "lessonId": "ans-least-number-principle-recursion",
+  "lessonTitle": "The Least-Number Principle and Recursion",
   "status": "pending",
-  "statusNote": "run 42 target; styleCursor carries slot 1 (hand-drawn ink sketch with warm watercolor wash) after run 41 used slot 0"
+  "statusNote": "run 43 target; styleCursor carries slot 2 (soft storybook watercolor scene) after run 42 used slot 1"
  },
  "order": [
   {
@@ -391,6 +391,13 @@
    "lesson": "ans-architecture-of-counting-successors-order",
    "verdict": "done",
    "figures": "5 existing re-audited (2 real halo fixes — thirtieth consecutive clean Pass A after fixes) + 1 raster added FIRST-ATTEMPT 5/5 (flat vector successor staircase, slot 0; book's first raster) + 6 solution SVGs added (3 real DOM catches + 2 VLM redesigns fixed at source; values code-verified; quiz keys live 5/5 · perfect)"
+  },
+  {
+   "run": 42,
+   "date": "2026-12-15",
+   "lesson": "ans-induction-proving-for-every-number",
+   "verdict": "done",
+   "figures": "5 existing re-audited (1 real halo fix on the floating-chain ✗ badge — thirty-first consecutive clean Pass A after the fix) + 1 raster shipped attempt-2 + scene re-scope 5/5 (ink sketch + watercolor wash, slot 1) + 5 solution SVGs added (1 pre-flight layout fix + 1 VLM caption shortening fixed at source; values code-verified; quiz keys [0,1,2,1,3] untouched)"
   }
  ]
 }

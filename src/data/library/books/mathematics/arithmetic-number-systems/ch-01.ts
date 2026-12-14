@@ -1018,6 +1018,17 @@ export const chapter01: Chapter = {
 </svg>`,
         },
         {
+          kind: 'para',
+          text: 'The diagram above compresses the chain into a diagram\u2019s frame; the picture below lets the same row run across a whole field. Every domino stands upright, each within reach of its neighbour, and the row\u2019s far end is lost in the horizon\u2019s haze — the reach is the point. Read the two conditions straight off the landscape: the base case is the *push* — one act, at one place, at the row\u2019s near end; the inductive step is the *spacing* — one law, holding everywhere along the row at once. Neither act ever enumerates the dominoes, and neither needs to: that is the compression axiom (v) buys, an infinite conclusion carried by two finite checks.',
+        },
+        {
+          kind: 'image',
+          src: '/figures/arithmetic-and-number-systems/ans-1-2-induction-domino-horizon.webp',
+          alt: 'A hand-drawn ink-and-watercolour storybook illustration: an endless row of dominoes standing upright on a golden meadow, the row receding from the foreground toward a hazy warm horizon under an amber sunset sky with distant teal hills, the nearest dominoes large in the lower foreground and the far ones shrinking to a fine ink line.',
+          caption:
+            'The whole chain at landscape scale. Every domino of the row is upright and each is within reach of its neighbour — the reach running past the edge of the picture. The base case is the single push at the near end; the inductive step is the spacing that guarantees each fallen domino strikes its neighbour; together they carry the fall across the entire field. The row drawn here is finite — the theorem\u2019s is not; the step clause is what lets a finite picture stand in for an endless one.',
+        },
+        {
           kind: 'callout',
           tone: 'warn',
           title: 'Both conditions, always — two instructive wrecks',
@@ -1464,6 +1475,31 @@ export const chapter01: Chapter = {
                     'Hence base ✓ and step ✓ (the algebra $\\frac{k(k+1)}{2} + (k+1) = \\frac{(k+1)(k+2)}{2}$ was proved in the derivation and swept to $200$).',
                   ],
                   answer: 'Base: 1 = 1·2/2 ✓; step at k = 4: 10 + 5 = 15 = 5·6/2 ✓',
+                  figures: [
+                    {
+                      caption:
+                        'The step at k = 4, drawn as area: the four amber bars stack to 10 — the hypothesis cashed at one rung — and appending the green bar of height 5 lands the total on 15, which is exactly the closed form at 5: 5 × 6 / 2 = 15. Each new term is one new bar; the closed form reads the same staircase off its width times height, halved.',
+                      svg: `<svg viewBox="0 0 560 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Bar staircase of the sum one through five: four amber bars of heights one two three four totalling ten, plus a green bar of height five appended, total fifteen, which equals five times six over two">
+  ${(() => {
+    const H = [1, 2, 3, 4, 5], W = 42, GAP = 10, X0 = 40, BASE = 170, SC = 24;
+    let out = '';
+    H.forEach((h, i) => {
+      const x = X0 + i * (W + GAP), bh = h * SC, last = i === 4;
+      out += `<rect x="${x}" y="${BASE - bh}" width="${W}" height="${bh}" fill="${last ? '#16a34a' : '#fef3c7'}" fill-opacity="${last ? '0.85' : '1'}" stroke="${last ? '#166534' : '#f59e0b'}" stroke-width="1.6"/>`;
+      out += last
+        ? `<text x="${x + W / 2}" y="${BASE - bh + 18}" font-size="11.5" font-weight="700" fill="#fffdf5" text-anchor="middle">${h}</text>`
+        : `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + W / 2}" y="${BASE - bh + 16}" font-size="11.5" fill="#b45309" text-anchor="middle">${h}</text>`;
+    });
+    out += `<line x1="28" y1="${BASE}" x2="302" y2="${BASE}" stroke="currentColor" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="139" y="194" font-size="12.5" fill="#b45309" text-anchor="middle">1 + 2 + 3 + 4 = 10</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="264" y="194" font-size="12.5" font-weight="700" fill="#166534" text-anchor="middle">+ 5 → 15</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="218" font-size="13" font-weight="700" fill="#166534" text-anchor="middle">the closed form at 5: 5 × 6 / 2 = 15 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="280" y="28" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the step at k = 4, drawn as area: 4 bars stack to 10, the appended 5-bar lands on 15</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'For "the sum of the first $n$ odd numbers is $n^2$": verify the base case and the first two dominoes ($n = 2$ and $n = 3$) by direct arithmetic.',
@@ -1591,6 +1627,32 @@ export const chapter01: Chapter = {
                     'Hence the step; with the base, $n < 2^n$ for every $n$. Instance: $7 < 128 = 2^7$ ✓ — and the gap only widens from there.',
                   ],
                   answer: 'n < 2ⁿ for every n ≥ 1 (the step needs only k ≥ 1)',
+                  figures: [
+                    {
+                      caption:
+                        'Why the step has room to spare, drawn to scale: at every rung the amber bar (n) is dwarfed by the teal bar (2ⁿ) — 1 < 2, 2 < 4, 3 < 8, …, 7 < 128 — and the gap (2ⁿ − n: 1, 2, 5, 12, 27, 58, 121) grows at every rung. The step\u2019s move k + 1 ≤ 2k only ever needs k ≥ 1, and the picture shows why: the doubling bar has already outgrown the counting bar by the very first rung.',
+                      svg: `<svg viewBox="0 0 560 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Paired bar chart for n from one to seven: a short amber bar for n beside a tall teal bar for two to the n, the teal bars doubling while the amber bars crawl, so the gap widens every rung">
+  ${(() => {
+    const N = [1, 2, 3, 4, 5, 6, 7], MAX = 128, H = 170, X0 = 40, BASE = 200, BW = 20, PGAP = 12, SC = H / MAX;
+    let out = '';
+    N.forEach((n, i) => {
+      const x = X0 + i * (2 * BW + 20 + PGAP), hn = Math.max(n * SC, 3), hp = 2 ** n * SC;
+      out += `<rect x="${x}" y="${BASE - hn}" width="${BW}" height="${hn}" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>`;
+      out += `<rect x="${x + BW + 6}" y="${BASE - hp}" width="${BW}" height="${hp}" fill="#0f766e" fill-opacity="0.85" stroke="#0f766e" stroke-width="1.5"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW / 2}" y="${BASE + 16}" font-size="11" fill="#b45309" text-anchor="middle">${n}</text>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x + BW + 6 + BW / 2}" y="${BASE - hp - 6}" font-size="10.5" fill="#0f766e" text-anchor="middle">${2 ** n}</text>`;
+    });
+    out += `<line x1="26" y1="${BASE}" x2="${X0 + 7 * (2 * BW + 20 + PGAP) - 12}" y2="${BASE}" stroke="currentColor" stroke-width="1.3"/>`;
+    out += `<rect x="40" y="30" width="13" height="13" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="60" y="41" font-size="12" fill="#b45309" text-anchor="start">amber = n</text>`;
+    out += `<rect x="150" y="30" width="13" height="13" fill="#0f766e" fill-opacity="0.85" stroke="#0f766e" stroke-width="1.4"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="170" y="41" font-size="12" fill="#0f766e" text-anchor="start">teal = 2ⁿ</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="40" y="63" font-size="12.5" font-weight="700" fill="#166534" text-anchor="start">the gap 2ⁿ − n widens every rung: 1, 2, 5, 12, 27, 58, 121</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Prove by induction: $1 \\cdot 2 + 2 \\cdot 3 + \\cdots + n(n+1) = \\frac{n(n+1)(n+2)}{3}$ for every $n \\ge 1$.',
@@ -1632,6 +1694,35 @@ export const chapter01: Chapter = {
                     'Hence the step verified concretely: doubling the sum plus one lands on the next power of two, minus one — every rung, every time.',
                   ],
                   answer: '(2ᵏ − 1) + 2ᵏ = 2ᵏ⁺¹ − 1; at k = 5: 31 + 32 = 63 = 2⁶ − 1 ✓',
+                  figures: [
+                    {
+                      caption:
+                        'The step at k = 5, drawn as one growing strip: the first five powers fill 31 (the hypothesis, cashed: 1 + 2 + 4 + 8 + 16 = 2⁵ − 1), and appending the sixth power — the green block, as wide as everything before it combined — lands on 63 = 2⁶ − 1. Each new power doubles the whole strip, which is exactly the algebra (2ᵏ − 1) + 2ᵏ = 2 · 2ᵏ − 1.',
+                      svg: `<svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A horizontal strip totalling sixtythree: five amber blocks of widths one two four eight sixteen ending at thirtyone, plus a green block of width thirtytwo reaching sixtythree, the closed form two to the sixth minus one">
+  ${(() => {
+    const P = [1, 2, 4, 8, 16, 32], X0 = 30, SC = 11, BAR_Y = 70, BAR_H = 26;
+    let out = '', acc = 0;
+    P.forEach((p, i) => {
+      const x1 = X0 + acc * SC, w = p * SC, last = i === 5;
+      out += `<rect x="${x1}" y="${BAR_Y}" width="${w}" height="${BAR_H}" fill="${last ? '#16a34a' : '#fef3c7'}" fill-opacity="${last ? '0.9' : '1'}" stroke="${last ? '#166534' : '#f59e0b'}" stroke-width="1.5"/>`;
+      const ly = i % 2 === 0 ? 58 : 44, lx = x1 + w / 2;
+      out += last
+        ? `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ly}" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">+${p}</text>`
+        : `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${lx}" y="${ly}" font-size="11.5" fill="#b45309" text-anchor="middle">+${p}</text>`;
+      acc += p;
+    });
+    const marks = [[0, '0', 'start'], [31, '31 = 2⁵ − 1 — the hypothesis, cashed', 'middle'], [63, '63 = 2⁶ − 1 ✓', 'end']];
+    marks.forEach(([v, lab, anch]) => {
+      const x = X0 + v * SC;
+      out += `<line x1="${x}" y1="${BAR_Y + BAR_H}" x2="${x}" y2="${BAR_Y + BAR_H + 9}" stroke="currentColor" stroke-width="1.2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${v === 0 ? x : x}" y="${BAR_Y + BAR_H + 26}" font-size="12" fill="${v === 63 ? '#166534' : 'currentColor'}" text-anchor="${v === 63 ? 'end' : v === 0 ? 'start' : 'middle'}" font-weight="${v === 63 ? '700' : '400'}">${lab}</text>`;
+    });
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="26" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the step at k = 5: five powers end at 31 — the appended 2⁵ = 32 lands on 2⁶ − 1 = 63</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },
@@ -1651,6 +1742,34 @@ export const chapter01: Chapter = {
                     'Hence the step; with the base, the formula holds for every $n$. Instance: $1 + 4 + 9 + 16 + 25 + 36 = 91 = \\frac{6 \\times 7 \\times 13}{6}$ ✓.',
                   ],
                   answer: 'Σk² = n(n+1)(2n+1)/6 for all n ≥ 1',
+                  figures: [
+                    {
+                      caption:
+                        'The instance at n = 6, drawn as stacked squares: sides 1 through 6 carry areas 1, 4, 9, 16, 25, 36, and the total area is 91 — which the closed form reads off in one move: 6 × 7 × 13 / 6 = 91. The step\u2019s factoring move (k+1)(2k² + 7k + 6) = (k+1)(k+2)(2k+3) is what lets the closed form grow one side at a time, every rung.',
+                      svg: `<svg viewBox="0 0 620 210" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six baseline-aligned squares of growing side from one to six, amber, with their areas one four nine sixteen twenty-five and thirty-six labelled below, totalling ninety-one, which equals six times seven times thirteen over six">
+  ${(() => {
+    const S = [1, 2, 3, 4, 5, 6], SC = 14, BASE = 150, X0 = 40, GAP = 8;
+    let out = '', x = X0;
+    const centers = [];
+    S.forEach((k, i) => {
+      const side = k * SC;
+      out += `<rect x="${x}" y="${BASE - side}" width="${side}" height="${side}" fill="#fef3c7" fill-opacity="${0.55 + i * 0.08}" stroke="#f59e0b" stroke-width="1.5"/>`;
+      centers.push(x + side / 2);
+      x += side + GAP;
+    });
+    S.forEach((k, i) => {
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${centers[i]}" y="${BASE + 22}" font-size="11.5" fill="#b45309" text-anchor="middle">${k * k}</text>`;
+    });
+    out += `<line x1="30" y1="${BASE}" x2="${x - GAP + 6}" y2="${BASE}" stroke="currentColor" stroke-width="1.3"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="70" font-size="12.5" fill="currentColor" text-anchor="start">1 + 4 + 9 + 16 + 25 + 36 = 91</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="100" font-size="13.5" font-weight="700" fill="#166534" text-anchor="start">6 × 7 × 13 / 6 = 91 ✓</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="128" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="start">the closed form reads the</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="398" y="146" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="start">whole stack in one move.</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
                 {
                   q: 'Autopsy: show that $P(n)$: "$n^2 + n + 1$ is even" has a *valid* inductive step for every $k$, and then prove that $P(n)$ is nevertheless false for every $n \\ge 1$ — identifying exactly which condition of induction fails.',
@@ -1681,8 +1800,8 @@ export const chapter01: Chapter = {
   <g stroke="currentColor" stroke-width="1.2" opacity="0.7">
     ${Array.from({ length: 7 }, (_, i) => `<line x1="${105 + i * 84}" y1="117" x2="${135 + i * 84}" y2="117" marker-end="url(#fc-arrow)"/>`).join('\n    ')}
   </g>
-  <circle cx="79" cy="38" r="11" fill="#dc2626"/>
-  <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="79" y="42.5" font-size="13" font-weight="700" fill="#fffdf5" text-anchor="middle">✗</text>
+  <circle cx="79" cy="38" r="12" fill="#dc2626" stroke="#b91c1c" stroke-width="1.5"/>
+  <text x="79" y="43" font-size="13.5" font-weight="700" fill="#fffdf5" text-anchor="middle">✗</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="16" y="205" font-size="12" font-weight="600" fill="#dc2626">P(1) = 3 — odd: the base fails</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="744" y="205" font-size="12" fill="currentColor" opacity="0.85" text-anchor="end">the valid step transmits nothing without it</text>
   <text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="227" font-size="11.5" fill="currentColor" opacity="0.75" text-anchor="middle">in truth P(n) is false at every rung: k(k+1) is always even, so k² + k + 1 is always odd</text>
@@ -1732,6 +1851,31 @@ export const chapter01: Chapter = {
                     'Hence the step; with the base, the identity holds for every $n \\ge 1$ (the verify script swept the exact fractions through $n = 200$). Instance: $n = 4$ gives $\\frac{1}{2} + \\frac{1}{6} + \\frac{1}{12} + \\frac{1}{20} = \\frac{48}{60} = \\frac{4}{5}$ ✓.',
                   ],
                   answer: 'Σ 1/(i(i+1)) = n/(n+1) for all n ≥ 1; the guess came from the partial sums 1/2, 2/3, 3/4',
+                  figures: [
+                    {
+                      caption:
+                        'Where the guess came from, drawn: the partial sums land at 1/2, 2/3, 3/4, 4/5, 5/6 on the number line — each landing one tick further, each squeeze smaller, none ever reaching 1. The landings spell the closed form n/(n+1) directly, and the induction proves what the pattern whispers; the form\u2019s ceiling of 1 is drawn as the green tick the sums approach forever.',
+                      svg: `<svg viewBox="0 0 760 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A number line from zero to one with the partial sums one half, two thirds, three quarters, four fifths and five sixths marked as amber dots crowding toward the green tick at one, never reaching it">
+  ${(() => {
+    const X0 = 40, X1 = 720, Y = 90, SC = X1 - X0;
+    const pts = [[1, 2], [2, 3], [3, 4], [4, 5], [5, 6]];
+    let out = '';
+    out += `<line x1="${X0}" y1="${Y}" x2="${X1}" y2="${Y}" stroke="currentColor" stroke-width="1.4"/>`;
+    out += `<line x1="${X0}" y1="${Y - 8}" x2="${X0}" y2="${Y + 8}" stroke="currentColor" stroke-width="1.2"/>`;
+    out += `<line x1="${X1}" y1="${Y - 8}" x2="${X1}" y2="${Y + 8}" stroke="#16a34a" stroke-width="2"/>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X0}" y="${Y + 28}" font-size="11.5" fill="currentColor" text-anchor="middle">0</text>`;
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${X1}" y="${Y + 28}" font-size="12" font-weight="700" fill="#166534" text-anchor="end">1 — never reached</text>`;
+    pts.forEach(([n, d], i) => {
+      const v = n / d, x = X0 + v * SC, above = i % 2 === 0, ly = above ? Y - 26 : Y + 26;
+      out += `<circle cx="${x}" cy="${Y}" r="5" fill="#f59e0b" stroke="#b45309" stroke-width="1.2"/>`;
+      out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="${x}" y="${ly}" font-size="12" font-weight="600" fill="#b45309" text-anchor="middle">${n}/${d}</text>`;
+    });
+    out += `<text stroke="#ffffff" stroke-width="3" paint-order="stroke" stroke-linejoin="round" x="380" y="30" font-size="12.5" fill="currentColor" opacity="0.8" text-anchor="middle">the partial sums climb toward 1: 1/2, 2/3, 3/4, 4/5, 5/6 — the landings spell n/(n+1), the proof confirms it</text>`;
+    return out;
+  })()}
+</svg>`,
+                    },
+                  ],
                 },
               ],
             },

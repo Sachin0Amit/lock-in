@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 03:32:56 (Asia/Kolkata)",
+  "generated": "2026-12-15 04:22:22 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -3496,8 +3496,8 @@
                 "authoredOn": "unknown",
                 "authoredInCommit": "unknown",
                 "unit": "unknown",
-                "words": 6209,
-                "readMins": 31,
+                "words": 6792,
+                "readMins": 34,
                 "concepts": [
                   "The domino principle",
                   "Base case + inductive step",
@@ -3523,11 +3523,12 @@
                   "induction-name-history"
                 ],
                 "blockCounts": {
-                  "para": 13,
+                  "para": 14,
                   "callout": 4,
                   "heading": 7,
                   "equation": 1,
                   "figure": 1,
+                  "image": 1,
                   "derivation": 6,
                   "example": 3,
                   "terms": 1,
@@ -3623,7 +3624,7 @@
                 "termsDefined": 9
               }
             ],
-            "words": 19539
+            "words": 20122
           },
           {
             "number": 2,
@@ -94432,13 +94433,13 @@
     ],
     "codebase": {
       "srcFilesTracked": 669,
-      "totalLines": 715324,
+      "totalLines": 715468,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 670429,
+        "src/data/library (content model + books)": 670573,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -177499,6 +177500,63 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "0cb57188ce118231ef29b4630b8e57e42a5d7fd0",
+      "short": "0cb57188",
+      "date": "2026-12-14 22:03",
+      "message": "physics RUN 18 run-end: ledgers + pointer — PROGRESS += physicsRun18 (seats 3.5/3.6 orchestrator-written, 3.R solo-relaunched; the honestyCorrection record: the 32.5 mid-band killed, the honest kinetic-floor law F_thresh = 30 N shipped, 3.R patched 9 spots re-harness green; the close chain deferred to RUN 19 debt-first under the 35-minute law); WORKLOG += the RUN 18 block (wave-1 empty wall 3/3, the ladder, per-seat pushes 239a0161/c5a9cbf5/19c54df6 with the ENG RUN 14 non-ff ridden by FIRST-SHIPPED-STANDS rebase); DETAILED_LOG += the run; pointer -> RUN 19 close-chain ladder (assemble_mech3.py, verify-mech-ch03.ts on the honest model, book.ts swap, pack/tsc/lint/routes/e2e/amendment-16 audit, the two rasters with the double no-watermark gate, the vlm-mech1 rider); SPEC_CORE += the F1 correction note; WORK_INVENTORY regenerated; no token",
+      "filesChanged": 6,
+      "insertions": 137,
+      "deletions": 371,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/project/PHYSICS_AUTHORING_POINTER.json",
+          "add": 4,
+          "del": 4
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 14,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 85,
+          "del": 367
+        },
+        {
+          "path": "docs/research/pmech-ch03-wip/SPEC_CORE.md",
+          "add": 15,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f1a1348d0d3aae440eb365fff0a0c8275fe869e7",
+      "short": "f1a1348d",
+      "date": "2026-12-14 22:03",
+      "message": "physics RUN 18 push record (PHYSICS-lane-labeled): 0cb57188 synced (ls-remote == HEAD == remote main; four pushes: 239a0161 seat 3.5 post-rebase, c5a9cbf5 seat 3.6, 19c54df6 seat 3.R + patch, 0cb57188 run-end ledgers); no token",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
@@ -177508,17 +177566,17 @@
     "chaptersWritten": 190,
     "chaptersInProgress": 0,
     "lessonsWritten": 871,
-    "wordsAuthored": 6709719,
+    "wordsAuthored": 6710302,
     "termsDefined": 8323,
     "quizItems": 4355,
     "exerciseQuestions": 9686,
     "blockTotals": {
-      "para": 20529,
+      "para": 20530,
       "callout": 5743,
       "heading": 5812,
       "list": 862,
       "terms": 1225,
-      "image": 95,
+      "image": 96,
       "equation": 1109,
       "figure": 2942,
       "derivation": 1447,

@@ -4986,3 +4986,12 @@ push: recorded in WORKLOG below.
 - Verifications: v-mech305 10/10+28/28, v-mech306 10/10+28/28, v-mech30R 10/10+28/28 (re-run post-patch) — all ALL GREEN.
 - Git: step-0 anon pull 4ad99f0a→6b468439 (chem-lane collision resolved FIRST-SHIPPED-STANDS, stale copies backed up outside the repo); per-seat pushes with one non-ff rejection rebased cleanly (239a0161, c5a9cbf5, 19c54df6); PAT single-use URL only.
 - Deferral: close chain (assembly/verifier/book swap/pack/tsc/lint/routes/e2e/SVG audit/2 rasters/VLM rider) → RUN 19 debt-first under the 35-minute law.
+
+## 2026-12-15 — FIGURES RUN 42 (ans-induction-proving-for-every-number 1.2 enriched; second lesson of the second book)
+- Pull: anon fetch 52df6060→f1a1348d; the recycled tree's 111 tracked mods + 1,472 untracked all proven already-on-origin-or-older (98 identical, 13 older, 1,469/1,472 identical, 3 stale) — zero-loss checkout/clean/ff, tree clean on f1a1348d.
+- Pass A: 5 pre-existing figures re-audited DOM+VLM light+dark — 1 real SMUDGE/SELF-HALO fix (L5Q2 ✗ badge halo dropped, bold white 13.5 no-halo on #dc2626 disc, ring #b91c1c); Euler-strip VLM claims dismissed against the crop; thirty-first consecutive clean Pass A after the fix.
+- Pass B: "the domino horizon" ink-sketch-watercolor raster (slot 1) — attempt 1 photoreal FAIL, attempt 2 scene-fail-only → re-scoped to the standing ready-row per the ≤2-regen law, 5/5 PASS; webp q88 209,410 B; +referencing para (base = push, step = spacing); SOURCE_LOG provenance.
+- Pass C: +5 solution SVGs (step-at-k=4-as-area / widening-gap n-vs-2ⁿ / doubling-strip-k=5 / squares-stack-to-91 / climb-toward-1), values code-verified (fractions.Fraction for L6Q2); 1 pre-flight layout fix (L1Q1 y-escape + collision); 1 VLM caption shortening (L4Q2 edge clip); quiz keys [0,1,2,1,3] + all 12 answers untouched.
+- Gates: tsc 0 repo-wide (wh-ch03-wip closed by a sibling), lint 0, pack v4 verify PASS 871, route 200, expanded-DOM 0/10, KaTeX 415/0, quiz LIVE "Correct.", raster nw 895 scrolled, console 0, no overflow 390/1280, dark legible.
+- Environment: dev OOM ×2 → prod-standalone; CDP wedge ×3 → local @resvg/resvg-js renders for the VLM layer (sharp librsvg drops text).
+- Ledgers: WORKLOG block + FIGURE_AUDIT_LOG (13 lines) + SOURCE_LOG (raster provenance) + FIGURE_AUDIT_QUEUE (entry done, 10 figures, lastAudited 2026-12-15) + FIGURES_LANE_POINTER (run 43 target ans-least-number-principle-recursion, styleCursor slot 2) + PROGRESS figuresRun42 + counts + WORK_INVENTORY regenerated.

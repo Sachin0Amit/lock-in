@@ -4,10 +4,10 @@
  "order": "pre-written books first (owner directive 2026-11-11), then library registration order",
  "cursor": 73,
  "stats": {
-  "lessonsWithFigures": 867,
-  "figureTotal": 2920,
+  "lessonsWithFigures": 871,
+  "figureTotal": 2942,
   "done": 79,
-  "pending": 788
+  "pending": 792
  },
  "items": [
   {
@@ -451,9 +451,12 @@
    "lessonId": "ans-induction-proving-for-every-number",
    "bookId": "arithmetic-and-number-systems",
    "chapter": 1,
-   "figures": 1,
+   "figures": 10,
    "status": "done",
-   "lastAudited": "2026-11-11"
+   "lastAudited": "2026-12-15",
+   "notes": [
+    "2026-12-15 run 42: 10 figures final 0/0 DOM+VLM; 1 raster + 5 new solution SVGs added"
+   ]
   },
   {
    "lessonId": "ans-least-number-principle-recursion",
@@ -3929,6 +3932,20 @@
    "status": "pending"
   },
   {
+   "lessonId": "mech-curvilinear-motion-components",
+   "bookId": "engineering-mechanics",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
+   "lessonId": "mech-general-plane-motion-velocity",
+   "bookId": "engineering-mechanics",
+   "chapter": 7,
+   "figures": 6,
+   "status": "pending"
+  },
+  {
    "lessonId": "therm-systems-boundaries-properties",
    "bookId": "thermodynamics",
    "chapter": 1,
@@ -3961,6 +3978,20 @@
    "bookId": "thermodynamics",
    "chapter": 2,
    "figures": 4,
+   "status": "pending"
+  },
+  {
+   "lessonId": "therm-saturation-dome-read-honestly",
+   "bookId": "thermodynamics",
+   "chapter": 3,
+   "figures": 5,
+   "status": "pending"
+  },
+  {
+   "lessonId": "therm-quality-and-the-steam-tables",
+   "bookId": "thermodynamics",
+   "chapter": 3,
+   "figures": 5,
    "status": "pending"
   },
   {
