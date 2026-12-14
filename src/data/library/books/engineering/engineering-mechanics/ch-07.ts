@@ -129,16 +129,16 @@ const mech7AF1 = (): string => {
   b.push(mech7ADot(370, 200, c71.ink, 4.5))
   b.push(mech7ATxt(352, 192, 'P', 12.5, c71.ink, 'middle', '700'))
   b.push(mech7AArrow(370, 200, 370 + 55 * 0.9976, 200 - 55 * 0.0688, c71.amber, 2.4))
-  b.push(mech7ATxt(438, 190, 'e\u209c  (v = ds/dt)', 11, c71.amber, 'start', '700'))
+  b.push(mech7ATxt(474, 186, 'e\u209c  (v = ds/dt)', 11, c71.amber, 'start', '700'))
   b.push(mech7AArrow(370, 200, 370 + 50 * 0.0688, 200 + 50 * 0.9976, c71.teal, 2.4))
-  b.push(mech7ATxt(380, 268, 'e\u2099', 11, c71.teal, 'start', '700'))
-  b.push(mech7ACirc(379.6, 339.7, 140, 'none', c71.mid, 1.6, '6 5'))
+  b.push(mech7ATxt(396, 258, 'e\u2099', 11, c71.teal, 'start', '700'))
+  b.push(mech7AArc(379.6, 339.7, 140, -0.5765, 3.718, c71.mid, 1.6, '6 5'))
   b.push(mech7ADot(379.6, 339.7, c71.teal, 3.5))
   b.push(mech7ATxt(392, 356, 'C', 11.5, c71.teal, 'start', '700'))
   b.push(mech7ADim(370, 200, 379.6, 339.7, '\u03c1', c71.sep, 10.5))
   b.push(mech7AArc(370, 200, 92, -0.0688, 1.5007, c71.orange, 1.6, '4 4'))
-  b.push(mech7ATxt(238, 300, 'the arc length s from O to P', 11, c71.orange, 'start'))
-  b.push(mech7ATxt(370, 404, 'a bending path rotates e\u209c: the velocity changes even at constant speed', 11.5, c71.ink, 'middle', '600'))
+  b.push(mech7ATxt(290, 330, 'arc length s', 11, c71.orange, 'middle'))
+  b.push(mech7ATxt(370, 60, 'a bending path rotates e\u209c: the velocity changes even at constant speed', 11.5, c71.ink, 'middle', '600'))
   return mech7ASvg(740, 420, 'A curved path with datum O, particle P riding the unit tangent e-t, the unit normal e-n toward the osculating circle of radius rho centered at C', b.join(''))
 }
 
@@ -153,13 +153,13 @@ const mech7AF2 = (): string => {
   b.push(mech7ADot(240, 210, c71.ink, 4.5))
   b.push(mech7ATxt(228, 232, 'P', 12.5, c71.ink, 'middle', '700'))
   b.push(mech7AArrow(240, 210, 320, 210, c71.teal, 2.6))
-  b.push(mech7ATxt(276, 200, 'a\u2099 = v\u00b2/\u03c1 = 8', 11, c71.teal, 'middle', '700'))
+  b.push(mech7ATxt(320, 186, 'a\u2099 = v\u00b2/\u03c1 = 8', 11, c71.teal, 'middle', '700'))
   b.push(mech7AArrow(240, 210, 240, 240, c71.amber, 2.6))
   b.push(mech7ATxt(212, 268, 'a\u209c = \u22123', 11, c71.amber, 'middle', '700'))
   b.push(mech7AArrow(240, 210, 320, 240, c71.orange, 3))
   b.push(mech7ALine(320, 210, 320, 240, c71.sep, 1.4, '4 4'))
   b.push(mech7AArc(240, 210, 52, 0, 0.3588, c71.orange, 1.6, '4 4'))
-  b.push(mech7ATxt(306, 230, '20.556045\u00b0', 10.5, c71.orange, 'start', '700'))
+  b.push(mech7ATxt(350, 196, '20.556045\u00b0', 10.5, c71.orange, 'start', '700'))
   b.push(mech7ATxt(348, 268, '|a| = \u221a(8\u00b2 + 3\u00b2) = \u221a73 = 8.544004 m s\u207b\u00b2', 11.5, c71.ink, 'middle', '700'))
   b.push(mech7ATxt(400, 50, 'the 50 m curve at v = 20 m s\u207b\u00b9, braking', 12.5, c71.ink, 'middle', '700'))
   b.push(mech7AArrow(214, 128, 214, 176, c71.mid, 2))
@@ -186,16 +186,16 @@ const mech7AF3 = (): string => {
   b.push(mech7ADot(X(0), Y(0), c71.ink, 4))
   b.push(mech7ATxt(74, 368, 'launch 15 m s\u207b\u00b9 at 40\u00b0', 10.5, c71.ink, 'start'))
   b.push(mech7AArc(X(0), Y(0), 56, 0, 0.6981, c71.amber, 1.6, '4 4'))
-  b.push(mech7ATxt(118, 330, '40\u00b0', 10.5, c71.amber, 'middle', '700'))
+  b.push(mech7ATxt(130, 342, '40\u00b0', 10.5, c71.amber, 'middle', '700'))
   b.push(mech7ADot(X(11.29351), Y(4.73745), c71.teal, 4))
   b.push(mech7ATxt(X(11.29351), Y(4.73745) - 12, 'apex: a\u209c = 0, a\u2099 = g', 10.5, c71.teal, 'middle', '700'))
   b.push(mech7ADot(X(9.192526), Y(4.574252), c71.orange, 4.5))
   b.push(mech7AArrow(X(9.192526), Y(4.574252), X(9.192526) + 13 * 11.490657, Y(4.574252), c71.amber, 2.2))
-  b.push(mech7ATxt(X(9.192526) + 150, Y(4.574252) + 4, 'vx = 11.490657', 10.5, c71.amber, 'middle', '700'))
+  b.push(mech7ATxt(X(9.192526) + 150, Y(4.574252) - 37, 'vx = 11.490657', 10.5, c71.amber, 'middle', '700'))
   b.push(mech7AArrow(X(9.192526), Y(4.574252), X(9.192526), Y(4.574252) - 13 * 1.793814, c71.teal, 2.2))
   b.push(mech7ATxt(X(9.192526) - 12, Y(4.574252) - 28, 'vy = 1.793814', 10.5, c71.teal, 'end', '700'))
   b.push(mech7ALine(X(9.192526) + 13 * 11.490657, Y(4.574252), X(9.192526) + 13 * 11.490657, Y(4.574252) - 13 * 1.793814, c71.sep, 1.3, '4 4'))
-  b.push(mech7ATxt(X(9.192526) + 30, Y(4.574252) + 24, 't = 0.8 s: (9.192526, 4.574252) m, speed 11.629840', 10.5, c71.ink, 'start', '600'))
+  b.push(mech7ATxt(470, 370, 't = 0.8 s: (9.192526, 4.574252) m, speed 11.629840', 10.5, c71.ink, 'start', '600'))
   b.push(mech7ATxt(370, 398, 'the rectangular read: two independent clocks reassembled', 11.5, c71.ink, 'middle', '600'))
   return mech7ASvg(740, 420, 'The projectile parabola of a 15 metres per second launch at 40 degrees with the apex marked and the velocity at t equals 0.8 seconds resolved into its components', b.join(''))
 }
@@ -219,7 +219,7 @@ const mech7AF4 = (): string => {
   b.push(mech7AArrow(cx, cy, cx - 18 * 8 * 0.8192, cy - 18 * 8 * 0.5736, c71.teal, 2.2))
   b.push(mech7ATxt(cx - 158, cy - 150, 'v\u03b8 = r\u00b7\u03b8\u0307 = 8', 10.5, c71.teal, 'middle', '700'))
   b.push(mech7AArrow(cx, cy, cx - 4 * 32 * 0.5736, cy + 4 * 32 * 0.8192, c71.red, 2.4))
-  b.push(mech7ATxt(cx - 92, cy + 128, 'a\u1d63 = \u221232 (inward)', 10.5, c71.red, 'middle', '700'))
+  b.push(mech7ATxt(100, 312, 'a\u1d63 = \u221232 (inward)', 10.5, c71.red, 'middle', '700'))
   b.push(mech7AArrow(cx, cy, cx - 4 * 24 * 0.8192, cy - 4 * 24 * 0.5736, c71.green, 2.4))
   b.push(mech7ATxt(cx - 118, cy - 96, 'a\u03b8 = +24 (Coriolis 2\u00b7\u1e63\u00b7\u03b8\u0307)', 10.5, c71.green, 'middle', '700'))
   b.push(mech7AArrow(cx, cy, cx - 4 * 38.02, cy + 4 * 12.44, c71.orange, 3))
@@ -236,7 +236,7 @@ const mech7AF5 = (): string => {
   b.push(mech7ARect(24, 40, 330, 220, c71.panel, '', 0, 10))
   b.push(mech7ARect(386, 40, 330, 220, c71.panel, '', 0, 10))
   b.push(mech7ABadge(50, 66, '1', c71.amber))
-  b.push(mech7ATxt(72, 70, 'constant speed \u2192 a\u209c = 0', 11.5, c71.ink, 'start', '700'))
+  b.push(mech7ATxt(140, 56, 'constant speed \u2192 a\u209c = 0', 11.5, c71.ink, 'middle', '700'))
   b.push(mech7ACirc(185, 160, 96, 'none', c71.mid, 2.4))
   b.push(mech7ADot(185, 64, c71.ink, 4.5))
   b.push(mech7AArrow(185, 64, 255, 64, c71.amber, 2.2))
@@ -275,11 +275,11 @@ const mech7AF6 = (): string => {
   b.push(mech7ADot(X(20), Y(8), c71.amber, 4.5))
   b.push(mech7ALine(X(20), Y(8), X(20), 340, c71.sep, 1.3, '4 4'))
   b.push(mech7ALine(X(20), Y(8), 80, Y(8), c71.sep, 1.3, '4 4'))
-  b.push(mech7ATxt(X(20) + 10, Y(8) - 8, '(20, 8.0)', 10.5, c71.amber, 'start', '700'))
+  b.push(mech7ATxt(550, 138, '(20, 8.0)', 10.5, c71.amber, 'end', '700'))
   b.push(mech7ADot(X(14), Y(3.92), c71.teal, 4.5))
   b.push(mech7ALine(X(14), Y(3.92), X(14), 340, c71.sep, 1.3, '4 4'))
   b.push(mech7ALine(X(14), Y(3.92), 80, Y(3.92), c71.sep, 1.3, '4 4'))
-  b.push(mech7ATxt(X(14) - 10, Y(3.92) + 22, '(14, 3.92)', 10.5, c71.teal, 'end', '700'))
+  b.push(mech7ATxt(424, 286, '(14, 3.92)', 10.5, c71.teal, 'start', '700'))
   b.push(mech7ATxt(120, 66, 'a\u2099 = v\u00b2/50 \u2014 the turning bill is quadratic in speed', 11.5, c71.ink, 'start', '700'))
   return mech7ASvg(740, 400, 'The parabola a-n equals v squared over 50 for the 50 metre curve with the witnesses at 20 metres per second costing 8.0 and the braked 14 costing 3.92', b.join(''))
 }
@@ -480,7 +480,7 @@ const exerciseBlocks: Block[] = [
           'So, \u03c1 = vx\u00b2/g = 11.490657\u00b2/9.81 = 13.459268 m.',
           'Hence the osculating circle at the top of the flight.',
         ], answer: '\u03c1_apex = 13.459268 m',
-        figures: [{ caption: 'The apex geometry \u2014 horizontal velocity vx, gravity wholly normal, \u03c1 = vx\u00b2/g; the osculating circle sitting under the parabola\u2019s crest', svg: (() => { const b: string[] = []; b.push(mech7ALine(80, 340, 660, 340, c71.ink, 1.6)); const pts: string[] = []; for (let i = 0; i <= 30; i++) { const t = (i / 30) * 1.96581; pts.push(`${(60 + 11.490657 * t * 26).toFixed(1)},${(340 - (9.641814 * t - 4.905 * t * t) * 26).toFixed(1)}`) } b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c71.mid}" stroke-width="2.2"/>`); b.push(mech7ACirc(353.6, 340, 349.9, 'none', c71.teal, 1.8, '6 5')); b.push(mech7ADot(353.6, 226.8, c71.teal, 4)); b.push(mech7AArrow(353.6, 226.8, 431.6, 226.8, c71.amber, 2.2)); b.push(mech7ATxt(438, 230, 'vx = 11.490657', 10.5, c71.amber, 'start', '700')); b.push(mech7AArrow(353.6, 226.8, 353.6, 300, c71.red, 2.2)); b.push(mech7ATxt(362, 292, 'g = 9.81 (all a\u2099)', 10.5, c71.red, 'start', '700')); b.push(mech7ATxt(370, 392, '\u03c1 = vx\u00b2/g = 13.459268 m at the apex', 11.5, c71.ink, 'middle', '600')); return mech7ASvg(740, 410, 'The projectile crest with the osculating circle of radius 13.459268 metres, the horizontal velocity and the wholly normal gravity arrow', b.join('')) })() }] },
+        figures: [{ caption: 'The apex geometry \u2014 horizontal velocity vx, gravity wholly normal, \u03c1 = vx\u00b2/g; the osculating circle sitting under the parabola\u2019s crest', svg: (() => { const b: string[] = []; b.push(mech7ALine(80, 340, 660, 340, c71.ink, 1.6)); const pts: string[] = []; for (let i = 0; i <= 30; i++) { const t = (i / 30) * 1.96581; pts.push(`${(60 + 11.490657 * t * 26).toFixed(1)},${(340 - (9.641814 * t - 4.905 * t * t) * 26).toFixed(1)}`) } b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c71.mid}" stroke-width="2.2"/>`); b.push(mech7AArc(353.6, 576.7, 349.9, 0.5295, 2.6121, c71.teal, 1.8, '6 5')); b.push(mech7ADot(353.6, 226.8, c71.teal, 4)); b.push(mech7AArrow(353.6, 226.8, 431.6, 226.8, c71.amber, 2.2)); b.push(mech7ATxt(438, 210, 'vx = 11.490657', 10.5, c71.amber, 'start', '700')); b.push(mech7AArrow(353.6, 226.8, 353.6, 300, c71.red, 2.2)); b.push(mech7ATxt(362, 292, 'g = 9.81 (all a\u2099)', 10.5, c71.red, 'start', '700')); b.push(mech7ATxt(370, 392, '\u03c1 = vx\u00b2/g = 13.459268 m at the apex', 11.5, c71.ink, 'middle', '600')); return mech7ASvg(740, 410, 'The projectile crest with the osculating circle of radius 13.459268 metres, the horizontal velocity and the wholly normal gravity arrow', b.join('')) })() }] },
       { q: 'A collar slides out along a straight arm that spins at \u03b8\u0307 = 3 rad s\u207b\u00b9 constant. At r = 1.5 m the collar\u2019s slide rate is \u1e63 = 2 m s\u207b\u00b9 (constant). Find v\u1d63, v\u03b8 and the speed.',
         solution: [
           'Split: v\u1d63 = \u1e63 = 2 m s\u207b\u00b9.',
@@ -498,7 +498,7 @@ const exerciseBlocks: Block[] = [
           'Check: the turning bill more than halved while the brake held.',
           'Hence the quadratic fall is the story of the split.',
         ], answer: 'v = 14 m s\u207b\u00b9, a\u2099 = 3.92 m s\u207b\u00b2, |a| = 4.936234 m s\u207b\u00b2',
-        figures: [{ caption: 'The two-second frame \u2014 the same 50 m curve at v = 14: the normal bill down to 3.92, the resultant 4.936234 at atan(3/3.92) = 37.437705\u00b0 from the normal', svg: (() => { const b: string[] = []; b.push(mech7AArc(560, 210, 320, 2.7925, 3.4907, c71.mid, 3)); b.push(mech7ADot(240, 210, c71.ink, 4.5)); b.push(mech7ATxt(228, 232, 'P', 12.5, c71.ink, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 210, c71.teal, 2.6)); b.push(mech7ATxt(262, 200, 'a\u2099 = 3.92', 10.5, c71.teal, 'middle', '700')); b.push(mech7AArrow(240, 210, 240, 240, c71.amber, 2.6)); b.push(mech7ATxt(206, 268, 'a\u209c = \u22123', 10.5, c71.amber, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 240, c71.orange, 3)); b.push(mech7ATxt(330, 266, '|a| = 4.936234 at 37.437705\u00b0', 10.5, c71.ink, 'start', '600')); b.push(mech7ATxt(400, 60, 'two seconds in: v = 14 m s\u207b\u00b9', 12, c71.ink, 'middle', '700')); return mech7ASvg(740, 300, 'The braking car two seconds later at 14 metres per second: normal 3.92, tangential 3, resultant 4.936234', b.join('')) })() }] },
+        figures: [{ caption: 'The two-second frame \u2014 the same 50 m curve at v = 14: the normal bill down to 3.92, the resultant 4.936234 at atan(3/3.92) = 37.437705\u00b0 from the normal', svg: (() => { const b: string[] = []; b.push(mech7AArc(560, 210, 320, 2.7925, 3.4, c71.mid, 3)); b.push(mech7ADot(240, 210, c71.ink, 4.5)); b.push(mech7ATxt(228, 232, 'P', 12.5, c71.ink, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 210, c71.teal, 2.6)); b.push(mech7ATxt(300, 196, 'a\u2099 = 3.92', 10.5, c71.teal, 'middle', '700')); b.push(mech7AArrow(240, 210, 240, 240, c71.amber, 2.6)); b.push(mech7ATxt(206, 268, 'a\u209c = \u22123', 10.5, c71.amber, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 240, c71.orange, 3)); b.push(mech7ATxt(330, 266, '|a| = 4.936234 at 37.437705\u00b0', 10.5, c71.ink, 'start', '600')); b.push(mech7ATxt(400, 60, 'two seconds in: v = 14 m s\u207b\u00b9', 12, c71.ink, 'middle', '700')); return mech7ASvg(740, 300, 'The braking car two seconds later at 14 metres per second: normal 3.92, tangential 3, resultant 4.936234', b.join('')) })() }] },
       { q: 'For the collar world (\u03b8\u0307 = 4 rad s\u207b\u00b9, \u1e63 = 3 m s\u207b\u00b9 constant, r = 2 m), compute a\u1d63, a\u03b8 and |a|, and name every term\u2019s origin.',
         solution: [
           'Split: a\u1d63 = r\u0308 \u2212 r\u00b7\u03b8\u0307\u00b2 = 0 \u2212 2 \u00d7 16 = \u221232 m s\u207b\u00b2.',
@@ -680,7 +680,7 @@ const mech7BF1 = (): string => {
   b.push(mech7BDim(400, 220, 400, 300, 'R = 0.4 m', c72.sep, 10.5))
   b.push(mech7BLine(400, 220, 480, 220, c72.sep, 1.4, '4 4'))
   b.push(mech7BLine(400, 300, 480, 220, c72.orange, 1.8, '5 4'))
-  b.push(mech7BTxt(428, 286, 'chord = 0.4\u221a2 = 0.565685 m', 10.5, c72.orange, 'start'))
+  b.push(mech7BTxt(470, 292, 'chord = 0.4\u221a2 = 0.565685 m', 10.5, c72.orange, 'start'))
   b.push(mech7BDot(400, 220, c72.ink, 4.5))
   b.push(mech7BTxt(388, 214, 'O', 11.5, c72.ink, 'end', '700'))
   b.push(mech7BArrow(400, 220, 436, 220, c72.amber, 2.6))
@@ -759,9 +759,9 @@ const mech7BF3 = (): string => {
   b.push(mech7BTxt(206, 268, '60\u00b0', 10.5, c72.orange, 'start', '700'))
   b.push(mech7BArc(150, 280, 26, 0.7, 2.9, c72.amber, 1.5, '3 3'))
   b.push(mech7BPill(96, 344, '\u03c9 = 20 rad s\u207b\u00b9 (ccw)', c72.orange))
-  b.push(mech7BTxt(140, 298, 'O', 11.5, c72.ink, 'end', '700'))
+  b.push(mech7BTxt(150, 314, 'O', 11.5, c72.ink, 'end', '700'))
   b.push(mech7BTxt(170, 216, 'A', 11.5, c72.ink, 'end', '700'))
-  b.push(mech7BTxt(364, 302, 'B', 11.5, c72.ink, 'start', '700'))
+  b.push(mech7BTxt(368, 312, 'B', 11.5, c72.ink, 'start', '700'))
   b.push(mech7BTxt(200, 246, 'r = 0.12 m', 10.5, c72.teal, 'start'))
   b.push(mech7BTxt(252, 238, 'l = 0.36 m', 10.5, c72.mid, 'start'))
   b.push(mech7BArrow(180, 228, 118, 192, c72.amber, 2.8))
@@ -802,7 +802,7 @@ const mech7BF4 = (): string => {
   b.push(mech7BTxt(86, 312, 'v_A = 2.4', 10.5, c72.amber, 'start', '700'))
   b.push(mech7BArrow(261, 380, 200, 380, c72.amber, 2.6))
   b.push(mech7BTxt(226, 402, 'v_B', 10.5, c72.amber, 'middle', '700'))
-  b.push(mech7BTxt(128, 398, 'O', 11.5, c72.ink, 'end', '700'))
+  b.push(mech7BTxt(140, 414, 'O', 11.5, c72.ink, 'end', '700'))
   b.push(mech7BLine(251, 380, 251, 370, c72.sep, 1.2))
   b.push(mech7BLine(251, 370, 261, 370, c72.sep, 1.2))
   b.push(mech7BPill(310, 208, '\u03c9_AB = v_A / dist(IC, A) = 2.4 / 0.689348 = 3.481553 rad s\u207b\u00b9', c72.orange))
@@ -825,8 +825,8 @@ const mech7BF5 = (): string => {
   b.push(mech7BLine(370, 230, 450, 230, c72.sep, 1.3, '4 4'))
   b.push(mech7BArrow(370, 144, 406, 144, c72.sep, 1.8))
   b.push(mech7BArrow(370, 156, 406, 156, c72.sep, 1.8))
-  b.push(mech7BTxt(362, 141, 'v_O = 6', 9.5, c72.sep, 'end'))
-  b.push(mech7BTxt(362, 162, '\u03c9R = 6', 9.5, c72.sep, 'end'))
+  b.push(mech7BTxt(362, 134, 'v_O = 6', 9.5, c72.sep, 'end'))
+  b.push(mech7BTxt(358, 146, '\u03c9R = 6', 9.5, c72.sep, 'end'))
   b.push(mech7BArrow(370, 150, 442, 150, c72.amber, 2.8))
   b.push(mech7BTxt(448, 146, 'v_top = 6 + 6 = 12 = 2v\u1d04', 11, c72.amber, 'start', '700'))
   b.push(mech7BArrow(370, 230, 406, 230, c72.amber, 2.6))
@@ -858,10 +858,10 @@ const mech7BF6 = (): string => {
   b.push(mech7BLine(280, 400, 100, 160, c72.teal, 3.5))
   b.push(mech7BDot(280, 400, c72.ink, 5))
   b.push(mech7BDot(100, 160, c72.ink, 5))
-  b.push(mech7BTxt(292, 420, 'A', 12, c72.ink, 'start', '700'))
+  b.push(mech7BTxt(296, 392, 'A', 12, c72.ink, 'start', '700'))
   b.push(mech7BTxt(88, 148, 'B', 12, c72.ink, 'end', '700'))
   b.push(mech7BArrow(280, 400, 328, 400, c72.amber, 2.8))
-  b.push(mech7BTxt(334, 404, 'v_A = 2 m s\u207b\u00b9', 11, c72.amber, 'start', '700'))
+  b.push(mech7BTxt(334, 390, 'v_A = 2 m s\u207b\u00b9', 11, c72.amber, 'start', '700'))
   b.push(mech7BArrow(100, 160, 100, 196, c72.amber, 2.8))
   b.push(mech7BTxt(108, 216, 'v_B = 1.5 m s\u207b\u00b9 (down)', 11, c72.amber, 'start', '700'))
   b.push(mech7BLine(280, 160, 280, 400, c72.orange, 1.8, '5 4'))
@@ -1083,7 +1083,7 @@ const exerciseBlocks702: Block[] = [
           'Check: the IC route reproduced BOTH pinned numbers from geometry alone.',
           'Hence the triple consistency \u2014 construction, calculus, IC \u2014 closes on one answer.',
         ], answer: 'IC = (0.404674, 0.700916) m; \u03c9_AB = 3.481553 rad s\u207b\u00b9; v_B = 2.440275 m s\u207b\u00b9',
-        figures: [{ caption: 'The IC route on the crank-slider \u2014 the vertical through B and the extended crank meet at the IC; the radii 0.689348 and 0.700916 m return \u03c9_AB = 3.481553 and v_B = 2.440275 m s\u207b\u00b9', svg: (() => { const b: string[] = []; b.push(mech7BLine(90, 290, 660, 290, c72.ink, 1.8)); b.push(mech7BHatch(100, 290, 150, 302, c72.mid, 4)); b.push(mech7BLine(140, 290, 155, 264, c72.teal, 2.6)); b.push(mech7BLine(155, 264, 241, 290, c72.mid, 2.6)); b.push(mech7BRect(229, 277, 24, 24, c72.panel, c72.ink, 1.6, 3)); b.push(mech7BLine(241, 290, 241, 115, c72.mid, 1.5, '5 4')); b.push(mech7BLine(140, 290, 241, 115, c72.teal, 1.5, '5 4')); b.push(mech7BLine(241, 115, 155, 264, c72.orange, 1.6, '4 4')); b.push(mech7BDot(241, 115, c72.orange, 5)); b.push(mech7BTxt(253, 111, 'IC (0.404674, 0.700916)', 10, c72.orange, 'start', '700')); b.push(mech7BTxt(140, 254, '0.689348 m to A', 9.5, c72.orange, 'end')); b.push(mech7BTxt(250, 210, '0.700916 m to B', 9.5, c72.orange, 'start')); b.push(mech7BArrow(155, 264, 110, 238, c72.amber, 2.4)); b.push(mech7BTxt(90, 232, 'v_A = 2.4', 10, c72.amber, 'start', '700')); b.push(mech7BArrow(241, 290, 190, 290, c72.amber, 2.4)); b.push(mech7BTxt(212, 308, 'v_B = 2.440275', 10, c72.amber, 'middle', '700')); b.push(mech7BPill(300, 160, '\u03c9_AB = 2.4 / 0.689348 = 3.481553 rad s\u207b\u00b9', c72.orange)); b.push(mech7BTxt(370, 340, 'the IC route alone returns the pinned pair \u2014 geometry is enough', 11, c72.ink, 'middle', '600')); return mech7BSvg(740, 360, 'The instant center route on the crank and slider: the two perpendiculars meet at the instant center and the two radii return omega 3.481553 and piston speed 2.440275', b.join('')) })() }] },
+        figures: [{ caption: 'The IC route on the crank-slider \u2014 the vertical through B and the extended crank meet at the IC; the radii 0.689348 and 0.700916 m return \u03c9_AB = 3.481553 and v_B = 2.440275 m s\u207b\u00b9', svg: (() => { const b: string[] = []; b.push(mech7BLine(90, 290, 660, 290, c72.ink, 1.8)); b.push(mech7BHatch(100, 290, 150, 302, c72.mid, 4)); b.push(mech7BLine(140, 290, 155, 264, c72.teal, 2.6)); b.push(mech7BLine(155, 264, 241, 290, c72.mid, 2.6)); b.push(mech7BRect(229, 277, 24, 24, c72.panel, c72.ink, 1.6, 3)); b.push(mech7BLine(241, 290, 241, 115, c72.mid, 1.5, '5 4')); b.push(mech7BLine(140, 290, 241, 115, c72.teal, 1.5, '5 4')); b.push(mech7BLine(241, 115, 155, 264, c72.orange, 1.6, '4 4')); b.push(mech7BDot(241, 115, c72.orange, 5)); b.push(mech7BTxt(253, 111, 'IC (0.404674, 0.700916)', 10, c72.orange, 'start', '700')); b.push(mech7BTxt(150, 200, '0.689348 m to A', 9.5, c72.orange, 'end')); b.push(mech7BTxt(250, 210, '0.700916 m to B', 9.5, c72.orange, 'start')); b.push(mech7BArrow(155, 264, 110, 238, c72.amber, 2.4)); b.push(mech7BTxt(90, 232, 'v_A = 2.4', 10, c72.amber, 'start', '700')); b.push(mech7BArrow(241, 290, 190, 290, c72.amber, 2.4)); b.push(mech7BTxt(190, 316, 'v_B = 2.440275', 10, c72.amber, 'middle', '700')); b.push(mech7BPill(300, 160, '\u03c9_AB = 2.4 / 0.689348 = 3.481553 rad s\u207b\u00b9', c72.orange)); b.push(mech7BTxt(370, 340, 'the IC route alone returns the pinned pair \u2014 geometry is enough', 11, c72.ink, 'middle', '600')); return mech7BSvg(740, 360, 'The instant center route on the crank and slider: the two perpendiculars meet at the instant center and the two radii return omega 3.481553 and piston speed 2.440275', b.join('')) })() }] },
       { q: 'Audit the rolling world (R = 0.4 m, v_c = 6 m s\u207b\u00b9, \u03c9 = 15 rad s\u207b\u00b9) by superposition: price the top, the contact, and the front rim point, and reconcile each with the IC-by-radius read.',
         solution: [
           'Split: the carry field is v_O = 6 everywhere; the spin field is \u03c9R = 6 at the rim, reversed below the center.',
@@ -1093,7 +1093,7 @@ const exerciseBlocks702: Block[] = [
           'Check: by radius from the IC the front point sits at chord 0.4\u221a2 = 0.565685 m, and \u03c9\u00b7chord = 15 \u00d7 0.565685 = 8.485281 \u2713.',
           'Hence superposition and the IC proportion return the same field \u2014 two ledgers, one truth.',
         ], answer: 'v_top = 12 m s\u207b\u00b9; contact 0; front point 6\u221a2 = 8.485281 m s\u207b\u00b9',
-        figures: [{ caption: 'The superposition audit \u2014 dashed ghosts for carry and spin stack to 12 at the top, cancel to 0 at the contact, and close the 6\u221a2 = 8.485281 diagonal at the front point', svg: (() => { const b: string[] = []; b.push(mech7BLine(120, 260, 690, 260, c72.ink, 1.8)); b.push(mech7BHatch(140, 260, 190, 272, c72.mid, 4)); b.push(mech7BCirc(370, 190, 60, 'none', c72.mid, 2.6)); b.push(mech7BLine(370, 190, 370, 130, c72.sep, 1.2, '4 4')); b.push(mech7BArrow(370, 126, 388, 126, c72.sep, 1.6)); b.push(mech7BArrow(370, 134, 388, 134, c72.sep, 1.6)); b.push(mech7BArrow(370, 130, 406, 130, c72.amber, 2.6)); b.push(mech7BTxt(412, 126, 'v_top = 12', 10, c72.amber, 'start', '700')); b.push(mech7BArrow(370, 190, 388, 190, c72.amber, 2.4)); b.push(mech7BTxt(392, 186, 'v\u1d04 = 6', 9.5, c72.amber, 'start', '700')); b.push(mech7BArrow(370, 196, 388, 196, c72.sep, 1.6)); b.push(mech7BArrow(370, 204, 352, 204, c72.sep, 1.6)); b.push(mech7BDot(370, 250, c72.red, 4.5)); b.push(mech7BTxt(382, 254, 'v = 0', 10, c72.red, 'start', '700')); b.push(mech7BArrow(430, 190, 448, 190, c72.sep, 1.6)); b.push(mech7BArrow(430, 190, 430, 208, c72.sep, 1.6)); b.push(mech7BArrow(430, 190, 448, 208, c72.amber, 2.4)); b.push(mech7BTxt(454, 216, '6\u221a2 = 8.485281', 10, c72.teal, 'start', '700')); b.push(mech7BTxt(370, 300, 'carry + spin: 12 at the top, 0 at the contact, 6\u221a2 at the front \u2014 the same field the radii read', 11, c72.ink, 'middle', '600')); return mech7BSvg(740, 320, 'The rolling wheel audited by superposition: dashed ghost arrows for translation and rotation add to 12 at the top, cancel at the contact, and compose the diagonal 8.485281 at the front point', b.join('')) })() }] },
+        figures: [{ caption: 'The superposition audit \u2014 dashed ghosts for carry and spin stack to 12 at the top, cancel to 0 at the contact, and close the 6\u221a2 = 8.485281 diagonal at the front point', svg: (() => { const b: string[] = []; b.push(mech7BLine(120, 260, 690, 260, c72.ink, 1.8)); b.push(mech7BHatch(140, 260, 190, 272, c72.mid, 4)); b.push(mech7BCirc(370, 190, 60, 'none', c72.mid, 2.6)); b.push(mech7BLine(370, 190, 370, 130, c72.sep, 1.2, '4 4')); b.push(mech7BArrow(370, 126, 388, 126, c72.sep, 1.6)); b.push(mech7BArrow(370, 134, 388, 134, c72.sep, 1.6)); b.push(mech7BArrow(370, 130, 406, 130, c72.amber, 2.6)); b.push(mech7BTxt(412, 126, 'v_top = 12', 10, c72.amber, 'start', '700')); b.push(mech7BArrow(370, 190, 388, 190, c72.amber, 2.4)); b.push(mech7BTxt(440, 170, 'v\u1d04 = 6', 9.5, c72.amber, 'start', '700')); b.push(mech7BArrow(370, 196, 388, 196, c72.sep, 1.6)); b.push(mech7BArrow(370, 204, 352, 204, c72.sep, 1.6)); b.push(mech7BDot(370, 250, c72.red, 4.5)); b.push(mech7BTxt(384, 276, 'v = 0', 10, c72.red, 'start', '700')); b.push(mech7BArrow(430, 190, 448, 190, c72.sep, 1.6)); b.push(mech7BArrow(430, 190, 430, 208, c72.sep, 1.6)); b.push(mech7BArrow(430, 190, 448, 208, c72.amber, 2.4)); b.push(mech7BTxt(454, 216, '6\u221a2 = 8.485281', 10, c72.teal, 'start', '700')); b.push(mech7BTxt(370, 300, 'carry + spin: 12 at the top, 0 at the contact, 6\u221a2 at the front \u2014 the same field the radii read', 11, c72.ink, 'middle', '600')); return mech7BSvg(740, 320, 'The rolling wheel audited by superposition: dashed ghost arrows for translation and rotation add to 12 at the top, cancel at the contact, and compose the diagonal 8.485281 at the front point', b.join('')) })() }] },
     ] },
     { level: 'L4', questions: [
       { q: 'The ladder (l = 5 m) stands at x_A = 3 m, y_B = 4 m; the foot slides out at v_A = 2 m s\u207b\u00b9. Find \u03b8, \u03b8\u0307, v_B and the body-wide \u03c9.',
