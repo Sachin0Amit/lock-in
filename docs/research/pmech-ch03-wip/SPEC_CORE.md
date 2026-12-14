@@ -96,6 +96,21 @@ export const lessonMech3NN: Lesson = { id, number, title, concepts, objectives, 
 6. Friction Acting on Multiple Surfaces — `pmech-multi-surface-friction`
 7. The Force Registers — `pmech-the-force-register`
 
+## CORRECTION (RUN 18, the orchestrator — read before using the F1 register)
+
+The World F1 register below (a = 0.5 at F = 15; slip threshold F = 32.5 via the floor's STATIC
+ceiling 12.5) is the RUN 17 banked pin — and it is PHYSICALLY WRONG: while the stack moves, the
+sliding floor pays its KINETIC rate (10 N), never the static ceiling (the banked F = 45 split
+state itself used kinetic 10). The shipped chapter uses the HONEST kinetic-floor model:
+breakaway 12.5 N static (the gate) / 10 N kinetic while sliding (the toll) / slip threshold
+F = M·g·(μs_AB + μk_floor) = 30 N; at F = 15 the ride is a = 1.0 with A needing 2 N of 8.
+The yank register likewise: knife-edge F = 20 (together at a = 4.0, margin zero), split at
+F = 24 with a_B = 5 against a_A = 4. The seat harness ENGINE sections here assert the old
+model and stay untouched (banked artifacts; their checks are file-independent and green);
+pin_check_mech3.py is banked at 68cdc8c8 — do NOT re-run or re-pin. 3.6's register table in
+part-mech306.ts is the shipped ground truth. The 32.5 misread survives ONLY as a teaching
+distractor (quiz + figures), never as an answer.
+
 ## Pinned number register (pin_check_mech3.py 78/78 ALL GREEN — engine-checked)
 
 - **World A1 (3.1, table-edge)**: m1 = 4 kg smooth table, m2 = 6 kg hanging:

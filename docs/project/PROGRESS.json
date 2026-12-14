@@ -5312,5 +5312,19 @@
       "lesson72": 7115,
       "chapter7": 13484
     }
+  },
+  "physicsRun18": {
+    "run": 18,
+    "date": "2026-12-15",
+    "fire": "02:35 IST (job 557872, trace cron-agent-loop-202612150505)",
+    "seatsBanked": [
+      "3.5 pmech-two-blocks-incline ORCHESTRATOR-WRITTEN per the second-empty-death law (wave-1 relaunch died empty as its third death; ~6,140 words, v-mech305 ENGINE 10/10 + PINS 28/28; key [0,2,0,1,0]; 3 body figures + 2 solution figures; the brief's own L2 pin a = 4.667 killed honestly to a = 3.0 and L5 free-a 3.334/1.340 killed to 3.268/1.536 with cos30° = 0.866 honored)",
+      "3.6 pmech-multi-surface-friction ORCHESTRATOR-WRITTEN per the second-empty-death law (~6,100 words, v-mech306 ENGINE 10/10 + PINS 28/28; key [0,2,2,1,2]; 3 body figures + 2 solution figures; THE HONEST MODEL: breakaway 12.5 static, kinetic 10 while sliding, slip threshold F = M·g·(μs_AB + μk_floor) = 30 N; yank knife-edge F = 20 at a = 4.0, split at F = 24 with a_B = 5 vs a_A = 4)",
+      "3.R pmech-the-force-register GREEN via the solo-relaunch law (wave-1 died empty; solo fast-tier relaunch first-try, 10,803 words, 7 teaching tables, v-mech30R ENGINE 10/10 + PINS 28/28; key [0,2,3,3,0]); orchestrator then patched 9 mid-band spots to the honest kinetic-floor law (threshold 32.5 → 30 N, ride (15 − 12.5)/5 = 0.5 → (15 − 10)/5 = 1.0 with A needing 2 N, L5 steps re-derived) — harness re-run ALL GREEN after the patch"
+    ],
+    "seatsDeferred": [],
+    "honestyCorrection": "THE 32.5 KILL: the banked F1 mid-band (a = 0.5 at F = 15, threshold F = 32.5 via f_floor,max = 12.5) charged a SLIDING floor its static ceiling while the split state (F = 45) itself used kinetic 10 — internally indefensible in one lesson. The shipped chapter uses the honest kinetic-floor model everywhere (3.6 + 3.R patched 9 spots); the 32.5 misread is kept as a TEACHING distractor (3.6 quiz item 2 + Figure 2 banner + the 3.R killed-misreads framing). pin_check_mech3.py and the seat-harness ENGINE sections left untouched (banked artifacts; engine checks are file-independent and stayed green).",
+    "deferral": "the close chain (assemble_mech3.py + verify-mech-ch03.ts + book.ts swap + pack + scoped tsc + lint + routes + e2e + amendment-16 SVG audit + the two rasters mech3-3-friction/mech3-4-banked + the /tmp/vlm-mech1 re-capture rider) rides RUN 19 under the 35-minute law — the two orchestrator-written seats + the wave-1 empty wall + two FIRST-SHIPPED-STANDS rebase/push cycles consumed the window (RUN 17 precedent)",
+    "pushes": "per-seat: 3.5 rebased over ENG RUN 14's line (first push rejected non-ff; anonymous fetch + rebase → 239a0161), 3.6 → c5a9cbf5, 3.R+patch → 19c54df6; ledgers ride the run-end push"
   }
 }
