@@ -72,6 +72,176 @@ const mech7APin = (x: number, y: number, r = 7): string =>
   `<circle cx="${x}" cy="${y}" r="${r}" fill="${c71.white}" stroke="${c71.ink}" stroke-width="2"/>` +
   `<circle cx="${x}" cy="${y}" r="${(r / 2.4).toFixed(1)}" fill="${c71.ink}"/>`
 
+/* F1 — the path variable idea: datum, s, e_t, e_n and the osculating circle.
+ * Quadratic path P0(80,340) P1(370,80) P2(660,300); at t = 0.5 the point is
+ * B = (0.25·80 + 0.5·370 + 0.25·660, 0.25·340 + 0.5·80 + 0.25·300) = (370, 200);
+ * tangent B'(0.5) = P2 − P0 = (580, −40), |·| = 581.38 → e_t = (0.9976, −0.0688).
+ * The osculating circle is drawn with ρ = 140 px about C = B + 140·e_n where
+ * e_n = (0.0688, 0.9976) (the concave side) → C = (379.6, 339.7). */
+const mech7AF1 = (): string => {
+  const b: string[] = []
+  b.push(`<path d="M 80 340 Q 370 80 660 300" fill="none" stroke="${c71.mid}" stroke-width="3"/>`)
+  b.push(mech7AHatch(70, 340, 100, 352, c71.mid, 4))
+  b.push(mech7ATxt(66, 366, 'datum O', 11, c71.mid, 'start'))
+  b.push(mech7ADot(370, 200, c71.ink, 4.5))
+  b.push(mech7ATxt(352, 192, 'P', 12.5, c71.ink, 'middle', '700'))
+  b.push(mech7AArrow(370, 200, 370 + 55 * 0.9976, 200 - 55 * 0.0688, c71.amber, 2.4))
+  b.push(mech7ATxt(438, 190, 'e\u209c  (v = ds/dt)', 11, c71.amber, 'start', '700'))
+  b.push(mech7AArrow(370, 200, 370 + 50 * 0.0688, 200 + 50 * 0.9976, c71.teal, 2.4))
+  b.push(mech7ATxt(380, 268, 'e\u2099', 11, c71.teal, 'start', '700'))
+  b.push(mech7ACirc(379.6, 339.7, 140, 'none', c71.mid, 1.6, '6 5'))
+  b.push(mech7ADot(379.6, 339.7, c71.teal, 3.5))
+  b.push(mech7ATxt(392, 356, 'C', 11.5, c71.teal, 'start', '700'))
+  b.push(mech7ADim(370, 200, 379.6, 339.7, '\u03c1', c71.sep, 10.5))
+  b.push(mech7AArc(370, 200, 92, -0.0688, 1.5007, c71.orange, 1.6, '4 4'))
+  b.push(mech7ATxt(238, 300, 'the arc length s from O to P', 11, c71.orange, 'start'))
+  b.push(mech7ATxt(370, 404, 'a bending path rotates e\u209c: the velocity changes even at constant speed', 11.5, c71.ink, 'middle', '600'))
+  return mech7ASvg(740, 420, 'A curved path with datum O, particle P riding the unit tangent e-t, the unit normal e-n toward the osculating circle of radius rho centered at C', b.join(''))
+}
+
+/* F2 — the braking car true to scale at 10 px per m s⁻²: a_n = 8 → 80 px,
+ * a_t = 3 → 30 px, resultant √73 → 85.44 px at 20.556° from the normal.
+ * Center of curvature C = (560, 210); P on the r = 320 arc at (240, 210). */
+const mech7AF2 = (): string => {
+  const b: string[] = []
+  b.push(mech7AArc(560, 210, 320, 2.7925, 3.4907, c71.mid, 3))
+  b.push(mech7ADot(560, 210, c71.teal, 3.5))
+  b.push(mech7ATxt(572, 206, 'C (center of curvature)', 11, c71.teal, 'start'))
+  b.push(mech7ADot(240, 210, c71.ink, 4.5))
+  b.push(mech7ATxt(228, 232, 'P', 12.5, c71.ink, 'middle', '700'))
+  b.push(mech7AArrow(240, 210, 320, 210, c71.teal, 2.6))
+  b.push(mech7ATxt(276, 200, 'a\u2099 = v\u00b2/\u03c1 = 8', 11, c71.teal, 'middle', '700'))
+  b.push(mech7AArrow(240, 210, 240, 240, c71.amber, 2.6))
+  b.push(mech7ATxt(212, 268, 'a\u209c = \u22123', 11, c71.amber, 'middle', '700'))
+  b.push(mech7AArrow(240, 210, 320, 240, c71.orange, 3))
+  b.push(mech7ALine(320, 210, 320, 240, c71.sep, 1.4, '4 4'))
+  b.push(mech7AArc(240, 210, 52, 0, 0.3588, c71.orange, 1.6, '4 4'))
+  b.push(mech7ATxt(306, 230, '20.556045\u00b0', 10.5, c71.orange, 'start', '700'))
+  b.push(mech7ATxt(348, 268, '|a| = \u221a(8\u00b2 + 3\u00b2) = \u221a73 = 8.544004 m s\u207b\u00b2', 11.5, c71.ink, 'middle', '700'))
+  b.push(mech7ATxt(400, 50, 'the 50 m curve at v = 20 m s\u207b\u00b9, braking', 12.5, c71.ink, 'middle', '700'))
+  b.push(mech7AArrow(214, 128, 214, 176, c71.mid, 2))
+  b.push(mech7ATxt(196, 118, 'motion', 10.5, c71.mid, 'middle'))
+  return mech7ASvg(740, 400, 'A braking car at point P on a curve of radius 320 drawn units: the normal acceleration 8 toward C, the tangential minus 3, the resultant 8.544004 leaning 20.556045 degrees from the normal', b.join(''))
+}
+
+/* F3 — the projectile rectangular read: u = 15 at 40°, g = 9.81, scale 26 px/m.
+ * T = 1.96581 s, range 22.5871 m, apex (11.29351, 4.73745) m.
+ * t = 0.8 s point (9.192526, 4.574252) m; velocity 26·0.5 = 13 px per m s⁻¹. */
+const mech7AF3 = (): string => {
+  const b: string[] = []
+  const X = (x: number) => 60 + x * 26
+  const Y = (y: number) => 350 - y * 26
+  const pts: string[] = []
+  for (let i = 0; i <= 40; i++) {
+    const t = (i / 40) * 1.96581
+    const x = 11.490657 * t, y = 9.641814 * t - 4.905 * t * t
+    pts.push(`${X(x).toFixed(1)},${Y(y).toFixed(1)}`)
+  }
+  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c71.mid}" stroke-width="2.6"/>`)
+  b.push(mech7ALine(50, 350, 680, 350, c71.ink, 1.8))
+  b.push(mech7ALine(60, 360, 60, 60, c71.ink, 1.8))
+  b.push(mech7ADot(X(0), Y(0), c71.ink, 4))
+  b.push(mech7ATxt(74, 368, 'launch 15 m s\u207b\u00b9 at 40\u00b0', 10.5, c71.ink, 'start'))
+  b.push(mech7AArc(X(0), Y(0), 56, 0, 0.6981, c71.amber, 1.6, '4 4'))
+  b.push(mech7ATxt(118, 330, '40\u00b0', 10.5, c71.amber, 'middle', '700'))
+  b.push(mech7ADot(X(11.29351), Y(4.73745), c71.teal, 4))
+  b.push(mech7ATxt(X(11.29351), Y(4.73745) - 12, 'apex: a\u209c = 0, a\u2099 = g', 10.5, c71.teal, 'middle', '700'))
+  b.push(mech7ADot(X(9.192526), Y(4.574252), c71.orange, 4.5))
+  b.push(mech7AArrow(X(9.192526), Y(4.574252), X(9.192526) + 13 * 11.490657, Y(4.574252), c71.amber, 2.2))
+  b.push(mech7ATxt(X(9.192526) + 150, Y(4.574252) + 4, 'vx = 11.490657', 10.5, c71.amber, 'middle', '700'))
+  b.push(mech7AArrow(X(9.192526), Y(4.574252), X(9.192526), Y(4.574252) - 13 * 1.793814, c71.teal, 2.2))
+  b.push(mech7ATxt(X(9.192526) - 12, Y(4.574252) - 28, 'vy = 1.793814', 10.5, c71.teal, 'end', '700'))
+  b.push(mech7ALine(X(9.192526) + 13 * 11.490657, Y(4.574252), X(9.192526) + 13 * 11.490657, Y(4.574252) - 13 * 1.793814, c71.sep, 1.3, '4 4'))
+  b.push(mech7ATxt(X(9.192526) + 30, Y(4.574252) + 24, 't = 0.8 s: (9.192526, 4.574252) m, speed 11.629840', 10.5, c71.ink, 'start', '600'))
+  b.push(mech7ATxt(370, 398, 'the rectangular read: two independent clocks reassembled', 11.5, c71.ink, 'middle', '600'))
+  return mech7ASvg(740, 420, 'The projectile parabola of a 15 metres per second launch at 40 degrees with the apex marked and the velocity at t equals 0.8 seconds resolved into its components', b.join(''))
+}
+
+/* F4 — the collar-rod polar frame at 90 px/m (velocities 18 px per m s⁻¹,
+ * accelerations 4 px per m s⁻²). Hub O = (120, 330); arm at 55°;
+ * collar at r = 2 m → (223.2, 182.5).
+ * e_r = (0.5736, −0.8192); e_θ (CCW) = (−0.8192, −0.5736). */
+const mech7AF4 = (): string => {
+  const b: string[] = []
+  const cx = 223.2, cy = 182.5
+  b.push(mech7ALine(120, 330, 380, 117, c71.ink, 5))
+  b.push(mech7APin(120, 330, 8))
+  b.push(mech7ATxt(96, 352, 'hub O', 11, c71.mid, 'middle'))
+  b.push(mech7AArc(120, 330, 40, 0, 0.9599, c71.mid, 1.4, '4 4'))
+  b.push(mech7ATxt(172, 318, '\u03b8\u0307 = 4 rad s\u207b\u00b9', 10.5, c71.mid, 'start'))
+  b.push(mech7ADot(cx, cy, c71.ink, 4.5))
+  b.push(mech7ATxt(cx + 14, cy - 12, 'collar (r = 2 m)', 11, c71.ink, 'start', '700'))
+  b.push(mech7AArrow(cx, cy, cx + 18 * 3 * 0.5736, cy - 18 * 3 * 0.8192, c71.amber, 2.2))
+  b.push(mech7ATxt(cx + 62, cy - 52, 'v\u1d63 = 3', 10.5, c71.amber, 'start', '700'))
+  b.push(mech7AArrow(cx, cy, cx - 18 * 8 * 0.8192, cy - 18 * 8 * 0.5736, c71.teal, 2.2))
+  b.push(mech7ATxt(cx - 158, cy - 150, 'v\u03b8 = r\u00b7\u03b8\u0307 = 8', 10.5, c71.teal, 'middle', '700'))
+  b.push(mech7AArrow(cx, cy, cx - 4 * 32 * 0.5736, cy + 4 * 32 * 0.8192, c71.red, 2.4))
+  b.push(mech7ATxt(cx - 92, cy + 128, 'a\u1d63 = \u221232 (inward)', 10.5, c71.red, 'middle', '700'))
+  b.push(mech7AArrow(cx, cy, cx - 4 * 24 * 0.8192, cy - 4 * 24 * 0.5736, c71.green, 2.4))
+  b.push(mech7ATxt(cx - 118, cy - 96, 'a\u03b8 = +24 (Coriolis 2\u00b7\u1e63\u00b7\u03b8\u0307)', 10.5, c71.green, 'middle', '700'))
+  b.push(mech7AArrow(cx, cy, cx - 4 * 38.02, cy + 4 * 12.44, c71.orange, 3))
+  b.push(mech7ATxt(cx - 178, cy + 74, '|a| = 40', 11, c71.orange, 'middle', '700'))
+  b.push(mech7ATxt(400, 380, 'speed \u221a(3\u00b2 + 8\u00b2) = 8.544004 m s\u207b\u00b9 at 69.443955\u00b0 off the radial', 11.5, c71.ink, 'middle', '600'))
+  return mech7ASvg(740, 420, 'A collar at radius 2 metres on an arm spinning at 4 radians per second: radial and transverse velocity arrows of 3 and 8, inward radial acceleration 32, Coriolis 24, resultant 40', b.join(''))
+}
+
+/* F5 — the special-cases panel. Left: uniform circle r = 110 about (185, 130),
+ * P on top (185, 20); a_n = 2.56 drawn 62 px toward C (schematic 24 px per unit),
+ * v tangent 70 px. Right: straight line with all-tangent a. */
+const mech7AF5 = (): string => {
+  const b: string[] = []
+  b.push(mech7ARect(24, 40, 330, 220, c71.panel, '', 0, 10))
+  b.push(mech7ARect(386, 40, 330, 220, c71.panel, '', 0, 10))
+  b.push(mech7ABadge(50, 66, '1', c71.amber))
+  b.push(mech7ATxt(72, 70, 'constant speed \u2192 a\u209c = 0', 11.5, c71.ink, 'start', '700'))
+  b.push(mech7ACirc(185, 160, 96, 'none', c71.mid, 2.4))
+  b.push(mech7ADot(185, 64, c71.ink, 4.5))
+  b.push(mech7AArrow(185, 64, 255, 64, c71.amber, 2.2))
+  b.push(mech7ATxt(262, 58, 'v = 8', 10.5, c71.amber, 'start', '700'))
+  b.push(mech7AArrow(185, 64, 185, 126, c71.teal, 2.6))
+  b.push(mech7ATxt(196, 108, 'a\u2099 = 64/25 = 2.56', 10.5, c71.teal, 'start', '700'))
+  b.push(mech7ADot(185, 160, c71.teal, 3))
+  b.push(mech7ATxt(196, 172, 'C', 10.5, c71.teal, 'start', '700'))
+  b.push(mech7ATxt(189, 236, '\u03c1 = 25 m \u2014 the whole a is the turn', 10.5, c71.ink, 'middle'))
+  b.push(mech7ABadge(412, 66, '2', c71.teal))
+  b.push(mech7ATxt(434, 70, 'straight line \u2192 a\u2099 = 0', 11.5, c71.ink, 'start', '700'))
+  b.push(mech7ALine(420, 220, 700, 120, c71.mid, 3))
+  b.push(mech7ADot(540, 168.6, c71.ink, 4.5))
+  const tx = 160 / Math.hypot(280, 100), ty = -100 / Math.hypot(280, 100) * -1
+  b.push(mech7AArrow(540, 168.6, 540 + 66 * 0.9417, 168.6 - 66 * 0.3363, c71.amber, 2.2))
+  b.push(mech7ATxt(618, 146, 'v', 10.5, c71.amber, 'start', '700'))
+  b.push(mech7AArrow(540, 168.6, 540 + 50 * 0.9417, 168.6 - 50 * 0.3363, c71.orange, 2.2))
+  b.push(mech7ATxt(508, 196, 'a = dv/dt', 10.5, c71.orange, 'end', '700'))
+  b.push(mech7ATxt(551, 236, '\u03c1 \u2192 \u221e: the a\u2099 bill vanishes', 10.5, c71.ink, 'middle'))
+  return mech7ASvg(740, 280, 'Two panels: constant speed on a circle where all acceleration is the 2.56 normal term, and straight-line motion where all acceleration is tangential', b.join(''))
+}
+
+/* F6 — the a_n = v²/ρ parabola for the 50 m curve, 24 px per m s⁻¹/units:
+ * (0,0)→(80,340); v = 20 → (560, 148); v = 14 → (416, 245.9). */
+const mech7AF6 = (): string => {
+  const b: string[] = []
+  const X = (v: number) => 80 + v * 24
+  const Y = (an: number) => 340 - an * 24
+  const pts: string[] = []
+  for (let i = 0; i <= 25; i++) pts.push(`${X(i).toFixed(1)},${Y((i * i) / 50).toFixed(1)}`)
+  b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c71.mid}" stroke-width="2.6"/>`)
+  b.push(mech7ALine(70, 340, 700, 340, c71.ink, 1.8))
+  b.push(mech7ALine(80, 350, 80, 40, c71.ink, 1.8))
+  b.push(mech7ATxt(400, 374, 'v (m s\u207b\u00b9)', 11, c71.ink, 'middle'))
+  b.push(mech7ATxt(64, 52, 'a\u2099', 11, c71.ink, 'end', '700'))
+  b.push(mech7ADot(X(20), Y(8), c71.amber, 4.5))
+  b.push(mech7ALine(X(20), Y(8), X(20), 340, c71.sep, 1.3, '4 4'))
+  b.push(mech7ALine(X(20), Y(8), 80, Y(8), c71.sep, 1.3, '4 4'))
+  b.push(mech7ATxt(X(20) + 10, Y(8) - 8, '(20, 8.0)', 10.5, c71.amber, 'start', '700'))
+  b.push(mech7ADot(X(14), Y(3.92), c71.teal, 4.5))
+  b.push(mech7ALine(X(14), Y(3.92), X(14), 340, c71.sep, 1.3, '4 4'))
+  b.push(mech7ALine(X(14), Y(3.92), 80, Y(3.92), c71.sep, 1.3, '4 4'))
+  b.push(mech7ATxt(X(14) - 10, Y(3.92) + 22, '(14, 3.92)', 10.5, c71.teal, 'end', '700'))
+  b.push(mech7ATxt(120, 66, 'a\u2099 = v\u00b2/50 \u2014 the turning bill is quadratic in speed', 11.5, c71.ink, 'start', '700'))
+  return mech7ASvg(740, 400, 'The parabola a-n equals v squared over 50 for the 50 metre curve with the witnesses at 20 metres per second costing 8.0 and the braked 14 costing 3.92', b.join(''))
+}
+
+
 const openingBlocks: Block[] = [
   { kind: 'heading', text: 'Curvilinear Motion and Its Components' },
   { kind: 'para', text: 'Straight-line motion is a special kindness: one axis, one sign convention, and a velocity that can only rise or fall. The moment a particle leaves the line — a car entering a curve, a ball leaving the boot, a collar sliding along a link that is itself turning — the kindness ends. Velocity keeps its magnitude role, but the DIRECTION now changes from instant to instant, and a changing direction is a changing velocity vector even when the speedometer never moves. This lesson builds the component systems that make that change computable: rectangular components for the projectile world, path (n-t) components for the known-curve world, and polar (r-θ) components for the rotating-guide world. Every formula in this lesson is checked twice — once by the geometry of the frame, once by the numbers of the worked worlds.' },
@@ -149,8 +319,170 @@ const formulaBlocks: Block[] = [
   { kind: 'formula', name: 'polar acceleration', latex: 'a_r = \\ddot{r} - r\\dot{\\theta}^2, \\quad a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}', note: 'the 2\u00b7\u1e63\u00b7\u03b8\u0307 term is Coriolis' },
   { kind: 'formula', name: 'projectile apex radius', latex: '\\rho_{\\text{apex}} = \\frac{v_x^2}{g}', note: 'a\u209c = 0 at the apex, a\u2099 = g' },
 ]
-const quizBlocks: Block[] = []
-const exerciseBlocks: Block[] = []
+const quizBlocks: Block[] = [
+  { kind: 'quiz', title: 'Check the ledger', items: [
+    { q: 'A car rounds a bend at a rock-steady speed. Its acceleration is —',
+      options: [
+        'zero, because the speed is not changing',
+        'purely tangential, pointing along the motion',
+        'equal to g, because a curve is like a projectile',
+        'purely normal, v\u00b2/\u03c1, pointing toward the center of curvature',
+        'pointing opposite the motion, like a brake',
+      ], answer: 3,
+      explain: 'Constant speed forces a\u209c = dv/dt = 0; the path still bends, so a\u2099 = v\u00b2/\u03c1 survives and points inward. Zero (option 1) forgets that direction change is a velocity change; option 2 contradicts the constant-speed premise; option 3 confuses the projectile\u2019s apex coincidence with the general rule; option 4 misreads a braking world.' },
+    { q: 'A particle\u2019s speed doubles from 10 to 20 m s\u207b\u00b9 on the SAME radius \u03c1 = 40 m. The normal acceleration —',
+      options: [
+        'quadruples: 2.5 \u2192 10 m s\u207b\u00b2, because a\u2099 = v\u00b2/\u03c1 is quadratic',
+        'doubles: 2.5 \u2192 5 m s\u207b\u00b2, tracking v alone',
+        'stays 2.5, because \u03c1 is unchanged',
+        'halves: 2.5 \u2192 1.25, because speed eases the turn',
+        'becomes zero, since \u03c1 is constant',
+      ], answer: 0,
+      explain: 'The quadratic law: 10\u00b2/40 = 2.5 and 20\u00b2/40 = 10 m s\u207b\u00b2 \u2014 fourfold. Doubling (option 2) tracks the wrong power; options 3-5 misread how \u03c1 enters: a FIXED \u03c1 makes a\u2099 follow v\u00b2 exactly.' },
+    { q: 'At the apex of a projectile\u2019s flight, the n-t split reads —',
+      options: [
+        'a\u209c = g, a\u2099 = 0 (gravity brakes the speed)',
+        'a\u209c = g/2, a\u2099 = g/2 (gravity shares the bill)',
+        'a\u209c = 0, a\u2099 = g = 9.81 m s\u207b\u00b2, with \u03c1 = vx\u00b2/g',
+        'a\u209c = 0, a\u2099 = 0 (weightless at the top)',
+        'a\u209c = vx\u00b2/\u03c1, a\u2099 = g (roles swapped)',
+      ], answer: 2,
+      explain: 'At the apex the velocity is horizontal and gravity vertical \u2014 exactly perpendicular \u2014 so gravity is ENTIRELY the turning component and the speed is momentarily constant: a\u209c = 0, a\u2099 = g, \u03c1 = vx\u00b2/g. Option 1 swaps the roles (the speed is NOT changing at the apex); option 2 invents a share-out no perpendicularity supports; option 3 is the weightlessness myth; option 4 garbles both formulas.' },
+    { q: 'The collar on the rotating arm (\u03b8\u0307 = 4 rad s\u207b\u00b9 constant, \u1e63 = 3 m s\u207b\u00b9 constant, r = 2 m) carries a\u03b8 = —',
+      options: [
+        '0, because the arm spins at constant rate',
+        '12 m s\u207b\u00b2, from r\u00b7\u03b8\u0308 alone',
+        '32 m s\u207b\u00b2, the centripetal bill',
+        '8 m s\u207b\u00b2, the v\u03b8 growth rate',
+        '24 m s\u207b\u00b2 \u2014 entirely the Coriolis term 2\u00b7\u1e63\u00b7\u03b8\u0307',
+      ], answer: 4,
+      explain: 'a\u03b8 = r\u00b7\u03b8\u0308 + 2\u00b7\u1e63\u00b7\u03b8\u0307; the constant spin kills the first term (\u03b8\u0308 = 0), but the collar SLIDES across the turning frame, so 2 \u00d7 3 \u00d7 4 = 24 m s\u207b\u00b2 of pure Coriolis remains. Option 1 forgets the sliding; option 2 misquotes the formula with no \u03b8\u0308 at all; option 3 is the RADIAL bill a\u1d63 = \u2212r\u00b7\u03b8\u0307\u00b2 = \u221232 \u2014 a different component; option 4 confuses v\u03b8 = 8 with its acceleration.' },
+    { q: 'The single best frame for a collar sliding along an arm that is itself turning is —',
+      options: [
+        'rectangular x-y, because the axes are simplest',
+        'the polar r-\u03b8 frame, because the constraint lives in r and \u03b8',
+        'the n-t frame of the spiral path, always',
+        'no frame works without numerical integration',
+        'the path frame of the ARM alone',
+      ], answer: 1,
+      explain: 'The rotating guide MAKES r and \u03b8 the natural coordinates \u2014 the constraint is native there and the Coriolis term surfaces automatically. Rectangular buries it in chain rules; the n-t frame needs \u03c1 of the collar\u2019s ACTUAL spiral, which is not simply known; option 4 is defeatist; option 5 frames the arm\u2019s motion, not the collar\u2019s.' },
+  ] },
+]
+const exerciseBlocks: Block[] = [
+  { kind: 'exercises', title: 'Exercises \u2014 curvilinear motion and its components', sets: [
+    { level: 'L1', questions: [
+      { q: 'A cyclist rides a circular track of radius \u03c1 = 30 m at a constant speed of 9 m s\u207b\u00b9. Find the normal acceleration and state where it points.',
+        solution: [
+          'Split: constant speed \u2014 the tangential line is dead, a\u209c = 0.',
+          'Take: a\u2099 = v\u00b2/\u03c1 = 9\u00b2/30 = 81/30 = 2.7 m s\u207b\u00b2.',
+          'Check: 81/30 lands at 2.7 exactly.',
+          'Hence the cyclist\u2019s whole acceleration is the turning bill.',
+        ], answer: 'a\u2099 = 2.7 m s\u207b\u00b2, a\u209c = 0, pointing toward the track\u2019s center' },
+      { q: 'A car accelerates along a straight test track from 8 to 20 m s\u207b\u00b9 in 4 s at constant rate. Find its acceleration components in the n-t frame.',
+        solution: [
+          'Split: a straight line has \u03c1 \u2192 \u221e, so a\u2099 = v\u00b2/\u03c1 = 0.',
+          'Take: a\u209c = dv/dt = (20 \u2212 8)/4 = 3 m s\u207b\u00b2.',
+          'So, |a| = 3 m s\u207b\u00b2, all of it tangential.',
+          'Hence the n-t split collapses to one honest line.',
+        ], answer: 'a\u209c = 3 m s\u207b\u00b2, a\u2099 = 0' },
+      { q: 'A train rounds a curve of radius \u03c1 = 200 m at 18 m s\u207b\u00b9 at constant speed. Compute a\u2099.',
+        solution: [
+          'Take: a\u2099 = v\u00b2/\u03c1 = 18\u00b2/200 = 324/200 = 1.62 m s\u207b\u00b2.',
+          'Check: 324/200 simplifies to 1.62 exactly.',
+          'Hence the steady turning bill of the 200 m curve.',
+        ], answer: 'a\u2099 = 1.62 m s\u207b\u00b2 toward the curve center' },
+    ] },
+    { level: 'L2', questions: [
+      { q: 'A car brakes through a bend: v = 16 m s\u207b\u00b9, \u03c1 = 64 m, a\u209c = \u22122 m s\u207b\u00b2. Find a\u2099, |a| and the angle of the resultant from the normal.',
+        solution: [
+          'Split: a\u2099 = v\u00b2/\u03c1 = 256/64 = 4 m s\u207b\u00b2.',
+          'Take: a\u209c = \u22122 m s\u207b\u00b2 (the brake line).',
+          'So, |a| = \u221a(4\u00b2 + 2\u00b2) = \u221a20 = 4.472136 m s\u207b\u00b2.',
+          'Now, the lean from the normal: atan(2/4) = 26.565051\u00b0.',
+          'Hence mostly turning, some slowing \u2014 the friction budget is 4.472136.',
+        ], answer: 'a\u2099 = 4 m s\u207b\u00b2, |a| = 4.472136 m s\u207b\u00b2 at 26.565051\u00b0 from the normal' },
+      { q: 'A ball is kicked at u = 15 m s\u207b\u00b9 and 40\u00b0 (g = 9.81 m s\u207b\u00b2). Find the radius of curvature of its path at the apex.',
+        solution: [
+          'Split: at the apex vy = 0, so the speed is vx = 15 cos40\u00b0 = 11.490657 m s\u207b\u00b9.',
+          'Take: the apex split is a\u209c = 0, a\u2099 = g = 9.81 m s\u207b\u00b2 (gravity \u22a5 velocity).',
+          'So, \u03c1 = vx\u00b2/g = 11.490657\u00b2/9.81 = 13.459268 m.',
+          'Hence the osculating circle at the top of the flight.',
+        ], answer: '\u03c1_apex = 13.459268 m',
+        figures: [{ caption: 'The apex geometry \u2014 horizontal velocity vx, gravity wholly normal, \u03c1 = vx\u00b2/g; the osculating circle sitting under the parabola\u2019s crest', svg: (() => { const b: string[] = []; b.push(mech7ALine(80, 340, 660, 340, c71.ink, 1.6)); const pts: string[] = []; for (let i = 0; i <= 30; i++) { const t = (i / 30) * 1.96581; pts.push(`${(60 + 11.490657 * t * 26).toFixed(1)},${(340 - (9.641814 * t - 4.905 * t * t) * 26).toFixed(1)}`) } b.push(`<polyline points="${pts.join(' ')}" fill="none" stroke="${c71.mid}" stroke-width="2.2"/>`); b.push(mech7ACirc(353.6, 340, 349.9, 'none', c71.teal, 1.8, '6 5')); b.push(mech7ADot(353.6, 226.8, c71.teal, 4)); b.push(mech7AArrow(353.6, 226.8, 431.6, 226.8, c71.amber, 2.2)); b.push(mech7ATxt(438, 230, 'vx = 11.490657', 10.5, c71.amber, 'start', '700')); b.push(mech7AArrow(353.6, 226.8, 353.6, 300, c71.red, 2.2)); b.push(mech7ATxt(362, 292, 'g = 9.81 (all a\u2099)', 10.5, c71.red, 'start', '700')); b.push(mech7ATxt(370, 392, '\u03c1 = vx\u00b2/g = 13.459268 m at the apex', 11.5, c71.ink, 'middle', '600')); return mech7ASvg(740, 410, 'The projectile crest with the osculating circle of radius 13.459268 metres, the horizontal velocity and the wholly normal gravity arrow', b.join('')) })() }] },
+      { q: 'A collar slides out along a straight arm that spins at \u03b8\u0307 = 3 rad s\u207b\u00b9 constant. At r = 1.5 m the collar\u2019s slide rate is \u1e63 = 2 m s\u207b\u00b9 (constant). Find v\u1d63, v\u03b8 and the speed.',
+        solution: [
+          'Split: v\u1d63 = \u1e63 = 2 m s\u207b\u00b9.',
+          'Take: v\u03b8 = r\u00b7\u03b8\u0307 = 1.5 \u00d7 3 = 4.5 m s\u207b\u00b9.',
+          'So, speed = \u221a(2\u00b2 + 4.5\u00b2) = \u221a24.25 = 4.924429 m s\u207b\u00b9.',
+          'Hence the two native polar pieces reassembled.',
+        ], answer: 'v\u1d63 = 2, v\u03b8 = 4.5, speed = 4.924429 m s\u207b\u00b9' },
+    ] },
+    { level: 'L3', questions: [
+      { q: 'The braking car of the worked world (v = 20 m s\u207b\u00b9, \u03c1 = 50 m, a\u209c = \u22123 m s\u207b\u00b2) keeps braking. Find v and a\u2099 after 2 s, and the total |a| then.',
+        solution: [
+          'Split: v(2) = 20 \u2212 3 \u00d7 2 = 14 m s\u207b\u00b9.',
+          'Take: a\u2099 = 14\u00b2/50 = 196/50 = 3.92 m s\u207b\u00b2.',
+          'So, |a| = \u221a(3.92\u00b2 + 3\u00b2) = \u221a24.3664 = 4.936234 m s\u207b\u00b2.',
+          'Check: the turning bill more than halved while the brake held.',
+          'Hence the quadratic fall is the story of the split.',
+        ], answer: 'v = 14 m s\u207b\u00b9, a\u2099 = 3.92 m s\u207b\u00b2, |a| = 4.936234 m s\u207b\u00b2',
+        figures: [{ caption: 'The two-second frame \u2014 the same 50 m curve at v = 14: the normal bill down to 3.92, the resultant 4.936234 at atan(3/3.92) = 37.437705\u00b0 from the normal', svg: (() => { const b: string[] = []; b.push(mech7AArc(560, 210, 320, 2.7925, 3.4907, c71.mid, 3)); b.push(mech7ADot(240, 210, c71.ink, 4.5)); b.push(mech7ATxt(228, 232, 'P', 12.5, c71.ink, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 210, c71.teal, 2.6)); b.push(mech7ATxt(262, 200, 'a\u2099 = 3.92', 10.5, c71.teal, 'middle', '700')); b.push(mech7AArrow(240, 210, 240, 240, c71.amber, 2.6)); b.push(mech7ATxt(206, 268, 'a\u209c = \u22123', 10.5, c71.amber, 'middle', '700')); b.push(mech7AArrow(240, 210, 279.2, 240, c71.orange, 3)); b.push(mech7ATxt(330, 266, '|a| = 4.936234 at 37.437705\u00b0', 10.5, c71.ink, 'start', '600')); b.push(mech7ATxt(400, 60, 'two seconds in: v = 14 m s\u207b\u00b9', 12, c71.ink, 'middle', '700')); return mech7ASvg(740, 300, 'The braking car two seconds later at 14 metres per second: normal 3.92, tangential 3, resultant 4.936234', b.join('')) })() }] },
+      { q: 'For the collar world (\u03b8\u0307 = 4 rad s\u207b\u00b9, \u1e63 = 3 m s\u207b\u00b9 constant, r = 2 m), compute a\u1d63, a\u03b8 and |a|, and name every term\u2019s origin.',
+        solution: [
+          'Split: a\u1d63 = r\u0308 \u2212 r\u00b7\u03b8\u0307\u00b2 = 0 \u2212 2 \u00d7 16 = \u221232 m s\u207b\u00b2.',
+          'Take: a\u03b8 = r\u00b7\u03b8\u0308 + 2\u00b7\u1e63\u00b7\u03b8\u0307 = 0 + 24 = 24 m s\u207b\u00b2.',
+          'So, |a| = \u221a(32\u00b2 + 24\u00b2) = 40 m s\u207b\u00b2.',
+          'Check: 32-24-40 is the 3-4-5 triple scaled by 8.',
+          'Hence the inward bill is centripetal, the \u03b8 bill is pure Coriolis.',
+        ], answer: 'a\u1d63 = \u221232 m s\u207b\u00b2, a\u03b8 = +24 m s\u207b\u00b2, |a| = 40 m s\u207b\u00b2',
+        figures: [{ caption: 'The collar\u2019s acceleration field \u2014 32 inward and 24 transverse closing as the 3-4-5 triple scaled by 8: resultant 40 m s\u207b\u00b2', svg: (() => { const b: string[] = []; const cx = 400, cy = 210; b.push(mech7AArrow(cx, cy, cx - 128, cy + 104, c71.red, 2.6)); b.push(mech7ATxt(cx - 150, cy + 134, 'a\u1d63 = \u221232', 11, c71.red, 'middle', '700')); b.push(mech7AArrow(cx, cy, cx - 96, cy - 72, c71.green, 2.6)); b.push(mech7ATxt(cx - 140, cy - 90, 'a\u03b8 = +24', 11, c71.green, 'middle', '700')); b.push(mech7AArrow(cx, cy, cx - 224, cy + 32, c71.orange, 3)); b.push(mech7ATxt(cx - 250, cy + 60, '|a| = 40', 11.5, c71.orange, 'middle', '700')); b.push(mech7ALine(cx - 128, cy + 104, cx - 224, cy + 32, c71.sep, 1.3, '4 4')); b.push(mech7ALine(cx - 96, cy - 72, cx - 224, cy + 32, c71.sep, 1.3, '4 4')); b.push(mech7ATxt(370, 392, 'the parallelogram closes: 3-4-5 \u00d7 8', 11.5, c71.ink, 'middle', '600')); return mech7ASvg(740, 410, 'The collar acceleration parallelogram: 32 inward and 24 transverse composing the resultant 40', b.join('')) })() }] },
+    ] },
+    { level: 'L4', questions: [
+      { q: 'A car enters a bend of unknown radius at 24 m s\u207b\u00b9; a data logger records a purely sideways acceleration of 9 m s\u207b\u00b2. Estimate \u03c1, then the radius the SAME sideways bill would allow at 18 m s\u207b\u00b9.',
+        solution: [
+          'Split: a\u2099 = v\u00b2/\u03c1 \u2192 \u03c1 = v\u00b2/a\u2099 = 576/9 = 64 m.',
+          'Take: at 18 m s\u207b\u00b9 the same 9 m s\u207b\u00b2 allows \u03c1 = 324/9 = 36 m.',
+          'So, slower entry buys a tighter line for the same grip.',
+          'Hence \u03c1 falls with v\u00b2 at fixed sideways budget.',
+        ], answer: '\u03c1 = 64 m at 24 m s\u207b\u00b9; 36 m at 18 m s\u207b\u00b9' },
+      { q: 'A projectile is launched at 25 m s\u207b\u00b9 and 30\u00b0 with g = 9.81 m s\u207b\u00b2. Find vx, the apex speed, a\u2099 there, and \u03c1 at the apex.',
+        solution: [
+          'Split: vx = 25 cos30\u00b0 = 21.650635 m s\u207b\u00b9 (25\u00b2 \u00d7 3/4 = 468.75).',
+          'Take: at the apex a\u209c = 0 and a\u2099 = g = 9.81 m s\u207b\u00b2.',
+          'So, \u03c1 = vx\u00b2/g = 468.75/9.81 = 47.782875 m.',
+          'Hence the crest\u2019s osculating circle.',
+        ], answer: 'vx = 21.650635 m s\u207b\u00b9, apex \u03c1 = 47.782875 m' },
+    ] },
+    { level: 'L5', questions: [
+      { q: 'A collar rides an arm spinning at \u03b8\u0307 = 5 rad s\u207b\u00b9 constant while sliding out at \u1e63 = 4 m s\u207b\u00b9 constant. At r = 1.2 m, find v\u1d63, v\u03b8, the speed, a\u1d63, a\u03b8 and |a|.',
+        solution: [
+          'Split: v\u1d63 = 4 m s\u207b\u00b9; v\u03b8 = 1.2 \u00d7 5 = 6 m s\u207b\u00b9; speed = \u221a(16 + 36) = \u221a52 = 7.211103 m s\u207b\u00b9.',
+          'Take: a\u1d63 = \u2212r\u00b7\u03b8\u0307\u00b2 = \u22121.2 \u00d7 25 = \u221230 m s\u207b\u00b2.',
+          'So, a\u03b8 = 2\u00b7\u1e63\u00b7\u03b8\u0307 = 2 \u00d7 4 \u00d7 5 = 40 m s\u207b\u00b2 (pure Coriolis).',
+          'Now, |a| = \u221a(900 + 1600) = \u221a2500 = 50 m s\u207b\u00b2.',
+          'Check: 30-40-50 is the 3-4-5 triple scaled by 10.',
+          'Hence the polar frame prices every term natively.',
+        ], answer: 'speed 7.211103 m s\u207b\u00b9; a\u1d63 = \u221230, a\u03b8 = +40, |a| = 50 m s\u207b\u00b2' },
+      { q: 'On the 50 m curve a driver wants the resultant acceleration never to exceed 8.544004 m s\u207b\u00b2 while braking at 3 m s\u207b\u00b2. What speed may the car carry?',
+        solution: [
+          'Split: |a|\u00b2 = a\u209c\u00b2 + a\u2099\u00b2 \u2192 a\u2099\u00b2 = 73 \u2212 9 = 64 \u2192 a\u2099 = 8 m s\u207b\u00b2.',
+          'Take: a\u2099 = v\u00b2/\u03c1 \u2192 v\u00b2 = 8 \u00d7 50 = 400 \u2192 v = 20 m s\u207b\u00b9.',
+          'So, exactly the worked world\u2019s entry speed \u2014 the budget closes.',
+          'Hence 20 m s\u207b\u00b9 is the fastest lawful entry on that braking line.',
+        ], answer: 'v = 20 m s\u207b\u00b9' },
+    ] },
+    { level: 'L6', questions: [
+      { q: 'A nozzle lays a water jet onto a polished curve whose curvature radius is \u03c1 = 14 m at a station where the jet\u2019s speed is 10 m s\u207b\u00b9. Compute a\u2099 at that station, and the speed that would halve a\u2099 at unchanged \u03c1.',
+        solution: [
+          'Split: a\u2099 = v\u00b2/\u03c1 = 100/14 = 7.142857 m s\u207b\u00b2.',
+          'Take: halving a\u2099 at fixed \u03c1 wants v\u00b2 halved (the quadratic law).',
+          'So, v = 10/\u221a2 = 7.071068 m s\u207b\u00b9.',
+          'Check: 7.071068\u00b2/14 = 50/14 = 3.571429 = half of 7.142857.',
+          'Hence the \u221a2 speed cut buys the half-bill \u2014 curvature untouched.',
+        ], answer: 'a\u2099 = 7.142857 m s\u207b\u00b2; the halving speed is 10/\u221a2 = 7.071068 m s\u207b\u00b9' },
+    ] },
+  ] },
+]
 
 const lessonMech701: Lesson = {
   id: 'mech-curvilinear-motion-components',
