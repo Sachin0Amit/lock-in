@@ -1017,7 +1017,7 @@ const lesson3: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Written with symbols: if the price index stands at $P_1$ last year and $P_2$ this year, the inflation rate is $\pi = \frac{P_2 - P_1}{P_1} \times 100\%$. Thus, inflation is measured on the index of the whole basket, never on the price of a single item.',
+      text: 'Written with symbols: if the price index stands at $P_1$ last year and $P_2$ this year, the inflation rate is $\\pi = \\frac{P_2 - P_1}{P_1} \\times 100\%$. Thus, inflation is measured on the index of the whole basket, never on the price of a single item.',
     },
     {
       kind: 'para',
@@ -1072,23 +1072,23 @@ const lesson3: Lesson = {
       title: 'From Basket Costs to the Inflation Rate',
       statement: 'How the two basket costs produce the index pair and the inflation rate.',
       steps: [
-        { label: 'Price the basket in the base year', formula: 'C_1 = 40 \times 40 + 20 \times 50 + 20 \times 30 = 3200', explanation: 'quantities fixed; only Year 1 prices enter' },
-        { label: 'Price it again next year', formula: 'C_2 = 40 \times 44 + 20 \times 55 + 20 \times 33 = 3520', explanation: 'same quantities, Year 2 prices' },
-        { label: 'Scale to an index', formula: 'I_1 = 100, \quad I_2 = \frac{C_2}{C_1} \times 100 = 110', explanation: 'cost measured against the base year' },
-        { label: 'Read off inflation', formula: '\pi = \frac{I_2 - I_1}{I_1} \times 100\% = 10\%', explanation: 'the percentage change of the index' },
+        { label: 'Price the basket in the base year', formula: 'C_1 = 40 \\times 40 + 20 \\times 50 + 20 \\times 30 = 3200', explanation: 'quantities fixed; only Year 1 prices enter' },
+        { label: 'Price it again next year', formula: 'C_2 = 40 \\times 44 + 20 \\times 55 + 20 \\times 33 = 3520', explanation: 'same quantities, Year 2 prices' },
+        { label: 'Scale to an index', formula: 'I_1 = 100, \\quad I_2 = \\frac{C_2}{C_1} \\times 100 = 110', explanation: 'cost measured against the base year' },
+        { label: 'Read off inflation', formula: '\\pi = \\frac{I_2 - I_1}{I_1} \\times 100\% = 10\%', explanation: 'the percentage change of the index' },
       ],
-      result: 'Thus, the index pair $(100, 110)$ says the basket costs 10% more: $\pi = 10\%$.',
+      result: 'Thus, the index pair $(100, 110)$ says the basket costs 10% more: $\\pi = 10\%$.',
     },
     {
       kind: 'formula',
       name: 'Consumer Price Index',
-      latex: 'CPI_t = \frac{\text{basket cost in year } t}{\text{basket cost in the base year}} \times 100',
+      latex: 'CPI_t = \\frac{\\text{basket cost in year } t}{\\text{basket cost in the base year}} \\times 100',
       note: 'quantities held fixed; only prices move',
     },
     {
       kind: 'formula',
       name: 'Inflation rate',
-      latex: '\pi = \frac{CPI_t - CPI_{t-1}}{CPI_{t-1}} \times 100\%',
+      latex: '\\pi = \\frac{CPI_t - CPI_{t-1}}{CPI_{t-1}} \\times 100\%',
       note: 'the year-on-year percentage change of the price index',
     },
     {
@@ -1118,12 +1118,12 @@ const lesson3: Lesson = {
       title: 'The Real Interest Rate at First Pass',
       statement: 'How the nominal rate and inflation combine into the real rate a lender actually earns.',
       steps: [
-        { label: 'Grow the loan in rupees', formula: '100 \times (1 + 0.08) = 108', explanation: 'a ₹100 loan at a nominal 8% repays ₹108 next year' },
-        { label: 'Grow the price of the old basket', formula: '100 \times (1 + 0.05) = 105', explanation: 'at 5% inflation, last year\'s ₹100 basket now costs ₹105' },
+        { label: 'Grow the loan in rupees', formula: '100 \\times (1 + 0.08) = 108', explanation: 'a ₹100 loan at a nominal 8% repays ₹108 next year' },
+        { label: 'Grow the price of the old basket', formula: '100 \\times (1 + 0.05) = 105', explanation: 'at 5% inflation, last year\'s ₹100 basket now costs ₹105' },
         { label: 'Subtract to find the real gain', formula: '108 - 105 = 3', explanation: 'the surplus over merely standing still' },
-        { label: 'State the first-pass rule', formula: 'r \approx i - \pi = 8\% - 5\% = 3\%', explanation: 'inflation subtracted from the nominal rate' },
+        { label: 'State the first-pass rule', formula: 'r \\approx i - \\pi = 8\% - 5\% = 3\%', explanation: 'inflation subtracted from the nominal rate' },
       ],
-      result: 'Thus, $r \approx i - \pi$: lending at 8% while prices rise 5% earns about 3% in real terms.',
+      result: 'Thus, $r \\approx i - \\pi$: lending at 8% while prices rise 5% earns about 3% in real terms.',
     },
     {
       kind: 'example',
@@ -1139,12 +1139,12 @@ const lesson3: Lesson = {
     {
       kind: 'formula',
       name: 'Real interest rate (first pass)',
-      latex: 'r \approx i - \pi',
+      latex: 'r \\approx i - \\pi',
       note: 'nominal rate minus inflation; a close approximation at small rates',
     },
     {
       kind: 'para',
-      text: 'A caveat for the careful: subtracting is a first-pass rule, not an exact identity. The exact real rate divides: $\frac{1.08}{1.05} - 1 \approx 2.9\%$, a shade under 3%, and the subtraction gets closer the smaller the rates. Give 3% at this level, knowing it is an approximation: 8% promised is not 8% earned when the rupee itself is shrinking.',
+      text: 'A caveat for the careful: subtracting is a first-pass rule, not an exact identity. The exact real rate divides: $\\frac{1.08}{1.05} - 1 \\approx 2.9\%$, a shade under 3%, and the subtraction gets closer the smaller the rates. Give 3% at this level, knowing it is an approximation: 8% promised is not 8% earned when the rupee itself is shrinking.',
     },
     {
       kind: 'callout',
@@ -1172,7 +1172,7 @@ const lesson3: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Written with symbols: the labour force $L$ is the employed $E$ plus the unemployed $U$, and the unemployment rate is $u = \frac{U}{L} \times 100\%$. Thus, the denominator is the labour force — never the whole population.',
+      text: 'Written with symbols: the labour force $L$ is the employed $E$ plus the unemployed $U$, and the unemployment rate is $u = \\frac{U}{L} \\times 100\%$. Thus, the denominator is the labour force — never the whole population.',
     },
     {
       kind: 'para',
@@ -1215,15 +1215,15 @@ const lesson3: Lesson = {
       statement: 'How the labour-force counts combine into the unemployment rate.',
       steps: [
         { label: 'Collect the labour force', formula: 'L = E + U = 80 + 20 = 100', explanation: 'everyone working or looking' },
-        { label: 'Form the share', formula: 'u = \frac{U}{L} \times 100\%', explanation: 'the unemployed as a share of the labour force' },
-        { label: 'Substitute', formula: 'u = \frac{20}{100} \times 100\% = 20\%', explanation: 'one in five is seeking work' },
+        { label: 'Form the share', formula: 'u = \\frac{U}{L} \\times 100\%', explanation: 'the unemployed as a share of the labour force' },
+        { label: 'Substitute', formula: 'u = \\frac{20}{100} \\times 100\% = 20\%', explanation: 'one in five is seeking work' },
       ],
       result: 'Thus, $u = 20\%$: one in five members of the labour force wants work and cannot find it.',
     },
     {
       kind: 'formula',
       name: 'Unemployment rate',
-      latex: 'u = \frac{U}{L} \times 100\% = \frac{U}{E + U} \times 100\%',
+      latex: 'u = \\frac{U}{L} \\times 100\% = \\frac{U}{E + U} \\times 100\%',
       note: 'divide by the labour force, never by the whole population',
     },
     {
@@ -1484,12 +1484,12 @@ const lesson4: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Written with symbols: if real GDP is $Y_{t-1}$ last year and $Y_t$ this year, the growth rate is $g = \frac{Y_t - Y_{t-1}}{Y_{t-1}} \times 100\%$. Thus, growth is positive whenever output this year exceeds output last year — and it is sustained growth, many such years strung together, that answers the long-run question.',
+      text: 'Written with symbols: if real GDP is $Y_{t-1}$ last year and $Y_t$ this year, the growth rate is $g = \\frac{Y_t - Y_{t-1}}{Y_{t-1}} \\times 100\%$. Thus, growth is positive whenever output this year exceeds output last year — and it is sustained growth, many such years strung together, that answers the long-run question.',
     },
     {
       kind: 'formula',
       name: 'GDP growth rate',
-      latex: 'g = \frac{Y_t - Y_{t-1}}{Y_{t-1}} \times 100\%',
+      latex: 'g = \\frac{Y_t - Y_{t-1}}{Y_{t-1}} \\times 100\%',
       note: 'the year-on-year percentage change of real GDP',
     },
     {
@@ -1572,17 +1572,17 @@ const lesson4: Lesson = {
       title: 'The Growth Multiple',
       statement: 'What one rupee of GDP becomes after t years of growing at rate g per year.',
       steps: [
-        { label: 'Grow one year', formula: 'Y_1 = Y_0 \times (1 + g)', explanation: 'each year\'s output is last year\'s plus g per cent of last year' },
-        { label: 'Grow a second year on the first', formula: 'Y_2 = Y_0 \times (1 + g)^2', explanation: 'the second year\'s percentage applies to the enlarged base' },
-        { label: 'Repeat for t years', formula: 'Y_t = Y_0 \times (1 + g)^t', explanation: 'the same multiplication, applied t times over' },
-        { label: 'Specialise to 3% for 24 years', formula: '(1.03)^{24} \approx 2.03', explanation: 'GDP ends at about 2.03 times its starting value' },
+        { label: 'Grow one year', formula: 'Y_1 = Y_0 \\times (1 + g)', explanation: 'each year\'s output is last year\'s plus g per cent of last year' },
+        { label: 'Grow a second year on the first', formula: 'Y_2 = Y_0 \\times (1 + g)^2', explanation: 'the second year\'s percentage applies to the enlarged base' },
+        { label: 'Repeat for t years', formula: 'Y_t = Y_0 \\times (1 + g)^t', explanation: 'the same multiplication, applied t times over' },
+        { label: 'Specialise to 3% for 24 years', formula: '(1.03)^{24} \\approx 2.03', explanation: 'GDP ends at about 2.03 times its starting value' },
       ],
       result: 'Thus, $Y_t = Y_0 (1 + g)^t$: after $t$ years of growth at rate $g$, output is multiplied by $(1 + g)^t$.',
     },
     {
       kind: 'formula',
       name: 'Growth multiple after t years',
-      latex: '\text{multiple} = (1 + g)^t',
+      latex: '\\text{multiple} = (1 + g)^t',
       note: 'each year builds on all previous years; this is compounding',
     },
     {
@@ -1590,8 +1590,8 @@ const lesson4: Lesson = {
       title: 'Verify that an economy growing at 3% a year roughly doubles its GDP in 24 years.',
       steps: [
         'Take the base: $1.03^{2} = 1.0609$.',
-        'Square up: $1.03^{4} = 1.0609^{2} \approx 1.1255$; $1.03^{8} = 1.1255^{2} \approx 1.2668$; $1.03^{16} = 1.2668^{2} \approx 1.6047$.',
-        'Now, assemble 24 as 16 + 8: $1.03^{24} \approx 1.6047 \times 1.2668 \approx 2.0328$.',
+        'Square up: $1.03^{4} = 1.0609^{2} \\approx 1.1255$; $1.03^{8} = 1.1255^{2} \\approx 1.2668$; $1.03^{16} = 1.2668^{2} \\approx 1.6047$.',
+        'Now, assemble 24 as 16 + 8: $1.03^{24} \\approx 1.6047 \\times 1.2668 \\approx 2.0328$.',
         'Check: 2.0328 sits just above 2, so the doubling arrives a shade inside 24 years.',
         'Hence 3% a year doubles GDP in about 24 years.',
       ],
@@ -1602,8 +1602,8 @@ const lesson4: Lesson = {
       title: 'Verify the faster claim the same way: 6% a year doubles GDP in about 12 years.',
       steps: [
         'Take the base: $1.06^{2} = 1.1236$.',
-        'Square up: $1.06^{4} = 1.1236^{2} \approx 1.2625$; $1.06^{8} = 1.2625^{2} \approx 1.5938$.',
-        'Now, assemble 12 as 8 + 4: $1.06^{12} \approx 1.5938 \times 1.2625 \approx 2.0122$.',
+        'Square up: $1.06^{4} = 1.1236^{2} \\approx 1.2625$; $1.06^{8} = 1.2625^{2} \\approx 1.5938$.',
+        'Now, assemble 12 as 8 + 4: $1.06^{12} \\approx 1.5938 \\times 1.2625 \\approx 2.0122$.',
         'Check: 2.0122 sits just above 2, so the doubling lands a shade inside 12 years.',
         'Hence 6% a year doubles GDP in about 12 years.',
       ],
@@ -1611,7 +1611,7 @@ const lesson4: Lesson = {
     },
     {
       kind: 'equation',
-      latex: '(1.03)^{24} \approx 2.03 \qquad (1.06)^{12} \approx 2.01',
+      latex: '(1.03)^{24} \\approx 2.03 \\qquad (1.06)^{12} \\approx 2.01',
       note: 'a 3% economy doubles in about 24 years; a 6% economy in about 12',
     },
     {
@@ -1642,7 +1642,7 @@ const lesson4: Lesson = {
     {
       kind: 'formula',
       name: 'Rule of 72 (doubling time)',
-      latex: 't_{\text{double}} \approx \frac{72}{g\%}',
+      latex: 't_{\\text{double}} \\approx \\frac{72}{g\%}',
       note: 'divide 72 by the growth rate in per cent: at 3%, about 24 years; at 6%, about 12',
     },
     {
@@ -1650,10 +1650,10 @@ const lesson4: Lesson = {
       title: 'Verifying the Rule of 72',
       statement: 'Checking the doubling-time shortcut against the compounding arithmetic at both rates.',
       steps: [
-        { label: 'Take the rule at 3%', formula: '72 \div 3 = 24 \text{ years}', explanation: 'the rule\'s estimate of the doubling time' },
-        { label: 'Check against compounding', formula: '(1.03)^{24} \approx 2.03', explanation: 'just above a double, so the true time is a shade under 24 years' },
-        { label: 'Take the rule at 6%', formula: '72 \div 6 = 12 \text{ years}', explanation: 'the rule\'s estimate at the faster rate' },
-        { label: 'Check again', formula: '(1.06)^{12} \approx 2.01', explanation: 'again just above a double, so a shade under 12 years' },
+        { label: 'Take the rule at 3%', formula: '72 \\div 3 = 24 \\text{ years}', explanation: 'the rule\'s estimate of the doubling time' },
+        { label: 'Check against compounding', formula: '(1.03)^{24} \\approx 2.03', explanation: 'just above a double, so the true time is a shade under 24 years' },
+        { label: 'Take the rule at 6%', formula: '72 \\div 6 = 12 \\text{ years}', explanation: 'the rule\'s estimate at the faster rate' },
+        { label: 'Check again', formula: '(1.06)^{12} \\approx 2.01', explanation: 'again just above a double, so a shade under 12 years' },
       ],
       result: 'Thus, the rule of 72 lands within about half a year of the exact doubling times at these rates — a good approximation, and worth saying so.',
     },
@@ -1679,9 +1679,9 @@ const lesson4: Lesson = {
       kind: 'example',
       title: 'A one-time push lifts GDP by 10% this year and nothing after, with growth otherwise at 3%. A quiet reform instead keeps the baseline but raises the growth rate to 4% forever. Compare both paths after 24 years with the 3% baseline.',
       steps: [
-        'Take the baseline: 24 years at 3% multiply GDP by $1.03^{24} \approx 2.03$.',
-        'Now, the one-time push: multiply once by 1.10, then follow the same 3% path: $1.10 \times 2.03 \approx 2.24$.',
-        'Check the reform path: 24 years at 4%: $1.04^{24} \approx 2.56$.',
+        'Take the baseline: 24 years at 3% multiply GDP by $1.03^{24} \\approx 2.03$.',
+        'Now, the one-time push: multiply once by 1.10, then follow the same 3% path: $1.10 \\times 2.03 \\approx 2.24$.',
+        'Check the reform path: 24 years at 4%: $1.04^{24} \\approx 2.56$.',
         'So, the splash ends at 2.24 against the baseline 2.03 — one-tenth richer, once and for all.',
         'Hence the quiet permanent change ends at 2.56, clearly past the splash, and pulls further ahead every year after.',
       ],
@@ -1759,7 +1759,7 @@ const lesson4: Lesson = {
           q: 'By the rule of 72, an economy growing at 3% a year doubles its GDP in roughly',
           options: ['8 years', '12 years', '24 years', '36 years'],
           answer: 2,
-          explain: 'The rule says doubling time is about 72 divided by the growth rate: 72 ÷ 3 = 24 years, matching the check that $1.03^{24} \approx 2.03$. 12 years is the answer at 6%; 36 years suits roughly 2%; 8 years would need about 9%.',
+          explain: 'The rule says doubling time is about 72 divided by the growth rate: 72 ÷ 3 = 24 years, matching the check that $1.03^{24} \\approx 2.03$. 12 years is the answer at 6%; 36 years suits roughly 2%; 8 years would need about 9%.',
         },
         {
           q: 'Which of these is a level shift rather than a growth-rate shift?',
@@ -1798,8 +1798,8 @@ const lesson4: Lesson = {
               solution: [
                 'Take the rule: doubling time is about 72 ÷ growth rate in per cent.',
                 'So, at 2%: about 36 years; at 4%: about 18 years; at 8%: about 9 years.',
-                'Now, verify the 8% case: $1.08^{2} = 1.1664$, so $1.08^{4} \approx 1.3605$ and $1.08^{8} \approx 1.8509$.',
-                'Then $1.08^{9} \approx 1.8509 \times 1.08 \approx 1.999$, essentially a doubling.',
+                'Now, verify the 8% case: $1.08^{2} = 1.1664$, so $1.08^{4} \\approx 1.3605$ and $1.08^{8} \\approx 1.8509$.',
+                'Then $1.08^{9} \\approx 1.8509 \\times 1.08 \\approx 1.999$, essentially a doubling.',
                 'Hence the rule\'s 9-year answer at 8% is confirmed by the arithmetic.',
               ],
               answer: 'About 36, 18 and 9 years; at 8%, nine years of growth multiply GDP by about 2.00.',
@@ -1808,8 +1808,8 @@ const lesson4: Lesson = {
               q: 'Two economies start identical. A grows at 2% a year and B at 6% a year. Compare their sizes after 36 years.',
               solution: [
                 'Split the work: 36 = 3 × 12, so each economy\'s multiple is its 12-year multiple, cubed.',
-                'Take A: $1.02^{12} \approx 1.268$, so A ends at about $1.268^{3} \approx 2.04$ times the start.',
-                'Now, B: $1.06^{12} \approx 2.012$, so B ends at about $2.012^{3} \approx 8.15$ times the start.',
+                'Take A: $1.02^{12} \\approx 1.268$, so A ends at about $1.268^{3} \\approx 2.04$ times the start.',
+                'Now, B: $1.06^{12} \\approx 2.012$, so B ends at about $2.012^{3} \\approx 8.15$ times the start.',
                 'Check the gap: 8.15 ÷ 2.04 ≈ 4.',
                 'Hence after 36 years B is roughly four times as large as A — three doublings against one.',
               ],
@@ -1841,7 +1841,7 @@ const lesson4: Lesson = {
               q: 'An economy grows at 3% a year. A reform lifts the growth rate to 4% forever. By roughly how much larger is GDP after 24 years than on the no-reform path?',
               solution: [
                 'Split the comparison: reform path $1.04^{24}$ against baseline $1.03^{24}$.',
-                'Take the two multiples: $1.03^{24} \approx 2.03$ and $1.04^{24} \approx 2.56$.',
+                'Take the two multiples: $1.03^{24} \\approx 2.03$ and $1.04^{24} \\approx 2.56$.',
                 'Check the ratio: 2.56 ÷ 2.03 ≈ 1.26.',
                 'Hence a one-point rise in the growth rate leaves the economy about 26% larger after 24 years, and the gap keeps widening.',
               ],
@@ -1850,9 +1850,9 @@ const lesson4: Lesson = {
             {
               q: 'A one-time construction boom lifts GDP by 20% this year and nothing after, with growth otherwise at 3% a year. A quiet reform instead raises the growth rate from 3% to 4% permanently. Compare both against the 3% baseline after 24 years.',
               solution: [
-                'Take the baseline: 24 years at 3% multiply GDP by $1.03^{24} \approx 2.03$.',
+                'Take the baseline: 24 years at 3% multiply GDP by $1.03^{24} \\approx 2.03$.',
                 'Now, the one-time boom: multiply once by 1.20, then follow the same 3% path: 1.20 × 2.03 ≈ 2.44.',
-                'Check the reform path: 24 years at 4%: $1.04^{24} \approx 2.56$.',
+                'Check the reform path: 24 years at 4%: $1.04^{24} \\approx 2.56$.',
                 'So, the splash ends at about 2.44 and the quiet reform at about 2.56 — the rate change wins by year 24.',
                 'Hence even a 20% one-off lift is overtaken within a working lifetime by a single point of growth.',
               ],
@@ -1862,8 +1862,8 @@ const lesson4: Lesson = {
               q: 'Exam-style. The rule of 72 says an economy doubles in 9 years. Find the implied growth rate, verify the doubling with the growth multiple, and state one reason the rule is only an approximation.',
               solution: [
                 'Take the rule in reverse: growth rate ≈ 72 ÷ 9 = 8% a year.',
-                'Now, verify: $1.08^{2} = 1.1664$, so $1.08^{4} \approx 1.3605$ and $1.08^{8} \approx 1.8509$.',
-                'So, $1.08^{9} \approx 1.8509 \times 1.08 \approx 1.999$ — a doubling in nine years, as promised.',
+                'Now, verify: $1.08^{2} = 1.1664$, so $1.08^{4} \\approx 1.3605$ and $1.08^{8} \\approx 1.8509$.',
+                'So, $1.08^{9} \\approx 1.8509 \\times 1.08 \\approx 1.999$ — a doubling in nine years, as promised.',
                 'Hence the rule approximates rather than computes: it rounds the exact compounding, and its accuracy drifts slightly at very small and very large rates.',
               ],
               answer: 'About 8% a year; 1.08 to the power 9 ≈ 2.00, so nine years doubles GDP; the rule rounds and drifts a little at extreme rates.',

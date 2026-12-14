@@ -852,7 +852,7 @@ export const chapter01: Chapter = {
           items: [
             {
               term: 'Mathematical induction',
-              def: 'The proof principle of axiom (v): a statement $P(n)$ holds for every natural number once $P(1)$ is verified (base) and $P(k) \Rightarrow P(k+1)$ is verified for arbitrary $k$ (step). Two finite checks, infinite coverage.',
+              def: 'The proof principle of axiom (v): a statement $P(n)$ holds for every natural number once $P(1)$ is verified (base) and $P(k) \\Rightarrow P(k+1)$ is verified for arbitrary $k$ (step). Two finite checks, infinite coverage.',
             },
             {
               term: 'Base case',

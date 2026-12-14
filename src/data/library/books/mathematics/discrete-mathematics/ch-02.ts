@@ -982,7 +982,7 @@ export const lessonDm201: Lesson = {
         },
         {
           label: 'The chain reaches 1',
-          formula: '\\left\\lceil \\frac{n}{2^{k}} \\right\\rceil = 1 \;\Longleftrightarrow\; 2^{k} \\ge n',
+          formula: '\\left\\lceil \\frac{n}{2^{k}} \\right\\rceil = 1 \;\\Longleftrightarrow\; 2^{k} \\ge n',
           explanation: 'A ceiling equals 1 exactly when the quantity underneath is at most 1 (and still positive) — so the chain halts at 1 precisely when 2ᵏ has grown to cover n.',
         },
         {

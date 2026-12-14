@@ -1332,7 +1332,7 @@ export const chapter05: Chapter = {
               label: 'The head pays the 2-and-5 part',
               formula: 'H = \\max(m, n) \\;\\Rightarrow\\; \\tfrac{a \\cdot 10^{H}}{b} \\text{ reduces to a fraction with denominator } c',
               explanation:
-                'After H shifts the machine has measured the debt in $10^H$-ths: $2^m \cdot 5^n$ divides $10^H$ exactly (H ≥ m and H ≥ n), so those atoms cancel and the reduced debt carries only the stranger denominator c — 5/12 after two shifts is 125/3; 11/150 after two shifts is 22/3.',
+                'After H shifts the machine has measured the debt in $10^H$-ths: $2^m \\cdot 5^n$ divides $10^H$ exactly (H ≥ m and H ≥ n), so those atoms cancel and the reduced debt carries only the stranger denominator c — 5/12 after two shifts is 125/3; 11/150 after two shifts is 22/3.',
             },
             {
               label: 'A denominator coprime to ten walks purely',

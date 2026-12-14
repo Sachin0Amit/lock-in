@@ -119,7 +119,7 @@ const lesson1: Lesson = {
       steps: [
         'Set demand equal to supply: $100{,}000 - 2{,}000P = 2{,}000P$.',
         'So $4{,}000P = 100{,}000$, hence $P = 25$.',
-        'The market trades $2{,}000 \times 25 = 50{,}000$ units — about 700 farms of our firm’s size, which sells 70 units.',
+        'The market trades $2{,}000 \\times 25 = 50{,}000$ units — about 700 farms of our firm’s size, which sells 70 units.',
         'Now remove one farm entirely: supply falls to $2{,}000P - 70$, and the new equality gives $P = 25.0175$.',
         'Hence a whole farm’s exit lifts the price by under two paisa — a rounding error — and the farm is a price-taker at ₹25.',
       ],
@@ -555,46 +555,46 @@ const lesson2: Lesson = {
       steps: [
         {
           label: 'Write both profits',
-          formula: '\pi(Q) = TR - TVC - TFC',
+          formula: '\\pi(Q) = TR - TVC - TFC',
           explanation: 'Producing the best output earns revenue and pays both variable and fixed cost.',
         },
         {
           label: 'Write the idle alternative',
-          formula: '\pi(0) = -TFC',
+          formula: '\\pi(0) = -TFC',
           explanation: 'At zero output, revenue and variable cost vanish; only the unavoidable fixed cost remains.',
         },
         {
           label: 'Subtract',
-          formula: '\pi(Q) - \pi(0) = TR - TVC',
+          formula: '\\pi(Q) - \\pi(0) = TR - TVC',
           explanation: 'The fixed cost cancels because it is paid either way, so it cannot decide the question.',
         },
         {
           label: 'Set the test',
-          formula: 'TR - TVC \ge 0',
+          formula: 'TR - TVC \\ge 0',
           explanation: 'Producing wins exactly when it adds at least nothing over idling — that is, when revenue covers variable cost.',
         },
         {
           label: 'Divide by output',
-          formula: '\frac{TR}{Q} \ge \frac{TVC}{Q} \quad \Rightarrow \quad P \ge AVC',
+          formula: '\\frac{TR}{Q} \\ge \\frac{TVC}{Q} \\quad \\Rightarrow \\quad P \\ge AVC',
           explanation: 'Revenue per unit is the price; variable cost per unit is the average variable cost.',
         },
       ],
-      result: 'Produce only if $P \ge AVC$ at the best output; if $P < AVC$ there, shut down and lose only the fixed cost.',
+      result: 'Produce only if $P \\ge AVC$ at the best output; if $P < AVC$ there, shut down and lose only the fixed cost.',
     },
     {
       kind: 'equation',
-      latex: '\pi(Q) - \pi(0) = TR - TVC',
+      latex: '\\pi(Q) - \\pi(0) = TR - TVC',
       note: 'One line, whole idea: whatever both options share drops out, and only revenue against variable cost survives to decide.',
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Shutdown, defined',
-      text: 'A firm is said to shut down when it sets output to zero for a period even though its fixed obligations continue. The firm produces only if revenue covers variable cost at its best output — the short-run rule $P \ge AVC$. Thus, a shut-down firm still pays its fixed cost, and it is still in business.',
+      text: 'A firm is said to shut down when it sets output to zero for a period even though its fixed obligations continue. The firm produces only if revenue covers variable cost at its best output — the short-run rule $P \\ge AVC$. Thus, a shut-down firm still pays its fixed cost, and it is still in business.',
     },
     {
       kind: 'para',
-      text: 'Thus, the firm produces only if $TR \ge TVC$ — price at least average variable cost at the chosen output. For example, the fixed payments that keep binding through a shutdown are familiar in every industry:',
+      text: 'Thus, the firm produces only if $TR \\ge TVC$ — price at least average variable cost at the chosen output. For example, the fixed payments that keep binding through a shutdown are familiar in every industry:',
     },
     {
       kind: 'list',
@@ -609,7 +609,7 @@ const lesson2: Lesson = {
     {
       kind: 'formula',
       name: 'Short-run shutdown rule',
-      latex: 'P \ge AVC \Rightarrow \text{operate}',
+      latex: 'P \\ge AVC \\Rightarrow \\text{operate}',
       note: 'tested at the P = MC output; below AVC there, idle and lose only the fixed cost',
     },
     {
@@ -739,17 +739,17 @@ const lesson2: Lesson = {
       steps: [
         {
           label: 'Write long-run profit',
-          formula: '\pi = TR - C',
+          formula: '\\pi = TR - C',
           explanation: 'With every commitment expired, cost has no fixed part left — each rupee of it can be avoided by leaving.',
         },
         {
           label: 'Divide by output',
-          formula: 'P \ge \frac{C}{Q} = ATC',
+          formula: 'P \\ge \\frac{C}{Q} = ATC',
           explanation: 'Staying in business pays only if the price covers the full average cost of the plant.',
         },
         {
           label: 'Vary the plant',
-          formula: 'P < ATC_{\text{min}} \Rightarrow \pi < 0 \text{ for every } Q',
+          formula: 'P < ATC_{\\text{min}} \\Rightarrow \\pi < 0 \\text{ for every } Q',
           explanation: 'Below the minimum ATC of the best plant, no output level breaks even, so no re-tuning can rescue the firm.',
         },
       ],
@@ -758,7 +758,7 @@ const lesson2: Lesson = {
     {
       kind: 'formula',
       name: 'Long-run exit rule',
-      latex: 'P < ATC_{\text{min}} \Rightarrow \text{exit}',
+      latex: 'P < ATC_{\\text{min}} \\Rightarrow \\text{exit}',
       note: 'all costs are escapable in the long run; the exit price is the minimum ATC of the best plant',
     },
     {
@@ -810,7 +810,7 @@ const lesson2: Lesson = {
     {
       kind: 'formula',
       name: 'Firm supply and market supply',
-      latex: 'q(P) = MC \text{ above } AVC_{\text{min}} \quad \text{and} \quad S(P) = \sum_i q_i(P)',
+      latex: 'q(P) = MC \\text{ above } AVC_{\\text{min}} \\quad \\text{and} \\quad S(P) = \\sum_i q_i(P)',
       note: 'each firm supplies along its MC above its own shutdown point; the market adds every firm at each price',
     },
     {

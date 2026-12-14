@@ -262,15 +262,15 @@ export const blocks12a: Block[] = [
   { kind: 'heading', text: 'Positional Notation: the Contract Every Base Signs' },
   {
     kind: 'para',
-    text: String.raw`Hardware keeps its promises at two voltage levels, as the previous lesson argued; human arithmetic wants infinitely many numbers. The bridge between the two is not a device but an agreement — *positional notation* — and it is an agreement your hand has signed before: the mathematics shelf's *Arithmetic and Number Systems* met it first, as pure bookkeeping. This is the hardware meeting. A **base** (also called the **radix**) is a whole number $r \ge 2$ fixing how many digit symbols the system owns: base ten owns the ten symbols $0$ through $9$; base two owns only $0$ and $1$, which is why it is the base the wire speaks — two levels, two digits, one contract; base sixteen borrows the letters $A$ through $F$ to stand for the values ten through fifteen, giving programmers a digit inventory roomy enough to carry memory dumps without drowning in ones and zeros.`,
+    text: String.raw`Hardware keeps its promises at two voltage levels, as the previous lesson argued; human arithmetic wants infinitely many numbers. The bridge between the two is not a device but an agreement — *positional notation* — and it is an agreement your hand has signed before: the mathematics shelf's *Arithmetic and Number Systems* met it first, as pure bookkeeping. This is the hardware meeting. A **base** (also called the **radix**) is a whole number $r \\ge 2$ fixing how many digit symbols the system owns: base ten owns the ten symbols $0$ through $9$; base two owns only $0$ and $1$, which is why it is the base the wire speaks — two levels, two digits, one contract; base sixteen borrows the letters $A$ through $F$ to stand for the values ten through fifteen, giving programmers a digit inventory roomy enough to carry memory dumps without drowning in ones and zeros.`,
   },
   {
     kind: 'para',
-    text: String.raw`Every base signs the same two-clause contract. **Clause one — the digit inventory:** a numeral in base $r$ is a finite string of digits $d_{n-1}\,d_{n-2}\,\ldots\,d_1\,d_0$, and every digit must satisfy $0 \le d_i \le r-1$; no symbol outside the inventory ever appears. **Clause two — the weights:** the string is worth the sum of each digit times its place value $r^i$, places counted from the right starting at zero. The subscript in $(N)_r$ names which contract the digits are signed under, and it is never decoration: the pencil marks $10110111$ name one value as a binary numeral and quite another as a decimal one. Leading zeros are free — $(0101)_2$ and $(101)_2$ are the same number — because a zero digit contributes nothing wherever it stands. The rightmost place always carries weight $r^0 = 1$, so the rightmost digit is the **least significant** and the leftmost in view is the **most significant**. The table below lays out the weights the three working bases of this chapter sign up to their fifth place.`,
+    text: String.raw`Every base signs the same two-clause contract. **Clause one — the digit inventory:** a numeral in base $r$ is a finite string of digits $d_{n-1}\,d_{n-2}\,\\ldots\,d_1\,d_0$, and every digit must satisfy $0 \\le d_i \\le r-1$; no symbol outside the inventory ever appears. **Clause two — the weights:** the string is worth the sum of each digit times its place value $r^i$, places counted from the right starting at zero. The subscript in $(N)_r$ names which contract the digits are signed under, and it is never decoration: the pencil marks $10110111$ name one value as a binary numeral and quite another as a decimal one. Leading zeros are free — $(0101)_2$ and $(101)_2$ are the same number — because a zero digit contributes nothing wherever it stands. The rightmost place always carries weight $r^0 = 1$, so the rightmost digit is the **least significant** and the leftmost in view is the **most significant**. The table below lays out the weights the three working bases of this chapter sign up to their fifth place.`,
   },
   {
     kind: 'equation',
-    latex: String.raw`N \;=\; d_{n-1}\, r^{n-1} \;+\; d_{n-2}\, r^{n-2} \;+\; \cdots \;+\; d_1\, r \;+\; d_0 \;=\; \sum_{i=0}^{n-1} d_i\, r^{i}`,
+    latex: String.raw`N \;=\; d_{n-1}\, r^{n-1} \;+\; d_{n-2}\, r^{n-2} \;+\; \\cdots \;+\; d_1\, r \;+\; d_0 \;=\; \\sum_{i=0}^{n-1} d_i\, r^{i}`,
     note: String.raw`The positional contract, clause two: digits below $r$, weights $r^i$, places counted from the right.`,
   },
   {
@@ -278,15 +278,15 @@ export const blocks12a: Block[] = [
     items: [
       {
         term: 'base (radix)',
-        def: String.raw`the number $r$ of digit symbols a positional system owns; every digit of a base-$r$ numeral lies in $0, 1, \ldots, r-1$, and base two is the native tongue of digital hardware.`,
+        def: String.raw`the number $r$ of digit symbols a positional system owns; every digit of a base-$r$ numeral lies in $0, 1, \\ldots, r-1$, and base two is the native tongue of digital hardware.`,
       },
       {
         term: 'positional notation',
-        def: String.raw`the convention that a digit's worth depends on its place: $N = \sum d_i\, r^i$. The same digit shapes carry different values under different bases.`,
+        def: String.raw`the convention that a digit's worth depends on its place: $N = \\sum d_i\, r^i$. The same digit shapes carry different values under different bases.`,
       },
       {
         term: 'place value (weight)',
-        def: String.raw`the factor $r^i$ attached to place $i$, counted from the rightmost place $i = 0$; in binary the weights run $1, 2, 4, 8, 16, \ldots$`,
+        def: String.raw`the factor $r^i$ attached to place $i$, counted from the rightmost place $i = 0$; in binary the weights run $1, 2, 4, 8, 16, \\ldots$`,
       },
       {
         term: 'least / most significant digit',
@@ -316,16 +316,16 @@ export const blocks12a: Block[] = [
     kind: 'callout',
     tone: 'definition',
     title: String.raw`Definition — positional notation in base $r$`,
-    text: String.raw`A base-$r$ positional system writes a natural number $N$ as a digit string $d_{n-1}\,\ldots\,d_1\,d_0$ with (i) $0 \le d_i \le r-1$ for every place $i$, and (ii) $N = \sum_{i=0}^{n-1} d_i\, r^i$. Both clauses are load-bearing. Clause (i) is a built-in error detector: a $9$ inside a binary numeral, an $8$ inside an octal one, or a $G$ inside a hexadecimal one is not a number at all — it is a typo, and everything built on it inherits the lie. Clause (ii) is the conversion engine: every algorithm in this lesson is clause (ii) read in one direction or the other.`,
+    text: String.raw`A base-$r$ positional system writes a natural number $N$ as a digit string $d_{n-1}\,\\ldots\,d_1\,d_0$ with (i) $0 \\le d_i \\le r-1$ for every place $i$, and (ii) $N = \\sum_{i=0}^{n-1} d_i\, r^i$. Both clauses are load-bearing. Clause (i) is a built-in error detector: a $9$ inside a binary numeral, an $8$ inside an octal one, or a $G$ inside a hexadecimal one is not a number at all — it is a typo, and everything built on it inherits the lie. Clause (ii) is the conversion engine: every algorithm in this lesson is clause (ii) read in one direction or the other.`,
   },
   { kind: 'heading', text: 'Decimal to Binary: the Division Ladder' },
   {
     kind: 'para',
-    text: String.raw`Clause two tells us exactly what a conversion must find: digits $d_7\,\ldots\,d_0$ with $(183)_{10} = \sum_{i} d_i\, 2^i$. Guessing eight bits and hoping would be misery, so we let division do the digging. The move is to stop reading the weighted sum as one big equation and read it modulo $2$ — to ask not what all the digits are, but what the number leaves behind when it is cut in half. Every term of $\sum d_i\, 2^i$ except the last carries at least one factor of two, so when the number is divided by $2$ all of that folds into the quotient, and the remainder can only be $d_0$ itself. One division buys exactly one digit: the ones-bit, the least significant bit, the parity of the whole number. And the quotient left over is the old number with its last digit sliced off, so the identical question can be asked of it again. Asked again and again, this is the **division ladder**: every rung divides the previous quotient by $2$ and pins the remainder to its right. Nothing else is permitted — no subtraction, no guessing: each rung is one division whose quotient continues downward and whose remainder joins the answer.`,
+    text: String.raw`Clause two tells us exactly what a conversion must find: digits $d_7\,\\ldots\,d_0$ with $(183)_{10} = \\sum_{i} d_i\, 2^i$. Guessing eight bits and hoping would be misery, so we let division do the digging. The move is to stop reading the weighted sum as one big equation and read it modulo $2$ — to ask not what all the digits are, but what the number leaves behind when it is cut in half. Every term of $\\sum d_i\, 2^i$ except the last carries at least one factor of two, so when the number is divided by $2$ all of that folds into the quotient, and the remainder can only be $d_0$ itself. One division buys exactly one digit: the ones-bit, the least significant bit, the parity of the whole number. And the quotient left over is the old number with its last digit sliced off, so the identical question can be asked of it again. Asked again and again, this is the **division ladder**: every rung divides the previous quotient by $2$ and pins the remainder to its right. Nothing else is permitted — no subtraction, no guessing: each rung is one division whose quotient continues downward and whose remainder joins the answer.`,
   },
   {
     kind: 'para',
-    text: String.raw`The ladder runs on three rules of craft. First, divide only the quotient — never fold a remainder back into the next division; the remainders are the product, not an ingredient. Second, stop only when the quotient reaches $0$: a ladder stopped early has not finished writing the number. The process always terminates, because each quotient is strictly smaller than the last; $183$ needs exactly eight rungs, which the weights predicted all along — $2^7 = 128 \le 183 < 256 = 2^8$ fixes an eight-bit answer. Third, and here every beginner stumbles: remainders are produced least significant first, but numerals are written most significant first. The bit computed first is the bit written last, so the pinned remainder column must be read bottom to top. Copying it downward in production order yields the mirror image $(11101101)_2$, and nothing about those pencil marks looks wrong — which is precisely why the check-back culture of the next section exists. Figure 1 draws the full ladder for $183$ as a staircase: one row per division, each row stepping right under its own quotient, every remainder pinned, and the read-upward arrow collecting the answer.`,
+    text: String.raw`The ladder runs on three rules of craft. First, divide only the quotient — never fold a remainder back into the next division; the remainders are the product, not an ingredient. Second, stop only when the quotient reaches $0$: a ladder stopped early has not finished writing the number. The process always terminates, because each quotient is strictly smaller than the last; $183$ needs exactly eight rungs, which the weights predicted all along — $2^7 = 128 \\le 183 < 256 = 2^8$ fixes an eight-bit answer. Third, and here every beginner stumbles: remainders are produced least significant first, but numerals are written most significant first. The bit computed first is the bit written last, so the pinned remainder column must be read bottom to top. Copying it downward in production order yields the mirror image $(11101101)_2$, and nothing about those pencil marks looks wrong — which is precisely why the check-back culture of the next section exists. Figure 1 draws the full ladder for $183$ as a staircase: one row per division, each row stepping right under its own quotient, every remainder pinned, and the read-upward arrow collecting the answer.`,
   },
   {
     kind: 'figure',
@@ -335,42 +335,42 @@ export const blocks12a: Block[] = [
   {
     kind: 'derivation',
     title: 'Why the remainders are the digits',
-    statement: String.raw`Let $(N)_{10} = \sum_{i=0}^{n-1} d_i\, 2^i$ be a decimal number awaiting its binary digits $d_i \in \{0, 1\}$. Two facts about a single division generate the whole conversion.`,
+    statement: String.raw`Let $(N)_{10} = \\sum_{i=0}^{n-1} d_i\, 2^i$ be a decimal number awaiting its binary digits $d_i \\in \{0, 1\}$. Two facts about a single division generate the whole conversion.`,
     steps: [
       {
         label: 'Split the weighted sum at the ones place',
-        formula: String.raw`N \;=\; 2\Bigl(\sum_{i=1}^{n-1} d_i\, 2^{\,i-1}\Bigr) \;+\; d_0`,
-        explanation: String.raw`Every term with $i \ge 1$ owns at least one factor of $2$; only $d_0 \cdot 2^0 = d_0$ stands alone. Pull one factor of $2$ out of the tall part and the lonely digit is all that is left outside the bracket.`,
+        formula: String.raw`N \;=\; 2\\Bigl(\\sum_{i=1}^{n-1} d_i\, 2^{\,i-1}\\Bigr) \;+\; d_0`,
+        explanation: String.raw`Every term with $i \\ge 1$ owns at least one factor of $2$; only $d_0 \\cdot 2^0 = d_0$ stands alone. Pull one factor of $2$ out of the tall part and the lonely digit is all that is left outside the bracket.`,
       },
       {
         label: 'The remainder is the last digit',
-        formula: String.raw`N \bmod 2 \;=\; d_0`,
+        formula: String.raw`N \\bmod 2 \;=\; d_0`,
         explanation: String.raw`The bracketed sum is an integer, so modulo $2$ it vanishes completely. What remains is exactly $d_0$: the ones-bit, the parity of $N$ — even numbers end in $0$, odd numbers end in $1$.`,
       },
       {
         label: 'The quotient is the shift',
-        formula: String.raw`\Bigl\lfloor N/2 \Bigr\rfloor \;=\; \sum_{i=1}^{n-1} d_i\, 2^{\,i-1}`,
+        formula: String.raw`\\Bigl\\lfloor N/2 \\Bigr\\rfloor \;=\; \\sum_{i=1}^{n-1} d_i\, 2^{\,i-1}`,
         explanation: String.raw`Discarding the remainder renumbers every surviving place one step down: $d_1$ moves onto the ones place, $d_2$ onto the twos. The quotient is the old numeral with its rightmost digit deleted — the right shift that hardware performs with wires.`,
       },
       {
         label: 'Iterate until the quotient is empty',
-        formula: String.raw`d_k \;=\; \Bigl\lfloor N / 2^{k} \Bigr\rfloor \bmod 2`,
-        explanation: String.raw`Reapplying the two facts to each new quotient peels $d_1$, then $d_2$, and so on up the places. It must stop: the quotients $183 \to 91 \to 45 \to 22 \to 11 \to 5 \to 2 \to 1 \to 0$ strictly shrink, and a strictly shrinking sequence of whole numbers reaches $0$ after finitely many steps.`,
+        formula: String.raw`d_k \;=\; \\Bigl\\lfloor N / 2^{k} \\Bigr\\rfloor \\bmod 2`,
+        explanation: String.raw`Reapplying the two facts to each new quotient peels $d_1$, then $d_2$, and so on up the places. It must stop: the quotients $183 \\to 91 \\to 45 \\to 22 \\to 11 \\to 5 \\to 2 \\to 1 \\to 0$ strictly shrink, and a strictly shrinking sequence of whole numbers reaches $0$ after finitely many steps.`,
       },
     ],
     result: String.raw`The ladder emits $d_0$ first and the highest digit last; the remainder column read bottom to top is the binary numeral of $N$.`,
   },
   {
     kind: 'para',
-    text: String.raw`The derivation also explains the staircase's shape in Figure 1. After $k$ rungs, the quotient sitting at the left of row $k$ is exactly $\lfloor N / 2^k \rfloor$, and the pinned column so far reads $d_{k-1}\,\ldots\,d_1\,d_0$ from the bottom up. Each rung is therefore a small claim about the same number viewed one place lower — the ladder never changes the value, it only re-homes it, trading a ones-digit for a shorter numeral at every step. That invariant is what makes the ladder trustworthy: nothing is estimated, nothing is carried, every rung is one division and one parity, and the whole eight-rung structure for $183$ can be checked by eye against the pinned remainders $1, 1, 1, 0, 1, 1, 0, 1$.`,
+    text: String.raw`The derivation also explains the staircase's shape in Figure 1. After $k$ rungs, the quotient sitting at the left of row $k$ is exactly $\\lfloor N / 2^k \\rfloor$, and the pinned column so far reads $d_{k-1}\,\\ldots\,d_1\,d_0$ from the bottom up. Each rung is therefore a small claim about the same number viewed one place lower — the ladder never changes the value, it only re-homes it, trading a ones-digit for a shorter numeral at every step. That invariant is what makes the ladder trustworthy: nothing is estimated, nothing is carried, every rung is one division and one parity, and the whole eight-rung structure for $183$ can be checked by eye against the pinned remainders $1, 1, 1, 0, 1, 1, 0, 1$.`,
   },
   {
     kind: 'example',
     title: String.raw`Illustration 1. Convert $(183)_{10}$ to binary with the division ladder.`,
     steps: [
-      String.raw`Take the first rung: $183 = 2 \times 91 + 1$ — quotient $91$, pinned remainder $1$. That $1$ is $d_0$, the ones-bit.`,
-      String.raw`So, keep dividing the quotient and nothing else: $91 = 2 \times 45 + 1$, then $45 = 2 \times 22 + 1$, $22 = 2 \times 11 + 0$, $11 = 2 \times 5 + 1$, $5 = 2 \times 2 + 1$, $2 = 2 \times 1 + 0$.`,
-      String.raw`Now, the quotient is $1$; the last rung $1 = 2 \times 0 + 1$ pins the final remainder and the ladder stops at quotient $0$ — eight rungs, eight bits, exactly as the weights predicted.`,
+      String.raw`Take the first rung: $183 = 2 \\times 91 + 1$ — quotient $91$, pinned remainder $1$. That $1$ is $d_0$, the ones-bit.`,
+      String.raw`So, keep dividing the quotient and nothing else: $91 = 2 \\times 45 + 1$, then $45 = 2 \\times 22 + 1$, $22 = 2 \\times 11 + 0$, $11 = 2 \\times 5 + 1$, $5 = 2 \\times 2 + 1$, $2 = 2 \\times 1 + 0$.`,
+      String.raw`Now, the quotient is $1$; the last rung $1 = 2 \\times 0 + 1$ pins the final remainder and the ladder stops at quotient $0$ — eight rungs, eight bits, exactly as the weights predicted.`,
       String.raw`Hence read the pinned column bottom to top: $1\,0\,1\,1\,0\,1\,1\,1$, so $(183)_{10} = (10110111)_2$. The first remainder is the rightmost bit of the answer, the last remainder its leftmost.`,
       String.raw`Check against clause two: the ones of $(10110111)_2$ sit on weights $128, 32, 16, 4, 2, 1$, and $128 + 32 + 16 + 4 + 2 + 1 = 183$ — the starting number, recovered.`,
     ],
@@ -390,9 +390,9 @@ export const blocks12a: Block[] = [
     title: String.raw`Illustration 2. Convert $(10110111)_2$ to decimal by the weighted sum.`,
     steps: [
       String.raw`Take the places one at a time from the big end: the bits $1\,0\,1\,1\,0\,1\,1\,1$ sit on weights $128, 64, 32, 16, 8, 4, 2, 1$.`,
-      String.raw`So, $(10110111)_2 = 1 \cdot 128 + 0 \cdot 64 + 1 \cdot 32 + 1 \cdot 16 + 0 \cdot 8 + 1 \cdot 4 + 1 \cdot 2 + 1 \cdot 1$.`,
+      String.raw`So, $(10110111)_2 = 1 \\cdot 128 + 0 \\cdot 64 + 1 \\cdot 32 + 1 \\cdot 16 + 0 \\cdot 8 + 1 \\cdot 4 + 1 \\cdot 2 + 1 \\cdot 1$.`,
       String.raw`Now collect the nonzero weights only: $128 + 32 + 16 + 4 + 2 + 1 = 183$.`,
-      String.raw`Check by Horner's doubling: start at the leading $1$, then double-and-add across the row — $1 \to 2 \to 5 \to 11 \to 22 \to 45 \to 91 \to 183$ — precisely the ladder's quotient column read upward, capped by the starting number.`,
+      String.raw`Check by Horner's doubling: start at the leading $1$, then double-and-add across the row — $1 \\to 2 \\to 5 \\to 11 \\to 22 \\to 45 \\to 91 \\to 183$ — precisely the ladder's quotient column read upward, capped by the starting number.`,
       String.raw`Hence $(10110111)_2 = (183)_{10}$, the same endpoint Illustration 1 reached from the other direction.`,
     ],
     answer: String.raw`$(10110111)_2 = (183)_{10}$`,
@@ -402,9 +402,9 @@ export const blocks12a: Block[] = [
     title: String.raw`Illustration 3. Weigh a full register word: $(1101001011110101)_2$.`,
     steps: [
       String.raw`Take the sixteen bits in nibbles to keep the products few: $1101 \;|\; 0010 \;|\; 1111 \;|\; 0101$.`,
-      String.raw`So, weigh each nibble at its hexadecimal place value: $1101$ is $13 \times 4096 = 53248$; $0010$ is $2 \times 256 = 512$; $1111$ is $15 \times 16 = 240$; $0101$ is $5 \times 1 = 5$.`,
+      String.raw`So, weigh each nibble at its hexadecimal place value: $1101$ is $13 \\times 4096 = 53248$; $0010$ is $2 \\times 256 = 512$; $1111$ is $15 \\times 16 = 240$; $0101$ is $5 \\times 1 = 5$.`,
       String.raw`Now add the four products: $53248 + 512 + 240 + 5 = 54005$.`,
-      String.raw`Check by reading the same nibbles as hex digits $D, 2, F, 5$: $(D2F5)_{16}$ weighs $13 \cdot 4096 + 2 \cdot 256 + 15 \cdot 16 + 5$ — the identical sum, digit for digit.`,
+      String.raw`Check by reading the same nibbles as hex digits $D, 2, F, 5$: $(D2F5)_{16}$ weighs $13 \\cdot 4096 + 2 \\cdot 256 + 15 \\cdot 16 + 5$ — the identical sum, digit for digit.`,
       String.raw`Check once more as octal triples, $1\;101\;001\;011\;110\;101$: grouped three bits at a time the word reads $(151365)_8$, and regrouping is pure bookkeeping — no bit is asked to change its value.`,
       String.raw`Hence $(1101001011110101)_2 = (54005)_{10} = (D2F5)_{16} = (151365)_8$: one value, three costumes, all fitting the same sixteen bits.`,
     ],
@@ -852,7 +852,7 @@ export const blocks14a: Block[] = [
     kind: 'derivation',
     title: 'Derivation — normalization is pure bookkeeping',
     statement:
-      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as $1.f \times 2^{E}$ with an integer E — without changing its value.',
+      'Every nonzero binary number, whether it has digits on both sides of the point or only on one side, can be rewritten as $1.f \\times 2^{E}$ with an integer E — without changing its value.',
     steps: [
       {
         label: 'Weights of the digits',
@@ -2442,7 +2442,7 @@ export const blocks13b: Block[] = [
   ] },
   { kind: 'callout', tone: 'insight', title: 'Why the round trip is the drill', text: 'Negating twice must return the start - if your recipe does not close that loop on a fresh byte, you have the one\'s complement. The drill takes ten seconds and catches the single most common exam slip in this chapter; the exercises run it on four fresh bytes.' },
   { kind: 'heading', text: 'Width Planning: Choosing w for a Contract' },
-  { kind: 'para', text: 'The range table is not trivia; it is the tool a designer reaches for when a contract names a bound. The drill: given the largest magnitude a value can reach, choose the width whose $\\text{TMax}$ clears it with room, and check the unsigned twin separately. Three pinned cases. A byte-quantized volume slider with 256 steps: 8 unsigned bits exactly ($\\text{UMax} = 255$, steps 0-255). A bank ledger in integer paise that must reach $\\pm 90$ lakh rupees ($9 \times 10^9$ paise): 32 signed bits only if the ceiling stays under $2^{31} - 1 = 2{,}147{,}483{,}647$ paise - about $\\text{Rs}\\ 21.4$ lakh rupees - so the honest answer is NO: 32 bits cannot hold 90 lakh rupees in paise, and the contract needs 64 bits ($\\text{TMax} = 9{,}223{,}372{,}036{,}854{,}775{,}807$). A 16-bit audio sample signed: $\\pm 32{,}767$ around zero - exactly the width every WAV file uses. Each case is the same three moves: bound, compare with $\\text{TMax}$ (or $\\text{UMax}$), pick the width that clears it.' },
+  { kind: 'para', text: 'The range table is not trivia; it is the tool a designer reaches for when a contract names a bound. The drill: given the largest magnitude a value can reach, choose the width whose $\\text{TMax}$ clears it with room, and check the unsigned twin separately. Three pinned cases. A byte-quantized volume slider with 256 steps: 8 unsigned bits exactly ($\\text{UMax} = 255$, steps 0-255). A bank ledger in integer paise that must reach $\\pm 90$ lakh rupees ($9 \\times 10^9$ paise): 32 signed bits only if the ceiling stays under $2^{31} - 1 = 2{,}147{,}483{,}647$ paise - about $\\text{Rs}\\ 21.4$ lakh rupees - so the honest answer is NO: 32 bits cannot hold 90 lakh rupees in paise, and the contract needs 64 bits ($\\text{TMax} = 9{,}223{,}372{,}036{,}854{,}775{,}807$). A 16-bit audio sample signed: $\\pm 32{,}767$ around zero - exactly the width every WAV file uses. Each case is the same three moves: bound, compare with $\\text{TMax}$ (or $\\text{UMax}$), pick the width that clears it.' },
   { kind: 'example', title: 'Illustration 6. Rule on the 32-bit paise ledger and compute the exact rupee ceiling it does allow.', steps: [
     'Take the bound: $90$ lakh rupees = $9{,}000{,}000\\,\\times\\,100 = 9\\times 10^8$ paise.',
     'Now, compare: $\\text{TMax}_{32} = 2{,}147{,}483{,}647$ paise $\\approx 2.147\\times 10^9$ paise.',
@@ -2530,7 +2530,7 @@ export const blocks14b: Block[] = [
     'Check the packing: $0\\,01111111100\\,010000\\ldots$ = $\\text{0x3FC4000000000000}$.',
     'Hence the double witness $\\text{0x3FC4000000000000}$ beside the single $\\text{0x3E200000}$ - the exponent field moved from 8 to 11 bits and the fraction from 23 to 52, the significand untouched.',
   ] },
-  { kind: 'formula', name: 'The double field map', latex: '(-1)^s \\times 1.f \\times 2^{e-1023}, \quad s \in \{0,1\},\ e \in [1,2046],\ f \in [0, 2^{52})', note: 'bias 1023; the same reserved-edge rules as the single (field 0 subnormal, field 2047 infinity/NaN)' },
+  { kind: 'formula', name: 'The double field map', latex: '(-1)^s \\times 1.f \\times 2^{e-1023}, \\quad s \\in \{0,1\},\ e \\in [1,2046],\ f \\in [0, 2^{52})', note: 'bias 1023; the same reserved-edge rules as the single (field 0 subnormal, field 2047 infinity/NaN)' },
   { kind: 'heading', text: 'Rounding to Nearest, Ties to Even: the Fifth Operation' },
   { kind: 'para', text: 'Every step the format takes - storing an infinite binary expansion into a finite fraction - is a rounding, and IEEE 754 defines the rule precisely enough to call rounding the format\'s fifth arithmetic operation. The default rule is **round to nearest, ties to even**: pick the representable neighbour closest to the true value, and on an exact tie (the true value sits exactly between two neighbours) take the one whose last fraction bit is 0. The tie rule\'s point is statistics: always-up rounding drifts a long sum upward; ties-to-even drifts nowhere in expectation. The seat\'s ceiling illustration met the rule once already - $16{,}777{,}217$ sits exactly between $2^{24}$ and $2^{24}+2$, both one away, and the tie went to the even significand $2^{24}$.' },
   { kind: 'para', text: 'Two worked witnesses make the rule concrete, both pinned. First, the epsilon drill: $1 + 2^{-24}$ sits exactly halfway between $1.0$ and $1 + 2^{-23}$; the tie breaks to $1.0$ (last bit 0), so $\\text{1.0} + \\varepsilon/2$ stores as $1.0$ - the exercise below walks it. Second, a non-tie: $1 + 3\\times 2^{-24}$ sits three-quarters of the way toward $1 + 2^{-23}$, closer to that neighbour than to $1.0$, so it rounds UP to $1 + 2^{-23}$ - no tie, no evenness invoked. The distinction between the two cases is exactly the distinction exam questions probe: does the value land on the midpoint (invoke the tie rule) or strictly inside one half (nearest wins outright)?' },

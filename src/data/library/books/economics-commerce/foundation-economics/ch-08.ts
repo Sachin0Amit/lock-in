@@ -180,7 +180,7 @@ const lesson1: Lesson = {
         {
           label: 'Set up the basket',
           formula: 'P_1 = P_0 \\times (1 + \\pi)',
-          explanation: 'let $\pi$ be the year\u2019s inflation as a fraction; the basket costing $P_0$ today costs $P_1$ next year.',
+          explanation: 'let $\\pi$ be the year\u2019s inflation as a fraction; the basket costing $P_0$ today costs $P_1$ next year.',
         },
         {
           label: 'Deflate the note',
@@ -1145,7 +1145,7 @@ const lesson3: Lesson = {
           explanation: 'half a percentage point on ₹1,000 crore of deposits locks ₹5 crore beyond lending',
         },
       ],
-      result: 'Hence a CRR rise from $c$ to $c + \\Delta c$ locks an extra $\Delta R = D \\times \\Delta c$ away from lending.',
+      result: 'Hence a CRR rise from $c$ to $c + \\Delta c$ locks an extra $\\Delta R = D \\times \\Delta c$ away from lending.',
     },
     {
       kind: 'example',

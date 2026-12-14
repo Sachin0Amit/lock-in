@@ -700,7 +700,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Compulsion purchases provision but inherits an information problem, because efficiency still needs the true numbers. The rule $\sum_i P_i(Q) = MC(Q)$ runs on genuine marginal willingness to pay — precisely what understating has just been rewarded for. Five lights cost ₹150 and bring total benefits of ₹112.5, ₹75 and ₹37.5 — the areas under the three demand curves — a surplus of ₹75 over cost, so shares of ₹75, ₹50 and ₹25 would leave every household a gainer; yet designing those shares needs the true benefit figures, which no household volunteers for free. People misstate their willingness whenever a tax bill hangs on the answer: that is the preference-revelation problem, whose machinery belongs to public economics.',
+      text: 'Compulsion purchases provision but inherits an information problem, because efficiency still needs the true numbers. The rule $\\sum_i P_i(Q) = MC(Q)$ runs on genuine marginal willingness to pay — precisely what understating has just been rewarded for. Five lights cost ₹150 and bring total benefits of ₹112.5, ₹75 and ₹37.5 — the areas under the three demand curves — a surplus of ₹75 over cost, so shares of ₹75, ₹50 and ₹25 would leave every household a gainer; yet designing those shares needs the true benefit figures, which no household volunteers for free. People misstate their willingness whenever a tax bill hangs on the answer: that is the preference-revelation problem, whose machinery belongs to public economics.',
     },
     {
       kind: 'para',

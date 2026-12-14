@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 10:25:33 (Asia/Kolkata)",
+  "generated": "2026-12-14 15:12:46 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -28577,7 +28577,7 @@
                 "concepts": [
                   "the register as a bank of flip-flops plus the gates that effect their transition",
                   "the latch-versus-register honesty: pulse duration versus pulse transition",
-                  "the parallel-load mux law $d = L cdot I + L′ cdot Q$ on the 32-row census",
+                  "the parallel-load mux law $d = L \\cdot I + L′ \\cdot Q$ on the 32-row census",
                   "the shift-register chain and the witness word 1011 fed LSB-first",
                   "serial transfer with the circulation law: the sender rotates home after n pulses",
                   "the universal register: hold, shift-right, shift-left, parallel load behind two select lines",
@@ -176069,6 +176069,129 @@
           "path": "WORKLOG.md",
           "add": 2,
           "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "7edbbbb0985a4253d670153179955870dd5eb132",
+      "short": "7edbbbb0",
+      "date": "2026-12-14 04:56",
+      "message": "figures lane: run 40 — fm-precision-accuracy-and-rounding-in-measurement 9.4 enriched (29th consecutive clean Pass A, 6 figs re-audited clean; retro screen-print theodolite-survey raster shipped at attempt 2 after a burned-date reject, slot 5, cursor wrapped to 0; +5 solution SVGs — tens walk / testimony panel / five-readings-vs-truth / one-short-of-the-wall zoom / general winning strip — 2 DOM catches fixed at source, values code-verified; quiz keys live 5/5; pointer -> ans 1.1)",
+      "filesChanged": 10,
+      "insertions": 5721,
+      "deletions": 5618,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 19,
+          "del": 12
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 62,
+          "del": 6
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5224,
+          "del": 5224
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 12,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 113,
+          "del": 376
+        },
+        {
+          "path": "public/figures/foundation-mathematics/fm-9-4-trig-survey.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/foundation-mathematics/ch-09.ts",
+          "add": 273,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "5f02afb5175e6cc706b704f70f1dbbabf913eddf",
+      "short": "5f02afb5",
+      "date": "2026-12-14 04:56",
+      "message": "figures lane: run 40 push record — f760a860..7edbbbb0 synced, ls-remote-verified 7edbbbb0 == origin/main == local HEAD, tree clean, deferrals logged",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "ce30102620c27b9c2b975d4101d17a112820930e",
+      "short": "ce301026",
+      "date": "2026-12-14 09:11",
+      "message": "ENG RUN 13 bank: mech ch.7 verify-first ground BEFORE any prose — pin_check_mech7.py ALL GREEN (52 pins: the n-t register a_n=v²/ρ + |a|=sqrt(73)=8.544004 + the Coriolis 24 on the collar-rod world, the crank-slider triple-consistency v_B=-2.440275/omega_AB=3.481553 via construction+calculus+IC, the rolling 15/12/8.485281 field, the 3-4-5 ladder 2-out/1.5-down/omega=0.5; quiz keys 71=[3,0,2,4,1] 72=[0,2,4,1,3] disjoint from all 17 banked + spread>=3); keph106 rotation ground banked; ch.6 rope-1 label re-seated (268,300) at source — the RUN 13 VLM audit's real finding (dashed rope crossed the label), fixed in wip mirror + shipped ch-06.ts, assemble + verify 90/90 re-run green",
+      "filesChanged": 7,
+      "insertions": 4103,
+      "deletions": 2,
+      "files": [
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 7,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch06-wip/part-mech602.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "docs/research/mech-ch07-wip/keph106.pdf",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch07-wip/keph106.txt",
+          "add": 3792,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch07-wip/pin_check_mech7.py",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "scripts/pin_check_mech7.py",
+          "add": 151,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-06.ts",
+          "add": 1,
+          "del": 1
         }
       ]
     }

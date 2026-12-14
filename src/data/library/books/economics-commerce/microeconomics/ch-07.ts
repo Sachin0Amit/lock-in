@@ -569,7 +569,7 @@ const lesson2: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Cournot competition',
-      text: 'A market is said to operate under **Cournot competition** if each firm independently chooses an output quantity, treats the rival quantity as fixed, and sells at whatever price clears total output. Thus, each firm maximizes $\pi_i = (120 - q_1 - q_2) q_i$ over its own quantity alone.',
+      text: 'A market is said to operate under **Cournot competition** if each firm independently chooses an output quantity, treats the rival quantity as fixed, and sells at whatever price clears total output. Thus, each firm maximizes $\\pi_i = (120 - q_1 - q_2) q_i$ over its own quantity alone.',
     },
     {
       kind: 'para',
@@ -1171,7 +1171,7 @@ const lesson3: Lesson = {
     { kind: 'heading', text: 'From Simultaneous Moves to a Sequence' },
     {
       kind: 'para',
-      text: 'In Lesson 7.2 the duopolists chose quantities at the same moment: neither could react to the other, so each maximised profit against a belief that had to be correct in equilibrium. On $P = 120 - Q$ with zero costs, the Cournot game left each firm selling 40 units at a price of 40, for a profit of $40 \times 40 = 1600$ each.',
+      text: 'In Lesson 7.2 the duopolists chose quantities at the same moment: neither could react to the other, so each maximised profit against a belief that had to be correct in equilibrium. On $P = 120 - Q$ with zero costs, the Cournot game left each firm selling 40 units at a price of 40, for a profit of $40 \\times 40 = 1600$ each.',
     },
     {
       kind: 'para',

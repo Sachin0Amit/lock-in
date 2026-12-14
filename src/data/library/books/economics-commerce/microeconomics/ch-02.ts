@@ -497,7 +497,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The extraction is a loop over the machinery of Lesson 2.1, so the fixed and moving parts deserve exact names. Fixed throughout this lesson: the utility function $U = F \cdot E$, an income of ₹1,000, and an entertainment price of ₹50. Moving: the food price $P_F$, set successively to ₹100, ₹80, ₹50, ₹40 and ₹25. Nothing else is touched. Economists compress that sentence into **ceteris paribus** — all else equal — and the phrase is doing real work here, as the closing section insists.',
+      text: 'The extraction is a loop over the machinery of Lesson 2.1, so the fixed and moving parts deserve exact names. Fixed throughout this lesson: the utility function $U = F \\cdot E$, an income of ₹1,000, and an entertainment price of ₹50. Moving: the food price $P_F$, set successively to ₹100, ₹80, ₹50, ₹40 and ₹25. Nothing else is touched. Economists compress that sentence into **ceteris paribus** — all else equal — and the phrase is doing real work here, as the closing section insists.',
     },
     {
       kind: 'list',
@@ -519,26 +519,26 @@ const lesson2: Lesson = {
     { kind: 'heading', text: 'Five Prices, Five Optima' },
     {
       kind: 'para',
-      text: 'The standing example carries over untouched. The consumer maximises $U = F \cdot E$ over food $F$ and entertainment $E$, so the marginal utilities are $MU_F = E$ and $MU_E = F$. The tangency condition sets the marginal rate of substitution equal to the price ratio, which here reads $E/F = P_F/P_E$. Together with the budget line $P_F F + P_E E = M$, that is the whole toolkit: two equations, two unknowns, at every price.',
+      text: 'The standing example carries over untouched. The consumer maximises $U = F \\cdot E$ over food $F$ and entertainment $E$, so the marginal utilities are $MU_F = E$ and $MU_E = F$. The tangency condition sets the marginal rate of substitution equal to the price ratio, which here reads $E/F = P_F/P_E$. Together with the budget line $P_F F + P_E E = M$, that is the whole toolkit: two equations, two unknowns, at every price.',
     },
     {
       kind: 'derivation',
       title: 'The Tangency Condition For The Standing Example',
-      statement: 'Recover, from the marginal utilities of $U = F \cdot E$, the single condition that pins the optimum at any food price.',
+      statement: 'Recover, from the marginal utilities of $U = F \\cdot E$, the single condition that pins the optimum at any food price.',
       steps: [
         {
           label: 'Write the marginal utilities',
-          formula: 'MU_F = E \quad \text{and} \quad MU_E = F',
+          formula: 'MU_F = E \\quad \\text{and} \\quad MU_E = F',
           explanation: 'differentiate the utility function with respect to each good in turn.',
         },
         {
           label: 'Set the MRS equal to the price ratio',
-          formula: '\frac{MU_F}{MU_E} = \frac{P_F}{P_E}',
+          formula: '\\frac{MU_F}{MU_E} = \\frac{P_F}{P_E}',
           explanation: 'at the tangency the indifference curve and the budget line share a slope, the condition Lesson 2.1 established.',
         },
         {
           label: 'Substitute the marginal utilities',
-          formula: '\frac{E}{F} = \frac{P_F}{P_E}',
+          formula: '\\frac{E}{F} = \\frac{P_F}{P_E}',
           explanation: 'the condition the extraction uses at every price; with $P_E = 50$ it becomes $E/F = P_F/50$.',
         },
       ],
@@ -552,10 +552,10 @@ const lesson2: Lesson = {
       kind: 'example',
       title: 'Extract the optimum when the price of food is ₹80',
       steps: [
-        'Setup: $U = F \cdot E$, $M = 1000$, $P_E = 50$ and $P_F = 80$; tangency gives $E/F = 80/50 = 1.6$.',
+        'Setup: $U = F \\cdot E$, $M = 1000$, $P_E = 50$ and $P_F = 80$; tangency gives $E/F = 80/50 = 1.6$.',
         'So $E = 1.6F$; put this into the budget line $80F + 50E = 1000$.',
         'Now $80F + 50(1.6F) = 80F + 80F = 160F = 1000$.',
-        'Hence $F = 6.25$, and $E = 1.6 \times 6.25 = 10$: the bundle $(6.25,\ 10)$.',
+        'Hence $F = 6.25$, and $E = 1.6 \\times 6.25 = 10$: the bundle $(6.25,\ 10)$.',
       ],
       answer: 'F = 6.25 units of food and E = 10 units of entertainment.',
     },
@@ -565,8 +565,8 @@ const lesson2: Lesson = {
       steps: [
         'Setup: tangency gives $E/F = 40/50 = 0.8$, so $E = 0.8F$.',
         'Put this into the budget line: $40F + 50(0.8F) = 40F + 40F = 80F = 1000$.',
-        'Hence $F = 12.5$, and $E = 0.8 \times 12.5 = 10$.',
-        'Check the budget: $40 \times 12.5 + 50 \times 10 = 500 + 500 = 1000$ ✓.',
+        'Hence $F = 12.5$, and $E = 0.8 \\times 12.5 = 10$.',
+        'Check the budget: $40 \\times 12.5 + 50 \\times 10 = 500 + 500 = 1000$ ✓.',
       ],
       answer: 'F = 12.5 units of food and E = 10 units of entertainment.',
     },
@@ -631,16 +631,16 @@ const lesson2: Lesson = {
     {
       kind: 'derivation',
       title: 'The Demand Function For Food Under The Standing Utility',
-      statement: 'For $U = F \cdot E$ with income $M$ and prices $P_F$ and $P_E$, derive the optimal food purchase as a function of the food price alone.',
+      statement: 'For $U = F \\cdot E$ with income $M$ and prices $P_F$ and $P_E$, derive the optimal food purchase as a function of the food price alone.',
       steps: [
         {
           label: 'Write the tangency condition',
-          formula: 'E = \frac{P_F}{P_E} F',
+          formula: 'E = \\frac{P_F}{P_E} F',
           explanation: 'the optimum condition of Lesson 2.1, rearranged to express entertainment in terms of food.',
         },
         {
           label: 'Substitute into the budget line',
-          formula: 'P_F F + P_E \cdot \frac{P_F}{P_E} F = M',
+          formula: 'P_F F + P_E \\cdot \\frac{P_F}{P_E} F = M',
           explanation: 'entertainment is eliminated; the second term sheds its $P_E$ and becomes $P_F F$.',
         },
         {
@@ -650,12 +650,12 @@ const lesson2: Lesson = {
         },
         {
           label: 'Solve for food',
-          formula: 'F^{*} = \frac{M}{2 P_F}',
+          formula: 'F^{*} = \\frac{M}{2 P_F}',
           explanation: 'optimal quantity as a function of the good\'s own price — the individual demand function.',
         },
         {
           label: 'Swap the roles for entertainment',
-          formula: 'E^{*} = \frac{M}{2 P_E}',
+          formula: 'E^{*} = \\frac{M}{2 P_E}',
           explanation: 'the same steps with the goods exchanged explain the constant final column of the table.',
         },
       ],
@@ -663,13 +663,13 @@ const lesson2: Lesson = {
     },
     {
       kind: 'equation',
-      latex: 'F^{*} = \frac{M}{2 P_F}',
+      latex: 'F^{*} = \\frac{M}{2 P_F}',
       note: 'the individual demand function for food under U = F·E: money income over twice the good\'s own price.',
     },
     {
       kind: 'formula',
       name: 'Demand under U = F·E',
-      latex: 'F^{*} = \frac{M}{2 P_F}',
+      latex: 'F^{*} = \\frac{M}{2 P_F}',
       note: 'Symmetric Cobb-Douglas demands: half of income goes to each good, so quantity equals income over twice the own price.',
     },
     {
@@ -690,13 +690,13 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The companion result $E^{*} = M/(2P_E) = 1000/100 = 10$ names the force behind the flat price-consumption curve: under $U = F \cdot E$ the consumer always splits the budget in half: ₹500 of food and ₹500 of entertainment. The entertainment half is untouched by the food price, so its quantity never moves. The same equal split hands the demand curve its exact shape, as the next callout records.',
+      text: 'The companion result $E^{*} = M/(2P_E) = 1000/100 = 10$ names the force behind the flat price-consumption curve: under $U = F \\cdot E$ the consumer always splits the budget in half: ₹500 of food and ₹500 of entertainment. The entertainment half is untouched by the food price, so its quantity never moves. The same equal split hands the demand curve its exact shape, as the next callout records.',
     },
     {
       kind: 'callout',
       tone: 'insight',
       title: 'A Curve Of Constant Expenditure',
-      text: 'Multiply price by quantity at any of the five points and ₹500 appears: $100 \times 5$, $80 \times 6.25$, $50 \times 10$, $40 \times 12.5$, $25 \times 20$. The extracted curve is a rectangular hyperbola — the path of constant food spending. That is a property of this utility function, not of demand curves in general.',
+      text: 'Multiply price by quantity at any of the five points and ₹500 appears: $100 \\times 5$, $80 \\times 6.25$, $50 \\times 10$, $40 \\times 12.5$, $25 \\times 20$. The extracted curve is a rectangular hyperbola — the path of constant food spending. That is a property of this utility function, not of demand curves in general.',
     },
     { kind: 'heading', text: 'Reading The Curve Both Ways' },
     {
@@ -711,13 +711,13 @@ const lesson2: Lesson = {
     },
     {
       kind: 'equation',
-      latex: 'P_F = \frac{M}{2 F}',
+      latex: 'P_F = \\frac{M}{2 F}',
       note: 'inverse demand for the standing consumer: the rupee price at which F units of food are the tangency choice.',
     },
     {
       kind: 'formula',
       name: 'Inverse demand (standing example)',
-      latex: 'P_F = \frac{500}{F}',
+      latex: 'P_F = \\frac{500}{F}',
       note: 'Price as a function of quantity; the same five table points read from quantity to price.',
     },
     {
@@ -731,7 +731,7 @@ const lesson2: Lesson = {
       items: [
         'At $F = 10$: $P_F = 1000/20 = 50$ — the middle row, ₹50 a unit.',
         'At $F = 20$: $P_F = 1000/40 = 25$ — the last row, ₹25 a unit.',
-        'At $F = 8$, a quantity the table never computed: $P_F = 1000/16 = 62.5$ — ₹62.50 a unit, and the tangency check gives $E = (62.5/50) \times 8 = 10$ once again.',
+        'At $F = 8$, a quantity the table never computed: $P_F = 1000/16 = 62.5$ — ₹62.50 a unit, and the tangency check gives $E = (62.5/50) \\times 8 = 10$ once again.',
       ],
     },
     {
@@ -752,7 +752,7 @@ const lesson2: Lesson = {
       kind: 'callout',
       tone: 'theorem',
       title: 'The Law Of Demand, Computed',
-      text: 'Along the curve extracted from $U = F \cdot E$ with income fixed, a lower food price always goes with a larger quantity of food: $F = 500/P_F$ rises whenever $P_F$ falls. The five computed points show it; the formula guarantees it at every price in between.',
+      text: 'Along the curve extracted from $U = F \\cdot E$ with income fixed, a lower food price always goes with a larger quantity of food: $F = 500/P_F$ rises whenever $P_F$ falls. The five computed points show it; the formula guarantees it at every price in between.',
     },
     {
       kind: 'para',
@@ -782,11 +782,11 @@ const lesson2: Lesson = {
     { kind: 'heading', text: 'What This Curve Is — And What It Is Not' },
     {
       kind: 'para',
-      text: 'The extraction froze three things: the preferences $U = F \cdot E$, the income of ₹1,000, and the entertainment price of ₹50. The demand curve answers one question only — how does the optimal food purchase respond to the food price, all else equal? It is not the answer to what happens if income rises or tastes change. Those are different experiments: they shift or reshape the curve rather than move the consumer along it.',
+      text: 'The extraction froze three things: the preferences $U = F \\cdot E$, the income of ₹1,000, and the entertainment price of ₹50. The demand curve answers one question only — how does the optimal food purchase respond to the food price, all else equal? It is not the answer to what happens if income rises or tastes change. Those are different experiments: they shift or reshape the curve rather than move the consumer along it.',
     },
     {
       kind: 'para',
-      text: 'The formula makes the boundary exact. Raise income to ₹1,200 and the demand function becomes $F = 600/P_F$: at ₹50 the consumer buys 12 units where the old curve said 10 — the whole curve has shifted outward, and reading the new optimum off the old curve is the classic slip. Change preferences to $U = F \cdot E^{2}$ and the equal split breaks: food would claim a third of income, $F = M/(3P_F)$. Same experiment, different frozen background, different shadow.',
+      text: 'The formula makes the boundary exact. Raise income to ₹1,200 and the demand function becomes $F = 600/P_F$: at ₹50 the consumer buys 12 units where the old curve said 10 — the whole curve has shifted outward, and reading the new optimum off the old curve is the classic slip. Change preferences to $U = F \\cdot E^{2}$ and the equal split breaks: food would claim a third of income, $F = M/(3P_F)$. Same experiment, different frozen background, different shadow.',
     },
     {
       kind: 'callout',
@@ -798,7 +798,7 @@ const lesson2: Lesson = {
       kind: 'callout',
       tone: 'exam',
       title: 'Exam-Style Extraction Questions',
-      text: 'University and UGC NET unit 1 papers regularly hand over a utility function, an income and prices, then ask for the demand function or for a pair of demand-curve points. The route is always two moves: write the tangency condition, substitute into the budget line. For $U = F \cdot E$ the answer has the fixed shape $F = M/(2P_F)$; whatever point is claimed, verify it against the tangency ratio and the budget line.',
+      text: 'University and UGC NET unit 1 papers regularly hand over a utility function, an income and prices, then ask for the demand function or for a pair of demand-curve points. The route is always two moves: write the tangency condition, substitute into the budget line. For $U = F \\cdot E$ the answer has the fixed shape $F = M/(2P_F)$; whatever point is claimed, verify it against the tangency ratio and the budget line.',
     },
     {
       kind: 'terms',
@@ -895,16 +895,16 @@ const lesson2: Lesson = {
                 'Substitute into the budget line: $P_F F + P_E(P_F/P_E)F = 2P_F F = M$.',
                 'Hence $F = M/(2P_F) = 800/(2P_F) = 400/P_F$.',
                 'Now, at $P_F = 50$: $F = 400/50 = 8$; at $40$: $F = 10$; at $20$: $F = 20$.',
-                'Check the first: $E = (50/40) \times 8 = 10$ and $50 \times 8 + 40 \times 10 = 400 + 400 = 800$ ✓.',
+                'Check the first: $E = (50/40) \\times 8 = 10$ and $50 \\times 8 + 40 \\times 10 = 400 + 400 = 800$ ✓.',
               ],
               answer: 'F = 400/PF, so 8, 10 and 20 units at ₹50, ₹40 and ₹20.',
             },
             {
               q: 'The standing consumer (U = F·E, income ₹1,000, PE = ₹50) is observed buying 8 units of food. What food price produced this, and how much entertainment is bought?',
               solution: [
-                'Take the inverse demand: $P_F = M/(2F) = 1000/(2 \times 8) = 62.5$, that is ₹62.50.',
-                'Now, tangency at that price: $E/F = 62.5/50 = 1.25$, so $E = 1.25 \times 8 = 10$.',
-                'Check the budget: $62.5 \times 8 + 50 \times 10 = 500 + 500 = 1000$ ✓.',
+                'Take the inverse demand: $P_F = M/(2F) = 1000/(2 \\times 8) = 62.5$, that is ₹62.50.',
+                'Now, tangency at that price: $E/F = 62.5/50 = 1.25$, so $E = 1.25 \\times 8 = 10$.',
+                'Check the budget: $62.5 \\times 8 + 50 \\times 10 = 500 + 500 = 1000$ ✓.',
               ],
               answer: 'PF = ₹62.50, with E = 10 units of entertainment.',
             },
@@ -935,8 +935,8 @@ const lesson2: Lesson = {
               solution: [
                 'Setup: tangency gives $Y/X = P_X/P_Y = 40/30 = 4/3$, so $Y = (4/3)X$.',
                 'Substitute into the budget line: $40X + 30(4/3)X = 40X + 40X = 80X = 1200$.',
-                'Hence $X = 15$ and $Y = (4/3) \times 15 = 20$.',
-                'Check the budget: $40 \times 15 + 30 \times 20 = 600 + 600 = 1200$ ✓.',
+                'Hence $X = 15$ and $Y = (4/3) \\times 15 = 20$.',
+                'Check the budget: $40 \\times 15 + 30 \\times 20 = 600 + 600 = 1200$ ✓.',
               ],
               answer: 'X = 15, Y = 20.',
             },
@@ -955,7 +955,7 @@ const lesson2: Lesson = {
               solution: [
                 'Split the three events. (i) A fall in the good\'s own price is a movement along the curve: $F$ rises from $10$ to $12.5$.',
                 '(ii) A change in income shifts the curve to $F = 600/P_F$; at $₹50$ the quantity rises from $10$ to $12$.',
-                '(iii) For $U = F \cdot E$ the food demand contains no $P_E$ term, so the curve for food is unchanged — though $E$ falls to $1000/120 \approx 8.33$ units.',
+                '(iii) For $U = F \\cdot E$ the food demand contains no $P_E$ term, so the curve for food is unchanged — though $E$ falls to $1000/120 \\approx 8.33$ units.',
                 'Hence only (ii) shifts the curve; (i) slides along it; (iii) leaves it in place.',
               ],
               answer: '(i) movement along the curve; (ii) outward shift to F = 600/PF; (iii) no change in the food curve.',

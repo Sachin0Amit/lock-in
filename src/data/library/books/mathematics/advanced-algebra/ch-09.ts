@@ -2443,7 +2443,7 @@ export const lesson93: Lesson = {
           'Now, conclude: the logarithm at the legal base $b$ is one-one, so equal logarithms certify equal numbers: $a^{\\log_b c} = c^{\\log_b a}$ — proved.',
           'Apply at $(a, b, c) = (2, 3, 5)$: $2^{\\log_3 5} = 5^{\\log_3 2}$ — the two expressions are EQUAL, not merely close; the engine pins both at $2.7606$ (4 dp) with difference below $10^{-15}$.',
           'Hence the identity holds, and the pair $2^{\\log_3 5}$ and $5^{\\log_3 2}$ are the same number — the base and the exponent trade places inside a power without changing its value.',
-        ], answer: 'proved; $2^{\log_3 5} = 5^{\log_3 2} \approx 2.7606$ (difference below 10⁻¹⁵)' },
+        ], answer: 'proved; $2^{\\log_3 5} = 5^{\\log_3 2} \\approx 2.7606$ (difference below 10⁻¹⁵)' },
         { q: 'Prove $\\tfrac{1}{\\log_2 n} + \\tfrac{1}{\\log_3 n} + \\tfrac{1}{\\log_7 n} = \\tfrac{1}{\\log_{42} n}$ for $n > 1$, and verify at $n = 5$ (values to 7 dp).', solution: [
           'Flip each term by the reciprocal law: $\\tfrac{1}{\\log_2 n} = \\log_n 2$, and likewise $\\log_n 3$ and $\\log_n 7$ — three upside-down logarithms become three ordinary ones at the common base $n$.',
           'So, fuse by the product law: $\\log_n 2 + \\log_n 3 + \\log_n 7 = \\log_n(2 \\cdot 3 \\cdot 7) = \\log_n 42$.',
@@ -2474,7 +2474,7 @@ export const lesson93: Lesson = {
           'So, the survivors: numerator $\\log(n+1)$ from the last factor, denominator $\\log 2$ from the first: the product is $\\tfrac{\\log(n+1)}{\\log 2} = \\log_2(n+1)$ — first base, last argument.',
           'Verify at $n = 9$: the product $\\log_2 3 \\cdot \\log_3 4 \\cdots \\log_9 10$ telescopes to $\\log_2 10 = 3.3219281$ (engine, 7 dp; and the formula swept green for every $n = 2, \\ldots, 20$).',
           'Hence $\\prod_{k=2}^{n} \\log_k(k+1) = \\log_2(n+1)$ — the telescoping collapse in general form, with the lesson\'s six-factor chain as the instance at $n = 8$ (there shifted one base up, ending at $\\log_3 9 = 2$).',
-        ], answer: '$\prod_{k=2}^{n} \log_k(k+1) = \log_2(n+1)$; at n = 9 the value is log₂ 10 = 3.3219281' },
+        ], answer: '$\\prod_{k=2}^{n} \\log_k(k+1) = \\log_2(n+1)$; at n = 9 the value is log₂ 10 = 3.3219281' },
       ] },
     ] },
   ],
@@ -3155,7 +3155,7 @@ export const lesson94: Lesson = {
           'Now, exponentiate: $x = 3^{5/3}$, which the engine pins as $6.2402515 \\approx 6.2403$.',
           'Check: $\\log_3(3^{5/3}) = \\tfrac{5}{3}$ and $\\log_9(3^{5/3}) = \\tfrac{5}{6}$; the sum is $\\tfrac{5}{3} + \\tfrac{5}{6} = \\tfrac{5}{2}$ exactly, and the domain $x > 0$ is clear.',
           'Hence $x = 3^{5/3} \\approx 6.2403$.',
-        ], answer: '$x = 3^{5/3} \approx 6.2403$' },
+        ], answer: '$x = 3^{5/3} \\approx 6.2403$' },
       ] },
       { level: 'L3', questions: [
         { q: 'Solve $\\log_{10}(3 - x) = 2\\log_{10}(x + 2)$, showing the domain court in full.', solution: [

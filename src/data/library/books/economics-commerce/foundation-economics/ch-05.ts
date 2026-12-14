@@ -46,7 +46,7 @@ const lesson1: Lesson = {
       kind: 'callout',
       tone: 'definition',
       title: 'Willingness to Pay',
-      text: '**Willingness to pay** is said to be the maximum number of rupees a buyer would sacrifice to obtain one unit of a good. Read top-down, the demand curve is a ranking of buyers from highest value to lowest. Thus, buyer $i$ buys at price $P$ if and only if $WTP_i \ge P$.',
+      text: '**Willingness to pay** is said to be the maximum number of rupees a buyer would sacrifice to obtain one unit of a good. Read top-down, the demand curve is a ranking of buyers from highest value to lowest. Thus, buyer $i$ buys at price $P$ if and only if $WTP_i \\ge P$.',
     },
     {
       kind: 'para',
@@ -69,7 +69,7 @@ const lesson1: Lesson = {
     { kind: 'heading', text: 'Consumer Surplus: Value Minus Payment' },
     {
       kind: 'para',
-      text: 'Consumer surplus is said to be the excess of what buyers would have been willing to pay for the units they buy over what they actually pay. On the diagram it is the area below the demand curve and above the market price, out to the quantity traded. Thus, $CS = \sum (\text{willingness to pay} - \text{price})$ over the units bought. At the ₹60 equilibrium of the standing market, buyers ranked one through twenty pay ₹60 for units worth ₹98 down to ₹60; their combined keep is exactly the wedge of value over payment between the demand line and the price line.',
+      text: 'Consumer surplus is said to be the excess of what buyers would have been willing to pay for the units they buy over what they actually pay. On the diagram it is the area below the demand curve and above the market price, out to the quantity traded. Thus, $CS = \\sum (\\text{willingness to pay} - \\text{price})$ over the units bought. At the ₹60 equilibrium of the standing market, buyers ranked one through twenty pay ₹60 for units worth ₹98 down to ₹60; their combined keep is exactly the wedge of value over payment between the demand line and the price line.',
     },
     {
       kind: 'callout',
@@ -88,7 +88,7 @@ const lesson1: Lesson = {
       steps: [
         {
           label: 'Locate the region',
-          formula: 'CS = \tfrac{1}{2} \times \text{base} \times \text{height}',
+          formula: 'CS = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}',
           explanation: 'the demand curve is a straight line and the price line is horizontal, so the region below demand and above ₹60 is a right-angled triangle.',
         },
         {
@@ -103,11 +103,11 @@ const lesson1: Lesson = {
         },
         {
           label: 'Multiply',
-          formula: 'CS = \tfrac{1}{2} \times 40 \times 20 = 400',
+          formula: 'CS = \\tfrac{1}{2} \\times 40 \\times 20 = 400',
           explanation: 'one half of forty rupees of height times twenty units of base is four hundred rupees of kept value.',
         },
       ],
-      result: 'Consumer surplus on the standing market is $CS = \tfrac{1}{2} \times 40 \times 20 = 400$ rupees.',
+      result: 'Consumer surplus on the standing market is $CS = \\tfrac{1}{2} \\times 40 \\times 20 = 400$ rupees.',
     },
     {
       kind: 'terms',
@@ -124,7 +124,7 @@ const lesson1: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Producer surplus is said to be the excess of the payment a seller actually receives over the least payment that seller would have accepted. On the diagram it is the area above the supply curve and below the market price, out to the quantity traded. Thus, $PS = \sum (\text{price} - \text{marginal cost})$ over the units sold. At ₹60, the twenty sellers ranked cheapest to dearest keep gaps running from ₹38 on the ₹22 unit down to exactly ₹0 on the ₹60 unit — the mirror image of the buyer side, where the gaps ran from ₹38 down to ₹0 as well.',
+      text: 'Producer surplus is said to be the excess of the payment a seller actually receives over the least payment that seller would have accepted. On the diagram it is the area above the supply curve and below the market price, out to the quantity traded. Thus, $PS = \\sum (\\text{price} - \\text{marginal cost})$ over the units sold. At ₹60, the twenty sellers ranked cheapest to dearest keep gaps running from ₹38 on the ₹22 unit down to exactly ₹0 on the ₹60 unit — the mirror image of the buyer side, where the gaps ran from ₹38 down to ₹0 as well.',
     },
     {
       kind: 'callout',
@@ -145,7 +145,7 @@ const lesson1: Lesson = {
       steps: [
         {
           label: 'Locate the region',
-          formula: 'PS = \tfrac{1}{2} \times \text{base} \times \text{height}',
+          formula: 'PS = \\tfrac{1}{2} \\times \\text{base} \\times \\text{height}',
           explanation: 'the region above the straight supply line and below the ₹60 price line is again a right-angled triangle.',
         },
         {
@@ -160,11 +160,11 @@ const lesson1: Lesson = {
         },
         {
           label: 'Multiply',
-          formula: 'PS = \tfrac{1}{2} \times 40 \times 20 = 400',
+          formula: 'PS = \\tfrac{1}{2} \\times 40 \\times 20 = 400',
           explanation: 'one half of forty rupees times twenty units is four hundred rupees of kept value for sellers.',
         },
       ],
-      result: 'Producer surplus on the standing market is $PS = \tfrac{1}{2} \times 40 \times 20 = 400$ rupees.',
+      result: 'Producer surplus on the standing market is $PS = \\tfrac{1}{2} \\times 40 \\times 20 = 400$ rupees.',
     },
     {
       kind: 'example',
@@ -172,8 +172,8 @@ const lesson1: Lesson = {
       steps: [
         'Set up: the whole ledger hangs on the equilibrium, so clear the market first: $150 - 5Q = 30 + Q$ gives $120 = 6Q$, hence $Q^* = 20$ units.',
         'Take the price from either curve: $P^* = 30 + 20 = ₹50$, and check on demand: $150 - 100 = ₹50$.',
-        'Now the buyer triangle: height $150 - 50 = 100$, base 20 units, so $CS = \tfrac{1}{2} \times 100 \times 20 = ₹1{,}000$.',
-        'So the seller triangle: height $50 - 30 = 20$, base 20 units, so $PS = \tfrac{1}{2} \times 20 \times 20 = ₹200$.',
+        'Now the buyer triangle: height $150 - 50 = 100$, base 20 units, so $CS = \\tfrac{1}{2} \\times 100 \\times 20 = ₹1{,}000$.',
+        'So the seller triangle: height $50 - 30 = 20$, base 20 units, so $PS = \\tfrac{1}{2} \\times 20 \\times 20 = ₹200$.',
         'Hence the total: $1{,}000 + 200 = ₹1{,}200$, with buyers keeping five rupees of surplus for every one the sellers keep — the split need not be even.',
       ],
       answer: 'At $P^* = ₹50$ and $Q^* = 20$: CS = ₹1,000, PS = ₹200, TS = ₹1,200.',
@@ -250,8 +250,8 @@ const lesson1: Lesson = {
         },
         {
           label: 'Sum the twenty traded units',
-          formula: '\sum_{k=1}^{20} (80 - 4k) = 20 \times 80 - 4 \times 210',
-          explanation: 'twenty terms of eighty, minus four times the sum $1 + 2 + \cdots + 20 = 210$.',
+          formula: '\\sum_{k=1}^{20} (80 - 4k) = 20 \\times 80 - 4 \\times 210',
+          explanation: 'twenty terms of eighty, minus four times the sum $1 + 2 + \\cdots + 20 = 210$.',
         },
         {
           label: 'Simplify',
@@ -260,13 +260,13 @@ const lesson1: Lesson = {
         },
         {
           label: 'Explain the forty-rupee gap',
-          formula: '\tfrac{1}{2} \times 1 \times 4 = 2',
+          formula: '\\tfrac{1}{2} \\times 1 \\times 4 = 2',
           explanation: 'each coarse step reads value and cost at the left edge of its unit and misses a sliver — a little triangle of base one unit and height four rupees, area ₹2 — and twenty slivers make ₹40.',
         },
         {
           label: 'Halve every unit',
-          formula: '78, 74, 70, \ldots, 2',
-          explanation: 'reading value and cost at the midpoint of each unit makes the staircase sum to exactly the triangle: $20 \times 40 = 800$.',
+          formula: '78, 74, 70, \\ldots, 2',
+          explanation: 'reading value and cost at the midpoint of each unit makes the staircase sum to exactly the triangle: $20 \\times 40 = 800$.',
         },
       ],
       result: 'The left-edge staircase totals $760$ rupees; the midpoint reading and the smooth triangle both give $800$ rupees.',
@@ -320,13 +320,13 @@ const lesson1: Lesson = {
     {
       kind: 'formula',
       name: 'Consumer surplus (linear demand)',
-      latex: 'CS = \tfrac{1}{2} \times (P_{\text{max}} - P^*) \times Q^*',
+      latex: 'CS = \\tfrac{1}{2} \\times (P_{\\text{max}} - P^*) \\times Q^*',
       note: 'the triangle between the demand curve and the price line; P_max is the demand intercept. Valid when the demand line passes through the traded point.',
     },
     {
       kind: 'formula',
       name: 'Producer surplus (linear supply)',
-      latex: 'PS = \tfrac{1}{2} \times (P^* - P_{\text{min}}) \times Q^*',
+      latex: 'PS = \\tfrac{1}{2} \\times (P^* - P_{\\text{min}}) \\times Q^*',
       note: 'the triangle between the price line and the supply curve; P_min is the supply intercept. Valid when the supply line passes through the traded point.',
     },
     {
@@ -535,7 +535,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'equation',
-      latex: 'TS_{\text{policy}} = CS_{\text{policy}} + PS_{\text{policy}} + R_{\text{policy}}',
+      latex: 'TS_{\\text{policy}} = CS_{\\text{policy}} + PS_{\\text{policy}} + R_{\\text{policy}}',
       note: 'the ledger under any policy: R is what the policy hands to a third party — tax revenue in, subsidy cost out.',
     },
     { kind: 'heading', text: 'A Binding Ceiling Through the Ledger' },
@@ -558,7 +558,7 @@ const lesson2: Lesson = {
       steps: [
         {
           label: 'Set up the buyer area',
-          formula: 'CS = \tfrac{1}{2} \times (100 + 70) \times 15 - 50 \times 15',
+          formula: 'CS = \\tfrac{1}{2} \\times (100 + 70) \\times 15 - 50 \\times 15',
           explanation: 'value delivered is the trapezoid under demand from zero to fifteen units; payment is the rectangle of ₹50 on each unit.',
         },
         {
@@ -568,12 +568,12 @@ const lesson2: Lesson = {
         },
         {
           label: 'Set up the seller area',
-          formula: 'PS = \tfrac{1}{2} \times (50 - 20) \times 15',
+          formula: 'PS = \\tfrac{1}{2} \\times (50 - 20) \\times 15',
           explanation: 'the fifteen cheapest units cost from ₹20 up to ₹50, so the surplus above supply and below ₹50 is a triangle of height ₹30.',
         },
         {
           label: 'Evaluate and total',
-          formula: 'PS = 225, \quad TS = 525 + 225 = 750',
+          formula: 'PS = 225, \\quad TS = 525 + 225 = 750',
           explanation: 'the seller triangle is ½ × 30 × 15 = ₹225, and the market total falls to ₹750.',
         },
         {
@@ -586,7 +586,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Check the ledger from both directions. Buyers as a group gain: they pay ₹10 less on each of the fifteen units that still trade — worth ₹150 — and they lose the ₹25 of surplus their side carried on the five dead trades, for a net gain of ₹125, from ₹400 up to ₹525. Sellers lose the ₹150 of price cut plus the ₹25 their side carried on the dead trades: ₹175 in all, from ₹400 down to ₹225. Net, $125 - 175 = -50$, the deadweight loss. Compute it directly instead: the value–cost gap at 15 units is $70 - 50 = ₹20$, shrinking to zero at 20 units, so the lost triangle is $\tfrac{1}{2} \times 5 \times 20 = ₹50$. Two roads, one number — that agreement is the signature of deadweight loss.',
+      text: 'Check the ledger from both directions. Buyers as a group gain: they pay ₹10 less on each of the fifteen units that still trade — worth ₹150 — and they lose the ₹25 of surplus their side carried on the five dead trades, for a net gain of ₹125, from ₹400 up to ₹525. Sellers lose the ₹150 of price cut plus the ₹25 their side carried on the dead trades: ₹175 in all, from ₹400 down to ₹225. Net, $125 - 175 = -50$, the deadweight loss. Compute it directly instead: the value–cost gap at 15 units is $70 - 50 = ₹20$, shrinking to zero at 20 units, so the lost triangle is $\\tfrac{1}{2} \\times 5 \\times 20 = ₹50$. Two roads, one number — that agreement is the signature of deadweight loss.',
     },
     {
       kind: 'callout',
@@ -601,7 +601,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'The arithmetic: $CS = \tfrac{1}{2} \times (100 - 70) \times 15 = ₹225$. On the seller side, the fifteen units cost their sellers $20 \times 15 + 225 = ₹525$ in total — the ₹225 being the rising-cost triangle above the ₹20 base — and they sell for $70 \times 15 = ₹1{,}050$, so $PS = 1050 - 525 = ₹525$. The total is $225 + 525 = ₹750$, and the loss is $800 - 750 = ₹50$ again: the same five units die, carrying the same ₹50 of value over cost.',
+      text: 'The arithmetic: $CS = \\tfrac{1}{2} \\times (100 - 70) \\times 15 = ₹225$. On the seller side, the fifteen units cost their sellers $20 \\times 15 + 225 = ₹525$ in total — the ₹225 being the rising-cost triangle above the ₹20 base — and they sell for $70 \\times 15 = ₹1{,}050$, so $PS = 1050 - 525 = ₹525$. The total is $225 + 525 = ₹750$, and the loss is $800 - 750 = ₹50$ again: the same five units die, carrying the same ₹50 of value over cost.',
     },
     {
       kind: 'figure',
@@ -630,27 +630,27 @@ const lesson2: Lesson = {
       steps: [
         {
           label: 'Set up the buyer triangle',
-          formula: 'CS = \tfrac{1}{2} \times (100 - 65) \times 17.5',
+          formula: 'CS = \\tfrac{1}{2} \\times (100 - 65) \\times 17.5',
           explanation: 'demand passes through the traded point (17.5, 65), so the buyer side is a true triangle: height ₹35 on base 17.5 units.',
         },
         {
           label: 'Evaluate the buyer triangle',
-          formula: 'CS = \tfrac{1}{2} \times 35 \times 17.5 = 306.25',
+          formula: 'CS = \\tfrac{1}{2} \\times 35 \\times 17.5 = 306.25',
           explanation: 'thirty-five rupees of value over payment, averaged over 17.5 units and halved for the triangle.',
         },
         {
           label: 'Set up the seller triangle',
-          formula: 'PS = \tfrac{1}{2} \times (55 - 20) \times 17.5',
+          formula: 'PS = \\tfrac{1}{2} \\times (55 - 20) \\times 17.5',
           explanation: 'supply passes through (17.5, 55): sellers keep ₹55 while their curve rises from ₹20.',
         },
         {
           label: 'Evaluate the seller triangle',
-          formula: 'PS = \tfrac{1}{2} \times 35 \times 17.5 = 306.25',
+          formula: 'PS = \\tfrac{1}{2} \\times 35 \\times 17.5 = 306.25',
           explanation: 'the seller triangle is the mirror of the buyer triangle here.',
         },
         {
           label: 'Count the government column',
-          formula: 'R = 10 \times 17.5 = 175',
+          formula: 'R = 10 \\times 17.5 = 175',
           explanation: 'a rectangle: ₹10 of tax on each of the 17.5 units that still trade.',
         },
         {
@@ -683,13 +683,13 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Deadweight loss is said to be the portion of the free market\'s total surplus that exists under no one\'s ownership once the policy is in place: the surplus of the trades that no longer happen. Thus, $DWL = TS_{\text{free}} - TS_{\text{policy}}$. Here the untraded range runs from 17.5 to 20 units, where the value–cost gap falls from exactly ₹10 to ₹0. The gap triangle is $\tfrac{1}{2} \times 10 \times 2.5 = ₹12.5$ — the height is the wedge, the base the 2.5 units of trade it killed — and it matches the ledger difference $800 - 787.5$ exactly. Two computations, one number: that agreement is the arithmetic signature of deadweight loss.',
+      text: 'Deadweight loss is said to be the portion of the free market\'s total surplus that exists under no one\'s ownership once the policy is in place: the surplus of the trades that no longer happen. Thus, $DWL = TS_{\\text{free}} - TS_{\\text{policy}}$. Here the untraded range runs from 17.5 to 20 units, where the value–cost gap falls from exactly ₹10 to ₹0. The gap triangle is $\\tfrac{1}{2} \\times 10 \\times 2.5 = ₹12.5$ — the height is the wedge, the base the 2.5 units of trade it killed — and it matches the ledger difference $800 - 787.5$ exactly. Two computations, one number: that agreement is the arithmetic signature of deadweight loss.',
     },
     {
       kind: 'callout',
       tone: 'definition',
       title: 'Deadweight Loss',
-      text: '**Deadweight loss** is said to be the surplus destroyed by a policy: the part of the free-market total that ends up in nobody\'s hands, carried by the trades that no longer happen. Thus, $DWL = TS_{\text{free}} - TS_{\text{policy}}$ whenever the free market is the right benchmark.',
+      text: '**Deadweight loss** is said to be the surplus destroyed by a policy: the part of the free-market total that ends up in nobody\'s hands, carried by the trades that no longer happen. Thus, $DWL = TS_{\\text{free}} - TS_{\\text{policy}}$ whenever the free market is the right benchmark.',
     },
     {
       kind: 'para',
@@ -698,7 +698,7 @@ const lesson2: Lesson = {
     { kind: 'heading', text: 'Why the Loss Grows With the Square of the Wedge' },
     {
       kind: 'para',
-      text: 'Now double the tax and watch the arithmetic accelerate. A ₹20 wedge gives $80 - 4Q = 20$, so $Q = 15$ units; buyers pay $100 - 2(15) = ₹70$ and sellers keep $20 + 2(15) = ₹50$. The ledger: $CS = \tfrac{1}{2} \times 30 \times 15 = ₹225$; $PS = \tfrac{1}{2} \times 30 \times 15 = ₹225$; revenue $= 20 \times 15 = ₹300$; total $= 225 + 225 + 300 = ₹750$. The loss: $800 - 750 = ₹50$, the triangle $\tfrac{1}{2} \times 20 \times 5$. Twice the tax, four times the loss — and the figure below draws both triangles to the same scale so you can see the four.',
+      text: 'Now double the tax and watch the arithmetic accelerate. A ₹20 wedge gives $80 - 4Q = 20$, so $Q = 15$ units; buyers pay $100 - 2(15) = ₹70$ and sellers keep $20 + 2(15) = ₹50$. The ledger: $CS = \\tfrac{1}{2} \\times 30 \\times 15 = ₹225$; $PS = \\tfrac{1}{2} \\times 30 \\times 15 = ₹225$; revenue $= 20 \\times 15 = ₹300$; total $= 225 + 225 + 300 = ₹750$. The loss: $800 - 750 = ₹50$, the triangle $\\tfrac{1}{2} \\times 20 \\times 5$. Twice the tax, four times the loss — and the figure below draws both triangles to the same scale so you can see the four.',
     },
     {
       kind: 'figure',
@@ -707,7 +707,7 @@ const lesson2: Lesson = {
     },
     {
       kind: 'para',
-      text: 'Four times is not luck; it is the arithmetic of triangles. The height of the deadweight triangle is the wedge $w$. The base is the quantity the wedge kills: the value–cost gap on this market starts at ₹80 and narrows by ₹4 per unit, so a wedge of $w$ rupees removes $w/4$ units of trade. The area is $\tfrac{1}{2} \times w \times (w/4) = w^2/8$. Double the wedge and the height doubles and the base doubles; $2 \times 2 = 4$. Triple it, as in the second worked example below, and the loss grows ninefold. The comparison table collects both ledgers side by side.',
+      text: 'Four times is not luck; it is the arithmetic of triangles. The height of the deadweight triangle is the wedge $w$. The base is the quantity the wedge kills: the value–cost gap on this market starts at ₹80 and narrows by ₹4 per unit, so a wedge of $w$ rupees removes $w/4$ units of trade. The area is $\\tfrac{1}{2} \\times w \\times (w/4) = w^2/8$. Double the wedge and the height doubles and the base doubles; $2 \\times 2 = 4$. Triple it, as in the second worked example below, and the loss grows ninefold. The comparison table collects both ledgers side by side.',
     },
     {
       kind: 'derivation',
@@ -716,27 +716,27 @@ const lesson2: Lesson = {
       steps: [
         {
           label: 'Find the traded quantity',
-          formula: '80 - 4Q = w \;\Rightarrow\; Q = 20 - \tfrac{w}{4}',
+          formula: '80 - 4Q = w \;\\Rightarrow\; Q = 20 - \\tfrac{w}{4}',
           explanation: 'the value–cost gap starts at ₹80 and narrows ₹4 per unit; trade stops where the gap has fallen to the wedge.',
         },
         {
           label: 'Measure the untraded range',
-          formula: '\Delta Q = 20 - Q = \tfrac{w}{4}',
+          formula: '\\Delta Q = 20 - Q = \\tfrac{w}{4}',
           explanation: 'this is the base of the deadweight triangle.',
         },
         {
           label: 'Compute the triangle',
-          formula: 'DWL = \tfrac{1}{2} \times w \times \tfrac{w}{4}',
+          formula: 'DWL = \\tfrac{1}{2} \\times w \\times \\tfrac{w}{4}',
           explanation: 'the height is the wedge and the base is the quantity it removed.',
         },
         {
           label: 'State the law',
-          formula: 'DWL = \tfrac{w^2}{8}',
+          formula: 'DWL = \\tfrac{w^2}{8}',
           explanation: 'the loss is the square of the wedge over eight — on this market, with its ₹4-per-unit narrowing.',
         },
         {
           label: 'Check both cases',
-          formula: 'w = 10 \Rightarrow 12.5, \quad w = 20 \Rightarrow 50',
+          formula: 'w = 10 \\Rightarrow 12.5, \\quad w = 20 \\Rightarrow 50',
           explanation: 'one hundred over eight and four hundred over eight, matching both ledgers above.',
         },
       ],
@@ -763,10 +763,10 @@ const lesson2: Lesson = {
       steps: [
         'Set up: a subsidy is a wedge pointing the other way — sellers receive the buyers\' price plus ₹10 — so the gap must be $-10$: $80 - 4Q = -10$ gives $Q = 22.5$ units.',
         'Take the prices: buyers pay $100 - 2(22.5) = ₹55$ and sellers receive $55 + 10 = ₹65$ (check: $20 + 2(22.5) = ₹65$).',
-        'Now $CS = \tfrac{1}{2} \times (100 - 55) \times 22.5 = \tfrac{1}{2} \times 45 \times 22.5 = ₹506.25$.',
-        'So $PS = \tfrac{1}{2} \times (65 - 20) \times 22.5 = ₹506.25$.',
-        'Count the government column, negative this time: $-10 \times 22.5 = -₹225$.',
-        'Hence $TS = 506.25 + 506.25 - 225 = ₹787.5$ against ₹800: a deadweight loss of $₹12.5 = \tfrac{1}{2} \times 10 \times 2.5$ — the mirror image of the tax. Units 20 to 22.5 now trade even though they cost more than they are worth.',
+        'Now $CS = \\tfrac{1}{2} \\times (100 - 55) \\times 22.5 = \\tfrac{1}{2} \\times 45 \\times 22.5 = ₹506.25$.',
+        'So $PS = \\tfrac{1}{2} \\times (65 - 20) \\times 22.5 = ₹506.25$.',
+        'Count the government column, negative this time: $-10 \\times 22.5 = -₹225$.',
+        'Hence $TS = 506.25 + 506.25 - 225 = ₹787.5$ against ₹800: a deadweight loss of $₹12.5 = \\tfrac{1}{2} \\times 10 \\times 2.5$ — the mirror image of the tax. Units 20 to 22.5 now trade even though they cost more than they are worth.',
       ],
       answer: 'Buyers pay ₹55, sellers receive ₹65, Q = 22.5 units, and the subsidy burns the same ₹12.5 as the tax.',
     },
@@ -776,8 +776,8 @@ const lesson2: Lesson = {
       steps: [
         'Take the square law first: $w = 30$ should lose $30^2/8 = ₹112.5$.',
         'Now compute: $80 - 4Q = 30$ gives $Q = 12.5$ units; buyers pay $100 - 2(12.5) = ₹75$ and sellers keep $20 + 2(12.5) = ₹45$.',
-        'Check the direct triangle: $\tfrac{1}{2} \times 30 \times (20 - 12.5) = \tfrac{1}{2} \times 30 \times 7.5 = ₹112.5$, matching the prediction.',
-        'So the full ledger: $CS = \tfrac{1}{2} \times 25 \times 12.5 = ₹156.25$; $PS = ₹156.25$; revenue $= 30 \times 12.5 = ₹375$; total $= 687.5$; loss $= 800 - 687.5 = ₹112.5$.',
+        'Check the direct triangle: $\\tfrac{1}{2} \\times 30 \\times (20 - 12.5) = \\tfrac{1}{2} \\times 30 \\times 7.5 = ₹112.5$, matching the prediction.',
+        'So the full ledger: $CS = \\tfrac{1}{2} \\times 25 \\times 12.5 = ₹156.25$; $PS = ₹156.25$; revenue $= 30 \\times 12.5 = ₹375$; total $= 687.5$; loss $= 800 - 687.5 = ₹112.5$.',
         'Hence tripling the ₹10 wedge makes the loss nine times larger — the square law in action.',
       ],
       answer: 'Q = 12.5 units, buyers ₹75, sellers ₹45, revenue ₹375, and DWL = ₹112.5 — nine times the ₹10 tax\'s loss.',
@@ -786,7 +786,7 @@ const lesson2: Lesson = {
       kind: 'callout',
       tone: 'insight',
       title: 'Why Broad and Low Beats Narrow and High',
-      text: 'The square law is the first-pass logic behind a rule of thumb in public finance: a small tax on a large base destroys far less than a large tax on a small base, because the loss rides the square of each wedge. On this market a ₹10 tax costs ₹12.5, while two separate ₹5 taxes would cost $2 \times 25/8 = ₹6.25$ across their own markets. Public Economics sharpens the claim properly; the square is the reason it points that way.',
+      text: 'The square law is the first-pass logic behind a rule of thumb in public finance: a small tax on a large base destroys far less than a large tax on a small base, because the loss rides the square of each wedge. On this market a ₹10 tax costs ₹12.5, while two separate ₹5 taxes would cost $2 \\times 25/8 = ₹6.25$ across their own markets. Public Economics sharpens the claim properly; the square is the reason it points that way.',
     },
     { kind: 'heading', text: 'The Honesty Clause' },
     {
@@ -818,25 +818,25 @@ const lesson2: Lesson = {
     {
       kind: 'formula',
       name: 'Deadweight loss of a wedge',
-      latex: 'DWL = \tfrac{1}{2} \times w \times (Q^* - Q_w)',
+      latex: 'DWL = \\tfrac{1}{2} \\times w \\times (Q^* - Q_w)',
       note: 'the triangle between the curves over the untraded range: height is the wedge, base is the quantity it removes.',
     },
     {
       kind: 'formula',
       name: 'Wedge square law (standing market)',
-      latex: 'DWL = \tfrac{w^2}{8}',
+      latex: 'DWL = \\tfrac{w^2}{8}',
       note: 'the standing market loses w² over 8 rupees to any wedge of ₹w: check 10 → 12.5 and 20 → 50.',
     },
     {
       kind: 'formula',
       name: 'Price-control loss (standing market)',
-      latex: 'DWL = \tfrac{d^2}{2}',
+      latex: 'DWL = \\tfrac{d^2}{2}',
       note: 'under best-case rationing, a ceiling or floor set ₹d from the ₹60 equilibrium costs d² over 2: ₹10 away loses ₹50, ₹30 away loses ₹450.',
     },
     {
       kind: 'formula',
       name: 'Total surplus with a tax',
-      latex: 'TS = CS + PS + t \times Q_t',
+      latex: 'TS = CS + PS + t \\times Q_t',
       note: 'government revenue stays inside the total; only the deadweight triangle leaves the ledger.',
     },
     {

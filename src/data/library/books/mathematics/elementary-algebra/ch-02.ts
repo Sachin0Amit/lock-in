@@ -732,7 +732,7 @@ export const chapter02: Chapter = {
           latex: 'a^{-n} = \\frac{1}{a^{n}} \\qquad (a \\neq 0, \\; n = 1, 2, 3, \\ldots)',
           note: 'the negative exponent is not a sign — it is an instruction to reciprocate; $2^{-3} = 1/8$ finally says what $2^{2}/2^{5}$ computed',
         },
-        { kind: 'para', text: 'The reading skill matters more than the symbol: $2^{-3} = 1/2^{3} = 1/8$ — the negative exponent does **not** make the value negative (that misread gives $-8$; the true value is a positive $	frac{1}{8}$). The exponent’s sign says which *side of the fraction bar* the copying happens on, nothing about the value’s sign. And the sign law of Lesson 2.1 rides straight through the bar: $(-2)^{-2} = 1/(-2)^{2} = 1/4$ (even exponent forgives), $(-2)^{-3} = 1/(-2)^{3} = -	frac{1}{8}$ (odd exponent keeps the sign).' },
+        { kind: 'para', text: 'The reading skill matters more than the symbol: $2^{-3} = 1/2^{3} = 1/8$ — the negative exponent does **not** make the value negative (that misread gives $-8$; the true value is a positive $\\tfrac{1}{8}$). The exponent’s sign says which *side of the fraction bar* the copying happens on, nothing about the value’s sign. And the sign law of Lesson 2.1 rides straight through the bar: $(-2)^{-2} = 1/(-2)^{2} = 1/4$ (even exponent forgives), $(-2)^{-3} = 1/(-2)^{3} = -\\tfrac{1}{8}$ (odd exponent keeps the sign).' },
         {
           kind: 'example',
           title: 'Simplify x⁵/x⁹ (x ≠ 0), then verify at x = 2 — the case Lesson 2.1 had to refuse',

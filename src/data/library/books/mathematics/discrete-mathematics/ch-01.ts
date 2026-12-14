@@ -970,27 +970,27 @@ export const lessonDm101: Lesson = {
       steps: [
         {
           label: 'Count the empty string',
-          formula: 'n = 0: \quad \text{exactly one pattern} \; (= 2^{0} = 1)',
+          formula: 'n = 0: \\quad \\text{exactly one pattern} \; (= 2^{0} = 1)',
           explanation: 'With no bits chosen there is nothing to vary: the single pattern is the empty string. The census starts at one — the bar of height almost nothing at n = 0 in Figure F5.',
         },
         {
           label: 'Every string has two children',
-          formula: 's \;\mapsto\; s0, \quad s \;\mapsto\; s1',
+          formula: 's \;\\mapsto\; s0, \\quad s \;\\mapsto\; s1',
           explanation: 'Append one bit to an existing string s: the new bit is 0 or 1, and nothing else — the alphabet has exactly two symbols, so exactly two children exist, and no two parents share a child (the parent is the child minus its last bit, recoverable).',
         },
         {
           label: 'The census doubles',
-          formula: '\text{count}(n + 1) = 2 \times \text{count}(n)',
+          formula: '\\text{count}(n + 1) = 2 \\times \\text{count}(n)',
           explanation: 'Every pattern of length n spawns exactly two of length n + 1, and every pattern of length n + 1 arises from exactly one parent — so the next census is exactly twice the last. Doubling is not a habit the numbers happen to have; it is structural.',
         },
         {
           label: 'Run the ladder',
-          formula: '2^{0}, 2^{1}, 2^{2}, \ldots, 2^{10} = 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024',
+          formula: '2^{0}, 2^{1}, 2^{2}, \\ldots, 2^{10} = 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024',
           explanation: 'Starting at one and doubling ten times gives the engine-pinned census: 1, 2, 4, 8, 16, 32, 64, 128, 256, 512, 1024 — every value verified before this lesson existed, every value double its left neighbour.',
         },
         {
           label: 'The two milestones',
-          formula: '2^{8} = 256 \;\text{(the byte)}, \qquad 2^{10} = 1024 \;\text{(ten bits)}',
+          formula: '2^{8} = 256 \;\\text{(the byte)}, \\qquad 2^{10} = 1024 \;\\text{(ten bits)}',
           explanation: 'The byte, eight bits, carries 256 patterns; ten bits carry 1024. These two are the machine’s favourite numbers, and the examination register’s: they are asked as reflexes, and the ladder is how the reflex is built honestly.',
         },
       ],
@@ -1078,7 +1078,7 @@ export const lessonDm101: Lesson = {
     },
     {
       kind: 'equation',
-      latex: 'C(10, 2) = \frac{10 \times 9}{2} = \frac{90}{2} = 45 \text{ handshakes} \tag{1.4}',
+      latex: 'C(10, 2) = \\frac{10 \\times 9}{2} = \\frac{90}{2} = 45 \\text{ handshakes} \\tag{1.4}',
       note: 'The handshake teaser: ten people, each unordered pair shaking once. The ordered count is 10 × 9 = 90; each handshake was counted twice (A-then-B and B-then-A), so the unordered census is 90 ÷ 2 = 45 — C(10,2) = 45, engine-pinned. The same move at six people gives 15; the counting chapters grow the general law.',
     },
     {
@@ -1089,7 +1089,7 @@ export const lessonDm101: Lesson = {
     },
     {
       kind: 'equation',
-      latex: '1 + 2 + \cdots + 100 = \frac{100 \times 101}{2} = 50 \times 101 = 5050, \qquad \text{in general } 1 + 2 + \cdots + n = \frac{n(n+1)}{2} \tag{1.5}',
+      latex: '1 + 2 + \\cdots + 100 = \\frac{100 \\times 101}{2} = 50 \\times 101 = 5050, \\qquad \\text{in general } 1 + 2 + \\cdots + n = \\frac{n(n+1)}{2} \\tag{1.5}',
       note: 'The Gauss pairing: fifty columns each summing to 101 give 50 × 101 = 5050, and the same pairing at general n — n columns each summing to n + 1, halved — gives n(n + 1)/2. Advanced Algebra proved the sum formula as its series ground; the counting chapters will spend it. This lesson pins the witness value and tells the story exactly once.',
     },
     {
@@ -2701,7 +2701,7 @@ export const lessonDm102: Lesson = {
             '16 — the census of binary connectives doubles it once more',
           ],
           answer: 2,
-          explain: 'The row census is a product census: each variable independently takes two truth values, so three variables give $2 \times 2 \times 2 = 8$ rows — option (c), the doubling ladder of Figure F3. Option (a) counts the variables, not the assignments. Option (b) would need the rows to be shared across variables, but assignments are independent — that independence is exactly the multiplication principle at work. Option (d) invents a pairing census that the ladder contradicts: the ladder doubles with each new variable, 2 → 4 → 8, never adding. Option (e) confuses two different censuses: the 16 counts the binary CONNECTIVES (the output columns), while the rows count the INPUT assignments — Figure F7 keeps the two apart.',
+          explain: 'The row census is a product census: each variable independently takes two truth values, so three variables give $2 \\times 2 \\times 2 = 8$ rows — option (c), the doubling ladder of Figure F3. Option (a) counts the variables, not the assignments. Option (b) would need the rows to be shared across variables, but assignments are independent — that independence is exactly the multiplication principle at work. Option (d) invents a pairing census that the ladder contradicts: the ladder doubles with each new variable, 2 → 4 → 8, never adding. Option (e) confuses two different censuses: the 16 counts the binary CONNECTIVES (the output columns), while the rows count the INPUT assignments — Figure F7 keeps the two apart.',
         },
         {
           q: 'The implication p → q is FALSE at exactly one of the four rows. Which?',

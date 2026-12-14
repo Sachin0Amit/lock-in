@@ -610,12 +610,12 @@ export const blocks21c: Block[] = [
           '8 — one output choice per variable: 2³',
           '16 — the two-variable census carries over unchanged',
           '256 — $2^{2^3} = 2^8$: each of the 8 rows independently takes 0 or 1',
-          '64 — $2^{2\cdot 3}$, one bit per variable pair',
+          '64 — $2^{2\\cdot 3}$, one bit per variable pair',
           '65,536 — $2^{2^4}$, the census of four variables',
         ],
         answer: 2,
         explain:
-          'A function is decided row by row: n = 3 gives 2³ = 8 input rows, and each row’s output is an independent 0-or-1 choice, so the count is 2⁸ = 256 — option 2, the pinned census value. Option 0 counts the rows (the domain, 2³) and mistakes them for functions; the row count is the exponent’s inner story, not the answer. Option 1 is n = 2’s census; adding a variable doubles the rows, and doubling the rows squares the count — 16 becomes 256, it does not carry over. Option 3 misreads the structure as $2^{2\cdot 3} = 2^6 = 64$; the true form is 2 raised to $2^3$, a tower, not a product in the exponent. Option 4 is the pinned n = 4 value, $2^{2^4} = 65{,}536$ — one variable too many for the question asked.',
+          'A function is decided row by row: n = 3 gives 2³ = 8 input rows, and each row’s output is an independent 0-or-1 choice, so the count is 2⁸ = 256 — option 2, the pinned census value. Option 0 counts the rows (the domain, 2³) and mistakes them for functions; the row count is the exponent’s inner story, not the answer. Option 1 is n = 2’s census; adding a variable doubles the rows, and doubling the rows squares the count — 16 becomes 256, it does not carry over. Option 3 misreads the structure as $2^{2\\cdot 3} = 2^6 = 64$; the true form is 2 raised to $2^3$, a tower, not a product in the exponent. Option 4 is the pinned n = 4 value, $2^{2^4} = 65{,}536$ — one variable too many for the question asked.',
       },
       {
         q: "Under the discipline NOT > AND > OR, how does the unparenthesized expression x' + yz bind?",
@@ -664,7 +664,7 @@ export const blocks21c: Block[] = [
               'Take the census rule from the lesson: n variables occupy 2ⁿ input rows, and a function is an independent 0-or-1 choice on every row — hence 2 raised to the number of rows.',
               'Now n = 3: rows = 2³ = 8, so functions = 2⁸ = 256.',
               'Now n = 4: rows = 2⁴ = 16, so functions = 2¹⁶ = 65,536.',
-              'So the census ladder reads 4, 16, 256, 65,536 for n = 1, 2, 3, 4 — each new variable doubles the rows and thereby squares the census, since $2^{2\cdot 2^n} = \left(2^{2^n}\right)^2$.',
+              'So the census ladder reads 4, 16, 256, 65,536 for n = 1, 2, 3, 4 — each new variable doubles the rows and thereby squares the census, since $2^{2\\cdot 2^n} = \\left(2^{2^n}\\right)^2$.',
               'Check the squaring rule by hand: from n = 3 to n = 4, 256² = 65,536 ✓ — it agrees with the direct 2¹⁶.',
               'Hence 256 functions of three variables and 65,536 functions of four variables, exactly as pinned.',
             ],

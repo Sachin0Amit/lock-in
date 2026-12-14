@@ -1957,3 +1957,8 @@ docs/research/pf-ch10-wip/*.pdf
 # CHEMISTRY RUN 17 (2026-12-14): physical-chemistry ch.4 open bank — the pin engine + the key census + SPEC_CORE + the kech106 ground (the run-19 wip register pattern)
 !/docs/research/fphys-ch04-wip/
 !/scripts/fphys4_key_census.ts
+
+# MATHS DM RUN 6 PRE-FLIGHT (2026-12-14): the library-wide KaTeX-escape audit gate + the shipped-DM svg dump (standing gates after the fix)
+!/scripts/audit-library-runtime-text.ts
+!/scripts/audit-dm-shipped-svg.ts
+!/scripts/fix-escape-eaten-latex-librarywide.py

@@ -2805,7 +2805,7 @@ export const chapter05: Chapter = {
           kind: 'formula',
           name: 'Fermat’s little theorem',
           latex: 'p \\text{ prime}, \\; p \\nmid a \\;\\Rightarrow\\; a^{p-1} \\equiv 1 \\pmod p \\quad (\\text{equivalently } a^p \\equiv a \\text{ for all } a)',
-          note: 'Fermat’s letter of 18 October 1640 to Frénicle; Euler’s first published proof 1736. The exponent-reduction licence: $2^{100} = 2^{12\cdot 8+4} \equiv 2^{4} \equiv 3 \pmod{13}$; and the reason Lesson 5.3’s unit-digit cycles divide 4.',
+          note: 'Fermat’s letter of 18 October 1640 to Frénicle; Euler’s first published proof 1736. The exponent-reduction licence: $2^{100} = 2^{12\\cdot 8+4} \\equiv 2^{4} \\equiv 3 \\pmod{13}$; and the reason Lesson 5.3’s unit-digit cycles divide 4.',
         },
       ],
     },

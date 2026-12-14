@@ -2160,7 +2160,7 @@ export const blocks93a: Block[] = [
   },
   {
     kind: 'para',
-    text: '**Station 2 — synthesis.** The heart of the flow. RTL is mapped to a *technology-independent netlist*: a plain list of generic gates and registers, deliberately unfinished — no LUTs yet, no fabric, just Boolean logic and state. Here the tool re-derives the equations of chapters 2 and 4 at a scale no K-map can reach. The 9.1 counter is the miniature case: from *if (count == 3’b111) count <= 0; else count <= count + 1;* the tool derives $D_0 = Q_0\'$, $D_1 = Q_1 \oplus Q_0$, $D_2 = Q_2 \oplus (Q_1 \cdot Q_0)$ — the very next-state equations your K-maps produced in 6.4, now inferred from code. Every posedge block infers flip-flops: 6.1’s devices reborn as inference. Behind the station stands its verifier — formal equivalence checking, section 5’s theorem that the netlist is the same machine as the RTL.',
+    text: '**Station 2 — synthesis.** The heart of the flow. RTL is mapped to a *technology-independent netlist*: a plain list of generic gates and registers, deliberately unfinished — no LUTs yet, no fabric, just Boolean logic and state. Here the tool re-derives the equations of chapters 2 and 4 at a scale no K-map can reach. The 9.1 counter is the miniature case: from *if (count == 3’b111) count <= 0; else count <= count + 1;* the tool derives $D_0 = Q_0\'$, $D_1 = Q_1 \\oplus Q_0$, $D_2 = Q_2 \\oplus (Q_1 \\cdot Q_0)$ — the very next-state equations your K-maps produced in 6.4, now inferred from code. Every posedge block infers flip-flops: 6.1’s devices reborn as inference. Behind the station stands its verifier — formal equivalence checking, section 5’s theorem that the netlist is the same machine as the RTL.',
   },
   {
     kind: 'para',
@@ -2336,7 +2336,7 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Read the two functions as the mapper reads them. The sum $s = a \oplus b \oplus c_{\mathrm{in}}$ depends on exactly three inputs — the two operand bits and the incoming carry — so it is one three-input function. The carry-out $c_{\mathrm{out}} = a \cdot b + c_{\mathrm{in}} \cdot (a \oplus b)$ also reads exactly three inputs: it too is one three-input function. Neither needs more than three, so neither needs two LUTs; neither is a constant, so neither needs fewer than one. One bit slice of a ripple-carry adder therefore costs **exactly two 4-LUTs** — one for the sum, one for the carry — with an input pin to spare on each. The fabric also keeps a dedicated carry path beside the general-purpose LUTs for exactly this chain, but the honest census prices the general route: two LUTs, no discount.',
+    text: 'Read the two functions as the mapper reads them. The sum $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ depends on exactly three inputs — the two operand bits and the incoming carry — so it is one three-input function. The carry-out $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$ also reads exactly three inputs: it too is one three-input function. Neither needs more than three, so neither needs two LUTs; neither is a constant, so neither needs fewer than one. One bit slice of a ripple-carry adder therefore costs **exactly two 4-LUTs** — one for the sum, one for the carry — with an input pin to spare on each. The fabric also keeps a dedicated carry path beside the general-purpose LUTs for exactly this chain, but the honest census prices the general route: two LUTs, no discount.',
   },
   {
     kind: 'derivation',
@@ -2370,7 +2370,7 @@ export const blocks93b: Block[] = [
     kind: 'example',
     title: 'Illustration 1. Map one full-adder slice by hand',
     steps: [
-      'Take the full adder of chapter 4 as the mapper meets it: $s = a \oplus b \oplus c_{\mathrm{in}}$ and $c_{\mathrm{out}} = a \cdot b + c_{\mathrm{in}} \cdot (a \oplus b)$, two functions of the same three inputs.',
+      'Take the full adder of chapter 4 as the mapper meets it: $s = a \\oplus b \\oplus c_{\\mathrm{in}}$ and $c_{\\mathrm{out}} = a \\cdot b + c_{\\mathrm{in}} \\cdot (a \\oplus b)$, two functions of the same three inputs.',
       'So fill the sum LUT: its 16 configuration bits hold the truth table of three-input XOR — 000 gives 0, 011 gives 0, 111 gives 1, and so on for all eight rows; the fourth input pin simply never steers.',
       'Now fill the carry LUT: its 16 bits hold the truth table of the majority-style carry — 011, 101, 110, and 111 all give 1, and the other four rows give 0.',
       'Check the bill: two three-input functions, two 4-LUTs, one spare pin each — and zero flip-flops, because an adder slice is pure combinational logic.',
@@ -2380,7 +2380,7 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Now replicate the slice. A 32-bit ripple-carry adder is 32 such slices chained carry to carry, so the LUT bill is $32 \times 2 = 64$ LUTs — and the *carry depth* is 32, because the carry-out of slice i is the carry-in of slice i+1, and the last carry cannot arrive until the 31 before it have. Depth, not LUT count, is what station 6 will price. The small cousin behaves identically in miniature: a 4-bit ripple adder costs $4 \times 2 = 8$ LUTs at a carry depth of 4. Both numbers fall out of the one slice law — an n-bit ripple-carry adder costs $2n$ LUTs and ripples with carry depth $n$: linear cost, linear depth, one law.',
+    text: 'Now replicate the slice. A 32-bit ripple-carry adder is 32 such slices chained carry to carry, so the LUT bill is $32 \\times 2 = 64$ LUTs — and the *carry depth* is 32, because the carry-out of slice i is the carry-in of slice i+1, and the last carry cannot arrive until the 31 before it have. Depth, not LUT count, is what station 6 will price. The small cousin behaves identically in miniature: a 4-bit ripple adder costs $4 \\times 2 = 8$ LUTs at a carry depth of 4. Both numbers fall out of the one slice law — an n-bit ripple-carry adder costs $2n$ LUTs and ripples with carry depth $n$: linear cost, linear depth, one law.',
   },
   {
     kind: 'figure',
@@ -2402,7 +2402,7 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Sequential designs price by a second law, and 6.3’s state-assignment question returns in modern dress: *how many encoding bits?* Our flagship controller has five states — idle, load, count, verify, done — and a binary encoding needs $b = \lceil \log_2 5 \rceil = 3$ state flip-flops, because two flip-flops offer only $2^2 = 4$ codes, one state short, while three offer $2^3 = 8$. Five of those eight codes are visited; three are never reached, and the mapper treats them as don’t-cares — chapter 4’s don’t-care lessons, folded automatically into smaller next-state equations. The one-hot alternative spends a flip-flop per state — 5 flip-flops, no decoding — trading register width for decode logic, the same trade 6.3 set for hand design. Hence the census line: the state register is 3 flip-flops. The next-state *logic* is priced by the mapper from the state table, which is why the honest LUT entry for the controller is a dash: that count depends on the state diagram’s detail, not on the encoding width.',
+    text: 'Sequential designs price by a second law, and 6.3’s state-assignment question returns in modern dress: *how many encoding bits?* Our flagship controller has five states — idle, load, count, verify, done — and a binary encoding needs $b = \\lceil \\log_2 5 \\rceil = 3$ state flip-flops, because two flip-flops offer only $2^2 = 4$ codes, one state short, while three offer $2^3 = 8$. Five of those eight codes are visited; three are never reached, and the mapper treats them as don’t-cares — chapter 4’s don’t-care lessons, folded automatically into smaller next-state equations. The one-hot alternative spends a flip-flop per state — 5 flip-flops, no decoding — trading register width for decode logic, the same trade 6.3 set for hand design. Hence the census line: the state register is 3 flip-flops. The next-state *logic* is priced by the mapper from the state table, which is why the honest LUT entry for the controller is a dash: that count depends on the state diagram’s detail, not on the encoding width.',
   },
   {
     kind: 'para',
@@ -2424,7 +2424,7 @@ export const blocks93b: Block[] = [
     kind: 'callout',
     tone: 'insight',
     title: 'The census habit',
-    text: 'Every number in the census table came from one of four one-line laws: the slice law (2 LUTs per adder bit), the ripple law ($2n$ LUTs at depth $n$), the encoding law ($\lceil \log_2 s \rceil$ flip-flops for s states), and the storage law (n bits, n flip-flops, no LUTs). A designer who prices a design before running the tools reads a synthesis report the way an accountant reads a ledger: the only surprises left are the interesting ones.',
+    text: 'Every number in the census table came from one of four one-line laws: the slice law (2 LUTs per adder bit), the ripple law ($2n$ LUTs at depth $n$), the encoding law ($\\lceil \\log_2 s \\rceil$ flip-flops for s states), and the storage law (n bits, n flip-flops, no LUTs). A designer who prices a design before running the tools reads a synthesis report the way an accountant reads a ledger: the only surprises left are the interesting ones.',
   },
   {
     kind: 'heading',
@@ -2432,7 +2432,7 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Station 6 walks every register-to-register path in the placed, routed design and prices it with real delays; the slowest walk is named the critical path, and the clock must respect it. For the 32-bit ripple flagship the walk is short to describe. The path launches at the operand registers: the clock edge appears at the register output after the clk-to-Q delay of 1.2 ns. It then traverses the carry chain — 32 stages at 0.5 ns per stage, the depth the census promised — arriving at the last slice after $32 \times 0.5 = 16.0$ ns. And it must land: the sum registers require their inputs stable 0.8 ns before the next clock edge, the setup time. The clock period must exceed the total — 7.5’s timing law, now in the mapper’s own numbers.',
+    text: 'Station 6 walks every register-to-register path in the placed, routed design and prices it with real delays; the slowest walk is named the critical path, and the clock must respect it. For the 32-bit ripple flagship the walk is short to describe. The path launches at the operand registers: the clock edge appears at the register output after the clk-to-Q delay of 1.2 ns. It then traverses the carry chain — 32 stages at 0.5 ns per stage, the depth the census promised — arriving at the last slice after $32 \\times 0.5 = 16.0$ ns. And it must land: the sum registers require their inputs stable 0.8 ns before the next clock edge, the setup time. The clock period must exceed the total — 7.5’s timing law, now in the mapper’s own numbers.',
   },
   {
     kind: 'equation',
@@ -2472,8 +2472,8 @@ export const blocks93b: Block[] = [
     title: 'Illustration 2. Price the path, then question it',
     steps: [
       'Take the flagship: 64 LUTs, carry depth 32, launched at 1.2 ns, staged at 0.5 ns, landed at 0.8 ns.',
-      'So sum the budget: $1.2 + 32 \times 0.5 + 0.8 = 18.0$ ns — the period must exceed it, which is to say the frequency must stay below about 55.6 MHz.',
-      'Now check the 4-bit cousin with the same launch and landing: $1.2 + 4 \times 0.5 + 0.8 = 4.0$ ns — the same fixed register overhead wrapped around a quarter of the carry.',
+      'So sum the budget: $1.2 + 32 \\times 0.5 + 0.8 = 18.0$ ns — the period must exceed it, which is to say the frequency must stay below about 55.6 MHz.',
+      'Now check the 4-bit cousin with the same launch and landing: $1.2 + 4 \\times 0.5 + 0.8 = 4.0$ ns — the same fixed register overhead wrapped around a quarter of the carry.',
       'Check the overhead itself: the cousin’s $1.2 + 0.8 = 2.0$ ns is half its whole 4.0 ns budget, but only a ninth of the flagship’s 18.0 ns — depth dominates as n grows.',
       'Hence the ceiling scales with the adder’s *discipline*, not its LUT count: the flagship holds eight times the cousin’s logic but pays four and a half times its budget, because depth grows linearly while the overhead stays fixed.',
     ],
@@ -2481,7 +2481,7 @@ export const blocks93b: Block[] = [
   },
   {
     kind: 'para',
-    text: 'Chapter 4’s cost law chose ripple-carry for its small gate count, and the fabric honours that judgement: 64 LUTs is a modest bill. But the fabric re-prices the other half of the trade, because the timing budget is a *depth* charge, not a logic charge — and ripple’s depth is its discipline. The two classic cures, priced in a sentence each. *Pipelining* registers the middle of the chain: cut the 32-bit carry with a pipeline register after 16 slices and the worst stage becomes $1.2 + 16 \times 0.5 + 0.8 = 10.0$ ns — roughly half the ceiling, bought with 32 more flip-flops and one extra cycle of latency. *Carry-look-ahead* computes blocks of carries in parallel instead of waiting for the ripple: the depth falls from 32 stages to a handful of wide functions, and the LUT bill rises to pay for the width — 4.2’s trade, unchanged since chapter 4, now invoiced in LUTs. In both cures the two laws of this lesson move in opposite directions: the depth falls; the station count does not — the flow runs all seven stations identically either way.',
+    text: 'Chapter 4’s cost law chose ripple-carry for its small gate count, and the fabric honours that judgement: 64 LUTs is a modest bill. But the fabric re-prices the other half of the trade, because the timing budget is a *depth* charge, not a logic charge — and ripple’s depth is its discipline. The two classic cures, priced in a sentence each. *Pipelining* registers the middle of the chain: cut the 32-bit carry with a pipeline register after 16 slices and the worst stage becomes $1.2 + 16 \\times 0.5 + 0.8 = 10.0$ ns — roughly half the ceiling, bought with 32 more flip-flops and one extra cycle of latency. *Carry-look-ahead* computes blocks of carries in parallel instead of waiting for the ripple: the depth falls from 32 stages to a handful of wide functions, and the LUT bill rises to pay for the width — 4.2’s trade, unchanged since chapter 4, now invoiced in LUTs. In both cures the two laws of this lesson move in opposite directions: the depth falls; the station count does not — the flow runs all seven stations identically either way.',
   },
   {
     kind: 'callout',

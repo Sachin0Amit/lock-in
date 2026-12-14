@@ -78,7 +78,7 @@ import type { Chapter, Lesson } from '../../../types'
  * 10 Illustrations incl. the exam-shaped capstone; 4 derivations (the
  * multiplication rule by repetition, the chain by induction, the addition
  * rule by disjoint union + the overlap repair, the complement identity);
- * 5 formula cards; 8 equations \tag 1–8; 2 tables; 10 terms; 13 paras,
+ * 5 formula cards; 8 equations \\tag 1–8; 2 tables; 10 terms; 13 paras,
  * 8 headings, 8 callouts, 1 census list; 8,227 honest words by
  * countLessonWords (pinned by engine check B10). Hosted folds: NONE
  * (verified — no TOC_FOLD_LEDGER entry hosts this title).
@@ -1059,7 +1059,7 @@ function rowTenRampSvg(): string {
  * overcount division, the dictionary-rank ladder); 3 original SVG figures
  * (the vacant-places chain; the overcount division exhibit; the dictionary
  * page) on the vivid palette only; 3 census tables; 10 terms; 4 formula
- * cards; 5 equations \tag 1–5; quiz 5 items, keys [0,1,2,3,1]; exercises 15
+ * cards; 5 equations \\tag 1–5; quiz 5 items, keys [0,1,2,3,1]; exercises 15
  * in sets L1–L6 = 2/2/3/3/3/2 (the Cengage exam typology at L4–L6: Single
  * Correct / Multiple Correct / Numerical Value / Linked Comprehension, all
  * labelled exam-style, all our own designs); prerequisites pinned to the
@@ -1573,7 +1573,7 @@ function dictionaryPageSvg(): string {
  * 4 derivations (bundle, gap, the shift argument, the necklace divide);
  * 3 figures (the shift-rotation wheel, the gap-method table layout, the
  * necklace flip) on the vivid palette only; 2 tables; 10 terms; 6 formula
- * cards; 7 equations \tag 1–7; quiz 5 items, keys [1, 1, 2, 0, 3];
+ * cards; 7 equations \\tag 1–7; quiz 5 items, keys [1, 1, 2, 0, 3];
  * exercises 15 in L1–L6 = 2/2/3/3/3/2; prerequisites pinned to AA 6.3
  * (aa-permutations-the-arrangement-count); sources cengage-m2-07,
  * cengage-jee-style, ncert-math11-ch6-permutations-combinations,
@@ -2852,7 +2852,7 @@ const lesson66: Lesson = {
       'The coefficient arithmetic: $[p^{10}](1-p)^{-3} = \\tbinom{12}{2}$-shaped — precisely $\\tbinom{3+10-1}{10} = \\tbinom{12}{10} = 66$ — minus $[p^{5}](1-p)^{-3} = \\tbinom{7}{5} = 21$.',
       'Hence, $66 - 21 = 45$ solutions — and the engine\u2019s literal enumeration of the triples $(x, y, z)$ with $x \\le 4$ summing to 10 closed at exactly 45 before this number was written.',
     ] },
-    { kind: 'formula', name: 'The series method (the coefficient engine)', latex: '\\#\\{\\text{solutions}\\} = [p^n]\\,\\prod_{\\text{variables}}\\Big(1 + p + \\cdots + p^{\\text{bound}}\\Big), \\qquad [p^r]\\,(1-p)^{-n} = \\binom{n+r-1}{r}', note: 'each variable\u2019s value-set becomes a geometric string; upper bounds truncate the string to $\left(1 - p^{\mathrm{bound}+1}\right)/(1 - p)$; the negative-power law then prices every coefficient.' },
+    { kind: 'formula', name: 'The series method (the coefficient engine)', latex: '\\#\\{\\text{solutions}\\} = [p^n]\\,\\prod_{\\text{variables}}\\Big(1 + p + \\cdots + p^{\\text{bound}}\\Big), \\qquad [p^r]\\,(1-p)^{-n} = \\binom{n+r-1}{r}', note: 'each variable\u2019s value-set becomes a geometric string; upper bounds truncate the string to $\\left(1 - p^{\\mathrm{bound}+1}\\right)/(1 - p)$; the negative-power law then prices every coefficient.' },
     { kind: 'callout', tone: 'insight', title: 'Two engines, one outcome set', text: 'The bars-and-gaps picture, the series product and the literal enumeration all count THE SAME SET of tuples — chapter 1\u2019s cardinality discipline is why they must agree, and the brute-force engine in this lesson\u2019s verify script is the census-machine form of that discipline. When a puzzle admits an upper bound the bars engine cannot wear, the series engine takes over without a new model; when it admits neither, the enumeration itself is the referee. This convergence — several costumes, one count — is the deep habit the whole chapter has been building.' },
 
     { kind: 'heading', text: 'The Principle of Inclusion and Exclusion' },

@@ -985,7 +985,7 @@ export const chapter03: Chapter = {
             },
             {
               term: 'Fundamental theorem of arithmetic',
-              def: 'Every n ≥ 2 factors into primes in exactly one way, order aside: $n = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$. Gauss named it fundamental (1801).',
+              def: 'Every n ≥ 2 factors into primes in exactly one way, order aside: $n = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}$. Gauss named it fundamental (1801).',
             },
             {
               term: 'Factor tree',
@@ -1246,7 +1246,7 @@ export const chapter03: Chapter = {
           kind: 'derivation',
           title: 'The divisor-count formula',
           statement:
-            'If $n = p_1^{a_1} \times p_2^{a_2} \times \cdots \times p_k^{a_k}$ is the prime factorisation, then n has exactly (a₁ + 1)(a₂ + 1)⋯(aₖ + 1) divisors.',
+            'If $n = p_1^{a_1} \\times p_2^{a_2} \\times \\cdots \\times p_k^{a_k}$ is the prime factorisation, then n has exactly (a₁ + 1)(a₂ + 1)⋯(aₖ + 1) divisors.',
           steps: [
             {
               label: 'Every divisor is a choice of exponents',
