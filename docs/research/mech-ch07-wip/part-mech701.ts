@@ -92,13 +92,63 @@ const sec2Blocks: Block[] = [
   { kind: 'para', text: 'Work the witness honestly. A ball is kicked at u = 15 m s⁻¹ and 40°, with g = 9.81 m s⁻². The launch splits to vx0 = 11.490657 and vy0 = 9.641814 m s⁻¹. At t = 0.8 s: x = 11.490657 × 0.8 = 9.192526 m and y = 9.641814 × 0.8 − ½ × 9.81 × 0.64 = 4.574252 m; the velocity has vx = 11.490657 (unchanged — no horizontal force) and vy = 9.641814 − 9.81 × 0.8 = 1.793814 m s⁻¹, so the speed is √(11.490657² + 1.793814²) = 11.629840 m s⁻¹. Note what the frame cannot say: how much of the acceleration is turning the velocity versus changing its size. That question is the n-t frame\u2019s job, and the projectile\u2019s apex will answer it beautifully in section 4.' },
   { kind: 'figure', caption: 'The projectile rectangular read — the parabola of the u = 15 m s⁻¹ at 40° launch, the t = 0.8 s point with its velocity resolved into the unchanged vx = 11.490657 and the decayed vy = 1.793814, apex marked', svg: mech7AF3() },
 ]
-const sec3Blocks: Block[] = []
+const sec3Blocks: Block[] = [
+  { kind: 'heading', text: 'The n-t decomposition: the speed line and the turning line' },
+  { kind: 'para', text: 'Now the frame this lesson exists for. At the particle\u2019s position erect two unit vectors: e\u209c along the velocity (the tangent) and e\u2099 toward the center of curvature (the principal normal, perpendicular to e\u209c). In this frame EVERY acceleration splits into exactly two honest pieces: a\u209c = dv/dt along e\u209c \u2014 the rate at which the SPEED changes \u2014 and a\u2099 = v\u00b2/\u03c1 along e\u2099 \u2014 the cost of TURNING, where \u03c1 is the radius of curvature of the path at that point. The magnitude reassembles as a = \u221a(a\u209c\u00b2 + a\u2099\u00b2), and the angle the resultant makes with the normal satisfies tan \u03b8 = |a\u209c|/a\u2099. No third component can exist: e\u209c and e\u2099 already span the plane of the motion.' },
+  { kind: 'para', text: 'The turning term deserves its own sentence. a\u2099 = v\u00b2/\u03c1 says the sideways acceleration grows with the SQUARE of speed and shrinks with the radius \u2014 double your speed through the same bend and you owe four times the turning acceleration; the same speed through half the radius doubles it. This is why highway curves post advisory speeds by radius class, why a measured skid radius read backwards gives the v\u00b2 = a\u2099\u00b7\u03c1 estimate the accident investigator uses, and why the brake-and-turn world below is the classic exam farm. The kinematics is settled here; the FORCES that deliver these accelerations are the kinetics half, the next chapter\u2019s doorstep.' },
+  { kind: 'example', title: 'The braking car on the 50 m curve', steps: [
+    'State: v = 20 m s\u207b\u00b9, \u03c1 = 50 m, braking a\u209c = \u22123 m s\u207b\u00b2. Find both components and the resultant.',
+    'Split: a\u2099 = v\u00b2/\u03c1 = 20\u00b2/50 = 400/50 = 8 m s\u207b\u00b2 (toward the curve\u2019s center).',
+    'Now, a\u209c = \u22123 m s\u207b\u00b2 (against the motion \u2014 the brake line).',
+    'So, |a| = \u221a(8\u00b2 + 3\u00b2) = \u221a73 = 8.544004 m s\u207b\u00b2.',
+    'Check the lean: the resultant sits atan(3/8) = 20.556045\u00b0 off the normal toward the tangent \u2014 mostly turning, some slowing.',
+    'Hence the tyre must deliver 8 m s\u207b\u00b2 of grip for the turn while spending 3 m s\u207b\u00b2 slowing \u2014 the friction budget is set by the resultant 8.544004.',
+  ], answer: 'a\u2099 = 8 m s\u207b\u00b2, a\u209c = \u22123 m s\u207b\u00b2, |a| = 8.544004 m s\u207b\u00b2 at 20.556045\u00b0 from the normal' },
+  { kind: 'figure', caption: 'The braking car on the 50 m curve \u2014 the resultant 8.544004 m s\u207b\u00b2 drawn true to scale from a\u2099 = 8 (toward the center) and a\u209c = 3 (against the motion), the 20.556045\u00b0 lean marked', svg: mech7AF2() },
+  { kind: 'para', text: 'Re-run the same curve two seconds later and watch the turning cost collapse. The brake has trimmed the speed to v = 20 \u2212 3 \u00d7 2 = 14 m s\u207b\u00b9, and the turning bill falls quadratically: a\u2099 = 14\u00b2/50 = 196/50 = 3.92 m s\u207b\u00b2 \u2014 barely half the 8 it was \u2014 while |a| = \u221a(3.92\u00b2 + 3\u00b2) = 4.936234 m s\u207b\u00b2. The car holds the SAME radius line for less than half the sideways price. This v\u00b2 scaling is the single most exam-farmed fact of the n-t register, and section 4\u2019s special cases are its boundary values.' },
+  { kind: 'figure', caption: 'The turning cost falls with v\u00b2 \u2014 the a\u2099 = v\u00b2/\u03c1 parabola for the 50 m curve with the two witnesses marked: v = 20 costs 8.0, the braked v = 14 costs only 3.92', svg: mech7AF6() },
+]
 
-const sec4Blocks: Block[] = []
-const sec5Blocks: Block[] = []
-const sec6Blocks: Block[] = []
-const termsBlocks: Block[] = []
-const formulaBlocks: Block[] = []
+
+const sec4Blocks: Block[] = [
+  { kind: 'heading', text: 'Special cases: the boundary values of the split' },
+  { kind: 'para', text: 'The n-t split\u2019s two components can each vanish, and reading WHICH one vanishes is a free exam mark. Constant speed (v = const) kills a\u209c = dv/dt outright: every bit of the acceleration is normal, and the motion is uniform circular when the path is a circle \u2014 the v = 8 m s\u207b\u00b9 on \u03c1 = 25 m witness lands on a\u2099 = 64/25 = 2.56 m s\u207b\u00b2 and nothing else. A straight line (\u03c1 \u2192 \u221e) kills a\u2099 = v\u00b2/\u03c1: all acceleration is tangential, pure speed change with zero turning. The projectile\u2019s apex is the loveliest boundary of the three: there vy = 0, so the velocity is horizontal while gravity points straight down \u2014 perpendicular to the motion \u2014 so a\u209c = 0 EXACTLY at the apex and the whole g = 9.81 m s\u207b\u00b2 is the turning term a\u2099.' },
+  { kind: 'para', text: 'Price the apex witness with the W4 numbers. At the apex the speed equals the unchanged horizontal component, vx = 11.490657 m s\u207b\u00b9; the normal acceleration is g itself; so the osculating radius there is \u03c1 = vx\u00b2/g = 11.490657\u00b2/9.81 = 13.459268 m. On the RISE the tangent tilts up, gravity gains a braking (tangential) share and the turning share shrinks; past the apex the shares swap as the fall steepens. One launch, one g, and a continuously re-splitting acceleration \u2014 the rectangular frame saw only the constant \u22129.81 vertical; the n-t frame sees WHERE the split sits at every instant. That is the frame\u2019s whole value proposition.' },
+  { kind: 'figure', caption: 'The special-cases panel \u2014 left: constant speed on a curve, all acceleration normal (2.56 at v = 8, \u03c1 = 25); right: the straight-line seat, all acceleration tangential with a\u2099 = 0', svg: mech7AF5() },
+]
+const sec5Blocks: Block[] = [
+  { kind: 'heading', text: 'Polar components: the machinery frame (r-\u03b8)' },
+  { kind: 'para', text: 'When the guide itself rotates \u2014 a collar sliding along a turning arm, a pin riding a rotating slot, a link pin whose distance from a hub changes \u2014 the honest coordinates are polar: the radial distance r and the angle \u03b8. The velocity splits into v\u1d63 = \u1e63 (the slide along the arm) and v\u03b8 = r\u00b7\u03b8\u0307 (the ride from the arm\u2019s spin); the acceleration splits into four terms, two of which are traps: a\u1d63 = r\u0308 \u2212 r\u00b7\u03b8\u0307\u00b2 and a\u03b8 = r\u00b7\u03b8\u0308 + 2\u00b7\u1e63\u00b7\u03b8\u0307. The \u2212r\u00b7\u03b8\u0307\u00b2 is the centripetal cost of riding at radius r on a spinning frame; the 2\u00b7\u1e63\u00b7\u03b8\u0307 is the CORIOLIS term \u2014 acceleration charged purely because the particle slides across a rotating frame while that frame turns.' },
+  { kind: 'para', text: 'Work the collar witness. The arm spins at a constant \u03b8\u0307 = 4 rad s\u207b\u00b9 (so \u03b8\u0308 = 0) while the collar slides out at constant \u1e63 = 3 m s\u207b\u00b9 (so r\u0308 = 0). At the instant r = 2 m: v\u1d63 = 3 m s\u207b\u00b9, v\u03b8 = 2 \u00d7 4 = 8 m s\u207b\u00b9, speed = \u221a(9 + 64) = \u221a73 = 8.544004 m s\u207b\u00b9, riding at atan(8/3) = 69.443955\u00b0 off the radial. The accelerations: a\u1d63 = 0 \u2212 2 \u00d7 16 = \u221232 m s\u207b\u00b2 (the inward centripetal bill) and a\u03b8 = 0 + 2 \u00d7 3 \u00d7 4 = 24 m s\u207b\u00b2 \u2014 EVERY m s\u207b\u00b2 of it Coriolis. The resultant \u221a(32\u00b2 + 24\u00b2) = 40 m s\u207b\u00b2 is the frame\u2019s honest total, and neither component would have appeared in a rectangular read without pages of chain-rule algebra.' },
+  { kind: 'figure', caption: 'The collar-rod polar frame \u2014 the collar at r = 2 m on the arm spinning at 4 rad s\u207b\u00b9: v\u1d63 = 3 along the arm, v\u03b8 = 8 across it, a\u1d63 = 32 inward, a\u03b8 = 24 (all Coriolis), the resultant 40 drawn true to scale', svg: mech7AF4() },
+]
+const sec6Blocks: Block[] = [
+  { kind: 'heading', text: 'Choosing the frame: an engineer\u2019s decision rule' },
+  { kind: 'para', text: 'Three frames, one particle \u2014 the choice is a design decision, and a wrong frame turns clean physics into algebra soup. Choose RECTANGULAR when the forces come as x/y components or the path is unknown (projectiles, streams, any trajectory you must derive rather than follow). Choose n-t when the PATH is known and the questions live along and across it \u2014 braking on a curve, looping the loop, any \u2018how much grip does this bend cost\u2019 problem; its blind spot is that \u03c1 must be known or computable. Choose POLAR when the geometry itself rotates \u2014 rotating guides, slots, arms, link pins sweeping around hubs; its gift is that r and \u03b8 then follow the constraint directly, and the Coriolis term surfaces automatically instead of hiding in a chain rule.' },
+  { kind: 'para', text: 'Two closing disciplines. First, UNITS: every acceleration here is m s\u207b\u00b2, every speed m s\u207b\u00b9, \u03b8\u0307 in rad s\u207b\u00b9 \u2014 radians carry no unit precisely because they are length ratios, and that is why v\u03b8 = r\u00b7\u03b8\u0307 comes out in m s\u207b\u00b9 without conversion. Second, DIRECTION sanity: a\u2099 ALWAYS points toward the center of curvature (the v\u00b2/\u03c1 form is inherently positive), while a\u209c takes its sign from the speed trend. If your sketch shows a\u2099 pointing away from the turn\u2019s inside, the frame, not the physics, is wrong. The next lesson rides these habits onto whole rigid bodies \u2014 where every point of a link must obey the same kinematic ledger at once.' },
+]
+
+const termsBlocks: Block[] = [
+  { kind: 'terms', items: [
+    { term: 'arc length s', def: 'the distance measured along the path from a fixed datum; its rate ds/dt is the speed' },
+    { term: 'unit tangent e\u209c', def: 'the unit vector along the velocity at the particle\u2019s position; rotates with the path' },
+    { term: 'radius of curvature \u03c1', def: 'the radius of the osculating circle that best fits the path at the point; the turning term a\u2099 = v\u00b2/\u03c1 reads it' },
+    { term: 'tangential acceleration a\u209c', def: 'the dv/dt component \u2014 the rate of change of the SPEED alone' },
+    { term: 'normal acceleration a\u2099', def: 'the v\u00b2/\u03c1 component \u2014 the cost of turning, always toward the center of curvature' },
+    { term: 'Coriolis component', def: 'the 2\u00b7\u1e63\u00b7\u03b8\u0307 term of a\u03b8 \u2014 acceleration charged for sliding across a rotating frame' },
+    { term: 'polar frame (r-\u03b8)', def: 'the coordinate system of radial distance and angle, native to rotating guides' },
+    { term: 'osculating circle', def: 'the instantaneous best-fit circle of the path at a point; its radius is \u03c1 and its center the n-t normal\u2019s target' },
+  ] },
+]
+
+const formulaBlocks: Block[] = [
+  { kind: 'formula', name: 'speed from path', latex: 'v = \\frac{ds}{dt}', note: 'the arc-length clock' },
+  { kind: 'formula', name: 'n-t split', latex: 'a_t = \\frac{dv}{dt}, \\quad a_n = \\frac{v^2}{\\rho}', note: 'the speed line and the turning line' },
+  { kind: 'formula', name: 'resultant in the n-t frame', latex: '|\\mathbf{a}| = \\sqrt{a_t^2 + a_n^2}, \\quad \\tan\\theta = \\frac{|a_t|}{a_n}', note: '\u03b8 measured from the normal' },
+  { kind: 'formula', name: 'polar velocity', latex: 'v_r = \\dot{r}, \\quad v_\\theta = r\\,\\dot{\\theta}', note: 'slide + ride' },
+  { kind: 'formula', name: 'polar acceleration', latex: 'a_r = \\ddot{r} - r\\dot{\\theta}^2, \\quad a_\\theta = r\\ddot{\\theta} + 2\\dot{r}\\dot{\\theta}', note: 'the 2\u00b7\u1e63\u00b7\u03b8\u0307 term is Coriolis' },
+  { kind: 'formula', name: 'projectile apex radius', latex: '\\rho_{\\text{apex}} = \\frac{v_x^2}{g}', note: 'a\u209c = 0 at the apex, a\u2099 = g' },
+]
 const quizBlocks: Block[] = []
 const exerciseBlocks: Block[] = []
 
