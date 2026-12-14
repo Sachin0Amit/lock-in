@@ -3,19 +3,20 @@ import type { Book, Chapter } from '../../../types'
 /**
  * Engineering Mechanics — the first book of the Engineering shelf (Mechanical branch, the shelf’s foundation).
  *
- * STATUS: IN-PROGRESS (ENG RUN 11, 2026-12-14 — chs 1-6 COMPLETE:
+ * STATUS: IN-PROGRESS (ENG RUN 14, 2026-12-15 — chs 1-7 COMPLETE:
  * ch.1 'The Statics Frame' 3/3 (28,410 words); ch.2 'Moments and
  * Rigid-Body Equilibrium' 2/2 (20,068 words); ch.3 'Structural
  * Analysis' 3/3 (31,752 words); ch.4 'Friction and Its Applications'
  * 4/4; ch.5 'Centroids, Centre of Gravity and Moments of Inertia'
- * 4/4 (RUNS 8-9); ch.6 'Virtual Work' CLOSED COMPLETE 3 of 3 THIS
- * RUN — 6.1 'The Principle Stated and First Applied' (mech601,
- * 7,877 words, agent seat), 6.2 'Machines and Linked Bodies by
- * Virtual Work' (mech602, 7,305 words, agent seat), 6.3 'The
- * Potential-Energy Reading' (mech603, 6,152 words, orchestrator-
- * writes after the wave seat died empty twice); pin_check_mech6
- * 39/39 (extended pre-prose this run); verify-eng-mech-ch06 3-seat
- * + CLOSED-Z census green; 4 chapters remain planned).
+ * 4/4 (RUNS 8-9); ch.6 'Virtual Work' 3/3 (21,334 words, RUN 11 +
+ * the RUN 12/13 figure/VLM riders); ch.7 'Kinematics of Particles
+ * and Rigid Bodies' CLOSED COMPLETE 2 of 2 THIS RUN — 7.1 'Curvilinear
+ * Motion and Its Components' (mech701, 6,369 counted words, RUN 13
+ * orchestrator-writes after 5 empty swarm deaths), 7.2 'General Plane
+ * Motion: the Velocity Construction' (mech702, 7,115 counted words,
+ * RUN 14 orchestrator-writes after a 6th empty death); pin_check_mech7
+ * 87/87 (extended pre-prose this run); verify-eng-mech-ch07 52/52;
+ * 3 chapters remain planned).
  *
  * POSITIONING (no-duplication contract): Engineering Mechanics owns the pure mechanics of rigid bodies — equilibrium and plane motion. Strength of Materials grows the deformable body from its statics; Theory of Machines applies its dynamics to links and gears; Lagrange’s equation hands off to the mathematics shelf’s variational arc (Mathematical Methods for Engineering). Physics mechanics belongs to the future Physics shelf (cross-reference when planned).
  *
@@ -38,6 +39,7 @@ import { chapter3 } from './ch-03'
 import { chapter4 } from './ch-04'
 import { chapter5 } from './ch-05'
 import { chapter6 } from './ch-06'
+import { chapter7 } from './ch-07'
 
 const chapters: Chapter[] = [
   chapter1,
@@ -52,19 +54,8 @@ const chapters: Chapter[] = [
 
   chapter6,
 
-  {
-    number: 7,
-    slug: 'kinematics-of-motion',
-    title: 'Kinematics of Particles and Rigid Bodies',
-    summary:
-      'Rectilinear and curvilinear motion in the plane, the n-t and r-theta components, relative motion, and then rigid-body plane motion decomposed into translation, rotation about a fixed axis and general plane motion — the absolute/relative-velocity construction. The mathematics shelf\u2019s calculus and vectors are presupposed and cross-referenced.',
-    status: 'planned',
-    lessons: [],
-    plannedLessons: [
-      'Curvilinear Motion and Its Components',
-      'General Plane Motion: the Velocity Construction',
-    ],
-  },
+  chapter7,
+
   {
     number: 8,
     slug: 'kinetics-force-and-acceleration',
