@@ -837,7 +837,7 @@ const mech6BF2 = (): string => {
   b.push(mech6BTxt(220, 376, 'P = 100 lb', 12, c62.amber, 'middle', '700'))
   /* rope 1 from the crank pin feeds the hoist (schematic) */
   b.push(mech6BLine(230, 294, 470, 206, c62.mid, 1.8, '6 4'))
-  b.push(mech6BTxt(288, 266, 'rope 1 from the crank pin', 11, c62.mid, 'start'))
+  b.push(mech6BTxt(268, 300, 'rope 1 from the crank pin', 11, c62.mid, 'start'))
   /* RIGHT: ceiling, floating pulley, W, and the two rope deltas */
   b.push(mech6BLine(400, 58, 650, 58, c62.ink, 2))
   b.push(mech6BHatch(415, 58, 635, 70, c62.mid, 9))
