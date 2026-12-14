@@ -2,7 +2,8 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-15 02:24:05 (Asia/Kolkata)",  "methodology": {
+  "generated": "2026-12-15 02:38:18 (Asia/Kolkata)",
+  "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
     "lessonStats": "computed live from the chapter data files — this file never hand-edits numbers"
@@ -94431,12 +94432,14 @@
     ],
     "codebase": {
       "srcFilesTracked": 669,
-      "totalLines": 715324,      "byArea": {
+      "totalLines": 715324,
+      "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 670429,        "src/hooks": 214,
+        "src/data/library (content model + books)": 670429,
+        "src/hooks": 214,
         "src/lib": 10669
       },
       "libraryComponents": [
@@ -177545,8 +177548,34 @@
       ]
     },
     {
-      "sha": "f889f874886f283c2dbc038c50cffb10d9cf72c4",
-      "short": "f889f874",
+      "sha": "2a0d24faf0858b9216528eb97012b54c298d1fc6",
+      "short": "2a0d24fa",
+      "date": "2026-12-14 20:54",
+      "message": "ENG RUN 14 P17 fix loop: 32 label re-seatings + 3 arc conversions (37 defects → 3 → 0 on the eng14 harness, the REAL audit-svg-overlaps detector over all 18 svgs) — 701: F1 e-t/e-n re-seats + the osculating circle reborn as an in-canvas arc segment + arc-length label + moral to top, F2 a-n/angle re-seats clear of the curve + angle arc, F3 vx/t-labels off the polyline, F4 a-r off the arm, F5 panel label re-seated, F6 both witnesses re-seated, L2 apex osculating circle re-centered at C=(353.6,576.7) as an arc (the old circle neither kissed the crest nor fit the canvas), L3 arc trimmed to the 300-canvas + a-n re-seat; 702: chord/O/B/A/v_A/v_O/omegaR/0.689348/v_B/v=0/v_c re-seats; ch-07.ts re-assembled FORCE — tsc clean, verifier 52/52",
+      "filesChanged": 3,
+      "insertions": 52,
+      "deletions": 52,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech701.ts",
+          "add": 16,
+          "del": 16
+        },
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech702.ts",
+          "add": 10,
+          "del": 10
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-07.ts",
+          "add": 26,
+          "del": 26
+        }
+      ]
+    },
+    {
+      "sha": "5b5eeecec8b3672717fe5ce2c9c8c0136d4c4ad6",
+      "short": "5b5eeece",
       "date": "2026-12-14 20:50",
       "message": "exam-gap RUN 21 run-end: engineering/thermodynamics ch.3 'Properties of Pure Substances' CLOSED COMPLETE 2 of 2 — slot 7's third visit (step-0 recovered the recycle-rolled .git zero-loss from origin 082aec72; the stale RUN 3 shape superseded by the live pointer) — 3.1 'The Saturation Dome Read Honestly' 7,817w engine 57/57 key [3,0,4,1,4] (the five-region reading card, the 0.1 MPa three-leg journey, the saturation ladder to the critical 373.95 C / 22.064 MPa, the 92.5/7.5 latent split); 3.2 'Quality and the Steam Tables' 8,888w engine 62/62 key [2,4,0,1,2] (the lever rule earned, the x 0.140 tank at h 813.2 EXACT, the interpolation chord +6.02% honesty, the ideal-gas lie +0.52%/+1.56%/x1372, Z census 0.995/0.985/0.943/0.00073 with Zc 0.229) — 16,705 chapter words; the ground COMPUTED from IAPWS-IF97 via the official iapws implementation + Cengel rows cross-checked, the 4th-digit spread priced; pin_check_thermo3 93/93 pre-prose; wave-1 gateway wall (empty x2) ridden by the wave-2 fast-tier relaunch — both seats first-try; assemble_thermo3.py -> ch-03.ts 176,567 chars + book.ts swap (the ASCII-apostrophe splice bug caught + fixed to U+2019); verify-thermo-ch03 33/33 (7-lesson whole-book key distinctness incl.); lint 0, scoped tsc 0, pack 865 (+2 exactly) check PASS, routes 200 x2, coverage 857/857, toc 4023/4023; 3 SVG findings fixed at source — the re-audit + E2E ride next fire first (the dev-OOM wall); gate + fe-ncees registry rows extended with the written ch.3 mapping; pointer -> slot 8 re-derive (DBMS the cs lane's paused book) / fallback slot 3 anatomy ch.4; no token anywhere",
       "filesChanged": 20,
@@ -177651,7 +177680,106 @@
         {
           "path": "tsconfig.thermo-ch03.json",
           "add": 13,
-          "del": 0        }
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "184a792e23d6c60af9871ad77e15a0ecb9fb45b6",
+      "short": "184a792e",
+      "date": "2026-12-14 20:54",
+      "message": "exam-gap RUN 21 post-merge: WORK_INVENTORY regenerated + repacked on the eng RUN 14 line (FIRST-SHIPPED-STANDS rebase: b593864a rebased onto 312e2ef1; the eight shared-ledger conflicts union-resolved on the remote base; PROGRESS rebuilt as origin's tree + examGapRun21 re-applied; the pointer rebuilt origin + my updated/current; book.ts rebuilt origin + the ch.3 swap re-applied; re-gated on the merged tree: verify-thermo-ch03 33/33, scoped tsc 0); no token",
+      "filesChanged": 1,
+      "insertions": 631,
+      "deletions": 39,
+      "files": [
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 631,
+          "del": 39
+        }
+      ]
+    },
+    {
+      "sha": "6b46843985288d28c3c68826b3c96efb63475766",
+      "short": "6b468439",
+      "date": "2026-12-14 20:54",
+      "message": "exam-gap RUN 21 push record — 2a0d24fa..184a792e synced (two mid-fire non-ff rejections ridden by the FIRST-SHIPPED-STANDS rebase; eight shared-ledger conflicts union-resolved; re-gated on the merged line: verify-thermo-ch03 33/33, pack 871 / lib:check PASS; ls-remote == HEAD == 184a792e; no token)",
+      "filesChanged": 1,
+      "insertions": 2,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "WORKLOG.md",
+          "add": 2,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f85fb35deef15ccd2e796e346f3a612cf16bffcb",
+      "short": "f85fb35d",
+      "date": "2026-12-14 21:06",
+      "message": "ENG RUN 14 close: ch.7 CLOSED COMPLETE 2 of 2 (7.2 authored via orchestrator-writes after the 6th empty swarm death — 7,115 words, quiz [0,2,4,1,3], 13 exercises, pin engine 87 GREEN pre-prose; verifier 52/52; assembly + book.ts swap; the P17 fix loop 37→0 incl. the 7.1 apex-circle re-centering; pack v91; served P17 0 x 2 slugs; e2e 90/90) — ledgers + pointer → RUN 15 (ch.8 verify-first ground then both seats whole); run tools force-added per the house convention",
+      "filesChanged": 11,
+      "insertions": 6156,
+      "deletions": 5287,
+      "files": [
+        {
+          "path": "docs/project/DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "docs/project/ENG_AUTHORING_POINTER.json",
+          "add": 3,
+          "del": 3
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5283,
+          "del": 5270
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 13,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 371,
+          "del": 14
+        },
+        {
+          "path": "scripts/assemble_eng7.py",
+          "add": 213,
+          "del": 0
+        },
+        {
+          "path": "scripts/audit-eng-ch7-svg.sh",
+          "add": 47,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-71.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-72.page.js",
+          "add": 48,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-mech-ch7.sh",
+          "add": 93,
+          "del": 0
+        },
+        {
+          "path": "scripts/eng14_svg_harness.ts",
+          "add": 35,
+          "del": 0
+        }
       ]
     }
   ],
@@ -177680,7 +177808,8 @@
       "example": 3333,
       "quiz": 871,
       "exercises": 875,
-      "formula": 2654,      "algorithm": 553,
+      "formula": 2654,
+      "algorithm": 553,
       "glossary": 2,
       "definition": 2
     }
