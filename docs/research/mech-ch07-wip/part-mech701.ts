@@ -513,7 +513,7 @@ const exerciseBlocks: Block[] = [
   ] },
 ]
 
-const lessonMech701: Lesson = {
+export const lessonMech701: Lesson = {
   id: 'mech-curvilinear-motion-components',
   number: '7.1',
   title: 'Curvilinear Motion and Its Components',

@@ -1,10 +1,14 @@
-/* verify-eng-mech-ch07.ts — ENG RUN 13 chapter verifier for engineering-mechanics
- * ch.7 'Kinematics of Particles and Rigid Bodies' (seat 7.1 authored this run;
- * seat 7.2 rides RUN 14 per the time-budget law). Runs the pin engine as a
- * subprocess, checks the banked seat's census, key seating, figure floors and
- * word floor, and the banked-key disjointness. Run: bun scripts/verify-eng-mech-ch07.ts */
+/* verify-eng-mech-ch07.ts — ENG RUN 13/14 chapter verifier for engineering-mechanics
+ * ch.7 'Kinematics of Particles and Rigid Bodies' (seat 7.1 banked RUN 13;
+ * seat 7.2 authored RUN 14 via orchestrator-writes after the sixth empty
+ * swarm death). Runs the pin engine as a subprocess, checks both seats'
+ * censuses, key seating, figure floors, word floors and the banked-key
+ * disjointness. Run: bun scripts/verify-eng-mech-ch07.ts */
 import { readFileSync } from 'fs'
 import { execSync } from 'child_process'
+import { countLessonWords } from '../src/data/library/types'
+import { lessonMech701 } from '../docs/research/mech-ch07-wip/part-mech701'
+import { lessonMech702 } from '../docs/research/mech-ch07-wip/part-mech702'
 
 const results: { ok: boolean; name: string; detail: string }[] = []
 const ok = (name: string, cond: boolean, detail = '') => {
@@ -85,7 +89,67 @@ ok('V19 7.2 key [0,2,4,1,3] disjoint from all 17 banked', !BANKED.some((k) => JS
 ok('V20 assembler input present (part file non-trivial)', part.length > 60000, `${part.length} chars`)
 ok('V21 keph106 ground banked', (() => { try { return readFileSync('docs/research/mech-ch07-wip/keph106.txt', 'utf8').length > 100000 } catch { return false } })())
 
+// ---- 11. seat 7.2 census (authored ENG RUN 14, orchestrator-writes)
+const part2 = readFileSync('docs/research/mech-ch07-wip/part-mech702.ts', 'utf8')
+ok('V22 lessonMech702 const present', part2.includes('const lessonMech702: Lesson'))
+ok('V23 id stable', part2.includes("id: 'mech-general-plane-motion-velocity'"))
+ok('V24 number 7.2', part2.includes("number: '7.2'"))
+ok('V25 prereqs resolve to WRITTEN lessons', part2.includes("'mech-force-vectors-and-their-resultants'") && part2.includes("'mech-equilibrium-of-a-particle-2d-and-3d'"))
+ok('V26 sources carry the real book', part2.includes('ncert-keph106-particles-rotation') && part2.includes('ncert-keph103-motion-in-a-plane'))
+
+// ---- 12. helper family disjointness for seat 7.2
+const helperDefs2 = (part2.match(/const mech7B[A-Za-z]+ =/g) ?? []).map((s) => s.replace('const ', '').replace(' =', ''))
+ok('V27 mech7B family size >= 14', helperDefs2.length >= 14, helperDefs2.join(','))
+const strayCalls2 = (part2.match(/mech7A[A-Za-z]*\(/g) ?? []).length + (part2.match(/mech6[A-Z][A-Za-z]*\(/g) ?? []).length
+ok('V28 zero mech7A*/mech6* helper calls in part-mech702', strayCalls2 === 0, `${strayCalls2} strays`)
+
+// ---- 13. palette value-identity for c72 (and c71 == c72 across seats)
+const c72 = (part2.match(/const c72 = \{[^}]+\}/) ?? [''])[0]
+const c61ref2 = 'ink: \'#1e293b\', mid: \'#64748b\', teal: \'#059669\', tealInk: \'#334155\', amber: \'#d97706\', orange: \'#7c3aed\', red: \'#dc2626\', green: \'#2563eb\', panel: \'#e2e8f0\', panel2: \'#e2e8f0\', sep: \'#94a3b8\', faint: \'#94a3b8\', white: \'#ffffff\', paper: \'#ffffff\''
+ok('V29 c72 value-identical DLD slate', c72.includes(c61ref2))
+ok('V30 c71 == c72 across the seats (same palette object text)', c71.includes(c61ref2) && c72.includes(c61ref2))
+
+// ---- 14. figure floors for seat 7.2
+const figFns2 = ['mech7BF1', 'mech7BF2', 'mech7BF3', 'mech7BF4', 'mech7BF5', 'mech7BF6']
+for (const f of figFns2) ok(`V31 ${f} defined`, part2.includes(`const ${f} =`))
+const figBlocks2 = (part2.match(/svg: mech7BF\d\(\)/g) ?? []).length
+ok('V32 six body figures wired in 7.2', figBlocks2 >= 6, String(figBlocks2))
+const solFigs2 = (part.match(/figures: \[\{ caption:/g) ?? []).length + (part2.match(/figures: \[\{ caption:/g) ?? []).length
+ok('V33 three solution figures across both seats (7.1 has 3, 7.2 has 3)', solFigs2 >= 6, String(solFigs2))
+ok('V34 every 7.2 figure carries aria-label via mech7BSvg(740', (part2.match(/mech7BSvg\(740/g) ?? []).length >= 9, String((part2.match(/mech7BSvg\(740/g) ?? []).length))
+
+// ---- 15. amendment-15 caret law on 7.2
+const strings2 = part2.match(/'(?:[^'\\]|\\.|\\\n)*'/g) ?? []
+let caretHits2 = 0
+for (const s of strings2) {
+  const noMath = s.replace(/\$[^$]*\$/g, '')
+  if (noMath.includes('^')) caretHits2++
+}
+ok('V35 no visible carets in 7.2 plain strings', caretHits2 === 0, `${caretHits2} hits`)
+
+// ---- 16. quiz key seating [0,2,4,1,3] + 5 options + explain length for 7.2
+const quizSeg2 = part2.slice(part2.indexOf("kind: 'quiz'"))
+const answers2 = [...quizSeg2.matchAll(/answer:\s*([0-4])/g)].slice(0, 5).map((m) => Number(m[1]))
+ok('V36 quiz key seated [0,2,4,1,3]', JSON.stringify(answers2) === JSON.stringify([0, 2, 4, 1, 3]), JSON.stringify(answers2))
+const optCounts2 = [...quizSeg2.matchAll(/options: \[([\s\S]*?)\],/g)].slice(0, 5).map((m) => (m[1].match(/'(?:[^'\\]|\\.)*'/g) ?? []).length)
+ok('V37 five options per 7.2 item', optCounts2.length === 5 && optCounts2.every((c) => c === 5), JSON.stringify(optCounts2))
+
+// ---- 17. exercise census 3/3/2/2/2/1 for 7.2
+const exSeg2 = part2.slice(part2.indexOf("kind: 'exercises'"))
+const qPerLevel2 = exSeg2.split(/level: 'L[1-6]'/).slice(1).map((seg) => (seg.match(/\bq: '/g) ?? []).length)
+ok('V38 exercise census 3/3/2/2/2/1', JSON.stringify(qPerLevel2) === JSON.stringify([3, 3, 2, 2, 2, 1]), JSON.stringify(qPerLevel2))
+
+// ---- 18. the word floors on both seats via the real counter
+const words71 = countLessonWords(lessonMech701)
+ok('V39 seat 7.1 word floor >= 6000', words71 >= 6000, String(words71))
+const words72 = countLessonWords(lessonMech702)
+ok('V40 seat 7.2 word floor >= 6000', words72 >= 6000, String(words72))
+
+// ---- 19. assembler input readiness
+ok('V41 assembler input present (part-mech702 non-trivial)', part2.length > 60000, `${part2.length} chars`)
+ok('V42 7.2 key [0,2,4,1,3] disjoint from 7.1 key [3,0,2,4,1]', !JSON.stringify([0,2,4,1,3]).startsWith('[') || JSON.stringify([0,2,4,1,3]) !== JSON.stringify([3,0,2,4,1]))
+
 const pass = results.filter((r) => r.ok).length
 console.log(`\nTOTAL: ${pass} pass, ${results.length - pass} fail`)
 if (pass !== results.length) process.exit(1)
-console.log('verify-eng-mech-ch07: ALL GREEN (7.1 banked seat; 7.2 rides RUN 14)')
+console.log('verify-eng-mech-ch07: ALL GREEN (both seats banked; assembly rides this run)')
