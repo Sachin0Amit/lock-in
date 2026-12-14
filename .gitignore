@@ -1962,3 +1962,9 @@ docs/research/pf-ch10-wip/*.pdf
 !/scripts/audit-library-runtime-text.ts
 !/scripts/audit-dm-shipped-svg.ts
 !/scripts/fix-escape-eaten-latex-librarywide.py
+
+# MATHS DM RUN 6 (2026-12-14): the ch.6 'Graphs' scaffolding bank — master plan, specs, stubs, pins engine, scoped tsconfig (the run-5 wip register pattern)
+!/docs/research/DM_CH06_MASTER_PLAN.md
+!/docs/research/dm-ch06-wip/
+!/scripts/pins_dm6.py
+!/tsconfig.dm-ch06.json
