@@ -140,3 +140,4 @@ gates: lint 0; tsc 0 repo-wide (the 38 baseline retired); pack v2 863 written (+
 research: clat re-verified from the OFFICIAL consortiumofnlus.ac.in CLAT 2027 page (format unchanged: 120 MCQ / 2h / -0.25 / five subjects / 450-word passages); SOURCE_LOG += pol-ch03-ground; registry 65/54.
 ship: ledgers + pointer -> slot 7 engineering/thermodynamics ch.3 'Properties of Pure Substances' (collision check NEGATIVE: eng holds mechanics); WORK_INVENTORY regenerated; .gitignore +run-20 register.
 push: recorded after the run-end push.
+push: clean first try; ls-remote verified ca1ff8e9 == HEAD == remote main; no token anywhere.
