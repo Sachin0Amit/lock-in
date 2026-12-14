@@ -2,7 +2,7 @@
   "project": "LockIn Library",
   "repo": "github.com/Sachin0Amit/lock-in (origin: git@github.com:Sachin0Amit/lock-in.git)",
   "purpose": "Owner directive (2026-11-03): maintain a detailed log/JSON of everything written or worked on. This file is the machine-readable record; docs/project/DETAILED_LOG.md is the human-readable narrative mirror. UPDATE BOTH at every unit ship and every platform change (MASTER_PLAN §2 step 7). Session-by-session narrative lives in WORKLOG.md.",
-  "generated": "2026-12-14 22:20:59 (Asia/Kolkata)",
+  "generated": "2026-12-15 02:24:05 (Asia/Kolkata)",
   "methodology": {
     "wordCount": "countLessonWords() from src/data/library/types.ts — every human-language string in every block (quiz explanations and exercise solutions included; inline $math$ fragments and KaTeX in equations/derivations excluded)",
     "readingMinutes": "words / 200, rounded up, minimum 1",
@@ -44354,7 +44354,7 @@
         "description": "The shelf’s foundation stone: everything mechanical, electrical and civil that follows assumes this book’s discipline. Force vectors and the free-body diagram as the engineer’s first instrument; equilibrium of particles and rigid bodies; moments, couples and force system resultants; structural analysis by trusses (joints and sections), frames and machines; friction with its honest applications — rolling resistance, belt-pulley, brakes, clutches, the screw jack and wedges; centroids, centres of gravity and area moments of inertia; virtual work as the elegant end of statics; then the dynamics arc — plane kinematics of particles and rigid bodies, force and acceleration, work-energy and impulse-momentum (linear and angular), and Lagrange’s equations as the gateway to analytical mechanics. Cross-references Mathematical Methods for Engineering (the vector calculus) and hands off to Strength of Materials (Statics earns its stress) and Theory of Machines (the dynamics of engineered links).",
         "status": "in-progress",
         "chaptersPlanned": 10,
-        "chaptersWritten": 6,
+        "chaptersWritten": 7,
         "chapters": [
           {
             "number": 1,
@@ -45670,14 +45670,142 @@
             "slug": "kinematics-of-motion",
             "title": "Kinematics of Particles and Rigid Bodies",
             "summary": "Rectilinear and curvilinear motion in the plane, the n-t and r-theta components, relative motion, and then rigid-body plane motion decomposed into translation, rotation about a fixed axis and general plane motion — the absolute/relative-velocity construction. The mathematics shelf’s calculus and vectors are presupposed and cross-referenced.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "Curvilinear Motion and Its Components",
-              "General Plane Motion: the Velocity Construction"
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "mech-curvilinear-motion-components",
+                "number": "7.1",
+                "title": "Curvilinear Motion and Its Components",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 6369,
+                "readMins": 32,
+                "concepts": [
+                  "arc length s",
+                  "unit tangent e_t",
+                  "radius of curvature rho",
+                  "tangential acceleration",
+                  "normal acceleration",
+                  "Coriolis component",
+                  "polar components",
+                  "n-t frame"
+                ],
+                "objectives": [
+                  "Read curvilinear motion through path variables: s(t) along the curve, v = ds/dt, and the unit tangent e_t that rotates with the path — a changing direction is a changing velocity even at constant speed",
+                  "Run the rectangular composite honestly: u = 15 m s⁻¹ at 40° with g = 9.81 m s⁻² lands at t = 0.8 s on x = 9.192526 m, y = 4.574252 m, speed 11.629840 m s⁻¹ (vx unchanged, vy decayed to 1.793814)",
+                  "Split any acceleration in the n-t frame: a_t = dv/dt (the speed line) and a_n = v²/ρ (the turning line); the braking car at v = 20 m s⁻¹ on ρ = 50 m with a_t = −3 m s⁻² carries a_n = 8 m s⁻², |a| = 8.544004 m s⁻² at 20.556045° from the normal",
+                  "Read the special cases at a glance: constant speed kills a_t (uniform circle v = 8 on ρ = 25 gives a = 2.56 all-normal), a straight line kills a_n, and the projectile apex is the a_t = 0 instant with a_n = g exactly and ρ = vx²/g = 13.459268 m",
+                  "Price the polar register: v_r = ṙ, v_θ = r·θ̇, a_r = r̈ − r·θ̇², a_θ = r·θ̈ + 2·ṙ·θ̇ — the collar at ṙ = 3 m s⁻¹ on a 4 rad s⁻¹ arm at r = 2 m carries v_θ = 8, a_r = −32, a_θ = +24 (Coriolis 2·ṙ·θ̇ = 24), |a| = 40 m s⁻²",
+                  "Choose the frame before writing equations: n-t for a known path, rectangular for projectile composites, polar for rotating guides and link pins — and know what each frame is blind to"
+                ],
+                "prerequisites": [
+                  "mech-force-vectors-and-their-resultants",
+                  "mech-equilibrium-of-a-particle-2d-and-3d"
+                ],
+                "sources": [
+                  "ncert-keph103-motion-in-a-plane",
+                  "hibbeler-14e-dynamics",
+                  "beer-johnston-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 32,
+                  "callout": 2,
+                  "figure": 6,
+                  "table": 1,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 1,
+                  "insight": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              },
+              {
+                "id": "mech-general-plane-motion-velocity",
+                "number": "7.2",
+                "title": "General Plane Motion: the Velocity Construction",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7115,
+                "readMins": 36,
+                "concepts": [
+                  "rigid body",
+                  "translation",
+                  "rotation about a fixed axis",
+                  "general plane motion",
+                  "relative velocity",
+                  "instantaneous center",
+                  "angular velocity omega",
+                  "rolling without slipping"
+                ],
+                "objectives": [
+                  "Name the three motion species and price each: translation shares one velocity (ω = 0), fixed-axis rotation reads v = ω·r, and general plane motion superposes a carry with a spin through v(P) = v_O + ω × r_OP",
+                  "Run the relative-velocity construction on the crank-slider (r = 0.12 m, l = 0.36 m, ω = 20 rad s⁻¹, θ = 60°): v_A = 2.4 m s⁻¹ with components (−2.078461, 1.2), the constraint closes v_B = −2.440275 m s⁻¹ and ω_AB = 3.481553 rad s⁻¹ clockwise, and the calculus audit dB_x/dθ = −0.122014 reproduces v_B exactly",
+                  "Locate the instantaneous center from two velocity directions and price the whole field by radii: the crank-slider’s IC at (0.404674, 0.700916) m with radii 0.689348 and 0.700916 m returns the same ω_AB = 3.481553 rad s⁻¹ and v_B = 2.440275 m s⁻¹ — the triple consistency",
+                  "Read rolling without slipping as a species: ω = v_c/R locks the spin, the contact IS the instantaneous center, the top moves at 2v_c, and any rim point prices at v_rim(β) = 2ωR·sin(β/2) — 6√2 = 8.485281 m s⁻¹ at β = 90° on the R = 0.4 m, v_c = 6 m s⁻¹ witness",
+                  "Differentiate a frame constraint into a velocity read: the 3-4-5 ladder (x_A = 3, y_B = 4) driven at v_A = 2 m s⁻¹ gives v_B = −1.5 m s⁻¹, ω = 0.5 rad s⁻¹, θ̇ = −0.5 rad s⁻¹ — and the IC at (3, 4) m whose radii ARE the ladder’s legs returns the same numbers",
+                  "Choose the route before computing: relative-velocity when a full vector is known, IC when two directions are visible, constraint differentiation when the frame equation is clean — and audit every construction against |v_B/A| = ω·|r_BA| with v_B/A ⊥ r_BA"
+                ],
+                "prerequisites": [
+                  "mech-force-vectors-and-their-resultants",
+                  "mech-equilibrium-of-a-particle-2d-and-3d"
+                ],
+                "sources": [
+                  "ncert-keph106-particles-rotation",
+                  "ncert-keph103-motion-in-a-plane",
+                  "beer-johnston-dynamics",
+                  "hibbeler-14e-dynamics"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 26,
+                  "callout": 6,
+                  "figure": 6,
+                  "example": 1,
+                  "terms": 1,
+                  "formula": 6,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "exam": 2,
+                  "definition": 1,
+                  "warn": 1,
+                  "insight": 2
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 3,
+                  "L2": 3,
+                  "L3": 2,
+                  "L4": 2,
+                  "L5": 2,
+                  "L6": 1
+                },
+                "exerciseQuestions": 13,
+                "termsDefined": 8
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 13484
           },
           {
             "number": 8,
@@ -46205,7 +46333,7 @@
         "description": "The energy discipline: systems, processes and the zeroth law; the first law for closed systems with work and heat as path functions; properties of pure substances read from tables and charts (the T-v and P-v census, quality, the ideal-gas honest limits); control volumes at steady state — nozzles, turbines, compressors, pumps, heat exchangers, throttles — and unsteady fills; the second law as the direction law (Kelvin-Planck and Clausius, reversibility, the Carnot ceiling); entropy with the Clausius inequality, the TdS relations and isentropic processes; exergy and irreversibility; gas power cycles — Otto, Diesel, dual and Brayton with regeneration and reheat; vapour power and refrigeration cycles (Rankine and its improvements, vapour-compression refrigeration and heat pumps); gas mixtures and psychrometry with the psychrometric chart’s honest processes; air-standard engines and compressors; compressible flow through nozzles; and the thermodynamic property relations that close the science. Cross-references Mathematical Methods for Engineering, Heat Transfer (the rate science to this book’s state science) and hands off to Fluid Mechanics and Renewable Energy.",
         "status": "in-progress",
         "chaptersPlanned": 11,
-        "chaptersWritten": 2,
+        "chaptersWritten": 3,
         "chapters": [
           {
             "number": 1,
@@ -46571,15 +46699,144 @@
             "number": 3,
             "slug": "pure-substances",
             "title": "Properties of Pure Substances",
-            "summary": "Phase change at constant pressure; the T-v and P-v diagrams with the saturation dome; quality and compressed/liquid-vapour mixtures; the steam tables read fluently (the craft every numerical needs); the ideal-gas equation and when it lies; and compressibility charts for the honest real-gas middle.",
-            "status": "planned",
-            "lessonsWritten": 0,
-            "plannedLessons": [
-              "The Saturation Dome Read Honestly",
-              "Quality and the Steam Tables"
+            "summary": "Phase change taught as a map, priced one joule at a time: the saturation dome read honestly (the five regions and their reading rules, the 0.1 MPa walk that boils at 99.63 °C — not the reflex 100 — with v_f 0.001043 leaping 1,624-fold to v_g 1.672 on the by-T row, the one-to-one saturation ladder from the triple point 0.01 °C / 0.6117 kPa up the exponential wall — ×8.21 from 50 to 100 °C while temperature merely ×1.155 — to the cooker 120.23 °C, the boiler rungs and the dome’s end at the critical point 373.95 °C / 22.064 MPa / v_c 0.003155; the dome narrows 43,212× to 1,602× to 110× on the way); and quality with the steam tables (the lever rule earning v = v_f + x·v_fg from a mass balance, the 200-L kettle read honestly at x = 0.119, the 0.2 m³/kg state at 150 °C priced to x 0.5082 and h 1706.38 kJ/kg with u + P·v closing EXACT, the four-table craft with the absolute-vs-gauge trap, the interpolation honesty 74.41 vs 70.183 kPa — a 6.02% chord miss on the upward-curving saturation line, the boil’s bill split sensible 312.5 / latent 2257.5 kJ with the latent part paying 92.5% into u and 7.5% out as boundary work, h_fg dying 2441.7 → 1939.7 → 0 at the critical point, the ideal-gas lie census +0.52% / +1.56% / ×1372 for steam and the compressibility repair v = Z·R·T/P with Z 0.995 → 0.985 → 0.943 → 0.00073 and Z_c = 0.229).",
+            "status": "complete",
+            "lessonsWritten": 2,
+            "plannedLessons": [],
+            "lessons": [
+              {
+                "id": "therm-saturation-dome-read-honestly",
+                "number": "3.1",
+                "title": "The Saturation Dome Read Honestly",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 7817,
+                "readMins": 39,
+                "concepts": [
+                  "phase change",
+                  "saturation temperature and pressure",
+                  "the saturation dome",
+                  "quality",
+                  "latent heat of vaporisation",
+                  "the critical point and the triple point"
+                ],
+                "objectives": [
+                  "read the T-v and P-v diagrams fluently: name the five saturation states and place any water state in its region by comparing T with T_sat or v with v_f and v_g",
+                  "use the one-to-one saturation ladder to predict boiling temperatures from pressure — and explain cookers, mountains and vacuum boiling with the same map",
+                  "price the flat line: compute the boiling leg as Q = Δu + W_b = h_fg and say exactly where the energy goes (the 92.5 / 7.5 split between escape energy and boundary work)",
+                  "carry a two-phase state through quality arithmetic — v and h from x, or x from v — using the lever rule at any pinned saturation row",
+                  "know when the ideal-gas model lies for vapour near the dome and how to repair the compressed-liquid shortcut (the 0.6% correction)"
+                ],
+                "prerequisites": [
+                  "therm-systems-boundaries-properties",
+                  "therm-work-heat-path-functions",
+                  "therm-closed-system-energy-balance"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-a4-a5-saturation-tables",
+                  "si-brochure-2019"
+                ],
+                "blockCounts": {
+                  "heading": 7,
+                  "para": 21,
+                  "callout": 7,
+                  "figure": 5,
+                  "table": 2,
+                  "derivation": 2,
+                  "example": 2,
+                  "quiz": 1,
+                  "exercises": 1
+                },
+                "calloutTones": {
+                  "insight": 3,
+                  "exam": 1,
+                  "warn": 2,
+                  "historical": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 0
+              },
+              {
+                "id": "therm-quality-and-the-steam-tables",
+                "number": "3.2",
+                "title": "Quality and the Steam Tables",
+                "authoredOn": "unknown",
+                "authoredInCommit": "unknown",
+                "unit": "unknown",
+                "words": 8888,
+                "readMins": 44,
+                "concepts": [
+                  "quality (x)",
+                  "saturated liquid",
+                  "saturated vapour",
+                  "the lever rule",
+                  "the saturation tables (T-based and P-based)",
+                  "the superheated-vapour table",
+                  "linear interpolation",
+                  "the compressed-liquid approximation"
+                ],
+                "objectives": [
+                  "define quality x, state its range, and flag the states where it does not exist at all",
+                  "run the lever rule for v, u and h of any saturated liquid-vapour mixture and close the first law on it",
+                  "locate any state in the correct table region with the three region tests before opening a single table",
+                  "read the saturation tables both ways (by T and by P), verify each row internally, and interpolate with honest error bars",
+                  "apply the compressed-liquid approximations and say exactly when the pressure correction earns its keep"
+                ],
+                "prerequisites": [
+                  "therm-saturation-dome-read-honestly",
+                  "therm-closed-system-energy-balance"
+                ],
+                "sources": [
+                  "gate2026-me-syllabus",
+                  "fe-mechanical-specs",
+                  "cengel-boles-toc"
+                ],
+                "blockCounts": {
+                  "heading": 9,
+                  "para": 30,
+                  "figure": 5,
+                  "table": 2,
+                  "callout": 8,
+                  "derivation": 4,
+                  "list": 1,
+                  "terms": 1,
+                  "quiz": 1,
+                  "exercises": 1,
+                  "formula": 7
+                },
+                "calloutTones": {
+                  "insight": 2,
+                  "definition": 1,
+                  "warn": 3,
+                  "historical": 1,
+                  "exam": 1
+                },
+                "quizItems": 5,
+                "exercisesByLevel": {
+                  "L1": 2,
+                  "L2": 3,
+                  "L3": 3,
+                  "L4": 3,
+                  "L5": 2,
+                  "L6": 2
+                },
+                "exerciseQuestions": 15,
+                "termsDefined": 12
+              }
             ],
-            "lessons": [],
-            "words": 0
+            "words": 16705
           },
           {
             "number": 4,
@@ -94174,14 +94431,14 @@
       "progress persistence (zustand persist → localStorage) — daily streak REMOVED (owner directive, never reintroduce)"
     ],
     "codebase": {
-      "srcFilesTracked": 667,
-      "totalLines": 712293,
+      "srcFilesTracked": 669,
+      "totalLines": 715324,
       "byArea": {
         "src/app (routes, pages)": 3001,
         "other": 16696,
         "src/components/library (reader platform)": 8870,
         "src/components/ui (shadcn primitives)": 5445,
-        "src/data/library (content model + books)": 667398,
+        "src/data/library (content model + books)": 670429,
         "src/hooks": 214,
         "src/lib": 10669
       },
@@ -176703,34 +176960,369 @@
           "del": 0
         }
       ]
+    },
+    {
+      "sha": "df6519f15392d96bd9c1d0b0e4955db97203bba5",
+      "short": "df6519f1",
+      "date": "2026-12-14 16:51",
+      "message": "figures lane: run 41 — ans-architecture-of-counting-successors-order 1.1 enriched (the walk opens arithmetic-and-number-systems, the SECOND book, after foundation-mathematics closed 1.1-9.4 across runs 1-40): step-0 pull recovered a recycled tree (75 tracked mods verified older-or-damaged vs origin 2d13c699 — WT figures pointer byte-identical to origin, 42 WT-insertion files pre-KaTeX-fix, deletions recycle truncation, 2 WT-only old ENG pin_checks backed up) via zero-loss reset --hard; Pass A 0/5 after 2 real SMUDGE/SELF-HALO catches fixed at source on the existing count figure (§12 law); Pass B raster FIRST-ATTEMPT 5/5 — flat vector 'successor staircase' slot 0, 33,066 B webp, the book's first raster (standalone public copy re-synced after the build predated the new figures dir); Pass C +6 solution SVGs (L1Q1 census, L1Q4 predecessor map, L2Q5 naming-is-compression, L3Q8 neighbours-touch, L4Q10 endpoint pair, L6Q13 strip-cancel) with every drawn value code-verified and solutions/keys untouched; the detector earned its keep again — 3 real DOM catches on the new figures (TEXT/PATH, TINY/BADGE, SMUDGE x2) + 2 VLM redesigns (hollow rings, strip pill) + 2 dark-sheet claims refuted (close crop, pixel-identity); gates: scoped tsc 0 (tsconfig.ans-ch01.json new), lint 0 errors, pack v3 verify PASS 867, route 200 (prod-standalone; dev OOM'd twice mid-compile), expanded-DOM 0/11, KaTeX 460 nodes 0 errors, quiz [2,0,0,1,1] LIVE 5/5 · perfect, raster naturalWidth 895 after scrollIntoView, console 0, no overflow 1280 AND 390, dark legible; e2e-ans11.sh banked 11 PASS / 0 FAIL; ledgers WORKLOG + FIGURE_AUDIT_LOG + SOURCE_LOG + queue (entry refreshed) + PROGRESS figuresRun41 + WORK_INVENTORY + pointer -> ans-induction-proving-for-every-number (1.2) with styleCursor 1 (ink sketch wash); no accuracy catch; no token anywhere",
+      "filesChanged": 12,
+      "insertions": 11988,
+      "deletions": 11851,
+      "files": [
+        {
+          "path": "docs/project/FIGURES_LANE_POINTER.json",
+          "add": 18,
+          "del": 11
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_LOG.md",
+          "add": 10,
+          "del": 0
+        },
+        {
+          "path": "docs/project/FIGURE_AUDIT_QUEUE.json",
+          "add": 6227,
+          "del": 6227
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 5244,
+          "del": 5235
+        },
+        {
+          "path": "docs/project/SOURCE_LOG.md",
+          "add": 3,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 9,
+          "del": 0
+        },
+        {
+          "path": "docs/project/WORK_INVENTORY.json",
+          "add": 168,
+          "del": 376
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-1-successor-staircase.png",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "public/figures/arithmetic-and-number-systems/ans-1-1-successor-staircase.webp",
+          "add": 0,
+          "del": 0
+        },
+        {
+          "path": "scripts/e2e-ans11.sh",
+          "add": 68,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/mathematics/arithmetic-number-systems/ch-01.ts",
+          "add": 229,
+          "del": 2
+        },
+        {
+          "path": "tsconfig.ans-ch01.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "082aec7209d0be458336595971e4c4301b7f1899",
+      "short": "082aec72",
+      "date": "2026-12-14 16:51",
+      "message": "figures lane: run 41 push record — 2d13c699..df6519f1 synced (push first-try, no collision; ls-remote == HEAD == df6519f1; no token)",
+      "filesChanged": 1,
+      "insertions": 1,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/project/WORKLOG.md",
+          "add": 1,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "56d131809c12cf52219064873cd762bf6de6ef97",
+      "short": "56d13180",
+      "date": "2026-12-14 20:12",
+      "message": "ENG RUN 14 stage 0: pin_check_mech7 extended pre-prose with the seat-7.2 exercise-number pins (28 new: L1-L6 census 3/3/2/2/2/1, IC-route exact chains at the 2e-6 tol, velocity-image midpoint vM=(-2.259368,0.6) mag 2.337679) — ALL GREEN, then seat 7.2 prose",
+      "filesChanged": 1,
+      "insertions": 44,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "scripts/pin_check_mech7.py",
+          "add": 44,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f0bff0a311903c3b27da1fadfb1d8c7b91a4449b",
+      "short": "f0bff0a3",
+      "date": "2026-12-14 20:29",
+      "message": "ENG RUN 14 staged seat 7.2 stage A: header + c72 palette + f72 font + the 14 mech7B helpers (disjoint family) + six figure builders F1 rolling field / F2 species panel / F3 crank-slider / F4 IC construction / F5 superposition anatomy / F6 ladder — every px computed from the pinned scales, the spec SEAT72_SPEC.md banked (rebuilds the lost master-plan seat brief), tsc scan clean",
+      "filesChanged": 3,
+      "insertions": 431,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/SEAT72_SPEC.md",
+          "add": 125,
+          "del": 0
+        },
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech702.ts",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch07-wip.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "6b79791fd0761cdbc6c6a8342107bbfcaf8b715c",
+      "short": "6b79791f",
+      "date": "2026-12-14 20:30",
+      "message": "ENG RUN 14 staged seat 7.2 stage B: opening + sec1 the three motion species (F1+F2, rolling wheel W1 priced: contact 0, top 12, front 8.485281) + sec2 the relative-velocity construction (W2 example 6-step, F3, the dx/dtheta=-0.122014 calculus audit, warn callout) + sec3 the instantaneous center (W3, F4, IC-at-infinity honesty, insight callout) — tsc scan clean",
+      "filesChanged": 1,
+      "insertions": 39,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech702.ts",
+          "add": 39,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "d8d428e6e7130808e1b68016598b044e0a38bb8a",
+      "short": "d8d428e6",
+      "date": "2026-12-14 20:31",
+      "message": "ENG RUN 14 staged seat 7.2 stage C: sec4 rolling without slipping (superposition re-read, the chord formula badge, the rail-wheel design read) + sec5 the sliding ladder (differentiated constraint + IC both-ways on the 3-4-5 seat, F6, the amplification warning) + sec6 the route-choice decision rule + terms 8 + formula cards 6 — tsc scan clean",
+      "filesChanged": 1,
+      "insertions": 50,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech702.ts",
+          "add": 50,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "026dccaa2d2e09678fa7a6e038fda6274cbdd729",
+      "short": "026dccaa",
+      "date": "2026-12-14 20:34",
+      "message": "ENG RUN 14 staged seat 7.2 stage D complete: 7,131 counted words (floor 6000 cleared), 6 body figures + 3 solution figures, quiz seated [0,2,4,1,3] with 5x5 options + explains 356-627 chars, 13 exercises 3/3/2/2/2/1 Cengage-voice with every number engine-pinned (velocity-image midpoint 2.337679, the beta=60 identity, the chord method 6-sqrt2 chain) — tsc scan clean",
+      "filesChanged": 1,
+      "insertions": 202,
+      "deletions": 0,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech702.ts",
+          "add": 202,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "4ec1a498b006d5d84e878eed807cf9d780a27aaf",
+      "short": "4ec1a498",
+      "date": "2026-12-14 20:35",
+      "message": "ENG RUN 14 verify-eng-mech-ch07 extended with the 7.2 sections (V22-V42): both seats' censuses, mech7B family disjointness, c71==c72 palette identity, figure floors, caret law, key seating [0,2,4,1,3], census 3/3/2/2/2/1, real-counter word floors (7.1 6369 / 7.2 7115) — 52/52 ALL GREEN; part-mech701 lesson export keyword added per the ch.6 house pattern (the assembler asserts it)",
+      "filesChanged": 2,
+      "insertions": 71,
+      "deletions": 7,
+      "files": [
+        {
+          "path": "docs/research/mech-ch07-wip/part-mech701.ts",
+          "add": 1,
+          "del": 1
+        },
+        {
+          "path": "scripts/verify-eng-mech-ch07.ts",
+          "add": 70,
+          "del": 6
+        }
+      ]
+    },
+    {
+      "sha": "312e2ef1427d0a70c893e63560586d6ca7ad93a9",
+      "short": "312e2ef1",
+      "date": "2026-12-14 20:37",
+      "message": "ENG RUN 14 assembly: ch-07.ts built from the two wip parts byte-pass-through (c71/c72 value-identical DLD slate, mech7A/mech7B disjoint, section consts suffixed 702, 1188 lines, tsc clean) + book.ts chapter7 swap (planned object replaced, STATUS refreshed to chs 1-7 COMPLETE, 3 planned remain) — chapter7 CLOSED 2 of 2",
+      "filesChanged": 3,
+      "insertions": 1213,
+      "deletions": 22,
+      "files": [
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/book.ts",
+          "add": 13,
+          "del": 22
+        },
+        {
+          "path": "src/data/library/books/engineering/engineering-mechanics/ch-07.ts",
+          "add": 1188,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.mech-ch07.json",
+          "add": 12,
+          "del": 0
+        }
+      ]
+    },
+    {
+      "sha": "f889f874886f283c2dbc038c50cffb10d9cf72c4",
+      "short": "f889f874",
+      "date": "2026-12-14 20:50",
+      "message": "exam-gap RUN 21 run-end: engineering/thermodynamics ch.3 'Properties of Pure Substances' CLOSED COMPLETE 2 of 2 — slot 7's third visit (step-0 recovered the recycle-rolled .git zero-loss from origin 082aec72; the stale RUN 3 shape superseded by the live pointer) — 3.1 'The Saturation Dome Read Honestly' 7,817w engine 57/57 key [3,0,4,1,4] (the five-region reading card, the 0.1 MPa three-leg journey, the saturation ladder to the critical 373.95 C / 22.064 MPa, the 92.5/7.5 latent split); 3.2 'Quality and the Steam Tables' 8,888w engine 62/62 key [2,4,0,1,2] (the lever rule earned, the x 0.140 tank at h 813.2 EXACT, the interpolation chord +6.02% honesty, the ideal-gas lie +0.52%/+1.56%/x1372, Z census 0.995/0.985/0.943/0.00073 with Zc 0.229) — 16,705 chapter words; the ground COMPUTED from IAPWS-IF97 via the official iapws implementation + Cengel rows cross-checked, the 4th-digit spread priced; pin_check_thermo3 93/93 pre-prose; wave-1 gateway wall (empty x2) ridden by the wave-2 fast-tier relaunch — both seats first-try; assemble_thermo3.py -> ch-03.ts 176,567 chars + book.ts swap (the ASCII-apostrophe splice bug caught + fixed to U+2019); verify-thermo-ch03 33/33 (7-lesson whole-book key distinctness incl.); lint 0, scoped tsc 0, pack 865 (+2 exactly) check PASS, routes 200 x2, coverage 857/857, toc 4023/4023; 3 SVG findings fixed at source — the re-audit + E2E ride next fire first (the dev-OOM wall); gate + fe-ncees registry rows extended with the written ch.3 mapping; pointer -> slot 8 re-derive (DBMS the cs lane's paused book) / fallback slot 3 anatomy ch.4; no token anywhere",
+      "filesChanged": 20,
+      "insertions": 5253,
+      "deletions": 31,
+      "files": [
+        {
+          "path": ".gitignore",
+          "add": 5,
+          "del": 0
+        },
+        {
+          "path": "DETAILED_LOG.md",
+          "add": 2,
+          "del": 0
+        },
+        {
+          "path": "SOURCE_LOG.md",
+          "add": 0,
+          "del": 3
+        },
+        {
+          "path": "WORKLOG.md",
+          "add": 11,
+          "del": 0
+        },
+        {
+          "path": "docs/project/EXAM_GAP_POINTER.json",
+          "add": 8,
+          "del": 8
+        },
+        {
+          "path": "docs/project/EXAM_REGISTRY.json",
+          "add": 2,
+          "del": 2
+        },
+        {
+          "path": "docs/project/PROGRESS.json",
+          "add": 26,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/part-therm3A.ts",
+          "add": 1112,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/part-therm3B.ts",
+          "add": 691,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/pin_check_therm03.py",
+          "add": 203,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/pin_check_thermo3.py",
+          "add": 294,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/spec-therm3B.md",
+          "add": 188,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/tsconfig.thermo-ch03.json",
+          "add": 15,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/v-therm3A.ts",
+          "add": 272,
+          "del": 0
+        },
+        {
+          "path": "docs/research/thermodynamics-ch03-wip/v-therm3B.ts",
+          "add": 193,
+          "del": 0
+        },
+        {
+          "path": "scripts/assemble_thermo3.py",
+          "add": 190,
+          "del": 0
+        },
+        {
+          "path": "scripts/verify-thermo-ch03.ts",
+          "add": 160,
+          "del": 0
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/book.ts",
+          "add": 8,
+          "del": 18
+        },
+        {
+          "path": "src/data/library/books/engineering/thermodynamics/ch-03.ts",
+          "add": 1860,
+          "del": 0
+        },
+        {
+          "path": "tsconfig.thermo-ch03.json",
+          "add": 13,
+          "del": 0
+        }
+      ]
     }
   ],
   "totals": {
     "disciplinesPlanned": 11,
     "booksPlannedBacklog": 277,
     "booksLive": 269,
-    "chaptersWritten": 188,
+    "chaptersWritten": 190,
     "chaptersInProgress": 0,
-    "lessonsWritten": 867,
-    "wordsAuthored": 6679530,
-    "termsDefined": 8295,
-    "quizItems": 4335,
-    "exerciseQuestions": 9630,
+    "lessonsWritten": 871,
+    "wordsAuthored": 6709719,
+    "termsDefined": 8323,
+    "quizItems": 4355,
+    "exerciseQuestions": 9686,
     "blockTotals": {
-      "para": 20420,
-      "callout": 5720,
-      "heading": 5782,
-      "list": 861,
-      "terms": 1222,
+      "para": 20529,
+      "callout": 5743,
+      "heading": 5812,
+      "list": 862,
+      "terms": 1225,
       "image": 95,
       "equation": 1109,
-      "figure": 2920,
-      "derivation": 1441,
-      "table": 1938,
-      "example": 3329,
-      "quiz": 867,
-      "exercises": 871,
-      "formula": 2635,
+      "figure": 2942,
+      "derivation": 1447,
+      "table": 1943,
+      "example": 3333,
+      "quiz": 871,
+      "exercises": 875,
+      "formula": 2654,
       "algorithm": 553,
       "glossary": 2,
       "definition": 2
